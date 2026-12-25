@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2309_05340_Conjecture_10_7_0538d709",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2309.05340, Conjecture 10.7"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2309_05340_Conjecture_10_7_0538d709 (12s)\nwarning: Swarm/Cown_arXiv_2309_05340_Conjecture_10_7_0538d709.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2309_05340_Conjecture_10_7_0538d709:irArts\nwarning: Swarm/Cown_arXiv_2309_05340_Conjecture_10_7_0538d709.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Type u) [inst : CommRing k] (q : k) (n : Nat) (H : Type v) [inst_1 : Ring H] [inst_2 : Algebra k H]\\n  (T : Module.Basis (Equiv.Perm (Fin n)) k H),\\n  Swarm.IsHeckeBasis q T →\\n    And\\n      (∀ (i j : Fin n),\\n        instLEFin.le i j →\\n          Eq\\n            (instHPow.hPow (Ring.instBracket.bracket (Swarm.shuffle T i) (Swarm.shuffle T j))\\n              (instHAdd.hAdd (instHSub.hSub j.val i.val) 1))\\n            0)\\n      (∀ (i j : Fin n),\\n        Eq\\n          (instHPow.hPow (Ring.instBracket.bracket (Swarm.shuffle T i) (Swarm.shuffle T j))\\n            (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (instHSub.hSub n.cast (instHAdd.hAdd j.val.cast 1)) 2)) 1))\\n          0)\",\"Swarm.IsHeckeBasis : {k : Type u} →\\n  [inst : CommRing k] →\\n    k →\\n      {n : Nat} →\\n        {H : Type v} → [inst_1 : Ring H] → [inst_2 : Algebra k H] → Module.Basis (Equiv.Perm (Fin n)) k H → Prop := (no value)\",\"Swarm.shuffle : {k : Type u} →\\n  [inst : CommRing k] →\\n    {n : Nat} →\\n      {H : Type v} → [inst_1 : Ring H] → [inst_2 : Algebra k H] → Module.Basis (Equiv.Perm (Fin n)) k H → Fin n → H := fun {k} [CommRing k] {n} {H} [Ring H] [Algebra k H] T l =>\\n  (Finset.Ici l).sum fun w => Module.Basis.instFunLike.coe T (l.cycleIcc w)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Type u) [inst : CommRing k] (q : k) (n : Nat) (H : Type v) [inst_1 : Ring H] [inst_2 : Algebra k H]\n  (T : Module.Basis (Equiv.Perm (Fin n)) k H),\n  Swarm.IsHeckeBasis q T →\n    And\n      (∀ (i j : Fin n),\n        instLEFin.le i j →\n          Eq\n            (instHPow.hPow (Ring.instBracket.bracket (Swarm.shuffle T i) (Swarm.shuffle T j))\n              (instHAdd.hAdd (instHSub.hSub j.val i.val) 1))\n            0)\n      (∀ (i j : Fin n),\n        Eq\n          (instHPow.hPow (Ring.instBracket.bracket (Swarm.shuffle T i) (Swarm.shuffle T j))\n            (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (instHSub.hSub n.cast (instHAdd.hAdd j.val.cast 1)) 2)) 1))\n          0)",
+   "Swarm.IsHeckeBasis : {k : Type u} →\n  [inst : CommRing k] →\n    k →\n      {n : Nat} →\n        {H : Type v} → [inst_1 : Ring H] → [inst_2 : Algebra k H] → Module.Basis (Equiv.Perm (Fin n)) k H → Prop := (no value)",
+   "Swarm.shuffle : {k : Type u} →\n  [inst : CommRing k] →\n    {n : Nat} →\n      {H : Type v} → [inst_1 : Ring H] → [inst_2 : Algebra k H] → Module.Basis (Equiv.Perm (Fin n)) k H → Fin n → H := fun {k} [CommRing k] {n} {H} [Ring H] [Algebra k H] T l =>\n  (Finset.Ici l).sum fun w => Module.Basis.instFunLike.coe T (l.cycleIcc w)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

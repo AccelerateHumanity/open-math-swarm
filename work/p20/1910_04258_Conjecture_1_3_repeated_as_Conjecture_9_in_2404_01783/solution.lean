@@ -95,7 +95,7 @@ lemma cnt_succ (m : ℕ) (D : Fin (m + 1) → Prop) (k : ℕ) :
   have hv' : v < k := by simpa using hv
   have key : ∀ b : ℕ, (∀ g : Fin (m + 1) → ℕ, adm (fun i => D i.castSucc) g →
       ((g (Fin.last m) < v ∨ (g (Fin.last m) = v ∧ ¬ D (Fin.last m))) ↔ g (Fin.last m) < b)) →
-      b ≤ k → 
+      b ≤ k →
       (((box (m + 2) k).filter (adm D)).filter fun g => g (Fin.last (m + 1)) = v).card =
       ((box (m + 1) b).filter (adm fun i => D i.castSucc)).card := by
     intro b hb hbk
@@ -516,7 +516,14 @@ lemma eval_rev {n : ℕ} (hn : 1 ≤ n) (e : ℤˣ) {t : ℝ} (ht : t ≠ 0) :
   simp only [Polynomial.eval_pow, Polynomial.eval_X]
   have h := des_rev w
   have e1 : m + 1 + 1 = (des (w * Fin.revPerm) + 1) + (des w + 1) := by omega
-  rw [e1, pow_add, mul_assoc, ← mul_pow, mul_inv_cancel₀ ht, one_pow, mul_one]
+  have e2 : t ^ (des w + 1) * t⁻¹ ^ (des w + 1) = 1 := by
+    rw [← mul_pow, mul_inv_cancel₀ ht, one_pow]
+  calc t ^ (des (w * Fin.revPerm) + 1)
+      = t ^ (des (w * Fin.revPerm) + 1) * (t ^ (des w + 1) * t⁻¹ ^ (des w + 1)) := by
+        rw [e2, mul_one]
+    _ = t ^ ((des (w * Fin.revPerm) + 1) + (des w + 1)) * t⁻¹ ^ (des w + 1) := by
+        rw [pow_add t (des (w * Fin.revPerm) + 1) (des w + 1), mul_assoc]
+    _ = _ := by rw [← e1]
 
 lemma coeff_rev {n : ℕ} (hn : 1 ≤ n) (e : ℤˣ) {k : ℕ} (hk : k ≤ n + 1) :
     (A n e).coeff k = (A n (e * rs n)).coeff (n + 1 - k) := by
@@ -893,7 +900,7 @@ lemma real_of_chk {n : ℕ} (hn : 3 ≤ n) (l : List (ℕ × ℕ)) (h : chk n l 
           rcases h5 i (by omega) with h | h
           · omega
           · exact h)
-    exact_mod_cast this
+    simpa only [Int.cast_natCast] using this
 
 /-! ### Part E: the power series near `t = 0` -/
 
@@ -925,9 +932,13 @@ lemma sm (n : ℕ) (e : ℤˣ) {q : ℝ} (h0 : 0 < q) (h1 : q < 1) :
 lemma sign_transfer {n : ℕ} (hn : 1 ≤ n) (e : ℤˣ) {q : ℝ} (h0 : 0 < q) (h1 : q < 1) (σ : ℝ)
     (h : 0 < σ * ∑' k : ℕ, (val n e k : ℝ) * (-q) ^ k) : 0 < σ * (A n e).eval (-q) := by
   have h2 := eval_A hn e (sm n e h0 h1).hasSum
-  have h3 : 0 < (1 - -q) ^ (n + 1) := by positivity
+  have h3 : 0 < (1 - -q) ^ (n + 1) := pow_pos (by linarith) _
   have h4 := mul_pos h3 h
-  nlinarith [h4, h2]
+  have h5 : (1 - -q) ^ (n + 1) * (σ * ∑' k : ℕ, (val n e k : ℝ) * (-q) ^ k) =
+      2 * (σ * (A n e).eval (-q)) := by
+    rw [mul_left_comm, h2]; ring
+  rw [h5] at h4
+  linarith
 
 lemma val_le {n : ℕ} (hn : 50 ≤ n) (e : ℤˣ) {k : ℕ} (hk : 2 ≤ k) :
     |(val n e k : ℝ) - (k : ℝ) ^ n| ≤ 1 / 100 * (k : ℝ) ^ n := by
@@ -1151,7 +1162,9 @@ lemma lipschitz {k : ℕ} (hk : 1 ≤ k) {u : ℝ} (hu : 0 < u) :
   have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
   let z : UpperHalfPlane := ⟨1 / 2 + I * (u / (2 * Real.pi) : ℝ), by
     have : 0 < u / (2 * Real.pi) := by positivity
-    simpa using this⟩
+    rw [Complex.add_im, Complex.I_mul_im, Complex.ofReal_re]
+    norm_num
+    exact this⟩
   have hz : (z : ℂ) = 1 / 2 + I * (u / (2 * Real.pi) : ℝ) := rfl
   have h := EisensteinSeries.qExpansion_identity hk z
   have e1 : cexp (2 * Real.pi * I * z) = ((-Real.exp (-u) : ℝ) : ℂ) := by
@@ -1165,7 +1178,7 @@ lemma lipschitz {k : ℕ} (hk : 1 ≤ k) {u : ℝ} (hu : 0 < u) :
       ((-2 * Real.pi * I : ℂ) ^ (k + 1))⁻¹ * (1 / ((z : ℂ) + m) ^ (k + 1)) := by
     intro m
     have : (u : ℂ) - I * Real.pi * (2 * m + 1) = (-2 * Real.pi * I) * (z + m) := by
-      rw [hz]; push_cast; field_simp; ring_nf; simp; ring
+      rw [hz]; push_cast; field_simp; ring_nf; simp
     rw [this, mul_pow, one_div, mul_inv, one_div]
   simp_rw [e2]
   rw [tsum_mul_left, h]
@@ -1224,11 +1237,11 @@ lemma pole_bound {k : ℕ} (hk : 1 ≤ k) {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Re
         Real.norm_of_nonneg hr0.le, ← hw, hw', mul_pow]
       have : 0 < ((1 + x) ^ (1 / 2 : ℝ)) ^ (k + 1) := by positivity
       field_simp
-    rw [e1, ← one_div_mul_one_div_rev, one_div_mul_one_div_rev, one_div_mul_one_div_rev]
-    refine one_div_le_one_div_of_le (by positivity) (le_trans (le_of_eq ?_) (le_trans ?_ hbern))
-    · exact (((k : ℝ) + 1) / 2 * x)
-    · rw [hx]; ring
-    · linarith
+    rw [e1, one_div_mul_one_div_rev]
+    refine one_div_le_one_div_of_le (by positivity) ?_
+    have e4 : (((n : ℝ) + 1) * (n + 2)) * (2 * s2 * (k + 1)) = ((k : ℝ) + 1) / 2 * x := by
+      rw [hx]; ring
+    rw [e4]; linarith
   -- the two near poles
   have near : f 0 + f (-1) = ((2 * Real.cos ((k + 1) * θ) : ℝ) : ℂ) := by
     have hrc : (r : ℂ) ≠ 0 := by exact_mod_cast hr0.ne'
@@ -1271,5 +1284,420 @@ lemma pole_bound {k : ℕ} (hk : 1 ≤ k) {θ : ℝ} (h0 : 0 < θ) (h1 : θ < Re
   rw [e3]
   refine (norm_add_le _ _).trans ((add_le_add g1 g2).trans (le_of_eq ?_))
   rw [hB]; field_simp; ring
+
+/-! ### Part G: signs at the points of the middle zone, and the theorem -/
+
+set_option maxHeartbeats 1000000 in
+lemma zone2 {n : ℕ} (hn : 50 ≤ n) (e : ℤˣ) {θ σ : ℝ} (h0 : 0 < θ) (h1 : θ < Real.pi / 2)
+    (hs : (n : ℝ) / (n + 1) ^ 2 ≤ Real.sin θ ^ 2) (hσ : |σ| = 1)
+    (hc : 4 / 5 ≤ σ * Real.cos ((n + 1) * θ)) :
+    0 < σ * ∑' k : ℕ, (val n e k : ℝ) * (-Real.exp (-(Real.pi / Real.tan θ))) ^ k := by
+  have hpi := Real.pi_pos
+  have hsin : 0 < Real.sin θ := Real.sin_pos_of_pos_of_lt_pi h0 (by linarith)
+  have ht : 0 < Real.tan θ := Real.tan_pos_of_pos_of_lt_pi_div_two h0 h1
+  have hn' : (50 : ℝ) ≤ n := by exact_mod_cast hn
+  set q := Real.exp (-(Real.pi / Real.tan θ)) with hq
+  have q0 : 0 < q := Real.exp_pos _
+  have q1 : q < 1 := by rw [hq, Real.exp_lt_one_iff]; have := div_pos hpi ht; linarith
+  obtain ⟨h, hh⟩ : ∃ h, h = (n + 1) / 2 := ⟨_, rfl⟩
+  obtain ⟨d, hd⟩ : ∃ d, d = n / 2 := ⟨_, rfl⟩
+  have hnd : h + d = n := by omega
+  have hd25 : 25 ≤ d := by omega
+  have hh2 : (n : ℝ) / 2 ≤ h := by
+    have : n ≤ 2 * h := by omega
+    have : (n : ℝ) ≤ 2 * h := by exact_mod_cast this
+    linarith
+  set r := Real.pi / Real.sin θ with hr
+  have hr0 : 0 < r := div_pos hpi hsin
+  set S : ℕ → ℝ := fun k => ∑' i : ℕ, (i : ℝ) ^ k * (-q) ^ i with hS
+  have hqn : ‖-q‖ < 1 := by rw [norm_neg, Real.norm_of_nonneg q0.le]; exact q1
+  have hsplit : ∑' k : ℕ, (val n e k : ℝ) * (-q) ^ k = S n + ((e : ℤ) : ℝ) * S h := by
+    have a := summable_pow_mul_geometric_of_norm_lt_one n hqn
+    have b := (summable_pow_mul_geometric_of_norm_lt_one h hqn).mul_left ((e : ℤ) : ℝ)
+    simp only [hS]
+    rw [← tsum_mul_left, ← a.tsum_add b]
+    refine tsum_congr fun k => ?_
+    simp only [val, ← hh]; push_cast; ring
+  have b1 := pole_bound (k := n) (by omega) h0 h1
+  have b2 := pole_bound (k := h) (by omega) h0 h1
+  rw [← hq, ← hr] at b1 b2
+  change |r ^ (n + 1) * (1 / (n.factorial : ℝ) * S n) - _| ≤ _ at b1
+  change |r ^ (h + 1) * (1 / (h.factorial : ℝ) * S h) - _| ≤ _ at b2
+  set X := r ^ (n + 1) * (1 / (n.factorial : ℝ) * S n) with hX
+  set Y := r ^ (h + 1) * (1 / (h.factorial : ℝ) * S h) with hY
+  have hs2 : 0 < Real.sin θ ^ 2 := by positivity
+  have hs' : (n : ℝ) ≤ Real.sin θ ^ 2 * (n + 1) ^ 2 := by
+    rwa [div_le_iff₀ (by positivity)] at hs
+  have c1 : 1 / (Real.sin θ ^ 2 * ((n : ℝ) + 1)) ≤ 102 / 100 := by
+    rw [div_le_iff₀ (by positivity)]
+    nlinarith
+  have c2 : 1 / (Real.sin θ ^ 2 * ((h : ℝ) + 1)) ≤ 204 / 100 := by
+    rw [div_le_iff₀ (by positivity)]
+    have : Real.sin θ ^ 2 * (((n : ℝ) + 1) / 2) ≤ Real.sin θ ^ 2 * ((h : ℝ) + 1) := by
+      apply mul_le_mul_of_nonneg_left _ hs2.le; linarith
+    nlinarith
+  -- the size of the perturbation
+  set P := (h.factorial : ℝ) / n.factorial * r ^ d with hP
+  have hP0 : 0 < P := by positivity
+  have hP1 : P ≤ 6 / 100 := by
+    have f1 : (h.factorial : ℝ) * ((h : ℝ) + 1) ^ d ≤ n.factorial := by
+      have := @Nat.factorial_mul_pow_le_factorial h d
+      rw [hnd] at this
+      exact_mod_cast this
+    have f2 : r ≤ 889 / 1000 * ((h : ℝ) + 1) := by
+      have g1 : r ^ 2 ≤ (889 / 1000 * ((h : ℝ) + 1)) ^ 2 := by
+        rw [hr, div_pow, div_le_iff₀ hs2]
+        have p1 : Real.pi ^ 2 ≤ 98697 / 10000 := by
+          have := Real.pi_lt_d6; nlinarith
+        have p2 : (((n : ℝ) + 1) / 2) ^ 2 ≤ ((h : ℝ) + 1) ^ 2 :=
+          pow_le_pow_left₀ (by positivity) (by linarith) 2
+        have p3 := mul_le_mul_of_nonneg_left p2 hs2.le
+        have p4 : Real.sin θ ^ 2 * (((n : ℝ) + 1) / 2) ^ 2 =
+          Real.sin θ ^ 2 * (n + 1) ^ 2 / 4 := by ring
+        have p5 : (25 / 2 : ℝ) ≤ Real.sin θ ^ 2 * ((h : ℝ) + 1) ^ 2 := by linarith
+        have p6 : (889 / 1000 * ((h : ℝ) + 1)) ^ 2 * Real.sin θ ^ 2 =
+          (889 / 1000) ^ 2 * (Real.sin θ ^ 2 * ((h : ℝ) + 1) ^ 2) := by ring
+        rw [p6]; linarith
+      exact le_of_sq_le_sq g1 (by positivity)
+    have f3 : r ^ d ≤ (889 / 1000 : ℝ) ^ 25 * ((h : ℝ) + 1) ^ d := by
+      calc r ^ d ≤ (889 / 1000 * ((h : ℝ) + 1)) ^ d := pow_le_pow_left₀ hr0.le f2 d
+        _ = (889 / 1000 : ℝ) ^ d * ((h : ℝ) + 1) ^ d := mul_pow _ _ _
+        _ ≤ _ := by
+          refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+          exact pow_le_pow_of_le_one (by norm_num) (by norm_num) hd25
+    have hnf : (0 : ℝ) < n.factorial := by exact_mod_cast n.factorial_pos
+    have hhf : (0 : ℝ) < h.factorial := by exact_mod_cast h.factorial_pos
+    rw [hP, div_mul_eq_mul_div, div_le_iff₀ hnf]
+    calc (h.factorial : ℝ) * r ^ d ≤ h.factorial * ((889 / 1000 : ℝ) ^ 25 * ((h : ℝ) + 1) ^ d) := by gcongr
+      _ = (889 / 1000 : ℝ) ^ 25 * (h.factorial * ((h : ℝ) + 1) ^ d) := by ring
+      _ ≤ (889 / 1000 : ℝ) ^ 25 * n.factorial := by gcongr
+      _ ≤ 6 / 100 * n.factorial := by
+          refine mul_le_mul_of_nonneg_right ?_ hnf.le
+          norm_num
+  have hrel : r ^ (n + 1) * (1 / (n.factorial : ℝ)) * (S n + ((e : ℤ) : ℝ) * S h) =
+      X + ((e : ℤ) : ℝ) * (P * Y) := by
+    have hnf : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast n.factorial_ne_zero
+    have hhf : (h.factorial : ℝ) ≠ 0 := by exact_mod_cast h.factorial_ne_zero
+    have : r ^ (n + 1) = r ^ (h + 1) * r ^ d := by rw [← pow_add]; congr 1; omega
+    rw [hX, hY, hP, this]
+    field_simp
+  have hYb : |Y| ≤ 404 / 100 := by
+    have := abs_sub_abs_le_abs_sub Y (2 * Real.cos (((h : ℝ) + 1) * θ))
+    have h2 : |2 * Real.cos (((h : ℝ) + 1) * θ)| ≤ 2 := by
+      rw [abs_mul, abs_two]; linarith [Real.abs_cos_le_one (((h : ℝ) + 1) * θ)]
+    linarith
+  have he : |((e : ℤ) : ℝ)| = 1 := by
+    rcases Int.units_eq_one_or e with h | h <;> simp [h]
+  have hpert : |σ * (((e : ℤ) : ℝ) * (P * Y))| ≤ 25 / 100 := by
+    rw [abs_mul, abs_mul, abs_mul, hσ, he, one_mul, one_mul, abs_of_pos hP0]
+    calc P * |Y| ≤ 6 / 100 * (404 / 100) := by gcongr
+      _ ≤ 25 / 100 := by norm_num
+  have hXb : |σ * X - σ * (2 * Real.cos (((n : ℝ) + 1) * θ))| ≤ 102 / 100 := by
+    rw [← mul_sub, abs_mul, hσ, one_mul]; linarith
+  have h3 := (abs_le.1 hpert).1
+  have h4 := (abs_le.1 hXb).1
+  have h5 : 0 < σ * (X + ((e : ℤ) : ℝ) * (P * Y)) := by
+    rw [mul_add]; linarith
+  rw [← hrel] at h5
+  rw [hsplit]
+  have h6 : 0 < r ^ (n + 1) * (1 / (n.factorial : ℝ)) := by positivity
+  have h7 : 0 < (r ^ (n + 1) * (1 / (n.factorial : ℝ))) * (σ * (S n + ((e : ℤ) : ℝ) * S h)) := by
+    have e5 : (r ^ (n + 1) * (1 / (n.factorial : ℝ))) * (σ * (S n + ((e : ℤ) : ℝ) * S h)) =
+      σ * (r ^ (n + 1) * (1 / (n.factorial : ℝ)) * (S n + ((e : ℤ) : ℝ) * S h)) := by ring
+    rw [e5]; exact h5
+  exact (mul_pos_iff_of_pos_left h6).1 h7
+
+/-- The angles of the middle zone. -/
+noncomputable def ang (n j : ℕ) : ℝ :=
+  if j ≤ n / 2 then j * Real.pi / (n + 1) else Real.pi / 2 - Real.pi / (6 * (n + 1))
+
+/-- The points `u_j`; the test points are `t = -exp (-u_j)`. -/
+noncomputable def pt (n j : ℕ) : ℝ :=
+  if 4 * j ^ 2 ≤ n then (n : ℝ) / j else Real.pi / Real.tan (ang n j)
+
+lemma ang_pos {n j : ℕ} (hj : 1 ≤ j) : 0 < ang n j := by
+  have hpi := Real.pi_pos
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  unfold ang
+  split_ifs
+  · positivity
+  · have : Real.pi / (6 * ((n : ℝ) + 1)) < Real.pi / 2 := by
+      apply div_lt_div_of_pos_left hpi (by norm_num)
+      have : (0 : ℝ) ≤ n := by positivity
+      linarith
+    linarith
+
+lemma ang_lt {n j : ℕ} : ang n j < Real.pi / 2 := by
+  have hpi := Real.pi_pos
+  unfold ang
+  split_ifs with h
+  · have : 2 * j ≤ n := by omega
+    have : 2 * (j : ℝ) ≤ n := by exact_mod_cast this
+    rw [div_lt_div_iff₀ (by positivity) (by norm_num)]
+    nlinarith
+  · have : 0 < Real.pi / (6 * ((n : ℝ) + 1)) := by positivity
+    linarith
+
+lemma ang_mono {n j : ℕ} (hj : j < (n + 1) / 2) : ang n j < ang n (j + 1) := by
+  have hpi := Real.pi_pos
+  unfold ang
+  rw [ite_eq_left (by omega : j ≤ n / 2)]
+  split_ifs with h
+  · rw [div_lt_div_iff_of_pos_right (by positivity)]
+    push_cast; nlinarith
+  · have h1 : 2 * j + 1 = n := by omega
+    have h1' : 2 * (j : ℝ) + 1 = n := by exact_mod_cast h1
+    have hn : (0 : ℝ) < n + 1 := by positivity
+    have e1 : Real.pi / 2 - Real.pi / (6 * ((n : ℝ) + 1)) - j * Real.pi / (n + 1) =
+        (5 / 6) * (Real.pi / (n + 1)) := by
+      have : (j : ℝ) = (n - 1) / 2 := by linarith
+      rw [this]; field_simp; ring
+    have : 0 < Real.pi / ((n : ℝ) + 1) := by positivity
+    linarith
+
+lemma pt_pos {n j : ℕ} (hn : 50 ≤ n) (hj : 1 ≤ j) : 0 < pt n j := by
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  unfold pt
+  split_ifs
+  · positivity
+  · exact div_pos Real.pi_pos (Real.tan_pos_of_pos_of_lt_pi_div_two (ang_pos hj) ang_lt)
+
+lemma pt_anti {n j : ℕ} (hn : 50 ≤ n) (hj : 1 ≤ j) (hj2 : j < (n + 1) / 2) :
+    pt n (j + 1) < pt n j := by
+  have hpi := Real.pi_pos
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  unfold pt
+  by_cases h1 : 4 * (j + 1) ^ 2 ≤ n
+  · have h2 : 4 * j ^ 2 ≤ n := by nlinarith
+    rw [ite_eq_left h1, ite_eq_left h2]
+    apply div_lt_div_of_pos_left hn0 hj0
+    push_cast; linarith
+  · rw [ite_eq_right h1]
+    have a0 := ang_pos (n := n) (j := j + 1) (by omega)
+    have a1 := ang_lt (n := n) (j := j + 1)
+    by_cases h2 : 4 * j ^ 2 ≤ n
+    · rw [ite_eq_left h2]
+      have h3 : j + 1 ≤ n / 2 := by
+        have : j ≤ n / 4 := by
+          rw [Nat.le_div_iff_mul_le (by norm_num)]; nlinarith
+        omega
+      have h4 : ang n (j + 1) = ((j : ℝ) + 1) * Real.pi / (n + 1) := by
+        unfold ang; rw [ite_eq_left h3]; push_cast; ring
+      have h5 := Real.lt_tan a0 a1
+      have h6 : Real.pi / Real.tan (ang n (j + 1)) < Real.pi / ang n (j + 1) :=
+        div_lt_div_of_pos_left hpi a0 h5
+      refine h6.trans_le ?_
+      rw [h4]
+      have h7 : Real.pi / (((j : ℝ) + 1) * Real.pi / (n + 1)) = ((n : ℝ) + 1) / (j + 1) := by
+        field_simp
+      rw [h7, div_le_div_iff₀ (by positivity) hj0]
+      have : (j : ℝ) ≤ n := by exact_mod_cast (by omega : j ≤ n)
+      nlinarith
+    · rw [ite_eq_right h2]
+      apply div_lt_div_of_pos_left hpi
+        (Real.tan_pos_of_pos_of_lt_pi_div_two (ang_pos hj) ang_lt)
+      exact Real.tan_lt_tan_of_lt_of_lt_pi_div_two (by linarith [ang_pos (n := n) hj]) a1 (ang_mono hj2)
+
+lemma ang_sin {n j : ℕ} (hn : 50 ≤ n) (hj : 1 ≤ j) (h : ¬ 4 * j ^ 2 ≤ n) :
+    (n : ℝ) / (n + 1) ^ 2 ≤ Real.sin (ang n j) ^ 2 := by
+  have hpi := Real.pi_pos
+  have hn' : (50 : ℝ) ≤ n := by exact_mod_cast hn
+  have h1 := Real.mul_le_sin (ang_pos (n := n) hj).le ang_lt.le
+  have h0 : 0 ≤ 2 / Real.pi * ang n j := by have := ang_pos (n := n) hj; positivity
+  refine le_trans ?_ (pow_le_pow_left₀ h0 h1 2)
+  unfold ang
+  split_ifs with h2
+  · have e1 : 2 / Real.pi * ((j : ℝ) * Real.pi / (n + 1)) = 2 * j / (n + 1) := by field_simp
+    rw [e1, div_pow]
+    have : n ≤ 4 * j ^ 2 := by omega
+    have : (n : ℝ) ≤ 4 * j ^ 2 := by exact_mod_cast this
+    apply div_le_div_of_nonneg_right _ (by positivity)
+    linarith
+  · have e1 : 2 / Real.pi * (Real.pi / 2 - Real.pi / (6 * ((n : ℝ) + 1))) = 1 - 1 / (3 * (n + 1)) := by
+      field_simp; ring
+    rw [e1]
+    have h3 : 1 / (3 * ((n : ℝ) + 1)) ≤ 1 / 3 := by
+      apply one_div_le_one_div_of_le (by norm_num); linarith
+    have h4 : (n : ℝ) / (n + 1) ^ 2 ≤ 1 / 4 := by
+      rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+    nlinarith
+
+lemma ang_cos {n j : ℕ} (hj2 : j ≤ (n + 1) / 2) :
+    4 / 5 ≤ (-1 : ℝ) ^ j * Real.cos ((n + 1) * ang n j) := by
+  have hsq : (-1 : ℝ) ^ j * (-1) ^ j = 1 := by rw [← mul_pow]; norm_num
+  have hn : (n : ℝ) + 1 ≠ 0 := by positivity
+  unfold ang
+  split_ifs with h
+  · have e1 : ((n : ℝ) + 1) * (j * Real.pi / (n + 1)) = j * Real.pi := by field_simp
+    rw [e1, Real.cos_nat_mul_pi, hsq]; norm_num
+  · have h1 : 2 * j = n + 1 := by omega
+    have h1' : 2 * (j : ℝ) = n + 1 := by exact_mod_cast h1
+    have e1 : ((n : ℝ) + 1) * (Real.pi / 2 - Real.pi / (6 * (n + 1))) = j * Real.pi - Real.pi / 6 := by
+      have hj0 : (j : ℝ) ≠ 0 := by
+        intro h0; rw [h0] at h1'; rw [← h1'] at hn; simp at hn
+      rw [← h1']; field_simp
+    rw [e1, Real.cos_nat_mul_pi_sub, ← mul_assoc, hsq, one_mul, Real.cos_pi_div_six]
+    have : (8 / 5 : ℝ) ≤ Real.sqrt 3 := Real.le_sqrt_of_sq_le (by norm_num)
+    linarith
+
+lemma real_large {n : ℕ} (hn : 50 ≤ n) (e : ℤˣ) {z : ℂ} (hz : Polynomial.aeval z (A n e) = 0) :
+    z.im = 0 := by
+  have h01 : ∀ j, 1 ≤ j → 0 < Real.exp (-pt n j) ∧ Real.exp (-pt n j) < 1 := fun j hj =>
+    ⟨Real.exp_pos _, by rw [Real.exp_lt_one_iff]; linarith [pt_pos hn hj]⟩
+  refine real_of_signs (by omega) (fun j => Real.exp (-pt n j)) (fun j hj _ => h01 j hj) ?_ ?_ e hz
+  · intro j h1 h2
+    rw [Real.exp_lt_exp]; linarith [pt_anti hn h1 h2]
+  · intro e j h1 h2
+    have hj : 1 ≤ j := by rcases st_cases e with h | h <;> omega
+    refine sign_transfer (by omega) e (h01 j hj).1 (h01 j hj).2 _ ?_
+    unfold pt
+    split_ifs with h
+    · exact zone1 hn hj h e h1
+    · exact zone2 hn e (ang_pos hj) ang_lt (ang_sin hn hj h) (by simp [abs_pow]) (ang_cos h2)
+
+/-! ### Part H: small `n`, and the conclusion -/
+
+lemma chk_3 : chk 3 [(1, 3), (2, 3)] = true := by decide +kernel
+lemma chk_4 : chk 4 [(1, 4), (1, 2)] = true := by decide +kernel
+lemma chk_5 : chk 5 [(1, 12), (1, 3), (2, 3)] = true := by decide +kernel
+lemma chk_6 : chk 6 [(1, 23), (1, 5), (1, 2)] = true := by decide +kernel
+lemma chk_7 : chk 7 [(1, 54), (1, 9), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_8 : chk 8 [(1, 109), (1, 15), (1, 4), (1, 2)] = true := by decide +kernel
+lemma chk_9 : chk 9 [(1, 232), (1, 24), (1, 6), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_10 : chk 10 [(1, 468), (1, 39), (1, 8), (1, 3), (1, 2)] = true := by decide +kernel
+lemma chk_11 : chk 11 [(1, 967), (1, 61), (1, 12), (1, 4), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_12 : chk 12 [(1, 1948), (1, 97), (1, 17), (1, 6), (1, 3), (1, 2)] = true := by decide +kernel
+lemma chk_13 : chk 13 [(1, 3963), (1, 150), (1, 24), (1, 8), (1, 4), (1, 2), (3, 4)] = true := by decide +kernel
+lemma chk_14 : chk 14 [(1, 7983), (1, 234), (1, 33), (1, 10), (1, 5), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_15 : chk 15 [(1, 16094), (1, 360), (1, 47), (1, 14), (1, 6), (1, 3), (1, 2), (3, 4)] = true := by decide +kernel
+lemma chk_16 : chk 16 [(1, 32244), (1, 554), (1, 65), (1, 18), (1, 8), (1, 4), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_17 : chk 17 [(1, 64877), (1, 847), (1, 90), (1, 24), (1, 10), (1, 5), (1, 3), (1, 2), (4, 5)] = true := by decide +kernel
+lemma chk_18 : chk 18 [(1, 130318), (1, 1295), (1, 123), (1, 31), (1, 12), (1, 6), (1, 3), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_19 : chk 19 [(1, 260656), (1, 1974), (1, 169), (1, 40), (1, 15), (1, 7), (1, 4), (1, 3), (1, 2), (4, 5)] = true := by decide +kernel
+lemma chk_20 : chk 20 [(1, 522168), (1, 3011), (1, 232), (1, 52), (1, 19), (1, 9), (1, 5), (1, 3), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_21 : chk 21 [(1, 1046053), (1, 4569), (1, 316), (1, 67), (1, 24), (1, 11), (1, 6), (1, 4), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_22 : chk 22 [(1, 2092285), (1, 6918), (1, 430), (1, 86), (1, 29), (1, 13), (1, 7), (1, 4), (1, 3), (1, 2), (2, 3)] = true := by decide +kernel
+lemma chk_23 : chk 23 [(1, 4191714), (1, 10490), (1, 587), (1, 111), (1, 37), (1, 16), (1, 9), (1, 5), (1, 3), (1, 2), (2, 3), (5, 6)] = true := by decide +kernel
+lemma chk_24 : chk 24 [(1, 8402605), (1, 15844), (1, 798), (1, 142), (1, 45), (1, 20), (1, 10), (1, 6), (1, 4), (1, 3), (1, 2), (3, 4)] = true := by decide +kernel
+lemma chk_25 : chk 25 [(1, 16835902), (1, 23934), (1, 1079), (1, 182), (1, 56), (1, 24), (1, 12), (1, 7), (1, 5), (1, 3), (1, 2), (2, 3), (5, 6)] = true := by decide +kernel
+lemma chk_26 : chk 26 [(1, 33682741), (1, 36140), (1, 1457), (1, 232), (1, 69), (1, 28), (1, 14), (1, 8), (1, 5), (1, 4), (1, 3), (1, 2), (3, 4)] = true := by decide +kernel
+lemma chk_27 : chk 27 [(1, 67216434), (1, 54522), (1, 1978), (1, 296), (1, 84), (1, 34), (1, 17), (1, 10), (1, 6), (1, 4), (1, 3), (1, 2), (2, 3), (6, 7)] = true := by decide +kernel
+lemma chk_28 : chk 28 [(1, 134407006), (1, 82134), (1, 2665), (1, 376), (1, 104), (1, 41), (1, 20), (1, 11), (1, 7), (1, 5), (1, 3), (2, 5), (2, 3), (3, 4)] = true := by decide +kernel
+lemma chk_29 : chk 29 [(1, 269166482), (1, 124203), (1, 3603), (1, 478), (1, 127), (1, 49), (1, 24), (1, 13), (1, 8), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (6, 7)] = true := by decide +kernel
+lemma chk_30 : chk 30 [(1, 539568891), (1, 186308), (1, 4831), (1, 606), (1, 156), (1, 59), (1, 28), (1, 15), (1, 9), (1, 6), (1, 4), (1, 3), (1, 2), (2, 3), (3, 4)] = true := by decide +kernel
+lemma chk_31 : chk 31 [(1, 1075511862), (1, 280339), (1, 6535), (1, 772), (1, 190), (1, 70), (1, 33), (1, 18), (1, 11), (1, 7), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (7, 8)] = true := by decide +kernel
+lemma chk_32 : chk 32 [(1, 2156464249), (1, 423148), (1, 8758), (1, 974), (1, 232), (1, 83), (1, 38), (1, 21), (1, 12), (1, 8), (1, 6), (1, 4), (1, 3), (1, 2), (2, 3), (3, 4)] = true := by decide +kernel
+lemma chk_33 : chk 33 [(1, 4321344173), (1, 636569), (1, 11841), (1, 1231), (1, 282), (1, 99), (1, 44), (1, 24), (1, 14), (1, 9), (1, 6), (1, 5), (1, 3), (2, 5), (1, 2), (2, 3), (7, 8)] = true := by decide +kernel
+lemma chk_34 : chk 34 [(1, 8592800718), (1, 953935), (1, 15842), (1, 1560), (1, 344), (1, 117), (1, 52), (1, 27), (1, 16), (1, 10), (1, 7), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_35 : chk 35 [(1, 17286917762), (1, 1432998), (1, 21385), (1, 1969), (1, 420), (1, 139), (1, 61), (1, 32), (1, 18), (1, 12), (1, 8), (1, 6), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (7, 8)] = true := by decide +kernel
+lemma chk_36 : chk 36 [(1, 34473718848), (1, 2157873), (1, 28535), (1, 2490), (1, 510), (1, 166), (1, 71), (1, 36), (1, 21), (1, 13), (1, 9), (1, 6), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_37 : chk 37 [(1, 69058223138), (1, 3234073), (1, 38416), (1, 3156), (1, 621), (1, 196), (1, 82), (1, 41), (1, 24), (1, 15), (1, 10), (1, 7), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (3, 4), (8, 9)] = true := by decide +kernel
+lemma chk_38 : chk 38 [(1, 137947506075), (1, 4892854), (1, 51448), (1, 3978), (1, 753), (1, 232), (1, 96), (1, 48), (1, 27), (1, 17), (1, 11), (1, 8), (1, 6), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_39 : chk 39 [(1, 276705943017), (1, 7309822), (1, 69020), (1, 5024), (1, 914), (1, 275), (1, 111), (1, 54), (1, 31), (1, 19), (1, 12), (1, 9), (1, 6), (1, 5), (1, 4), (1, 3), (1, 2), (2, 3), (3, 4), (8, 9)] = true := by decide +kernel
+lemma chk_40 : chk 40 [(1, 553086782044), (1, 11024019), (1, 92755), (1, 6306), (1, 1112), (1, 326), (1, 129), (1, 62), (1, 34), (1, 21), (1, 14), (1, 10), (1, 7), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_41 : chk 41 [(1, 1101063735367), (1, 16529698), (1, 123891), (1, 7990), (1, 1344), (1, 383), (1, 149), (1, 71), (1, 39), (1, 24), (1, 16), (1, 11), (1, 8), (1, 6), (1, 4), (2, 7), (2, 5), (1, 2), (2, 3), (3, 4), (9, 10)] = true := by decide +kernel
+lemma chk_42 : chk 42 [(1, 2199564938289), (1, 24828042), (1, 165709), (1, 10059), (1, 1626), (1, 454), (1, 174), (1, 81), (1, 44), (1, 27), (1, 17), (1, 12), (1, 8), (1, 6), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (4, 5)] = true := by decide +kernel
+lemma chk_43 : chk 43 [(1, 4409265675891), (1, 37357052), (1, 221949), (1, 12579), (1, 1971), (1, 535), (1, 200), (1, 93), (1, 50), (1, 30), (1, 19), (1, 13), (1, 9), (1, 7), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (3, 4), (9, 10)] = true := by decide +kernel
+lemma chk_44 : chk 44 [(1, 8869535920236), (1, 55836506), (1, 297689), (1, 15878), (1, 2393), (1, 632), (1, 232), (1, 107), (1, 57), (1, 33), (1, 21), (1, 14), (1, 10), (1, 8), (1, 6), (1, 5), (1, 4), (1, 3), (1, 2), (3, 5), (2, 3), (5, 6)] = true := by decide +kernel
+lemma chk_45 : chk 45 [(1, 17600137451320), (1, 83572990), (1, 399829), (1, 19900), (1, 2884), (1, 741), (1, 268), (1, 121), (1, 64), (1, 37), (1, 24), (1, 16), (1, 11), (1, 8), (1, 6), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (3, 4), (10, 11)] = true := by decide +kernel
+lemma chk_46 : chk 46 [(1, 35328313690733), (1, 126358154), (1, 533089), (1, 25186), (1, 3509), (1, 877), (1, 311), (1, 139), (1, 72), (1, 42), (1, 26), (1, 18), (1, 13), (1, 9), (1, 7), (1, 5), (1, 4), (2, 7), (2, 5), (1, 2), (3, 5), (2, 3), (5, 6)] = true := by decide +kernel
+lemma chk_47 : chk 47 [(1, 70505268053065), (1, 189683850), (1, 711504), (1, 31637), (1, 4239), (1, 1031), (1, 358), (1, 158), (1, 81), (1, 47), (1, 29), (1, 19), (1, 14), (1, 10), (1, 8), (1, 6), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (2, 3), (3, 4), (10, 11)] = true := by decide +kernel
+lemma chk_48 : chk 48 [(1, 141099133964057), (1, 282566985), (1, 950620), (1, 39782), (1, 5125), (1, 1213), (1, 416), (1, 179), (1, 91), (1, 52), (1, 32), (1, 22), (1, 15), (1, 11), (1, 8), (1, 6), (1, 5), (1, 4), (1, 3), (2, 5), (1, 2), (3, 5), (3, 4), (5, 6)] = true := by decide +kernel
+lemma chk_49 : chk 49 [(1, 283159572661172), (1, 425282354), (1, 1271416), (1, 50075), (1, 6204), (1, 1428), (1, 480), (1, 204), (1, 103), (1, 58), (1, 36), (1, 24), (1, 16), (1, 12), (1, 9), (1, 7), (1, 5), (1, 4), (2, 7), (1, 3), (3, 7), (3, 5), (2, 3), (3, 4), (11, 12)] = true := by decide +kernel
+
+lemma real_all {n : ℕ} (hn : 3 ≤ n) (e : ℤˣ) {z : ℂ} (hz : Polynomial.aeval z (A n e) = 0) :
+    z.im = 0 := by
+  rcases Nat.lt_or_ge n 50 with h | h
+  · interval_cases n
+    · exact real_of_chk (by norm_num) _ chk_3 e hz
+    · exact real_of_chk (by norm_num) _ chk_4 e hz
+    · exact real_of_chk (by norm_num) _ chk_5 e hz
+    · exact real_of_chk (by norm_num) _ chk_6 e hz
+    · exact real_of_chk (by norm_num) _ chk_7 e hz
+    · exact real_of_chk (by norm_num) _ chk_8 e hz
+    · exact real_of_chk (by norm_num) _ chk_9 e hz
+    · exact real_of_chk (by norm_num) _ chk_10 e hz
+    · exact real_of_chk (by norm_num) _ chk_11 e hz
+    · exact real_of_chk (by norm_num) _ chk_12 e hz
+    · exact real_of_chk (by norm_num) _ chk_13 e hz
+    · exact real_of_chk (by norm_num) _ chk_14 e hz
+    · exact real_of_chk (by norm_num) _ chk_15 e hz
+    · exact real_of_chk (by norm_num) _ chk_16 e hz
+    · exact real_of_chk (by norm_num) _ chk_17 e hz
+    · exact real_of_chk (by norm_num) _ chk_18 e hz
+    · exact real_of_chk (by norm_num) _ chk_19 e hz
+    · exact real_of_chk (by norm_num) _ chk_20 e hz
+    · exact real_of_chk (by norm_num) _ chk_21 e hz
+    · exact real_of_chk (by norm_num) _ chk_22 e hz
+    · exact real_of_chk (by norm_num) _ chk_23 e hz
+    · exact real_of_chk (by norm_num) _ chk_24 e hz
+    · exact real_of_chk (by norm_num) _ chk_25 e hz
+    · exact real_of_chk (by norm_num) _ chk_26 e hz
+    · exact real_of_chk (by norm_num) _ chk_27 e hz
+    · exact real_of_chk (by norm_num) _ chk_28 e hz
+    · exact real_of_chk (by norm_num) _ chk_29 e hz
+    · exact real_of_chk (by norm_num) _ chk_30 e hz
+    · exact real_of_chk (by norm_num) _ chk_31 e hz
+    · exact real_of_chk (by norm_num) _ chk_32 e hz
+    · exact real_of_chk (by norm_num) _ chk_33 e hz
+    · exact real_of_chk (by norm_num) _ chk_34 e hz
+    · exact real_of_chk (by norm_num) _ chk_35 e hz
+    · exact real_of_chk (by norm_num) _ chk_36 e hz
+    · exact real_of_chk (by norm_num) _ chk_37 e hz
+    · exact real_of_chk (by norm_num) _ chk_38 e hz
+    · exact real_of_chk (by norm_num) _ chk_39 e hz
+    · exact real_of_chk (by norm_num) _ chk_40 e hz
+    · exact real_of_chk (by norm_num) _ chk_41 e hz
+    · exact real_of_chk (by norm_num) _ chk_42 e hz
+    · exact real_of_chk (by norm_num) _ chk_43 e hz
+    · exact real_of_chk (by norm_num) _ chk_44 e hz
+    · exact real_of_chk (by norm_num) _ chk_45 e hz
+    · exact real_of_chk (by norm_num) _ chk_46 e hz
+    · exact real_of_chk (by norm_num) _ chk_47 e hz
+    · exact real_of_chk (by norm_num) _ chk_48 e hz
+    · exact real_of_chk (by norm_num) _ chk_49 e hz
+  · exact real_large h e hz
+
+lemma cf_small (n : ℕ) (hn : 1 ≤ n) (e : ℤˣ) (k : ℕ) (hk : k < n + 1) :
+    2 * (A n e).coeff k = (((cf n e).getD k 0 : ℤ) : ℝ) := by
+  rw [cf_coeff hn e hk, show (2 : Polynomial ℝ) = Polynomial.C 2 from (map_ofNat Polynomial.C 2).symm,
+    Polynomial.coeff_C_mul]
+
+/-- A polynomial `t ^ s` has only the root `0`. -/
+lemma small_case {n : ℕ} (hn : 1 ≤ n) (e : ℤˣ) (s : ℕ)
+    (h : ∀ k < n + 1, (cf n e).getD k 0 = if k = s then 2 else 0) (hs : s ≤ n)
+    {z : ℂ} (hz : Polynomial.aeval z (A n e) = 0) : z.im = 0 := by
+  have hA : A n e = Polynomial.X ^ s := by
+    ext k
+    rw [Polynomial.coeff_X_pow]
+    by_cases hk : k < n + 1
+    · have h1 := cf_small n hn e k hk
+      rw [h k hk] at h1
+      split_ifs at h1 ⊢ <;> push_cast at h1 <;> linarith
+    · rw [ite_eq_right (by omega)]
+      refine Polynomial.coeff_eq_zero_of_natDegree_lt ?_
+      have := natDegree_A hn e
+      rcases st_cases (e * rs n) with h | h <;> omega
+  rw [hA, map_pow, Polynomial.aeval_X] at hz
+  rw [eq_zero_of_pow_eq_zero hz]; simp
+
+/-- The conjecture holds. -/
+theorem solution : Statement := by
+  constructor
+  · intro n hn z hz
+    change Polynomial.aeval z (A n 1) = 0 at hz
+    rcases Nat.lt_or_ge n 3 with h | h
+    · interval_cases n
+      · exact small_case le_rfl 1 1 (by decide) (by norm_num) hz
+      · exact small_case (by norm_num) 1 1 (by decide) (by norm_num) hz
+    · exact real_all h 1 hz
+  · intro n hn z hz
+    change Polynomial.aeval z (A n (-1)) = 0 at hz
+    rcases Nat.lt_or_ge n 3 with h | h
+    · interval_cases n
+      exact small_case (by norm_num) (-1) 2 (by decide) (by norm_num) hz
+    · exact real_all h (-1) hz
 
 end Swarm

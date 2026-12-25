@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_1910_04258_Conjecture_1_3_c05d8785",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:1910.04258, Conjecture 1.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785 (46s)\nwarning: Swarm/Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785.lean:1066:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785.lean:1066:57: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785:irArts\nwarning: Swarm/Cown_arXiv_1910_04258_Conjecture_1_3_c05d8785.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (∀ (n : Nat),\\n    instLENat.le 1 n → ∀ (z : Complex), Eq (AlgHom.funLike.coe (Polynomial.aeval z) (Swarm.APlus n)) 0 → Eq z.im 0)\\n  (∀ (n : Nat),\\n    instLENat.le 2 n → ∀ (z : Complex), Eq (AlgHom.funLike.coe (Polynomial.aeval z) (Swarm.AMinus n)) 0 → Eq z.im 0)\",\"Swarm.APlus : Nat → Polynomial Real := fun n =>\\n  (Finset.filter (fun w => Eq (MonoidHom.instFunLike.coe Equiv.Perm.sign w) 1) Finset.univ).sum fun w =>\\n    instHPow.hPow Polynomial.X (instHAdd.hAdd (Swarm.des w) 1)\",\"Swarm.des : {n : Nat} → Equiv.Perm (Fin n) → Nat := fun {n} w =>\\n  (Finset.filter\\n      (fun i =>\\n        Exists fun j =>\\n          And (Eq j.val (instHAdd.hAdd i.val 1))\\n            (instLTFin.lt (EquivLike.toFunLike.coe w j) (EquivLike.toFunLike.coe w i)))\\n      Finset.univ).card\",\"Swarm.AMinus : Nat → Polynomial Real := fun n =>\\n  (Finset.filter (fun w => Eq (MonoidHom.instFunLike.coe Equiv.Perm.sign w) (-1)) Finset.univ).sum fun w =>\\n    instHPow.hPow Polynomial.X (instHAdd.hAdd (Swarm.des w) 1)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (∀ (n : Nat),\n    instLENat.le 1 n → ∀ (z : Complex), Eq (AlgHom.funLike.coe (Polynomial.aeval z) (Swarm.APlus n)) 0 → Eq z.im 0)\n  (∀ (n : Nat),\n    instLENat.le 2 n → ∀ (z : Complex), Eq (AlgHom.funLike.coe (Polynomial.aeval z) (Swarm.AMinus n)) 0 → Eq z.im 0)",
+   "Swarm.APlus : Nat → Polynomial Real := fun n =>\n  (Finset.filter (fun w => Eq (MonoidHom.instFunLike.coe Equiv.Perm.sign w) 1) Finset.univ).sum fun w =>\n    instHPow.hPow Polynomial.X (instHAdd.hAdd (Swarm.des w) 1)",
+   "Swarm.des : {n : Nat} → Equiv.Perm (Fin n) → Nat := fun {n} w =>\n  (Finset.filter\n      (fun i =>\n        Exists fun j =>\n          And (Eq j.val (instHAdd.hAdd i.val 1))\n            (instLTFin.lt (EquivLike.toFunLike.coe w j) (EquivLike.toFunLike.coe w i)))\n      Finset.univ).card",
+   "Swarm.AMinus : Nat → Polynomial Real := fun n =>\n  (Finset.filter (fun w => Eq (MonoidHom.instFunLike.coe Equiv.Perm.sign w) (-1)) Finset.univ).sum fun w =>\n    instHPow.hPow Polynomial.X (instHAdd.hAdd (Swarm.des w) 1)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

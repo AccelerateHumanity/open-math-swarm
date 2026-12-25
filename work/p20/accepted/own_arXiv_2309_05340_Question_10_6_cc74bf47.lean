@@ -1,6 +1,35 @@
 import Mathlib
 
+/-!
+# Optimal exponents for commutators of somewhere-to-below shuffles
+
+Darij Grinberg, "Commutator nilpotency for somewhere-to-below shuffles", arXiv:2309.05340,
+Question 10.6 and the conjectured answer.
+
+Upper bound: the two exponents are Corollaries 8.18 and 9.11 of the paper; the proof used here
+(section `Core`, valid for a Hecke parameter `q`) comes from the work in this project on
+Conjecture 10.7 of the same paper, and is used with `q = 1`.
+Lower bound (new): an explicit chain of functionals on the group ring, see `comm_F`.
+-/
+
 namespace Swarm
+
+/-- The somewhere-to-below shuffle `t_l = cyc_l + cyc_{l,l+1} + ... + cyc_{l,l+1,...,n}` in the
+integral group ring `ℤ[S_n]`. The set `[n] = {1,...,n}` is `Fin n`, so the paper's index `l` is
+the element of `Fin n` with value `l - 1`. `Fin.cycleIcc l k` is the cycle
+`l ↦ l+1 ↦ ... ↦ k ↦ l`, and the product of permutations is composition, as in the paper. -/
+noncomputable def shuffle {n : ℕ} (l : Fin n) : MonoidAlgebra ℤ (Equiv.Perm (Fin n)) :=
+  ∑ k ∈ Finset.Ici l, MonoidAlgebra.of ℤ (Equiv.Perm (Fin n)) (Fin.cycleIcc l k)
+
+/-- arXiv:2309.05340, Question 10.6 with the conjectured answer: for `1 ≤ i < j ≤ n`, the smallest
+`m ∈ ℕ` with `[t_i, t_j]^m = 0` in `ℤ[S_n]` is `min {j - i + 1, ⌈(n - j)/2⌉ + 1}`.
+The paper's indices `i, j` are `(i : ℕ) + 1` and `(j : ℕ) + 1` here. -/
+def Statement : Prop :=
+  ∀ (n : ℕ) (i j : Fin n), i < j →
+    IsLeast {m : ℕ | (shuffle i * shuffle j - shuffle j * shuffle i) ^ m = 0}
+      (min (((j : ℕ) + 1) - ((i : ℕ) + 1) + 1) (⌈((n : ℚ) - (((j : ℕ) + 1 : ℕ) : ℚ)) / 2⌉₊ + 1))
+
+
 
 /-- Working hypotheses: generators `T 0, ..., T (N-1)` of a type-A Hecke algebra inside a ring,
 and elements `t 0, ..., t N` with `t N = 1`, `t i = 1 + T i * t (i+1)`. -/
@@ -539,5 +568,415 @@ theorem pow_second (h : Core N q T t) {i j m : ℕ} (hi : i ≤ N) (hj : j ≤ N
   · rw [← neg_sub, neg_pow, h.pow_second_lt hij hi (by omega), mul_zero]
 
 end Core
+
+
+/-! ### The shuffles satisfy `Core` with `q = 1` -/
+
+section Bridge
+
+open Equiv
+
+lemma cyc_val {n : ℕ} {l k : Fin n} (h : l ≤ k) (x : Fin n) :
+    ((Fin.cycleIcc l k x : Fin n) : ℕ) =
+      if (x : ℕ) < l then (x : ℕ) else if (x : ℕ) < k then x + 1 else if (x : ℕ) = k then l
+        else x := by
+  have : NeZero n := ⟨by have := x.2; omega⟩
+  have hlk : (l : ℕ) ≤ k := h
+  by_cases h1 : (x : ℕ) < l
+  · rw [Fin.cycleIcc_of_lt (show x < l from h1)]; simp [h1]
+  by_cases h2 : (x : ℕ) < k
+  · rw [Fin.cycleIcc_of_ge_of_lt (show l ≤ x from not_lt.mp h1) (show x < k from h2)]
+    have : ((x + 1 : Fin n) : ℕ) = x + 1 := Fin.val_add_one_of_lt' (by have := k.2; omega)
+    simp [h1, h2, this]
+  by_cases h3 : (x : ℕ) = k
+  · have : x = k := Fin.ext h3
+    subst this
+    rw [Fin.cycleIcc_of_last h]; simp [h1]
+  · rw [Fin.cycleIcc_of_gt (show k < x from by omega)]; simp [h1, h2, h3]
+
+/-- The simple transposition `s_i` (and `1` out of range). -/
+def S (n i : ℕ) : Perm (Fin n) :=
+  if h : i + 1 < n then swap ⟨i, by omega⟩ ⟨i + 1, h⟩ else 1
+
+lemma S_val {n i : ℕ} (h : i + 1 < n) (x : Fin n) :
+    ((S n i x : Fin n) : ℕ) = if (x : ℕ) = i then i + 1 else if (x : ℕ) = i + 1 then i else x := by
+  rw [S, dite_eq_left h, swap_apply_def]
+  simp only [Fin.ext_iff]
+  split_ifs <;> rfl
+
+/-- `s_i` in the group ring. -/
+noncomputable def TT (n i : ℕ) : MonoidAlgebra ℤ (Perm (Fin n)) := MonoidAlgebra.of ℤ _ (S n i)
+
+/-- `t_i` indexed by natural numbers. -/
+noncomputable def tt (n i : ℕ) : MonoidAlgebra ℤ (Perm (Fin n)) := if h : i < n then shuffle ⟨i, h⟩ else 1
+
+lemma core (n : ℕ) (hn : 0 < n) : Core (n - 1) (1 : MonoidAlgebra ℤ (Perm (Fin n))) (TT n) (tt n) where
+  central a := by simp
+  quad i hi := by
+    have : S n i * S n i = 1 := by
+      rw [S, dite_eq_left (by omega)]; exact swap_mul_self _ _
+    rw [TT, ← map_mul, this, map_one]; simp
+  braid i hi := by
+    simp only [TT, ← map_mul]
+    congr 1
+    ext x
+    simp only [Perm.mul_apply, S_val (show i + 1 < n by omega), S_val (show i + 1 + 1 < n by omega)]
+    split_ifs <;> omega
+  comm i j hij hj := by
+    simp only [TT, ← map_mul]
+    congr 1
+    ext x
+    simp only [Perm.mul_apply, S_val (show i + 1 < n by omega), S_val (show j + 1 < n by omega)]
+    split_ifs <;> omega
+  last := by
+    have : NeZero n := ⟨by omega⟩
+    rw [tt, dite_eq_left (by omega), shuffle]
+    have : Finset.Ici (⟨n - 1, by omega⟩ : Fin n) = {⟨n - 1, by omega⟩} := by
+      ext x; simp only [Finset.mem_Ici, Finset.mem_singleton, Fin.le_def, Fin.ext_iff]; omega
+    rw [this, Finset.sum_singleton, Fin.cycleIcc_eq, map_one]
+  step i hi := by
+    have : NeZero n := ⟨by omega⟩
+    rw [tt, dite_eq_left (by omega), tt, dite_eq_left (by omega), shuffle, shuffle, Finset.mul_sum]
+    have : Finset.Ici (⟨i, by omega⟩ : Fin n)
+        = insert ⟨i, by omega⟩ (Finset.Ici (⟨i + 1, by omega⟩ : Fin n)) := by
+      ext x; simp only [Finset.mem_Ici, Finset.mem_insert, Fin.le_def, Fin.ext_iff]; omega
+    rw [this, Finset.sum_insert (by simp [Fin.le_def]), Fin.cycleIcc_eq, map_one]
+    congr 1
+    refine Finset.sum_congr rfl fun k hk => ?_
+    have hk' : i + 1 ≤ (k : ℕ) := by simpa [Fin.le_def] using hk
+    rw [TT, ← map_mul]
+    congr 1
+    ext x
+    rw [cyc_val (show (⟨i, by omega⟩ : Fin n) ≤ k from by rw [Fin.le_def]; simp only; omega),
+      Perm.mul_apply, S_val (by omega), cyc_val (show (⟨i + 1, by omega⟩ : Fin n) ≤ k from hk')]
+    simp only
+    split_ifs <;> omega
+
+end Bridge
+
+/-! ### The lower bound -/
+
+section Lower
+
+open Finset
+
+/-- Take the card at position `l` of the word `v` and insert it at position `k ≥ l`. -/
+def mv (l k : ℕ) (v : ℕ → ℤ) (x : ℕ) : ℤ :=
+  if x < l then v x else if x < k then v (x + 1) else if x = k then v l else v x
+
+/-- The alternating product `∏_{m<s} (v(o+2m) - v(o+2m+1))`. -/
+def P2 (o s : ℕ) (v : ℕ → ℤ) : ℤ := ∏ m ∈ range s, (v (o + 2 * m) - v (o + 2 * m + 1))
+
+lemma P2_congr {o o' s : ℕ} {v v' : ℕ → ℤ} (h : ∀ x, x < 2 * s → v (o + x) = v' (o' + x)) :
+    P2 o s v = P2 o' s v' := by
+  refine prod_congr rfl fun m hm => ?_
+  have := mem_range.mp hm
+  rw [h (2 * m) (by omega), add_assoc, h (2 * m + 1) (by omega), add_assoc]
+
+/-- Inserting a card inside the pairs contributes `0`: the two places of a pair cancel. -/
+lemma cancel (l o : ℕ) (hlo : l ≤ o) (v : ℕ → ℤ) (s : ℕ) :
+    ∑ k ∈ Ico o (o + 2 * s), P2 o s (mv l k v) = 0 := by
+  induction s with
+  | zero => simp
+  | succ s ih =>
+    rw [show o + 2 * (s + 1) = o + 2 * s + 1 + 1 by ring, sum_Ico_succ_top (by omega),
+      sum_Ico_succ_top (by omega)]
+    have h1 : ∑ k ∈ Ico o (o + 2 * s), P2 o (s + 1) (mv l k v)
+        = (∑ k ∈ Ico o (o + 2 * s), P2 o s (mv l k v)) * (v (o + 2 * s) - v (o + 2 * s + 1)) := by
+      rw [sum_mul]
+      refine sum_congr rfl fun k hk => ?_
+      have := mem_Ico.mp hk
+      rw [P2, prod_range_succ, ← P2]
+      congr 2 <;> · unfold mv; split_ifs <;> first | rfl | omega
+    have h2 : P2 o s (mv l (o + 2 * s) v) = P2 o s (mv l (o + 2 * s + 1) v) := by
+      refine P2_congr fun x hx => ?_
+      unfold mv; split_ifs <;> first | rfl | omega
+    have a1 : mv l (o + 2 * s) v (o + 2 * s) = v l := by
+      unfold mv; split_ifs <;> first | rfl | omega
+    have a2 : mv l (o + 2 * s) v (o + 2 * s + 1) = v (o + 2 * s + 1) := by
+      unfold mv; split_ifs <;> first | rfl | omega
+    have a3 : mv l (o + 2 * s + 1) v (o + 2 * s) = v (o + 2 * s + 1) := by
+      unfold mv; split_ifs <;> first | rfl | omega
+    have a4 : mv l (o + 2 * s + 1) v (o + 2 * s + 1) = v l := by
+      unfold mv; split_ifs <;> first | rfl | omega
+    have h3 : ∀ u : ℕ → ℤ, P2 o (s + 1) u = P2 o s u * (u (o + 2 * s) - u (o + 2 * s + 1)) :=
+      fun u => prod_range_succ _ _
+    rw [h1, ih, h3, h3, h2, a1, a2, a3, a4]
+    ring
+
+lemma insert_sum (n l o s : ℕ) (hlo : l ≤ o) (hn : o + 2 * s ≤ n) (v : ℕ → ℤ) :
+    ∑ k ∈ Ico o n, P2 o s (mv l k v) = ((n - (o + 2 * s) : ℕ) : ℤ) * P2 (o + 1) s v := by
+  rw [← sum_Ico_consecutive _ (show o ≤ o + 2 * s by omega) hn, cancel l o hlo, zero_add]
+  rw [sum_congr rfl (g := fun _ => P2 (o + 1) s v), sum_const, Nat.card_Ico, nsmul_eq_mul]
+  intro k hk
+  have := mem_Ico.mp hk
+  refine P2_congr fun x hx => ?_
+  unfold mv
+  split_ifs <;> first | omega | (congr 1; omega)
+
+/-- `(R l F)(v) = ∑_{k ≥ l} F(v with card l moved to position k)`: right multiplication by `t_l`. -/
+def R (n l : ℕ) (F : (ℕ → ℤ) → ℤ) (v : ℕ → ℤ) : ℤ := ∑ k ∈ Ico l n, F (mv l k v)
+
+/-- The chain of functionals. -/
+def F (J r s : ℕ) (v : ℕ → ℤ) : ℤ := (∏ l ∈ Ico (J - r + s) J, v l) * P2 J s v
+
+/-- `F` with the pairs shifted by one position. -/
+def G (J r s : ℕ) (v : ℕ → ℤ) : ℤ := (∏ l ∈ Ico (J - r + s) J, v l) * P2 (J + 1) s v
+
+lemma R_F (n J r s : ℕ) (hn : J + 2 * s ≤ n) (v : ℕ → ℤ) :
+    R n J (F J r s) v = ((n - (J + 2 * s) : ℕ) : ℤ) * G J r s v := by
+  rw [R, G, mul_left_comm, ← insert_sum n J J s le_rfl hn, mul_sum]
+  refine sum_congr rfl fun k _ => ?_
+  rw [F]
+  congr 1
+  refine prod_congr rfl fun l hl => ?_
+  have := mem_Ico.mp hl
+  unfold mv; split_ifs <;> first | rfl | omega
+
+lemma mv_comm (a J k k' : ℕ) (h1 : a ≤ k) (h2 : k < J) (h3 : J ≤ k') (v : ℕ → ℤ) :
+    mv J k' (mv a k v) = mv a k (mv J k' v) := by
+  funext x; unfold mv; split_ifs <;> first | rfl | omega
+
+lemma mv_split (a J k : ℕ) (h1 : a ≤ J) (h3 : J ≤ k) (v : ℕ → ℤ) :
+    mv a k v = mv J k (mv a J v) := by
+  funext x; unfold mv; split_ifs <;> first | rfl | omega
+
+lemma R_split (n a J : ℕ) (h1 : a ≤ J) (hJ : J ≤ n) (H : (ℕ → ℤ) → ℤ) (v : ℕ → ℤ) :
+    R n a H v = ∑ k ∈ Ico a J, H (mv a k v) + R n J H (mv a J v) := by
+  rw [R, ← sum_Ico_consecutive _ h1 hJ]
+  congr 1
+  refine sum_congr rfl fun k hk => ?_
+  rw [mv_split a J k h1 (mem_Ico.mp hk).1]
+
+lemma comm_G (n a J : ℕ) (h1 : a ≤ J) (hJ : J ≤ n) (H : (ℕ → ℤ) → ℤ) (v : ℕ → ℤ) :
+    R n a (R n J H) v - R n J (R n a H) v
+      = R n J (R n J H) (mv a J v) - ∑ k' ∈ Ico J n, R n J H (mv a J (mv J k' v)) := by
+  have e1 := R_split n a J h1 hJ (R n J H) v
+  have e2 : R n J (R n a H) v = ∑ k ∈ Ico a J, R n J H (mv a k v)
+      + ∑ k' ∈ Ico J n, R n J H (mv a J (mv J k' v)) := by
+    rw [R, sum_congr rfl fun k' _ => R_split n a J h1 hJ H (mv J k' v), sum_add_distrib]
+    congr 1
+    rw [sum_comm]
+    refine sum_congr rfl fun k hk => ?_
+    rw [R]
+    refine sum_congr rfl fun k' hk' => ?_
+    rw [mv_comm a J k k' (mem_Ico.mp hk).1 (mem_Ico.mp hk).2 (mem_Ico.mp hk').1]
+  rw [e1, e2]; ring
+
+lemma G_mv (a J r s : ℕ) (hr : a + r ≤ J) (hs : s < r) (y : ℕ → ℤ) :
+    G J r s (mv a J y) = (∏ l ∈ Ico (J - r + (s + 1)) J, y l) * y J * P2 (J + 1) s y := by
+  rw [G]
+  congr 1
+  · rw [← prod_Ico_succ_top (by omega), ← add_assoc, ← prod_Ico_add' y _ _ 1]
+    refine prod_congr rfl fun l hl => ?_
+    have := mem_Ico.mp hl
+    unfold mv; split_ifs <;> first | rfl | omega
+  · refine P2_congr fun x _ => ?_
+    unfold mv; split_ifs <;> first | rfl | omega
+
+/-- One step of the chain. -/
+lemma comm_F (n a J r s : ℕ) (hr : a + r ≤ J) (hs : s < r) (hn : J + 2 * r ≤ n) (v : ℕ → ℤ) :
+    R n a (R n J (F J r s)) v - R n J (R n a (F J r s)) v
+      = ((n - (J + 2 * s) : ℕ) : ℤ) * ((n - (J + 1 + 2 * s) : ℕ) : ℤ) * F J r (s + 1) v := by
+  rw [comm_G n a J (by omega) (by omega)]
+  set c : ℤ := ((n - (J + 2 * s) : ℕ) : ℤ)
+  set d : ℤ := ((n - (J + 1 + 2 * s) : ℕ) : ℤ) with hd
+  have hRF : R n J (F J r s) = fun v => c * G J r s v :=
+    funext fun v => R_F n J r s (by omega) v
+  rw [hRF]
+  set U := ∏ l ∈ Ico (J - r + (s + 1)) J, v l with hU
+  have mv0 : mv J J v = v := by
+    funext x; unfold mv; split_ifs <;> first | rfl | omega | (congr 1; omega)
+  -- first term
+  have A : R n J (fun v => c * G J r s v) (mv a J v)
+      = c * (U * v J * (P2 (J + 1) s v + d * P2 (J + 2) s v)) := by
+    rw [R, ← mul_sum]
+    congr 1
+    have hz : ∀ k ∈ Ico J n, G J r s (mv J k (mv a J v))
+        = U * v J * P2 (J + 1) s (mv J k (mv a J v)) := by
+      intro k hk
+      have hk := mem_Ico.mp hk
+      rw [G]
+      congr 1
+      rw [hU, ← prod_Ico_succ_top (by omega), ← add_assoc, ← prod_Ico_add' v _ _ 1]
+      refine prod_congr rfl fun l hl => ?_
+      have := mem_Ico.mp hl
+      unfold mv; split_ifs <;> first | rfl | omega
+    rw [sum_congr rfl hz, ← mul_sum, sum_eq_sum_Ico_succ_bot (by omega),
+      insert_sum n J (J + 1) s (by omega) (by omega)]
+    congr 2
+    · refine P2_congr fun x _ => ?_
+      unfold mv; split_ifs <;> first | rfl | omega
+    · congr 1
+      refine P2_congr fun x _ => ?_
+      unfold mv; split_ifs <;> first | rfl | omega
+  -- second term
+  have B : ∑ k' ∈ Ico J n, (fun v => c * G J r s v) (mv a J (mv J k' v))
+      = c * (U * (v J * P2 (J + 1) s v + v (J + 1) * (d * P2 (J + 2) s v))) := by
+    simp only
+    rw [← mul_sum]
+    congr 1
+    have hz : ∀ k ∈ Ico J n, G J r s (mv a J (mv J k v))
+        = U * (mv J k v J * P2 (J + 1) s (mv J k v)) := by
+      intro k hk
+      rw [G_mv a J r s hr hs, mul_assoc]
+      congr 1
+      refine prod_congr rfl fun l hl => ?_
+      have := mem_Ico.mp hl
+      unfold mv; split_ifs <;> first | rfl | omega
+    rw [sum_congr rfl hz, ← mul_sum, sum_eq_sum_Ico_succ_bot (by omega), mv0,
+      ← insert_sum n J (J + 1) s (by omega) (by omega), mul_sum]
+    congr 2
+    refine sum_congr rfl fun k hk => ?_
+    have := mem_Ico.mp hk
+    congr 1
+    unfold mv; split_ifs <;> first | rfl | omega
+  rw [A, B, F, ← hU]
+  have hP : P2 J (s + 1) v = (v J - v (J + 1)) * P2 (J + 2) s v := by
+    rw [P2, prod_range_succ', mul_comm]
+    congr 1
+    refine prod_congr rfl fun m _ => ?_
+    congr 2 <;> ring
+  rw [hP]; ring
+
+open Equiv
+
+/-- The word of a permutation, for the letters `w`. -/
+def word (n : ℕ) (w : ℕ → ℤ) (σ : Perm (Fin n)) (x : ℕ) : ℤ :=
+  if h : x < n then w (σ ⟨x, h⟩) else 0
+
+lemma word_mul (n : ℕ) (w : ℕ → ℤ) (σ : Perm (Fin n)) {l k : Fin n} (h : l ≤ k) :
+    word n w (σ * Fin.cycleIcc l k) = mv l k (word n w σ) := by
+  have hlk : (l : ℕ) ≤ k := h
+  have hk := k.2
+  funext x
+  by_cases hx : x < n
+  · have hv := cyc_val h ⟨x, hx⟩
+    have key : ∀ y (hy : y < n), ((Fin.cycleIcc l k ⟨x, hx⟩ : Fin n) : ℕ) = y →
+        word n w (σ * Fin.cycleIcc l k) x = word n w σ y := by
+      intro y hy e
+      have : Fin.cycleIcc l k ⟨x, hx⟩ = ⟨y, hy⟩ := Fin.ext e
+      rw [word, dite_eq_left hx, word, dite_eq_left hy, Perm.mul_apply, this]
+    simp only at hv
+    unfold mv
+    split_ifs at hv ⊢ <;> exact key _ (by omega) hv
+  · unfold mv
+    split_ifs <;> first | omega | (rw [word, word, dite_eq_right hx, dite_eq_right hx])
+
+/-- Linear extension to the group ring of `σ ↦ H (word σ)`. -/
+noncomputable def E (n : ℕ) (w : ℕ → ℤ) (H : (ℕ → ℤ) → ℤ)
+    (x : MonoidAlgebra ℤ (Perm (Fin n))) : ℤ :=
+  ∑ σ, x.coeff σ * H (word n w σ)
+
+lemma E_sub (n : ℕ) (w : ℕ → ℤ) (H : (ℕ → ℤ) → ℤ) (x y : MonoidAlgebra ℤ (Perm (Fin n))) :
+    E n w H (x - y) = E n w H x - E n w H y := by
+  simp [E, sub_mul, sum_sub_distrib]
+
+lemma E_mul_of (n : ℕ) (w : ℕ → ℤ) (H : (ℕ → ℤ) → ℤ) (x : MonoidAlgebra ℤ (Perm (Fin n)))
+    (g : Perm (Fin n)) :
+    E n w H (x * MonoidAlgebra.of ℤ _ g) = ∑ σ, x.coeff σ * H (word n w (σ * g)) := by
+  rw [E, ← Equiv.sum_comp (Equiv.mulRight g)]
+  refine sum_congr rfl fun σ _ => ?_
+  simp [MonoidAlgebra.of_apply]
+
+lemma E_shuffle (n : ℕ) (w : ℕ → ℤ) (H : (ℕ → ℤ) → ℤ) (x : MonoidAlgebra ℤ (Perm (Fin n)))
+    (l : Fin n) : E n w H (x * shuffle l) = E n w (R n l H) x := by
+  have h1 : E n w H (x * shuffle l)
+      = ∑ k ∈ Ici l, E n w H (x * MonoidAlgebra.of ℤ _ (Fin.cycleIcc l k)) := by
+    rw [shuffle, mul_sum]
+    simp only [E, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, sum_mul]
+    rw [sum_comm]
+  rw [h1]
+  simp only [E_mul_of]
+  rw [sum_comm, E]
+  refine sum_congr rfl fun σ _ => ?_
+  rw [← mul_sum, R]
+  congr 1
+  rw [show Ico (l : ℕ) n = (Ici l).map Fin.valEmbedding by
+    ext x; simp only [mem_Ico, mem_map, mem_Ici, Fin.valEmbedding_apply]
+    exact ⟨fun h => ⟨⟨x, h.2⟩, h.1, rfl⟩, by rintro ⟨y, hy, rfl⟩; exact ⟨hy, y.2⟩⟩, sum_map]
+  refine sum_congr rfl fun k hk => ?_
+  rw [word_mul n w σ (mem_Ici.mp hk)]; rfl
+
+lemma E_step (n : ℕ) (w : ℕ → ℤ) (i j : Fin n) (r s : ℕ) (hr : (i : ℕ) + r ≤ j) (hs : s < r)
+    (hn : (j : ℕ) + 2 * r ≤ n) (x : MonoidAlgebra ℤ (Perm (Fin n))) :
+    E n w (F j r s) (x * (shuffle i * shuffle j - shuffle j * shuffle i))
+      = ((n - (j + 2 * s) : ℕ) : ℤ) * ((n - (j + 1 + 2 * s) : ℕ) : ℤ) * E n w (F j r (s + 1)) x := by
+  rw [mul_sub, E_sub, ← mul_assoc, ← mul_assoc, E_shuffle, E_shuffle, E_shuffle, E_shuffle, E, E, E,
+    ← sum_sub_distrib, mul_sum]
+  refine sum_congr rfl fun σ _ => ?_
+  rw [← mul_sub, comm_F n i j r s hr hs hn]; ring
+
+lemma E_pow (n : ℕ) (w : ℕ → ℤ) (i j : Fin n) (r : ℕ) (hr : (i : ℕ) + r ≤ j)
+    (hn : (j : ℕ) + 2 * r ≤ n) (m : ℕ) : ∀ s, s + m = r → ∃ c : ℤ, c ≠ 0 ∧
+    E n w (F j r s) ((shuffle i * shuffle j - shuffle j * shuffle i) ^ m)
+      = c * E n w (F j r r) 1 := by
+  induction m with
+  | zero => intro s hs; exact ⟨1, one_ne_zero, by rw [show s = r by omega]; simp⟩
+  | succ m ih =>
+    intro s hs
+    obtain ⟨c, hc, e⟩ := ih (s + 1) (by omega)
+    refine ⟨((n - (j + 2 * s) : ℕ) : ℤ) * ((n - (j + 1 + 2 * s) : ℕ) : ℤ) * c, ?_, ?_⟩
+    · refine mul_ne_zero (mul_ne_zero ?_ ?_) hc <;> · rw [Nat.cast_ne_zero]; omega
+    · rw [pow_succ, E_step n w i j r s hr (by omega) hn, e]; ring
+
+theorem lower (n : ℕ) (i j : Fin n) (r : ℕ) (hr : (i : ℕ) + r ≤ j) (hn : (j : ℕ) + 2 * r ≤ n) :
+    (shuffle i * shuffle j - shuffle j * shuffle i) ^ r ≠ 0 := by
+  intro h0
+  let w : ℕ → ℤ := fun x => if (x - j) % 2 = 0 then 1 else 0
+  obtain ⟨c, hc, e⟩ := E_pow n w i j r hr hn r 0 (by omega)
+  have h1 : E n w (F j r r) 1 = 1 := by
+    have hF : F j r r (word n w 1) = 1 := by
+      rw [F, show (j : ℕ) - r + r = j by omega, Ico_self, prod_empty, one_mul, P2]
+      refine prod_eq_one fun m hm => ?_
+      have := mem_range.mp hm
+      rw [word, dite_eq_left (by omega), word, dite_eq_left (by omega)]
+      simp only [Perm.one_apply, w]
+      rw [ite_eq_left (by omega), ite_eq_right (by omega)]; norm_num
+    rw [E, sum_eq_single 1]
+    · rw [hF]; simp [MonoidAlgebra.one_def]
+    · intro σ _ hσ; simp [MonoidAlgebra.one_def, Ne.symm hσ]
+    · simp
+  rw [h0, h1] at e
+  simp [E] at e
+  exact hc e.symm
+
+end Lower
+
+theorem solution : Statement := by
+  intro n i j hij
+  have hij' : (i : ℕ) < j := hij
+  have hj := j.2
+  have hceil : ⌈((n : ℚ) - (((j : ℕ) + 1 : ℕ) : ℚ)) / 2⌉₊ = (n - j) / 2 := by
+    rw [show (n : ℚ) - (((j : ℕ) + 1 : ℕ) : ℚ) = ((n - (j + 1) : ℕ) : ℚ) by
+      rw [Nat.cast_sub (by omega)]]
+    have hd := Nat.div_add_mod (n - j) 2
+    apply le_antisymm
+    · rw [Nat.ceil_le, div_le_iff₀ (by norm_num)]
+      exact_mod_cast (by omega : n - (j + 1) ≤ (n - j) / 2 * 2)
+    · by_contra hlt
+      have h2 := Nat.le_ceil (((n - ((j : ℕ) + 1) : ℕ) : ℚ) / 2)
+      rw [div_le_iff₀ (by norm_num)] at h2
+      have h3 : n - ((j : ℕ) + 1) ≤ ⌈((n - ((j : ℕ) + 1) : ℕ) : ℚ) / 2⌉₊ * 2 := by exact_mod_cast h2
+      omega
+  rw [hceil]
+  have hc := core n (by omega)
+  have ei : tt n i = shuffle i := by rw [tt, dite_eq_left i.2]
+  have ej : tt n j = shuffle j := by rw [tt, dite_eq_left j.2]
+  constructor
+  · rw [Set.mem_ofPred_eq]
+    rcases min_choice ((j : ℕ) + 1 - ((i : ℕ) + 1) + 1) ((n - j) / 2 + 1) with h | h
+    · have := hc.pow_first (i := i) (j := j) (by omega) (by omega)
+      rw [ei, ej] at this
+      rw [h, show (j : ℕ) + 1 - (i + 1) = j - i by omega, this]
+    · have := hc.pow_second (i := i) (j := j) (m := (n - j) / 2) (by omega) (by omega) (by omega)
+      rw [ei, ej] at this
+      rw [h, this]
+  · intro m hm
+    by_contra hlt
+    rw [not_le] at hlt
+    have h1 := lt_of_lt_of_le hlt (min_le_left _ _)
+    have h2 := lt_of_lt_of_le hlt (min_le_right _ _)
+    exact lower n i j m (by omega) (by omega) hm
 
 end Swarm

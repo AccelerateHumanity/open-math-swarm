@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2309_05340_Question_10_6_cc74bf47",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2309.05340, Question 10.6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2309_05340_Question_10_6_cc74bf47 (19s)\nwarning: Swarm/Cown_arXiv_2309_05340_Question_10_6_cc74bf47.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2309_05340_Question_10_6_cc74bf47:irArts\nwarning: Swarm/Cown_arXiv_2309_05340_Question_10_6_cc74bf47.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat) (i j : Fin n),\\n  instLTFin.lt i j →\\n    IsLeast\\n      {\\n        Mem := fun m =>\\n          Eq\\n            (instHPow.hPow\\n              (instHSub.hSub (instHMul.hMul (Swarm.shuffle i) (Swarm.shuffle j))\\n                (instHMul.hMul (Swarm.shuffle j) (Swarm.shuffle i)))\\n              m)\\n            0 }\\n      (instMinNat.min (instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd j.val 1) (instHAdd.hAdd i.val 1)) 1)\\n        (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (instHSub.hSub n.cast (instHAdd.hAdd j.val 1).cast) 2)) 1))\",\"Swarm.shuffle : {n : Nat} → Fin n → MonoidAlgebra Int (Equiv.Perm (Fin n)) := fun {n} l =>\\n  (Finset.Ici l).sum fun k => MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (Equiv.Perm (Fin n))) (l.cycleIcc k)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat) (i j : Fin n),\n  instLTFin.lt i j →\n    IsLeast\n      {\n        Mem := fun m =>\n          Eq\n            (instHPow.hPow\n              (instHSub.hSub (instHMul.hMul (Swarm.shuffle i) (Swarm.shuffle j))\n                (instHMul.hMul (Swarm.shuffle j) (Swarm.shuffle i)))\n              m)\n            0 }\n      (instMinNat.min (instHAdd.hAdd (instHSub.hSub (instHAdd.hAdd j.val 1) (instHAdd.hAdd i.val 1)) 1)\n        (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (instHSub.hSub n.cast (instHAdd.hAdd j.val 1).cast) 2)) 1))",
+   "Swarm.shuffle : {n : Nat} → Fin n → MonoidAlgebra Int (Equiv.Perm (Fin n)) := fun {n} l =>\n  (Finset.Ici l).sum fun k => MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (Equiv.Perm (Fin n))) (l.cycleIcc k)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

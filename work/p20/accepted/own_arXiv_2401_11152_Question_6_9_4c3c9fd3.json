@@ -1,0 +1,44 @@
+{
+ "id": "own_arXiv_2401_11152_Question_6_9_4c3c9fd3",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2401.11152, Question 6.9"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2401_11152_Question_6_9_4c3c9fd3 (4.1s)\nwarning: Swarm/Cown_arXiv_2401_11152_Question_6_9_4c3c9fd3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2401_11152_Question_6_9_4c3c9fd3:irArts\nwarning: Swarm/Cown_arXiv_2401_11152_Question_6_9_4c3c9fd3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Or (Swarm.HasDenseFamily fun x => True) (Swarm.HasDenseFamily Swarm.Triangulation.IsPseudomanifold)\",\"Swarm.HasDenseFamily : (Swarm.Triangulation → Prop) → Prop := fun C =>\\n  Exists fun P =>\\n    And (Set.range P).Infinite\\n      (And (∀ (k : Nat), C (P k))\\n        (Exists fun L =>\\n          And (Real.instLT.lt (3 / 4) L)\\n            (Filter.Tendsto (fun k => instHDiv.hDiv (P k).f0.cast (P k).f4.cast) Filter.atTop (nhds L))))\",\"Swarm.Triangulation : Type := (no value)\",\"Swarm.HasDenseFamily._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.HasDenseFamily._proof_2 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)\",\"Swarm.Triangulation.f0 : Swarm.Triangulation → Nat := fun T => Nat.card T.Vertex\",\"Swarm.Triangulation.Vertex : Swarm.Triangulation → Type := fun T => Quot T.VertexStep\",\"Swarm.Triangulation.n : Swarm.Triangulation → Nat := fun self => self.1\",\"Swarm.Triangulation.VertexStep : (T : Swarm.Triangulation) → Prod (Fin T.n) (Fin 5) → Prod (Fin T.n) (Fin 5) → Prop := fun T x y =>\\n  Exists fun i =>\\n    And (Ne x.snd i)\\n      (Eq y\\n        { fst := (T.glue { fst := x.fst, snd := i }).fst,\\n          snd := EquivLike.toFunLike.coe (T.map { fst := x.fst, snd := i }) x.snd })\",\"Swarm.Triangulation.glue : (self : Swarm.Triangulation) → Prod (Fin self.n) (Fin 5) → Prod (Fin self.n) (Fin 5) := fun self => self.3\",\"Swarm.Triangulation.map : (self : Swarm.Triangulation) → Prod (Fin self.n) (Fin 5) → Equiv.Perm (Fin 5) := fun self => self.4\",\"Swarm.Triangulation.f4 : Swarm.Triangulation → Nat := fun T => T.n\",\"Swarm.Triangulation.IsPseudomanifold : Swarm.Triangulation → Prop := fun T =>\\n  ∀ (k : Nat) (a : Fin T.n) (s : Fin k → Fin 5),\\n    Function.Injective s →\\n      ∀ (p : Equiv.Perm (Fin k)),\\n        Relation.EqvGen (T.FaceStep k) { fst := a, snd := s }\\n            { fst := a, snd := Function.comp s (EquivLike.toFunLike.coe p) } →\\n          Eq p 1\",\"Swarm.Triangulation.FaceStep : (T : Swarm.Triangulation) → (k : Nat) → Prod (Fin T.n) (Fin k → Fin 5) → Prod (Fin T.n) (Fin k → Fin 5) → Prop := fun T k x y =>\\n  Exists fun i =>\\n    And (∀ (m : Fin k), Ne (x.snd m) i)\\n      (Eq y\\n        { fst := (T.glue { fst := x.fst, snd := i }).fst,\\n          snd := fun m => EquivLike.toFunLike.coe (T.map { fst := x.fst, snd := i }) (x.snd m) })\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Or (Swarm.HasDenseFamily fun x => True) (Swarm.HasDenseFamily Swarm.Triangulation.IsPseudomanifold)",
+   "Swarm.HasDenseFamily : (Swarm.Triangulation → Prop) → Prop := fun C =>\n  Exists fun P =>\n    And (Set.range P).Infinite\n      (And (∀ (k : Nat), C (P k))\n        (Exists fun L =>\n          And (Real.instLT.lt (3 / 4) L)\n            (Filter.Tendsto (fun k => instHDiv.hDiv (P k).f0.cast (P k).f4.cast) Filter.atTop (nhds L))))",
+   "Swarm.Triangulation : Type := (no value)",
+   "Swarm.HasDenseFamily._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.HasDenseFamily._proof_2 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)",
+   "Swarm.Triangulation.f0 : Swarm.Triangulation → Nat := fun T => Nat.card T.Vertex",
+   "Swarm.Triangulation.Vertex : Swarm.Triangulation → Type := fun T => Quot T.VertexStep",
+   "Swarm.Triangulation.n : Swarm.Triangulation → Nat := fun self => self.1",
+   "Swarm.Triangulation.VertexStep : (T : Swarm.Triangulation) → Prod (Fin T.n) (Fin 5) → Prod (Fin T.n) (Fin 5) → Prop := fun T x y =>\n  Exists fun i =>\n    And (Ne x.snd i)\n      (Eq y\n        { fst := (T.glue { fst := x.fst, snd := i }).fst,\n          snd := EquivLike.toFunLike.coe (T.map { fst := x.fst, snd := i }) x.snd })",
+   "Swarm.Triangulation.glue : (self : Swarm.Triangulation) → Prod (Fin self.n) (Fin 5) → Prod (Fin self.n) (Fin 5) := fun self => self.3",
+   "Swarm.Triangulation.map : (self : Swarm.Triangulation) → Prod (Fin self.n) (Fin 5) → Equiv.Perm (Fin 5) := fun self => self.4",
+   "Swarm.Triangulation.f4 : Swarm.Triangulation → Nat := fun T => T.n",
+   "Swarm.Triangulation.IsPseudomanifold : Swarm.Triangulation → Prop := fun T =>\n  ∀ (k : Nat) (a : Fin T.n) (s : Fin k → Fin 5),\n    Function.Injective s →\n      ∀ (p : Equiv.Perm (Fin k)),\n        Relation.EqvGen (T.FaceStep k) { fst := a, snd := s }\n            { fst := a, snd := Function.comp s (EquivLike.toFunLike.coe p) } →\n          Eq p 1",
+   "Swarm.Triangulation.FaceStep : (T : Swarm.Triangulation) → (k : Nat) → Prod (Fin T.n) (Fin k → Fin 5) → Prod (Fin T.n) (Fin k → Fin 5) → Prop := fun T k x y =>\n  Exists fun i =>\n    And (∀ (m : Fin k), Ne (x.snd m) i)\n      (Eq y\n        { fst := (T.glue { fst := x.fst, snd := i }).fst,\n          snd := fun m => EquivLike.toFunLike.coe (T.map { fst := x.fst, snd := i }) (x.snd m) })"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
