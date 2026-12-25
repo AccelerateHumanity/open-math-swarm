@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2307.14629, Conjecture 5.1 (Liu-Ning): Let k be a fixed positive integer and n sufficiently large. Let F be a graph (possibly depending on n) with ex(n,F) = n^2/2 - kn + O(1). Then SPEX(n,F) is contained in EX(n,F). Read as: for all k>=1 and C there is N such that this holds for all n>=N and all F with |ex(n,F) - (n^2/2 - kn)| <= C.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. Take k=1, n=2s+1>=7 odd, F = friendship graph F_s = K_1 v sK_2 on all n vertices. A graph on 2s vertices with at most 2s-2 missing edges has a perfect matching (K_{2s} splits into 2s-1 perfect matchings), so an F-free graph with a universal vertex has at most 2s^2-s+1 edges, while graphs without a universal vertex are F-free with at most 2s^2-1 edges, attained. Hence ex(n,F)=2s^2-1=n^2/2-n-1/2 and every edge-extremal graph has maximum degree <= n-2, so spectral radius <= n-2. But K_{n-1} plus a pendant edge is F-free (it has a vertex of degree 1 and delta(F)=2) and has spectral radius > n-2. So SPEX and EX are disjoint. This k=1 case is accepted by the Lean checker. The write-up also proves on paper, not in Lean, that F_s with 2s=n-m, n = m mod 2 large, gives disjoint SPEX and EX for every k=(m+1)/2, so the conjecture fails for every positive integer k. For n=7 the result was confirmed over all graphs. The paper's Theorem 1.2 (max degree <= sqrt(n)/40) is not affected.",
+ "references": [
+  "arXiv:2307.14629",
+  "arXiv:2411.16143 (quotes the conjecture as open)",
+  "arXiv:2609.37208 (different conjecture)"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2307_14629_Conjecture_5_1_9d452ec3",
+ "lean_path": "/home/user/open-math-swarm/work/p21/2307_14629_Conjecture_5_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p21/2307_14629_Conjecture_5_1/writeup.md",
+ "next_step": "Independent review of the Lean statement and of Theorem 2 (all k). Open question: does the inclusion hold for n-vertex F without isolated vertices and maximum degree o(n)? Not searched: Zenodo, Semantic Scholar, Palomar registry; the journal version (Discrete Math. 349 (2026)) was not read."
+}

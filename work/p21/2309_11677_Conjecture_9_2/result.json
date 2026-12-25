@@ -1,0 +1,17 @@
+{
+ "statement": "Let k >= 2 be a natural number. If G is a (loopless) digraph on n vertices with minimum semi-degree at least n/k, then V(G) can be covered by k-1 edge-disjoint directed cycles. (arXiv:2309.11677v3, Conjecture 9.2; the brief quotes it accurately.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False for every k >= 3 (k = 2 is Ghouila-Houri). Counterexample on n = 9 vertices: disjoint complete digraphs A, B on 4 vertices and a vertex v, all arcs A->v and v->B. The minimum semi-degree is 3 = 9/3 >= 9/k, but no arc leaves B, so v lies on no cycle and no family of cycles covers V(G). It is a very simple counterexample, based on missing strong connectivity, but connectivity does not repair the statement. Let G(m,c,t) have complete digraphs A, B on m+1 vertices, t pairwise non-adjacent middle vertices M, all arcs A->M and M->B, and c disjoint back arcs B->A. With g = 0 on A and 1 elsewhere, summing increments round a cycle shows that it contains exactly as many vertices of M as back arcs. So edge-disjoint cycles cover at most c vertices of M, and for t = c+1 no number of them covers V(G). This digraph is strongly c-connected with minimum semi-degree m >= n/k whenever m >= max(c,(c+3)/(k-2)). So the statement fails for every k >= 3 and every fixed connectivity; for k = 3 even with connectivity n/3-3. A variant refutes it also if one-vertex cycles were allowed. Lean proves the negation, the failure for each single k >= 3, and a strongly connected 12-vertex example; general c is proved on paper, with computer checks of small cases. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked), and some GitHub queries hit rate limits. The Forum Math. Sigma and EUROCOMB'23 texts were not read, so the journal wording should be compared before publication.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2309_11677_Conjecture_9_2_75b586c1",
+ "lean_path": "/home/user/open-math-swarm/work/p21/2309_11677_Conjecture_9_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p21/2309_11677_Conjecture_9_2/writeup.md",
+ "references": [
+  "A. Lo, V. Patel, M. A. Yildiz, Cycle Partitions in Dense Regular Digraphs and Oriented Graphs, arXiv:2309.11677v3, Conjecture 9.2 (journal version: Forum Math. Sigma 13 (2025), DOI 10.1017/fms.2025.28, not read)",
+  "Ghouila-Houri's theorem (case k = 2), cited through the paper"
+ ],
+ "next_step": "Compare the wording in the Forum Math. Sigma version. Open question: which extra condition (for example the least connectivity when k = 3) makes the statement true for non-regular digraphs."
+}

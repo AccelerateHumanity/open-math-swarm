@@ -1,0 +1,16 @@
+{
+ "statement": "For every finite Borel measure mu on (0,infinity), l -> E_mu[T_MRCA(1,delta_l)] is nonincreasing on (0,infinity) for the continuum seed-bank coalescent (values in [0,infinity]); if K = int (1/l) mu(dl) is finite it is finite and strictly decreasing.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Let A=E T(2,0), u(l)=E T(1,delta_l), k(l,m)=1/(l+m), h(l)=int k(l,m)mu(dm). For K finite an explicit supersolution gives A finite and u <= C+D/l, and first-step analysis gives u=Phi(u), Phi(v)(l)=1/l+[A+int k(l,m)v(m)mu(dm)]/(1+h(l)). Uniqueness: integrating v(1+h)=(1+h)Phi(v) against mu, the symmetric kernel terms cancel, so every solution <= C+D/l has the same finite integral as the minimal solution below it, hence equals it. So u is the increasing limit of Phi^n(A) (bounded by u+A, since Phi(u+A)<=u+A). Phi maps decreasing v>=A to decreasing functions, by the monotone likelihood ratio of 1/(l+m) (symmetrised double integral). So u is 1/l plus a finite decreasing function, thus strictly decreasing. If K is infinite, u is identically infinite. The Lean statement uses the actual two-block jump process and T_MRCA as a hitting time, not the first-step equations; strict version is expectedTMRCA_strictAnti. Process construction reused from the item 3 formalization. Exact rational check on 300 random discrete measures. Not searched: Zenodo, Palomar registry, citation lists (blocked), GitHub word searches (rate-limited); atlas-lean PR 9626 not opened by me.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2402_14149_Remark_2_11_item_1_86914542",
+ "lean_path": "work/p21/2402_14149_Remark_2_11_item_1/solution.lean",
+ "writeup_path": "work/p21/2402_14149_Remark_2_11_item_1/writeup.md",
+ "next_step": "Independent review of the Lean statement against Definition 2.1, (1.2) and (2.5); repeat the prior-art search on Zenodo, Palomar, citation lists and GitHub; item 2 of the remark is still untreated here.",
+ "references": [
+  "L. Jiao, Properties of the continuum seed-bank coalescent, arXiv:2402.14149, Remark 2.11 item 1"
+ ]
+}

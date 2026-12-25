@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2404_10870_Conjecture_6_5_31afc51c",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2404.10870, Conjecture 6.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2404_10870_Conjecture_6_5_31afc51c (6.3s)\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_5_31afc51c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_5_31afc51c.lean:463:52: Variable name `w` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _w\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2404_10870_Conjecture_6_5_31afc51c:irArts\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_5_31afc51c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (G : Type) [inst : Group G] (k : Nat) (S : Fin k → G),\\n  Eq (Subgroup.closure (Set.range S)) Subgroup.instTop.top →\\n    Swarm.IsSymmetricTuple S →\\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\\n        N.FG →\\n          Not (Swarm.IsAmenable (Subtype fun x => SetLike.instMembership.mem N x)) →\\n            Real.instLT.lt (Swarm.speed fun i => QuotientGroup.mk (S i)) (Swarm.speed S)\",\"Swarm.IsSymmetricTuple : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Prop := fun {G} [Group G] {k} S =>\\n  Exists fun τ =>\\n    ∀ (i : Fin k), Eq (S (EquivLike.toFunLike.coe τ i)) (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv (S i))\",\"Swarm.IsAmenable : (G : Type) → [Group G] → Prop := fun G [Group G] =>\\n  Exists fun m =>\\n    And (∀ (A : Set G), Real.instLE.le 0 (m A))\\n      (And (Eq (m Set.univ) 1)\\n        (And (∀ (A B : Set G), Disjoint A B → Eq (m (Set.instMax.max A B)) (instHAdd.hAdd (m A) (m B)))\\n          (∀ (g : G) (A : Set G), Eq (m (Set.image (fun x => instHMul.hMul g x) A)) (m A))))\",\"Swarm.speed : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Real := fun {G} [Group G] {k} S => Filter.atTop.limUnder fun n => instHDiv.hDiv (Swarm.expectedDist S n) n.cast\",\"Swarm.expectedDist : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Nat → Real := fun {G} [Group G] {k} S n =>\\n  instHDiv.hDiv (Finset.univ.sum fun w => (Swarm.wordLength S (Swarm.walkEnd S w)).cast) (instHPow.hPow k.cast n)\",\"Swarm.wordLength : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → G → Nat := fun {G} [Group G] {k} S g => Nat.instInfSet.sInf { Mem := fun n => Exists fun w => Eq (Swarm.walkEnd S w) g }\",\"Swarm.walkEnd : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → {n : Nat} → (Fin n → Fin k) → G := fun {G} [Group G] {k} S {n} w => (List.ofFn fun i => S (w i)).prod\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (G : Type) [inst : Group G] (k : Nat) (S : Fin k → G),\n  Eq (Subgroup.closure (Set.range S)) Subgroup.instTop.top →\n    Swarm.IsSymmetricTuple S →\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\n        N.FG →\n          Not (Swarm.IsAmenable (Subtype fun x => SetLike.instMembership.mem N x)) →\n            Real.instLT.lt (Swarm.speed fun i => QuotientGroup.mk (S i)) (Swarm.speed S)",
+   "Swarm.IsSymmetricTuple : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Prop := fun {G} [Group G] {k} S =>\n  Exists fun τ =>\n    ∀ (i : Fin k), Eq (S (EquivLike.toFunLike.coe τ i)) (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv (S i))",
+   "Swarm.IsAmenable : (G : Type) → [Group G] → Prop := fun G [Group G] =>\n  Exists fun m =>\n    And (∀ (A : Set G), Real.instLE.le 0 (m A))\n      (And (Eq (m Set.univ) 1)\n        (And (∀ (A B : Set G), Disjoint A B → Eq (m (Set.instMax.max A B)) (instHAdd.hAdd (m A) (m B)))\n          (∀ (g : G) (A : Set G), Eq (m (Set.image (fun x => instHMul.hMul g x) A)) (m A))))",
+   "Swarm.speed : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Real := fun {G} [Group G] {k} S => Filter.atTop.limUnder fun n => instHDiv.hDiv (Swarm.expectedDist S n) n.cast",
+   "Swarm.expectedDist : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → Nat → Real := fun {G} [Group G] {k} S n =>\n  instHDiv.hDiv (Finset.univ.sum fun w => (Swarm.wordLength S (Swarm.walkEnd S w)).cast) (instHPow.hPow k.cast n)",
+   "Swarm.wordLength : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → G → Nat := fun {G} [Group G] {k} S g => Nat.instInfSet.sInf { Mem := fun n => Exists fun w => Eq (Swarm.walkEnd S w) g }",
+   "Swarm.walkEnd : {G : Type} → [Group G] → {k : Nat} → (Fin k → G) → {n : Nat} → (Fin n → Fin k) → G := fun {G} [Group G] {k} S {n} w => (List.ofFn fun i => S (w i)).prod"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

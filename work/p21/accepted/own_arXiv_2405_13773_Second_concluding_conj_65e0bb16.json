@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2405_13773_Second_concluding_conj_65e0bb16",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2405.13773, Second concluding conjecture (Conclusions; Section 4.2.2; Appendix A.2)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2405_13773_Second_concluding_conj_65e0bb16 (7.2s)\nwarning: Swarm/Cown_arXiv_2405_13773_Second_concluding_conj_65e0bb16.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2405_13773_Second_concluding_conj_65e0bb16:irArts\nwarning: Swarm/Cown_arXiv_2405_13773_Second_concluding_conj_65e0bb16.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n t m : Nat),\\n  instLENat.le 2 t →\\n    instLTNat.lt t n →\\n      instLENat.le 2 m →\\n        ∀ (x : Swarm.Arc n → Real),\\n          Set.instMembership.mem (Set.extremePoints Real (Swarm.PCM n t)) x →\\n            Swarm.IsSpanning n x →\\n              (∀ (a : Swarm.Arc n), Or (Eq (x a) 0) (Eq (x a) (instHDiv.hDiv 1 m.cast))) →\\n                ∀ (v : Fin n),\\n                  instLENat.le t v.val →\\n                    Eq (Finset.filter (fun a => Ne (x a) 0) (Swarm.inArcs n (Finset.instSingleton.singleton v))).card 1\",\"Swarm.Arc : Nat → Type := fun n => Subtype fun p => Ne p.fst p.snd\",\"Swarm.PCM : (n : Nat) → Nat → Set (Swarm.Arc n → Real) := fun n t =>\\n  {\\n    Mem := fun x =>\\n      And (∀ (a : Swarm.Arc n), And (Real.instLE.le 0 (x a)) (Real.instLE.le (x a) 1))\\n        (And\\n          (∀ (W : Finset (Fin n)),\\n            (∀ (v : Fin n), SetLike.instMembership.mem W v → Ne v.val 0) →\\n              (Exists fun v => And (SetLike.instMembership.mem W v) (instLTNat.lt v.val t)) →\\n                Real.instLE.le 1 ((Swarm.inArcs n W).sum fun a => x a))\\n          (And (∀ (v : Fin n), Eq v.val 0 → Eq ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a) 0)\\n            (And\\n              (∀ (v : Fin n),\\n                Ne v.val 0 → Real.instLE.le ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a) 1)\\n              (∀ (v : Fin n),\\n                instLENat.le t v.val →\\n                  Real.instLE.le\\n                    (instHMul.hMul 2 ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))\\n                    ((Swarm.outArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))))) }\",\"Swarm.inArcs : (n : Nat) → Finset (Fin n) → Finset (Swarm.Arc n) := fun n W =>\\n  Finset.filter (fun a => And (Not (SetLike.instMembership.mem W a.val.fst)) (SetLike.instMembership.mem W a.val.snd))\\n    Finset.univ\",\"Swarm.PCM._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.outArcs : (n : Nat) → Finset (Fin n) → Finset (Swarm.Arc n) := fun n W =>\\n  Finset.filter (fun a => And (SetLike.instMembership.mem W a.val.fst) (Not (SetLike.instMembership.mem W a.val.snd)))\\n    Finset.univ\",\"Swarm.IsSpanning : (n : Nat) → (Swarm.Arc n → Real) → Prop := fun n x =>\\n  ∀ (v : Fin n),\\n    Real.instLT.lt 0\\n      (instHAdd.hAdd ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a)\\n        ((Swarm.outArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n t m : Nat),\n  instLENat.le 2 t →\n    instLTNat.lt t n →\n      instLENat.le 2 m →\n        ∀ (x : Swarm.Arc n → Real),\n          Set.instMembership.mem (Set.extremePoints Real (Swarm.PCM n t)) x →\n            Swarm.IsSpanning n x →\n              (∀ (a : Swarm.Arc n), Or (Eq (x a) 0) (Eq (x a) (instHDiv.hDiv 1 m.cast))) →\n                ∀ (v : Fin n),\n                  instLENat.le t v.val →\n                    Eq (Finset.filter (fun a => Ne (x a) 0) (Swarm.inArcs n (Finset.instSingleton.singleton v))).card 1",
+   "Swarm.Arc : Nat → Type := fun n => Subtype fun p => Ne p.fst p.snd",
+   "Swarm.PCM : (n : Nat) → Nat → Set (Swarm.Arc n → Real) := fun n t =>\n  {\n    Mem := fun x =>\n      And (∀ (a : Swarm.Arc n), And (Real.instLE.le 0 (x a)) (Real.instLE.le (x a) 1))\n        (And\n          (∀ (W : Finset (Fin n)),\n            (∀ (v : Fin n), SetLike.instMembership.mem W v → Ne v.val 0) →\n              (Exists fun v => And (SetLike.instMembership.mem W v) (instLTNat.lt v.val t)) →\n                Real.instLE.le 1 ((Swarm.inArcs n W).sum fun a => x a))\n          (And (∀ (v : Fin n), Eq v.val 0 → Eq ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a) 0)\n            (And\n              (∀ (v : Fin n),\n                Ne v.val 0 → Real.instLE.le ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a) 1)\n              (∀ (v : Fin n),\n                instLENat.le t v.val →\n                  Real.instLE.le\n                    (instHMul.hMul 2 ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))\n                    ((Swarm.outArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))))) }",
+   "Swarm.inArcs : (n : Nat) → Finset (Fin n) → Finset (Swarm.Arc n) := fun n W =>\n  Finset.filter (fun a => And (Not (SetLike.instMembership.mem W a.val.fst)) (SetLike.instMembership.mem W a.val.snd))\n    Finset.univ",
+   "Swarm.PCM._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.outArcs : (n : Nat) → Finset (Fin n) → Finset (Swarm.Arc n) := fun n W =>\n  Finset.filter (fun a => And (SetLike.instMembership.mem W a.val.fst) (Not (SetLike.instMembership.mem W a.val.snd)))\n    Finset.univ",
+   "Swarm.IsSpanning : (n : Nat) → (Swarm.Arc n → Real) → Prop := fun n x =>\n  ∀ (v : Fin n),\n    Real.instLT.lt 0\n      (instHAdd.hAdd ((Swarm.inArcs n (Finset.instSingleton.singleton v)).sum fun a => x a)\n        ((Swarm.outArcs n (Finset.instSingleton.singleton v)).sum fun a => x a))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

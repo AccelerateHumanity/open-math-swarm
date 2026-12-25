@@ -1,0 +1,8 @@
+{"statement": "arXiv:2405.13773, second concluding conjecture: for n>t>=2, m>=2, every spanning vertex x of P_CM(n,t) (root 1, terminals {1..t}; constraints (15a)-(15e)) with all x_ij in {0,1/m} has exactly one entering support arc at every Steiner node.",
+ "verdict": "claimed_disproof", "confidence": 0.98, "complete_argument": true,
+ "summary": "False. Counterexample n=6,t=5,m=2 (nodes 0..5, root 0, Steiner node 5): x=1/2 on arcs 01,05,14,23,35,42,51,52,53,54. Feasibility is checked over all 30 cuts. It is a vertex: the tight constraints (cuts {1},{2},{3},{4},{3,5},{2,3,5},{2,3,4,5},{1..5}, in(5)=1, and 2in(5)=out(5)) force y=x. Steiner node 5 has in-degree 2. Lean disproof accepted. Stronger example n=10,t=6 (no 2-cycle, a vertex of P_BCR as well, optimal for an exactly certified metric cost with values in {1,3/2,2}, numerical gap about 18/17) shows that the PHI heuristic is not exhaustive even under the hypotheses of Lemmas 10-11.",
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2405_13773_Second_concluding_conj_65e0bb16",
+ "lean_path": "/home/user/open-math-swarm/work/p21/2405_13773_Second_concluding_conjecture_Conclusions_also_Section_4_2_2_and_Appen/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p21/2405_13773_Second_concluding_conjecture_Conclusions_also_Section_4_2_2_and_Appen/writeup.md",
+ "references": ["arXiv:2405.13773 (Bernardelli, Vercesi, Gualandi, Mastrolilli, Gambardella), Section 6, Section 4.2.2, Appendix A.2"],
+ "next_step": "Optionally report to the authors; the n=10,t=6 example shows that the PHI enumeration misses metric-optimal P_BCR vertices."}

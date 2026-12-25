@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2404_10870_Conjecture_6_2_e5848575",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2404.10870, Conjecture 6.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2404_10870_Conjecture_6_2_e5848575 (6.4s)\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_2_e5848575.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_2_e5848575.lean:207:52: Variable name `p` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _p\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_2_e5848575.lean:207:54: Variable name `q` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _q\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2404_10870_Conjecture_6_2_e5848575:irArts\nwarning: Swarm/Cown_arXiv_2404_10870_Conjecture_6_2_e5848575.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Or Swarm.PrintedConjecture Swarm.IntendedConjecture\",\"Swarm.PrintedConjecture : Prop := ∀ (G : Type) [inst : Group G] (S : Finset G),\\n  (∀ (s : G),\\n      SetLike.instMembership.mem S s →\\n        SetLike.instMembership.mem S (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv s)) →\\n    Eq (Subgroup.closure (Finset.instSetLike.coe S)) Subgroup.instTop.top →\\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\\n        N.FG →\\n          Iff (Real.instLT.lt (Swarm.cheeger fun s => s.val) (Swarm.cheeger fun s => QuotientGroup.mk s.val))\\n            (Not (Swarm.Amenable (Subtype fun x => SetLike.instMembership.mem N x)))\",\"Swarm.cheeger : {H ι : Type} → [Group H] → [Fintype ι] → (ι → H) → Real := fun {H ι} [Group H] [Fintype ι] s =>\\n  iInf fun X => instHDiv.hDiv (Swarm.boundary s X.val).cast (instHMul.hMul (Fintype.card ι).cast X.val.card.cast)\",\"Swarm.boundary : {H ι : Type} → [Group H] → [Fintype ι] → (ι → H) → Finset H → Nat := fun {H ι} [Group H] [Fintype ι] s X =>\\n  (Finset.filter (fun p => Not (SetLike.instMembership.mem X (instHMul.hMul p.fst (s p.snd))))\\n      (Finset.instSProd.sprod X Finset.univ)).card\",\"Swarm.Amenable : (H : Type) → [Group H] → Prop := fun H [Group H] =>\\n  Exists fun μ =>\\n    And (∀ (A : Set H), Real.instLE.le 0 (μ A))\\n      (And (Eq (μ Set.univ) 1)\\n        (And (∀ (A B : Set H), Disjoint A B → Eq (μ (Set.instMax.max A B)) (instHAdd.hAdd (μ A) (μ B)))\\n          (∀ (g : H) (A : Set H), Eq (μ (Set.image (fun x => instHMul.hMul g x) A)) (μ A))))\",\"Swarm.IntendedConjecture : Prop := ∀ (G : Type) [inst : Group G] (S : Finset G),\\n  (∀ (s : G),\\n      SetLike.instMembership.mem S s →\\n        SetLike.instMembership.mem S (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv s)) →\\n    Eq (Subgroup.closure (Finset.instSetLike.coe S)) Subgroup.instTop.top →\\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\\n        N.FG →\\n          Iff (Real.instLT.lt (Swarm.cheeger fun s => QuotientGroup.mk s.val) (Swarm.cheeger fun s => s.val))\\n            (Not (Swarm.Amenable (Subtype fun x => SetLike.instMembership.mem N x)))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Or Swarm.PrintedConjecture Swarm.IntendedConjecture",
+   "Swarm.PrintedConjecture : Prop := ∀ (G : Type) [inst : Group G] (S : Finset G),\n  (∀ (s : G),\n      SetLike.instMembership.mem S s →\n        SetLike.instMembership.mem S (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv s)) →\n    Eq (Subgroup.closure (Finset.instSetLike.coe S)) Subgroup.instTop.top →\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\n        N.FG →\n          Iff (Real.instLT.lt (Swarm.cheeger fun s => s.val) (Swarm.cheeger fun s => QuotientGroup.mk s.val))\n            (Not (Swarm.Amenable (Subtype fun x => SetLike.instMembership.mem N x)))",
+   "Swarm.cheeger : {H ι : Type} → [Group H] → [Fintype ι] → (ι → H) → Real := fun {H ι} [Group H] [Fintype ι] s =>\n  iInf fun X => instHDiv.hDiv (Swarm.boundary s X.val).cast (instHMul.hMul (Fintype.card ι).cast X.val.card.cast)",
+   "Swarm.boundary : {H ι : Type} → [Group H] → [Fintype ι] → (ι → H) → Finset H → Nat := fun {H ι} [Group H] [Fintype ι] s X =>\n  (Finset.filter (fun p => Not (SetLike.instMembership.mem X (instHMul.hMul p.fst (s p.snd))))\n      (Finset.instSProd.sprod X Finset.univ)).card",
+   "Swarm.Amenable : (H : Type) → [Group H] → Prop := fun H [Group H] =>\n  Exists fun μ =>\n    And (∀ (A : Set H), Real.instLE.le 0 (μ A))\n      (And (Eq (μ Set.univ) 1)\n        (And (∀ (A B : Set H), Disjoint A B → Eq (μ (Set.instMax.max A B)) (instHAdd.hAdd (μ A) (μ B)))\n          (∀ (g : H) (A : Set H), Eq (μ (Set.image (fun x => instHMul.hMul g x) A)) (μ A))))",
+   "Swarm.IntendedConjecture : Prop := ∀ (G : Type) [inst : Group G] (S : Finset G),\n  (∀ (s : G),\n      SetLike.instMembership.mem S s →\n        SetLike.instMembership.mem S (DivisionMonoid.toDivInvOneMonoid.toInvOneClass.inv s)) →\n    Eq (Subgroup.closure (Finset.instSetLike.coe S)) Subgroup.instTop.top →\n      ∀ (N : Subgroup G) [inst_1 : N.Normal],\n        N.FG →\n          Iff (Real.instLT.lt (Swarm.cheeger fun s => QuotientGroup.mk s.val) (Swarm.cheeger fun s => s.val))\n            (Not (Swarm.Amenable (Subtype fun x => SetLike.instMembership.mem N x)))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

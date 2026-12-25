@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2309_11677_Conjecture_9_2_75b586c1",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2309.11677, Conjecture 9.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1 (4.4s)\nwarning: Swarm/Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1.lean:123:65: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1.lean:123:65: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1:irArts\nwarning: Swarm/Cown_arXiv_2309_11677_Conjecture_9_2_75b586c1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat), instLENat.le 2 k → Swarm.StatementFor k\",\"Swarm.StatementFor : Nat → Prop := fun k =>\\n  ∀ (V : Type) [inst : Fintype V] (G : Digraph V),\\n    (∀ (v : V), Not (G.Adj v v)) →\\n      Swarm.MinSemidegreeAtLeast G (instHDiv.hDiv (Fintype.card V).cast k.cast) →\\n        Swarm.CoveredByEdgeDisjointCycles G (instHSub.hSub k 1)\",\"Swarm.MinSemidegreeAtLeast : {V : Type} → Digraph V → Rat → Prop := fun {V} G x =>\\n  ∀ (v : V),\\n    And (Rat.instLE.le x { Mem := fun w => G.Adj v w }.ncard.cast)\\n      (Rat.instLE.le x { Mem := fun w => G.Adj w v }.ncard.cast)\",\"Swarm.CoveredByEdgeDisjointCycles : {V : Type} → Digraph V → Nat → Prop := fun {V} G m =>\\n  Exists fun r =>\\n    And (instLENat.le r m)\\n      (Exists fun C =>\\n        And (∀ (i j : Fin r), Ne i j → Disjoint (C i).arcs (C j).arcs)\\n          (∀ (v : V), Exists fun i => Set.instMembership.mem (C i).vertices v))\",\"Swarm.DirCycle : {V : Type} → Digraph V → Type := (no value)\",\"Swarm.DirCycle.arcs : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Set (Prod V V) := fun {V} {G} c => Set.range fun i => { fst := c.vert i, snd := c.vert (instHAdd.hAdd i 1) }\",\"Swarm.DirCycle.len : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Nat := fun V G self => self.1\",\"Swarm.DirCycle.vert : {V : Type} → {G : Digraph V} → (self : Swarm.DirCycle G) → ZMod self.len → V := fun V G self => self.3\",\"Swarm.DirCycle.vertices : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Set V := fun {V} {G} c => Set.range c.vert\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat), instLENat.le 2 k → Swarm.StatementFor k",
+   "Swarm.StatementFor : Nat → Prop := fun k =>\n  ∀ (V : Type) [inst : Fintype V] (G : Digraph V),\n    (∀ (v : V), Not (G.Adj v v)) →\n      Swarm.MinSemidegreeAtLeast G (instHDiv.hDiv (Fintype.card V).cast k.cast) →\n        Swarm.CoveredByEdgeDisjointCycles G (instHSub.hSub k 1)",
+   "Swarm.MinSemidegreeAtLeast : {V : Type} → Digraph V → Rat → Prop := fun {V} G x =>\n  ∀ (v : V),\n    And (Rat.instLE.le x { Mem := fun w => G.Adj v w }.ncard.cast)\n      (Rat.instLE.le x { Mem := fun w => G.Adj w v }.ncard.cast)",
+   "Swarm.CoveredByEdgeDisjointCycles : {V : Type} → Digraph V → Nat → Prop := fun {V} G m =>\n  Exists fun r =>\n    And (instLENat.le r m)\n      (Exists fun C =>\n        And (∀ (i j : Fin r), Ne i j → Disjoint (C i).arcs (C j).arcs)\n          (∀ (v : V), Exists fun i => Set.instMembership.mem (C i).vertices v))",
+   "Swarm.DirCycle : {V : Type} → Digraph V → Type := (no value)",
+   "Swarm.DirCycle.arcs : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Set (Prod V V) := fun {V} {G} c => Set.range fun i => { fst := c.vert i, snd := c.vert (instHAdd.hAdd i 1) }",
+   "Swarm.DirCycle.len : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Nat := fun V G self => self.1",
+   "Swarm.DirCycle.vert : {V : Type} → {G : Digraph V} → (self : Swarm.DirCycle G) → ZMod self.len → V := fun V G self => self.3",
+   "Swarm.DirCycle.vertices : {V : Type} → {G : Digraph V} → Swarm.DirCycle G → Set V := fun {V} {G} c => Set.range c.vert"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
