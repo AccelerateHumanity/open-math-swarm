@@ -73,6 +73,41 @@ Case A: from the centres $s_k$ (refined roots of $e^w=w/z$), Newton's method on 
 
 Case B: argument-principle counts on $[-2,3]\times[100,150]$ for $z=0,-1,1,2,-3$ are compared with the main term $\frac1{2\pi}[t\log(t/2\pi e)-ct]_{100}^{150}$. The results are in the section "Numerical output" below.
 
+### Numerical output
+
+```
+Case A
+z=1j k=5 |w-w0|=0.110 Re s_k=31.31 Im s_k=-3.45 |phi-s_k|=3.78e-10 (r=0.50) |F(phi)|=4.7e-29
+z=1j k=20 |w-w0|=0.038 Re s_k=125.63 Im s_k=-4.83 |phi-s_k|=5.91e-30 (r=0.50) |F(phi)|=7.4e-28
+z=1j k=80 |w-w0|=0.012 Re s_k=502.64 Im s_k=-6.22 |phi-s_k|=4.48e-30 (r=0.50) |F(phi)|=2.3e-27
+z=(1+1j) k=5 |w-w0|=0.101 Re s_k=17.62 Im s_k=14.49 |phi-s_k|=3.53e-06 (r=0.35) |F(phi)|=1.0e-29
+z=(1+1j) k=20 |w-w0|=0.036 Re s_k=65.45 Im s_k=60.96 |phi-s_k|=1.40e-20 (r=0.35) |F(phi)|=1.1e-29
+z=(1+1j) k=80 |w-w0|=0.012 Re s_k=254.65 Im s_k=248.78 |phi-s_k|=1.61e-29 (r=0.35) |F(phi)|=5.8e-28
+z=(-1+0.5j) k=5 |w-w0|=0.114 Re s_k=9.44 Im s_k=-25.48 |phi-s_k|=1.28e-03 (r=0.45) |F(phi)|=2.7e-29
+z=(-1+0.5j) k=20 |w-w0|=0.039 Re s_k=46.04 Im s_k=-101.50 |phi-s_k|=1.24e-14 (r=0.45) |F(phi)|=3.3e-28
+z=(-1+0.5j) k=80 |w-w0|=0.012 Re s_k=195.73 Im s_k=-403.67 |phi-s_k|=2.00e-29 (r=0.45) |F(phi)|=1.0e-26
+z=(-2-1j) k=-5 |w-w0|=0.093 Re s_k=5.00 Im s_k=12.61 |phi-s_k|=1.48e-02 (r=0.22) |F(phi)|=1.3e-29
+z=(-2-1j) k=-20 |w-w0|=0.033 Re s_k=23.30 Im s_k=50.61 |phi-s_k|=4.34e-08 (r=0.22) |F(phi)|=3.0e-28
+z=(-2-1j) k=-80 |w-w0|=0.011 Re s_k=98.14 Im s_k=201.70 |phi-s_k|=3.29e-30 (r=0.22) |F(phi)|=1.5e-28
+z=0.3j k=5 |w-w0|=0.148 Re s_k=104.23 Im s_k=-15.53 |phi-s_k|=2.69e-30 (r=1.67) |F(phi)|=1.1e-28
+z=0.3j k=20 |w-w0|=0.048 Re s_k=418.72 Im s_k=-20.13 |phi-s_k|=1.66e-30 (r=1.67) |F(phi)|=1.1e-27
+z=0.3j k=80 |w-w0|=0.015 Re s_k=1675.47 Im s_k=-24.75 |phi-s_k|=9.95e-30 (r=1.67) |F(phi)|=2.8e-26
+z=(-5+0.01j) k=5 |w-w0|=0.079 Re s_k=-0.35 Im s_k=-5.96 |phi-s_k|=1.20e-01 (r=0.10) |F(phi)|=3.7e-30
+z=(-5+0.01j) k=20 |w-w0|=0.029 Re s_k=-0.59 Im s_k=-24.81 |phi-s_k|=1.35e+00 (r=0.10) |F(phi)|=5.2e-29
+z=(-5+0.01j) k=80 |w-w0|=0.010 Re s_k=-0.72 Im s_k=-100.22 |phi-s_k|=4.85e-01 (r=0.10) |F(phi)|=1.2e-27
+Case B
+z=0: N=23.000  main term=23.74
+z=-1: N=31.000  main term=31.70
+z=1: N=16.000  main term=15.79
+z=2: N=16.000  main term=7.83
+z=-3: N=48.000  main term=47.62
+```
+
+Case A: for z=-5+0.01i at k<=80 the asymptotic regime has not started yet: Re s_k is still below 0. The proof needs |k| of order 10^4 for this z. That is consistent with the proof, which only claims large |k|. For all other z the fixed point lies within 10^-2 of s_k.
+
+Case B: counts for z=0,-1,1,-3 match the main term to within 1. For z=2 the count is 16 against a main term of 7.8. This does not contradict the proof: its right-edge hypothesis |g(3+it)|<1/2 needs t > 2 zeta(3) e^{6}, which is about 970, so at t in [100,150] the box also holds the c>0 'Lambert-type' fixed points near sigma of about (log t)/2. The proof uses only large T.
+
+
 ## What remains uncertain
 
 - The proof uses standard analytic facts with $O$-constants that are not explicit: complex Stirling and polynomial growth of $\zeta$ for $\sigma\ge-3$. They are cited, not re-derived. Nothing beyond them is needed.

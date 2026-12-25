@@ -1,0 +1,16 @@
+{
+ "statement": "Let d>=1, s>=1, 1<=p<=infinity, with W^{s,p} the Sobolev space (integer s) or Sobolev-Slobodeckij space (non-integer s; for p != 2 this reading is ours). The map psi -> conj(P) grad psi (psi=|psi|P, |P|=1) is bounded from W^{s,p}(R^d;C) to W^{s-1,p}(R^d;C^d) if and only if p<infinity and s<1+1/p, or p=infinity and s=1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Necessity: psi=x_1 chi gives sign(x_1)e_1 near 0, not in W^{s-1,p} for s>=1+1/p (nor for p=infinity, s>1). Sufficiency, t=s-1 in (0,1/p), f=grad psi: (1) averaging over random dyadic grids reduces [conj(P)f]_{t,p}^p to sums over cubes I of |I| l_I^{-tp}(O_I^p+|f_I|^p w_I), where O_I is the L^p oscillation of f and w_I=min(1, l_I|f_I|/avg_I|psi|)^p (Poincare). (2) Contraction lemma: if f oscillates little on J (O_J<=eps(n)|f_J|), psi is close to an affine map, which is small only on a thin slab, so the sum of |I|l_I^{-tp}|f_I|^p w_I over n-th generation subcubes is at most C(n+1)2^{-n delta} times the same quantity for J, delta=min(1-tp,(1-t)p)>0. Otherwise the sum is bounded by O_J^p|J|l_J^{-tp}. (3) Choose n so that the factor is <=1/2 and absorb; the top scales vanish by f in L^p. This gives [conj(P)f]_{t,p}<=C(d,t,p)[f]_{t,p} for all d and all 1<=p<infinity with tp<1. Not refereed and not verified in Lean. Continuity (Problem 2) and Bessel potential spaces are not treated. Prior-art search found nothing, but Zenodo, Palomar and citation indices were blocked and GitHub issue search was partly rate-limited.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_1_prb_1_Closed_Math_2610_35584_01/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_1_prb_1_Closed_Math_2610_35584_01/writeup.md",
+ "next_step": "Independent line-by-line review of Steps 1-3; Lean specialist: draft.lean compiles with the statement and one sorry for the whole proof. Needed: Poincare on cubes for weak gradients, the grid averaging, the contraction lemma. Repeat the GitHub issue search.",
+ "references": [
+  "arXiv:2610.35584 (Hientzsch, Scandone, Wegner), Problem 1, Theorem 1.1; Sections 1.1-1.6 read",
+  "Bourdaud-Meyer and Oswald on u -> |u| for s<1+1/p (known only through search extracts and the source; not used in the proof)"
+ ]
+}
