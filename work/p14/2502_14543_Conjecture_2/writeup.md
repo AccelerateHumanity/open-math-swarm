@@ -85,3 +85,9 @@ Only novelty. Web searches, a local copy of trackers and GitHub searches by arXi
 ## Reference
 
 A. Valyuzhenich, K. Vorob'ev, arXiv:2502.14543 (2025).
+
+## Correction (December 25, 2026): not first
+
+S. Patel, MathDB, 21 August 2026, https://mathdb.com/p/pa4abe1fe0ce/conjecture-on-strong-nodal-domains-of-ternary-hamming-graphs , refutes the conjecture with an explicit eigenfunction on H(5,3). Our file proves more: the minimum is exactly 3 for every n >= 2.
+
+Our work was found independently and is checked in Lean, but it is not the first.
