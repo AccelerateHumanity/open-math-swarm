@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.09658",
+   "label": "Conjecture 1.4, case r=3 (Daykin's minimum degree conjecture, 1978; the only remaining case)",
+   "title": "The Minimum Degree of Four-wise Union Families",
+   "url": "https://arxiv.org/abs/2612.09658",
+   "statement": "Let X be a finite set with |X| = n >= 4 and let F be a family of subsets of X such that (covering) every element of X lies in some member of F, and (3-wise union) F1 ∪ F2 ∪ F3 ≠ X for all F1, F2, F3 in F, repetitions allowed. Then some x in X lies in at most 2^{n-4} members of F. (General conjecture, for r >= 3 and n >= r+1: a covering r-wise union family has min_x |{F in F : x in F}| <= 2^{n-r-1}.)",
+   "known": "Proved for r>=25 (Daykin-Frankl 1982), r>=5 (Frankl 1991), r=4 (this paper: elementary hole arguments plus a third-moment Fourier estimate). For r=3 the paper gets min degree/2^n <= 63/736 = 0.0856 against the conjectured 1/16 = 0.0625, and settles families contained in B_Z = {B : |B ∩ Z| <= 1}, |Z|=4. Otherwise |F| <= (9/32)2^n. A GitHub issue title (20 Dec 2026) claims the bound 13/180 = 0.0722.",
+   "why": "One explicit case of an old conjecture is left, two short techniques nearly suffice, and F may be taken to be a downset. First attack: SAT/ILP for n=5..7 to look for a counterexample and to find the near-extremal structure; then replace the crude |f^(S)| bound by a flag-algebra or semidefinite inequality on 3-wise union downsets (level-1 weights are fixed by the degrees), with a stability split on size-3 holes as in the r=4 proof.",
+   "status_check": "prior.py and GitHub issue/PR search (Daykin): formal-conjectures issue 9805 and PR 9806 (statement only, open), and lean4human topic DaykinThreeWiseUnionMinimumDegree with open issue 2 'improve the three-wise minimum degree bound to 13/180' (title seen; its text could not be opened). I cloned that repository: it holds the target and no proof. Two web searches found no proof. Open, but another group is working on it. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 3,
+   "interest": 7.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.07708",
+   "label": "Conjecture 1.4 (Balogh-Kostochka-Treglown), r>=4; first case r=4",
+   "title": "The Triangle Case of the Balogh--Kostochka--Treglown Conjecture and a Directed Extension",
+   "url": "https://arxiv.org/abs/2612.07708",
+   "statement": "Let r >= 2 divide n and let G be a simple graph on n vertices with degree sequence d_1 <= ... <= d_n. If d_i >= (r-2)n/r + i for all 1 <= i < n/r, and d_{n/r+1} >= (r-1)n/r, then the vertex set of G can be partitioned into n/r cliques of order r.",
+   "known": "r=2 follows from Chvatal's theorem; r=3 is proved for all n in this paper by an exchange argument on near-perfect tilings; proved for all r when no vertex of degree below (r-1)n/r lies in a K_{r+1}; proved asymptotically, with an extra γn in the degree bounds, by Treglown. Exact statement open for every r>=4.",
+   "why": "The r=3 proof is new, combinatorial and works for all m, so its rank-increasing exchange chain is the natural thing to push to r=4, perhaps by induction on r. In parallel, search 8, 12 and 16 vertices with r=4 (SAT or hill climbing over edge-maximal graphs without a K_4-factor) for a counterexample.",
+   "status_check": "prior.py on the paper number plus GitHub issue/PR searches for 'Balogh Kostochka Treglown' and '2612.07708': no hits. Web searches found only the 2013 paper, Treglown's asymptotic theorem and this paper. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 2.5,
+   "interest": 7.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2612.07708",
+   "label": "Question 19 of arXiv:1110.3490v2 for r=3 (Chvatal-type question restated after Theorem 1.8)",
+   "title": "The Triangle Case of the Balogh--Kostochka--Treglown Conjecture and a Directed Extension",
+   "url": "https://arxiv.org/abs/2612.07708",
+   "statement": "Let m >= 1 and let G be a simple graph on 3m vertices with degree sequence d_1 <= ... <= d_{3m}. Suppose that for every 1 <= i <= m, d_i >= m + i or d_{3m-2i+1} >= 3m - i. Does G contain m vertex-disjoint triangles? (General form, r dividing n: for every i <= n/r, d_i >= (r-2)n/r + i or d_{n-i(r-1)+1} >= n - i; must G have a K_r-factor?)",
+   "known": "The general question is answered yes for r=2 (Chvatal type). For r=3 the paper proves the case where d_i >= m+i for every i<m (Theorem 1.8). The second alternative cannot be lowered (Proposition 20 of 1110.3490v2). My own quick hill climbing over edge-maximal graphs without a triangle factor on 6, 9 and 12 vertices (150 s each) found no counterexample; many graphs miss the condition by exactly 1.",
+   "why": "A finite condition with a fast test, so exhaustive generation for 9 vertices and SAT for 12 and 15 are feasible and seem not to have been done. For a proof: if d_i < m+i then at least 2i vertices have degree >= 3m-i; match low-degree vertices with pairs of these high-degree vertices, delete the triangles and apply Theorem 1.8 or induct on m.",
+   "status_check": "Same searches as for Conjecture 1.4, plus a web search on Question 19: no answer or counterexample found. The December 2026 paper presents it as open beyond its Theorem 1.8. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2612.12823",
+   "label": "Grünbaum's conjecture, orientable genus two (only open orientable case)",
+   "title": "Grünbaum's Edge-Coloring Conjecture Fails in Every Orientable Genus at Least Three",
+   "url": "https://arxiv.org/abs/2612.12823",
+   "statement": "Every cubic graph with a polyhedral embedding in the closed orientable surface of genus 2 has a proper 3-edge-colouring. (An embedding is polyhedral if every face is bounded by a cycle and any two distinct faces share at most one vertex or one edge; for cubic graphs: at most one edge.) To settle: prove it or give a counterexample.",
+   "known": "True on the sphere (Four Colour Theorem) and the torus (Kawarabayashi, Miyashita, Mohar, Sonobe). False in every genus >=5 (Kochol 2009) and in genus 3 and 4 (this paper; 54 and 66 vertices). No counterexample among cyclically 4-edge-connected snarks on at most 36 vertices. The dot-product construction with the Petersen graph or the Blanusa snark and nine small snarks gives nothing in genus 2; the author conjectures that this construction never does.",
+   "why": "Genus 3 fell this month to dot products of 18- and 20-vertex snarks. Unexplored: 4-edge-cut gluings beyond dot products, 5-edge-cut superpositions, and annealing over rotation systems of snarks with 38-60 vertices for genus 2 and face-width 3. A counterexample is a small certificate; a proof looks out of reach.",
+   "status_check": "prior.py, GitHub search and web search: issue 1342 of 1337isnot1337/solved-conjectures is open. I cloned that repository; its README says the simple double-torus problem remains open and it settles only a variant with parallel edges (18 triangles, representativity 2). No genus-2 result found. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 2.5,
+   "interest": 8.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.10042",
+   "label": "Conjecture 4.1",
+   "title": "2-quasi-bisections of subcubic graphs",
+   "url": "https://arxiv.org/abs/2612.10042",
+   "statement": "Let G be a connected cubic graph on n vertices. Call a colouring of V(G) with black and white valid if every monochromatic connected component has at most two vertices, and let the black spectrum of G be the set of numbers of black vertices over all valid colourings. Then the black spectrum is a set of consecutive integers, possibly with n/2 deleted. Moreover, if n/2 is deleted, then G has no perfect matching or G is the Petersen graph.",
+   "known": "The paper proves that consecutive elements of the spectrum differ by at most 2 for every subcubic graph; the conjecture rests on the authors' computer experiments (range not stated). It contains the Ban-Linial conjecture (the Petersen graph is the only 2-edge-connected cubic graph with no 2-bisection), which is known for 3-edge-colourable, claw-free and some snark families. My own quick tests found no violation: about 49,000 random cubic graphs with bridges built from K4, Petersen and small cubic pieces (about 44,000 with a perfect matching), and 400,000 bridge trees of gadgets, almost all without a perfect matching.",
+   "why": "Two targets. (a) A counterexample: transfer-matrix search over snarks and over graphs with a perfect matching and small edge cuts built from Petersen pieces, which previous work on bridgeless graphs did not cover. (b) A partial theorem: no gaps outside n/2; the flip argument of the paper already gives gap at most 2, so analyse a double jump by parity of the monochromatic edges. Full proof is hard because it implies Ban-Linial.",
+   "status_check": "prior.py (rate-limited), then GitHub issue/PR searches for '2612.10042' and 'Ban Linial': only 8-regular internal partitions and unrelated items. Web searches: Mamleev-Shapko (2611.41176) prove the 2-quasi-bisection statement only; DeVos-Nurse (2512.18913) partial. Nothing on the spectrum conjecture. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 2.5,
+   "interest": 7,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2612.07668",
+   "label": "Conjecture 14 (weaker multiplier conjecture)",
+   "title": "A new family of abelian difference sets disproving the multiplier conjecture",
+   "url": "https://arxiv.org/abs/2612.07668",
+   "statement": "Let G be a finite abelian group of order v and D a (v,k,λ) difference set in G (a k-subset such that every nonzero g in G is a difference of two elements of D in exactly λ ways). Let a be the largest divisor of k-λ that is coprime to v. If a > λ, then every prime p dividing a is a multiplier of D, that is, p·D = D + g for some g in G.",
+   "known": "Implies the First and Second Multiplier Theorems (shown in the paper). True when a prime power exactly dividing a exceeds λ, by the Second Multiplier Theorem. The counterexamples to the original multiplier conjecture in this paper have a <= λ; the parameters I looked at in Table 2 of arXiv:2612.09665 also have a < λ.",
+   "why": "Proposed 'tentatively' this month, so hardly tested. First attack: list all (v,k,λ) with a>λ and a composite for which the known multiplier theorems fail, and compare with Gordon's La Jolla repository; then try the constructions of 2612.07668 and 2612.09665 (relative difference sets combined with a base set) with small λ. For a proof, apply the group-ring argument of the Second Multiplier Theorem to one prime at a time with the bound a>λ.",
+   "status_check": "prior.py: hits concern only the disproof of the original conjecture (atlas-lean PR 25443, VibeMathed entry). GitHub search 'weaker multiplier' and a web search on the condition a>λ found nothing. 2612.09665, read for its open statements, does not treat it. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 2.5,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.10412",
+   "label": "Conjecture 1.1 (Schmidt-Weiß), remaining cases",
+   "title": "On the nonexistence of Steiner systems in finite classical polar spaces",
+   "url": "https://arxiv.org/abs/2612.10412",
+   "statement": "Let Q be a finite classical polar space of rank r >= 3 (the totally isotropic or totally singular subspaces of a nondegenerate form; its maximal subspaces, called generators, have dimension r). For 2 <= t < r, a set P of generators such that every t-dimensional subspace of Q lies in exactly one member of P exists if and only if t = r-1 and Q is the hyperbolic space Ω^+(2r,q). Remaining cases, in which nonexistence must be shown: (i) t=2, r=3, Q=U(7,q^2), q>=3; (ii) t=3, r=4, Q=Ω^-(10,q), q>=4; (iii) t=2, r odd, Q=Ω^-(2r+2,q), (r,q) not in {(3,2),(3,3),(5,2)}.",
+   "known": "All other cases are excluded by Schmidt-Weiß and this paper, using association schemes of dual polar graphs, intriguing sets and counting. The hyperbolic examples exist (one of the two classes of generators).",
+   "why": "Case (i) is one rank-3 family: the design is a code in the dual polar graph of diameter 3 with fixed inner distribution. First attack: semidefinite (triple) bounds or integrality of intersection numbers with a fixed generator or point, computed for q=3,4,5 and then symbolically in q. Closing even one of the three cases would be publishable.",
+   "status_check": "prior.py (partly rate-limited), then a GitHub issue/PR search for '2612.10412': no hits. Web search found only Schmidt-Weiß, Kiermaier-Schmidt-Wassermann, Weiß and this paper. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar.",
+   "tractability": 2,
+   "interest": 6.5,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "All 38 abstracts. The numbered conjectures/questions of all 38 papers were extracted and read; I opened the text of about 14 papers for exact statements (plus 1110.3490 and 2612.09665). Dropped as already settled: 2612.10138 Conj 4.1 (Lean proof by Le), 2612.08871 n<6000 (Lean proof by RoaminS), 2612.09732 Conj 7 (it implies KNRS, for which a formal-conjectures issue reports a counterexample by Li and Xu)."
+}

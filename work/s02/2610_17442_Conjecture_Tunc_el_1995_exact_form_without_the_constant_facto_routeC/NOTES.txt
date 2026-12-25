@@ -1,0 +1,6 @@
+CLAIM (route C, being verified): exact form is FALSE, already n=2; the constant 2 must be replaced by at least 2*sqrt2.
+u=(x1+x2)/2, t=(x1-x2)/2, e(z;L)=(1+L|z|^2)^(-eps),
+psi=(-u^3+3ut^2)/6*e(u,t;1)+sum_{+-}(2u^3-3u(t-+1)^2)/6*e(u,t-+1;L), eps=1e-4, L=100^(1/eps)
+f=400*(-log(1-u^2/R^2)-log(1-t^2/R^2))+36000*R^-3*psi, R huge (R^(2eps)=1e5) on |u|,|t|<R.
+F violates at u=0,t=1 (X=diag(1,-1)) in direction u+=s, offdiagonal s.
+Reason: |D^3psi[h^3]|<=1+o(1) but D^3Psi in that direction is 4 with |H|^3=2sqrt2.
