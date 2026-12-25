@@ -97,6 +97,12 @@ Apply Lemma 2 for t = 2N-3, 2N-5, ..., 1 (N-1 times). The hypothesis P'(1) ≥ 1
 * None known about the proof.
 * Priority: the paper, the lookup tool (GitHub and local tracker copies) and web searches show no earlier proof. Zenodo, the Palomar registry, Semantic Scholar and the arXiv site could not be searched.
 
+## Correction (December 25, 2026): not first
+
+Proof posted on MathDB on 20 August 2026 by S. Patel, a short corollary of Theorems 4.2 and 7.6 of the source paper: https://mathdb.com/p/o0152d21beb1/lecture-hall-position-conjecture-for-the-euler-partition-bij
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 1. A.Y.Z. Wang, L. Zhang, *Euler's partition theorem and lecture hall partition theorem*, arXiv:2607.16690.
