@@ -60,3 +60,9 @@ Under this reading, the special role of Mersenne primes disappears, so the autho
 - The disproof depends on reading "period" as least period, as argued above.
 - I could not consult the published Involve version, Semantic Scholar or Zenodo. Prior-art searches (GitHub, partly rate-limited; web) found nothing on these conjectures.
 - Conjecture 4.18 is not treated here.
+
+## Correction (December 25, 2026): partly known before
+
+Z. Ding, M. E. Zieve, 'Resolution of Five Conjectures About Reversed Dickson Polynomials', Algebra Colloq. 33 (2026), 671-676, online 1 December 2026, https://doi.org/10.1142/S1005386726000507 , settles five conjectures of the same source paper. We could only read the abstract, which does not say which five.
+
+Only the remaining part is without an earlier source that we could find.
