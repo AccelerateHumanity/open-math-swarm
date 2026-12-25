@@ -91,7 +91,7 @@ def val_opt(f,opt): return sum(f[a][opt[a]] for a in range(n))
 def descend(f,opt):
     z=val_opt(f,opt)
     if z<1e-9: return 9,f
-    f=f/z;best=9
+    f=f/z;best=9;stall=0
     for it in range(60):
         val,q,fin=dp(f,.5)
         g=lp(q,fin,opt,1e-6 if it%3==1 else 0)

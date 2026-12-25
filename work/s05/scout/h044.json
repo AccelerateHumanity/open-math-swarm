@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.41372",
+   "label": "Problem 1.1 (Seymour 2005), the remaining cases r = 4 and r = 5 (Section 4)",
+   "title": "New results on openly disjoint cycles in regular digraphs",
+   "url": "https://arxiv.org/abs/2610.41372",
+   "statement": "Digraphs are finite and simple: no loops, no parallel arcs; a pair of opposite arcs u->v, v->u is allowed (a directed 2-cycle). A digraph is r-regular if every vertex has in-degree r and out-degree r. Directed cycles C_1,...,C_k through a vertex v are openly disjoint if V(C_i) and V(C_j) meet only in v for all i != j. Let c(D) be the largest k such that some vertex of D lies on k openly disjoint directed cycles. Problem 1.1 (Seymour): 'Does every r-regular digraph D satisfy that c(D) = r?' Open cases, in the paper's words: 'we wonder whether every r-regular digraph D satisfies that c(D) = r for r in {4,5}.'",
+   "known": "True for r = 1, 2 (Thomassen), 3 (Mader). False for r >= 8 (Mader) and, in this paper, for r = 6, 7, by hand-made gluings of a small out-regular gadget on 14 vertices. True for vertex-transitive digraphs and for strong connectivity at least r-2 (Mader). ceil(r/6) <= c_r <= 5*ceil(r/6). No computer search is mentioned in the paper.",
+   "why": "Only two cases of a 20-year-old question are left, and a counterexample is a finite object that is quick to check: for each v, max flow with unit vertex capacities from v to v is less than r. First attack: search by simulated annealing or SAT for small gadgets (few in/out-deficient vertices, every vertex separated from itself by at most r-1 vertices) and glue copies along the deficient vertices as in the constructions for r = 6, 7; begin with r = 5. By Menger, every vertex v needs a separator of size at most r-1 meeting all cycles through v, which gives a structured search over chains of small cuts. For r = 4, extending Mader's r = 3 proof is the alternative (connectivity at least 2 is already covered by Mader's theorem, so only strong connectivity 1 remains for r = 4, and at most 2 for r = 5).",
+   "status_check": "Read the paper and the statements of Steiner arXiv:2604.13700 (says r = 4..7 open; this paper settles 6 and 7). prior.py on the number and on 'openly disjoint cycles regular digraph', 'openly disjoint circuits Seymour': nothing. Two web searches (extracts only): nothing on r = 4, 5. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 5,
+   "interest": 7.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2610.36417",
+   "label": "Question 8.1",
+   "title": "Fuglede's conjecture holds in eight dimensions over the field with two elements",
+   "url": "https://arxiv.org/abs/2610.36417",
+   "statement": "Let G = Z_2^9 (the 9-dimensional vector space over F_2). A nonempty E in G is spectral if there is L in G with |L| = |E| such that sum over x in E of (-1)^{(l+l').x} = 0 for all distinct l, l' in L. E tiles if there is T in G such that every g in G is e+t for exactly one pair (e,t) in E x T. Question 8.1: 'Does every spectral subset of Z_2^9 with 64 elements tile? More strongly, does every such set have a linear-subspace tiling complement?'",
+   "known": "Fuglede's conjecture holds in Z_2^d for d <= 8 and fails for d = 10. In d = 9 every tile is spectral, and every spectral set of size other than 64 tiles by a subspace (Ferguson-Iosevich arXiv:2610.30712, Theorem 1.2, a preliminary preprint). So this question is exactly what is left of the conjecture over F_2. For 64 points tiling is proved there if E or its spectrum has a nonzero period, plus several further special cases. The Fourier-support method that settles density 1/4 fails at density 1/8.",
+   "why": "This is the last open case of a named conjecture over F_2 and it is finite. A spectral pair is a 64x64 Hadamard matrix with entries (-1)^{a_i.b_j}, a_i, b_j in F_2^9, that is, a Hadamard matrix of order 64 whose 0/1 exponent matrix has F_2-rank at most 9; one may assume that E spans, and that E and L are not periodic. First attack: look for a counterexample by generating low-rank Hadamard matrices of order 64 (bent-type and switching constructions, codes with few weights, prescribed automorphism groups, SAT/exact cover) and test each E for a 3-dimensional subspace K with K meeting E+E only in 0, then for general tilings. In the other direction, continue the case split on the cubic rank started in arXiv:2610.30712. A counterexample would be small and easy to certify in Lean; a proof may need a heavy classification.",
+   "status_check": "Read the question and Theorem 1.2 of arXiv:2610.30712, whose authors say the 64-point problem is not settled there. prior.py by number: trackers and repositories show nothing, but its GitHub issue searches for Fuglede were refused by the rate limit, also on a retry; repeat them before starting. Three web searches (extracts only): nothing on dimension nine. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 3,
+   "interest": 8.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.00572",
+   "label": "Conjecture 1.4 (= Conjecture 1 of Francis, Illickan, Jose, Rajendraprasad, arXiv:2205.06464)",
+   "title": "Total dominating sets and four-colorings of planar triangulations",
+   "url": "https://arxiv.org/abs/2611.00572",
+   "statement": "A near-triangulation is a finite simple planar graph embedded in the plane such that all its faces except possibly the outer one are bounded by three edges. In a (not necessarily proper) vertex colouring, a vertex v sees a colour if some neighbour of v has it. Conjecture 1.4: 'Every near-triangulation G has a 4-coloring in which every vertex v sees at least min{deg(v), 3} colors.'",
+   "known": "Proved in this paper for all planar triangulations (even with at most one monochromatic edge in every face); earlier for triangulations of acyclic chromatic number at most four. Six colours suffice for every planar graph. The weaker statement (two disjoint total dominating sets when the minimum degree is at least 3) is a theorem of arXiv:2205.06464. Open for general near-triangulations.",
+   "why": "Proved in November 2026 for triangulations, open only for a non-triangular outer face, so reductions are natural: reduce to 2-connected discs, then complete the disc to a triangulation (add a vertex, or glue two copies along the boundary) and repair the boundary, or run the structural induction of arXiv:2205.06464 with a boundary condition stronger than the target. At the same time enumerate triangulated discs (plantri -P type) up to about 13-14 vertices and SAT-test them: boundary vertices of degree 2 and 3 are the tight places and could give a counterexample.",
+   "status_check": "Read the statement, the remarks around it and the definition in arXiv:2205.06464. prior.py by number: trackers show nothing, its GitHub queries by number were refused; by words: nothing relevant (one hit about a wheel-graph remark, judged by its title only). Two web searches (extracts only): no proof or counterexample. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 5,
+   "interest": 6.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.36290",
+   "label": "Conjecture 4.2 (the author's 'meta conjecture')",
+   "title": "Cops and Robbers on Graphs without Long or Short Holes",
+   "url": "https://arxiv.org/abs/2610.36290",
+   "statement": "Graphs are finite and simple; a class is hereditary if it is closed under induced subgraphs; a graph is (K_t, K_{t,t})-free if it has neither as an induced subgraph. The cop number c(G) is the least number of cops that can always catch one robber on G (cops choose vertices, then the robber; the sides alternate, each piece moving along an edge or staying). Conjecture 4.2: 'Let H be a hereditary class of graphs. If for all t the subset of H that is (K_t,K_{t,t})-free has bounded treewidth, then H has bounded cop number.'",
+   "known": "c(G) is bounded in terms of treewidth, and by twice the least possible maximum domination number of a bag of a tree-decomposition, hence by twice the tree-independence number. The author reports that six agents of a language model tried each conjecture of the paper for one hour without success.",
+   "why": "A concrete idea for a counterexample: if treewidth bounded by clique number implied bounded tree-independence number, the conjecture would follow for such classes, but Chudnovsky and Trotignon (arXiv:2405.07471) refuted that implication with variants of layered wheels, hereditary classes with treewidth bounded by a function of the clique number, the function growing as fast as one likes, and unbounded tree-independence number. The conjecture's paper does not cite them. It is enough to build graphs G_i with c(G_i) >= i such that for each t all (K_t,K_{t,t})-free induced subgraphs of G_i, i >= t, have treewidth bounded by a function of t alone. First step: compute or bound the cop number of these layered wheels, then change the layers so that every vertex keeps many escape routes not dominated by one vertex; allowing large bicliques gives extra freedom. If the layered classes turn out to have bounded cop number, the reason may point to a proof.",
+   "status_check": "Read Section 4 of the paper and the abstract and introduction of arXiv:2405.07471. prior.py on the words 'cop number treewidth hereditary': nothing; its queries by number were refused by GitHub. Two web searches (extracts only): only the paper itself. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.41631",
+   "label": "Conjecture 1.2 (= Conjecture 5.16 of Cheng, arXiv:2510.06609), open from rank 4 on",
+   "title": "Numerical Kawamata-Viehweg vanishing for rank-three matroids",
+   "url": "https://arxiv.org/abs/2610.41631",
+   "statement": "M is a loopless matroid of rank r on E. A*(M) = Z[x_F : F nonempty proper flat]/(x_F x_G for incomparable F, G; sum_{F contains i} x_F - sum_{F contains j} x_F), with degree map deg: A^{r-1}(M) -> Z equal to 1 on each complete flag monomial. alpha = sum_{F contains e} x_F (independent of e), S_k = sum of x_F over flats F of rank r-k. Let c(T_M) = prod_{i=1}^{r-1}(1+S_i) * prod_{i=0}^{r-1}(1+alpha-sum_{j=1}^{i} S_j) and let td be the Todd class with these Chern classes; for an integral D in A^1(M) the Euler characteristic of the inverse line bundle class is chi_M([L_D^{-1}]) = deg(exp(-D) td). D is combinatorially nef if for every flag (chain, possibly empty) of nonempty proper flats it can be written D = sum c_G x_G with c_F = 0 for F in the flag and c_G >= 0 whenever G is not in the flag and together with it forms a flag; a nef D is big if deg(D^{r-1}) > 0. Conjecture 1.2: 'For every matroid M of rank r and every combinatorially big and nef divisor D in A^1(M), (-1)^{r-1} chi_M([L_D^{-1}]) >= 0.'",
+   "known": "True for rank 3 (this paper, through a stone game), for matroids realizable over C (classical vanishing), and for nonnegative integral combinations of the simplicial classes with positive top degree. No proof or computer check in rank 4 is mentioned in the two papers.",
+   "why": "It is the main conjecture behind the paper, and rank 4 is an explicit search: for small matroids not realizable in characteristic 0 (PG(3,2) and its restrictions, Fano plus a coloop, Vamos and other sparse paving matroids) the nef divisors are the lattice points of a rational cone and the quantity is a cubic polynomial in the coordinates. First attack: compute rays and small lattice points of the nef cones, starting with divisors invariant under the automorphism group, and minimise the cubic; Kawamata-Viehweg vanishing itself can fail in characteristic p, so F_2- and F_3-realizable matroids come first. Risk: truth in rank 4 would need real theory.",
+   "status_check": "Read the statement, Section 1 of this paper and Section 5.3 and Theorem 3.4 of arXiv:2510.06609v4 (the inverse Chern class of Q_M there gives the product above). prior.py on 'Kawamata-Viehweg matroid': nothing; its queries by number were refused by GitHub. One web search (extracts only): only the author's papers and the rank-3 paper. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.35287",
+   "label": "Question 4.6",
+   "title": "Scott-type inequalities for trinomial h*-polynomials",
+   "url": "https://arxiv.org/abs/2610.35287",
+   "statement": "For a lattice polytope P of dimension d, the h*-polynomial is defined by 1 + sum_{n>=1} |nP cap Z^d| t^n = h*_P(t)/(1-t)^{d+1}, and vol(P) = h*_P(1) is the normalized volume. Question 4.6: 'Does there exist an absolute constant c > 0 such that vol(P) <= c(b+1) for every lattice polytope P with h*_P(t) = 1 + a t^k + b t^{2k}, a >= 1, b >= 2, k >= 2?'",
+   "known": "vol(P) <= min{4k(b+1)-1, (8b^2)^b}. Examples with volume 4(b+1) exist for every k, so c >= 4. It is false without b >= 2: for b = 1 and k = 3^s there are examples of volume 9k. For k >= 2 the polytope is an empty simplex, i.e. a finite abelian subgroup of a torus. The author gets linear bounds independent of k (4(b+1) and 8b-2) in two structural cases; what remains is m <= 2k in his notation, and simplex-code cases with p = 2, k = 2^{r-2} and p = 3, k = 3^{r-1}.",
+   "why": "It is a question about finite subgroups of (Q/Z)^{d+1} in which every nonzero element has coordinate sum k or 2k, close to codes with two weights, and the author has reduced it to listed cases. First attack: for p = 2, 3 enumerate codes and groups with these heights to see whether vol/(b+1) grows with k (the ternary family at b = 1 suggests trying modifications with b >= 2); for the case m <= 2k, average the heights over cyclic subgroups. A family with unbounded ratio would answer no.",
+   "status_check": "Read the introduction and the remarks before and after the question. prior.py by number and on 'Scott inequality h*-polynomial trinomial': trackers, repositories and the word search show nothing; the GitHub issue search by number was refused. One web search (extracts only): only the paper itself. GitHub issue search answered only partly (rate limit); Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "40 abstracts read, all of the batch. The extraction script was run on all 40 papers and its output read; I opened parts of the text of 10 of them (6 closely), ran a keyword search over the text of 18, and opened parts of 5 related papers. Dropped after checks: Kalai's conjecture on intersecting triangulations (2610.39116), marked solved in Formal Conjectures (Palomar proof); Saegusa's trace-minimal conjecture (2610.36127), listed in a solved-conjectures repository (issue title only, not opened); the vertex-splitting conjecture (2610.41984), judged out of reach. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked); GitHub issue search was rate-limited for part of the queries."
+}
