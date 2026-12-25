@@ -98,6 +98,8 @@ The lists coincide in each case. For d = 5, 621,869 candidate sets T were tested
 
 Run: `pip install numpy scipy igraph; python3 classify.py 5` (about 14 minutes; dimension 4 takes seconds).
 
+Spot check of Theorems A and C (`python3 check_E.py .`): for 383 random full-dimensional 0/1 polytopes in dimension 3 and 291 in dimension 4, (E) on facets (tested by linear programming) held exactly when the ratio was 1, and every such polytope was 2-level. 13 of the 4-dimensional samples were 2-level without (E), so the converse of Theorem C is false.
+
 ## What remains uncertain
 
 * The non-symmetric classification for d >= 6 (the open remainder above), hence (i) for d >= 7.

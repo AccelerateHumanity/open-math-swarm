@@ -274,14 +274,16 @@ lemma int_formula {g p q a b : ℝ} (ha : 0 < a ∨ (a = 0 ∧ p = 0)) (hab : a 
   rw [j1, j2]; simp; ring
 
 /-- upper certificate -/
-lemma P_le_cert {s t m a b : ℝ} (hm : 0 ≤ m) (ha : 0 < a) (hab : a ≤ b) (hb : b < 1)
+lemma P_le_cert {s t m a b : ℝ} (hm : 0 ≤ m) (ha : 0 < a ∨ (a = 0 ∧ s = 0)) (hab : a ≤ b) (hb : b < 1)
     (h : 1 ≤ m^2 * (b - a) - s^2 * log (b / a) - t^2 * log ((1 - a) / (1 - b))) : P s t ≤ m := by
-  obtain ⟨i1, i2⟩ := int_formula (g := m^2) (p := s^2) (q := t^2) (Or.inl ha) hab hb
+  have ha0 : 0 ≤ a := by rcases ha with h | h; exacts [h.le, h.1.ge]
+  obtain ⟨i1, i2⟩ := int_formula (g := m^2) (p := s^2) (q := t^2)
+    (ha.imp_right fun h => ⟨h.1, by simp [h.2]⟩) hab hb
   refine P_le hm (h.trans ?_)
   rw [← i2]
-  refine le_trans ?_ (F_ge (a := a) (b := b) (sq_nonneg _) (sq_nonneg _) (sq_nonneg _) ha.le hab hb.le)
+  refine le_trans ?_ (F_ge (a := a) (b := b) (sq_nonneg _) (sq_nonneg _) (sq_nonneg _) ha0 hab hb.le)
   exact intervalIntegral.integral_mono_on hab i1
-    (ph_int (sq_nonneg _) (sq_nonneg _) (sq_nonneg _) ha.le hab hb.le) fun x _ => le_max_left _ _
+    (ph_int (sq_nonneg _) (sq_nonneg _) (sq_nonneg _) ha0 hab hb.le) fun x _ => le_max_left _ _
 
 /-- lower certificate -/
 lemma le_P_cert {s t m a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1)

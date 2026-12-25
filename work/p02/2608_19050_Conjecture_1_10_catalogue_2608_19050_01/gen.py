@@ -9,7 +9,7 @@ def logL(a,b):
     z=(b-a)*N//(b+a); return 2*z*hL(z*z//N,NT,0)//N
 def logU(a,b):
     z=(b-a)*N//(b+a)+1; return 2*z*hU(z*z//N+1,NT,0)//N+1
-def UP(M,S,A,B): return 0<A<=B<N and N**3+logU(A,B)*N**2+S*S*logU(N-B,N-A)<=M*M*(B-A)
+def UP(M,S,T,A,B): return (0<A or (A==0 and S==0)) and A<=B<N and N**3+S*S*(logU(A,B) if A else 0)+T*T*logU(N-B,N-A)<=M*M*(B-A)
 def LOW(M,S,T,A,B): return A<B<N and M*M*(A*B)<=S*S*N**2 and M*M*((N-A)*(N-B))<=T*T*N**2 and \
    M*M*(B-A)*N**2<=N**5+M*M*(A*B*(logL(A,B) if A else 0)+(N-A)*(N-B)*logL(N-B,N-A))
 def roots(m,s,t):
@@ -17,21 +17,22 @@ def roots(m,s,t):
     return (Bq-r)/(2*g),(Bq+r)/(2*g)
 def rat(M): return mpf(M)/N
 def out(m,s,t):
-    a,b=roots(m,s,t); return max(int(floor(a*N))-3,0),int(ceil(b*N))+3
+    a,b=roots(m,s,t); return max(int(floor(a*N))-300,0),int(ceil(b*N))+300
 J=86;K=2*J+4
 T=[(0,0,0,0,0,0),(N,N,0,0,0,0)]
 for k in range(2,K+1):
+    sw=(lambda x,y:(y,x)) if k==2 else (lambda x,y:(x,y))
     l0,u0=T[k-2][0],T[k-2][1]
     mu=sqrt(G(mpf(1),rat(u0)**2)); d=2
     while True:
-        U=int(ceil(mu*N))+d; a,b=out(rat(U),mpf(1),rat(u0)); a=max(a,1)
-        if UP(U,u0,a,b): break
-        d*=2
+        U=int(ceil(mu*N))+d; a,b=out(rat(U),*sw(mpf(1),rat(u0))); a=max(a,1) if k>2 else 0
+        if UP(U,*sw(N,u0),a,b): break
+        d*=2; assert d<2**35,k
     ml=sqrt(G(mpf(1),rat(l0)**2)); d=2
     while True:
-        L=int(floor(ml*N))-d; a2,b2=out(rat(L),mpf(1),rat(l0))
-        if LOW(L,N,l0,a2,b2): break
-        d*=2
+        L=int(floor(ml*N))-d; a2,b2=out(rat(L),*sw(mpf(1),rat(l0))); a2=0 if k==2 else a2
+        if LOW(L,*sw(N,l0),a2,b2): break
+        d*=2; assert d<2**35,k
     T.append((L,U,a,b,a2,b2))
 print("width",float(max(rat(t[1]-t[0]) for t in T)))
 rows=[]
@@ -50,7 +51,8 @@ for j in [0]+list(range(2,J)):
     c,e=dcert(rat(T[j][0])); 
     if j: 
         while c*e>T[j][0]**2: c-=1
-    assert SH(T[j][0],c,e),j
+    dd=1000
+    while not SH(T[j][0],c,e): e-=dd; dd*=2
     n=st
     while not all(2*T[x+j+1][1]<=2*T[x][0]+c+e for x in (n,n+1)): n+=1
     cs=[]

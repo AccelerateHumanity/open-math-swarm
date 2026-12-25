@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 3 of arXiv:2610.09990: (i) for centrally symmetric P in R^d, vol(P)vol(P^o) = 2^d F(P)/(d!)^2 iff P is a Hanner polytope; (ii) for full-dimensional P in R^d, vol(P)vol((P-P)^o) = F(P)/(d!)^2 iff P is a Hanner polytope or a face of one (up to invertible linear/affine maps; F = number of complete flags).",
+ "verdict": "partial",
+ "confidence": 0.92,
+ "complete_argument": false,
+ "summary": "Conjecture not settled. Proved by hand: (A) equality in (1) holds iff every affine function on a face of P extends to P with the same range (E), equivalently (P-P) cap lin(F) = F-F for all faces F. (B) Hence Hanner polytopes and all their faces attain equality (the 'if' direction of both parts). (C) (E) implies P is 2-level; proof by induction on codim of the intersection of two facets, using that codimension-3 faces lie in at most 4 facets. (D) If (ii) holds in dimension d-1 then (i) holds in dimension d: such a symmetric P has the disjoint-faces property, so it is Hanner by theorems of Hanner (1956) and Hansen-Lima (1981), which were cited from search extracts only. Computer enumeration (floating point, exhaustive given A and C): (ii) holds for d<=5 (2, 5, 13, 34 types for d=2..5, equal to the lists of Hanner faces), hence (i) for d<=6. Open remainder: show that a non-centrally-symmetric polytope with (E), all of whose proper faces are faces of Hanner polytopes, is a Cartesian product or a join. Prior-art search was incomplete: Zenodo, Palomar and Semantic Scholar unreachable, several GitHub searches rate-limited.",
+ "lean_status": "none",
+ "writeup_path": "work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/writeup.md",
+ "next_step": "Prove the open remainder: a non-symmetric polytope with property (E) whose proper faces are all faces of Hanner polytopes is a product or a join. Then formalize; check the original statements of Hanner 1956 and Hansen-Lima 1981.",
+ "references": [
+  "arXiv:2610.09990",
+  "O. Hanner, Intersections of translates of convex bodies, Math. Scand. 4 (1956)",
+  "A. B. Hansen, A. Lima, The structure of finite dimensional Banach spaces with the 3.2. intersection property, Acta Math. 146 (1981)",
+  "A. Lima, Intersection properties of balls in spaces of compact operators, Ann. Inst. Fourier 28 (1978)"
+ ]
+}
