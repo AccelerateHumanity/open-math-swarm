@@ -1,0 +1,49 @@
+{
+  "read": "All 20 catalogue statements in batch c038 read. 5 papers opened (2610.34300, 2610.37356, 2611.11574, 2611.12152, 2611.05000); the relevant sections read in full text. Sources that could not be opened: Zenodo, the Palomar registry and Semantic Scholar (host blocked); the-omega-institute/trureturing issues (no GitHub access); GitHub search was partly rate-limited.",
+  "dropped": {
+    "2610.37356-01 (Givens-Moll question)": "Answered negatively in the source paper itself: T_971(388) is not simple.",
+    "2611.12152-01 (super-positivity, turning points)": "The GitHub repository hapybeing/sheth-voo-conjecture-1-5-proof claims a complete resolution, and lefttosolve2/open-math-agents has several merged PRs. Part (1) also follows easily, because the weight (log t)^{2m} concentrates where theta > 0.",
+    "deep conjectures (2611.21447 q1, 2611.17706 x2, 2611.12724, 2611.11389, 2611.10478 x3, 2611.09192 x3, 2610.35559 x3)": "Famous problems or far beyond a one-day attack."
+  },
+  "candidates": [
+    {
+      "source_id": "2611.11574",
+      "label": "Conjecture 3.18 (catalogue 2611.11574-02)",
+      "title": "On the Δ-primitive squares conjecture",
+      "url": "https://arxiv.org/abs/2611.11574",
+      "statement": "For n >= 1, a Δ-triple for n is a triple (x,y,z) of positive divisors of n with 1<x<y<=z<sqrt(n) and n/x - x = (n/y - y) + (n/z - z). For odd k, let (2+sqrt3)^k = u_k + v_k sqrt3, t_k = u_k/2, and (1+sqrt3)(2+sqrt3)^{(k-1)/2} = rho_k + sigma_k sqrt3, N_k = 3 t_k v_k = 3 t_k rho_k sigma_k. Then (t_k, rho_k^2, 3 sigma_k^2) = (t_k, 2t_k-1, 2t_k+1) is a Δ-triple for N_k^2. Conjecture 3.18: for every odd prime p, the only Δ-triple for N_p^2 is (t_p, rho_p^2, 3 sigma_p^2).",
+      "known": "Paper: verified for every odd prime p<=71 and for p in {79,89,97,101,103,107,109,137,139}. It fails for composite k (N_9^2 and N_15^2 have extra triples). The conjecture implies an affirmative answer to Problem 3.13 (N_p^2 is Δ-primitive). Our computation fully factored t_p, rho_p, sigma_p (sympy) and enumerated all divisors d<N_p of N_p^2 (up to 2.4M values of h=N^2/d-d for p=131). We searched for h_x = h_y + h_z with a mod-2^64 hash plus an exact check. The only triple is the trivial one for p = 73, 83, 113, 127, 131, 149, 151, 157. So the conjecture now holds for every odd prime p <= 157.",
+      "why": "The finite checks are easy, but a proof for all p seems to need control of every divisor of N_p^2, which has essentially random factorization. A counterexample looks unlikely: no extra triple appears for any prime p<=157. The first attack: write the equation as a Pell-type condition. With x=t-type divisors coprime splitting, the identity becomes N^2(1/x-1/y-1/z) = x-y-z. Try to show that any triple forces x*y*z to share the structure of the unit (2+sqrt3)^p, maybe via the elliptic-curve encoding of the companion paper 2611.14803. Realistically this is a long shot. More computation (p up to about 250, limited by factoring) is cheap but settles nothing.",
+      "status_check": "prior.py --arxiv 2611.11574 (no trackers or repositories; GitHub issue search was rate-limited). The catalogue lists the-omega-institute/trureturing issue 34232, 'Research unit' (open), which we could not read. WebSearch found only the paper and the companion arXiv 2611.14803 (Schvöllner, rational Δ-triples on elliptic curves); neither settles it, judging from extracts only. Still open as far as we found.",
+      "tractability": 1,
+      "interest": 3,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2611.05000",
+      "label": "Conjecture 1, eq. (1.16), case k=1 (catalogue 2611.05000-01)",
+      "title": "Almost primes in short intervals and averages of long Dirichlet polynomial approximations to (ζ'/ζ)^k",
+      "url": "https://arxiv.org/abs/2611.05000",
+      "statement": "Let k in N, Y=Y(T)>=1, fixed 0<ξ<1 (for k=1,2 also fixed 0<ξ<c<=1), θ_{k,c}=k-1 for k>=3 and 1+c for k=1,2. For T>1, Re z1>0, z=z1-z2 with |Im z|,|Im z2|<=Y and 0<-Re z2, Re z <= 3/log T: (1/T)∫_0^T (ζ'/ζ(1/2+it+z1))^k (ζ'/ζ(1/2-it-z2))^k dt = (1/(k!^2 (2πi)^{2k})) ∮_{C_u^k}∮_{C_v^k} T^{(Σu_j-Σv_l)/2} Π_{j,l}(v_l-u_j-z) Π_{i<j}(u_i-u_j)^2 Π_{i<j}(v_i-v_j)^2 (Σ1/u_j+Σ1/(v_l-z)-(log T)/2)^k (Σ1/(u_j+z)+Σ1/v_l+(log T)/2)^k z^{-k^2} Π u_j^{-k}du_j Π v_l^{-k}dv_l + O((log T)^{2k-1+ξ}(1+min(|z|,1)log T)^{-θ_{k,c}}), with C_u around 0 and -z, C_v around 0 and z.",
+      "known": "Stated as a conjecture. The authors say it comes from differentiating the CFZ shifted ratios conjecture, which would even give error O(T^{-1/2+ε}(log T)^{2k}). It is used as a hypothesis for the main theorems. Our computation (sympy residues) gives the k=1 main term exactly as (1-T^{-z})/z^2. This depends only on z and log T and has no arithmetic factor.",
+      "why": "For k=1 and |Im z| = 1 (allowed, since Y>=1), the error term is (log T)^{ξ-c} = o(1). The ratios conjecture (Conrey-Snaith) predicts the average (ζ'/ζ)'(1+z) + T^{-z}ζ(1+z)ζ(1-z)A(z) + ... with arithmetic terms. Already (ζ'/ζ)'(1+i) = -1.1496+0.0877i differs from the polar part 1/i^2 = -1 by about 0.17. So Conjecture 1 as worded contradicts the ratios conjecture it is said to follow from, in the range |z| >= 1. A rigorous refutation needs the LHS unconditionally or under RH. The attack: under RH, use the Montgomery / Goldston-Gonek-Montgomery explicit formula to evaluate the k=1 shifted mean of ζ'/ζ at distance ~1/log T from the line with an imaginary shift of size 1. That is pair-correlation information with Fourier support |α|<1, which RH gives, including lower-order prime terms. Then show that the constant term differs from the conjectured main term. Likely outcome: a disproof conditional on RH, or a note that the conjecture needs Y = o(1)-type restrictions. Another group has a preregistered attempt (trureturing issue 31339), so this may already be in progress.",
+      "status_check": "prior.py was not run with --arxiv for this one (rate limit). The catalogue lists the-omega-institute/trureturing issue 31339 (open, 2026-11-17), 'refute Baluyot-Conrey-Irfan-Snaith Conjecture 1 ... already for k=1 ...'. We could not open it (no repository access). WebSearch on the paper title and authors with 'counterexample' found nothing beyond the paper.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 10
+    },
+    {
+      "source_id": "2610.34300",
+      "label": "Conjecture 5 (catalogue 2610.34300-01; Bartholdi's conjecture)",
+      "title": "Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess",
+      "url": "https://arxiv.org/abs/2610.34300",
+      "statement": "For k>=2 let N_C(k) be the order of x modulo the trinomial x^k+x+1 over F_2, i.e. the least m>=1 with x^k+x+1 | x^m - 1 in F_2[x] (by Theorem 2 of the paper this is the period of recurrence (C)). Conjecture 5: N_C(2^j - 1) = 2^{N_C(j)} - 1 for all j>=2.",
+      "known": "Bartholdi (Lamps, factorizations and finite fields, 1999) checked it for j<=16 and proved that N_C(2^j-1) divides 2^{N_C(j)}-1. The paper proves this again with the Frobenius operator σ and the s^j+s+1 annihilator. The missing part is that x has no smaller order in F_2[x]/(x^{2^j-1}+x+1).",
+      "why": "This has been open since 1999, so tractability is low. The σ-module argument already shows that the least d with x^{2^d}=x is ord(m) for the σ-annihilator m | s^j+s+1. The open part is that the multiplicative order is the full 2^M - 1 and not a proper divisor of a form other than 2^d-1. This is a primitivity-type statement that seems to need the factorization of 2^M-1. A computer counterexample for j>=17 would need orders of factors of a trinomial of degree 131071 or more, with M = N_C(17) huge, which is out of reach. We list it only for completeness.",
+      "status_check": "prior.py --arxiv 2610.34300: the GitHub hits concern other parts of the paper (Remark 20, Conjecture 23, the capture conjecture), not Conjecture 5. Searching the words was rate-limited. WebSearch for 'Bartholdi conjecture order x^(2^j-1)+x+1 proved' found no proof.",
+      "tractability": 1,
+      "interest": 5,
+      "lean_difficulty": 7
+    }
+  ]
+}

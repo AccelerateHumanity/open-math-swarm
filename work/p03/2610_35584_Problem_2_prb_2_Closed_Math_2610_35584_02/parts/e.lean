@@ -49,7 +49,7 @@ lemma scales {p a : ℝ} (hp : 1 ≤ p) (ha : a < 1) :
       _ = _ := by rw [hAD, mul_comm]
   have hone : ∀ (ρ : ℝ≥0∞) (k : ℕ), 1 ≤ 2⁻¹ ^ k * ρ ↔ 2 ^ k ≤ ρ := by
     intro ρ k
-    rw [ENNReal.inv_pow, ← ENNReal.div_eq_inv_mul, ENNReal.le_div_iff_mul_le (by simp) (by simp),
+    rw [← ENNReal.inv_pow, ← ENNReal.div_eq_inv_mul, ENNReal.le_div_iff_mul_le (by simp) (by simp),
       one_mul]
   refine ⟨1 + (1 - D)⁻¹ * A + (1 - D)⁻¹, ?_, ?_⟩
   · refine ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨by simp, ?_⟩, hg2⟩
@@ -223,8 +223,8 @@ lemma PG_diff (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) {u : ℝ} (hu : 0 < u
     rw [wt, hwe]
     exact min_eq_right (by rw [ENNReal.ofReal_le_one]; exact hw.le)
   rw [hwt, ← ofReal_norm, ← ofReal_norm (G x), e2, ← ENNReal.ofReal_mul (norm_nonneg _),
-    ← ENNReal.ofReal_mul (by norm_num),
     ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ 2 / u by positivity),
+    ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ 2 by norm_num),
     ← ENNReal.ofReal_add (by positivity) (by positivity)]
   apply ENNReal.ofReal_le_ofReal
   set r := ‖ψ (x + h) - ψ x - G x h‖ with hr

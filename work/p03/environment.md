@@ -8,3 +8,8 @@
 - Workflow tool: available. The script starts at most 8 agents at once, and all 8 scouts started together.
 - Checker tests: all 9 cases as expected, 5 min 18 s on a cold file cache while 8 agents were running.
 - Pushing to the branch cloud/p03 works.
+- Measured over more than an hour: 8 agents really run at once. The limit is the script's own setting (LIMIT = 8); the
+  machine keeps up (load 2 to 10 on 4 CPUs). Memory reached its tightest when a Lean job (7 to 9 GB resident,
+  much of it shared file mappings) ran beside another; at least 10 GB stayed available.
+- The container restarted once, 24 minutes in. The workflow resumed from its journal and finished work was kept;
+  the agents that were running at that moment were continued.

@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2609_13361_Question_7_6_28f00c7f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2609.13361, Question 7.6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2609_13361_Question_7_6_28f00c7f (4.6s)\nwarning: Swarm/Cown_arXiv_2609_13361_Question_7_6_28f00c7f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2609_13361_Question_7_6_28f00c7f:irArts\nwarning: Swarm/Cown_arXiv_2609_13361_Question_7_6_28f00c7f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (α : Type) (M : Matroid α),\\n  M.E.Finite →\\n    Swarm.IsConnected M →\\n      ∀ (g : Nat) (C : Fin g → Set α), Swarm.IsCircuitSystem M C → Function.Injective (Swarm.uniqueUnion C)\",\"Swarm.IsConnected : {α : Type u_1} → Matroid α → Prop := fun {α} M =>\\n  ∀ (x : α),\\n    Set.instMembership.mem M.E x →\\n      ∀ (y : α),\\n        Set.instMembership.mem M.E y →\\n          Ne x y → Exists fun D => And (M.IsCircuit D) (And (Set.instMembership.mem D x) (Set.instMembership.mem D y))\",\"Swarm.IsCircuitSystem : {α : Type u_1} → Matroid α → {g : Nat} → (Fin g → Set α) → Prop := fun {α} M {g} C => And (Swarm.IsCycleSystem M C) (∀ (i : Fin g), M.IsCircuit (C i))\",\"Swarm.IsCycleSystem : {α : Type u_1} → Matroid α → {g : Nat} → (Fin g → Set α) → Prop := (no value)\",\"Swarm.uniqueUnion : {α : Type u_1} → {ι : Type u_2} → (ι → Set α) → Set ι → Set α := fun {α} {ι} C S =>\\n  { Mem := fun e => ExistsUnique fun i => And (Set.instMembership.mem S i) (Set.instMembership.mem (C i) e) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (α : Type) (M : Matroid α),\n  M.E.Finite →\n    Swarm.IsConnected M →\n      ∀ (g : Nat) (C : Fin g → Set α), Swarm.IsCircuitSystem M C → Function.Injective (Swarm.uniqueUnion C)",
+   "Swarm.IsConnected : {α : Type u_1} → Matroid α → Prop := fun {α} M =>\n  ∀ (x : α),\n    Set.instMembership.mem M.E x →\n      ∀ (y : α),\n        Set.instMembership.mem M.E y →\n          Ne x y → Exists fun D => And (M.IsCircuit D) (And (Set.instMembership.mem D x) (Set.instMembership.mem D y))",
+   "Swarm.IsCircuitSystem : {α : Type u_1} → Matroid α → {g : Nat} → (Fin g → Set α) → Prop := fun {α} M {g} C => And (Swarm.IsCycleSystem M C) (∀ (i : Fin g), M.IsCircuit (C i))",
+   "Swarm.IsCycleSystem : {α : Type u_1} → Matroid α → {g : Nat} → (Fin g → Set α) → Prop := (no value)",
+   "Swarm.uniqueUnion : {α : Type u_1} → {ι : Type u_2} → (ι → Set α) → Set ι → Set α := fun {α} {ι} C S =>\n  { Mem := fun e => ExistsUnique fun i => And (Set.instMembership.mem S i) (Set.instMembership.mem (C i) e) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

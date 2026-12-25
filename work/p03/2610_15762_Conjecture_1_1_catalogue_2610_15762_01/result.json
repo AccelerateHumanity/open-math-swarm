@@ -1,0 +1,14 @@
+{
+ "statement": "Dagar, arXiv:2610.15762, Conjecture 1.1: let n>=2, l>=2, O the ring of integers of a non-archimedean local field with uniformiser ϖ, O_l=O/ϖ^l O, and χ_1,...,χ_n complex characters of O_l^×. Then B(χ_1,...,χ_n)=Ind_{B_n}^{GL_n(O_l)} χ, χ(b)=∏χ_i(b_ii), is irreducible iff the restrictions of the χ_i to 1+ϖ^{l-1}O_l are pairwise distinct; equivalently c(χ_iχ_j^{-1})=l for all i<j.",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "True for all n,l>=2. By Mackey, count double cosets BgB with χ(b)=χ(b') whenever b,b' in B and bg=gb'. IF: for g not in B choose a below-diagonal entry g_ij=ϖ^m u of minimal valuation and, among those, with i-j maximal. With t=ϖ^{l-1-m}u^{-1}c, b=1+t g E_ji and b'=1+t E_ji g satisfy bg=gb', are upper triangular by the choice of (i,j), and have diagonal entry 1+ϖ^{l-1}c at place i (resp. j) and 1 elsewhere, so χ(b)=χ_i(1+ϖ^{l-1}c) and χ(b')=χ_j(1+ϖ^{l-1}c) differ for some c. No Bruhat decomposition is needed. ONLY IF: if χ_i=χ_j on the last layer (i<j), g=1+ϖ^{l-1}E_ji is not in B, and bg=gb' forces b'_ii/b_ii=w in U^{l-1}, b'_jj/b_jj=w^{-1}, other diagonal entries equal, so χ(b)=χ(b') and dim End>=2. Lean proof accepted, using Mathlib's local fields and Representation.ind, for both forms. Brute force over GL_2(Z/4), GL_2(Z/9), GL_2(Z/25), GL_3(Z/4) agrees. No prior proof found, but issue the-omega-institute/trureturing #30735 preregisters one; its body and comments could not be opened. Zenodo, Palomar and Semantic Scholar were not searchable. The 'if' part may be known to specialists through Hill's theory of regular characters.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_15762_Conjecture_1_1_57b01b78",
+ "lean_mode": "proof",
+ "lean_path": "work/p03/2610_15762_Conjecture_1_1_catalogue_2610_15762_01/solution.lean",
+ "writeup_path": "work/p03/2610_15762_Conjecture_1_1_catalogue_2610_15762_01/writeup.md",
+ "references": ["arXiv:2610.15762", "arXiv:2611.35876", "arXiv:1704.05575", "arXiv:1704.03661", "https://github.com/the-omega-institute/trureturing/issues/30735"],
+ "next_step": "Open trureturing issue #30735 and search Zenodo, Palomar and Semantic Scholar from a machine that reaches them, before claiming priority."
+}

@@ -1,5 +1,8 @@
 import Mathlib
 
+set_option linter.all false
+set_option linter.deprecated false
+
 namespace Swarm
 
 open MeasureTheory Metric Set Filter Topology

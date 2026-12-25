@@ -103,8 +103,11 @@ lemma diff (hx : Function.Injective x) (hT : IsTri x T) (hT1 : IsTri x T1) (ht :
   by_cases c1 : Wit x T p q r s <;> by_cases c2 : Wit x T1 p q r s <;>
     by_cases c3 : Wit' x t' a b c d <;> by_cases c4 : Wit' x t a b c d <;>
     first
-    | (exfalso; tauto)
-    | simp [ind, c1, c2, c3, c4]
+    | (simp [ind, c1, c2, c3, c4]; done)
+    | (exfalso; simp [c1, c2, c3, c4] at k1; done)
+    | (exfalso; simp [c1, c2, c3, c4] at k2; done)
+    | (exfalso; simp [c1, c2, c3, c4] at k3; done)
+    | (exfalso; simp [c1, c2, c3, c4] at k4; done)
 
 /-- the symmetry: the identity (type A) or the central symmetry (type B) -/
 structure IsSym (x : V → ℕ) (ν : V → V) : Prop where
@@ -172,11 +175,15 @@ lemma apex_unique (hx : Function.Injective x) (ht : IsTri x t) {p r a b : V} (h1
   obtain ⟨x', hx', hc, hm⟩ := rebase x hx r
   have ht := cyc_congr hc ht
   rw [← hc] at ha hb
-  have n1 := nc ht h2 h3
-  have n2 := nc ht h1 h4
-  have := hm a; have := hm b; have := hm p
+  have ha' : x' r < x' a ∧ x' a < x' p := by
+    have := hm a; have := hm p; unfold Cyc at ha; omega
+  have hb' : x' r < x' b ∧ x' b < x' p := by
+    have := hm b; have := hm p; unfold Cyc at hb; omega
+  obtain ⟨-, -, -, -, -, n1, -⟩ := nc ht h2 h3
+  obtain ⟨n2, -, -, -, -, n3, -⟩ := nc ht h1 h4
+  obtain ⟨-, -, -, -, n4, n5, n6, n7⟩ := nc ht h2 h3
   apply hx'
-  unfold Cyc at ha hb
+  clear ha hb hm hc
   omega
 
 /-- in the self-symmetric case both diagonals are fixed -/
@@ -190,10 +197,8 @@ lemma same_other (hx : Function.Injective x) (hν : IsSym x ν) (ht : IsTri x t)
       refine apex_unique hx ht (r := r) (p := p) ?_ ?_ h3 h4 ?_ hQ.2
       · rw [← h, hi]; exact h1
       · rw [← h', hi]; exact h2
-      · rw [← h, ← h', hν.inv, hν.cyc, h, ← h', ← h, hν.inv]
-        have := hQ.1
-        rw [← h, ] at this
-        exact this
+      · have := (hν.cyc p q r).2 hQ.1
+        rwa [h, h'] at this
     exact Or.inr ⟨e, by rw [← e, hν.inv]⟩
 
 lemma flip_iff (ht' : IsTri x t') {p q r s : V} (h : Flip x t t' p q r s) (u v : V) :

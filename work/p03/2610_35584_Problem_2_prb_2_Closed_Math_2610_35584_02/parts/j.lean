@@ -119,6 +119,7 @@ lemma apply_single_enorm_le (l : E d →L[ℝ] ℂ) (i : Fin d) :
   refine ENNReal.ofReal_le_ofReal ?_
   simpa using l.le_opNorm (EuclideanSpace.single i 1)
 
+set_option maxHeartbeats 1000000 in
 lemma IsWeakGrad.wg {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad ψ g) :
     WG volume ψ (opG g) := by
   refine ⟨h.1, ?_, fun φ hφ hc v => ?_⟩
@@ -127,8 +128,9 @@ lemma IsWeakGrad.wg {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGr
       have := (h.2 i).1
       rw [locallyIntegrable_iff] at this ⊢
       intro K hK
-      exact (ContinuousLinearMap.smulRightL ℝ (E d) ℂ
-        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)).integrable_comp (this K hK)
+      let T : ℂ →L[ℝ] (E d →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ (E d) ℂ
+        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)
+      exact T.integrable_comp (this K hK)
     exact locallyIntegrable_finsetSum _ fun i _ => h1 i
   · have hv : ∀ x, ((fderiv ℝ φ x v : ℝ) : ℂ) * ψ x =
         ∑ i, ((v i : ℝ) : ℂ) * (((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x) := by

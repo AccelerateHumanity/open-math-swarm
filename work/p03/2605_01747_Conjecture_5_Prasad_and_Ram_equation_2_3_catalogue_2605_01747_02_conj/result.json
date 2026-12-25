@@ -1,0 +1,4 @@
+{"statement": "Conjecture 5 (Prasad-Ram), eq. (2.3) of arXiv:2605.01747: for every T in M_{3m}(F_q), sigma^T_{(m,m,m)} = q^{m^2-m} sum_{|j|=3m} q^{(1/3)(sum C(j_i,2) - g(j))} Y^T_j omega^{j2+2j3}.",
+ "verdict": "ill_posed", "confidence": 0.95, "complete_argument": true,
+ "summary": "False as printed for every q at m=1. For T = nilpotent Jordan block J3: the only invariant subspaces are ker T^d, so Y_j = 1 for all j; sigma = q^2 (lines spanned by cyclic vectors); the ten-term right side equals q. For T with 3 distinct eigenvalues: sigma = (q-1)^2, right side (q-1)^2/q. The paper's remark that the exponents are non-negative fails at j=(1,1,1). Brute force supports the corrected prefactor q^{m(m+1)/2} (m<=2 a few dozen matrices at q=2, regular nilpotent up to m=3, all T for m=1, q=2); the corrected identity is not proved.",
+ "lean_status": "draft", "lean_mode": "disproof", "lean_path": "draft.lean", "writeup_path": "writeup.md"}

@@ -81,7 +81,7 @@ lemma slob_finite {f : E d → ℂ} (hd : 1 ≤ d) (hf : ContDiff ℝ (⊤ : ℕ
       (rr_pos 0)) ?_
     refine ENNReal.mul_ne_top (ENNReal.mul_ne_top (two_rpow_ne_top q) (by simp)) ?_
     rw [← lp_rpow hp hpt hfm]
-    exact ENNReal.rpow_ne_top_of_nonneg hq0.le (hf.continuous.memLp_of_hasCompactSupport hc).2.ne
+    exact ENNReal.rpow_ne_top_of_nonneg hq0.le (hf.continuous.memLp_of_hasCompactSupport hc).ne
   -- the near part
   obtain ⟨R, hR⟩ := hc.isCompact.isBounded.subset_ball (0 : E d)
   have hf0 : ∀ x, x ∉ ball (0 : E d) R → f x = 0 := fun x hx => by
@@ -129,7 +129,7 @@ lemma slob_finite {f : E d → ℂ} (hd : 1 ≤ d) (hf : ContDiff ℝ (⊤ : ℕ
     intro j
     rw [zero_add]
     calc _ ≤ ((2 : ℝ≥0∞) ^ b) ^ j * ∫⁻ h in ball (0 : E d) (rr j), ENNReal.ofReal (rr j) ^ q * c := by
-          gcongr ?_ * ?_
+          refine mul_le_mul_right ?_ _
           refine setLIntegral_mono' measurableSet_ball fun h hh => (hmod h (hr01 j hh)).trans ?_
           gcongr
           rw [← ofReal_norm]
@@ -157,11 +157,11 @@ lemma aux_finite (hd : 1 ≤ d) {σ : ℝ} (h0 : 0 ≤ σ) (h1 : σ < 1) {p : �
   induction m with
   | zero =>
     intro f hf hc
-    exact ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc).2,
+    exact ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc),
       slob_finite hd hf hc h0 h1 hp⟩
   | succ m ih =>
     intro f hf hc
-    refine ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc).2, ?_⟩
+    refine ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc), ?_⟩
     refine lt_of_le_of_lt (iInf₂_le _ (isWeakGrad_smooth hf)) ?_
     refine ENNReal.sum_lt_top.2 fun i _ => ih ?_ ?_
     · exact (hf.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).clm_apply contDiff_const
@@ -195,7 +195,7 @@ lemma aux_smul {σ : ℝ} {p : ℝ≥0∞} {c : ℂ} (hc : c ≠ 0) (m : ℕ) :
         ‖z.1 - z.2‖ ^ ((d : ℝ) / p.toReal + σ)) =
         ‖c‖ • fun z : E d × E d => ‖f z.1 - f z.2‖ / ‖z.1 - z.2‖ ^ ((d : ℝ) / p.toReal + σ) := by
       ext z
-      simp only [Pi.smul_apply, ← smul_sub, norm_smul, smul_eq_mul, mul_div_assoc]
+      simp only [Pi.smul_apply, smul_eq_mul, ← mul_sub, norm_mul, mul_div_assoc]
     rw [this]
     refine eLpNorm_const_smul_le.trans (le_of_eq ?_)
     rw [← ofReal_norm, norm_norm, ofReal_norm]
