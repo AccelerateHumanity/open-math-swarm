@@ -1,0 +1,42 @@
+name: earlier-solutions-search
+# Looks through public repositories that collect solutions of open problems for the source papers of our results.
+on:
+  push:
+    branches: ['search/repos']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 plan.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shards
+          path: shards.json
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        i: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: shards
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+      - run: python3 scan.py ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hits-${{ matrix.i }}
+          path: hits-*.json
