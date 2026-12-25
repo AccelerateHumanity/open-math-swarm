@@ -7,7 +7,7 @@
    "tractability": 0.5,
    "confidence": 0.9,
    "lean_status": "none",
-   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/no_progress/ErdosProblems_766.md",
+   "writeup_path": "work/q08/triage/no_progress/ErdosProblems_766.md",
    "summary": "Not settled. No formalization flaw found, but `answer` is a free placeholder, so only an explicit formula would count. A pull request (open-math-agents 263900, open or closed state not checked; header, definitions and final theorem read, not compiled) proves the Theta statement with answer = floor(n/2) times the largest row width of an array avoiding the dense rectangles, encoded as an inclusion-exclusion table. In my judgement this re-encodes the extremal problem; its header says that simple growth exponents remain open. By hand: the first nonempty case is f_1(n;5,6) = Theta(n^{3/2}) (K_{2,3} above, girth-5 graphs below). In general the elementary bounds n^{2-1/floor(k/2)} and n^{2-(k-2)/(l-1)} do not match, e.g. exponents 7/4 and 8/5 for (k,l)=(8,16). Sources not opened: erdosproblems.com, the 1964 paper, Palomar, Zenodo; several GitHub searches were rate-limited.",
    "references": [
     "https://github.com/lefttosolve2/open-math-agents/pull/263900",
@@ -22,7 +22,7 @@
    "tractability": 0,
    "confidence": 0.93,
    "lean_status": "none",
-   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/no_progress/ErdosProblems_766.md",
+   "writeup_path": "work/q08/triage/no_progress/ErdosProblems_766.md",
    "summary": "Not settled, and it contains a famous open problem. For k>=5, a=floor(k/2), b=k-a and l=ab=floor(k^2/4), minExtremalNumber n k l = ex(n;K_{a,b}) for all large n: K_{a,b} is the only bipartite graph with k vertices and l edges, non-bipartite G have ex(n;G) >= floor(n^2/4), and ex(n;K_{a,b}) = o(n^2). So an explicit answer must give the order of ex(n;K_{t,t}) for every t>=3, including K_{4,4} (k=8, l=16), where I found only the bounds n^{5/3} and n^{7/4}. An open pull request (open-math-agents 264558; header, definitions and final theorem read, not compiled) proves the statement with an answer that counts, by an inclusion-exclusion table, the j for which pattern-free graphs with j+1 edges exist. In my judgement this restates the extremal number; its header says that simple growth exponents remain open. Sources not opened: erdosproblems.com, the 1964 paper, Palomar, Zenodo; several GitHub searches were rate-limited.",
    "references": [
     "https://github.com/lefttosolve2/open-math-agents/pull/264558",

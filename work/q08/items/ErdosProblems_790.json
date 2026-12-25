@@ -8,8 +8,8 @@
    "confidence": 0.94,
    "lean_status": "draft",
    "lean_mode": "answer",
-   "lean_path": "/home/user/open-math-swarm/work/q08/lean/ErdosProblems_790/bridge_draft.lean",
-   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/ErdosProblems/790.md",
+   "lean_path": "work/q08/lean/ErdosProblems_790/bridge_draft.lean",
+   "writeup_path": "work/q08/triage/ErdosProblems/790.md",
    "summary": "The order is l(n) = Theta(n/(log n)^2). Lower bound: Samuel Korsky (September 2026). Matching upper bound: public repository Ghuffy1/erdos790-jsp (manuscript dated 12 November 2026, credited there to Ghuffy1, JENW1N, H0W4RD-dev and lkruer), with a Lean theorem Erdos790.matching_order. Its definitions have the same mathematical content as the formal target (its l is the supremum of guaranteed sizes, which equals the findGreatest here). We read the manuscript's upper-bound argument and found no error, checking the constants of its random-offset step only roughly; we read the Lean statements and final assembly and found no sorry or axiom declaration by text search. We did not build that Lean code: the successful build and kernel replay are reported by its authors' logs. Our draft compiles without sorry but is only conditional: it assumes the two-sided bound and derives the target with answer n/(log n)^2. No external referee acceptance is known to us. Not opened: erdosproblems.com, Korsky's PDF, prize PR 5573, goldbach-proofs issue 7490, Palomar, Zenodo; GitHub issue search was rate-limited.",
    "references": [
     "https://github.com/Ghuffy1/erdos790-jsp",
@@ -26,7 +26,7 @@
    "tractability": 8,
    "confidence": 0.97,
    "lean_status": "none",
-   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/ErdosProblems/790.md",
+   "writeup_path": "work/q08/triage/ErdosProblems/790.md",
    "summary": "Already settled, answer no: Korsky's bound l(n) >> n/(log n)^2 rules out l(n) < n^(1-c) for every fixed c > 0. Lean proofs are linked in formal-conjectures PR 9146 (miraleung) and in Open Math Agents 4142. We read the PR diff and the final theorem statements of the linked proof, but did not build it.",
    "references": [
     "https://github.com/google-deepmind/formal-conjectures/pull/9146",
@@ -42,7 +42,7 @@
    "tractability": 8,
    "confidence": 0.97,
    "lean_status": "none",
-   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/ErdosProblems/790.md",
+   "writeup_path": "work/q08/triage/ErdosProblems/790.md",
    "summary": "Already settled, true: it follows from Korsky's bound l(n) >> n/(log n)^2. Lean proofs are linked in formal-conjectures PR 9146 (miraleung) and in Open Math Agents 4146. We read the PR diff and the final theorem statements of the linked proof, but did not build it.",
    "references": [
     "https://github.com/google-deepmind/formal-conjectures/pull/9146",

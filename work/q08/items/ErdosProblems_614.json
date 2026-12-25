@@ -1,5 +1,25 @@
-{"problems":[{"file":"ErdosProblems/614.lean","target":"Erdos614.erdos_614","verdict":"partial","tractability":0.5,"confidence":0.9,"lean_status":"none",
-"summary":"Not settled in general. With H the complement of G, f(n,k)=C(n,2)-M(n,k), M = max edges of an n-vertex H with no (k+2)-set inducing min degree >=2. For k=2 this is exactly C(n,2)-ex(n,C_4), so a full explicit answer would determine ex(n,C_4) (well-known open). Partial result, written proof, not Lean-checked: with d=n-k-1 there is a non-explicit k0 such that for all k>=k0 and k+1<=n<=2k, f(n,k)=dk+C(d,2). This is sharp: for k>=3 and every n>=2k+1, f(n,k)<=dk+C(d,2)-1 (K_{k+1} and C_k joined by an edge, in the complement, plus pendant vertices). SAT computations (no stored certificates) give the formula for all 2<=k<=7, k+2<=n<=2k, and value one smaller at n=2k+1 for 2<=k<=6. Prior work: Open Math Agents PR 285936 (only its description was readable) gives the same formula for n up to about 1.28k, for every k, plus a finite inclusion-exclusion sum elsewhere; I read that sum as a computation procedure, not a closed determination. Could not open: erdosproblems.com, [FRS97], Goldbach entry L-erdos-p614 (a possibly weaker module was accepted there), Palomar, Zenodo, the PR's files and reviews (add_repo refused twice); GitHub issue search was partly rate limited. No novelty claimed.",
-"references":["https://github.com/lefttosolve2/open-math-agents/pull/285936","https://github.com/lefttosolve2/open-math-agents/pull/273871","https://www.erdosproblems.com/614 (not opened)","https://www.goldbach.tech/api/v1/tasks/L-erdos-p614 (not opened)"],
-"next_step":"Independent review of the write-up; make k0 explicit or prove the formula for all k>=2 and n<=2k (data support it); read the files and reviews of PR 285936 and the Goldbach module.",
-"writeup_path":"/home/user/open-math-swarm/work/q08/triage/ErdosProblems/614.md"}]}
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/614.lean",
+   "target": "Erdos614.erdos_614",
+   "verdict": "partial",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "Not settled in general. With H the complement of G, f(n,k)=C(n,2)-M(n,k), M = max edges of an n-vertex H with no (k+2)-set inducing min degree >=2. For k=2 this is exactly C(n,2)-ex(n,C_4), so a full explicit answer would determine ex(n,C_4) (well-known open). Partial result, written proof, not Lean-checked: with d=n-k-1 there is a non-explicit k0 such that for all k>=k0 and k+1<=n<=2k, f(n,k)=dk+C(d,2). This is sharp: for k>=3 and every n>=2k+1, f(n,k)<=dk+C(d,2)-1 (K_{k+1} and C_k joined by an edge, in the complement, plus pendant vertices). SAT computations (no stored certificates) give the formula for all 2<=k<=7, k+2<=n<=2k, and value one smaller at n=2k+1 for 2<=k<=6. Prior work: Open Math Agents PR 285936 (only its description was readable) gives the same formula for n up to about 1.247k, for every k, plus a finite inclusion-exclusion sum elsewhere; I read that sum as a computation procedure, not a closed determination. Could not open: erdosproblems.com, [FRS97], Goldbach entry L-erdos-p614 (a possibly weaker module was accepted there), Palomar, Zenodo, the PR's files and reviews (add_repo refused twice); GitHub issue search was partly rate limited. No novelty claimed. CORRECTION after refereeing: the partial result is already public in stronger form (Caleshu/math-conjectures and tunaovul/erdos614-certified-values, every k>=2, unrefereed; Yi Yu, Zenodo 24732919, large k; conjectured by Erdős, Reid, Schelp and Staton, 1996). At most an independent re-derivation.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/285936",
+    "https://github.com/lefttosolve2/open-math-agents/pull/273871",
+    "https://www.erdosproblems.com/614 (not opened)",
+    "https://www.goldbach.tech/api/v1/tasks/L-erdos-p614 (not opened)",
+    "https://github.com/Caleshu/math-conjectures",
+    "https://github.com/tunaovul/erdos614-certified-values",
+    "https://zenodo.org/records/24732919 (search extract only)",
+    "Discrete Math. 158 (1996) 283-286 (search extract only)"
+   ],
+   "next_step": "Independent review of the write-up; make k0 explicit or prove the formula for all k>=2 and n<=2k (data support it); read the files and reviews of PR 285936 and the Goldbach module.",
+   "writeup_path": "work/q08/triage/ErdosProblems/614.md"
+  }
+ ]
+}

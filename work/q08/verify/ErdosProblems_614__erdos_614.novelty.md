@@ -4,7 +4,7 @@
 and the claim's "prior work" paragraph is materially incomplete. It must not be presented as a contribution beyond an independent re-derivation.
 
 ## Earlier work that contains the claim
-Read as files (git clones in /root/lab/repos/p614):
+Read as files (git clones in $LAB/repos/p614):
 - github.com/Caleshu/math-conjectures, commit 72d7d59d, ResearchNotes/Erdos614 (dated 2026-11-29 by the tunaovul repo): f(n,k)=(n-k-1)(n+k-2)/2 for EVERY k>=2, k+2<=n<=2k,
   with equality cases; analytic for k>=294, integer checks below; for k>=660 values up to n=ceil(5k/2). (n-k-1)(n+k-2)/2 = dk+C(d,2) with d=n-k-1.
   Unrefereed; the author claims a Lean proof only for 2n<=3k+2 (not rebuilt here).
