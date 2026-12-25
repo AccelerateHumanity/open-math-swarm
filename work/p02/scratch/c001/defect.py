@@ -14,7 +14,7 @@ def feas(n,mu,k,d):
     s=cp_model.CpSolver();s.parameters.num_workers=1;s.parameters.max_time_in_seconds=20
     return s.Solve(M)
 t0=time.time();cnt=0;unk=0
-while time.time()-t0<500:
+while time.time()-t0<240:
     d=random.choice([3,3,3,5]);k=random.randint(2,7);n=random.randint(3,9)
     D=k*d-1 if random.random()<.8 else k*d-random.randint(1,d)
     ds=[(D+0)]*n; mu={e:0 for e in itertools.combinations(range(n),2)};rem=ds[:]
