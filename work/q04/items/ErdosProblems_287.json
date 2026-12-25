@@ -1,0 +1,8 @@
+{"problems": [
+{"file": "ErdosProblems/287.lean", "target": "Erdos287.erdos_287", "verdict": "no_progress", "tractability": 1, "confidence": 0.9, "lean_status": "none",
+ "summary": "The formal statement matches the source: k>=2, s strictly increasing, s 0 > 1, sum of 1/s i = 1 in R, and max_gap is the sup over the k-1 consecutive differences, so truncated subtraction does no harm. I found no formalization flaw. Reachable sources show it is still open: the fc-main tag is open, and GitHub issue 1337isnot1337/solved-conjectures#238 (Nov 2026) calls it open. That issue reports a forum check of maximum denominators up to 4e9 and a conditional large-denominator argument. I saw these only in issue text, not the original sources.",
+ "references": ["https://www.erdosproblems.com/287 (not reachable)", "https://github.com/1337isnot1337/solved-conjectures/issues/238"],
+ "next_step": "An unconditional proof would need prime pairs (q, 2q-1) in short intervals, which is open. The only realistic progress is finite computation."},
+{"file": "ErdosProblems/287.lean", "target": "Erdos287.erdos_287.variants.prime_conjecture", "verdict": "no_progress", "tractability": 0, "confidence": 0.95, "lean_status": "none",
+ "summary": "Asks for a prime p in [N,2N] with (p+1)/2 prime for all large N. Writing q=(p+1)/2, this is a prime pair (q, 2q-1) in every dyadic range. It is a Dickson/Hardy-Littlewood-type statement, and even the infinitude of such pairs is open, like twin primes. Nat division edge cases are harmless: p is odd for N>=3. Formalization is faithful. Open."}
+]}
