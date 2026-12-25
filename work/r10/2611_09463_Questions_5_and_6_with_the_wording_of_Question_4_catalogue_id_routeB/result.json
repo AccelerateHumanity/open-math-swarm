@@ -1,0 +1,15 @@
+{
+ "statement": "Characterise the real Banach spaces X with Property B (every almost surjective step-isometry f:A->X, A dense in X, extends to a surjective affine isometry of X) and with Property C (the same for dense image). arXiv:2611.09463, Questions 5 and 6 with the wording of Question 4.",
+ "verdict": "claimed_proof",
+ "confidence": 0.8,
+ "complete_argument": true,
+ "lean_status": "draft",
+ "summary": "B iff C iff every bijective step-isometry X->X is an isometry iff X has no resonant pair (W,d) in the weak* closure of ext B(X*). See writeup.md. The simpler criterion 'no M-ideal isometric to C_0(L)' is false.",
+ "writeup_path": "writeup.md",
+ "lean_path": "draft.lean",
+ "next_step": "Formalise in Lean, sufficiency (Section 5) first; expert reading of Lemma 4 and Section 4 Step 1.",
+ "references": [
+  "arXiv:2611.09463",
+  "arXiv:math/0112294"
+ ]
+}

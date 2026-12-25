@@ -1,0 +1,17 @@
+{
+ "statement": "Questions 5 and 6 of arXiv:2611.09463 (wording of Question 4): characterize the real Banach spaces X for which every almost surjective (Property B), resp. every dense-image (Property C), step-isometry f:A->X, A dense in X, extends to a surjective affine isometry of X. Answer proved: with E the weak*-closure of ext B_{X*}, X fails B iff X fails C iff some bijective step-isometry X->X is not an isometry iff there is a nonempty symmetric Z in X*\\{0}, Z in R.E, with (i) every zeta in Z is an integer multiple of each nonzero phi in E on its line; (ii) {phi in E: n phi in Z} is weak*-open in E for all n>=1; (iii) every continuous homogeneous function on E vanishing off the lines that meet Z comes from X.",
+ "verdict": "claimed_proof",
+ "confidence": 0.82,
+ "complete_argument": true,
+ "summary": "Holds for every real Banach space, separable or not. Z=>map: a cut-off beta on the union of nE supported in Z (Tietze, induction) gives 1-periodic, 1/2-Lipschitz h_phi(t)=k_phi(t)-k_phi(-t), k_phi(t)=sup_n beta(n phi)s(nt)/n, homogeneous in phi; by (iii) F(x) with phi(Fx)=phi(x)+h_phi(phi(x)) is a bijective non-isometric step-isometry. Failure of B=>Z: normalise F (bounded distance from id); Choquet slices show each phi in E acts by monotone g_phi with g_phi(t+1)=g_phi(t)+1; Z={n phi: n-th Fourier coefficient of g_phi-id nonzero}; (i) follows from h_{c phi}(ct)=c h_phi(t). For (iii), a measure mu on E annihilating X satisfies int h_phi(phi(x))dmu=0, since F(x)-x is in X; Fourier transforms of ridge functions live on separate lines, so mu kills homogeneous functions supported on the lines where h_phi is nontrivial. Counterexample to the scout's criterion 'fails B iff X has a nonzero M-ideal isometric to C_0(L)': X_theta={f on the tree N^{<omega}: f(s)-theta f(s^-) in c_0}, sup norm, isomorphic to c_0; it fails B iff 1/theta is an integer, and never has such an M-ideal. The C_0(L) condition is sufficient for failure, and necessary if all nonzero elements of E have norm 1. Caveats: 'characterize' is open-ended, so acceptance of the criterion is a judgement; Question 4 (Property A) is not treated; the hard direction is checked by hand only. Parallel folders routeB and routeC have different proofs of equivalent criteria; the periodicity step was taken from routeC, and routeB found the theta=1/2 example too. Not opened: Semrl's article, Zenodo, Palomar, citation indexes; GitHub lookup was rate-limited once and clean on a second run.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/r10/2611_09463_Questions_5_and_6_with_the_wording_of_Question_4_catalogue_id_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r10/2611_09463_Questions_5_and_6_with_the_wording_of_Question_4_catalogue_id_routeA/writeup.md",
+ "next_step": "Expert reading of Section 4 (condition (iii)), and Lean formalisation starting with (4)=>(3) and the explicit spaces X_theta; draft.lean has the statement (compiles, proof is sorry).",
+ "references": [
+  "arXiv:2611.09463",
+  "P. Semrl, J. Funct. Anal. 280 (2021) 108961 (not opened)",
+  "arXiv:math/0112294 (Semrl-Vaisala, cited through the first paper)",
+  "Harmand-Werner-Werner, M-ideals in Banach spaces and Banach algebras, LNM 1547 (from memory)"
+ ]
+}

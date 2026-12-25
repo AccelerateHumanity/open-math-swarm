@@ -78,7 +78,7 @@ a middle order on `W_J` and a middle order on `^J W` for a maximal parabolic sub
 under the factorization `w = w_J * ^Jw`. -/
 def Conj84 (n : ℕ) : Prop :=
   ∀ (W : Type) [Group W] (cs : CoxeterSystem (CoxeterMatrix.B n) W)
-    (r : (Set.univ : Set W) → (Set.univ : Set W) → Prop), IsMiddleOrder cs Set.univ r →
+    (r : ↥(Set.univ : Set W) → ↥(Set.univ : Set W) → Prop), IsMiddleOrder cs Set.univ r →
     ∃ k : Fin n, ∃ r₁ : Parabolic cs {k}ᶜ → Parabolic cs {k}ᶜ → Prop,
       ∃ r₂ : Quot cs {k}ᶜ → Quot cs {k}ᶜ → Prop,
       IsMiddleOrder cs _ r₁ ∧ IsMiddleOrder cs _ r₂ ∧
