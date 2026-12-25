@@ -77,6 +77,12 @@ In both cases l = 0 gives the abelian and l = 1 the non-abelian group. ∎
 * Only the reading of "two finite and infinite such groups". The Lean statement proves all four combinations (finite/infinite, abelian/non-abelian), which covers the readings we can think of.
 * Priority. The paper marks the item open (April 2026) and we found no later solution. The search was incomplete: Zenodo, the Palomar registry and Semantic Scholar could not be opened, and part of the GitHub queries hit a rate limit.
 
+## Correction (December 25, 2026): partly known before
+
+M. Kabenyuk, 'Factors in infinite groups', 26 February 2026, https://arxiv.org/abs/2602.22876 , Lemmas 1, 2 and 4, covers the infinite groups with a finite value. We found no earlier source for the infinite value.
+
+Only the remaining part is without an earlier source that we could find.
+
 ## References
 
 * M. H. Hooshmand, arXiv:2604.08724.

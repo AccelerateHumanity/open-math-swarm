@@ -137,6 +137,12 @@ Web searches (extracts only) and the project's lookup found no later paper settl
 Scholar and the Palomar registry could not be opened, and GitHub searches were rate limited, so a prior solution
 there cannot be excluded.
 
+## Correction (December 25, 2026): partly known before
+
+The first half is Theorem 5.3 of L. Biacino, G. Gerla, 'Connection structures: Grzegorczyk's and Whitehead's definitions of point', Notre Dame J. Formal Logic 37 (1996), 431-439, https://doi.org/10.1305/ndjfl/1039886519. We found no earlier source for the second half.
+
+Only the remaining part is without an earlier source that we could find.
+
 ## References
 
 * R. Gruszczynski, S. Jockwich Martinez, Grzegorczyk and Whitehead points: the story continues, arXiv:2303.08664;
