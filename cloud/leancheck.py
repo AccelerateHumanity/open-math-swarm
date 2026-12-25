@@ -47,6 +47,43 @@ if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
     sys.exit("LEAN NOT READY: Mathlib is still being compiled on this machine. Do not wait and do not run lake "
              "yourself. Save the Lean file as a draft (lean_status draft, with lean_path); it is checked later.")
 
+
+def run_capped(cmd, limit, cap_kb=8_000_000):
+    """Run cmd; stop it and its children when their private memory (not the mapped Mathlib files) passes cap_kb."""
+    import os, signal, threading, time
+    p = subprocess.Popen(cmd, cwd=FC, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    over = []
+
+    def used():
+        kb = 0
+        for d in pathlib.Path("/proc").glob("[0-9]*"):
+            try:
+                if os.getpgid(int(d.name)) == p.pid:
+                    kb += int(re.search(r"RssAnon:\s+(\d+)", (d / "status").read_text()).group(1))
+            except (OSError, AttributeError):
+                pass
+        return kb
+
+    def watch():
+        while p.poll() is None:
+            if used() > cap_kb:
+                over.append(1)
+                os.killpg(p.pid, signal.SIGKILL)
+                return
+            time.sleep(0.5)
+
+    threading.Thread(target=watch, daemon=True).start()
+    try:
+        out, err = p.communicate(timeout=limit)
+    except subprocess.TimeoutExpired:
+        os.killpg(p.pid, signal.SIGKILL)
+        p.communicate()
+        raise
+    if over:
+        sys.exit(out[-4000:] + "\nPROBE: stopped, it used more than 8 GB of memory; split the file or simplify the heavy step")
+    return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+
+
 slot = take_slot("lean", SLOTS, 3000)
 if slot is None:
     sys.exit("BUSY: no free Lean slot after 50 minutes; try again")
@@ -59,7 +96,7 @@ if a.probe:
         if r.returncode:
             sys.exit("IMPORT FAILED\n" + (r.stdout + r.stderr)[-4000:])
     try:
-        r = subprocess.run(["lake", "env", "lean", str(src)], cwd=FC, capture_output=True, text=True, timeout=1200)
+        r = run_capped(["lake", "env", "lean", str(src)], 1200)
     except subprocess.TimeoutExpired:
         sys.exit("PROBE: stopped after 20 minutes")
     out = r.stdout + r.stderr

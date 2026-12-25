@@ -16,7 +16,7 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+GAP = {"github": 4.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -46,7 +46,7 @@ def ask(svc, key, fn):
         except Exception as e:
             err = e
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
-            time.sleep(4 * (i + 1))
+            time.sleep((20 if "rate limit" in str(e).lower() else 4) * (i + 1))
     return {"error": repr(err)[:200]}
 
 
@@ -69,7 +69,7 @@ def gql(kind, q, n):
 
 
 def gh(kind, q, n=15):
-    if shutil.which("gh"):
+    if shutil.which("gh") and not os.environ.get("CLAUDE_CODE_REMOTE"):
         try: return gql(kind, q, n)
         except Exception: pass  # not signed in on this machine: use the public search below
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
@@ -139,11 +139,16 @@ def show(name, rows):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)
     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
     if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
     if num:
+        # Complete local copy of one tracker's list of settled problems: works without GitHub's search.
+        pr = pathlib.Path.home() / "lab/repos/trur-problems/Problems"
+        hits = [f.name for f in pr.glob("*.md") if num in f.read_text(encoding="utf-8", errors="ignore")] if pr.exists() else None
+        print(f"## Settled or registered in the-omega-institute/trureturing for {num} (read {pr}/NAME: it quotes the statement): " + ("no local copy" if hits is None else ", ".join(hits) or "nothing"))
         show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
         show(f"Zenodo records that name {num}", zen(f'"{num}"')); show(f"Papers citing arXiv:{num}", cites(num))
