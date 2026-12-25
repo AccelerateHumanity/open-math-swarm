@@ -16,7 +16,7 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+GAP = {"github": 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -39,14 +39,14 @@ def ask(svc, key, fn):
     p = CACHE / (svc + "_" + hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
     if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
     err = None
-    for i in range(3):
+    for i in range(6 if svc == "github" else 3):
         slot(svc)
         try:
             v = fn(); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8"); os.replace(t, p); return v
         except Exception as e:
             err = e
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
-            time.sleep(4 * (i + 1))
+            time.sleep(20 + os.getpid() % 40 if "rate limit" in str(e) else 4 * (i + 1))
     return {"error": repr(err)[:200]}
 
 
@@ -70,8 +70,7 @@ def gql(kind, q, n):
 
 def gh(kind, q, n=15):
     if shutil.which("gh"):
-        try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
+        pass  # GraphQL is refused on cloud machines: use the REST search below
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
     r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
     if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
