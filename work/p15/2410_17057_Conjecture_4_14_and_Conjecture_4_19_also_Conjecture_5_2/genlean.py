@@ -1,4 +1,4 @@
-P=lambda n: open("/root/lab/tmp/%s.txt"%n).read()
+P=lambda n: open("lab/tmp/%s.txt"%n).read()
 HEAD='''import Mathlib
 
 namespace Swarm

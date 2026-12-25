@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2607_08805_Question_1_8b54f955",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2607.08805, Question 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2607_08805_Question_1_8b54f955 (96s)\nwarning: Swarm/Cown_arXiv_2607_08805_Question_1_8b54f955.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2607_08805_Question_1_8b54f955:irArts\nwarning: Swarm/Cown_arXiv_2607_08805_Question_1_8b54f955.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat) [inst : NeZero n],\\n  instLTNat.lt 11 n →\\n    Not (Nat.Prime n) →\\n      Rat.instLE.le (instHDiv.hDiv (instHMul.hMul (instHMul.hMul n.cast n.totient.cast) (instHSub.hSub n.cast 2)) 6)\\n        { Mem := fun A => And (Eq A.card 3) (Not (Swarm.IndexStable A)) }.ncard.cast\",\"Swarm.IndexStable : {n : Nat} → [NeZero n] → Finset (ZMod n) → Prop := fun {n} [NeZero n] A => Eq (Swarm.lowerIndex A) (Swarm.upperIndex A)\",\"Swarm.lowerIndex : {n : Nat} → [NeZero n] → Finset (ZMod n) → Nat := fun {n} [NeZero n] A =>\\n  Nat.instInfSet.sInf { Mem := fun k => Exists fun B => And (Swarm.IsSubfactor A B) (Eq B.card k) }\",\"Swarm.IsSubfactor : {n : Nat} → [NeZero n] → Finset (ZMod n) → Finset (ZMod n) → Prop := fun {n} [NeZero n] A B =>\\n  And (Eq (Finset.instMin.min (instHSub.hSub A A) (instHSub.hSub B B)) (Finset.instSingleton.singleton 0))\\n    (Eq (instHAdd.hAdd (instHSub.hSub A A) B) Finset.univ)\",\"Swarm.upperIndex : {n : Nat} → [NeZero n] → Finset (ZMod n) → Nat := fun {n} [NeZero n] A =>\\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun B => And (Swarm.IsSubfactor A B) (Eq B.card k) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat) [inst : NeZero n],\n  instLTNat.lt 11 n →\n    Not (Nat.Prime n) →\n      Rat.instLE.le (instHDiv.hDiv (instHMul.hMul (instHMul.hMul n.cast n.totient.cast) (instHSub.hSub n.cast 2)) 6)\n        { Mem := fun A => And (Eq A.card 3) (Not (Swarm.IndexStable A)) }.ncard.cast",
+   "Swarm.IndexStable : {n : Nat} → [NeZero n] → Finset (ZMod n) → Prop := fun {n} [NeZero n] A => Eq (Swarm.lowerIndex A) (Swarm.upperIndex A)",
+   "Swarm.lowerIndex : {n : Nat} → [NeZero n] → Finset (ZMod n) → Nat := fun {n} [NeZero n] A =>\n  Nat.instInfSet.sInf { Mem := fun k => Exists fun B => And (Swarm.IsSubfactor A B) (Eq B.card k) }",
+   "Swarm.IsSubfactor : {n : Nat} → [NeZero n] → Finset (ZMod n) → Finset (ZMod n) → Prop := fun {n} [NeZero n] A B =>\n  And (Eq (Finset.instMin.min (instHSub.hSub A A) (instHSub.hSub B B)) (Finset.instSingleton.singleton 0))\n    (Eq (instHAdd.hAdd (instHSub.hSub A A) B) Finset.univ)",
+   "Swarm.upperIndex : {n : Nat} → [NeZero n] → Finset (ZMod n) → Nat := fun {n} [NeZero n] A =>\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun B => And (Swarm.IsSubfactor A B) (Eq B.card k) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

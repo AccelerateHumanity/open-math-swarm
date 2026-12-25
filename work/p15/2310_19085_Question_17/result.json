@@ -4,11 +4,11 @@
  "confidence": 0.98,
  "complete_argument": true,
  "summary": "The answer is NO, by an explicit counterexample checked in Lean. X = {x real: x<0, or x>0 irrational}, negative irrationals isolated, all other points with Euclidean neighbourhoods (a Michael line plus a copy of the irrationals). X is suborderable and totally disconnected. Z = negative rationals and positive irrationals is closed. Selection g on Z: the smaller point for two points of the same sign; for a<0<b select a if sin(pi/(a+b))>0 and b if <0 (never 0, as a+b is irrational). g is continuous. If f extends g, then for each fixed positive irrational b, continuity of f at {r,b}, r a negative rational, forces f({t,b}) to follow the same sign rule for all t in a dense open subset of (-inf,0). By Baire there is a negative irrational p for which this holds for all b in the countable dense set (Q+sqrt2) with b>0. Then f({p,b}) switches between p and b infinitely often as b tends to -p, a point of Z with Euclidean neighbourhoods, contradicting continuity of f at {p,-p}. By hand only (not in Lean): X is also non-Archimedean and ultraparacompact and has a continuous weak selection, so it also answers Questions 12 and 13 negatively. Novelty is not certain: web searches gave extracts only, GitHub was mostly rate limited, Zenodo, Semantic Scholar and the Palomar registry were unreachable, and the journal version was not opened.",
- "writeup_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_17/writeup.md",
+ "writeup_path": "work/p15/2310_19085_Question_17/writeup.md",
  "lean_status": "accepted",
  "lean_id": "own_arXiv_2310_19085_Question_17_64e601df",
  "lean_mode": "disproof",
- "lean_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_17/solution.lean",
+ "lean_path": "work/p15/2310_19085_Question_17/solution.lean",
  "next_step": "Independent review; optionally add to Lean that X is non-Archimedean and ultraparacompact, to settle Questions 12 and 13 formally.",
  "references": [
   "V. Gutev, Extension of Hyperspace Selections, arXiv:2310.19085v2",

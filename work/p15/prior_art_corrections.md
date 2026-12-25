@@ -10,3 +10,11 @@ The statements below overrule "resolves_open_problem" in any review file.
 - Two further enumerations from Table 4 of that paper are proved there as well.
 
 We read these files' descriptions of what they prove; we did not compile them.
+
+## What was not searched
+
+- GitHub's search limit is shared by all sessions of the account and was used up most of the time. For lean4human (about 7,600 repositories,
+  one per problem; it settled arXiv:2604.08724 Conjecture II) only the words "Gutev" and "Dumas" got an answer (no match).
+  Every "resolves_open_problem" label here must be checked against it before publication.
+- Zenodo, Semantic Scholar and the Palomar registry are blocked on this machine.
+- the-omega-institute/trureturing: its complete `Problems/` list was searched for the arXiv number of every paper in our batches.

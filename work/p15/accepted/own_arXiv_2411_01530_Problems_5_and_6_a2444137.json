@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_2411_01530_Problems_5_and_6_a2444137",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2411.01530, Problems 5 and 6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2411_01530_Problems_5_and_6_a2444137 (6.5s)\nwarning: Swarm/Cown_arXiv_2411_01530_Problems_5_and_6_a2444137.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2411_01530_Problems_5_and_6_a2444137.lean:5:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2411_01530_Problems_5_and_6_a2444137:irArts\nwarning: Swarm/Cown_arXiv_2411_01530_Problems_5_and_6_a2444137.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And (∀ (n : Nat), instLENat.le 4 n → Swarm.MaximizedByAntiregular n (instHDiv.hDiv 1 n.cast))\\n  (∀ (c : Real),\\n    Real.instLT.lt 0 c → Real.instLT.lt c 1 → ∀ (n : Nat), instLENat.le 4 n → Swarm.MaximizedByAntiregular n c)\",\"Swarm.MaximizedByAntiregular : Nat → Real → Prop := fun n p =>\\n  And (Exists fun A => Swarm.IsAntiregular A)\\n    (∀ (A : SimpleGraph (Fin n)),\\n      Swarm.IsAntiregular A → ∀ (G : SimpleGraph (Fin n)), Real.instLE.le (Swarm.sigmaT p G) (Swarm.sigmaT p A))\",\"Swarm.IsAntiregular : {n : Nat} → SimpleGraph (Fin n) → Prop := fun {n} G => Eq (Finset.image (fun v => G.degree v) Finset.univ).card (instHSub.hSub n 1)\",\"Swarm.sigmaT : {n : Nat} → Real → SimpleGraph (Fin n) → Real := fun {n} p G =>\\n  (Finset.filter (fun q => instLTFin.lt q.fst q.snd) Finset.univ).sum fun q =>\\n    instHPow.hPow (abs (instHSub.hSub (G.degree q.fst).cast (G.degree q.snd).cast)) p\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And (∀ (n : Nat), instLENat.le 4 n → Swarm.MaximizedByAntiregular n (instHDiv.hDiv 1 n.cast))\n  (∀ (c : Real),\n    Real.instLT.lt 0 c → Real.instLT.lt c 1 → ∀ (n : Nat), instLENat.le 4 n → Swarm.MaximizedByAntiregular n c)",
+   "Swarm.MaximizedByAntiregular : Nat → Real → Prop := fun n p =>\n  And (Exists fun A => Swarm.IsAntiregular A)\n    (∀ (A : SimpleGraph (Fin n)),\n      Swarm.IsAntiregular A → ∀ (G : SimpleGraph (Fin n)), Real.instLE.le (Swarm.sigmaT p G) (Swarm.sigmaT p A))",
+   "Swarm.IsAntiregular : {n : Nat} → SimpleGraph (Fin n) → Prop := fun {n} G => Eq (Finset.image (fun v => G.degree v) Finset.univ).card (instHSub.hSub n 1)",
+   "Swarm.sigmaT : {n : Nat} → Real → SimpleGraph (Fin n) → Real := fun {n} p G =>\n  (Finset.filter (fun q => instLTFin.lt q.fst q.snd) Finset.univ).sum fun q =>\n    instHPow.hPow (abs (instHSub.hSub (G.degree q.fst).cast (G.degree q.snd).cast)) p"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

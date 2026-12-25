@@ -13,3 +13,4 @@
   limit of 30 searches a minute, so several early lookups came back empty with an error. Now it skips GraphQL and waits
   4.5 seconds between searches. Lookups for settled conjectures are repeated at the end.
 - `cloud/leancheck.py --probe` changed locally (not committed): one probe grew to 13 GB and was killed for lack of memory together with two others. A first fix (`lean -M 6000`, about 08:07 to 08:11 UTC) was wrong and made every probe fail, because Lean counts the mapped Mathlib files; submissions were not affected. Now a probe is stopped when its private memory passes 8 GB; tested with a normal and an oversized file.
+- Stopped at about 09:05 UTC on request, with two attacks open (2411.02667 Conjecture 13; second attempt at 2406.12941 Conjecture 2.10).

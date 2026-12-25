@@ -1,0 +1,17 @@
+{
+ "statement": "For every composite n > 11, the number of index unstable 3-subsets of Z_n is at least n*phi(n)*(n-2)/6.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Affirmative answer to Question 1, proved in Lean. An exchange lemma (replace R by a larger T with T+D inside (S+R)+D) shows that every {a,a+p,a+q} with p a unit is index unstable for n>28, by a 42-row lattice certificate; composite n from 12 to 28 use explicit certificates; counting ordered triples gives the bound.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2607_08805_Question_1_8b54f955",
+ "lean_path": "work/p15/2607_08805_Question_1_end_of_Section_2/solution.lean",
+ "writeup_path": "work/p15/2607_08805_Question_1_end_of_Section_2/writeup.md",
+ "references": [
+  "arXiv:2607.08805",
+  "arXiv:2610.39463"
+ ],
+ "next_step": "Repeat the GitHub prior-art lookup when the rate limit allows; check Zenodo and Palomar from another machine."
+}

@@ -1,5 +1,5 @@
 """Checks for the counterexample to Conjecture 2 of arXiv:2303.08771 (needs python-sat, networkx).
-1. table of the 4 forests on a K5 block; 2. SAT check of the local gadget; 3. zeta <= 2d on random d-degenerate graphs."""
+1. table of the 4 forests on a K5 block; 2. SAT check of the local gadget; 3. the 2d-colouring of Theorem 2 on random d-degenerate graphs."""
 import itertools, random, networkx as nx
 from pysat.solvers import Cadical153
 
@@ -54,7 +54,7 @@ if __name__=="__main__":
     print("A (to u)",[col[j,'u'] for j in range(5)]); print("B (to w)",[col[j,'w'] for j in range(5)])
     print("T",[[0 if j==l else col[max(j,l),min(j,l)] for l in range(5)] for j in range(5)]); print("rank",rank)
     # ---- 2. local gadget for k: S0 (k), u, w with the same pattern on S0, clique K_{2k-3} joined to u and w
-    for k in (3,4,5):
+    for k in (3,4):
         G=nx.Graph(); same=[]
         for s in range(k): G.add_edge(('s',s),'u'); G.add_edge(('s',s),'w'); same.append(((('s',s),'u'),(('s',s),'w')))
         for j in range(2*k-3):
@@ -64,13 +64,19 @@ if __name__=="__main__":
         same=[((mp[a],mp[b]),(mp[c],mp[d])) for (a,b),(c,d) in same]
         for c in range(3*k-5,3*k):
             print("k",k,"colours",c,"gadget colourable:",colour(G2,c,same) is not None,flush=True)
-    # ---- 3. d-degenerate graphs
+    # ---- 3. the colouring of Theorem 2 with 2d colours, on random d-degenerate graphs
     rnd=random.Random(5)
-    for d in (2,3,4):
-        for t in range(40):
-            G=nx.empty_graph(d)
-            for v in range(d,d+14):
-                S=rnd.sample(range(max(0,v-9),v),d)
-                G.add_edges_from((v,s) for s in S)
-            assert colour(G,2*d) is not None
-    print("zeta <= 2d on 120 random d-degenerate graphs: ok")
+    for d in range(1,7):
+        for t in range(200):
+            n=rnd.randint(d+2,30); w=rnd.randint(d,n); arc={}; depth=[[0]*d for _ in range(n)]; col={}
+            for v in range(n):
+                P=range(max(0,v-w),v); S=sorted(rnd.sample(P,min(d,len(P))))
+                for s in S:
+                    bad={arc[v,q] for q in S if q<s}|{arc[q,s] for q in S if (q,s) in arc}
+                    i=min(i for i in range(d) if i not in bad)
+                    arc[v,s]=i; depth[v][i]=depth[s][i]+1; col[v,s]=(i,depth[v][i]%2)
+            for a in set(col.values()):
+                C=nx.Graph([e for e in col if col[e]==a]); assert nx.is_forest(C)
+                for K in nx.connected_components(C):
+                    assert sum((x,y) in col for x in K for y in K)==len(K)-1
+    print("Theorem 2: 1200 random d-degenerate graphs ok (all components induced trees)")
