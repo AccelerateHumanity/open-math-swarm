@@ -9,3 +9,5 @@
   api.semanticscholar.org, api.crossref.org, cache.mathlib.org, releases.lean-lang.org, data.palomar-registry.org.
 - Reachable: github.com, storage.googleapis.com (arXiv's bulk copy; `cloud/paper.py` works), pypi.org.
 - The Workflow tool is available. Pushing to the branch `cloud/p21` works.
+- Agents: the script keeps 8 at once and that many really run. The 4 CPUs are the limit (load 3 to 6);
+  at most 3 computations and 2 Lean checks run at the same time. Memory and disk are not a limit.

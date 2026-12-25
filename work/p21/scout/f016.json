@@ -1,0 +1,93 @@
+[
+ {
+  "source_id": "2405.13773",
+  "label": "Second concluding conjecture (Conclusions; also Section 4.2.2 and Appendix A.2)",
+  "title": "Lower bounds for the integrality gap of the bi-directed cut formulation of the Steiner Tree Problem",
+  "url": "https://arxiv.org/abs/2405.13773",
+  "statement": "Let n>t>=2, V={1,...,n}, terminals T={1,...,t}, root r=1, Steiner nodes V minus T. P_CM(n,t) is the polytope of x in [0,1]^A, A the arcs of the complete digraph on V, with x(in(W))>=1 for every W subset of V minus {r} meeting T; x(in(r))=0; x(in(v))<=1 for v != r; and 2 x(in(v)) <= x(out(v)) for every Steiner node v. A vertex x is spanning if every node has positive total in- plus out-value. Conjecture: every spanning vertex x of P_CM(n,t) with all x_ij in {0,1/m}, m>=2, has in-degree 1 (exactly one entering arc in the support) at every Steiner node.",
+  "known": "Stated without proof; the authors use it to claim that their heuristic for pure half-integer vertices is exhaustive. They enumerated all vertices only for n<=5.",
+  "why": "It looks FALSE; I found counterexamples in under two minutes by sampling digraphs with prescribed degrees and computing the rank of the tight constraints. With nodes 0..n-1, root 0, terminals 0..t-1, value 1/2 on each arc: (a) n=6,t=5, arcs 01,05,14,23,35,42,51,52,53,54: Steiner node 5 has in-degree 2. (b) n=9,t=5, arcs 05,06,38,51,52,54,57,63,64,71,73,82,85: no 2-cycle, Steiner node 5 has in-degree 2 (from 0 and 8), out-degree 4, and a floating-point LP says it is optimal over P_CM for some metric cost with all costs >=1, so the natural repair by metric optimality seems to fail too. For both, feasibility was checked over all cuts in integers and the vertex property by exact rational rank. Still to do: an independent check, an explicit metric cost for (b), and whether (b) is also a vertex of the plain bidirected cut polytope (the hypothesis of Lemmas 10 and 11). Lean: (a) is a finite computation (32 node subsets, rank 10).",
+  "status_check": "prior.py for 2405.13773: no tracker entry; the word search \"bidirected cut Steiner\" on GitHub gave nothing, other GitHub searches were rate-limited; Zenodo, Palomar, citations blocked. WebSearch (title, authors, content) found only this paper (v3, v4) and general bounds on the gap (arXiv 2407.19905, 2602.19879), nothing on this conjecture.",
+  "tractability": 9.5,
+  "interest": 4,
+  "lean_difficulty": 3
+ },
+ {
+  "source_id": "2402.14149",
+  "label": "Remark 2.11, item 3",
+  "title": "Properties of the continuum seed-bank coalescent",
+  "url": "https://arxiv.org/abs/2402.14149",
+  "statement": "Setting. Let mu be a nonzero finite Borel measure on (0,infinity) with c = mu((0,infinity)) and finite K = int (1/l) mu(dl). Two blocks evolve as a Markov jump process: an active block becomes dormant with label in B at rate mu(B); a dormant block with label l becomes active at rate l; two active blocks merge at rate 1. T_MRCA(n,m) is the time to reach a single active block with no dormant block, from n active blocks and dormant blocks given by the point measure m. Conjecture: if mu and mu' have the same total mass and mu' is first-order stochastically dominated by mu (mu'((l,infinity)) <= mu((l,infinity)) for all l>0), then E_mu[T_MRCA(2,0)] <= E_mu'[T_MRCA(2,0)]. (Equal total mass is my reading: the paper writes mu = c nu with nu a probability measure.)",
+  "known": "The paper proves that the expectation is finite iff K is finite and only motivates the comparison by the long-time limit of the probability of being active. The single seed-bank case is explicit.",
+  "why": "It appears to follow from a closed form the author missed: E_mu[T_MRCA(2,0)] = (1+K)^2. Let f(l) be the expected time from (1,delta_l) to (2,0) and F(l,l') the expected time from (0,delta_l+delta_l') to (2,0), so E T(1,delta_l) = f(l)+E T(2,0), E T(0,delta_l+delta_l') = F(l,l')+E T(2,0), and by (2.14),(2.15) F(l,l') = (1 + l' f(l) + l f(l'))/(l+l') and f(l) = 1/l + [int f(l')/(l+l') mu(dl')]/[1+int mu(dl')/(l+l')]. Then E T(2,0) = 1+2 int f dmu. Rewrite the equation for f as f(l) + int (f(l)-f(l'))/(l+l') mu(dl') = 1/l + (1/l) int mu(dl')/(l+l'); integrate against mu: the symmetric kernel cancels on the left, and 1/(l(l+l')) symmetrizes to 1/(2 l l'), so int f dmu = K+K^2/2. The formula agreed with a numerical solution in 5 random discrete cases. The conjecture follows since 1/l is decreasing. Check integrability when mu is not discrete near 0 (truncate). Lean: state it for the solution of the linear system with finitely many atoms, or for integrable f.",
+  "status_check": "prior.py for 2402.14149: no tracker entry; one GitHub hit, facebookresearch/atlas-lean PR 9626 (a biology roadmap; from file names it covers known seed-bank coalescent theory; I did not read the PR). WebSearch on the content, title and author found only the paper itself, one arXiv version (v1), and earlier seed-bank papers; no solution. GitHub word searches were rate-limited; Zenodo, Palomar and citation lists were blocked.",
+  "tractability": 9.5,
+  "interest": 4,
+  "lean_difficulty": 3
+ },
+ {
+  "source_id": "2402.14149",
+  "label": "Remark 2.11, item 1",
+  "title": "Properties of the continuum seed-bank coalescent",
+  "url": "https://arxiv.org/abs/2402.14149",
+  "statement": "Setting. Let mu be a nonzero finite Borel measure on (0,infinity) with c = mu((0,infinity)) and finite K = int (1/l) mu(dl). Two blocks evolve as a Markov jump process: an active block becomes dormant with label in B at rate mu(B); a dormant block with label l becomes active at rate l; two active blocks merge at rate 1. T_MRCA(n,m) is the time to reach a single active block with no dormant block, from n active blocks and dormant blocks given by the point measure m. Conjecture (the author \"firmly believes\" it): E_mu[T_MRCA(1,delta_l)] is monotone (decreasing) in l in (0,infinity).",
+  "known": "Known for a single seed bank by an explicit formula; the author says that for general mu it is not clear.",
+  "why": "Short proof sketch. Let f(l) be the expected time from (1,delta_l) to (2,0) and F(l,l') the expected time from (0,delta_l+delta_l') to (2,0), so E T(1,delta_l) = f(l)+E T(2,0), E T(0,delta_l+delta_l') = F(l,l')+E T(2,0), and by (2.14),(2.15) F(l,l') = (1 + l' f(l) + l f(l'))/(l+l') and f(l) = 1/l + [int f(l')/(l+l') mu(dl')]/[1+int mu(dl')/(l+l')]. Decreasing f is enough. The averaging operator A g(l) = [int g(l')/(l+l') mu(dl')]/[1+int mu(dl')/(l+l')] is an average over (0,infinity) plus a cemetery point of value 0. For l1<l2 the ratio of weights (l1+l')/(l2+l') increases in l' and is largest (equal to 1) at the cemetery, so by monotone likelihood ratio A maps nonnegative decreasing functions to decreasing functions. Iterate g -> 1/l + A g from 0: the limit is the minimal nonnegative solution, which is the expected hitting time. 20000 random discrete cases showed no violation.",
+  "status_check": "prior.py for 2402.14149: no tracker entry; one GitHub hit, facebookresearch/atlas-lean PR 9626 (a biology roadmap; from file names it covers known seed-bank coalescent theory; I did not read the PR). WebSearch on the content, title and author found only the paper itself, one arXiv version (v1), and earlier seed-bank papers; no solution. GitHub word searches were rate-limited; Zenodo, Palomar and citation lists were blocked.",
+  "tractability": 9.5,
+  "interest": 3,
+  "lean_difficulty": 4
+ },
+ {
+  "source_id": "2402.14149",
+  "label": "Remark 2.11, item 2",
+  "title": "Properties of the continuum seed-bank coalescent",
+  "url": "https://arxiv.org/abs/2402.14149",
+  "statement": "Setting. Let mu be a nonzero finite Borel measure on (0,infinity) with c = mu((0,infinity)) and finite K = int (1/l) mu(dl). Two blocks evolve as a Markov jump process: an active block becomes dormant with label in B at rate mu(B); a dormant block with label l becomes active at rate l; two active blocks merge at rate 1. T_MRCA(n,m) is the time to reach a single active block with no dormant block, from n active blocks and dormant blocks given by the point measure m. Claim proposed as an open problem: for fixed l' in (0,infinity), E_mu[T_MRCA(0,delta_l+delta_l')] is monotone in l in (0,infinity). (The author discusses when the derivative is negative, i.e. expects it to be decreasing.)",
+  "known": "The paper computes the partial derivative and notes it is negative if f' <= 0 and l <= l'; the case l > l' is left open.",
+  "why": "It looks FALSE for every nonzero mu with K finite. Let f(l) be the expected time from (1,delta_l) to (2,0) and F(l,l') the expected time from (0,delta_l+delta_l') to (2,0), so E T(1,delta_l) = f(l)+E T(2,0), E T(0,delta_l+delta_l') = F(l,l')+E T(2,0), and by (2.14),(2.15) F(l,l') = (1 + l' f(l) + l f(l'))/(l+l') and f(l) = 1/l + [int f(l')/(l+l') mu(dl')]/[1+int mu(dl')/(l+l')]. Write f(l)=1/l+A(l); A>0 and f(l)->0 as l->infinity. Then F(l,l') = f(l') + (1 - l' f(l') + l' f(l))/(l+l') and 1 - l' f(l') = -l' A(l') < 0, so F approaches its limit f(l') from below and must increase somewhere, while F -> infinity as l -> 0. So it is not monotone. Numerics agree, also with one atom: mu = 0.30985959 delta_{0.0671098}, l'=0.0294045: F is 71.59225 at l=131.88 and 71.59289 at l=142.87. Lean: with a single atom it is an inequality between rational numbers.",
+  "status_check": "prior.py for 2402.14149: no tracker entry; one GitHub hit, facebookresearch/atlas-lean PR 9626 (a biology roadmap; from file names it covers known seed-bank coalescent theory; I did not read the PR). WebSearch on the content, title and author found only the paper itself, one arXiv version (v1), and earlier seed-bank papers; no solution. GitHub word searches were rate-limited; Zenodo, Palomar and citation lists were blocked.",
+  "tractability": 9.5,
+  "interest": 3,
+  "lean_difficulty": 2
+ },
+ {
+  "source_id": "2405.13773",
+  "label": "First concluding conjecture (Conclusions)",
+  "title": "Lower bounds for the integrality gap of the bi-directed cut formulation of the Steiner Tree Problem",
+  "url": "https://arxiv.org/abs/2405.13773",
+  "statement": "Let n>t>=2, V={1,...,n}, terminals T={1,...,t}, root r=1, Steiner nodes V minus T. P_CM(n,t) is the polytope of x in [0,1]^A, A the arcs of the complete digraph on V, with x(in(W))>=1 for every W subset of V minus {r} meeting T; x(in(r))=0; x(in(v))<=1 for v != r; and 2 x(in(v)) <= x(out(v)) for every Steiner node v. Conjecture: the {1,2}-costs procedure, without its restrictions on connectedness and number of edges, is exhaustive; hence every vertex of P_CM(n,t) is an optimal solution of min sum c_ij x_ij over P_CM(n,t) for some symmetric cost c with all c_ij in {1,2}.",
+  "known": "Proved for integer points (Theorem 1). All vertices for n<=5 are optimal for some metric cost (Table 1).",
+  "why": "Literally FALSE by a small example, it seems: n=6, t=5, nodes 0..5, root 0, only Steiner node 5, value 1/2 on arcs 01,05,14,23,35,42,51,52,53,54. This is a vertex (exact rational rank 10, all cuts checked), but deleting the arc 35 leaves a feasible point (checked), so the vertex is not optimal for any strictly positive cost. A strong team should also treat the repaired version: is every vertex that is optimal for some metric cost also optimal for a {1,2}-cost? Test the metric-optimal vertices with n=6,7 against all {1,2}-costs by LP or integer programming; I did not do this.",
+  "status_check": "prior.py for 2405.13773: no tracker entry; the word search \"bidirected cut Steiner\" on GitHub gave nothing, other GitHub searches were rate-limited; Zenodo, Palomar, citations blocked. WebSearch (title, authors, content) found only this paper (v3, v4) and general bounds on the gap (arXiv 2407.19905, 2602.19879), nothing on this conjecture.",
+  "tractability": 9.5,
+  "interest": 3,
+  "lean_difficulty": 3
+ },
+ {
+  "source_id": "2411.17670",
+  "label": "Open Problem 1.5",
+  "title": "Completely and logarithmically completely monotone functions",
+  "url": "https://arxiv.org/abs/2411.17670",
+  "statement": "Let a>=0, b>0 be real with 0<1-b+a<1, let psi = Gamma'/Gamma, and f_alpha(x) = (x+a)^alpha [psi(x+b) - psi(x+a) - (b-a)/(x+a)] for x>-a. What is the value alpha_0 such that f_alpha is strictly completely monotonic on (-a,infinity) (that is, (-1)^k f_alpha^(k)(x) > 0 for all k>=0, x>-a) if and only if alpha <= alpha_0?",
+  "known": "The \"if\" part for alpha<=1 is an earlier theorem that the paper confirms. The paper found the published proof of \"only if\" to be wrong and proves only alpha<=2 (alpha<2 when -1-2a+2b>0), so 1<=alpha_0<=2.",
+  "why": "The answer is alpha_0 = 1, by looking at the left end of the interval instead of infinity. Put t=x+a, d=b-a in (0,1). As t->0+, psi(t+d) stays bounded and psi(t) = -1/t+O(1), so f = (1-d) t^(alpha-1) + O(t^alpha). If alpha>1 then f->0 as t->0+, but a completely monotone nonzero function is positive and decreasing, a contradiction. Lean: \"only if\" needs just psi(t)+1/t bounded near 0; \"if\" needs the known integral or series representation. The interest is low because the proof is two lines.",
+  "status_check": "prior.py: Left to Solve (open-math-agents) has a proof filed under this arXiv number; I read its statement file: it formalizes Theorem 2.3 (product of completely monotone functions) and says explicitly that the open problem on psi is not what is stated. WebSearch found related results (Qi and coauthors on t^alpha(log t - psi(t))) but not this function. GitHub word searches rate-limited; Zenodo, Palomar, citations blocked.",
+  "tractability": 9.5,
+  "interest": 3,
+  "lean_difficulty": 5
+ },
+ {
+  "source_id": "2405.13773",
+  "label": "Conjecture in Section 5, case n = 6",
+  "title": "Lower bounds for the integrality gap of the bi-directed cut formulation of the Steiner Tree Problem",
+  "url": "https://arxiv.org/abs/2405.13773",
+  "statement": "For a metric cost c on the complete graph on 6 nodes with terminal set T, 3<=|T|<=5, let STP(c) be the minimum cost of a tree containing T and BCR(c) the minimum of sum c_ij x_ij over x in [0,1]^A with x_ij+x_ji<=1 and x(in(W))>=1 for every node set W that misses a fixed root r in T and meets T. Conjecture: STP(c)=BCR(c) for every metric c, i.e. the integrality gap is 1 for n=6. (The paper states the same for its complete metric formulation, which adds x(in(r))=0, x(in(v))<=1 and 2x(in(v))<=x(out(v)) at Steiner nodes.)",
+  "known": "n<=5 done by complete vertex enumeration with Polymake; for n=6 only the two heuristics were run and the exact enumeration did not finish. The gap exceeds 1 for some larger n<=10 (best value 10/9).",
+  "why": "Finite problem with 15 cost variables. BCR(c) is concave in c, so it is enough to check BCR(c)>=1 at the vertices of the polyhedron {c metric, c(z)>=1 for all Steiner trees z}, up to the symmetry permuting terminals and Steiner nodes. Try vertex enumeration with symmetry, or branch over optimal trees with LP duality; hand arguments may remove |T|=3 and |T|=5. I ran no computation on this. The paper's heuristic evidence rests partly on the in-degree conjecture that seems false (candidate 1), so a counterexample is conceivable. Risk: the enumeration may be too large; a Lean certificate would be long.",
+  "status_check": "prior.py for 2405.13773: no tracker entry; the word search \"bidirected cut Steiner\" on GitHub gave nothing, other GitHub searches were rate-limited; Zenodo, Palomar, citations blocked. WebSearch (title, authors, content) found only this paper (v3, v4) and general bounds on the gap (arXiv 2407.19905, 2602.19879), nothing on this conjecture.",
+  "tractability": 4.5,
+  "interest": 4,
+  "lean_difficulty": 7
+ }
+]

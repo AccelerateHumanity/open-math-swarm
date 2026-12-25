@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2411.17664",
+   "label": "Problem 21 (and Problem 24, which follows from it)",
+   "title": "On complex symmetric weighted shifts",
+   "url": "https://arxiv.org/abs/2411.17664",
+   "statement": "Conventions: H is a complex separable Hilbert space. A conjugation is an antilinear C on H with C^2=I and <Cf,Cg>=<g,f>. A densely defined operator T is C-symmetric if T is contained in C T* C, and C-selfadjoint if T = C T* C; T is complex symmetric (complex selfadjoint) if this holds for some conjugation C. For a sequence lambda=(lambda_n)_{n>=1} the unilateral weighted shift W_lambda in l^2(N) is the closed operator with domain {f in l^2 : sum |lambda_n f(n)|^2 < infinity} and W_lambda e_n = lambda_n e_{n+1}. Problem 21: Does there exist a unilateral weighted shift W_lambda in l^2(N) with positive weights lambda that is complex symmetric? Problem 24: Does there exist a complex symmetric weighted shift with Lambda_0 = {i : lambda_i = 0} being finite?",
+   "known": "Impossible for bounded shifts (Zhu-Li). Impossible if C maps the standard basis E into D(W_lambda) (Corollary 20). The authors reduce the question to sequences (Remark 22) but give no example. Bounded and truncated cases are characterised.",
+   "why": "Scout's own reduction and sketch, not yet a checked proof. With U_{jk}=<C e_k,e_j>, the condition is equivalent to: there are h_n and w_n>0 such that U_{jk}=h_{j+k} sqrt(w_j w_k) is unitary (a Hankel matrix scaled by a positive diagonal); then lambda_n=sqrt(w_n/w_{n+1}). Real symmetric with orthonormal rows is enough. Greedy construction: given a finite n x n block U with ||U||<1, put D=I-U^2, take L L^T=D/4, choose widely spaced new indices M_i in one window [X,X+n(n+1)] with X large, set w_{M_i} huge, all other new w_j tiny, and h_{M_i+k}=L_{ki}/sqrt(w_k w_{M_i}). Up to arbitrarily small errors the new block is [[U,L],[L^T,0]], still a strict contraction, and the row defects shrink by the factor 3/4. Iterate. A numerical run (block sizes 2, 24, 1256) gave norms 0.383, 0.691, 0.846 and first-row defect 0.87, 0.6525, 0.4894, exactly the predicted factor. Expected answer: yes. Adding a 1x1 zero summand settles Problem 24 with Lambda_0 nonempty. Remaining work: the error bookkeeping.",
+   "status_check": "prior.py on 2411.17664: no tracker or repository names it. WebSearch with several phrasings (complex symmetric weighted shift positive weights, weighted Hankel unitary, authors' names) found no solution. Opened the sequel 'On complex symmetric weighted shifts. II' (Budzynski, arXiv 2503.10583, March 2025): it does not settle this problem. Not searched: Zenodo, Palomar registry, Semantic Scholar citation list (hosts blocked); the GitHub issue search was partly rate-limited, so its silence is weak evidence.",
+   "tractability": 8.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2411.17664",
+   "label": "Problem 7 (and Problem 5, which follows from it)",
+   "title": "On complex symmetric weighted shifts",
+   "url": "https://arxiv.org/abs/2411.17664",
+   "statement": "Conventions: H is a complex separable Hilbert space. A conjugation is an antilinear C on H with C^2=I and <Cf,Cg>=<g,f>. A densely defined operator T is C-symmetric if T is contained in C T* C, and C-selfadjoint if T = C T* C; T is complex symmetric (complex selfadjoint) if this holds for some conjugation C. Problem 7: Does there exist a complex selfadjoint (or complex symmetric) T such that the domain of T^2 is trivial, i.e. D(T^2)={0}? Problem 5: Does there exist a complex selfadjoint T such that T^2 is not complex selfadjoint (with T^2 being closed)?",
+   "known": "The paper has a complex selfadjoint weighted shift whose square is not closed (Example 12). Part II (arXiv 2503.10583) repeats Problem 7 as open, suggests weighted shifts on directed trees, and shows the simplest broom-shaped tree fails.",
+   "why": "It seems to follow from a theorem the authors did not use. Dehimi-Mortad (arXiv 1808.09523, Theorem 2.2) give a densely defined closed A with D(A^2)=D(A*^2)={0}. For any conjugation J let T = A (+) J A* J and C(f,g)=(Jg,Jf). Then C T* C = T, and D(T^2)=D(A^2) (+) J D(A*^2)={0}. So the answer to Problem 7 is yes. T^2 is then closed but not densely defined, hence not complex selfadjoint, which answers Problem 5 as literally stated; a version of Problem 5 with T^2 densely defined would need a further example. The team should re-check the cited theorem, whose proof relies on a pair of unbounded selfadjoint operators from the literature.",
+   "status_check": "prior.py on 2411.17664: no tracker or repository names it. WebSearch with several phrasings (complex symmetric weighted shift positive weights, weighted Hankel unitary, authors' names) found no solution. Opened the sequel 'On complex symmetric weighted shifts. II' (Budzynski, arXiv 2503.10583, March 2025): it does not settle this problem. Not searched: Zenodo, Palomar registry, Semantic Scholar citation list (hosts blocked); the GitHub issue search was partly rate-limited, so its silence is weak evidence. Part II explicitly states Problem 7 was posed in the first paper and calls solving it 'not a straightforward matter'. Opened arXiv 1808.09523 and 1811.09894 (Mortad): they contain the ingredient but mention neither conjugations nor complex symmetry.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2411.17664",
+   "label": "Problem 6",
+   "title": "On complex symmetric weighted shifts",
+   "url": "https://arxiv.org/abs/2411.17664",
+   "statement": "Conventions: H is a complex separable Hilbert space. A conjugation is an antilinear C on H with C^2=I and <Cf,Cg>=<g,f>. A densely defined operator T is C-symmetric if T is contained in C T* C, and C-selfadjoint if T = C T* C; T is complex symmetric (complex selfadjoint) if this holds for some conjugation C. Does there exist a complex selfadjoint T such that T^3 is complex selfadjoint while T^2 is not?",
+   "known": "For complex selfadjoint T, T^k is complex symmetric whenever densely defined; T^2 may fail to be closed (Example 12).",
+   "why": "A direct example appears to work: T = orthogonal sum over n>=1 of the 2x2 matrices T_n=[[0,n],[1/n,0]] on its maximal domain. With C_n(x,y)=(conj y, conj x) one has C_n T_n* C_n = T_n, so T is complex selfadjoint. T_n^2=I, so T maps D(T) into D(T) and T^3=T is complex selfadjoint, while T^2 is the identity restricted to the proper dense subspace D(T), hence not closed and not complex selfadjoint. The matrix identities were checked by machine for three values of n. Very short, so low novelty value; best bundled with Problems 5, 7, 21, 24 and 29.",
+   "status_check": "prior.py on 2411.17664: no tracker or repository names it. WebSearch with several phrasings (complex symmetric weighted shift positive weights, weighted Hankel unitary, authors' names) found no solution. Opened the sequel 'On complex symmetric weighted shifts. II' (Budzynski, arXiv 2503.10583, March 2025): it does not settle this problem. Not searched: Zenodo, Palomar registry, Semantic Scholar citation list (hosts blocked); the GitHub issue search was partly rate-limited, so its silence is weak evidence.",
+   "tractability": 9.7,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2411.17664",
+   "label": "Problem 29",
+   "title": "On complex symmetric weighted shifts",
+   "url": "https://arxiv.org/abs/2411.17664",
+   "statement": "Conventions: H is a complex separable Hilbert space. A conjugation is an antilinear C on H with C^2=I and <Cf,Cg>=<g,f>. A densely defined operator T is C-symmetric if T is contained in C T* C, and C-selfadjoint if T = C T* C; T is complex symmetric (complex selfadjoint) if this holds for some conjugation C. W_lambda is the unilateral weighted shift W_lambda e_n = lambda_n e_{n+1} in l^2(N) with maximal domain, and E is the standard basis. Suppose W_lambda is C-symmetric and C E is contained in D(W_lambda). Can W_lambda be decomposed as in Theorem 28, i.e. as an orthogonal sum of truncated weighted shifts J_{lambda^(i)} on C^{n_i} with |lambda^(i)_k| = |lambda^(i)_{n_i-k}| for k=1,...,n_i-1?",
+   "known": "Theorem 28 proves it under the stronger assumption that C E lies in the intersection of the domains D(W_lambda^n), n>=1.",
+   "why": "The stronger assumption appears to be automatic. If C e_k is in D(W) and W is contained in C W* C, then W C e_k = C W* e_k = lambda_{k-1} C e_{k-1} (zero for k=1), again a multiple of an element of C E, hence in D(W). By induction C E lies in D(W^n) for all n, and Theorem 28 applies. The answer is yes, provided Theorem 28 itself is correct; formalising it from scratch means reproving Theorem 28.",
+   "status_check": "prior.py on 2411.17664: no tracker or repository names it. WebSearch with several phrasings (complex symmetric weighted shift positive weights, weighted Hankel unitary, authors' names) found no solution. Opened the sequel 'On complex symmetric weighted shifts. II' (Budzynski, arXiv 2503.10583, March 2025): it does not settle this problem. Not searched: Zenodo, Palomar registry, Semantic Scholar citation list (hosts blocked); the GitHub issue search was partly rate-limited, so its silence is weak evidence.",
+   "tractability": 9.5,
+   "interest": 2.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2503.10583",
+   "label": "Open problem stated before Example 6 (unnumbered)",
+   "title": "On complex symmetric weighted shifts. II",
+   "url": "https://arxiv.org/abs/2503.10583",
+   "statement": "Conventions: H is a complex separable Hilbert space. A conjugation is an antilinear C on H with C^2=I and <Cf,Cg>=<g,f>. A densely defined operator T is C-symmetric if T is contained in C T* C, and C-selfadjoint if T = C T* C; T is complex symmetric (complex selfadjoint) if this holds for some conjugation C. Let V = {0} united with {1,2} x N, and let l^2(V) have the standard basis (e_v). Let lambda_{1,j}, lambda_{2,j} > 0 satisfy sum_j lambda_{1,j}^2 < infinity and sum_j lambda_{1,j}^2 lambda_{2,j}^2 = infinity. Let S be the closed operator with S e_0 = sum_j lambda_{1,j} e_{1,j}, S e_{1,j} = lambda_{2,j} e_{2,j}, S e_{2,j} = 0 (maximal domain), so that e_0 is not in D(S^2). Can such an S be complex symmetric, i.e. S contained in C S* C for some conjugation C?",
+   "known": "Example 6 proves that such an S is never complex selfadjoint.",
+   "why": "Few unknowns: with f = S e_0 one needs a symmetric unitary matrix U (C e_v = U e_v) satisfying the linear relations S* C e_0 = C f, S* C e_{1,j} = lambda_{2,j} C e_{2,j}, S* C e_{2,j} = 0. These force C(ker S) into ker S* = span(e_0) + (H_1 minus f), where H_1 is the span of the e_{1,j}. First try to derive a contradiction from these inclusions; if there is none, build U by the same greedy block completion as for Problem 21, with the freedom to choose the weights. No attack has been tested, so the estimate is rough.",
+   "status_check": "prior.py on 2503.10583: nothing on trackers, issues or repositories that name the paper. One WebSearch on the content (directed tree, broom, D(S^2) not dense) returned only the paper itself; no later paper found. Not searched: Zenodo, Palomar registry, Semantic Scholar citation list (hosts blocked); the GitHub issue search was partly rate-limited, so its silence is weak evidence.",
+   "tractability": 5.5,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2411.06953",
+   "label": "Conjecture 7.1",
+   "title": "Almost Regular Closedness of the Connectedness Locus for Pairs of Affine Maps on R^2",
+   "url": "https://arxiv.org/abs/2411.06953",
+   "statement": "Let B be the set of power series 1 + sum_{n>=1} a_n x^n with all a_n in {-1,0,1}. Let N be the set of (g,l) in (-1,1)^2 with g != l for which some f in B satisfies f(g)=f(l)=0, together with the diagonal {(l,l) : -1<l<1}. Conjecture 7.1: N contains no isolated points.",
+   "known": "N is regular closed off the diagonal except possibly for isolated points. At such a point one root is simple, the other is a local extremum of even order, and every f in B vanishing there has a saturated tail (for a positive local maximum all late coefficients are +1), so the coordinates are algebraic. For 0<g<l the simple root is g. Open Math Agents (GitHub) has merged Lean files that prove the case of roots of opposite signs (Dec 2026).",
+   "why": "Only same-sign roots remain; by x -> -x assume 0<g<l, g simple, l of even order, tail all +1 (up to f -> -f conventions). Either exclude this by exchanging blocks of coefficients to get another series vanishing at both points without the saturated tail, as in the opposite-sign proof, or search for a counterexample: polynomials (1-x)f with coefficients in {-2,...,2}, a double root l, a root g<l and g*l<1/2, then decide by a finite automaton whether f is the only series in B with these roots. The second route could disprove the conjecture. Caution: another project is working on exactly this remaining case.",
+   "status_check": "NOT settled but partly done elsewhere. prior.py found seven pull requests of lefttosolve2/open-math-agents naming the paper. In a clone dated 2026-12-25 the main branch has reductions R1 and R2 and proofs of R1.H2 and R2.H2 (opposite signs); I found no proof of H1 (same sign). Open PR 293001 contains only a further reduction (R2.H1.R1) of that case; I did not inspect PR 281433 beyond its title. Searched the text of the 2026 papers arXiv 2606.01467, 2610.38971, 2612.00498 for isolated points and for this paper: only 2610.38971 cites it, as background. WebSearch found no proof or disproof. Not searched: Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "14 abstracts (the whole batch). Fetched the text of 12 batch papers and searched them for conjectures, questions and problems; not fetched: 2412.13430 and 2501.00344 (analytic probability, no elementary question in the abstract). Read the relevant sections of 4 (2411.17664, 2411.06953, 2411.08018, 2410.20998), plus parts of 2503.10583, 1808.09523 and 1811.09894, and keyword searches in 2606.01467, 2610.38971, 2612.00498. The batch is mostly analytic probability and dynamics, so the yield is thin: all but one candidate come from one operator-theory paper and its sequel. The solution sketches are the scout's own and have not been independently checked."
+}

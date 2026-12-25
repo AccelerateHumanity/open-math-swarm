@@ -1,0 +1,57 @@
+{
+  "read": "24 abstracts read (all of batch g010). Opened 6 papers: 2312.04120, 2312.10910, 2302.00757, 2304.09264, plus 2605.14962 to check status; I fetched 2301.04532, 2307.16583 and 2301.09699 but only checked them against the trackers. I also opened 4 Left-to-Solve PR branches (83075, 58591, 163833, 118007) by git fetch. Could not open: arxiv.org/OEIS pages (A369818, A005282, A394212) directly; Semantic Scholar, Zenodo and the Palomar registry are blocked here; GitHub issue search hit its rate limit for most queries.",
+  "candidates": [
+    {
+      "source_id": "2304.09264",
+      "label": "Conjecture 4.2 (1)-(2)",
+      "title": "Geometric progressions in the sets of values of rational functions",
+      "url": "https://arxiv.org/abs/2304.09264",
+      "statement": "Let f(x,y) = (y^2 - x^3)/x and, for an integer Q >= 2, let C_Q be the set of positive integers a such that for every integer i >= 0 the number a*Q^i is a finite value of f at a rational point, i.e. there are rational x != 0 and y with y^2 = x^3 + a*Q^i*x. Conjecture (Ulas): (1) for every integer Q >= 2 the set C_Q is non-empty; (2) for every integer Q >= 2 the set C_Q is infinite. (Equivalent finite form: replacing (x,y) by (Q^2 x, Q^3 y) multiplies a*Q^i by Q^4, so a is in C_Q iff each of the four curves y^2 = x^3 + a*Q^j*x, j = 0,1,2,3, has a rational point with x != 0. For a*Q^j > 0 and not of the form 4t^4 such a point has infinite order.)",
+      "known": "Ulas lists C_Q for Q = 2..12 and a <= 10^5 (all non-empty, e.g. 47 in C_2 and 20 in C_3). C_Q = C_{Q^3} for squarefree Q. C_{Q^2} is infinite for every Q (Theorem 2.9 with d = 3, explicit parametrisation in Remark 4.3). If Q is a fourth power the claim is trivial. Theorem 3.1 gives infinitely many Q for each fixed a that satisfies an extra rank condition. The open case is Q not a square and not a fourth power, uniformly in Q.",
+      "why": "This is an existence statement with a lot of freedom: one positive integer a has to work for 4 twists simultaneously. A polynomial family a(Q) in Z[Q] with explicit rational points P_j(Q) on y^2 = x^3 + a(Q)Q^j x (j = 0..3) would prove (1) and probably (2) for all Q outside a finite set. The finitely many exceptional Q (where the specialisation gives x = 0, or a <= 0) are then handled by the paper's own search. First attack: search for points of the special shape x = s^2 (then a*Q^j = w^2 - s^4 = (w - s^2)(w + s^2)) or x = Q^j m. That gives a system of factorisation conditions with polynomial unknowns, which can be searched over low degrees in Q. Alternatively, start from the Theorem 2.9 family for C_{Q^2} and impose the two odd twists. Ulas notes that the natural variety is a genus-1 curve over Q(Q, p0..p3) with no obvious generic point, so this is not guaranteed. An explicit identity would make the Lean proof easy: the statement needs only rationals, and the verification is ring/field_simp.",
+      "status_check": "prior.py --arxiv 2304.09264 with the phrases 'geometric progressions values rational functions', 'y^2=x^3+aQ^i x positive rank' and 'Ulas geometric progression elliptic curves': no tracker hits, no repositories (some GitHub queries hit the rate limit). WebSearch on the title with 'conjecture': only the paper itself and unrelated work on progressions of x-coordinates (Bremner's conjecture, arXiv 2605.14962, which I opened: it does not treat this problem). I found no claimed solution.",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2312.10910",
+      "label": "Conjecture 4.1",
+      "title": "Bounds for Greedy B_h-sets",
+      "url": "https://arxiv.org/abs/2312.10910",
+      "statement": "A set A of nonnegative integers is a B_h-set if every solution of a_1+...+a_h = b_1+...+b_h with a_i, b_i in A has {a_1..a_h} = {b_1..b_h} as multisets. The greedy B_h-set G(h) = {0 = g_0 < g_1 < g_2 < ...} is defined by g_0 = 0 and g_{k+1} = the least integer > g_k such that {g_0..g_k, g_{k+1}} is a B_h-set. Write gamma_k(h) = g_k. Known: gamma_2 = h+1, gamma_3 = h^2+h+1, gamma_4 = h^2*floor((h+3)/2) + floor((3h+2)/2). Conjecture: gamma_5(h) = h^4/3 + (1/6)*c(h), where c(h) = 5h^3+7h^2+7h+9 if h = 1 mod 6; 4h^3+10h^2+6h+4 if h = 2 mod 6; 7h^3+5h^2+9h+3 if h = 3 mod 6; 406 if h = 4; 6h^3+6h^2+8h+8 if h = 4 mod 6 and h >= 10; 6h^3+6h^2+8h+6 if h = 5 mod 6; 5h^3+8h^2+7h+6 if h = 0 mod 6.",
+      "known": "Checked by computation for h <= 47 (OEIS A369818). The paper proves (1/8)h^4 + (1/2)h^3 <= gamma_5(h) <= 0.467214 h^4 + O(h^3). Lemma 3.1 gives a finite description: gamma_{k+1} = mex F^(k), where F^(k) = union over r = 1..h of F_r = { (1/r) * sum_{i=1..k} gamma_i (m_i - m'_i) : m_i, m'_i in N, sum m_i <= h, sum m'_i <= h - r }. gamma_4 was proved by hand this way (Nathanson-O'Bryant, J. Integer Seq. 2024).",
+      "why": "gamma_5(h) is the mex of an explicit set of linear forms in gamma_1..gamma_4, which are known quasi-polynomials in h. So proving the conjecture amounts to two things: (a) every integer below the claimed value is (1/r) times a signed combination with the multiplicity bounds; (b) the claimed value is not. Both are parametric integer-linear statements in h, residue class by residue class mod 6. A computer can discover the witnessing combinations as functions of h, which suggests the structure for (a), and then a case analysis on the leading coefficients settles (b). A first step is to compute gamma_5 for h up to about 100 to confirm the pattern, and to extract the minimal 'obstruction' certificates. This could be long but needs no new ideas. Each fixed h is decidable, so a Lean proof for a single h is easy and the general h is harder.",
+      "status_check": "prior.py --arxiv 2312.10910 found only Left-to-Solve PR 58591 ('proof, outcome misstated'). I fetched it: it proves the general lower bound h^(k-1) <= k! * a_k, not Conjecture 4.1. WebSearch 'fifth element greedy B_h set gamma_5 formula proved' and the EJC version (v32i2p39) show only the conjecture; no proof found. OEIS A369818 not opened (blocked).",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2304.09264",
+      "label": "Question 2.7",
+      "title": "Geometric progressions in the sets of values of rational functions",
+      "url": "https://arxiv.org/abs/2304.09264",
+      "statement": "Do there exist integers a, Q such that for each i in N there is a co-prime solution in integers x, y of the Diophantine equation x^3 + y^3 = a*Q^i? (Intended with a != 0 and |Q| >= 2. With a = 0, or Q in {-1,0,1}, there are trivial solutions, e.g. a = 2, Q = 1, x = y = 1.)",
+      "known": "Stated as an open question after Corollary 2.6 (where non-coprime solutions are produced by scaling). The paper gives no partial results.",
+      "why": "The answer appears to be NO, from a classical theorem the author may have overlooked. x^3 + y^3 = (x+y)(x+wy)(x+w^2 y) has three pairwise non-proportional linear factors, so by the Thue-Mahler theorem (Mahler 1933; effective by Coates, Evertse) the equation F(x,y) = a * (S-unit) with S = primes of Q has only finitely many coprime solutions. Different i give different values a*Q^i, hence distinct solutions, so this is a contradiction. Equivalently, alpha + w*beta + w^2*gamma = 0 for the three factors gives a 3-term S-unit equation in Z[w]. There is an elementary argument in a special case. Suppose a prime p = 2 mod 3 divides Q with p^(3 v_p(Q)) > |Q|, for example Q = 2 or Q = 5. Such a p cannot divide x^2-xy+y^2 when gcd(x,y) = 1, so p^(i v_p(Q)) divides x+y. Since x^2-xy+y^2 >= (x+y)^2/4, we get |a| |Q|^i >= |x+y|^3/4 >= p^(3i v_p(Q))/4, which fails for large i. This does not cover general Q. Whoever takes this should check the details and write it up. A full Lean proof needs Thue-Mahler or S-unit finiteness, which Mathlib lacks; only the special case above is elementary.",
+      "status_check": "prior.py on arXiv 2304.09264: no tracker hits. WebSearch 'x^3+y^3 = a Q^i coprime solutions every i ... Thue-Mahler' found only work on A^3+B^3 = qC^p (Bennett-Luca-Mulholland, Bennett-Bruni-Freitas), nothing on this question. I found no published answer, but the negative answer looks like a direct corollary of Thue-Mahler.",
+      "tractability": 8,
+      "interest": 3,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2312.10910",
+      "label": "Open problem in Section 7 (difference 33)",
+      "title": "Bounds for Greedy B_h-sets",
+      "url": "https://arxiv.org/abs/2312.10910",
+      "statement": "Let G(2) = {0 = gamma_0 < gamma_1 < gamma_2 < ...} be the greedy B_2 (Sidon) set: gamma_0 = 0 and each next term is the least integer making the set Sidon, so the elements are 0,1,3,7,12,20,30,44,... (the Mian-Chowla sequence minus 1). Is there a solution of 33 = gamma_k(2) - gamma_l(2)? (Equivalently: is 33 a difference of two terms of the Mian-Chowla sequence A005282?)",
+      "known": "Every positive integer from 1 to 87 except 33 occurs as gamma_k(2) - gamma_l(2) with 0 <= l < k < 25000. The OEIS (per search extracts) says 33 is missing in the terms checked, and that the list of non-differences A080933 (33, 88, 98, 99, ...) is conjectural.",
+      "why": "A positive answer only needs a longer computation of the Mian-Chowla sequence, which is easy to run incrementally with a hash set of differences, and possibly a lucky hit. A negative answer is out of reach without new ideas, so this is low probability. It is listed only because the search is cheap.",
+      "status_check": "WebSearch 'Mian-Chowla sequence differences ... 33': OEIS extracts (A080933, A394212, A247556) still describe 33 as unknown. I did not open the OEIS pages (blocked). prior.py found nothing specific (GitHub search was rate-limited).",
+      "tractability": 1,
+      "interest": 3,
+      "lean_difficulty": 2
+    }
+  ]
+}

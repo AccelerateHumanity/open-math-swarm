@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2309.11677",
+   "label": "Conjecture 9.2",
+   "title": "Cycle Partitions in Dense Regular Digraphs and Oriented Graphs",
+   "url": "https://arxiv.org/abs/2309.11677",
+   "statement": "Let k ∈ N with k ≥ 2. If G is a digraph on n vertices with minimum semi-degree at least n/k, then V(G) can be covered by k − 1 edge-disjoint cycles. (A digraph has no loops and at most one edge in each direction between two vertices; the minimum semi-degree is the least in- or outdegree over all vertices; cycles are directed.)",
+   "known": "k = 2 is Ghouila-Houri's theorem. The undirected version (Enomoto-Kaneko-Tuza) is a theorem of Kouider and Lonc. The authors' Theorem 1.3 gives the statement for regular digraphs (large n).",
+   "why": "It looks FALSE for every k ≥ 3, by a tiny example. k = 3, n = 9: take two disjoint complete digraphs A, B on 4 vertices and a vertex v, with all arcs from A to v and all arcs from v to B. Every in- and outdegree is at least 3 = n/3 (checked by computer), but v lies on no directed cycle, so no family of cycles covers V(G). For general k the same picture with |A| = |B| = m+1 and one vertex v works as soon as m ≥ (2m+3)/k. If one-vertex 'cycles' were allowed, use t ≤ m−2 middle vertices ordered as a transitive tournament (n = 2m+2+t, k = 3): each needs its own trivial cycle. A second, more interesting step: ask for the right statement for strongly connected digraphs.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub issue search for the content: nothing. WebSearch (content + counterexample/disproved, title, authors): only the arXiv paper, the EUROCOMB'23 abstract (extract shows the same conjecture as Conjecture 1.7) and the Forum Math. Sigma 2025 version, whose text I could not open; check there whether strong connectivity was added. No solution found.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2308.11613",
+   "label": "Problem 26",
+   "title": "Ascending Subgraph Decomposition",
+   "url": "https://arxiv.org/abs/2308.11613",
+   "statement": "Does every sufficiently large graph G with C(m+1,2) edges have an ascending subgraph decomposition H_1, ..., H_m, where each H_i is a disjoint union of a star and a matching? (Ascending subgraph decomposition: the edge set of G is partitioned into subgraphs H_1,...,H_m such that H_i has exactly i edges and is isomorphic to a subgraph of H_{i+1}. Disjoint union means vertex-disjoint.)",
+   "known": "The paper proves that an ascending subgraph decomposition exists for all large m (conjecture of Alavi, Boals, Chartrand, Erdős, Oellerman), with pieces that are a star plus bounded-size components. The star-forest version (their Conjecture 25, Faudree-Gyárfás-Schelp) is open and is not touched by the idea below.",
+   "why": "It looks like the answer is NO, for a reason of size only: the largest piece H_m need not fit. Let n = 5p, p ≥ 3, let G be the complete multipartite graph with p parts of size 5, plus 3 edges placed inside 3 different parts. Then e(G) = C(n,2) − 2n + 3 = C(n−2,2), so m = n − 3. A star with centre c plus a vertex-disjoint matching has at most n − 4 edges in G: c has at least 3 nonneighbours, and at most one edge joins two of its nonneighbours, so covering nonneighbours by matching edges costs leaves. For n = 15 an exhaustive computation gives maximum 11 < m = 12 (e(G) = 78). First step: write the short counting proof for all p. More generally parts of size 2j+1 plus j(j+1)/2 extra edges.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub issue searches for 'ascending subgraph decomposition' and variants: nothing. WebSearch (star and matching, counterexample, authors): only the paper itself and older star-forest work (Aroca-Lladó); no answer found.",
+   "tractability": 9,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2307.14629",
+   "label": "Conjecture 5.1",
+   "title": "Spectral Turán-type problems on sparse spanning graphs",
+   "url": "https://arxiv.org/abs/2307.14629",
+   "statement": "Let k be a fixed positive integer and n be a sufficiently large integer. Let F be a graph such that ex(n, F) = n^2/2 − kn + O(1). Then we have SPEX(n, F) ⊆ EX(n, F). (EX(n,F): the n-vertex graphs without a subgraph F having the maximum number ex(n,F) of edges. SPEX(n,F): the n-vertex graphs without a subgraph F having the maximum adjacency spectral radius. F may depend on n; the paper is about n-vertex, i.e. spanning, F, and for a fixed F the hypothesis can never hold.)",
+   "known": "The paper proves SPEX(n,F) ⊆ EX(n,F) for n-vertex F without isolated vertices and with Δ(F) ≤ sqrt(n)/40, n large.",
+   "why": "It looks FALSE already for k = 1 because F may have large degrees. Let n ≥ 10 be even and F = K_1 ∨ K_{a,b} with a = n/2 − 2, b = n/2 + 1 (n vertices). A graph with at least n(n−2)/2 edges either is K_n minus a perfect matching (no universal vertex, so F-free) or has a universal vertex u; then the complement on the other n − 1 vertices has at most n/2 edges, and its component sizes have a subset summing to a (checked for all partitions for n = 10,...,30; an easy counting lemma), so it contains F. Hence ex(n,F) = n^2/2 − n and EX(n,F) = {K_n minus a perfect matching}, with spectral radius n − 2. But K_{n−1} plus a vertex of degree n/2 − 2 is F-free, since δ(F) = n/2 − 1, and has spectral radius > n − 2. So SPEX is not contained in EX. For n = 10 the spectral radius is 8.126 > 8. First step: write out the partition lemma. Then ask whether the conjecture holds with a bound such as Δ(F) = o(n), or for every k.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub searches for the content: nothing. WebSearch: the nearest hit, arXiv 2609.37208 (counterexample to the Fang-Lin conjecture near a Turán graph), concerns fixed forbidden graphs; I fetched it and searched its text, and it does not treat spanning F. No solution found.",
+   "tractability": 9,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2310.03230",
+   "label": "Conjecture 24",
+   "title": "The squish map and the SL_2 double dimer model",
+   "url": "https://arxiv.org/abs/2310.03230",
+   "statement": "Let n = 3 or n = 6, ω a primitive n-th root of unity, i = sqrt(−1), and α = [[iω, 0],[0, 1/(iω)]], β = [[iω, −iω − i/ω],[0, 1/(iω)]], γ = [[1/(iω), 0],[−iω − i/ω, iω]] in SL_2(C). Go once counterclockwise around a simple closed loop L of the hexagonal lattice and multiply (each new factor on the left) the matrices γ, β, α, γ^{-1}, β^{-1}, α^{-1} for edges in the directions 0, 60, 120, 180, 240, 300 degrees. The contribution of L is this product, or its trace. A bone is the union of three collinear adjacent hexagons, a stone the union of three hexagons sharing a common vertex, a snake the union of four hexagons in an 'S' shape. A signed tiling of L is a collection of tiles with weights +1 or −1 whose total is 1 at each hexagon inside L and 0 at each hexagon outside. Conjecture: the contribution of L is 0 unless there exists a signed tiling of L by stones, bones and snakes, in which case the contribution is (−1)^s · I, with s being the number of stones used in the signed tiling.",
+   "known": "The paper checks that a bone or snake gives I and a stone −I. A follow-up, L. Foster, arXiv 2509.21700, claims the direction 'signed tiling implies ±I' (Theorem 15), notes that the sign is delicate, replaces it by a new Conjecture 19 (parity of the minimum number of stones when tiles are added along the boundary), and leaves the converse open.",
+   "why": "Two results seem near. (1) The sign claim is false as written: s mod 2 is not determined by L. With hexagons coloured by (x−y) mod 3, a bone equals stone + stone' − stone'' as a signed sum (three stones), yet its contribution is +I. (2) The rest looks true with a short proof: Z[hexagons]/(tiles) is (Z/2)^2, so a signed tiling exists iff the three colour counts have equal parity; the loop products lie in the quaternion group Q_8, where a hexagon of colour j gives ± the j-th unit, so the product is ±I in exactly that case and has trace 0 otherwise. I checked this equivalence for all simply connected polyhexes with at most 7 cells (4698 loops, n = 3 and n = 6): no exception. First step: check that α, β, γ normalise this Q_8 and prove the quotient claim.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub searches for 'squish map double dimer' and 'stones bones snakes signed tiling': nothing. WebSearch found the follow-up arXiv 2509.21700, which I read in part (its Sections 2 and 3): it proves only the necessary condition. Foster's 2024 thesis and 2026 slides also appeared but I did not open them.",
+   "tractability": 8.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2305.02332",
+   "label": "Conjectures 1-10 (main one: Conjecture 1)",
+   "title": "Large Cycles in Graphs Around Conjectures of Bondy and Jung -- Modifications and Sharpness",
+   "url": "https://arxiv.org/abs/2305.02332",
+   "statement": "Conjecture 1: Let C be a longest cycle in a λ-connected (1 ≤ λ ≤ δ) graph G of order n. If σ_{λ+1} ≥ n + λ(λ−1), then c' ≤ δ − λ. Here δ is the minimum degree, σ_k is the minimum degree sum of k independent vertices (+∞ if there are no k independent vertices), and c' (written c-bar in the paper) is the order of a longest cycle in G − C, where a vertex and an edge count as cycles of orders 1 and 2. Conjecture 6: Let C be a longest cycle in a λ-connected (1 ≤ λ ≤ δ) graph G. If c' ≥ δ − λ + 1, then |C| ≥ σ_λ − λ(λ−2). Variants: Conjectures 3, 4, 5 have connectivity δ−λ+1, δ−λ+1, min{λ, δ−λ+1} and conclusions c' ≤ δ−λ, c' ≤ min{λ−1, δ−λ}, c' ≤ δ−λ; Conjecture 2 has connectivity δ−λ+1 and conclusion c' ≤ λ−1; Conjectures 8, 9, 10 have connectivity δ−λ+2, δ−λ+2, min{λ, δ−λ+2} and hypotheses c' ≥ δ−λ+1, c' ≥ min{λ−1, δ−λ+1}, c' ≥ δ−λ+1; Conjecture 7 has connectivity δ−λ+2 and hypothesis c' ≥ λ−1; Conjectures 7-10 have the conclusion of Conjecture 6.",
+   "known": "The minimum-degree versions (δ in place of the degree sums) are Theorems 1-10 of the paper. The original degree-sum conjectures (Bondy's Conjecture A and the versions E, F with c' and λ−1) are not affected by the examples below.",
+   "why": "All ten look FALSE, with small examples I checked by computer. Let G_s be K_s joined completely to s+1 independent vertices, with one edge between the two sides deleted. G_4: n = 9, δ = κ = 3, longest cycle 8, c' = 1, σ_4 = 15 = n + 6; with λ = 3 this refutes Conjectures 1, 3, 4, 5, which demand c' ≤ 0. G_5: n = 11, δ = κ = 4, longest cycle 10, c' = 1, σ_4 = 19; with λ = 4 this refutes 6, 8, 9, 10, which demand |C| ≥ 11. Four cliques of orders 5, 6, 6, 6 sharing 2 common vertices: n = 17, δ = 4, κ = 2, longest cycle 10, c' = 4; with λ = 4 this refutes 7. The bowtie (two triangles sharing a vertex) with λ = 2 refutes 2, using the paper's convention σ_3 = +∞. All but the bowtie have finite σ.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub issue searches for the paper number and title: nothing. WebSearch (title, author, counterexample): only versions of the paper, among them a journal version (Pattern Recognition and Image Analysis 34, 2024) that I could not open; it may word the conjectures differently. No refutation found.",
+   "tractability": 9.5,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2309.12150",
+   "label": "Problem 27",
+   "title": "Constructing graphs with no independent transversals",
+   "url": "https://arxiv.org/abs/2309.12150",
+   "statement": "For a graph G with maximum degree d, partition P = {V_1, ..., V_r} of V(G), and regular graph J, does the condition |V_i| ≥ ⌈ |V(J)| / ((|V(J)| − 1)k) · d ⌉ for every i guarantee the existence of a J-free transversal? (J is k-regular; a transversal T takes one vertex from each block V_i; it is J-free if the induced subgraph G[T] has no subgraph isomorphic to J.)",
+   "known": "True for J = K_2 (Haxell's 2d theorem). Szabó and Tardos: the bound cannot be lowered by 1 when k divides d, and they conjecture it for cliques J = K_s; for K_s the best upper bound known is about twice the conjectured value.",
+   "why": "As stated (every regular J) it looks FALSE for disconnected J, by a trivial example: J = 2K_2 (k = 1, |V(J)| = 4) and d = 2 ask for blocks of size ⌈8/3⌉ = 3. Take the Szabó-Tardos graph with 3 copies of K_{2,2}, 4 blocks of size 3 and no independent transversal, twice: 8 blocks of size 3, and every transversal contains an edge in each copy, so a 2K_2 (all 3^8 transversals checked by computer). For J = mK_2 and larger d the gap grows: blocks of size 2d − 1 still fail. The connected case is the real question and is much harder; a good second target is connected J that are not cliques, such as long cycles. The clique case is a known conjecture and not a one-day task.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub issues that name the paper concern other statements in it. WebSearch: arXiv 2610.22993 (Song and Wang, October 2026) settles Problem 26 of the same paper negatively, so I dropped that one; I searched its text and it does not mention Problem 27. No answer to Problem 27 found.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2307.04839",
+   "label": "Question 5.5 (b)",
+   "title": "Two classes of posets with real-rooted chain polynomials",
+   "url": "https://arxiv.org/abs/2307.04839",
+   "statement": "Let W be a finite (irreducible) Coxeter group of rank r_W, NC_W its lattice of noncrossing partitions (the interval from the identity to a Coxeter element in the absolute order), Δ(NC_W) the order complex of NC_W with its minimum and maximum elements removed, and h(Δ(NC_W), x) = Σ_{i=0}^{r} h_i(W) x^i its h-polynomial, where r = r_W − 1. Do the inequalities h_0(W)/h_r(W) ≤ h_1(W)/h_{r−1}(W) ≤ ··· ≤ h_r(W)/h_0(W) hold?",
+   "known": "The paper proves that h is real-rooted and has a nonnegative real-rooted symmetric decomposition. It gives x^{r_W} h(1/x) as every n-th (for D_n: every (n−1)-th) coefficient of (1/n) x(1+...+x^{n−1})^n for A_{n−1}, x(1+...+x^{n−1})^{n+1} for B_n, and (x+x^2)(1+...+x^{n−2})^{n+1} for D_n. Part (a) of the question asks for a convex ear decomposition.",
+   "why": "The answer looks like YES with a proof of a few lines from the paper's own formulas: the polynomials (1+...+x^{n−1})^m, also times 1+x, have symmetric log-concave coefficients a_j. By symmetry h_i and h_{r−i} are a_u and a_{u+c} with a fixed shift c while u moves in steps of n, and a_u/a_{u+c} is monotone by log-concavity. I checked types A, B, D for n < 40, and H3, H4, F4, E6, E7, E8 from the zeta polynomial (product of (d_i + (m−1)h)/d_i): all hold; dihedral groups are trivial. First step: write this out for D_n. Part (a) is known for type A if NC is treated as a supersolvable lattice (Schweig), and is a harder second target for other types.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub searches for the content: nothing on this question. WebSearch (convex ear decomposition, noncrossing partition lattice, authors' names): only the paper and Schweig's older work; no answer found.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2307.04839",
+   "label": "Question 3.6 (b)",
+   "title": "Two classes of posets with real-rooted chain polynomials",
+   "url": "https://arxiv.org/abs/2307.04839",
+   "statement": "For T ⊆ {1,...,n−1} with |T| = r let h_i(T) be the number of permutations w of {1,...,n} with Des(w) ⊆ T and exactly i descents, where Des(w) = {j : w(j) > w(j+1)}. Do the inequalities h_0(T)/h_r(T) ≤ h_1(T)/h_{r−1}(T) ≤ ··· ≤ h_r(T)/h_0(T) hold?",
+   "known": "The polynomial Σ h_i(T) x^i is real-rooted (theorem of the paper). For T = {1,...,n−1} all ratios are 1. Part (a) of the question (does the rank-selected Boolean lattice have a convex ear decomposition?) seems to be answered already by J. Schweig, 'Several convex-ear decompositions' (arXiv math/0605238), for rank-selected subposets of supersolvable lattices; that gives h_i ≤ h_{r−i} but not (b).",
+   "why": "True for every T for n ≤ 15 (my computation), so expect a proof, not a counterexample. The claim is h_i h_{r−i−1} ≤ h_{i+1} h_{r−i} for i < r/2. First attack: induction on T with the interlacing sequences of the paper's proof, strengthened to statements on 2×2 minors formed from h and its reversal; or an injection on pairs of permutations.",
+   "status_check": "cloud/prior.py: public trackers (local copy) and the local copy of recent arXiv papers show nothing for the paper; several GitHub queries failed on rate limits (rerun them), and Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched. GitHub searches for the content: nothing on this question. WebSearch (rank-selected Boolean lattice, h-vector inequalities, doubly Cohen-Macaulay): Schweig's papers and this paper only, seen as extracts; nothing on (b).",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 4
+  }
+ ],
+ "read": "Read all 24 abstracts. Fetched the text of 20 papers of the batch and searched it for conjectures, questions and concluding remarks; read the relevant sections closely in about 12 and looked at PDF pages for 3. Also fetched 2610.22993 (opening pages read; it settles Problem 26 of 2309.12150, therefore dropped), 2509.21700 (partly read) and 2609.37208, 2602.13737 (text search only). Small computer checks were run for all eight candidates. Not accessible: Zenodo, Palomar registry, Semantic Scholar; GitHub search hit rate limits for part of the queries."
+}
