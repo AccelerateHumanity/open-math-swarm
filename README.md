@@ -7,13 +7,21 @@ notebook, Ben Green's open problems and more), and from conjectures in recent ar
 
 **Final tally, December 25, 2026** (the run took one day and has stopped). [Full list with sources](results/CANDIDATES.md).
 
-- 177 conjectures and questions from arXiv papers got a Lean-checked proof or disproof.
-- For 159 of them we then searched for earlier solutions: 60 had been solved by others, 17 follow quickly from known results,
-  3 are undecided, and for **79 we found no earlier solution**. The other 18 were not checked.
-- Of those 79, we rate 43 as small, 33 as real questions worth a short note, and three as substantial, worth a paper:
-  [caching games](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7) (proved),
-  [edge-chromatic 3-critical graphs](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2606_27131_Conjecture_1_2_catalogue_2606_27131_01_conj_snark_cases) (disproved for odd orders) and
-  [rigidity of dense graphs](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2609_05058_Conjecture_1_7_catalogue_2609_05058_04) (proved).
+177 conjectures and questions from arXiv papers got a Lean-checked proof or disproof. We then searched for earlier solutions of every one:
+65 had been solved by others, 24 follow quickly from known results, 4 are partly or possibly solved, and for **84 we found no earlier
+solution**. Most of those are short: we rate 1 as worth a paper, 48 as worth a short note and 35 as small.
+
+- **Caching games.** One player hides d treasures in n boxes. The searcher names up to k boxes per turn and loses the first time none of them holds
+  a treasure. We proved [Conjecture 1.5](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7) of Jánosik, Miklós, Simon and Zólomy (arXiv:2310.13777): the searcher's best winning chance is exactly
+  k^d / C(n+d-1, d) whenever n ≥ d(k-1)+1. The formula, the upper bound and the cases d = 2, d = 3 and very large n were known before (Csóka, Pálvölgyi
+  and the authors). Lean checks the value of the discrete game; the continuous half uses published inequalities and is not in Lean.
+- **A Rubik's cube with infinitely many layers.** For the odd cube without edge and corner pieces and with countably many layers, we answered two open
+  questions of J. E. Tisdell (arXiv:2502.01650). [Every pattern that passes the paper's colour count can be reached](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_2) by turning, including two that the
+  paper suggests as possibly unreachable. And [some scrambles need ω² turns](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_6), infinitely many infinite rounds, so the paper's upper bound cannot be improved.
+- **A 25-point network.** [A counterexample](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2606_27131_Conjecture_1_2_catalogue_2606_27131_01_conj_snark_cases) to the odd half of Conjecture 1.2 of Chen and Shan (arXiv:2606.27131, 2026) on 3-critical graphs.
+  The even half is open, and their main theorem is not affected.
+- **Rigid frameworks.** [A proof](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2609_05058_Conjecture_1_7_catalogue_2609_05058_04) of Conjecture 1.7 of Haslegrave, Michaeli and Nixon (arXiv:2609.05058, 2026): if every point of an n-point
+  network misses only a vanishing share of its possible links, the network is rigid in dimension (1-o(1))n. Their exact conjectures stay open.
 
 No mathematician has reviewed these results, and "no earlier solution found" does not prove that we were first. If you know an
 earlier source, please open an issue. The table further down is a separate list: 14 statements from Formal Conjectures, none of them
