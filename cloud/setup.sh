@@ -3,6 +3,7 @@
 # prebuilt files, and this repository's checker. Safe to run again. Takes about 5 to 10 minutes.
 set -euo pipefail
 FC_SHA=5f2098d5aa4410777edbbc2d49b5b8671eec7835
+MIRROR=https://github.com/AccelerateHumanity/open-math-swarm/releases/download/lab
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 LAB="${SWARM_LAB:-$HOME/lab}"
 mkdir -p "$LAB"
@@ -39,8 +40,18 @@ say "downloading Mathlib's prebuilt files"
 # The cache tool keeps trying thousands of files when its host is blocked, so ask the host first.
 if curl -sS -o /dev/null -m 15 https://cache.mathlib.org/ 2>/dev/null; then
   lake exe cache get
+elif curl -sSfL -o SHA256SUMS "$MIRROR/SHA256SUMS"; then
+  say "cache.mathlib.org is blocked: taking the copy published as a release of this repository"
+  awk '{print $2}' SHA256SUMS | while read -r f; do curl -sSfL --retry 3 -o "$f" "$MIRROR/$f"; done
+  sha256sum -c SHA256SUMS
+  command -v zstd >/dev/null || (apt-get update -qq && apt-get install -y -qq zstd) || true
+  mkdir -p "$HOME/.cache" .lake
+  cat mathlib-cache.tar.part* | tar -C "$HOME/.cache" -xf -
+  tar -C .lake --zstd -xf fc-build.tar.zst
+  rm -f mathlib-cache.tar.part* fc-build.tar.zst SHA256SUMS
+  lake exe cache unpack
 else
-  say "cache.mathlib.org is blocked: compiling Mathlib from source instead (hours, not minutes)"
+  say "no prebuilt files within reach: compiling Mathlib from source instead (an hour or more)"
 fi
 say "building the shared helper library"
 lake build FormalConjecturesUtil
