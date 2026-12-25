@@ -72,7 +72,7 @@ Put R_m = (sum_{i<=m} sqrt(i!))/sqrt(m!). Then R_m = 1 + R_{m-1}/sqrt m; R_8 < 1
 
 *Recursion for square roots.* Let mu != 1^n, let j >= 2 be its smallest part other than 1, m = m_j, g of type mu, and C a j-cycle of g. If x^2 = g, then x permutes the cycles of g and preserves their lengths.
  - If x maps C to itself, then x restricted to C is a power of g restricted to C. This requires j odd, and then x on C is unique.
- - If x maps C to another j-cycle C', there are m-1 choices of C' and j choices for the image of a fixed point of C. After that x is determined on C and C'.
+ - If x maps C to another j-cycle C', there are m-1 choices of C' and j choices for the image of one chosen point of C. After that x is determined on C and C'.
 
 So Gamma_mu = [j odd] Gamma_{mu - j} + j(m-1) Gamma_{mu - 2j}, the second term being absent if m = 1. Here j(m-1) <= n-j, and for fixed j both removals are injective. Summing over mu,
 
@@ -100,7 +100,7 @@ Also sqrt(c) <= 0.01 sqrt(n!), since n! >= (n/e)^n, so c <= 0.01 sqrt(c) sqrt(n!
 
 - The proof has been checked by its author (an AI agent) and numerically, not by a referee or by Lean.
 - The range 5 <= n <= 59 uses floating-point evaluation of one explicit inequality, with a margin of about 40 percent or more.
-- Prior art: web searches found only the source paper and its FPSAC 2024 abstract and poster. GitHub issue search was rate limited, and Zenodo, Palomar and Semantic Scholar could not be reached, so an existing proof there cannot be excluded.
+- Prior art: web searches found only the source paper and its FPSAC 2024 abstract and poster. A GitHub issue and repository search (after earlier rate limits) found nothing that names the paper; its two hits only state the character tables of A_4 and A_5. Zenodo, Palomar and Semantic Scholar could not be reached, so an existing proof elsewhere cannot be excluded.
 
 ## References
 

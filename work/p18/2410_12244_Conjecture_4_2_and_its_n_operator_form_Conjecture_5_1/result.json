@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 4.2 (arXiv:2410.12244v1): for A,B in B_p(H), H complex separable Hilbert space, 2(||A||_p^2+||B||_p^2)^(p/2) <= ||A+B||_p^p+||A-B||_p^p for p>=2, reversed for 0<p<=2. Conjecture 5.1: for A_1..A_n in B_p(H), n(sum_j ||A_j||_p^2)^(p/2) <= sum_{k=1}^n ||sum_j w_j^k A_j||_p^p for p>=2, reversed for 0<p<=2 (printed w_j=exp((j-1)i pi/n); the n-th roots of unity are probably intended; both readings are refuted).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Both conjectures fail for every p != 2. For orthonormal e_1..e_n (n>=2) let A_j be the projection onto C e_j. Then ||A_j||_p=1, and for unimodular c_j, |sum c_j A_j| is the rank-n projection, so its p-th power norm is n. In 5.1 the left side is n^(1+p/2) and the right side n^2: too large for p>2, too small for 0<p<2. For 4.2, A=diag(1,0), B=diag(0,1) give 2^(1+p/2) against 4. The same pair gives equality in Theorem 4.7, so its constant 2^(2-p/2) is optimal (not formalized). Lean: not Statement (4.2) accepted; the file also proves failure for every p != 2 and refutes 5.1 in both readings. The mathematics is elementary: a correction to the literature. No earlier refutation found, but the GitHub issue search by arXiv number stayed rate-limited, and Zenodo, Palomar and Semantic Scholar could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2410_12244_Conjecture_4_2_and_its_5b602e95",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2410_12244_Conjecture_4_2_and_its_n_operator_form_Conjecture_5_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2410_12244_Conjecture_4_2_and_its_n_operator_form_Conjecture_5_1/writeup.md",
+ "references": [
+  "T. Zhang, arXiv:2410.12244v1",
+  "T. Zhang, arXiv:2410.21961v4 (text searched, no mention of these conjectures)",
+  "T. Zhang, arXiv:2602.01463v3 (text searched, no mention)"
+ ],
+ "next_step": "Repeat the GitHub issue search for 2410.12244 when the rate limit resets; then inform the author."
+}

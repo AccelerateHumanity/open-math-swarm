@@ -1,0 +1,15 @@
+{
+ "statement": "For every n, s(A_n) <= 2*Gamma_e(A_n), where s(G) is the sum of all entries of the complex character table of G and Gamma_e(G) is the sum of the degrees of its irreducible characters (Property S for all alternating groups; Conjecture 1.3 of arXiv:2406.06036).",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Restriction from S_n gives 2 Gamma_e(A_n) = t_n + F and 2 s(A_n) = sum over even cycle types mu of e_mu (Gamma_mu + T(mu)), where t_n = #involutions (x^2=1), Gamma_mu = number of square roots, T = sum of self-conjugate characters, F = T(1), e_mu = 2 for split classes and 1 otherwise. With c = number of self-conjugate partitions, Cauchy-Schwarz gives |T(mu)| <= sqrt(c z_mu), so Property S follows from (*): s'_n + c + sqrt(c) * sum_{mu != 1, even} e_mu sqrt(z_mu) <= t_n + F, where s'_n = s(S_n) - t_n. For n <= 4, (*) is checked by hand; for 5 <= n <= 59 it is evaluated numerically (left side at most 0.606 t_n). For n >= 60 it is proved from c <= exp(pi sqrt(n/6)), t_n >= 0.6 sqrt(n!) exp(0.8 sqrt n), sum_{mu != 1} sqrt(z_mu) <= sqrt(n!)/2 and s'_n <= t_{n-1}, giving left side < 0.63 t_n. It also follows that s(A_n)/Gamma_e(A_n) -> 1. Exact character computations for n <= 20 agree. Prior art: web and GitHub searches found no settlement, but Zenodo, Palomar and Semantic Scholar were blocked, so this is not exhaustive. In Lean, only the statement, finiteness of the set of irreducible characters and three elementary lemmas on t_n compile; the main theorem is still sorry.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2406_06036_Conjecture_1_3/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2406_06036_Conjecture_1_3/writeup.md",
+ "next_step": "Lean: prove column orthogonality, the A_n/S_n restriction rule, Frobenius-Schur for S_n (indicator 1 can be obtained by induction from multiplicity-free branching to S_{n-1}), then the elementary estimates (A)-(D) and the finite range n <= 59 with rational bounds.",
+ "references": [
+  "arXiv:2406.06036"
+ ]
+}
