@@ -3,7 +3,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 typedef vector<int> VI;
-int n,T; mt19937_64 rng;
+double SW=0; int n,T; mt19937_64 rng;
 struct Inst{ VI c; VI a,b; };           // c[type mask] counts, a_i>b_i
 struct St{ array<int,6> u; int par; int comp; };
 static vector<VI> compsCache[40];
@@ -36,28 +36,28 @@ int solve(const Inst&I,long&npo,double&minviol,vector<VI>*wit=nullptr){
       if((long)K.size()>capS) return -1; }
     L.push_back(move(K));
   }
-  npo=L.back().size(); int cnt=0; minviol=1e18;
+  SW=0; npo=L.back().size(); int cnt=0; minviol=1e18;
   int K=ty.size();
   for(auto&s:L.back()){
     static int x[64][6]; const St*q=&s; for(int k=K;k>0;k--){ auto&C=comps(I.c[ty[k-1]]); for(int i=0;i<n;i++) x[k-1][i]=C[q->comp][i]; q=&L[k-1][q->par]; }
-    double viol=0; 
+    double viol=0,vb=0; 
     for(int i=0;i<n;i++) for(int j=0;j<n;j++) if(i!=j){ int v=0; bool sm=false,any=false; for(int k=0;k<K;k++) if(x[k][j]){any=true; if(ty[k]>>i&1) v+=x[k][j]*I.a[i]; else {v+=x[k][j]*I.b[i]; sm=true;}} 
-      if(!any)continue; v-=sm?I.b[i]:I.a[i]; if(v>s.u[i]) viol+=(double)(v-s.u[i])/I.a[i]; }
-    if(viol==0){cnt++;} minviol=min(minviol,viol);
+      if(!any)continue; v-=sm?I.b[i]:I.a[i]; if(v>s.u[i]) {viol+=(double)(v-s.u[i])/I.a[i]; vb+=(double)(v-s.u[i])/I.b[i];} }
+    SW+=exp(-2*vb); if(viol==0){cnt++;} minviol=min(minviol,viol);
   }
   return cnt;
 }
 int main(int argc,char**argv){
   n=atoi(argv[1]); int mlo=atoi(argv[2]),mhi=atoi(argv[3]); int secs=atoi(argv[4]); long seed=atol(argv[5]); int rmode=atoi(argv[6]); int maxtypes=argc>7?atoi(argv[7]):99; T=1<<n; rng.seed(seed);
   auto R=[&](int k){return (int)(rng()%k);}; auto U=[&](){return (rng()>>11)*0x1p-53;};
-  auto rr=[&](int&a,int&b){ int mode=rmode==2?R(2):rmode; if(mode==0){b=1;a=2+R(max(2,mhi*2/3));} else { b=1+R(7); a=b+1+R(b*(mhi/2)); int g=__gcd(a,b);a/=g;b/=g; } };
+  auto rr=[&](int&a,int&b){ if(rmode==3){ if(R(3)==0){a=2*mhi+1;b=1;} else {b=1+R(6);a=b+1+R(2*b);int g=__gcd(a,b);a/=g;b/=g;} return;} int mode=rmode==2?R(2):rmode; if(mode==0){b=1;a=2+R(max(2,mhi*2/3));} else { b=1+R(7); a=b+1+R(b*(mhi/2)); int g=__gcd(a,b);a/=g;b/=g; } };
   long ev=0; auto t0=time(0); map<int,long> hist; double gbest=1e9; int found=0;
   while(time(0)-t0<secs){
     Inst I; I.c.assign(T,0); I.a.resize(n);I.b.resize(n); for(int i=0;i<n;i++) rr(I.a[i],I.b[i]);
     int m=mlo+R(mhi-mlo+1); int nt=2+R(min(T,maxtypes)-1); VI ts; for(int i=0;i<nt;i++) ts.push_back(R(T)); for(int i=0;i<m;i++) I.c[ts[R(nt)]]++;
     auto eval=[&](Inst&J,int&cnt,long&npo){ double mv; cnt=solve(J,npo,mv); ev++; if(cnt<0) return 1e9; hist[min(cnt,20)]++;
        if(cnt==0){ printf("FOUND n=%d m=%d r=",n,accumulate(J.c.begin(),J.c.end(),0)); for(int i=0;i<n;i++)printf("%d/%d ",J.a[i],J.b[i]); printf(" types:"); for(int t=0;t<T;t++) if(J.c[t]){printf(" ");for(int i=0;i<n;i++)printf("%d",t>>i&1);printf("x%d",J.c[t]);} printf(" minviol %.3f npo %ld\n",mv,npo); fflush(stdout); found++; return -100.0;}
-       return log((double)cnt)-0.35*log((double)npo); };
+       return (getenv("SOFT")?log(SW)+0.5*log((double)cnt):log((double)cnt))-0.35*log((double)npo); };
     int cnt;long npo; double cur=eval(I,cnt,npo); if(cur>1e8)continue;
     int noimp=0; double best=cur; 
     for(int step=0;step<400&&noimp<150&&time(0)-t0<secs&&found<20;step++){

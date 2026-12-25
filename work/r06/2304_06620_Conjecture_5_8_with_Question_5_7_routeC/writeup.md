@@ -1,4 +1,4 @@
-# arXiv:2304.06620, Conjecture 5.8 (with Question 5.7), route C: the whole conjecture (both parities) follows from a single-set Main Lemma; exhaustive check up to e = E_MAX
+# arXiv:2304.06620, Conjecture 5.8 (with Question 5.7), route C: the whole conjecture (both parities) follows from a single-set Main Lemma; exhaustive check up to e = 65
 
 **Source.** A. Karandikar, A. Dutta, *Improved lower bounds for Queen's Domination via an
 exactly-solvable relaxation*, arXiv:2304.06620 (Electron. J. Combin. 31(4), 2024, P4.38),
@@ -11,7 +11,7 @@ Section 5: Question 5.7 and Conjecture 5.8, and Question 5.9 and Conjecture 5.10
    odd case: route A's (★), route B's equivalence with Conjecture 5.10, and the Main Lemma of the
    p19 notes. The even case was open except for prime e (route A) and the case where one set is
    symmetric (route B).
-2. **Exhaustive verification** of Conjecture 5.8 for every e ≤ E_MAX and every p, by a new
+2. **Exhaustive verification** of Conjecture 5.8 for every e ≤ 65 and every p, by a new
    reduction to a short list. Lemma 2 below shows that C and R must both be solutions of
    Question 5.9 ("closed sets"). There are few closed sets containing 0: 3178 for e = 60. They
    can all be listed, and the hypothesis can then be checked on every pair. This check is
@@ -107,7 +107,7 @@ is `stab_eq_of_card`, proved from Mathlib's `IsAddCyclic.addSubgroup_eq_iff_card
   - Conjecture 5.8 ⇒ Conjecture 5.10.
 
 ## Computation
-- `ml2.cpp` (C++, run as `ml2 lo hi`) does the following for each e:
+- `ml2.cpp` (C++, run as `ml2 lo hi`; `ml3.cpp` is the same with pairs bucketed by size and C ∪ −C, a speed-up only) does the following for each e:
   1. It lists **all** closed S ⊆ Z/e with 0 ∈ S, by backtracking over 0, 1, −1, 2, −2, ….
      The pruning is sound: a branch is cut only when x, y ∈ S both have x+y and x−y already
      excluded.
@@ -115,7 +115,7 @@ is `stab_eq_of_card`, proved from Mathlib's `IsAddCyclic.addSubgroup_eq_iff_card
   3. It checks Conjecture 5.8 directly on every pair (C, R) of closed sets of equal size p ≥ 2
      with (H). This search is complete, because L2 shows that every solution consists of two
      closed sets.
-- **Result: no violation of ML and no violation of Conjecture 5.8 for 2 ≤ e ≤ E_MAX.**
+- **Result: no violation of ML and no violation of Conjecture 5.8 for 2 ≤ e ≤ 65.**
   See `ml2_out.txt` and `ml2_big.txt`. For example, e = 60 has 3178 closed sets and 5157
   solution pairs (C, R).
 - Cross-check: `brute.py` enumerates all subsets for e ≤ 14. It gives the same counts of
