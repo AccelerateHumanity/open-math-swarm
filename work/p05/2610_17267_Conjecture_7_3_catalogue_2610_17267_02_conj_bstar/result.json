@@ -1,5 +1,11 @@
-{"statement": "Conjecture 7.3 of arXiv:2610.17267: for all coprime a,b>=3, with c(a,b) the least integer >b coprime to a, g(a,c(a,b))/g(a,b) <= 5, where g(a,b) is the largest integer not of the form ax+by with x,y>=0, gcd(x,y)=1.",
- "verdict": "claimed_disproof", "confidence": 0.95, "complete_argument": true, "lean_status": "draft",
+{
+ "statement": "Conjecture 7.3 of arXiv:2610.17267: for all coprime a,b>=3, with c(a,b) the least integer >b coprime to a, g(a,c(a,b))/g(a,b) <= 5, where g(a,b) is the largest integer not of the form ax+by with x,y>=0, gcd(x,y)=1.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "lean_status": "draft",
  "lean_path": "work/p05/2610_17267_Conjecture_7_3_catalogue_2610_17267_02_conj_bstar/draft.lean",
  "writeup_path": "work/p05/2610_17267_Conjecture_7_3_catalogue_2610_17267_02_conj_bstar/writeup.md",
- "summary": "a=1939938=2*3*7*11*13*17*19, b=5: c(a,5)=23, g(a,5)=148826202, g(a,23)>=895859370, ratio>=6.0195>5."}
+ "summary": "a=1939938=2*3*7*11*13*17*19, b=5: c(a,5)=23, g(a,5)=148826202, g(a,23)>=895859370, ratio>=6.0195>5.",
+ "priority_note": "ALREADY SETTLED BEFORE THIS RUN. Conjecture 7.3 was disproved earlier in the-omega-institute/trureturing (no. 20244, Lean) and in a PDF on isitsolved.com with the pair (770, 3); see referee.md. Our Lean disproof is an independent one with a different pair, not a first."
+}

@@ -1,5 +1,7 @@
 # Counterexample to Conjecture 7.3 of arXiv:2610.17267
 
+**Priority note.** ALREADY SETTLED BEFORE THIS RUN. Conjecture 7.3 was disproved earlier in the-omega-institute/trureturing (no. 20244, Lean) and in a PDF on isitsolved.com with the pair (770, 3); see referee.md. Our Lean disproof is an independent one with a different pair, not a first.
+
 **Source.** G. N. Jaffe, *Denominators in the Farey Sequence, the Stern Sequence, and the Frobenius
 Problem with Relatively Prime Multipliers*, arXiv:2610.17267, Conjecture 7.3.
 

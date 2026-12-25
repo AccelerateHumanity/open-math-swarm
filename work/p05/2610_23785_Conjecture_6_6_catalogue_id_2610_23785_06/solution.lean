@@ -1754,7 +1754,7 @@ lemma sorted_case (hpm : Measurable p)
   rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at hfin
   nlinarith
 
-set_option maxHeartbeats 4000000 in
+set_option maxHeartbeats 1000000 in
 /-- Every Nakano space with exponent in `[2 - 10⁻⁹, 2]` is Hornich-Hlawka. -/
 theorem hornichHlawka_of_near_two (hpm : Measurable p)
     (hp' : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (2 - 1/1000000000 : ℝ) 2) :
@@ -1794,37 +1794,77 @@ theorem hornichHlawka_of_near_two (hpm : Measurable p)
   have c5 := com y s
   have c6 := com z s
   rw [ns]
-  rcases le_total (nakanoNorm p x) (nakanoNorm p y) with a1 | a1 <;>
-  rcases le_total (nakanoNorm p x) (nakanoNorm p z) with a2 | a2 <;>
-  rcases le_total (nakanoNorm p x) (nakanoNorm p s) with a3 | a3 <;>
-  rcases le_total (nakanoNorm p y) (nakanoNorm p z) with a4 | a4 <;>
-  rcases le_total (nakanoNorm p y) (nakanoNorm p s) with a5 | a5 <;>
-  rcases le_total (nakanoNorm p z) (nakanoNorm p s) with a6 | a6 <;>
-  first
-  | linarith [S x y z s hy hz ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S x y s z hy ms hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S x z y s hz hy ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S x z s y hz ms hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S x s y z ms hy hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S x s z y ms hz hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y x z s hx hz ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y x s z hx ms hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y z x s hz hx ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y z s x hz ms hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y s x z ms hx hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S y s z x ms hz hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z x y s hx hy ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z x s y hx ms hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z y x s hy hx ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z y s x hy ms hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z s x y ms hx hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S z s y x ms hy hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s x y z hx hy hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s x z y hx hz hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s y x z hy hx hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s y z x hy hz hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s z x y hz hx hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
-  | linarith [S s z y x hz hy hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  rcases le_total (nakanoNorm p x) (nakanoNorm p y) with hxy | hxy
+  · rcases le_total (nakanoNorm p y) (nakanoNorm p z) with hyz | hyz
+    · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+      · linarith only [S s z y x hz hy hx (fun t => by rw [hst]; ring) (by assumption)
+          (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+      · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+        · linarith only [S z s y x ms hy hx (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+          · linarith only [S z y s x hy ms hx (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · linarith only [S z y x s hy hx ms (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+    · rcases le_total (nakanoNorm p x) (nakanoNorm p z) with hxz | hxz
+      · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+        · linarith only [S s y z x hy hz hx (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+          · linarith only [S y s z x ms hz hx (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+            · linarith only [S y z s x hz ms hx (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+            · linarith only [S y z x s hz hx ms (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+      · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+        · linarith only [S s y x z hy hx hz (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+          · linarith only [S y s x z ms hx hz (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+            · linarith only [S y x s z hx ms hz (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+            · linarith only [S y x z s hx hz ms (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+  · rcases le_total (nakanoNorm p x) (nakanoNorm p z) with hxz | hxz
+    · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+      · linarith only [S s z x y hz hx hy (fun t => by rw [hst]; ring) (by assumption)
+          (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+      · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+        · linarith only [S z s x y ms hx hy (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+          · linarith only [S z x s y hx ms hy (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · linarith only [S z x y s hx hy ms (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+    · rcases le_total (nakanoNorm p y) (nakanoNorm p z) with hyz | hyz
+      · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+        · linarith only [S s x z y hx hz hy (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+          · linarith only [S x s z y ms hz hy (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+            · linarith only [S x z s y hz ms hy (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+            · linarith only [S x z y s hz hy ms (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+      · rcases le_total (nakanoNorm p x) (nakanoNorm p s) with hxs | hxs
+        · linarith only [S s x y z hx hy hz (fun t => by rw [hst]; ring) (by assumption)
+            (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+        · rcases le_total (nakanoNorm p y) (nakanoNorm p s) with hys | hys
+          · linarith only [S x s y z ms hy hz (fun t => by rw [hst]; ring) (by assumption)
+              (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+          · rcases le_total (nakanoNorm p z) (nakanoNorm p s) with hzs | hzs
+            · linarith only [S x y s z hy ms hz (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
+            · linarith only [S x y z s hy hz ms (fun t => by rw [hst]; ring) (by assumption)
+                (by assumption) (by assumption), c1, c2, c3, c4, c5, c6, xs, ys, zs]
 
 end
 
@@ -1857,8 +1897,8 @@ theorem solution : ¬ Statement := by
     exact ⟨t, ht2.1, ht2.2, ht1⟩
   obtain ⟨t, _, ht2, ht3⟩ := get 0 (1/2) le_rfl (by norm_num) (by norm_num)
   obtain ⟨s, hs1, _, hs3⟩ := get (1/2) 1 (by norm_num) (by norm_num) le_rfl
-  have e1 : pex t = 2 - 1/1000000000 := by unfold pex; rw [if_pos ht2]
-  have e2 : pex s = 2 := by unfold pex; rw [if_neg (not_lt.mpr hs1.le)]
+  have e1 : pex t = 2 - 1/1000000000 := by unfold pex; exact if_pos ht2
+  have e2 : pex s = 2 := by unfold pex; exact if_neg (not_lt.mpr hs1.le)
   rw [e1] at ht3
   rw [e2, ← ht3] at hs3
   norm_num at hs3
