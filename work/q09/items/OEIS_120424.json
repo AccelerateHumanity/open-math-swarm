@@ -1,0 +1,36 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/120424.lean",
+   "target": "OeisA120424.conjecture1",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "references": [
+    "https://oeis.org/A120424 (search extract only)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8210 (branch read)",
+    "T. Adamczewski, OEIS Open, arXiv:2608.11941, Appendix A",
+    "https://github.com/lefttosolve2/open-math-agents (files reductions/OeisA120424.*, proofs/OeisA120424.* on main)"
+   ],
+   "summary": "The formal statement matches the source and I found no formalization flaw. Exact computation of a(0..199999): the even fraction is 0.50185 at n=10001, 0.50029 at n=100001, 0.49982 at n=200000, consistent with 1/2. It needs parity equidistribution along one Collatz-like orbit; I found no approach. open-math-agents has only conditional reductions of it on its main branch, no proof. Prior art: the conjunction of conjecture1 and conjecture2 is already known to be false (OEIS Open, arXiv:2608.11941, Appendix A, with a Lean proof linked from PR 8210 by laughingbear; I did not open or build that Lean proof). That does not settle either statement alone: at most one can hold. Not opened: issue 8209 itself, OEIS page, Palomar, Zenodo, GitHub issue/PR search bodies (rate limited or blocked), including open-math-agents PR 292495 (open batch naming conjecture1).",
+   "next_step": "Check open-math-agents PR 292495 when the GitHub API is available; otherwise leave."
+  },
+  {
+   "file": "OEIS/120424.lean",
+   "target": "OeisA120424.conjecture2",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "references": [
+    "https://oeis.org/A120424 (search extract only)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8210 (branch read)",
+    "T. Adamczewski, OEIS Open, arXiv:2608.11941, Appendix A",
+    "https://github.com/lefttosolve2/open-math-agents (files reductions/OeisA120424.*, proofs/OeisA120424.* on main)"
+   ],
+   "summary": "The formal statement matches the source and I found no formalization flaw. Exact computation of a pair (a(n),a(n+1)) for n<200000: difference 1 occurs only at n=1,2,5,14. The statement is probably false: writing b=f(a), a late pair traces back through a run of even terms to an earlier b(i) that is an exact power of two (this equivalence is already proved in open-math-agents, reductions/OeisA120424.conjecture2.R2.H2.R1; I read parts of the file, did not build it). Since the sequence appears to grow exponentially, only finitely many hits are expected, but excluding them for this single orbit is a Collatz-type problem. No proof or disproof. Prior art: the conjunction of conjecture1 and conjecture2 is already known to be false (OEIS Open, arXiv:2608.11941, Appendix A, with a Lean proof linked from PR 8210 by laughingbear; I did not open or build that Lean proof). That does not settle either statement alone: at most one can hold. Not opened: issue 8209 itself, OEIS page, Palomar, Zenodo, GitHub issue/PR search bodies (rate limited or blocked), including open-math-agents PR 292495 (open batch naming conjecture1).",
+   "next_step": "A disproof needs an unconditional reason why f(a(n)) is a power of two only finitely often; none known to me."
+  }
+ ]
+}
