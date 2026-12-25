@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2306_08187_Conjecture_abstract_a_70d1497b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2306.08187, Conjecture (abstract and Section 5)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2306_08187_Conjecture_abstract_a_70d1497b (21s)\nwarning: Swarm/Cown_arXiv_2306_08187_Conjecture_abstract_a_70d1497b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2306_08187_Conjecture_abstract_a_70d1497b:irArts\nwarning: Swarm/Cown_arXiv_2306_08187_Conjecture_abstract_a_70d1497b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Nontrivial V] (G : SimpleGraph V)\\n  [inst_3 : DecidableRel G.Adj],\\n  G.Connected →\\n    Exists fun w =>\\n      And (Swarm.Positive G w)\\n        (And (Swarm.Invariant G w)\\n          (And (Eq (Swarm.totalResistance G w) (Swarm.totalResistance G fun x => 1))\\n            (∀ (w' : Sym2 V → Real),\\n              Swarm.Positive G w' →\\n                Eq (Swarm.totalResistance G w') (Swarm.totalResistance G fun x => 1) →\\n                  Real.instLE.le (Swarm.algConn G w') (Swarm.algConn G w))))\",\"Swarm.Positive : {V : Type} → SimpleGraph V → (Sym2 V → Real) → Prop := fun {V} G w => ∀ (e : Sym2 V), Set.instMembership.mem G.edgeSet e → Real.instLT.lt 0 (w e)\",\"Swarm.Invariant : {V : Type} → SimpleGraph V → (Sym2 V → Real) → Prop := fun {V} G w =>\\n  ∀ (φ : G.Iso G) (e : Sym2 V),\\n    Set.instMembership.mem G.edgeSet e → Eq (w (Sym2.map (RelIso.instFunLike.coe φ) e)) (w e)\",\"Swarm.totalResistance : {V : Type} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w =>\\n  instHMul.hMul (Fintype.card V).cast (Finset.univ.sum fun k => ite (Eq k.val 0) 0 (instHDiv.hDiv 1 (Swarm.lam G w k)))\",\"Swarm.lam : {V : Type} →\\n  [inst : Fintype V] →\\n    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Fin (Fintype.card V) → Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w k => ⋯.eigenvalues₀ k.rev\",\"Swarm.lap : {V : Type} →\\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Matrix V V Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w i j =>\\n  ite (Eq i j) (Finset.univ.sum fun k => ite (G.Adj i k) (w (Sym2.mk i k)) 0)\\n    (ite (G.Adj i j) (Real.instNeg.neg (w (Sym2.mk i j))) 0)\",\"Swarm.lap_isHermitian : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\\n  (w : Sym2 V → Real), (Swarm.lap G w).IsHermitian := (no value)\",\"Swarm.algConn : {V : Type} →\\n  [Fintype V] → [DecidableEq V] → [Nontrivial V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Real := fun {V} [Fintype V] [DecidableEq V] [Nontrivial V] G [DecidableRel G.Adj] w => Swarm.lam G w ⟨1, ⋯⟩\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] [inst_2 : Nontrivial V] (G : SimpleGraph V)\n  [inst_3 : DecidableRel G.Adj],\n  G.Connected →\n    Exists fun w =>\n      And (Swarm.Positive G w)\n        (And (Swarm.Invariant G w)\n          (And (Eq (Swarm.totalResistance G w) (Swarm.totalResistance G fun x => 1))\n            (∀ (w' : Sym2 V → Real),\n              Swarm.Positive G w' →\n                Eq (Swarm.totalResistance G w') (Swarm.totalResistance G fun x => 1) →\n                  Real.instLE.le (Swarm.algConn G w') (Swarm.algConn G w))))",
+   "Swarm.Positive : {V : Type} → SimpleGraph V → (Sym2 V → Real) → Prop := fun {V} G w => ∀ (e : Sym2 V), Set.instMembership.mem G.edgeSet e → Real.instLT.lt 0 (w e)",
+   "Swarm.Invariant : {V : Type} → SimpleGraph V → (Sym2 V → Real) → Prop := fun {V} G w =>\n  ∀ (φ : G.Iso G) (e : Sym2 V),\n    Set.instMembership.mem G.edgeSet e → Eq (w (Sym2.map (RelIso.instFunLike.coe φ) e)) (w e)",
+   "Swarm.totalResistance : {V : Type} → [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w =>\n  instHMul.hMul (Fintype.card V).cast (Finset.univ.sum fun k => ite (Eq k.val 0) 0 (instHDiv.hDiv 1 (Swarm.lam G w k)))",
+   "Swarm.lam : {V : Type} →\n  [inst : Fintype V] →\n    [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Fin (Fintype.card V) → Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w k => ⋯.eigenvalues₀ k.rev",
+   "Swarm.lap : {V : Type} →\n  [Fintype V] → [DecidableEq V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Matrix V V Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] w i j =>\n  ite (Eq i j) (Finset.univ.sum fun k => ite (G.Adj i k) (w (Sym2.mk i k)) 0)\n    (ite (G.Adj i j) (Real.instNeg.neg (w (Sym2.mk i j))) 0)",
+   "Swarm.lap_isHermitian : ∀ {V : Type} [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj]\n  (w : Sym2 V → Real), (Swarm.lap G w).IsHermitian := (no value)",
+   "Swarm.algConn : {V : Type} →\n  [Fintype V] → [DecidableEq V] → [Nontrivial V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → (Sym2 V → Real) → Real := fun {V} [Fintype V] [DecidableEq V] [Nontrivial V] G [DecidableRel G.Adj] w => Swarm.lam G w ⟨1, ⋯⟩"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

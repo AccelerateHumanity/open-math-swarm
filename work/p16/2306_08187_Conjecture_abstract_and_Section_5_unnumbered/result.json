@@ -1,0 +1,19 @@
+{
+ "statement": "For every finite connected graph G (n>=2), max{lambda_2(G;w): w>0 on edges, R(G;w)=R(G)} (R = n*sum_{j>=2}1/lambda_j, R(G) = value at unit weights) is attained at weights invariant under all automorphisms of G.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. By scaling, maximise F=lambda_2*sum_{j>=2}1/lambda_j. K_{2,3} is edge-transitive, so invariant weights are uniform: spectrum c(0,2,2,3,5), F=46/15. Weights 5 at one vertex of the 2-side and 12 at the other give spectrum 0,17,17,18,50 and F=739/225>46/15; rescaled to the same R, lambda_2=739/345>2. Lean disproof accepted. On paper only: the maximum on K_{2,3} is attained (at non-invariant weights); all K_{2,m}, m>=3, are counterexamples (F=m+1/m against m-1+4(m+1)/(m(m+2))); for trees L^+ is linear in resistances, so averaging 1/w over Aut proves the invariance statement for every tree; for P_n, lambda_2*R<=S=sum_j(g(j)-g(j-1))^2 with g(j)=sqrt(j(n-j)), equality iff c_j is proportional to g(j)/(2g(j)-g(j-1)-g(j+1)). Prior-art search found nothing but was incomplete: some GitHub queries rate-limited; Zenodo, Palomar, Semantic Scholar unavailable; the 2026 follow-up by Menendez-Conde Lara (Padi 14(28)) could not be opened and may overlap with the tree/path results.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2306_08187_Conjecture_abstract_a_70d1497b",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2306_08187_Conjecture_abstract_and_Section_5_unnumbered/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2306_08187_Conjecture_abstract_and_Section_5_unnumbered/writeup.md",
+ "references": [
+  "arXiv:2306.08187",
+  "M. Fiedler, Absolute algebraic connectivity of trees, LAMA 26 (1990) 85-106 (cited through the paper)",
+  "D. Klein, M. Randic, Resistance distance, J. Math. Chem. 12 (1993) 81-95 (cited through the paper)",
+  "F. Menendez-Conde Lara, Padi 14(28), article 16817 (search extract only, not opened)"
+ ],
+ "next_step": "Open the 2026 follow-up (Padi 14(28), article 16817) to check overlap; optionally formalise the tree and path theorems."
+}

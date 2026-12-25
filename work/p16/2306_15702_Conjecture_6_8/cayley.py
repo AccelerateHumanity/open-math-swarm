@@ -70,16 +70,32 @@ for blocks in [(4,4),(4,2,2),(3,3,2),(3,2,2,2),(3,4,2),(4,3),(8,),(4,4,2)]:
 q=[(a,b) for a in range(3) for b in range(3) if (a,b)!=(0,0)]
 M=[m for m in itertools.product(range(3),repeat=4) if (m[0]*m[3]-m[1]*m[2])%3==1]
 add(sorted(tuple(q.index(((m[0]*x+m[1]*y)%3,(m[2]*x+m[3]*y)%3)) for x,y in q) for m in M))
-mx=int(sys.argv[1])
+# direct product Q8 x C2 and central product C4 o D4, from 2x2 matrices over Z[i] (entries as complex numbers)
+def matgroup(gs):
+    mm=lambda A,B: tuple(A[2*i]*B[j]+A[2*i+1]*B[2+j] for i in range(2) for j in range(2))
+    S=[(1,0,0,1)];S=[tuple(map(complex,S[0]))]
+    for x in S:
+        for g in gs:
+            y=mm(x,tuple(map(complex,g)))
+            if y not in S:S.append(y)
+    return [[S.index(mm(a,b)) for b in S] for a in S]
+def addT(T):
+    n=len(T);add(sorted(tuple(T[a][b] for b in range(n)) for a in range(n)))
+Q=matgroup([(1j,0,0,-1j),(0,1,-1,0)]);assert len(Q)==8
+addT([[2*Q[a//2][b//2]+(a+b)%2 for b in range(16)] for a in range(16)])
+C=matgroup([(1j,0,0,1j),(0,1,1,0),(1,0,0,-1)]);assert len(C)==16
+addT(C)
+mx=int(sys.argv[1]);mn=int(sys.argv[3]);maxval=int(sys.argv[4])
 for n in sorted(KNOWN):
     print("order",n,"nonabelian groups found",len(found[n]),"of",KNOWN[n],flush=True)
-    if n>mx: continue
+    if n>mx or n<mn: continue
     for gi,T in enumerate(found[n].values()):
         inv=[T[x].index(0) for x in range(n)]
         cl=sorted({tuple(sorted({x,inv[x]})) for x in range(1,n)})
         cnt=nt=0;hits=[]
         for bits in range(1,1<<len(cl)):
             S=[x for i,c in enumerate(cl) if bits>>i&1 for x in c]
+            if len(S)>maxval: continue
             l=[-1]*n;l[0]=0;fr=[0];k=0
             while fr:
                 k+=1;nf=[]

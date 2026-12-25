@@ -1,0 +1,18 @@
+{
+ "statement": "For every finite simple graph G, the optimal value PP_{G,Q} of the LP: maximize sum x_e, x_e>=0 rational, sum_{e in E(G[U])} x_e <= |U|-1 for all U with |U|>=2, sum_{e at v} x_e <= 2 for all v, lies in Z[1/2]. (arXiv:2304.13299v2, Conjecture 1.3 (2))",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. The connected graph on 0..8 with edges 04,06,08,15,17,18,26,27,38,47,68 (graph6 H?`DBRQ) has PP_{G,Q}=23/3. Primal x=(1,2/3,1/3,1,2/3,1/3,1,1,1,1/3,1/3), checked exactly against all 502 subset and 9 degree constraints. Dual: 1/3 on {0,4},{2,6},{3,8},{0,2,4,6,7}, 2/3 on {1,5}, degree weights 1/3 at 0,1,6 and 2/3 at 7,8; every edge is covered exactly once, value 23/3. 23/3 is not dyadic. Lean disproof accepted. Numerically (floating point) all connected graphs on at most 8 vertices give integers or half-integers. Part (1), lct=PP, is not addressed. The journal version could not be opened, so a possible rewording there is unchecked.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2304_13299_Conjecture_1_3_2_1d636499",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2304_13299_Conjecture_1_3_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2304_13299_Conjecture_1_3_2/writeup.md",
+ "next_step": "Compare with the journal version (doi 10.1007/s10801-025-01439-x); compute lct(J_G) for this graph to test part (1).",
+ "references": [
+  "arXiv:2304.13299v2",
+  "doi:10.1007/s10801-025-01439-x (not opened)",
+  "github.com/lefttosolve2/open-math-agents PR 205792 (statement file read; part (1) only)"
+ ]
+}

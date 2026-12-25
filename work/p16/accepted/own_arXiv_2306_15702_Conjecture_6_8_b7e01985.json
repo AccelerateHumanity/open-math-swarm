@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2306_15702_Conjecture_6_8_b7e01985",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2306.15702, Conjecture 6.8"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2306_15702_Conjecture_6_8_b7e01985 (14s)\nwarning: Swarm/Cown_arXiv_2306_15702_Conjecture_6_8_b7e01985.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2306_15702_Conjecture_6_8_b7e01985:irArts\nwarning: Swarm/Cown_arXiv_2306_15702_Conjecture_6_8_b7e01985.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V), G.Connected → Swarm.NTBalanced G → Swarm.UltraNTBalanced G\",\"Swarm.NTBalanced : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => ∀ (u v : V), Eq (Swarm.NDiff G 0 u v) 0\",\"Swarm.NDiff : {V : Type} → [Fintype V] → SimpleGraph V → Int → V → V → Int := fun {V} [Fintype V] G a u v => instHSub.hSub (Swarm.nCount G a u v).cast (Swarm.nCount G a v u).cast\",\"Swarm.nCount : {V : Type} → [Fintype V] → SimpleGraph V → Int → V → V → Nat := fun {V} [Fintype V] G a u v =>\\n  (Finset.filter (fun x => Int.instLTInt.lt (G.dist x u).cast (instHAdd.hAdd a (G.dist x v).cast)) Finset.univ).card\",\"Swarm.UltraNTBalanced : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => ∀ (a : Int) (u v : V), Eq (Swarm.NDiff G a u v) 0\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V), G.Connected → Swarm.NTBalanced G → Swarm.UltraNTBalanced G",
+   "Swarm.NTBalanced : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => ∀ (u v : V), Eq (Swarm.NDiff G 0 u v) 0",
+   "Swarm.NDiff : {V : Type} → [Fintype V] → SimpleGraph V → Int → V → V → Int := fun {V} [Fintype V] G a u v => instHSub.hSub (Swarm.nCount G a u v).cast (Swarm.nCount G a v u).cast",
+   "Swarm.nCount : {V : Type} → [Fintype V] → SimpleGraph V → Int → V → V → Nat := fun {V} [Fintype V] G a u v =>\n  (Finset.filter (fun x => Int.instLTInt.lt (G.dist x u).cast (instHAdd.hAdd a (G.dist x v).cast)) Finset.univ).card",
+   "Swarm.UltraNTBalanced : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => ∀ (a : Int) (u v : V), Eq (Swarm.NDiff G a u v) 0"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

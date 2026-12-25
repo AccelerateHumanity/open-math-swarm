@@ -11,7 +11,7 @@ int main(int c,char**v){int t=atoi(v[1]),N=atoi(v[2]);int seed=atoi(v[3]);double
  int best=1e9;auto t0=chrono::steady_clock::now();
  static double f[5000],h[5000];
  auto E=[&](vector<int>&e,int&deg,double&neg,int&W){deg=0;W=0;f[0]=1;for(int n=2;n<=N;n++)for(int k=0;k<e[n];k++){int D=ph[n];if(deg+D>1500)return 1e18;for(int i=0;i<=deg+D;i++)h[i]=0;for(auto&x:S[n])for(int i=0;i<=deg;i++)h[i+x.first]+=x.second*f[i];deg+=D;memcpy(f,h,sizeof(double)*(deg+1));W+=w[n];}
-  neg=0;double mx=1;for(int i=0;i<=deg/2;i++)mx=max(mx,f[i]);for(int i=0;i<=deg/2;i++)if(f[i]<-1e-9*mx)neg+=1+0.3*log(1-f[i]);
+  neg=0;double mx=1;for(int i=0;i<=deg/2;i++)mx=max(mx,f[i]);for(int i=0;i<=deg/2;i++)if(f[i]<-0.5)neg+=1+0.3*log(1-f[i]);
   return deg+6.0*neg+12.0*max(0,W+1);};
  while(1){vector<int>e(N+1);e[2]=1+g()%8;e[3]=5+g()%30;e[5]=g()%8;if(N>=8)e[8]=g()%30;if(N>=12)e[12]=g()%35;if(N>=14)e[14]=g()%35;int d,W;double ng;double cur=E(e,d,ng,W);
   int IT=(c>5?atoi(v[5]):40000);for(int it=0;it<IT;it++){double el=chrono::duration<double>(chrono::steady_clock::now()-t0).count();if(el>secs)return 0;double T=25*pow(0.02,(double)it/IT);auto o=e;int r=1+g()%3;while(r--){int n=2+g()%(N-1);int s=(U()<0.5||!e[n])?1:-1;if(U()<0.15)s*=1+g()%3;e[n]=max(0,e[n]+s);}
