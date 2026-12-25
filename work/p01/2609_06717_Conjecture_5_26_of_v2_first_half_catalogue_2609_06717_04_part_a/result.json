@@ -1,0 +1,16 @@
+{
+ "statement": "For every indecomposable 1324-avoiding permutation tau of length m >= 1 with inv(tau) = m-1+gamma there is a set of exactly min(3,m) entries meeting all but at most gamma of the inversions of tau (first half of Conjecture 5.26, arXiv:2609.06717v2).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "True. Entries not dominated by an inversion {x,y} are all SW of both (low) or all NE of both (high); both kinds together would give 1324. If a low {x,y} and a high {y,w} share y, then {x,y,w} dominates everything, since an undominated z would be both SW and NE of y. Otherwise, by connectivity of the inversion graph, all inversions are low or all are high; but an inversion containing the entry 1 is not low and one containing the entry m is not high. So there is a connected dominating set D of size 2 or 3; it meets at least (|D|-1)+(m-|D|)=m-1 inversions and misses at most gamma. Steps checked by computer for all lengths 2 to 9; proof accepted in Lean. Not searched: Zenodo, Semantic Scholar, Palomar registry (blocked); unmerged open-math-agents pull requests not opened.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2609_06717_Conjecture_5_26_first_1d02d1a7",
+ "lean_path": "/home/user/open-math-swarm/work/p01/2609_06717_Conjecture_5_26_of_v2_first_half_catalogue_2609_06717_04_part_a/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p01/2609_06717_Conjecture_5_26_of_v2_first_half_catalogue_2609_06717_04_part_a/writeup.md",
+ "references": [
+  "L. Meng, Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations, arXiv:2609.06717v2, Conjecture 5.26, Theorems 5.27 and 5.29"
+ ],
+ "next_step": "None for this statement. With Theorem 5.29 of the paper it settles Conjecture 5.26 and makes Proposition 5.31 unconditional."
+}
