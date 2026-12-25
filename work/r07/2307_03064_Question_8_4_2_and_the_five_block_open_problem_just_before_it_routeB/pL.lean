@@ -53,7 +53,7 @@ lemma nu_tendsto (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : ∀ n i
   exact ⟨x, hx⟩
 
 /-- the seminormed ring structure given by the limit norm -/
-noncomputable def limRing (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : ∀ n i, ‖t n i‖ ≤ C) :
+@[reducible] noncomputable def limRing (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : ∀ n i, ‖t n i‖ ≤ C) :
     SeminormedRing (FreeAlgebra ℂ ι) :=
   let p : AddGroupSeminorm (FreeAlgebra ℂ ι) :=
     { toFun := nu t
@@ -69,86 +69,154 @@ noncomputable def limRing (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC 
         (Filter.Eventually.of_forall fun n => by
           simp only [map_mul]; exact norm_mul_le _ _) }
 
+/-- characters of a complete normed ring whose multiplication is commutative -/
+theorem char_ban {B : Type} [NormedRing B] [CompleteSpace B] (hcB : ∀ x y : B, x * y = y * x)
+    (i : ℂ →+* B) (hi : ∀ r, ‖i r‖ = ‖r‖) (b : B)
+    {F : Type} (q : F → B) (hd : DenseRange q) (hinv : ∀ w, 1 ≤ ‖q w * b - 1‖) :
+    ∃ χ : B →+* ℂ, (∀ r, χ (i r) = r) ∧ (∀ x, ‖χ x‖ ≤ ‖x‖) ∧ χ b = 0 := by
+  have hb : ¬ IsUnit b := by
+    intro h
+    obtain ⟨c, hc⟩ := h.exists_left_inv
+    have hcont : Continuous (fun x : B => ‖x * b - 1‖) :=
+      ((continuous_id.mul continuous_const).sub continuous_const).norm
+    have hopen : IsOpen {x : B | ‖x * b - 1‖ < 1} := isOpen_lt hcont continuous_const
+    obtain ⟨w, hw⟩ := hd.exists_mem_open hopen ⟨c, by
+      change ‖c * b - 1‖ < 1
+      rw [hc, sub_self, norm_zero]; exact one_pos⟩
+    exact absurd (hinv w) (not_le.2 hw)
+  letI iB : NormedCommRing B := { (inferInstance : NormedRing B) with mul_comm := hcB }
+  letI iA : Algebra ℂ B := i.toAlgebra
+  have halg : ∀ r : ℂ, algebraMap ℂ B r = i r := fun r => rfl
+  letI iNA : NormedAlgebra ℂ B :=
+    { iA with
+      norm_smul_le := fun r x => by
+        rw [Algebra.smul_def, ← hi r]
+        exact norm_mul_le _ _ }
+  haveI : NormOneClass B := ⟨by
+    have := hi 1
+    rw [map_one] at this
+    rw [this, norm_one]⟩
+  obtain ⟨χ, hχ⟩ := WeakDual.CharacterSpace.exists_apply_eq_zero hb
+  exact ⟨(WeakDual.CharacterSpace.toAlgHom χ).toRingHom, fun r => AlgHomClass.commutes χ r,
+    fun x => AlgHom.norm_apply_le_self χ x, hχ⟩
+
+/-- existence of a character of a seminormed almost commutative algebra killing `a` -/
+theorem char_exists {F : Type} [SeminormedRing F] [Algebra ℂ F]
+    (h1 : ∀ r : ℂ, ‖algebraMap ℂ F r‖ = ‖r‖) (hcF : ∀ x y : F, ‖x * y - y * x‖ = 0)
+    (a : F) (hinv : ∀ w : F, 1 ≤ ‖w * a - 1‖) :
+    ∃ ψ : F →ₐ[ℂ] ℂ, (∀ w, ‖ψ w‖ ≤ ‖w‖) ∧ ψ a = 0 := by
+  have hq : ∀ w, ‖(UniformSpace.Completion.coeRingHom w : UniformSpace.Completion F)‖ = ‖w‖ :=
+    fun w => UniformSpace.Completion.norm_coe w
+  have hc2 : ∀ x y : F, (x : UniformSpace.Completion F) * y = y * x := by
+    intro x y
+    have := hq (x * y - y * x)
+    rw [hcF, norm_eq_zero, map_sub, sub_eq_zero, map_mul, map_mul] at this
+    exact this
+  have hcB : ∀ x y : UniformSpace.Completion F, x * y = y * x := by
+    intro x y
+    induction x, y using UniformSpace.Completion.induction_on₂ with
+    | hp => exact isClosed_eq (continuous_fst.mul continuous_snd) (continuous_snd.mul continuous_fst)
+    | ih x y => exact hc2 x y
+  obtain ⟨χ, hχ1, hχn, hχ⟩ := char_ban hcB
+    ((UniformSpace.Completion.coeRingHom (α := F)).comp (algebraMap ℂ F))
+    (fun r => (hq _).trans (h1 r)) (UniformSpace.Completion.coeRingHom a)
+    (UniformSpace.Completion.coeRingHom (α := F)) UniformSpace.Completion.denseRange_coe
+    (fun w => by
+      have h2 := hq (w * a - 1)
+      rw [map_sub, map_mul, map_one] at h2
+      rw [h2]; exact hinv w)
+  let ψ : F →ₐ[ℂ] ℂ := { χ.comp UniformSpace.Completion.coeRingHom with commutes' := fun r => hχ1 r }
+  exact ⟨ψ, fun w => (hχn _).trans (hq w).le, hχ⟩
+
 theorem classical_limit (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : ∀ n i, ‖t n i‖ ≤ C)
     (σ : ι → ι) (hσ : ∀ n i, star (t n i) = t n (σ i))
     (hcomm : ∀ i j, Tendsto (fun n => ‖t n i * t n j - t n j * t n i‖) atTop (𝓝 0))
     (a : FreeAlgebra ℂ ι) (u : ∀ n, E n) (hu : ∀ n, ‖u n‖ = 1)
     (hau : Tendsto (fun n => ‖ev t n a (u n)‖) atTop (𝓝 0)) :
     ∃ c : ι → ℂ, (∀ i, c (σ i) = star (c i)) ∧ FreeAlgebra.lift ℂ c a = 0 := by
-  letI iF : SeminormedRing (FreeAlgebra ℂ ι) := limRing t C hC
-  have hnorm : ∀ w : FreeAlgebra ℂ ι, ‖w‖ = nu t w := fun w => rfl
   have hUle : (hyperfilter ℕ : Filter ℕ) ≤ atTop := Nat.hyperfilter_le_atTop
-  let B := UniformSpace.Completion (FreeAlgebra ℂ ι)
-  let q : FreeAlgebra ℂ ι →+* B := UniformSpace.Completion.coeRingHom
-  have hq : ∀ w, ‖q w‖ = nu t w := fun w => UniformSpace.Completion.norm_coe w
   have hEn : ∀ n, ‖(1 : E n →L[ℂ] E n)‖ = 1 := by
     intro n
-    haveI : Nontrivial (E n) := ⟨⟨u n, 0, fun h => by have := hu n; rw [h, norm_zero] at this; exact zero_ne_one this⟩⟩
+    haveI : Nontrivial (E n) := ⟨⟨u n, 0, fun h => by
+      have := hu n; rw [h, norm_zero] at this; exact zero_ne_one this⟩⟩
     exact norm_one
-  have hq0 : ∀ w, Tendsto (fun n => ‖ev t n w‖) atTop (𝓝 0) → q w = 0 := by
-    intro w hw
-    rw [← norm_eq_zero, hq]
-    exact tendsto_nhds_unique (nu_tendsto t C hC w) (hw.mono_left hUle)
-  have hgen : ∀ i j, Commute (q (FreeAlgebra.ι ℂ i)) (q (FreeAlgebra.ι ℂ j)) := by
-    intro i j
-    rw [commute_iff_eq, ← sub_eq_zero, ← map_mul, ← map_mul, ← map_sub]
-    apply hq0
-    simpa [ev] using hcomm i j
-  have hscal : ∀ (r : ℂ) (x : FreeAlgebra ℂ ι), Commute (q (algebraMap ℂ _ r)) (q x) := by
-    intro r x
-    rw [commute_iff_eq, ← map_mul, ← map_mul, Algebra.commutes]
-  have hc1 : ∀ i (x : FreeAlgebra ℂ ι), Commute (q (FreeAlgebra.ι ℂ i)) (q x) := by
+  have hle0 : ∀ w (f : ℕ → ℝ), (∀ n, ‖ev t n w‖ ≤ f n) →
+      Tendsto f (hyperfilter ℕ : Filter ℕ) (𝓝 0) → nu t w = 0 := by
+    intro w f h1 h2
+    exact tendsto_nhds_unique (nu_tendsto t C hC w)
+      (squeeze_zero (fun n => norm_nonneg _) h1 h2)
+  have hcomm0 : ∀ x y z : FreeAlgebra ℂ ι, nu t (x * y - y * x) = 0 → nu t (x * z - z * x) = 0 →
+      nu t (x * (y * z) - (y * z) * x) = 0 := by
+    intro x y z hy hz
+    obtain ⟨Y, hY⟩ := ev_bdd t C hC y
+    obtain ⟨Z, hZ⟩ := ev_bdd t C hC z
+    have h1 := (nu_tendsto t C hC (x * y - y * x)).mul_const Z
+    have h2 := (nu_tendsto t C hC (x * z - z * x)).const_mul Y
+    rw [hy] at h1
+    rw [hz] at h2
+    refine hle0 _ (fun n => ‖ev t n (x * y - y * x)‖ * Z + Y * ‖ev t n (x * z - z * x)‖) ?_
+      (by simpa using h1.add h2)
+    intro n
+    have e : x * (y * z) - (y * z) * x = (x * y - y * x) * z + y * (x * z - z * x) := by
+      noncomm_ring
+    rw [e, map_add, map_mul, map_mul]
+    refine (norm_add_le _ _).trans (add_le_add ((norm_mul_le _ _).trans ?_)
+      ((norm_mul_le _ _).trans ?_))
+    · exact mul_le_mul_of_nonneg_left (hZ n) (norm_nonneg _)
+    · exact mul_le_mul_of_nonneg_right (hY n) (norm_nonneg _)
+  have hadd0 : ∀ x y z : FreeAlgebra ℂ ι, nu t (x * y - y * x) = 0 → nu t (x * z - z * x) = 0 →
+      nu t (x * (y + z) - (y + z) * x) = 0 := by
+    intro x y z hy hz
+    have h1 := nu_tendsto t C hC (x * y - y * x)
+    have h2 := nu_tendsto t C hC (x * z - z * x)
+    rw [hy] at h1
+    rw [hz] at h2
+    refine hle0 _ (fun n => ‖ev t n (x * y - y * x)‖ + ‖ev t n (x * z - z * x)‖) ?_
+      (by simpa using h1.add h2)
+    intro n
+    have e : x * (y + z) - (y + z) * x = (x * y - y * x) + (x * z - z * x) := by
+      noncomm_ring
+    rw [e, map_add]
+    exact norm_add_le _ _
+  have hswap : ∀ x y : FreeAlgebra ℂ ι, nu t (x * y - y * x) = 0 → nu t (y * x - x * y) = 0 := by
+    intro x y h
+    rw [← h]
+    simp only [nu]
+    congr 1
+    ext n
+    rw [← neg_sub, map_neg, norm_neg]
+  have hs0 : ∀ (x : FreeAlgebra ℂ ι) (r : ℂ),
+      nu t (x * algebraMap ℂ _ r - algebraMap ℂ _ r * x) = 0 := by
+    intro x r
+    rw [Algebra.commutes, sub_self]
+    exact hle0 _ (fun _ => 0) (by simp) tendsto_const_nhds
+  have hc1 : ∀ i (x : FreeAlgebra ℂ ι),
+      nu t (FreeAlgebra.ι ℂ i * x - x * FreeAlgebra.ι ℂ i) = 0 := by
     intro i x
     induction x with
-    | grade0 r => exact (hscal r _).symm
-    | grade1 j => exact hgen i j
-    | mul a b ha hb => rw [map_mul]; exact ha.mul_right hb
-    | add a b ha hb => rw [map_add]; exact ha.add_right hb
-  have hc2 : ∀ (y x : FreeAlgebra ℂ ι), Commute (q y) (q x) := by
-    intro y x
-    induction y with
-    | grade0 r => exact hscal r _
-    | grade1 j => exact hc1 j x
-    | mul a b ha hb => rw [map_mul]; exact ha.mul_left hb
-    | add a b ha hb => rw [map_add]; exact ha.add_left hb
-  have hcB : ∀ x y : B, x * y = y * x := by
+    | grade0 r => exact hs0 _ r
+    | grade1 j =>
+      refine hle0 _ _ (fun n => le_rfl) ?_
+      simpa [ev] using (hcomm i j).mono_left hUle
+    | mul a b ha hb => exact hcomm0 _ _ _ ha hb
+    | add a b ha hb => exact hadd0 _ _ _ ha hb
+  have hc2 : ∀ (x y : FreeAlgebra ℂ ι), nu t (x * y - y * x) = 0 := by
     intro x y
-    induction x, y using UniformSpace.Completion.induction_on₂ with
-    | hp => exact isClosed_eq (by fun_prop) (by fun_prop)
-    | ih x y => exact hc2 x y
-  letI iB : NormedCommRing B := { (inferInstance : NormedRing B) with mul_comm := hcB }
-  letI iA : Algebra ℂ B := (q.comp (algebraMap ℂ (FreeAlgebra ℂ ι))).toAlgebra
-  have halg : ∀ r : ℂ, algebraMap ℂ B r = q (algebraMap ℂ _ r) := fun r => rfl
-  have hnalg : ∀ r : ℂ, ‖algebraMap ℂ B r‖ = ‖r‖ := by
+    induction y with
+    | grade0 r => exact hs0 _ r
+    | grade1 j => exact hswap _ _ (hc1 j x)
+    | mul a b ha hb => exact hcomm0 _ _ _ ha hb
+    | add a b ha hb => exact hadd0 _ _ _ ha hb
+  have hn1 : ∀ r : ℂ, nu t (algebraMap ℂ _ r) = ‖r‖ := by
     intro r
-    rw [halg, hq]
     refine tendsto_nhds_unique (nu_tendsto t C hC _) ?_
     have : ∀ n, ‖ev t n (algebraMap ℂ _ r)‖ = ‖r‖ := by
       intro n
       rw [AlgHom.commutes, Algebra.algebraMap_eq_smul_one, norm_smul, hEn, mul_one]
     simp only [this]
     exact tendsto_const_nhds
-  letI iNA : NormedAlgebra ℂ B :=
-    { iA with
-      norm_smul_le := fun r x => by
-        rw [Algebra.smul_def, ← hnalg r]
-        exact norm_mul_le _ _ }
-  haveI : NormOneClass B := ⟨by
-    have := hnalg 1
-    rwa [map_one, norm_one] at this⟩
-  have hnu : ¬ IsUnit (q a) := by
-    intro h
-    obtain ⟨b, hb⟩ := h.exists_left_inv
-    obtain ⟨w, hw⟩ : ∃ w : FreeAlgebra ℂ ι, ‖q w * q a - 1‖ < 1 / 2 := by
-      have hd : DenseRange (q : FreeAlgebra ℂ ι → B) := UniformSpace.Completion.denseRange_coe
-      have hcont : Continuous (fun x : B => ‖x * q a - 1‖) := by fun_prop
-      have hopen : IsOpen {x : B | ‖x * q a - 1‖ < 1 / 2} := isOpen_lt hcont continuous_const
-      obtain ⟨w, hw⟩ := hd.exists_mem_open hopen ⟨b, by
-        change ‖b * q a - 1‖ < 1 / 2
-        rw [hb]; norm_num⟩
-      exact ⟨w, hw⟩
-    have h1 : q w * q a - 1 = q (w * a - 1) := by simp
-    rw [h1, hq] at hw
+  have hinv : ∀ w, 1 ≤ nu t (w * a - 1) := by
+    intro w
     obtain ⟨K, hK⟩ := ev_bdd t C hC w
     have h2 : ∀ n, 1 ≤ ‖ev t n (w * a - 1)‖ + K * ‖ev t n a (u n)‖ := by
       intro n
@@ -167,25 +235,14 @@ theorem classical_limit (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : 
       (nu_tendsto t C hC _).add ((hau.mono_left hUle).const_mul K)
     have h4 := ge_of_tendsto' h3 h2
     linarith
-  obtain ⟨χ, hχ⟩ := WeakDual.CharacterSpace.exists_apply_eq_zero hnu
-  have hχn : ∀ x : B, ‖χ x‖ ≤ ‖x‖ := fun x => AlgHom.norm_apply_le_self χ x
-  -- the character as an algebra hom on the free algebra
-  let ψ : FreeAlgebra ℂ ι →ₐ[ℂ] ℂ :=
-    { toFun := fun w => χ (q w)
-      map_one' := by rw [map_one, map_one]
-      map_mul' := fun x y => by rw [map_mul, map_mul]
-      map_zero' := by rw [map_zero, map_zero]
-      map_add' := fun x y => by rw [map_add, map_add]
-      commutes' := fun r => by
-        rw [← halg]
-        exact AlgHomClass.commutes χ r }
-  have hψ : ∀ w, ψ w = χ (q w) := fun w => rfl
+  obtain ⟨ψ, hψ, hψa⟩ : ∃ ψ : FreeAlgebra ℂ ι →ₐ[ℂ] ℂ, (∀ w, ‖ψ w‖ ≤ nu t w) ∧ ψ a = 0 :=
+    @char_exists (FreeAlgebra ℂ ι) (limRing t C hC) _ hn1 hc2 a hinv
   have hreal : ∀ w : FreeAlgebra ℂ ι, (∀ n, star (ev t n w) = ev t n w) → (ψ w).im = 0 := by
     intro w hw
     have key : ∀ s : ℝ, ((ψ w).im + s) ^ 2 ≤ nu t w ^ 2 + s ^ 2 := by
       intro s
       have h1 : ‖ψ (w + algebraMap ℂ _ (Complex.I * s))‖ ≤ nu t (w + algebraMap ℂ _ (Complex.I * s)) := by
-        rw [hψ, ← hq]; exact hχn _
+        exact hψ _
       have h2 : nu t (w + algebraMap ℂ _ (Complex.I * s)) ^ 2 ≤ nu t w ^ 2 + s ^ 2 := by
         refine le_of_tendsto_of_tendsto' ((nu_tendsto t C hC _).pow 2)
           (((nu_tendsto t C hC w).pow 2).add_const (s ^ 2)) fun n => ?_
@@ -198,10 +255,10 @@ theorem classical_limit (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : 
             rw [← algebraMap_star_comm, ← map_neg]
             congr 1
             simp
-          rw [e1, add_mul, mul_add, mul_add, Algebra.commutes, neg_mul, neg_mul, ← map_mul]
+          rw [e1, add_mul, mul_add, mul_add, neg_mul, neg_mul, Algebra.commutes]
           have e2 : ((s : ℂ) ^ 2) = -(Complex.I * s * (Complex.I * s)) := by
-            linear_combination (-(s : ℂ) ^ 2) * Complex.I_sq
-          rw [e2, map_neg]; abel
+            linear_combination ((s : ℂ) ^ 2) * Complex.I_sq
+          rw [e2, map_neg, map_mul]; abel
         rw [e]
         refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
         · rw [sq]; exact norm_mul_le _ _
@@ -233,6 +290,6 @@ theorem classical_limit (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : 
     · simp; linarith
   · have : FreeAlgebra.lift ℂ (fun i => ψ (FreeAlgebra.ι ℂ i)) = ψ := by
       ext i; simp
-    rw [this, hψ]; exact hχ
+    rw [this]; exact hψa
 end LemL
 end Swarm

@@ -10,7 +10,8 @@ by the elements of order `2` of a group `H`:
 `h, k, l` commute pairwise and `h k l = 1`. -/
 def solutionRels (H : Type*) [Group H] : Set (FreeGroup {h : H // orderOf h = 2}) :=
   {r | (∃ h, r = FreeGroup.of h ^ 2) ∨
-    (∃ h k : {h : H // orderOf h = 2}, Commute (h : H) (k : H) ∧ r = ⁅FreeGroup.of h, FreeGroup.of k⁆) ∨
+    (∃ h k : {h : H // orderOf h = 2}, Commute (h : H) (k : H) ∧ 
+      r = FreeGroup.of h * FreeGroup.of k * (FreeGroup.of h)⁻¹ * (FreeGroup.of k)⁻¹) ∨
     (∃ h k l : {h : H // orderOf h = 2}, Commute (h : H) (k : H) ∧ Commute (h : H) (l : H) ∧ Commute (k : H) (l : H) ∧
       (h : H) * k * l = 1 ∧ r = FreeGroup.of h * FreeGroup.of k * FreeGroup.of l)}
 
@@ -256,6 +257,7 @@ variable [DecidableEq α]
 def grph (t : α → α → W) (S : Set α) : Subgroup (Perm α × W) :=
   Subgroup.closure {p | ∃ a ∈ S, ∃ b ∈ S, a ≠ b ∧ p = (swap a b, t a b)}
 
+omit [Fintype α] in
 theorem grph_fix {S : Set α} {p : Perm α × W} (hp : p ∈ grph t S) : ∀ m ∉ S, p.1 m = m := by
   induction hp using Subgroup.closure_induction with
   | mem x hx =>
@@ -422,13 +424,16 @@ variable {X : Perm α → G}
 /-- `X ((a b)(c d))`. -/
 def D (X : Perm α → G) (a b c d : α) : G := X (swap a b * swap c d)
 
+omit [Fintype α] in
 theorem sc {a b c d : α} (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d) :
     Commute (swap a b) (swap c d) := by
   change swap a b * swap c d = swap c d * swap a b
   rw [Equiv.mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne (Ne.symm ac) (Ne.symm bc),
     swap_apply_of_ne_of_ne (Ne.symm ad) (Ne.symm bd)]
 
+omit [Group G] [Fintype α] in
 theorem D_l (a b c d : α) : D X a b c d = D X b a c d := by rw [D, D, swap_comm]
+omit [Group G] [Fintype α] in
 theorem D_s {a b c d : α} (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c)
     (bd : b ≠ d) : D X a b c d = D X c d a b := by
   rw [D, D, (sc ac ad bc bd).eq]
@@ -662,8 +667,11 @@ theorem good_inv (h : Sys X)
     have i2 := inv2_mk ab (Ne.symm ca) ad (Ne.symm cb) bd cd
     have g2 : Good t (swap a (k a) * swap c (k c)) (X (swap a (k a) * swap c (k c))) := by
       refine ⟨t a (k a) * t c (k c), ?_, ht _ _ _ _ ab (Ne.symm ca) ad (Ne.symm cb) bd cd⟩
-      exact mul_mem (Subgroup.subset_closure ⟨a, by simp, k a, by simp, ab, rfl⟩)
-        (Subgroup.subset_closure ⟨c, by simp, k c, by simp, cd, rfl⟩)
+      have m1 : (swap a (k a), t a (k a)) ∈ grph t ((Finset.univ : Finset α) : Set α) :=
+        Subgroup.subset_closure ⟨a, by simp, k a, by simp, ab, rfl⟩
+      have m2 : (swap c (k c), t c (k c)) ∈ grph t ((Finset.univ : Finset α) : Set α) :=
+        Subgroup.subset_closure ⟨c, by simp, k c, by simp, cd, rfl⟩
+      exact mul_mem m1 m2
     set s := swap a (k a) * swap c (k c) with hs
     have cm : ∀ x, Commute k (swap x (k x)) := by
       intro x
@@ -681,7 +689,7 @@ theorem good_inv (h : Sys X)
             _ = s := by rw [h1, one_mul]
       have e2 : k * s * s = k := by rw [mul_assoc, ss, mul_one]
       have ne : k * s ≠ s := fun h1 => k1 (mul_eq_right.1 h1)
-      have cc : k * s * s = s * (k * s) := by rw [← mul_assoc, ← cs.eq]
+      have cc : k * s * s = s * (k * s) := (cs.mul_left (Commute.refl s)).eq
       have lt : (k * s).support.card < n := by
         rw [← hk]
         apply Finset.card_lt_card
@@ -711,13 +719,14 @@ theorem solution : Statement := by
   let I := {h : alternatingGroup (Fin n) // orderOf h = 2}
   let G := SolutionGroup (alternatingGroup (Fin n))
   have sq1 : ∀ h : I, (h : alternatingGroup (Fin n)) * h = 1 := fun h => by
-    rw [← pow_two, ← h.2]; exact pow_orderOf_eq_one _
+    have := pow_orderOf_eq_one (h : alternatingGroup (Fin n))
+    rwa [h.2, pow_two] at this
   have rel : ∀ r ∈ solutionRels (alternatingGroup (Fin n)),
       FreeGroup.lift (fun h : I => (h : alternatingGroup (Fin n))) r = 1 := by
     rintro r (⟨h, rfl⟩ | ⟨h, k, hk, rfl⟩ | ⟨h, k, l, -, -, -, e, rfl⟩)
     · rw [map_pow, FreeGroup.lift_apply_of, pow_two]; exact sq1 h
-    · rw [map_commutatorElement, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]
-      exact commutatorElement_eq_one_iff_commute.2 hk
+    · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
+      rw [hk.eq, mul_inv_cancel_right, mul_inv_cancel]
     · simpa only [map_mul, FreeGroup.lift_apply_of] using e
   let φ : G →* alternatingGroup (Fin n) := PresentedGroup.toGroup rel
   have φof : ∀ h : I, φ (PresentedGroup.of h) = h := fun h => PresentedGroup.toGroup.of rel
@@ -730,7 +739,7 @@ theorem solution : Statement := by
       = ((q : alternatingGroup (Fin n)) : Perm (Fin n)) := ⟨q, rfl⟩
     have e : h.choose = q := Subtype.ext (Subtype.ext h.choose_spec)
     simp only [X]
-    rw [dif_pos h, e]
+    rw [dite_eq_left h, e]
   have lft : ∀ p : Perm (Fin n), Inv2 p →
       ∃ q : I, ((q : alternatingGroup (Fin n)) : Perm (Fin n)) = p := by
     rintro p ⟨h1, h2, h3⟩
@@ -799,7 +808,15 @@ theorem solution : Statement := by
     rw [w1] at this
     simpa using (congrArg Prod.fst this).symm
   have surj : Function.Surjective φ := by
-    sorry
+    rw [← MonoidHom.range_eq_top, eq_top_iff,
+      ← alternatingGroup.closure_cycleType_eq_two_two_eq_top (α := Fin n) (by simp; omega),
+      Subgroup.closure_le]
+    intro g hg
+    have hg' : Perm.cycleType (g : Perm (Fin n)) = {2, 2} := hg
+    have ho : orderOf g = 2 := by
+      rw [← Subgroup.orderOf_coe, ← Perm.lcm_cycleType, hg']
+      decide
+    exact ⟨PresentedGroup.of ⟨g, ho⟩, φof ⟨g, ho⟩⟩
   exact ⟨MulEquiv.ofBijective φ ⟨inj, surj⟩, φof⟩
 
 end Swarm

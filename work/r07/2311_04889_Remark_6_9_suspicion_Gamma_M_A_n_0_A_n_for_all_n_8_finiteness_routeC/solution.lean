@@ -10,8 +10,9 @@ by the elements of order `2` of a group `H`:
 `h, k, l` commute pairwise and `h k l = 1`. -/
 def solutionRels (H : Type*) [Group H] : Set (FreeGroup {h : H // orderOf h = 2}) :=
   {r | (∃ h, r = FreeGroup.of h ^ 2) ∨
-    (∃ h k, Commute (h : H) (k : H) ∧ r = ⁅FreeGroup.of h, FreeGroup.of k⁆) ∨
-    (∃ h k l, Commute (h : H) (k : H) ∧ Commute (h : H) (l : H) ∧ Commute (k : H) (l : H) ∧
+    (∃ h k : {h : H // orderOf h = 2}, Commute (h : H) (k : H) ∧ 
+      r = FreeGroup.of h * FreeGroup.of k * (FreeGroup.of h)⁻¹ * (FreeGroup.of k)⁻¹) ∨
+    (∃ h k l : {h : H // orderOf h = 2}, Commute (h : H) (k : H) ∧ Commute (h : H) (l : H) ∧ Commute (k : H) (l : H) ∧
       (h : H) * k * l = 1 ∧ r = FreeGroup.of h * FreeGroup.of k * FreeGroup.of l)}
 
 /-- The homogeneous solution group `Γ(M_H, 0)` of the linear system
@@ -127,14 +128,11 @@ theorem Rel.conj (h : Rel t) (hn : 6 ≤ Fintype.card α) {a x w : α} (ax : a �
       rw [← P0 xw ax aw]
       simp only [mul_assoc, h.c1 ax, h.c1 xw, h.sq a x ax]
     unfold SemiconjBy
-    rw [eq_inv_mul_iff_mul_eq, ← mul_left_inj (z x w * t a w), ← mul_left_inj (z x w)]
-    have k : z x w * (t a w * z x w) * (z x w * t a w) * z x w
-        = z x w * (t a w * z x w) * z x w * (t a w * z x w) := by simp only [mul_assoc]
     have k3 : z x w * t a w * z x w = t a w := by
       calc _ = t a w * ((t a w * z x w) * (t a w * z x w)) := by
             simp only [mul_assoc, h.c1 aw]
         _ = _ := by rw [this, mul_one]
-    rw [← mul_assoc, k3]
+    rw [eq_inv_mul_iff_mul_eq, ← mul_assoc, k3]
   have Pinv : ∀ {x w}, x ≠ w → z x w = (z x w)⁻¹ := by
     intro x w xw
     obtain ⟨a, ha⟩ := fresh [x, w] (by simp; omega)
@@ -259,6 +257,7 @@ variable [DecidableEq α]
 def grph (t : α → α → W) (S : Set α) : Subgroup (Perm α × W) :=
   Subgroup.closure {p | ∃ a ∈ S, ∃ b ∈ S, a ≠ b ∧ p = (swap a b, t a b)}
 
+omit [Fintype α] in
 theorem grph_fix {S : Set α} {p : Perm α × W} (hp : p ∈ grph t S) : ∀ m ∉ S, p.1 m = m := by
   induction hp using Subgroup.closure_induction with
   | mem x hx =>
@@ -267,7 +266,7 @@ theorem grph_fix {S : Set α} {p : Perm α × W} (hp : p ∈ grph t S) : ∀ m �
     exact swap_apply_of_ne_of_ne (fun e => hm (e ▸ ha)) (fun e => hm (e ▸ hb))
   | one => intro m _; rfl
   | mul x y _ _ hx hy => intro m hm; simp [hx m hm, hy m hm]
-  | inv x _ hx => intro m hm; simp [Perm.inv_eq_iff_eq, hx m hm]
+  | inv x _ hx => intro m hm; exact Perm.inv_eq_iff_eq.2 (hx m hm).symm
 
 theorem grph_inj (h : Rel t) (hn : 6 ≤ Fintype.card α) (S : Finset α) :
     ∀ w : W, ((1 : Perm α), w) ∈ grph t (S : Set α) → w = 1 := by
@@ -310,9 +309,9 @@ theorem grph_inj (h : Rel t) (hn : 6 ≤ Fintype.card α) (S : Finset α) :
                 have := h.conj hn (a := i) (x := m) (w := a) im (Ne.symm hai) (Ne.symm am)
                 rw [← this, h.symm m a]; simp only [mul_assoc, h.c1 im]
               have e2 : swap a m * swap i m = swap i m * swap i a := by
-                rw [swap_comm i m, ← swap_mul_swap_mul_swap (x := i) (y := m) (z := a) im
-                  (Ne.symm hai)]
-                sorry
+                have k := Equiv.mul_swap_eq_swap_mul (swap i m) i a
+                rw [swap_apply_left, swap_apply_of_ne_of_ne (Ne.symm hai |>.symm) am] at k
+                rw [k, swap_comm a m]
               rw [← mul_assoc, ← mul_assoc]
               congr 1
               ext1
@@ -425,17 +424,399 @@ variable {X : Perm α → G}
 /-- `X ((a b)(c d))`. -/
 def D (X : Perm α → G) (a b c d : α) : G := X (swap a b * swap c d)
 
-theorem D_l (a b c d : α) : D X a b c d = D X b a c d := by rw [D, D, swap_comm]
-theorem D_r (a b c d : α) : D X a b c d = D X a b d c := by rw [D, D, swap_comm c d]
+omit [Fintype α] in
+theorem sc {a b c d : α} (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d) :
+    Commute (swap a b) (swap c d) := by
+  change swap a b * swap c d = swap c d * swap a b
+  rw [Equiv.mul_swap_eq_swap_mul, swap_apply_of_ne_of_ne (Ne.symm ac) (Ne.symm bc),
+    swap_apply_of_ne_of_ne (Ne.symm ad) (Ne.symm bd)]
 
+omit [Group G] [Fintype α] in
+theorem D_l (a b c d : α) : D X a b c d = D X b a c d := by rw [D, D, swap_comm]
+omit [Group G] [Fintype α] in
 theorem D_s {a b c d : α} (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c)
     (bd : b ≠ d) : D X a b c d = D X c d a b := by
-  rw [D, D]; congr 1
-  ext x; simp only [Perm.mul_apply, swap_apply_def]; split_ifs <;> simp_all
+  rw [D, D, (sc ac ad bc bd).eq]
 
 theorem D_sq (h : Sys X) {a b c d : α} (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c)
     (bd : b ≠ d) (cd : c ≠ d) : D X a b c d * D X a b c d = 1 :=
   h.sq _ (inv2_mk ab ac ad bc bd cd)
 
+theorem D_m (h : Sys X) {a b c d e f : α} (ab : a ≠ b) (cd : c ≠ d) (ef : e ≠ f)
+    (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d)
+    (ce : c ≠ e) (cf : c ≠ f) (de : d ≠ e) (df : d ≠ f)
+    (ae : a ≠ e) (af : a ≠ f) (be : b ≠ e) (bf : b ≠ f) :
+    D X a b c d * D X c d e f = D X a b e f := by
+  have k1 := sc ac ad bc bd
+  have k2 := sc ce cf de df
+  have k3 := sc ae af be bf
+  have e1 : swap a b * swap c d * (swap c d * swap e f) = swap a b * swap e f := by
+    rw [mul_assoc, ← mul_assoc (swap c d) (swap c d), swap_mul_self, one_mul]
+  unfold D
+  rw [h.mul _ _ (inv2_mk ab ac ad bc bd cd) (inv2_mk cd ce cf de df ef), e1]
+  · intro e
+    have := congrArg (fun p : Perm α => p a) e
+    simp only [Perm.mul_apply, swap_apply_of_ne_of_ne ac ad, swap_apply_of_ne_of_ne ae af,
+      swap_apply_left] at this
+    exact ab this.symm
+  · exact ((k1.mul_right k3).mul_left ((Commute.refl _).mul_right k2)).eq
+
+theorem D_v4 (h : Sys X) {a b c d : α} (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c)
+    (bd : b ≠ d) (cd : c ≠ d) : D X a b c d * D X a c b d = D X a d b c := by
+  have e1 : swap a b * swap c d * (swap a c * swap b d) = swap a d * swap b c := by
+    ext x; simp only [Perm.mul_apply, swap_apply_def]; grind
+  have e2 : swap a c * swap b d * (swap a b * swap c d) = swap a d * swap b c := by
+    ext x; simp only [Perm.mul_apply, swap_apply_def]; grind
+  unfold D
+  rw [h.mul _ _ (inv2_mk ab ac ad bc bd cd) (inv2_mk ac ab ad (Ne.symm bc) cd bd), e1]
+  · intro e
+    have := congrArg (fun p : Perm α => p a) e
+    simp only [Perm.mul_apply, swap_apply_of_ne_of_ne ac ad, swap_apply_of_ne_of_ne ab ad,
+      swap_apply_left] at this
+    exact bc this
+  · rw [e1, e2]
+
+/-- `c d` is a transposition avoiding `a`, `b`. -/
+def Av (a b c d : α) : Prop := a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d
+
+theorem ex_gamma (h : Sys X) (hn : 8 ≤ Fintype.card α) {o p : α} (op : o ≠ p) (a b : α) :
+    ∃ g : G, a ≠ b → ∀ c d, c ≠ d → Av a b c d → Av o p c d →
+      D X a b c d * D X c d o p = g := by
+  by_cases ab : a = b
+  · exact ⟨1, fun h => absurd ab h⟩
+  have step : ∀ c d c' d', c ≠ d → c' ≠ d' → Av a b c d → Av o p c d → Av a b c' d' →
+      Av o p c' d' → Av c d c' d' →
+      D X a b c d * D X c d o p = D X a b c' d' * D X c' d' o p := by
+    rintro c d c' d' cd cd' ⟨h1, h2, h3, h4⟩ ⟨i1, i2, i3, i4⟩ ⟨j1, j2, j3, j4⟩ ⟨k1, k2, k3, k4⟩
+      ⟨l1, l2, l3, l4⟩
+    rw [← D_m h ab cd' cd j1 j2 j3 j4 l1.symm l3.symm l2.symm l4.symm h1 h2 h3 h4, mul_assoc,
+      D_m h cd' cd op l1.symm l3.symm l2.symm l4.symm i1.symm i3.symm i2.symm i4.symm
+        k1.symm k3.symm k2.symm k4.symm]
+  by_cases dis : Av a b o p
+  · refine ⟨D X a b o p, fun _ c d cd => ?_⟩
+    rintro ⟨h1, h2, h3, h4⟩ ⟨i1, i2, i3, i4⟩
+    obtain ⟨j1, j2, j3, j4⟩ := dis
+    exact D_m h ab cd op h1 h2 h3 h4 i1.symm i3.symm i2.symm i4.symm j1 j2 j3 j4
+  have short : ∀ {a b c d : α}, ¬ Av a b c d → ∃ L : List α, L.length = 3 ∧ a ∈ L ∧ b ∈ L ∧
+      c ∈ L ∧ d ∈ L := by
+    intro a b c d hh
+    by_cases h1 : a = c
+    · exact ⟨[a, b, d], by simp [← h1]⟩
+    by_cases h2 : a = d
+    · exact ⟨[a, b, c], by simp [← h2]⟩
+    by_cases h3 : b = c
+    · exact ⟨[a, b, d], by simp [← h3]⟩
+    by_cases h4 : b = d
+    · exact ⟨[a, b, c], by simp [← h4]⟩
+    exact absurd ⟨h1, h2, h3, h4⟩ hh
+  obtain ⟨L, hL, La, Lb, Lo, Lp⟩ := short dis
+  obtain ⟨c0, hc0⟩ := fresh L (by omega)
+  obtain ⟨d0, hd0⟩ := fresh (c0 :: L) (by simp; omega)
+  have nm : ∀ {L : List α} {x y : α}, x ∈ L → y ∉ L → x ≠ y := fun hx hy e => hy (e ▸ hx)
+  have hd0' : d0 ∉ L := fun e => hd0 (List.mem_cons_of_mem _ e)
+  refine ⟨D X a b c0 d0 * D X c0 d0 o p, fun _ c d cd h1 h2 => ?_⟩
+  have cd0 : c0 ≠ d0 := nm List.mem_cons_self hd0
+  have A0 : Av a b c0 d0 := ⟨nm La hc0, nm La hd0', nm Lb hc0, nm Lb hd0'⟩
+  have O0 : Av o p c0 d0 := ⟨nm Lo hc0, nm Lo hd0', nm Lp hc0, nm Lp hd0'⟩
+  by_cases dis2 : Av c d c0 d0
+  · exact step _ _ _ _ cd cd0 h1 h2 A0 O0 dis2
+  obtain ⟨L', hL', c1, c2, c3, c4⟩ := short dis2
+  obtain ⟨e, he⟩ := fresh (L ++ L') (by simp; omega)
+  obtain ⟨f, hf⟩ := fresh (e :: (L ++ L')) (by simp; omega)
+  have ef : e ≠ f := nm List.mem_cons_self hf
+  simp only [List.mem_cons, List.mem_append, not_or] at he hf
+  obtain ⟨-, hf1, hf2⟩ := hf
+  have A1 : Av a b e f := ⟨nm La he.1, nm La hf1, nm Lb he.1, nm Lb hf1⟩
+  have O1 : Av o p e f := ⟨nm Lo he.1, nm Lo hf1, nm Lp he.1, nm Lp hf1⟩
+  rw [step c d e f cd ef h1 h2 A1 O1 ⟨nm c1 he.2, nm c1 hf2, nm c2 he.2, nm c2 hf2⟩]
+  exact (step c0 d0 e f cd0 ef A0 O0 A1 O1 ⟨nm c3 he.2, nm c3 hf2, nm c4 he.2, nm c4 hf2⟩).symm
+
+/-- The solution group relations produce a representation of the transposition relations in the
+permutations of `G × {0,1}`, compatible with left multiplication. -/
+theorem ex_rel (h : Sys X) (hn : 8 ≤ Fintype.card α) :
+    ∃ t : α → α → Perm (G × Bool), Rel t ∧ ∀ a b c d, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d →
+      c ≠ d → ∀ y, (t a b * t c d) (y, false) = (D X a b c d * y, false) := by
+  obtain ⟨o, -⟩ := fresh ([] : List α) (by simp; omega)
+  obtain ⟨p, hp⟩ := fresh [o] (by simp; omega)
+  have op : o ≠ p := fun e => hp (by simp [e])
+  have hg := ex_gamma h hn op
+  choose g hg using hg
+  -- a transposition avoiding six given points
+  have fr : ∀ a b c d : α, ∃ e f, e ≠ f ∧ Av a b e f ∧ Av c d e f ∧ Av o p e f := by
+    intro a b c d
+    obtain ⟨e, he⟩ := fresh [a, b, c, d, o, p] (by simp; omega)
+    obtain ⟨f, hf⟩ := fresh [a, b, c, d, o, p, e] (by simp; omega)
+    simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at he hf
+    obtain ⟨e1, e2, e3, e4, e5, e6⟩ := he
+    obtain ⟨f1, f2, f3, f4, f5, f6, f7⟩ := hf
+    exact ⟨e, f, Ne.symm f7, ⟨Ne.symm e1, Ne.symm f1, Ne.symm e2, Ne.symm f2⟩,
+      ⟨Ne.symm e3, Ne.symm f3, Ne.symm e4, Ne.symm f4⟩,
+      ⟨Ne.symm e5, Ne.symm f5, Ne.symm e6, Ne.symm f6⟩⟩
+  have pr : ∀ {a b c d e f : α}, a ≠ b → c ≠ d → Av a b c d → e ≠ f → Av a b e f → Av c d e f →
+      Av o p e f → g a b * (g c d)⁻¹ = D X a b c d ∧
+        (g a b)⁻¹ * g c d = (D X e f o p)⁻¹ * D X a b c d * D X e f o p := by
+    rintro a b c d e f ab cd ⟨h1, h2, h3, h4⟩ ef A B O
+    rw [← hg a b ab e f ef A O, ← hg c d cd e f ef B O]
+    obtain ⟨a1, a2, a3, a4⟩ := A
+    obtain ⟨b1, b2, b3, b4⟩ := B
+    have m := D_m h ab ef cd a1 a2 a3 a4 b1.symm b3.symm b2.symm b4.symm h1 h2 h3 h4
+    rw [← D_s (X := X) b1 b2 b3 b4] at m
+    have i1 : (D X a b e f)⁻¹ = D X a b e f :=
+      inv_eq_of_mul_eq_one_left (D_sq h ab a1 a2 a3 a4 ef)
+    have i2 : (D X c d e f)⁻¹ = D X c d e f :=
+      inv_eq_of_mul_eq_one_left (D_sq h cd b1 b2 b3 b4 ef)
+    constructor
+    · rw [mul_inv_rev, i2, ← m]; group
+    · rw [mul_inv_rev, i1, ← m]; group
+  have pr1 : ∀ {a b c d : α}, a ≠ b → c ≠ d → Av a b c d → g a b * (g c d)⁻¹ = D X a b c d := by
+    intro a b c d ab cd A
+    obtain ⟨e, f, ef, h1, h2, h3⟩ := fr a b c d
+    exact (pr ab cd A ef h1 h2 h3).1
+  refine ⟨fun a b => flip (g a b), ⟨?_, fun a b _ => flip_sq _, ?_, ?_⟩, ?_⟩
+  · intro a b
+    by_cases ab : a = b
+    · rw [ab]
+    · obtain ⟨e, f, ef, h1, -, h3⟩ := fr a b a b
+      have : g a b = g b a := by
+        rw [← hg a b ab e f ef h1 h3, ← hg b a (Ne.symm ab) e f ef ⟨h1.2.2.1, h1.2.2.2, h1.1, h1.2.1⟩ h3,
+          D_l a b]
+      simp only [this]
+  · intro a b c d ab ac ad bc bd cd
+    obtain ⟨e, f, ef, h1, h2, h3⟩ := fr a b c d
+    have A : Av a b c d := ⟨ac, ad, bc, bd⟩
+    have B : Av c d a b := ⟨ac.symm, bc.symm, ad.symm, bd.symm⟩
+    have p1 := pr ab cd A ef h1 h2 h3
+    have p2 := pr cd ab B ef h2 h1 h3
+    rw [← D_s (X := X) ac ad bc bd] at p2
+    ext1 ⟨x, _ | _⟩
+    · simp only [Perm.mul_apply, flip_false, flip_true, ← mul_assoc, p1.1, p2.1]
+    · simp only [Perm.mul_apply, flip_false, flip_true, ← mul_assoc, p1.2, p2.2]
+  · intro a b c d ab ac ad bc bd cd
+    obtain ⟨e, f, ef, h1, h2, h3⟩ := fr a b c d
+    have p1 := pr ab cd ⟨ac, ad, bc, bd⟩ ef h1 h2 h3
+    have p2 := pr ac bd ⟨ab, ad, bc.symm, cd⟩ ef ⟨h1.1, h1.2.1, h2.1, h2.2.1⟩
+      ⟨h1.2.2.1, h1.2.2.2, h2.2.2.1, h2.2.2.2⟩ h3
+    have p3 := pr ad bc ⟨ab, ac, bd.symm, cd.symm⟩ ef ⟨h1.1, h1.2.1, h2.2.2.1, h2.2.2.2⟩
+      ⟨h1.2.2.1, h1.2.2.2, h2.1, h2.2.1⟩ h3
+    have v := D_v4 h ab ac ad bc bd cd
+    ext1 ⟨x, _ | _⟩
+    · simp only [Perm.mul_apply, flip_false, flip_true]
+      rw [← mul_assoc (g a c), p2.1, ← mul_assoc (g a b), p1.1, ← mul_assoc (g a d), p3.1, ← v,
+        mul_assoc]
+    · simp only [Perm.mul_apply, flip_false, flip_true]
+      rw [← mul_assoc (g a c)⁻¹, p2.2, ← mul_assoc (g a b)⁻¹, p1.2, ← mul_assoc (g a d)⁻¹, p3.2,
+        ← v]
+      congr 1
+      group
+  · intro a b c d ab ac ad bc bd cd y
+    simp only [Perm.mul_apply, flip_false, flip_true]
+    rw [← mul_assoc, pr1 ab cd ⟨ac, ad, bc, bd⟩]
+
+/-- `(p, x)` is realised by a word in the transposition elements. -/
+def Good (t : α → α → Perm (G × Bool)) (p : Perm α) (x : G) : Prop :=
+  ∃ w, (p, w) ∈ grph t ((Finset.univ : Finset α) : Set α) ∧ ∀ y, w (y, false) = (x * y, false)
+
+variable {t : α → α → Perm (G × Bool)}
+
+theorem Good.one : Good t 1 1 := ⟨1, one_mem _, fun y => by simp⟩
+
+theorem Good.mul {p q : Perm α} {x y : G} (h : Good t p x) (k : Good t q y) :
+    Good t (p * q) (x * y) := by
+  obtain ⟨w, hw, h⟩ := h
+  obtain ⟨v, hv, k⟩ := k
+  exact ⟨w * v, mul_mem hw hv, fun z => by rw [Perm.mul_apply, k, h, mul_assoc]⟩
+
+theorem Good.inv {p : Perm α} {x : G} (h : Good t p x) : Good t p⁻¹ x⁻¹ := by
+  obtain ⟨w, hw, h⟩ := h
+  refine ⟨w⁻¹, inv_mem hw, fun z => Perm.inv_eq_iff_eq.2 ?_⟩
+  rw [h, mul_inv_cancel_left]
+
+theorem good_inv (h : Sys X)
+    (ht : ∀ a b c d, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d →
+      c ≠ d → ∀ y, (t a b * t c d) (y, false) = (D X a b c d * y, false)) :
+    ∀ (n : ℕ) (k : Perm α), k.support.card = n → Inv2 k → Good t k (X k) := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro k hk hk2
+    obtain ⟨ks, kk, k1⟩ := hk2
+    have kk' : ∀ x, k (k x) = x := fun x => congrArg (fun p : Perm α => p x) kk
+    obtain ⟨a, ha⟩ : ∃ a, k a ≠ a := by
+      by_contra hc
+      push Not at hc
+      exact k1 (Equiv.ext hc)
+    have ex : ∃ c, k c ≠ c ∧ c ≠ a ∧ c ≠ k a := by
+      by_contra hc
+      push Not at hc
+      have : k = swap a (k a) := by
+        ext1 x
+        by_cases h1 : x = a
+        · rw [h1, swap_apply_left]
+        by_cases h2 : x = k a
+        · rw [h2, swap_apply_right, kk']
+        rw [swap_apply_of_ne_of_ne h1 h2]
+        by_contra h3
+        exact h2 (hc x h3 h1)
+      rw [this, Perm.sign_swap (Ne.symm ha)] at ks
+      exact absurd ks (by decide)
+    obtain ⟨c, hc, ca, cb⟩ := ex
+    have ab : a ≠ k a := Ne.symm ha
+    have cd : c ≠ k c := Ne.symm hc
+    have ad : a ≠ k c := fun e => cb (by rw [e, kk'])
+    have bd : k a ≠ k c := fun e => ca (k.injective e).symm
+    have i2 := inv2_mk ab (Ne.symm ca) ad (Ne.symm cb) bd cd
+    have g2 : Good t (swap a (k a) * swap c (k c)) (X (swap a (k a) * swap c (k c))) := by
+      refine ⟨t a (k a) * t c (k c), ?_, ht _ _ _ _ ab (Ne.symm ca) ad (Ne.symm cb) bd cd⟩
+      have m1 : (swap a (k a), t a (k a)) ∈ grph t ((Finset.univ : Finset α) : Set α) :=
+        Subgroup.subset_closure ⟨a, by simp, k a, by simp, ab, rfl⟩
+      have m2 : (swap c (k c), t c (k c)) ∈ grph t ((Finset.univ : Finset α) : Set α) :=
+        Subgroup.subset_closure ⟨c, by simp, k c, by simp, cd, rfl⟩
+      exact mul_mem m1 m2
+    set s := swap a (k a) * swap c (k c) with hs
+    have cm : ∀ x, Commute k (swap x (k x)) := by
+      intro x
+      have := Equiv.mul_swap_eq_swap_mul k x (k x)
+      rw [kk', swap_comm (k x) x] at this
+      exact this
+    have cs : Commute k s := (cm a).mul_right (cm c)
+    by_cases e : k = s
+    · rw [e]; exact g2
+    · have ss := i2.2.1
+      have i3 : Inv2 (k * s) := by
+        refine ⟨by rw [Perm.sign_mul, ks, i2.1, one_mul], ?_, fun h1 => e ?_⟩
+        · rw [cs.symm.mul_mul_mul_comm, kk, ss, one_mul]
+        · calc k = k * s * s := by rw [mul_assoc, ss, mul_one]
+            _ = s := by rw [h1, one_mul]
+      have e2 : k * s * s = k := by rw [mul_assoc, ss, mul_one]
+      have ne : k * s ≠ s := fun h1 => k1 (mul_eq_right.1 h1)
+      have cc : k * s * s = s * (k * s) := (cs.mul_left (Commute.refl s)).eq
+      have lt : (k * s).support.card < n := by
+        rw [← hk]
+        apply Finset.card_lt_card
+        have sa : s a = k a := by
+          rw [hs, Perm.mul_apply, swap_apply_of_ne_of_ne (Ne.symm ca) ad, swap_apply_left]
+        refine ⟨fun x hx => ?_, fun hh => ?_⟩
+        · rw [Perm.mem_support] at hx ⊢
+          intro hx2
+          apply hx
+          have n1 : x ≠ a := fun e => ha (e ▸ hx2)
+          have n2 : x ≠ k a := fun e => ha (by rw [e, kk'] at hx2; exact hx2.symm)
+          have n3 : x ≠ c := fun e => hc (e ▸ hx2)
+          have n4 : x ≠ k c := fun e => hc (by rw [e, kk'] at hx2; exact hx2.symm)
+          rw [Perm.mul_apply, hs, Perm.mul_apply, swap_apply_of_ne_of_ne n3 n4,
+            swap_apply_of_ne_of_ne n1 n2, hx2]
+        · have := hh (Perm.mem_support.2 ha)
+          rw [Perm.mem_support, Perm.mul_apply, sa, kk'] at this
+          exact this rfl
+      have g3 := (ih _ lt _ rfl i3).mul g2
+      rwa [h.mul _ _ i3 i2 ne cc, e2] at g3
+
 end Glue
+
+theorem solution : Statement := by
+  intro n hn
+  classical
+  let I := {h : alternatingGroup (Fin n) // orderOf h = 2}
+  let G := SolutionGroup (alternatingGroup (Fin n))
+  have sq1 : ∀ h : I, (h : alternatingGroup (Fin n)) * h = 1 := fun h => by
+    have := pow_orderOf_eq_one (h : alternatingGroup (Fin n))
+    rwa [h.2, pow_two] at this
+  have rel : ∀ r ∈ solutionRels (alternatingGroup (Fin n)),
+      FreeGroup.lift (fun h : I => (h : alternatingGroup (Fin n))) r = 1 := by
+    rintro r (⟨h, rfl⟩ | ⟨h, k, hk, rfl⟩ | ⟨h, k, l, -, -, -, e, rfl⟩)
+    · rw [map_pow, FreeGroup.lift_apply_of, pow_two]; exact sq1 h
+    · simp only [map_mul, map_inv, FreeGroup.lift_apply_of]
+      rw [hk.eq, mul_inv_cancel_right, mul_inv_cancel]
+    · simpa only [map_mul, FreeGroup.lift_apply_of] using e
+  let φ : G →* alternatingGroup (Fin n) := PresentedGroup.toGroup rel
+  have φof : ∀ h : I, φ (PresentedGroup.of h) = h := fun h => PresentedGroup.toGroup.of rel
+  let X : Perm (Fin n) → G := fun p =>
+    if h : ∃ q : I, ((q : alternatingGroup (Fin n)) : Perm (Fin n)) = p
+      then PresentedGroup.of h.choose else 1
+  have Xof : ∀ q : I, X ((q : alternatingGroup (Fin n)) : Perm (Fin n)) = PresentedGroup.of q := by
+    intro q
+    have h : ∃ q' : I, ((q' : alternatingGroup (Fin n)) : Perm (Fin n))
+      = ((q : alternatingGroup (Fin n)) : Perm (Fin n)) := ⟨q, rfl⟩
+    have e : h.choose = q := Subtype.ext (Subtype.ext h.choose_spec)
+    simp only [X]
+    rw [dite_eq_left h, e]
+  have lft : ∀ p : Perm (Fin n), Inv2 p →
+      ∃ q : I, ((q : alternatingGroup (Fin n)) : Perm (Fin n)) = p := by
+    rintro p ⟨h1, h2, h3⟩
+    refine ⟨⟨⟨p, Perm.mem_alternatingGroup.2 h1⟩, ?_⟩, rfl⟩
+    refine orderOf_eq_prime (Subtype.ext ?_) (fun e => h3 (congrArg Subtype.val e))
+    simpa [pow_two] using h2
+  have inv2 : ∀ q : I, Inv2 ((q : alternatingGroup (Fin n)) : Perm (Fin n)) := by
+    intro q
+    refine ⟨Perm.mem_alternatingGroup.1 q.1.2, congrArg Subtype.val (sq1 q), fun e => ?_⟩
+    have h1 : (q : alternatingGroup (Fin n)) = 1 := Subtype.ext e
+    have h2 := q.2
+    rw [h1, orderOf_one] at h2
+    exact absurd h2 (by decide)
+  have osq : ∀ h : I, (PresentedGroup.of h : G) * PresentedGroup.of h = 1 := by
+    intro h
+    have := PresentedGroup.one_of_mem (rels := solutionRels (alternatingGroup (Fin n)))
+      (Or.inl ⟨h, rfl⟩)
+    rwa [map_pow, pow_two] at this
+  have sys : Sys X := by
+    constructor
+    · intro p hp
+      obtain ⟨q, rfl⟩ := lft p hp
+      rw [Xof]; exact osq q
+    · intro p q hp hq hne hc
+      have hpq : Inv2 (p * q) := by
+        refine ⟨by rw [Perm.sign_mul, hp.1, hq.1, one_mul], ?_, fun e => hne ?_⟩
+        · rw [(show Commute q p from hc.symm).mul_mul_mul_comm, hp.2.1, hq.2.1, one_mul]
+        · calc p = p * q * q := by rw [mul_assoc, hq.2.1, mul_one]
+            _ = q := by rw [e, one_mul]
+      obtain ⟨a, ha⟩ := lft p hp
+      obtain ⟨b, hb⟩ := lft q hq
+      obtain ⟨c, hc'⟩ := lft _ hpq
+      rw [← hc', ← ha, ← hb, Xof, Xof, Xof]
+      have cab : Commute (a : alternatingGroup (Fin n)) (b : alternatingGroup (Fin n)) :=
+        Subtype.ext (by simpa [ha, hb] using hc)
+      have ec : (c : alternatingGroup (Fin n)) = a * b := Subtype.ext (by simp [ha, hb, hc'])
+      have := PresentedGroup.one_of_mem (rels := solutionRels (alternatingGroup (Fin n)))
+        (Or.inr (Or.inr ⟨a, b, c, cab, by rw [ec]; exact (Commute.refl _).mul_right cab,
+          by rw [ec]; exact cab.symm.mul_right (Commute.refl _),
+          by rw [ec, ← ec]; exact sq1 c, rfl⟩))
+      rw [map_mul, map_mul] at this
+      exact (eq_inv_of_mul_eq_one_left this).trans (inv_eq_of_mul_eq_one_left (osq c))
+  have card : 8 ≤ Fintype.card (Fin n) := by simpa using hn
+  obtain ⟨t, ht, hD⟩ := ex_rel sys card
+  have good : ∀ x : G, Good t ((φ x : alternatingGroup (Fin n)) : Perm (Fin n)) x := by
+    intro x
+    have hx : x ∈ Subgroup.closure (Set.range (PresentedGroup.of :
+        I → SolutionGroup (alternatingGroup (Fin n)))) := by
+      rw [PresentedGroup.closure_range_of]; trivial
+    induction hx using Subgroup.closure_induction with
+    | mem x hx =>
+      obtain ⟨q, rfl⟩ := hx
+      have := good_inv sys hD _ _ rfl (inv2 q)
+      rw [Xof] at this
+      rw [φof]; exact this
+    | one => rw [map_one]; exact Good.one
+    | mul x y _ _ hx hy => rw [map_mul]; exact hx.mul hy
+    | inv x _ hx => rw [map_inv]; exact hx.inv
+  have inj : Function.Injective φ := by
+    rw [injective_iff_map_eq_one]
+    intro x hx
+    obtain ⟨w, hw, e⟩ := good x
+    rw [hx] at hw
+    have w1 := grph_inj ht (by omega) Finset.univ w hw
+    have := e 1
+    rw [w1] at this
+    simpa using (congrArg Prod.fst this).symm
+  have surj : Function.Surjective φ := by
+    rw [← MonoidHom.range_eq_top, eq_top_iff,
+      ← alternatingGroup.closure_cycleType_eq_two_two_eq_top (α := Fin n) (by simp; omega),
+      Subgroup.closure_le]
+    intro g hg
+    have hg' : Perm.cycleType (g : Perm (Fin n)) = {2, 2} := hg
+    have ho : orderOf g = 2 := by
+      rw [← Subgroup.orderOf_coe, ← Perm.lcm_cycleType, hg']
+      decide
+    exact ⟨PresentedGroup.of ⟨g, ho⟩, φof ⟨g, ho⟩⟩
+  exact ⟨MulEquiv.ofBijective φ ⟨inj, surj⟩, φof⟩
+
 end Swarm

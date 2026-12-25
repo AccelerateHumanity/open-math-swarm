@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2506_20087_Introduction_paragrap_f36a2946",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2506.20087, Introduction, paragraph after Conjecture 1.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946 (25s)\nwarning: Swarm/Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946.lean:244:39: Variable name `u` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _u\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946.lean:244:41: Variable name `v` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _v\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946.lean:480:39: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946:irArts\nwarning: Swarm/Cown_arXiv_2506_20087_Introduction_paragrap_f36a2946.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),\\n  Swarm.IsMinorMinimal G →\\n    And (Odd (Fintype.card V))\\n      (Exists fun S =>\\n        And (G.IsBipartiteWith (Finset.instSetLike.coe S) (Set.instCompl.compl (Finset.instSetLike.coe S)))\\n          (And (Eq (instHMul.hMul 2 S.card) (instHAdd.hAdd (Fintype.card V) 1))\\n            (∀ (v : V), SetLike.instMembership.mem S v → Eq (G.neighborSet v).ncard 4)))\",\"Swarm.IsMinorMinimal : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [inst : Fintype V] G =>\\n  And (Swarm.FourConnNonHam G)\\n    (∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W),\\n      Swarm.FourConnNonHam H → Swarm.IsMinor H G → Nonempty (H.Iso G))\",\"Swarm.FourConnNonHam : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => And (Swarm.IsKConnected 4 G) (Not G.IsHamiltonian)\",\"Swarm.IsKConnected : {V : Type} → [Fintype V] → Nat → SimpleGraph V → Prop := fun {V} [Fintype V] k G =>\\n  And (instLTNat.lt k (Fintype.card V))\\n    (∀ (X : Finset V),\\n      instLTNat.lt X.card k → (SimpleGraph.induce (Set.instCompl.compl (Finset.instSetLike.coe X)) G).Connected)\",\"Swarm.IsMinor : {W V : Type} → SimpleGraph W → SimpleGraph V → Prop := fun {W V} H G =>\\n  Exists fun B =>\\n    And (∀ (a : W), (SimpleGraph.induce (B a) G).Connected)\\n      (And (∀ (a b : W), Ne a b → Disjoint (B a) (B b))\\n        (∀ (a b : W),\\n          H.Adj a b →\\n            Exists fun u =>\\n              And (Set.instMembership.mem (B a) u) (Exists fun v => And (Set.instMembership.mem (B b) v) (G.Adj u v))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),\n  Swarm.IsMinorMinimal G →\n    And (Odd (Fintype.card V))\n      (Exists fun S =>\n        And (G.IsBipartiteWith (Finset.instSetLike.coe S) (Set.instCompl.compl (Finset.instSetLike.coe S)))\n          (And (Eq (instHMul.hMul 2 S.card) (instHAdd.hAdd (Fintype.card V) 1))\n            (∀ (v : V), SetLike.instMembership.mem S v → Eq (G.neighborSet v).ncard 4)))",
+   "Swarm.IsMinorMinimal : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [inst : Fintype V] G =>\n  And (Swarm.FourConnNonHam G)\n    (∀ (W : Type) [inst : Fintype W] (H : SimpleGraph W),\n      Swarm.FourConnNonHam H → Swarm.IsMinor H G → Nonempty (H.Iso G))",
+   "Swarm.FourConnNonHam : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G => And (Swarm.IsKConnected 4 G) (Not G.IsHamiltonian)",
+   "Swarm.IsKConnected : {V : Type} → [Fintype V] → Nat → SimpleGraph V → Prop := fun {V} [Fintype V] k G =>\n  And (instLTNat.lt k (Fintype.card V))\n    (∀ (X : Finset V),\n      instLTNat.lt X.card k → (SimpleGraph.induce (Set.instCompl.compl (Finset.instSetLike.coe X)) G).Connected)",
+   "Swarm.IsMinor : {W V : Type} → SimpleGraph W → SimpleGraph V → Prop := fun {W V} H G =>\n  Exists fun B =>\n    And (∀ (a : W), (SimpleGraph.induce (B a) G).Connected)\n      (And (∀ (a b : W), Ne a b → Disjoint (B a) (B b))\n        (∀ (a b : W),\n          H.Adj a b →\n            Exists fun u =>\n              And (Set.instMembership.mem (B a) u) (Exists fun v => And (Set.instMembership.mem (B b) v) (G.Adj u v))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,16 @@
+{
+ "statement": "For every n >= 8 the homogeneous solution group Gamma(M_{A_n},0) of Definitions 3.1 and 6.1 of arXiv:2311.04889 is isomorphic to A_n (via x_h -> h); in particular it is finite for n >= 9 (suspicion in Remark 6.9).",
+ "verdict": "duplicate",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The suspicion is TRUE; no counterexample exists. Duplicate only by the project rule: routeC's Lean proof (id own_arXiv_2311_04889_Remark_6_9_2611980b) was accepted 12 seconds before this one (id own_arXiv_2311_04889_Remark_6_9_82a9ab5c, PASS, standard axioms). The two are not independent: the core algebra section largely coincides, and an earlier version was in this folder while both were in progress. This file's statement is built from the paper's matrix definitions (3.1, 6.1); routeC's uses the presentation of Prop. 6.2. Proof, uniform in n >= 8, without the A_8 computation: (1) fix a transposition u; g(s)=x_{sf}x_{fu} is independent of the auxiliary transposition f disjoint from s and u (this needs 8 points) and x_{st}=g(s)g(t)^{-1} for disjoint s,t. (2) On Gamma x {0,1} the involutions T_s:(x,0)->(g(s)^{-1}x,1),(x,1)->(g(s)x,0) satisfy T_s^2=1, commute when disjoint, and T_ab T_cd T_ac T_bd = T_ad T_bc. (3) These relations force T_xy T_yw T_xy = T_xw: the defect z(x,w) is shown to be an involution independent of x and w and central, and its cube is 1. (4) Hence a word in the T_s that is trivial in S_n is trivial. (5) Every gamma in Gamma acts on Gamma x {0} as a word lying over its image in A_n, so the kernel of x_h -> h is trivial. No coset enumeration was run here. Prior-art search found no earlier proof but was incomplete: some GitHub queries were rate-limited, Zenodo, Semantic Scholar and Palomar were unreachable, and web results were seen only as extracts.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2311_04889_Remark_6_9_82a9ab5c",
+ "lean_path": "work/r07/2311_04889_Remark_6_9_suspicion_Gamma_M_A_n_0_A_n_for_all_n_8_finiteness_routeA/solution.lean",
+ "writeup_path": "work/r07/2311_04889_Remark_6_9_suspicion_Gamma_M_A_n_0_A_n_for_all_n_8_finiteness_routeA/writeup.md",
+ "references": [
+  "arXiv:2311.04889v3, Definitions 3.1 and 6.1, Proposition 6.2, Theorem 6.7, Remark 6.9"
+ ],
+ "next_step": "Publish one entry for routes A and C together, choosing between the matrix-based statement (route A) and the Prop. 6.2 statement (route C). Repeat the GitHub, Zenodo and Palomar searches from a machine that can reach them before claiming novelty."
+}

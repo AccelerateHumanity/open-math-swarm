@@ -730,7 +730,7 @@ theorem Sol.lies (hX : Sol X) {g : Perm α → G}
       push Not at hc
       have e : swap a b * h = 1 := Equiv.ext hc
       have := congrArg sign e
-      rw [Perm.sign_mul, sign_swap ab, hh.even, sign_one] at this
+      rw [Perm.sign_mul, sign_swap ab, hh.even, Perm.sign_one] at this
       exact absurd this (by decide)
     have ca : c ≠ a := by
       rintro rfl

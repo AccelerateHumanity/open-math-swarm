@@ -61,7 +61,7 @@ lemma chi_le (L : K × Fin m → ℕ) (g U R : K → Matrix (Fin m) (Fin m) ℂ)
     (hU : ∀ k, (U k)ᴴ * U k = 1) (hg : ∀ k, g k = U k * R k) :
     ‖chi L R‖ ^ 2 ≤ Real.exp (∑ c, L c * (cs (g c.1) c.2 - 1)) := by
   rw [Real.exp_sum, chi, norm_prod, ← Finset.prod_pow]
-  refine Finset.prod_le_prod (fun _ _ => by positivity) fun c _ => ?_
+  refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun c _ => ?_
   rw [norm_pow, ← pow_mul, mul_comm, pow_mul, Real.exp_nat_mul]
   refine pow_le_pow_left₀ (by positivity) ?_ _
   refine (diag_le_cs _ _).trans ?_
@@ -137,6 +137,15 @@ lemma overlap_max (w : Fin N → K) (π : K → K0) (L0 : K0 × Fin m → ℕ) (
   rw [← Real.exp_add] at h3
   exact Real.one_le_exp_iff.1 h3
 
+lemma entry_deriv (A B X : Matrix (Fin m) (Fin m) ℂ) (f : ℂ → Matrix (Fin m) (Fin m) ℂ)
+    (hf : HasDerivAt f X 0) (i : Fin m) :
+    HasDerivAt (fun s : ℂ => (A * f s * B) i i) ((A * X * B) i i) 0 := by
+  let ℓ : Matrix (Fin m) (Fin m) ℂ →ₗ[ℂ] ℂ :=
+    { toFun := fun Y => (A * Y * B) i i
+      map_add' := fun Y Z => by simp [Matrix.mul_add, Matrix.add_mul]
+      map_smul' := fun c Y => by simp }
+  exact (LinearMap.toContinuousLinearMap ℓ).hasFDerivAt.comp_hasDerivAt (0 : ℂ) hf
+
 lemma cs_exp (X U : Matrix (Fin m) (Fin m) ℂ) (hX : Xᴴ = X) (hU : Uᴴ * U = 1) (i) :
     HasDerivAt (fun t : ℝ => cs (NormedSpace.exp ((t : ℂ) • X) * U) i)
       (2 * ((Uᴴ * X * U) i i).re) 0 := by
@@ -145,20 +154,13 @@ lemma cs_exp (X U : Matrix (Fin m) (Fin m) ℂ) (hX : Xᴴ = X) (hU : Uᴴ * U =
     intro t
     rw [cs_eq, Matrix.conjTranspose_mul, ← Matrix.exp_conjTranspose, Matrix.conjTranspose_smul, hX]
     have : star (t : ℂ) = t := by simp
+    have e : (t : ℂ) + t = ((2 * t : ℝ) : ℂ) := by push_cast; ring
     rw [this, Matrix.mul_assoc, ← Matrix.mul_assoc (NormedSpace.exp _), ← Matrix.exp_add_of_commute _ _
-      (Commute.refl _), ← add_smul, ← Matrix.mul_assoc]
-    congr 6
-    push_cast; ring_nf
+      (Commute.refl _), ← add_smul, ← Matrix.mul_assoc, e]
   have h2 : HasDerivAt (fun s : ℂ => NormedSpace.exp (s • X)) X 0 := by
     simpa using hasDerivAt_exp_smul_const (𝕂 := ℂ) X (0 : ℂ)
   have h3 : HasDerivAt (fun s : ℂ => (Uᴴ * NormedSpace.exp (s • X) * U) i i) ((Uᴴ * X * U) i i) 0 := by
-    let ℓ : Matrix (Fin m) (Fin m) ℂ →ₗ[ℂ] ℂ :=
-      { toFun := fun Y => (Uᴴ * Y * U) i i
-        map_add' := fun Y Z => by simp [Matrix.mul_add, Matrix.add_mul]
-        map_smul' := fun c Y => by simp }
-    have hℓ := (LinearMap.toContinuousLinearMap ℓ).hasFDerivAt (x := NormedSpace.exp ((0 : ℂ) • X))
-    have := hℓ.comp_hasDerivAt (0 : ℂ) h2
-    exact this
+    exact entry_deriv Uᴴ U X _ h2 i
   have h4 : HasDerivAt (fun s : ℝ => ((Uᴴ * NormedSpace.exp ((s : ℂ) • X) * U) i i).re)
       ((Uᴴ * X * U) i i).re 0 := by
     have := HasDerivAt.real_of_complex (z := 0) (e := fun s : ℂ => (Uᴴ * NormedSpace.exp (s • X) * U) i i)
@@ -179,7 +181,6 @@ lemma P_herm (U : Matrix (Fin m) (Fin m) ℂ) (q) : (P U q)ᴴ = P U q := by
   simp only [P, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
     Matrix.diagonal_conjTranspose, Matrix.mul_assoc]
   congr 3
-  try (ext i; simp)
 
 lemma P_trace (U X : Matrix (Fin m) (Fin m) ℂ) (q) :
     ∑ i, q i * ((Uᴴ * X * U) i i).re = (X * P U q).trace.re := by

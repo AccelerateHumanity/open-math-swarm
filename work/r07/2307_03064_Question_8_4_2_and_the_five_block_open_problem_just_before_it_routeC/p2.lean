@@ -133,7 +133,7 @@ lemma exists_hw (τ : Fin N → κ) (K : Submodule ℂ ((Fin N → Fin n) → �
     exact hu (Finset.prod_eq_zero (Finset.mem_univ i) (hb (τ i) _ _ hlt))
   have hlt : ∀ u, u ≠ v → (∀ i, v i ≤ u i) → ∑ i, (v i : ℕ) < ∑ i, (u i : ℕ) := by
     intro u huv hle
-    apply Finset.sum_lt_sum (fun i _ => (hle i : (v i : ℕ) ≤ u i))
+    apply Finset.sum_lt_sum (f := fun i => (v i : ℕ)) (g := fun i => (u i : ℕ)) (fun i _ => hle i)
     obtain ⟨i, hi⟩ := Function.ne_iff.mp huv
     exact ⟨i, Finset.mem_univ i, lt_of_le_of_ne (hle i) (fun h => hi (Fin.ext h.symm))⟩
   by_cases hv : x v = 0
@@ -182,8 +182,10 @@ lemma exists_prj {X : Type} [Fintype X] [DecidableEq X] (K : Submodule ℂ (X �
   have hT : Matrix.toEuclideanLin (Matrix.toEuclideanLin.symm T) = T := by simp
   have hap : ∀ x, (Matrix.toEuclideanLin.symm T) *ᵥ x = WithLp.ofLp (T (WithLp.toLp 2 x)) := by
     intro x
-    conv_rhs => rw [← hT]
-    simp [Matrix.toLpLin_apply]
+    have h1 := congrArg (fun S : EuclideanSpace ℂ X →ₗ[ℂ] EuclideanSpace ℂ X =>
+      WithLp.ofLp (S (WithLp.toLp 2 x))) hT
+    simp only [Matrix.toLpLin_apply] at h1
+    exact h1
   refine ⟨Matrix.toEuclideanLin.symm T, ?_, fun x => ?_, fun x hx => ?_⟩
   · have : (Matrix.toEuclideanLin.symm T).IsHermitian := by
       rw [← Matrix.isSymmetric_toEuclideanLin_iff, hT]
@@ -238,6 +240,3 @@ lemma prj_diag (i : X) : (prj K i i) = ((∑ j, ‖prj K j i‖ ^ 2 : ℝ) : ℂ
   rw [this]
   simpa using Complex.conj_mul' (prj K j i)
 end prj
-
-end
-end Swarm

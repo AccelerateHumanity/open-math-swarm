@@ -1,0 +1,16 @@
+{
+ "statement": "For every n >= 8, the homogeneous solution group Gamma(M_{A_n},0) (generators x_h for h in A_n of order 2; relations x_h^2=1, [x_h,x_k]=1 if hk=kh, x_h x_k x_l=1 if h,k,l commute pairwise and hkl=1) is isomorphic to A_n via x_h -> h; in particular it is finite.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Proved for all n>=8 without computation; see writeup.md. Transposition elements t_ab acting on Gamma x {0,1} are built from products D(ab|cd)D(cd|op); their Klein-four and commutation relations force t_ax t_xw t_ax = t_aw on at least 6 points; a coset induction then shows that words trivial in S_n are trivial, so Gamma -> A_n is injective.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2311_04889_Remark_6_9_2611980b",
+ "lean_mode": "proof",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2311.04889v3"
+ ],
+ "next_step": "Repeat the GitHub prior-art search, which was rate-limited. RouteA was finishing an independent Lean file stated with the matrix definition; merge the two if it is accepted."
+}

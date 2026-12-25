@@ -127,6 +127,7 @@ lemma eig_eq (M H : Matrix (Fin N) (Fin N) ℂ) (hM : M.IsHermitian) (hH : H.IsH
     rw [Multiset.count_map, Multiset.count_map]
     exact_mod_cast h1
   have := congrArg (fun m : Multiset ℂ => (m.map (fun a => Polynomial.X - Polynomial.C a)).prod) hms
-  simpa [Multiset.map_map, Function.comp_def] using this
+  simp only [Multiset.map_map] at this
+  exact this
 end LemC
 end Swarm
