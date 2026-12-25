@@ -1609,6 +1609,30 @@ theorem core_conv [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
     gcongr
     exact hn2
 
+lemma enorm_PG_le (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) (x : X) : ‖PG ψ G x‖ₑ ≤ ‖G x‖ₑ := by
+  rw [← ofReal_norm, ← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [PG, norm_smul]
+  exact mul_le_of_le_one_left (norm_nonneg _) (unit_le _)
+
+theorem core_fin [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : a < 1)
+    {ψ' : X → ℂ} {G' : X → X →L[ℝ] ℂ} (hψ' : Measurable ψ') (hG' : Measurable G')
+    (hR' : Rem μ ψ' G') (hGp : ∫⁻ x, ‖G' x‖ₑ ^ p ∂μ ≠ ∞)
+    (hE : tot μ p (Module.finrank ℝ X + a) G' ≠ ∞) :
+    tot μ p (Module.finrank ℝ X + a) (PG ψ' G') ≠ ∞ := by
+  obtain ⟨κ, hκ⟩ := fine_scales μ hp ha0 ha (ψ := fun _ => ψ') (G := fun _ => G') (G' := G')
+    (fun _ => hψ') (fun _ => hG') hG' (fun _ => hR') hGp
+    (ne_top_of_le_ne_top hE (energy_le_tot μ _ _ _ _))
+    (by simpa only [lp_self μ hp] using tendsto_const_nhds)
+    (by simpa only [tot_self μ hp] using tendsto_const_nhds) one_pos
+  obtain ⟨_, hκ⟩ := hκ.exists
+  refine ne_top_of_le_ne_top ?_ (tot_le μ (r := rr κ) hp (measurable_PG hψ' hG'))
+  refine ENNReal.add_ne_top.2 ⟨ne_top_of_le_ne_top (by simp) hκ, ?_⟩
+  refine ENNReal.mul_ne_top (far_const μ (by linarith) (rr_pos κ)) ?_
+  refine ENNReal.mul_ne_top (ENNReal.mul_ne_top (two_rpow_ne_top p) (by simp)) ?_
+  refine ne_top_of_le_ne_top hGp (lintegral_mono fun x => ?_)
+  exact ENNReal.rpow_le_rpow (enorm_PG_le ψ' G' x) (by linarith)
+
 section transl
 variable {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
   [SecondCountableTopology V]
@@ -1703,6 +1727,7 @@ lemma dct_aux {p : ℝ} (hp0 : 0 < p) {D : ℕ → X → ℂ} {g : X → ℝ≥0
         exact h9
   simpa using h4
 
+set_option maxHeartbeats 1000000 in
 theorem core_lp {p : ℝ} (hp : 1 ≤ p)
     {ψ : ℕ → X → ℂ} {G : ℕ → X → X →L[ℝ] ℂ} {ψ' : X → ℂ} {G' : X → X →L[ℝ] ℂ}
     (hψ : ∀ n, Measurable (ψ n)) (hG : ∀ n, Measurable (G n)) (hψ' : Measurable ψ')
@@ -1769,5 +1794,1010 @@ theorem core_lp {p : ℝ} (hp : 1 ≤ p)
   rw [add_zero, mul_zero] at h5
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h5 (fun _ => zero_le) hle
 
+/-- Weak gradient, operator valued. -/
+def WG (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) : Prop :=
+  LocallyIntegrable ψ μ ∧ LocallyIntegrable G μ ∧
+    ∀ φ : X → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ → ∀ v : X,
+      ∫ x, ((fderiv ℝ φ x v : ℝ) : ℂ) * ψ x ∂μ = - ∫ x, ((φ x : ℝ) : ℂ) * G x v ∂μ
+
+lemma line_lint {G : X → X →L[ℝ] ℂ} (hG : Measurable G) (h : X) (R : ℝ) :
+    ∫⁻ x in ball 0 R, (∫⁻ s in Icc (0 : ℝ) 1, ‖G (x + s • h)‖ₑ) ∂μ ≤
+      ∫⁻ x in ball 0 (R + ‖h‖), ‖G x‖ₑ ∂μ := by
+  have hm : Measurable fun z : X × ℝ => ‖G (z.1 + z.2 • h)‖ₑ := by fun_prop
+  rw [lintegral_lintegral_swap hm.aemeasurable]
+  calc _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ x in ball 0 (R + ‖h‖), ‖G x‖ₑ ∂μ := by
+        refine setLIntegral_mono' measurableSet_Icc fun s hs => ?_
+        rw [← lintegral_indicator measurableSet_ball, ← lintegral_indicator measurableSet_ball,
+          ← lintegral_add_right_eq_self (μ := μ)
+            ((ball (0 : X) (R + ‖h‖)).indicator fun x => ‖G x‖ₑ) (s • h)]
+        refine lintegral_mono fun x => ?_
+        by_cases hx : x ∈ ball (0 : X) R
+        · rw [Set.indicator_of_mem hx, Set.indicator_of_mem]
+          rw [mem_ball_zero_iff] at hx ⊢
+          have : ‖s • h‖ ≤ ‖h‖ := by
+            rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+            exact mul_le_of_le_one_left (norm_nonneg _) hs.2
+          linarith [norm_add_le x (s • h)]
+        · rw [Set.indicator_of_notMem hx]; exact zero_le
+    _ = _ := by simp
+
+lemma lint_ball_lt_top {F : Type*} [NormedAddCommGroup F] {f : X → F}
+    (hf : LocallyIntegrable f μ) (R : ℝ) : ∫⁻ x in ball 0 R, ‖f x‖ₑ ∂μ < ∞ :=
+  ((hf.integrableOn_isCompact (isCompact_closedBall (0 : X) R)).mono_set ball_subset_closedBall).2
+
+lemma support_ball {φ : X → ℝ} (h : HasCompactSupport φ) :
+    ∃ R : ℝ, 0 < R ∧ ∀ x, x ∉ ball (0 : X) R → φ x = 0 := by
+  obtain ⟨R, hR⟩ := h.isCompact.isBounded.subset_ball (0 : X)
+  refine ⟨max R 1, by positivity, fun x hx => ?_⟩
+  by_contra hc
+  exact hx (ball_subset_ball (le_max_left _ _) (hR (subset_tsupport φ hc)))
+
+lemma line_integrable {G : X → X →L[ℝ] ℂ} (hG : Measurable G) (hGi : LocallyIntegrable G μ)
+    (h : X) : ∀ᵐ x ∂μ, IntegrableOn (fun s : ℝ => G (x + s • h)) (Icc 0 1) := by
+  have h1 : ∀ n : ℕ, ∀ᵐ x ∂μ, x ∈ ball (0 : X) n →
+      ∫⁻ s in Icc (0 : ℝ) 1, ‖G (x + s • h)‖ₑ < ∞ := by
+    intro n
+    rw [← ae_restrict_iff' measurableSet_ball]
+    have hm : Measurable fun z : X × ℝ => ‖G (z.1 + z.2 • h)‖ₑ := by fun_prop
+    exact ae_lt_top hm.lintegral_prod_right'
+      ((line_lint μ hG h n).trans_lt (lint_ball_lt_top μ hGi _)).ne
+  filter_upwards [ae_all_iff.2 h1] with x hx
+  obtain ⟨n, hn⟩ := exists_nat_gt ‖x‖
+  exact ⟨(by fun_prop : Measurable fun s : ℝ => G (x + s • h)).aestronglyMeasurable,
+    hx n (mem_ball_zero_iff.2 hn)⟩
+
+lemma ftc {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG : Measurable G)
+    (hW : WG μ ψ G) (h : X) :
+    ∀ᵐ x ∂μ, ψ (x + h) - ψ x = ∫ s in Icc (0 : ℝ) 1, G (x + s • h) h := by
+  obtain ⟨hψi, hGi, hw⟩ := hW
+  have hmG : Measurable fun z : X × ℝ => G (z.1 + z.2 • h) h :=
+    (ContinuousLinearMap.apply ℝ ℂ h).continuous.measurable.comp (by fun_prop)
+  -- local integrability
+  have hl1 : LocallyIntegrable (fun x => ψ (x + h) - ψ x) μ := by
+    refine LocallyIntegrable.sub ?_ hψi
+    have := (locallyIntegrable_map_homeomorph (Homeomorph.addRight h) (f := ψ) (μ := μ)).1
+    rw [show Measure.map (Homeomorph.addRight h) μ = μ from map_add_right_eq_self μ h] at this
+    exact this hψi
+  have hfin : ∀ R : ℝ, ∫⁻ x in ball 0 R, (∫⁻ s in Icc (0 : ℝ) 1, ‖G (x + s • h) h‖ₑ) ∂μ < ∞ := by
+    intro R
+    calc _ ≤ ∫⁻ x in ball 0 R, (‖h‖ₑ * ∫⁻ s in Icc (0 : ℝ) 1, ‖G (x + s • h)‖ₑ) ∂μ := by
+          refine lintegral_mono fun x => ?_
+          rw [← lintegral_const_mul _ (by fun_prop)]
+          refine lintegral_mono fun s => ?_
+          rw [mul_comm]
+          exact (G (x + s • h)).le_opENorm h
+      _ ≤ ‖h‖ₑ * ∫⁻ x in ball 0 (R + ‖h‖), ‖G x‖ₑ ∂μ := by
+          rw [lintegral_const_mul]
+          · exact mul_le_mul_right (line_lint μ hG h R) _
+          · exact Measurable.lintegral_prod_right' (f := fun z : X × ℝ => ‖G (z.1 + z.2 • h)‖ₑ)
+              (by fun_prop)
+      _ < ∞ := ENNReal.mul_lt_top enorm_lt_top (lint_ball_lt_top μ hGi _)
+  have hl2 : LocallyIntegrable (fun x => ∫ s in Icc (0 : ℝ) 1, G (x + s • h) h) μ := by
+    rw [locallyIntegrable_iff]
+    intro K hK
+    obtain ⟨R, hR⟩ := hK.isBounded.subset_ball (0 : X)
+    refine IntegrableOn.mono_set ?_ hR
+    refine ⟨(hmG.stronglyMeasurable.integral_prod_right').aestronglyMeasurable, ?_⟩
+    refine lt_of_le_of_lt (lintegral_mono fun x => ?_) (hfin R)
+    exact enorm_integral_le_lintegral_enorm _
+  refine ae_eq_of_integral_contDiff_smul_eq hl1 hl2 fun φ hφ hφc => ?_
+  obtain ⟨R, hR0, hR⟩ := support_ball hφc
+  obtain ⟨Cφ, hCφ⟩ := hφc.exists_bound_of_continuous hφ.continuous
+  have hdc : Continuous (fderiv ℝ φ) := hφ.continuous_fderiv (by simp)
+  obtain ⟨Cd, hCd⟩ := (hφc.fderiv ℝ).exists_bound_of_continuous hdc
+  have hd0 : ∀ x, x ∉ ball (0 : X) (R + 1) → fderiv ℝ φ x = 0 := by
+    intro x hx
+    have : φ =ᶠ[𝓝 x] fun _ => 0 := by
+      have hx' : x ∈ (closedBall (0 : X) R)ᶜ := by
+        simp only [mem_ball_zero_iff, not_lt, mem_compl_iff, mem_closedBall_zero_iff, not_le] at *
+        linarith
+      filter_upwards [isClosed_closedBall.isOpen_compl.mem_nhds hx'] with y hy
+      exact hR y fun hc => hy (ball_subset_closedBall hc)
+    rw [this.fderiv_eq]; simp
+  -- first Fubini
+  have hint1 : Integrable (fun z : X × ℝ => ((φ z.1 : ℝ) : ℂ) * G (z.1 + z.2 • h) h)
+      (μ.prod (volume.restrict (Icc (0 : ℝ) 1))) := by
+    have hm : Measurable fun z : X × ℝ => ((φ z.1 : ℝ) : ℂ) * G (z.1 + z.2 • h) h :=
+      (Complex.measurable_ofReal.comp (hφ.continuous.measurable.comp measurable_fst)).mul hmG
+    refine ⟨hm.aestronglyMeasurable, ?_⟩
+    rw [hasFiniteIntegral_iff_enorm, lintegral_prod _ hm.enorm.aemeasurable]
+    calc _ ≤ ∫⁻ x, (ball (0 : X) R).indicator (fun x => ENNReal.ofReal Cφ *
+          ∫⁻ s in Icc (0 : ℝ) 1, ‖G (x + s • h) h‖ₑ) x ∂μ := by
+          refine lintegral_mono fun x => ?_
+          by_cases hx : x ∈ ball (0 : X) R
+          · rw [Set.indicator_of_mem hx, ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+            refine lintegral_mono fun s => ?_
+            rw [enorm_mul]
+            gcongr
+            rw [← ofReal_norm, Complex.norm_real]
+            exact ENNReal.ofReal_le_ofReal (hCφ x)
+          · simp [hR x hx]
+      _ < ∞ := by
+          rw [lintegral_indicator measurableSet_ball, lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+          exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (hfin R)
+  -- second Fubini
+  have hint2 : Integrable (fun z : ℝ × X => ((fderiv ℝ φ (z.2 - z.1 • h) h : ℝ) : ℂ) * ψ z.2)
+      ((volume.restrict (Icc (0 : ℝ) 1)).prod μ) := by
+    have hc : Continuous fun z : ℝ × X => ((fderiv ℝ φ (z.2 - z.1 • h) h : ℝ) : ℂ) := by fun_prop
+    have hm : Measurable fun z : ℝ × X => ((fderiv ℝ φ (z.2 - z.1 • h) h : ℝ) : ℂ) * ψ z.2 :=
+      hc.measurable.mul (hψ.comp measurable_snd)
+    refine ⟨hm.aestronglyMeasurable, ?_⟩
+    rw [hasFiniteIntegral_iff_enorm, lintegral_prod _ hm.enorm.aemeasurable]
+    calc _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, ENNReal.ofReal (Cd * ‖h‖) *
+          ∫⁻ x in ball 0 (R + 1 + ‖h‖), ‖ψ x‖ₑ ∂μ := by
+          refine setLIntegral_mono' measurableSet_Icc fun s hs => ?_
+          rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+            ← lintegral_indicator measurableSet_ball]
+          refine lintegral_mono fun x => ?_
+          by_cases hx : x ∈ ball (0 : X) (R + 1 + ‖h‖)
+          · rw [Set.indicator_of_mem hx, enorm_mul]
+            gcongr
+            rw [← ofReal_norm, Complex.norm_real]
+            exact ENNReal.ofReal_le_ofReal (((fderiv ℝ φ _).le_opNorm h).trans
+              (mul_le_mul_of_nonneg_right (hCd _) (norm_nonneg _)))
+          · have : x - s • h ∉ ball (0 : X) (R + 1) := by
+              rw [mem_ball_zero_iff, not_lt] at hx ⊢
+              have h1 : ‖s • h‖ ≤ ‖h‖ := by
+                rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+                exact mul_le_of_le_one_left (norm_nonneg _) hs.2
+              linarith [norm_sub_norm_le x (s • h)]
+            simp [hd0 _ this]
+      _ < ∞ := by
+          rw [setLIntegral_const]
+          exact ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
+            (lint_ball_lt_top μ hψi _)) (by simp)
+  have hφm : ∀ s : ℝ, ∫ x, ((φ x : ℝ) : ℂ) * G (x + s • h) h ∂μ =
+      - ∫ x, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x ∂μ := by
+    intro s
+    have h1 := hw (fun x => φ (x - s • h)) (hφ.comp (contDiff_id.sub contDiff_const))
+      (hφc.comp_homeomorph (Homeomorph.subRight (s • h))) h
+    have h2 : ∀ x, fderiv ℝ (fun x => φ (x - s • h)) x = fderiv ℝ φ (x - s • h) := fun x => by
+      simp only [sub_eq_add_neg]
+      exact fderiv_comp_add_right _
+    have h3 : ∫ x, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x ∂μ =
+        - ∫ x, ((φ (x - s • h) : ℝ) : ℂ) * G x h ∂μ := by
+      rw [← h1]; congr 1; ext x; rw [h2]
+    rw [h3, neg_neg, ← integral_add_right_eq_self (μ := μ)
+      (fun x => ((φ (x - s • h) : ℝ) : ℂ) * G x h) (s • h)]
+    simp only [add_sub_cancel_right]
+  have hline : ∀ x, ∫ s in Icc (0 : ℝ) 1, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x =
+      ((φ x - φ (x - h) : ℝ) : ℂ) * ψ x := by
+    intro x
+    rw [integral_mul_const]
+    congr 1
+    rw [integral_complex_ofReal]
+    congr 1
+    rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
+    have hder : ∀ s ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun s : ℝ => - φ (x - s • h))
+        (fderiv ℝ φ (x - s • h) h) s := by
+      intro s _
+      have h1 : HasDerivAt (fun s : ℝ => x - s • h) (-h) s := by
+        simpa using ((hasDerivAt_id s).smul_const h).const_sub x
+      have h2 := ((hφ.differentiable (by simp)) (x - s • h)).hasFDerivAt.comp_hasDerivAt s h1
+      have h3 := h2.neg
+      rw [map_neg, neg_neg] at h3
+      exact h3
+    rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder
+      (Continuous.intervalIntegrable (by fun_prop) _ _)]
+    simp; ring
+  have hφψ : ∀ v : X, Integrable (fun x => ((φ (x + v) : ℝ) : ℂ) * ψ x) μ := by
+    intro v
+    have := hψi.integrable_smul_left_of_hasCompactSupport (g := fun x => φ (x + v)) (by fun_prop)
+      (hφc.comp_homeomorph (Homeomorph.addRight v))
+    simpa [Complex.real_smul] using this
+  symm
+  simp only [Complex.real_smul]
+  calc ∫ x, (((φ x : ℝ) : ℂ) * ∫ s in Icc (0 : ℝ) 1, G (x + s • h) h) ∂μ =
+        ∫ x, (∫ s in Icc (0 : ℝ) 1, ((φ x : ℝ) : ℂ) * G (x + s • h) h) ∂μ := by
+        congr 1; ext x; rw [integral_const_mul]
+    _ = ∫ s in Icc (0 : ℝ) 1, ∫ x, ((φ x : ℝ) : ℂ) * G (x + s • h) h ∂μ :=
+        integral_integral_swap hint1
+    _ = - ∫ s in Icc (0 : ℝ) 1, ∫ x, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x ∂μ := by
+        rw [← integral_neg]; congr 1; ext s; exact hφm s
+    _ = - ∫ x, (∫ s in Icc (0 : ℝ) 1, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x) ∂μ := by
+        rw [integral_integral_swap hint2]
+    _ = - ∫ x, ((φ x - φ (x - h) : ℝ) : ℂ) * ψ x ∂μ := by simp only [hline]
+    _ = ∫ x, ((φ (x - h) : ℝ) : ℂ) * ψ x ∂μ - ∫ x, ((φ x : ℝ) : ℂ) * ψ x ∂μ := by
+        rw [← integral_sub, ← integral_neg]
+        · congr 1; ext x; push_cast; ring
+        · simpa [sub_eq_add_neg] using hφψ (-h)
+        · simpa using hφψ 0
+    _ = ∫ x, ((φ x : ℝ) : ℂ) * ψ (x + h) ∂μ - ∫ x, ((φ x : ℝ) : ℂ) * ψ x ∂μ := by
+        congr 1
+        rw [← integral_add_right_eq_self (μ := μ) _ h]
+        simp
+    _ = _ := by
+        rw [← integral_sub]
+        · congr 1; ext x; ring
+        · have := (hφψ (-h)).comp_add_right h
+          simpa using this
+        · simpa using hφψ 0
+
+lemma WG.rem {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG : Measurable G)
+    (hW : WG μ ψ G) : Rem μ ψ G := by
+  intro h
+  filter_upwards [ftc μ hψ hG hW h, line_integrable μ hG hW.2.1 h] with x h1 h2
+  have h3 : IntegrableOn (fun s : ℝ => G (x + s • h) h) (Icc 0 1) :=
+    (ContinuousLinearMap.apply ℝ ℂ h).integrable_comp h2
+  have h4 : ψ (x + h) - ψ x - G x h = ∫ s in Icc (0 : ℝ) 1, (G (x + s • h) - G x) h := by
+    simp only [ContinuousLinearMap.sub_apply]
+    rw [integral_sub h3 (by simp), h1]; simp
+  rw [h4]
+  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  rw [← lintegral_const_mul' _ _ enorm_ne_top]
+  refine lintegral_mono fun s => ?_
+  rw [mul_comm]
+  exact (G (x + s • h) - G x).le_opENorm h
+
 end Core
+
+/-- Euclidean space `ℝ^d`. -/
+abbrev E (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+/-- `g = (g_1, …, g_d)` is the weak gradient of `ψ : ℝ^d → ℂ`: all functions are locally
+integrable and `∫ (∂_i φ) ψ = - ∫ φ g_i` for all real test functions `φ ∈ C_c^∞(ℝ^d)`. -/
+def IsWeakGrad {d : ℕ} (ψ : E d → ℂ) (g : Fin d → E d → ℂ) : Prop :=
+  LocallyIntegrable ψ ∧ ∀ i, LocallyIntegrable (g i) ∧
+    ∀ φ : E d → ℝ, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+      ∫ x, ((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x
+        = - ∫ x, ((φ x : ℝ) : ℂ) * g i x
+
+/-- The Sobolev-Slobodeckij seminorm of order `σ ∈ (0,1)`, that is, the `L^p(ℝ^d × ℝ^d)` norm of
+`|f x - f y| / |x - y| ^ (d/p + σ)`. For `p = ∞` this is the Hölder seminorm: then
+`p.toReal = 0`, and `d / 0 = 0` in Lean. By convention it is `0` for `σ = 0`. -/
+noncomputable def slobodeckij {d : ℕ} (σ : ℝ) (p : ℝ≥0∞) (f : E d → ℂ) : ℝ≥0∞ :=
+  if σ = 0 then 0 else
+    eLpNorm (fun z : E d × E d => ‖f z.1 - f z.2‖ / ‖z.1 - z.2‖ ^ ((d : ℝ) / p.toReal + σ))
+      p (volume.prod volume)
+
+/-- The norm of `W^{m+σ,p}(ℝ^d; ℂ)`, `m ∈ ℕ`, `σ ∈ [0,1)`, with value `∞` if the function is not
+in the space: the `L^p` norms of all weak derivatives of order at most `m`, plus the seminorms of
+order `σ` of those of order `m`. The weak gradient is unique a.e.; if there is none, the infimum
+is `∞`. (`eLpNorm` is `∞` for functions that are not a.e. strongly measurable.) -/
+noncomputable def sobolevNormAux {d : ℕ} (σ : ℝ) (p : ℝ≥0∞) : ℕ → (E d → ℂ) → ℝ≥0∞
+  | 0, f => eLpNorm f p volume + slobodeckij σ p f
+  | m + 1, f => eLpNorm f p volume +
+      ⨅ (g : Fin d → E d → ℂ) (_ : IsWeakGrad f g), ∑ i, sobolevNormAux σ p m (g i)
+
+/-- The norm of `W^{s,p}(ℝ^d; ℂ)` for real `s ≥ 0`: Sobolev space for integer `s`,
+Sobolev-Slobodeckij space for non-integer `s`; `W^{0,p} = L^p`. -/
+noncomputable def sobolevNorm {d : ℕ} (s : ℝ) (p : ℝ≥0∞) (f : E d → ℂ) : ℝ≥0∞ :=
+  sobolevNormAux (Int.fract s) p ⌊s⌋₊ f
+
+/-- The `i`-th component of the phase-corrected gradient `conj ψ ∇ψ / |ψ|`, equal to `0` on
+`{ψ = 0}`, where `g` is a weak gradient of `ψ`. -/
+noncomputable def phaseGrad {d : ℕ} (ψ : E d → ℂ) (g : Fin d → E d → ℂ) (i : Fin d) :
+    E d → ℂ :=
+  fun x => if ψ x = 0 then 0 else (starRingEnd ℂ) (ψ x) * g i x / (‖ψ x‖ : ℂ)
+
+/-- The phase-corrected gradient `ψ ↦ conj ψ ∇ψ / |ψ|` maps `W^{s,p}(ℝ^d; ℂ)` into
+`W^{s-1,p}(ℝ^d; ℂ^d)` and is continuous: if `ψ_n → ψ` in `W^{s,p}`, then the phase-corrected
+gradients converge in `W^{s-1,p}` (componentwise). These spaces are normed, so continuity is the
+same as sequential continuity. -/
+def PhaseGradContinuous (d : ℕ) (s : ℝ) (p : ℝ≥0∞) : Prop :=
+  (∀ (ψ : E d → ℂ) (g : Fin d → E d → ℂ), IsWeakGrad ψ g → sobolevNorm s p ψ < ∞ →
+    ∀ i, sobolevNorm (s - 1) p (phaseGrad ψ g i) < ∞) ∧
+  ∀ (ψ : E d → ℂ) (g : Fin d → E d → ℂ) (ψn : ℕ → E d → ℂ) (gn : ℕ → Fin d → E d → ℂ),
+    IsWeakGrad ψ g → (∀ n, IsWeakGrad (ψn n) (gn n)) →
+    sobolevNorm s p ψ < ∞ → (∀ n, sobolevNorm s p (ψn n) < ∞) →
+    Tendsto (fun n => sobolevNorm s p (ψn n - ψ)) atTop (𝓝 0) →
+    ∀ i, Tendsto (fun n => sobolevNorm (s - 1) p (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i))
+      atTop (𝓝 0)
+
+/-- Answer to Problem 2 of arXiv:2610.35584 (Hientzsch, Scandone, Wegner), "Identify the optimal
+range of parameters `d ∈ ℕ⁺`, `s ≥ 1`, and `p ∈ [1,∞]`, such that the nonlinear operator
+`ψ ↦ ∇_∘ ψ` is continuous from `W^{s,p}(ℝ^d; ℂ)` into `W^{s-1,p}(ℝ^d; ℂ^d)`": for all `d ≥ 1`,
+`s ≥ 1`, `p ∈ [1,∞]` it is continuous if and only if `p < ∞` and `s < 1 + 1/p`. -/
+def Statement : Prop :=
+  ∀ (d : ℕ) (s : ℝ) (p : ℝ≥0∞), 1 ≤ d → 1 ≤ s → 1 ≤ p →
+    (PhaseGradContinuous d s p ↔ p ≠ ∞ ∧ s < 1 + 1 / p.toReal)
+
+section bridge
+variable {d : ℕ}
+
+lemma slob_congr {σ : ℝ} {p : ℝ≥0∞} {f f' : E d → ℂ} (h : f =ᵐ[volume] f') :
+    slobodeckij σ p f = slobodeckij σ p f' := by
+  unfold slobodeckij
+  split_ifs
+  · rfl
+  refine eLpNorm_congr_ae ?_
+  filter_upwards [Measure.quasiMeasurePreserving_fst.ae h, Measure.quasiMeasurePreserving_snd.ae h]
+    with z h1 h2
+  rw [h1, h2]
+
+lemma test_integrable {f : E d → ℂ} (hf : LocallyIntegrable f) {φ : E d → ℝ}
+    (hφ : Continuous φ) (hc : HasCompactSupport φ) :
+    Integrable (fun x => ((φ x : ℝ) : ℂ) * f x) := by
+  simpa [Complex.real_smul] using hf.integrable_smul_left_of_hasCompactSupport hφ hc
+
+lemma dtest_cont {φ : E d → ℝ} (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (v : E d) :
+    Continuous fun x => fderiv ℝ φ x v := by
+  have : Continuous (fderiv ℝ φ) := hφ.continuous_fderiv (by simp)
+  fun_prop
+
+lemma dtest_supp {φ : E d → ℝ} (hc : HasCompactSupport φ) (v : E d) :
+    HasCompactSupport fun x => fderiv ℝ φ x v := hc.fderiv_apply ℝ v
+
+lemma IsWeakGrad.sub {ψ ψ' : E d → ℂ} {g g' : Fin d → E d → ℂ} (h : IsWeakGrad ψ g)
+    (h' : IsWeakGrad ψ' g') : IsWeakGrad (ψ - ψ') (g - g') := by
+  refine ⟨h.1.sub h'.1, fun i => ⟨(h.2 i).1.sub (h'.2 i).1, fun φ hφ hc => ?_⟩⟩
+  have e1 := (h.2 i).2 φ hφ hc
+  have e2 := (h'.2 i).2 φ hφ hc
+  simp only [Pi.sub_apply, mul_sub]
+  rw [integral_sub (test_integrable h.1 (dtest_cont hφ _) (dtest_supp hc _))
+    (test_integrable h'.1 (dtest_cont hφ _) (dtest_supp hc _)),
+    integral_sub (test_integrable (h.2 i).1 hφ.continuous hc)
+    (test_integrable (h'.2 i).1 hφ.continuous hc), e1, e2]
+  ring
+
+lemma IsWeakGrad.congr {ψ ψ' : E d → ℂ} {g g' : Fin d → E d → ℂ} (h : IsWeakGrad ψ g)
+    (h1 : ψ =ᵐ[volume] ψ') (h2 : ∀ i, g i =ᵐ[volume] g' i) : IsWeakGrad ψ' g' := by
+  refine ⟨h.1.congr h1, fun i => ⟨(h.2 i).1.congr (h2 i), fun φ hφ hc => ?_⟩⟩
+  have e := (h.2 i).2 φ hφ hc
+  have e1 : ∫ x, ((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ' x =
+      ∫ x, ((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x := by
+    refine integral_congr_ae ?_
+    filter_upwards [h1] with x hx; rw [hx]
+  have e2 : ∫ x, ((φ x : ℝ) : ℂ) * g' i x = ∫ x, ((φ x : ℝ) : ℂ) * g i x := by
+    refine integral_congr_ae ?_
+    filter_upwards [h2 i] with x hx; rw [hx]
+  rw [e1, e2, e]
+
+lemma IsWeakGrad.unique {ψ : E d → ℂ} {g g' : Fin d → E d → ℂ} (h : IsWeakGrad ψ g)
+    (h' : IsWeakGrad ψ g') (i : Fin d) : g i =ᵐ[volume] g' i := by
+  refine ae_eq_of_integral_contDiff_smul_eq (h.2 i).1 (h'.2 i).1 fun φ hφ hc => ?_
+  have e1 := (h.2 i).2 φ hφ hc
+  have e2 := (h'.2 i).2 φ hφ hc
+  simp only [Complex.real_smul]
+  rw [e1] at e2
+  exact neg_injective e2
+
+lemma aux_one {σ : ℝ} {p : ℝ≥0∞} {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad ψ g) :
+    sobolevNormAux σ p 1 ψ =
+      eLpNorm ψ p volume + ∑ i, (eLpNorm (g i) p volume + slobodeckij σ p (g i)) := by
+  simp only [sobolevNormAux]
+  congr 1
+  refine le_antisymm (iInf₂_le g h) (le_iInf₂ fun g' h' => ?_)
+  refine Finset.sum_le_sum fun i _ => ?_
+  have := h.unique h' i
+  rw [eLpNorm_congr_ae this, slob_congr this]
+
+/-- The operator-valued gradient. -/
+noncomputable def opG (g : Fin d → E d → ℂ) (x : E d) : E d →L[ℝ] ℂ :=
+  ∑ i, ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x)
+
+lemma opG_apply (g : Fin d → E d → ℂ) (x v : E d) :
+    opG g x v = ∑ i, ((v i : ℝ) : ℂ) * g i x := by
+  simp [opG, Complex.real_smul]
+
+lemma opG_single (g : Fin d → E d → ℂ) (x : E d) (i : Fin d) :
+    opG g x (EuclideanSpace.single i 1) = g i x := by
+  rw [opG_apply, Finset.sum_eq_single i]
+  · simp
+  · intro j _ hj; simp [hj]
+  · simp
+
+lemma opG_sub (g g' : Fin d → E d → ℂ) (x : E d) : opG g x - opG g' x = opG (g - g') x := by
+  ext v
+  simp only [ContinuousLinearMap.sub_apply, opG_apply, Pi.sub_apply, mul_sub,
+    Finset.sum_sub_distrib]
+
+lemma measurable_opG {g : Fin d → E d → ℂ} (hg : ∀ i, Measurable (g i)) : Measurable (opG g) := by
+  have h : opG g = fun x => ∑ i, (ContinuousLinearMap.smulRightL ℝ (E d) ℂ
+      (EuclideanSpace.proj i : E d →L[ℝ] ℝ)) (g i x) := by
+    ext x v; simp [opG]
+  rw [h]
+  refine Finset.measurable_sum _ fun i _ => ?_
+  exact (ContinuousLinearMap.continuous _).measurable.comp (hg i)
+
+lemma enorm_opG_le (g : Fin d → E d → ℂ) (x : E d) : ‖opG g x‖ₑ ≤ ∑ i, ‖g i x‖ₑ := by
+  simp only [← ofReal_norm]
+  rw [← ENNReal.ofReal_sum_of_nonneg fun _ _ => norm_nonneg _]
+  refine ENNReal.ofReal_le_ofReal ?_
+  refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
+  rw [opG_apply, Finset.sum_mul]
+  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => ?_)
+  rw [norm_mul, Complex.norm_real, mul_comm]
+  gcongr
+  exact PiLp.norm_apply_le v i
+
+lemma enorm_opG_rpow_le {p : ℝ} (hp : 1 ≤ p) (g : Fin d → E d → ℂ) (x : E d) :
+    ‖opG g x‖ₑ ^ p ≤ (d : ℝ≥0∞) ^ (p - 1) * ∑ i, ‖g i x‖ₑ ^ p := by
+  refine (ENNReal.rpow_le_rpow (enorm_opG_le g x) (by linarith)).trans ?_
+  simpa using ENNReal.rpow_sum_le_const_mul_sum_rpow Finset.univ (fun i => ‖g i x‖ₑ) hp
+
+lemma apply_single_enorm_le (l : E d →L[ℝ] ℂ) (i : Fin d) :
+    ‖l (EuclideanSpace.single i 1)‖ₑ ≤ ‖l‖ₑ := by
+  rw [← ofReal_norm, ← ofReal_norm]
+  refine ENNReal.ofReal_le_ofReal ?_
+  simpa using l.le_opNorm (EuclideanSpace.single i 1)
+
+lemma IsWeakGrad.wg {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad ψ g) :
+    WG volume ψ (opG g) := by
+  refine ⟨h.1, ?_, fun φ hφ hc v => ?_⟩
+  · have h1 : ∀ i, LocallyIntegrable (fun x =>
+        ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x)) := fun i => by
+      have := (h.2 i).1
+      rw [locallyIntegrable_iff] at this ⊢
+      intro K hK
+      exact (ContinuousLinearMap.smulRightL ℝ (E d) ℂ
+        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)).integrable_comp (this K hK)
+    exact locallyIntegrable_finsetSum _ fun i _ => h1 i
+  · have hv : ∀ x, ((fderiv ℝ φ x v : ℝ) : ℂ) * ψ x =
+        ∑ i, ((v i : ℝ) : ℂ) * (((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x) := by
+      intro x
+      have : fderiv ℝ φ x v = ∑ i, v i * fderiv ℝ φ x (EuclideanSpace.single i 1) := by
+        conv_lhs => rw [show v = ∑ i, v i • (EuclideanSpace.single i (1 : ℝ) : E d) by
+          ext j; simp [Finset.sum_apply, Pi.single_apply]]
+        simp [map_sum]
+      rw [this]; push_cast; rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    have hv2 : ∀ x, ((φ x : ℝ) : ℂ) * opG g x v =
+        ∑ i, ((v i : ℝ) : ℂ) * (((φ x : ℝ) : ℂ) * g i x) := by
+      intro x
+      rw [opG_apply, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    simp only [hv, hv2]
+    rw [integral_finsetSum _ fun i _ =>
+        (test_integrable h.1 (dtest_cont hφ _) (dtest_supp hc _)).const_mul _,
+      integral_finsetSum _ fun i _ =>
+        (test_integrable (h.2 i).1 hφ.continuous hc).const_mul _, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [integral_const_mul, integral_const_mul, (h.2 i).2 φ hφ hc]; ring
+
+lemma phaseGrad_eq (ψ : E d → ℂ) (g : Fin d → E d → ℂ) (i : Fin d) (x : E d) :
+    phaseGrad ψ g i x = PG ψ (opG g) x (EuclideanSpace.single i 1) := by
+  unfold phaseGrad PG
+  rw [ContinuousLinearMap.smul_apply, opG_single]
+  split_ifs with h
+  · simp [h]
+  · rw [smul_eq_mul]; ring
+
+lemma slob_rpow {σ : ℝ} (hσ : 0 < σ) {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ∞) {f : E d → ℂ}
+    (hf : Measurable f) :
+    slobodeckij σ p f ^ p.toReal = tot volume p.toReal (d + σ * p.toReal) f := by
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  set q := p.toReal with hq
+  have hq0 : 0 < q := by linarith
+  have hm : Measurable fun z : E d × E d =>
+      ‖f z.1 - f z.2‖ / ‖z.1 - z.2‖ ^ ((d : ℝ) / q + σ) := by fun_prop
+  have hm2 : Measurable fun z : E d × E d => ‖z.1‖ₑ ^ (-(d + σ * q)) *
+      ‖f (z.2 + z.1) - f z.2‖ₑ ^ q := by fun_prop
+  rw [slobodeckij, if_neg hσ.ne', eLpNorm_eq_lintegral_rpow_eNorm_toReal
+    (by rintro rfl; simp at hp) hpt hm.aestronglyMeasurable, ← hq, ← ENNReal.rpow_mul, one_div,
+    inv_mul_cancel₀ hq0.ne', ENNReal.rpow_one,
+    lintegral_prod_symm _ (hm.enorm.pow_const _).aemeasurable]
+  calc _ = ∫⁻ y : E d, ∫⁻ h : E d, ‖h‖ₑ ^ (-(d + σ * q)) * ‖f (y + h) - f y‖ₑ ^ q := by
+        congr 1; ext y
+        rw [← lintegral_add_left_eq_self _ y]
+        congr 1; ext h
+        simp only [add_sub_cancel_left]
+        by_cases hh : h = 0
+        · simp [hh, hq0]
+        · have hn : 0 < ‖h‖ := norm_pos_iff.2 hh
+          rw [Real.enorm_eq_ofReal (by positivity), ENNReal.ofReal_div_of_pos (by positivity),
+            ofReal_norm, ← ENNReal.ofReal_rpow_of_pos hn, ofReal_norm,
+            ENNReal.div_rpow_of_nonneg _ _ hq0.le, ← ENNReal.rpow_mul, ENNReal.rpow_neg,
+            div_eq_mul_inv, mul_comm]
+          congr 3
+          field_simp
+    _ = ∫⁻ h : E d, ∫⁻ y : E d, ‖h‖ₑ ^ (-(d + σ * q)) * ‖f (y + h) - f y‖ₑ ^ q :=
+        lintegral_lintegral_swap (hm2.comp measurable_swap).aemeasurable
+    _ = _ := by
+        unfold tot modN
+        congr 1; ext h
+        rw [lintegral_const_mul]
+        exact (by fun_prop : Measurable fun y => ‖f (y + h) - f y‖ₑ ^ q)
+
+lemma lp_rpow {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ∞) {f : E d → ℂ} (hf : Measurable f) :
+    eLpNorm f p volume ^ p.toReal = ∫⁻ x, ‖f x‖ₑ ^ p.toReal := by
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  rw [lint_eq_eLpNorm volume hp1 hf.aestronglyMeasurable, ENNReal.ofReal_toReal hpt]
+
+lemma lp_opG_le {p : ℝ} (hp : 1 ≤ p) {g : Fin d → E d → ℂ} (hg : ∀ i, Measurable (g i)) :
+    ∫⁻ x, ‖opG g x‖ₑ ^ p ≤ (d : ℝ≥0∞) ^ (p - 1) * ∑ i, ∫⁻ x, ‖g i x‖ₑ ^ p := by
+  rw [← lintegral_finsetSum _ fun i _ => by have := hg i; fun_prop,
+    ← lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp))]
+  exact lintegral_mono fun x => enorm_opG_rpow_le hp g x
+
+lemma modN_opG_le {p : ℝ} (hp : 1 ≤ p) {g : Fin d → E d → ℂ} (hg : ∀ i, Measurable (g i))
+    (h : E d) : modN volume p (opG g) h ≤ (d : ℝ≥0∞) ^ (p - 1) * ∑ i, modN volume p (g i) h := by
+  have h1 := lp_opG_le hp (g := fun i x => g i (x + h) - g i x)
+    (fun i => by have := hg i; fun_prop)
+  refine le_trans (le_of_eq ?_) h1
+  unfold modN
+  congr 1; ext x; congr 2
+  ext v
+  simp only [ContinuousLinearMap.sub_apply, opG_apply, mul_sub, Finset.sum_sub_distrib]
+
+lemma tot_opG_le {p b : ℝ} (hp : 1 ≤ p) {g : Fin d → E d → ℂ} (hg : ∀ i, Measurable (g i)) :
+    tot volume p b (opG g) ≤ (d : ℝ≥0∞) ^ (p - 1) * ∑ i, tot volume p b (g i) := by
+  unfold tot
+  rw [← lintegral_finsetSum _ fun i _ => by
+      have := measurable_modN (p := p) volume (hg i); fun_prop,
+    ← lintegral_const_mul' _ _ (ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp))]
+  refine lintegral_mono fun h => ?_
+  refine (mul_le_mul_right (modN_opG_le hp hg h) _).trans (le_of_eq ?_)
+  rw [← Finset.mul_sum]; ring
+
+end bridge
+
+section suff
+variable {d : ℕ}
+
+lemma tendsto_of_rpow {q : ℝ} (hq : 0 < q) {f : ℕ → ℝ≥0∞}
+    (h : Tendsto (fun n => f n ^ q) atTop (𝓝 0)) : Tendsto f atTop (𝓝 0) := by
+  have h3 := (ENNReal.continuous_rpow_const (y := 1 / q)).tendsto 0 |>.comp h
+  rw [ENNReal.zero_rpow_of_pos (by positivity)] at h3
+  refine h3.congr fun n => ?_
+  simp only [Function.comp]
+  rw [← ENNReal.rpow_mul, mul_one_div_cancel hq.ne', ENNReal.rpow_one]
+
+lemma tendsto_rpow {q : ℝ} (hq : 0 < q) {f : ℕ → ℝ≥0∞}
+    (h : Tendsto f atTop (𝓝 0)) : Tendsto (fun n => f n ^ q) atTop (𝓝 0) := by
+  have h3 := (ENNReal.continuous_rpow_const (y := q)).tendsto 0 |>.comp h
+  rwa [ENNReal.zero_rpow_of_pos hq] at h3
+
+lemma ne_top_of_rpow {q : ℝ} (hq : 0 < q) {x : ℝ≥0∞} (h : x ^ q ≠ ∞) : x ≠ ∞ := by
+  rintro rfl; exact h (ENNReal.top_rpow_of_pos hq)
+
+lemma tendsto_sq {f g : ℕ → ℝ≥0∞} (h : Tendsto g atTop (𝓝 0)) (hfg : ∀ n, f n ≤ g n) :
+    Tendsto f atTop (𝓝 0) :=
+  tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h (fun _ => zero_le) hfg
+
+lemma tot_comp_le {p b : ℝ} (hp : 1 ≤ p) (F : E d → E d →L[ℝ] ℂ) (i : Fin d) :
+    tot volume p b (fun x => F x (EuclideanSpace.single i 1)) ≤ tot volume p b F := by
+  unfold tot modN
+  refine lintegral_mono fun h => mul_le_mul_right (lintegral_mono fun x => ?_) _
+  refine ENNReal.rpow_le_rpow ?_ (by linarith)
+  rw [← ContinuousLinearMap.sub_apply]
+  exact apply_single_enorm_le _ i
+
+lemma lp_comp_le {p : ℝ} (hp : 1 ≤ p) (F : E d → E d →L[ℝ] ℂ) (i : Fin d) :
+    ∫⁻ x, ‖F x (EuclideanSpace.single i 1)‖ₑ ^ p ≤ ∫⁻ x, ‖F x‖ₑ ^ p :=
+  lintegral_mono fun x => ENNReal.rpow_le_rpow (apply_single_enorm_le _ i) (by linarith)
+
+/-- Sufficiency for measurable data: finiteness. -/
+lemma suff_fin_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ∞) (hσ0 : 0 ≤ σ)
+    (hσ : σ * p.toReal < 1) {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (hψ : Measurable ψ)
+    (hg : ∀ i, Measurable (g i)) (hW : IsWeakGrad ψ g)
+    (h1 : ∀ i, eLpNorm (g i) p volume ≠ ∞) (h2 : ∀ i, slobodeckij σ p (g i) ≠ ∞) (i : Fin d) :
+    eLpNorm (phaseGrad ψ g i) p volume + slobodeckij σ p (phaseGrad ψ g i) < ∞ := by
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  set q := p.toReal with hq
+  have hq0 : 0 < q := by linarith
+  have hGm := measurable_opG hg
+  have hFm := measurable_PG hψ hGm
+  have hcd : (d : ℝ≥0∞) ^ (q - 1) ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp)
+  have hfe : phaseGrad ψ g i = fun x => PG ψ (opG g) x (EuclideanSpace.single i 1) :=
+    funext fun x => phaseGrad_eq ψ g i x
+  have hfm : Measurable (phaseGrad ψ g i) := by
+    rw [hfe]
+    exact (ContinuousLinearMap.apply ℝ ℂ
+      (EuclideanSpace.single i (1 : ℝ) : E d)).continuous.measurable.comp hFm
+  have hGp : ∫⁻ x, ‖opG g x‖ₑ ^ q ≠ ∞ := by
+    refine ne_top_of_le_ne_top (ENNReal.mul_ne_top hcd ?_) (lp_opG_le hp1 hg)
+    refine (ENNReal.sum_lt_top.2 fun j _ => ?_).ne
+    rw [← lp_rpow hp hpt (hg j)]
+    exact ENNReal.rpow_lt_top_of_nonneg hq0.le (h1 j)
+  refine ENNReal.add_lt_top.2 ⟨?_, ?_⟩
+  · refine lt_top_iff_ne_top.2 (ne_top_of_rpow hq0 ?_)
+    rw [lp_rpow hp hpt hfm, hfe]
+    refine ne_top_of_le_ne_top hGp ((lp_comp_le hp1 _ i).trans (lintegral_mono fun x => ?_))
+    exact ENNReal.rpow_le_rpow (enorm_PG_le _ _ x) hq0.le
+  · rcases hσ0.eq_or_lt with h0 | h0
+    · simp [slobodeckij, ← h0]
+    refine lt_top_iff_ne_top.2 (ne_top_of_rpow hq0 ?_)
+    rw [slob_rpow h0 hp hpt hfm, hfe]
+    refine ne_top_of_le_ne_top ?_ (tot_comp_le hp1 _ i)
+    haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    have hfr : (Module.finrank ℝ (E d) : ℝ) = d := by simp
+    rw [← hfr]
+    refine core_fin volume hp1 (by positivity) hσ hψ hGm (hW.wg.rem volume hψ hGm) hGp ?_
+    rw [hfr]
+    refine ne_top_of_le_ne_top (ENNReal.mul_ne_top hcd ?_) (tot_opG_le hp1 hg)
+    refine (ENNReal.sum_lt_top.2 fun j _ => ?_).ne
+    rw [← slob_rpow h0 hp hpt (hg j)]
+    exact ENNReal.rpow_lt_top_of_nonneg hq0.le (h2 j)
+
+/-- Sufficiency for measurable data: convergence. -/
+lemma suff_conv_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hpt : p ≠ ∞) (hσ0 : 0 ≤ σ)
+    (hσ : σ * p.toReal < 1) {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (hψ : Measurable ψ)
+    (hg : ∀ i, Measurable (g i)) (hW : IsWeakGrad ψ g)
+    {ψn : ℕ → E d → ℂ} {gn : ℕ → Fin d → E d → ℂ} (hψn : ∀ n, Measurable (ψn n))
+    (hgn : ∀ n i, Measurable (gn n i)) (hWn : ∀ n, IsWeakGrad (ψn n) (gn n))
+    (h1 : ∀ i, eLpNorm (g i) p volume ≠ ∞) (h2 : ∀ i, slobodeckij σ p (g i) ≠ ∞)
+    (t0 : Tendsto (fun n => eLpNorm (ψn n - ψ) p volume) atTop (𝓝 0))
+    (t1 : ∀ i, Tendsto (fun n => eLpNorm (gn n i - g i) p volume) atTop (𝓝 0))
+    (t2 : ∀ i, Tendsto (fun n => slobodeckij σ p (gn n i - g i)) atTop (𝓝 0)) (i : Fin d) :
+    Tendsto (fun n => eLpNorm (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i) p volume +
+      slobodeckij σ p (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i)) atTop (𝓝 0) := by
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  set q := p.toReal with hq
+  have hq0 : 0 < q := by linarith
+  have hGm := measurable_opG hg
+  have hGnm := fun n => measurable_opG (hgn n)
+  have hFm := measurable_PG hψ hGm
+  have hFnm := fun n => measurable_PG (hψn n) (hGnm n)
+  have hcd : (d : ℝ≥0∞) ^ (q - 1) ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg (by linarith) (by simp)
+  have hfe : ∀ n, phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i =
+      fun x => (PG (ψn n) (opG (gn n)) x - PG ψ (opG g) x) (EuclideanSpace.single i 1) :=
+    fun n => funext fun x => by
+      rw [Pi.sub_apply, phaseGrad_eq, phaseGrad_eq, ContinuousLinearMap.sub_apply]
+  have hfm : ∀ n, Measurable (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i) := fun n => by
+    rw [hfe]
+    exact (ContinuousLinearMap.apply ℝ ℂ
+      (EuclideanSpace.single i (1 : ℝ) : E d)).continuous.measurable.comp ((hFnm n).sub hFm)
+  have hGp : ∫⁻ x, ‖opG g x‖ₑ ^ q ≠ ∞ := by
+    refine ne_top_of_le_ne_top (ENNReal.mul_ne_top hcd ?_) (lp_opG_le hp1 hg)
+    refine (ENNReal.sum_lt_top.2 fun j _ => ?_).ne
+    rw [← lp_rpow hp hpt (hg j)]
+    exact ENNReal.rpow_lt_top_of_nonneg hq0.le (h1 j)
+  have hdm : ∀ n j, Measurable ((gn n - g) j) := fun n j => (hgn n j).sub (hg j)
+  have hsum : ∀ {f : ℕ → Fin d → ℝ≥0∞}, (∀ j, Tendsto (fun n => f n j) atTop (𝓝 0)) →
+      Tendsto (fun n => (d : ℝ≥0∞) ^ (q - 1) * ∑ j, f n j) atTop (𝓝 0) := by
+    intro f hf
+    have h3 := ENNReal.Tendsto.const_mul (tendsto_finset_sum Finset.univ fun j _ => hf j)
+      (Or.inr hcd)
+    simpa using h3
+  have c0 : Tendsto (fun n => ∫⁻ x, ‖ψn n x - ψ x‖ₑ ^ q) atTop (𝓝 0) := by
+    refine (tendsto_rpow hq0 t0).congr fun n => ?_
+    rw [lp_rpow hp hpt ((hψn n).sub hψ)]; rfl
+  have c1 : Tendsto (fun n => ∫⁻ x, ‖opG (gn n) x - opG g x‖ₑ ^ q) atTop (𝓝 0) := by
+    refine tendsto_sq (hsum fun j => tendsto_rpow hq0 (t1 j)) fun n => ?_
+    simp only [opG_sub]
+    refine (lp_opG_le hp1 (hdm n)).trans (le_of_eq ?_)
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← hq, lp_rpow hp hpt ((hgn n j).sub (hg j))]; rfl
+  have r0 := hW.wg.rem volume hψ hGm
+  have rn := fun n => (hWn n).wg.rem volume (hψn n) (hGnm n)
+  have c3 := core_lp volume hp1 hψn hGnm hψ hGm r0 hGp c0 c1
+  have e1 : Tendsto (fun n => eLpNorm (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i) p volume)
+      atTop (𝓝 0) := by
+    refine tendsto_of_rpow hq0 (tendsto_sq c3 fun n => ?_)
+    rw [lp_rpow hp hpt (hfm n), hfe]
+    exact lp_comp_le hp1 (fun x => PG (ψn n) (opG (gn n)) x - PG ψ (opG g) x) i
+  have e2 : Tendsto (fun n => slobodeckij σ p (phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i))
+      atTop (𝓝 0) := by
+    rcases hσ0.eq_or_lt with h0 | h0
+    · simp [slobodeckij, ← h0]
+    haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+    have hfr : (Module.finrank ℝ (E d) : ℝ) = d := by simp
+    have hE : tot volume q (Module.finrank ℝ (E d) + σ * q) (opG g) ≠ ∞ := by
+      rw [hfr]
+      refine ne_top_of_le_ne_top (ENNReal.mul_ne_top hcd ?_) (tot_opG_le hp1 hg)
+      refine (ENNReal.sum_lt_top.2 fun j _ => ?_).ne
+      rw [← slob_rpow h0 hp hpt (hg j)]
+      exact ENNReal.rpow_lt_top_of_nonneg hq0.le (h2 j)
+    have c2 : Tendsto (fun n => tot volume q (Module.finrank ℝ (E d) + σ * q)
+        (fun x => opG (gn n) x - opG g x)) atTop (𝓝 0) := by
+      rw [hfr]
+      refine tendsto_sq (hsum fun j => tendsto_rpow hq0 (t2 j)) fun n => ?_
+      simp only [opG_sub]
+      refine (tot_opG_le hp1 (hdm n)).trans (le_of_eq ?_)
+      congr 1
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [slob_rpow h0 hp hpt ((hgn n j).sub (hg j))]; rfl
+    have c4 := core_conv volume hp1 (by positivity) hσ hψn hGnm hψ hGm rn r0 hGp hE c1 c2 c3
+    rw [hfr] at c4
+    refine tendsto_of_rpow hq0 (tendsto_sq c4 fun n => ?_)
+    rw [slob_rpow h0 hp hpt (hfm n), hfe]
+    exact tot_comp_le hp1 (fun x => PG (ψn n) (opG (gn n)) x - PG ψ (opG g) x) i
+  simpa using e1.add e2
+
+lemma phaseGrad_congr {ψ ψ' : E d → ℂ} {g g' : Fin d → E d → ℂ} (h1 : ψ =ᵐ[volume] ψ')
+    (h2 : ∀ i, g i =ᵐ[volume] g' i) (i : Fin d) :
+    phaseGrad ψ g i =ᵐ[volume] phaseGrad ψ' g' i := by
+  filter_upwards [h1, h2 i] with x h3 h4
+  simp only [phaseGrad, h3, h4]
+
+theorem sufficiency (hd : 1 ≤ d) {s : ℝ} {p : ℝ≥0∞} (hs : 1 ≤ s) (hp : 1 ≤ p) (hpt : p ≠ ∞)
+    (hsp : s < 1 + 1 / p.toReal) : PhaseGradContinuous d s p := by
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  have hq0 : 0 < p.toReal := by linarith
+  have hs2 : s < 2 := by
+    have : 1 / p.toReal ≤ 1 := by rw [div_le_one hq0]; exact hp1
+    linarith
+  have hfl : ⌊s⌋₊ = 1 := by
+    rw [Nat.floor_eq_iff (by linarith)]; constructor <;> norm_num <;> linarith
+  have hfl2 : ⌊s - 1⌋₊ = 0 := by rw [Nat.floor_eq_zero]; linarith
+  have hfr2 : Int.fract (s - 1) = Int.fract s := by simp
+  have hfrs : Int.fract s = s - 1 := by
+    rw [← hfr2, Int.fract_eq_self]; constructor <;> linarith
+  set σ := Int.fract s with hσd
+  have hσ0 : 0 ≤ σ := Int.fract_nonneg s
+  have hσ : σ * p.toReal < 1 := by
+    rw [hfrs]
+    have : s - 1 < 1 / p.toReal := by linarith
+    rwa [lt_div_iff₀ hq0] at this
+  have hN1 : ∀ {ψ : E d → ℂ} {g : Fin d → E d → ℂ}, IsWeakGrad ψ g → sobolevNorm s p ψ =
+      eLpNorm ψ p volume + ∑ i, (eLpNorm (g i) p volume + slobodeckij σ p (g i)) := by
+    intro ψ g h
+    rw [sobolevNorm, hfl]; exact aux_one h
+  have hN0 : ∀ f : E d → ℂ, sobolevNorm (s - 1) p f =
+      eLpNorm f p volume + slobodeckij σ p f := by
+    intro f
+    rw [sobolevNorm, hfl2, hfr2]; rfl
+  -- finiteness of the pieces
+  have hfin : ∀ {ψ : E d → ℂ} {g : Fin d → E d → ℂ}, IsWeakGrad ψ g → sobolevNorm s p ψ < ∞ →
+      (∀ i, eLpNorm (g i) p volume ≠ ∞) ∧ ∀ i, slobodeckij σ p (g i) ≠ ∞ := by
+    intro ψ g h h'
+    rw [hN1 h] at h'
+    have h3 := fun i => ENNReal.sum_lt_top.1 (ENNReal.add_lt_top.1 h').2 i (Finset.mem_univ i)
+    exact ⟨fun i => (ENNReal.add_lt_top.1 (h3 i)).1.ne, fun i => (ENNReal.add_lt_top.1 (h3 i)).2.ne⟩
+  -- measurable representatives
+  have hrep : ∀ {ψ : E d → ℂ} {g : Fin d → E d → ℂ}, IsWeakGrad ψ g →
+      ∃ (ψ' : E d → ℂ) (g' : Fin d → E d → ℂ), Measurable ψ' ∧ (∀ i, Measurable (g' i)) ∧
+        ψ =ᵐ[volume] ψ' ∧ ∀ i, g i =ᵐ[volume] g' i := by
+    intro ψ g h
+    exact ⟨h.1.aestronglyMeasurable.mk ψ, fun i => (h.2 i).1.aestronglyMeasurable.mk (g i),
+      h.1.aestronglyMeasurable.stronglyMeasurable_mk.measurable,
+      fun i => (h.2 i).1.aestronglyMeasurable.stronglyMeasurable_mk.measurable,
+      h.1.aestronglyMeasurable.ae_eq_mk, fun i => (h.2 i).1.aestronglyMeasurable.ae_eq_mk⟩
+  constructor
+  · intro ψ g hW hψ i
+    obtain ⟨h1, h2⟩ := hfin hW hψ
+    obtain ⟨ψ', g', m1, m2, a1, a2⟩ := hrep hW
+    rw [hN0, eLpNorm_congr_ae (phaseGrad_congr a1 a2 i), slob_congr (phaseGrad_congr a1 a2 i)]
+    refine suff_fin_meas hd hp hpt hσ0 hσ m1 m2 (hW.congr a1 a2) (fun j => ?_) (fun j => ?_) i
+    · rw [← eLpNorm_congr_ae (a2 j)]; exact h1 j
+    · rw [← slob_congr (a2 j)]; exact h2 j
+  · intro ψ g ψn gn hW hWn hψ _ hlim i
+    obtain ⟨h1, h2⟩ := hfin hW hψ
+    obtain ⟨ψ', g', m1, m2, a1, a2⟩ := hrep hW
+    choose ψn' gn' mn1 mn2 an1 an2 using fun n => hrep (hWn n)
+    simp only [hN0]
+    have hcg : ∀ n, phaseGrad (ψn n) (gn n) i - phaseGrad ψ g i =ᵐ[volume]
+        phaseGrad (ψn' n) (gn' n) i - phaseGrad ψ' g' i := fun n =>
+      (phaseGrad_congr (an1 n) (an2 n) i).sub (phaseGrad_congr a1 a2 i)
+    simp only [eLpNorm_congr_ae (hcg _), slob_congr (hcg _)]
+    have hdiff := fun n => hN1 ((hWn n).sub hW)
+    have hb1 : ∀ n j, eLpNorm (gn n j - g j) p volume + slobodeckij σ p (gn n j - g j) ≤
+        sobolevNorm s p (ψn n - ψ) := by
+      intro n j
+      rw [hdiff n]
+      refine le_trans ?_ le_add_self
+      exact Finset.single_le_sum (f := fun j => eLpNorm ((gn n - g) j) p volume +
+        slobodeckij σ p ((gn n - g) j)) (fun _ _ => zero_le) (Finset.mem_univ j)
+    refine suff_conv_meas hd hp hpt hσ0 hσ m1 m2 (hW.congr a1 a2) mn1 mn2
+      (fun n => (hWn n).congr (an1 n) (an2 n)) (fun j => ?_) (fun j => ?_) ?_ (fun j => ?_)
+      (fun j => ?_) i
+    · rw [← eLpNorm_congr_ae (a2 j)]; exact h1 j
+    · rw [← slob_congr (a2 j)]; exact h2 j
+    · refine tendsto_sq hlim fun n => ?_
+      rw [← eLpNorm_congr_ae ((an1 n).sub a1), hdiff n]
+      exact le_self_add
+    · refine tendsto_sq hlim fun n => ?_
+      rw [← eLpNorm_congr_ae ((an2 n j).sub (a2 j))]
+      exact le_self_add.trans (hb1 n j)
+    · refine tendsto_sq hlim fun n => ?_
+      rw [← slob_congr ((an2 n j).sub (a2 j))]
+      exact le_add_self.trans (hb1 n j)
+
+end suff
+
+section smooth
+variable {d : ℕ}
+
+lemma isWeakGrad_smooth {f : E d → ℂ} (hf : ContDiff ℝ (⊤ : ℕ∞) f) :
+    IsWeakGrad f (fun i x => fderiv ℝ f x (EuclideanSpace.single i 1)) := by
+  have hfd : Continuous (fderiv ℝ f) := hf.continuous_fderiv (by simp)
+  refine ⟨hf.continuous.locallyIntegrable, fun i => ⟨?_, fun φ hφ hc => ?_⟩⟩
+  · exact (by fun_prop : Continuous fun x => fderiv ℝ f x _).locallyIntegrable
+  · set v : E d := EuclideanSpace.single i 1
+    have hfv : Continuous fun x => fderiv ℝ f x v := by fun_prop
+    have hd : ∀ x, fderiv ℝ (fun x => ((φ x : ℝ) : ℂ)) x v = ((fderiv ℝ φ x v : ℝ) : ℂ) := by
+      intro x
+      have h1 : HasFDerivAt φ (fderiv ℝ φ x) x := (hφ.differentiable (by simp) x).hasFDerivAt
+      have h2 := (Complex.ofRealCLM.hasFDerivAt (x := φ x)).comp x h1
+      rw [show (fun x => ((φ x : ℝ) : ℂ)) = Complex.ofRealCLM ∘ φ from rfl, h2.fderiv]
+      simp
+    have h := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (𝕜 := ℂ) (μ := volume)
+      (f := fun x => ((φ x : ℝ) : ℂ)) (g := f) (v := v)
+      (by simp only [hd]
+          exact test_integrable hf.continuous.locallyIntegrable (dtest_cont hφ v) (dtest_supp hc v))
+      (test_integrable hfv.locallyIntegrable hφ.continuous hc)
+      (test_integrable hf.continuous.locallyIntegrable hφ.continuous hc)
+      (fun x _ => (Complex.ofRealCLM.differentiableAt).comp x (hφ.differentiable (by simp) x))
+      (fun x _ => hf.differentiable (by simp) x)
+    simp only [hd] at h
+    rw [h, neg_neg]
+
+lemma slob_finite {f : E d → ℂ} (hd : 1 ≤ d) (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hc : HasCompactSupport f)
+    {σ : ℝ} (h0 : 0 ≤ σ) (h1 : σ < 1) {p : ℝ≥0∞} (hp : 1 ≤ p) : slobodeckij σ p f < ∞ := by
+  rcases h0.eq_or_lt with h0 | h0
+  · simp [slobodeckij, ← h0]
+  haveI : Nonempty (Fin d) := ⟨⟨0, hd⟩⟩
+  obtain ⟨L, hL⟩ := hf.lipschitzWith_of_hasCompactSupport hc (by simp)
+  have hLn : ∀ x y, ‖f x - f y‖ ≤ L * ‖x - y‖ := fun x y => hL.norm_sub_le x y
+  by_cases hpt : p = ∞
+  · subst hpt
+    obtain ⟨M, hM⟩ := hc.exists_bound_of_continuous hf.continuous
+    have hM0 : 0 ≤ M := (norm_nonneg _).trans (hM 0)
+    rw [slobodeckij, if_neg h0.ne']
+    have hm : Measurable fun z : E d × E d =>
+      ‖f z.1 - f z.2‖ / ‖z.1 - z.2‖ ^ ((d : ℝ) / (∞ : ℝ≥0∞).toReal + σ) := by
+      have := hf.continuous.measurable
+      fun_prop
+    refine (eLpNorm_le_of_ae_bound (C := L + 2 * M) hm.aestronglyMeasurable
+      (Eventually.of_forall fun z => ?_)).trans_lt (by simp)
+    simp only [ENNReal.toReal_top, div_zero, zero_add]
+    rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    refine div_le_of_le_mul₀ (by positivity) (by positivity) ?_
+    by_cases hz : ‖z.1 - z.2‖ ≤ 1
+    · by_cases hz0 : ‖z.1 - z.2‖ = 0
+      · have := hLn z.1 z.2
+        rw [hz0] at this ⊢
+        rw [mul_zero] at this
+        exact this.trans (by positivity)
+      · have hpos : 0 < ‖z.1 - z.2‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hz0)
+        have : ‖z.1 - z.2‖ ≤ ‖z.1 - z.2‖ ^ σ := by
+          conv_lhs => rw [← Real.rpow_one ‖z.1 - z.2‖]
+          exact Real.rpow_le_rpow_of_exponent_ge hpos hz h1.le
+        calc _ ≤ L * ‖z.1 - z.2‖ := hLn _ _
+          _ ≤ (L + 2 * M) * ‖z.1 - z.2‖ ^ σ := by gcongr; linarith
+    · push Not at hz
+      have h2 : 1 ≤ ‖z.1 - z.2‖ ^ σ := Real.one_le_rpow hz.le h0.le
+      calc _ ≤ ‖f z.1‖ + ‖f z.2‖ := norm_sub_le _ _
+        _ ≤ (L + 2 * M) * 1 := by linarith [hM z.1, hM z.2, L.coe_nonneg]
+        _ ≤ _ := by gcongr
+  have hp1 : 1 ≤ p.toReal := by
+    rw [← ENNReal.toReal_one]; exact (ENNReal.toReal_le_toReal (by simp) hpt).2 hp
+  have hfm := hf.continuous.measurable
+  have hq0 : 0 < p.toReal := by linarith
+  refine lt_top_iff_ne_top.2 (ne_top_of_rpow hq0 ?_)
+  rw [slob_rpow h0 hp hpt hfm]
+  set q := p.toReal with hq
+  set b : ℝ := d + σ * q with hb
+  have hb0 : 0 < b := by positivity
+  have hfr : Module.finrank ℝ (E d) = d := by simp
+  refine ne_top_of_le_ne_top ?_ (tot_le volume (r := rr 0) hp1 hfm)
+  refine ENNReal.add_ne_top.2 ⟨?_, ?_⟩
+  swap
+  · refine ENNReal.mul_ne_top (far_const volume (by rw [hfr, hb]; linarith [mul_pos h0 hq0])
+      (rr_pos 0)) ?_
+    refine ENNReal.mul_ne_top (ENNReal.mul_ne_top (two_rpow_ne_top q) (by simp)) ?_
+    rw [← lp_rpow hp hpt hfm]
+    exact ENNReal.rpow_ne_top_of_nonneg hq0.le (hf.continuous.memLp_of_hasCompactSupport hc).2.ne
+  -- the near part
+  obtain ⟨R, hR⟩ := hc.isCompact.isBounded.subset_ball (0 : E d)
+  have hf0 : ∀ x, x ∉ ball (0 : E d) R → f x = 0 := fun x hx => by
+    by_contra h; exact hx (hR (subset_tsupport f h))
+  set c : ℝ≥0∞ := (L : ℝ≥0∞) ^ q * volume (ball (0 : E d) (R + 1)) with hcdef
+  have hct : c ≠ ∞ := ENNReal.mul_ne_top (ENNReal.rpow_ne_top_of_nonneg hq0.le (by simp))
+    measure_ball_lt_top.ne
+  have hmod : ∀ h ∈ ball (0 : E d) 1, modN volume q f h ≤ ‖h‖ₑ ^ q * c := by
+    intro h hh
+    rw [mem_ball_zero_iff] at hh
+    calc _ ≤ ∫⁻ x, (ball (0 : E d) (R + 1)).indicator (fun _ => ((L : ℝ≥0∞) * ‖h‖ₑ) ^ q) x := by
+          refine lintegral_mono fun x => ?_
+          by_cases hx : x ∈ ball (0 : E d) (R + 1)
+          · rw [Set.indicator_of_mem hx]
+            gcongr
+            have := hLn (x + h) x
+            rw [add_sub_cancel_left] at this
+            rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_coe_nnreal,
+              ← ENNReal.ofReal_mul (by positivity)]
+            exact ENNReal.ofReal_le_ofReal this
+          · rw [mem_ball_zero_iff, not_lt] at hx
+            have h3 : x ∉ ball (0 : E d) R := by rw [mem_ball_zero_iff]; linarith
+            have h4 : x + h ∉ ball (0 : E d) R := by
+              rw [mem_ball_zero_iff]
+              have := norm_sub_le (x + h) h
+              rw [add_sub_cancel_right] at this
+              linarith
+            rw [hf0 _ h3, hf0 _ h4]; simp [hq0]
+      _ = _ := by
+          rw [lintegral_indicator measurableSet_ball, setLIntegral_const,
+            ENNReal.mul_rpow_of_nonneg _ _ hq0.le]; ring
+  set β := volume (ball (0 : E d) 1) with hβ
+  have hβt : β ≠ ∞ := measure_ball_lt_top.ne
+  have hr01 : ∀ j, ball (0 : E d) (rr j) ⊆ ball 0 1 := fun j => by
+    have := ball_subset_ball (x := (0 : E d)) (rr_anti (Nat.zero_le j))
+    simpa [rr] using this
+  refine ne_top_of_le_ne_top ?_ (ball_le_sum volume hb0 0 (measurable_modN volume hfm))
+  refine ENNReal.mul_ne_top (two_rpow_ne_top b) ?_
+  set D : ℝ≥0∞ := 2 ^ (σ * q - q) with hD
+  have hD1 : D < 1 := by
+    rw [hD, show σ * q - q = -(q - σ * q) by ring, ENNReal.rpow_neg]
+    exact ENNReal.inv_lt_one.2 (one_lt_two_rpow (by nlinarith))
+  have hterm : ∀ j : ℕ, ((2 : ℝ≥0∞) ^ b) ^ (0 + j) *
+      ∫⁻ h in ball 0 (rr (0 + j)), modN volume q f h ≤ D ^ j * (c * β) := by
+    intro j
+    rw [zero_add]
+    calc _ ≤ ((2 : ℝ≥0∞) ^ b) ^ j * ∫⁻ h in ball (0 : E d) (rr j), ENNReal.ofReal (rr j) ^ q * c := by
+          gcongr ?_ * ?_
+          refine setLIntegral_mono' measurableSet_ball fun h hh => (hmod h (hr01 j hh)).trans ?_
+          gcongr
+          rw [← ofReal_norm]
+          exact ENNReal.ofReal_le_ofReal (mem_ball_zero_iff.1 hh).le
+      _ = (((2 : ℝ≥0∞) ^ b) ^ j * ((2 : ℝ≥0∞) ^ (-q)) ^ j * (2⁻¹ ^ d) ^ j) * (c * β) := by
+          rw [setLIntegral_const, ball_rr, hfr]
+          have : ENNReal.ofReal (rr j) ^ q = ((2 : ℝ≥0∞) ^ (-q)) ^ j := by
+            rw [← ofReal_rr_rpow, neg_neg]
+          rw [this]; ring
+      _ = _ := by
+          rw [← mul_pow, ← mul_pow]
+          congr 2
+          have : (2⁻¹ : ℝ≥0∞) ^ d = 2 ^ (-(d : ℝ)) := by
+            rw [ENNReal.rpow_neg, ENNReal.rpow_natCast, ENNReal.inv_pow]
+          rw [this, ← ENNReal.rpow_add _ _ (by norm_num) (by norm_num),
+            ← ENNReal.rpow_add _ _ (by norm_num) (by norm_num), hD, hb]
+          congr 1; ring
+  refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum hterm)
+  rw [ENNReal.tsum_mul_right, ENNReal.tsum_geometric]
+  exact ENNReal.mul_ne_top (ENNReal.inv_ne_top.2 (tsub_pos_of_lt hD1).ne')
+    (ENNReal.mul_ne_top hct hβt)
+
+lemma aux_finite (hd : 1 ≤ d) {σ : ℝ} (h0 : 0 ≤ σ) (h1 : σ < 1) {p : ℝ≥0∞} (hp : 1 ≤ p) (m : ℕ) :
+    ∀ {f : E d → ℂ}, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f → sobolevNormAux σ p m f < ∞ := by
+  induction m with
+  | zero =>
+    intro f hf hc
+    exact ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc).2,
+      slob_finite hd hf hc h0 h1 hp⟩
+  | succ m ih =>
+    intro f hf hc
+    refine ENNReal.add_lt_top.2 ⟨(hf.continuous.memLp_of_hasCompactSupport hc).2, ?_⟩
+    refine lt_of_le_of_lt (iInf₂_le _ (isWeakGrad_smooth hf)) ?_
+    refine ENNReal.sum_lt_top.2 fun i _ => ih ?_ ?_
+    · exact (hf.fderiv_right (m := (⊤ : ℕ∞)) (by simp)).clm_apply contDiff_const
+    · exact hc.fderiv_apply ℝ _
+
+lemma IsWeakGrad.smul {f : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad f g) (c : ℂ) :
+    IsWeakGrad (c • f) (fun i => c • g i) := by
+  refine ⟨h.1.smul c, fun i => ⟨(h.2 i).1.smul c, fun φ hφ hc => ?_⟩⟩
+  have e := (h.2 i).2 φ hφ hc
+  have e1 : ∀ x, ((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * (c • f) x =
+      c * (((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * f x) := fun x => by
+    simp only [Pi.smul_apply, smul_eq_mul]; ring
+  have e2 : ∀ x, ((φ x : ℝ) : ℂ) * (c • g i) x = c * (((φ x : ℝ) : ℂ) * g i x) := fun x => by
+    simp only [Pi.smul_apply, smul_eq_mul]; ring
+  simp only [e1, e2]
+  rw [integral_const_mul, integral_const_mul, e]; ring
+
+lemma aux_smul {σ : ℝ} {p : ℝ≥0∞} {c : ℂ} (hc : c ≠ 0) (m : ℕ) :
+    ∀ f : E d → ℂ, sobolevNormAux σ p m (c • f) ≤ ‖c‖ₑ * sobolevNormAux σ p m f := by
+  have hc0 : ‖c‖ₑ ≠ 0 := by simpa using hc
+  induction m with
+  | zero =>
+    intro f
+    simp only [sobolevNormAux]
+    rw [mul_add]
+    refine add_le_add eLpNorm_const_smul_le ?_
+    unfold slobodeckij
+    split_ifs
+    · simp
+    have : (fun z : E d × E d => ‖(c • f) z.1 - (c • f) z.2‖ /
+        ‖z.1 - z.2‖ ^ ((d : ℝ) / p.toReal + σ)) =
+        ‖c‖ • fun z : E d × E d => ‖f z.1 - f z.2‖ / ‖z.1 - z.2‖ ^ ((d : ℝ) / p.toReal + σ) := by
+      ext z
+      simp only [Pi.smul_apply, ← smul_sub, norm_smul, smul_eq_mul, mul_div_assoc]
+    rw [this]
+    refine eLpNorm_const_smul_le.trans (le_of_eq ?_)
+    rw [← ofReal_norm, norm_norm, ofReal_norm]
+  | succ m ih =>
+    intro f
+    simp only [sobolevNormAux]
+    rw [mul_add]
+    refine add_le_add eLpNorm_const_smul_le ?_
+    rw [ENNReal.mul_iInf_of_ne hc0 enorm_ne_top]
+    refine le_iInf fun g => ?_
+    rw [ENNReal.mul_iInf_of_ne hc0 enorm_ne_top]
+    refine le_iInf fun hg => ?_
+    refine (iInf₂_le _ (hg.smul c)).trans ?_
+    rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => ih (g i)
+
+lemma aux_ge {σ : ℝ} {p : ℝ≥0∞} (m : ℕ) (f : E d → ℂ) :
+    eLpNorm f p volume ≤ sobolevNormAux σ p m f := by
+  cases m <;> exact le_self_add
+
+end smooth
 end Swarm

@@ -4,7 +4,7 @@
 
 **Verdict.** Claimed proof of all three parts. Crystallographic types (A, B, D, E, F, G and products) have a uniform proof
 from published theorems on c- and g-vectors; I_2(m) is done by hand; H_3 and H_4 are done by a finite exact computation (`verify_h.py`).
-Not refereed, not formalised (only the statement is, in `draft.lean`).
+Not refereed. Not proved in Lean: the full statement and a conditional reduction are (see section 10).
 
 ## 1. Statement and conventions
 
@@ -169,7 +169,22 @@ Run: `python3 verify_seeds.py A3 B3 G2 …`, `python3 verify_h.py H3 H4`.
 * The proof relies on the cited theorems (F1)–(F6), which I did not reprove, and for H_3, H_4 on a computer check.
 * [GHKK], [NZ], [HPS], [RS] were consulted in their arXiv versions at the cited places; [BEZ] (its lemma is proved above) and [FZ2] are quoted without access to the texts.
 * Prior art: GitHub, a list of public trackers and web searches show no earlier resolution. Zenodo, the Palomar registry and Semantic Scholar could not be reached.
-* Lean: `draft.lean` contains the full statement (it compiles); no Lean proof. Sign-coherence, finite type g-fans and Cambrian frameworks are missing from Mathlib.
+* Lean: no Lean proof of the conjecture; what is and is not checked is in section 10.
+
+## 10. What is checked in Lean
+
+`partial_reduction.lean` compiles without `sorry` (axioms: propext, Classical.choice, Quot.sound). It contains the full statement (`Statement`, unproved, same text as in `draft.lean`) and
+the theorem `parts_one_two_of_atomData`. For a finite Coxeter system and an orientation, call *atom data* of an order `L` the following: `L` has a greatest element; `a∨b` exists and `[0,a∨b]` is a
+(2,m)-polygon for distinct atoms; the dual for coatoms; every atom and every coatom lies in an AC-correspondence. The theorem says: **if every Ordovician order has the atom data, then parts (1) and (2) hold**.
+The proof is purely order-theoretic and covers all types uniformly:
+
+* Lemma 3.4 (1)-(3) and Lemma 4.13 of the paper (`flipOrder`, `IsFlipBy.le_iff`, `least_flip_atom`);
+* Lemma 8 in a sharper form (`transfer`): for every `z` there is an order in the class with least element `z` in which, for `u≥z`, the set of elements `≤u` is the old interval `[z,u]`, with the old order;
+* the order part of Lemma 9 (`join_of_covers`), the Björner–Edelman–Ziegler lemma (`bez`), and the dual polygons by passing to opposite orders and flipping at coatoms, through the AC-correspondences (`reduction`);
+* mutability (`mutable_of_atomData`).
+
+Not checked in Lean: the atom data themselves (sections 2, 3, 4, the AC-correspondences of section 5, and the finite check for H_3, H_4), and all of part (3). For these Mathlib lacks the weak order, sortable elements, c- and g-vectors,
+sign-coherence, completeness of g-vector fans, and the identification (F6) of exchange graphs with Cambrian lattices.
 
 ## References
 

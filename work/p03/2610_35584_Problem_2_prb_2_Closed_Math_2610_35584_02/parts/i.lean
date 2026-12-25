@@ -13,7 +13,8 @@ lemma line_lint {G : X → X →L[ℝ] ℂ} (hG : Measurable G) (h : X) (R : ℝ
   calc _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ x in ball 0 (R + ‖h‖), ‖G x‖ₑ ∂μ := by
         refine setLIntegral_mono' measurableSet_Icc fun s hs => ?_
         rw [← lintegral_indicator measurableSet_ball, ← lintegral_indicator measurableSet_ball,
-          ← lintegral_add_right_eq_self (μ := μ) _ (s • h)]
+          ← lintegral_add_right_eq_self (μ := μ)
+            ((ball (0 : X) (R + ‖h‖)).indicator fun x => ‖G x‖ₑ) (s • h)]
         refine lintegral_mono fun x => ?_
         by_cases hx : x ∈ ball (0 : X) R
         · rw [Set.indicator_of_mem hx, Set.indicator_of_mem]
@@ -155,17 +156,21 @@ lemma ftc {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG
     intro s
     have h1 := hw (fun x => φ (x - s • h)) (hφ.comp (contDiff_id.sub contDiff_const))
       (hφc.comp_homeomorph (Homeomorph.subRight (s • h))) h
-    have h2 : ∀ x, fderiv ℝ (fun x => φ (x - s • h)) x = fderiv ℝ φ (x - s • h) := fun x =>
-      fderiv_comp_sub_right _
-    simp only [h2] at h1
-    rw [h1, neg_neg, ← integral_add_right_eq_self (μ := μ) _ (s • h)]
-    simp
+    have h2 : ∀ x, fderiv ℝ (fun x => φ (x - s • h)) x = fderiv ℝ φ (x - s • h) := fun x => by
+      simp only [sub_eq_add_neg]
+      exact fderiv_comp_add_right _
+    have h3 : ∫ x, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x ∂μ =
+        - ∫ x, ((φ (x - s • h) : ℝ) : ℂ) * G x h ∂μ := by
+      rw [← h1]; congr 1; ext x; rw [h2]
+    rw [h3, neg_neg, ← integral_add_right_eq_self (μ := μ)
+      (fun x => ((φ (x - s • h) : ℝ) : ℂ) * G x h) (s • h)]
+    simp only [add_sub_cancel_right]
   have hline : ∀ x, ∫ s in Icc (0 : ℝ) 1, ((fderiv ℝ φ (x - s • h) h : ℝ) : ℂ) * ψ x =
       ((φ x - φ (x - h) : ℝ) : ℂ) * ψ x := by
     intro x
     rw [integral_mul_const]
     congr 1
-    rw [integral_ofReal]
+    rw [integral_complex_ofReal]
     congr 1
     rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
     have hder : ∀ s ∈ uIcc (0 : ℝ) 1, HasDerivAt (fun s : ℝ => - φ (x - s • h))
@@ -174,7 +179,9 @@ lemma ftc {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG
       have h1 : HasDerivAt (fun s : ℝ => x - s • h) (-h) s := by
         simpa using ((hasDerivAt_id s).smul_const h).const_sub x
       have h2 := ((hφ.differentiable (by simp)) (x - s • h)).hasFDerivAt.comp_hasDerivAt s h1
-      simpa using h2.neg
+      have h3 := h2.neg
+      rw [map_neg, neg_neg] at h3
+      exact h3
     rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hder
       (Continuous.intervalIntegrable (by fun_prop) _ _)]
     simp; ring

@@ -1,0 +1,70 @@
+{
+ "read": "Read all 20 statements in batch c029. Opened 5 papers (2604.14763, 2604.19094, 2605.01760, 2604.11030, 2605.06389; also fetched 2605.00996). Ran prior.py for 7 arXiv numbers; most GitHub queries hit rate limits; Zenodo, Palomar and Semantic Scholar were blocked. Ran 6 web searches.",
+ "candidates": [
+  {
+   "source_id": "2605.06389",
+   "label": "Conjecture 1.1 (catalogue 2605.06389-01)",
+   "title": "A solution to Frankl and Kupavskii's conjecture concerning Erdős-Kleitman matching problem",
+   "url": "https://arxiv.org/abs/2605.06389",
+   "statement": "For F ⊆ 2^[n], let ν(F) be the maximum number of pairwise disjoint members, and let e(n,s)=max{|F|: ν(F)<s}. Write n=(m+1)s-ℓ. For L ∈ binom([n],ℓ-1), let P(m,s,ℓ;L)={A⊆[n]: |A|+|A∩L| ≥ m+1}; its size |P(m,s,ℓ)| does not depend on L. Conjecture (Frankl–Kupavskii): if s≥2, m≥1 and 1≤ℓ≤⌈s/2⌉, then e(n,s)=|P(m,s,ℓ)|.",
+   "known": "Proved for m=1; m=2 (Kupavskii–Sokolov); ℓ=2 with s≥5; ℓ=2, s=4, m even; s≥ℓm+3ℓ+3; s large with ℓ≤(1/2-o(1))s (Kupavskii–Sokolov); and, in this paper, fixed m≥3, s≥s0(m). The paper calls m=3 'the first unresolved value'. Correction to the catalogue: s=3 (n≡1 mod 3) is Quinn's theorem, reproved briefly by Frankl–Kupavskii (arXiv 1701.04107), so it is not open. The smallest open cases are (s,ℓ,m)=(4,2,3), i.e. n=14, and (5,3,3), i.e. n=17.",
+   "why": "OUR COMPUTATIONS (CP-SAT). The model restricts to up-sets that are closed under adjacent left-shifts. This is a relaxation of the shifted up-sets, so the optimum is a rigorous upper bound on e(n,s). It excludes the s-block partitions of [n], added lazily. Results: e(10,3)=884 and e(13,3)=7319, matching |P| (a sanity check, since this case is Quinn's theorem). NEW: e(14,4)=15992=|P(3,4,2)|, so the smallest open case (s=4, ℓ=2, m=3) holds. That run took about 280 s and 64k cuts. The n=17, s=5 case (target |P(3,5,3)|=130464) ran out of the 3 GB memory limit. It needs a leaner encoding: the generators of the shifted up-set as variables, or a C++ lazy SAT. The first attack for a full case is s=4, ℓ=2, m odd. Adapt Frankl–Kupavskii's s≥5 proof for ℓ=2 (or their s=4, m even argument) and pin down where odd m fails. The exact values above serve as checks. Scripts: work/p03/scratch/c029/ek.py and eklazy.py.",
+   "status_check": "prior.py found no hits, though GitHub was rate-limited. A web search found Quinn's s=3 result and the 1701.04107 short proof. It found no solution of the s=4, ℓ=2, m odd case or of the m=3 cases. I saw only extracts of 1607.06122 and 1701.04107.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2604.19094",
+   "label": "Conjecture 1.6, Planar Linek's Problem (catalogue 2604.19094-03)",
+   "title": "Independent Sets and Continued Fractions",
+   "url": "https://arxiv.org/abs/2604.19094",
+   "statement": "Let i(G) be the number of independent sets of G, counting the empty set. Let I_pla={i(P): P a connected planar simple graph}, where the empty graph counts as connected planar. Conjecture: I_pla = N = {1,2,3,...}, i.e. every positive integer is the number of independent sets of some connected planar graph.",
+   "known": "The paper proves that I_pla has density 1, via Bourgain–Kontorovich continued fractions with partial quotients ≤5. Trees realize every integer from 88014 to 3·10^7. Connected planar graphs realize all 823 smaller values that trees miss. The authors suggest that 'a purely combinatorial proof, utilizing larger families of planar graphs' might suffice.",
+   "why": "Planar graphs allow additive operations that trees lack. (a) If H is outerplanar and connected, adding an apex gives a connected planar graph with i = i(H)+1. For a forest F, an apex gives prod i(T_j)+1. (b) If G is a tree (or outerplanar) and u is joined to any S⊆V(G), the result is planar with i = i(G)+i(G-S). Attack: build a two-parameter family of marked outerplanar graphs (G,v) whose pair (i(G-v), i(G-N[v])) can be steered like the Euclidean algorithm with arbitrary partial quotients. The apex and subset-join steps absorb the bounded remainders that defeat trees. This would give an explicit construction for every n, with the computed small values as base cases. No computer test was done yet: next, check by search whether family (b) with trees of at most 20 vertices covers all n up to 10^6.",
+   "status_check": "prior.py: nothing (GitHub rate-limited). Web search: only the source paper, with no later solution.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2604.11030",
+   "label": "Conjecture 2 (Ahmed–Schaal) (catalogue 2604.11030-02)",
+   "title": "On two conjectures for generalized off-diagonal Schur numbers",
+   "url": "https://arxiv.org/abs/2604.11030",
+   "statement": "For t≥3 let L(t) be x_1+...+x_{t-1}=x_t, with variables allowed to repeat. S(3;s,t,u) is the least N such that every 3-colouring of [1,N] has a solution of L(s) in colour 0, of L(t) in colour 1, or of L(u) in colour 2, each monochromatic. Conjecture: for all 4≤s≤t≤u, S(3;s,t,u)=stu-tu-u-1. The lower bound is known, so the content is the upper bound.",
+   "known": "The lower bound is Ahmed–Schaal Thm 2.11. The diagonal case is Boza et al. 2019. The 2-colour analogue S(2;s,t)=st-t-1 is Robertson–Schaal. Exact values computed: (4,4,4..7), (4,5,5..7), (4,6,6), (5,5,5), (5,5,6), (6,6,6), and (4,4,8..10) in this paper. This paper gives only a Ramsey upper bound for Conjecture 2.",
+   "why": "OUR COMPUTATIONS (lazy SAT, earlier attempt; log in scratch/c029/schur.log). The formula holds, with UNSAT at N=stu-tu-u-1, for (4,4,8), (4,4,9), (4,4,12), (4,5,8), (4,6,7), (4,6,8), (4,7,7), (4,8,8), (5,5,7), (5,6,6), (5,6,7) and (5,7,7). Each run took at most 7 s and needed only about 50–250 refinement rounds, which points to short structural refutations. Attack: generalize the Boza et al. diagonal proof and the Robertson–Schaal 2-colour proof. Track the colour of 1 and of the forced multiples (s-1, (s-1)(t-1), ...), and read off the inductive structure from minimal unsatisfiable cores (mus.py).",
+   "status_check": "prior.py: nothing. Web search: no proof of the s≥4 case; 2604.11030 settles only the companion s=3 conjecture.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2604.14763",
+   "label": "Conjecture 1.1 (Dai–Zhang–Broersma–Zhang) (catalogue 2604.14763-01)",
+   "title": "Tight spectral conditions for the Hamiltonicity of K_{1,r}-free split graphs",
+   "url": "https://arxiv.org/abs/2604.14763",
+   "statement": "A split graph has V=K∪I with K a clique and I independent. For r≥3, a graph is K_{1,r}-free if no vertex has r pairwise nonadjacent neighbours. Conjecture: for every r≥3, every (r-1)-connected K_{1,r}-free split graph is Hamiltonian.",
+   "known": "r=3 is Renjith–Sadagopan; r=4 is Dai et al. Open for r≥5.",
+   "why": "The condition reduces to the bipartite graph B between K and I. Every I-vertex has degree ≥ r-1. Every K-vertex has at most r-1 I-neighbours. If a K-vertex has exactly r-1 I-neighbours, every other K-vertex meets that neighbourhood. Consequently |I|≤|K|, and the Hall conditions hold. G is Hamiltonian iff B has a subgraph with I-degrees 2 and K-degrees ≤2 that is a linear forest (or a Hamiltonian cycle of B when |I|=|K|). OUR SEARCH: SAT with double-lex symmetry breaking, CEGAR on these structures (scratch/c029/split.py). No counterexample for r=4 with |K|≤8; r=5 with |K|≤9, and |K|=10 with |I|≤6; r=6 with |K|≤9, and |K|=10 with |I|≤6. Attack for a proof: take a degree-constrained 2-matching, which exists by Hall, and merge or break its cycles using the intersecting-neighbourhood property of full K-vertices. This is an alternating-path argument as in Liu–Song–Zhang–Lai. The tight case |I|=|K| is an (r-1)-regular intersecting hypergraph whose incidence graph must be Hamiltonian.",
+   "status_check": "prior.py: two unrelated claw-free PRs. Web search: only the r=3,4 results and this paper; no general proof.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2605.01760",
+   "label": "Conjecture 3.1 (catalogue 2605.01760-02)",
+   "title": "Two-place Laplacian matching root integral variations are impossible",
+   "url": "https://arxiv.org/abs/2605.01760",
+   "statement": "LM(G,x)=sum over matchings M of (-1)^{|M|} prod_{v not covered by M}(x-d(v)); its roots λ_1..λ_n are real and nonnegative. Let G be connected, F a nonempty set of non-edges, and H=G+F. Multi-edge integral variation occurs if there are integers t_i≥0 with sum 2|F| such that, as multisets, {λ_i(H)} = {λ_i(G)+t_i}. Conjecture: for every connected G and every nonempty F, this never occurs.",
+   "known": "The case |F|=1 (patterns (2,0) and (1,1)) is proved in this paper, using power sums p_1, p_2 and a structural lemma from Wang–Cui–Cioabă. A computer check covers n≤9. Edge addition interlaces the roots.",
+   "why": "In an earlier attempt we found no candidate pairs for n≤8 and filtered n=10 down to 1413 near-candidates (logs in scratch/c029/orelm10.log). Attack: the power-sum identities p_1=2m and p_2=sum d^2+2m, plus p_3, give polynomial constraints on (t_i). Combine them with repeated interlacing over a chain G ⊂ G+e_1 ⊂ ... ⊂ H; each step moves each root by at most the gap. Try to show the largest root must grow by a non-integer amount.",
+   "status_check": "prior.py: nothing (partly rate-limited). Did not web-search beyond the paper itself.",
+   "tractability": 2,
+   "interest": 3,
+   "lean_difficulty": 8
+  }
+ ]
+}

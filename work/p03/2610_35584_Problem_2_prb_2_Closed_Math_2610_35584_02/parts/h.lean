@@ -93,6 +93,7 @@ lemma dct_aux {p : ℝ} (hp0 : 0 < p) {D : ℕ → X → ℂ} {g : X → ℝ≥0
         exact h9
   simpa using h4
 
+set_option maxHeartbeats 1000000 in
 theorem core_lp {p : ℝ} (hp : 1 ≤ p)
     {ψ : ℕ → X → ℂ} {G : ℕ → X → X →L[ℝ] ℂ} {ψ' : X → ℂ} {G' : X → X →L[ℝ] ℂ}
     (hψ : ∀ n, Measurable (ψ n)) (hG : ∀ n, Measurable (G n)) (hψ' : Measurable ψ')

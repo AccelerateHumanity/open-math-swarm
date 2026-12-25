@@ -1,0 +1,19 @@
+{
+ "statement": "Conjecture 5.12 = 1.11 of arXiv:2605.09601v2: (Q,W) a quiver with potential, Q without loops or 2-cycles, dim P(Q,W) < infinity. Then there is a mutation (a flip between lattices) mapping Tors(P(Q,W)) to a lattice isomorphic to Tors(P(mu_i(Q,W))). Tors(A) is the lattice of torsion classes of finitely generated left A-modules and mu_i is the Derksen-Weyman-Zelevinsky mutation at a vertex i. By the convention of Section 2 of the paper all posets are finite, so Tors(P(Q,W)) is finite.",
+ "verdict": "claimed_proof",
+ "confidence": 0.94,
+ "complete_argument": true,
+ "summary": "Proved for every vertex i, every field and possibly degenerate W, relying on cited theorems; not refereed or formalised. The mutation is the flip at the atom add S_i. Let D = D_fd(Gamma) for the complete Ginzburg algebra, U_0 its standard aisle, S = S_i. By Keller-Yang (Thm 3.2, Lemma 5.4) the standard aisle of the mutated algebra corresponds to U_1 = {X in U_0 : H^0 X in the left orthogonal of S}, with S'_i corresponding to S[1]. So Tors(Lambda') is the poset of aisles between U_1[1] and U_1, and Tors(Lambda) that of aisles between U_0[1] and U_0. S is 3-spherical; let t be its twist with t(S) = S[2]. Define phi(T) = U(T) if S is not in T, and phi(T) = t(U(T)) if S is in T. This gives order isomorphisms {S not in T} -> {S' in T'} and {S in T} -> {S' not in T'}. Key lemma: for a simple object R = S[m] of the heart K of any bounded t-structure, t maps the backward simple tilt of K at R onto the forward one (cohomology of the twist triangle). For S not in T and S in U, U covers T iff T is in U and the intersection of U with T-perp is add S. With the key lemma this holds iff phi(T) covers phi(U). So exactly the covers between the two sides are reversed, which is Definition 3.2. Both posets are lattices, so the flip is a mutation. The bijection and cover statement need no finiteness; the word flip does. Independent computer test on actual torsion classes: oriented n-cycle with W = cycle^m, (n,m) = (3,1),(3,2),(3,3),(4,1),(4,2),(5,1), including mutated quivers with 2-cycles; the flip is isomorphic to Tors of the mutated algebra in all six cases. Quoted, not reproved: Keller-Yang, the 3-Calabi-Yau property, Seidel-Thomas twists, HRS tilting; the last two are cited from memory. Prior-art search found no resolution, but two GitHub queries were rate-limited and Zenodo, the Palomar registry and Semantic Scholar were unreachable.",
+ "references": [
+  "K. Nagano, Flip of lattices, arXiv:2605.09601v2",
+  "B. Keller, D. Yang, Derived equivalences from mutations of quivers with potential, arXiv:0906.0761",
+  "H. Derksen, J. Weyman, A. Zelevinsky, Quivers with potentials and their representations I, arXiv:0704.0649",
+  "P. Seidel, R. Thomas, Braid group actions on derived categories of coherent sheaves, Duke Math. J. 108 (2001) (from memory)",
+  "D. Happel, I. Reiten, S. Smalo, Tilting in abelian categories and quasitilted algebras, Mem. AMS 120 (1996) (from memory)",
+  "A. Beligiannis, I. Reiten, Homological and homotopical aspects of torsion theories, Mem. AMS 188 (2007) (from memory)"
+ ],
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p03/2605_09601_Conjecture_5_12_Conjecture_1_11_catalogue_2605_09601_02_05/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p03/2605_09601_Conjecture_5_12_Conjecture_1_11_catalogue_2605_09601_02_05/writeup.md",
+ "next_step": "Independent review of Section 2 (Lemmas 1-3) and of the use of Keller-Yang Lemma 5.4. The Lean draft holds only the statement and compiles; a formal proof would need Ginzburg dg algebras or a direct module-theoretic argument through Derksen-Weyman-Zelevinsky mutation of representations."
+}
