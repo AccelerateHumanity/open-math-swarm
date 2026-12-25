@@ -1,5 +1,5 @@
 """Exact verification (Z[zeta_5, i] arithmetic, no floating point) of the order-1500 counterexample
-   G = 5^{1+2}_+ : Dic3.   Also writes the tables used in the Lean file (--tables)."""
+   G = 5^{1+2}_+ : Dic3."""
 import itertools, sys
 p=5
 # --- ring Z[zeta5,i]: 8-tuples (re coeffs of 1,z,z^2,z^3 ; im coeffs)

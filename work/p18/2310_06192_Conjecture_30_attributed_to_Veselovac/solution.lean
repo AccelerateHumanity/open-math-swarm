@@ -148,12 +148,12 @@ lemma closed {s : ℕ} (hs : s ∈ reach) (u v : Fin 7) (hu : 1 ≤ dig s u) (hv
   rw [List.all_eq_true] at h2
   have h3 := h2 v (List.mem_finRange v)
   simp only [Bool.or_eq_true, Bool.not_eq_true', Bool.and_eq_false_iff, Bool.and_eq_true,
-    List.any_eq_true, List.all_eq_true, Nat.beq_eq, Nat.ble_eq] at h3
+    List.any_eq_true, List.all_eq_true, Nat.beq_eq] at h3
   rcases h3 with h3 | ⟨⟨t, ht, e⟩, h4⟩
   · exfalso
-    have a1 : Nat.ble 1 (dig s u) = true := Nat.ble_eq.2 hu
-    have a2 : Nat.ble 1 (dig s v) = true := Nat.ble_eq.2 hv
-    have a3 : Nat.beq (tab u v) (dig s u) = true := Nat.beq_eq.2 hd
+    have a1 : Nat.ble 1 (dig s u) = true := by rw [Nat.ble_eq]; exact hu
+    have a2 : Nat.ble 1 (dig s v) = true := by rw [Nat.ble_eq]; exact hv
+    have a3 : Nat.beq (tab u v) (dig s u) = true := by rw [Nat.beq_eq]; exact hd
     simp [a1, a2, a3] at h3
   · subst e
     exact ⟨ht, fun i => h4 i (List.mem_finRange i)⟩
@@ -173,10 +173,10 @@ lemma invariant (C : Fin 7 → ℕ)
     rw [h2 i]
     by_cases e : i = u
     · subst e; simp
-    · rw [Function.update_of_ne e, if_neg e]
+    · rw [Function.update_of_ne e, ite_eq_right e]
       by_cases e' : i = v
       · subst e'; simp [hC]
-      · rw [Function.update_of_ne e', if_neg e', hC]
+      · rw [Function.update_of_ne e', ite_eq_right e', hC]
 
 /-- The conjecture as printed is false: `T_2` cannot be stacked onto its root. -/
 theorem solution : ¬ Statement := by

@@ -72,7 +72,7 @@ the ratio s/Gamma_e has infimum 0 over finite groups, and no bound s >= c Gamma_
 
 ## Verification
 
-* **Lean 4.** `solution.lean` proves `theorem solution : ¬ Statement`, together with
+* **Lean 4.** `solution.lean` (accepted by the project checker, id `own_arXiv_2406_06036_Conjecture_1_1_751820f6`, standard axioms only) proves `theorem solution : ¬ Statement`, together with
   `degreeSum_G : degreeSum G = 192` and `tableSum_G : tableSum G = 184`, for the order-1500 group.
   The proof does not use the derivation above. It writes the 32 representations as explicit matrices
   over Z[zeta_5, i] (with 1/5), checks that each character has norm 1, and gets completeness from

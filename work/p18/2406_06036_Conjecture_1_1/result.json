@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2406.06036, Conjecture 1.1: for every finite group G, s(G) >= Gamma_e(G), and s(G) = Gamma_e(G) if and only if G is abelian; s(G) is the sum of all entries of the complex character table, Gamma_e(G) the sum of the degrees of the irreducible characters.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False. For G = 5^{1+2}_+ : Dic3 of order 1500 (Dic3 of order 12 inside SL(2,5), trivial on the centre), s(G)=184 < 192=Gamma_e(G). General formula: if H in SL(2,5) has order prime to 5 (so it acts freely on the 24 nonzero vectors, with k=24/|H| orbits), S=s(H), D=Gamma_e(H), then G=5^{1+2}:H has s(G)=5S+120+k(D-1) and Gamma_e(G)=21D+24. Dic3: S=10, D=8, k=2. H=SL(2,3) (S=14, D=12, k=1) confirms the scout's order-3000 example, 201 < 276. Proof: Irr(G) consists of Irr(H), k induced characters of degree |H|, and W_c*lambda for the 4 nontrivial central characters c; s is the sum over chi of the number of constituents of chi*conj(chi), and |W_c|^2 = 1 + sum of the induced characters. Direct powers make s/Gamma_e arbitrarily small. Checked in Lean (accepted, with exact values 184 and 192), by exact cyclotomic arithmetic, and by GAP's own character tables. Not settled: whether 1500 is the least order (only a partial search of orders 200-420, skipping nilpotent groups and orders 320 and 384), and whether equality can hold for a nonabelian group. No prior proof or counterexample found; Zenodo, Palomar, Semantic Scholar and Fields' 1975 paper could not be opened or were not opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2406_06036_Conjecture_1_1_751820f6",
+ "lean_mode": "disproof",
+ "lean_path": "work/p18/2406_06036_Conjecture_1_1/solution.lean",
+ "writeup_path": "work/p18/2406_06036_Conjecture_1_1/writeup.md",
+ "references": [
+  "A. Ayyer, H. K. Dey, D. Paul, arXiv:2406.06036",
+  "K. L. Fields (1975), as cited there; not opened",
+  "I. M. Isaacs, Character Theory of Finite Groups (standard results, quoted from memory)"
+ ],
+ "next_step": "Independent review of the Lean Statement against the paper; optionally search orders 201-1499 completely for a smaller counterexample."
+}
