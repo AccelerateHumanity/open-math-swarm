@@ -1,0 +1,14 @@
+{
+ "statement": "For every eps>0 there is M=M(eps)>0 such that for every n-vertex graph G with e(G)>=M n and S a uniformly random vertex subset (each vertex independently with probability 1/2), with high probability |maxcut(G[S])/e(G[S]) - maxcut(G)/e(G)| <= eps. (Zhao's original question, as reported by Bei-Wu: is the max-cut fraction preserved whenever e(G_N)/v(G_N) -> infinity?)",
+ "verdict": "already_solved",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Solved affirmatively by Xiaohui Bei and Wenhao Wu, 'The Optimizer's Windfall: Bounding Hindsight Gain under Random Restrictions', arXiv:2611.03468v1 (2 Nov 2026, preprint), Theorem 5, Theorem 11, Corollary 6.1 ('Zhao's question') and Remark 6.4: the max-cut fraction is preserved with probability tending to 1 whenever p*e(G)/v(G) -> infinity; at p=1/2 the error is O(sqrt(log rho/rho)) with failure probability <= 4 rho^-3, rho=e(G)/n. I read the relevant sections. I had also derived the key bound 0 <= E mc(G[S]) - mc(G)/4 <= (3/16)sqrt(2mn) before opening the paper, by the same type of argument (convex projection onto the cube, then Rademacher contraction); the proof is in the writeup and the bound held in exact computation on 153 graphs with 3 to 9 vertices. No novelty is claimed. CAUTION on the reading: if 'with high probability' means failure probability -> 0 as n -> infinity with M depending only on eps, the statement is trivially false, because boundedly many hubs are all missed by S with constant probability (e.g. K_{k,m} plus a triangle). Route C was formalizing a disproof of that reading; it does not answer Zhao's question negatively and should not be published as a disproof of it. Not opened: Zenodo, Semantic Scholar, Palomar, the 2019 Oberwolfach report; several GitHub searches were rate-limited.",
+ "lean_status": "none",
+ "references": [
+  "X. Bei, W. Wu, The Optimizer's Windfall: Bounding Hindsight Gain under Random Restrictions, arXiv:2611.03468v1 (Theorem 5, Theorem 11, Corollary 6.1, Remark 6.4)",
+  "L. Gishboliner, A. Shapira, Polynomial Property Testing, arXiv:2508.16878, Problem 2.10"
+ ],
+ "writeup_path": "/home/user/open-math-swarm/work/r08/2508_16878_Problem_2_10_raised_by_Yufei_Zhao_stated_in_this_survey_routeB/writeup.md",
+ "next_step": "Mark the problem as solved by Bei-Wu. Check that Route C's Lean disproof is labelled only as a refutation of the literal fixed-M, n->infinity reading, or is not published."
+}

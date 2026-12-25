@@ -1,0 +1,12 @@
+{
+ "statement": "For every eps>0 there is M=M(eps)>0 such that for every n-vertex G with e(G)>=Mn and S a random half-subset (each vertex independently w.p. 1/2), w.h.p. |maxcut(G[S])/e(G[S]) - maxcut(G)/e(G)| <= eps (Gishboliner-Shapira survey arXiv:2508.16878, Problem 2.10, raised by Yufei Zhao).",
+ "verdict": "already_solved",
+ "confidence": 0.9,
+ "complete_argument": true,
+ "summary": "Intended question (failure probability -> 0 as e(G)/n -> infinity) answered affirmatively by X. Bei and W. Wu, arXiv:2611.03468v1, Theorem 5 / Corollary 6.1 / Remark 6.4 (error O(sqrt(log rho/rho)), failure prob <= 4 rho^-3 at p=1/2). Read the statements, not the full proofs. Route B found the same reference. The literal reading (M depending only on eps, prob -> 1 as n -> infinity) is trivially false: K_{k,L} with k=ceil(M)+1 plus a disjoint triangle; with probability >= 2^-(k+3), independent of n, S misses all hubs and contains the triangle, giving density 2/3 vs >= 11/12. Formalized and compiling without sorry in solution.lean (not submitted, to avoid publishing a misleading 'disproof').",
+ "lean_status": "none",
+ "references": ["X. Bei, W. Wu, The Optimizer's Windfall: Bounding Hindsight Gain under Random Restrictions, arXiv:2611.03468v1, Thm 5, Cor 6.1, Remark 6.4", "L. Gishboliner, A. Shapira, Polynomial Property Testing, arXiv:2508.16878, Problem 2.10"],
+ "writeup_path": "/home/user/open-math-swarm/work/r08/2508_16878_Problem_2_10_raised_by_Yufei_Zhao_stated_in_this_survey_routeA/writeup.md",
+ "lean_path": "/home/user/open-math-swarm/work/r08/2508_16878_Problem_2_10_raised_by_Yufei_Zhao_stated_in_this_survey_routeA/solution.lean",
+ "next_step": "Mark as solved by Bei-Wu; if the literal-reading Lean disproof (here or Route C) is published, label it clearly as refuting only the fixed-M, n->infinity reading."
+}
