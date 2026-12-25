@@ -91,6 +91,12 @@ Prior art: no published refutation was found with web search and the project's l
 Semantic Scholar, MathSciNet and MathOverflow could not be opened from this machine, and some GitHub searches were refused
 by the rate limit. The non-normality of CAG_n was already known (Huang and Huang), but that paper predates the conjecture.
 
+## Correction (December 25, 2026): not first
+
+O. Habineza, E. Mwambene, 'On automorphism groups of the conjugacy class type Cayley graphs on the symmetric and alternating groups', Quaestiones Mathematicae 48 (2025), 1733-1751, Theorem 4, https://doi.org/10.2989/16073606.2025.2544235 ; also M. Cao, B. Lv, B. Xia, https://arxiv.org/abs/2609.21679
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - J. Pan, arXiv:2407.19745.
