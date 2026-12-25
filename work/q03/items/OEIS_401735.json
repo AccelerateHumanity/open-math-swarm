@@ -1,0 +1,18 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/401735.lean",
+   "target": "OeisA401735.color_le_diagonal_max",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "No proof or counterexample. The formal statement matches the quoted conjecture and has no edge-case flaw. A full-table C++ computation (not Lean-checked) finds no violation for 0 <= y < x <= 31999. For each color c from 18 to 32, the first off-diagonal row containing c comes at least 587 rows and about 8% after the first diagonal row containing c. Elementary facts: T is symmetric; T(x,x) = mex{T(y,y) : y<x, T(x,y)=T(y,y)}; so T(x,x)=c+1 forces T(x,y)=T(y,y)=c for some y<x. That bounds the first off-diagonal occurrence from above, while the conjecture needs a lower bound. Prior art: none found with web search, the current formal-conjectures main branch and the local arXiv lookup. GitHub issue and pull request searches were rate-limited, and OEIS, Zenodo and Palomar could not be opened.",
+   "references": [
+    "https://oeis.org/A401735 (not opened; cited in the Lean file)"
+   ],
+   "next_step": "Repeat the GitHub issue and pull request search. A proof needs a mechanism showing that a color c >= 1 always reaches the diagonal before any off-diagonal cell; a counterexample needs x >= 32000.",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/OEIS/401735.md"
+  }
+ ]
+}
