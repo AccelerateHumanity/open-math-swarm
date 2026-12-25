@@ -6,3 +6,7 @@
 - Reachable: github.com, storage.googleapis.com
 - GitHub's search API gave a secondary rate limit error at the start, so some lookups may be incomplete
 - Workflow tool: available
+- Checker: all 9 test cases as expected (157 s, run next to the agents)
+- Agents at once: 8 (the script's limit); CPU load stays below 3, so the limit is the script's scheduler and not the machine
+- GitHub: GraphQL is refused here and the REST search (30 requests a minute, shared by the whole account) was over its limit, so many issue searches in this slice did not run. `cloud/prior.py` was changed on this machine only: one search at a time, a shared pause after a refusal, and a clear NOT SEARCHED when it gives up
+- Instead of the search: all 8,451 pull request heads of google-deepmind/formal-conjectures were fetched with git, and `prior.py --name` lists those that touch the problem file

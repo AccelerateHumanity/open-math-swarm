@@ -31,11 +31,12 @@ for h,m in factor_list(R)[1]:
     P=Poly(h,s); rr=[r.evalf(15) for r in P.real_roots()]; print('deg',P.degree(),'mult',m,rr[:12])
     if any(abs(r-(u0+v0))<1e-5 for r in rr): G=P
 print('minpoly of s:',G)
+from flint import nmod_poly
 def cyc(P):
-    seen={}
+    seen={}; co=[int(z) for z in P.all_coeffs()][::-1]
     for pr in primerange(5,1100):
-        if P.LC()%pr==0: continue
-        F=factor_list(P.set_modulus(pr))[1]
+        if co[-1]%pr==0: continue
+        F=nmod_poly([z%pr for z in co],pr).factor()[1]
         if all(m==1 for _,m in F): seen.setdefault(tuple(sorted(g.degree() for g,_ in F)),pr)
     return seen
 Z=cyc(G); d=G.degree(); print('irred',Z.get((d,)),'big prime cycle',[(k,q) for k,q in Z.items() if (k[-1],d) in ((17,20),(23,27))][:4],'(1,d-1)',Z.get((1,d-1)))
