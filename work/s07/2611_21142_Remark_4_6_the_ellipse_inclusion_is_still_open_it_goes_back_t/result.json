@@ -1,0 +1,5 @@
+{"statement":"For every n >= 1, every complex solution z of det(A(P_n) - z I) = F_{n+1} satisfies (Re z)^2/5 + (Im z)^2 <= 1.",
+"verdict":"claimed_proof","confidence":0.97,"complete_argument":true,
+"summary":"Put N=n+1, -z=2cos(s+it): sin(N theta)=F_N sin(theta). If |t|>log(phi), then cosh(Nt)>F_N cosh t and sinh(Nt)>F_N sinh t, so real and imaginary parts give sin^2(Ns)+cos^2(Ns) < sin^2 s+cos^2 s, a contradiction. Hence |t|<=log(phi), which is the ellipse. Largely implied by Wang-Zhang arXiv:1703.04243 Thm 4.8 with the minimum principle (all n except n=2), though no source found draws the conclusion. The writeup also has a sharp criterion for general unimodular omega (not formalized): always true for n odd; for n even true for all omega iff |U_n(i kappa/a)| >= n+1.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2611_21142_Remark_4_6_d5df62b3","lean_path":"solution.lean","writeup_path":"writeup.md",
+"references":["arXiv:2611.21142","arXiv:2510.02008","arXiv:2201.08490","arXiv:1703.04243","github.com/kolinhuang0427/open-math-results (Conj. 5.4 refuted)","github.com/the-omega-institute/trureturing issue 45422"]}

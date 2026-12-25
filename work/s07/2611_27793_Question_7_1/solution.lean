@@ -54,7 +54,8 @@ lemma ladder {α : Type} [DecidableEq α] (m : ℕ) :
   induction m with
   | zero =>
     intro S f g hc _ _ y hy
-    rw [Finset.card_eq_zero.mp (by simpa using hc)] at hy
+    have hS : S = ∅ := Finset.card_eq_zero.mp (by simpa using hc)
+    rw [hS] at hy
     simp at hy
   | succ m ih =>
     intro S f g hc hf hg y hy
@@ -222,13 +223,20 @@ lemma extend {α : Type} [DecidableEq α] [Fintype α] (hα : Even (Fintype.card
     push Not at h0
     obtain ⟨a, ha⟩ := h0
     have hpar : Even (Finset.univ.filter fun x => f x = x).card := by
-      have h1 : Even (Finset.univ.filter fun x => ¬ f x = x).card := by
-        apply Finset.card_involution_even (fun x _ => f x) <;> sorry
-      have h2 := Finset.card_filter_add_card_filter_not (s := (Finset.univ : Finset α))
-        (fun x => f x = x)
-      rw [Finset.card_univ] at h2
-      rw [← h2] at hα
-      exact (Nat.even_add.1 hα).2 h1
+      have hit : (⇑f)^[2 ^ 1] = id := by
+        funext x
+        simp [hff]
+      haveI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+      have h1 := Equiv.Perm.card_fixedPoints_modEq (p := 2) (n := 1) hit
+      have h2 : Fintype.card (Function.fixedPoints ⇑f) =
+          (Finset.univ.filter fun x => f x = x).card := by
+        rw [← Set.toFinset_card]
+        congr 1
+        ext x
+        simp [Function.mem_fixedPoints, Function.IsFixedPt]
+      rw [h2] at h1
+      rw [Nat.even_iff] at hα ⊢
+      exact h1.symm.trans hα
     have hain : a ∈ Finset.univ.filter fun x => f x = x := by simp [ha]
     have h1lt : 1 < (Finset.univ.filter fun x => f x = x).card := by
       have := Finset.card_pos.2 ⟨a, hain⟩
@@ -279,7 +287,7 @@ def H₀ : SimpleGraph (ZMod 7 × ZMod 2) where
 instance : DecidableRel H₀.Adj := fun u v => by unfold H₀; infer_instance
 
 lemma H₀_connected : H₀.Connected := by
-  haveI : Nonempty (ZMod 7 × ZMod 2) := ⟨0⟩
+  have : Nonempty (ZMod 7 × ZMod 2) := ⟨0⟩
   refine ⟨fun u v => ?_⟩
   have h : ∀ u v : ZMod 7 × ZMod 2, ∃ w, H₀.Adj u w ∧ H₀.Adj w v := by decide +kernel
   obtain ⟨w, h1, h2⟩ := h u v
@@ -289,7 +297,9 @@ lemma H₀_transitive : IsVertexTransitive H₀ := by
   intro u v
   refine ⟨⟨Equiv.addRight (v - u), ?_⟩, by simp⟩
   intro a b
-  simp [H₀]
+  change H₀.Adj (a + (v - u)) (b + (v - u)) ↔ H₀.Adj a b
+  unfold H₀
+  simp only [add_sub_add_right_eq_sub]
 
 lemma H₀_edges : H₀.edgeSet.ncard = 70 := by
   rw [← SimpleGraph.coe_edgeFinset, Set.ncard_coe_finset]
@@ -347,7 +357,7 @@ lemma contained {f g : Equiv.Perm (Fin 14)} (hf : f * f = 1) (hg : g * g = 1) :
     rcases h with h | ⟨h, h' | h'⟩ <;> simp only at h
     · subst h
       revert k1 k4
-      cases r <;> cases s <;> simp <;> decide
+      cases r <;> cases s <;> simp
     · simp only at h'; subst h; subst h'
       exact k3 ⟨by push_cast; ring, by simp⟩
     · simp only at h'; subst h; subst h'
@@ -385,7 +395,44 @@ lemma contained {f g : Equiv.Perm (Fin 14)} (hf : f * f = 1) (hg : g * g = 1) :
 
 /-- There are more than `2^21` involutions of a 14-element set. -/
 lemma many : 2 ^ 21 < (Finset.univ.filter fun f : Equiv.Perm (Fin 14) => f * f = 1).card := by
-  sorry
+  let A : ℕ → Finset (Equiv.Perm (Fin 14)) := fun k =>
+    Finset.univ.filter fun f => f.cycleType = Multiset.replicate k 2
+  have hA : ∀ k, 1 ≤ k → 2 * k ≤ 14 →
+      (A k).card = Nat.factorial 14 / (Nat.factorial (14 - 2 * k) * 2 ^ k * Nat.factorial k) := by
+    intro k hk hk2
+    have h := Equiv.Perm.card_of_cycleType (Fin 14) (Multiset.replicate k 2)
+    rw [if_pos ⟨by simp; omega, fun a ha => (Multiset.eq_of_mem_replicate ha).ge⟩] at h
+    have hf : (Multiset.replicate k 2).toFinset = {2} := by
+      rw [Multiset.toFinset_replicate, if_neg (by omega)]
+    rw [hf] at h
+    simp only [Finset.prod_singleton, Multiset.count_replicate_self, Multiset.sum_replicate,
+      Multiset.prod_replicate, Fintype.card_fin, smul_eq_mul] at h
+    rw [mul_comm k 2] at h
+    convert h using 2
+  have hdisj : ((Finset.Icc 4 7 : Finset ℕ) : Set ℕ).PairwiseDisjoint A := by
+    intro i _ j _ hij
+    refine Finset.disjoint_left.2 fun f h1 h2 => hij ?_
+    have h3 : f.cycleType = Multiset.replicate i 2 := by simpa [A] using h1
+    have h4 : f.cycleType = Multiset.replicate j 2 := by simpa [A] using h2
+    simpa using congrArg Multiset.card (h3.symm.trans h4)
+  have hsub : (Finset.Icc 4 7).biUnion A ⊆
+      Finset.univ.filter fun f : Equiv.Perm (Fin 14) => f * f = 1 := by
+    intro f hf
+    obtain ⟨k, _, hk⟩ := Finset.mem_biUnion.1 hf
+    have h3 : f.cycleType = Multiset.replicate k 2 := by simpa [A] using hk
+    have h4 : f ^ 2 = 1 := by
+      rw [← orderOf_dvd_iff_pow_eq_one, ← Equiv.Perm.lcm_cycleType, h3, Multiset.lcm_dvd]
+      intro b hb
+      rw [Multiset.eq_of_mem_replicate hb]
+    simpa [pow_two] using h4
+  refine lt_of_lt_of_le ?_ (Finset.card_le_card hsub)
+  rw [Finset.card_biUnion hdisj]
+  have hs : (Finset.Icc 4 7 : Finset ℕ) = {4, 5, 6, 7} := by decide
+  rw [hs, Finset.sum_insert (by decide), Finset.sum_insert (by decide),
+    Finset.sum_insert (by decide), Finset.sum_singleton,
+    hA 4 (by norm_num) (by norm_num), hA 5 (by norm_num) (by norm_num),
+    hA 6 (by norm_num) (by norm_num), hA 7 (by norm_num) (by norm_num)]
+  norm_num [Nat.factorial]
 
 theorem solution : ¬ Statement := by
   classical
@@ -407,7 +454,10 @@ theorem solution : ¬ Statement := by
   have h3 : ((2 : ℝ) ^ 21) < F.card := by exact_mod_cast hcard
   have h4 : Nat.choose 14 2 = 91 := by decide
   rw [h4, div_le_iff₀ (by positivity)] at h2
-  norm_num at h2 h3
-  linarith
+  have h5 : (2 : ℝ) ^ (-((70 : ℕ) : ℤ)) * 2 ^ 91 = 2 ^ 21 := by
+    rw [zpow_neg, zpow_natCast]
+    norm_num
+  rw [h5] at h2
+  exact absurd h2 (not_le.2 h3)
 
 end Swarm

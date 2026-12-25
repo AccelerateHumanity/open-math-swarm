@@ -7,7 +7,10 @@ int main(int argc,char**argv){
   mt19937 rng(seed);
   vector<int> D; for(int d=m;d<=L;d++) if(L%d==0) D.push_back(d);
   int k=D.size(); vector<int> a(k); vector<int> c(L,0); vector<long long> w(L,1);
-  for(int i=0;i<k;i++){a[i]=rng()%D[i]; for(int x=a[i];x<L;x+=D[i]) c[x]++;}
+  // greedy initialisation in increasing order of modulus, ties and near-ties broken at random
+  for(int i=0;i<k;i++){int d=D[i]; vector<int> g(d,0); for(int x=0;x<L;x++) if(!c[x]) g[x%d]++;
+    int mx=*max_element(g.begin(),g.end()); int tol=max(1,L/(25*d)); vector<int> cand; for(int r=0;r<d;r++) if(g[r]>=mx-tol) cand.push_back(r);
+    a[i]=cand[rng()%cand.size()]; for(int x=a[i];x<L;x+=d) c[x]++;}
   // uncovered set maintained
   vector<int> pos(L,-1), U; auto add=[&](int x){pos[x]=U.size();U.push_back(x);}; auto rem=[&](int x){int p=pos[x];int y=U.back();U[p]=y;pos[y]=p;U.pop_back();pos[x]=-1;};
   for(int x=0;x<L;x++) if(!c[x]) add(x);
