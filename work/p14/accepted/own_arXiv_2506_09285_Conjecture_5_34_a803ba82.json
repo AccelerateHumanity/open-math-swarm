@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_2506_09285_Conjecture_5_34_a803ba82",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2506.09285, Conjecture 5.34"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2506_09285_Conjecture_5_34_a803ba82 (11s)\nwarning: Swarm/Cown_arXiv_2506_09285_Conjecture_5_34_a803ba82.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2506_09285_Conjecture_5_34_a803ba82:irArts\nwarning: Swarm/Cown_arXiv_2506_09285_Conjecture_5_34_a803ba82.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (K : Type) [inst : Field K] [CharZero K] (n : Nat),\\n  instLENat.le 2 n →\\n    Even n →\\n      ∀ (d : Fin n → Fin n → K),\\n        (∀ (i j : Fin n), instLTFin.lt i j → Ne (d i j) 0) → Swarm.IsDixmier K (Swarm.CSD K n d)\",\"Swarm.IsDixmier : (K : Type u_1) → [inst : Field K] → (A : Type u_2) → [inst_1 : Ring A] → [Algebra K A] → Prop := fun K [Field K] A [Ring A] [Algebra K A] => ∀ (φ : AlgHom K A A), Function.Bijective (AlgHom.funLike.coe φ)\",\"Swarm.CSD : (K : Type u_1) → [Field K] → (n : Nat) → (Fin n → Fin n → K) → Type u_1 := fun K [Field K] n d => RingQuot (Swarm.CSDRel K n d)\",\"Swarm.CSDRel : (K : Type u_1) →\\n  [inst : Field K] → (n : Nat) → (Fin n → Fin n → K) → FreeAlgebra K (Fin n) → FreeAlgebra K (Fin n) → Prop := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (K : Type) [inst : Field K] [CharZero K] (n : Nat),\n  instLENat.le 2 n →\n    Even n →\n      ∀ (d : Fin n → Fin n → K),\n        (∀ (i j : Fin n), instLTFin.lt i j → Ne (d i j) 0) → Swarm.IsDixmier K (Swarm.CSD K n d)",
+   "Swarm.IsDixmier : (K : Type u_1) → [inst : Field K] → (A : Type u_2) → [inst_1 : Ring A] → [Algebra K A] → Prop := fun K [Field K] A [Ring A] [Algebra K A] => ∀ (φ : AlgHom K A A), Function.Bijective (AlgHom.funLike.coe φ)",
+   "Swarm.CSD : (K : Type u_1) → [Field K] → (n : Nat) → (Fin n → Fin n → K) → Type u_1 := fun K [Field K] n d => RingQuot (Swarm.CSDRel K n d)",
+   "Swarm.CSDRel : (K : Type u_1) →\n  [inst : Field K] → (n : Nat) → (Fin n → Fin n → K) → FreeAlgebra K (Fin n) → FreeAlgebra K (Fin n) → Prop := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

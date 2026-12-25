@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2510.24280",
+   "label": "Conjecture 17",
+   "title": "Tie-breaking in self interest cumulative subtraction games",
+   "url": "https://arxiv.org/abs/2510.24280",
+   "statement": "Game: S is a finite non-empty set of positive integers, h >= 0 a heap. Two players alternate; the mover removes s in S with s <= h and adds s to his own total; play ends when no move exists. A convention X is a pair (type of mover, type of other player), each type F (friendly) or A (antagonistic); d(X) is the swapped pair. Outcome o_X(h) = (o1_X(h), o2_X(h)) = (total of mover, total of other): both are 0 if h < min S; otherwise o1_X(h) = max{ s + o2_{d(X)}(h-s) : s in S, s <= h } and o2_X(h) = o1_{d(X)}(h-s*), where among the maximising s a mover of type F takes s* making o1_{d(X)}(h-s*) largest and a mover of type A smallest. FvF, AvF, FvA, AvA list Alice's type (Alice starts) first. Conjecture 17: For any S and any two tie-breaking conventions X, Y, the discrepancies are bounded, i.e. there is a constant C(S) with |oi_X(h) - oi_Y(h)| <= C(S) for all h >= 0 and i = 1, 2.",
+   "known": "The paper offers only experiments. My run: 4000 random sets (2 to 7 elements, max S < 48), heaps up to 6M^2+20M with M = max S: every discrepancy from AvA stayed below 0.32 M.",
+   "why": "I have a short proof sketch, to be checked. Let m = min S, M = max S. The game ends only at a heap below m, so o1+o2 >= h-m+1. By induction each player gets at least what the strategy 'always take M while possible' guarantees; against it the opponent gets at most about 2M more. So every oi_X(h) lies within O(M) of h/2, for every convention, and all discrepancies are O(M). It also gives eventual periodicity of o_X(h) - h/2 (finitely many states), hence part of Problem 2.",
+   "status_check": "prior.py --arxiv 2510.24280 with two phrasings: one tracker hit, Open Math Agents pull 24493. I read its Lean statement and proof files: they disprove only Conjecture 4 (S={3,5,12,16,30}, heap 83) and do not treat this statement. WebSearch (title, content, authors, follow-up): nothing that settles it. The authors announce a paper 'Discrepancies in various 2-player self-interest cumulative subtraction games' (Kulkarni, Larsson) as in preparation; it may cover this statement; I did not find it. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 9.5,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2510.24280",
+   "label": "Problem 6",
+   "title": "Tie-breaking in self interest cumulative subtraction games",
+   "url": "https://arxiv.org/abs/2510.24280",
+   "statement": "Game: S is a finite non-empty set of positive integers, h >= 0 a heap. Two players alternate; the mover removes s in S with s <= h and adds s to his own total; play ends when no move exists. A convention X is a pair (type of mover, type of other player), each type F (friendly) or A (antagonistic); d(X) is the swapped pair. Outcome o_X(h) = (o1_X(h), o2_X(h)) = (total of mover, total of other): both are 0 if h < min S; otherwise o1_X(h) = max{ s + o2_{d(X)}(h-s) : s in S, s <= h } and o2_X(h) = o1_{d(X)}(h-s*), where among the maximising s a mover of type F takes s* making o1_{d(X)}(h-s*) largest and a mover of type A smallest. FvF, AvF, FvA, AvA list Alice's type (Alice starts) first. Problem 6: Is it true that no player can have a positive discrepancy by going from AvF or FvA to AvA? That is, is oi_AvA(h) <= oi_X(h) for all S, h, i in {1,2} and X in {AvF, FvA}?",
+   "known": "The authors say experiments point to yes. For |S| = 2 (max S <= 120, heaps to 1200) and |S| = 3 (max S <= 95, heaps to 1500) I found no violation.",
+   "why": "The answer is NO by my computation (two independent programs): S = {3,5,17,25}, h = 166 gives AvF = (85,80), AvA = (85,81), so the second player gains 1. (FvF = FvA = (85,81).) Next: verify in Lean by evaluating the recursion to 166, and look for the least example. The harder rest is whether it holds for |S| = 3.",
+   "status_check": "prior.py --arxiv 2510.24280 with two phrasings: one tracker hit, Open Math Agents pull 24493. I read its Lean statement and proof files: they disprove only Conjecture 4 (S={3,5,12,16,30}, heap 83) and do not treat this statement. WebSearch (title, content, authors, follow-up): nothing that settles it. The authors announce a paper 'Discrepancies in various 2-player self-interest cumulative subtraction games' (Kulkarni, Larsson) as in preparation; it may cover this statement; I did not find it. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar (blocked). This counterexample was found in this scouting run.",
+   "tractability": 10,
+   "interest": 3,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2502.21294",
+   "label": "Conjecture 3",
+   "title": "Extremal Betti Numbers and Persistence in Flag Complexes",
+   "url": "https://arxiv.org/abs/2502.21294",
+   "statement": "For a graph G let X(G) be its flag (clique) complex and b1(G) = dim H_1(X(G)) over a field. Let G(n,m) be the set of graphs with n vertices and m edges. Conjecture 3: if G is in G(n,m) and b1(G) = max{ b1(H) : H in G(n,m) }, then G contains a complete bipartite spanning subgraph (equivalently, the complement of G is disconnected).",
+   "known": "The paper gives one supporting example (n=8, m=21). I enumerated all graphs with n <= 9.",
+   "why": "False as stated. Trivially for few edges: n=5, m=4, the 4-cycle plus an isolated vertex is the unique maximiser. Also false above the Turan number floor(n^2/4), which is the range the authors seem to have in mind: n=7, m=14, edges 01 03 04 15 16 23 24 25 26 35 36 45 46 56 has b1=2, the maximum over all 65 such graphs (checked twice over F2), and its complement (edges 02 05 06 12 13 14 34) is connected. More failures: (n,m) = (8,20), (9,22), (9,25), (9,27). Next: a Lean proof of one example, and the right repaired statement: in my data SOME maximiser with m >= floor(n^2/4) always contains such a subgraph.",
+   "status_check": "prior.py --arxiv 2502.21294: one tracker hit, Open Math Agents pull 73930; its Lean statement file is the known Theorem 10 (the Turan bound for a single graph), not this conjecture. WebSearch by content, title and authors found only the paper itself (SoCG 2025). GitHub issue search was rate-limited; Zenodo, Palomar and Semantic Scholar are blocked, so not searched. The counterexamples were found in this scouting run.",
+   "tractability": 10,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2510.24280",
+   "label": "Conjecture 15",
+   "title": "Tie-breaking in self interest cumulative subtraction games",
+   "url": "https://arxiv.org/abs/2510.24280",
+   "statement": "Game: S is a finite non-empty set of positive integers, h >= 0 a heap. Two players alternate; the mover removes s in S with s <= h and adds s to his own total; play ends when no move exists. A convention X is a pair (type of mover, type of other player), each type F (friendly) or A (antagonistic); d(X) is the swapped pair. Outcome o_X(h) = (o1_X(h), o2_X(h)) = (total of mover, total of other): both are 0 if h < min S; otherwise o1_X(h) = max{ s + o2_{d(X)}(h-s) : s in S, s <= h } and o2_X(h) = o1_{d(X)}(h-s*), where among the maximising s a mover of type F takes s* making o1_{d(X)}(h-s*) largest and a mover of type A smallest. FvF, AvF, FvA, AvA list Alice's type (Alice starts) first. Zero-sum value: ozs(x) = max{ s - ozs(x-s) : s in S, s <= x } if x >= min S, and 0 otherwise. Conjecture 15: Consider any S = {s2, s1}. Then, for all heap sizes h, ozs(h) = o1_AvA(h) - o2_AvA(h).",
+   "known": "No counterexample found by the authors. I checked all pairs up to 120 for h <= 1200, and all pairs up to 90 for h <= 6000.",
+   "why": "Two-move play is well understood: the paper already has lemmas on greedy play against one sacrifice (used for Theorem 3), and two-action zero-sum games were studied by Cohensius et al. Try strong induction on h with a joint invariant on the outcomes at h, h-s1, h-s2, h-s1-s2, or explicit formulas for both functions.",
+   "status_check": "prior.py --arxiv 2510.24280 with two phrasings: one tracker hit, Open Math Agents pull 24493. I read its Lean statement and proof files: they disprove only Conjecture 4 (S={3,5,12,16,30}, heap 83) and do not treat this statement. WebSearch (title, content, authors, follow-up): nothing that settles it. The authors announce a paper 'Discrepancies in various 2-player self-interest cumulative subtraction games' (Kulkarni, Larsson) as in preparation; it may cover this statement; I did not find it. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2510.24280",
+   "label": "Conjectures 11 and 12",
+   "title": "Tie-breaking in self interest cumulative subtraction games",
+   "url": "https://arxiv.org/abs/2510.24280",
+   "statement": "Game: S is a finite non-empty set of positive integers, h >= 0 a heap. Two players alternate; the mover removes s in S with s <= h and adds s to his own total; play ends when no move exists. A convention X is a pair (type of mover, type of other player), each type F (friendly) or A (antagonistic); d(X) is the swapped pair. Outcome o_X(h) = (o1_X(h), o2_X(h)) = (total of mover, total of other): both are 0 if h < min S; otherwise o1_X(h) = max{ s + o2_{d(X)}(h-s) : s in S, s <= h } and o2_X(h) = o1_{d(X)}(h-s*), where among the maximising s a mover of type F takes s* making o1_{d(X)}(h-s*) largest and a mover of type A smallest. FvF, AvF, FvA, AvA list Alice's type (Alice starts) first. Let S = {s2, s1} with s2 < s1. Conjecture 11: if s1/s2 = (k+1)/k for some k in N, then there is no heap h with o_FvF(h) != o_AvA(h). Conjecture 12: if s1 < 2 s2 and s1/s2 != (k+1)/k for all k in N, then there is a heap h with o_FvF(h) != o_AvA(h), and the smallest such heap is h = (n+2) s2 + n s1, where n in N satisfies (n+1)/n > s1/s2 > (n+2)/(n+1), i.e. n = floor(s2/(s1-s2)).",
+   "known": "The case s1 >= 2 s2 (no discrepancy) is Proposition 10. I checked both conjectures for all pairs up to 90 with h <= 6000: no exception.",
+   "why": "Explicit formula for the first discrepancy, two parameters only. Before that heap one can probably write both outcomes in closed form; induct on h with the greedy/sacrifice lemmas of the paper. For Conjecture 11, scaling reduces to S = {k d, (k+1) d}, where outcomes should have a simple formula.",
+   "status_check": "prior.py --arxiv 2510.24280 with two phrasings: one tracker hit, Open Math Agents pull 24493. I read its Lean statement and proof files: they disprove only Conjecture 4 (S={3,5,12,16,30}, heap 83) and do not treat this statement. WebSearch (title, content, authors, follow-up): nothing that settles it. The authors announce a paper 'Discrepancies in various 2-player self-interest cumulative subtraction games' (Kulkarni, Larsson) as in preparation; it may cover this statement; I did not find it. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 6.5,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2510.24280",
+   "label": "Conjecture 16",
+   "title": "Tie-breaking in self interest cumulative subtraction games",
+   "url": "https://arxiv.org/abs/2510.24280",
+   "statement": "Game: S is a finite non-empty set of positive integers, h >= 0 a heap. Two players alternate; the mover removes s in S with s <= h and adds s to his own total; play ends when no move exists. A convention X is a pair (type of mover, type of other player), each type F (friendly) or A (antagonistic); d(X) is the swapped pair. Outcome o_X(h) = (o1_X(h), o2_X(h)) = (total of mover, total of other): both are 0 if h < min S; otherwise o1_X(h) = max{ s + o2_{d(X)}(h-s) : s in S, s <= h } and o2_X(h) = o1_{d(X)}(h-s*), where among the maximising s a mover of type F takes s* making o1_{d(X)}(h-s*) largest and a mover of type A smallest. FvF, AvF, FvA, AvA list Alice's type (Alice starts) first. Zero-sum value: ozs(x) = max{ s - ozs(x-s) : s in S, s <= x } if x >= min S, and 0 otherwise. Conjecture 16: Consider S = {s3, s2, s1} where s3 < s2 < s1. Suppose that s2 <= 2 s3 or s1 >= s2 + s3. Then there is no discrepancy between zero-sum scoring and antagonistic self-interest play, i.e. ozs(h) = o1_AvA(h) - o2_AvA(h) for all h.",
+   "known": "Supported by the authors' plot. I checked all triples with s2 <= 60, s1 <= 120, h <= 1200: no exception. The conclusion fails for some triples outside the hypothesis (paper, Figure 3).",
+   "why": "Would come after Conjecture 15 by the same invariant with one more move; the two linear conditions look like exactly what an exchange argument needs. A search with larger triples is cheap but probably finds nothing. Related Conjectures 13 and 14 on FvF against AvA also survived the same search.",
+   "status_check": "prior.py --arxiv 2510.24280 with two phrasings: one tracker hit, Open Math Agents pull 24493. I read its Lean statement and proof files: they disprove only Conjecture 4 (S={3,5,12,16,30}, heap 83) and do not treat this statement. WebSearch (title, content, authors, follow-up): nothing that settles it. The authors announce a paper 'Discrepancies in various 2-player self-interest cumulative subtraction games' (Kulkarni, Larsson) as in preparation; it may cover this statement; I did not find it. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 4,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2502.21294",
+   "label": "Conjecture 2",
+   "title": "Extremal Betti Numbers and Persistence in Flag Complexes",
+   "url": "https://arxiv.org/abs/2502.21294",
+   "statement": "An edgewise filtration of K_n is a sequence G_1, G_2, ..., G_N of graphs on n fixed vertices, N = n(n-1)/2, G_i having i edges, each contained in the next, G_N = K_n. Its total persistence in degree 1 is the sum over i of b1(G_i) = dim H_1 of the flag (clique) complex of G_i. Conjecture 2: the extremal filtrations of Theorem 31 (build the balanced complete bipartite graph with parts V1, V2 so that every step has maximal b1; then grow a clique in V1 and one in V2 to about 3/4 of each part; then enlarge the two cliques alternately by one vertex) achieve the maximal total persistence over any edgewise filtration of K_n. Equivalently, by Theorem 31, some maximiser passes through the balanced complete bipartite graph.",
+   "known": "Theorem 31 proves it among filtrations that pass through the Turan graph T(n,2). My exact dynamic programme over all graphs up to isomorphism confirms it for 5 <= n <= 9 (maxima 5, 16, 37, 74, 134).",
+   "why": "The first half is pointwise optimal, so one must only bound the second half: for m > n^2/4 edges, bound b1 along a chain. Candidate first step: show that filtrations through an unbalanced complete bipartite graph lose at least as much before the Turan time as they can gain after it (a finite optimisation), then reduce general chains to that case by a compression. A counterexample is conceivable for n where rounding favours unbalanced parts; compute the unbalanced family for n up to several hundred first.",
+   "status_check": "prior.py --arxiv 2502.21294: one tracker hit, Open Math Agents pull 73930; its Lean statement file is the known Theorem 10 (the Turan bound for a single graph), not this conjecture. WebSearch by content, title and authors found only the paper itself (SoCG 2025). GitHub issue search was rate-limited; Zenodo, Palomar and Semantic Scholar are blocked, so not searched.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2502.21294",
+   "label": "Conjecture 1",
+   "title": "Extremal Betti Numbers and Persistence in Flag Complexes",
+   "url": "https://arxiv.org/abs/2502.21294",
+   "statement": "Let G_1, G_2, ..., G_m be graphs on n fixed vertices, each obtained from the previous one by adding one edge (an edgewise filtration), and let B_k be the persistence barcode of their flag (clique) complexes in homology degree k over a field. Conjecture 1: the number of intervals satisfies |B_k| <= b_k(T(n,k+1)), where T(n,k+1) is the Turan graph with k+1 balanced parts of sizes n_1, ..., n_{k+1}, so the bound is the product of (n_i - 1).",
+   "known": "k=1 is in the paper. For k=2 my exact dynamic programme confirms it for n = 7, 8, 9 (maxima 2, 4, 8), and simulated annealing for n = 6..16 always reached the Turan value and never passed it.",
+   "why": "For k=2 homology disappears from the problem: my derivation (to be checked) gives |B_2| = (n-1) + sum over added edges uv of (c(uv) - 1) for a filtration ending in K_n, where c(uv) is the number of components of the graph induced on the common neighbours of u and v just before uv is added (0 if none). So one must show that this sum is at most (n1-1)(n2-1)(n3-1): a pure extremal question on edge orderings. Try induction by deleting a vertex or a triangle, or a structured search for large n (blow-ups), since the naive bound by K4^(3)-free triple systems is much weaker.",
+   "status_check": "prior.py --arxiv 2502.21294: one tracker hit, Open Math Agents pull 73930; its Lean statement file is the known Theorem 10 (the Turan bound for a single graph), not this conjecture. WebSearch by content, title and authors found only the paper itself (SoCG 2025). GitHub issue search was rate-limited; Zenodo, Palomar and Semantic Scholar are blocked, so not searched.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts (the whole batch). Fetched 22 papers and searched their text for conjectures, questions and problems; read the relevant sections of 5 (2510.24280, 2502.21294, 2501.02331, 2501.07277, 2505.19072) and the introduction of 2507.12005. Not returned: Conjecture 4 of 2510.24280, already disproved in Open Math Agents pull 24493 (my own search also found small counterexamples, e.g. S={4,7,24,35}, heap 232); the strengthened wreath conjecture 2.2/2.4 of 2501.07277, which implies a hard open case of Baranyai's conjecture; Question 3 of 2501.02331, which concerns all finite affine planes; and the conjectures needing heavy theory. Could not search GitHub issues (rate limit), Zenodo, Palomar or Semantic Scholar (blocked)."
+}

@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2507_15006_Conjecture_4_4_e639bcd9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2507.15006, Conjecture 4.4"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2507_15006_Conjecture_4_4_e639bcd9 (7.4s)\nwarning: Swarm/Cown_arXiv_2507_15006_Conjecture_4_4_e639bcd9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2507_15006_Conjecture_4_4_e639bcd9:irArts\nwarning: Swarm/Cown_arXiv_2507_15006_Conjecture_4_4_e639bcd9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (g q r : Nat),\\n  instLENat.le 2 g →\\n    Eq g (instHAdd.hAdd (instHMul.hMul 4 q) r) →\\n      instLTNat.lt r 4 →\\n        ∀ (L : AddSubmonoid Nat),\\n          Swarm.IsNumericalSemigroup L →\\n            Eq (Swarm.genus L) g →\\n              Swarm.IsLeaf L →\\n                And\\n                  (Or (Eq r 0) (Eq r 1) →\\n                    Int.instLEInt.le (Swarm.type L).cast (instHSub.hSub (instHMul.hMul 2 q.cast) 1))\\n                  (And (Eq r 2 → Int.instLEInt.le (Swarm.type L).cast (instHMul.hMul 2 q.cast))\\n                    (Eq r 3 → Int.instLEInt.le (Swarm.type L).cast (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)))\",\"Swarm.IsNumericalSemigroup : AddSubmonoid Nat → Prop := fun L => (Swarm.gaps L).Finite\",\"Swarm.gaps : AddSubmonoid Nat → Set Nat := fun L => { Mem := fun x => Not (SetLike.instMembership.mem L x) }\",\"Swarm.genus : AddSubmonoid Nat → Nat := fun L => (Swarm.gaps L).ncard\",\"Swarm.IsLeaf : AddSubmonoid Nat → Prop := fun L => Not (Exists fun x => And (Swarm.IsMinimalGenerator L x) (instLTNat.lt (Swarm.frobenius L) x))\",\"Swarm.IsMinimalGenerator : AddSubmonoid Nat → Nat → Prop := fun L x =>\\n  And (SetLike.instMembership.mem L x)\\n    (And (Ne x 0)\\n      (Not\\n        (Exists fun a =>\\n          And (SetLike.instMembership.mem L a)\\n            (Exists fun b =>\\n              And (SetLike.instMembership.mem L b) (And (Ne a 0) (And (Ne b 0) (Eq (instHAdd.hAdd a b) x)))))))\",\"Swarm.frobenius : AddSubmonoid Nat → Nat := fun L => Nat.instSupSet.sSup (Swarm.gaps L)\",\"Swarm.type : AddSubmonoid Nat → Nat := fun L => (Swarm.pseudoFrobenius L).ncard\",\"Swarm.pseudoFrobenius : AddSubmonoid Nat → Set Int := fun L =>\\n  {\\n    Mem := fun x =>\\n      And (Not (Set.instMembership.mem (Set.image Nat.cast (AddSubmonoid.instSetLike.coe L)) x))\\n        (∀ (l : Nat),\\n          SetLike.instMembership.mem L l →\\n            Ne l 0 →\\n              Set.instMembership.mem (Set.image Nat.cast (AddSubmonoid.instSetLike.coe L)) (instHAdd.hAdd x l.cast)) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (g q r : Nat),\n  instLENat.le 2 g →\n    Eq g (instHAdd.hAdd (instHMul.hMul 4 q) r) →\n      instLTNat.lt r 4 →\n        ∀ (L : AddSubmonoid Nat),\n          Swarm.IsNumericalSemigroup L →\n            Eq (Swarm.genus L) g →\n              Swarm.IsLeaf L →\n                And\n                  (Or (Eq r 0) (Eq r 1) →\n                    Int.instLEInt.le (Swarm.type L).cast (instHSub.hSub (instHMul.hMul 2 q.cast) 1))\n                  (And (Eq r 2 → Int.instLEInt.le (Swarm.type L).cast (instHMul.hMul 2 q.cast))\n                    (Eq r 3 → Int.instLEInt.le (Swarm.type L).cast (instHAdd.hAdd (instHMul.hMul 2 q.cast) 1)))",
+   "Swarm.IsNumericalSemigroup : AddSubmonoid Nat → Prop := fun L => (Swarm.gaps L).Finite",
+   "Swarm.gaps : AddSubmonoid Nat → Set Nat := fun L => { Mem := fun x => Not (SetLike.instMembership.mem L x) }",
+   "Swarm.genus : AddSubmonoid Nat → Nat := fun L => (Swarm.gaps L).ncard",
+   "Swarm.IsLeaf : AddSubmonoid Nat → Prop := fun L => Not (Exists fun x => And (Swarm.IsMinimalGenerator L x) (instLTNat.lt (Swarm.frobenius L) x))",
+   "Swarm.IsMinimalGenerator : AddSubmonoid Nat → Nat → Prop := fun L x =>\n  And (SetLike.instMembership.mem L x)\n    (And (Ne x 0)\n      (Not\n        (Exists fun a =>\n          And (SetLike.instMembership.mem L a)\n            (Exists fun b =>\n              And (SetLike.instMembership.mem L b) (And (Ne a 0) (And (Ne b 0) (Eq (instHAdd.hAdd a b) x)))))))",
+   "Swarm.frobenius : AddSubmonoid Nat → Nat := fun L => Nat.instSupSet.sSup (Swarm.gaps L)",
+   "Swarm.type : AddSubmonoid Nat → Nat := fun L => (Swarm.pseudoFrobenius L).ncard",
+   "Swarm.pseudoFrobenius : AddSubmonoid Nat → Set Int := fun L =>\n  {\n    Mem := fun x =>\n      And (Not (Set.instMembership.mem (Set.image Nat.cast (AddSubmonoid.instSetLike.coe L)) x))\n        (∀ (l : Nat),\n          SetLike.instMembership.mem L l →\n            Ne l 0 →\n              Set.instMembership.mem (Set.image Nat.cast (AddSubmonoid.instSetLike.coe L)) (instHAdd.hAdd x l.cast)) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
