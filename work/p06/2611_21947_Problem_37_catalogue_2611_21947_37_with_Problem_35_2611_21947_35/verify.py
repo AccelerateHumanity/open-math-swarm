@@ -33,7 +33,7 @@ def body(n,cuts):
         if k in cuts:
             l=cuts[k]; P+=[tuple(l*a+(1-l)*b for a,b in zip(w,v)) for w in V if w!=v]
         else: P.append(v)
-    return P, (1-sum(l**n for l in cuts.values()))/factorial(n)
+    return P, F(1-sum(l**n for l in cuts.values()))/factorial(n)
 def run(n,cuts):
     P,vol=body(n,cuts)
     D=sorted({tuple(a-b for a,b in zip(p,q)) for p in P for q in P if p!=q})

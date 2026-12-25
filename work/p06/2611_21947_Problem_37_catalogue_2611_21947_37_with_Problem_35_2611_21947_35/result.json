@@ -1,0 +1,17 @@
+{
+ "statement": "Problem 37 (arXiv:2611.21947): in every dimension n >= 1, vr(P,T) = max over convex bodies C in R^n of vr(P,C), with P a parallelotope, T an n-simplex, vr(K,L) = inf (vol K/vol a(L))^(1/n) over affine a with a(L) in K. Also Problem 35, 'is the optimal constant equal to 3?': every convex body C in R^3 lies in a parallelepiped of volume <= 3 vol C.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Both answers are NO, and Problem 37 fails in every dimension n >= 3 (it holds for n = 2, classical). Counterexample: a simplex with one corner cut off, C = {x >= 0, l <= sum x <= 1}. Let f_n = max |det| of n x n 0/1 matrices and h_n = the same maximum over 0/1 matrices with an all-ones row. vr(P,C)^(-n) = vol(C) * max|det M| over M whose rows are functionals of width <= 1 on C. A one-row estimate (split off the constant vector, or split into positive and negative parts) and replacing rows one at a time give |det M| <= f_n whenever h_n <= (1-l) f_n. So the least circumscribed parallelotope is as large as for the whole simplex while vol C = (1-l^n)/n! is smaller. For n >= 3, h_n < f_n: if equal, cofactor signs force a maximiser to contain all columns e_i+e_k and e_i, so f_n = 1, and the all-ones triangular matrix then gives a contradiction. For n = 3, l = 1/2: a tetrahedron cut through three edge midpoints has ratio 24/7 > 3; the scout's 6-point body is affinely this one. The optimal constant in Problem 35 stays open, in [24/7, 3 sqrt2]. For n = 4 one cut gives 8.1 and two cuts 648/79 = 8.2025 (exact computation), against 8 for the simplex. Lean: solution.lean (Problem 37, also proves failure for all n >= 3) PASS; problem35.lean (also proves the 24/7 bound) PASS, id own_arXiv_2611_21947_Problem_35_de535549. Prior art: no earlier counterexample found, but the lookup was incomplete: most GitHub queries were rate limited, Zenodo, Palomar and Semantic Scholar were blocked, and Makeev's and Radziszewski's papers were not opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2611_21947_Problem_37_5f7d0892",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2611_21947_Problem_37_catalogue_2611_21947_37_with_Problem_35_2611_21947_35/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2611_21947_Problem_37_catalogue_2611_21947_37_with_Problem_35_2611_21947_35/writeup.md",
+ "references": [
+  "arXiv:2611.21947, Definition 11, Theorems 39 and 43, Problems 35 and 37",
+  "V. V. Makeev, On the volume of parallelepipeds circumscribed about a three-dimensional convex body, J. Math. Sci. (N.Y.) 140 (2007), 542-547 (not opened; cited from the source)"
+ ],
+ "next_step": "Repeat the GitHub prior-art search when the rate limit allows and check Makeev's paper. Open mathematics: is 24/7 optimal in dimension 3?"
+}

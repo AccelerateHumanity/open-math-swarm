@@ -1,0 +1,14 @@
+{
+ "statement": "For all n >= 1 and all convex bodies C, D in E^n (compact, convex, nonempty interior), the infimum d_pi(C,D) = inf{lambda : Phi(D) subset Psi(C) subset h_lambda(Phi(D))} over projective maps Phi, Psi (defined on all of D, resp. C) and homotheties h_lambda of positive ratio lambda is attained.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False in every dimension n >= 2. D = conv(0,e_1,...,e_n), C = conv(0,e_1,...,e_n,(1,...,1)) (triangle and square for n=2). Psi_g(x) = (1+g)x/(1+g*sum x_i) gives D subset Psi_g(C) subset lambda_g D with lambda_g = 1+(n-1)/(1+ng) -> 1, and every admissible ratio is >= 1 (diameters), so d_pi(C,D)=1. Attainment would force Psi(C)=Phi(D); projective maps defined on a convex set preserve and reflect open segments, hence extreme points, but C has n+2 extreme points and D at most n+1. For n=1 the infimum is attained. Prior-art search found nothing, but some GitHub queries were rate-limited and Zenodo, Palomar and Semantic Scholar were not reachable.",
+ "references": ["M. Lassak, S. J. Szarek, Banach-Mazur distance and related methods of comparing convex bodies, arXiv:2611.21947v1, Section 9.3, Problem 44"],
+ "writeup_path": "work/p06/2611_21947_Problem_44_catalogue_2611_21947_44/writeup.md",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2611_21947_Problem_44_ee619674",
+ "lean_path": "work/p06/2611_21947_Problem_44_catalogue_2611_21947_44/solution.lean",
+ "next_step": "Repeat the rate-limited GitHub searches and search Zenodo, Palomar and Semantic Scholar from another machine before publishing a novelty claim."
+}

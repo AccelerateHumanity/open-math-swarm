@@ -1,0 +1,18 @@
+{
+ "statement": "Problem 43 of arXiv:2611.21947: for centrally symmetric convex bodies C, D in E^n, is d_pi(C,D) = d_BM(C,D)? Here d_BM = inf{l : D in a(C) in h_l(D)} (a affine), d_pi = inf{l : Phi(D) in Psi(C) in h_l(Phi(D))} (Phi, Psi projective, defined on the bodies), h_l homotheties of positive ratio l.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "No, already for n=2. D=[-1,1]^2, C={|x1|,|x2|,|x1-x2|<=1}. With Phi(x)=(x+1)/(1+(5/11)(x1+x2)) and Psi(x)=(121/105)(x+1)/(1+(10/21)(x1+x2)) (1=(1,1)) one has Phi(D) in T(2.2) in Psi(C) in T(2.42)=1.21 T(2) in 1.21 Phi(D), T(t)=conv(0,(t,0),(0,t)); so d_pi<=1.21. A determinant argument gives d_BM>=sqrt 2 (true value 3/2). Lean checks this. On paper only: d_pi(P,Q)=1 for all polytopes P,Q in every dimension (blow-up along a flag of faces), so Problem 43 fails for all n>=2 and the infimum in Problem 44 is not always attained. Caveats: the definition is read literally and the authors may wish to change it; GitHub content searches were partly rate-limited and Zenodo, Palomar, Semantic Scholar were unreachable, so novelty is not certain.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2611_21947_Problem_43_4f81b7d9",
+ "lean_mode": "disproof",
+ "lean_path": "work/p06/2611_21947_Problem_43_catalogue_2611_21947_43/solution.lean",
+ "writeup_path": "work/p06/2611_21947_Problem_43_catalogue_2611_21947_43/writeup.md",
+ "next_step": "Repeat the GitHub prior-art search when the rate limit allows; independent review of the paper proof of Theorem 2 (all polytopes, Problem 44).",
+ "references": [
+  "arXiv:2611.21947",
+  "W. Stromquist, Math. Scand. 48 (1981) (not read)",
+  "J.-P. Benzecri, Bull. SMF 88 (1960) (not read)"
+ ]
+}

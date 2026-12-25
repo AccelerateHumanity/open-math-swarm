@@ -1,7 +1,7 @@
 import trans2,json
 from trans2 import *
 trans2.MS[:]=[0,1,20]
-P={28:[(7,0),(6,1),(6,0)],30:[(6,0),(8,1),(8,0)]}
+P={28:[(5,0),(6,1),(6,0)],30:[(10,0),(8,1),(8,0)]}
 def full(n0,p,arr,cap,m):
     n=n0+4*m
     T=dict(lift(n0,m,p,p+n0//2,r,c) for r,c in cap)

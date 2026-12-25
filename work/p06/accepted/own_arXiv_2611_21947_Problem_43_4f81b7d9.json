@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_43_4f81b7d9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2611.21947, Problem 43"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_43_4f81b7d9 (19s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_43_4f81b7d9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_43_4f81b7d9:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_43_4f81b7d9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLTNat.lt 0 n →\\n    ∀ (C D : ConvexBody (Swarm.E n)),\\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\\n        (interior (ConvexBody.instSetLike.coe D)).Nonempty →\\n          Swarm.CentrallySymmetric (ConvexBody.instSetLike.coe C) →\\n            Swarm.CentrallySymmetric (ConvexBody.instSetLike.coe D) →\\n              Eq (Swarm.dPi (ConvexBody.instSetLike.coe C) (ConvexBody.instSetLike.coe D))\\n                (Swarm.dBM (ConvexBody.instSetLike.coe C) (ConvexBody.instSetLike.coe D))\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.CentrallySymmetric : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} K =>\\n  Exists fun c =>\\n    ∀ (x : Swarm.E n), Set.instMembership.mem K x → Set.instMembership.mem K (instHSub.hSub (instHSMul.hSMul 2 c) x)\",\"Swarm.CentrallySymmetric._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.dPi : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\\n  Real.instInfSet.sInf\\n    {\\n      Mem := fun l =>\\n        And (Real.instLT.lt 0 l)\\n          (Exists fun Φ =>\\n            Exists fun Ψ =>\\n              Exists fun p =>\\n                And (Φ.DefinedOn D)\\n                  (And (Ψ.DefinedOn C)\\n                    (And (Set.instLE.le (Set.image Φ.map D) (Set.image Ψ.map C))\\n                      (Set.instLE.le (Set.image Ψ.map C)\\n                        (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p l))\\n                          (Set.image Φ.map D)))))) }\",\"Swarm.ProjTransf : Nat → Type := (no value)\",\"Swarm.ProjTransf.DefinedOn : {n : Nat} → Swarm.ProjTransf n → Set (Swarm.E n) → Prop := fun {n} P S => ∀ (x : Swarm.E n), Set.instMembership.mem S x → Ne (P.denom x) 0\",\"Swarm.ProjTransf.denom : {n : Nat} → Swarm.ProjTransf n → Swarm.E n → Real := fun {n} P x => (EquivLike.toFunLike.coe P.u { fst := 1, snd := x }).fst\",\"Swarm.ProjTransf.u : {n : Nat} → Swarm.ProjTransf n → LinearEquiv (RingHom.id Real) (Prod Real (Swarm.E n)) (Prod Real (Swarm.E n)) := fun n self => self.1\",\"Swarm.ProjTransf.map : {n : Nat} → Swarm.ProjTransf n → Swarm.E n → Swarm.E n := fun {n} P x => instHSMul.hSMul (Real.instInv.inv (P.denom x)) (EquivLike.toFunLike.coe P.u { fst := 1, snd := x }).snd\",\"Swarm.dBM : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\\n  Real.instInfSet.sInf\\n    {\\n      Mem := fun l =>\\n        And (Real.instLT.lt 0 l)\\n          (Exists fun a =>\\n            Exists fun p =>\\n              And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\\n                (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\\n                  (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p l)) D))) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLTNat.lt 0 n →\n    ∀ (C D : ConvexBody (Swarm.E n)),\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\n        (interior (ConvexBody.instSetLike.coe D)).Nonempty →\n          Swarm.CentrallySymmetric (ConvexBody.instSetLike.coe C) →\n            Swarm.CentrallySymmetric (ConvexBody.instSetLike.coe D) →\n              Eq (Swarm.dPi (ConvexBody.instSetLike.coe C) (ConvexBody.instSetLike.coe D))\n                (Swarm.dBM (ConvexBody.instSetLike.coe C) (ConvexBody.instSetLike.coe D))",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.CentrallySymmetric : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} K =>\n  Exists fun c =>\n    ∀ (x : Swarm.E n), Set.instMembership.mem K x → Set.instMembership.mem K (instHSub.hSub (instHSMul.hSMul 2 c) x)",
+   "Swarm.CentrallySymmetric._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.dPi : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\n  Real.instInfSet.sInf\n    {\n      Mem := fun l =>\n        And (Real.instLT.lt 0 l)\n          (Exists fun Φ =>\n            Exists fun Ψ =>\n              Exists fun p =>\n                And (Φ.DefinedOn D)\n                  (And (Ψ.DefinedOn C)\n                    (And (Set.instLE.le (Set.image Φ.map D) (Set.image Ψ.map C))\n                      (Set.instLE.le (Set.image Ψ.map C)\n                        (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p l))\n                          (Set.image Φ.map D)))))) }",
+   "Swarm.ProjTransf : Nat → Type := (no value)",
+   "Swarm.ProjTransf.DefinedOn : {n : Nat} → Swarm.ProjTransf n → Set (Swarm.E n) → Prop := fun {n} P S => ∀ (x : Swarm.E n), Set.instMembership.mem S x → Ne (P.denom x) 0",
+   "Swarm.ProjTransf.denom : {n : Nat} → Swarm.ProjTransf n → Swarm.E n → Real := fun {n} P x => (EquivLike.toFunLike.coe P.u { fst := 1, snd := x }).fst",
+   "Swarm.ProjTransf.u : {n : Nat} → Swarm.ProjTransf n → LinearEquiv (RingHom.id Real) (Prod Real (Swarm.E n)) (Prod Real (Swarm.E n)) := fun n self => self.1",
+   "Swarm.ProjTransf.map : {n : Nat} → Swarm.ProjTransf n → Swarm.E n → Swarm.E n := fun {n} P x => instHSMul.hSMul (Real.instInv.inv (P.denom x)) (EquivLike.toFunLike.coe P.u { fst := 1, snd := x }).snd",
+   "Swarm.dBM : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\n  Real.instInfSet.sInf\n    {\n      Mem := fun l =>\n        And (Real.instLT.lt 0 l)\n          (Exists fun a =>\n            Exists fun p =>\n              And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\n                (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\n                  (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p l)) D))) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_44_ee619674",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2611.21947, Problem 44"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_44_ee619674 (16s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_44_ee619674.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_44_ee619674:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_44_ee619674.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (C D : ConvexBody (Swarm.E n)),\\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\\n        (interior (ConvexBody.instSetLike.coe D)).Nonempty →\\n          Exists fun Φ => Exists fun Ψ => Exists fun p => Swarm.Witness C D Φ Ψ p (Swarm.projDist C D)\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.ProjTrans : Nat → Type := (no value)\",\"Swarm.Witness : {n : Nat} →\\n  ConvexBody (Swarm.E n) → ConvexBody (Swarm.E n) → Swarm.ProjTrans n → Swarm.ProjTrans n → Swarm.E n → Real → Prop := fun {n} C D Φ Ψ p lam =>\\n  And (Real.instLT.lt 0 lam)\\n    (And (Φ.DefinedOn (ConvexBody.instSetLike.coe D))\\n      (And (Ψ.DefinedOn (ConvexBody.instSetLike.coe C))\\n        (And\\n          (Set.instLE.le (Set.image Φ.app (ConvexBody.instSetLike.coe D))\\n            (Set.image Ψ.app (ConvexBody.instSetLike.coe C)))\\n          (Set.instLE.le (Set.image Ψ.app (ConvexBody.instSetLike.coe C))\\n            (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p lam))\\n              (Set.image Φ.app (ConvexBody.instSetLike.coe D)))))))\",\"Swarm.ProjTrans.DefinedOn : {n : Nat} → Swarm.ProjTrans n → Set (Swarm.E n) → Prop := fun {n} Φ K => ∀ (x : Swarm.E n), Set.instMembership.mem K x → Ne (Φ.den x) 0\",\"Swarm.ProjTrans.den : {n : Nat} → Swarm.ProjTrans n → Swarm.E n → Real := fun {n} Φ x => (EquivLike.toFunLike.coe Φ.u { fst := 1, snd := x }).fst\",\"Swarm.ProjTrans.u : {n : Nat} → Swarm.ProjTrans n → LinearEquiv (RingHom.id Real) (Prod Real (Swarm.E n)) (Prod Real (Swarm.E n)) := fun n self => self.1\",\"Swarm.ProjTrans.app : {n : Nat} → Swarm.ProjTrans n → Swarm.E n → Swarm.E n := fun {n} Φ x => instHSMul.hSMul (Real.instInv.inv (Φ.den x)) (EquivLike.toFunLike.coe Φ.u { fst := 1, snd := x }).snd\",\"Swarm.projDist : {n : Nat} → ConvexBody (Swarm.E n) → ConvexBody (Swarm.E n) → Real := fun {n} C D =>\\n  Real.instInfSet.sInf { Mem := fun lam => Exists fun Φ => Exists fun Ψ => Exists fun p => Swarm.Witness C D Φ Ψ p lam }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (C D : ConvexBody (Swarm.E n)),\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\n        (interior (ConvexBody.instSetLike.coe D)).Nonempty →\n          Exists fun Φ => Exists fun Ψ => Exists fun p => Swarm.Witness C D Φ Ψ p (Swarm.projDist C D)",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.ProjTrans : Nat → Type := (no value)",
+   "Swarm.Witness : {n : Nat} →\n  ConvexBody (Swarm.E n) → ConvexBody (Swarm.E n) → Swarm.ProjTrans n → Swarm.ProjTrans n → Swarm.E n → Real → Prop := fun {n} C D Φ Ψ p lam =>\n  And (Real.instLT.lt 0 lam)\n    (And (Φ.DefinedOn (ConvexBody.instSetLike.coe D))\n      (And (Ψ.DefinedOn (ConvexBody.instSetLike.coe C))\n        (And\n          (Set.instLE.le (Set.image Φ.app (ConvexBody.instSetLike.coe D))\n            (Set.image Ψ.app (ConvexBody.instSetLike.coe C)))\n          (Set.instLE.le (Set.image Ψ.app (ConvexBody.instSetLike.coe C))\n            (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety p lam))\n              (Set.image Φ.app (ConvexBody.instSetLike.coe D)))))))",
+   "Swarm.ProjTrans.DefinedOn : {n : Nat} → Swarm.ProjTrans n → Set (Swarm.E n) → Prop := fun {n} Φ K => ∀ (x : Swarm.E n), Set.instMembership.mem K x → Ne (Φ.den x) 0",
+   "Swarm.ProjTrans.den : {n : Nat} → Swarm.ProjTrans n → Swarm.E n → Real := fun {n} Φ x => (EquivLike.toFunLike.coe Φ.u { fst := 1, snd := x }).fst",
+   "Swarm.ProjTrans.u : {n : Nat} → Swarm.ProjTrans n → LinearEquiv (RingHom.id Real) (Prod Real (Swarm.E n)) (Prod Real (Swarm.E n)) := fun n self => self.1",
+   "Swarm.ProjTrans.app : {n : Nat} → Swarm.ProjTrans n → Swarm.E n → Swarm.E n := fun {n} Φ x => instHSMul.hSMul (Real.instInv.inv (Φ.den x)) (EquivLike.toFunLike.coe Φ.u { fst := 1, snd := x }).snd",
+   "Swarm.projDist : {n : Nat} → ConvexBody (Swarm.E n) → ConvexBody (Swarm.E n) → Real := fun {n} C D =>\n  Real.instInfSet.sInf { Mem := fun lam => Exists fun Φ => Exists fun Ψ => Exists fun p => Swarm.Witness C D Φ Ψ p lam }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

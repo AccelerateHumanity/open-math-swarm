@@ -74,11 +74,81 @@ For n = 3, `C = C_{1/2}` has volume 7/48 and every parallelepiped containing it 
 
 The example first found by computer, `conv{(0,0,0),(2,0,0),(0,2,0),(0,0,2),(1,-1,0),(0,-1,1)}`, is the same body up to an affine map: it is `{x, z >= 0, 0 <= x+y+z <= 2, x+z <= 1 + (x+y+z)/2}`, a tetrahedron with a corner cut off at half height.
 
-A random local search over convex hulls of few points (264 runs) never exceeded 24/7. That is numerical evidence only; we do not claim that 24/7 is optimal. For n = 4 the value 8.1 is not optimal: cutting two corners with λ = 1/3 gives 648/79 = 8.2025 (exact computation, see below).
+In an earlier exploratory search of this project, 264 random local climbs all stopped at or below 24/7 (not repeated here). That is numerical evidence only; we do not claim that 24/7 is optimal. For n = 4 the value 8.1 is not optimal: cutting two corners with λ = 1/3 gives 648/79 = 8.2025 (exact computation, see below).
 
 ## Verification code
 
-@@CODE@@
+`verify.py` recomputes the minimum in exact rational arithmetic from the vertices of `{u : width <= 1}`, without using Step 1. (`vertices.py` and `geom.py` do the same for the body first found by computer and list its facets.) Run `python3 verify.py 4`. Results:
+
+```
+n 3 no cut:                max det 2,     min vol P / vol C = 3
+n 3 one corner, 1/2:       max det 2,     24/7
+n 3 one corner, 13/25:     max det 25/12, 1250/373 = 3.351
+n 3 one corner, 12/25:     max det 2,     46875/13897 = 3.373
+n 3 two corners, 1/4, 1/4: max det 2,     96/31 = 3.097
+n 4 no cut:                max det 3,     8
+n 4 one corner, 1/3:       max det 3,     81/10
+n 4 two corners, 1/3, 1/3: max det 3,     648/79 = 8.2025
+```
+
+```python
+# Exact check of the counterexamples: simplex conv(0,e_1..e_n) with corners cut.
+# min vol of a circumscribed parallelotope = 1/max|det| over vertices of {u : width_C(u) <= 1}.
+# These vertices are computed from scratch (no use of the lemma in the write-up).
+from fractions import Fraction as F
+import itertools, sys
+from math import factorial
+def det(M):
+    M=[list(r) for r in M]; n=len(M); d=F(1)
+    for c in range(n):
+        p=next((r for r in range(c,n) if M[r][c]!=0),None)
+        if p is None: return F(0)
+        if p!=c: M[c],M[p]=M[p],M[c]; d=-d
+        d*=M[c][c]
+        for r in range(c+1,n):
+            f=M[r][c]/M[c][c]
+            if f: M[r]=[a-f*b for a,b in zip(M[r],M[c])]
+    return d
+def solve(R):  # R u = (1,..,1)
+    n=len(R); M=[list(r)+[F(1)] for r in R]
+    for c in range(n):
+        p=next((r for r in range(c,n) if M[r][c]!=0),None)
+        if p is None: return None
+        M[c],M[p]=M[p],M[c]; x=M[c][c]; M[c]=[a/x for a in M[c]]
+        for r in range(n):
+            if r!=c and M[r][c]!=0:
+                f=M[r][c]; M[r]=[a-f*b for a,b in zip(M[r],M[c])]
+    return tuple(M[r][n] for r in range(n))
+def body(n,cuts):
+    """cuts: dict vertex -> l ; vertex v is replaced by the points l*w+(1-l)*v, w other vertices"""
+    V=[tuple(F(int(i==j)) for i in range(n)) for j in range(-1,n)]
+    P=[]
+    for k,v in enumerate(V):
+        if k in cuts:
+            l=cuts[k]; P+=[tuple(l*a+(1-l)*b for a,b in zip(w,v)) for w in V if w!=v]
+        else: P.append(v)
+    return P, F(1-sum(l**n for l in cuts.values()))/factorial(n)
+def run(n,cuts):
+    P,vol=body(n,cuts)
+    D=sorted({tuple(a-b for a,b in zip(p,q)) for p in P for q in P if p!=q})
+    # keep irredundant-looking directions only (longest in each direction)
+    best={}
+    for d in D:
+        k=next(x for x in d if x!=0); key=tuple(x/abs(k) for x in d)
+        if key not in best or abs(k)>best[key][0]: best[key]=(abs(k),d)
+    D=[d for _,d in best.values()]
+    U=set()
+    for T in itertools.combinations(D,n):
+        u=solve(T)
+        if u and all(sum(a*b for a,b in zip(u,d))<=1 for d in D): U.add(max(u,tuple(-x for x in u)))
+    m=max(abs(det(T)) for T in itertools.combinations(sorted(U),n))
+    print("n",n,"cuts",{k:str(v) for k,v in cuts.items()},"vertices/2",len(U),"max det",m,"vol",vol,"min vol P/vol C =",1/(m*vol),float(1/(m*vol)),flush=True)
+h=F(1,2); t=F(1,3)
+run(3,{}); run(3,{0:h}); run(3,{0:h+F(1,50)}); run(3,{0:h-F(1,50)})
+run(3,{0:F(1,4),1:F(1,4)})
+if len(sys.argv)>1:
+    run(4,{}); run(4,{0:t}); run(4,{0:t,1:t})
+```
 
 ## Lean
 
