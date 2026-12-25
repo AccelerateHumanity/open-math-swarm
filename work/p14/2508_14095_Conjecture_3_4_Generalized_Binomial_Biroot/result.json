@@ -1,0 +1,6 @@
+{"statement":"For all real x>0, c>0 and integers n>=1, beta^n_m(x,c) -> x^(1/n) as m -> infinity, with beta^n_m(x,c) = (sum_{k=0}^{ceil(m/n)} C(m,nk) x^k c^(m-nk)) / (sum_{k=0}^{ceil(m/n)-1} C(m,nk+1) x^k c^(m-nk-1)) and C(m,j)=0 for j>m.",
+"verdict":"already_solved","confidence":0.98,"complete_argument":false,
+"summary":"Settled in November 2026 by the-omega-institute/trureturing (issue 25810, PR 25896, Lean theorem D5.S3.ArithSums.WolfordBinomialBiroot.result), for all real x,c>0 and all n>=1; the lean4human repository of 2026-12-10 derives its target from that theorem. The statement was compared with the paper and the proof source read, but it was not compiled here and the library lemma it uses was not read. The case c=1, x integer is essentially in Gupta-Mittal, arXiv:math/9912090 (1999).",
+"lean_status":"none",
+"writeup_path":"work/p14/2508_14095_Conjecture_3_4_Generalized_Binomial_Biroot/writeup.md",
+"references":["https://github.com/the-omega-institute/trureturing/pull/25896","https://github.com/the-omega-institute/trureturing/issues/25810","https://github.com/lean4human/L4H-20261210-032746-81CA-WolfordGeneralizedBinomialBiroot/pull/2","https://arxiv.org/abs/2508.14095","https://arxiv.org/abs/math/9912090","https://doi.org/10.1080/00207390512331325969"]}

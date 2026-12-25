@@ -1,0 +1,43 @@
+{
+ "id": "own_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.02008, Conjecture 1.1 (1)-(5) and the bound conjectured in Section 2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a (19s)\nwarning: Swarm/Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a.lean:438:14: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\nwarning: Swarm/Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a.lean:577:12: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a:irArts\nwarning: Swarm/Cown_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And (Not Swarm.Part1)\\n  (And (Not Swarm.Part2)\\n    (And Swarm.Part3 (And Swarm.Part4 (And Swarm.Part5 (And Swarm.RealPartBound Swarm.DistinctRoots)))))\",\"Swarm.Part1 : Prop := ∀ (n : Nat), instLENat.le 1 n → Exists fun S => And (Swarm.IsEllipse S) (Set.instLE.le (Swarm.rootsR n) S)\",\"Swarm.IsEllipse : Set Complex → Prop := fun S =>\\n  Exists fun A =>\\n    Exists fun B =>\\n      Exists fun C =>\\n        Exists fun D =>\\n          Exists fun E =>\\n            Exists fun F =>\\n              And (Real.instLT.lt (instHPow.hPow B 2) (instHMul.hMul (instHMul.hMul 4 A) C))\\n                (And S.Infinite\\n                  (Eq S\\n                    {\\n                      Mem := fun z =>\\n                        Eq\\n                          (instHAdd.hAdd\\n                            (instHAdd.hAdd\\n                              (instHAdd.hAdd\\n                                (instHAdd.hAdd\\n                                  (instHAdd.hAdd (instHMul.hMul A (instHPow.hPow z.re 2))\\n                                    (instHMul.hMul (instHMul.hMul B z.re) z.im))\\n                                  (instHMul.hMul C (instHPow.hPow z.im 2)))\\n                                (instHMul.hMul D z.re))\\n                              (instHMul.hMul E z.im))\\n                            F)\\n                          0 }))\",\"Swarm.IsEllipse._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)\",\"Swarm.rootsR : Nat → Set Complex := fun n => { Mem := fun z => Eq (Swarm.pathDet n z) (Nat.fib (instHAdd.hAdd n 1)).cast }\",\"Swarm.pathDet : Nat → Complex → Complex := fun n z => (instHSub.hSub (SimpleGraph.adjMatrix Complex (SimpleGraph.pathGraph n)) (instHSMul.hSMul z 1)).det\",\"Swarm.Part2 : Prop := ∀ (M : Real),\\n  Exists fun n =>\\n    And (instLENat.le 1 n) (Exists fun z => And (Set.instMembership.mem (Swarm.rootsR n) z) (Real.instLT.lt M z.re))\",\"Swarm.Part3 : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (z : Complex), Set.instMembership.mem (Swarm.rootsR n) z → Set.instMembership.mem (Set.Icc (-1) 1) z.im\",\"Swarm.Part4 : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n → Even n → Eq { Mem := fun x => Set.instMembership.mem (Swarm.rootsR n) (Complex.ofReal x) }.ncard 2\",\"Swarm.Part5 : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    Odd n →\\n      Exists fun x =>\\n        And (Real.instLT.lt x 0)\\n          (Eq { Mem := fun y => Set.instMembership.mem (Swarm.rootsR n) (Complex.ofReal y) }\\n            (Set.instSingletonSet.singleton x))\",\"Swarm.RealPartBound : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (z : Complex),\\n      Set.instMembership.mem (Swarm.rootsR n) z →\\n        Set.instMembership.mem (Set.Icc (Real.instNeg.neg (Real.sqrt 5)) (Real.sqrt 5)) z.re\",\"Swarm.RealPartBound._proof_1 : (instHAdd.hAdd 4 1).AtLeastTwo := (no value)\",\"Swarm.DistinctRoots : Prop := ∀ (n : Nat), instLENat.le 1 n → Eq (Swarm.rootsR n).ncard n\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And (Not Swarm.Part1)\n  (And (Not Swarm.Part2)\n    (And Swarm.Part3 (And Swarm.Part4 (And Swarm.Part5 (And Swarm.RealPartBound Swarm.DistinctRoots)))))",
+   "Swarm.Part1 : Prop := ∀ (n : Nat), instLENat.le 1 n → Exists fun S => And (Swarm.IsEllipse S) (Set.instLE.le (Swarm.rootsR n) S)",
+   "Swarm.IsEllipse : Set Complex → Prop := fun S =>\n  Exists fun A =>\n    Exists fun B =>\n      Exists fun C =>\n        Exists fun D =>\n          Exists fun E =>\n            Exists fun F =>\n              And (Real.instLT.lt (instHPow.hPow B 2) (instHMul.hMul (instHMul.hMul 4 A) C))\n                (And S.Infinite\n                  (Eq S\n                    {\n                      Mem := fun z =>\n                        Eq\n                          (instHAdd.hAdd\n                            (instHAdd.hAdd\n                              (instHAdd.hAdd\n                                (instHAdd.hAdd\n                                  (instHAdd.hAdd (instHMul.hMul A (instHPow.hPow z.re 2))\n                                    (instHMul.hMul (instHMul.hMul B z.re) z.im))\n                                  (instHMul.hMul C (instHPow.hPow z.im 2)))\n                                (instHMul.hMul D z.re))\n                              (instHMul.hMul E z.im))\n                            F)\n                          0 }))",
+   "Swarm.IsEllipse._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)",
+   "Swarm.rootsR : Nat → Set Complex := fun n => { Mem := fun z => Eq (Swarm.pathDet n z) (Nat.fib (instHAdd.hAdd n 1)).cast }",
+   "Swarm.pathDet : Nat → Complex → Complex := fun n z => (instHSub.hSub (SimpleGraph.adjMatrix Complex (SimpleGraph.pathGraph n)) (instHSMul.hSMul z 1)).det",
+   "Swarm.Part2 : Prop := ∀ (M : Real),\n  Exists fun n =>\n    And (instLENat.le 1 n) (Exists fun z => And (Set.instMembership.mem (Swarm.rootsR n) z) (Real.instLT.lt M z.re))",
+   "Swarm.Part3 : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (z : Complex), Set.instMembership.mem (Swarm.rootsR n) z → Set.instMembership.mem (Set.Icc (-1) 1) z.im",
+   "Swarm.Part4 : Prop := ∀ (n : Nat),\n  instLENat.le 1 n → Even n → Eq { Mem := fun x => Set.instMembership.mem (Swarm.rootsR n) (Complex.ofReal x) }.ncard 2",
+   "Swarm.Part5 : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    Odd n →\n      Exists fun x =>\n        And (Real.instLT.lt x 0)\n          (Eq { Mem := fun y => Set.instMembership.mem (Swarm.rootsR n) (Complex.ofReal y) }\n            (Set.instSingletonSet.singleton x))",
+   "Swarm.RealPartBound : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (z : Complex),\n      Set.instMembership.mem (Swarm.rootsR n) z →\n        Set.instMembership.mem (Set.Icc (Real.instNeg.neg (Real.sqrt 5)) (Real.sqrt 5)) z.re",
+   "Swarm.RealPartBound._proof_1 : (instHAdd.hAdd 4 1).AtLeastTwo := (no value)",
+   "Swarm.DistinctRoots : Prop := ∀ (n : Nat), instLENat.le 1 n → Eq (Swarm.rootsR n).ncard n"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

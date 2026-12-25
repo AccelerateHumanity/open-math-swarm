@@ -1,0 +1,19 @@
+{
+ "statement": "Conjecture 1.1 (1)-(5) of arXiv:2510.02008 (Conjectures 5.4, 5.5 of arXiv:2201.08490) and the Section 2 bound. With R_n = {z in C : det(A(P_n) - zI) = F_{n+1}}, n >= 1: (1) each R_n lies on an ellipse; (2) max real part unbounded; (3) |Im| <= 1; (4) n even: exactly two distinct real roots; (5) n odd: exactly one real root, negative; Section 2: |Re| <= sqrt 5; and from Conjecture 5.5, the n roots are distinct. Settled as: not (1), not (2), and (3), (4), (5), the sqrt 5 bound and distinctness hold for every n >= 1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Every part is settled and the full statement (not(1), not(2), (3), (4), (5), |Re|<=sqrt5, n distinct roots) was accepted by the Lean checker. NOT NEW: (1) was already refuted at n=8 in kolinhuang0427/open-math-results (Nov 2026, with Lean); (2) was refuted for all n by Oyengo, arXiv:2611.21142, Cor. 4.5. New as far as found: (3), (4), (5), the sqrt5 bound and distinctness for all n; Oyengo proves only |Im|<=5/4, |Re|<=3 and his Remark 4.6 calls the gap open (his concluding section says otherwise). Containment: z=w+1/w, |w|=r>=1, m=n+1, f_n(z)(w-1/w)=+-(w^m-w^-m); t=r-1/r, B=r+1/r, Fibonacci polynomials G_m(t) satisfy G_m B = r^m-(-1)^m r^-m and exceed F_m when t>1. With |a-1/a|^2=(|a|+1/|a|)^2-4cos^2(arg a), equality |f_n|=F_m is impossible for t>1: at once for m even; for m odd >=5 by |cos m theta|<=m|cos theta|<=F_m|cos theta|; n=2 directly. So t<=1, which gives x^2/5+y^2<=1. Real roots: |f_n|<=n+1<F_{n+1} on [-2,2] for n>=5, f_n(-x) strictly increasing on [2,inf) and >=F_{n+1} at 3; n<=4 by hand. Distinctness: Gauss-Lucas puts critical points in [-2,2]. (1) fails at n=8 by an exact elimination certificate.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2510_02008_Conjecture_1_1_1_5_aec9a41a",
+ "lean_mode": "proof",
+ "lean_path": "work/p14/2510_02008_Conjecture_1_1_parts_1_5_Conjectures_5_4_and_5_5_of_arXiv_2201_08490_/solution.lean",
+ "writeup_path": "work/p14/2510_02008_Conjecture_1_1_parts_1_5_Conjectures_5_4_and_5_5_of_arXiv_2201_08490_/writeup.md",
+ "references": [
+  "arXiv:2510.02008",
+  "arXiv:2201.08490",
+  "arXiv:2611.21142 (Oyengo): refutes (2) for all n",
+  "github.com/kolinhuang0427/open-math-results, targets/gullerud-2201.08490-conj5.4: earlier refutation of (1)"
+ ],
+ "next_step": "Repeat the GitHub searches that hit the rate limit (including the repository search for 2510.02008) and search Zenodo, Palomar and Semantic Scholar, which were unreachable, before claiming novelty of (3)-(5) and the sqrt5 bound. Open issue the-omega-institute/trureturing 22988, which names 2510.02008 but by its title concerns another question."
+}

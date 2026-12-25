@@ -1,0 +1,14 @@
+{
+ "statement": "(ZFC) Problem 2: there is a Mazurkiewicz set M in R^2 (every line meets M in exactly two points) such that every rotation of M about the origin contains the graph of a Hamel function (h: R -> R whose graph is a Q-basis of R^2). Problem 3: there is a Mazurkiewicz set M such that every rotation of M about the origin is the union of the graphs of two Hamel functions.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Both problems have a positive answer, with one set. Take M = B u (-B), Mazurkiewicz, with B a Q-basis of R^2. In any direction let f<g be the lower and upper point of M on each line; since M=-M, graph(g) = -graph(f), so each graph contains exactly one of b,-b for every b in B, hence is a basis with signs changed, i.e. again a Q-basis. B is built by recursion of length continuum, keeping B independent and no three points of B u (-B) collinear: a line is completed by generic points, and p is put in the span by adding x=(t,t^2) and p-x with t generic. Prior art: web searches found only the paper; Zenodo, Semantic Scholar and Palomar were blocked and part of the GitHub search was rate limited, so novelty is not certain.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2504_12603_Problems_2_and_3_Sect_7841a9bb",
+ "lean_path": "/home/user/open-math-swarm/work/p14/2504_12603_Problems_2_and_3_Section_5/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2504_12603_Problems_2_and_3_Section_5/writeup.md",
+ "references": ["Cheng-Han Pan, Mazurkiewicz sets and containment of Sierpinski-Zygmund functions under rotations, arXiv:2504.12603v2; Fund. Math. 271 (2025)"],
+ "next_step": "Repeat the GitHub issue search for 'Mazurkiewicz set' when the rate limit clears, and check the blocked sources before announcing novelty."
+}
