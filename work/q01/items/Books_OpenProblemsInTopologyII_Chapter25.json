@@ -1,0 +1,48 @@
+{
+ "problems": [
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter25.lean",
+   "target": "OpenProblemsInTopologyII.Chapter25.problem_454",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Nyikos's classical problem; the formalization looks faithful (Hausdorff, no extra axioms). Search extracts give consistent examples (omega_1=t, b=c) and describe the ZFC question as open in 2024-2025 papers. A 2026 GitHub report claims a normal ccc countably compact first countable noncompact space in ZFC; it is ccc, and nothing there claims separability, so it does not settle this statement. No earlier resolution found in the sources reached, and no new mathematics obtained. Not opened (blocked): arXiv, Nyikos's site, Zenodo, Palomar; only search extracts were seen.",
+   "references": [
+    "arXiv:2404.09004",
+    "arXiv:2503.13666",
+    "https://github.com/lefttosolve2/open-math-agents/issues/322146"
+   ],
+   "next_step": "None recommended; famous hard problem."
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter25.lean",
+   "target": "OpenProblemsInTopologyII.Chapter25.problem_461",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Books/OpenProblemsInTopologyII/Chapter25.md",
+   "summary": "Partial result, checked by hand only. (1) The direction from Kurepa family to space holds for all infinite kappa (known). (2) If X is locally metrizable, omega-bounded, Hausdorff of uncountable weight kappa, then kappa equals the cofinality of the sigma-directed poset of compact subsets of X, so cf(kappa)>omega. (3) Hence the equivalence holds in ZFC for all kappa<=aleph_omega and for all kappa of countable cofinality (both sides false when such kappa is uncountable). (4) Under V=L it holds for every kappa, so ZFC, if consistent, cannot refute the formal statement. (3) for aleph_n and (4) use existence theorems for cofinal Kurepa families (below aleph_omega in ZFC; everywhere in L) seen only in search extracts. Open: space to family in ZFC for kappa>aleph_omega of uncountable cofinality. The ingredients are standard and may be known; no novelty claimed. Not opened (blocked): arXiv, Nyikos's site, Zenodo, Palomar; only search extracts were seen.",
+   "references": [
+    "Nyikos, Generalized Kurepa and MAD families and topology (draft), Theorem 1.2",
+    "arXiv:2611.18011"
+   ],
+   "next_step": "Decide whether a non-zero-dimensional X of weight aleph_{omega+1} yields a cofinal Kurepa family: discretize a family of compactly supported functions whose restrictions to each compact set are norm-separable."
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter25.lean",
+   "target": "OpenProblemsInTopologyII.Chapter25.problem_463",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "Formalization looks faithful; no edge case found. Extracts of Nyikos-Zdomskyy (arXiv:1712.03906, Problem 10) list the ZFC question as open, with a positive answer if 'regular' is dropped; consistent examples are known (Kannan-Rajagopalan 1977, apparently under CH). I tried a ZFC construction adding limit points over each real by unbounded chains of length b: it gives limits to all sequences of isolated points, but fails for sequences of limit points lying over different reals. No proof or refutation obtained. Not opened (blocked): arXiv, Nyikos's site, Zenodo, Palomar; only search extracts were seen.",
+   "references": [
+    "arXiv:1712.03906",
+    "Kannan-Rajagopalan, Scattered spaces II, Illinois J. Math. 21 (1977)"
+   ],
+   "next_step": "Replace the chains by almost disjoint families over each real that handle sequences of limit points; the obstruction is avoiding the earlier families when b<c."
+  }
+ ]
+}

@@ -38,4 +38,31 @@ theorem bounding_iff :
 theorem problem_410_false : ¬ type_of% @problem_410 :=
   fun ⟨𝒜, h⟩ => not_isTotallyMAD 𝒜 h
 
+/-- Under the continuum hypothesis `𝔟 = ℵ₁`. -/
+theorem bounding_of_CH (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) :
+    IsLeast {κ | ∃ F : Set (ℕ → ℕ), #F = κ ∧ ∀ g : ℕ → ℕ, ∃ f ∈ F, ¬ f ≤ᶠ[atTop] g} ℵ₁ := by
+  constructor
+  · refine ⟨univ, ?_, fun g => ⟨fun n => g n + 1, mem_univ _, fun h => ?_⟩⟩
+    · rw [Cardinal.mk_univ, ← hCH]; simp
+    · obtain ⟨n, hn⟩ := h.exists
+      simp at hn
+  · rintro κ ⟨F, rfl, hF⟩
+    by_contra hlt
+    have hc : F.Countable := by
+      rw [← Cardinal.le_aleph0_iff_set_countable, ← Order.lt_succ_iff, Cardinal.succ_aleph0]
+      exact not_le.1 hlt
+    have hne : F.Nonempty := (hF 0).imp fun f h => h.1
+    obtain ⟨e, rfl⟩ := hc.exists_eq_range hne
+    obtain ⟨_, ⟨k, rfl⟩, hk⟩ := hF fun n => ∑ i ∈ Finset.range (n + 1), e i n
+    refine hk ((eventually_ge_atTop k).mono fun n hn => ?_)
+    exact Finset.single_le_sum (f := fun i => e i n) (fun _ _ => Nat.zero_le _)
+      (Finset.mem_range.2 (Nat.lt_succ_of_le hn))
+
+/-- The continuum hypothesis refutes `problem_410_bounding`, so ZFC cannot prove it. -/
+theorem not_bounding_of_CH (hCH : (𝔠 : Cardinal.{0}) = ℵ₁) : ¬ type_of% @problem_410_bounding :=
+  fun h => bounding_iff.1 h (bounding_of_CH hCH)
+
 end Swarm
+
+#print axioms Swarm.bounding_iff
+#print axioms Swarm.not_bounding_of_CH
