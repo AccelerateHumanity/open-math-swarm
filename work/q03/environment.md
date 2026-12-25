@@ -11,3 +11,4 @@
   named in the slice as branches pr/NUMBER.
 - Checker tests: all 9 cases as expected (with ~/.elan/bin on PATH).
 - Concurrency after 10 minutes: 8 agents at once (the cap of swarm.js and of the Workflow tool); load average about 3 on 4 CPUs, memory not limiting.
+- Run stopped early at the owner's request (relayed by another session) after about 1 h 50 min, with 37 of 40 problem files triaged.
