@@ -1,0 +1,19 @@
+{
+ "statement": "With d(M) = sum_{n=1}^{M} sigma(n)/n - zeta(2) M + (1/2) ln M (sigma(n) = B(2,n), the sum of divisors), lim_{N->infinity} (1/N) sum_{M=1}^{N} d(M) = -mu, where mu = gamma/2 + ln(24 zeta(2))/4 - zeta(2)/2 = 0.38507933...",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The conjecture is true, with an elementary proof accepted by the Lean checker. Exact identity: sum_{M<=N} sum_{n<=M} sigma(n)/n = (N^2/2) sum_{k<=N} 1/k^2 - (N/2) H_N + (1/2) sum_{k<=N} G(k/N) + sum_{n<=N} sigma(n)/n, with G(t) = {1/t}(1-{1/t}). Divide by N and use N(sum_{k<=N} 1/k^2 - zeta(2)) -> -1, H_N - ln N -> gamma, (1/N) sum_{n<=N} sigma(n)/n -> zeta(2), (ln N!)/N - ln N -> -1, and (1/N) sum G(k/N) -> int_0^1 G = 2 - ln(2 pi) (dominated convergence, then exact integration on (1/(m+1),1/m) and Stirling). The total is -(gamma + ln(2 pi) - zeta(2))/2 = -mu, since 24 zeta(2) = (2 pi)^2. Novelty caveat: no published proof of the conjecture as such was found, but it is a quick corollary of Bordelles-Daval (arXiv:2607.01956, Thm 1.1), and the mean value of this classical error term may already be in older work (Walfisz, Petermann, MacLeod) that could not be opened. Abdesselam's arXiv:2506.06894 proves Conjecture 2.3 of the paper, not 2.4. Zenodo, Semantic Scholar and Palomar were unreachable and some GitHub queries were rate-limited.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2505_07051_Conjecture_2_4_1ff19fcf",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2505_07051_Conjecture_2_4_Main_conjecture/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2505_07051_Conjecture_2_4_Main_conjecture/writeup.md",
+ "next_step": "Before announcing novelty, check the papers of Petermann, MacLeod (J. Number Theory 14, 1982) and Walfisz for the mean value of E_{-1}, and rerun the rate-limited GitHub searches.",
+ "references": [
+  "arXiv:2505.07051",
+  "arXiv:2607.01956",
+  "arXiv:2506.06894",
+  "R. A. MacLeod, J. Number Theory 14 (1982), 185-227 (not read)"
+ ]
+}

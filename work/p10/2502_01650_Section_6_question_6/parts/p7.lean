@@ -633,9 +633,7 @@ theorem build (e : ℕ ≃ L) (f₀ f₁ : Config L) (P₀ P₁ : ℕ → ℕ �
           have := hw' (d a c) q
           simp only [d] at this
           simp only [lt_irrefl, ite_false, Nat.lt_succ_self, ite_true]
-          first
-          | exact congrArg some this
-          | (rw [h₁ a c hac]; exact congrArg some this)
+          rw [h₁ a c hac]; exact congrArg some this
         · rw [prod_fix, ih.1 a c hac]
           · have : (a < n + 1) = (a < n) := propext (by omega)
             simp only [this]
