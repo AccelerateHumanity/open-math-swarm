@@ -55,3 +55,10 @@ earlier proof, but GitHub issue search was partly rate limited, and Zenodo, Sema
 could not be opened. The authors' follow-up, *Exact ranges of certain generalized polynomials with rational parameters*
 (Annals of West University of Timișoara 62 (2026)), was seen only as a listing; its title concerns rational parameters.
 Conjectures 4.3 and 4.5 of the paper are not addressed here.
+
+## Correction (December 25, 2026): not first
+
+Artūras Dubickas had already proved this. *Difference between two floor functions*, Monatshefte für Mathematik 209 (2026), 613-635, online March 11, 2026,
+https://doi.org/10.1007/s00605-026-02173-7, settles the conjectures of Bényi and Ćurgus for irrational parameters. The authors say so on page 1 of
+*Exact ranges of certain generalized polynomials with rational parameters* (Ann. West Univ. Timisoara 62 (2026), 60-71). Our proof was found
+independently and is checked in Lean, but it is not the first.
