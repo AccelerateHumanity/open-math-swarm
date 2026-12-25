@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/628.lean",
+   "target": "Erdos628.erdos_628",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.97,
+   "summary": "No proof, disproof or formalization flaw found. The target is exactly the Erdos-Lovasz Tihany conjecture for finite graphs. Formalization check: a,b>=2 forces k>=3, so natural-number edge cases do not occur; V is finite, so chromatic numbers are finite; two disjoint subgraphs with chromatic numbers >=a and >=b exist iff some vertex set s and its complement work (extend one side, monotonicity). So it is neither vacuous nor weakened. Status in the sources reached: open in general. The pairs {a,b} settled for all graphs are (2,2),(2,3),(2,4),(3,3),(3,4),(3,5) (list read in arXiv:2406.15164). That paper also gives a<=b<=a+2 when G contains K_a. arXiv:2607.20376 (July 2026, abstract and introduction read) proves the conjecture for even-hole-free graphs. The first unsettled cases are therefore (2,5) with k=6 and (4,4) with k=7; a=2 is the double-critical graph conjecture. GitHub: flouzzy/erdos-problems has a merged PR titled 'Erdos-Lovasz Tihany Proof', but its text itself says its colour-class-removal argument 'does not directly prove' chi(G[V1])>=s, and its Lean sketch contains sorry; it is not a proof. lefttosolve2/open-math-agents (clone of 2026-12-25) lists the main statement as open and has no direct proof file for it. It has Lean files for the variants, for the subcases with k=4, k=5, and for k<=2a+1 with a K_a present, plus reductions to unresolved remainders (a=2 with k>=6; a>=3 with k>=2a+2 and a K_a present; a>=4 with G K_a-free; a join-indecomposable, highly connected core). I read those statements and did not compile them. I did not attempt any new mathematics beyond this review and the formalization check, and I ran no computer search (a join-indecomposable critical counterexample for k=6 already needs at least 11 vertices by Gallai's bound).",
+   "lean_status": "none",
+   "references": [
+    "arXiv:2406.15164 (Longbrake, Tariq), read in part",
+    "arXiv:2607.20376 (Song), read in part",
+    "https://github.com/lefttosolve2/open-math-agents (files proofs/ and reductions/ Erdos628.*; statements read, not compiled)",
+    "https://github.com/flouzzy/erdos-problems/pull/55 (repository file read; not a proof)",
+    "Not opened: erdosproblems.com/628 (page and comments), Palomar registry, Zenodo, MathWorld (search extract only), PR bodies on GitHub (API rate limit); second prior.py phrasing failed on GitHub for the same reason"
+   ],
+   "next_step": "Low priority. The most concrete narrow question is a=2 with n=2k-1: must a double-critical k-chromatic graph on 2k-1 vertices be complete? Check the literature on double-critical graphs before working on it."
+  }
+ ]
+}
