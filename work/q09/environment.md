@@ -8,3 +8,8 @@
   by hand, with pull requests 8561, 8210, 11199, 8626 and 9219 as branches `pr/NUMBER`.
 - Seen blocked: `cache.mathlib.org`, `reservoir.lean-lang.org`, `zenodo.org`, `data.palomar-registry.org`. Consequence: Zenodo
   and the Palomar registry were not searched directly, so the literature searches of this slice are weaker than intended.
+- Checker tests after setup: all 9 cases as expected, 3 min 35 s while eight agents were working. `~/.elan/bin` must be on PATH
+  for `checker/run_tests.py`.
+- Eight agents really run at once; the limit is the Workflow tool's own cap. CPU load is about 4 to 6 on 4 CPUs.
+- GitHub's search limit for the account is shared with other sessions and is often used up, so `prior.py` sometimes gave
+  no answer. A separate, slow pass repeats the lookup by name for every target of the slice.
