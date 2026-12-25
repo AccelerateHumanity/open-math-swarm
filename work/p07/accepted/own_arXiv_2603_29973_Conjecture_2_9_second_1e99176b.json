@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2603_29973_Conjecture_2_9_second_1e99176b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2603.29973, Conjecture 2.9 (second part)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b (9.6s)\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean:24:24: This simp argument is unused:\n  coeff_C_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [T, coeff_X_pow, coeff_X, coeff_C]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean:24:46: This simp argument is unused:\n  coeff_C\n\nHint: Omit it from the simp argument list.\n  [apply] simp [T, coeff_X_pow, coeff_C_mul, coeff_X]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean:36:21: This simp argument is unused:\n  coeff_C_mul\n\nHint: Omit it from the simp argument list.\n  [apply] simp [coeff_X_pow, coeff_X, coeff_C]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean:36:43: This simp argument is unused:\n  coeff_C\n\nHint: Omit it from the simp argument list.\n  [apply] simp [coeff_X_pow, coeff_C_mul, coeff_X]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b:irArts\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_2_9_second_1e99176b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (p : Nat),\\n  Nat.Prime p →\\n    Eq (instHMod.hMod p 4) 3 →\\n      Eq\\n        ((Finset.range p).sum fun k =>\\n          instHMul.hMul\\n            (instHMul.hMul (instHMul.hMul (instHMul.hMul k ((instHMul.hMul 2 k).choose k)).cast (Swarm.T k 13 12).cast)\\n              (Swarm.T (instHMul.hMul 2 k) 7 3).cast)\\n            ((ZMod.instInv p).inv (instHPow.hPow 74 (instHMul.hMul 2 k))))\\n        0\",\"Swarm.T : Nat → Int → Int → Int := fun n b c =>\\n  Finsupp.instFunLike.coe\\n    (instHPow.hPow\\n        (instHAdd.hAdd\\n          (instHAdd.hAdd (instHPow.hPow Polynomial.X 2)\\n            (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C b) Polynomial.X))\\n          (RingHom.instFunLike.coe Polynomial.C c))\\n        n).coeff\\n    n\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 73 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (p : Nat),\n  Nat.Prime p →\n    Eq (instHMod.hMod p 4) 3 →\n      Eq\n        ((Finset.range p).sum fun k =>\n          instHMul.hMul\n            (instHMul.hMul (instHMul.hMul (instHMul.hMul k ((instHMul.hMul 2 k).choose k)).cast (Swarm.T k 13 12).cast)\n              (Swarm.T (instHMul.hMul 2 k) 7 3).cast)\n            ((ZMod.instInv p).inv (instHPow.hPow 74 (instHMul.hMul 2 k))))\n        0",
+   "Swarm.T : Nat → Int → Int → Int := fun n b c =>\n  Finsupp.instFunLike.coe\n    (instHPow.hPow\n        (instHAdd.hAdd\n          (instHAdd.hAdd (instHPow.hPow Polynomial.X 2)\n            (instHMul.hMul (RingHom.instFunLike.coe Polynomial.C b) Polynomial.X))\n          (RingHom.instFunLike.coe Polynomial.C c))\n        n).coeff\n    n",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 73 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

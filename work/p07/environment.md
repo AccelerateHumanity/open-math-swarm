@@ -14,5 +14,6 @@
   (load average 4 to 8 on 4 CPUs, 14 GB of memory still available), so the limit is the script's, not the machine's.
 - GitHub lookups: GraphQL is refused here, so `cloud/prior.py` fell back to the REST search (30 a minute for the whole
   account, shared with other sessions), and from 07:30 to about 07:55 UTC some lookups ended with "no answer". Changed in
-  this session's copy of `cloud/prior.py`: no GraphQL attempt, 4 seconds between queries, a check of the remaining quota
-  before each query, up to seven tries when limited, and findings printed as they arrive.
+  this session's copy of `cloud/prior.py`: no GraphQL attempt; each query waits for free quota, at most three minutes per
+  call, then says NOT SEARCHED; every single answer is kept, so a repeated call goes on where the last one stopped.
+  Lookups missed by the agents are repeated at the end for the results that matter.

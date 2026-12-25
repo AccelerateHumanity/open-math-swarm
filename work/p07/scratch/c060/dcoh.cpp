@@ -5,13 +5,13 @@
 using namespace std;
 typedef vector<uint8_t> BS;
 int N; // length
-long long nodes;
+long long nodes; long long LIM=-1; bool hit=false;
 // exists code of dimension dim(C)+r containing C, all of whose new elements lie in A
 bool ext(vector<int>& C, BS& A, int r, vector<int>* out) {
     if (r == 0) { if (out) *out = C; return true; }
     long long cnt = 0; for (int x = 0; x < (1 << N); x++) cnt += A[x];
     if (cnt < (long long)C.size() * ((1LL << r) - 1)) return false;
-    nodes++;
+    nodes++; if (LIM>0 && nodes>LIM) { hit=true; return false; }
     int v = -1; for (int x = 0; x < (1 << N); x++) if (A[x]) { v = x; break; }
     // branch 1: include v
     {
@@ -57,8 +57,8 @@ void enumall(vector<int>& C, BS& A, int r, vector<vector<int>>& res) {
 }
 int main(int argc, char** argv) {
     int mmax = atoi(argv[1]);
-    for (int m = 3; m <= mmax; m++) {
-        for (int d = 3; d <= 2 * m; d++) {
+    for (int m = atoi(argv[3]); m <= mmax; m++) {
+        for (int d = 5; d <= 2 * m - 3; d++) {
             int t = (d + 1) / 2;
             N = m;
             int k2 = maxdim({0}, t, 0);
@@ -83,10 +83,10 @@ int main(int argc, char** argv) {
             }
             // kappa: check whether a code of dim Kcon+1 exists
             vector<int> C0 = {0}; BS A = allowed(C0, d);
-            nodes = 0;
+            nodes = 0; LIM = atoll(argv[2]); hit=false;
             bool more = ext(C0, A, Kcon + 1, nullptr);
             printf("m=%d d=%d t=%d k2=%d #D=%zu reps=%zu Kcon=%d kappa%s%d %s\n", m, d, t, k2, Ds.size(), reps.size(), Kcon,
-                   more ? ">=" : "=", more ? Kcon + 1 : Kcon, more ? "*** COUNTEREXAMPLE ***" : "");
+                   more ? ">=" : "=", more ? Kcon + 1 : Kcon, more ? "*** COUNTEREXAMPLE ***" : (hit?"(kappa search hit limit)":"")); LIM=-1;
             fflush(stdout);
         }
     }
