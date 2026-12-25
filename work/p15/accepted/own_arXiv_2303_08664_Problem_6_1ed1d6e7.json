@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2303_08664_Problem_6_1ed1d6e7",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2303.08664, Problem 6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2303_08664_Problem_6_1ed1d6e7 (4.1s)\nwarning: Swarm/Cown_arXiv_2303_08664_Problem_6_1ed1d6e7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2303_08664_Problem_6_1ed1d6e7:irArts\nwarning: Swarm/Cown_arXiv_2303_08664_Problem_6_1ed1d6e7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun B =>\\n  Exists fun x =>\\n    Exists fun x_1 =>\\n      Exists fun C =>\\n        And (Swarm.IsContact C)\\n          (And (Swarm.GenInterpolation C) (And (Swarm.Coherence C) (Exists fun A => Swarm.IsWRep C A)))\",\"Swarm.IsContact : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := (no value)\",\"Swarm.GenInterpolation : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := fun {B} [BooleanAlgebra B] C =>\\n  ∀ (x : B) (Y : Set B),\\n    (∀ (y : B), Set.instMembership.mem Y y → Swarm.WB C x y) →\\n      Exists fun z => And (Swarm.WB C x z) (∀ (y : B), Set.instMembership.mem Y y → Swarm.WB C z y)\",\"Swarm.WB : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → B → B → Prop := fun {B} [inst : BooleanAlgebra B] C x y => Not (C x (inst.compl y))\",\"Swarm.Coherence : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := fun {B} [inst : BooleanAlgebra B] C => ∀ (x : B), Ne x inst.bot → Ne x inst.top → C x (inst.compl x)\",\"Swarm.IsWRep : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [BooleanAlgebra B] C A =>\\n  And (Swarm.IsAbstractive C A) (∀ (D : Set B), Swarm.IsAbstractive C D → Swarm.Covers A D → Swarm.Covers D A)\",\"Swarm.IsAbstractive : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [inst : BooleanAlgebra B] C A =>\\n  And (Not (Set.instMembership.mem A inst.bot))\\n    (And (Swarm.WBChain C A)\\n      (Not\\n        (Exists fun x =>\\n          And (Ne x inst.bot)\\n            (∀ (y : B),\\n              Set.instMembership.mem A y →\\n                BooleanAlgebra.toBiheytingAlgebra.toCoheytingAlgebra.toSemilatticeInf.le x y))))\",\"Swarm.WBChain : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [BooleanAlgebra B] C A =>\\n  ∀ (u : B),\\n    Set.instMembership.mem A u →\\n      ∀ (v : B), Set.instMembership.mem A v → Or (Eq u v) (Or (Swarm.WB C u v) (Swarm.WB C v u))\",\"Swarm.Covers : {B : Type u_1} → [BooleanAlgebra B] → Set B → Set B → Prop := fun {B} [BooleanAlgebra B] Y X =>\\n  ∀ (y : B),\\n    Set.instMembership.mem Y y →\\n      Exists fun x =>\\n        And (Set.instMembership.mem X x) (BooleanAlgebra.toBiheytingAlgebra.toCoheytingAlgebra.toSemilatticeInf.le x y)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun B =>\n  Exists fun x =>\n    Exists fun x_1 =>\n      Exists fun C =>\n        And (Swarm.IsContact C)\n          (And (Swarm.GenInterpolation C) (And (Swarm.Coherence C) (Exists fun A => Swarm.IsWRep C A)))",
+   "Swarm.IsContact : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := (no value)",
+   "Swarm.GenInterpolation : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := fun {B} [BooleanAlgebra B] C =>\n  ∀ (x : B) (Y : Set B),\n    (∀ (y : B), Set.instMembership.mem Y y → Swarm.WB C x y) →\n      Exists fun z => And (Swarm.WB C x z) (∀ (y : B), Set.instMembership.mem Y y → Swarm.WB C z y)",
+   "Swarm.WB : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → B → B → Prop := fun {B} [inst : BooleanAlgebra B] C x y => Not (C x (inst.compl y))",
+   "Swarm.Coherence : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Prop := fun {B} [inst : BooleanAlgebra B] C => ∀ (x : B), Ne x inst.bot → Ne x inst.top → C x (inst.compl x)",
+   "Swarm.IsWRep : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [BooleanAlgebra B] C A =>\n  And (Swarm.IsAbstractive C A) (∀ (D : Set B), Swarm.IsAbstractive C D → Swarm.Covers A D → Swarm.Covers D A)",
+   "Swarm.IsAbstractive : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [inst : BooleanAlgebra B] C A =>\n  And (Not (Set.instMembership.mem A inst.bot))\n    (And (Swarm.WBChain C A)\n      (Not\n        (Exists fun x =>\n          And (Ne x inst.bot)\n            (∀ (y : B),\n              Set.instMembership.mem A y →\n                BooleanAlgebra.toBiheytingAlgebra.toCoheytingAlgebra.toSemilatticeInf.le x y))))",
+   "Swarm.WBChain : {B : Type u_1} → [BooleanAlgebra B] → (B → B → Prop) → Set B → Prop := fun {B} [BooleanAlgebra B] C A =>\n  ∀ (u : B),\n    Set.instMembership.mem A u →\n      ∀ (v : B), Set.instMembership.mem A v → Or (Eq u v) (Or (Swarm.WB C u v) (Swarm.WB C v u))",
+   "Swarm.Covers : {B : Type u_1} → [BooleanAlgebra B] → Set B → Set B → Prop := fun {B} [BooleanAlgebra B] Y X =>\n  ∀ (y : B),\n    Set.instMembership.mem Y y →\n      Exists fun x =>\n        And (Set.instMembership.mem X x) (BooleanAlgebra.toBiheytingAlgebra.toCoheytingAlgebra.toSemilatticeInf.le x y)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

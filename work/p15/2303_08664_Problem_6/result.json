@@ -1,0 +1,16 @@
+{
+ "statement": "Problem 6 of arXiv:2303.08664v2: is there a (non-trivial) Boolean contact algebra satisfying (GIA) and (C6) that has at least one W-representative? (Axiom (A) of abstractive sets is read with 'non-zero x', as clearly intended.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Answer: no. If x<<y, apply (GIA) to Y={w : x<<w}: the resulting z lies in Y, so z<<z, so z is 0 or 1 by (C6), hence x=0 or y=1. So in an abstractive set A any member b different from 1 (one exists, else 1 is a lower bound) lies below all other members, contradicting (A); no abstractive set exists. Consequences: BCA+(GIA)+(C6) holds exactly for the largest contact relation (all non-zero regions in contact), and Theorem 6.3 of the paper is vacuous. (C6) cannot be dropped: the finite-cofinite algebra on omega with overlap as contact satisfies (GIA) and has the W-representative {[n,oo)}. This also answers Problem 1 of the paper positively (incompleteness checked on paper only) and contradicts Corollary 3.1 as intended (atomic algebras can have abstractive sets). Lean checks the negative answer, the classification and the finite-cofinite example. Nontrivial B is assumed because in the one-element algebra the empty set is vacuously abstractive. Prior art: GitHub content searches were rate limited; Zenodo, Semantic Scholar and Palomar blocked (not searched); web searches (extracts only) found nothing.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2303_08664_Problem_6_1ed1d6e7",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2303_08664_Problem_6/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2303_08664_Problem_6/writeup.md",
+ "references": [
+  "arXiv:2303.08664v2 (relevant sections read)"
+ ],
+ "next_step": "Repeat the GitHub content search when the rate limit clears; consider submitting Problem 1 of the same paper separately (finite-cofinite algebra, add incompleteness in Lean)."
+}

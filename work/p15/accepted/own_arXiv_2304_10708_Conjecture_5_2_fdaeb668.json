@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2304_10708_Conjecture_5_2_fdaeb668",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2304.10708, Conjecture 5.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2304_10708_Conjecture_5_2_fdaeb668 (22s)\nwarning: Swarm/Cown_arXiv_2304_10708_Conjecture_5_2_fdaeb668.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2304_10708_Conjecture_5_2_fdaeb668:irArts\nwarning: Swarm/Cown_arXiv_2304_10708_Conjecture_5_2_fdaeb668.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 7 n →\\n    Int.instLTInt.lt 0\\n      (instHSub.hSub (instHMul.hMul (Fintype.card n.Partition).cast (n.choose 2).cast)\\n        (Finset.univ.sum fun l => (Swarm.Psi l).cast))\",\"Swarm.Psi : {n : Nat} → n.Partition → Nat := fun {n} l =>\\n  instHAdd.hAdd\\n    (instHAdd.hAdd (l.parts.card.choose 2) ((Finset.range l.parts.card).sum fun i => instHMul.hMul i (Swarm.part l i)))\\n    ((Finset.range n).sum fun j =>\\n      instHMul.hMul (Swarm.part l.conjugate j) (Swarm.part l.conjugate (instHAdd.hAdd j 1)))\",\"Swarm.part : {n : Nat} → n.Partition → Nat → Nat := fun {n} l i => (l.parts.sort fun x1 x2 => GE.ge x1 x2).getD i 0\",\"Swarm.part._proof_1 : SetRel.IsTrans { Mem := fun x => SetRel.id.match_1 (fun x => Prop) x fun a b => b.le a } := (no value)\",\"Swarm.part._proof_2 : Std.Antisymm (Function.swap instLENat.le) := (no value)\",\"Swarm.part._proof_3 : Std.Total (Function.swap instLENat.le) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 7 n →\n    Int.instLTInt.lt 0\n      (instHSub.hSub (instHMul.hMul (Fintype.card n.Partition).cast (n.choose 2).cast)\n        (Finset.univ.sum fun l => (Swarm.Psi l).cast))",
+   "Swarm.Psi : {n : Nat} → n.Partition → Nat := fun {n} l =>\n  instHAdd.hAdd\n    (instHAdd.hAdd (l.parts.card.choose 2) ((Finset.range l.parts.card).sum fun i => instHMul.hMul i (Swarm.part l i)))\n    ((Finset.range n).sum fun j =>\n      instHMul.hMul (Swarm.part l.conjugate j) (Swarm.part l.conjugate (instHAdd.hAdd j 1)))",
+   "Swarm.part : {n : Nat} → n.Partition → Nat → Nat := fun {n} l i => (l.parts.sort fun x1 x2 => GE.ge x1 x2).getD i 0",
+   "Swarm.part._proof_1 : SetRel.IsTrans { Mem := fun x => SetRel.id.match_1 (fun x => Prop) x fun a b => b.le a } := (no value)",
+   "Swarm.part._proof_2 : Std.Antisymm (Function.swap instLENat.le) := (no value)",
+   "Swarm.part._proof_3 : Std.Total (Function.swap instLENat.le) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

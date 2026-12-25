@@ -1,0 +1,16 @@
+{
+ "statement": "Let omega_1 subset X subset omega_1+1 (order topology). For every nonempty closed Z in X, each continuous weak selection for Z extends to a continuous weak selection for X. (Question 18 of arXiv:2310.19085v2, answered yes.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Yes, for every well-ordered set X with the order topology. Let z0=min Z, r(x)=min{z in Z: z>=x} if it exists, else z0. For y<z in Z, r(x) in (y,z] iff x in (y,z]; hence r is a continuous retraction onto Z, its fibre over a point z of Z that is a limit of Z is {z}, and all other fibres are clopen. Put f({x,y}) = the point of {x,y} mapped by r to g({r(x),r(y)}) if r(x)!=r(y), and min(x,y) otherwise. If r(x)!=r(y), continuity follows from that of r and g; if r(x)=r(y), x<y, the fibre is clopen and f is the minimum on it, with neighbourhoods C cap (<-,x] and C cap (x,->). f extends g since r fixes Z. The general theorem and the statement for all X between omega_1 and omega_1+1 are checked in Lean. The argument was already noted as a hand-checked remark in our Question 24 folder; new here are the Lean proof and the direct write-up. No numerical experiments were run. Prior art: GitHub issues and pull requests naming the paper: two (DRMacIver/topology-by-example 47 and 96; the pages could not be opened, but a clone of the repository of 24 December 2026 was searched: it uses other results of the paper and does not treat Question 18). GitHub keyword searches failed (rate limit). Web searches (extracts only) found no earlier answer. Zenodo, Semantic Scholar and the Palomar registry could not be reached, and the journal version was not opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2310_19085_Question_18_0277cb02",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_18/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_18/writeup.md",
+ "references": [
+  "V. Gutev, Extension of Hyperspace Selections, arXiv:2310.19085v2, Question 18"
+ ],
+ "next_step": "Repeat the GitHub keyword search when the rate limit clears; have a reviewer compare the Lean statement with the paper."
+}
