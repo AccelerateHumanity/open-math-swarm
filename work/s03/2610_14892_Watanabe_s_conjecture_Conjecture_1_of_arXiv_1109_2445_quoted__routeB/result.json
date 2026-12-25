@@ -1,0 +1,15 @@
+{
+ "statement": "Watanabe's conjecture: for every finite bipartite graph G, every M>=1, every M-cover H of G (permutation voltages s_uv in S_M) and every profile a in N^V, Z_H(a) <= P_G(a), where Z_H(a), P_G(a) count independent sets with a_v vertices above each v in H and in M disjoint copies of G.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "lean_status": "none",
+ "summary": "The conjecture itself is neither proved nor refuted. Proved (writeup.md), for all M and all profiles a: if one side of the bipartite graph G contains a possibly empty set U={u_1,...,u_k} with nested neighbourhoods N(u_1) <= ... <= N(u_k), and the holonomy group of the cover H on each component of G-U is a 2-group, then Z_H(a) <= P_G(a). Consequences: (1) on every bipartite graph the conjecture holds for all covers with 2-group holonomy (contains M=2); (2) on every bipartite graph it holds for covers that become flat, or have 2-group holonomy, after deleting one vertex; (3) it holds for all covers of G if G-U is a forest for such a U, which contains K_{m,n} and some graphs outside the known class (example in the write-up). Idea: Lemma 1 compares, inside blocks of size 2 permuted by the voltages, configurations of equal type: they are sign choices on the components of one bipartite graph, so making the voltages order preserving on blocks and aligning the forbidden sets D_v does not lower the count. Applying this level by level to the binary tree structure of a Sylow 2-subgroup flattens the cover, and for flat covers the count with forbidden sets D_v is at most f(|D_v|), its value at initial segments. f is nonincreasing and supermodular, and a two-point compression argument then allows adding u_k,...,u_1 with arbitrary voltages, provided the forbidden sets stay a chain, which is what the nesting gives. Without nesting the step fails in general. About 99,000 random instances of the 2-group lemma and 167,000 of the induction step were checked by brute force without a violation. The stronger list form (count with forbidden sets D_v <= f(|D_v|) for every cover) also passed about 99,000 random tests and a small continuous search at a=1 found no counterexample; both are evidence only. Equality is not treated. The result is not formalised in Lean.",
+ "next_step": "Prove the list form N_s(D) <= N_1([|D_v|]) for a single cycle with arbitrary holonomy; that would give all covers of graphs such as subdivided K_4. Then look for a replacement of the sizes-only bound when the forbidden sets do not form a chain (first open test case: 3-covers of the cube Q_3).",
+ "writeup_path": "/home/user/open-math-swarm/work/s03/2610_14892_Watanabe_s_conjecture_Conjecture_1_of_arXiv_1109_2445_quoted__routeB/writeup.md",
+ "references": [
+  "arXiv:1109.2445 (read)",
+  "arXiv:2610.14892 (introduction, Sections 6 and 7 and appendices read)",
+  "Not reachable or incomplete: Zenodo, Semantic Scholar, Palomar registry, part of the GitHub searches (rate limit)"
+ ]
+}

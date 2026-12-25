@@ -80,7 +80,9 @@ A natural strengthening is the **list form**: N_s(D) <= f(|D|) for every cover s
 * `verify.py`: random brute-force tests, with M <= 6, at most 4 left and 5 right vertices, of (i) the list form with arbitrary gains (evidence only), (ii) Lemmas 1–3 combined, (iii) the claims C_i together with the intermediate sum of the induction step. Results are listed below.
 * `potts_search.py`: a search for a counterexample at a = 1 in a larger, continuous family. Every edge of a complete graph K_n with a bipartition carries a gain and a weight t in [0,1]; an edge across multiplies by t the colourings that satisfy c_v = s(c_u), an edge inside a side multiplies by t those that do not. Such weights are limits of weights of bundles of parallel odd (across) or even (inside) paths, so a violation would give a bipartite counterexample. The normalised deficit was minimised numerically from random starts for (M,n) = (3,4), (3,5), (4,4), a few hundred starts each. It stayed positive in all runs. This is evidence only.
 
-RESULTS_PLACEHOLDER
+Results of `verify.py` (seeds 1 and 2, 150 s each): 99,412 instances of (i), 99,412 of (ii) (19,138 with strict inequality) and 166,888 of (iii) (38,484 strict). No violation.
+
+Smallest normalised deficits found by `potts_search.py` (deficit relative to the trivial count, divided by the leading-order sum over nonflat triangles): 0.1667 for (3,4), 0.0645 for (3,5), 0.1875 for (4,4).
 
 ## Uncertain points and prior art
 
