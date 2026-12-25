@@ -3,7 +3,7 @@
 **Source.** Á. Sagmeister, K. J. Swanepoel, *Penny graphs in the hyperbolic plane*, arXiv:2512.24832v1, Conjectures 2.3 and 6.2.
 
 **Verdict.** Both conjectures are true. The proof uses one published input, the upper bound of the same paper (Proposition 6.1, which contains Theorem 2.2). That upper bound rests on an area inequality of Böröczky Jr. quoted there. Bowen's theorem can be used instead of it.
-The arithmetic part (Theorem 1) is checked in Lean without `sorry` (`arith.lean`). The geometric inputs are not formalized. `draft.lean` states the full conjecture and derives it from two `sorry` lemmas.
+The arithmetic part (Theorem 1) is checked in Lean without `sorry` (`arith.lean`). The geometric inputs are not formalized. `draft.lean` states the full conjecture and derives it from two `sorry` lemmas, `geo_lower` (Lemma 2) and `geo_peel` (Lemma 3). The induction of Section 3 that leads from Lemma 3 to the upper bound is checked in Lean. No complete Lean proof exists.
 
 ## Statement
 
@@ -94,6 +94,22 @@ For n <= 4 the maxima are 0, 1, 3, 5 = e(n), and the bound is D(n) >= 0. Let n >
 
   The left side increases with b, so it is enough to check b = x. With that value, ((h-3) x + (6-2h) n - 6 + sigma(n))^2 = sigma(n-x)^2 is an identity (checked symbolically). Hence the left side plus sigma(n) is 0 or -2 sigma(n-x), and in both cases <= 0.
 
+**The same induction without 2-connectedness (the form used in Lean).**
+
+**Lemma 3 (peeling).** Let n >= 3 points have mutual distances >= d(k) and e contacts. Delete the b >= 1 vertices on the boundary of the unbounded face of the contact graph. Let m = n-b points with e' contacts remain. Then
+
+    (i) e <= 3n - 3 - b,      (ii) e - e' <= -k m + 3(2n - 2 - b).
+
+*Proof.* The boundary of the unbounded face is made of pieces: cycles, single edges and isolated vertices. They are glued at cut vertices in a tree-like way, or are disjoint. Count each point and edge inside a cycle with that cycle.
+
+- For a cycle with b edges and n points on or inside it, (i) is Euler's formula. For (ii), let r = e - e'. The edges at the cycle vertices make at least 2 e(B) + e(B,I) - b >= e(B) + e(B,I) = r angles inside the polygon, each >= alpha. Here e(B) >= b counts the contacts among cycle vertices, and e(B,I) those from cycle vertices to interior points. Triangulate the polygon with all n points and use Gauss-Bonnet and Lemma 3.3 of the paper with perimeter b d(k): r alpha <= (b-2) pi - (2n-2-b)(pi - 3 alpha). Since pi = k alpha/2, this is (ii).
+- A single edge (n = b = 2) satisfies (i) and fails (ii) by 1. A single vertex fails (i) by 1 and (ii) by 3.
+- Gluing two parts at a cut vertex adds a slack of 1 in (i) and 3 in (ii). A disjoint union adds 3 and 6. So the deficits are covered as soon as there are two pieces, and a single edge or vertex alone has n <= 2.  ∎
+
+*Upper bound from Lemma 3.* Put s = kn-2e and s' = km-2e'. Then (i) and (ii) read s >= (k-4)n - 2m + 6 and s >= s' + (k-6)(n+m) + 12. Induct on n; n <= 2 is direct. If s >= (k-4)n+6, then s^2 - Q(n) >= 4(n-3)^2 + 4k - 12 > 0. Otherwise q = ((k-4)n+6-s)/2 satisfies 0 < q <= m, and s'^2 >= Q(m) >= Q(q) by induction. Hence s - (k-6)(n+q) - 12 >= s' >= 0, and the identity (s-(k-6)(n+q)-12)^2 - Q(q) = s^2 - Q(n) gives s^2 >= Q(n).  ∎
+
+This last paragraph is `peel_algebra` and `upper_quadratic` in `draft.lean`, proved without `sorry`.
+
 *Alternative.* Bowen's theorem (Theorem 5.1 of the paper) says that the spiral graph of {3,k} on n vertices is extremal. The construction of Section 2 goes around v_0, v_1, ... in turn, as that spiral does, so its edge count is e(n), and Theorem 1 gives the formula again.
 
 ## 4. Conclusion
@@ -105,10 +121,12 @@ By Lemma 2 and Theorem 1, e_{d(k)}(n) >= e(n) = floor((k/2) n - sqrt(Q(n))/2). B
 - `check_arithmetic.py` checks 0 <= D(n) < 4s(n)-4 and the identities for N, e(N), (B), (C) for k = 7,...,30 and n < 60000. It finds no failure.
 - A floating-point construction of the first 400 vertices in the hyperboloid model, for k = 7, 8, 9, 10, 13, by the fan rule of Section 2 gave minimum distance d(k) and back-degrees equal to the word.
 - `arith.lean` (`spiralEdges_eq`) compiles without `sorry`: the letter sums of the word equal the floor formula for all k >= 7, n >= 1.
-- `draft.lean` contains the conjecture over Mathlib's upper half-plane. It is derived from `geo_lower` (Lemma 2) and `geo_upper` (Proposition 6.1), both still `sorry`.
+- `check_peel.py` tests on 6000 random configurations (k = 7, 8, 9, 12, at most 12 points, not only subsets of the tiling) that some subset satisfies the two inequalities of Lemma 3. It finds no failure. It does not check that the outer boundary is such a subset.
+- `draft.lean` contains the conjecture over Mathlib's upper half-plane. It compiles with exactly two `sorry`: `geo_lower` (Lemma 2) and `geo_peel` (Lemma 3). The upper bound `geo_upper` (Proposition 6.1 for d = d(k)) is derived from `geo_peel`. `draft_v1.lean` is the earlier version, with `geo_upper` itself as `sorry`.
 
 ## 6. What remains uncertain
 
+- Not formalized: Lemma 2 needs the tiling {3,k} as a point set in the upper half-plane, with separation and the spiral adjacencies. Lemma 3 needs planarity of the contact graph, Euler's formula, Gauss-Bonnet for simple polygons and Böröczky's area inequality. We found no ready-made versions of these in Mathlib.
 - The upper bound is taken from the paper. I rechecked its induction step but not Böröczky's area inequality, which the paper quotes. Bowen's original article was not read, only the version in the paper.
 - Prior art: a GitHub search, tracker copies and web searches found no earlier proof. Two GitHub searches were refused for rate limits. Zenodo, the Palomar registry and Semantic Scholar could not be reached. The related files found in lefttosolve2/open-math-agents concern Conjectures 2.5 and 2.6; one of them (R1.H2.R1, titled as band certificates) could not be opened.
 - Roldán and Toalá-Enríquez (arXiv:2206.14910) give closed formulas for the minimum perimeter of animals with n *tiles*, with a layer-dependent error term. I read its introduction and main theorem and found no floor formula of the present kind there.

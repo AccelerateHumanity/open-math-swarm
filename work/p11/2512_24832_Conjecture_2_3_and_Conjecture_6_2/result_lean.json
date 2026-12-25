@@ -1,0 +1,13 @@
+{
+ "statement": "For all k >= 7 and n >= 1, e_{d(k)}(n) = floor((k/2)n - sqrt((k/2-1)(k/2-3)n^2 + 6(k/2-1)n - k + 3)), where d(k) is the edge length of the tiling {3,k} (cosh d = cos(2pi/k)/(1-cos(2pi/k))) and e_d(n) is the maximum number of pairs at distance exactly d among n points of the hyperbolic plane with mutual distances >= d. Conjecture 2.3 is k = 7: floor((7/2)n - sqrt((5/4)n^2 + 15n - 4)).",
+ "verdict": "partial",
+ "confidence": 0.93,
+ "complete_argument": false,
+ "summary": "No accepted Lean proof. draft.lean states Conjectures 2.3 and 6.2 over Mathlib's UpperHalfPlane and derives them from exactly two sorry lemmas. (1) geo_lower: the first n spiral vertices of {3,k} are d(k)-separated with at least e(n) contacts. (2) geo_peel: for n >= 3 separated points there is a separated m-point configuration, m < n, with e+3 <= 2n+m and e+km+6 <= e'+3(n+m). Proved in Lean without sorry: the arithmetic theorem (spiral letter sums equal the floor formula for all k >= 7, n >= 1), and, new in this run, the whole induction from geo_peel to the paper's Proposition 6.1 for d = d(k) via the identity (s-(k-6)(n+q)-12)^2 - Q(q) = s^2 - Q(n), and the final assembly. The write-up gives a proof of the peeling lemma that avoids the 2-connectedness step but still uses Boroczky's area inequality as quoted in the paper. On paper the argument looks correct; the confidence refers to the truth of the conjectures, not to a formal proof.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2512_24832_Conjecture_2_3_and_Conjecture_6_2/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2512_24832_Conjecture_2_3_and_Conjecture_6_2/writeup.md",
+ "references": ["arXiv:2512.24832", "L. Bowen, Circle packing in the hyperbolic plane (as cited there, not read)", "K. Boroczky Jr., area inequality (as cited there, Lemma 3.3, not read)"],
+ "next_step": "geo_lower: get separation from positivity of roots for the (2,3,k) Coxeter group acting on the hyperboloid (v0 - w v0 has alpha_3-coefficient at least that of the first reflection), then distinctness and adjacency of the spiral from angular order layer by layer. geo_peel: needs planarity, Euler's formula and Gauss-Bonnet for geodesic graphs plus Boroczky's area inequality, none of which was found in Mathlib; this is the larger part. Neither was attempted in Lean in this run."
+}

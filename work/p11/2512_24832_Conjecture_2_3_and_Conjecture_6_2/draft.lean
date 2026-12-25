@@ -247,12 +247,114 @@ theorem geo_lower (k n : ℕ) (hk : 7 ≤ k) :
       spiralEdges k n ≤ contacts (tilingEdge k) x := by
   sorry
 
-/-- MISSING STEP 2: Proposition 6.1 of the paper (upper bound) for `d = d(k)`. -/
+/-- MISSING STEP 2 (planar geometry behind Proposition 6.1). Peeling: for at least three points,
+let `y` be the configuration left after deleting the vertices on the outer boundary of the contact
+graph, `m` points in all. The first inequality is Euler's formula `e ≤ 3n-3-b` with `b = n-m`; the
+second combines the angle count at the boundary, Gauss-Bonnet and the area inequality of Böröczky. -/
+theorem geo_peel (k n : ℕ) (hk : 7 ≤ k) (hn : 3 ≤ n) (x : Fin n → UpperHalfPlane)
+    (hx : Separated (tilingEdge k) x) :
+    ∃ (m : ℕ) (y : Fin m → UpperHalfPlane), m < n ∧ Separated (tilingEdge k) y ∧
+      contacts (tilingEdge k) x + 3 ≤ 2 * n + m ∧
+      contacts (tilingEdge k) x + k * m + 6 ≤ contacts (tilingEdge k) y + 3 * (n + m) := by
+  sorry
+
+/-- The algebra of the peeling step, with `s = k n - 2 e` and `s' = k m - 2 e'`. -/
+theorem peel_algebra (k n m s s' : ℝ) (hk : 7 ≤ k) (hn : 1 ≤ n) (hm : m = 0 ∨ 1 ≤ m)
+    (h0 : 1 ≤ m → 0 ≤ s' ∧ (k - 2) * (k - 6) * m ^ 2 + 12 * (k - 2) * m - 4 * (k - 3) ≤ s' ^ 2)
+    (h1 : (k - 4) * n - 2 * m + 6 ≤ s) (h2 : s' + (k - 6) * (n + m) + 12 ≤ s) :
+    (k - 2) * (k - 6) * n ^ 2 + 12 * (k - 2) * n - 4 * (k - 3) ≤ s ^ 2 := by
+  by_cases hbig : (k - 4) * n + 6 ≤ s
+  · have h3 : 0 ≤ (k - 4) * n + 6 := by nlinarith
+    nlinarith [mul_self_le_mul_self h3 hbig, sq_nonneg (n - 3)]
+  · push Not at hbig
+    have hm1 : 1 ≤ m := by
+      rcases hm with h | h
+      · subst h; linarith
+      · exact h
+    obtain ⟨hs0, hs⟩ := h0 hm1
+    obtain ⟨q, hq⟩ : ∃ q, q = ((k - 4) * n + 6 - s) / 2 := ⟨_, rfl⟩
+    have hq0 : 0 < q := by rw [hq]; linarith
+    have hqm : q ≤ m := by rw [hq]; linarith
+    have hsq : s = (k - 4) * n + 6 - 2 * q := by rw [hq]; ring
+    have hk6 : 0 < k - 6 := by linarith
+    have ha : s' + (k - 6) * (m - q) ≤ s - (k - 6) * (n + q) - 12 := by linarith
+    have hge : s' ≤ s - (k - 6) * (n + q) - 12 := by nlinarith [mul_nonneg hk6.le (sub_nonneg.2 hqm)]
+    have hQ : (k - 2) * (k - 6) * q ^ 2 + 12 * (k - 2) * q
+        ≤ (k - 2) * (k - 6) * m ^ 2 + 12 * (k - 2) * m := by
+      have t1 : q ^ 2 ≤ m ^ 2 := by nlinarith
+      have t2 : 0 ≤ (k - 2) * (k - 6) := by nlinarith
+      nlinarith [mul_le_mul_of_nonneg_left t1 t2, mul_nonneg (by linarith : (0:ℝ) ≤ k - 2)
+        (sub_nonneg.2 hqm)]
+    have hsqr := mul_self_le_mul_self hs0 hge
+    have key : (s - (k - 6) * (n + q) - 12) ^ 2
+          - ((k - 2) * (k - 6) * q ^ 2 + 12 * (k - 2) * q - 4 * (k - 3))
+        = s ^ 2 - ((k - 2) * (k - 6) * n ^ 2 + 12 * (k - 2) * n - 4 * (k - 3)) := by
+      rw [hsq]; ring
+    nlinarith
+
+theorem contacts_le_one (d : ℝ) (n : ℕ) (hn : n ≤ 2) (x : Fin n → UpperHalfPlane) :
+    contacts d x + 1 ≤ n ∨ n = 0 ∧ contacts d x = 0 := by
+  unfold contacts
+  interval_cases n
+  · right; simp [Set.eq_empty_of_isEmpty]
+  · left
+    have : {p : Fin 1 × Fin 1 | p.1 < p.2 ∧ dist (x p.1) (x p.2) = d} = ∅ := by
+      ext p; simp [Subsingleton.elim p.1 p.2]
+    simp [this]
+  · left
+    have : {p : Fin 2 × Fin 2 | p.1 < p.2 ∧ dist (x p.1) (x p.2) = d} ⊆ {((0 : Fin 2), (1 : Fin 2))} := by
+      rintro ⟨a, b⟩ ⟨h, -⟩
+      fin_cases a <;> fin_cases b <;> simp_all
+    have := Set.ncard_le_ncard this (Set.finite_singleton _)
+    simp only [Set.ncard_singleton] at this
+    omega
+
+/-- Quadratic form of the upper bound, by induction from the peeling lemma. -/
+theorem upper_quadratic (k : ℕ) (hk : 7 ≤ k) (n : ℕ) : 1 ≤ n → ∀ x : Fin n → UpperHalfPlane,
+    Separated (tilingEdge k) x → (0:ℝ) ≤ k * n - 2 * contacts (tilingEdge k) x ∧
+      ((k:ℝ) - 2) * (k - 6) * n ^ 2 + 12 * (k - 2) * n - 4 * (k - 3)
+        ≤ (k * n - 2 * contacts (tilingEdge k) x) ^ 2 := by
+  have hk' : (7:ℝ) ≤ k := by exact_mod_cast hk
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro hn x hx
+  by_cases h3 : 3 ≤ n
+  · obtain ⟨m, y, hmn, hy, h1, h2⟩ := geo_peel k n hk h3 x hx
+    generalize contacts (tilingEdge k) x = e at *
+    have h1' : (e:ℝ) + 3 ≤ 2 * n + m := by exact_mod_cast h1
+    have h2' : (e:ℝ) + k * m + 6 ≤ contacts (tilingEdge k) y + 3 * (n + m) := by exact_mod_cast h2
+    have hn' : (3:ℝ) ≤ n := by exact_mod_cast h3
+    have hmn' : (m:ℝ) + 1 ≤ n := by exact_mod_cast hmn
+    refine ⟨by nlinarith, ?_⟩
+    refine peel_algebra k n m _ (k * m - 2 * contacts (tilingEdge k) y) hk' (by linarith) ?_ ?_
+      (by linarith) (by linarith)
+    · rcases Nat.eq_zero_or_pos m with h | h
+      · left; exact_mod_cast h
+      · right; exact_mod_cast h
+    · intro hm
+      exact ih m hmn (by exact_mod_cast hm) y hy
+  · have h := contacts_le_one (tilingEdge k) n (by omega) x
+    have hc : contacts (tilingEdge k) x + 1 ≤ n := by omega
+    have hc' : (contacts (tilingEdge k) x : ℝ) + 1 ≤ n := by exact_mod_cast hc
+    have hn2 : n ≤ 2 := by omega
+    have hc0 : (0:ℝ) ≤ contacts (tilingEdge k) x := by positivity
+    generalize (contacts (tilingEdge k) x : ℝ) = e at *
+    interval_cases n <;> push_cast at * <;> refine ⟨by nlinarith, ?_⟩
+    · have : e = 0 := by linarith
+      subst this; nlinarith
+    · have h5 : 2 * (k:ℝ) - 2 ≤ k * 2 - 2 * e := by linarith
+      nlinarith [mul_self_le_mul_self (by linarith : (0:ℝ) ≤ 2 * k - 2) h5]
+
+/-- Proposition 6.1 of the paper (upper bound) for `d = d(k)`, derived from `geo_peel`. -/
 theorem geo_upper (k n : ℕ) (hk : 7 ≤ k) (hn : 1 ≤ n) (x : Fin n → UpperHalfPlane)
     (hx : Separated (tilingEdge k) x) :
     (contacts (tilingEdge k) x : ℝ) ≤ (k / 2 : ℝ) * n
       - √((k / 2 - 1 : ℝ) * (k / 2 - 3) * n ^ 2 + 6 * (k / 2 - 1) * n - 2 * (k / 2) + 3) := by
-  sorry
+  obtain ⟨h0, h1⟩ := upper_quadratic k hk n hn x hx
+  have : √((k / 2 - 1 : ℝ) * (k / 2 - 3) * n ^ 2 + 6 * (k / 2 - 1) * n - 2 * (k / 2) + 3)
+      ≤ ((k:ℝ) * n - 2 * contacts (tilingEdge k) x) / 2 :=
+    Real.sqrt_le_iff.mpr ⟨by linarith, by nlinarith⟩
+  linarith
 
 theorem maxEdges_eq (k n : ℕ) (hk : 7 ≤ k) (hn : 1 ≤ n) :
     maxEdges (tilingEdge k) n = spiralEdges k n := by

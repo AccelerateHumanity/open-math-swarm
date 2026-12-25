@@ -1,0 +1,20 @@
+{
+ "statement": "Classification behind Problem 58 of arXiv:2509.15386: a finite simple graph H is isomorphic to GCG(G,pi) for some finite graph G with at least two vertices and some gc-partition pi of G if and only if H has at least two vertices and no isolated vertex. (The question as printed, 'is every graph realisable as a global coalition graph?', has the answer no because of isolated vertices; that was already settled by others.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "PRIOR ART: the literal question was already answered negatively, trivially, by the-omega-institute/trureturing (issue 23084, Oct 2026; edgeless graph on 2 vertices) and lean4human (merged 10 Dec 2026). No priority is claimed for that. trureturing's Lean file says it asserts nothing for all isolate-free targets; that direction is what is added here, and no earlier proof of it was found. PROOF: take a clique v_a (a in V(H)) and, for every ordered non-adjacent pair (i,j) including i=j, a vertex w_ij adjacent to exactly the v_a with a not in {i,j}. Put w_ij into the class of some l not in {i,j} (exists because i has a neighbour in H). G is two disjoint copies, class C_a the union over both copies. The union of C_a over a in T is a global dominating set iff every non-adjacent (i,j) has some l in T outside {i,j}. This fails for T={a} at (a,a), and for T={a,b} it holds iff ab is an edge of H. The converse is immediate from the definition. Accepted in Lean; construction also checked by program for all labelled isolate-free graphs on 2 to 6 vertices. The addition is easy: it also follows in a few lines from the ordinary coalition graph theorem of Haynes et al. by doubling the host graph.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2509_15386_Problem_58_397ce457",
+ "lean_mode": "proof",
+ "lean_path": "work/p11/2509_15386_Problem_58_question_is_every_graph_realisable_as_a_global_coalition_g/solution.lean",
+ "writeup_path": "work/p11/2509_15386_Problem_58_question_is_every_graph_realisable_as_a_global_coalition_g/writeup.md",
+ "next_step": "If published, present it as the classification completing Problem 58, crediting the earlier negative answers. Repeat the GitHub searches refused by the rate limit, and check Zenodo and the Palomar registry, which were blocked here.",
+ "references": [
+  "arXiv:2509.15386v4, Problem 58",
+  "github.com/the-omega-institute/trureturing issue 23084, D5/S3/Combinatorics/Graph/Domination/GlobalCoalitionUniversality.lean",
+  "github.com/lean4human/L4H-20261210-041124-8210-AnholcerGlobalCoalitionUniversality PR 2",
+  "Haynes et al., Coalition graphs, Commun. Comb. Optim. 8 (2023) 423-430 (not read, cited through arXiv:2509.15386)",
+  "arXiv:2301.09979 (seen only as a search extract)"
+ ]
+}

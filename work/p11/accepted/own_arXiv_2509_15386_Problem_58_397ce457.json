@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2509_15386_Problem_58_397ce457",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2509.15386, Problem 58"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2509_15386_Problem_58_397ce457 (4.9s)\nwarning: Swarm/Cown_arXiv_2509_15386_Problem_58_397ce457.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2509_15386_Problem_58_397ce457:irArts\nwarning: Swarm/Cown_arXiv_2509_15386_Problem_58_397ce457.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V),\\n  Iff\\n    (Exists fun W =>\\n      Exists fun x =>\\n        Exists fun G =>\\n          Exists fun c =>\\n            And (instLENat.le 2 (Fintype.card W))\\n              (And (Swarm.IsGCPartition G c) (Nonempty ((Swarm.gcGraph G c).Iso H))))\\n    (And (instLENat.le 2 (Fintype.card V)) (∀ (v : V), Exists fun w => H.Adj v w))\",\"Swarm.IsGCPartition : {W : Type} → SimpleGraph W → Set (Set W) → Prop := fun {W} G c =>\\n  And (Setoid.IsPartition c)\\n    (∀ (A : Set W),\\n      Set.instMembership.mem c A →\\n        And (Not (Swarm.IsGlobalDominating G A))\\n          (Exists fun B => And (Set.instMembership.mem c B) (And (Ne B A) (Swarm.IsGlobalCoalition G A B))))\",\"Swarm.IsGlobalDominating : {W : Type} → SimpleGraph W → Set W → Prop := fun {W} G S => And (Swarm.IsDominating G S) (Swarm.IsDominating (SimpleGraph.instCompl.compl G) S)\",\"Swarm.IsDominating : {W : Type} → SimpleGraph W → Set W → Prop := fun {W} G S =>\\n  ∀ (v : W), Not (Set.instMembership.mem S v) → Exists fun u => And (Set.instMembership.mem S u) (G.Adj v u)\",\"Swarm.IsGlobalCoalition : {W : Type} → SimpleGraph W → Set W → Set W → Prop := fun {W} G A B =>\\n  And (Disjoint A B)\\n    (And (Not (Swarm.IsGlobalDominating G A))\\n      (And (Not (Swarm.IsGlobalDominating G B)) (Swarm.IsGlobalDominating G (Set.instMax.max A B))))\",\"Swarm.gcGraph : {W : Type} → SimpleGraph W → (c : Set (Set W)) → SimpleGraph c.Elem := fun {W} G c => { Adj := fun A B => Swarm.IsGlobalCoalition G A.val B.val, symm := ⋯, loopless := ⋯ }\",\"Swarm.gcGraph._proof_1 : ∀ {W : Type} (G : SimpleGraph W) (c : Set (Set W)), Std.Symm fun A B => Swarm.IsGlobalCoalition G A.val B.val := (no value)\",\"Swarm.gcGraph._proof_2 : ∀ {W : Type} (G : SimpleGraph W) (c : Set (Set W)), Std.Irrefl fun A B => Swarm.IsGlobalCoalition G A.val B.val := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (H : SimpleGraph V),\n  Iff\n    (Exists fun W =>\n      Exists fun x =>\n        Exists fun G =>\n          Exists fun c =>\n            And (instLENat.le 2 (Fintype.card W))\n              (And (Swarm.IsGCPartition G c) (Nonempty ((Swarm.gcGraph G c).Iso H))))\n    (And (instLENat.le 2 (Fintype.card V)) (∀ (v : V), Exists fun w => H.Adj v w))",
+   "Swarm.IsGCPartition : {W : Type} → SimpleGraph W → Set (Set W) → Prop := fun {W} G c =>\n  And (Setoid.IsPartition c)\n    (∀ (A : Set W),\n      Set.instMembership.mem c A →\n        And (Not (Swarm.IsGlobalDominating G A))\n          (Exists fun B => And (Set.instMembership.mem c B) (And (Ne B A) (Swarm.IsGlobalCoalition G A B))))",
+   "Swarm.IsGlobalDominating : {W : Type} → SimpleGraph W → Set W → Prop := fun {W} G S => And (Swarm.IsDominating G S) (Swarm.IsDominating (SimpleGraph.instCompl.compl G) S)",
+   "Swarm.IsDominating : {W : Type} → SimpleGraph W → Set W → Prop := fun {W} G S =>\n  ∀ (v : W), Not (Set.instMembership.mem S v) → Exists fun u => And (Set.instMembership.mem S u) (G.Adj v u)",
+   "Swarm.IsGlobalCoalition : {W : Type} → SimpleGraph W → Set W → Set W → Prop := fun {W} G A B =>\n  And (Disjoint A B)\n    (And (Not (Swarm.IsGlobalDominating G A))\n      (And (Not (Swarm.IsGlobalDominating G B)) (Swarm.IsGlobalDominating G (Set.instMax.max A B))))",
+   "Swarm.gcGraph : {W : Type} → SimpleGraph W → (c : Set (Set W)) → SimpleGraph c.Elem := fun {W} G c => { Adj := fun A B => Swarm.IsGlobalCoalition G A.val B.val, symm := ⋯, loopless := ⋯ }",
+   "Swarm.gcGraph._proof_1 : ∀ {W : Type} (G : SimpleGraph W) (c : Set (Set W)), Std.Symm fun A B => Swarm.IsGlobalCoalition G A.val B.val := (no value)",
+   "Swarm.gcGraph._proof_2 : ∀ {W : Type} (G : SimpleGraph W) (c : Set (Set W)), Std.Irrefl fun A B => Swarm.IsGlobalCoalition G A.val B.val := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

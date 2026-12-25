@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_2509_17502_Conjecture_1_10_a18a55ba",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2509.17502, Conjecture 1.10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2509_17502_Conjecture_1_10_a18a55ba (8.3s)\nwarning: Swarm/Cown_arXiv_2509_17502_Conjecture_1_10_a18a55ba.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2509_17502_Conjecture_1_10_a18a55ba:irArts\nwarning: Swarm/Cown_arXiv_2509_17502_Conjecture_1_10_a18a55ba.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat),\\n  instLENat.le 5 k →\\n    Odd k →\\n      Asymptotics.IsEquivalent Filter.atTop (fun m => (Swarm.rho k m).cast) fun m =>\\n        instHMul.hMul 4\\n          (instHPow.hPow (instHDiv.hDiv m.cast (instHAdd.hAdd k.cast 1)) (instHDiv.hDiv (instHAdd.hAdd k 1) 2))\",\"Swarm.rho : Nat → Nat → Nat := fun k m =>\\n  Nat.instSupSet.sSup\\n    { Mem := fun c => Exists fun n => Exists fun G => And (Eq G.edgeSet.ncard m) (Eq c (Swarm.inducedPaths G k)) }\",\"Swarm.inducedPaths : {V : Type} → SimpleGraph V → Nat → Nat := fun {V} G k => { Mem := fun S => Nonempty ((SimpleGraph.induce S G).Iso (SimpleGraph.pathGraph k)) }.ncard\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat),\n  instLENat.le 5 k →\n    Odd k →\n      Asymptotics.IsEquivalent Filter.atTop (fun m => (Swarm.rho k m).cast) fun m =>\n        instHMul.hMul 4\n          (instHPow.hPow (instHDiv.hDiv m.cast (instHAdd.hAdd k.cast 1)) (instHDiv.hDiv (instHAdd.hAdd k 1) 2))",
+   "Swarm.rho : Nat → Nat → Nat := fun k m =>\n  Nat.instSupSet.sSup\n    { Mem := fun c => Exists fun n => Exists fun G => And (Eq G.edgeSet.ncard m) (Eq c (Swarm.inducedPaths G k)) }",
+   "Swarm.inducedPaths : {V : Type} → SimpleGraph V → Nat → Nat := fun {V} G k => { Mem := fun S => Nonempty ((SimpleGraph.induce S G).Iso (SimpleGraph.pathGraph k)) }.ncard",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
