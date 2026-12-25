@@ -1,0 +1,7 @@
+{"statement":"Let C be an intersection-closed family on a finite ground set V that contains the empty set and admits a rooted-set representation in which every element of V is the root of at most one rooted set. Then C is average-rare: 2*sum_{F in C}|F| <= |C|*|V|.",
+"verdict":"claimed_proof","confidence":0.99,"complete_argument":true,
+"summary":"The conjecture is true. Complements S=V\\F of members of C are exactly the vertex sets in which every v has an out-neighbour, for the digraph N(v)=stem of v (N(v)=V if v is no root). An explicit injection built from a greedy walk maps pairs (S,v), S good, v not in S, to pairs (T,p), T good, p in T, so good sets have average size at least |V|/2. Frankl's conjecture for this class follows by averaging. Full proof in writeup.md; Lean proof accepted.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2511_19833_Conjecture_6_1_a90423ee",
+"lean_path":"work/p12/2511_19833_Conjecture_6_1/solution.lean","writeup_path":"work/p12/2511_19833_Conjecture_6_1/writeup.md",
+"references":["arXiv:2511.19833","arXiv:2504.13454","arXiv:2608.25147"],
+"next_step":"Repeat the prior-art search on Zenodo, Palomar and Semantic Scholar, which were blocked here, before announcing novelty."}

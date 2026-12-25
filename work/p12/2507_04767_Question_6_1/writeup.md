@@ -3,9 +3,10 @@
 **Source.** M. Berezovik, K. Kliakhandler, Y. Ostrover, L. Polterovich, *Billiards and Hofer's Geometry*,
 arXiv:2507.04767v3 (16 Oct 2026), Question 6.1: "Is the map AP → \overline{BM} injective?"
 
-**Verdict.** Yes. The proof below is complete modulo results quoted from the paper (Theorems 3.1, 4.2 and 4.5,
-Remark 2.9) and the classical positivity of displacement energy, on which Remark 2.9 rests.
-It is not formalized in Lean and has not been refereed.
+**Verdict.** Yes. The proof below quotes Theorems 3.1, 4.2 and 4.5 of the paper only for the existence of the map
+and the approximation property of Step 0. The Lean file `solution.lean` proves injectivity for every map with that
+approximation property; it also proves the positivity of displacement energy used in Step 3 (see "Lean"). The
+argument has not been refereed.
 
 ## Setting
 
@@ -148,8 +149,39 @@ paper or its Hofer completion. A GitHub issue search for the topic gave nothing 
 
 ## Lean
 
-`draft.lean` contains only a draft of the statement; the proof is `sorry`. The main obstacle is that positivity of the displacement
-energy (nondegeneracy of Hofer's metric on the annulus) would have to be formalized first.
+`solution.lean` is a complete formal proof (@@STATUS@@). `Statement` reads: every map
+J: AP → completion of (BM, d_H) such that each J[β] is the limit of billiard maps ψ_{α_n} of smooth tables α_n → β in C⁰
+is injective. What is and is not formalized:
+
+* Formalized: tables, marked polygons (corner markings allowed), AP as a quotient by SE(2), Hamiltonian paths, Hofer length, d_H as
+  a pseudometric on BM, and Mathlib's completion of BM. Maps of the annulus are written as equivariant maps of
+  its universal cover R×[-1,1]. BM is the set of maps joined to ψ_D by a Hamiltonian path, which is ψ_D·Ham(A,∂A).
+* Not formalized: that the paper's map exists (Theorems 3.1, 4.2, 4.5) and has the property in the hypothesis on J
+  (Step 0 above). So the file does not itself show that such a J exists.
+* Sanity checks in the file: the circle is a table, its billiard map is ψ_D(q,p) = (q + arccos(p)/π, p), and ψ_D ∈ BM.
+
+The formal proof differs from the text above in three places.
+
+**Positivity of displacement energy.** Instead of quoting Lalonde–McDuff, the file proves: for y₀ ∈ R×(-1,1) and r > 0 there
+is c > 0 such that every Hamiltonian path from f to g of length < c admits x with f(x), g(x) both within r of y₀.
+Suppose no such x exists. After a cutoff, H_s has compact support in the plane and its flow moves the ball B(y₀,r/2) off B(y₀,r).
+Let K ≥ 0 be a small bump at y₀ with |∇K| ≤ r/8, supported in B(y₀,r/4). On closed discrete loops (q_i,p_i), i ∈ Z/(N+1), put
+  F(q,p) = Σ p_i(q_{i+1} − q_i) − (1/N) Σ_{i<N} H_{i/N}(q_{i+1},p_i),  k(q,p) = K(q_0,p_N).
+1. If k ≠ 0 at a loop, then |∇(F + tk)| ≥ δ > 0 for all t ∈ [0,1]. Otherwise the loop is an almost closed discrete orbit; by a
+   discrete Gronwall estimate the flow would take a point of B(y₀,r/2) back near y₀.
+2. So following −k∇(F+tk)/|∇(F+tk)|² for t ∈ [0,1], in small Euler steps, gives for each η > 0 a continuous map Θ at bounded distance from the
+   identity with F∘Θ + k∘Θ ≤ F + η.
+3. The quadratic part Σ p_i(q_{i+1} − q_i) is ≤ 0 on E = {p = const − Dq} and ≥ 0 on {p = const + Dq, q_0 = a, p_N = b}, where (Dq)_i = q_{i+1} − q_i.
+   By Brouwer's theorem Θ(E) meets the second set for (a,b) = y₀.
+4. Hence K(y₀) ≤ 2·(1/N) Σ max|H_{i/N}| + η. Letting N → ∞ and η → 0, K(y₀) ≤ 2∫ osc H_s ds.
+Brouwer's theorem is not in Mathlib and is proved in the file (Milnor–Rogers volume argument).
+
+**Tangents.** Lemma 1 is proved by compactness: a limit e' of tangents α_n'(t_n), t_n → t, satisfies e' × (β(s) − β(t)) ≥ 0 for all s,
+and differentiability of β at the non-corner t forces e' = β'(t). No turning number is needed.
+
+**Recovery.** Fix a common non-corner Q and use chords ending at Q. No openness or density of good points is needed: the energy
+estimate gives points x_n whose images under both billiard maps tend to the same (Q,P), and the limits of the two chords
+have the same starting parameter q and the same angles at both ends.
 
 ## References
 

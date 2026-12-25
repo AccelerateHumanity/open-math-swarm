@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2511_19833_Conjecture_6_1_a90423ee",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2511.19833, Conjecture 6.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2511_19833_Conjecture_6_1_a90423ee (14s)\nwarning: Swarm/Cown_arXiv_2511_19833_Conjecture_6_1_a90423ee.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2511_19833_Conjecture_6_1_a90423ee:irArts\nwarning: Swarm/Cown_arXiv_2511_19833_Conjecture_6_1_a90423ee.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (C : Finset (Finset V)),\\n  (∀ (F : Finset V),\\n      SetLike.instMembership.mem C F →\\n        ∀ (G : Finset V), SetLike.instMembership.mem C G → SetLike.instMembership.mem C (Finset.instMin.min F G)) →\\n    SetLike.instMembership.mem C Finset.instEmptyCollection.emptyCollection →\\n      (Exists fun R => And (Swarm.IsRootedFamily R) (And (Swarm.UniqueRoots R) (Swarm.Represents R C))) →\\n        Swarm.AverageRare C\",\"Swarm.IsRootedFamily : {V : Type u_1} → Set (Prod (Finset V) V) → Prop := fun {V} R => ∀ (p : Prod (Finset V) V), Set.instMembership.mem R p → Not (SetLike.instMembership.mem p.fst p.snd)\",\"Swarm.UniqueRoots : {V : Type u_1} → Set (Prod (Finset V) V) → Prop := fun {V} R =>\\n  ∀ (p : Prod (Finset V) V),\\n    Set.instMembership.mem R p → ∀ (q : Prod (Finset V) V), Set.instMembership.mem R q → Eq p.snd q.snd → Eq p q\",\"Swarm.Represents : {V : Type u_1} → Set (Prod (Finset V) V) → Finset (Finset V) → Prop := fun {V} R C =>\\n  ∀ (F : Finset V),\\n    Iff (SetLike.instMembership.mem C F)\\n      (∀ (p : Prod (Finset V) V),\\n        Set.instMembership.mem R p → Finset.instPartialOrder.le p.fst F → SetLike.instMembership.mem F p.snd)\",\"Swarm.AverageRare : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Finset (Finset V) → Prop := fun {V} [Fintype V] [DecidableEq V] C =>\\n  Rat.instLE.le\\n    (instHDiv.hDiv (Finset.univ.sum fun u => instHDiv.hDiv (Swarm.deg C u).cast C.card.cast) (Fintype.card V).cast)\\n    (1 / 2)\",\"Swarm.deg : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → V → Nat := fun {V} [DecidableEq V] C u => (Finset.filter (fun F => SetLike.instMembership.mem F u) C).card\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (C : Finset (Finset V)),\n  (∀ (F : Finset V),\n      SetLike.instMembership.mem C F →\n        ∀ (G : Finset V), SetLike.instMembership.mem C G → SetLike.instMembership.mem C (Finset.instMin.min F G)) →\n    SetLike.instMembership.mem C Finset.instEmptyCollection.emptyCollection →\n      (Exists fun R => And (Swarm.IsRootedFamily R) (And (Swarm.UniqueRoots R) (Swarm.Represents R C))) →\n        Swarm.AverageRare C",
+   "Swarm.IsRootedFamily : {V : Type u_1} → Set (Prod (Finset V) V) → Prop := fun {V} R => ∀ (p : Prod (Finset V) V), Set.instMembership.mem R p → Not (SetLike.instMembership.mem p.fst p.snd)",
+   "Swarm.UniqueRoots : {V : Type u_1} → Set (Prod (Finset V) V) → Prop := fun {V} R =>\n  ∀ (p : Prod (Finset V) V),\n    Set.instMembership.mem R p → ∀ (q : Prod (Finset V) V), Set.instMembership.mem R q → Eq p.snd q.snd → Eq p q",
+   "Swarm.Represents : {V : Type u_1} → Set (Prod (Finset V) V) → Finset (Finset V) → Prop := fun {V} R C =>\n  ∀ (F : Finset V),\n    Iff (SetLike.instMembership.mem C F)\n      (∀ (p : Prod (Finset V) V),\n        Set.instMembership.mem R p → Finset.instPartialOrder.le p.fst F → SetLike.instMembership.mem F p.snd)",
+   "Swarm.AverageRare : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Finset (Finset V) → Prop := fun {V} [Fintype V] [DecidableEq V] C =>\n  Rat.instLE.le\n    (instHDiv.hDiv (Finset.univ.sum fun u => instHDiv.hDiv (Swarm.deg C u).cast C.card.cast) (Fintype.card V).cast)\n    (1 / 2)",
+   "Swarm.deg : {V : Type u_1} → [DecidableEq V] → Finset (Finset V) → V → Nat := fun {V} [DecidableEq V] C u => (Finset.filter (fun F => SetLike.instMembership.mem F u) C).card"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
