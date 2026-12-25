@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/399998.lean",
+   "target": "OeisA399998.total_and_asymptotic",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.85,
+   "summary": "Not settled; strong evidence that the statement is FALSE, and a conditional disproof (unreviewed, conditional on an unproved error bound). Let F(k)=a(k)^2, S(K)=sum_{k<=K}F(k), R(n)=a(n)^2/n, E(n)=n-S(a(n)). (1) Exact identity: E(n+1)=E(n-F(a(n)))+1+F(a(n))-F(a(n+1)). (2) Unconditional: if a is total and R(n) tends to a finite positive L, then L=sqrt 2. (3) Conditional: if a is total and |E(n)|<=n/(ln n)^2 for all n>1.3e9, then limsup R>=1.49 and liminf R<=1.34, so a(n)/sqrt(n) has no limit and the target fails. The reason is that values at scale n are fixed by those at scale sqrt n through R -> 2/R, which reverses a deviation from sqrt 2 instead of damping it. The start of the induction is computed: no lookup fails for n<=1.3e9 and R(n)<=1.30 for all 3578272<=n<=1.3e9 (R is about 1.262 at 1.3e9, against the conjectured 1.4142), while |E(n)|/n is at most 0.0003 at the end. The bound on E for all n is NOT proved; worst-case estimates do not give it. Prediction: R rises to about 1.56 near n=1e14 and 1.58 near n=1e18. Not opened: OEIS page, Zenodo, Palomar, and the issues holding an Open Math Agents reduction to two first-visit conditions, which may overlap with (1) and (2); most GitHub issue searches were rate limited. The sources reached show no earlier resolution.",
+   "references": [
+    "https://oeis.org/A399998 (not opened; quoted in the Formal Conjectures file and the Lean4Human README)",
+    "https://mathworld.wolfram.com/CestniksNestedRecurrence.html (search extract only)",
+    "google-deepmind/formal-conjectures pull request #8170",
+    "https://github.com/lean4human/L4H-20261223-190048-4F0E-CestnikNestedRecurrenceSquareRootGrowth (README read; issue 2 not opened)"
+   ],
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/OEIS/399998.md",
+   "next_step": "Prove for all large n that |n - S(a(n))| <= n/(ln n)^2 (or any bound summable along n -> n^2); this would disprove the target. Also read the Open Math Agents and Lean4Human issues once GitHub search is available, and have the conditional theorem checked by a second reader."
+  }
+ ]
+}

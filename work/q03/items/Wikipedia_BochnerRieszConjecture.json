@@ -1,0 +1,41 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/BochnerRieszConjecture.lean",
+   "target": "BochnerRiesz.bochner_riesz_conjecture",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.95,
+   "summary": "The case n >= 4 is claimed as proved, with a Lean formalization, by OpenAI's October 2026 local smoothing paper; the file's docstring does not mention it. The Lean theorem covers all n >= 2, 1 <= p <= infinity, delta > max(n|1/p-1/2|-1/2, 0), uniformly in the radius R; at R = 2 pi its angular-frequency operator is exactly bochnerRieszMean. Our bridge.lean compiles (probe mode, standard axioms only) and derives this target from the OpenAI statement taken as a hypothesis; it is conditional, not an accepted proof. We did not build the OpenAI development: a text scan of its 2261-module import closure found no sorry or axiom. We did not check the paper's proof line by line and found no report of an independent build or peer review. Not searched: GitHub issues/PRs (rate limited), Zenodo and Palomar (blocked). No formalization flaw found.",
+   "references": [
+    "OpenAI, Local smoothing for the Euclidean wave equation, 25 Oct 2026, https://github.com/openai/math/tree/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026 (theorem 'Bochner-Riesz means')",
+    "Lean: OAI.Analysis.Fourier.LocalSmoothing.Comparator.bochner_riesz, https://github.com/openai/math/blob/main/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean (read at commit 25d68c071b4859f800ddbe07a3d51f37830104d2)",
+    "Xiangyu Wang, OpenAI's proof of the local smoothing conjecture: a harmonic analytic perspective, arXiv:2611.30274"
+   ],
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q03/lean/Wikipedia_BochnerRieszConjecture/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/Wikipedia/BochnerRieszConjecture.md",
+   "next_step": "Build the OpenAI Lean development in isolation with its Comparator configuration to confirm the kernel check, then tell Formal Conjectures that the theorem covers this statement."
+  },
+  {
+   "file": "Wikipedia/BochnerRieszConjecture.lean",
+   "target": "BochnerRiesz.bochner_riesz_conjecture₃",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.95,
+   "summary": "The case n = 3 is claimed as proved by OpenAI twice: in the September 2026 paper cited in the docstring, and in the October 2026 local smoothing paper, which has a Lean formalization. The Lean theorem covers all n >= 2, 1 <= p <= infinity, delta > max(n|1/p-1/2|-1/2, 0), uniformly in the radius R; at R = 2 pi its angular-frequency operator is exactly bochnerRieszMean. Our bridge.lean compiles (probe mode, standard axioms only) and derives this target from the OpenAI statement taken as a hypothesis; it is conditional, not an accepted proof. We did not build the OpenAI development: a text scan of its 2261-module import closure found no sorry or axiom. We did not check the paper's proof line by line and found no report of an independent build or peer review. Not searched: GitHub issues/PRs (rate limited), Zenodo and Palomar (blocked). No formalization flaw found.",
+   "references": [
+    "OpenAI, Local smoothing for the Euclidean wave equation, 25 Oct 2026, https://github.com/openai/math/tree/main/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026 (theorem 'Bochner-Riesz means')",
+    "Lean: OAI.Analysis.Fourier.LocalSmoothing.Comparator.bochner_riesz, https://github.com/openai/math/blob/main/lean/OAI/Analysis/Fourier/LocalSmoothing/Comparator.lean (read at commit 25d68c071b4859f800ddbe07a3d51f37830104d2)",
+    "Xiangyu Wang, OpenAI's proof of the local smoothing conjecture: a harmonic analytic perspective, arXiv:2611.30274",
+    "OpenAI, Bochner-Riesz multipliers in three dimensions, 24 Sep 2026, https://github.com/openai/math/tree/main/preprints/Bochner-Riesz-Multipliers-in-Three-Dimensions-September-24-2026"
+   ],
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q03/lean/Wikipedia_BochnerRieszConjecture/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/Wikipedia/BochnerRieszConjecture.md",
+   "next_step": "Build the OpenAI Lean development in isolation with its Comparator configuration to confirm the kernel check, then tell Formal Conjectures that the theorem covers this statement."
+  }
+ ]
+}

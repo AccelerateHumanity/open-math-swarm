@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/371823.lean",
+   "target": "OeisA371823.T_sub_two",
+   "verdict": "no_progress",
+   "tractability": 2,
+   "confidence": 0.9,
+   "summary": "No resolution. By Bevan-Homberger-Tenner (arXiv:1608.06931, Thm 2.25, k=2) the statement for n is equivalent to: row n has breadth min_{i!=j}(|i-j|+|s_i-s_j|) >= 4. Elementary lemma: breadth <= 3 forces patternDensity <= (7/8)*2^n, so patternDensity(row n) > (7/8)*2^n would suffice, but the computed ratios are only 0.44 to 0.635. Exhaustive evaluation of all candidates confirms the identity for 7 <= n <= 23 (exact counting for n <= 20, 64-bit hashes for n = 21..23; rows n <= 11 cross-checked with a literal Python transcription of the Lean definitions). Row breadth is 4 for n=7..11, 5 for n=12..21, 6 for n=22,23, and the lead over candidates of breadth <= 3 is about 12% at n=23, so no counterexample is in sight. Missing for a proof: for all n, that the density maximiser among candidates has breadth >= 4. No formalization flaw found. Not reachable: oeis.org (search extract only), Zenodo, Palomar; GitHub issue/PR search was refused by rate limits, so prior art there is unchecked.",
+   "lean_status": "none",
+   "references": [
+    "arXiv:1608.06931, Theorem 2.25 (Bevan, Homberger, Tenner)",
+    "https://oeis.org/A371823",
+    "https://oeis.org/A371822"
+   ],
+   "next_step": "Seek a structural description of the rows (steps +5/-8, +8/-5 seen up to n=23) or a comparison inequality between insertions of breadth >= 4 and <= 3; rerun the GitHub prior-art search once the rate limit clears.",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/OEIS/371823.md"
+  }
+ ]
+}
