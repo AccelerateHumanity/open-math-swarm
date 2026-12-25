@@ -27,3 +27,5 @@
 - Eight agents really run at once. The limit is the Workflow tool's own cap for this machine (8 per workflow), not memory
   (1 to 6 GB of 15 in use) and not the network. During the checker tests the load was about 9 on 4 CPUs, so Lean
   runs and computations share the CPUs: two Lean slots and three compute slots (`leancheck.py`, `run.py`).
+- After 30 minutes the CPUs are the real limit: most of the eight agents were waiting for their own counterexample
+  searches in the shared compute slots. A machine with more CPUs, or shorter searches, would speed up a slice most.
