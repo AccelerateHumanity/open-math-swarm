@@ -7,6 +7,6 @@
   (arXiv's bulk copy).
 - The Workflow tool is available. Pushing to the branch `cloud/p19` works.
 - Checker test: all 9 cases as expected (2 min 7 s, three cases at a time).
-- `cloud/prior.py` changed on this machine only: GitHub refuses GraphQL here and limits REST searches, so many early
+- `cloud/prior.py` changed (only on the branch cloud/p19): GitHub refuses GraphQL here and limits REST searches, so many early
   GitHub lookups got no answer (shown as such). Now REST only, 5 s apart, issues and pull requests asked separately.
 - Agents at once: 8 observed, the cap set in cloud/papers.js. During the scouting only 7, one per batch.
