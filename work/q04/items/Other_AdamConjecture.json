@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "Other/AdamConjecture.lean",
+   "target": "AdamConjecture.adam_conjecture.variants.tournament",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Not resolved; the formal statement is faithful. Prior art the earlier look missed: the public repository lefttosolve2/open-math-agents has sorry-free Lean files (read, not compiled by us) stating the conjecture for arc-connectivity 0-3 (3 is Reid's conjecture) and for arc-connectivity >= 4 when some vertex deletion destroys strong connectivity; on its main branch the rest is only reduced to further hypotheses. Side result, an obstruction and not a step towards a proof: the rule 'some arc out of any given minimum-out-degree vertex u works' is false. It holds for all strong tournaments on 4-7 vertices and in random samples on 8-10, but fails on an explicit 20-vertex tournament: u->o_a (a mod 7); o_a->o_{a+1},o_{a+2},o_{a+4}; i_1..i_12 transitive (i_r->i_s for r<s); i_r->u; o_a->i_r for r<=4; i_r->o_a for r>=5. Here u has minimum out-degree 7 and N(u,o_a)=34881399085 > N(o_a,u)=34708239864 for every a (N = number of simple paths), so reversing any arc leaving u increases the number of directed cycles. Checked by a subset dynamic program and by an independent closed formula. It is not a counterexample to the conjecture: 73 of its 190 arcs still decrease the count. Annealing on 7-10 vertices found no counterexample. Not searched: GitHub issues/PRs (rate limit), Zenodo, Palomar (blocked); Reid, Salas and Thomassen were seen only through citations and search extracts.",
+   "next_step": "Work on arc-connectivity >= 4 with no separating vertex, using arcs that enter the start of a near-transitive part (in the 20-vertex example these are good by a factor above 5) rather than arcs at an arbitrary minimum-out-degree vertex. Recheck GitHub issues and pull requests for newer results.",
+   "references": [
+    "https://www.openproblemgarden.org/op/adams_conjecture",
+    "https://doi.org/10.1016/j.jctb.2023.01.005",
+    "https://scholarworks.lib.csusb.edu/etd/337/",
+    "https://github.com/lefttosolve2/open-math-agents (proofs/opg-adams-conjecture.R3.H1.lean, reductions/opg-adams-conjecture.R3.lean, reductions/opg-adams-conjecture.R3.H2.R2.lean)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q04/triage/no_progress/Other_AdamConjecture.md"
+  }
+ ]
+}
