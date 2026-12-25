@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2311.10087",
+   "label": "Question 3.2",
+   "title": "On a problem of Erdős and Graham about consecutive sums in strictly increasing sequences",
+   "url": "https://arxiv.org/abs/2311.10087",
+   "statement": "For a finite integer sequence a = (a_1,...,a_k) let S(a) = { sum_{i=u}^{v} a_i : 1 <= u <= v <= k } be the set of its consecutive sums. Question 3.2: Is it true that, for any p in (0,1), there exists a constant c > 0 such that, if A = {a_1,...,a_k} is a p-random subset of [n] (each element of [n] is kept independently with probability p) with a_1 < ... < a_k, then |S(a)| >= c n^2 with high probability as n -> infinity?",
+   "known": "Theorem 1.3 of the paper: for a_i = 3i + eps_i with independent random signs, |S(a)| >= c n^2 with positive probability, by bounding the additive energy of the partial sums. Theorem 1.4: explicit sequences. For A = [n] itself the count is o(n^2). Our quick simulation (one sample each, n = 500 to 4000, p = 0.1 to 0.9) gives |S(a)|/(p^2 n^2/2) between about 0.59 and 1.06 with only a slow drift, consistent with yes.",
+   "why": "Second-moment attack (our heuristic, not a proof): count pairs of value-intervals I, J in [n] with equal sum over A. If the symmetric difference has d elements, the difference of the sums has a point probability of about 1/(n sqrt d) for large d and about d^(-2) for small d; summing gives O(n^2) expected coincidences, so Cauchy-Schwarz gives c n^2 distinct sums in expectation and with probability close to 1 for c depending on that probability. Work needed: a uniform anticoncentration bound for weighted sums of independent Bernoulli variables, and an extra step (variance of the number of coincidences, or many almost independent blocks) to get 'with high probability' with one fixed c.",
+   "status_check": "prior.py: no tracker or repository names the paper; WebSearch with three phrasings (random subset, consecutive sums, Erdos problem 356, Beker) found only the paper, its poster and Konieczny's permutation result, no answer. The Erdos problem 356 itself is solved by this paper; this follow-up question is separate. Not searchable here: Zenodo, Palomar registry, Semantic Scholar (blocked); part of the GitHub searches in prior.py failed on rate limits, so repeat prior.py before starting.",
+   "tractability": 6.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2309.14664",
+   "label": "Conjecture 5.1",
+   "title": "Conditions for matchability in groups and field extensions II",
+   "url": "https://arxiv.org/abs/2309.14664",
+   "statement": "Let K ⊂ L be a field extension and A, B ⊂ L be K-subspaces of L of finite positive dimensions. Assume further that for every a, b in L and every nontrivial proper finite intermediate subfield K ⊂ M ⊊ L, we have dim_K(aM ∩ A) + dim_K(bM ∩ B) <= [M:K] + 1. Then for all K-subspaces S ⊂ A and T ⊂ B, the following holds: dim_K<ST> >= dim_K S + dim_K T - 1. (<ST> is the K-span of all products st; S and T are meant to be nonzero.)",
+   "known": "The group version is Proposition 2.3 of the paper (from Kneser's theorem; there the hypothesis is for every nontrivial finite subgroup, including the whole group). The companion Conjecture 5.2 (Chowla subspaces) is already settled in arXiv:2507.10937, so do not work on that one.",
+   "why": "Our own quick analysis, to be checked: as literally stated it is false for a trivial reason. Take [L:K] = p prime and A = B = S = T = L: there is no nontrivial proper intermediate field, the hypothesis is empty, and dim<ST> = p < 2p-1. If M = L is also allowed in the hypothesis when L/K is finite (the exact analogue of the group version), it follows from the linear Kneser theorem without separability (Bachoc-Serra-Zemor, arXiv:1510.01354). Let M be the stabilizer of <ST>, m = [M:K], x = dim_M SM, y = dim_M TM, with M nontrivial. Then dim<ST> >= (x+y-1)m, while dim S <= dim(S ∩ sM) + (x-1)m and likewise for T, so the hypothesis gives dim S + dim T <= (x+y-1)m + 1. A complete result is: counterexample, corrected statement, short proof. Modest value because the counterexample is degenerate.",
+   "status_check": "prior.py: no tracker names the paper. Read the texts of the author's later papers 2507.10937 (proves Conjecture 5.2; no mention of 5.1), 2512.12942 and 2607.24847 by searching for 'conjecture' and 'Chowla': none treats Conjecture 5.1. WebSearch on the inequality and on the title found nothing. The journal version (Discuss. Math. Gen. Algebra Appl. 45 (2025)) was not opened and might word the hypothesis differently. The Bachoc-Serra-Zemor theorem was seen only as a search extract and from memory. Not searchable here: Zenodo, Palomar registry, Semantic Scholar (blocked); part of the GitHub searches in prior.py failed on rate limits, so repeat prior.py before starting.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2309.05340",
+   "label": "Conjecture 10.7",
+   "title": "Commutator nilpotency for somewhere-to-below shuffles",
+   "url": "https://arxiv.org/abs/2309.05340",
+   "statement": "Let H = H_q(S_n) be the Hecke algebra over a commutative ring k with parameter q in k: basis (T_w), w in S_n, with T_u T_v = T_{uv} if the lengths add and (T_s - q)(T_s + 1) = 0 for simple transpositions s. For 1 <= l <= n let t_l^H = T_{cyc_l} + T_{cyc_{l,l+1}} + ... + T_{cyc_{l,l+1,...,n}}, where cyc_{l,...,k} is the cycle l -> l+1 -> ... -> k -> l (cyc_l = id). The paper says: 'Corollary 9.11 and Corollary 8.18 both seem to hold in H when the t_l are replaced by the t_l^H.' That is: [t_i^H, t_j^H]^(j-i+1) = 0 for all 1 <= i <= j <= n, and [t_i^H, t_j^H]^(ceil((n-j)/2)+1) = 0 for all i, j in [n].",
+   "known": "Both are proved for q = 1 (the group algebra), by elementary identities. The paper reports the basic relation q t_{i+1}^H t_i^H = (t_i^H - 1) t_i^H checked with SageMath for n <= 11 but not proved. Our numerical check (random vector in the regular representation, one value of q modulo 2^31-1) agrees with both exponents, and with their being exactly optimal, for all i < j, n <= 8.",
+   "why": "The q = 1 proof is a long chain of elementary identities, so the first attempt is to find the q-version of each lemma, starting with the relation above by induction on t_i^H = 1 + T_i t_{i+1}^H, and to test every candidate lemma by computer for n <= 7. The author warns that Lemma 3.6 does not carry over, so a replacement is needed there. An alternative is to q-deform the filtration of Grinberg-Lafreniere. Statement and proof are purely algebraic, so well suited to Lean once the lemmas are known.",
+   "status_check": "prior.py: no tracker and no repository names the paper. WebSearch with two phrasings: nothing proves it. Grinberg's later 'The representation theory of somewhere-to-below shuffles' (arXiv:2508.00752) still speaks of the q-deformation as a suspicion. Not searchable here: Zenodo, Palomar registry, Semantic Scholar (blocked); part of the GitHub searches in prior.py failed on rate limits, so repeat prior.py before starting.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2309.05340",
+   "label": "Question 10.6 (with the conjectured answer)",
+   "title": "Commutator nilpotency for somewhere-to-below shuffles",
+   "url": "https://arxiv.org/abs/2309.05340",
+   "statement": "In the integral group ring Z[S_n] let t_l = cyc_l + cyc_{l,l+1} + ... + cyc_{l,l+1,...,n} for 1 <= l <= n, where cyc_{l,...,k} is the cycle l -> l+1 -> ... -> k -> l (cyc_l = id). 'Given i, j in [n], what is the smallest m in N such that [t_i, t_j]^m = 0? We conjecture that this smallest m is min{ j-i+1, ceil((n-j)/2)+1 } whenever i < j.'",
+   "known": "The upper bound is proved in the paper (Corollaries 8.18 and 9.11). Optimality was verified there with SageMath for all n <= 12.",
+   "why": "Only a lower bound is missing: [t_i,t_j]^(m-1) is nonzero. The elements t_i, t_j live in the group ring of permutations of {i,...,n}, so one may take i = 1 and has just two parameters. First attempt: find by computer, for each (j, n), a small module (a permutation module on words with few letters, or a Specht module) and a vector on which the power acts visibly nontrivially, or one permutation whose coefficient in the power has a closed form, then prove the pattern by induction. The risk is that no simple pattern appears.",
+   "status_check": "prior.py: no tracker and no repository names the paper. WebSearch with two phrasings found only the paper, its talk versions and arXiv:2508.00752 (searched for 'conjecture' and 'Hecke' only), nothing that settles optimality. Not searchable here: Zenodo, Palomar registry, Semantic Scholar (blocked); part of the GitHub searches in prior.py failed on rate limits, so repeat prior.py before starting.",
+   "tractability": 4.5,
+   "interest": 4.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2306.14389",
+   "label": "Conjecture 7.2",
+   "title": "Higher Dimer Covers on Snake Graphs",
+   "url": "https://arxiv.org/abs/2306.14389",
+   "statement": "Conjecture 7.2: the generating function U_{P(G*);m}(q) is unimodal. Self-contained form: let P be a fence, i.e. elements 1,...,n where for each i < n one of the relations i < i+1 or i > i+1 is prescribed (arbitrary pattern), and let m >= 1. Let U(q) = sum of q^(f(1)+...+f(n)) over all maps f: {1,...,n} -> {0,...,m} that are monotone for these relations (equivalently, the rank generating function of the distributive lattice of order ideals of P x [m]). Then the coefficient sequence of U(q) is unimodal.",
+   "known": "m = 1 is the theorem of Kantarci Oguz and Ravichandran (rank polynomials of fence posets are unimodal). Our exhaustive check of all patterns found no counterexample for m = 1, 2 with n <= 16, m = 3, 4 with n <= 15, and m = 5, 6 with n <= 14.",
+   "why": "Easy to state and to test, but the small search is already negative, so a proof is probably needed. First attempt: imitate the m = 1 proof through circular fences and symmetric polynomials, or prove a stronger inductive statement about the vector of generating functions with prescribed last value. arXiv:2606.21923 warns that for m > 1 the circular versions are not palindromic in general, which blocks the direct extension.",
+   "status_check": "prior.py: nothing beyond an arXiv listing. arXiv:2606.21923 (June 2026, text searched) still lists it as future work and says new ideas are needed. WebSearch found no proof. Conjecture 7.3 of the same paper is settled in arXiv:2401.12859 according to its abstract as shown in a search extract. Not searchable here: Zenodo, Palomar registry, Semantic Scholar (blocked); part of the GitHub searches in prior.py failed on rate limits, so repeat prior.py before starting.",
+   "tractability": 2.5,
+   "interest": 5.5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "Read all 24 abstracts of the batch (cut at 1100 characters). Fetched the 20 batch papers that looked relevant and searched their texts for numbered conjectures, questions and problems, reading the relevant sections of about 10; none was read in full. Also fetched 7 later papers for status checks. Dropped as settled: 2303.16512 Conj. 7.3 (Lean file in a public pull request claims Conj. 7.2 and 7.3; other conjectures there not pursued), 2303.04079 Conj. 1.4 (Lean file in a public pull request claims it for all even ranks), 2309.14664 Conj. 5.2 (proved in 2507.10937), 2307.10852 Conj. 4.9(i) (disproof listed on GitHub), 2312.01252 Conj. 1.3 (treated as resolved in 2602.03837), 2306.14389 Conj. 7.3, and the main problems of 2302.02185 (2310.16963). The Lean files were only looked at, not compiled. Dropped as too hard: 2309.07358, 2306.15300, and 2302.02185 Problems 6.3 and 6.8 (our exact search over all paths with a+b <= 21 found no collision; 6.8 contains the Markov uniqueness conjecture)."
+}

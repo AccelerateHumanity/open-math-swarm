@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2404_13251_Question_8_2_4c62abb7",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2404.13251, Question 8.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2404_13251_Question_8_2_4c62abb7 (4.1s)\nwarning: Swarm/Cown_arXiv_2404_13251_Question_8_2_4c62abb7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2404_13251_Question_8_2_4c62abb7:irArts\nwarning: Swarm/Cown_arXiv_2404_13251_Question_8_2_4c62abb7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (R : Type) [inst : Ring R] (a : R),\\n  (∀ (P : TwoSidedIdeal R), Swarm.IsPrimeIdeal P → Swarm.HasStableRangeOne (RingCon.toQuotient a)) →\\n    Swarm.HasStableRangeOne a\",\"Swarm.IsPrimeIdeal : {R : Type u_1} → [inst : Ring R] → TwoSidedIdeal R → Prop := fun {R} [Ring R] P =>\\n  And (Ne P (TwoSidedIdeal.instTop R).top)\\n    (∀ (a b : R),\\n      (∀ (r : R), SetLike.instMembership.mem P (instHMul.hMul (instHMul.hMul a r) b)) →\\n        Or (SetLike.instMembership.mem P a) (SetLike.instMembership.mem P b))\",\"Swarm.HasStableRangeOne : {R : Type u_1} → [Ring R] → R → Prop := fun {R} [Ring R] a =>\\n  ∀ (t : R),\\n    (Exists fun x => Exists fun y => Eq (instHAdd.hAdd (instHMul.hMul a x) (instHMul.hMul t y)) 1) →\\n      Exists fun b => IsUnit (instHAdd.hAdd a (instHMul.hMul t b))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (R : Type) [inst : Ring R] (a : R),\n  (∀ (P : TwoSidedIdeal R), Swarm.IsPrimeIdeal P → Swarm.HasStableRangeOne (RingCon.toQuotient a)) →\n    Swarm.HasStableRangeOne a",
+   "Swarm.IsPrimeIdeal : {R : Type u_1} → [inst : Ring R] → TwoSidedIdeal R → Prop := fun {R} [Ring R] P =>\n  And (Ne P (TwoSidedIdeal.instTop R).top)\n    (∀ (a b : R),\n      (∀ (r : R), SetLike.instMembership.mem P (instHMul.hMul (instHMul.hMul a r) b)) →\n        Or (SetLike.instMembership.mem P a) (SetLike.instMembership.mem P b))",
+   "Swarm.HasStableRangeOne : {R : Type u_1} → [Ring R] → R → Prop := fun {R} [Ring R] a =>\n  ∀ (t : R),\n    (Exists fun x => Exists fun y => Eq (instHAdd.hAdd (instHMul.hMul a x) (instHMul.hMul t y)) 1) →\n      Exists fun b => IsUnit (instHAdd.hAdd a (instHMul.hMul t b))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

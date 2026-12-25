@@ -1,0 +1,83 @@
+{
+  "read": "24 abstracts read; 19 papers opened (18 from the batch plus the follow-ups 2606.08201, 2503.03421 and 2610.21039). arxiv.org, Zenodo, Semantic Scholar and the Palomar registry could not be opened from this machine; GitHub searches through prior.py hit rate limits for several queries. Laksov-Westin 1990 (LNM 1420) and Gillman-Jerison were not read; claims about them come from memory or citations.",
+  "candidates": [
+    {
+      "source_id": "2411.06325",
+      "label": "Conjecture 22 (Laksov-Westin), case i = 4 (the R_4 case left open after the counterexample to R_1, R_2, R_3)",
+      "title": "Projective Nullstellensatz for not necessarily algebraically closed fields",
+      "url": "https://arxiv.org/abs/2411.06325",
+      "statement": "Let k ⊆ K be fields and R = k[X_1,...,X_n]. Let R_4 be the set of polynomials p(y_0,...,y_m) over k (m ≥ 0) such that (a) p has only the trivial zero in K^{m+1}, and (b) for some partition of the variables into consecutive blocks {y_0..y_{m_1}}, {y_{m_1+1}..y_{m_2}}, ..., {y_{m_{i-1}+1}..y_{m_i}} (m_i = m) and integer weights w_1 < w_2 < ... < w_i, p is quasi-homogeneous: p(t^{w_1}Y_1, ..., t^{w_i}Y_i) = t^e p(Y_1,...,Y_i) for some e. For an ideal I of R let R_4(I) = { f ∈ R : there are p ∈ R_4 and f_1,...,f_m ∈ R with p(f, f_1, ..., f_m) ∈ I }. Conjecture (Laksov-Westin 1990): R_4(I) = I(Z_K(I)), the ideal of polynomials vanishing on the K-points of V(I), for every pair k ⊆ K and every ideal I. Test case: k = K = F_2, n = 2, I = (X_1), where I(Z_K(I)) = (X_1, X_2^2 + X_2). Ludhani says he does not know whether this example also refutes the R_4 case.",
+      "known": "Ludhani refutes the R_1, R_2 and R_3 versions with k = K = F_2, I = (X_1), by showing R_3(I) = (X_1). His argument factors out the lowest power of X_2, which works because all weights are equal. A 2026 survey remark (arXiv 2610.21039) still counts only three of the four conjectures as disproved.",
+      "why": "Sketch of a disproof (mine, unchecked): take positive weights. Suppose p(f, f_1, ..., f_m) ∈ (X_1) and f ∉ (X_1). Set X_1 = 0 to get a nonzero tuple F = (F_0, ..., F_m) in F_2[T] with p(F) = 0. Let v_j = ord_T F_j and pick N divisible by every weight. Substitute T = S^N and let r = min_j N v_j / w_j, an integer. Then H_j = F_j(S^N) S^{-r w_j} lies in F_2[S], and H(0) is a nonzero vector in F_2^{m+1}. Quasi-homogeneity gives p(H) = S^{-re} p(F(S^N)) = 0, so p(H(0)) = 0: a nontrivial F_2-zero, which is impossible. Hence R_4((X_1)) = (X_1) ≠ (X_1, X_2^2+X_2), and the conjecture fails. If weight 0 were allowed, R_4 would contain all of Laksov's P_K(m) and the conjecture would follow trivially from Laksov's theorem, so positive weights must be meant. The one real risk is that the transcription of R_4 differs from the 1990 original, which I could not read.",
+      "status_check": "prior.py on 2411.06325 and 'Laksov Westin conjecture' / 'Nullstellensatz quasi-homogeneous anisotropic': no tracker hits (some GitHub queries were rate-limited). WebSearch 'Laksov Westin Nullstellensatz conjecture quasi-homogeneous R4 counterexample': only Ludhani's paper, plus arXiv 2610.21039, which still says 'three later disproved by Ludhani'. I found no settlement of R_4.",
+      "tractability": 8,
+      "interest": 3,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2404.13251",
+      "label": "Question 8.2",
+      "title": "Ring Elements of Stable Range One",
+      "url": "https://arxiv.org/abs/2404.13251",
+      "statement": "An element a of a ring R (associative, with 1) has right stable range one, written sr_R(a) = 1, if for every t ∈ R with aR + tR = R there is b ∈ R such that a + tb is a unit of R. (Khurana-Lam prove this is left-right symmetric.) Question 8.2: if a ∈ R is such that its image a + P has stable range one in R/P for every prime ideal P of R, does it follow that sr_R(a) = 1?",
+      "known": "The authors cite the analogue that holds for strongly π-regular elements (Fisher-Snider). For prime rings the question is trivial, since P = 0 gives R itself. No partial results are given.",
+      "why": "Expected answer: no, already for commutative rings. Take R = C([0,1], ℝ). Every prime P lies in exactly one maximal ideal: if P ⊆ M_x ∩ M_y with x ≠ y, choose continuous f, g with disjoint supports, f(x) ≠ 0 and g(y) ≠ 0; then fg = 0 ∈ P forces f ∈ M_x or g ∈ M_y. So each R/P is local, and every element of a local ring has stable range one (if aR + tR = R then a or t is a unit; use b = 0 or b = t^{-1}(1 - a)). Now take a = cos(πx) and t = sin(πx). Then a² + t² = 1, so aR + tR = R. But (a + tb)(0) = 1 and (a + tb)(1) = -1, so by the intermediate value theorem a + tb has a zero for every b and is never a unit. Hence sr_R(a) ≠ 1. In Lean: maximal ideals of C(X) for compact X are in Mathlib, and IVT is available.",
+      "status_check": "prior.py on 2404.13251 and 'stable range one prime ideal': no tracker hits (GitHub partly rate-limited). WebSearch for 'stable range one' with prime ideal / factor rings / Khurana Lam question found only the paper and the unrelated Carvalho-Lomp-Matczuk work on rings with central units. I found no answer.",
+      "tractability": 8,
+      "interest": 4,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2401.06241",
+      "label": "Problem 2 (also Problems 3 and 4)",
+      "title": "Uniqueness of addition in Lie algebras revisited",
+      "url": "https://arxiv.org/abs/2401.06241",
+      "statement": "A Lie ring (R, +, [ , ]) is a UA-Lie ring if for every Lie ring (S, ⊕, ⌈ , ⌉), every bijection α : R → S with α([a,b]) = ⌈α(a), α(b)⌉ for all a, b is additive. Equivalently: there is no abelian group operation ⊕ ≠ + on the set R for which [ , ] is biadditive with respect to ⊕. Problem 2: does there exist a Lie ring with trivial center that is not a UA-Lie ring? (Problems 3 and 4 ask whether two specific centerless or perfect Lie algebras, a 6-dimensional sl_2 ⋉ Heisenberg and a 9-dimensional one, are UA-Lie rings.)",
+      "known": "Non-UA examples all come from a nontrivial center (Proposition 1). The only known way to prove UA is the C-condition: some a, b with C(a) ∩ C(b) = 0. Example 2 is a 9-dimensional centerless Lie algebra that fails the C-condition. Sosnov (arXiv 2606.08201, 2026) answered Problem 1 (gl_n(K) is UA iff n is odd and K = F_2) and did sl_n, but did not treat Problem 2.",
+      "why": "The ⊕ reformulation makes this a finite search: for a small finite centerless Lie ring that fails the C-condition (for instance over F_2 or Z/4), look for a second group law with SAT or constraint propagation. Example 2 over F_2 (512 elements) is a natural first target. Proving UA without the C-condition would need a new idea.",
+      "status_check": "WebSearch on Arzhantsev UA-Lie ring / trivial center: Problem 1 is solved by 2606.08201, whose text cites only Problem 1. prior.py hit only an open-math-agents proposal on the injection Conjecture 1 (a different statement). I found nothing on Problems 2-4.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2410.01726",
+      "label": "Question 3.8",
+      "title": "On the irreducible character degrees of symmetric groups and their multiplicities",
+      "url": "https://arxiv.org/abs/2410.01726",
+      "statement": "For a partition λ of n, the unipotent character of GL_n(q) labelled by λ has generic degree q^{a(λ)} ∏_{i=1}^n (q^i - 1) / ∏_{h ∈ H(λ)} (q^h - 1). Here H(λ) is the multiset of hook lengths and a(λ) = n(λ) = Σ_i (i-1) λ_i, up to the conjugation convention. Two partitions give the same generic degree (as a polynomial in q) iff they have the same hook-length multiset and the same a-value. Question 3.8: does the maximal multiplicity of a generic degree among unipotent characters of GL_n(q) tend to infinity with n? Does it even exceed 2, i.e. is there some n with three distinct partitions of n having the same hook-length multiset and the same a-value?",
+      "known": "The multiplicity is at most 2 for all n ≤ 90, checked with the database of hook-multiset clusters. Pairs exist for n = 15, 16, 19-22 and all n ≥ 24 (Proposition 3.7, using λ ≠ λ' with a(λ) = a(λ')).",
+      "why": "Since a(λ) + a(λ') is fixed by the hook multiset, a cluster that contains a self-conjugate ν and a pair λ ≠ λ' with a(λ) = a(λ') already gives multiplicity 3. Two such pairs in one cluster also work. Search clusters for n from 91 to about 110 in C, or build them with homometric-set / β-set constructions.",
+      "status_check": "prior.py: no tracker hits. WebSearch for generic degree multiplicities / three partitions with equal hooks and equal n(λ) found nothing beyond the paper.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2407.16000",
+      "label": "Conjecture 2.2",
+      "title": "Rings for which general linear forms are exact zero divisors",
+      "url": "https://arxiv.org/abs/2407.16000",
+      "statement": "Let k be a field of characteristic 0, P = k[x_1..x_n], and R = P/I a standard graded k-algebra. A pair (u, v) of elements of R is a pair of exact zero divisors if Ann(u) = (v) and Ann(v) = (u). Conjecture: if d > 0 is such that, for ℓ in a nonempty Zariski-open set of linear forms, there is Q ∈ R_{d-1} with (ℓ, Q) a pair of exact zero divisors, then dim_k R_d = dim_k R_{d-1} - 1.",
+      "known": "Proved when I is a monomial ideal, and when I is generated in degree 2 with all but one generator monomial. The R_{≥3} = 0 case goes back to Yoshino. An open-math-agents PR formalises only Example 3.3, not the conjecture.",
+      "why": "A counterexample search is natural: Gröbner or linear-algebra checks on small binomial or one-non-monomial ideals in higher degree, with exact-zero-divisor pairs found via kernels of multiplication maps. Note that no Macaulay2 or Singular is installed on this machine.",
+      "status_check": "prior.py: PR #141257 (Left to Solve) proves only Example 3.3. WebSearch found the published version (Involve 2026) with the same partial results and no counterexample.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2410.01726",
+      "label": "Conjecture 3.6",
+      "title": "On the irreducible character degrees of symmetric groups and their multiplicities",
+      "url": "https://arxiv.org/abs/2410.01726",
+      "statement": "Let m, k ≥ 1. For all sufficiently large n there are k distinct irreducible characters of S_n whose restrictions to S_m coincide. Equivalently: there are k distinct partitions λ of n with the same skew dimensions f^{λ/μ} for every partition μ of m.",
+      "known": "The case m = 1 (unbounded multiplicity of character degrees) was proved by Craven earlier. For m = 2 there are four characters of S_32 sharing degree and transposition value.",
+      "why": "For m = 2 it suffices to have the same degree and the same content sum. Partitions with equal hook multiset and equal a-value (see Question 3.8) automatically have this. Try to adapt the m = 1 construction while tracking contents.",
+      "status_check": "prior.py and WebSearch found nothing beyond the paper.",
+      "tractability": 2,
+      "interest": 5,
+      "lean_difficulty": 6
+    }
+  ]
+}

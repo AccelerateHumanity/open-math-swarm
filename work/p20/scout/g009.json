@@ -1,0 +1,83 @@
+{
+  "candidates": [
+    {
+      "source_id": "2307.05536",
+      "label": "Conjecture 4.13 (also gives Conjecture 3.15)",
+      "title": "ℓ^1-Bounded Sets",
+      "url": "https://arxiv.org/abs/2307.05536",
+      "statement": "Conjecture 4.13: The collection of ℓ^1-bounded sets is not closed under finite unions or sums. Definitions: H is a separable infinite-dimensional complex Hilbert space. A Riesz basis is the image of an orthonormal basis under a bounded invertible operator. M ⊆ H is ℓ^1-bounded if there is a Riesz basis {e_n} of H with sup_{x∈M} Σ_n |<x,e_n>| < ∞. So the claim is: there are ℓ^1-bounded sets M, N ⊆ H such that M ∪ N is not ℓ^1-bounded. Related Conjecture 3.15: 'The collection of H_E spaces is not closed under finite unions or finite sums', where H_E = {x : Σ_n|<x,e_n>| < ∞}; read as in Theorem 3.14 of the paper: there are Riesz bases E, R such that no Riesz basis G has H_E ∪ H_R ⊆ H_G.",
+      "known": "The paper proves that closure under unions and under sums are equivalent, and that closure would force ℓ^1-frame-boundedness to equal ℓ^1-boundedness. It calls the question very difficult and credits it to Haak and Haase. No partial result towards a counterexample was found.",
+      "why": "A short entropy argument seems to prove it (scout's sketch, not independently checked). Take M = an orthonormal basis and N = {U e_i}, U a direct sum of unitaries U_n of C^n. If M ∪ N is ℓ^1-bounded, there are for each n an operator A: C^n → ℓ^2 with ||A||, 1/(lower bound of A) ≤ C and matrices A, B = A U_n whose 2n columns have ℓ^1 norm ≤ C. By Maurey's empirical method each column is ε-close in ℓ^2 to a vector from a grid with O(C^2/ε^2) nonzero coordinates; after permuting the coordinates of ℓ^2 all the supports lie in O(n/ε^2) coordinates, so there are at most exp(O_ε(n log n)) approximating pairs (A',B'). If U and V share a pair then ||U-V||_HS ≤ C' ε sqrt(n). But U(n) needs exp(c n^2) balls of Hilbert-Schmidt radius C' ε sqrt(n), so for large n some U_n is bad for the constant C = n; take these blocks. For 3.15 apply the closed graph theorem to H_E → H_G and H_R → H_G. First step: write out and check the permutation reduction and the metric entropy bound for U(n) (volume bound).",
+      "status_check": "prior.py: trackers, one GitHub repository search and the local arXiv copy gave nothing; GitHub issue search failed (rate limit), Zenodo, Palomar and the citation lookup are blocked. Three web searches (title, authors, Haak-Haase, unions, frame-bounded) returned only the original paper. The full text of P.-T. Yu's 2026 paper arXiv 2602.21616 was searched for the notion and does not mention it. Repeat the GitHub search before claiming novelty.",
+      "tractability": 9,
+      "interest": 5,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2307.05536",
+      "label": "Conjecture 4.10",
+      "title": "ℓ^1-Bounded Sets",
+      "url": "https://arxiv.org/abs/2307.05536",
+      "statement": "Conjecture 4.10: If a bounded subset M of H is uniformly separated, meaning that inf_{x≠y∈M} ||x-y|| ≠ 0, then M is ℓ^1-bounded. Here H is a separable infinite-dimensional complex Hilbert space, and M is ℓ^1-bounded if there is a Riesz basis {e_n} of H (image of an orthonormal basis under a bounded invertible operator) with sup_{x∈M} Σ_n |<x,e_n>| < ∞.",
+      "known": "The paper shows that ℓ^1-bounded sets are norm bounded and that closures of ℓ^1-bounded sets are ℓ^1-bounded, and that the unit sphere of any infinite-dimensional closed subspace is not ℓ^1-bounded (Corollary 4.9). The conjecture is stated without partial cases.",
+      "why": "It appears to be false by a short argument (scout's own, to be rechecked). Write H = H1 ⊕ H2, both infinite-dimensional, let (x_m) be dense in the unit ball of H1 and (u_{m,n}) an orthonormal basis of H2 with double index. M = {x_m + u_{m,n}} is bounded and distinct elements are at distance ≥ sqrt(2). If Σ_k|<x,f_k>| ≤ C on M, let n → ∞ (weak limit and Fatou), then use density: the bound holds on the whole unit ball of H1. With g_k = projection of f_k on H1, random signs give Σ_k ||g_k||^2 ≤ C^2, while the lower frame bound A gives Σ_k ||g_k||^2 ≥ A·dim H1 = ∞. Contradiction. Good first Lean target.",
+      "status_check": "Same searches as for Conjecture 4.13: no hit that settles it. GitHub issue search failed (rate limit); Zenodo, Palomar and citation lookups blocked. The published journal version was not seen; it may differ from arXiv v1.",
+      "tractability": 9.8,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2310.13777",
+      "label": "Conjecture 1.5 (implies Conjecture 1.7)",
+      "title": "Caching and Accumulation Games (v1: Discrete and Continuous Caching Games)",
+      "url": "https://arxiv.org/abs/2310.13777",
+      "statement": "Conjecture 1.5: If n, d, k are integers, and n ≥ d(k-1)+1, then (n,d,k) is accurate. Definitions: in the Multiple Caching Game the hider puts d treasures into n boxes (several may share a box). The searcher then makes queries of at most k boxes each. If at least one queried box contains a treasure, the hider reveals and removes one treasure from a queried box of his choice; otherwise the searcher loses. She wins if she finds all d treasures. v_M(n,d,k) is the value (the searcher's winning probability under optimal mixed play), and (n,d,k) is accurate if v_M(n,d,k) = k^d / binom(n+d-1,d).",
+      "known": "v_M ≤ k^d/binom(n+d-1,d) always (Pálvölgyi), with equality for n large enough in terms of d and k. Proved here for d = 2, 3 and for (5,4,2), (9,4,3), (13,4,4), (6,5,2). The bound on n is best possible for d ≥ 2 (Remark 3.4), so 1.5 characterises accuracy and implies the monotonicity Conjecture 1.7.",
+      "why": "Consider only searchers who drop every queried box from which no treasure was revealed; then the hider's choices do not matter. The scout's linear program over such strategies (floating point, column generation over partitions of d) reached the bound in every case tried with n ≥ d(k-1)+1, including the tight cases n = d(k-1)+1 with d = 6,7,8,10,12,15 for k = 2; d = 5,6,8,10,14 for k = 3; d = 6,8 for k = 4; d = 7 for k = 5. So it is very likely true, already for restricted strategies. By LP duality it is enough to show: for every weight w on partitions of d there is a restricted strategy tree whose k^d leaves (multisets) have average weight at least the average over all multisets of size d on n boxes. Attack: read off a rule for the branch probabilities from exact LP solutions for k = 2, n = d+1, then induct on d (after a query the state has n-(k-1) boxes and d-1 treasures, so the tight bound is preserved), or find a random strategy that wins uniformly.",
+      "status_check": "arXiv v2 (30 Aug 2025) still states it as a conjecture; published in International Game Theory Review 27(3), 2025. prior.py: trackers and local arXiv copy nothing; all GitHub searches failed (rate limit), Zenodo, Palomar, citations blocked. Two web searches with different phrasings found no later proof. Repeat the GitHub search.",
+      "tractability": 5.5,
+      "interest": 5,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2307.05536",
+      "label": "Question in Remark 3.11",
+      "title": "ℓ^1-Bounded Sets",
+      "url": "https://arxiv.org/abs/2307.05536",
+      "statement": "Do there exist two orthonormal bases E = {e_n} and R = {r_n} of a separable infinite-dimensional complex Hilbert space H such that H_E ∩ H_R = {0}, where H_E = {x ∈ H : Σ_n |<x,e_n>| < ∞}? (Paper: 'there exist two Riesz bases such that no subset of H other than {0} can be ℓ^1-bounded with respect to both of these bases. One can ask if there exist two orthonormal bases for which this is true.')",
+      "known": "Proved in the paper for Riesz bases (Proposition 3.10) by writing a frame as a sum of two Riesz bases; that proof does not give orthonormal bases.",
+      "why": "The answer appears to be yes (scout's own short argument, to be rechecked). In L^2(T) let E be the Fourier basis and R = {h e_n}, where h = ±1 is measurable and both {h=1} and {h=-1} meet every arc in positive measure. If f lies in H_E ∩ H_R, then f and h f agree almost everywhere with continuous functions F and G. If F ≠ 0 at a point, then h = G/F is almost everywhere equal to a continuous function on an arc around it, so h is a.e. constant on a smaller arc, a contradiction. Hence f = 0.",
+      "status_check": "Same searches as for Conjecture 4.13, plus one for two orthonormal bases: nothing found. GitHub issue search failed (rate limit). The construction is elementary, so it may exist in the harmonic analysis literature under another name.",
+      "tractability": 9.8,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2307.05536",
+      "label": "Question in Remark 3.8",
+      "title": "ℓ^1-Bounded Sets",
+      "url": "https://arxiv.org/abs/2307.05536",
+      "statement": "For any Riesz basis E of a separable infinite-dimensional complex Hilbert space H, can we find another Riesz basis R such that H_E ⊊ H_R? Here H_E = {x ∈ H : Σ_n |<x,e_n>| < ∞} for a Riesz basis E = {e_n}.",
+      "known": "The paper shows there is no smallest and no largest space H_E (Corollary 3.7, Proposition 3.9), and says it is unclear whether a proper extension exists.",
+      "why": "The answer appears to be yes (scout's own argument, to be rechecked). It suffices to find an operator S that is bounded and invertible on ℓ^2, maps ℓ^1 into ℓ^1, and has S^{-1} ℓ^1 not contained in ℓ^1; then R is obtained from E by transport with S. Take ℓ^2(F_2), F_2 the free group on two generators, and S = I - T, T = convolution with the uniform measure on the four generators and inverses. By Kesten ||T|| = sqrt(3)/2 < 1 on ℓ^2, so S is invertible there, and S is bounded on ℓ^1. S preserves ℓ^1 but every S f with f in ℓ^1 has coefficient sum 0, so δ_e is not in S ℓ^1 and S^{-1} δ_e is not in ℓ^1. A direct sum of finite blocks should give a more elementary example for Lean.",
+      "status_check": "Same searches as for Conjecture 4.13: nothing found. GitHub issue search failed (rate limit).",
+      "tractability": 9.5,
+      "interest": 2.5,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2311.17714",
+      "label": "Question 2 (first part)",
+      "title": "From Ingham to Nazarov's inequality: a survey on some trigonometric inequalities",
+      "url": "https://arxiv.org/abs/2311.17714",
+      "statement": "Is the condition T > 1 necessary in Nazarov's Theorem? Nazarov's Theorem: for every T > 1 there is a constant C(T) > 0 such that for all N, all real λ_0 < ... < λ_N with λ_{k+1} - λ_k ≥ 1 and all complex a_0,...,a_N, (1/T) ∫_{-T/2}^{T/2} |Σ_{k=0}^N a_k e^{2πi λ_k t}| dt ≥ C(T) Σ_{k=0}^N |a_k|/(k+1). Precise form: does the inequality hold for T = 1 with some constant C(1) > 0 independent of N, (λ_k) and (a_k)?",
+      "known": "True for T > 1 with C(T) of order (T-1)^{15/2} as T → 1; true for T = 1 when all λ_k are integers (McGehee-Pigno-Smith). The L^2 analogue (Ingham) fails at T = 1. The authors are tempted to conjecture that T > 1 is needed.",
+      "why": "A counterexample can be searched for numerically: for fixed N minimise the L^1 norm on [-1/2,1/2] over λ and a with Σ|a_k|/(k+1) = 1, and see whether the minimum tends to 0. Start from Ingham-type and Kadec-type frequencies, placed near the start of the sequence because of the weight 1/(k+1). The weight penalises perturbations in the middle, so the outcome is not clear.",
+      "status_check": "The follow-up arXiv 2409.07093 (Jaming, Kellay, Saba, Wang) still calls validity at the critical length an open question. Two web searches found no answer. prior.py for this paper was run while GitHub was rate limited, so GitHub was not searched; Zenodo, Palomar, citations blocked.",
+      "tractability": 2.5,
+      "interest": 5,
+      "lean_difficulty": 7
+    }
+  ],
+  "read": "All 24 abstracts of the batch. Text of 12 papers fetched and searched for conjectures and questions; the relevant sections were read, no paper was read in full. Five further papers were fetched and searched as status checks (2602.21616, 2612.11148, 2409.07093, 1702.00635, 2405.08003). Dropped: the Continuous Kraus Conjecture of 2310.01450 (a Maassen-Uffink type theorem for finite measure spaces in 2405.08003 seems to cover its main case, and the rest looks like routine interpolation); Question 1 of 2311.17714 (Fejér kernels with λ_k = k seem to refute it at once, and the authors' later paper 2409.07093 already says that the inequality may fail for symmetric sums). Not available: GitHub issue search (rate limit on every attempt), Zenodo, Palomar registry, Semantic Scholar. All arguments called the scout's own are unchecked sketches."
+}

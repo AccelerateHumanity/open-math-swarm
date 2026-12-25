@@ -1,0 +1,7 @@
+{"statement":"Conjecture 9.2 of arXiv:2305.05304 (posed as a question): F the free semigroup on a finite alphabet A. For each delta>0 there is eps>0 such that if S in F is product-free and d*(S)>1/2-eps, then d*(S minus O_Gamma)<delta for some non-empty Gamma in A.",
+"verdict":"claimed_disproof","confidence":0.97,"complete_argument":true,
+"summary":"False for every alphabet with |A|=q>=2. Let N(w) = number of occurrences of a^(2m)c (c != a) in w and S_m = {w : N(w) odd, w neither begins nor ends with a^m}. No occurrence can straddle a cut between two words of S_m, so N is additive there and S_m is product-free. Swapping the anagram blocks b a^(2m) b b and b a^(2m-1) b a b flips the parity of N in any context and preserves letter counts, so the signed sums of (-1)^N times any character psi_Gamma decay geometrically. Hence d*(S_m) >= 1/2-2q^(-m), while d*(S_m minus O_Gamma) >= 1/4-2q^(-m) for every non-empty Gamma. Lean proves the disproof with delta=1/16.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2305_05304_Conjecture_9_2_f1fab341",
+"lean_path":"work/p20/2305_05304_Conjecture_9_2/solution.lean","writeup_path":"work/p20/2305_05304_Conjecture_9_2/writeup.md",
+"next_step":"Compare Section 9 of the journal version (doi 10.1112/jlms.70046), which could not be opened here, before publication.",
+"references":["arXiv:2305.05304v2","doi:10.1112/jlms.70046 (not read)","arXiv:1812.04749 (not read)"]}

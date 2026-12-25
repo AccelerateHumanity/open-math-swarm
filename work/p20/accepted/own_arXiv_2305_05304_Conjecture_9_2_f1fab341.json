@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2305_05304_Conjecture_9_2_f1fab341",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2305.05304, Conjecture 9.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2305_05304_Conjecture_9_2_f1fab341 (11s)\nwarning: Swarm/Cown_arXiv_2305_05304_Conjecture_9_2_f1fab341.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2305_05304_Conjecture_9_2_f1fab341:irArts\nwarning: Swarm/Cown_arXiv_2305_05304_Conjecture_9_2_f1fab341.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (A : Type) [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (δ : Real),\\n  Real.instLT.lt 0 δ →\\n    Exists fun ε =>\\n      And (Real.instLT.lt 0 ε)\\n        (∀ (S : Set (FreeMonoid A)),\\n          Swarm.ProductFree S →\\n            Real.instLT.lt (instHSub.hSub (1 / 2) ε) (Swarm.upperBanachDensity S) →\\n              Exists fun Γ =>\\n                And Γ.Nonempty (Real.instLT.lt (Swarm.upperBanachDensity (Set.instSDiff.sdiff S (Swarm.oddOcc Γ))) δ))\",\"Swarm.ProductFree : {A : Type} → Set (FreeMonoid A) → Prop := fun {A} S =>\\n  ∀ (x : FreeMonoid A),\\n    Set.instMembership.mem S x →\\n      ∀ (y : FreeMonoid A), Set.instMembership.mem S y → Not (Set.instMembership.mem S (instHMul.hMul x y))\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.upperBanachDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Real := fun {A} [Fintype A] S =>\\n  Filter.limsup (fun p => Swarm.intervalDensity S p.fst p.snd) (Filter.instSProd.sprod Filter.atTop Filter.atTop)\",\"Swarm.intervalDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Nat → Nat → Real := fun {A} [Fintype A] S M L =>\\n  instHDiv.hDiv ((Finset.Ico M (instHAdd.hAdd M L)).sum fun n => Swarm.layerDensity S n) L.cast\",\"Swarm.layerDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Nat → Real := fun {A} [Fintype A] S n =>\\n  instHDiv.hDiv (Nat.card (Subtype fun w => And (Set.instMembership.mem S w) (Eq w.toList.length n))).cast\\n    (instHPow.hPow (Fintype.card A).cast n)\",\"Swarm.oddOcc : {A : Type} → [DecidableEq A] → Finset A → Set (FreeMonoid A) := fun {A} [DecidableEq A] Γ =>\\n  {\\n    Mem := fun w =>\\n      Odd (List.countP (fun a => (Finset.decidableMem a Γ).decide (SetLike.instMembership.mem Γ a)) w.toList) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (A : Type) [inst : Fintype A] [inst_1 : DecidableEq A] [Nonempty A] (δ : Real),\n  Real.instLT.lt 0 δ →\n    Exists fun ε =>\n      And (Real.instLT.lt 0 ε)\n        (∀ (S : Set (FreeMonoid A)),\n          Swarm.ProductFree S →\n            Real.instLT.lt (instHSub.hSub (1 / 2) ε) (Swarm.upperBanachDensity S) →\n              Exists fun Γ =>\n                And Γ.Nonempty (Real.instLT.lt (Swarm.upperBanachDensity (Set.instSDiff.sdiff S (Swarm.oddOcc Γ))) δ))",
+   "Swarm.ProductFree : {A : Type} → Set (FreeMonoid A) → Prop := fun {A} S =>\n  ∀ (x : FreeMonoid A),\n    Set.instMembership.mem S x →\n      ∀ (y : FreeMonoid A), Set.instMembership.mem S y → Not (Set.instMembership.mem S (instHMul.hMul x y))",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.upperBanachDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Real := fun {A} [Fintype A] S =>\n  Filter.limsup (fun p => Swarm.intervalDensity S p.fst p.snd) (Filter.instSProd.sprod Filter.atTop Filter.atTop)",
+   "Swarm.intervalDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Nat → Nat → Real := fun {A} [Fintype A] S M L =>\n  instHDiv.hDiv ((Finset.Ico M (instHAdd.hAdd M L)).sum fun n => Swarm.layerDensity S n) L.cast",
+   "Swarm.layerDensity : {A : Type} → [Fintype A] → Set (FreeMonoid A) → Nat → Real := fun {A} [Fintype A] S n =>\n  instHDiv.hDiv (Nat.card (Subtype fun w => And (Set.instMembership.mem S w) (Eq w.toList.length n))).cast\n    (instHPow.hPow (Fintype.card A).cast n)",
+   "Swarm.oddOcc : {A : Type} → [DecidableEq A] → Finset A → Set (FreeMonoid A) := fun {A} [DecidableEq A] Γ =>\n  {\n    Mem := fun w =>\n      Odd (List.countP (fun a => (Finset.decidableMem a Γ).decide (SetLike.instMembership.mem Γ a)) w.toList) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
