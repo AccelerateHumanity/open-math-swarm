@@ -1,0 +1,13 @@
+{
+"statement": "Problem 8(i) of arXiv:2611.21947, all n>=3: there are convex bodies K,L in R^n with d_BM(K,L) > n (d_BM as in Definition 1: affine maps, homotheties with positive ratio). Proved with L = n-simplex.",
+"verdict": "claimed_proof",
+"confidence": 0.94,
+"complete_argument": true,
+"summary": "Yes for every n>=3, with L the simplex T. For a simplex x with vertices in K let nu_i be the gradients of its barycentric coordinates; then sum<nu_i,x_i>=n and d(K,T)=min sum h_K(-nu_i). For symmetric smooth M the minimum n is attained exactly at critical simplices x_i=grad h_M(nu_i). By Sard/transversality a generic M near the ball has finitely many, all nondegenerate, and different ones (mod sign, numbering) share no normal line. Let (Nt)_i=-sum_j<nu_i,t_j>nu_j and H_i=D^2h(nu_i). Choose beta_i orthogonal to nu_i with <N beta,beta> <0 (possible for n>=3) and an odd g with grad g(nu_i)=gamma_i, gamma=beta-HN beta, at all critical simplices. For K_eps with support function h_M+eps g, simplices with F<=n+eps^3 lie O(eps) from a critical simplex, and the second-order limit inequality tested with w=2N beta gives 0>=-2<N beta,beta> >0, a contradiction. So d(K_eps,T)>n for small eps. Existence proof, no explicit excess. The second-order formula was confirmed numerically for n=2,3 (ball plus degree-5 harmonic) and locally for n=3,4,5 at maxima and saddles. Lean: statement, reduction and the final algebra compile; the analytic core is a sorry. The square antiprism claim was not proved and is not needed. Not checked: Zenodo, Palomar registry, Semantic Scholar (blocked).",
+"lean_status": "draft",
+"lean_mode": "proof",
+"lean_path": "draft.lean",
+"writeup_path": "writeup.md",
+"next_step": "Independent line-by-line check of writeup.md, above all Proposition 3(b) and Section 3. Then prove `core` in draft.lean: bodies from smooth support functions, genericity (parametric Sard; the pair statement (b) needs a dimension count), and the compactness and second-order limit argument.",
+"references": ["arXiv:2611.21947, Definition 1 and Problem 8"]
+}

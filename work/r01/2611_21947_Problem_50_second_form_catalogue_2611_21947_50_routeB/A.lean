@@ -7,6 +7,37 @@ open scoped RealInnerProductSpace
 /-- Euclidean three-space. -/
 abbrev E := EuclideanSpace ℝ (Fin 3)
 
+/-- A convex body in `E`: a compact convex set with nonempty interior. -/
+def IsConvexBody (K : Set E) : Prop := IsCompact K ∧ Convex ℝ K ∧ (interior K).Nonempty
+
+/-- `K` is centrally symmetric: it is mapped to itself by the reflection in some point `c`. -/
+def IsCentrallySymmetric (K : Set E) : Prop := ∃ c : E, ∀ x ∈ K, (2 : ℝ) • c - x ∈ K
+
+/-- The Banach–Mazur distance (Definition 1 of the source): the infimum of all `r > 0` such that
+`D ⊆ a(C) ⊆ h(D)` for some invertible affine map `a` and some homothety `h` with ratio `r`
+(and arbitrary centre `p`). -/
+noncomputable def dBM (C D : Set E) : ℝ :=
+  sInf {r : ℝ | 0 < r ∧ ∃ (a : E ≃ᵃ[ℝ] E) (p : E),
+    D ⊆ a '' C ∧ a '' C ⊆ AffineMap.homothety p r '' D}
+
+/-- The Euclidean unit ball `B`. -/
+def ball3 : Set E := {x | ‖x‖ ≤ 1}
+
+/-- The octahedron `B_1^3`. -/
+def octahedron : Set E := {x | ∑ i, |x i| ≤ 1}
+
+/-- The cube `B_∞^3`. -/
+def cube : Set E := {x | ∀ i, |x i| ≤ 1}
+
+/-- Problem 50 of S. Szarek et al., "Banach-Mazur distance and related methods of comparing convex
+bodies", arXiv:2611.21947, answered with the linear rate: there is an absolute constant `C` such that for every
+centrally symmetric convex body `K` in `ℝ³` and every `ε > 0`, if `d_BM(K, B) ≥ √3 - ε` then
+`min {d_BM(K, B_1^3), d_BM(K, B_∞^3)} - 1` is at most `C ε` in absolute value, i.e. is `O(ε)`. -/
+def Statement : Prop :=
+  ∃ C : ℝ, ∀ ε : ℝ, 0 < ε → ∀ K : Set E, IsConvexBody K → IsCentrallySymmetric K →
+    Real.sqrt 3 - ε ≤ dBM K ball3 →
+      |min (dBM K octahedron) (dBM K cube) - 1| ≤ C * ε
+
 lemma poly (x y z η : ℝ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) (h0 : 0 ≤ η) (h1 : η ≤ 1)
     (h : |x + y + z| ≤ 3 - η) :
     η * ((x + y + z) ^ 2 - 1) ≤ 8 * ((1 - x ^ 2) + (1 - y ^ 2) + (1 - z ^ 2)) := by
@@ -96,11 +127,9 @@ lemma numer (d κ k m n x y z : ℝ) (hk : 0 ≤ k) (hm : 0 ≤ m) (hn : 0 ≤ n
   have hd3 : d ^ 2 ≤ 3 := by nlinarith
   refine ⟨hd3, fun hκ hκ1 hdκ => ?_⟩
   have hSκ : S ≤ 1/3 + κ := by
-    have h1 : d ^ 2 * (S * (1 + 3 * κ)) ≤ d ^ 2 * (1/3 * (1 + 3 * κ)) * 1 := by
-      have := mul_le_mul_of_nonneg_right hT (show 0 ≤ 1 + 3 * κ by linarith)
-      linarith
-    have h2 := le_of_mul_le_mul_left (by linarith : d ^ 2 * (S * (1 + 3 * κ)) ≤ d ^ 2 * (1/3 * (1 + 3 * κ))) hd2
-    have h3 := le_of_mul_le_mul_right h2 (show 0 < 1 + 3 * κ by linarith)
+    have h1 := mul_le_mul_of_nonneg_right hT (show 0 ≤ 1 + 3 * κ by linarith)
+    have h2 := mul_le_mul_of_nonneg_left hdκ (show 0 ≤ S by linarith)
+    have h3 : S * (d ^ 2 * (1 + 3 * κ)) = d ^ 2 * S * (1 + 3 * κ) := by ring
     linarith
   have hdev : (k - 1/3) ^ 2 + (m - 1/3) ^ 2 + (n - 1/3) ^ 2 ≤ κ := by
     have : (k - 1/3) ^ 2 + (m - 1/3) ^ 2 + (n - 1/3) ^ 2 = k ^ 2 + m ^ 2 + n ^ 2 - 2/3 * (k + m + n) + 1/3 := by ring

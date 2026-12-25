@@ -25,7 +25,7 @@ lemma inner3 (x y : E) : ⟪x, y⟫ = x 0 * y 0 + x 1 * y 1 + x 2 * y 2 := by
 lemma bmDist_le {K D : Set E} (S : E ≃ₗ[ℝ] E) (c : E) {l : ℝ} (hl : 0 < l)
     (h1 : D ⊆ S '' ((fun x => x - c) '' K)) (h2 : ∀ x ∈ K, ∃ d ∈ D, S (x - c) = l • d) :
     bmDist K D ≤ l := by
-  apply csInf_le ⟨0, fun x hx => hx.1.le⟩
+  apply csInf_le ⟨0, by rintro x ⟨hx, _⟩; exact hx.le⟩
   refine ⟨hl, (AffineEquiv.constVAdd ℝ E (-c)).trans S.toAffineEquiv, 0, ?_, ?_⟩
   · intro d hd
     obtain ⟨_, ⟨x, hx, rfl⟩, h⟩ := h1 hd
@@ -222,7 +222,6 @@ lemma no_improve {K : Set E} (hK : IsCompact K) (hc : Convex ℝ K) {r : ℝ} (h
       nlinarith [norm_nonneg b, norm_nonneg v]
     · rintro _ ⟨x, hx, rfl⟩
       simpa using Real.le_sqrt_of_sq_le (key x hx)
-  have := Real.lt_sqrt_of_sq_lt (x := √(r^2-δ)) (y := r^2) 
   have h3 : √(r^2 - δ) < r := by
     rw [Real.sqrt_lt' hr]; linarith
   linarith
