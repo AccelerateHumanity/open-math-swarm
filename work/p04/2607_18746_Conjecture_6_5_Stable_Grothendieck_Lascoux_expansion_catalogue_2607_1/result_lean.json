@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 6.5 of arXiv:2607.18746v2: for every permutation u there are finitely many positive integers c_j, integers e_j>=0, weak compositions gamma_j and integer vectors delta_j of a common fixed length, all independent of N, with N gamma_j+delta_j >= 0 for large N and G^{(beta)}_{N*u} = sum_j c_j beta^{e_j} L^{(beta)}_{N gamma_j+delta_j} for N>>0 (connective-K Grothendieck and Lascoux polynomials, Shimozono-Yu conventions). The Lean statement also asserts that both families of polynomials exist and that, for N>>0, there is exactly one finitary permutation with Lehmer code N*code(u).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Full Lean proof, accepted by the checker (PASS, only propext, Classical.choice, Quot.sound). It does not use the Shimozono-Yu positivity theorem; the argument was changed so that positivity is proved directly. Write omega_r = x_1...x_r and p_i for the Lascoux operators. (1) A Grothendieck polynomial with code c of length h satisfies G_c = omega_{j-1} p_j...p_{h-1}(omega_h^z G_{c^}), where z is the smallest entry, j its first position, and c^ is c with it removed (entries c_i-z-1 before j, c_i-z after j). So only the p_i and multiplications by omega_r occur. (2) omega_r L_b is a Z_{>=0}[beta]-combination of Lascoux polynomials: by commuting p_i (i != r) one may assume b weakly decreasing before and after position r; for operators Z_W attached to words W in two letters there is an exact recursion under insertion of a largest entry y, Z_W(alpha f) = alpha Z_W f + [T in W] beta e_r Z_W f + sum_j e_j Z_{W_j} f, and for repeated y the only negative terms, alpha e_j = -beta e_j e_r, cancel exactly. (3) These steps depend only on comparisons of entries, so they are uniform for families with affine entries (pairs (gamma,delta) ordered lexicographically), which gives a fixed finite positive list of terms for N>>0. The lemma Sm_Gc covers affine code families. Computer checks of (1) for all codes in S_3 to S_5 and of the positivity statement behind (2) in 1551 cases agree. The operator conventions were compared with arXiv:2106.13922 (1.1)-(1.13) and with Section 5 of the paper. Prior-art searches were not repeated in this step; Zenodo, the Palomar registry and Semantic Scholar were blocked earlier. Whether this direct positivity proof is already in the literature was not checked.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2607_18746_Conjecture_6_5_2dc4f77e",
+ "lean_path": "work/p04/2607_18746_Conjecture_6_5_Stable_Grothendieck_Lascoux_expansion_catalogue_2607_1/solution.lean",
+ "writeup_path": "work/p04/2607_18746_Conjecture_6_5_Stable_Grothendieck_Lascoux_expansion_catalogue_2607_1/writeup.md",
+ "next_step": "Have a reviewer compare the Lean definitions (IsGrothendieckFamily, IsLascouxFamily, code, IsStretch) with the paper; referee.md reviews the earlier write-up, not the present argument. Search the literature for the lemma that omega_r times a Lascoux polynomial is Lascoux-positive.",
+ "references": [
+  "arXiv:2607.18746v2, Conjecture 6.5",
+  "M. Shimozono, T. Yu, Grothendieck-to-Lascoux expansions, arXiv:2106.13922 (conventions)",
+  "V. Reiner, A. Yong, arXiv:2102.12399"
+ ]
+}

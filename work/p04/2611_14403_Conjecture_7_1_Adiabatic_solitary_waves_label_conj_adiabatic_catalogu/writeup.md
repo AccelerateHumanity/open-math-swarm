@@ -2,7 +2,7 @@
 
 **Source.** M. Hamouda, M. Majdoub, *Scattering thresholds for the NLS equation with polynomially decaying damping*, arXiv:2611.14403, Conjecture 7.1.
 
-**Verdict.** Claimed proof (by hand, not formalised, not refereed). The existence statement is proved for all N>=1, a>0, 1<p<p_s(a), omega>0, in a stronger form (no phase infimum, with a rate). Section 7 deals with the "consequently" sentence.
+**Verdict.** Claimed proof (by hand, not refereed; only the bootstrap of Section 5 is checked in Lean). The existence statement is proved for all N>=1, a>0, 1<p<p_s(a), omega>0, in a stronger form (no phase infimum, with a rate). Section 7 deals with the "consequently" sentence.
 
 ## 0. Statement
 
@@ -91,7 +91,9 @@ Put d=||δ||_{H¹} and m=||yδ||_{L²}; assume d<=1 and <w,A> >= ||R||²/2.
 `||w|^{p-1}-|A|^{p-1}||A|<=C|A|^{p-1}|δ| + C·1_{p>2}|A||δ|^{p-1}`
 (if |δ|<=|A|/2: mean value. If |δ|>|A|/2 and p<=2: the left side is <=|A||δ|^{p-1}<=C|A|^{p-1}|δ|.) As (1+|y|)(|A|+|A|^{p-1}) is bounded, this contributes <=Cm(d+||δ||_{2(p-1)}^{p-1}1_{p>2}) <=Cmd: for p>2 we have N<=3 and 2<=2(p-1)<8/N, an exponent allowed in H¹⊂L^r, and d^{p-1}<=d. Therefore, with C_1 independent of J,
 
-(11) `|m'|<=C_1d+C_Js^{-K}` for s>=s_J.
+(11) `|(m²)'|<=2m(C_1d+C_Js^{-K})` for s>=s_J.
+
+(m itself need not be differentiable where it vanishes. Integrate (11) for `√(m²+ε²)`, whose derivative is bounded by C_1d+C_Js^{-K}, and let ε→0; this gives the integrated bound on m used in Section 5. The formula for (m²)' is obtained by the usual regularisation of the weight, as in (F2).)
 
 **(iii) Mass.** ||w(s)||=||A(s_n)||, so 2<A,δ>=||A(s_n)||²-||A(s)||²-||δ||². With (4),(7),(8):
 
@@ -175,7 +177,7 @@ Hence, for 1<p<1+4/N, all H¹ solutions scatter if p>p_s(a), and some do not if 
 
 - The proof uses standard theorems without reproving them: well-posedness in L²/H¹/Σ, the Σ energy identity (F2), and uniqueness, decay, radial non-degeneracy and coercivity for the ground state.
 - Section 7 depends on the paper's Theorem 1.3 and on its citation of [4].
-- No independent mathematician has checked the argument. It is not formalised: `draft.lean` contains the statement only, with `sorry` for the proof.
+- No independent mathematician has checked the argument. The conjecture is not formalised: in `draft.lean` the final theorem is a `sorry`. The file does contain, without `sorry`, (a) p<p_s(a) iff β<1/2, and (b) the bootstrap of Section 5 as a theorem about real functions (`bootstrap`): given (11), (12), (14), (15) at all times where d<=ε_0, it yields d<=s^{-k} on [s_*,s_n], with k chosen from c,C_1,C_2 before C_J, and s_* independent of n. The inequalities themselves, the existence of the decomposition, and all PDE facts are hypotheses or absent there.
 - Prior art: web searches and the repository lookup found no earlier proof. Several services (Zenodo, Palomar, Semantic Scholar) were blocked, and most GitHub issue searches were rate limited, so these were not searched.
 
 ## References

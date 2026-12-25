@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 7.1 of arXiv:2611.14403 (theta=1, a>0, N>=1, 1<p<p_s(a)=1+4/(N+4a)): for every omega>0 there is a solution u of (1.1), radial data if N>=2, with inf_gamma ||v(t)-e^{i gamma}v_app(t)||_{L^2}->0 for v=(1+t)^a u; in particular u does not scatter in L^2. Consequently scattering (H^1, Definition 1.1) and non-scattering solutions coexist for p_ns(a)<p<p_s(a), and p_s(a) is the threshold for scattering of all solutions (read within p<1+4/N).",
+ "verdict": "partial",
+ "confidence": 0.9,
+ "complete_argument": false,
+ "summary": "No Lean proof of the conjecture: the final theorem is still a sorry, nothing was submitted to the checker and there is no PASS. The blocker is missing theory, not a failed step: a search of the checker's Mathlib found no Strichartz estimates or NLS theory, and the proof also needs global well-posedness, the energy identity in Sigma, and existence, uniqueness, decay, radial non-degeneracy and coercivity of the ground state. The threshold clause further needs Theorem 1.3 of the paper and the Bamri-Tayachi scattering solutions. What compiles without sorry in draft.lean (compiler probe only): (a) for p<1+4/N, p<p_s(a) iff beta<1/2; (b) the Section 5 bootstrap as a theorem on real functions: if (11), (12), (14), (15) hold wherever d<=eps_0, then d<=s^{-k} on [s_*,S], with k chosen from c,C_1,C_2 alone, C_J afterwards, and s_* independent of S. In (b) these inequalities are hypotheses, and existence of the decomposition is not treated; they are proved only by hand. Two corrections: the previous Lean statement used L^2 scattering in the positive clauses, while Definition 1.1 means H^1, now fixed via ScattersH1; and estimate (11) differentiated m=||y delta||, which may fail where m=0, now stated for m^2 and integrated through sqrt(m^2+eps^2). I read the hand argument through and found no other gap, but did not recompute every estimate or check the cited standard theorems; Bamri-Tayachi was not opened. The confidence refers to the verdict 'partial'; the hand proof remains an unrefereed claim.",
+ "lean_status": "draft",
+ "lean_path": "draft.lean",
+ "lean_mode": "proof",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2611.14403 (extracts read: Sections 1 and 7, in particular Definition 1.1, Theorem 1.3, Remark 1.4, Propositions 7.1 and 7.4, Conjecture 7.1)",
+  "C. Bamri, S. Tayachi, Commun. Pure Appl. Anal. 22 (2023) 2365-2399 (cited through the paper, not opened)"
+ ],
+ "next_step": "Have a specialist referee the hand proof. In Lean, the feasible next pieces are the algebraic recursion (3a)-(3b), identity (13) for smooth decaying functions, and a theorem conditional on explicitly stated well-posedness and ground-state hypotheses; a full proof needs an NLS/Strichartz library first."
+}

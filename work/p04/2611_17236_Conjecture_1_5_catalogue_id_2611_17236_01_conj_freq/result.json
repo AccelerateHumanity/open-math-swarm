@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 1.5 of arXiv:2611.17236 (the 'log' before Y_N in (1.19) is a misprint): for f real analytic, 1-periodic, centred, with f(v) having Hoelder continuous distribution function, Y_N(t)=sum over j with e^{tau_j}<=N of f(e^{tau_j}t+v_j) and Z_N the number of such j, max_{|t|<=1} Y_N(t) = c_1 Z_N + c_2 log N - (c_3+o_P(1)) log log N as N->infinity, with c_1,c_2,c_3 as in Theorem 1.2.",
+ "verdict": "claimed_proof",
+ "confidence": 0.85,
+ "complete_argument": true,
+ "summary": "Proof that takes as given the lemmas of the same preprint (v1: Lemmas 3.2, 3.3, 6.3, Prop. 5.1, 6.1, Claim 6.10, the proof of Lemma 4.10); these are quoted, not re-proved. (1) Given Z_N=n, the points have exactly the law of (theta tau_1,...,theta tau_n) with tau an unconditioned Poisson process and theta=L/tau_{n+1}, L=log N, so theta-1=O_P(n^{-1/2}). (2) With W_j=tau_j-j, the conditioned environment is W_j+kappa j+kappa W_j, kappa=theta-1: W plus a line of slope O(n^{-1/2}) plus a curve bounded by C min(s,N-s)^{1/6} on the middle block. Lemma 6.3 of the paper is uniform over exactly such curves, so by KMT and a three-block decomposition all quenched barrier probabilities, for the scaled and rounded environment, equal a common reference probability n^{-phi*+o_P(1)} up to powers of log n. (3) The first moment upper bound then runs given Z_N=n. (4) For the lower bound the paper's second moment argument is rerun with rho about exp(-(log n)^{3/4}), given the rounded environment. The fine stability Lemma 4.6 is not needed: a pigeonhole over about 1/rho nested windows gives a window y_0 in [0,1] with F(y_0+rho)<=(1+O(rho log(1/rho)))F(y_0). The Poisson fluctuation of Z_N is removed by conditioning, uniformly over |n-L|<=A sqrt(L). Numerical check of step (2): log-ratios of Gaussian barrier probabilities stayed below 2.9 in absolute value for n=100,400,1600. Not opened: the three papers of Kriechbaum and Mallein-Milos to which the preprint's lemma proofs refer; Zenodo, Palomar and Semantic Scholar were not searchable.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "draft.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "N. A. Cook, H. Gu, On the maximum of Poissonian log-correlated fields, arXiv:2611.17236v1",
+  "X. Kriechbaum, Tightness for branching random walk in time-inhomogeneous random environment, Electron. J. Probab. 30 (2025) (cited through arXiv:2611.17236, not opened)",
+  "B. Mallein, P. Milos, Brownian motion and random walk above quenched random wall, Ann. IHP Probab. Stat. 54 (2018) (cited through arXiv:2611.17236, not opened)",
+  "B. Mallein, P. Milos, Maximal displacement of a supercritical branching random walk in a time-inhomogeneous random environment, SPA 129 (2019) (cited through arXiv:2611.17236, not opened)"
+ ],
+ "next_step": "Independent line-by-line review of writeup.md, above all Lemmas 1-3 and the use of Lemma 6.3 and Claim 6.10 of the preprint, and a check of those two results against Kriechbaum's paper. A Lean proof is not realistic now (KMT coupling and quenched barrier estimates are missing from Mathlib)."
+}

@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 1.5 of arXiv:2611.17236v1 (the 'log' before Y_N in (1.19) read as a misprint): for f smooth, 1-periodic, centred, with f(v) having Hoelder continuous distribution function, Y_N(t)=sum over j with e^{tau_j}<=N of f(e^{tau_j}t+v_j) and Z_N the number of such j, max_{|t|<=1} Y_N(t) = c_1 Z_N + c_2 log N - (c_3+o_P(1)) log log N as N->infinity, with c_1,c_2,c_3 as in Theorem 1.2.",
+ "verdict": "partial",
+ "confidence": 0.8,
+ "complete_argument": false,
+ "summary": "No Lean proof of the conjecture; nothing was submitted for a PASS. draft.lean compiles, with sorry only in the final theorem. (1) Statement corrected: the earlier draft assumed f real analytic, but Section 1.1 of the paper assumes f only smooth (the word analytic occurs for f only in the abstract), so the draft had a stronger hypothesis than the paper. It now uses ContDiff infinity; the write-up is updated and uses analyticity nowhere. (2) I checked the write-up's own steps (Sections 2-5) by hand, comparing the quoted statements of Lemmas 3.2, 3.3, 4.11, 6.3, Props. 5.1, 6.1 and Claim 6.10 with v1, and found no broken step. The argument is still conditional: it proves the conjecture only given (Q1)-(Q8) of the preprint, which I did not verify; several of their proofs refer to papers of Kriechbaum and Mallein-Milos that were not opened. For this reason complete_argument is false and the verdict is partial, not claimed_proof. (3) Proved in Lean, all elementary: the scaled-environment identity, the curve bounds of Lemma 1 from one block end (|kappa W| <= K^2 s^{1/6}, increments of x^{1/6}, comparison with the gauge (1+s)^{1/6}-1), the pigeonhole step behind (5.2), the algebra of the change of measure and of the exponents in (5.4), and the final Chebyshev step. (4) Not formalised: the conditioning coupling, Lemmas 2-4, both moment arguments and all of (Q1)-(Q8). The obstacle is that the KMT coupling, the quenched barrier exponent estimates and the Gaussian barrier comparison are not in Mathlib (a text search found none of them there or in the TauCeti library), and the preprint gives some of their proofs only by reference. The confidence refers to the truth of the conjecture via the conditional argument.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p04/2611_17236_Conjecture_1_5_catalogue_id_2611_17236_01_conj_freq/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p04/2611_17236_Conjecture_1_5_catalogue_id_2611_17236_01_conj_freq/writeup.md",
+ "references": [
+  "N. A. Cook, H. Gu, On the maximum of Poissonian log-correlated fields, arXiv:2611.17236v1",
+  "X. Kriechbaum, Tightness for branching random walk in time-inhomogeneous random environment, Electron. J. Probab. 30 (2025) (cited through arXiv:2611.17236, not opened)",
+  "B. Mallein, P. Milos, Brownian motion and random walk above quenched random wall, Ann. IHP Probab. Stat. 54 (2018) (cited through arXiv:2611.17236, not opened)",
+  "B. Mallein, P. Milos, Maximal displacement of a supercritical branching random walk in a time-inhomogeneous random environment, SPA 129 (2019) (cited through arXiv:2611.17236, not opened)"
+ ],
+ "next_step": "Independent human or referee check of Lemma 6.3, Lemma 3.3 and Claim 6.10 of the preprint against the papers of Kriechbaum and Mallein-Milos. For Lean, the feasible next pieces are the order-statistics coupling (2.2) and the path decoupling (Prop. 5.1); a full proof needs KMT and the quenched barrier theory first."
+}

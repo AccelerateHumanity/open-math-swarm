@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2609.25395",
+   "label": "Conjecture 4.3 (catalogue 2609.25395-04)",
+   "title": "On inversion sets of joins in weak Bruhat order",
+   "url": "https://arxiv.org/abs/2609.25395",
+   "statement": "Let (W,S) be a Coxeter system, Phi+ its positive roots in the geometric representation, T its reflections, identified with Phi+ by alpha -> s_alpha, l the length. A subset A of Phi+ is 2-closed if alpha, beta in A, a, b >= 0 and a*alpha+b*beta in Phi+ imply a*alpha+b*beta in A; the 2-closure cl(A) is the smallest 2-closed set containing A. The Bruhat preclosure br(A) is the set of t in T for which there are t_1,...,t_m in A with t = t_1 t_2 ... t_m and l(t_1...t_r) < l(t_1...t_r t_{r+1}) for 0 <= r <= m-1. The palindromic Bruhat preclosure pbr(A) is defined in the same way with the extra condition t_r = t_{m+1-r} for all r. For w in W put Phi_w = Phi+ intersected with w(Phi-). Conjecture 4.3 (for an arbitrary finite Coxeter group W): for u, w in W, pbr(Phi_u union Phi_w) is 2-closed.",
+   "known": "Paper: A is contained in pbr(A), which is contained in cl(A), for every A (Theorem 1.4); pbr(A)=cl(A) in finite simply-laced type (Theorem 1.5), so A, D, E are done. Lemma 3.6 turns membership into: beta = t_1...t_{l-1}(alpha_l) with t_1...t_r(alpha_{r+1}) in Phi_{s_beta} for all r < l. Our computation settles H3, F4 and H4; I2(5) and I2(8) and B2-B4 were also checked.",
+   "why": "Only type B_n for general n and I2(m) for general m remain by the classification. Our C++ program (floating-point construction of the root system, integer combinatorics afterwards) tested ALL pairs (u,w) in H3, F4 and H4 (103,672,800 pairs in H4), B3, B4, D4, and 130,666 distinct unions in B5: no failure. The test has power: random 4-subsets A fail to have 2-closed pbr(A) in 50 to 75 percent of cases in H3, F4, H4. First attack: a proof in type B_n with signed permutations, or by folding A_{2n-1} (a symmetric transitive-closure chain, taken palindromic and compatible with the folding), plus a direct argument for I2(m) and an exact rerun for H3, F4, H4. Alternative: a type-uniform proof by induction on height, using that C = Phi_u union Phi_w is 2-coclosed: for beta in cl(C) not in C find alpha in C with s_alpha(beta) positive, in cl(C) and lower, and keep the condition of Lemma 3.6; the root-selection argument of arXiv:2609.27253 for the non-palindromic statement is a model. Scripts in work/p04/scratch/c039.",
+   "status_check": "Read the paper and the introduction and end of Gao-Peng-Xu, Bounded joins of biclosed sets (2609.27253v2). They prove br(C)=cl(C) for bounded 2-coclosed C uniformly, that is Dyer's conjecture, but in the parts read the palindromic version appears only when Lim's work is cited. Web searches and GitHub lookups with 'palindromic Bruhat preclosure' found no solution. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 6.5,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.29927",
+   "label": "Conjecture 4.14 (catalogue 2609.29927-03)",
+   "title": "Chromatic word-quasisymmetric functions of matroids",
+   "url": "https://arxiv.org/abs/2609.29927",
+   "statement": "A set composition (pi_1,...,pi_k) of [d] (ordered partition into nonempty blocks) is max-min if max pi_i > min pi_{i+1} for i=1,...,k-1; there are d! of these. A matroid N on [d] is nested if its cyclic flats form a chain; there are d! loopless nested matroids on [d]. The composition is N-generic if the weight f(a)=j for a in pi_j has exactly one basis of N of maximum weight. For fixed d define a matrix with rows indexed by loopless nested matroids N on [d] and columns indexed by max-min set compositions pi of [d], with entry 1 if pi is N-generic and 0 otherwise. Conjecture 4.14: this matrix has full rank d!.",
+   "known": "The authors report computations; they say that rows and columns cannot easily be arranged so that the matrix is triangular. The weaker Conjecture 1.3 (independence over all set compositions) was proved by the same authors in arXiv:2611.37530 (November 2026), with functionals attached to chains of flats and a theorem of Hampe; Conjecture 4.14 is not mentioned there.",
+   "why": "Our tests: full rank modulo 2, hence over Q, for all d <= 7 (5040 x 5040), and the determinant is exactly +1 or -1 for d <= 5. For d <= 6 the opposite convention (minimum weight) also has full rank. The unit determinant points to a triangular structure after a unimodular change of basis. First attack: combine the new theorem (span of the d! functions has dimension d!) with a straightening argument, i.e. show that the coefficient at a composition that is not max-min is an integer combination of coefficients at max-min ones on the image; if max pi_i < min pi_{i+1} at some i, compare pi with the composition that merges these blocks and look for a local linear relation valid for all nested matroids. Or do a block elimination by rank and by the last cyclic flat. Scripts in work/p04/scratch/c039.",
+   "status_check": "Conjecture 1.3, Theorem on dim = d! and the kernel statement (catalogue 2609.29927-01 and -02) are SETTLED by arXiv:2611.37530; its text has no occurrence of 'max-min' or '4.14'. Web search and GitHub lookups found nothing on the max-min matrix. The authors are active on the topic, so there is a risk of a parallel solution. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 5.5,
+   "interest": 4.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2609.25395",
+   "label": "Conjecture 4.1 (catalogue 2609.25395-02)",
+   "title": "On inversion sets of joins in weak Bruhat order",
+   "url": "https://arxiv.org/abs/2609.25395",
+   "statement": "Let (W,S) be a Coxeter system, Phi+ its positive roots in the geometric representation, T its reflections, identified with Phi+ by alpha -> s_alpha, l the length. A subset A of Phi+ is 2-closed if alpha, beta in A, a, b >= 0 and a*alpha+b*beta in Phi+ imply a*alpha+b*beta in A; the 2-closure cl(A) is the smallest 2-closed set containing A. The Bruhat preclosure br(A) is the set of t in T for which there are t_1,...,t_m in A with t = t_1 t_2 ... t_m and l(t_1...t_r) < l(t_1...t_r t_{r+1}) for 0 <= r <= m-1. The palindromic Bruhat preclosure pbr(A) is defined in the same way with the extra condition t_r = t_{m+1-r} for all r. Conjecture 4.1: for any A contained in T, br(A) is contained in cl(A). (The paper gives no finiteness assumption in the sentence; the application is to finite W.)",
+   "known": "True for pbr(A) in place of br(A) (Theorem 1.4) and for inversion sets A (Dermenjian). It implies Dermenjian's Conjecture 3.4 for types A, D, E. Dermenjian proved idempotence in type A.",
+   "why": "It is enough to show br(A)=A for 2-closed A. Our tests: all 2-closed sets in A3, A4, B2, B3, B4, D4, H3 and D5 (40,684 sets), 11,168 in F4, 1,478 in E6, 2,963 in H4, 990 in D6, 1,841 in A6, and 2,571 reflections in random infinite groups of rank 3 and 4: no counterexample. Easy part, found here: in finite W, br(A) lies in the real cone of A, because every inversion set containing A is fixed by br; and by Dyer's reflection subgroup theorem one may assume that A generates W. For A4, B3, B4, D4, H3 every 2-closed A equals the set of roots of its generated subsystem lying in its cone, which already proves the claim there; this fails for 233 sets in D5, so one more idea is needed. First attack in simply-laced type: t=s_beta=t_1...t_m increasing gives (beta,alpha_1)>0 and (beta,alpha_m)>0, so beta-alpha_m is a root or zero; show that some such step stays positive and in br(A), and induct on height using Theorem 3.11 of the paper. Fallback: type D_n with signed permutations (E6 to E8 would then remain).",
+   "status_check": "The paper says 'We initially conjectured'. Read the introduction of arXiv:2609.27253v2: it treats bounded 2-coclosed sets only and notes that idempotence fails for arbitrary subsets in other types, which does not contradict 4.1. Web search and GitHub lookup ('Bruhat preclosure') found no proof or counterexample. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 5,
+   "interest": 5.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.25395",
+   "label": "Conjecture 4.2 = Dermenjian, arXiv:2512.08711, Conjecture 3.4 (catalogue 2609.25395-03)",
+   "title": "On inversion sets of joins in weak Bruhat order",
+   "url": "https://arxiv.org/abs/2609.25395",
+   "statement": "Let (W,S) be a Coxeter system, Phi+ its positive roots in the geometric representation, T its reflections, identified with Phi+ by alpha -> s_alpha, l the length. A subset A of Phi+ is 2-closed if alpha, beta in A, a, b >= 0 and a*alpha+b*beta in Phi+ imply a*alpha+b*beta in A; the 2-closure cl(A) is the smallest 2-closed set containing A. The Bruhat preclosure br(A) is the set of t in T for which there are t_1,...,t_m in A with t = t_1 t_2 ... t_m and l(t_1...t_r) < l(t_1...t_r t_{r+1}) for 0 <= r <= m-1. The palindromic Bruhat preclosure pbr(A) is defined in the same way with the extra condition t_r = t_{m+1-r} for all r. Conjecture 4.2: Bruhat preclosure is a closure operator for Coxeter groups of type A, D, or E, that is, br(br(A)) = br(A) for every A contained in T.",
+   "known": "Type A proved by Dermenjian, who tested D_n up to n=5; false for types F4 and H3. Lim: in simply-laced type cl(A)=pbr(A) is contained in br(A), so Conjecture 4.1 for types D and E implies it.",
+   "why": "It follows from Conjecture 4.1 for D_n and E_n (then br(A)=cl(A)), so the two should be attacked together; it may be easier, since only br(br(A))=br(A) is needed. Same tests as there (D4, D5 complete, D6 and E6 sampled, no failure). D_n alone, by signed permutations, would already be new. First attack: the root-subtraction induction described under Conjecture 4.1.",
+   "status_check": "Same searches as for Conjecture 4.1; no solution found. arXiv:2609.27253 proves the inversion set case only. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 4.5,
+   "interest": 5.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.13757",
+   "label": "udcr(H(3,3)) = 231, Remark 8 and Section 11.9 (catalogue 2609.13757-03, part b)",
+   "title": "The crossing number and the unit-distance crossing number of the Hamming graphs H(d,3), and their realizations over many coordinate fields",
+   "url": "https://arxiv.org/abs/2609.13757",
+   "statement": "H(3,3) is the graph on {0,1,2}^3 with two vertices adjacent iff they differ in exactly one coordinate. A faithful unit-distance realization is an injective map p to the plane with |p(u)-p(v)|=1 iff uv is an edge, edges drawn as segments; it is counted when in general position (no vertex in the interior of a non-incident edge, no two independent edges overlapping in positive length, no point on three edges). udcr(H(3,3)) is the least number of crossings over these drawings. Conjecture: udcr(H(3,3)) = 231.",
+   "known": "udcr(H(3,3)) <= 231 is proved, with a Lean check of the drawing. Theorem 5: every faithful realization is a Minkowski sum of three unit equilateral triangles, so there are two free angles. 400 random samples in the paper gave only 231, 237 and 243.",
+   "why": "A finite certified computation. The count is constant on the cells cut out by the curves in the angle torus where a vertex meets the line of an edge; the paper itself says that this would be a proof. Our 352,400 random angle pairs gave exactly 231 (60.2 percent), 237 (29.7 percent) and 243 (10.1 percent), nothing lower. First attack: translate each of the 3240 independent edge pairs into sign conditions of trigonometric polynomials in the two angles, group them by symmetry (many pairs contribute constants, as for d=2 where the total is always 9), and certify all cells with exact algebraic sample points or interval arithmetic. The interest is modest, and Conjecture 3 as a whole ('near-optimal') is vague; only this value is sharp.",
+   "status_check": "Web search for the value and GitHub lookup by number found no proof; the tracker Papers With Lean lists the authors' own Lean code (repository haroldosfilho/HammingUDG, named in the paper, not opened by us). Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 8,
+   "interest": 2.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2609.27153",
+   "label": "Conjecture 8.1 (catalogue 2609.27153-01, conj:D)",
+   "title": "Ooms spectra of Frobenius maximal parabolics: strict unimodality and Euclidean log-concavity",
+   "url": "https://arxiv.org/abs/2609.27153",
+   "statement": "Start with (A,C)=(z,1) and apply a finite word in the moves L: (A,C) -> (z(A+C), C) and R: (A,C) -> (zA, A+C). For a word of length N put n=N+1, let F(z)=sum_{j=0}^{2n-1} m_j z^j be defined by (1-z)F(z) = z^n A(1/z) C(z) - A(z) z^n C(1/z), and D(z)=sum_{j=0}^{n-1} d_j z^j with d_j=m_j-m_{j-1}, m_{-1}=0. (With a=A(1), b=C(1) coprime, m_0,...,m_{2n-1} are the multiplicities of the eigenvalues of ad of the principal element of the Frobenius maximal parabolic of sl(a+b) with blocks a, b.) Conjecture 8.1: for every such Euclidean word, the coefficients of D are log-concave, d_j^2 >= d_{j-1} d_{j+1} for 1 <= j <= n-2.",
+   "known": "All d_j are positive (Theorem 5.3, a subtraction-free recursion with three auxiliary profiles). The spectra are log-concave for W(mb+-t,b), t=1,2,3, and when the smaller block is at most 128. The conjecture implies the Mayers-Russoniello log-concavity conjecture for maximal parabolics.",
+   "why": "Our tests: from the meanders, all 8,829 ordered coprime pairs with a+b <= 170; from the recursion, all 8,191 words beginning with L of length at most 13 (enough by the L-R symmetry of the spectrum) and about 965,000 random longer ones of length up to 71: no failure, least ratio d_j^2/(d_{j-1}d_{j+1}) equal to 1. So a counterexample is unlikely and a proof is needed. First attack: find by computer a set of 2x2 minor inequalities between the four profiles that contains the log-concavity of D and is preserved by both moves (synchronised log-concavity or interlacing); or use the matrix-product form of A and C and total positivity.",
+   "status_check": "Web searches with the title, with Mayers-Russoniello and with 'log-concave spectrum seaweed' found only the paper itself and older work; the paper says the unrestricted conjecture remains open. GitHub lookups: the phrases that got an answer gave nothing. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2608.30979",
+   "label": "Conjecture 12.1 (catalogue 2608.30979-03)",
+   "title": "A (q,t)-Overview of q-Analogs",
+   "url": "https://arxiv.org/abs/2608.30979",
+   "statement": "Let e1=q+t, e2=qt. Starting from the triple (1,1,1), generate triples of Laurent polynomials in Z[e1,e2^{+-1}] by the moves replacing b in (a,b,c) by ((e1^2-e2)/e2)*a*c - b, and permutations. Each entry lifts a Markov number a; for a >= 2 write it as [a](q,t)/e2^i with [a] homogeneous of degree 2i in q,t, for example [2]=e1^2-2e2 and [5]=e1^4-3e1^2 e2+e2^2. Let {a}(q,t) be obtained from the expansion of [a] in e1, e2 by replacing e2 by -e2. Conjecture 12.1: for all Markov numbers a >= 2, the polynomial {a} is Schur-positive, and its (q,t)-expansion is log-concave.",
+   "known": "Checked by the author for all a <= 135137. Log-concavity with positive coefficients implies Schur positivity in two variables.",
+   "why": "Our test: all 2,248 triples of the Markov tree with half-degree at most 120 (far beyond the range of the paper) satisfy both claims, so a counterexample is unlikely. The sign change turns the recursion into b' = ((e1^2+e2)/e2)*a*c - b up to signs, with q-Cohn matrices behind it. First attack: Schur positivity first, by induction along the tree with a statement such as '((e1^2+e2)ac - e2^k b) and its differences are Schur-positive'; then log-concavity through a product or interlacing property (strongly log-concave or real-rooted factors in e1^2/e2).",
+   "status_check": "Web searches (q-deformed Markov numbers, log-concave, Schur positive, anti-Markov) found only the paper and earlier work on q-Markov numbers. GitHub lookup gave nothing where it answered. The companion Conjecture 10.1 of the same paper was settled by arXiv:2610.35465, so this paper is being mined by others. Not searchable here: Zenodo, Semantic Scholar citations, Palomar registry; the GitHub search was partly rate limited, so it should be repeated.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 22 statements of batch c039 (12 papers). 16 papers fetched as text: 11 opened in the relevant sections (2609.29927, 2609.25974, 2609.27153, 2609.25395, 2609.13757, 2609.12255, 2609.05042, 2608.30979, 2608.24548, 2609.14809, 2609.27253), 5 more read in abstract or searched (2512.08711, 2610.01047, 2610.35465, 2611.37530, 2509.24252). Dropped as settled: 2609.05042-01 (Reg5) by arXiv:2610.01047, 2608.30979-02 (Lucas binomials) by arXiv:2610.35465, 2609.29927-01 and -02 by arXiv:2611.37530 (abstracts and introductions read, proofs not checked). Not tested: 2609.25974, 2609.24091, 2609.15178, 2609.14809, 2609.12255, 2608.24548 and 2609.29927-04."
+}
