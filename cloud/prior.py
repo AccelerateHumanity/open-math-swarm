@@ -16,7 +16,8 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+START, BUDGET = time.time(), float(os.environ.get("PRIOR_BUDGET", "180"))  # seconds one call may wait for GitHub
+GAP = {"github": 0.3 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -39,13 +40,16 @@ def ask(svc, key, fn):
     p = CACHE / (svc + "_" + hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
     if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
     err = None
-    for i in range(3):
+    for i in range(7):
         slot(svc)
         try:
             v = fn(); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8"); os.replace(t, p); return v
         except Exception as e:
             err = e
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
+            if isinstance(e, TimeoutError) and "NOT SEARCHED" in str(e): break
+            if "rate limit" in str(e): time.sleep(30 if "secondary" in str(e) else 1); continue
+            if i >= 2: break
             time.sleep(4 * (i + 1))
     return {"error": repr(err)[:200]}
 
@@ -68,17 +72,40 @@ def gql(kind, q, n):
     return [{"repository_url": "repos/" + x["repository"]["nameWithOwner"], "number": x["number"], "title": x["title"], "html_url": x["url"], "created_at": x["createdAt"], "state": x["state"].lower(), **({"pull_request": {"merged_at": x["createdAt"] if x.get("merged") else None}} if x["__typename"] == "PullRequest" else {})} for x in N]
 
 
+def quota():
+    """Wait for room in GitHub's search quota (30 a minute, shared by the whole account; asking for it costs nothing)."""
+    while True:
+        if time.time() - START > BUDGET: raise TimeoutError("GitHub quota used up: NOT SEARCHED, run again later")
+        r = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.search | [.remaining, .reset] | @tsv"], capture_output=True, text=True, timeout=30)
+        try: left, reset = map(int, r.stdout.split())
+        except ValueError: return
+        if left > 0: return
+        time.sleep(max(0.3, min(20, reset - time.time())))
+
+
 def gh(kind, q, n=15):
+    p = CACHE / ("rest_" + hashlib.sha1(f"{kind}|{q}|{n}".encode()).hexdigest()[:16] + ".json")
+    if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
+    v = gh_(kind, q, n); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v), encoding="utf-8"); os.replace(t, p); return v
+
+
+def gh_(kind, q, n):
     if shutil.which("gh"):
-        try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
+        quota()  # GraphQL is refused in this cloud environment: use the REST search below
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
     r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
     if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
     return json.loads(r.stdout)["items"]
 
 
-issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
+def keep(x):
+    """Save the text of an issue or pull request, which often holds the whole solution, and say where it is."""
+    if not x.get("body"): return ""
+    p = CACHE / ("issue_" + re.sub(r"[^A-Za-z0-9]+", "_", x["html_url"].split("github.com/")[-1]) + ".txt")
+    p.write_text(x["html_url"] + "\n\n" + x["body"], encoding="utf-8"); return f"FULL TEXT: {p}"
+
+
+issues = lambda q: ask("github", "i2" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"], "text": keep(x)} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
 repos = lambda q: ask("github", "r" + q, lambda: [{"where": x["full_name"], "date": x["created_at"][:10], "title": (x["description"] or "")[:200], "url": x["html_url"]} for x in gh("repositories", q, 8)])
 zen = lambda q: ask("zenodo", q, lambda: [{"date": h["metadata"].get("publication_date"), "title": h["metadata"]["title"][:220], "url": h["links"].get("self_html")} for h in web("https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "size": 8, "sort": "bestmatch"}))["hits"]["hits"]])
 
@@ -139,6 +166,8 @@ def show(name, rows):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)
+    print("(GitHub allows few searches a minute: this can take four minutes, so use a Bash timeout of 600000. Where it says NOT SEARCHED, go on with your work and run it again later: finished searches are kept. Say in your result what stayed unsearched.)")
     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
@@ -150,4 +179,4 @@ if __name__ == "__main__":
     for w in words:
         show(f"GitHub issues and pull requests: {w}", close(w, issues(w))); show(f"Zenodo: {w}", close(w, zen(w))); show(f"Palomar registry: {w}", palomar(w))
     if words: show("Recent arXiv papers (local copy) closest to these words", local(words, num))
-    print("\nOpen every hit that could settle the statement and check what it really proves. An empty list is not proof of novelty.")
+    print("\nRead the FULL TEXT file of every hit that could settle the statement and check what it really proves. An empty list is not proof of novelty.")
