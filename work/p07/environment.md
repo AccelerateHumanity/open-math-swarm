@@ -13,6 +13,6 @@
 - Agents at once: eight, the limit set in `cloud/papers.js`; all eight really ran together from the first minute
   (load average 4 to 8 on 4 CPUs, 14 GB of memory still available), so the limit is the script's, not the machine's.
 - GitHub lookups: GraphQL is refused here, so `cloud/prior.py` fell back to the REST search (30 a minute for the whole
-  account, shared with other sessions) and, from 07:30 to 07:47 UTC, some lookups ended with "no answer". Changed in this
-  session's copy of `cloud/prior.py`: no GraphQL attempt, 4 seconds between queries, and a rate-limited query waits
-  and tries again (up to seven times) instead of giving up.
+  account, shared with other sessions), and from 07:30 to about 07:55 UTC some lookups ended with "no answer". Changed in
+  this session's copy of `cloud/prior.py`: no GraphQL attempt, 4 seconds between queries, a check of the remaining quota
+  before each query, up to seven tries when limited, and findings printed as they arrive.

@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.17846, Open Problem 3.10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0 (9.4s)\nwarning: Swarm/Cown_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0:irArts\nwarning: Swarm/Cown_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (X : Type u) (Y : Type v) [inst : Lattice X] [inst_1 : AddCommGroup X] [IsOrderedAddMonoid X] [inst_3 : Module Real X]\\n  [PosSMulMono Real X] [inst_5 : Lattice Y] [inst_6 : AddCommGroup Y] [IsOrderedAddMonoid Y] [inst_8 : Module Real Y]\\n  [PosSMulMono Real Y],\\n  Swarm.RieszArchimedean X →\\n    Swarm.RieszArchimedean Y →\\n      ∀ (T : X → Y), Swarm.OrthogonallyAdditive T → Swarm.OrderContinuous T → Swarm.OrderBounded T\",\"Swarm.RieszArchimedean : (X : Type u) → [Lattice X] → [inst : AddCommGroup X] → [Module Real X] → Prop := fun X [inst : Lattice X] [AddCommGroup X] [Module Real X] =>\\n  ∀ (e : X),\\n    inst.toSemilatticeInf.le 0 e →\\n      IsGLB (Set.range fun n => instHSMul.hSMul (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)) e) 0\",\"Swarm.OrthogonallyAdditive : {X : Type u} → {Y : Type v} → [Lattice X] → [AddCommGroup X] → [AddCommGroup Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [AddCommGroup X] [AddCommGroup Y] T =>\\n  ∀ (x y : X), Swarm.Disj x y → Eq (T (instHAdd.hAdd x y)) (instHAdd.hAdd (T x) (T y))\",\"Swarm.Disj : {X : Type u} → [Lattice X] → [AddCommGroup X] → X → X → Prop := fun {X} [Lattice X] [AddCommGroup X] x y => Eq (SemilatticeInf.toMin.min (abs x) (abs y)) 0\",\"Swarm.OrderContinuous : {X : Type u} → {Y : Type v} → [Lattice X] → [AddCommGroup X] → [Lattice Y] → [AddCommGroup Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [AddCommGroup X] [Lattice Y] [AddCommGroup Y] T =>\\n  ∀ (ι : Type u) [inst_4 : Preorder ι] [IsDirected ι fun x1 x2 => inst_4.le x1 x2] [Nonempty ι] (x : ι → X) (a : X),\\n    Swarm.OrderTendsto x a → Swarm.OrderTendsto (fun i => T (x i)) (T a)\",\"Swarm.OrderTendsto : {X : Type u} → [Lattice X] → [AddCommGroup X] → {ι : Type w} → [Preorder ι] → (ι → X) → X → Prop := fun {X} [inst : Lattice X] [AddCommGroup X] {ι} [inst_2 : Preorder ι] x a =>\\n  Exists fun κ =>\\n    Exists fun x_1 =>\\n      Exists fun x_2 =>\\n        Exists fun x_3 =>\\n          Exists fun z =>\\n            And (Antitone z)\\n              (And (IsGLB (Set.range z) 0)\\n                (∀ (β : κ),\\n                  Exists fun α₀ =>\\n                    ∀ (α : ι), inst_2.le α₀ α → inst.toSemilatticeInf.le (abs (instHSub.hSub (x α) a)) (z β)))\",\"Swarm.OrderBounded : {X : Type u} → {Y : Type v} → [Lattice X] → [Lattice Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [Lattice Y] T =>\\n  ∀ (A : Set X),\\n    (Exists fun a => Exists fun b => Set.instLE.le A (Set.Icc a b)) →\\n      Exists fun c => Exists fun d => Set.instLE.le (Set.image T A) (Set.Icc c d)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (X : Type u) (Y : Type v) [inst : Lattice X] [inst_1 : AddCommGroup X] [IsOrderedAddMonoid X] [inst_3 : Module Real X]\n  [PosSMulMono Real X] [inst_5 : Lattice Y] [inst_6 : AddCommGroup Y] [IsOrderedAddMonoid Y] [inst_8 : Module Real Y]\n  [PosSMulMono Real Y],\n  Swarm.RieszArchimedean X →\n    Swarm.RieszArchimedean Y →\n      ∀ (T : X → Y), Swarm.OrthogonallyAdditive T → Swarm.OrderContinuous T → Swarm.OrderBounded T",
+   "Swarm.RieszArchimedean : (X : Type u) → [Lattice X] → [inst : AddCommGroup X] → [Module Real X] → Prop := fun X [inst : Lattice X] [AddCommGroup X] [Module Real X] =>\n  ∀ (e : X),\n    inst.toSemilatticeInf.le 0 e →\n      IsGLB (Set.range fun n => instHSMul.hSMul (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)) e) 0",
+   "Swarm.OrthogonallyAdditive : {X : Type u} → {Y : Type v} → [Lattice X] → [AddCommGroup X] → [AddCommGroup Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [AddCommGroup X] [AddCommGroup Y] T =>\n  ∀ (x y : X), Swarm.Disj x y → Eq (T (instHAdd.hAdd x y)) (instHAdd.hAdd (T x) (T y))",
+   "Swarm.Disj : {X : Type u} → [Lattice X] → [AddCommGroup X] → X → X → Prop := fun {X} [Lattice X] [AddCommGroup X] x y => Eq (SemilatticeInf.toMin.min (abs x) (abs y)) 0",
+   "Swarm.OrderContinuous : {X : Type u} → {Y : Type v} → [Lattice X] → [AddCommGroup X] → [Lattice Y] → [AddCommGroup Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [AddCommGroup X] [Lattice Y] [AddCommGroup Y] T =>\n  ∀ (ι : Type u) [inst_4 : Preorder ι] [IsDirected ι fun x1 x2 => inst_4.le x1 x2] [Nonempty ι] (x : ι → X) (a : X),\n    Swarm.OrderTendsto x a → Swarm.OrderTendsto (fun i => T (x i)) (T a)",
+   "Swarm.OrderTendsto : {X : Type u} → [Lattice X] → [AddCommGroup X] → {ι : Type w} → [Preorder ι] → (ι → X) → X → Prop := fun {X} [inst : Lattice X] [AddCommGroup X] {ι} [inst_2 : Preorder ι] x a =>\n  Exists fun κ =>\n    Exists fun x_1 =>\n      Exists fun x_2 =>\n        Exists fun x_3 =>\n          Exists fun z =>\n            And (Antitone z)\n              (And (IsGLB (Set.range z) 0)\n                (∀ (β : κ),\n                  Exists fun α₀ =>\n                    ∀ (α : ι), inst_2.le α₀ α → inst.toSemilatticeInf.le (abs (instHSub.hSub (x α) a)) (z β)))",
+   "Swarm.OrderBounded : {X : Type u} → {Y : Type v} → [Lattice X] → [Lattice Y] → (X → Y) → Prop := fun {X} {Y} [Lattice X] [Lattice Y] T =>\n  ∀ (A : Set X),\n    (Exists fun a => Exists fun b => Set.instLE.le A (Set.Icc a b)) →\n      Exists fun c => Exists fun d => Set.instLE.le (Set.image T A) (Set.Icc c d)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

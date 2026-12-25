@@ -1,0 +1,14 @@
+{
+ "statement": "Let X, Y be arbitrary Archimedean Riesz spaces (the paper's standing convention) and T: X -> Y orthogonally additive (T(x+y)=T(x)+T(y) whenever |x|^|y|=0) and order continuous (x_a -> x in order implies T(x_a) -> T(x) in order, for all nets). Then T maps order bounded sets to order bounded sets. (Affirmative answer to Open Problem 3.10 of arXiv:2610.17846.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "YES, the assumption on X can be removed. (1) For p,z>=0 the net z^np + z^v (n in N, v>=0, v disjoint from p) increases to z, by the Archimedean property. With p=(x-y)+, order continuity, orthogonal additivity and uniqueness of order limits give T(xvy)+T(x^y)=T(x)+T(y) for x,y>=0. (2) Order continuity along the net of pairs (n,z) with |z-a|<=e/(n+1) makes T order bounded on one such neighbourhood of each a. (3) Let c be the supremum of the s in [0,1] with T([0,se]) order bounded; the identity T(x)=T(x v se)+T(x ^ se)-T(se) and the local bound at ce force c=1 and that it is attained. (4) For signed x use T(x)=T(x+)+T(-x-). Checked by hand and accepted by the Lean checker. The hand proof appears to use no choice, which would also answer Open Problem 3.11; that remark is not Lean-checked. Prior art: web searches and local trackers found only the source; GitHub content search (rate limit), Zenodo, Palomar and Semantic Scholar were not searched, and Mykhaylyuk-Popov 2022 was not opened, so novelty is not certain.",
+ "references": ["A. Uyar, arXiv:2610.17846v1, Open Problem 3.10", "V. Mykhaylyuk, M. Popov, Results Math. 77 (2022), Art. 209 (not opened)", "Y. Abramovich, G. Sirotkin, linear case, cited through the source (not opened)"],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2610_17846_Open_Problem_3_10_4fb74fd0",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_17846_Open_Problem_3_10_catalogue_2610_17846_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_17846_Open_Problem_3_10_catalogue_2610_17846_02/writeup.md",
+ "next_step": "Repeat the GitHub content search once the rate limit clears; have a second reader compare the Lean Statement with the paper and check the ZF remark (Open Problem 3.11)."
+}

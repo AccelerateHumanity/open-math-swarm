@@ -19,7 +19,7 @@ int main(int c,char**v){double T=atof(v[1]); mt19937_64 R(atoi(v[2])); vector<in
   { n=6; assert(bad({2,1,4,3,6,5},{5,4,1,6,3,2},7)==1); n=4; assert(bad({1,3,2,4},{4,2,3,1},4)==1); n=3; assert(bad({2,1,3},{3,2,1},2)==0); n=10; assert(bad({3,2,1,7,6,5,4,10,9,8},{5,4,8,2,10,1,9,3,7,6},10)==1);}
   P u; int base=0; for(int b:B){for(int i=b;i>=1;i--)u.push_back(base+i);base+=b;} n=base; if(n==0)return 0;
   long tr=0,te=0,bg=0,kn=0; set<P> done; vector<pair<int,int>> cv; int maxl=n+4;
-  while(el()<T){ P w=u; int l=0; int L=6+R()%(maxl-5); tr++; bool ok=true; for(;l<L;l++){covers(w,cv); // require touching: prefer
+  while(el()<T){ P w=u; int l=0; int L=n-2+R()%4; tr++; bool ok=true; for(;l<L;l++){covers(w,cv); // require touching: prefer
       if(cv.empty()){ok=false;break;} auto e=cv[R()%cv.size()]; swap(w[e.first],w[e.second]); if(has(w,pats[0])&&R()%3){ok=false;break;}}
     if(!ok)continue; if(has(w,pats[0]))continue; 
     // indecomposable

@@ -1,7 +1,7 @@
 import itertools, sys
 from math import comb
 from ortools.sat.python import cp_model
-def solve(n,t,k,tl=120):
+def solve(n,t,k,tl=300):
     m=cp_model.CpModel()
     sets=[s for s in range(1<<n) if bin(s).count('1')>=t]
     x={s:m.NewBoolVar(str(s)) for s in sets}
@@ -22,7 +22,7 @@ def solve(n,t,k,tl=120):
     sol=cp_model.CpSolver(); sol.parameters.max_time_in_seconds=tl; sol.parameters.num_workers=1
     r=sol.Solve(m)
     return sol.ObjectiveValue(), sol.BestObjectiveBound(), sol.StatusName(r)
-for n in range(3,int(sys.argv[1])+1):
+for n in range(int(sys.argv[2]),int(sys.argv[1])+1):
   for t in range(1,n):
     if (n+t)%2: continue
     for k in range(2,4):
