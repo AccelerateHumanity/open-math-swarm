@@ -78,6 +78,7 @@ def pivots(s):
         for j in range(row):
             arm=row-j-1; leg=sc[j]-i-1
             if leg<1: continue
+            if s[sc[j]-1]!=j+1: continue
             t=list(s); t[sc[j]-1]-=1; t[i]+=1
             t=tuple(x for x in t if x>0)
             if all(t[k]>=t[k+1] for k in range(len(t)-1)):

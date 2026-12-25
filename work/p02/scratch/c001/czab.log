@@ -1,0 +1,18 @@
+2 4 flats 25 conj bound 6 max 6.0 bound 6.0 OPTIMAL
+2 5 flats 65 conj bound 10 max 10.0 bound 10.0 OPTIMAL
+2 6 flats 140 conj bound 15 max 15.0 bound 15.0 OPTIMAL
+2 7 flats 266 conj bound 21 max 21.0 bound 21.0 OPTIMAL
+3 6 flats 350 conj bound 65 max 65.0 bound 65.0 OPTIMAL
+3 7 flats 1050 conj bound 140 max 140.0 bound 140.0 OPTIMAL
+Traceback (most recent call last):
+  File "/home/user/open-math-swarm/work/p02/scratch/c001/czab.py", line 31, in <module>
+    r=s.Solve(M)
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 203, in deprecated_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2021, in Solve
+    return self.solve(model, callback)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 1771, in solve
+    self.__response = self.__solve_wrapper.solve(model.proto)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MemoryError: std::bad_alloc

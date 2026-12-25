@@ -1,0 +1,69 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.12036",
+   "label": "Conjecture 4.1 (catalogue id 2610.12036-02)",
+   "title": "Constructing pathological symmetric abstract rigidity matroids",
+   "url": "https://arxiv.org/abs/2610.12036",
+   "statement": "For each d >= 2, there are infinitely many positive integers n for which there exists a symmetric abstract d-dimensional rigidity matroid on K_n that is not contained in any abstract d-rigidity matroid family. [Definitions, from the paper: an abstract d-rigidity matroid on K_n (n >= d) is a matroid on the edge set of K_n of rank dn - binom(d+1,2) in which every copy of K_{d+2} is a circuit. It is symmetric if independence of an edge set depends only on its isomorphism type as a graph on [n]. An abstract d-rigidity matroid family is a sequence (M_n)_{n>=N} of symmetric abstract d-rigidity matroids, M_n on K_n, such that the restriction of M_n to any copy of K_{n-1} is isomorphic to M_{n-1}. A matroid is contained in the family if it is one of the M_n.]",
+   "known": "d = 2 is proved (Corollary 1.4, all n >= 13) from Theorem 1.2 and Tyomkyn's theorem (arXiv 2602.11892, Theorem 1.6): a 2-rigidity family in which K_{3,3} is independent is the generic family R_2. For every d >= 2 and n >= d+11 the paper builds a symmetric matroid M_G(R_{d,n}) by making all copies of a basis G of R_{d,n} into circuits; it states no non-containment for d >= 3.",
+   "why": "I have what looks like a complete short proof (not yet independently checked). LINK: for an abstract d-rigidity matroid M on K_{m+1} and a vertex v, call F in K_m independent in L(M) iff F + star(v) is independent in M. This is the contraction by the independent set star(v), so it has rank d(m+1)-binom(d+1,2)-m = (d-1)m-binom(d,2), and K_{d+1} is a circuit because its cone K_{d+2} is one. L keeps symmetry and commutes with restriction to fewer vertices (an additional vertex contributes only an edge at a degree-1 vertex, Lemma 3.1), so the link of a d-family is a (d-1)-family. Now take G with n0 >= 13 vertices that is R_{2,n0}-acceptable (Lemma 3.10), let G' be its (d-2)-fold cone and M = M_{G'}(R_{d,n}), n = n0+d-2 (Lemmas 3.3 and 3.5). If M belonged to a d-family, the (d-2)-fold link would be a 2-family in which G is dependent (G' is a circuit of M) while K_{3,3} is independent: its (d-2)-fold cone has d+4 < n vertices and is independent in R_d by Whiteley's coning theorem, and M agrees with R_d on non-spanning graphs. Tyomkyn's theorem gives the family R_2, in which G is a basis: contradiction. This gives every n >= d+11. First step: write it out, check small-n conventions of 'family' and Tyomkyn's proof (it uses heredity with one extra vertex only).",
+   "status_check": "Read the paper; searched the web by content, title and authors: only the paper itself and Tyomkyn's two papers. cloud/prior.py: no tracker and no repository names the paper. A GitHub issue and PR search for 'rigidity matroid' since October 2026 showed nothing relevant among the first 8 hits of each. The GitHub issue search for the arXiv number itself was rate-limited every time. No arXiv version, tracker entry or paper settling it was found. Zenodo, Palomar and Semantic Scholar are blocked here (NOT searched).",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.12036",
+   "label": "Conjecture 4.3 (catalogue id 2610.12036-03)",
+   "title": "Constructing pathological symmetric abstract rigidity matroids",
+   "url": "https://arxiv.org/abs/2610.12036",
+   "statement": "Let G = ([n],E) be a graph where M_G(R_{2,n}) is an abstract 2-rigidity matroid. If G is not isomorphic to K_{3,3}, then M_G(R_{2,n}) is not linearly realisable over any field of characteristic 0. [Here R_{2,n} is the generic 2-dimensional rigidity matroid on the edges of K_n (independent = every nonempty edge subset F spans at least (|F|+3)/2 vertices). For a connected graph G=([n],E), M_G(R_{2,n}) is the set system on the edges of K_n with circuit set (circuits of R_{2,n} not containing a copy of E) together with (all copies of E). An abstract 2-rigidity matroid has rank 2n-3 and every K_4 as a circuit.]",
+   "known": "Proved for the triangular prism, n=6 (Proposition 4.2). By Tyomkyn (arXiv 2609.16747, Theorem 1.5) a linear representation can be taken to be a planar rigidity matrix R(p) over the same field, so the question is whether some p in F^2 makes all n! relabelled copies of G dependent while every other Laman graph on [n] stays independent. For K_{3,3} six points on a conic work.",
+   "why": "My enumeration gives n=6: exactly 2 graphs satisfying the sufficient conditions of Lemma 3.3 (consistent with K_{3,3} and the prism), n=7: none, n=8: exactly 2 of the 608 Laman graphs. Least squares over complex p, using 40 random copies: K_{3,3} is found at once (residual 1e-25 and lower), while the prism and both 8-vertex graphs only give slowly decaying residuals (about 1e-9) with points running off to infinity. This is weak numerical support, not a proof. Attack: G has a degree-3 vertex v. With the other points fixed, dependence says p_v lies on a conic through its three neighbours, and permuting the other labels gives many conics that all pass through the same 4 points. No 3 points are collinear and, for n >= 7, no 6 lie on a conic since K_{3,3} is non-spanning. Try to force two different conics of the pencil, or a dependent copy of G-e+f. A solution for n=8 by Groebner bases would be partial progress.",
+   "status_check": "Same searches as for Conjecture 4.1 of this paper: nothing found. No arXiv version, tracker entry or paper settling it was found. Zenodo, Palomar and Semantic Scholar are blocked here (NOT searched).",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.09990",
+   "label": "Conjecture 3 (catalogue id 2610.09990-02)",
+   "title": "A relation between Mahler volume and flag number for convex polytopes",
+   "url": "https://arxiv.org/abs/2610.09990",
+   "statement": "Let F(P) be the number of complete flags of faces of a full-dimensional convex polytope P in R^d. The paper proves (1) vol(P) vol((P-P)^o) <= F(P)/(d!)^2 and, for centrally symmetric P, (2) vol(P) vol(P^o) <= 2^d F(P)/(d!)^2. Conjecture 3: (i) Equality in (2) is attained exactly for the Hanner polytopes. (ii) Equality in (1) is attained exactly for the Hanner polytopes and their faces. [P^o is the polar body. Hanner polytopes are obtained from segments by repeatedly taking Cartesian products and free sums; both statements are up to invertible affine (linear) maps.]",
+   "known": "The inequalities only; the paper says the equality case remains unresolved. The conjecture IS in the posted text as Conjecture 3 (the catalogue says it was commented out). The paper reports an announced OpenAI proof of the symmetric Mahler conjecture with equality cases; that does not settle equality in (2).",
+   "why": "My test in floating point: all full-dimensional 0/1 polytopes in dimension 3, 3000 random ones in dimension 4 and 600 in dimension 5. Equality occurred for 5 numerical types in dimension 3 (tetrahedron, square pyramid, prism, cube, octahedron), 11 in dimension 4 and 5 in the smaller 5-dimensional sample. All equality cases were 2-level polytopes; the next largest ratio was 0.982. I did not check that each 4- and 5-dimensional case is a Hanner face, so that comparison should come first (it is a cheap search for a counterexample). Attack: equality in Lemma 4 forces, for every flag, the pieces D_v Q_v to fill the whole simplex. Its vertex e_k then gives a linear form equal to its maximum on F_{k-1} and to its minimum on a complementary face, for every flag and every k. Derive from this that P is 2-level, then a product/join decomposition by induction on facets.",
+   "status_check": "Read the whole paper (5 pages). Web search: only the paper and a MathWorld remark that the equality classification is not established. prior.py: no tracker, no repository, no GitHub issue for 'Hanner polytopes flags'; the search for the arXiv number in issues was rate-limited. No arXiv version, tracker entry or paper settling it was found. Zenodo, Palomar and Semantic Scholar are blocked here (NOT searched).",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2610.15145",
+   "label": "Conjecture 7.4 (catalogue id 2610.15145-02)",
+   "title": "Nim heaps in the Game of Cycles: the parity conjecture fails on trees",
+   "url": "https://arxiv.org/abs/2610.15145",
+   "statement": "Let 1 <= x <= y with (x,y) not of the form (1,2j). Then g(S(x,y,z)) = z mod 2 for all sufficiently large z. Consequently, for all sufficiently large z the spider S(x,y,z) satisfies the parity conjecture if x = y (mod 2) and violates it if x != y (mod 2). [S(x,y,z) is the tree with one centre and three legs that are paths with x+1, y+1, z+1 edges. Game: a move orients one unmarked edge so that afterwards neither endpoint is a sink or a source (all edges at the vertex marked, all pointing in, or all pointing out); the last player to move wins; g is the Sprague-Grundy value of the empty position. Pendant edges can never be marked, so there are x+y+z markable edges; the parity conjecture says g=0 iff that number is even.]",
+   "known": "x=y for all z (Theorem 5.7). Theorem 8.12: all x<y<=12 except (1,even); x<=7 with y=13,14 except (1,14); x=2 with 15<=y<=40. Computations up to z=600. The thresholds are irregular, up to 224. For (1,2j) there is an exact formula with period a power of 2.",
+   "why": "The paper has a mechanism for one pair at a time: positions with a blocked long leg have value z+c, the cuts then give t xor (z-1-t+c), and the mex becomes z mod 2 once all other options are at least 2. Attack: prove by induction on (x,y) that every blocked two-leg configuration is eventually of linear type or periodic, and that short moves meet conditions (M1)/(M2) of Proposition 8.11; Proposition 11.2 (blocked legs give unbounded values) is a start. A counterexample among larger pairs is also possible, so compute x<=y<=60 first. I did not run the game myself.",
+   "status_check": "Web search with several key terms: only the paper itself, which leaves the general case open. prior.py: no tracker and no repository names it; the GitHub issue searches were rate-limited. No arXiv version, tracker entry or paper settling it was found. Zenodo, Palomar and Semantic Scholar are blocked here (NOT searched).",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.22808",
+   "label": "Conjecture 4.1 (catalogue id 2610.22808-05)",
+   "title": "Complete characterization of disconnected one-point unions of cycles with local antimagic chromatic number 2",
+   "url": "https://arxiv.org/abs/2610.22808",
+   "statement": "For connected graphs G of order n >= 3 without pendant vertices, there exist graphs mG such that chi_la(mG) = mn-k for each m >= 2 and 0 <= k <= mn-2. Moreover, characterize all such graphs G. [mG is the disjoint union of m copies of G. A local antimagic labeling of a graph with q edges is a bijection from the edges to {1,...,q} such that adjacent vertices have different sums of incident labels; chi_la is the smallest number of distinct vertex sums over all such labelings.]",
+   "known": "The paper notes the cases m=2,3 with k=mn-2 (value 2).",
+   "why": "The quantifiers are loose, but the first sentence looks false at k=0 on each reading I tried. chi_la(mG)=mn would mean that EVERY local antimagic labeling of mG has mn different sums. If n is given, n=3 leaves only G=K_3, and chi_la(2K_3) is a single number, so it cannot equal 6-k for all k. If G and n may depend on (m,k), it suffices to show chi_la(2G) <= 2n-1 for every connected G with minimum degree >= 2. A random search found a labeling of 2G with a repeated sum for all 583 such graphs on at most 7 vertices. For the general proof take a local antimagic labeling f of G (Haslegrave) and give the two copies of e the labels 2f(e)-1 and 2f(e) in a suitable order so that some sum repeats; keeping adjacent sums different is the point that still needs an argument. This would refute a carelessly worded conjecture, so its interest is low.",
+   "status_check": "Web search: nothing on this conjecture. prior.py: no tracker names the paper; every GitHub query on it was rate-limited, so GitHub is NOT checked. No arXiv version, tracker entry or paper settling it was found. Zenodo, Palomar and Semantic Scholar are blocked here (NOT searched).",
+   "tractability": 7.5,
+   "interest": 2,
+   "lean_difficulty": 5
+  }
+ ]
+}
