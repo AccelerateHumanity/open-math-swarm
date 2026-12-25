@@ -1,0 +1,41 @@
+import Mathlib
+
+namespace Swarm
+
+open MeasureTheory Module
+open scoped ENNReal Pointwise Nat
+
+/-- The `f`-vector `F̃_j = (C(n,0), ..., C(n,j), 0, ..., 0)` of the `(j-1)`-skeleton of the full
+simplex on `n` vertices, as a point of `ℝ^{n+1}` with coordinates `x_0, ..., x_n`. -/
+noncomputable def skel (n j : ℕ) : Fin (n + 1) → ℝ :=
+  fun k => if (k : ℕ) ≤ j then (n.choose k : ℝ) else 0
+
+/-- The Kozlov simplex `Koz(n)`: the convex hull of `F̃_1, ..., F̃_n` (Definition 1 of the paper with
+leg vector `c_k = C(n,k)`). -/
+noncomputable def Koz (n : ℕ) : Set (Fin (n + 1) → ℝ) :=
+  convexHull ℝ {x | ∃ j, 1 ≤ j ∧ j ≤ n ∧ x = skel n j}
+
+/-- The shift by `d` in the degree coordinates: prepend `d` zeros (and pad with zeros at the end so
+that the result lives in the Euclidean space `ℝ^{N+1}` with coordinates `x_0, ..., x_N`). -/
+noncomputable def shift (n d N : ℕ) (x : Fin (n + 1) → ℝ) : EuclideanSpace ℝ (Fin (N + 1)) :=
+  WithLp.toLp 2 fun k => if h : d ≤ (k : ℕ) ∧ (k : ℕ) - d < n + 1 then x ⟨k - d, h.2⟩ else 0
+
+/-- The rank-two Kozlov polytope `Koz(n;0,d) = shift_0 Koz(n) + shift_d Koz(n)`, a Minkowski sum in
+`ℝ^{N+1}` with `N = n + d`. -/
+noncomputable def Koz2 (n d : ℕ) : Set (EuclideanSpace ℝ (Fin (n + d + 1))) :=
+  shift n 0 (n + d) '' Koz n + shift n d (n + d) '' Koz n
+
+/-- The normalised volume `NV(P) = D! · vol(P)`, where `D` is the dimension of (the affine hull of)
+`P` and `vol` is the `D`-dimensional Euclidean volume, i.e. the Hausdorff measure `μHE[D]` normalised
+to agree with Lebesgue measure on `D`-dimensional Euclidean spaces. This is formula (25) of the
+paper. (The affine hull of `Koz(n;0,d)` is parallel to a coordinate subspace, so its lattice has
+covolume one and no further normalisation is needed.) -/
+noncomputable def NV {N : ℕ} (P : Set (EuclideanSpace ℝ (Fin N))) : ℝ≥0∞ :=
+  ((finrank ℝ (vectorSpan ℝ P))! : ℝ≥0∞) * μHE[finrank ℝ (vectorSpan ℝ P)] P
+
+/-- Conjecture 21 of J. Snellman, "Hilbert functions over the exterior algebra and f-vectors in
+higher rank III: Lattice points of the Kozlov polytope" (arXiv:2611.26110): for every `n ≥ 1`, the
+normalised volume `NV(Koz(n;0,d))` is weakly increasing in `d ≥ 0`. -/
+def Statement : Prop :=
+  ∀ n : ℕ, 1 ≤ n → Monotone fun d : ℕ => NV (Koz2 n d)
+
