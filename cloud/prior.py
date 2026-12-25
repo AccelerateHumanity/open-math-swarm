@@ -16,7 +16,7 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+GAP = {"github": 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -69,16 +69,26 @@ def gql(kind, q, n):
 
 
 def gh(kind, q, n=15):
-    if shutil.which("gh"):
-        try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
-    if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
-    r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
-    if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
-    return json.loads(r.stdout)["items"]
+    # GraphQL is refused on cloud machines, and the REST issue search wants is:issue or is:pull-request in every query.
+    def one(q):
+        if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
+        for i in range(4):
+            r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
+            if not r.returncode: return json.loads(r.stdout)["items"]
+            e = (r.stderr + r.stdout).decode("utf-8", "replace")
+            if "rate limit" not in e: break
+            if i < 3: time.sleep(25)
+        raise RuntimeError(e[:200])
+    return one(q)
 
 
-issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
+def claims(body):
+    """Issues called 'open problem' sometimes hold a finished proof further down: point to it."""
+    hit = re.search(r"[^.\n]*(complete (ordinary|written|rigorous|mathematical)[^.\n]{0,40}(proof|argument)|candidate proof|proof is complete|counterexample found|proof outline|expected settlement|paper argument|Q\.E\.D)[^.\n]*", body or "", re.I)
+    return "BODY MAY CONTAIN A PROOF, READ IT: " + hit[0].strip()[:200] if hit else ""
+
+
+issues = lambda q: ask("github", "i3" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"], "note": claims(x.get("body"))} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
 repos = lambda q: ask("github", "r" + q, lambda: [{"where": x["full_name"], "date": x["created_at"][:10], "title": (x["description"] or "")[:200], "url": x["html_url"]} for x in gh("repositories", q, 8)])
 zen = lambda q: ask("zenodo", q, lambda: [{"date": h["metadata"].get("publication_date"), "title": h["metadata"]["title"][:220], "url": h["links"].get("self_html")} for h in web("https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "size": 8, "sort": "bestmatch"}))["hits"]["hits"]])
 
