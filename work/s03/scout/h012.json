@@ -1,0 +1,109 @@
+{
+  "candidates": [
+    {
+      "source_id": "2611.15299",
+      "label": "Problem 8",
+      "title": "Small classes have linear neighbourhood complexity",
+      "url": "https://arxiv.org/abs/2611.15299",
+      "statement": "A hereditary graph class C (closed under induced subgraphs and isomorphism) is small if there is a constant c with |C_n| <= n! c^n for all n >= 1, where C_n is the set of graphs in C with vertex set {1,...,n}. The r-th power G^(r) of a graph G has vertex set V(G), distinct vertices being adjacent iff their distance in G is at most r. For a hereditary class C let C^(r) be the hereditary closure of {G^(r) : G in C}. Problem 8: Is it true that for every small class C and every r in N, the class C^(r) is small?",
+      "known": "The paper proves that every small class has linear neighbourhood complexity (Theorem 1). It says that the weaker question, linear distance-r neighbourhood complexity for every small class, is also open, and that this weaker question is known for weakly sparse small classes because they have bounded expansion.",
+      "why": "It seems to follow from the paper's own Theorem 1; the answer should be yes. My sketch, not checked by anyone else. Case r=2: for A in V(G), |A|=n, pick one vertex for each distinct trace N(w) cap A; by Theorem 1 this gives a set W of O(n) vertices, and G[A u W] determines G^(2)[A]. The vertices of W have distinct traces on A, so after labelling A they are rigid, and the number of labelled graphs on A is at most sum_N N! c^N/(N-n)! <= n! C^n. Step from r-1 to r: the graphs on three copies of V, with (y,0)~(v,1) iff dist(y,v)<=1 and (y,0)~(v,2) iff dist(y,v)<=r-1, again generate a small class by the same counting, so by Theorem 1 there are only O(n) distinct pairs (N[y] cap A, N^{r-1}[y] cap A). Choose one representative y per pair, mark them, and recurse on A u Y; a path of length r is recovered through a representative. The marks cost only a factor 2^{O(n)}. This would also settle the distance-r neighbourhood complexity question. First task: write out the joint induction and the rigidity of the marked structures carefully. In Lean, Theorem 1 of the paper would have to be a hypothesis or be proved too.",
+      "status_check": "The lookup prior.py found no tracker entry and no close recent arXiv paper; its GitHub queries failed on the rate limit, and Zenodo, Palomar and Semantic Scholar are blocked here. One web search on powers of small classes and distance-r neighbourhood complexity returned only the paper itself, which states the problem as open. The GitHub check should be repeated.",
+      "tractability": 9,
+      "interest": 6,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2610.14892",
+      "label": "Watanabe's conjecture (Conjecture 1 of arXiv:1109.2445, quoted in the introduction)",
+      "title": "Coefficientwise Extremality and Rigidity for Independent Sets in Bipartite Graph Covers",
+      "url": "https://arxiv.org/abs/2610.14892",
+      "statement": "Let G=(V,E) be a finite bipartite graph and M >= 1. An M-cover H of G is given by a permutation s_uv of {1,...,M} for each edge uv (u in the left class, v in the right class): V(H)=V x {1,...,M}, and (u,i) is adjacent to (v,s_uv(i)) for every edge uv and every i. For a in {0,...,M}^V let Z_H(a) be the number of independent sets I of H with |I cap ({v} x {1,...,M})| = a_v for all v, and let P_G(a) be the same number for the trivial cover (all s_uv the identity, i.e. M disjoint copies of G). Conjecture: Z_H(a) <= P_G(a) for every finite bipartite G, every M-cover H of G and every a.",
+      "known": "Proved for M=2 (all bipartite G; the paper credits Csikvari's method) and for all M when the subgraph induced by the vertices with a_v>0 has treewidth at most two or is chordal bipartite, and for gluings of such graphs along a vertex or an edge. The evaluated inequality at positive activities is known (Ruozzi). Watanabe wrote in 2011 that he had checked many examples by computer. The case a=1 says that the dual DP color function of a bipartite graph equals its chromatic polynomial.",
+      "why": "A named conjecture from 2011 with two independent motivations, and a single cover would refute it. The smallest graphs outside the proved cases are small: the cube Q3 (K_{4,4} minus a perfect matching) and K_{4,4} minus three matching edges. I ran a short random search over all profiles: 15,000 random 3-covers of Q3, 10,000 random 3-covers of K_{4,4} minus three matching edges, and 200 random 4-covers of Q3, each with at most five nontrivial edge permutations, found no violation. That is weak evidence only. First attack: exhaustive M=3 and structured M=4,5,6 (cyclic and group-valued covers) on Q3, subdivided K_4, the Heawood graph and larger sparse bipartite graphs, looking at extreme profiles; in parallel try a proof by an entropy or switching argument that extends the M=2 injection, first for a=1.",
+      "status_check": "prior.py: the only tracker hit says that Lean code exists for this paper; most GitHub queries failed on the rate limit. Web searches for Watanabe's conjecture and for the dual DP color function of bipartite graphs returned the 2011 paper, this paper (which says the conjecture is open in general) and partial results for complete bipartite graphs; no proof or counterexample seen.",
+      "tractability": 3,
+      "interest": 8,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2610.24758",
+      "label": "Conjecture 1 (Degni-Drisko, prime case)",
+      "title": "Optimal single-track Gray codes from Gray-ordered necklaces",
+      "url": "https://arxiv.org/abs/2610.24758",
+      "statement": "Let n be prime. A necklace is a rotation class of words in {0,1}^n; it is nonconstant if it is not {0^n} or {1^n}. Two necklaces are adjacent if they have representatives at Hamming distance one. For a word x=x_1...x_n let rk(x) be its rank in the binary reflected Gray code, i.e. the integer whose binary digits (most significant first) are x_1, x_1+x_2, ..., x_1+...+x_n mod 2. The first occurrence of a necklace is its rotation of smallest rank. Let D_n be the list of the nonconstant necklaces of length n ordered by the ranks of their first occurrences. Conjecture: for every prime n, consecutive necklaces of D_n are adjacent.",
+      "known": "Verified by Degni and Drisko for n <= 37 and in this paper for n = 41, 43, 47. The paper proves (with a Lean 4 formalization) that for a prime n >= 7 the property gives a Hamilton cycle of the necklace graph and hence an optimal single-track Gray code of length n and period 2^n-2; existence of such codes for all primes has been open since Hiltgen, Paterson and Brandestini (1996). Adjacency fails for some composite odd n (9, 15, 21).",
+      "why": "The conjecture is from 2007 and has large consequences: it would give optimal single-track Gray codes for every prime, a problem listed in Muetze's survey, and the implication is already in Lean. The paper reports a concrete structure: for prime n <= 13 every gap between consecutive necklaces is one symmetric interval, and at n = 17 and 19 the exceptional gaps are exactly three symmetric intervals. In prefix-parity coordinates the first occurrence is the lexicographically smallest vector under a twisted rotation, so the first attack is to describe the successor by an algorithm of Fredricksen-Kessler-Maiorana type, compute the gap types for primes up to about 31, and prove by induction on the generators of the intervals that each gap is a palindromic nest of symmetric intervals. A counterexample at the next prime, n = 53, would need a search far beyond one day unless the gap structure is used to jump directly to suspicious gaps.",
+      "status_check": "prior.py: the only tracker hit says that Lean code exists for this paper; most GitHub queries failed on the rate limit. Web searches (Degni-Drisko conjecture, single-track Gray codes for all primes, 2026) returned the original paper, Muetze's survey, this paper and arXiv:2611.36149 on length 2p, which does not claim the prime case; no proof seen.",
+      "tractability": 3,
+      "interest": 8,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2610.07318",
+      "label": "Question 3.1",
+      "title": "A note on the list chromatic number of two matroids",
+      "url": "https://arxiv.org/abs/2610.07318",
+      "statement": "Let M1, M2 be loopless matroids on the same finite ground set E. chi(M1,M2) is the least number of colors in a coloring of E in which every color class is independent in both matroids. chi_l(M1,M2) is the least k such that for every assignment of lists L(e) with |L(e)|=k there is a coloring c with c(e) in L(e) for all e and every color class independent in both matroids. Question 3.1: Is there a constant C such that chi_l(M1,M2) <= chi(M1,M2)+C for every pair of matroids M1, M2? In particular, does chi_l(M1,M2) <= chi(M1,M2)+1 always hold?",
+      "known": "chi_l <= 2 chi for every pair (Aharoni, Berger, Guo, Kotlar). Equality holds for two generalized partition matroids and for two transversal matroids. The paper gives a graphic matroid and a partition matroid with chi=2 and chi_l=3, which refutes the conjecture chi_l=chi. If M1 is graphic and M2 is a partition matroid then chi_l <= 2 chi - 1, and it is open whether this can be improved for chi >= 3.",
+      "why": "The equality conjecture was refuted only in October 2026 by a small example, so the size of the gap is probably unexplored. First attack: look for a graphic plus partition pair with chi=3 and chi_l=5, which refutes the 'in particular' part. Take the chi=2 example as a gadget, combine copies with disjoint or overlapping palettes and forcing edges, and search with SAT over small multigraphs with a partition of the edges and structured list assignments (few colors in total). If gadgets compose, the gap may grow without bound, which would answer the whole question.",
+      "status_check": "prior.py: no tracker hit; one GitHub query by paper number and one on strongly base-orderable matroids returned nothing, the others failed on the rate limit. One web search on the additive gap returned only this paper and earlier upper bounds.",
+      "tractability": 4,
+      "interest": 7,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2610.15145",
+      "label": "Conjecture 11.1",
+      "title": "Nim heaps in the Game of Cycles: the parity conjecture fails on trees",
+      "url": "https://arxiv.org/abs/2610.15145",
+      "statement": "Game of Arrows on a finite tree T: two players alternately choose an edge without a direction and direct it, so that no vertex ever becomes a sink (all its edges directed towards it) or a source (all its edges directed away from it); a player who cannot move loses. (So an edge at a leaf can never be directed.) Let g(T) be the Sprague-Grundy value of the empty board on T. Conjecture 11.1: the values g(T) over all finite trees T are unbounded; in fact every non-negative integer is g(T) for some tree T.",
+      "known": "Every integer 0..63 occurs (computer search). The set of values is closed under nim-sum, so the conjecture is equivalent to: for every r some tree has a value in [2^r, 2^(r+1)). A path of k edges blocked by an arrow at one end and free at the other is a nim heap of size k. The maximum over three-legged spiders with legs up to 300 is 44; trees with two branch vertices reach 62 with 124 markable edges.",
+      "why": "Partly directed positions with unbounded values exist already: the paper shows that a gadget with one blocked leg of length k has value h(k) with h(k) tending to infinity. What is missing is a family of empty trees that keeps such values. First attack: compute values for trees with two or three branch vertices and long threads by the splitting rule, look for a family whose value at least doubles, and prove a lower bound by showing that all values below 2^r are among the options (cutting a thread gives options t xor h(z-1-t)). An alternative is a counting argument in the style of the one for h: if all empty trees had values below 2^r, distinct lengths would have to collide.",
+      "status_check": "prior.py: no tracker hit; the GitHub hits for 'Game of Cycles Grundy' were about other games, and the remaining GitHub queries failed on the rate limit. One web search returned only this paper and the earlier papers on the game.",
+      "tractability": 4,
+      "interest": 6,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2612.08850",
+      "label": "Open problem 2 (Depth-3 threshold), Section 5",
+      "title": "A Linear Separation Between Classical and Adversarial Half-Duplex Communication Complexity for Total Boolean Predicates",
+      "url": "https://arxiv.org/abs/2612.08850",
+      "statement": "CC(f) is the deterministic two-party communication complexity of f: X x Y -> Z (one bit per round, the speaker determined by the protocol tree, leaves labelled by values). In the adversarial half-duplex model, in each round Alice and Bob each choose send(0), send(1) or receive, depending on their input and on what they have received so far. If one sends b and the other receives, the receiver gets b; if both send, both bits are lost and neither learns it; if both receive, an adversary gives each of them an arbitrary bit, possibly different ones. A protocol of depth h computes the total function f if after h rounds, for every (x,y) and all adversary choices, both players output f(x,y). C(f) is the least such h. Question: does CC(f) = C(f) hold for all total functions f with C(f) <= 3?",
+      "known": "C(f) <= CC(f) <= 2 C(f). There are total functions with C <= 5 and CC = 6 (Vereshchagin and Dektiarev), and the paper gives a Boolean predicate on a 16 x 14 domain with C = 4 and CC = 5. So depth 3 is the first undecided depth from below.",
+      "why": "For a fixed set of output values the question is finite: a player's behaviour in 3 rounds is a strategy tree, there are finitely many of them, and a protocol is a set of row strategies and a set of column strategies such that every pair always ends with equal outputs. A total function with C(f) <= 3 is a submatrix of this compatibility structure, and one has to see whether some compatible rectangle needs 4 classical rounds. First attack: reduce by symmetry (swap of players, bit complement, renaming of outputs), bound the number of output values by a fooling-set argument, then use SAT for a compatible pair of strategy sets with CC >= 4. If none exists, turn the first-round case analysis (who sends, who receives) into a short proof.",
+      "status_check": "prior.py: no tracker hit; GitHub queries failed on the rate limit. One web search returned the papers of the area; I ran the statement extraction on arXiv:2611.36181, 2612.04697 and 2405.16881 and saw nothing there on depth 3 against a malicious adversary (2611.36181 mentions a total function with honest-model complexity at most three and classical complexity four, which is a different model). The paper is three weeks old.",
+      "tractability": 6,
+      "interest": 5,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2610.07318",
+      "label": "Question 3.2",
+      "title": "A note on the list chromatic number of two matroids",
+      "url": "https://arxiv.org/abs/2610.07318",
+      "statement": "A matroid M on E is strongly base-orderable if for any two bases B1, B2 there is a bijection f: B1 -> B2 such that (B1 \\ X) u f(X) is a base for every subset X of B1. For loopless matroids M1, M2 on the same finite ground set E, chi(M1,M2) is the least number of common independent sets that partition E, and chi_l(M1,M2) is the least k such that for every assignment of lists of size k to the elements there is a coloring from the lists in which every color class is independent in both matroids. Question 3.2: Does chi_l(M1,M2) = chi(M1,M2) hold whenever M1 and M2 are strongly base-orderable?",
+      "known": "True when both matroids are 2-colorable (this paper) and when both are transversal (Kiraly and Pap). Davies and McDiarmid proved that for strongly base-orderable matroids chi(M1,M2) = max(chi(M1), chi(M2)). For general pairs equality fails.",
+      "why": "Two routes. Proof: Galvin's kernel argument needs only stable-matching type exchanges, and strong base-orderability gives simultaneous exchanges along paths and cycles, which is how the two-color case and the Davies-McDiarmid theorem work; try to prove the kernel statement (for each color, a common independent set that dominates the elements having that color in their list) for strongly base-orderable matroids. Counterexample: SAT search over small strongly base-orderable matroids that are not transversal, for example gammoids, with chi=3.",
+      "status_check": "prior.py: no tracker hit; the GitHub query 'strongly base-orderable matroids list coloring' returned nothing, others failed on the rate limit. The web search on list coloring of two matroids returned only this paper for the strongly base-orderable case.",
+      "tractability": 3,
+      "interest": 6,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2610.15145",
+      "label": "Conjecture 7.4 (Eventual parity for spiders)",
+      "title": "Nim heaps in the Game of Cycles: the parity conjecture fails on trees",
+      "url": "https://arxiv.org/abs/2610.15145",
+      "statement": "Game of Arrows on a finite tree: two players alternately direct an undirected edge so that no vertex ever becomes a sink or a source; a player who cannot move loses; g is the Sprague-Grundy value of the empty board. The spider S(x,y,z) is the tree with one vertex of degree 3 and three legs that contain x, y and z markable edges, i.e. edges not incident to a leaf. Conjecture 7.4: let 1 <= x <= y with (x,y) not of the form (1,2j). Then g(S(x,y,z)) = z mod 2 for all sufficiently large z.",
+      "known": "Proved for (2,3) by hand apart from a finite computation, and by a computer-assisted argument for 99 pairs in total, including (2,y) for y <= 40. For x=1 and y=2j the values are given by an explicit formula and are periodic. Tables go up to z=600.",
+      "why": "The method for a fixed pair already works by machine, so the task is to make it uniform in (x,y). First attack: rerun the certificates for more pairs, find how the threshold and the correction constants depend on (x,y), and look for a strategy-stealing or pairing argument that explains why the short legs do not matter. A counterexample pair with larger legs is also possible, since the observed thresholds are irregular.",
+      "status_check": "Same searches as for Conjecture 11.1 of this paper: no tracker hit, most GitHub queries failed on the rate limit, and the web search returned only this paper and earlier ones.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 7
+    }
+  ],
+  "read": "40 abstracts read; statement extraction run on all 40 papers and on 5 related ones; relevant sections of about 8 papers read in the text version (no paper read in full)."
+}
