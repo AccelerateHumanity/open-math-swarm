@@ -42,6 +42,12 @@ The Lean statement indexes entries by position and asks for a set T with exactly
 
 No earlier solution was found by web searches or by a GitHub search for the arXiv number and several phrasings. All eight files on the main branch of open-math-agents named after this paper were scanned (docstrings, theorem names and keywords, not read in full); they concern the counting and monotonicity problem, not this statement. Its unmerged pull requests were not opened. Zenodo, Semantic Scholar and the Palomar registry could not be reached. Version 2 of the paper is the version read.
 
+## Correction (December 25, 2026): not first
+
+Noted on 28 November 2026 in KrispWaffle/solved-math: it follows from G. Bacsó, Zs. Tuza, M. Voigt, 'Characterization of graphs dominated by induced paths', Discrete Math. 307 (2007), 822-826, https://doi.org/10.1016/j.disc.2005.11.035 , and lemmas of the source paper: https://github.com/KrispWaffle/solved-math/blob/main/results/residual-base-inequality/AUDIT.md
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - L. Meng, arXiv:2609.06717v2.
