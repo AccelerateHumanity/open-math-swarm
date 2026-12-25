@@ -1,0 +1,46 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/17_41.lean",
+   "target": "Kourovka.«17.41».kourovka_17_41a",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/Kourovka/17_41.md",
+   "references": [
+    "arXiv:1401.0300v51 (Kourovka Notebook, 17.41 with editors' comments)",
+    "E. P. Vdovin, arXiv:1011.4341, Theorem 1",
+    "M. Anagnostopoulou-Merkouri, arXiv:2511.08705v4, Theorem 3",
+    "A. A. Baykalov, arXiv:2408.08510",
+    "A. A. Baykalov, Int. J. Algebra Comput. 35 (2025) 823-908 (cited, not read)",
+    "T. C. Burness, M. W. Liebeck, A. Shalev, Proc. LMS 98 (2009) 116-162 (cited, not read)",
+    "S. Zheng, arXiv:2611.32149 (treats 17.41 as open)",
+    "github.com/lean4human/L4H-20261217-081340-89A8-TrivialIntersectionOfFiveConjugatedSolvableSubgroups, PR #4"
+   ],
+   "summary": "Still open in the sources reached. Partial result, an assembly of published theorems rather than a new method: (a) holds for every finite G with trivial solvable radical having no composition factor POmega_{2m+1}(q) (m>=3, q odd) or POmega^±_{2m}(q) (m>=4). Proof: in an almost simple group TL with T solvable, base size <=6 gives >=|TL:T|>=5 regular orbits on 7-tuples (append any 7th point to a regular 6-tuple), so Vdovin's reduction theorem with k=7 needs only base size <=6. That holds for exceptional socles because any six core-free subgroups have conjugates meeting trivially (arXiv:2511.08705 Thm 3(iv)), and for alternating, sporadic, PSL, PSU and PSp socles by Baykalov and Burness (<=5). What remains is base size <=6 for solvable T in almost simple orthogonal groups when every maximal overgroup of T is a subspace subgroup. No formalization flaw found. The cited inputs were not re-verified, and several were seen only as citations. Not searched: Zenodo and Palomar registry (blocked), most GitHub issue/PR queries (rate limit). Related public work: lean4human repository on Problem 21.4 (five possibly different subgroups, which would imply this), PR #4, read through git but not compiled here: only partial lemmas (small order of one subgroup, direct products, a counting criterion), no resolution.",
+   "next_step": "Prove base size <=6 for reducible solvable subgroups of almost simple orthogonal groups of dimension >=7, or look for Baykalov's announced third paper on orthogonal groups."
+  },
+  {
+   "file": "Kourovka/17_41.lean",
+   "target": "Kourovka.«17.41».kourovka_17_41b",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/Kourovka/17_41.md",
+   "references": [
+    "arXiv:1401.0300v51 (Kourovka Notebook, 17.41 with editors' comments)",
+    "E. P. Vdovin, arXiv:1011.4341, Theorem 1",
+    "M. Anagnostopoulou-Merkouri, arXiv:2511.08705v4, Theorem 3",
+    "A. A. Baykalov, arXiv:2408.08510",
+    "A. A. Baykalov, Int. J. Algebra Comput. 35 (2025) 823-908 (cited, not read)",
+    "T. C. Burness, M. W. Liebeck, A. Shalev, Proc. LMS 98 (2009) 116-162 (cited, not read)",
+    "S. Zheng, arXiv:2611.32149 (treats 17.41 as open)",
+    "github.com/lean4human/L4H-20261217-081340-89A8-TrivialIntersectionOfFiveConjugatedSolvableSubgroups, PR #4"
+   ],
+   "summary": "Still open in the sources reached; the formal statement matches the source and no flaw was found. Reduced by Vdovin to almost simple groups. Known for alternating, sporadic, PSL, PSU and PSp socles (Baykalov, Burness) and for maximal S (Burness 2021). Remaining: orthogonal socles (Baykalov announces a paper in preparation) and exceptional socles, where the published bound for core-free subgroups is 6 and is attained by parabolics of E6(q) and E7(q), so solvability must be used. Not searched: Zenodo and Palomar registry (blocked), most GitHub issue/PR queries (rate limit). Related public work: lean4human repository on Problem 21.4 (five possibly different subgroups, which would imply this), PR #4, read through git but not compiled here: only partial lemmas (small order of one subgroup, direct products, a counting criterion), no resolution.",
+   "next_step": "Exceptional groups: bound fixed point ratios for solvable subgroups of parabolics, starting with E6 and E7."
+  }
+ ]
+}
