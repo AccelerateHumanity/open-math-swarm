@@ -93,3 +93,9 @@ If the author intended additional implicit hypotheses, the kernel might not appl
 - The paper already warns (Section 7.4) that the homogeneous trajectory controls only the first inverse column, and its
   Theorem 6.5 gives a counterexample when the RAF hypothesis is dropped. New here: the statement fails with that hypothesis too.
 - Nothing is said about versions with an added hypothesis on every column, nor about whether gamma < alpha can occur.
+
+## Prior art, repeated 25 December 2026 with the repaired lookup
+
+GitHub issues and pull requests that name arXiv:2609.09366: seven, all about OEIS sequences, none about this conjecture.
+Two further web searches and a text search in local copies of several public collections of AI-assisted solutions found no
+earlier proof or disproof. NOT searched: Zenodo, the Palomar registry, Semantic Scholar (blocked on this machine).

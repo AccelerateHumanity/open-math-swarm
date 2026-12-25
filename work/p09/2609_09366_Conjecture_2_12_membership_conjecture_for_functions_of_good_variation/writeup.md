@@ -87,3 +87,11 @@ Nothing here says anything about profiles continuous at 1 (for instance continuo
 - `prior.py` found nothing relevant; its GitHub searches were rate-limited and Zenodo and Semantic Scholar were blocked.
 - A web search found only the paper itself and secondary summaries, which call the conjecture open.
 - I could not open arxiv.org pages directly. I read the paper through the local bulk copy.
+
+## Prior art, repeated 25 December 2026 with the repaired lookup
+
+GitHub issues and pull requests that name arXiv:2609.09366: seven, all about OEIS sequences, none about this conjecture.
+Two further web searches and a text search in local copies of several public collections of AI-assisted solutions found no
+earlier proof or disproof. NOT searched: Zenodo, the Palomar registry, Semantic Scholar (blocked on this machine).
+An extract of the paper says that membership is proved there (Chapter 6) for a class of positive absolutely continuous
+profiles. Both counterexamples jump at x = 1, so there is no conflict.

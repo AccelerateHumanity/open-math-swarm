@@ -1,0 +1,8 @@
+5 1.001 0.0001 min rho 0.0324698  mingap f 0.46 g 0.00083
+5 1.001 0.001 min rho 0.321811  mingap f 0.46 g 0.00084
+5 1.001 0.01 min rho 3.09808  mingap f 0.46 g 0.0008
+Traceback (most recent call last):
+  File "/home/user/open-math-swarm/work/p09/2604_11922_Conjecture_6_2_p_Stam_strict_inequality_conj_strict_catalogue_id_2604/search2.py", line 36, in <module>
+    x=best[1]; a=rts(x[:n-1]); b=rts(x[n-1:])*np.sqrt(lam)
+                     ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable

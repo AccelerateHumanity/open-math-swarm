@@ -8,4 +8,13 @@
 - Reachable: github.com, storage.googleapis.com (arXiv bulk copy), pypi.org
 - Workflow tool available; 8 agents run at once (the script's own limit; all 8 scouts started immediately)
 - Pushing to `cloud/p09` works
-- No changes to the scripts were needed so far
+- One script had to be fixed, see below
+
+## Change made to this session's copy of `cloud/prior.py`
+
+The GitHub part of the lookup did not work here until 08:23 UTC: GraphQL is refused on this machine, and the REST fallback
+is rejected (HTTP 422) unless each query says `is:issue` or `is:pull-request`. It also sent requests faster than GitHub's limit of
+30 searches a minute, which is shared with other sessions on the same account. Fixed in `prior_py_fix.patch`: REST only,
+one query for issues and one for pull requests, 6.5 seconds between searches, and a pause on a rate limit. Lookups
+made before the fix reported GitHub as "no answer", so they are repeated at the end for every result.
+Other sessions that use the unpatched script have the same gap.

@@ -1068,6 +1068,7 @@ open Classical in
 noncomputable def TT (E : Type u) [Fintype E] [DecidableEq E] [Preorder E] {F : Type*} [Field F] (p q : F) : F :=
   ∑ S : Finset E, ∑ A : Finset E, if POK S A then p ^ #S * q ^ #A else 0
 
+open Classical in
 lemma TT_symm {F : Type*} [Field F] (p q : F) : TT E p q = TT E q p := by
   unfold TT
   rw [Finset.sum_comm]
@@ -1377,7 +1378,10 @@ theorem solution : Statement := by
     unfold QQ
     refine Finset.sum_congr rfl fun b _ => ?_
     obtain ⟨m, hm⟩ := Nat.exists_eq_add_of_le (supp_le b)
-    have e1 : yy * (xx - 1) = ((1 - yy) / (1 - xx * yy) - 1) * (1 - xx * yy) := by field_simp; ring
+    obtain ⟨d, hd⟩ : ∃ d, d = 1 - xx * yy := ⟨_, rfl⟩
+    rw [← hd] at hxy ⊢
+    have e1 : yy * (xx - 1) = ((1 - yy) / d - 1) * d := by
+      rw [sub_mul, div_mul_cancel₀ _ hxy, hd]; ring
     rw [hm, Nat.add_sub_cancel_left, e1, mul_pow, pow_add, div_pow]
     field_simp
   · rw [hev, hev]

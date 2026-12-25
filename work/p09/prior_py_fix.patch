@@ -1,0 +1,38 @@
+diff --git a/cloud/prior.py b/cloud/prior.py
+index c7dfc63..4800276 100644
+--- a/cloud/prior.py
++++ b/cloud/prior.py
+@@ -16,7 +16,7 @@ except ImportError:
+     import fcntl
+     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
+ ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
+-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
++GAP = {"github": 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+ STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
+ 
+ 
+@@ -69,13 +69,17 @@ def gql(kind, q, n):
+ 
+ 
+ def gh(kind, q, n=15):
+-    if shutil.which("gh"):
+-        try: return gql(kind, q, n)
+-        except Exception: pass  # not signed in on this machine: use the public search below
+-    if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
+-    r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
+-    if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
+-    return json.loads(r.stdout)["items"]
++    # GraphQL is refused on cloud machines, and the REST issue search wants is:issue or is:pull-request in every query.
++    def one(q):
++        if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
++        for i in range(4):
++            r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
++            if not r.returncode: return json.loads(r.stdout)["items"]
++            e = (r.stderr + r.stdout).decode("utf-8", "replace")
++            if "rate limit" not in e: break
++            if i < 3: time.sleep(25)
++        raise RuntimeError(e[:200])
++    return one(q) if kind != "issues" else one(q + " is:issue") + one(q + " is:pull-request")
+ 
+ 
+ issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
