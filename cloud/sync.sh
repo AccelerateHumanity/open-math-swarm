@@ -15,7 +15,8 @@ push() {
   find "work/$NAME" -type f \( -size +1M -o -name '*.pyc' -o -perm -u+x ! -name '*.sh' ! -name '*.py' \) \
     | sed 's|[][*?\\]|\\&|g; s|^|/|' > .git/info/exclude
   git add -A "work/$NAME"
-  git diff --cached --quiet || git commit -q -m "Working notes for $NAME (unreviewed)"
+  git diff --cached --quiet || git commit -q -m "Working notes for $NAME (unreviewed)" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01BkPBJ9s39hwN1apwHaJx63"
   # Some cloud environments only allow branches that start with claude/.
   git push -q origin "HEAD:refs/heads/cloud/$NAME" 2>/dev/null \
     || git push -q origin "HEAD:refs/heads/claude/$NAME" 2>&1 | tail -2
