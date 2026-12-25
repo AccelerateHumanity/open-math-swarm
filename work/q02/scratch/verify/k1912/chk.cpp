@@ -18,7 +18,7 @@ while(cin>>nm>>k>>p){vector<int>inv(k);for(auto&x:inv)cin>>x;vector<vector<u>>X(
   if(sm){t32.assign(k,vector<unsigned>(k));for(int e=0;e<k;e++)for(int i=0;i<k;i++)t32[e][i]=T[inv[e]][i];}
   for(int d=0;d<k;d++){for(int i=0;i<k;i++)w[i]=(U)((U)T[d][i]*T[c][i]%p)*dg[i]%p,a32[i]=w[i];
    for(int e=0;e<k;e++){ if(sm){u s=0;const unsigned*x=a32.data(),*y=t32[e].data();for(int i=0;i<k;i++)s+=(u)x[i]*y[i];A[d][e]=s%p!=0;}
-    else{U s=0;const u*y=T[inv[e]].data();for(int i=0;i<k;i++)s+=(U)w[i]*y[i];A[d][e]=(s%p)!=0;}}}
+    else{U s=0;const u*y=T[inv[e]].data();for(int i=0;i<k;i++){s+=(U)w[i]*y[i];if((i&7)==7)s%=p;}A[d][e]=(s%p)!=0;}}}
   // identity row must be exactly {c}
   int cnt=0;for(int e=0;e<k;e++)cnt+=A[idc][e];if(cnt!=1||!A[idc][c]){
 #pragma omp critical

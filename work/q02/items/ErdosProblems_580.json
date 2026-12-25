@@ -1,0 +1,44 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/580.lean",
+   "target": "Erdos580.erdos_580",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "The sources I could reach show no resolution. The formal statement is faithful to the vertex formulation (n=0 and m=0 are harmless: no tree on Fin 0), and I found no flaw. PRs 8360 and 11367 only add statements. Reported by others: true for all large n (Zhao); a preprint claims a certified SAT check for n<=19; open-math-agents has a Lean file for trees of diameter <=5 and lists diameter >=6 as open. I read the September 2026 random-ordering proof of Erdos-Sos and considered adapting it. Applied directly it needs average degree > m-2, and the hypothesis does not supply that, since low-degree vertices may have small degree. I found no proof and ran no computation. Not searched: erdosproblems.com page and comments, Palomar registry, Zenodo (blocked); GitHub issue search was only partly answered (rate limit).",
+   "next_step": "Find an ordering argument that uses the individual degree bound on high-degree vertices, or get an explicit threshold for Zhao's theorem. A counterexample search at small n is unpromising given the reported check to n=19.",
+   "references": [
+    "Y. Zhao, Proof of the (n/2-n/2-n/2) conjecture for large n, Electron. J. Combin. 18 (2011) P27 (search extract only)",
+    "J. Hladky, D. Piguet, Loebl-Komlos-Sos conjecture: dense case, arXiv:0805.4834 (search extract only)",
+    "D. Piguet, M. Stein, LKS for trees of diameter 5 and certain caterpillars, arXiv:0712.3382 (search extract only)",
+    "Liu Mingchang, two Hexagon preprints of December 2026 on LKS: trees of small bandwidth; trees with many leaves (large k only; seen only via search extracts)",
+    "Certified SAT Verification of the Vertex Formulation of Erdos Problem #580 for Orders at Most 19, https://www.preprints.org/manuscript/202607.1163 (search extract only, not peer reviewed)",
+    "https://github.com/lefttosolve2/open-math-agents : statements/erdos-580.lean, reductions/erdos-580.R1.lean, proofs/erdos-580.R1.H1.lean (read in part, not compiled)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8360 and pull/11367 (diffs read: statements only, no proof)",
+    "O. Riordan, A. Scott, A short proof of the Erdos-Sos Conjecture, arXiv:2609.15893 (first sections read)"
+   ]
+  },
+  {
+   "file": "ErdosProblems/580.lean",
+   "target": "Erdos580.erdos_580.variants.komlos_sos",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "The sources I could reach show no resolution. The statement is the k-VERTEX tree version with degree >= k, weaker by one vertex than the usual k-EDGE Loebl-Komlos-Sos conjecture (PR 11367 proposes adding the latter, without proof); it implies erdos_580. No flaw found: n>0 is assumed, k=0 admits no tree, and k>=n makes the degree hypothesis fail. Reported partial results: dense case for large n (Hladky-Piguet, Cooley), approximate version, diameter <=5 (Piguet-Stein), and December 2026 preprints for restricted tree classes with large k. Open-math-agents has the k-edge version split into cases with diameter >=6 still unproved on its main branch. Heuristic remark, hand-checked only: bounding just the AVERAGE degree of the high-degree set L is not enough. Take K_{k-1} inside L, disjoint from K_{a-1} (in L) completely joined to k+a-2 independent vertices outside L. Then |L| is half the vertices, no k-vertex tree with vertex cover number >= a embeds (e.g. the path when k >= 2a), and the average degree over L is >= k once a^2-3a+3 >= k (e.g. k=10, a=5). So an averaging proof in the style of the new Erdos-Sos proof must use the degree bound at each vertex. Not searched: erdosproblems.com page and comments, Palomar registry, Zenodo (blocked); GitHub issue search was only partly answered (rate limit).",
+   "next_step": "Look for a jumping-edge argument with exactly k out-arcs kept at each high-degree vertex, for trees with nearly balanced colour classes and diameter >=6.",
+   "references": [
+    "Y. Zhao, Proof of the (n/2-n/2-n/2) conjecture for large n, Electron. J. Combin. 18 (2011) P27 (search extract only)",
+    "J. Hladky, D. Piguet, Loebl-Komlos-Sos conjecture: dense case, arXiv:0805.4834 (search extract only)",
+    "D. Piguet, M. Stein, LKS for trees of diameter 5 and certain caterpillars, arXiv:0712.3382 (search extract only)",
+    "Liu Mingchang, two Hexagon preprints of December 2026 on LKS: trees of small bandwidth; trees with many leaves (large k only; seen only via search extracts)",
+    "Certified SAT Verification of the Vertex Formulation of Erdos Problem #580 for Orders at Most 19, https://www.preprints.org/manuscript/202607.1163 (search extract only, not peer reviewed)",
+    "https://github.com/lefttosolve2/open-math-agents : statements/erdos-580.lean, reductions/erdos-580.R1.lean, proofs/erdos-580.R1.H1.lean (read in part, not compiled)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8360 and pull/11367 (diffs read: statements only, no proof)",
+    "O. Riordan, A. Scott, A short proof of the Erdos-Sos Conjecture, arXiv:2609.15893 (first sections read)"
+   ]
+  }
+ ]
+}
