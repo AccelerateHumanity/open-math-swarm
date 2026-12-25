@@ -7,6 +7,7 @@ import sys, time
 import cypari2
 pari = cypari2.Pari()
 pari.allocatemem(2*10**9)
+pari.default('nbthreads',1)
 KMAX = int(sys.argv[1]); NMAX = int(sys.argv[2]); N = int(sys.argv[3])
 def dimF(w):  # dim F_{<= w} M, w even
     return sum(1 for a in range(w+1) for b in range(w+1) for c in range(w+1) if 2*a+4*b+6*c <= w)
@@ -28,7 +29,7 @@ H = {}
 t0=time.time()
 for n in range(1, NMAX+1):
     pari(f"my(L=Avec({n})); for(i=1,#L,listput(Lcols,L[i]))")
-    pari(f"H{n}=mathnf(matrix(N+1,#Lcols,i,j,Lcols[j][i]))")
+    pari(f"H{n}=mathnf(matrix(N+1,#Lcols,i,j,Lcols[j][i])); R{n}=Vec(matindexrank(H{n})[1]); Hs{n}=matrix(#R{n},#H{n},i,j,H{n}[R{n}[i],j])")
     r = int(pari(f"#H{n}"))
     print(f"n={n}: #gens={int(pari('#Lcols'))} rank={r} dimF<=2n={dimF(2*n)} t={time.time()-t0:.1f}", flush=True)
     assert r == dimF(2*n), "truncation not injective / rank deficit"
@@ -38,13 +39,13 @@ for k in range(2, KMAX+1, 2):
     rk = int(pari("#Sk"))
     assert rk == dimF(k)
     found=None; idx=[]
-    for n in range(0 if k==0 else 1, NMAX+1):
+    for n in range(k//2, NMAX+1):  # n < k/2 impossible: rank of L_n < dim F_k
         # index of (Sk + L_n) over L_n restricted: check each column of Sk lies in L_n
-        ok = bool(int(pari(f"my(H=H{n}, ok=1); for(j=1,#Sk, my(s=matinverseimage(H,Sk[,j])); if(#s==0 || denominator(s)!=1, ok=0; break)); ok")))
+        ok = bool(int(pari(f"my(X=matsolve(Hs{n},matrix(#R{n},#Sk,i,j,Sk[R{n}[i],j]))); if(H{n}*X!=Sk, error(\"not in span\")); denominator(X)==1")))
         if ok: found=n; break
     # index of S_k cap L_{n} in S_k for n=k/2
     n0=k//2
-    ind = pari(f"my(H=H{n0}); my(C=matinverseimage(H,Sk)); denominator(C)") if n0>=1 else pari(1)
-    ind2 = pari(f"my(H=H{n0}, C=matinverseimage(H,Sk), d=denominator(C), r=#H); matdet(mathnf(matconcat([d*matid(r), d*C])))/d^r") if n0>=1 else pari(1)
+    ind = pari(f"denominator(matsolve(Hs{n0},matrix(#R{n0},#Sk,i,j,Sk[R{n0}[i],j])))") if n0>=1 else pari(1)
+    ind2 = pari(f"my(H=H{n0}, C=matsolve(Hs{n0},matrix(#R{n0},#Sk,i,j,Sk[R{n0}[i],j])), d=denominator(C), r=#H); matdet(mathnf(matconcat([d*matid(r), d*C])))/d^r") if n0>=1 else pari(1)
     B = k//2 + k//6
     print(f"k={k}: minimal n = {found}, formula floor(k/2)+floor(k/6) = {B}, denom at n=k/2: {ind}, index [F_k M_Z : F_k M_Z cap L_(k/2)] = {1/ind2}", flush=True)

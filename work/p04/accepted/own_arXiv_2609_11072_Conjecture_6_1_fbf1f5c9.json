@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2609.11072, Conjecture 6.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9 (22s)\nwarning: Swarm/Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9.lean:369:12: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\nwarning: Swarm/Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9.lean:372:15: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9:irArts\nwarning: Swarm/Cown_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (l : Nat),\\n  instLENat.le 5 l →\\n    ∀ (g : Nat),\\n      Swarm.IsGr l g →\\n        And (Real.instLT.lt (instHMul.hMul 0.47 (instHPow.hPow 3 l)) g.cast)\\n          (Real.instLT.lt g.cast (instHMul.hMul 0.477 (instHPow.hPow 3 l)))\",\"Swarm.IsGr : Nat → Nat → Prop := fun l g =>\\n  IsLeast\\n    {\\n      Mem := fun N =>\\n        And (instLTNat.lt 0 N)\\n          (∀ (n : Nat),\\n            instLENat.le N n →\\n              Rat.instLT.lt 0 (instHMul.hMul (instHPow.hPow (-1) (instHSub.hSub n 1)) (Swarm.gregory l n))) }\\n    g\",\"Swarm.gregory : Nat → Nat → Rat := fun l n => LinearMap.instFunLike.coe (PowerSeries.coeff n) (instHPow.hPow (MvPowerSeries.instInv.inv Swarm.logDivX) l)\",\"Swarm.logDivX : PowerSeries Rat := PowerSeries.mk fun n => LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1)) (PowerSeries.log Rat)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (l : Nat),\n  instLENat.le 5 l →\n    ∀ (g : Nat),\n      Swarm.IsGr l g →\n        And (Real.instLT.lt (instHMul.hMul 0.47 (instHPow.hPow 3 l)) g.cast)\n          (Real.instLT.lt g.cast (instHMul.hMul 0.477 (instHPow.hPow 3 l)))",
+   "Swarm.IsGr : Nat → Nat → Prop := fun l g =>\n  IsLeast\n    {\n      Mem := fun N =>\n        And (instLTNat.lt 0 N)\n          (∀ (n : Nat),\n            instLENat.le N n →\n              Rat.instLT.lt 0 (instHMul.hMul (instHPow.hPow (-1) (instHSub.hSub n 1)) (Swarm.gregory l n))) }\n    g",
+   "Swarm.gregory : Nat → Nat → Rat := fun l n => LinearMap.instFunLike.coe (PowerSeries.coeff n) (instHPow.hPow (MvPowerSeries.instInv.inv Swarm.logDivX) l)",
+   "Swarm.logDivX : PowerSeries Rat := PowerSeries.mk fun n => LinearMap.instFunLike.coe (PowerSeries.coeff (instHAdd.hAdd n 1)) (PowerSeries.log Rat)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

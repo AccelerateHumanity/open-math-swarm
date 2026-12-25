@@ -27,7 +27,9 @@ def IsGr (l g : ℕ) : Prop :=
 
 /-- Conjecture 6.1 of C. Xu and J. Zhao, "Rational Approximations for Reciprocals of Multiple
 Zeta Values and Trivariate Cauchy Numbers", arXiv:2609.11072:
-for all `l ≥ 5` we have `0.47 * 3^l < Gr(l) < 0.477 * 3^l`. -/
+for all `l ≥ 5` we have `0.47 * 3^l < Gr(l) < 0.477 * 3^l`.
+`Gr(l)` exists by Theorem 5.1 of the paper; the disproof below does not use this, it proves the
+existence of `Gr(l)` for the `l` it uses (`lower_bound_fails`). -/
 def Statement : Prop :=
   ∀ l : ℕ, 5 ≤ l → ∀ g : ℕ, IsGr l g →
     (0.47 : ℝ) * 3 ^ l < (g : ℝ) ∧ (g : ℝ) < 0.477 * 3 ^ l
@@ -444,8 +446,8 @@ theorem A1_le {a : ℝ} (ha : 0 < a) : A1 a ≤ A0 a / a := by
 
 theorem A2_le {a : ℝ} (ha : 0 < a) : A2 a ≤ 2 * A1 a / a := by
   rw [A1_eq ha, A2_eq ha, ← mul_div_assoc, div_div, ← pow_succ]
-  exact div_le_div_of_nonneg_right (by nlinarith [Real.exp_pos (-a), sq_nonneg a,
-    mul_nonneg (sq_nonneg a) (Real.exp_pos (-a)).le]) (by positivity)
+  have h : 0 ≤ a ^ 2 * Real.exp (-a) := by positivity
+  exact div_le_div_of_nonneg_right (by linarith) (by positivity)
 
 theorem A0_nonneg (a : ℝ) : 0 ≤ A0 a :=
   intervalIntegral.integral_nonneg zero_le_one fun _ _ => (Real.exp_pos _).le

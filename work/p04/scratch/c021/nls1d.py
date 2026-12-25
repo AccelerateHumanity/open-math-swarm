@@ -15,4 +15,4 @@ def run(p,b,T,dt=0.005):
         Z=h(np.fft.ifft(lin*np.fft.fft(h(Z,q))),q); t-=dt
     return out
 for p,b in((2.,.2),(3.,.2),(3.,.35)):
-    for T in(16,32,64): print(p,b,T,{c:round(v*c*c,4) for c,v in run(p,b,T).items()},flush=True)
+    for T in(16,32): print(p,b,T,{c:round(v*c*c,4) for c,v in run(p,b,T).items()},flush=True)

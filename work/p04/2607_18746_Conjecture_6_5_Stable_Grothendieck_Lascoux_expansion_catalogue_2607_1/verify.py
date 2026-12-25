@@ -79,7 +79,7 @@ def act(v,a):
     for j,x in enumerate(v): r[x]=a[j]
     return tuple(r)
 def predict(code):
-    """the algorithm in the proof; returns list of (coeff, beta exponent offset, gamma, delta) valid for N>>0"""
+    """the algorithm in the proof; returns {(gamma, delta): coefficient}, valid for N>>0"""
     h=len(code); S=30
     w1,e1=sorting([S*x for x in code]); w2,e2=sorting([(S+1)*x for x in code]); assert w1==w2
     a=tuple(y-x for x,y in zip(e1,e2)); b=tuple(x-S*y for x,y in zip(e1,a))
@@ -112,7 +112,7 @@ def predict(code):
             d=max((t for t in f if sum(t)==dg),key=lambda t:[(sorted(t[x:y],reverse=True),linv(t[x:y])) for x,y in blocks])
             c=f[d]; f=add(f,blockL(d),-c)
             # d = z(dominant in blocks): word of z
-            u=d; z=v; wd=[]
+            u=d; z=v
             while True:
                 for x,y in blocks:
                     i=next((i for i in range(x,y-1) if u[i]<u[i+1]),None)
@@ -132,7 +132,6 @@ if __name__=="__main__":
             assert p(p(f,i,4),i,4)==p(f,i,4)
             assert mul(g,p(f,i,4))==add(p(mul(s(g,i),f),i,4),mul(mul(dd(g,i),m(4,i)),f))
             if i<2: assert p(p(p(f,i,4),i+1,4),i,4)==p(p(p(f,i+1,4),i,4),i+1,4)
-        q=dict(((1 if t!=1 else 0,)+(0,)*0+k[1:],v) for t in [0] for k,v in f.items())
         e4={(1,1,1,1):1}
         for i in range(3): assert mul(e4,D(f,i,4))==p(mul({tuple(int(t!=i) for t in range(4)):1},f),i,4)
     print("operator identities ok")
