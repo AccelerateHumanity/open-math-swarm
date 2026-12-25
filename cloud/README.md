@@ -68,9 +68,14 @@ content of the file as `args` in the same way. The scouts print every conjecture
 `cloud/paper.py --statements` and keep only those that specialists would care about; three agents work on the best of them.
 Finished when every batch has a scout result and every chosen conjecture a `result.json`.
 
-`cloud/run/t01.json`, `t02.json`, ... hold one to three well-known conjectures each and set `"focus": 3`: eight agents attack a
+`cloud/run/f01.json`, `f02.json`, ... hold one to three well-known conjectures each and set `"focus": 3`: eight agents attack a
 conjecture on different routes, a meeting pools what they learned (`work/NAME/<conjecture>_state1.md`), and two more rounds follow the best
 ideas. Run them like the others. Finished when every conjecture has gone through its rounds or is settled.
+
+`cloud/run/t01.json`, `t02.json`, ... are long proofs that exist on paper and need Lean. Run them with `cloud/team.js` instead of
+`cloud/papers.js` (args = the content of the file plus `root` and `lab`): two referees check the argument, three architects cut it into
+lemmas, one agent proves each lemma, and `cloud/assemble.py` puts the pieces together. The written proofs are in `cloud/briefs/`; they are
+unreviewed. Finished when the checker prints PASS for the whole theorem, or when every piece has had its attempts.
 
 `cloud/known.json.gz` is our copy of what public trackers list as solved or claimed (Left to Solve, Papers With Lean, VibeMathed, qed.bot,
 [MathDB](https://mathdb.com) (CC BY 4.0, state of September 2026) and others). `cloud/prior.py` looks things up in it.
