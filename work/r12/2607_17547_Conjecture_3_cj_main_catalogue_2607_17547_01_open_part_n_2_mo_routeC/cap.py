@@ -24,7 +24,7 @@ def solve(h,miss,avoid,A,B,C,E,u,tl=60):
     for i,e in enumerate(sp):
         if e not in x: return None
         m.Add(x[e][0]==(i!=miss))
-    s=cp_model.CpSolver(); s.parameters.max_time_in_seconds=tl; s.parameters.num_workers=2
+    s=cp_model.CpSolver(); s.parameters.max_time_in_seconds=tl; s.parameters.num_workers=1
     st=s.Solve(m)
     if st in(cp_model.OPTIMAL,cp_model.FEASIBLE):
         T=dict(F); T.update({k[0]:k[1] for k,v in x.items() if s.Value(v[0])})
@@ -34,9 +34,14 @@ def istrans(h,T):
     n=2*h
     return sorted(T)==list(range(n)) and len({(r+T[r]+delta(h,r,T[r]))%n for r in range(n)})==n
 if __name__=="__main__":
-    h=int(sys.argv[1]); a,B,C,E=map(int,sys.argv[2:6]); A=params(h)['p']+1+a
-    for miss in range(3):
+    a,B,C,E=map(int,sys.argv[1:5]); t0=time.time(); got={}
+    for tl in (4,30,120):
         for u in range(-8,22):
-            t=time.time(); T=solve(h,miss,set(),A,B,C,E,u,40)
-            if T is None: continue
-            print(h,miss,(A,B,C,E,u),T if isinstance(T,str) else (istrans(h,T),T[:A],T[h-B:h+C],T[2*h-E:]),round(time.time()-t,1),flush=True)
+            for h in (51,50):
+                for miss in range(3):
+                    if got.get((h,miss),0)>=3: continue
+                    A=params(h)['p']+1+a; T=solve(h,miss,set(),A,B,C,E,u,tl)
+                    if T is None or T=='inf': continue
+                    if T=='to': print(h,miss,u,'to',flush=True); continue
+                    assert istrans(h,T); got[h,miss]=got.get((h,miss),0)+1
+                    print(h,miss,(A,B,C,E,u),T[:A],T[h-B:h+C],T[2*h-E:],round(time.time()-t0,1),flush=True)
