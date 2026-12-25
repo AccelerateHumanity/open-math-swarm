@@ -17,5 +17,6 @@ for n in range(2,129):
         elif e*(1+math.log(n/e))<kE: why='meshulam'
         else: why=None; hard.append((n,kE,g))
         if why and len(sys.argv)>1: print(n,g,kE,why)
-print(tot,'groups', len(hard),'need search')
-for h in hard: print(*h)
+if __name__=="__main__": print(tot,'groups', len(hard),'need search')
+if __name__=="__main__":
+  for h in hard: print(*h)
