@@ -1,3 +1,7 @@
+> **Correction after refereeing.** The remark below that Darmon-Merel makes Bennett-Skinner unnecessary is false
+> (5^3 + (-3)^3 = 2*7^2); Bennett-Skinner is needed for odd n. The result is probably already known (perfect powers among
+> associated Pell numbers); see referee.md. Do not present it as new.
+
 # Qi–Stokes, arXiv:2408.03836, Remark 2.11: no odd prime powers p^r (r ≥ 2) among the G_n
 
 ## Source and exact statement
