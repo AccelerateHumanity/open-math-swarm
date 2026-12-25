@@ -1,0 +1,43 @@
+{
+ "id": "own_arXiv_2501_13626_Problem_3_25_29e2844b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2501.13626, Problem 3.25"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2501_13626_Problem_3_25_29e2844b (14s)\nwarning: Swarm/Cown_arXiv_2501_13626_Problem_3_25_29e2844b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2501_13626_Problem_3_25_29e2844b:irArts\nwarning: Swarm/Cown_arXiv_2501_13626_Problem_3_25_29e2844b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (a : Nat → Nat),\\n  Swarm.IsArithmeticSeq a → Not (Swarm.WeaklyDenseDli a) → Swarm.Characterizable (Swarm.statChar (Swarm.d a))\",\"Swarm.IsArithmeticSeq : (Nat → Nat) → Prop := fun a => And (Eq (a 0) 1) (And (StrictMono a) (∀ (n : Nat), Nat.instDvd.dvd (a n) (a (instHAdd.hAdd n 1))))\",\"Swarm.WeaklyDenseDli : (Nat → Nat) → Prop := fun a =>\\n  ∀ (K : Set Nat),\\n    (∀ (k : Nat), Set.instMembership.mem K k → instLENat.le 1 k) →\\n      K.Infinite →\\n        Exists fun A =>\\n          And (Set.instLE.le A K) (And A.Infinite (∀ (m : Nat), Swarm.HasDensityZero (Swarm.lift a (Swarm.shift A m))))\",\"Swarm.HasDensityZero : Set Nat → Prop := fun A => Filter.Tendsto (fun n => instHDiv.hDiv (Set.instMin.min A (Set.Iio n)).ncard.cast n.cast) Filter.atTop (nhds 0)\",\"Swarm.lift : (Nat → Nat) → Set Nat → Set Nat := fun a A =>\\n  Set.iUnion fun k => Set.iUnion fun h => Set.Icc (Swarm.nIdx a (instHSub.hSub k 1)) (instHSub.hSub (Swarm.nIdx a k) 1)\",\"Swarm.nIdx : (Nat → Nat) → Nat → Nat := fun a k => Nat.instInfSet.sInf { Mem := fun n => Eq (Swarm.d a n) (a k) }\",\"Swarm.d : (Nat → Nat) → Nat → Nat := fun a n => Nat.nth (fun m => Set.instMembership.mem (Swarm.dSet a) m) n\",\"Swarm.dSet : (Nat → Nat) → Set Nat := fun a =>\\n  {\\n    Mem := fun m =>\\n      Exists fun k =>\\n        Exists fun r =>\\n          And (instLENat.le 1 r)\\n            (And (instLTNat.lt r (Swarm.ratio a (instHAdd.hAdd k 1))) (Eq m (instHMul.hMul r (a k)))) }\",\"Swarm.ratio : (Nat → Nat) → Nat → Nat := fun a k => instHDiv.hDiv (a k) (a (instHSub.hSub k 1))\",\"Swarm.shift : Set Nat → Nat → Set Nat := fun A m => { Mem := fun n => And (instLENat.le 1 n) (Set.instMembership.mem A (instHAdd.hAdd n m)) }\",\"Swarm.Characterizable : Set UnitAddCircle → Prop := fun H =>\\n  Exists fun u => Eq H { Mem := fun x => Filter.Tendsto (fun n => instHSMul.hSMul (u n) x) Filter.atTop (nhds 0) }\",\"Swarm.statChar._proof_1 : (AddSubgroup.zmultiples 1).Normal := (no value)\",\"Swarm.statChar : (Nat → Nat) → Set UnitAddCircle := fun u =>\\n  {\\n    Mem := fun x =>\\n      ∀ (ε : Real),\\n        Real.instLT.lt 0 ε →\\n          Swarm.HasDensityZero\\n            { Mem := fun n => Real.instLE.le ε (QuotientAddGroup.instNorm.norm (instHSMul.hSMul (u n) x)) } }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (a : Nat → Nat),\n  Swarm.IsArithmeticSeq a → Not (Swarm.WeaklyDenseDli a) → Swarm.Characterizable (Swarm.statChar (Swarm.d a))",
+   "Swarm.IsArithmeticSeq : (Nat → Nat) → Prop := fun a => And (Eq (a 0) 1) (And (StrictMono a) (∀ (n : Nat), Nat.instDvd.dvd (a n) (a (instHAdd.hAdd n 1))))",
+   "Swarm.WeaklyDenseDli : (Nat → Nat) → Prop := fun a =>\n  ∀ (K : Set Nat),\n    (∀ (k : Nat), Set.instMembership.mem K k → instLENat.le 1 k) →\n      K.Infinite →\n        Exists fun A =>\n          And (Set.instLE.le A K) (And A.Infinite (∀ (m : Nat), Swarm.HasDensityZero (Swarm.lift a (Swarm.shift A m))))",
+   "Swarm.HasDensityZero : Set Nat → Prop := fun A => Filter.Tendsto (fun n => instHDiv.hDiv (Set.instMin.min A (Set.Iio n)).ncard.cast n.cast) Filter.atTop (nhds 0)",
+   "Swarm.lift : (Nat → Nat) → Set Nat → Set Nat := fun a A =>\n  Set.iUnion fun k => Set.iUnion fun h => Set.Icc (Swarm.nIdx a (instHSub.hSub k 1)) (instHSub.hSub (Swarm.nIdx a k) 1)",
+   "Swarm.nIdx : (Nat → Nat) → Nat → Nat := fun a k => Nat.instInfSet.sInf { Mem := fun n => Eq (Swarm.d a n) (a k) }",
+   "Swarm.d : (Nat → Nat) → Nat → Nat := fun a n => Nat.nth (fun m => Set.instMembership.mem (Swarm.dSet a) m) n",
+   "Swarm.dSet : (Nat → Nat) → Set Nat := fun a =>\n  {\n    Mem := fun m =>\n      Exists fun k =>\n        Exists fun r =>\n          And (instLENat.le 1 r)\n            (And (instLTNat.lt r (Swarm.ratio a (instHAdd.hAdd k 1))) (Eq m (instHMul.hMul r (a k)))) }",
+   "Swarm.ratio : (Nat → Nat) → Nat → Nat := fun a k => instHDiv.hDiv (a k) (a (instHSub.hSub k 1))",
+   "Swarm.shift : Set Nat → Nat → Set Nat := fun A m => { Mem := fun n => And (instLENat.le 1 n) (Set.instMembership.mem A (instHAdd.hAdd n m)) }",
+   "Swarm.Characterizable : Set UnitAddCircle → Prop := fun H =>\n  Exists fun u => Eq H { Mem := fun x => Filter.Tendsto (fun n => instHSMul.hSMul (u n) x) Filter.atTop (nhds 0) }",
+   "Swarm.statChar._proof_1 : (AddSubgroup.zmultiples 1).Normal := (no value)",
+   "Swarm.statChar : (Nat → Nat) → Set UnitAddCircle := fun u =>\n  {\n    Mem := fun x =>\n      ∀ (ε : Real),\n        Real.instLT.lt 0 ε →\n          Swarm.HasDensityZero\n            { Mem := fun n => Real.instLE.le ε (QuotientAddGroup.instNorm.norm (instHSMul.hSMul (u n) x)) } }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

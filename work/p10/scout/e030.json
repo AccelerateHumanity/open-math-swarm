@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2508.18957",
+   "label": "Section 7, third bullet after Problem 7.1 (large minimum colour degree)",
+   "title": "Vertex-partitions of 2-edge-colored graphs",
+   "url": "https://arxiv.org/abs/2508.18957",
+   "statement": "Definitions. Every edge of a finite simple graph G is coloured red or blue. A majority 3-partition is a partition of V(G) into 3 sets (possibly empty) such that for each colour c, every vertex v has at least as many c-coloured edges to vertices outside its own set as to vertices inside its own set. Question (verbatim): Does there exist an integer k such that every 2-edge-colored graph G in which every vertex v has red and blue degree at least k has a majority 3-partition?",
+   "known": "Paper: a 147-vertex 2-edge-coloured graph has no majority 3-partition; deciding existence is NP-complete; a (balanced) majority 3-partition exists if the minimum colour degree is delta and the maximum degree is at most e^(delta/18)/(9 delta) - 2; 4 sets always suffice.",
+   "why": "The scout believes the answer is NO, by blowing up the paper's own gadget. Let p,q >= k be odd, w > q, s > max(p,w). Take a set A of 3s-2 vertices and for every s-subset S of A a gadget P,Q,W (independent sets of sizes p,q,w): P-Q complete red, P-W complete red, Q-W complete blue, P-S and Q-S complete blue, W-S complete red. By pigeonhole some S lies in one class, say 3. No gadget vertex is in class 3: P has blue edges only to S; Q has s > w blue edges to S; W has s > p red edges to S. So the gadget uses classes 1,2 only. The red neighbours of Q are exactly P (odd), so all of Q gets the class opposite to the majority of P; the blue neighbours of W are exactly Q, so all of W is opposite to Q; the red neighbours of P are W and Q with w > q, so all of P is opposite to W, i.e. equal to Q, which contradicts Q being opposite to P. All colour degrees are >= k. With p=q=1, w=2, s=3 this is exactly the 147-vertex graph. A brute-force check of one gadget with S in class 3 found no valid labelling for (p,q,w,s)=(1,1,2,3) and (3,3,4,5). Next: write it up and formalise.",
+   "status_check": "prior.py (GitHub part mostly refused by rate limits): the public trackers have no entry for 2508.18957 and the one GitHub issue search that answered found nothing; no statement or proof file named after 2508.18957 in lefttosolve2/open-math-agents at HEAD. Two WebSearch queries (majority 3-partition, large minimum degree, complete, Eulerian, authors' names) found only the paper itself. Not searchable from here: Zenodo, Palomar, citation lists. Repeat the GitHub search before publishing.",
+   "tractability": 9.7,
+   "interest": 5,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2508.17854",
+   "label": "Question 4.11",
+   "title": "Structural Characterisations of (n-1,n)-Trees",
+   "url": "https://arxiv.org/abs/2508.17854",
+   "statement": "Definitions. A pure n-simplicial complex K is a finite simplicial complex in which every simplex is a face of an n-simplex; alpha_k(K) is its number of k-simplices (k+1 vertices). K is an (n-1,n)-tree if its n-simplices can be ordered eta_1,...,eta_t so that for every i >= 2 the faces that eta_i shares with other n-simplices among eta_1,...,eta_i form exactly one (n-1)-simplex with all its faces. An (m,n)-circuit sequence is a sequence sigma_1, eta_1, sigma_2, ..., sigma_r, eta_r, sigma_{r+1} = sigma_1 with sigma_1..sigma_r distinct m-simplices, eta_1..eta_r distinct n-simplices, and sigma_j, sigma_{j+1} distinct faces of eta_j. Question 4.11: Let K be a pure n-simplicial complex with p vertices. Suppose that for some 1 <= k <= n-1, alpha_k(K) = (p-n) C(n,k) + C(n,k+1) and alpha_n(K) = p-n, and that K has no (m,n)-circuit sequences for some 0 <= m <= n-1. Does it follow that K is an (n-1,n)-tree?",
+   "known": "True for k = n-1 (Theorem 4.10), so for n = 2. The authors have neither a proof nor a counterexample for n >= 3.",
+   "why": "The scout believes the answer is NO already for n=3, k=1, m=2. Take the 3-complex with the seven facets xyap, xybp, xybq, xyqc, xabc, yabc, xuvw on the 10 vertices x,y,a,b,c,p,q,u,v,w. A script gives alpha_0..alpha_3 = 10, 24, 24, 7, and the hypotheses need alpha_3 = 10-3 = 7 and alpha_1 = 7*3+3 = 24. Two facets share a triangle only in the consecutive pairs of xyap - xybp - xybq - xyqc (triangles xyp, xyb, xyq) and in the pair xabc - yabc (triangle abc), so there is no (2,3)-circuit sequence. K is not a (2,3)-tree: it is not (2,3)-connected, and a tree would have alpha_2 = 22. Idea: circuit-free pieces glued along vertices and edges, where the shared 1-skeleton (here K_{2,3}) contains no shared triangle. Next: check the definitions once more, extend to all n >= 3 and, if possible, all k <= n-2 (cones or added facets), and settle it in Lean by decide.",
+   "status_check": "prior.py: the public trackers have no entry for 2508.17854; its GitHub searches were refused by rate limits; no file named after it in lefttosolve2/open-math-agents at HEAD. WebSearch for the title and for Dewdney trees, circuits and face numbers with counterexample found only the paper and its earlier version. The question is still in v3, the version read. Zenodo, Palomar and citation lists not searchable. Repeat the GitHub search.",
+   "tractability": 9.7,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2507.16622",
+   "label": "Conjecture 3.4",
+   "title": "Solution to some conjectures on mobile position problems",
+   "url": "https://arxiv.org/abs/2507.16622",
+   "statement": "Definitions. A set S of vertices of a connected graph G is in general position if no vertex of S lies on a shortest path between two other vertices of S. Robots are placed on distinct vertices forming a general position set; a legal move sends one robot to an adjacent unoccupied vertex so that the new set is again in general position. Mob_gp(G) is the largest number of robots for which some starting position and some sequence of legal moves lets every vertex of G be visited by at least one robot. T(n,3) is the complete 3-partite graph of order n with parts as equal as possible. Conjecture 3.4: For n >= 3, T(n,3) is the unique graph with order n, mobile general position number two and maximum size.",
+   "known": "Computed by the authors up to order 9. Theorem 3.3: clique number >= 5 implies Mob_gp >= 3, so the maximum size is at most that of the 4-partite Turan graph. Some graph containing K5 minus an edge has Mob_gp = 2, so clique number 4 does not suffice by itself. Note: for n = 3, T(3,3) = K3 seems to carry three robots, so the statement should be read for n >= 4.",
+   "why": "Only graphs of clique number exactly 4 with at least t(n,3) edges remain (without K4, Turan's theorem and its uniqueness finish). Such dense graphs contain K4 with many common neighbours or K5 minus an edge, and a short case analysis should show how three robots starting in the K4 reach every vertex: a vertex with at least 3 neighbours in the K4 is reached directly. Attack: list the ways a vertex can block a K4, bound the number of edges from blocked vertices to the K4 (about 2 per vertex, the same as the edge increment of T(n,3)), and induct by removing the K4 or one vertex; extend the computation to order 10 or 11 to see the runners-up.",
+   "status_check": "prior.py: the public trackers have no entry for 2507.16622; its GitHub searches were refused by rate limits; no file named after it in lefttosolve2/open-math-agents at HEAD. WebSearch for the conjecture's content found only this paper, earlier papers and the general position survey, no proof. Zenodo, Palomar and citation lists not searchable.",
+   "tractability": 5.5,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2508.18957",
+   "label": "Section 7, fourth bullet after Problem 7.1 (good subset of size n/3)",
+   "title": "Vertex-partitions of 2-edge-colored graphs",
+   "url": "https://arxiv.org/abs/2508.18957",
+   "statement": "Let G=(V,E) be a finite simple graph with every edge coloured red or blue. Call a subset X of V good if each vertex v in X has at least half of its blue neighbours outside X and at least half of its red neighbours outside X. Question: Does every 2-edge-colored graph G on n vertices have a good subset of size at least n/3?",
+   "known": "n/4 holds because a majority 4-partition always exists. True whenever a majority 3-partition exists, which can fail (147 vertices).",
+   "why": "A counterexample only needs a small graph in which every set of at least n/3 vertices is bad. The scout's short simulated annealing (orders 4, 5, 7, 8 and 10, some tens of millions of steps at most) found no counterexample but came down to a single remaining good set of size >= n/3 for n = 4, 7 and 10, so a SAT search for n = 7, 10, 13 is natural. Otherwise use gadgets that force vertices out of large sets, or prove n/3 by local search with weights.",
+   "status_check": "prior.py (GitHub part mostly refused by rate limits): the public trackers have no entry for 2508.18957 and the one GitHub issue search that answered found nothing; no statement or proof file named after 2508.18957 in lefttosolve2/open-math-agents at HEAD. Two WebSearch queries (majority 3-partition, large minimum degree, complete, Eulerian, authors' names) found only the paper itself. Not searchable from here: Zenodo, Palomar, citation lists. Repeat the GitHub search before publishing.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2508.18957",
+   "label": "Section 7, second bullet after Problem 7.1 (Eulerian)",
+   "title": "Vertex-partitions of 2-edge-colored graphs",
+   "url": "https://arxiv.org/abs/2508.18957",
+   "statement": "Definitions. Every edge of a finite simple graph G is coloured red or blue. A majority 3-partition is a partition of V(G) into 3 sets (possibly empty) such that for each colour c, every vertex v has at least as many c-coloured edges to vertices outside its own set as to vertices inside its own set. Question (verbatim): Does every eulerian (red degree equals blue degree at every vertex) 2-edge-colored graph have a majority 3-partition?",
+   "known": "The paper has an Eulerian complete example without a majority 2-partition and a non-Eulerian 147-vertex graph without a majority 3-partition.",
+   "why": "Try to balance the gadget of the first candidate. The vertices of A can be balanced freely with dummy vertices, since their own constraints are never used. The difficulty is inside the gadget: with one forcing colour per vertex, a simple count shows that the cyclic three-layer gadget cannot be balanced, so another gadget is needed, for example vertices forced by both colours or extra layers. The NP-hardness gadgets of the paper and a SAT search for small balanced gadgets are the first tools.",
+   "status_check": "prior.py (GitHub part mostly refused by rate limits): the public trackers have no entry for 2508.18957 and the one GitHub issue search that answered found nothing; no statement or proof file named after 2508.18957 in lefttosolve2/open-math-agents at HEAD. Two WebSearch queries (majority 3-partition, large minimum degree, complete, Eulerian, authors' names) found only the paper itself. Not searchable from here: Zenodo, Palomar, citation lists. Repeat the GitHub search before publishing.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2508.18957",
+   "label": "Section 7, first bullet after Problem 7.1 (complete graphs)",
+   "title": "Vertex-partitions of 2-edge-colored graphs",
+   "url": "https://arxiv.org/abs/2508.18957",
+   "statement": "Definitions. Every edge of a finite simple graph G is coloured red or blue. A majority 3-partition is a partition of V(G) into 3 sets (possibly empty) such that for each colour c, every vertex v has at least as many c-coloured edges to vertices outside its own set as to vertices inside its own set. Question (verbatim): Does every 2-edge-colored complete graph have a majority 3-partition?",
+   "known": "False for 2 sets (the paper has a complete Eulerian example without a majority 2-partition); true for 4 sets; for 3 sets false for general graphs (147 vertices).",
+   "why": "Every vertex has large degree in at least one colour, so only vertices with small degree in the other colour are delicate. A SAT or local search for a small counterexample is cheap to try; for a proof, combine a random balanced 3-partition with corrections at the vertices of small degree in one colour.",
+   "status_check": "prior.py (GitHub part mostly refused by rate limits): the public trackers have no entry for 2508.18957 and the one GitHub issue search that answered found nothing; no statement or proof file named after 2508.18957 in lefttosolve2/open-math-agents at HEAD. Two WebSearch queries (majority 3-partition, large minimum degree, complete, Eulerian, authors' names) found only the paper itself. Not searchable from here: Zenodo, Palomar, citation lists. Repeat the GitHub search before publishing.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "Read all 24 abstracts of batch e030. Searched the text of about 18 papers for conjectures and questions and read the relevant passages of about 10; no paper was read in full. Dropped as already settled: 2508.17569 Conjecture 4 (Lean disproof in lefttosolve2/open-math-agents PR 54011, of which only the header and first part were read; our own exhaustive check agrees that 14 edges suffice for n=7, d=3, and the formula also fails for (n,d)=(7,4),(8,3),(8,4)); 2508.10754 Question 2 (answered negatively in arXiv 2603.13522, Section 3); 2507.22719 Conjecture 5.3 (a web extract reports that arXiv 2507.22861, Theorem 2.1, answers it; it also follows from a short generating function argument). Not pursued: 2508.04396 Conjecture 1 (a tracker lists a proof attempt with 'outcome misstated', not opened; needs lamination machinery). The two 'answer NO' constructions are the scout's own and still need an independent check. Could not open: Zenodo, Palomar, Semantic Scholar; most GitHub searches in prior.py were refused by rate limits, so repeat them."
+}
