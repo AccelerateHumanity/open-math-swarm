@@ -1,5 +1,5 @@
 import re,sys
-for line in open('exp.out'):
+for line in open(sys.argv[1]):
     if not line.startswith('FOUND'): continue
     m,k=map(int,re.findall(r'm=(\d+) k=(\d+)',line)[0]); A=sorted(set(map(int,line.split(':')[1].split())))
     assert len(A)==k and all(0<=a<m for a in A)
