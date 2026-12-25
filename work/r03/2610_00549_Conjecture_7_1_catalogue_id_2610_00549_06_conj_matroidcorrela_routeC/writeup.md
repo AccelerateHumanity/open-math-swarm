@@ -67,7 +67,7 @@ Consequently the stronger statement, that every coefficient of I11·I00 − I10�
 
 ## What this does not settle
 
-- The matroid is not graphic. For p, q ≥ 3 nothing here bears on Conjecture 6.2 (connection events in random forests), which remains open as far as I know.
+- The matroid is not graphic when p ≥ 3, so this says nothing against Conjecture 6.2 (connection events in random forests). Reason: H is the cycle matroid of p+q ≥ 3 internally disjoint paths of length 2 between two hubs, and by Whitney's 2-isomorphism theorem every graph without isolated vertices representing H is, up to splitting at cut vertices (there are none here), of this form. In it, edges from distinct legs meet only at the hubs, so a path uses at most 2 legs in exactly one edge each and no others; but {e} ∪ {x_l : l ∈ P} is a circuit, which needs a path made of one edge from each of p ≥ 3 legs.
 - I do not claim that 50 elements is smallest. A coarse grid search inside this family, with one weight per block, found no negative value with 20 to 23 legs.
 
 ## Prior art

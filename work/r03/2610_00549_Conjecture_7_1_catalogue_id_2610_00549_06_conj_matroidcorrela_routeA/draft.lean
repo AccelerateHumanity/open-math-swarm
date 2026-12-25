@@ -103,9 +103,12 @@ def sel (g : Leg → Bool × Bool) : El → Bool
 /-- The set of leg elements selected by `g`. -/
 def dec (g : Leg → Bool × Bool) : Finset El := Finset.univ.filter fun x => sel g x = true
 
-@[simp] lemma mem_dec_ff (g l) : (Sum.inl (l, false) : El) ∈ dec g ↔ (g l).1 = true := by simp [dec, sel]
-@[simp] lemma mem_dec_tt (g l) : (Sum.inl (l, true) : El) ∈ dec g ↔ (g l).2 = true := by simp [dec, sel]
-@[simp] lemma mem_dec_r (g s) : (Sum.inr s : El) ∉ dec g := by simp [dec, sel]
+@[simp] lemma mem_dec_ff (g l) : (Sum.inl (l, false) : El) ∈ dec g ↔ (g l).1 = true := by
+  rw [dec, Finset.mem_filter]; exact and_iff_right (Finset.mem_univ _)
+@[simp] lemma mem_dec_tt (g l) : (Sum.inl (l, true) : El) ∈ dec g ↔ (g l).2 = true := by
+  rw [dec, Finset.mem_filter]; exact and_iff_right (Finset.mem_univ _)
+@[simp] lemma mem_dec_r (g s) : (Sum.inr s : El) ∉ dec g := by
+  rw [dec, Finset.mem_filter]; exact fun h => Bool.false_ne_true h.2
 
 lemma dec_inj : Function.Injective dec := by
   intro g g' h
@@ -158,7 +161,9 @@ lemma indep_iff (g : Leg → Bool × Bool) :
       funext o
       cases o with
       | none =>
-        simp only [Pi.add_apply, vec_none, Pi.zero_apply]; decide
+        simp only [Pi.add_apply, vec_none, Pi.zero_apply]
+        have h2 : ∀ a : ZMod 2, (if false = true then a else 0) + (a + ((if false = true then a else 0) + a)) = 0 := by decide
+        exact h2 1
       | some m =>
         simp only [Pi.add_apply, vec_some, Pi.zero_apply]
         generalize (if m = l then (1 : ZMod 2) else 0) = a
@@ -185,9 +190,9 @@ lemma indep_iff (g : Leg → Bool × Bool) :
         intro m
         rw [vec_some, vec_some]
         by_cases hm : l = m
-        · rw [if_pos hm, if_pos hm, mul_one, mul_one]
-        · rw [if_neg hm, if_neg hm, mul_zero, mul_zero, add_zero]
-      rw [Finset.sum_congr rfl fun m _ => h4 m, Finset.sum_ite_eq, if_pos (Finset.mem_univ _)] at this
+        · rw [ite_eq_left hm, ite_eq_left hm, mul_one, mul_one]
+        · rw [ite_eq_right hm, ite_eq_right hm, mul_zero, mul_zero, add_zero]
+      rw [Finset.sum_congr rfl fun m _ => h4 m, Finset.sum_ite_eq, ite_eq_left (Finset.mem_univ _)] at this
       exact this
     have h2 : ∑ l : Leg, c' (.inl (l, true)) = 0 := by
       have := hco none
@@ -385,29 +390,29 @@ lemma cA_succ (n) : cA (n+1) = 3 * cA n := by
   unfold cA; rw [sum_cons, Finset.mul_sum]
   refine Finset.sum_congr rfl fun g _ => ?_
   simp [fu_cons, ind]
-  try (split_ifs <;> rfl)
+  (split_ifs <;> rfl)
 lemma cB_succ (n) : cB (n+1) = 3 * cB n + cA n := by
   unfold cA cB; rw [sum_cons, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun g _ => ?_
   simp [fu_cons, ind]
-  try (split_ifs <;> rfl)
+  (split_ifs <;> rfl)
 lemma cC_succ (n) : cC (n+1) = 2 * cC n := by
   unfold cC; rw [sum_cons, Finset.mul_sum]
   refine Finset.sum_congr rfl fun g _ => ?_
   simp [fu_cons, hi_cons, ind]
-  try (split_ifs <;> rfl)
+  (split_ifs <;> rfl)
 lemma cE_succ (n) : cE (n+1) = 2 * cE n + cC n := by
   unfold cE cC; rw [sum_cons, Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun g _ => ?_
   simp [fu_cons, hi_cons, ind]
-  try (split_ifs <;> rfl)
+  (split_ifs <;> rfl)
 lemma cD_succ (n p) : cD (n+1) p = cD n p + cD n (p + 1) := by
   unfold cD; rw [sum_cons, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun g _ => ?_
   have h : (1 + pa g = p) ↔ pa g = p + 1 := by
     generalize pa g = a; revert a p; decide
   simp [fu_cons, hi_cons, pa_cons, ind, h]
-  try (split_ifs <;> rfl)
+  (split_ifs <;> rfl)
 
 lemma vA : cA 13 = 1594323 := by
   have h0 : cA 0 = 1 := by decide
@@ -489,7 +494,6 @@ lemma hit_tt (a) : Hit (join a) true ↔ hi a.2 := by simp [Hit, hi, join]
 lemma par_ff (a) : par (join a) false = pa a.1 := by simp [par, pa, join]
 lemma par_tt (a) : par (join a) true = pa a.2 := by simp [par, pa, join]
 
-open Classical in
 lemma sum_transfer (F : Finset El → ℝ) (φ : (Fin 13 → Bool × Bool) × (Fin 13 → Bool × Bool) → ℕ)
     (h0 : ∀ a, ¬ fu a.1 + fu a.2 ≤ 1 → φ a = 0)
     (h : ∀ a, fu a.1 + fu a.2 ≤ 1 → F (dec (join a)) = φ a) :
@@ -510,12 +514,11 @@ lemma sum_transfer (F : Finset El → ℝ) (φ : (Fin 13 → Bool × Bool) × (F
       rw [indepSets, Finset.mem_filter, Matroid.delete_indep_iff, BM_indep, Set.disjoint_right] at hA
       obtain ⟨g, rfl⟩ := dec_surj A (by
         intro s
-        have := @(hA.2.2) (.inr s) (by cases s <;> simp)
-        simpa using this)
+        have := hA.2.2 (a := (Sum.inr s : El)) (by cases s <;> simp)
+        exact fun h => this (Finset.mem_coe.2 h))
       obtain ⟨a, rfl⟩ := join_bij.2 g
-      refine ⟨a, ?_, rfl⟩
-      rw [Finset.mem_filter, ← atMost_join, ← indep_iff]
-      exact ⟨Finset.mem_univ _, hA.2.1⟩
+      have h5 : fu a.1 + fu a.2 ≤ 1 := (atMost_join a).1 ((indep_iff _).1 hA.2.1)
+      exact ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ a, h5⟩, rfl⟩
     · intro a ha
       rw [Finset.mem_filter] at ha
       exact (h a ha.2).symm
@@ -530,10 +533,29 @@ lemma cl_iff (a) (ha : fu a.1 + fu a.2 ≤ 1) (s : Bool) :
     rw [BM_indep, indep_iff, atMost_join]; exact ha
   rw [BM_closure hI (by simp), span_iff, ex_join]
 
-lemma sum_mul (F G : (Fin 13 → Bool × Bool) → ℕ) :
-    ∑ a : (Fin 13 → Bool × Bool) × (Fin 13 → Bool × Bool), F a.1 * G a.2 =
-      (∑ g, F g) * ∑ g, G g := by
-  rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+lemma inCl_e (a) (ha : fu a.1 + fu a.2 ≤ 1) : inCl BM (.inr false) (dec (join a)) =
+    ((ind (hi a.1 ∧ ((fu a.1 ≠ 0 ∨ fu a.2 ≠ 0) ∨ pa a.1 = 0)) : ℕ) : ℝ) := by
+  have h := cl_iff a ha false
+  rw [hit_ff, par_ff] at h
+  unfold inCl ind
+  by_cases hh : _
+  · rw [ite_eq_left (h.2 hh), ite_eq_left hh, Nat.cast_one]
+  · rw [ite_eq_right (fun h' => hh (h.1 h')), ite_eq_right hh, Nat.cast_zero]
+
+lemma inCl_f (a) (ha : fu a.1 + fu a.2 ≤ 1) : inCl BM (.inr true) (dec (join a)) =
+    ((ind (hi a.2 ∧ ((fu a.1 ≠ 0 ∨ fu a.2 ≠ 0) ∨ pa a.2 = 0)) : ℕ) : ℝ) := by
+  have h := cl_iff a ha true
+  rw [hit_tt, par_tt] at h
+  unfold inCl ind
+  by_cases hh : _
+  · rw [ite_eq_left (h.2 hh), ite_eq_left hh, Nat.cast_one]
+  · rw [ite_eq_right (fun h' => hh (h.1 h')), ite_eq_right hh, Nat.cast_zero]
+
+lemma split3 {ι κ : Type} [Fintype ι] [Fintype κ] (F₁ F₂ F₃ : ι → ℕ) (G₁ G₂ G₃ : κ → ℕ) :
+    ∑ a : ι × κ, (F₁ a.1 * G₁ a.2 + F₂ a.1 * G₂ a.2 + F₃ a.1 * G₃ a.2) =
+      (∑ g, F₁ g) * (∑ g, G₁ g) + (∑ g, F₂ g) * (∑ g, G₂ g) + (∑ g, F₃ g) * ∑ g, G₃ g := by
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, Fintype.sum_prod_type, Fintype.sum_prod_type,
+    Fintype.sum_prod_type, Finset.sum_mul_sum, Finset.sum_mul_sum, Finset.sum_mul_sum]
 
 lemma cases_fu {m n : ℕ} (h : m + n ≤ 1) : (m = 0 ∧ n = 0) ∨ (m = 1 ∧ n = 0) ∨ (m = 0 ∧ n = 1) := by
   omega
@@ -546,10 +568,8 @@ lemma tot : ∑ A ∈ indepSets BM (.inr false) (.inr true), (1 : ℝ) =
     ((cA 13 * cA 13 + cB 13 * cA 13 + cA 13 * cB 13 : ℕ) : ℝ) := by
   rw [sum_transfer (fun _ => 1) (fun a => ind (fu a.1 = 0) * ind (fu a.2 = 0) +
     ind (fu a.1 = 1) * ind (fu a.2 = 0) + ind (fu a.1 = 0) * ind (fu a.2 = 1))]
-  · rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_mul (fun g => ind (fu g = 0)) (fun g => ind (fu g = 0)),
-      sum_mul (fun g => ind (fu g = 1)) (fun g => ind (fu g = 0)),
-      sum_mul (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1))]
-    rfl
+  · exact congrArg _ (split3 (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1)) (fun g => ind (fu g = 0))
+      (fun g => ind (fu g = 0)) (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1)))
   · intro a ha
     rcases cases_fu' ha with h | h | h <;> simp [ind, h]
   · intro a ha
@@ -557,60 +577,45 @@ lemma tot : ∑ A ∈ indepSets BM (.inr false) (.inr true), (1 : ℝ) =
 
 lemma totE : ∑ A ∈ indepSets BM (.inr false) (.inr true), inCl BM (.inr false) A =
     ((cD 13 0 * cA 13 + cE 13 * cA 13 + cC 13 * cB 13 : ℕ) : ℝ) := by
-  classical
   rw [sum_transfer _ (fun a => ind (fu a.1 = 0 ∧ hi a.1 ∧ pa a.1 = 0) * ind (fu a.2 = 0) +
     ind (fu a.1 = 1 ∧ hi a.1) * ind (fu a.2 = 0) + ind (fu a.1 = 0 ∧ hi a.1) * ind (fu a.2 = 1))]
-  · rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
-      sum_mul (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 0)),
-      sum_mul (fun g => ind (fu g = 1 ∧ hi g)) (fun g => ind (fu g = 0)),
-      sum_mul (fun g => ind (fu g = 0 ∧ hi g)) (fun g => ind (fu g = 1))]
-    rfl
+  · exact congrArg _ (split3 (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 1 ∧ hi g)) (fun g => ind (fu g = 0 ∧ hi g))
+      (fun g => ind (fu g = 0)) (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1)))
   · intro a ha
     rcases cases_fu' ha with h | h | h <;> simp [ind, h]
   · intro a ha
-    unfold inCl
-    rw [if_congr (cl_iff a ha false) rfl rfl, if_congr (by rw [hit_ff, par_ff]) rfl rfl]
+    rw [inCl_e a ha]
     rcases cases_fu ha with h | h | h <;> simp [ind, h]
 
 lemma totF : ∑ A ∈ indepSets BM (.inr false) (.inr true), inCl BM (.inr true) A =
     ((cA 13 * cD 13 0 + cB 13 * cC 13 + cA 13 * cE 13 : ℕ) : ℝ) := by
-  classical
   rw [sum_transfer _ (fun a => ind (fu a.1 = 0) * ind (fu a.2 = 0 ∧ hi a.2 ∧ pa a.2 = 0) +
     ind (fu a.1 = 1) * ind (fu a.2 = 0 ∧ hi a.2) + ind (fu a.1 = 0) * ind (fu a.2 = 1 ∧ hi a.2))]
-  · rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
-      sum_mul (fun g => ind (fu g = 0)) (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)),
-      sum_mul (fun g => ind (fu g = 1)) (fun g => ind (fu g = 0 ∧ hi g)),
-      sum_mul (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1 ∧ hi g))]
-    rfl
+  · exact congrArg _ (split3 (fun g => ind (fu g = 0)) (fun g => ind (fu g = 1)) (fun g => ind (fu g = 0))
+      (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 0 ∧ hi g)) (fun g => ind (fu g = 1 ∧ hi g)))
   · intro a ha
     rcases cases_fu' ha with h | h | h <;> simp [ind, h]
   · intro a ha
-    unfold inCl
-    rw [if_congr (cl_iff a ha true) rfl rfl, if_congr (by rw [hit_tt, par_tt]) rfl rfl]
+    rw [inCl_f a ha]
     rcases cases_fu ha with h | h | h <;> simp [ind, h]
 
 lemma totEF : ∑ A ∈ indepSets BM (.inr false) (.inr true),
       inCl BM (.inr false) A * inCl BM (.inr true) A =
     ((cD 13 0 * cD 13 0 + cE 13 * cC 13 + cC 13 * cE 13 : ℕ) : ℝ) := by
-  classical
   rw [sum_transfer _ (fun a =>
     ind (fu a.1 = 0 ∧ hi a.1 ∧ pa a.1 = 0) * ind (fu a.2 = 0 ∧ hi a.2 ∧ pa a.2 = 0) +
     ind (fu a.1 = 1 ∧ hi a.1) * ind (fu a.2 = 0 ∧ hi a.2) +
     ind (fu a.1 = 0 ∧ hi a.1) * ind (fu a.2 = 1 ∧ hi a.2))]
-  · rw [Finset.sum_add_distrib, Finset.sum_add_distrib,
-      sum_mul (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)),
-      sum_mul (fun g => ind (fu g = 1 ∧ hi g)) (fun g => ind (fu g = 0 ∧ hi g)),
-      sum_mul (fun g => ind (fu g = 0 ∧ hi g)) (fun g => ind (fu g = 1 ∧ hi g))]
-    rfl
+  · exact congrArg _ (split3 (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 1 ∧ hi g)) (fun g => ind (fu g = 0 ∧ hi g))
+      (fun g => ind (fu g = 0 ∧ hi g ∧ pa g = 0)) (fun g => ind (fu g = 0 ∧ hi g)) (fun g => ind (fu g = 1 ∧ hi g)))
   · intro a ha
     rcases cases_fu' ha with h | h | h <;> simp [ind, h]
   · intro a ha
-    unfold inCl
-    rw [if_congr (cl_iff a ha true) rfl rfl, if_congr (cl_iff a ha false) rfl rfl,
-      if_congr (by rw [hit_tt, par_tt]) rfl rfl,
-      if_congr (c := Hit (join a) false ∧ _) (by rw [hit_ff, par_ff]) rfl rfl]
+    rw [inCl_e a ha, inCl_f a ha]
+    generalize pa a.1 = p1
+    generalize pa a.2 = p2
     rcases cases_fu ha with h | h | h <;> by_cases h1 : hi a.1 <;> by_cases h2 : hi a.2 <;>
-      by_cases h3 : pa a.1 = 0 <;> by_cases h4 : pa a.2 = 0 <;> simp [ind, h, h1, h2, h3, h4]
+      by_cases h3 : p1 = 0 <;> by_cases h4 : p2 = 0 <;> simp [ind, h, h1, h2, h3, h4]
 
 /-- Conjecture 7.1 is false: the binary matroid `BM` on 54 elements with all weights 1 has
 negative covariance. -/

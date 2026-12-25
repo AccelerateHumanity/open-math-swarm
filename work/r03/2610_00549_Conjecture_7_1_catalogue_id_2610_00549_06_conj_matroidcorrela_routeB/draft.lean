@@ -176,7 +176,7 @@ lemma indep_iff (σ : Leg → Finset Bool) :
         congr 1 <;> split_ifs <;> simp [vec]
       · intro l _ hl
         simp only [Fintype.sum_bool, Prod.fst_add, Pi.add_apply]
-        split_ifs <;> simp [vec, Pi.single_apply, hl.symm]
+        split_ifs <;> simp [vec, hl.symm]
       · simp
     have h2 : (∑ k, if true ∈ σ k then g (.inl (k, true)) else 0) = 0 := by
       have := congrArg Prod.snd hg
@@ -229,7 +229,7 @@ lemma cover_of_span (σ : Leg → Finset Bool) (c : Bool)
     rcases x with ⟨k, b⟩ | d
     · have hx' : b ∈ σ k := (mem_toA_inl σ k b).1 hx
       have : i ≠ k := by rintro rfl; rw [he] at hx'; simp at hx'
-      simp [vec, Pi.single_apply, this]
+      simp [vec, this]
     · exact absurd hx (mem_toA_inr σ d)
   have := hle h
   simp [vec, hi] at this
@@ -508,7 +508,7 @@ lemma sum_pr (h : Finset Bool → ℝ) : ∑ s ∈ pr, h s = h ∅ + h {false} +
   rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_singleton]
   ring
 
-lemma val_Z : ∑ σ ∈ S0, (1 : ℝ) + ∑ k, ∑ σ ∈ S1 k, (1 : ℝ) = 24571369673847 := by
+lemma val_Z : ∑ _σ ∈ S0, (1 : ℝ) + ∑ k, ∑ _σ ∈ S1 k, (1 : ℝ) = 24571369673847 := by
   have h0 := sum_S0 (fun _ _ => 1)
   have h1 := fun k => sum_S1 (fun _ _ => 1) k (by rw [sum_pr]; norm_num)
   simp only [Finset.prod_const_one, sum_pr] at h0 h1
@@ -567,7 +567,15 @@ theorem cov_neg : covariance N (.inr true) (.inr false) (fun _ => 1)
 /-- Conjecture 7.1 is false. -/
 theorem solution : ¬ Statement := by
   intro h
-  exact absurd (h El N (.inr true) (.inr false) trivial trivial (by simp) (fun _ => 1)
-    (fun _ => zero_le_one)) (not_le.2 cov_neg)
+  have hE : ∀ x : El, x ∈ N.E := fun x => by rw [N_E]; exact Set.mem_univ x
+  have hne : (Sum.inr true : El) ≠ Sum.inr false := fun h0 => by
+    have := Sum.inr.inj h0
+    exact Bool.noConfusion this
+  have hz : ∀ g : El, (0 : ℝ) ≤ (fun _ : El => (1 : ℝ)) g := fun _ => zero_le_one
+  unfold Statement at h
+  have h0 := @h El inferInstance
+  have h1 := h0 N (Sum.inr true) (Sum.inr false) (hE _) (hE _) hne (fun _ => 1) hz
+  have key : ∀ x : ℝ, x < 0 → 0 ≤ x → False := fun x a b => absurd a (not_lt.2 b)
+  exact key _ cov_neg h1
 
 end Swarm

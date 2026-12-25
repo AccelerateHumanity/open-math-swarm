@@ -146,14 +146,17 @@ theorem σ_pos : ∀ (i : Fin 8) (k : Fin 240), k.val < 120 → k ≠ ι i → (
 theorem σ_eq_neg : ∀ (i : Fin 8) (k : Fin 240), σ i k = neg k → k = ι i ∨ k = neg (ι i) := by
   decide +kernel
 theorem v_ι : ∀ i c : Fin 8, v (ι i) c = if i = c then 1 else 0 := by decide +kernel
-theorem m_cases' : ∀ i j : Fin 8, i = j ∨ CoxeterMatrix.E₈ i j = 2 ∨ CoxeterMatrix.E₈ i j = 3 := by
+/-- Entries of the Coxeter matrix, as natural numbers. -/
+def mE (i j : Fin 8) : ℕ := CoxeterMatrix.E₈ i j
+
+theorem m_cases' : ∀ i j : Fin 8, i = j ∨ mE i j = 2 ∨ mE i j = 3 := by
   decide +kernel
 theorem m_cases (i j : Fin 8) (h : i ≠ j) :
     CoxeterMatrix.E₈ i j = 2 ∨ CoxeterMatrix.E₈ i j = 3 := (m_cases' i j).resolve_left h
-theorem m_two' : ∀ i j : Fin 8, ¬ CoxeterMatrix.E₈ i j = 2 ∨ σ j (ι i) = ι i := by decide +kernel
+theorem m_two' : ∀ i j : Fin 8, ¬ mE i j = 2 ∨ σ j (ι i) = ι i := by decide +kernel
 theorem m_two (i j : Fin 8) (h : CoxeterMatrix.E₈ i j = 2) : σ j (ι i) = ι i :=
   (m_two' i j).resolve_left (not_not.2 h)
-theorem m_three' : ∀ i j : Fin 8, ¬ CoxeterMatrix.E₈ i j = 3 ∨
+theorem m_three' : ∀ i j : Fin 8, ¬ mE i j = 3 ∨
     (σ i (σ j (ι i)) = ι j ∧ ∀ c, v (σ j (ι i)) c = v (ι i) c + v (ι j) c) := by decide +kernel
 theorem m_three (i j : Fin 8) (h : CoxeterMatrix.E₈ i j = 3) :
     σ i (σ j (ι i)) = ι j ∧ ∀ c, v (σ j (ι i)) c = v (ι i) c + v (ι j) c :=
@@ -268,7 +271,7 @@ theorem pos_of_lt (n : ℕ) : ∀ (w : W8) (i : Fin 8), cs.length w = n →
         rcases cs.length_mul_simple w2 j with h | h <;> omega
       have braid := braid_of_three cs h3
       have e : w * cs.simple i = w2 * cs.simple j * (cs.simple i * cs.simple j) := by
-        rw [hw, hw1', ← braid, ← mul_assoc, ← mul_assoc, ← mul_assoc, mul_ss]
+        rw [hw, hw1', ← braid, ← mul_assoc, ← mul_assoc, ← mul_assoc, mul_ss cs w2 j]
       have a1 := cs.length_mul_le (w2 * cs.simple j) (cs.simple i * cs.simple j)
       have a2 := cs.length_mul_le (cs.simple i) (cs.simple j)
       rw [cs.length_simple, cs.length_simple] at a2
@@ -428,7 +431,7 @@ noncomputable abbrev e8 : (Fin 8 →₀ ℝ) ≃ₗ[ℝ] (Fin 8 → ℝ) := Fins
 noncomputable def toEnd : Matrix (Fin 8) (Fin 8) ℤ →* Module.End ℝ (Fin 8 →₀ ℝ) where
   toFun X := e8.symm.toLinearMap ∘ₗ Matrix.toLin' (X.map (Int.cast : ℤ → ℝ)) ∘ₗ e8.toLinearMap
   map_one' := by
-    ext i : 1
+    refine LinearMap.ext fun x => ?_
     simp [Matrix.map_one]
   map_mul' X Y := by
     have : (X * Y).map (Int.cast : ℤ → ℝ) = X.map Int.cast * Y.map Int.cast :=
@@ -448,7 +451,8 @@ theorem gram_eq (i j : Fin 8) :
     2 * (if CoxeterMatrix.E₈ i j = 0 then (-1 : ℝ)
       else -Real.cos (π / (CoxeterMatrix.E₈ i j : ℝ))) = (Cz i j : ℝ) := by
   have h : CoxeterMatrix.E₈ i j = 1 ∨ CoxeterMatrix.E₈ i j = 2 ∨ CoxeterMatrix.E₈ i j = 3 := by
-    revert i j; decide +kernel
+    have : ∀ i j : Fin 8, mE i j = 1 ∨ mE i j = 2 ∨ mE i j = 3 := by decide +kernel
+    exact this i j
   unfold Cz
   rcases h with h | h | h <;> rw [h] <;> norm_num [Real.cos_pi_div_three, Real.cos_pi_div_two]
 
@@ -469,7 +473,7 @@ theorem ρ_geometric : IsGeometricRep cs ρ := by
   simp only [sub_mul, Finset.sum_sub_distrib]
   by_cases hc : c = i
   · subst hc; simp
-  · simp [hc, Finsupp.single_apply, Ne.symm hc]
+  · simp [hc]
 
 /-- The real vector of the root number `k`. -/
 noncomputable def rv (k : Fin 240) : Fin 8 →₀ ℝ :=

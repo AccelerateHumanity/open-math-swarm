@@ -91,8 +91,8 @@ def host(k,extra=(),mod=None):
         return S is None or len(S)>0
     return V+P,ad,common,P
 def solve_site(k,site,pi,extra=(),mod=None):
-    """Can site `site` be switched on, when Z_j has colour pi[j-1]?  site=0: only the classes, no defect vertices:
-    then the solver is asked for a colouring in which NO or TWO selectors Q_i share the colour of Z_1."""
+    """Can site `site` be switched on, when Z_j has colour pi[j-1]?  (Only that site's defect vertices are used,
+    so 'False for all sites' is stronger than 'F does not embed'.)"""
     C,CE,D,AT,DE=build(k); V,ad,common,P=host(k,extra,mod)
     D=[x for x in D if x[0]==site]; Ds=set(D)
     AT=[(x,q) for x,q in AT if x in Ds]; DE=[(x,y) for x,y in DE if x in Ds]
@@ -139,7 +139,7 @@ def selector_ok(k):
         s.add_clause([c[('Z',j),j-1]])
         for l in range(k):
             if l!=j-1: s.add_clause([-c[('Z',j),l]])
-    s.add_clause([-c[('Q',i),0] for i in range(1,7)])
+    for i in range(1,7): s.add_clause([-c[('Q',i),0]])
     return not s.solve()      # none on is impossible; two on impossible since the Q_i are pairwise joined
 def off_ok(k):
     """every site has a proper colouring of its defect vertices when it is off (explicit colouring)"""
