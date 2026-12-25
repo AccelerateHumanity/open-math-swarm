@@ -8,8 +8,8 @@ notebook, Ben Green's open problems and more), and from conjectures in recent ar
 **Final tally, December 25, 2026** (the run took one day and has stopped). [Full list with sources](results/CANDIDATES.md).
 
 177 conjectures and questions from arXiv papers got a Lean-checked proof or disproof. We then searched for earlier solutions of every one:
-70 had been solved by others, 32 follow quickly from known results, 8 are partly or possibly solved, and for **67 we found no earlier
-solution**. Most of those are short: we rate 1 as worth a paper, 40 as worth a short note and 26 as small.
+70 had been solved by others, 33 follow quickly from known results, 8 are partly or possibly solved, and for **66 we found no earlier
+solution**. Most of those are short: we rate 1 as worth a paper, 39 as worth a short note and 26 as small.
 
 - **Caching games.** One player hides d treasures in n boxes. The searcher names up to k boxes per turn and loses the first time none of them holds
   a treasure. We proved [Conjecture 1.5](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7) of Jánosik, Miklós, Simon and Zólomy (arXiv:2310.13777): the searcher's best winning chance is exactly

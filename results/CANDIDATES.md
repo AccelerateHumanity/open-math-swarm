@@ -6,16 +6,16 @@ and is the argument right. Then a separate check asked: **had somebody already d
 
 | Outcome | Count |
 |---|---|
-| **No earlier solution found** | **67** |
+| **No earlier solution found** | **66** |
 | of these: the main conjecture of its paper, worth a paper | 1 |
-| of these: a real question, worth a short note | 40 |
+| of these: a real question, worth a short note | 39 |
 | of these: small | 26 |
 | Solved earlier by others | 70 |
-| Follows quickly from known results | 32 |
+| Follows quickly from known results | 33 |
 | Partly or possibly solved earlier | 8 |
 
 **How far to trust this.** AI agents searched arXiv, GitHub, Zenodo, DataCite, the Palomar registry and the web, and every verdict was checked by at
-least two of them, and those still in the first group by at least three. Every new look overturned some verdicts: the third one, on December 25, aimed at journals, citing papers and archives of solutions, moved 19
+least two of them, and those still in the first group by at least three. Every new look overturned some verdicts: the third one, on December 25, aimed at journals, citing papers and archives of solutions, moved 20
 results, and its last part is still running. So a few more earlier solutions surely remain. "No earlier solution found" is not
 proof of being first. The size ratings are our own judgement. No mathematician has reviewed any of this. If you know an earlier source, please open an issue.
 
@@ -29,7 +29,7 @@ proof of being first. The size ratings are our own judgement. No mathematician h
   questions of J. E. Tisdell (arXiv:2502.01650). [Every pattern that passes the paper's colour count can be reached](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_2) by turning, including two that the
   paper suggests as possibly unreachable. And [some scrambles need ω² turns](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_6), infinitely many infinite rounds, so the paper's upper bound cannot be improved.
 
-## Real questions, no earlier solution found (40)
+## Real questions, no earlier solution found (39)
 
 | Source | Kind | In plain words |
 |---|---|---|
@@ -47,7 +47,6 @@ proof of being first. The size ratings are our own judgement. No mathematician h
 | [2410.16968](https://arxiv.org/abs/2410.16968) Section 5 first paragraph with Remark 2 the dens · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p19/work/p19/2410_16968_Section_5_first_paragraph_with_Remark_2_the_density_passes_2_w_1_only) | proof | For a common DNA-indexing scheme, the authors saw in tables that the average sampling rate crosses a reference value exactly once and asked for a proof for every alphabet size. We proved it with the exact crossing point. A Google DeepMind formalization from this month had already done this for alphabet sizes 2 and 10. |
 | [2410.16968](https://arxiv.org/abs/2410.16968) Section 5 last sentence conjecture for the third · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p19/work/p19/2410_16968_Section_5_last_sentence_conjecture_for_the_third_range) | disproof | The authors guessed how long the window must be before a random DNA-sampling scheme reaches its minimum rate. A window shorter by a log factor already does it, so the guess is off. |
 | [2411.06325](https://arxiv.org/abs/2411.06325) Conjecture 22 Laksov Westin case i 4 the R 4 cas · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2411_06325_Conjecture_22_Laksov_Westin_case_i_4_the_R_4_case_left_open_after_the) | disproof | In 1990 four recipes were proposed for recovering all equations of a set of points, and three were known to fail; we showed the fourth fails too. |
-| [2411.08139](https://arxiv.org/abs/2411.08139) Conjecture 2 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p17/work/p17/2411_08139_Conjecture_2) | disproof | A mathematician guessed that every set of whole numbers has at least a certain number of different sums and products; a set of 60 numbers with only small prime factors has fewer, and nobody had published this before. |
 | [2411.11766](https://arxiv.org/abs/2411.11766) Conjecture 4 25 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p17/work/p17/2411_11766_Conjecture_4_25) | disproof | Two logicians guessed exactly which mathematical universes obey a famous averaging principle of logic; we showed the guess is wrong in both directions with two simple universes. |
 | [2411.17664](https://arxiv.org/abs/2411.17664) Problem 21 and Problem 24 which follows from it · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p21/work/p21/2411_17664_Problem_21_and_Problem_24_which_follows_from_it) | proof | Operator theorists asked whether a basic kind of infinite 'shift' operator with positive weights can have a certain mirror-type symmetry; for bounded shifts this is known to be impossible. We built an unbounded example, so the answer is yes. |
 | [2412.15457](https://arxiv.org/abs/2412.15457) Open problem 2 closing section first question · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p16/work/p16/2412_15457_Open_problem_2_closing_section_first_question) | proof | Researchers asked whether n-1 overlapping directed spanning trees always contain one whose arrows leaving each point have different colours. We proved they always do, and found no earlier proof. |
@@ -184,7 +183,7 @@ At most, our Lean files are further, independent checks. In some rows the earlie
 | [2611.21947](https://arxiv.org/abs/2611.21947) Problem 7 i · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2611_21947_Problem_7_i_catalogue_2611_21947_07_tag_rad_sym) | aadrianvv/kiwi-math-slopdrop S0304, 'The Euclidean ball is not an optimal center of the real symmetric Banach-Mazur compactum', 2026-12-22, <https://github.com/aadrianvv/kiwi-math-slopdrop> (results/analysis-probability-and-optimization/s0304-banach-mazur-improved-centers/PROOF.md) |
 | [2611.26110](https://arxiv.org/abs/2611.26110) Conjecture 21 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p06/work/p06/2611_26110_Conjecture_21_catalogue_2611_26110_01) | Salem Levinstein, 'Proof of Snellman's Normalized-Volume Monotonicity Conjecture for Rank-Two Kozlov Polytopes', 26 Nov 2026, <https://zenodo.org/records/24553538> |
 
-## Follows quickly from known results (32)
+## Follows quickly from known results (33)
 
 | Source | Known result |
 |---|---|
@@ -200,6 +199,7 @@ At most, our Lean files are further, independent checks. In some rows the earlie
 | [2406.19383](https://arxiv.org/abs/2406.19383) Open Problem 2 10 with conjecture · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p15/work/p15/2406_19383_Open_Problem_2_10_with_conjecture) | M. Menshikov, S. Volkov, 'Urn-related random walk with drift rho x^alpha/t^beta', Electron. J. Probab. 13 (2008), arXiv:0711.2373 (<https://arxiv.org/abs/0711.2373>) |
 | [2407.18152](https://arxiv.org/abs/2407.18152) Conjecture 18 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p18/work/p18/2407_18152_Conjecture_18) | Huang, Liao, Lu, Zhang, arXiv:2210.03401 (Oct 2022), Proposition 2.1(5), <https://arxiv.org/abs/2210.03401> (theory from Harrison 1975; see also arXiv:2003.08041) |
 | [2410.12244](https://arxiv.org/abs/2410.12244) Conjecture 4 2 and its n operator form Conjectur · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p18/work/p18/2410_12244_Conjecture_4_2_and_its_n_operator_form_Conjecture_5_1) | Equality case of the Clarkson-McCarthy inequalities (C. A. McCarthy, 1967); the source itself was withdrawn by its author on 2024-10-27, <https://arxiv.org/abs/2410.12244> |
+| [2411.08139](https://arxiv.org/abs/2411.08139) Conjecture 2 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p17/work/p17/2411_08139_Conjecture_2) | Sets printed in the final report of the programming contest 'Sums and Products I' (Al Zimmermann's Programming Contests, February 2016), <https://azspcs.com/Contest/SumsAndProducts1/FinalReport> , already break the bound; so do sets plotted in Figure 11 of the source paper. We found nobody who had said so. Our file is a Lean-checked counterexample with 60 numbers. |
 | [2411.17664](https://arxiv.org/abs/2411.17664) Problem 29 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p21/work/p21/2411_17664_Problem_29) | C. Benhida, P. Budzyński, 'On complex symmetric weighted shifts', arXiv:2411.17664 (Nov 26, 2024), Linear Algebra Appl. 708 (2025), Theorem 28 |
 | [2411.17664](https://arxiv.org/abs/2411.17664) Problem 7 and Problem 5 which follows from it · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p21/work/p21/2411_17664_Problem_7_and_Problem_5_which_follows_from_it) | S. Dehimi and M. H. Mortad, Chernoff like counterexamples related to unbounded operators, Kyushu J. Math. 74 (2020) 105-108, arXiv:1808.09523 (v2, Aug 30, 2018), Theorem 2.2 |
 | [2502.00746](https://arxiv.org/abs/2502.00746) Question 6 B Ricceri · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p12/work/p12/2502_00746_Question_6_B_Ricceri) | Lemma 12.2 of S. Janson, S. Kaijser, 'Higher moments of Banach space valued random variables', Mem. Amer. Math. Soc. 238 (2015), gives the same example: <https://arxiv.org/abs/1208.4272> |
