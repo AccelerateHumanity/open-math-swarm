@@ -90,6 +90,12 @@ a critical subgraph.
   (RAIRO Oper. Res. 57, 2023, 2521-2526; seen in abstract only).
 - Zenodo, DataCite and the Palomar registry have now been searched too, with nothing found. No outside expert has reviewed this.
 
+## Correction (December 25, 2026): follows from known results
+
+A graph in S. Grünewald, E. Steffen, 'Cyclically 5-edge connected non-bicritical critical snarks', Discuss. Math. Graph Theory 19 (1999), 5-11, Theorem 2.2, https://doi.org/10.7151/dmgt.1081 , also breaks the conjecture (63 points, nine of degree 2; that it is 3-critical is our own computation). The 1999 paper does not say so, and the conjecture dates from 2026. Our example has 25 points.
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - L. Chen, S. Shan, arXiv:2606.27131v2. Data: github.com/chenle02/edge-3-critical-graphs-data.

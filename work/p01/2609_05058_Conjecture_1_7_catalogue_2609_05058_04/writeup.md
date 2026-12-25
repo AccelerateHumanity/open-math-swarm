@@ -101,6 +101,12 @@ derived by hand. Only the order is right (for regular F); the constant is not op
 
 **Search for earlier proofs.** Zenodo, DataCite and the Palomar registry have now been searched too, with nothing found. No outside expert has reviewed this.
 
+## Correction (December 25, 2026): follows from known results
+
+Short deduction from Theorem 1 of G. Kalachev, P. Panteleev, https://arxiv.org/abs/2206.09973 , and the duality in J. Brakensiek, M. Dhar, J. Gao, S. Gopi, M. Larson, https://arxiv.org/abs/2405.00778 . We found no paper that states the result.
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - J. Haslegrave, P. Michaeli, A. Nixon, arXiv:2609.05058 (read: introduction and Section 2).
