@@ -1,0 +1,23 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2611.21726/HolographicSuperbalance.lean",
+   "target": "HolographicSuperbalance.exists_non_superbalanced_facet_witness",
+   "verdict": "no_progress",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "Not settled here, and no resolution found in the sources I could reach. No mathematics beyond a reading of the statement, and no computation, was done. (1) Formal statement: I found no flaw (hand argument, not checked in Lean). By polyhedrality of the static entropy cone (Bao et al.), a witness exists iff some non-subadditivity facet of the six-party cone is positive on a Bell pair of atomic colours a,b (purifier allowed). Reason: write c as a nonnegative combination of facet normals that contain S_G; one of them is positive on the Bell pair ab, and it is not I(a:b)>=0 because I(a:b)>0 on G. Equivalently: some non-Bell extreme ray has I(a:b)>0. The obvious cheap choices fail: c=I(a:b) contradicts I(a:b)>0 on G, and c=I(a:bC) saturated forces I(a:b)=0 by monogamy. Empty graphs, absent or repeated colours, and the redundant complementary coordinates do not trivialise it. (2) Prior art: PR 11467 only adds the statement. Ju-Czech give examples for seven parties and, according to search extracts of their paper, neither found a six-party example nor excluded one. The unrefereed preprint repository of A. Canli (22-23 Dec 2026; I read its README, state file, log and parts of its lane notes, and did not check its proofs) says the six-party question is still open. It reports, for any number of parties and with Lean proofs, that a non-superbalanced facet other than subadditivity has at least four positive regions separating a from b and three pairwise incomparable negative ones, and that a graph showing the effect needs a component with at least two loops in the wedge of ab. It also reports numerical evidence against a six-party example: among 3,807,774 catalogued six-party extreme rays only the Bell pair has positive pairwise mutual information, and the merges of seven-party examples that were decided were realisable after Bell removal. That suggests the formal statement may be false, but this is not a proof, and that author calls the ray scan weak evidence. I made no new search because the cited searches already cover the obvious ones and I had no promising new method.",
+   "references": [
+    "https://arxiv.org/abs/2611.21726 (seen only through search extracts)",
+    "https://arxiv.org/abs/1505.07839 (not opened)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11467 (description read)",
+    "https://github.com/google-deepmind/formal-conjectures/issues/11466 (read)",
+    "https://github.com/arhancanli/quantavane-quantum-gravity (commit 9970d37; notes read in part, nothing run)",
+    "https://github.com/OpenRSI-Foundation/physics-commons/issues/3073 (read; related, does not settle it)",
+    "Could not open: arxiv.org, Zenodo, Palomar registry, Semantic Scholar"
+   ],
+   "next_step": "For existence: deform a known seven-party failure by adding an edge between two parties and increasing its weight, re-optimising the graph against the current violated valid inequality, and see whether the gap survives the full merge; validate the search on seven parties first. For nonexistence: prove that a Bell pair can always be removed with five other terminals, starting from the 15 types of three incomparable separating negative regions listed in Canli's notes. A Lean proof of existence would need an explicit graph and a validity proof (contraction map) for c."
+  }
+ ]
+}

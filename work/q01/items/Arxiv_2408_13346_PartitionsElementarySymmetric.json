@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2408.13346/PartitionsElementarySymmetric.lean",
+   "target": "Arxiv.«2408.13346».oddCount_three_ge_distinctCount_three",
+   "verdict": "solved_in_literature",
+   "tractability": 8,
+   "confidence": 0.96,
+   "lean_status": "none",
+   "summary": "Settled for all n >= 21 by GitHub user n1ghtr1der365 (repository partitions_e3, commit 4f978af, 2026-12-24, PROOF.md; announced in formal-conjectures PR 11798). The proof is computer-assisted: the author's Lean proof covers only n >= 100000, and 21 <= n <= 99999 is an exact integer computation outside Lean, so the PR leaves the full statement tagged open. Argument: o_3(n) >= 1 + D(n-2) (pre_3 is injective on odd partitions with two 1s); d_3(n) <= 1 + p_3(n) + R_S(n) for n >= 40, where R_S counts distinct partitions whose parts in S={1,2,3,4,5,6,8,9,10,12} contain no four distinct a,b,c,d with ab=cd; elementary growth bounds on D finish n >= 100000. We read PROOF.md line by line and found no gap, and rechecked the whole finite range and the tail constants with our own exact-integer script (all passed; o_3 and d_3 computed from the definition for n <= 32, where o_3<d_3 only at n=6,8,10,12,14,16,18). We did not build the author's Lean files or run the author's code. The formal statement matches the source; no flaw found. Not reachable: Palomar registry, Zenodo, Semantic Scholar, arXiv full texts.",
+   "references": [
+    "https://github.com/n1ghtr1der365/partitions_e3",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11798",
+    "https://arxiv.org/abs/2408.13346"
+   ],
+   "next_step": "Only a Lean proof of the finite range 21 <= n <= 99999 is missing for a full formal proof: lower the analytic threshold with sharper growth bounds on D, then check the rest in the kernel with a certificate.",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2408.13346/PartitionsElementarySymmetric.md"
+  }
+ ]
+}
