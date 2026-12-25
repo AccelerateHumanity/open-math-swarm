@@ -3,12 +3,14 @@
 Usage: python -I -X utf8 prior.py --arxiv 2603.16004 --words "permutation avoidance game" ["reverse strategy pattern avoidance" ...]
        python -I -X utf8 prior.py --words "weakly Whyburn function space Polish"
        python -I -X utf8 prior.py --name Erdos123.erdos_123 --words "Erdős problem 123" "sums of three coprime powers"
+       python -I -X utf8 prior.py --arxiv 2506.23355 --authors Sagan Sundaram --words "ordered set partitions shellable"
+--authors are the surnames of the source paper's authors (always give them: the archive of Zixuan He names its sources that way);
 --arxiv is the number of the paper that states the problem; --name the Lean statement in Formal Conjectures; each --words entry is one search phrase (2 to 6 words, 1 to 4 phrases).
 Asks: GitHub issues, pull requests and repositories (Open Math Agents, Goldbach, Formal Conjectures and all others), Zenodo,
 the Palomar registry, papers citing the source (Semantic Scholar), and our local copy of recent arXiv abstracts that mention conjectures or open questions.
 Requests are spaced for the whole swarm and answers are cached for 12 hours.
 """
-import argparse, gzip, hashlib, json, math, os, pathlib, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
+import argparse, gzip, hashlib, json, lzma, math, os, pathlib, re, shutil, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 try:
     import msvcrt
     lock = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); unlock = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
@@ -132,6 +134,24 @@ def trackers(kind, key):
     return []
 
 
+def archive(names, words):
+    """Zixuan He's archive: 10,291 short papers (Zenodo, 30 November to 18 December 2026), each answering a question of some paper. The abstracts name the source by author, section and number."""
+    p = ROOT / "cloud" / "archive_he.json.xz"
+    if not p.exists(): return []
+    fold = lambda x: "".join(c for c in unicodedata.normalize("NFKD", x.replace("ł", "l").replace("ø", "o").replace("ß", "ss")) if not unicodedata.combining(c)).lower()
+    with lzma.open(p, "rt", encoding="utf-8") as f: docs = json.load(f)
+    stem = lambda w: re.sub(r"(ies|es|s|ing|ed|able|ability|ity)$", "", w); N = [re.compile(r"\b" + re.escape(fold(n)) + r"\b") for n in names]
+    q = {stem(w) for x in words for w in re.findall(r"[a-z][a-z\-]{2,}", x.lower())} - STOP; df, hit = dict.fromkeys(q, 0), []
+    for d, date, title, text in docs:
+        t = fold(title + " . " + text); w = {stem(v) for v in re.findall(r"[a-z][a-z\-]{2,}", t)} & q; m = [r.search(t) for r in N]
+        for v in w: df[v] += 1
+        if w or any(m): hit.append((sum(1 for x in m if x), w, d, date, title, text, next((x.start() for x in m if x), 0)))
+    idf = {w: math.log((len(docs) + 1) / (df[w] + 1)) for w in q}; tot = sum(idf.values()) or 1
+    rank = lambda x: (min(x[0], 2) if len(N) > 1 else x[0] * .8) + sum(idf[w] for w in x[1]) / tot
+    hit = sorted((x for x in hit if rank(x) > (.55 if N else .5)), key=rank, reverse=True)[:8]
+    return [{"date": x[3], "title": x[4][:180], "url": "https://doi.org/10.5281/zenodo." + x[2], "names": f"{x[0]} of {len(N)} author names" if N else "", "text": (x[5][:260] + " ... " + x[5][max(0, x[6] - 260 - len(x[4])):x[6] + 200 - len(x[4])]) if x[0] else x[5][:420]} for x in hit]
+
+
 def show(name, rows):
     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
     print(f"## {name}: {len(rows) or 'nothing'}")
@@ -139,7 +159,7 @@ def show(name, rows):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--authors", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
     if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
@@ -150,4 +170,5 @@ if __name__ == "__main__":
     for w in words:
         show(f"GitHub issues and pull requests: {w}", close(w, issues(w))); show(f"Zenodo: {w}", close(w, zen(w))); show(f"Palomar registry: {w}", palomar(w))
     if words: show("Recent arXiv papers (local copy) closest to these words", local(words, num))
+    if words or a.authors: show("Archive of Zixuan He (local copy; its short papers count as earlier solutions if the argument is complete)", archive([n.split()[-1] for n in a.authors if n.strip()], words))
     print("\nOpen every hit that could settle the statement and check what it really proves. An empty list is not proof of novelty.")

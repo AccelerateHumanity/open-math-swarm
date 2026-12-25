@@ -78,7 +78,9 @@ lemmas, one agent proves each lemma, and `cloud/assemble.py` puts the pieces tog
 unreviewed. Finished when the checker prints PASS for the whole theorem, or when every piece has had its attempts.
 
 `cloud/known.json.gz` is our copy of what public trackers list as solved or claimed (Left to Solve, Papers With Lean, VibeMathed, qed.bot,
-[MathDB](https://mathdb.com) (CC BY 4.0, state of September 2026) and others). `cloud/prior.py` looks things up in it.
+[MathDB](https://mathdb.com) (CC BY 4.0, state of September 2026) and others). `cloud/prior.py` looks things up in it. `cloud/archive_he.json.xz`
+holds titles and abstracts of 10,291 short papers that Zixuan He put on Zenodo between November 30 and December 18, 2026 (metadata: CC0);
+many answer open questions, so always call `prior.py` with `--authors` (surnames of the source paper's authors) as well.
 
 What ends up where:
 
