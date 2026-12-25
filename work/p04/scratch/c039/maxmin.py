@@ -30,7 +30,7 @@ def rankmod(M,p=32003):
         r+=1
         if r==n: break
     return r
-for d in range(2,int(sys.argv[1])+1):
+for d in range(int(sys.argv[2]) if len(sys.argv)>2 else 2,int(sys.argv[1])+1):
     N=nested(d); 
     R=np.zeros((len(N),1<<d),dtype=np.int8)
     pc=np.array([bin(x).count('1') for x in range(1<<d)])
@@ -45,7 +45,7 @@ for d in range(2,int(sys.argv[1])+1):
     # generic (orientation: later larger weight, maximise) : for each block B with top T: each minor (T u B)/T has only loops/coloops: rank(TuB)-rank(T) = number of nonloops e
     perms=list(itertools.permutations(range(d)))
     cols=[]
-    for orient in (0,1):
+    for orient in ((0,) if d>6 else (0,1)):
         M=np.ones((len(N),len(perms)),dtype=np.int64)
         for j,p in enumerate(perms):
             bl=[[p[0]]]
