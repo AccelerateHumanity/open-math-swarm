@@ -5,8 +5,9 @@ The problems come from [Formal Conjectures](https://github.com/google-deepmind/f
 DeepMind's database of formally stated open problems (Erdős problems, OEIS conjectures, the Kourovka
 notebook, Ben Green's open problems and more), and from conjectures in recent arXiv papers.
 
-**Status: in progress, started December 24, 2026.** Results appear in [`results/`](results/) only
-after they pass the checks below. Nothing here is peer reviewed. **No entry so far claims to be the first
+**Status: stopped on December 25, 2026, one day after the start.** Entries in the table below passed all the checks listed
+under it. [Candidates from the paper sessions](results/CANDIDATES.md) are listed separately: 177 more statements with accepted
+Lean proofs or disproofs, whose literature search is unfinished. Nothing here is peer reviewed. **No entry so far claims to be the first
 solution of an open problem**: our searches found earlier solutions for all but the formalization flaws,
 and each entry credits them.
 
