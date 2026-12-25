@@ -5,15 +5,19 @@ The problems come from [Formal Conjectures](https://github.com/google-deepmind/f
 DeepMind's database of formally stated open problems (Erdős problems, OEIS conjectures, the Kourovka
 notebook, Ben Green's open problems and more), and from conjectures in recent arXiv papers.
 
-**Best result so far:** a proof of Conjecture 1.5 on [caching games](https://arxiv.org/abs/2310.13777), a search game with hidden treasures
-([proof and Lean file](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7)).
-We found no earlier proof and have asked the authors of the conjecture; their answer is pending.
+**Final tally, December 25, 2026** (the run took one day and has stopped). [Full list with sources](results/CANDIDATES.md).
 
-**Status: stopped on December 25, 2026, one day after the start.** Entries in the table below passed all the checks listed
-under it. [Candidates from the paper sessions](results/CANDIDATES.md) are listed separately: 177 more statements with accepted
-Lean proofs or disproofs, whose literature search is unfinished. Nothing here is peer reviewed. **No entry so far claims to be the first
-solution of an open problem**: our searches found earlier solutions for all but the formalization flaws,
-and each entry credits them.
+- 177 conjectures and questions from arXiv papers got a Lean-checked proof or disproof.
+- For 159 of them we then searched for earlier solutions: 60 had been solved by others, 17 follow quickly from known results,
+  3 are undecided, and for **79 we found no earlier solution**. The other 18 were not checked.
+- Of those 79, we rate 43 as small, 33 as real questions worth a short note, and three as substantial, worth a paper:
+  [caching games](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7) (proved),
+  [edge-chromatic 3-critical graphs](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2606_27131_Conjecture_1_2_catalogue_2606_27131_01_conj_snark_cases) (disproved for odd orders) and
+  [rigidity of dense graphs](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2609_05058_Conjecture_1_7_catalogue_2609_05058_04) (proved).
+
+No mathematician has reviewed these results, and "no earlier solution found" does not prove that we were first. If you know an
+earlier source, please open an issue. The table further down is a separate list: 14 statements from Formal Conjectures, none of them
+a first solution.
 
 ## Targets
 
