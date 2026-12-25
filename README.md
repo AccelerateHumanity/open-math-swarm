@@ -8,8 +8,8 @@ notebook, Ben Green's open problems and more), and from conjectures in recent ar
 **Final tally, December 25, 2026** (first round, finished). [Full list with sources](results/CANDIDATES.md).
 
 177 conjectures and questions from arXiv papers got a Lean-checked proof or disproof. We then searched for earlier solutions of every one:
-77 had been solved by others, 33 follow quickly from known results, 9 are partly or possibly solved, and for **58 we found no earlier
-solution**. Most of those are short: we rate 1 as worth a paper, 35 as worth a short note and 22 as small.
+78 had been solved by others, 33 follow quickly from known results, 9 are partly or possibly solved, and for **57 we found no earlier
+solution**. Most of those are short: we rate 1 as worth a paper, 34 as worth a short note and 22 as small.
 
 - **A solid that breaks a 1989 conjecture.** M. Lassak conjectured that for every centrally symmetric convex solid M, every convex shape fits, after a
   suitable affine stretch, between M and the copy of M scaled three times from its center. [The solid with corners ±(1,0,0), ±(0,1,0), ±(0,0,1),
@@ -26,9 +26,8 @@ No mathematician has reviewed these results, and "no earlier solution found" doe
 earlier source, please open an issue. The table further down is a separate list: 14 statements from Formal Conjectures, none of them
 a first solution.
 
-A second round was started and then stopped partway on December 25. Its raw results are on the branches `cloud/r01` to `cloud/r12`,
-`cloud/s01` to `cloud/s10` and `cloud/t01`. They have not been searched for earlier solutions, several are already known to be solved by others,
-and none is counted here.
+**Round two** was stopped partway on December 25 and is counted separately. It covers 63 problems: 28 have a Lean-checked proof, and for
+12 of those we found no earlier solution. [Full list, with a label for each problem](results/ROUND2.md).
 
 ## Targets
 

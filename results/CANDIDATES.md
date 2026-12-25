@@ -6,15 +6,15 @@ and is the argument right. Then a separate check asked: **had somebody already d
 
 | Outcome | Count |
 |---|---|
-| **No earlier solution found** | **58** |
+| **No earlier solution found** | **57** |
 | of these: the main conjecture of its paper, worth a paper | 1 |
-| of these: a real question, worth a short note | 35 |
+| of these: a real question, worth a short note | 34 |
 | of these: small | 22 |
-| Solved earlier by others | 77 |
+| Solved earlier by others | 78 |
 | Follows quickly from known results | 33 |
 | Partly or possibly solved earlier | 9 |
 
-**How far to trust this.** AI agents searched arXiv, GitHub, Zenodo, DataCite, the Palomar registry and the web, and every verdict was checked by at
+**How far to trust this.** AI agents searched arXiv, GitHub, Zenodo, DataCite, Project Diderot, the Palomar registry and the web, and every verdict was checked by at
 least two of them, and those still in the first group by at least three. Every new look overturned some verdicts: the third one, on December 25, covered journals, citing papers, MathDB, ProbXiv, about 3,500 public repositories and a large archive of short papers on Zenodo, and moved 28 results. So a few more earlier solutions surely remain. "No earlier solution found" is not
 proof of being first. The size ratings are our own judgement. No mathematician has reviewed any of this. If you know an earlier source, please open an issue.
 
@@ -31,7 +31,7 @@ proof of being first. The size ratings are our own judgement. No mathematician h
   questions of J. E. Tisdell (arXiv:2502.01650). [Every pattern that passes the paper's colour count can be reached](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_2) by turning, including two that the
   paper suggests as possibly unreachable. And [some scrambles need ω² turns](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p10/work/p10/2502_01650_Section_6_question_6), infinitely many infinite rounds, so the paper's upper bound cannot be improved.
 
-## Real questions, no earlier solution found (35)
+## Real questions, no earlier solution found (34)
 
 | Source | Kind | In plain words |
 |---|---|---|
@@ -68,7 +68,6 @@ proof of being first. The size ratings are our own judgement. No mathematician h
 | [2610.20146](https://arxiv.org/abs/2610.20146) Conjecture 3 2 conj rho · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2610_20146_Conjecture_3_2_conj_rho_catalogue_id_2610_20146_01) | proof | A recent paper guessed that two algebraic objects built from mirror symmetries have exactly the same size and shape at a special limit; we proved this for every finite mirror group, while the paper's bigger conjecture stays open. |
 | [2610.24953](https://arxiv.org/abs/2610.24953) q holder · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p07/work/p07/2610_24953_q_holder_catalogue_2610_24953_04) | disproof | A 2014 guess said that a repeating curve must be a pure sine wave if the best averaging distances for it and for its mirror image take only a few values; we found a curve with a corner that breaks the guess. |
 | [2611.21947](https://arxiv.org/abs/2611.21947) Problem 15 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p08/work/p08/2611_21947_Problem_15_catalogue_2611_21947_15) | disproof | M. Lassak conjectured in 1989 that for every solid that is symmetric about its center, every convex shape, suitably stretched, fits between the solid and its three times larger copy with the same center; we found a solid with 8 corners for which a tetrahedron does not fit. |
-| [2611.21947](https://arxiv.org/abs/2611.21947) Problem 37 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p06/work/p06/2611_21947_Problem_37_catalogue_2611_21947_37_with_Problem_35_2611_21947_35) | disproof | It was asked whether a tetrahedron is the convex solid that fills the smallest share of its best slanted box (one third); we showed that a tetrahedron with one corner cut off fills only 7/24. |
 | [2611.21947](https://arxiv.org/abs/2611.21947) Problem 9 i first question · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2611_21947_Problem_9_i_first_question_catalogue_2611_21947_09_tag_rad_nonsym) | proof | The question was whether some shape is a better central shape than the round ball when all shapes are allowed, not only balanced ones; we showed that one exists. |
 
 ## Small questions, no earlier solution found (22)
@@ -100,7 +99,7 @@ Loosely worded questions, small counterexamples, short answers.
 | [2609.13361](https://arxiv.org/abs/2609.13361) Question 7 6 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p03/work/p03/2609_13361_Question_7_6_not_in_the_catalogue_batch_same_paper_as_2609_13361_04) | disproof | The authors asked whether a certain way of combining loops always gives different results for different choices; their own printed example shows it does not, and a related follow-up paper does not mention this. |
 | [2610.22808](https://arxiv.org/abs/2610.22808) Conjecture 4 1 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p02/work/p02/2610_22808_Conjecture_4_1_catalogue_id_2610_22808_05) | disproof | The authors guessed that for many copies of a network one can always force almost any chosen number of different labels; we proved that very large numbers can never be forced. |
 
-## Solved earlier by others (77)
+## Solved earlier by others (78)
 
 At most, our Lean files are further, independent checks. In some rows the earlier work covers the main part and ours adds detail.
 
@@ -181,6 +180,7 @@ At most, our Lean files are further, independent checks. In some rows the earlie
 | [2611.12951](https://arxiv.org/abs/2611.12951) Conjecture 4 1 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p04/work/p04/2611_12951_Conjecture_4_1_catalogue_2611_12951_01) | Written proof in the repository FlareZ123/sniper, 12 December 2026 (by AI agents, not in Lean): <https://github.com/FlareZ123/sniper/blob/main/problems/eulerian-average-eccentricity/im-results/maximal-separator-conjecture41-agent37.md> |
 | [2611.12951](https://arxiv.org/abs/2611.12951) Conjecture 5 1 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p04/work/p04/2611_12951_Conjecture_5_1_catalogue_2611_12951_02) | Written proof in the repository FlareZ123/sniper, 12 December 2026 (by AI agents, not in Lean): <https://github.com/FlareZ123/sniper/blob/main/problems/eulerian-average-eccentricity/im-results/directional-separator-conjecture51-agent37.md> |
 | [2611.21947](https://arxiv.org/abs/2611.21947) Problem 29 prob rectangles · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p08/work/p08/2611_21947_Problem_29_prob_rectangles_catalogue_2611_21947_29) | Seamons, Zenodo, 22 Dec 2026, <https://zenodo.org/records/25515240> ; also <https://github.com/aadrianvv/kiwi-math-slopdrop> |
+| [2611.21947](https://arxiv.org/abs/2611.21947) Problem 37 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p06/work/p06/2611_21947_Problem_37_catalogue_2611_21947_37_with_Problem_35_2611_21947_35) | Project Diderot, 'Discrete mathematics and number theory: Batch 29', result 1, 'The simplex is not extremal for enclosing parallelotopes', 27 November 2026, <https://projectdiderot.com/papers/312d9fd0-d54c-4df1-8808-d8f89816b46d> , already refutes both problems (Problem 35 in dimension 3, Problem 37 in every dimension n of at least 3 where n+1 admits a Hadamard matrix). Our example covers every dimension from 3 on and gives a larger ratio in dimension 3 (24/7). |
 | [2611.21947](https://arxiv.org/abs/2611.21947) Problem 7 i · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p01/work/p01/2611_21947_Problem_7_i_catalogue_2611_21947_07_tag_rad_sym) | aadrianvv/kiwi-math-slopdrop S0304, 'The Euclidean ball is not an optimal center of the real symmetric Banach-Mazur compactum', 2026-12-22, <https://github.com/aadrianvv/kiwi-math-slopdrop> (results/analysis-probability-and-optimization/s0304-banach-mazur-improved-centers/PROOF.md) |
 | [2611.26110](https://arxiv.org/abs/2611.26110) Conjecture 21 · [files](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p06/work/p06/2611_26110_Conjecture_21_catalogue_2611_26110_01) | Salem Levinstein, 'Proof of Snellman's Normalized-Volume Monotonicity Conjecture for Rank-Two Kozlov Polytopes', 26 Nov 2026, <https://zenodo.org/records/24553538> |
 
