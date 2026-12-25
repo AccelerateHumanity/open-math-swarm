@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.07255",
+   "label": "Conjecture 2",
+   "title": "Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming",
+   "url": "https://arxiv.org/abs/2612.07255",
+   "statement": "Notation: for g=(g_1,...,g_m) in R[x]=R[x_1,...,x_n], Q(g)=S+S g_1+...+S g_m with S the cone of sums of squares; Q_d(g) is the set of sums s_0+s_1 g_1+...+s_m g_m with s_i in S and deg(s_0)<=d, deg(s_i g_i)<=d; sosdeg_g(f)=min{d : f in Q_d(g)}. Q(g) is Archimedean if for every f in R[x] some natural number N has N-f in Q(g). Conjecture 2: Assume that g_1, g_2 in R[x] intersect transversally at z in R^n [g_1(z)=g_2(z)=0 with linearly independent gradients], that g_j(z)>0 for all j>2, and that Q(g)=Q(g_1,g_2,...) is Archimedean. Then sosdeg_g(g_1 g_2 + eps) = Theta(eps^(-1/4)) as eps -> 0.",
+   "known": "Lower bound Omega(eps^(-1/8)) for (1-x^2)(1-y^2)+eps on the square (Baldi-Slot, 2302.12558), improved to the sharp Omega(eps^(-1/4)) for this one example in 2610.24638 (Theorem 2.12, with Lean), whose Remark 2.13 cites the general conjecture. The authors say the upper bound O(eps^(-1/4)) follows from 2610.24638 and that the general lower bound is what is missing. Numerical support for five examples (quarter disc, square, two lenses).",
+   "why": "Unverified sketch for the lower bound: use a linear functional L = A*(evaluation at z) + A*(measures on the two boundary curves g_1=0 and g_2=0 near z) + tau*(interior measure of Jackson-kernel type concentrated at scale d^-2 around z) - c d^-4 * (mixed derivative at z in the directions dual to g_1, g_2). The first two parts vanish on g_1 g_2, the third costs O(tau d^-4), the last gains c d^-4. On squares the mixed derivative is controlled by Markov inequalities along the two curves; the terms with the second derivative of q need only tau=O(c^2/A), so small c wins. Work to do: Markov inequalities on curved boundary pieces, terms s_1 g_1 and s_2 g_2, n>2 by restricting to a surface. Warning: read literally the hypotheses constrain only the one point z, so the upper bound may fail when g_1 g_2 also vanishes at a degenerate boundary point elsewhere (cusp or tangency); test that first, it could refute the literal statement.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked. Hits: two closed issues (4303, 4304) of the GitHub repository FlareZ123/sniper work on Conjecture 1 of the paper, not on this one (only their titles were seen; no file on this conjecture was found by name in the repository). 2610.24638 proves only the square. No proof or refutation found.",
+   "tractability": 6,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21656",
+   "label": "Section 6.3, open question 4 (minimal configurations)",
+   "title": "Cycles of Arbitrary Period in Multidimensional Heterogeneous Hegselmann-Krause Dynamics",
+   "url": "https://arxiv.org/abs/2611.21656",
+   "statement": "Scalar heterogeneous Hegselmann-Krause model: n agents with real opinions x_i(t) and fixed radii rho_i>0; N_i(t)={j : |x_j(t)-x_i(t)|<=rho_i}; x_i(t+1) = average of x_j(t) over j in N_i(t), all agents simultaneously. Question: 'It remains open whether two distinct positive confidence radii suffice for periodic behavior in the scalar model, regardless of the number of agents', i.e. is there a nonconstant periodic trajectory in which the rho_i take only two distinct values?",
+   "known": "With one radius every trajectory freezes in finite time. Etesami and Touri (2610.20783) gave a scalar periodic orbit with 6 agents and three distinct radii. The present paper gets two radii only in dimension d>=3 with non-Euclidean norms.",
+   "why": "The scout already found an answer: YES, with 17 agents. Radius a=88841/10^6 for 15 agents and b=52647/10^5 for 2 agents. Three agents at 0 (radius a), eleven agents near 0.5506028 (radius a), one agent near 0.5730534 (radius b), one near 0.4403817 (radius b), one at 97663967/10^8 (radius a). The orbit has minimal period 47; the starting point was obtained by solving the linear fixed-point equation of the observed itinerary in exact rational arithmetic and then checking all 47 steps and all neighbourhoods exactly (Python Fractions; 47 distinct states, exact return). A random search of a few minutes found it. To do: independent check, a small Lean certificate (decide over rationals or an integer rescaling), and the fewest agents with two radii (smaller cases than 17 were not found, but the search was short).",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked. No hit for this paper number or for two radii; related papers 2610.03229, 2610.20783, 2610.37246 (bounded influence model, 53 agents) do not answer it. The paper is not in the batch itself: it is a follow-up of batch paper 2610.03229, whose own main open conjecture has been refuted for both models.",
+   "tractability": 10,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2611.21656",
+   "label": "Section 6.3, open question 1 (minimal configurations)",
+   "title": "Cycles of Arbitrary Period in Multidimensional Heterogeneous Hegselmann-Krause Dynamics",
+   "url": "https://arxiv.org/abs/2611.21656",
+   "statement": "Scalar heterogeneous Hegselmann-Krause model: n agents with real opinions x_i(t) and fixed radii rho_i>0; N_i(t)={j : |x_j(t)-x_i(t)|<=rho_i}; x_i(t+1) = average of x_j(t) over j in N_i(t), simultaneously for all i. Question: Can five agents exhibit a nonconstant periodic trajectory in the scalar heterogeneous HK model?",
+   "known": "Six agents suffice (Etesami-Touri, 2610.20783); n<=4 agents have no nonconstant periodic orbit in any dimension and norm; n<=3 always converge (this paper). Along a periodic orbit every vertex of the convex hull is occupied by a stationary agent, so at most three of five agents move.",
+   "why": "Our quick random search (48.7 million random configurations of five agents) found no nonconvergent orbit, so the answer is probably no, which would make the six-agent example minimal. With at most three moving agents there are few interaction digraphs; try a case analysis with a potential function, or an exact search over itineraries with linear programming, then an extremal argument for arbitrary periods. The authors' appendix does n=4 by hand. A positive answer would be a small rational certificate.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked. No tracker or GitHub hit for the paper; WebSearch on five agents and minimal number of agents returned only this paper and its predecessors.",
+   "tractability": 5,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.00549",
+   "label": "Conjecture 6.2 (with its matroid form, Conjecture 7.1)",
+   "title": "Negative Correlations for Forests and the q<1 Random Cluster Model",
+   "url": "https://arxiv.org/abs/2610.00549",
+   "statement": "Conjecture 6.2: Let G=(V,E) be a finite graph, and let a,b,c,d in V be distinct vertices. Under the arboreal gas measure with positive fugacity at each edge (a random forest F, i.e. acyclic edge set, chosen with probability proportional to the product of z_g over g in F, z_g>0), P(a<->b, c<->d) >= P(a<->b) P(c<->d), where u<->v means that u and v lie in the same tree of F. Conjecture 7.1 (generalisation): Let M=(E,B) be a finite matroid and e,f distinct elements of E, H=M-e-f, z_g>=0 weights on the elements of H, and A a random independent set of H chosen with probability proportional to the product of the z_g over g in A. Then Cov(1[e in cl_M(A)], 1[f in cl_M(A)]) >= 0.",
+   "known": "Proved for large fugacity. Coefficientwise nonnegativity of I11*I00-I10*I01 checked by the authors on 582 matroids (4050 marked pairs), among them S8, the Vamos matroid and small projective geometries. Related conjectures 7.1 and 7.7 in 2509.18788 were checked on K_n for n<=6.",
+   "why": "It would give supermultiplicativity of the two-point function and existence of inverse correlation lengths for the arboreal gas on Z^d. The coefficientwise form suggests an injection on pairs of independent sets with fixed union and intersection, or induction by deletion and contraction. Our own search: 1.44 million random matroids (sparse paving or representable over GF(2),GF(3),GF(5),GF(7)) on at most 9 elements with rank at most 4 and hill climbing on the weights, and 188 thousand random graphs with at most 7 vertices and 12 edges, for forests and for the random-cluster measure with 0<q<1: no violation. So aim at a proof, or at larger matroids for a counterexample to 7.1.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked, and GitHub search was partly rate limited. Hits: issue 4337 of Okidoki9903/unsolved-science lists the question as a new problem (title seen only); pull request 193393 of lefttosolve2/open-math-agents concerns edge correlation, a different statement (title seen only). WebSearch found no proof or counterexample.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2612.07255",
+   "label": "Formulas (9) and (10), conjectured in Problems 5 and 6",
+   "title": "Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming",
+   "url": "https://arxiv.org/abs/2612.07255",
+   "statement": "For w in N let f_w be the largest real t such that f-t = s_0 + sum_i s_i g_i with sums of squares s_i in R[x,y], deg(s_0)<=w and deg(s_i g_i)<=w. (9) For f=(1-x)(1-y) and g=(1-x,1+x,1-y,1+y): f_w = -beta^4 / ( (w-1)^2 ((w-1)^2-beta^2) ) with beta=sqrt(2)-1, for w>=3. (10) For f=(1-x^2)(1-y^2) and g=(1-x^2,1-y^2): f_w = -(alpha^4/4) / ( (w-c)^2 ((w-c)^2-alpha^2) ) with alpha=2(sqrt(2)-1), where c=1 for odd w and c=alpha for even w (for even w the formula is claimed from w=8 on).",
+   "known": "(9) matches SDP values in high precision for w=3,...,16 and (10) for w=3,...,21 (odd w, and even w>=8). The order w^-4 for (10) is proved in 2610.24638. For the univariate Stengle example the analogous closed form -1/(w(w-2)) is proved (Henrion 2026).",
+   "why": "Exact values for all w in a bivariate hierarchy would be rare. (10) for odd w is (9) at (w+1)/2 divided by 4, as the substitution u=2x^2-1, v=2y^2-1 suggests, so (9) is the core. Solve small w exactly over Q(sqrt 2), read off the optimal pseudo-moments and the kernel polynomials in the Chebyshev basis, guess them for general w and prove both bounds by trigonometric identities; beta=tan(pi/8) hints at a hidden 2x2 eigenvalue problem. Check the even case of (10) with care: the claim is only numerical.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked. No tracker or arXiv hit for the formulas; WebSearch returned only general papers on convergence rates. 2605.31169 (counterexample to the de Klerk-Laurent conjecture in dimension 8, extract seen) concerns another normalisation and does not settle it.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.37642",
+   "label": "Conjecture 1.4 (also Open Problem 7.1)",
+   "title": "Randomized versus deterministic optimization for convex and symmetric input classes",
+   "url": "https://arxiv.org/abs/2611.37642",
+   "statement": "Let D be a nonempty set, B(D) the bounded real functions on D with the sup norm, S(f)=sup_D f. For F in B(D), e_n^ran(S,F) is the infimum over randomized adaptive algorithms using n function values of the worst-case (over f in F) expected error for computing S(f). The Bernstein width b_k(F) is the supremum of all r>=0 for which some (k+1)-dimensional subspace V of B(D) has r*(unit ball of B(D) intersected with V) contained in F (0 if there is none). Conjecture 1.4: There are absolute constants c>0 and C in N such that for every nonempty, convex and symmetric class F in B(D) and all n in N, e_n^ran(S,F) >= (c/sqrt(n)) b_{Cn}(F).",
+   "known": "Proved with 1/n in place of 1/sqrt(n): e_n^ran >= (c_0/(4n)) b_{4n-1}(F) for n>=50, c_0=1/175. The factor 1/sqrt(n) cannot be improved (linear functions on the cube with l_1-bounded coefficients). The conjecture would make 3/2 the sharp exponent for the gain of randomization, up to a logarithm; versions with extra logarithms are said to be just as interesting.",
+   "why": "It suffices to treat F = unit ball of a (Cn+1)-dimensional subspace V of l_infinity. One needs a prior on V under which n measurements leave the sup norm uncertain by n^(-1/2). Try two priors that differ by a random sign pattern or by a shift along a maximal-volume (John/Lewis) basis instead of the uniform distribution on the ball, with a second-moment comparison; anti-concentration of the supremum of a Gaussian process should give a loss of sqrt(log n) at worst, which the authors would accept. A counterexample would be a space V whose sup norm is much easier to estimate than in l_1^d.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked, and the GitHub text search was rate limited. No tracker hit; WebSearch returned the paper itself and older work on adaption and randomization, no proof or counterexample.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.25104",
+   "label": "Conjecture 5.2 (2D-restricted cycling)",
+   "title": "Non-Acceleration of the Heavy-Ball Method in 1D",
+   "url": "https://arxiv.org/abs/2610.25104",
+   "statement": "Fix 0<mu<L. For parameters |beta|<1, 0<gamma<2(1+beta)/L, heavy-ball iterates x_{t+1}=x_t-gamma*grad f(x_t)+beta(x_t-x_{t-1}). It cycles in dimension d if for some differentiable, mu-strongly convex and L-smooth f on R^d and some start (x_0,x_1) the iterates are periodic with period K>=3 (not all points equal); Omega^(d) is the set of such (gamma,beta), and Omega is the union of Omega^(d) over d>=1. Omega_aug is the set of (gamma,beta) for which, for some K>=3 and some m coprime to K, heavy-ball cycles in R^2=C over the points 1, w^m, w^(2m), ..., w^((K-1)m), w=exp(2 pi i/K), for some such f. Conjecture 5.2: Omega_aug = Omega^(2), and Omega^(2) is a proper subset of Omega.",
+   "known": "Omega_aug is contained in Omega^(2) and in Omega; the paper proves that Omega_aug is strictly smaller than Omega with an exact example at kappa=mu/L=531/10^4, beta=4879/10^4, gamma=32829/12500 (L=1), where a 10-cycle in R^4 mixes the frequencies 2/10 and 3/10. Whether this parameter point also has a planar cycle is not decided. Dimension-free cycling is a linear program.",
+   "why": "A planar cycle is a finite set of interpolation inequalities: for fixed K the search is a nonconvex quadratic feasibility problem in 2K real variables. Attack the first equality with a counterexample: at parameter points just outside Omega_aug but inside Omega, look for planar K-cycles (K up to about 15) that mix two or three frequencies, by local optimisation from projected 4-dimensional cycles, also cycles on a line, then round to rationals. If they never appear, a proof has to use the cross terms of the Fourier expansion in the plane.",
+   "status_check": "Lookup prior.py (trackers, GitHub, local arXiv copy) and WebSearch on 2026-12-25; Zenodo, the Palomar registry and Semantic Scholar were blocked, and the GitHub text search was rate limited. Tracker hit: Papers With Lean lists the authors' own Lean code for the proved part; issue 23 of Okidoki9903/unsolved-science is a catalogue audit (title seen only). 2610.09912 (Two Answers on Heavy-Ball Dynamics) treats the dimension-free question; a text search in it for planar cycles found nothing that settles this.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "Read all 40 abstracts of the batch; ran the statement extraction on all 40 papers; opened passages of about 12 in the text (2612.07255, 2610.00549, 2610.25104, 2611.37642, 2610.39051, 2610.03229, 2611.37540, 2611.22598, 2611.25882 and the follow-ups 2611.21656, 2610.24638, 2612.16407). Dropped as already settled: diagonal Fasi-Higham positivity (2610.39051, proved in 2612.16407) and convergence of the bounded influence Hegselmann-Krause model (2610.03229, refuted in 2610.37246). The question of two confidence radii (2611.21656) was answered during scouting by an exactly checked 17-agent orbit of period 47. Not reachable: Zenodo, Palomar registry, Semantic Scholar; GitHub search was often rate limited."
+}

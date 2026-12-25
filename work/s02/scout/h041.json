@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.27229",
+   "label": "Conjecture 1.2 (Linero Bas and Munoz Guillermo, Mathematics 9 (2021) 452, section 6); Problem 1",
+   "title": "Connected ω-limit sets of Cournot maps: periodic orbits, realization and almost every point",
+   "url": "https://arxiv.org/abs/2610.27229",
+   "statement": "Let I=[0,1]. A Cournot map is F: I^2 -> I^2, F(x,y)=(f_2(y), f_1(x)), with f_1, f_2: I -> I continuous. For a continuous map G and a point z, ω_G(z) is the set of accumulation points of the sequence G^n(z). Conjecture: for every Cournot map F and every z in I^2, ω_F(z) is connected if and only if (C1) π_1(ω_F(z)) and π_2(ω_F(z)) are connected, and (C2) ω_{F^2}(z) ∩ ω_{F^2}(F(z)) is nonempty. ('Only if' is a theorem; 'if' is known when ω_F(z) has nonempty interior.)",
+   "known": "'If' is proved when ω_F(z) has nonempty interior (2021); in this paper when ω_{f2 f1}(x) or ω_{f1 f2}(y) is finite, and for Lebesgue almost every z when f2∘f1 is metrically regular. Open for infinite nowhere dense sets.",
+   "why": "It appears FALSE, with an explicit counterexample found while scouting (to be re-checked and formalised). Take f_1=id, f_2=T the tent map, F(x,y)=(T(y),x), so F^2=T×T. For a in {0,1}^N let x(a) be the point with tent itinerary a (0=[0,1/2], 1=[1/2,1]; x(σa)=T x(a)), and let c(a) be the bitwise complement. Put A={(x(a),x(c(a)))}. The only identifications of x are w010^∞ ~ w110^∞, and their complements end in 01^∞, which are not identified; so a -> (x(a),x(c(a))) is injective and A is a Cantor set with π_1(A)=I. Choose a with dense shift orbit and z=(x(a),x(c(a))): ω_{F^2}(z)=A, ω_{F^2}(F(z))=F(A)=B and ω_F(z)=A∪B. (C1): π_1(A)=I and π_2(B)=I. (C2): (2/3,0) lies in A (a=1^∞) and equals F(0,2/3) with (0,2/3) in A (a=0^∞). But A∪B is a union of two closed totally disconnected sets, hence totally disconnected and not connected. Exact rational check with cylinders of length n: the components of the cover of A∪B by cylinder boxes have maximal diameter 3/4, 3/8, 3/16, ..., 0.0117 for n=3..9 (505 components at n=9). Next step: ask which nowhere dense sets occur (question of Balibrea, Linero and Canovas) and which condition replaces (C2).",
+   "status_check": "Read the paper's statement and its open-problem section. prior.py: no tracker hit; one GitHub issue, the-omega-institute/trureturing 26272 (3 Nov 2026), is a preregistered attempt on Problem 2 (the letter H), not on this conjecture; I saw only its title. A clone of that repository's current main branch contains no file mentioning Cournot or 2610.27229. Web searches for a proof or a counterexample found only the paper itself. Sources not reachable: Zenodo, Palomar registry, Semantic Scholar; the GitHub issue search was rate-limited for most of the run, so GitHub coverage is partial and should be repeated.",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2610.17442",
+   "label": "Conjecture (Tunçel, 1995), exact form without the constant factor",
+   "title": "Spectral Self-Concordant Barriers: A Proof of a Conjecture by Tunçel",
+   "url": "https://arxiv.org/abs/2610.17442",
+   "statement": "Let Q ⊆ R^n be open, convex and invariant under coordinate permutations. A convex C^3 function f: Q -> R is a ϑ-self-concordant barrier if for all x in Q and h: |D^3f(x)[h,h,h]| ≤ 2 (D^2f(x)[h,h])^{3/2}, |Df(x)[h]| ≤ sqrt(ϑ) (D^2f(x)[h,h])^{1/2}, and f(x_r) -> +∞ whenever x_r tends to a boundary point of Q. Conjecture: a symmetric (permutation-invariant) function f is a self-concordant barrier if and only if F = f∘λ is one on {X in S^n : λ(X) in Q}, where λ(X) is the vector of eigenvalues of the real symmetric matrix X. The part still open is the exact 'only if': does F satisfy the self-concordance inequality with the same constant 2 (or at least after scaling by an absolute constant independent of ϑ)?",
+   "known": "The paper proves the statement only up to scaling: O^2·F is an O^2ϑ-self-concordant barrier with O = 8 max{1+3ϑ, 12}, which depends on ϑ. Earlier: separable f (Peña-Sendov, with an absolute constant, 484 according to a search extract) and n=2 (constant 2(1+3ϑ), according to a search extract).",
+   "why": "The exact constant looks right and reachable. Scouting computation: for f even in one variable t, F(v)=f(|v|) reduces to |p-q| ≤ t·sqrt(p)·q with p=f''(t), q=f'(t)/t = mean of f'' on [0,t]; since p^{-1/2} is 1-Lipschitz this holds, with equality in the extreme case, which gives exactly the constant 2. For general n, D^2F[H,H]=D^2f[h,h]+2Σ_{i<j} g_ij H_ij^2 with g_ij=(f_i-f_j)/(x_i-x_j), each g_ij being an average of D^2f over the segment from x to its transposed point; bound the derivative of g_ij in the same way and treat the triple term H_12 H_13 H_23 separately. A short numerical search over f = -Σ c log(1-a·x) summed over S_2- and S_3-orbits gave a supremum of 1 for the normalised ratio (n=2, n=3), apart from a few values I attribute to rounding (near-zero denominators); for purely off-diagonal H at n=3 the best credible value was about 0.4. First prove n=2 with constant 2, then n=3 (all terms of the third derivative involve at most three indices); in parallel search for a counterexample among barriers that are not sums of logarithms of affine functions.",
+   "status_check": "Read the introduction, the definitions and the main theorem's constant. prior.py (partly rate-limited): nothing. Web searches for an exact-constant version or a counterexample found only this paper and the earlier partial results. Caveat: the authors regard their theorem as a full solution of the conjecture, so the target must be presented as the sharp version. Sources not reachable: Zenodo, Palomar registry, Semantic Scholar; the GitHub issue search was rate-limited for most of the run, so GitHub coverage is partial and should be repeated.",
+   "tractability": 4.5,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.38374",
+   "label": "Open questions, first item (section 6)",
+   "title": "A five-species counterexample to the Hofbauer--Kon--Saito conjecture on qualitative permanence",
+   "url": "https://arxiv.org/abs/2610.38374",
+   "statement": "For a real n×n matrix A with negative diagonal, call A qualitatively permanent if for every matrix B with the same sign pattern and every r in R^n for which r+Bx*=0 has a solution x*>0, the system x_i' = x_i(r_i + Σ_j b_ij x_j) is permanent (there is δ>0 with δ ≤ liminf x_i(t) ≤ limsup x_i(t) ≤ 1/δ for all i and every solution starting in the open positive orthant). (C1): every cycle product a_{i1 i2}a_{i2 i3}...a_{ik i1} over k≥2 distinct indices is ≤ 0. (C2): every negative cycle contains exactly one negative entry. Sign patterns (rows separated by /): M1 = -++00/--0+0/-0-00/000--/0+00-; M2 = -++00/0-++0/-0-00/000--/0+00-; M3 = -++00/0-00-/-0--0/00+-0/+000-; M4 = -0+00/0-++0/-0-++/0-0-0/00-0-. Question: for n ≥ 6, does every pattern that satisfies (C1) and (C2) but is not qualitatively permanent contain one of M1,...,M4 (after relabelling, as a subpattern)?",
+   "known": "(C1) and (C2) are necessary; they are sufficient for n ≤ 3 (2008) and n = 4 (announced, computer-assisted). For n = 5 a pattern satisfying them fails exactly when it contains one of M1..M4 (computer-assisted, companion paper announced). M1..M4 have only 3-cycles, no nonzero cycle of length 4 or 5.",
+   "why": "The likely answer is no: lengthen the feedback loop to a 4-cycle with one negative entry, attach predator-prey links as in M1, M3 and M4, and search n=6 and n=7 magnitudes and growth rates for an attracting heteroclinic cycle. The authors suggest that longer loops may give new motifs. The paper gives an exact rational certificate scheme (invasion rates, Volterra-Lyapunov certificates for the connections, a vector q>0 with Cq<0 for the characteristic matrix C) that would verify a new example. Attack: enumerate motif-free patterns with 7 to 9 off-diagonal entries containing a 4-cycle, filter cyclic support sequences by signs, optimise magnitudes, minimise the pattern. Containment-freeness is a finite check. M2..M4 were transcribed from extracted text; compare them with the PDF before use.",
+   "status_check": "Read the relevant sections of the text. prior.py (partly rate-limited): no hit on this question. Web search found the paper and arXiv 2611.26473 (Preventing cycles in Lotka-Volterra systems); its extracted statements give diagonal-dominance conditions that exclude cycles and do not address the motifs. The companion paper was not found. Sources not reachable: Zenodo, Palomar registry, Semantic Scholar; the GitHub issue search was rate-limited for most of the run, so GitHub coverage is partial and should be repeated.",
+   "tractability": 5.5,
+   "interest": 5.5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2610.26546",
+   "label": "Section 5.2, central question (continuous-time part)",
+   "title": "On the Nonoccurrence of Gradient Restart in Nesterov Accelerated Gradient Method",
+   "url": "https://arxiv.org/abs/2610.26546",
+   "statement": "Let f: R^n -> R be μ-strongly convex and C^1 with L-Lipschitz gradient, with minimiser x*. The gradient-restarted flow from x_0 solves X'' + (3/t)X' + ∇f(X) = 0 with X(0)=x_0, X'(0)=0, until the first time T>0 after which <∇f(X),X'> would become positive; it is then restarted from X(T) with zero velocity and t reset to 0, and so on. Question (made precise from the paper's wording 'global or local linear convergence guarantees for Lebesgue-almost every initial point'): is it true that for every such f and Lebesgue-almost every x_0 there are constants C, c > 0 with f(X(t)) - f(x*) ≤ C e^{-ct} for all t ≥ 0?",
+   "known": "The paper constructs a smooth strongly convex f on R^2 and one x_0 for which restart never occurs and the gap is asymptotic to 1/(πt^3), so linear convergence can fail at single points. According to a search extract, arXiv 2401.07672 proves linear convergence of the restarted flow for quadratic objectives.",
+   "why": "In an isotropic quadratic region a trajectory avoids restart only if its two Bessel components balance exactly, a codimension-2 condition, so a C^2 minimum suggests a positive answer. The class only demands a Lipschitz gradient, so a function homogeneous of degree 2 near its minimum is allowed; there the restart map acts on directions and a counterexample needs an attracting direction where no restart occurs, or a non-integrable restart time. Attack: n=2, f homogeneous of degree 2, study the circle map numerically, then either build an open set of bad starting points or prove finite average restart time. The source states a theme rather than a sharp conjecture, so a negative answer (one f with a positive-measure bad set) would be the clearest outcome.",
+   "status_check": "Read sections 1 and 5 in part. Web search for the almost-every version found no resolution, only this paper, arXiv 2401.07672 and the original Su-Boyd-Candes paper. prior.py (partly rate-limited): no relevant hit. Sources not reachable: Zenodo, Palomar registry, Semantic Scholar; the GitHub issue search was rate-limited for most of the run, so GitHub coverage is partial and should be repeated.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "40 abstracts; read the extracted statements of all 40 papers; opened passages of the text of about 15 papers (none read in full)"
+}

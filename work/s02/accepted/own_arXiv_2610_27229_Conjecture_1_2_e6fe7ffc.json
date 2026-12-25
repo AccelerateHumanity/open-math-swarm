@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2610.27229, Conjecture 1.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc (17s)\nwarning: Swarm/Cown_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc:irArts\nwarning: Swarm/Cown_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (f₁ f₂ : unitInterval.Elem → unitInterval.Elem),\\n  Continuous f₁ →\\n    Continuous f₂ →\\n      ∀ (z : Prod unitInterval.Elem unitInterval.Elem),\\n        Iff (IsConnected (Swarm.omegaSet (Swarm.cournot f₁ f₂) z))\\n          (And\\n            (And (IsConnected (Set.image Prod.fst (Swarm.omegaSet (Swarm.cournot f₁ f₂) z)))\\n              (IsConnected (Set.image Prod.snd (Swarm.omegaSet (Swarm.cournot f₁ f₂) z))))\\n            (Set.instMin.min (Swarm.omegaSet (Nat.iterate (Swarm.cournot f₁ f₂) 2) z)\\n                (Swarm.omegaSet (Nat.iterate (Swarm.cournot f₁ f₂) 2) (Swarm.cournot f₁ f₂ z))).Nonempty)\",\"Swarm.omegaSet : {X : Type u_1} → [TopologicalSpace X] → (X → X) → X → Set X := fun {X} [TopologicalSpace X] G z => { Mem := fun w => MapClusterPt w Filter.atTop fun n => Nat.iterate G n z }\",\"Swarm.cournot : (unitInterval.Elem → unitInterval.Elem) →\\n  (unitInterval.Elem → unitInterval.Elem) →\\n    Prod unitInterval.Elem unitInterval.Elem → Prod unitInterval.Elem unitInterval.Elem := fun f₁ f₂ z => { fst := f₂ z.snd, snd := f₁ z.fst }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (f₁ f₂ : unitInterval.Elem → unitInterval.Elem),\n  Continuous f₁ →\n    Continuous f₂ →\n      ∀ (z : Prod unitInterval.Elem unitInterval.Elem),\n        Iff (IsConnected (Swarm.omegaSet (Swarm.cournot f₁ f₂) z))\n          (And\n            (And (IsConnected (Set.image Prod.fst (Swarm.omegaSet (Swarm.cournot f₁ f₂) z)))\n              (IsConnected (Set.image Prod.snd (Swarm.omegaSet (Swarm.cournot f₁ f₂) z))))\n            (Set.instMin.min (Swarm.omegaSet (Nat.iterate (Swarm.cournot f₁ f₂) 2) z)\n                (Swarm.omegaSet (Nat.iterate (Swarm.cournot f₁ f₂) 2) (Swarm.cournot f₁ f₂ z))).Nonempty)",
+   "Swarm.omegaSet : {X : Type u_1} → [TopologicalSpace X] → (X → X) → X → Set X := fun {X} [TopologicalSpace X] G z => { Mem := fun w => MapClusterPt w Filter.atTop fun n => Nat.iterate G n z }",
+   "Swarm.cournot : (unitInterval.Elem → unitInterval.Elem) →\n  (unitInterval.Elem → unitInterval.Elem) →\n    Prod unitInterval.Elem unitInterval.Elem → Prod unitInterval.Elem unitInterval.Elem := fun f₁ f₂ z => { fst := f₂ z.snd, snd := f₁ z.fst }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
