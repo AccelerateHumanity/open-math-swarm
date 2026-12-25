@@ -1,0 +1,55 @@
+{
+ "problems": [
+  {
+   "file": "GreensOpenProblems/13.lean",
+   "target": "Green13.green_13.variants.symmetricColouringConjecture",
+   "verdict": "solved_in_literature",
+   "tractability": 9,
+   "confidence": 0.96,
+   "summary": "TRUE, settled by the Davis project: for fixed H>=3 and large N, [1,N] has a colouring with at most exp(C log N/log log N) colours in which any progression u+jd (0<=j<=H, d!=0) has at most one repeated pair among its terms in [1,N]. H=3 gives the target. We checked the written colouring proof line by line and found no gap. Our bridge file (compiles, no sorry) proves in Lean that their ColoringTheorem, taken as a hypothesis, implies this exact formal target. We did not build their Lean code (text scan only: no sorry or axioms), and the project reports no independent review. Zenodo, Palomar, the project site and citation lists could not be opened; some GitHub searches were rate limited.",
+   "lean_status": "draft",
+   "lean_path": "/home/user/open-math-swarm/work/q02/lean/GreensOpenProblems_13/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/13.md",
+   "references": [
+    "C. Davis project, github.com/1337isnot1337/solved-conjectures, commit af4504cd, results/ruzsa-uniform-progressions (coloring.md, density.md) and lean/Conjectures/RuzsaUniform.lean, 13 Dec 2026",
+    "Deng, Tidor, Zhao, Uniform sets with few progressions via colourings, arXiv:2307.06914, Theorem 1.7",
+    "Shi, Dong, arXiv:2607.20752 (earlier exponent-5 bound)"
+   ],
+   "next_step": "Independently rebuild Conjectures.RuzsaUniform and combine it with the conditional bridge file; link the external Lean proof upstream and update the research-open tag."
+  },
+  {
+   "file": "GreensOpenProblems/13.lean",
+   "target": "Green13.green_13",
+   "verdict": "solved_in_literature",
+   "tractability": 9,
+   "confidence": 0.95,
+   "summary": "The formal statement ManyFourAPs 100 is FALSE. The Davis project's colouring theorem proves the Deng-Tidor-Zhao colouring conjecture, whose Theorem 1.7 then rules out every exponent; the project also gives a direct proof with 4-AP density at most alpha^(c log log(1/alpha)). We checked the colouring proof line by line; we read the direct density proof but did not check it line by line. Our bridge file (compiles, no sorry) proves in Lean that the project's final statement RuzsaProblem, taken as a hypothesis, implies the negation of this exact formal target. We did not build their Lean code (text scan only: no sorry or axioms), and the project reports no independent review. Zenodo, Palomar, the project site and citation lists could not be opened; some GitHub searches were rate limited.",
+   "lean_status": "draft",
+   "lean_path": "/home/user/open-math-swarm/work/q02/lean/GreensOpenProblems_13/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/13.md",
+   "references": [
+    "C. Davis project, github.com/1337isnot1337/solved-conjectures, commit af4504cd, results/ruzsa-uniform-progressions (coloring.md, density.md) and lean/Conjectures/RuzsaUniform.lean, 13 Dec 2026",
+    "Deng, Tidor, Zhao, Uniform sets with few progressions via colourings, arXiv:2307.06914, Theorem 1.7",
+    "Shi, Dong, arXiv:2607.20752 (earlier exponent-5 bound)"
+   ],
+   "next_step": "Independently rebuild Conjectures.RuzsaUniform and combine it with the conditional bridge file; link the external Lean proof upstream and update the research-open tag."
+  },
+  {
+   "file": "GreensOpenProblems/13.lean",
+   "target": "Green13.green_13.variants.some_exponent",
+   "verdict": "solved_in_literature",
+   "tractability": 9,
+   "confidence": 0.95,
+   "summary": "The formal statement (some real C has ManyFourAPs C) is FALSE, by the same results as green_13: for every exponent b and all small alpha there are Fourier-uniform sets of density alpha with 4-AP density below alpha^b. We checked the colouring proof line by line and rely on Deng-Tidor-Zhao Theorem 1.7 for the transfer. Our bridge file (compiles, no sorry) proves in Lean that the project's final statement RuzsaProblem, taken as a hypothesis, implies the negation of this exact formal target. We did not build their Lean code (text scan only: no sorry or axioms), and the project reports no independent review. Zenodo, Palomar, the project site and citation lists could not be opened; some GitHub searches were rate limited.",
+   "lean_status": "draft",
+   "lean_path": "/home/user/open-math-swarm/work/q02/lean/GreensOpenProblems_13/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/13.md",
+   "references": [
+    "C. Davis project, github.com/1337isnot1337/solved-conjectures, commit af4504cd, results/ruzsa-uniform-progressions (coloring.md, density.md) and lean/Conjectures/RuzsaUniform.lean, 13 Dec 2026",
+    "Deng, Tidor, Zhao, Uniform sets with few progressions via colourings, arXiv:2307.06914, Theorem 1.7",
+    "Shi, Dong, arXiv:2607.20752 (earlier exponent-5 bound)"
+   ],
+   "next_step": "Independently rebuild Conjectures.RuzsaUniform and combine it with the conditional bridge file; link the external Lean proof upstream and update the research-open tag."
+  }
+ ]
+}
