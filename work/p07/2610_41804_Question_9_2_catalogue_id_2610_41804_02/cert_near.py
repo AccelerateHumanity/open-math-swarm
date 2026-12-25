@@ -42,14 +42,14 @@ def Mser(s,R,B,n):   # circle mean of rho^s, as series in x
     for k in range(n-1):
         M.append(mul(zs,w,k)/(k+1)); w.append(s*(s-1)*mul(zx,M,k)/(k+1))
     return M
-X0=arb(-7); NS=370   # x from -7 to 11.5
-def start(a):   # enclosure at r=e^{-7}
+X0=arb(-10); NS=490   # x from -10 to 14.5
+def start(a):   # enclosure at r=e^{-10}
     r=X0.exp(); vl=a-a**4*r**3/12
     Jb=lambda v,kk: v*v*(r**2/2-r**3+kk)
     lo=Jb(vl,arb(15)/8*r**4-arb(7)/2*r**5); hi=Jb(a,arb(15)/8*r**4)
     return hull(vl,a),hull(lo,hi)
 def run(a,specs=None):
-    """specs: list of ('E',p) or ('D',q); returns final state and integrals over [e^-7,R0]"""
+    """specs: list of ('E',p) or ('D',q); returns final state and integrals over [e^-10,R0]"""
     v,J=start(a); I=[arb(0)]*len(specs or [])
     for j in range(NS):
         x=X0+H*j; R=x.exp(); Rb=hull(R,(x+H).exp())
@@ -98,16 +98,18 @@ if __name__=='__main__':
     t0=(1+2*R).log()/2
     for (typ,e,s),i in zip(specs,I):
         e_=arb(e);s_=arb(s)
-        # head 0<r<e^-7 : t<=r, rho^s-mean <= cosh^{|s|}, |psi'|<= a^4 t^2 ; crude upper bounds
+        # head 0<r<e^-10 : t<=r, rho^s-mean <= cosh^{|s|}, |psi'|<= a^4 t^2 ; crude upper bounds
         hd=(1+r)*2*r*r*((a.upper()**4*r*r)**e_ if typ=='E' else a.upper()**e_)
         # tail: sinh>=e^t/2*(1-e^{-2t0}); |psi'|=(J/sinh)^2; psi<=Jinf^2/r, r>=e^{2t}/2*(1-e^{-2t0}); mean<=e^{|s|t}
         q0=1-1/(1+2*R); dec=2*e_-1-abs(s_)
         tl=((2*Ji/q0)**(2*e_) if typ=='E' else (2*Ji*Ji/q0)**e_)*(-dec*t0).exp()/dec
-        out.append(i+hull(arb(0),hd.upper())+hull(arb(0),tl.upper()))
+        # lower tail bound for E: J>=J(R0), sinh<=e^t/2, mean of rho^s >= 4^{-|s|}e^{|s|t} (Jensen; s<=0 for E)
+        lw=((2*J)**(2*e_)/2*q0*4**(-abs(s_))*(-dec*t0).exp()/dec).lower() if typ=='E' else arb(0)
+        out.append(i+hull(arb(0),hd.upper())+hull(lw,(tl/2).upper()))
     for q,o in zip(specs,out): print(q,o)
     I0=out[0]; print('I_* via E',out[0],' via D',out[7])
-    S=(2*arb.pi()*out[0])**(arb(1)/3); print('S=s(3/2) in',S)
-    tw=(2*arb.pi()).log()
+    S=(4*arb.pi()**2*out[0])**(arb(1)/3); print('S=s(3/2) in',S)
+    tw=(4*arb.pi()**2).log()
     n1=[None]+[(tw+out[i].log())/arb(pr[i+1]) for i in range(6)]
     n2=[(tw+out[6+i].log())/arb(qr[i]) for i in range(7)]
     lS=n1[1]-n2[1]

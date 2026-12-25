@@ -1,0 +1,20 @@
+{
+ "statement": "For n > 5, the binary numerator num_B(n,x) = G_B(n,x)^{-1} * sum over partitions lambda of n into powers of 2 of prod_{i=2^k} (1+x^i)^(floor(n/i)-m_lambda(i)) is unimodal (G_B is the gcd of the summands; it equals 1).",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Proved for all n >= 0; see writeup.md. Log-concavity is not proved.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2605_21718_Conjecture_6_1ca2d6c8",
+ "lean_mode": "proof",
+ "lean_path": "work/p07/2605_21718_Conjecture_6_catalogue_2605_21718_06/solution.lean",
+ "writeup_path": "work/p07/2605_21718_Conjecture_6_catalogue_2605_21718_06/writeup.md",
+ "references": [
+  "arXiv:2605.21718",
+  "arXiv:2605.10512",
+  "H. Nomura and contributors, https://github.com/porarrirr/bbfm7-research (BBFM/Binary/AllUnimodal.lean, theorem binary_numerator_unimodal, n >= 2; state of 7 December 2026), with the paper \"Log-concavity of binary-partition numerators\" in the same repository",
+  "Zenodo record 24808548, \"Coefficient shape in reciprocal subsum polynomials\" (seen only as a search extract; also claims unimodality for every N >= 2)"
+ ],
+ "original_verdict": "claimed_proof",
+ "prior_art_correction": "Unimodality for every n >= 2 was proved earlier in Lean in H. Nomura and contributors, https://github.com/porarrirr/bbfm7-research (BBFM/Binary/AllUnimodal.lean, theorem binary_numerator_unimodal, n >= 2; state of 7 December 2026), with the paper \"Log-concavity of binary-partition numerators\" in the same repository, which also reports log-concavity for n >= 6. Ours is an independent second proof accepted by our checker. Do not claim novelty."
+}
