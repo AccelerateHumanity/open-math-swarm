@@ -47,5 +47,6 @@ int main(int c,char**v){n=atoi(v[1]);rng.seed(atoi(v[2]));double T0=atof(v[3]);
    } else { auto&d=cur[rng()%cur.size()]; int md=rng()%3; if(md==0){int a=rng()%n,b=rng()%n;if(a==b)continue;for(int r:d.o){int f=0;for(int y:P[r]){if(y==a){f=1;break;}if(y==b)break;}if(f||rng()%4==0)s.o.push_back(r);}}
      else {double keep=0.2+0.75*(rng()%1000)/1000.;for(int r:d.o)if((rng()%1000)/1000.<keep)s.o.push_back(r);} }
    if(s.o.empty())continue; extend(s,K); consider(s);}
+  sort(cur.begin(),cur.end(),[](const S&a,const S&b){return a.o.size()<b.o.size();}); for(size_t i=0;i<cur.size();i++){printf("POOL %zu",cur[i].o.size());for(int r:cur[i].o){printf(" ");for(int x:P[r])printf("%d",x);}puts("");}
  printf("hist n=%d target=%d:",n,target);int k=0;for(auto&h:hist)if(k++<12)printf(" %d:%ld",h.first,h.second);puts("");
 }

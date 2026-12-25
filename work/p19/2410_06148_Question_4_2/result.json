@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2410.06148, Question 4.2: is there a universal constant alpha < 2 such that for every graph H on n vertices with maximum degree Delta and every balanced colouring c : E(K_n) -> {-1,+1} some copy H' of H in K_n satisfies |c(H')| <= alpha Delta?",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Yes, with alpha = 2 - 10^-4. Suppose |c(f)| > alpha Delta for all embeddings f. Then some transposition (uv) flips the sign of c(f); such a critical f is nearly extremal. Comparing the six arrangements of the images of u, v and any third vertex w shows that every vertex w of H is almost monochromatic under f. (A) 2 <= Delta < 10^4: integrality gives |c| >= 2 Delta, equality holds everywhere, all edges of H are red under f, so n Delta/2 = 2 Delta and n = 4, contradicting n >= 2 Delta + 2. (B) Delta = 1: re-matching up to four edges forces the colouring to be c(xy) = +-g(x)g(y) (two cliques), and balance plus parity contradict this. (C) Delta >= 5000: fix a host vertex a with at least (n-1)/6 edges of each colour and x in V(H). All embeddings with f(x) = a and a non-negligible number of both colours at x have the same sign of c, since none is critical. But the mean of c given r red edges at x is a quadratic polynomial in r, whose mean over the hypergeometric r has absolute value < 1.5 Delta and is a convex combination of values at four integers r in the middle range, all > alpha Delta in the same sign: contradiction. Fully formalized in Lean and accepted by the checker.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2410_06148_Question_4_2_534fab1c",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2410_06148_Question_4_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2410_06148_Question_4_2/writeup.md",
+ "next_step": "Repeat the GitHub search (open-math-agents and others) when the rate limit allows, since nearly all queries were refused; Zenodo, Palomar and Semantic Scholar were unreachable. Compare the Lean Statement with the paper. Optionally find the optimal alpha.",
+ "references": [
+  "L. Hollom, A. Mond, J. Portier, Almost colour-balanced spanning forests in complete graphs, arXiv:2410.06148",
+  "Hogan, Scott, Tsarev, Colour-balanced subgraphs, arXiv:2604.09449 (abstract/introduction read)",
+  "Banerjee, Hollom, Uniformly balanced H-factors in multicoloured complete graphs, arXiv:2601.18789 (search extracts only)"
+ ]
+}

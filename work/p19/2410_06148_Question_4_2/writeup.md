@@ -2,7 +2,7 @@
 
 **Source.** L. Hollom, A. Mond, J. Portier, *Almost colour-balanced spanning forests in complete graphs*, arXiv:2410.06148, Question 4.2.
 
-**Statement.** Let H be a graph on n vertices with maximum degree Delta and let c : E(K_n) -> {-1,+1} be balanced (its values sum to 0). Is there a copy H' of H in K_n with |c(H')| <= alpha Delta, for some universal constant alpha < 2? (The paper prints "c(F') <= alpha Delta"; without the absolute value this is trivial, since a random copy has mean 0. The paper's preceding sentence has |c(H')| <= Delta + delta <= 2 Delta.)
+**Statement.** Let H be a graph on n vertices with maximum degree Delta and let c : E(K_n) -> {-1,+1} be balanced (its values sum to 0). Is there a copy H' of H in K_n with |c(H')| <= alpha Delta, for some universal constant alpha < 2? (In display (4.2) the paper writes F' for H'. It notes just before the question that |c(H')| <= Delta + delta <= 2 Delta is always attainable.)
 
 **Verdict.** Yes. The proof below gives alpha = 2 - 10^{-4}; no attempt was made to optimise.
 
@@ -122,6 +122,8 @@ Parts A, B, C together (Delta = 0 is trivial) prove the statement with alpha = 2
 - `check_exact.py` (SAT, all 2-colourings, balanced or not): for all regular H with Delta >= 2 on 6 and 7 vertices and all 2-regular H on 8 vertices no colouring has copies of both signs and all |c| >= 2 Delta (Part A). For Delta = 1 the solutions on 4 and 8 vertices (6 and 112) are all of the form c(zz') = +-g(z)g(z'), as in B2, and there are none on 6.
 - `check_mean.py`: the formula for Q(r) in C4 agrees with brute force on random small instances.
 
+- `solution.lean`: complete formal proof (Lean 4 with Mathlib), accepted by the project's checker, id `own_arXiv_2410_06148_Question_4_2_534fab1c`; axioms used: propext, Classical.choice, Quot.sound. It follows the argument above, with alpha = 19999/10000; it treats Delta < 5000 exactly and Delta >= 5000 by averaging.
+
 ## Prior art, and what could not be searched
 
-No settlement was found. arXiv:2604.09449 and arXiv:2601.18789 are related but, as far as could be seen from search extracts and an earlier full-text search, do not contain this. The case Delta = 1 (perfect matchings) is close to known results on zero-sum perfect matchings; the proof in Part B is self-contained. GitHub search was rate-limited during this work, and Zenodo, the Palomar registry and Semantic Scholar could not be opened.
+No settlement was found in three web searches. The abstract and introduction of arXiv:2604.09449 (Hogan, Scott, Tsarev) give O(Delta^2 k^2 log 2Delta) for general H, which does not give a constant below 2; arXiv:2601.18789 (Banerjee, Hollom) is about H-factors (seen in search extracts only). The case Delta = 1 (perfect matchings) is close to known results on zero-sum perfect matchings; the proof in Part B is self-contained. GitHub search was almost entirely refused (rate limit): the one query that worked found only an issue whose title concerns the forest bound Delta/2 + 18, and that issue was not opened. Zenodo, the Palomar registry and Semantic Scholar could not be opened. So an independent earlier answer cannot be excluded.

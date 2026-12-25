@@ -1,0 +1,13 @@
+{
+ "statement": "Gil-Lopez-Weiner, arXiv:2311.18227v3, Conjecture 1: with S_{n,k}^{a<n}(1324) the 1324-avoiding permutations s of [n] with s^{-1}(n)-s^{-1}(a)=k and all b<a to the right of n, T_{a,k}(x)=sum_n |S_{n,k}^{a<n}(1324)| x^n, T_{a,0}(x)=|S_{a-1}(1324)| x^a, and f(x)=T_{1,1}(x)/x, one has sum_{j=0}^k (-1)^j C(k,j) f(x)^j T_{a,k-j}(x)=0 for all k>=a>=1 (form (i); the paper states (ii) and (iii) as equivalent).",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": false,
+ "summary": "Settled before this run: the-omega-institute/trureturing pull request 38867 by GitHub user ElonSG, 'Prove Gil-Lopez-Weiner Conjecture 1(i)', merged 2026-12-03, contains a Lean 4 proof (theorem GilLopezWeiner.gilLopezWeinerConjectureOne, statement GilLopezWeiner.ConjectureOne). We read the statement, the final assembly and the main parts of the source and re-derived the argument by hand; we did not compile their code. That it compiles with only the standard axioms is their report. Our check.py independently confirms the underlying counting identity and Conjecture 1(i) for all coefficients up to n=9. No proof of our own is claimed.",
+ "lean_status": "none",
+ "references": [
+  "https://arxiv.org/abs/2311.18227",
+  "https://github.com/the-omega-institute/trureturing/pull/38867",
+  "https://github.com/the-omega-institute/trureturing/issues/38820"
+ ]
+}

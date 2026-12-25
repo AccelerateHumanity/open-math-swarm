@@ -2269,8 +2269,7 @@ open Classical in
 /-- Question 4.2 of L. Hollom, A. Mond, J. Portier, "Almost colour-balanced spanning forests in complete graphs"
 (arXiv:2410.06148), answered in the affirmative: there is a universal constant `α < 2` such that for every graph `H`
 on `n` vertices with maximum degree `Δ` and every balanced colouring `c : E(K_n) → {-1, +1}` there is a copy `H'` of
-`H` in `K_n` with `|c(H')| ≤ α Δ`. (The paper prints `c(F') ≤ α Δ`; the absolute value is what is meant, and
-it gives the stronger statement.) -/
+`H` in `K_n` with `|c(H')| ≤ α Δ`. (In the displayed formula the paper writes `F'` for `H'`.) -/
 def Statement : Prop :=
   ∃ α : ℝ, α < 2 ∧ ∀ (n : ℕ) (H : SimpleGraph (Fin n)) (c : Sym2 (Fin n) → ℤ), IsBalancedColouring c →
     ∃ H' : SimpleGraph (Fin n), Nonempty (H ≃g H') ∧ |(colourSum c H' : ℝ)| ≤ α * H.maxDegree
