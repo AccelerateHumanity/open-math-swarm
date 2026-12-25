@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_02760_Conjecture_3_c54275ab",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.02760, Conjecture 3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_02760_Conjecture_3_c54275ab (12s)\nwarning: Swarm/Cown_arXiv_2611_02760_Conjecture_3_c54275ab.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_02760_Conjecture_3_c54275ab.lean:745:58: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp [mv, e1, e2, Jn]\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nwarning: Swarm/Cown_arXiv_2611_02760_Conjecture_3_c54275ab.lean:1673:6: Unused tactic linter: `skip` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_02760_Conjecture_3_c54275ab:irArts\nwarning: Swarm/Cown_arXiv_2611_02760_Conjecture_3_c54275ab.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat) (F : Digraph (Fin k)),\\n  instLENat.le 3 k →\\n    Swarm.IsOriented F →\\n      Swarm.WeaklyConnected F →\\n        ∀ (m : Nat), Exists fun n => And (GE.ge n m) (Exists fun G => And (Swarm.IsOriented G) (Swarm.FIrregular F G))\",\"Swarm.IsOriented : {V : Type u_1} → Digraph V → Prop := fun {V} G => ∀ (u v : V), G.Adj u v → Not (G.Adj v u)\",\"Swarm.WeaklyConnected : {V : Type u_1} → Digraph V → Prop := fun {V} G => (SimpleGraph.fromRel G.Adj).Connected\",\"Swarm.FIrregular : {V : Type u_1} → {W : Type u_2} → Digraph W → Digraph V → Prop := fun {V} {W} F G => Function.Injective (Swarm.fDegree F G)\",\"Swarm.fDegree : {V : Type u_1} → {W : Type u_2} → Digraph W → Digraph V → V → Nat := fun {V} {W} F G v => Nat.card (Subtype fun S => And (Swarm.Sub.IsCopy F S) (Set.instMembership.mem S.verts v))\",\"Swarm.Sub : {V : Type u_1} → Digraph V → Type u_1 := (no value)\",\"Swarm.Sub.IsCopy : {V : Type u_1} → {W : Type u_2} → {G : Digraph V} → Digraph W → Swarm.Sub G → Prop := fun {V} {W} {G} F S =>\\n  Exists fun e =>\\n    ∀ (x y : W),\\n      Iff (F.Adj x y)\\n        (Set.instMembership.mem S.arcs\\n          { fst := (EquivLike.toFunLike.coe e x).val, snd := (EquivLike.toFunLike.coe e y).val })\",\"Swarm.Sub.verts : {V : Type u_1} → {G : Digraph V} → Swarm.Sub G → Set V := fun V G self => self.1\",\"Swarm.Sub.arcs : {V : Type u_1} → {G : Digraph V} → Swarm.Sub G → Set (Prod V V) := fun V G self => self.2\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat) (F : Digraph (Fin k)),\n  instLENat.le 3 k →\n    Swarm.IsOriented F →\n      Swarm.WeaklyConnected F →\n        ∀ (m : Nat), Exists fun n => And (GE.ge n m) (Exists fun G => And (Swarm.IsOriented G) (Swarm.FIrregular F G))",
+   "Swarm.IsOriented : {V : Type u_1} → Digraph V → Prop := fun {V} G => ∀ (u v : V), G.Adj u v → Not (G.Adj v u)",
+   "Swarm.WeaklyConnected : {V : Type u_1} → Digraph V → Prop := fun {V} G => (SimpleGraph.fromRel G.Adj).Connected",
+   "Swarm.FIrregular : {V : Type u_1} → {W : Type u_2} → Digraph W → Digraph V → Prop := fun {V} {W} F G => Function.Injective (Swarm.fDegree F G)",
+   "Swarm.fDegree : {V : Type u_1} → {W : Type u_2} → Digraph W → Digraph V → V → Nat := fun {V} {W} F G v => Nat.card (Subtype fun S => And (Swarm.Sub.IsCopy F S) (Set.instMembership.mem S.verts v))",
+   "Swarm.Sub : {V : Type u_1} → Digraph V → Type u_1 := (no value)",
+   "Swarm.Sub.IsCopy : {V : Type u_1} → {W : Type u_2} → {G : Digraph V} → Digraph W → Swarm.Sub G → Prop := fun {V} {W} {G} F S =>\n  Exists fun e =>\n    ∀ (x y : W),\n      Iff (F.Adj x y)\n        (Set.instMembership.mem S.arcs\n          { fst := (EquivLike.toFunLike.coe e x).val, snd := (EquivLike.toFunLike.coe e y).val })",
+   "Swarm.Sub.verts : {V : Type u_1} → {G : Digraph V} → Swarm.Sub G → Set V := fun V G self => self.1",
+   "Swarm.Sub.arcs : {V : Type u_1} → {G : Digraph V} → Swarm.Sub G → Set (Prod V V) := fun V G self => self.2"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

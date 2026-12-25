@@ -94,6 +94,8 @@ if __name__=='__main__':
     specs=[('E',p,3-2*p) for p in pr[1:]]+[('D',q,3-q) for q in qr]
     st,v,J,R,I=run(a,specs)
     print('state at R0',st,v,J,R,flush=True)
+    # small branch at R0: r v <= 2 J^2 and 4 K J^3 < 1/2
+    assert st=='open' and R*v<2*J*J and 4*(1+2*R)**(-arb(3)/2)*J**3<arb(1)/2
     Ji=tail_J(J,R); r=X0.exp(); out=[]
     t0=(1+2*R).log()/2
     for (typ,e,s),i in zip(specs,I):
@@ -114,9 +116,11 @@ if __name__=='__main__':
     n2=[(tw+out[6+i].log())/arb(qr[i]) for i in range(7)]
     lS=n1[1]-n2[1]
     worst=None
+    allb=True
     for j in range(1,6):
         b0,b1=bs[j],bs[j+1]
         for b,n in ((b0,n1[j]),(b1,n1[j+1])):
             if b==0: continue
             sl=(n2[j]-n2[j-1])/arb(bs[j]-bs[j-1]); up=n-(n2[j]+sl*arb(b-b0))
-            print('b=%s cell %d: (log s - log S)/b <='%(b,j),((up-lS)/arb(b)).upper())
+            allb&=bool(up-lS<-arb('0.1653')*arb(b)); print('b=%s cell %d: (log s - log S)/b <='%(b,j),((up-lS)/arb(b)).upper().str(8))
+    print('ALL slopes < -0.1653:',allb)

@@ -5,7 +5,9 @@
 **Statement.** For every weakly connected oriented graph F of order |F| >= 3 there are infinitely many F-irregular oriented graphs.
 (Oriented graph: finite digraph without loops, multiple arcs or opposite arcs. The F-degree of a vertex v of G is the number of not necessarily induced subgraphs of G that are isomorphic to F and contain v. G is F-irregular if distinct vertices have distinct F-degrees.)
 
-**Verdict.** Claimed proof: the conjecture is true. The proof is complete on paper. It has not been refereed and is not yet formalized; `draft.lean` contains the formal statement and the first reduction only.
+**Verdict.** The conjecture is true. `solution.lean` contains a complete Lean 4 / Mathlib proof, accepted by the project's checker (id `own_arXiv_2611_02760_Conjecture_3_c54275ab`; axioms propext, Classical.choice, Quot.sound). The proof has not been refereed.
+
+The Lean proof uses a simplified host. Section 8 describes the differences from Sections 2-3. The original version in Sections 2-3 (with the sets omega(p)) was checked on paper only.
 
 **Known before.** Directed cycles (arXiv:2512.05487), all tournaments (arXiv:2611.02760), and in Lean the weakly connected 3-vertex and strongly connected 4-vertex patterns (GitHub, Javiops/open-lemma, PR 8).
 
@@ -126,11 +128,24 @@ Let P be even and large. If v, v' lie in the same set T of 𝒦, then t(v) != t(
 
 These parameters are far from b = P^4, so the runs support the lemmas but do not prove them.
 
-## 7. What remains uncertain
+## 7. Status
 
-The proof has been checked by its author only and has not been formalized. The steps that most deserve a second reader are Lemma 6 (the terms with both a_v and a_v') and Lemma 7(iii)-(iv).
+The theorem is verified in Lean (statement `Swarm.Statement` in `solution.lean`). What a reader still has to judge is whether that statement says what Conjecture 3 says. It reads: for every k >= 3, every weakly connected oriented graph F on Fin k and every m there are n >= m and an oriented graph G on Fin n whose F-degrees (numbers of not necessarily induced subgraphs isomorphic to F containing the vertex) are pairwise distinct. "Infinitely many" is expressed by unbounded orders, which is equivalent because there are finitely many graphs of each order.
 
 Prior art: no proof of the general statement was found in web searches, in GitHub issues and pull requests, or in arXiv:2612.05704 (3 December 2026), which lists only cycles and tournaments as known oriented cases. The web searches returned extracts only. Zenodo, the Palomar registry and Semantic Scholar could not be opened.
+
+## 8. The version proved in Lean
+
+Lemma 1, the components, the types, the sets A_K, E_K, the sets J_T and the leading-term argument of Section 4 are as above. The changes are these.
+
+* **Parameters.** P = 4fR with R large, b = P^7, Q = P^3, N = Pb, and L = Rb = N/(4f) is the unit in the lower bounds; all indices start at 0. Main vertices (p,v) have 0 <= p < P and 0 <= v < x_K b.
+* **The set S_K** is now {s_(p,t) : 0 <= t < p < P}. The vertex s_(p,t) is joined to all of X_K except level p, and to e_j iff j < (Pp+t)Q. So a main vertex of level p misses exactly p vertices of S_K, and S_K behaves like A_K: every special vertex is joined to almost all of X_K. The factor 1/2 in Lemma 8 disappears.
+* **One comparison principle.** For an involution sigma of V(G) with sigma(u) = u', t(u) - t(u') equals the number of embeddings phi through u, not u', with sigma∘phi not an embedding, minus the same number with u and u' exchanged. All order lemmas use it.
+* **S.** For s = s_(p,t), s' = s_(p',t') with Pp+t > Pp'+t', let sigma exchange s, s' and the levels p, p'. Embeddings on the losing side contain a second vertex of S_K, so there are at most P^2 f^2 M^(f-2) of them. The gain is at least Q L^(f-2), from the arcs s-e_j with (Pp'+t')Q <= j < (Pp+t)Q.
+* **Same level.** As Lemma 6: t(p,v) < t(p,v') for v' < v.
+* **Levels.** It suffices to show t(p'+1,v) < t(p',v') for all v, v'. Let sigma exchange the levels p'+1 and p', the columns v and v' (in X_K and A_K), and s_(p'+1,t) with s_(p',t) for t < p'. The only vertex of S_K without a partner is s_0 = s_(p'+1,p'). The gain is at least L^(f-2), from embeddings using the arc between (p',v') and s_0. An embedding on the losing side contains (p'+1,v) and either s_0 and a vertex of level p', or both ends of an S-E arc, or both ends of an arc a_v-e_j or a_v'-e_j. This gives at most (3 x_K b + P^4 Q) f^3 M^(f-3) embeddings, which is smaller for R large because L = Rb. No analogue of the constants beta_0, beta_1 is needed.
+* **Lower bounds** (Lemma 2) come from Hall's theorem: if each of f sets has at least fL elements, there are pairwise disjoint subsets of size L.
+* **(H2)** is used in this form: for g != k there is a set O of other vertices of H such that some hom F -> H has its image in O + g + k, but none has its image in O + k. Put x_g = t, x_k = 1-t, x_j = 1 on O and 0 elsewhere. If the two derivatives agreed, P would be constant in t, but it is 0 at t = 0 and positive at t = 1/2.
 
 ## References
 

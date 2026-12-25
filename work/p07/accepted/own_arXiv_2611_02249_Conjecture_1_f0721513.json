@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2611_02249_Conjecture_1_f0721513",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.02249, Conjecture 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_02249_Conjecture_1_f0721513 (85s)\nwarning: Swarm/Cown_arXiv_2611_02249_Conjecture_1_f0721513.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_02249_Conjecture_1_f0721513.lean:297:5: Variable name `hφ` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hφ\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_02249_Conjecture_1_f0721513:irArts\nwarning: Swarm/Cown_arXiv_2611_02249_Conjecture_1_f0721513.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n m j : Nat),\\n  instLENat.le 5 n →\\n    instLENat.le 1 m →\\n      instLTNat.lt (instHMul.hMul 2 (instHAdd.hAdd m 1)) n →\\n        instLENat.le 2 j →\\n          instLENat.le (instHMul.hMul 2 j) n →\\n            ∀ (τ : Real),\\n              Real.instLE.le (Swarm.tauStar n m) τ →\\n                Real.instLE.le τ 1 →\\n                  Real.instLE.le (instHAdd.hAdd (Swarm.coeff n m j τ) (Swarm.coeff n m (instHSub.hSub n j) τ)) 0\",\"Swarm.tauStar : Nat → Nat → Real := fun n m =>\\n  instHDiv.hDiv (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi m.cast) n.cast))\\n    (instHMul.hMul (instHMul.hMul 2 (Real.cos (instHDiv.hDiv Real.pi n.cast)))\\n      (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi (instHAdd.hAdd m 1).cast) n.cast)))\",\"Swarm.mu._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.coeff : Nat → Nat → Nat → Real → Real := fun n m j τ =>\\n  instHMul.hMul\\n    (instHMul.hMul (instHDiv.hDiv 2 n.cast)\\n      (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi (instHAdd.hAdd m 1).cast) n.cast)))\\n    (instHDiv.hDiv\\n        (instHSub.hSub 1 (instHPow.hPow (Swarm.mu n) (instHMul.hMul (instHAdd.hAdd m 1) (instHAdd.hAdd j 1))))\\n        (instHAdd.hAdd (instHSub.hSub (Swarm.F n m (instHAdd.hAdd j 1)) (Swarm.F n m 1))\\n          (instHMul.hMul (Complex.ofReal τ)\\n            (instHSub.hSub (instHPow.hPow (Swarm.mu n) (instHMul.hMul (instHAdd.hAdd m 1) (instHAdd.hAdd j 1)))\\n              (instHPow.hPow (Swarm.mu n) (instHAdd.hAdd m 1)))))).im\",\"Swarm.mu : Nat → Complex := fun n => Complex.exp (instHDiv.hDiv (instHMul.hMul (instHMul.hMul (-2) (Complex.ofReal Real.pi)) Complex.I) n.cast)\",\"Swarm.F : Nat → Nat → Nat → Complex := fun n m k => (Finset.range (instHAdd.hAdd m 1)).sum fun s => instHPow.hPow (Swarm.mu n) (instHMul.hMul s k)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n m j : Nat),\n  instLENat.le 5 n →\n    instLENat.le 1 m →\n      instLTNat.lt (instHMul.hMul 2 (instHAdd.hAdd m 1)) n →\n        instLENat.le 2 j →\n          instLENat.le (instHMul.hMul 2 j) n →\n            ∀ (τ : Real),\n              Real.instLE.le (Swarm.tauStar n m) τ →\n                Real.instLE.le τ 1 →\n                  Real.instLE.le (instHAdd.hAdd (Swarm.coeff n m j τ) (Swarm.coeff n m (instHSub.hSub n j) τ)) 0",
+   "Swarm.tauStar : Nat → Nat → Real := fun n m =>\n  instHDiv.hDiv (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi m.cast) n.cast))\n    (instHMul.hMul (instHMul.hMul 2 (Real.cos (instHDiv.hDiv Real.pi n.cast)))\n      (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi (instHAdd.hAdd m 1).cast) n.cast)))",
+   "Swarm.mu._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.coeff : Nat → Nat → Nat → Real → Real := fun n m j τ =>\n  instHMul.hMul\n    (instHMul.hMul (instHDiv.hDiv 2 n.cast)\n      (Real.sin (instHDiv.hDiv (instHMul.hMul Real.pi (instHAdd.hAdd m 1).cast) n.cast)))\n    (instHDiv.hDiv\n        (instHSub.hSub 1 (instHPow.hPow (Swarm.mu n) (instHMul.hMul (instHAdd.hAdd m 1) (instHAdd.hAdd j 1))))\n        (instHAdd.hAdd (instHSub.hSub (Swarm.F n m (instHAdd.hAdd j 1)) (Swarm.F n m 1))\n          (instHMul.hMul (Complex.ofReal τ)\n            (instHSub.hSub (instHPow.hPow (Swarm.mu n) (instHMul.hMul (instHAdd.hAdd m 1) (instHAdd.hAdd j 1)))\n              (instHPow.hPow (Swarm.mu n) (instHAdd.hAdd m 1)))))).im",
+   "Swarm.mu : Nat → Complex := fun n => Complex.exp (instHDiv.hDiv (instHMul.hMul (instHMul.hMul (-2) (Complex.ofReal Real.pi)) Complex.I) n.cast)",
+   "Swarm.F : Nat → Nat → Nat → Complex := fun n m k => (Finset.range (instHAdd.hAdd m 1)).sum fun s => instHPow.hPow (Swarm.mu n) (instHMul.hMul s k)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

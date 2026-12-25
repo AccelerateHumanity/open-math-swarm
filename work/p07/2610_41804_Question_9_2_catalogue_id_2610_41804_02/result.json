@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2610.41804, Question 9.2. For p in (1,3), p != 3/2, which of S^T_{p,curl} (toroidal) and S^S_{p,curl} (poloidal) is smaller? Does either restricted class attain the unrestricted constant at p=2 or p=6/5?",
+ "verdict": "partial",
+ "confidence": 0.88,
+ "complete_argument": true,
+ "summary": "Ordering settled for all p by a computer-assisted proof (not peer reviewed, not in Lean): S^T_p < S^S_p for 3/2<p<3 and S^S_p < S^T_p for 1<p<3/2. Consequence: the poloidal class does not attain the unrestricted constant at p=2 and the toroidal class does not attain it at p=6/5. Whether the toroidal class attains it at p=2 (equivalently the poloidal class at 6/5) remains open. Idea: with s(p)=(S^T_p)^{1/p} and b=3/p-2, duality reduces the claim to s(p)>s(p^) for 0<b<1. (1) 0<b<=1/4: substituting phi=rho^b psi removes the weights and gives the drift quotient ||grad phi - b phi grad log rho||_p/||phi||_{p*} on H^2. Level sets, the identity int_Gamma n.grad log rho = -Area, hyperbolic isoperimetry and an elementary inequality (exact Bernstein certificate) reduce it to a linear 1D operator family T_b analytic in b. Stein interpolation between b=0 (constant S=s(3/2)) and b=3/8 (Bliss/Sobolev bound) gives s(p)>=S exp(-0.16507 b); trial fields (psi_* with validated enclosure, then explicit ones) give s(p^)<=S exp(-0.1653 b). (2) 1/4<=b<1: Hoelder on level sets plus a weighted isoperimetric inequality proved by calibration and the sharp Sobolev inequality in R^3 give a lower bound for s(p) above explicit trial values of s(p^); checked in ball arithmetic on cells covering the range.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_2_catalogue_id_2610_41804_02/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_2_catalogue_id_2610_41804_02/writeup.md",
+ "references": [
+  "arXiv:2610.41804v1 (read in the relevant sections)",
+  "arXiv:2511.01432 (attainment, cited through 2610.41804)",
+  "E. M. Stein, Interpolation of linear operators (1956)",
+  "T. Aubin 1976; G. Talenti 1976 (sharp Sobolev inequality)"
+ ],
+ "next_step": "Independent referee check of Lemmas 1-2 and of the Arb scripts; draft.lean has only the statement of the ordering (proof is sorry). Zenodo, the Palomar registry and Semantic Scholar could not be searched. Open: does the toroidal class attain S_{2,curl}?"
+}

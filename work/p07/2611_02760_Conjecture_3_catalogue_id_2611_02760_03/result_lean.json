@@ -1,0 +1,20 @@
+{
+ "statement": "For every weakly connected oriented graph F of order |F| >= 3 there are infinitely many F-irregular oriented graphs (arXiv:2611.02760, Conjecture 3). F-degree = number of not necessarily induced subgraphs isomorphic to F containing the vertex; F-irregular = all F-degrees distinct. In Lean: for every k >= 3, every weakly connected oriented F on Fin k and every m there are n >= m and an oriented F-irregular graph on Fin n.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true, and solution.lean (about 2700 lines) proves it in full; the checker printed PASS with axioms propext, Classical.choice, Quot.sound. Idea: t(v) = |Aut F| * F-degree counts embeddings through v. The host consists of 6h+1 disjoint blow-ups of a target H (a hom-target of F with fewest vertices, or the directed triangle if F is a star), with main classes [P] x [x_K b], and for each class three small special sets S, A, E that order the vertices inside each set; different sets are separated by distinct leading polynomials in the class sizes x. The Lean proof simplifies the written argument: S_K = {s_(p,t): t<p<P} with s_(p,t) joined to all levels of X_K except p, b=P^7, Q=P^3, and every order lemma follows from one comparison identity for involutions of the vertex set. The write-up's original version of S and Lemmas 5 and 7 was not formalized; section 8 of the write-up lists the differences.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2611_02760_Conjecture_3_c54275ab",
+ "lean_mode": "proof",
+ "lean_path": "work/p07/2611_02760_Conjecture_3_catalogue_id_2611_02760_03/solution.lean",
+ "writeup_path": "work/p07/2611_02760_Conjecture_3_catalogue_id_2611_02760_03/writeup.md",
+ "next_step": "Independent comparison of Swarm.Statement with the wording of Conjecture 3, and a fresh prior-art check before publication (Zenodo, the Palomar registry and Semantic Scholar could not be opened).",
+ "references": [
+  "arXiv:2611.02760",
+  "arXiv:2512.05487",
+  "arXiv:2609.19245",
+  "arXiv:2612.05704",
+  "https://github.com/Javiops/open-lemma/pull/8"
+ ]
+}
