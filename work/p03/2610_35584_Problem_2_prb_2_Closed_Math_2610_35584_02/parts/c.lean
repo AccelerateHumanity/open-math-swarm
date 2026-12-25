@@ -12,17 +12,22 @@ lemma geo_ne_top {B : ℝ≥0∞} (hB : 1 < B) : geo B ≠ ∞ := by
 lemma geo_eq {B : ℝ≥0∞} (hB : 1 < B) (hBt : B ≠ ∞) : geo B * B⁻¹ + 1 = geo B := by
   have h0 : B⁻¹ < 1 := ENNReal.inv_lt_one.2 hB
   have h := ENNReal.tsum_geometric B⁻¹
-  rw [geo, ← h, tsum_eq_zero_add' (f := fun n : ℕ => B⁻¹ ^ n) ENNReal.summable]
-  simp only [pow_succ, ENNReal.tsum_mul_right, pow_zero]
-  rw [add_comm]
+  have h2 := tsum_eq_zero_add' (f := fun n : ℕ => B⁻¹ ^ n) ENNReal.summable
+  simp only [pow_succ, ENNReal.tsum_mul_right, pow_zero] at h2
+  rw [geo, ← h, add_comm]
+  exact h2.symm
 
 lemma one_lt_two_rpow {b : ℝ} (hb : 0 < b) : (1 : ℝ≥0∞) < 2 ^ b :=
   ENNReal.one_lt_rpow (by norm_num) hb
 
+lemma rpow_neg_anti {b : ℝ} (hb : 0 ≤ b) {x y : ℝ≥0∞} (h : x ≤ y) : y ^ (-b) ≤ x ^ (-b) := by
+  rw [ENNReal.rpow_neg, ENNReal.rpow_neg, ENNReal.inv_le_inv]
+  exact ENNReal.rpow_le_rpow h hb
+
 lemma pow_le_of_mem_ball {b : ℝ} (hb : 0 < b) {k : ℕ} {h : X} (hh : h ∈ ball (0 : X) (rr k)) :
     ((2 : ℝ≥0∞) ^ b) ^ k ≤ ‖h‖ₑ ^ (-b) := by
   rw [← ofReal_rr_rpow]
-  refine ENNReal.rpow_le_rpow_of_nonpos (by linarith) ?_
+  refine rpow_neg_anti hb.le ?_
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (mem_ball_zero_iff.1 hh).le
 
@@ -68,6 +73,7 @@ lemma pw_sum {b : ℝ} (hb : 0 < b) (K : ℕ) (h : X) :
       exact pow_le_of_mem_ball hb hh
     · rw [Finset.sum_range_succ]
       have : t N = 0 := Set.indicator_of_notMem hh _
+      change _ + t N ≤ _
       rw [this, add_zero]; exact ih
 
 lemma exists_rr_le {x : ℝ} (hx : 0 < x) : ∃ k, rr k ≤ x := by
@@ -98,7 +104,7 @@ lemma pw_le {b : ℝ} (hb : 0 < b) (K : ℕ) (h : X) (hh0 : h ≠ 0) :
   rw [hm1, mem_ball_zero_iff, not_lt] at hm
   calc ‖h‖ₑ ^ (-b) ≤ ((2 : ℝ≥0∞) ^ b) ^ (K + (m + 1)) := by
         rw [← ofReal_rr_rpow]
-        refine ENNReal.rpow_le_rpow_of_nonpos (by linarith) ?_
+        refine rpow_neg_anti hb.le ?_
         rw [← ofReal_norm]
         exact ENNReal.ofReal_le_ofReal hm
     _ = 2 ^ b * (ball (0 : X) (rr (K + m))).indicator
@@ -187,8 +193,10 @@ lemma scaled_le {b r s : ℝ} (hb : (Module.finrank ℝ X : ℝ) ≤ b) (hs : 0 
           rw [Set.indicator_of_mem hh, hΨ, Set.indicator_of_mem hsh, ← mul_assoc]
           refine le_of_eq ?_
           congr 1
-          rw [enorm_smul, Real.enorm_eq_ofReal hs.le, ENNReal.mul_rpow_of_ne_zero' , ← mul_assoc]
-          sorry
+          rw [enorm_smul, Real.enorm_eq_ofReal hs.le,
+            ENNReal.mul_rpow_of_ne_top ENNReal.ofReal_ne_top enorm_ne_top, ← mul_assoc,
+            ← ENNReal.rpow_add _ _ hs0 ENNReal.ofReal_ne_top]
+          simp
         · rw [Set.indicator_of_notMem hh]; exact zero_le
     _ = (ENNReal.ofReal s ^ b * ENNReal.ofReal |(s ^ Module.finrank ℝ X)⁻¹|) * ∫⁻ h, Ψ h ∂μ := by
         rw [lintegral_const_mul _ (by fun_prop), h1, mul_assoc]
@@ -196,7 +204,7 @@ lemma scaled_le {b r s : ℝ} (hb : (Module.finrank ℝ X : ℝ) ≤ b) (hs : 0 
         gcongr
         rw [abs_of_pos (by positivity), ENNReal.ofReal_rpow_of_pos hs,
           ← ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_le_one]
-        rw [mul_inv_le_one₀ (by positivity), ← Real.rpow_natCast]
+        rw [← div_eq_mul_inv, div_le_one (by positivity), ← Real.rpow_natCast]
         exact Real.rpow_le_rpow_of_exponent_ge hs hs1 hb
     _ = _ := by rw [one_mul, hΨ, lintegral_indicator measurableSet_ball]
 

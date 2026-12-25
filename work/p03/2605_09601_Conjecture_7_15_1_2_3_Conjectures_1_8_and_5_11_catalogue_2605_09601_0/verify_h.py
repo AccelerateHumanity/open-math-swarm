@@ -2,7 +2,8 @@
 Arithmetic in Z[phi], phi^2=phi+1; m=4 uses an integral Cartan matrix. No floating point.
 Camb(c) = c-sortable elements with weak order (inclusion of inversion sets).
 For every orientation and every base point x: the flip-equivalent order with least element x is
-a lattice, all joins of two covers and meets of two cocovers span polygons, chains (2,m) at EVERY element."""
+a lattice, all joins of two covers and meets of two cocovers span polygons, chains (2,m) at EVERY element;
+atoms and coatoms are matched by AC-correspondences."""
 import sys, itertools
 from collections import Counter
 def cox(t):
@@ -78,6 +79,9 @@ def check(N,cov,n,cnt):
     assert len(iu)==N and (1<<N)-1 in iu and (1<<N)-1 in idn
     for a in range(N):
         for b in range(a): assert (U[a]&U[b]) in iu and (Dn[a]&Dn[b]) in idn   # lattice
+    bot=[a for a in range(N) if not i[a]][0]; top=[a for a in range(N) if not o[a]][0]; full=(1<<N)-1
+    ac={(a,b) for a in o[bot] for b in i[top] if U[a]^Dn[b]==full}          # AC-correspondences
+    assert len(ac)==n==len({a for a,_ in ac})==len({b for _,b in ac})
     def poly(x,y,nx,I):  # both chains x->y are disjoint inside I and exhaust it
         L=[];S=set()
         st=[w for w in nx[x] if I>>w&1]; assert len(st)==2

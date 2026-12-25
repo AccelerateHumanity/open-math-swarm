@@ -475,17 +475,22 @@ lemma geo_ne_top {B : ℝ≥0∞} (hB : 1 < B) : geo B ≠ ∞ := by
 lemma geo_eq {B : ℝ≥0∞} (hB : 1 < B) (hBt : B ≠ ∞) : geo B * B⁻¹ + 1 = geo B := by
   have h0 : B⁻¹ < 1 := ENNReal.inv_lt_one.2 hB
   have h := ENNReal.tsum_geometric B⁻¹
-  rw [geo, ← h, tsum_eq_zero_add' (f := fun n : ℕ => B⁻¹ ^ n) ENNReal.summable]
-  simp only [pow_succ, ENNReal.tsum_mul_right, pow_zero]
-  rw [add_comm]
+  have h2 := tsum_eq_zero_add' (f := fun n : ℕ => B⁻¹ ^ n) ENNReal.summable
+  simp only [pow_succ, ENNReal.tsum_mul_right, pow_zero] at h2
+  rw [geo, ← h, add_comm]
+  exact h2.symm
 
 lemma one_lt_two_rpow {b : ℝ} (hb : 0 < b) : (1 : ℝ≥0∞) < 2 ^ b :=
   ENNReal.one_lt_rpow (by norm_num) hb
 
+lemma rpow_neg_anti {b : ℝ} (hb : 0 ≤ b) {x y : ℝ≥0∞} (h : x ≤ y) : y ^ (-b) ≤ x ^ (-b) := by
+  rw [ENNReal.rpow_neg, ENNReal.rpow_neg, ENNReal.inv_le_inv]
+  exact ENNReal.rpow_le_rpow h hb
+
 lemma pow_le_of_mem_ball {b : ℝ} (hb : 0 < b) {k : ℕ} {h : X} (hh : h ∈ ball (0 : X) (rr k)) :
     ((2 : ℝ≥0∞) ^ b) ^ k ≤ ‖h‖ₑ ^ (-b) := by
   rw [← ofReal_rr_rpow]
-  refine ENNReal.rpow_le_rpow_of_nonpos (by linarith) ?_
+  refine rpow_neg_anti hb.le ?_
   rw [← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal (mem_ball_zero_iff.1 hh).le
 
@@ -531,6 +536,7 @@ lemma pw_sum {b : ℝ} (hb : 0 < b) (K : ℕ) (h : X) :
       exact pow_le_of_mem_ball hb hh
     · rw [Finset.sum_range_succ]
       have : t N = 0 := Set.indicator_of_notMem hh _
+      change _ + t N ≤ _
       rw [this, add_zero]; exact ih
 
 lemma exists_rr_le {x : ℝ} (hx : 0 < x) : ∃ k, rr k ≤ x := by
@@ -561,7 +567,7 @@ lemma pw_le {b : ℝ} (hb : 0 < b) (K : ℕ) (h : X) (hh0 : h ≠ 0) :
   rw [hm1, mem_ball_zero_iff, not_lt] at hm
   calc ‖h‖ₑ ^ (-b) ≤ ((2 : ℝ≥0∞) ^ b) ^ (K + (m + 1)) := by
         rw [← ofReal_rr_rpow]
-        refine ENNReal.rpow_le_rpow_of_nonpos (by linarith) ?_
+        refine rpow_neg_anti hb.le ?_
         rw [← ofReal_norm]
         exact ENNReal.ofReal_le_ofReal hm
     _ = 2 ^ b * (ball (0 : X) (rr (K + m))).indicator
@@ -650,8 +656,10 @@ lemma scaled_le {b r s : ℝ} (hb : (Module.finrank ℝ X : ℝ) ≤ b) (hs : 0 
           rw [Set.indicator_of_mem hh, hΨ, Set.indicator_of_mem hsh, ← mul_assoc]
           refine le_of_eq ?_
           congr 1
-          rw [enorm_smul, Real.enorm_eq_ofReal hs.le, ENNReal.mul_rpow_of_ne_zero' , ← mul_assoc]
-          sorry
+          rw [enorm_smul, Real.enorm_eq_ofReal hs.le,
+            ENNReal.mul_rpow_of_ne_top ENNReal.ofReal_ne_top enorm_ne_top, ← mul_assoc,
+            ← ENNReal.rpow_add _ _ hs0 ENNReal.ofReal_ne_top]
+          simp
         · rw [Set.indicator_of_notMem hh]; exact zero_le
     _ = (ENNReal.ofReal s ^ b * ENNReal.ofReal |(s ^ Module.finrank ℝ X)⁻¹|) * ∫⁻ h, Ψ h ∂μ := by
         rw [lintegral_const_mul _ (by fun_prop), h1, mul_assoc]
@@ -659,7 +667,7 @@ lemma scaled_le {b r s : ℝ} (hb : (Module.finrank ℝ X : ℝ) ≤ b) (hs : 0 
         gcongr
         rw [abs_of_pos (by positivity), ENNReal.ofReal_rpow_of_pos hs,
           ← ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_le_one]
-        rw [mul_inv_le_one₀ (by positivity), ← Real.rpow_natCast]
+        rw [← div_eq_mul_inv, div_le_one (by positivity), ← Real.rpow_natCast]
         exact Real.rpow_le_rpow_of_exponent_ge hs hs1 hb
     _ = _ := by rw [one_mul, hΨ, lintegral_indicator measurableSet_ball]
 
@@ -699,6 +707,900 @@ lemma osc_sum {p b : ℝ} (hp : 1 ≤ p) (hb0 : 0 < b) (hb : (Module.finrank ℝ
   calc _ ≤ geo (2 ^ b) * energy μ p b (rr K) G + geo (2 ^ b) * energy μ p b (rr K) G :=
         add_le_add h1 h3
     _ = _ := by ring
+
+/-- Weighted sum of sublevel masses. -/
+noncomputable def TT (p a : ℝ) (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) (K : ℕ) : ℝ≥0∞ :=
+  ∑' j : ℕ, ((2 : ℝ≥0∞) ^ a) ^ (K + j) * massU μ p ψ G (rr (K + j))
+
+lemma massU_le (p : ℝ) (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) (u : ℝ) :
+    massU μ p ψ G u ≤ ∫⁻ x, ‖G x‖ₑ ^ p ∂μ :=
+  lintegral_mono fun _ => Set.indicator_le_self _ _ _
+
+lemma energy_mono {V : Type*} [NormedAddCommGroup V] (p b : ℝ) (f : X → V) {i j : ℕ}
+    (h : i ≤ j) : energy μ p b (rr j) f ≤ energy μ p b (rr i) f :=
+  lintegral_mono_set (ball_subset_ball (rr_anti h))
+
+lemma half_absorb {S P : ℝ≥0∞} (hS : S ≠ ∞) (h : S ≤ P + 2⁻¹ * S) : S ≤ 2 * P := by
+  have h1 : S = 2⁻¹ * S + 2⁻¹ * S := by
+    rw [← add_mul, ENNReal.inv_two_add_inv_two, one_mul]
+  have h2 : 2⁻¹ * S ≠ ∞ := ENNReal.mul_ne_top (by simp) hS
+  have h3 : 2⁻¹ * S ≤ P := by
+    have : 2⁻¹ * S + 2⁻¹ * S ≤ P + 2⁻¹ * S := by rw [← h1]; exact h
+    exact (ENNReal.add_le_add_iff_right h2).1 this
+  calc S = 2⁻¹ * S + 2⁻¹ * S := h1
+    _ ≤ P + P := add_le_add h3 h3
+    _ = 2 * P := by ring
+
+lemma T_bounds (p a : ℝ) (hp : 1 ≤ p) (ha0 : 0 < a) (ha : a < 1) :
+    ∃ q : ℕ, ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ), Measurable ψ →
+      Measurable G → Rem μ ψ G →
+      (∀ K, TT μ p a ψ G (K + q) ≤
+        C * energy μ p (Module.finrank ℝ X + a) (rr K) G + 2⁻¹ * TT μ p a ψ G K) ∧
+      (∫⁻ x, ‖G x‖ₑ ^ p ∂μ ≠ ∞ → TT μ p a ψ G 0 ≤
+        C * (∫⁻ x, ‖G x‖ₑ ^ p ∂μ + energy μ p (Module.finrank ℝ X + a) (rr 0) G)) := by
+  obtain ⟨q, C, hC, hrec⟩ := recursion_weighted (X := X) μ p a hp ha0.le ha
+  set b : ℝ := Module.finrank ℝ X + a with hbdef
+  have hb0 : 0 < b := by positivity
+  have hb : (Module.finrank ℝ X : ℝ) ≤ b := by linarith
+  set A : ℝ≥0∞ := 2 ^ a with hA
+  have hAt : A ≠ ∞ := two_rpow_ne_top a
+  set C1 : ℝ≥0∞ := C * (2 * geo (2 ^ b)) with hC1
+  have hC1t : C1 ≠ ∞ := ENNReal.mul_ne_top hC
+    (ENNReal.mul_ne_top (by simp) (geo_ne_top (one_lt_two_rpow hb0)))
+  set C2 : ℝ≥0∞ := ∑ k ∈ Finset.range q, A ^ k with hC2
+  have hC2t : C2 ≠ ∞ := (ENNReal.sum_lt_top.2 fun k _ => (ENNReal.pow_ne_top hAt).lt_top).ne
+  refine ⟨q, 2 * (C1 + C2), ENNReal.mul_ne_top (by simp) (ENNReal.add_ne_top.2 ⟨hC1t, hC2t⟩), ?_⟩
+  intro ψ G hψ hG hR
+  have hrec := hrec ψ G hψ hG hR
+  have hosc : ∀ K, ∑' j : ℕ, C * (((2 : ℝ≥0∞) ^ b) ^ (K + j + 1) * osc μ p G (rr (K + j + 1))) ≤
+      C1 * energy μ p b (rr K) G := by
+    intro K
+    rw [ENNReal.tsum_mul_left, hC1, mul_assoc]
+    gcongr
+    have h := osc_sum μ hp hb0 hb hG (K + 1)
+    simp only [show ∀ j, K + 1 + j = K + j + 1 from fun j => by ring] at h
+    refine h.trans ?_
+    gcongr
+    exact energy_mono μ p b G (by omega)
+  constructor
+  · intro K
+    calc TT μ p a ψ G (K + q) = ∑' j : ℕ, A ^ (K + j + q) * massU μ p ψ G (rr (K + j + q)) := by
+          unfold TT
+          congr 1; ext j
+          rw [show K + q + j = K + j + q by ring]
+      _ ≤ ∑' j : ℕ, (C * (((2 : ℝ≥0∞) ^ b) ^ (K + j + 1) * osc μ p G (rr (K + j + 1))) +
+          2⁻¹ * (A ^ (K + j) * massU μ p ψ G (rr (K + j)))) :=
+          ENNReal.tsum_le_tsum fun j => hrec (K + j)
+      _ ≤ C1 * energy μ p b (rr K) G + 2⁻¹ * TT μ p a ψ G K := by
+          rw [ENNReal.tsum_add, ENNReal.tsum_mul_left (a := 2⁻¹)]
+          exact add_le_add (hosc K) le_rfl
+      _ ≤ _ := by
+          gcongr
+          calc C1 ≤ C1 + C2 := le_self_add
+            _ ≤ 2 * (C1 + C2) := le_mul_of_one_le_left zero_le (by norm_num)
+  · intro hGp
+    set Gp := ∫⁻ x, ‖G x‖ₑ ^ p ∂μ with hGpdef
+    set E := energy μ p b (rr 0) G
+    refine ENNReal.tsum_le_of_sum_range_le fun m => ?_
+    simp only [zero_add]
+    set t : ℕ → ℝ≥0∞ := fun k => A ^ k * massU μ p ψ G (rr k) with ht
+    have htt : ∀ k, t k ≤ A ^ k * Gp := fun k => mul_le_mul_right (massU_le μ p ψ G _) _
+    have hS : ∑ k ∈ Finset.range m, t k ≠ ∞ :=
+      (ENNReal.sum_lt_top.2 fun k _ => ((htt k).trans_lt
+        (ENNReal.mul_lt_top (ENNReal.pow_ne_top hAt).lt_top hGp.lt_top))).ne
+    have h1 : ∑ k ∈ Finset.range m, t k ≤ (C2 * Gp + C1 * E) + 2⁻¹ * ∑ k ∈ Finset.range m, t k := by
+      calc ∑ k ∈ Finset.range m, t k ≤ ∑ k ∈ Finset.range (q + m), t k :=
+            Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
+        _ = ∑ k ∈ Finset.range q, t k + ∑ k ∈ Finset.range m, t (q + k) :=
+            Finset.sum_range_add _ _ _
+        _ ≤ C2 * Gp + ∑ k ∈ Finset.range m,
+            (C * (((2 : ℝ≥0∞) ^ b) ^ (0 + k + 1) * osc μ p G (rr (0 + k + 1))) + 2⁻¹ * t k) := by
+            refine add_le_add ?_ (Finset.sum_le_sum fun k _ => ?_)
+            · rw [hC2, Finset.sum_mul]; exact Finset.sum_le_sum fun k _ => htt k
+            · rw [zero_add, add_comm q k]; exact hrec k
+        _ ≤ C2 * Gp + (C1 * E + 2⁻¹ * ∑ k ∈ Finset.range m, t k) := by
+            rw [Finset.sum_add_distrib, Finset.mul_sum]
+            gcongr
+            exact (ENNReal.sum_le_tsum _).trans (hosc 0)
+        _ = _ := by ring
+    refine (half_absorb hS h1).trans ?_
+    calc 2 * (C2 * Gp + C1 * E) ≤ 2 * ((C1 + C2) * Gp + (C1 + C2) * E) := by
+          gcongr
+          · exact le_add_self
+          · exact le_self_add
+      _ = _ := by ring
+
+/-- The gradient vanishes a.e. on the zero set. -/
+lemma vanish {p : ℝ} (hp : 1 ≤ p) {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ)
+    (hG : Measurable G) (hR : Rem μ ψ G) (hGp : ∫⁻ x, ‖G x‖ₑ ^ p ∂μ ≠ ∞)
+    (hN : Tendsto (modN μ p G) (𝓝 0) (𝓝 0)) : ∀ᵐ x ∂μ, ψ x = 0 → G x = 0 := by
+  obtain ⟨q, C, hC, hrec⟩ := recursion_weighted (X := X) μ p 0 hp le_rfl one_pos
+  have hrec := hrec ψ G hψ hG hR
+  set n := Module.finrank ℝ X with hn
+  set β := μ (ball (0 : X) 1) with hβ
+  have hβt : β ≠ ∞ := measure_ball_lt_top.ne
+  simp only [ENNReal.rpow_zero, one_pow, one_mul, add_zero, ENNReal.rpow_natCast] at hrec
+  -- oscillation tends to zero
+  have hosc : Tendsto (fun k : ℕ => C * (((2 : ℝ≥0∞) ^ n) ^ (k + 1) * osc μ p G (rr (k + 1))))
+      atTop (𝓝 0) := by
+    rw [ENNReal.tendsto_atTop_zero]
+    intro ε hε
+    obtain ⟨η, hη0, hη⟩ : ∃ η : ℝ≥0∞, 0 < η ∧ C * (2 * β * η) ≤ ε := by
+      have hc : C * (2 * β) ≠ ∞ := ENNReal.mul_ne_top hC (ENNReal.mul_ne_top (by simp) hβt)
+      refine ⟨ε / (C * (2 * β) + 1), ENNReal.div_pos hε.ne' (by simp [hc]), ?_⟩
+      calc C * (2 * β * (ε / (C * (2 * β) + 1))) = (C * (2 * β)) * (ε / (C * (2 * β) + 1)) := by
+            ring
+        _ ≤ (C * (2 * β) + 1) * (ε / (C * (2 * β) + 1)) := by gcongr; exact le_self_add
+        _ ≤ ε := ENNReal.mul_div_le
+    obtain ⟨δ, hδ, hδN⟩ := Metric.eventually_nhds_iff_ball.1
+      ((ENNReal.tendsto_nhds_zero.1 hN) η hη0)
+    obtain ⟨k0, hk0⟩ := exists_rr_le hδ
+    refine ⟨k0, fun k hk => le_trans (mul_le_mul_right ?_ _) hη⟩
+    have hr : rr (k + 1) ≤ δ := (rr_anti (by omega)).trans hk0
+    have h1 : ∫⁻ h in ball 0 (rr (k + 1)), modN μ p G h ∂μ ≤ η * μ (ball (0 : X) (rr (k + 1))) := by
+      rw [← setLIntegral_const]
+      exact setLIntegral_mono' measurableSet_ball fun h hh => hδN h (ball_subset_ball hr hh)
+    have h2 : ∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ h in ball 0 (rr (k + 1)), modN μ p G (s • h) ∂μ ≤
+        η * μ (ball (0 : X) (rr (k + 1))) := by
+      calc _ ≤ ∫⁻ s in Icc (0 : ℝ) 1, η * μ (ball (0 : X) (rr (k + 1))) := by
+            refine setLIntegral_mono' measurableSet_Icc fun s hs => ?_
+            rw [← setLIntegral_const]
+            refine setLIntegral_mono' measurableSet_ball fun h hh => hδN _ ?_
+            rw [mem_ball_zero_iff] at hh ⊢
+            rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg hs.1]
+            exact ((mul_le_of_le_one_left (norm_nonneg _) hs.2).trans_lt hh).trans_le hr
+        _ = _ := by simp
+    have hd : (2 : ℝ≥0∞) ^ n * 2⁻¹ ^ n = 1 := by
+      rw [← mul_pow, ENNReal.mul_inv_cancel (by norm_num) (by norm_num), one_pow]
+    calc ((2 : ℝ≥0∞) ^ n) ^ (k + 1) * osc μ p G (rr (k + 1)) ≤ ((2 : ℝ≥0∞) ^ n) ^ (k + 1) *
+          (η * μ (ball (0 : X) (rr (k + 1))) + η * μ (ball (0 : X) (rr (k + 1)))) := by
+          gcongr; exact add_le_add h1 h2
+      _ = (2 ^ n * 2⁻¹ ^ n) ^ (k + 1) * (2 * β * η) := by rw [ball_rr]; ring
+      _ = _ := by rw [hd]; simp
+  set Z := ∫⁻ x, {x | ψ x = 0}.indicator (fun x => ‖G x‖ₑ ^ p) x ∂μ with hZ
+  have hZm : MeasurableSet {x | ψ x = 0} := hψ (measurableSet_singleton 0)
+  have hZU : ∀ k, Z ≤ massU μ p ψ G (rr k) := fun k => by
+    refine lintegral_mono fun x => ?_
+    refine Set.indicator_le_indicator_of_subset ?_ (fun _ => zero_le) x
+    intro y hy
+    simp only [Set.mem_setOf_eq] at hy ⊢
+    rw [hy, norm_zero]
+    exact mul_nonneg (rr_pos k).le (norm_nonneg _)
+  set U : ℕ → ℝ≥0∞ := fun k => massU μ p ψ G (rr k) with hUdef
+  have hUanti : Antitone U := fun i j hij => by
+    refine lintegral_mono fun x => ?_
+    refine Set.indicator_le_indicator_of_subset ?_ (fun _ => zero_le) x
+    intro y hy
+    simp only [Set.mem_setOf_eq] at hy ⊢
+    exact hy.trans (mul_le_mul_of_nonneg_right (rr_anti hij) (norm_nonneg _))
+  have hUt := tendsto_atTop_iInf hUanti
+  set V := ⨅ k, U k with hV
+  have hVt : V ≠ ∞ := ((iInf_le U 0).trans_lt
+    ((massU_le μ p ψ G _).trans_lt hGp.lt_top)).ne
+  have hVle : V ≤ 0 + 2⁻¹ * V := by
+    refine le_of_tendsto_of_tendsto (hUt.comp (tendsto_add_atTop_nat q))
+      (hosc.add (ENNReal.Tendsto.const_mul hUt (Or.inr (by simp)))) ?_
+    exact Eventually.of_forall fun k => hrec k
+  have hV0 : V = 0 := by simpa using half_absorb hVt hVle
+  have hZ0 : Z = 0 := le_antisymm ((le_iInf hZU).trans hV0.le) zero_le
+  rw [hZ, lintegral_eq_zero_iff ((by fun_prop : Measurable fun x => ‖G x‖ₑ ^ p).indicator hZm)]
+    at hZ0
+  filter_upwards [hZ0] with x hx hx0
+  rw [Set.indicator_of_mem (by exact hx0)] at hx
+  have h3 : ‖G x‖ₑ ^ p = 0 := hx
+  rw [ENNReal.rpow_eq_zero_iff_of_pos (by linarith)] at h3
+  rw [← ofReal_norm, ENNReal.ofReal_eq_zero] at h3
+  exact norm_le_zero_iff.1 h3
+
+lemma tail_geo {D : ℝ≥0∞} (N K : ℕ) :
+    ∑' j : ℕ, (if N ≤ K + j then D ^ (K + j) else 0) ≤ D ^ N * (1 - D)⁻¹ := by
+  calc _ ≤ ∑' k : ℕ, (if N ≤ k then D ^ k else 0) :=
+        ENNReal.tsum_comp_le_tsum_of_injective (add_right_injective K)
+          (fun k : ℕ => if N ≤ k then D ^ k else 0)
+    _ = ∑ k ∈ Finset.range N, (if N ≤ k then D ^ k else 0) +
+        ∑' i : ℕ, (if N ≤ i + N then D ^ (i + N) else 0) :=
+        (ENNReal.summable.sum_add_tsum_nat_add' (f := fun k : ℕ => if N ≤ k then D ^ k else 0)).symm
+    _ = _ := by
+        rw [Finset.sum_eq_zero, zero_add]
+        · simp only [le_add_iff_nonneg_left, zero_le, if_true, pow_add, ENNReal.tsum_mul_right]
+          rw [ENNReal.tsum_geometric, mul_comm]
+        · intro k hk
+          rw [if_neg (by simpa using hk)]
+
+/-- One-dimensional summation over scales. -/
+lemma scales {p a : ℝ} (hp : 1 ≤ p) (ha : a < 1) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (ρ : ℝ≥0∞) (K κ : ℕ), K ≤ κ →
+      ∑' j : ℕ, ((2 : ℝ≥0∞) ^ a) ^ (κ + j) * min 1 (2⁻¹ ^ (κ + j) * ρ) ^ p ≤
+        C * (∑' j : ℕ, ((2 : ℝ≥0∞) ^ a) ^ (K + j) * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then 1 else 0) +
+          ((2 : ℝ≥0∞) ^ p) ^ K * ((2 : ℝ≥0∞) ^ (a - p)) ^ κ) := by
+  have hp0 : 0 ≤ p := by linarith
+  set A : ℝ≥0∞ := 2 ^ a with hA
+  set D : ℝ≥0∞ := 2 ^ (a - p) with hD
+  set Q : ℝ≥0∞ := 2 ^ p with hQ
+  have hD1 : D < 1 := by
+    rw [hD, show a - p = -(p - a) by ring, ENNReal.rpow_neg]
+    exact ENNReal.inv_lt_one.2 (one_lt_two_rpow (by linarith))
+  have hDQ : D * Q = A := by
+    rw [hD, hQ, ← ENNReal.rpow_add _ _ (by norm_num) (by norm_num)]; congr 1; ring
+  have hhalf : (2⁻¹ : ℝ≥0∞) ^ p * Q = 1 := by
+    rw [hQ, ← ENNReal.mul_rpow_of_nonneg _ _ hp0, ENNReal.inv_mul_cancel (by simp) (by simp)]
+    simp
+  have hAD : A * 2⁻¹ ^ p = D := by
+    rw [← hDQ, mul_assoc, mul_comm Q, hhalf, mul_one]
+  have hg2 : (1 - D)⁻¹ ≠ ∞ := ENNReal.inv_ne_top.2 (tsub_pos_of_lt hD1).ne'
+  have hpk : ∀ (x : ℝ≥0∞) (k : ℕ), (x ^ k) ^ p = (x ^ p) ^ k := fun x k => by
+    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul, ← ENNReal.rpow_mul,
+      mul_comm]
+  -- the term bound
+  have hterm : ∀ (ρ : ℝ≥0∞) (k N : ℕ), ρ ≤ 2 ^ N →
+      A ^ k * min 1 (2⁻¹ ^ k * ρ) ^ p ≤ Q ^ N * D ^ k := by
+    intro ρ k N hρ
+    calc A ^ k * min 1 (2⁻¹ ^ k * ρ) ^ p ≤ A ^ k * (2⁻¹ ^ k * 2 ^ N) ^ p := by
+          gcongr; exact (min_le_right _ _).trans (by gcongr)
+      _ = (A * 2⁻¹ ^ p) ^ k * Q ^ N := by
+          rw [ENNReal.mul_rpow_of_nonneg _ _ hp0, hpk, hpk]; ring
+      _ = _ := by rw [hAD, mul_comm]
+  have hone : ∀ (ρ : ℝ≥0∞) (k : ℕ), 1 ≤ 2⁻¹ ^ k * ρ ↔ 2 ^ k ≤ ρ := by
+    intro ρ k
+    rw [ENNReal.inv_pow, ← ENNReal.div_eq_inv_mul, ENNReal.le_div_iff_mul_le (by simp) (by simp),
+      one_mul]
+  refine ⟨1 + (1 - D)⁻¹ * A + (1 - D)⁻¹, ?_, ?_⟩
+  · refine ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨by simp, ?_⟩, hg2⟩
+    exact ENNReal.mul_ne_top hg2 (two_rpow_ne_top a)
+  intro ρ K κ hK
+  set S := ∑' j : ℕ, A ^ (K + j) * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then (1 : ℝ≥0∞) else 0) with hS
+  by_cases h1 : ρ ≤ 2 ^ K
+  · calc _ ≤ ∑' j : ℕ, Q ^ K * (D ^ κ * D ^ j) :=
+          ENNReal.tsum_le_tsum fun j => by rw [← pow_add]; exact hterm ρ _ K h1
+      _ = (1 - D)⁻¹ * (Q ^ K * D ^ κ) := by
+          rw [ENNReal.tsum_mul_left, ENNReal.tsum_mul_left, ENNReal.tsum_geometric]; ring
+      _ ≤ _ := by
+          gcongr
+          · exact le_add_self
+          · exact le_add_self
+  have hSS : ∑' j : ℕ, A ^ (κ + j) * min 1 (2⁻¹ ^ (κ + j) * ρ) ^ p ≤
+      ∑' j : ℕ, A ^ (K + j) * min 1 (2⁻¹ ^ (K + j) * ρ) ^ p := by
+    obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le hK
+    simp only [add_assoc]
+    exact ENNReal.tsum_comp_le_tsum_of_injective (add_right_injective i)
+      (fun j : ℕ => A ^ (K + j) * min 1 (2⁻¹ ^ (K + j) * ρ) ^ p)
+  have hind : ∀ k : ℕ, 2 ^ k ≤ ρ → A ^ k * min 1 (2⁻¹ ^ k * ρ) ^ p ≤
+      A ^ k * (if 1 ≤ 2⁻¹ ^ k * ρ then (1 : ℝ≥0∞) else 0) := by
+    intro k hk
+    rw [if_pos ((hone ρ k).2 hk)]
+    gcongr
+    exact ENNReal.rpow_le_one (min_le_left _ _) hp0
+  refine hSS.trans ?_
+  by_cases h2 : ∀ k, 2 ^ k ≤ ρ
+  · calc _ ≤ S := ENNReal.tsum_le_tsum fun j => hind _ (h2 _)
+      _ ≤ 1 * S := by rw [one_mul]
+      _ ≤ _ := by
+          gcongr
+          · rw [add_assoc]; exact le_self_add
+          · exact le_self_add
+  push Not at h2
+  classical
+  have hm := Nat.find_spec h2
+  push Not at h1
+  have hmK : K < Nat.find h2 := by
+    by_contra hc
+    push Not at hc
+    have : (2 : ℝ≥0∞) ^ Nat.find h2 ≤ 2 ^ K := pow_le_pow_right₀ (by norm_num) hc
+    exact absurd (hm.trans_le this) (not_lt.2 h1.le)
+  obtain ⟨m, hm1⟩ : ∃ m, Nat.find h2 = m + 1 := ⟨Nat.find h2 - 1, by omega⟩
+  have hmρ : 2 ^ m ≤ ρ := by
+    by_contra hc
+    have := Nat.find_min' h2 (not_le.1 hc)
+    omega
+  rw [hm1] at hm
+  have hAm : A ^ m ≤ S := by
+    have h := ENNReal.le_tsum (f := fun j : ℕ =>
+      A ^ (K + j) * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then (1 : ℝ≥0∞) else 0)) (m - K)
+    simp only [show K + (m - K) = m by omega] at h
+    rwa [if_pos ((hone ρ m).2 hmρ), mul_one] at h
+  calc _ ≤ ∑' j : ℕ, (A ^ (K + j) * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then (1 : ℝ≥0∞) else 0) +
+        Q ^ (m + 1) * (if m + 1 ≤ K + j then D ^ (K + j) else 0)) := by
+        refine ENNReal.tsum_le_tsum fun j => ?_
+        by_cases hj : m + 1 ≤ K + j
+        · rw [if_pos hj]
+          exact (hterm ρ _ _ hm.le).trans le_add_self
+        · refine (hind _ (le_trans ?_ hmρ)).trans le_self_add
+          exact pow_le_pow_right₀ (by norm_num) (by omega)
+    _ ≤ S + Q ^ (m + 1) * (D ^ (m + 1) * (1 - D)⁻¹) := by
+        rw [ENNReal.tsum_add, ENNReal.tsum_mul_left]
+        gcongr
+        exact tail_geo _ _
+    _ = S + (1 - D)⁻¹ * A * A ^ m := by
+        rw [← mul_assoc, ← mul_pow, mul_comm Q, hDQ, pow_succ]; ring
+    _ ≤ S + (1 - D)⁻¹ * A * S := by gcongr
+    _ = (1 + (1 - D)⁻¹ * A) * S := by ring
+    _ ≤ _ := mul_le_mul' le_self_add le_self_add
+
+lemma unit_diff (z w : ℂ) (hw : w ≠ 0) :
+    ‖(starRingEnd ℂ) z / (‖z‖ : ℂ) - (starRingEnd ℂ) w / (‖w‖ : ℂ)‖ ≤ 2 * ‖z - w‖ / ‖w‖ := by
+  have hw' : 0 < ‖w‖ := norm_pos_iff.2 hw
+  by_cases hz : z = 0
+  · simp [hz, hw'.ne']
+  have hz' : 0 < ‖z‖ := norm_pos_iff.2 hz
+  have h1 : (‖z‖ : ℂ) ≠ 0 := by exact_mod_cast hz'.ne'
+  have h2 : (‖w‖ : ℂ) ≠ 0 := by exact_mod_cast hw'.ne'
+  have h3 : (starRingEnd ℂ) z / (‖z‖ : ℂ) - (starRingEnd ℂ) w / (‖w‖ : ℂ) =
+      ((starRingEnd ℂ) z * ((‖w‖ - ‖z‖ : ℝ) : ℂ) + (‖z‖ : ℂ) * (starRingEnd ℂ) (z - w)) /
+        ((‖z‖ : ℂ) * ‖w‖) := by
+    rw [map_sub]; push_cast; field_simp; ring
+  rw [h3, norm_div, norm_mul, Complex.norm_real, Complex.norm_real, norm_norm, norm_norm,
+    div_le_div_iff₀ (by positivity) hw']
+  have h4 : ‖(starRingEnd ℂ) z * ((‖w‖ - ‖z‖ : ℝ) : ℂ) + (‖z‖ : ℂ) * (starRingEnd ℂ) (z - w)‖ ≤
+      ‖z‖ * ‖z - w‖ + ‖z‖ * ‖z - w‖ := by
+    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
+    · rw [norm_mul, RCLike.norm_conj, Complex.norm_real, Real.norm_eq_abs]
+      gcongr
+      rw [abs_sub_comm]; exact abs_norm_sub_norm_le z w
+    · rw [norm_mul, RCLike.norm_conj, Complex.norm_real, norm_norm]
+  nlinarith
+
+lemma unit_le (z : ℂ) : ‖(starRingEnd ℂ) z / (‖z‖ : ℂ)‖ ≤ 1 := by
+  rw [norm_div, RCLike.norm_conj, Complex.norm_real, norm_norm]
+  exact div_self_le_one _
+
+/-- The phase-corrected gradient, operator valued. -/
+noncomputable def PG (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) : X → X →L[ℝ] ℂ :=
+  fun x => ((starRingEnd ℂ) (ψ x) / (‖ψ x‖ : ℂ)) • G x
+
+lemma measurable_PG {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG : Measurable G) :
+    Measurable (PG ψ G) := by
+  unfold PG
+  have : Measurable fun x => (starRingEnd ℂ) (ψ x) / (‖ψ x‖ : ℂ) := by
+    refine Measurable.div ?_ ?_
+    · exact Complex.continuous_conj.measurable.comp hψ
+    · exact Complex.measurable_ofReal.comp hψ.norm
+  exact this.smul hG
+
+/-- Weight. -/
+noncomputable def wt (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) (u : ℝ) (x : X) : ℝ≥0∞ :=
+  min 1 (ENNReal.ofReal u * (‖G x‖ₑ / ‖ψ x‖ₑ))
+
+lemma PG_diff (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) {u : ℝ} (hu : 0 < u) (x h : X) (hh : ‖h‖ < u) :
+    ‖PG ψ G (x + h) - PG ψ G x‖ₑ ≤ ‖G (x + h) - G x‖ₑ +
+      (ENNReal.ofReal (2 / u) * ‖ψ (x + h) - ψ x - G x h‖ₑ + 2 * (‖G x‖ₑ * wt ψ G u x)) := by
+  set P : X → ℂ := fun x => (starRingEnd ℂ) (ψ x) / (‖ψ x‖ : ℂ) with hP
+  have h1 : ‖PG ψ G (x + h) - PG ψ G x‖ ≤ ‖G (x + h) - G x‖ + ‖P (x + h) - P x‖ * ‖G x‖ := by
+    have : PG ψ G (x + h) - PG ψ G x = P (x + h) • (G (x + h) - G x) + (P (x + h) - P x) • G x := by
+      simp only [PG, hP]; module
+    rw [this]
+    refine (norm_add_le _ _).trans ?_
+    rw [norm_smul, norm_smul]
+    gcongr
+    exact mul_le_of_le_one_left (norm_nonneg _) (unit_le _)
+  have h2 : ‖P (x + h) - P x‖ ≤ 2 := by
+    refine (norm_sub_le _ _).trans ?_
+    linarith [unit_le (ψ (x + h)), unit_le (ψ x)]
+  have e2 : (2 : ℝ≥0∞) = ENNReal.ofReal 2 := by simp
+  -- reduce to a bound for the second term
+  suffices h3 : ENNReal.ofReal (‖P (x + h) - P x‖ * ‖G x‖) ≤
+      ENNReal.ofReal (2 / u) * ‖ψ (x + h) - ψ x - G x h‖ₑ + 2 * (‖G x‖ₑ * wt ψ G u x) by
+    calc ‖PG ψ G (x + h) - PG ψ G x‖ₑ ≤
+          ENNReal.ofReal (‖G (x + h) - G x‖ + ‖P (x + h) - P x‖ * ‖G x‖) := by
+          rw [← ofReal_norm]; exact ENNReal.ofReal_le_ofReal h1
+      _ = ‖G (x + h) - G x‖ₑ + ENNReal.ofReal (‖P (x + h) - P x‖ * ‖G x‖) := by
+          rw [ENNReal.ofReal_add (norm_nonneg _) (by positivity), ofReal_norm]
+      _ ≤ _ := by gcongr
+  have hbig : wt ψ G u x = 1 → ENNReal.ofReal (‖P (x + h) - P x‖ * ‖G x‖) ≤
+      ENNReal.ofReal (2 / u) * ‖ψ (x + h) - ψ x - G x h‖ₑ + 2 * (‖G x‖ₑ * wt ψ G u x) := by
+    intro hw
+    rw [hw, mul_one]
+    refine le_trans ?_ le_add_self
+    rw [← ofReal_norm (G x), e2, ← ENNReal.ofReal_mul (by norm_num)]
+    exact ENNReal.ofReal_le_ofReal (by gcongr)
+  by_cases hG0 : ‖G x‖ = 0
+  · rw [hG0]; simp
+  have hGpos : 0 < ‖G x‖ := lt_of_le_of_ne (norm_nonneg _) (Ne.symm hG0)
+  have hGe : ‖G x‖ₑ ≠ 0 := by
+    rw [← ofReal_norm]; exact (ENNReal.ofReal_pos.2 hGpos).ne'
+  by_cases hψ0 : ψ x = 0
+  · apply hbig
+    have : ‖G x‖ₑ / ‖ψ x‖ₑ = ∞ := by
+      rw [hψ0, enorm_zero]; exact ENNReal.div_zero hGe
+    rw [wt, this, ENNReal.mul_top (by simpa using hu)]
+    simp
+  have hψpos : 0 < ‖ψ x‖ := norm_pos_iff.2 hψ0
+  have hwe : ENNReal.ofReal u * (‖G x‖ₑ / ‖ψ x‖ₑ) = ENNReal.ofReal (u * ‖G x‖ / ‖ψ x‖) := by
+    rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_div_of_pos hψpos,
+      ← ENNReal.ofReal_mul hu.le, mul_div_assoc]
+  by_cases hw : 1 ≤ u * ‖G x‖ / ‖ψ x‖
+  · apply hbig
+    rw [wt, hwe]
+    exact min_eq_left (by rwa [ENNReal.one_le_ofReal])
+  push Not at hw
+  have hwt : wt ψ G u x = ENNReal.ofReal (u * ‖G x‖ / ‖ψ x‖) := by
+    rw [wt, hwe]
+    exact min_eq_right (by rw [ENNReal.ofReal_le_one]; exact hw.le)
+  rw [hwt, ← ofReal_norm, ← ofReal_norm (G x), e2, ← ENNReal.ofReal_mul (norm_nonneg _),
+    ← ENNReal.ofReal_mul (by norm_num),
+    ← ENNReal.ofReal_mul (show (0 : ℝ) ≤ 2 / u by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  apply ENNReal.ofReal_le_ofReal
+  set r := ‖ψ (x + h) - ψ x - G x h‖ with hr
+  have h4 : ‖ψ (x + h) - ψ x‖ ≤ r + ‖G x‖ * u := by
+    calc ‖ψ (x + h) - ψ x‖ = ‖(ψ (x + h) - ψ x - G x h) + G x h‖ := by congr 1; ring
+      _ ≤ r + ‖G x h‖ := norm_add_le _ _
+      _ ≤ _ := by gcongr; exact ((G x).le_opNorm h).trans (by gcongr)
+  have h5 : ‖P (x + h) - P x‖ ≤ 2 * (r + ‖G x‖ * u) / ‖ψ x‖ :=
+    (unit_diff _ _ hψ0).trans (by gcongr)
+  have h6 : ‖G x‖ / ‖ψ x‖ ≤ 1 / u := by
+    rw [div_le_div_iff₀ hψpos hu]
+    rw [div_lt_one hψpos] at hw
+    linarith
+  calc ‖P (x + h) - P x‖ * ‖G x‖ ≤ 2 * (r + ‖G x‖ * u) / ‖ψ x‖ * ‖G x‖ := by gcongr
+    _ = 2 * r * (‖G x‖ / ‖ψ x‖) + 2 * (‖G x‖ * (u * ‖G x‖ / ‖ψ x‖)) := by ring
+    _ ≤ 2 * r * (1 / u) + 2 * (‖G x‖ * (u * ‖G x‖ / ‖ψ x‖)) := by gcongr
+    _ = _ := by ring
+
+lemma measurable_wt {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ) (hG : Measurable G)
+    (u : ℝ) : Measurable (wt ψ G u) := by
+  unfold wt; fun_prop
+
+lemma near_one {p : ℝ} (hp : 1 ≤ p) {ψ : X → ℂ} {G : X → X →L[ℝ] ℂ} (hψ : Measurable ψ)
+    (hG : Measurable G) (hR : Rem μ ψ G) {u : ℝ} (hu : 0 < u) :
+    ∫⁻ h in ball 0 u, modN μ p (PG ψ G) h ∂μ ≤ (2 ^ p * 2 ^ p * 2 ^ p) *
+      (osc μ p G u + μ (ball 0 u) * ∫⁻ x, (‖G x‖ₑ * wt ψ G u x) ^ p ∂μ) := by
+  have hp0 : 0 ≤ p := by linarith
+  have h2p : (1 : ℝ≥0∞) ≤ 2 ^ p := ENNReal.one_le_rpow (by norm_num) (by linarith)
+  have hwm := measurable_wt hψ hG u
+  have m1 : Measurable fun z : X × X => ‖G (z.2 + z.1) - G z.2‖ₑ ^ p := by fun_prop
+  have m2 : Measurable fun z : X × X => ‖ψ (z.2 + z.1) - ψ z.2 - G z.2 z.1‖ₑ ^ p := by
+    have : Measurable fun z : X × X => G z.2 z.1 :=
+      ContinuousLinearMap.measurable_apply₂.comp ((hG.comp measurable_snd).prodMk measurable_fst)
+    exact ((((hψ.comp (by fun_prop)).sub (hψ.comp measurable_snd)).sub this).enorm).pow_const _
+  have b1 := measurable_modN (p := p) μ hG
+  have b2 : Measurable fun h => ∫⁻ x, ‖ψ (x + h) - ψ x - G x h‖ₑ ^ p ∂μ := m2.lintegral_prod_right'
+  set c : ℝ≥0∞ := ENNReal.ofReal (2 / u) with hc
+  set W := ∫⁻ x, (‖G x‖ₑ * wt ψ G u x) ^ p ∂μ with hW
+  calc _ ≤ ∫⁻ h in ball 0 u, (2 ^ p * modN μ p G h +
+        2 ^ p * 2 ^ p * c ^ p * ∫⁻ x, ‖ψ (x + h) - ψ x - G x h‖ₑ ^ p ∂μ +
+        2 ^ p * 2 ^ p * 2 ^ p * W) ∂μ := by
+        refine setLIntegral_mono' measurableSet_ball fun h hh => ?_
+        have a1 : Measurable fun x => ‖G (x + h) - G x‖ₑ ^ p :=
+          m1.comp (f := fun x => (h, x)) (by fun_prop)
+        have a2 : Measurable fun x => ‖ψ (x + h) - ψ x - G x h‖ₑ ^ p :=
+          m2.comp (f := fun x => (h, x)) (by fun_prop)
+        have a3 : Measurable fun x => (‖G x‖ₑ * wt ψ G u x) ^ p := by fun_prop
+        calc modN μ p (PG ψ G) h ≤ ∫⁻ x, (2 ^ p * ‖G (x + h) - G x‖ₑ ^ p +
+              2 ^ p * 2 ^ p * c ^ p * ‖ψ (x + h) - ψ x - G x h‖ₑ ^ p +
+              2 ^ p * 2 ^ p * 2 ^ p * (‖G x‖ₑ * wt ψ G u x) ^ p) ∂μ := by
+              refine lintegral_mono fun x => ?_
+              calc _ ≤ (‖G (x + h) - G x‖ₑ +
+                  (c * ‖ψ (x + h) - ψ x - G x h‖ₑ + 2 * (‖G x‖ₑ * wt ψ G u x))) ^ p := by
+                    gcongr
+                    exact PG_diff ψ G hu x h (mem_ball_zero_iff.1 hh)
+                _ ≤ 2 ^ p * (‖G (x + h) - G x‖ₑ ^ p +
+                  2 ^ p * ((c * ‖ψ (x + h) - ψ x - G x h‖ₑ) ^ p +
+                    (2 * (‖G x‖ₑ * wt ψ G u x)) ^ p)) := by
+                    refine (add_rpow_le hp _ _).trans ?_
+                    gcongr
+                    exact add_rpow_le hp _ _
+                _ = _ := by
+                    rw [ENNReal.mul_rpow_of_nonneg c _ hp0, ENNReal.mul_rpow_of_nonneg 2 _ hp0]
+                    ring
+          _ = _ := by
+              rw [lintegral_add_right _ (a3.const_mul _), lintegral_add_right _ (a2.const_mul _),
+                lintegral_const_mul _ a1, lintegral_const_mul _ a2, lintegral_const_mul _ a3]
+              rfl
+    _ = 2 ^ p * (∫⁻ h in ball 0 u, modN μ p G h ∂μ) + 2 ^ p * 2 ^ p * c ^ p *
+          (∫⁻ h in ball 0 u, ∫⁻ x, ‖ψ (x + h) - ψ x - G x h‖ₑ ^ p ∂μ ∂μ) +
+          2 ^ p * 2 ^ p * 2 ^ p * W * μ (ball 0 u) := by
+        rw [lintegral_add_right _ measurable_const, lintegral_add_right _ (b2.const_mul _),
+          lintegral_const_mul _ b1, lintegral_const_mul _ b2, setLIntegral_const]
+    _ ≤ 2 ^ p * (∫⁻ h in ball 0 u, modN μ p G h ∂μ) + 2 ^ p * 2 ^ p * 2 ^ p *
+          (∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ h in ball 0 u, modN μ p G (s • h) ∂μ) +
+          2 ^ p * 2 ^ p * 2 ^ p * W * μ (ball 0 u) := by
+        refine add_le_add (add_le_add le_rfl ?_) le_rfl
+        rw [mul_assoc (2 ^ p * 2 ^ p) (c ^ p), mul_assoc (2 ^ p * 2 ^ p) (2 ^ p)]
+        refine mul_le_mul_right ?_ _
+        refine (mul_le_mul_right (rem_le μ hp hG hR u) _).trans ?_
+        rw [← mul_assoc, ← ENNReal.mul_rpow_of_nonneg _ _ hp0, hc,
+          ← ENNReal.ofReal_mul (by positivity), div_mul_cancel₀ _ hu.ne']
+        simp
+    _ ≤ (2 ^ p * 2 ^ p * 2 ^ p) * (∫⁻ h in ball 0 u, modN μ p G h ∂μ) + 2 ^ p * 2 ^ p * 2 ^ p *
+          (∫⁻ s in Icc (0 : ℝ) 1, ∫⁻ h in ball 0 u, modN μ p G (s • h) ∂μ) +
+          2 ^ p * 2 ^ p * 2 ^ p * W * μ (ball 0 u) := by
+        gcongr
+        exact le_mul_of_one_le_left zero_le (one_le_mul h2p h2p)
+    _ = _ := by rw [osc]; ring
+
+lemma near [Nontrivial X] (p a : ℝ) (hp : 1 ≤ p) (ha0 : 0 < a) (ha : a < 1) :
+    ∃ C : ℝ≥0∞, C ≠ ∞ ∧ ∀ (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ), Measurable ψ →
+      Measurable G → Rem μ ψ G → ∀ K κ : ℕ, K ≤ κ →
+      energy μ p (Module.finrank ℝ X + a) (rr κ) (PG ψ G) ≤
+        C * (energy μ p (Module.finrank ℝ X + a) (rr κ) G + TT μ p a ψ G K +
+          ((2 : ℝ≥0∞) ^ p) ^ K * ((2 : ℝ≥0∞) ^ (a - p)) ^ κ * ∫⁻ x, ‖G x‖ₑ ^ p ∂μ) := by
+  have hp0 : 0 ≤ p := by linarith
+  obtain ⟨C, hC, hsc⟩ := scales hp ha
+  set n := Module.finrank ℝ X with hn
+  set b : ℝ := n + a with hbdef
+  have hb0 : 0 < b := by positivity
+  have hb : (Module.finrank ℝ X : ℝ) ≤ b := by linarith
+  set β := μ (ball (0 : X) 1) with hβ
+  have hβt : β ≠ ∞ := measure_ball_lt_top.ne
+  set A : ℝ≥0∞ := 2 ^ a with hA
+  set c8 : ℝ≥0∞ := 2 ^ p * 2 ^ p * 2 ^ p with hc8
+  have h2pt := two_rpow_ne_top p
+  have hc8t : c8 ≠ ∞ := ENNReal.mul_ne_top (ENNReal.mul_ne_top h2pt h2pt) h2pt
+  set g := 2 * geo ((2 : ℝ≥0∞) ^ b) with hg
+  have hgt : g ≠ ∞ := ENNReal.mul_ne_top (by simp) (geo_ne_top (one_lt_two_rpow hb0))
+  have hB : (2 : ℝ≥0∞) ^ b = 2 ^ n * A := by
+    rw [hbdef, ENNReal.rpow_add _ _ (by norm_num) (by norm_num), ENNReal.rpow_natCast]
+  have hd : (2 : ℝ≥0∞) ^ n * 2⁻¹ ^ n = 1 := by
+    rw [← mul_pow, ENNReal.mul_inv_cancel (by norm_num) (by norm_num), one_pow]
+  refine ⟨2 ^ b * c8 * (g + β * C), ?_, ?_⟩
+  · exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (two_rpow_ne_top b) hc8t)
+      (ENNReal.add_ne_top.2 ⟨hgt, ENNReal.mul_ne_top hβt hC⟩)
+  intro ψ G hψ hG hR K κ hK
+  set Gp := ∫⁻ x, ‖G x‖ₑ ^ p ∂μ with hGp
+  set Q : ℝ≥0∞ := ((2 : ℝ≥0∞) ^ p) ^ K * ((2 : ℝ≥0∞) ^ (a - p)) ^ κ with hQ
+  let W : ℕ → ℝ≥0∞ := fun k => ∫⁻ x, (‖G x‖ₑ * wt ψ G (rr k) x) ^ p ∂μ
+  have hWm : ∀ k, Measurable fun x => (‖G x‖ₑ * wt ψ G (rr k) x) ^ p := fun k => by
+    have := measurable_wt hψ hG (rr k)
+    fun_prop
+  have hEm : ∀ v : ℝ, MeasurableSet {x | ‖ψ x‖ ≤ v * ‖G x‖} := fun v =>
+    measurableSet_le (by fun_prop) (by fun_prop)
+  have hgm : ∀ v : ℝ, Measurable ({x | ‖ψ x‖ ≤ v * ‖G x‖}.indicator (fun x => ‖G x‖ₑ ^ p)) :=
+    fun v => Measurable.indicator (by fun_prop) (hEm v)
+  -- the weighted sum of the `W`
+  have hWsum : ∑' j : ℕ, A ^ (κ + j) * W (κ + j) ≤ C * (TT μ p a ψ G K + Q * Gp) := by
+    calc ∑' j : ℕ, A ^ (κ + j) * W (κ + j) =
+          ∫⁻ x, ∑' j : ℕ, A ^ (κ + j) * (‖G x‖ₑ * wt ψ G (rr (κ + j)) x) ^ p ∂μ := by
+          rw [lintegral_tsum fun j => ((hWm _).const_mul _).aemeasurable]
+          congr 1; ext j
+          rw [lintegral_const_mul _ (hWm _)]
+      _ ≤ ∫⁻ x, C * (∑' j : ℕ, A ^ (K + j) *
+            {x | ‖ψ x‖ ≤ rr (K + j) * ‖G x‖}.indicator (fun x => ‖G x‖ₑ ^ p) x +
+            Q * ‖G x‖ₑ ^ p) ∂μ := by
+          refine lintegral_mono fun x => ?_
+          set ρ := ‖G x‖ₑ / ‖ψ x‖ₑ with hρ
+          have e1 : ∑' j : ℕ, A ^ (κ + j) * (‖G x‖ₑ * wt ψ G (rr (κ + j)) x) ^ p =
+              ‖G x‖ₑ ^ p * ∑' j : ℕ, A ^ (κ + j) * min 1 (2⁻¹ ^ (κ + j) * ρ) ^ p := by
+            rw [← ENNReal.tsum_mul_left]
+            congr 1; ext j
+            rw [ENNReal.mul_rpow_of_nonneg _ _ hp0, wt, ofReal_rr]; ring
+          have e2 : ∀ j : ℕ, ‖G x‖ₑ ^ p * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then (1 : ℝ≥0∞) else 0) ≤
+              {x | ‖ψ x‖ ≤ rr (K + j) * ‖G x‖}.indicator (fun x => ‖G x‖ₑ ^ p) x := by
+            intro j
+            split_ifs with hj
+            swap
+            · simp
+            rw [mul_one, Set.indicator_of_mem]
+            change ‖ψ x‖ ≤ rr (K + j) * ‖G x‖
+            by_cases hψ0 : ψ x = 0
+            · rw [hψ0, norm_zero]; exact mul_nonneg (rr_pos _).le (norm_nonneg _)
+            have h0 : ‖ψ x‖ₑ ≠ 0 := by simpa using hψ0
+            rw [hρ, ← mul_div_assoc, ENNReal.le_div_iff_mul_le (Or.inl h0) (Or.inl enorm_ne_top),
+              one_mul, ← ofReal_rr, ← ofReal_norm, ← ofReal_norm,
+              ← ENNReal.ofReal_mul (rr_pos _).le] at hj
+            exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg (rr_pos _).le (norm_nonneg _))).1 hj
+          rw [e1]
+          calc _ ≤ ‖G x‖ₑ ^ p * (C * (∑' j : ℕ, A ^ (K + j) *
+                (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then 1 else 0) + Q)) := by
+                gcongr; exact hsc ρ K κ hK
+            _ = C * (∑' j : ℕ, A ^ (K + j) * (‖G x‖ₑ ^ p *
+                (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then 1 else 0)) + Q * ‖G x‖ₑ ^ p) := by
+                have : ∑' j : ℕ, A ^ (K + j) * (‖G x‖ₑ ^ p *
+                    (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then (1 : ℝ≥0∞) else 0)) = ‖G x‖ₑ ^ p *
+                    ∑' j : ℕ, A ^ (K + j) * (if 1 ≤ 2⁻¹ ^ (K + j) * ρ then 1 else 0) := by
+                  rw [← ENNReal.tsum_mul_left]
+                  congr 1; ext j; ring
+                rw [this]; ring
+            _ ≤ _ := by
+                gcongr with j
+                exact e2 j
+      _ = _ := by
+          have m1 : Measurable fun x => ∑' j : ℕ, A ^ (K + j) *
+            {x | ‖ψ x‖ ≤ rr (K + j) * ‖G x‖}.indicator (fun x => ‖G x‖ₑ ^ p) x :=
+            Measurable.tsum fun j => (hgm _).const_mul _
+          have m2 : Measurable fun x => ‖G x‖ₑ ^ p := by fun_prop
+          rw [lintegral_const_mul C (f := fun x => ∑' j : ℕ, A ^ (K + j) *
+            {x | ‖ψ x‖ ≤ rr (K + j) * ‖G x‖}.indicator (fun x => ‖G x‖ₑ ^ p) x +
+            Q * ‖G x‖ₑ ^ p) (m1.add (m2.const_mul _)),
+            lintegral_add_right _ (m2.const_mul _), lintegral_const_mul _ m2,
+            lintegral_tsum fun j => ((hgm _).const_mul _).aemeasurable]
+          congr 3; ext j
+          rw [lintegral_const_mul _ (hgm _)]; rfl
+  have hF := measurable_modN (p := p) μ (measurable_PG hψ hG)
+  calc _ ≤ 2 ^ b * ∑' j : ℕ, ((2 : ℝ≥0∞) ^ b) ^ (κ + j) *
+        ∫⁻ h in ball 0 (rr (κ + j)), modN μ p (PG ψ G) h ∂μ := ball_le_sum μ hb0 κ hF
+    _ ≤ 2 ^ b * ∑' j : ℕ, (c8 * (((2 : ℝ≥0∞) ^ b) ^ (κ + j) * osc μ p G (rr (κ + j))) +
+        c8 * β * (A ^ (κ + j) * W (κ + j))) := by
+        gcongr with j
+        refine (mul_le_mul_right (near_one μ hp hψ hG hR (rr_pos _)) _).trans (le_of_eq ?_)
+        rw [ball_rr, hB, ← hn]
+        calc _ = c8 * ((2 ^ n * A) ^ (κ + j) * osc μ p G (rr (κ + j))) +
+              (2 ^ n * 2⁻¹ ^ n) ^ (κ + j) * (c8 * β * (A ^ (κ + j) * W (κ + j))) := by ring
+          _ = _ := by rw [hd]; simp
+    _ ≤ 2 ^ b * (c8 * (g * energy μ p b (rr κ) G) +
+        c8 * β * (C * (TT μ p a ψ G K + Q * Gp))) := by
+        rw [ENNReal.tsum_add, ENNReal.tsum_mul_left, ENNReal.tsum_mul_left]
+        gcongr
+        exact osc_sum μ hp hb0 hb hG κ
+    _ = 2 ^ b * c8 * (g * energy μ p b (rr κ) G + β * C * (TT μ p a ψ G K + Q * Gp)) := by ring
+    _ ≤ 2 ^ b * c8 * ((g + β * C) * energy μ p b (rr κ) G +
+          (g + β * C) * (TT μ p a ψ G K + Q * Gp)) := by
+        gcongr
+        · exact le_self_add
+        · exact le_add_self
+    _ = _ := by ring
+
+lemma exists_small {c ε : ℝ≥0∞} (hc : c ≠ ∞) (hε : 0 < ε) : ∃ η : ℝ≥0∞, 0 < η ∧ c * η ≤ ε := by
+  refine ⟨ε / (c + 1), ENNReal.div_pos hε.ne' (by simp [hc]), ?_⟩
+  calc c * (ε / (c + 1)) ≤ (c + 1) * (ε / (c + 1)) := by gcongr; exact le_self_add
+    _ ≤ ε := ENNReal.mul_div_le
+
+section add
+variable {V : Type*} [NormedAddCommGroup V] [MeasurableSpace V] [BorelSpace V]
+  [SecondCountableTopology V]
+
+lemma lp_add_le {p : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) :
+    ∫⁻ x, ‖f x + g x‖ₑ ^ p ∂μ ≤ 2 ^ p * (∫⁻ x, ‖f x‖ₑ ^ p ∂μ + ∫⁻ x, ‖g x‖ₑ ^ p ∂μ) := by
+  have hp0 : 0 ≤ p := by linarith
+  rw [← lintegral_add_left (by fun_prop), ← lintegral_const_mul' _ _ (two_rpow_ne_top p)]
+  refine lintegral_mono fun x => ?_
+  exact (ENNReal.rpow_le_rpow (enorm_add_le _ _) hp0).trans (add_rpow_le hp _ _)
+
+lemma modN_add_le {p : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) (h : X) :
+    modN μ p (fun x => f x + g x) h ≤ 2 ^ p * (modN μ p f h + modN μ p g h) := by
+  unfold modN
+  refine le_trans (le_of_eq ?_) (lp_add_le μ hp (f := fun x => f (x + h) - f x)
+    (g := fun x => g (x + h) - g x) (by fun_prop))
+  congr 1; ext x; congr 2; abel
+
+lemma modN_le {p : ℝ} (hp : 1 ≤ p) {f : X → V} (hf : Measurable f) (h : X) :
+    modN μ p f h ≤ 2 ^ p * 2 * ∫⁻ x, ‖f x‖ₑ ^ p ∂μ := by
+  unfold modN
+  have h1 := lp_add_le μ hp (f := fun x => f (x + h)) (g := fun x => - f x) (by fun_prop)
+  have h2 : ∫⁻ x, ‖f (x + h)‖ₑ ^ p ∂μ = ∫⁻ x, ‖f x‖ₑ ^ p ∂μ :=
+    lintegral_add_right_eq_self (fun x => ‖f x‖ₑ ^ p) h
+  simp only [h2, enorm_neg, ← sub_eq_add_neg] at h1
+  refine h1.trans (le_of_eq ?_)
+  ring
+
+/-- Full energy. -/
+noncomputable def tot (p b : ℝ) (f : X → V) : ℝ≥0∞ := ∫⁻ h, ‖h‖ₑ ^ (-b) * modN μ p f h ∂μ
+
+lemma energy_le_tot (p b r : ℝ) (f : X → V) : energy μ p b r f ≤ tot μ p b f :=
+  setLIntegral_le_lintegral _ _
+
+lemma tot_add_le {p b : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) :
+    tot μ p b (fun x => f x + g x) ≤ 2 ^ p * (tot μ p b f + tot μ p b g) := by
+  unfold tot
+  have hm := measurable_modN (p := p) μ hf
+  rw [← lintegral_add_left (by fun_prop), ← lintegral_const_mul' _ _ (two_rpow_ne_top p)]
+  refine lintegral_mono fun x => ?_
+  refine (mul_le_mul_right (modN_add_le μ hp hf x) _).trans (le_of_eq ?_)
+  ring
+
+lemma energy_add_le {p b r : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) :
+    energy μ p b r (fun x => f x + g x) ≤ 2 ^ p * (energy μ p b r f + energy μ p b r g) := by
+  unfold energy
+  have hm := measurable_modN (p := p) μ hf
+  rw [← lintegral_add_left (by fun_prop), ← lintegral_const_mul' _ _ (two_rpow_ne_top p)]
+  refine lintegral_mono fun x => ?_
+  refine (mul_le_mul_right (modN_add_le μ hp hf x) _).trans (le_of_eq ?_)
+  ring
+
+lemma far_const {b r : ℝ} (hb : (Module.finrank ℝ X : ℝ) < b) (hr : 0 < r) :
+    ∫⁻ h in (ball (0 : X) r)ᶜ, ‖h‖ₑ ^ (-b) ∂μ ≠ ∞ := by
+  have hb0 : 0 < b := lt_of_le_of_lt (by positivity) hb
+  have h1 := finite_integral_one_add_norm (μ := μ) (E := X) hb
+  have hc : ENNReal.ofReal ((r / (1 + r)) ^ (-b)) ≠ ∞ := ENNReal.ofReal_ne_top
+  refine ne_top_of_le_ne_top (ENNReal.mul_ne_top hc h1.ne) ?_
+  rw [← lintegral_const_mul' _ _ hc]
+  refine (setLIntegral_mono' measurableSet_ball.compl fun h hh => ?_).trans
+    (setLIntegral_le_lintegral _ _)
+  have hh' : r ≤ ‖h‖ := by simpa using hh
+  have hpos : 0 < ‖h‖ := hr.trans_le hh'
+  rw [← ofReal_norm, ENNReal.ofReal_rpow_of_pos hpos, ← ENNReal.ofReal_mul (by positivity),
+    ← Real.mul_rpow (by positivity) (by positivity)]
+  apply ENNReal.ofReal_le_ofReal
+  apply Real.rpow_le_rpow_of_nonpos (by positivity) _ (by linarith)
+  rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+  nlinarith
+
+lemma tot_le {p b r : ℝ} (hp : 1 ≤ p) {f : X → V} (hf : Measurable f) :
+    tot μ p b f ≤ energy μ p b r f +
+      (∫⁻ h in (ball (0 : X) r)ᶜ, ‖h‖ₑ ^ (-b) ∂μ) * (2 ^ p * 2 * ∫⁻ x, ‖f x‖ₑ ^ p ∂μ) := by
+  unfold tot energy
+  rw [← lintegral_add_compl _ (measurableSet_ball (x := (0 : X)) (ε := r))]
+  gcongr
+  rw [← lintegral_mul_const _ (by fun_prop)]
+  exact lintegral_mono fun h => mul_le_mul_right (modN_le μ hp hf h) _
+
+end add
+
+lemma energy_tendsto {p b : ℝ} {G : X → X →L[ℝ] ℂ} [Nontrivial X]
+    (hE : energy μ p b (rr 0) G ≠ ∞) :
+    Tendsto (fun k => energy μ p b (rr k) G) atTop (𝓝 0) := by
+  set Φ : X → ℝ≥0∞ := (ball (0 : X) (rr 0)).indicator fun h => ‖h‖ₑ ^ (-b) * modN μ p G h with hΦ
+  have h1 : ∫⁻ h, Φ h ∂μ ≠ ∞ := by
+    rw [hΦ, lintegral_indicator measurableSet_ball]; exact hE
+  have h2 : Tendsto (μ ∘ fun k : ℕ => ball (0 : X) (rr k)) atTop (𝓝 0) := by
+    have h3 : ∀ k, (μ ∘ fun k : ℕ => ball (0 : X) (rr k)) k =
+        (2⁻¹ ^ Module.finrank ℝ X) ^ k * μ (ball 0 1) := fun k => ball_rr μ k
+    have h4 : (2⁻¹ : ℝ≥0∞) ^ Module.finrank ℝ X < 1 :=
+      pow_lt_one₀ zero_le (by simp) Module.finrank_pos.ne'
+    have h5 := ENNReal.Tendsto.mul_const (b := μ (ball (0 : X) 1))
+      (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one h4) (Or.inr measure_ball_lt_top.ne)
+    rw [zero_mul] at h5
+    exact h5.congr fun k => (h3 k).symm
+  have h6 := tendsto_setLIntegral_zero h1 h2
+  refine h6.congr fun k => ?_
+  refine setLIntegral_congr_fun measurableSet_ball fun h hh => ?_
+  exact Set.indicator_of_mem (ball_subset_ball (rr_anti (Nat.zero_le k)) hh) _
+
+lemma TT_anti (p a : ℝ) (ψ : X → ℂ) (G : X → X →L[ℝ] ℂ) : Antitone (TT μ p a ψ G) := by
+  intro K κ hK
+  obtain ⟨i, rfl⟩ := Nat.exists_eq_add_of_le hK
+  unfold TT
+  simp only [add_assoc]
+  exact ENNReal.tsum_comp_le_tsum_of_injective (add_right_injective i)
+    (fun j : ℕ => ((2 : ℝ≥0∞) ^ a) ^ (K + j) * massU μ p ψ G (rr (K + j)))
+
+/-- Uniform smallness of the fine scales along a convergent sequence. -/
+lemma fine_scales [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : a < 1)
+    {ψ : ℕ → X → ℂ} {G : ℕ → X → X →L[ℝ] ℂ} {G' : X → X →L[ℝ] ℂ}
+    (hψ : ∀ n, Measurable (ψ n)) (hG : ∀ n, Measurable (G n)) (hG' : Measurable G')
+    (hR : ∀ n, Rem μ (ψ n) (G n)) (hGp : ∫⁻ x, ‖G' x‖ₑ ^ p ∂μ ≠ ∞)
+    (hE : energy μ p (Module.finrank ℝ X + a) (rr 0) G' ≠ ∞)
+    (h1 : Tendsto (fun n => ∫⁻ x, ‖G n x - G' x‖ₑ ^ p ∂μ) atTop (𝓝 0))
+    (h2 : Tendsto (fun n => tot μ p (Module.finrank ℝ X + a) (fun x => G n x - G' x)) atTop (𝓝 0))
+    {ε : ℝ≥0∞} (hε : 0 < ε) :
+    ∃ κ : ℕ, ∀ᶠ n in atTop,
+      energy μ p (Module.finrank ℝ X + a) (rr κ) (PG (ψ n) (G n)) ≤ ε := by
+  obtain ⟨q, C, hC, hT⟩ := T_bounds (X := X) μ p a hp ha0 ha
+  obtain ⟨C', hC', hnear⟩ := near (X := X) μ p a hp ha0 ha
+  set b : ℝ := Module.finrank ℝ X + a with hb
+  set c2 : ℝ≥0∞ := 2 ^ p with hc2
+  have hc2t : c2 ≠ ∞ := two_rpow_ne_top p
+  set d1 : ℕ → ℝ≥0∞ := fun n => ∫⁻ x, ‖G n x - G' x‖ₑ ^ p ∂μ with hd1
+  set d2 : ℕ → ℝ≥0∞ := fun n => tot μ p b (fun x => G n x - G' x) with hd2
+  set Gp := ∫⁻ x, ‖G' x‖ₑ ^ p ∂μ with hGpd
+  have hGn : ∀ n, ∫⁻ x, ‖G n x‖ₑ ^ p ∂μ ≤ c2 * (d1 n + Gp) := fun n => by
+    have := lp_add_le μ hp (f := fun x => G n x - G' x) (g := G') (by fun_prop)
+    simpa using this
+  have hEn : ∀ n k, energy μ p b (rr k) (G n) ≤ c2 * (d2 n + energy μ p b (rr k) G') :=
+    fun n k => by
+    have := energy_add_le μ (b := b) (r := rr k) hp (f := fun x => G n x - G' x) (g := G')
+      (by fun_prop)
+    simp only [sub_add_cancel] at this
+    refine this.trans ?_
+    gcongr
+    exact energy_le_tot μ _ _ _ _
+  have hE' := energy_tendsto μ hE
+  set L : ℕ → ℝ≥0∞ := fun K => limsup (fun n => TT μ p a (ψ n) (G n) K) atTop with hL
+  have hLanti : Antitone L := fun i j hij =>
+    limsup_le_limsup (Eventually.of_forall fun n => TT_anti μ p a (ψ n) (G n) hij)
+  have hL0 : L 0 ≠ ∞ := by
+    have hd1' : ∀ᶠ n in atTop, d1 n ≤ 1 := (ENNReal.tendsto_nhds_zero.1 h1) 1 one_pos
+    have hd2' : ∀ᶠ n in atTop, d2 n ≤ 1 := (ENNReal.tendsto_nhds_zero.1 h2) 1 one_pos
+    have hBt : C * (c2 * (1 + Gp) + c2 * (1 + energy μ p b (rr 0) G')) ≠ ∞ := by
+      refine ENNReal.mul_ne_top hC (ENNReal.add_ne_top.2 ⟨?_, ?_⟩) <;>
+      refine ENNReal.mul_ne_top hc2t (ENNReal.add_ne_top.2 ⟨by simp, by assumption⟩)
+    refine ne_top_of_le_ne_top hBt (limsup_le_of_le (by isBoundedDefault) ?_)
+    filter_upwards [hd1', hd2'] with n hn1 hn2
+    have h3 : ∫⁻ x, ‖G n x‖ₑ ^ p ∂μ ≤ c2 * (1 + Gp) := (hGn n).trans (by gcongr)
+    have h4 : energy μ p b (rr 0) (G n) ≤ c2 * (1 + energy μ p b (rr 0) G') :=
+      (hEn n 0).trans (by gcongr)
+    refine ((hT (ψ n) (G n) (hψ n) (hG n) (hR n)).2 ?_).trans (by gcongr)
+    exact ne_top_of_le_ne_top
+      (ENNReal.mul_ne_top hc2t (ENNReal.add_ne_top.2 ⟨by simp, hGp⟩)) h3
+  have hLrec : ∀ K, L (K + q) ≤ C * (c2 * energy μ p b (rr K) G') + 2⁻¹ * L K := by
+    intro K
+    have h3 : Tendsto (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G'))) atTop
+        (𝓝 (C * (c2 * (0 + energy μ p b (rr K) G')))) :=
+      ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul (h2.add_const _) (Or.inr hc2t))
+        (Or.inr hC)
+    rw [zero_add] at h3
+    calc L (K + q) ≤ limsup (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G')) +
+          2⁻¹ * TT μ p a (ψ n) (G n) K) atTop := by
+          refine limsup_le_limsup (Eventually.of_forall fun n => ?_)
+          refine ((hT (ψ n) (G n) (hψ n) (hG n) (hR n)).1 K).trans ?_
+          gcongr
+          exact hEn n K
+      _ ≤ _ := by
+          refine (ENNReal.limsup_add_le _ _).trans ?_
+          rw [h3.limsup_eq, ENNReal.limsup_const_mul_of_ne_top (by simp)]
+  have hLt := tendsto_atTop_iInf hLanti
+  have hV0 : ⨅ K, L K = 0 := by
+    have hVt : ⨅ K, L K ≠ ∞ := ((iInf_le L 0).trans_lt hL0.lt_top).ne
+    have hVle : ⨅ K, L K ≤ 0 + 2⁻¹ * ⨅ K, L K := by
+      have h4 : Tendsto (fun K => C * (c2 * energy μ p b (rr K) G')) atTop (𝓝 0) := by
+        have := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul hE' (Or.inr hc2t))
+          (Or.inr hC)
+        simpa using this
+      exact le_of_tendsto_of_tendsto (hLt.comp (tendsto_add_atTop_nat q))
+        (h4.add (ENNReal.Tendsto.const_mul hLt (Or.inr (by simp)))) (Eventually.of_forall hLrec)
+    simpa using half_absorb hVt hVle
+  -- choice of the parameters
+  obtain ⟨η, hη, hηε⟩ := exists_small (c := C' * (c2 * 2 + 1 + 1))
+    (ENNReal.mul_ne_top hC' (by finiteness)) hε
+  obtain ⟨K, hK⟩ : ∃ K, L K < η := by
+    rw [hV0] at hLt
+    exact (hLt.eventually (gt_mem_nhds hη)).exists
+  have hTK : ∀ᶠ n in atTop, TT μ p a (ψ n) (G n) K < η := eventually_lt_of_limsup_lt hK
+  have hD1 : (2 : ℝ≥0∞) ^ (a - p) < 1 := by
+    rw [show a - p = -(p - a) by ring, ENNReal.rpow_neg]
+    exact ENNReal.inv_lt_one.2 (one_lt_two_rpow (by linarith))
+  have hQ : Tendsto (fun κ : ℕ => c2 ^ K * ((2 : ℝ≥0∞) ^ (a - p)) ^ κ * (c2 * (1 + Gp))) atTop
+      (𝓝 0) := by
+    have := ENNReal.Tendsto.mul_const (b := c2 * (1 + Gp)) (ENNReal.Tendsto.const_mul (a := c2 ^ K)
+      (ENNReal.tendsto_pow_atTop_nhds_zero_of_lt_one hD1) (Or.inr (ENNReal.pow_ne_top hc2t)))
+      (Or.inr (ENNReal.mul_ne_top hc2t (ENNReal.add_ne_top.2 ⟨by simp, hGp⟩)))
+    simpa using this
+  obtain ⟨κ, ⟨hκ1, hκ2⟩, hκK⟩ := (((ENNReal.tendsto_nhds_zero.1 hQ η hη).and
+    (ENNReal.tendsto_nhds_zero.1 hE' η hη)).and (eventually_ge_atTop K)).exists
+  refine ⟨κ, ?_⟩
+  filter_upwards [hTK, (ENNReal.tendsto_nhds_zero.1 h1) 1 one_pos,
+    (ENNReal.tendsto_nhds_zero.1 h2) η hη] with n hn1 hn2 hn3
+  refine ((hnear (ψ n) (G n) (hψ n) (hG n) (hR n) K κ hκK).trans ?_).trans hηε
+  rw [mul_assoc]
+  gcongr
+  calc _ ≤ c2 * (η + η) + η + η := by
+        refine add_le_add (add_le_add ?_ hn1.le) ?_
+        · exact (hEn n κ).trans (by gcongr)
+        · refine le_trans ?_ hκ1
+          gcongr
+          exact (hGn n).trans (by gcongr)
+    _ = _ := by ring
+
+theorem core_conv [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : a < 1)
+    {ψ : ℕ → X → ℂ} {G : ℕ → X → X →L[ℝ] ℂ} {ψ' : X → ℂ} {G' : X → X →L[ℝ] ℂ}
+    (hψ : ∀ n, Measurable (ψ n)) (hG : ∀ n, Measurable (G n)) (hψ' : Measurable ψ')
+    (hG' : Measurable G')
+    (hR : ∀ n, Rem μ (ψ n) (G n)) (hR' : Rem μ ψ' G') (hGp : ∫⁻ x, ‖G' x‖ₑ ^ p ∂μ ≠ ∞)
+    (hE : tot μ p (Module.finrank ℝ X + a) G' ≠ ∞)
+    (h1 : Tendsto (fun n => ∫⁻ x, ‖G n x - G' x‖ₑ ^ p ∂μ) atTop (𝓝 0))
+    (h2 : Tendsto (fun n => tot μ p (Module.finrank ℝ X + a) (fun x => G n x - G' x)) atTop (𝓝 0))
+    (h3 : Tendsto (fun n => ∫⁻ x, ‖PG (ψ n) (G n) x - PG ψ' G' x‖ₑ ^ p ∂μ) atTop (𝓝 0)) :
+    Tendsto (fun n => tot μ p (Module.finrank ℝ X + a)
+      (fun x => PG (ψ n) (G n) x - PG ψ' G' x)) atTop (𝓝 0) := by
+  set b : ℝ := Module.finrank ℝ X + a with hb
+  have hE0 : energy μ p b (rr 0) G' ≠ ∞ := ne_top_of_le_ne_top hE (energy_le_tot μ _ _ _ _)
+  have hc2t : (2 : ℝ≥0∞) ^ p ≠ ∞ := two_rpow_ne_top p
+  rw [ENNReal.tendsto_nhds_zero]
+  intro ε hε
+  obtain ⟨η, hη, hηε⟩ := exists_small (c := 2 ^ p * 2 + 1) (by finiteness) hε
+  obtain ⟨κ1, hκ1⟩ := fine_scales μ hp ha0 ha hψ hG hG' hR hGp hE0 h1 h2 hη
+  obtain ⟨κ2, hκ2⟩ := fine_scales μ hp ha0 ha (ψ := fun _ => ψ') (G := fun _ => G') (G' := G')
+    (fun _ => hψ') (fun _ => hG') hG' (fun _ => hR') hGp hE0
+    (by simp [ENNReal.zero_rpow_of_pos (show 0 < p by linarith)])
+    (by simp [tot, modN, ENNReal.zero_rpow_of_pos (show 0 < p by linarith)]) hη
+  obtain ⟨_, hκ2⟩ := hκ2.exists
+  set κ := max κ1 κ2 with hκ
+  have hfar : (∫⁻ h in (ball (0 : X) (rr κ))ᶜ, ‖h‖ₑ ^ (-b) ∂μ) * (2 ^ p * 2) ≠ ∞ :=
+    ENNReal.mul_ne_top (far_const μ (by linarith) (rr_pos κ)) (by finiteness)
+  obtain ⟨θ, hθ, hθη⟩ := exists_small hfar hη
+  filter_upwards [hκ1, (ENNReal.tendsto_nhds_zero.1 h3) θ hθ] with n hn1 hn2
+  have m1 := measurable_PG (hψ n) (hG n)
+  have m2 := measurable_PG hψ' hG'
+  refine le_trans ?_ hηε
+  refine (tot_le μ (r := rr κ) hp (m1.sub m2)).trans ?_
+  rw [add_mul, one_mul]
+  refine add_le_add ?_ ?_
+  · have h4 := energy_add_le μ (b := b) (r := rr κ) hp (f := PG (ψ n) (G n))
+      (g := fun x => - PG ψ' G' x) m1
+    have h5 : energy μ p b (rr κ) (fun x => - PG ψ' G' x) = energy μ p b (rr κ) (PG ψ' G') := by
+      unfold energy modN
+      congr 1; ext h; congr 2; ext x
+      rw [← neg_sub_neg, neg_neg, neg_neg, ← enorm_neg]; congr 2; abel
+    simp only [← sub_eq_add_neg] at h4
+    rw [h5] at h4
+    refine h4.trans ?_
+    rw [mul_assoc]
+    gcongr
+    calc _ ≤ η + η := add_le_add ((energy_mono μ p b _ (le_max_left _ _)).trans hn1)
+          ((energy_mono μ p b _ (le_max_right _ _)).trans hκ2)
+      _ = _ := by ring
+  · refine le_trans ?_ hθη
+    rw [mul_assoc (∫⁻ h in _, _ ∂μ)]
+    gcongr
 
 end Core
 end Swarm
