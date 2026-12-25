@@ -101,11 +101,20 @@ Cases checked:
 
 Every case passes ("ALL OK"). The design parameters agree with Examples 48 to 53 of the paper. For example, at (3,3) we get 30 minimum-weight codewords through each point, i.e. 15 blocks, matching 1-(27,15,15), and λ⊥ = 4. At (3,5) we get λ⊥ = 40, at (5,3) λ⊥ = 36, at (7,2) λ⊥ = 30, and at (3,4) for Example 53, 204/2 = 102 blocks and λ⊥ = 10. In the excluded case (e=2, εη0(-1) = -1) there are no weight-3 dual words, as Theorem 40 predicts.
 
-## 4. Remaining doubts
+## 4. Lean formalisation (accepted)
 
-- Fact (1) relies on Lemma 15 of the paper, σ_y(√p*) = η0(y)√p*. This is a classical fact, but it is cited, not re-proved here.
-- MacWilliams identity and puncturing/shortening duality are standard (Huffman–Pless, *Fundamentals of Error-Correcting Codes*, Thm 1.5.7 and Ch. 7).
-- Lean: only a draft. The statement is formalised in `draft.lean`, but the proof needs Galois action on Q(ζ_p) and quadratic Gauss sums, which have not been formalised here.
+`solution.lean` in this folder was accepted by the checker (id `own_arXiv_2401_01135_Conjecture_54_84741f06`; axioms: propext, Classical.choice, Quot.sound). The statement `Swarm.Statement` is the draft statement: p an odd prime, e >= 2, f in RF with Walsh sign ε and dual f*, (e, εη0(-1)) ≠ (2,-1), and the conclusion that the supports of the minimum-weight words of C_f, and those of C_f^⊥, form a 1-design with λ >= 1 (blocks counted as a set of supports). The proof does not use the RF conditions or the exclusion.
+
+The formal proof takes a slightly different route from Sections 2.0-2.3. It needs neither the Galois action σ_y nor the explicit weight formulas.
+
+- **Value distributions from one character sum.** If g1, g2 : A → F_p satisfy Σ ζ^{g1} = Σ ζ^{g2}, then #{g1 = s} = #{g2 = s} for every s. Proof: the integers c_s = #{g1=s} - #{g2=s} satisfy Σ c_s ζ^s = 0. The cyclotomic polynomial Φ_p = 1+X+...+X^{p-1} is the minimal polynomial of ζ over Q, so it divides Σ c_s X^s, which has degree <= p-1. Hence all c_s are equal, and Σ c_s = 0 makes them 0. This replaces fact (1).
+- **C_f.** We count parameters (a,b,c) instead of codewords. The parametrisation is linear, so every codeword has the same number of preimages, and we do not need to prove injectivity. Fix x0 and t. The condition c_{a,b,c}(x0) = t fixes c. For a = 0, a translation x -> x - x0 removes x0. For a ≠ 0, put β = -b/a. By the lemma, the weight of the codeword is a function of f*(β) + c/a = h_{x0}(β) + t/a, where h_{x0}(β) = f*(β) + Tr(βx0) - f(x0). The Walsh identity together with Σ_β ζ^{Tr(βy)} = q[y=0] gives K · Σ_β ζ^{h_{x0}(β)} = q, where K = ε√p*^e. This does not depend on x0, so by the lemma the distribution of h_{x0} does not depend on x0 either. Result: for all t and k, #{v in C_f : v(x0) = t, wt v = k} does not depend on x0. This replaces 2.1-2.2 and step (b).
+- **C_f^⊥.** This replaces the puncturing/MacWilliams step 2.3. Using 1_{v ⊥ C} = |C|^{-1} Σ_{c∈C} ζ^{<v,c>}, we get |C| · Σ_{v ⊥ C, v(x0)=1} X^{wt v} = Σ_{c∈C} X ζ^{c(x0)} E(0)^{z} E(1)^{n}. Here E(r) = Σ_s X^{[s≠0]} ζ^{sr}, and z and n are the numbers of zero and nonzero coordinates of c outside x0. Each term depends only on (c(x0), wt c), so the previous point shows that the polynomial does not depend on x0. Comparing coefficients gives the claim.
+- **Designs.** Let d be the minimum weight. Mapping a word to its support is a bijection from {v : wt v = d, v(x0) = 1} onto the blocks through x0. It is injective because the difference of two such words with the same support has smaller weight. So the block counts do not depend on x0, and λ >= 1 because a nonzero word exists. For C_f this word is the constant 1. For C_f^⊥ it comes from rank-nullity, since e+2 < p^e.
+
+## 5. Remaining doubts
+
+- None for the formal statement as written, beyond checking that it matches the paper. The formal statement counts blocks as a set of supports, following Section 2 of the paper ("B_κ the set of supports").
 
 ## References
 

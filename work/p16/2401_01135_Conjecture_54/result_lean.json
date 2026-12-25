@@ -1,0 +1,14 @@
+{
+  "statement": "arXiv:2401.01135 (Heng, Li, Wu, Wang), Conjecture 54. Let p be an odd prime, e >= 2, q = p^e. Let f in RF, i.e. f is weakly regular bent with W_f(beta) = eps sqrt(p*)^e zeta_p^{f*(beta)}, f(0)=0, and f(ax) = a^h f(x) for a in F_p^*, with h a positive even integer and gcd(h-1,p-1)=1. Let C_f = {(a f(x)+Tr(bx)+c)_{x in F_q}}. If (e, eps*eta0(-1)) != (2,-1), then the supports of the minimum-weight codewords of C_f form a 1-design with lambda >= 1, and so do those of C_f^perp.",
+  "verdict": "claimed_proof",
+  "confidence": 0.97,
+  "complete_argument": true,
+  "lean_status": "accepted",
+  "lean_id": "own_arXiv_2401_01135_Conjecture_54_84741f06",
+  "lean_mode": "proof",
+  "lean_path": "/home/user/open-math-swarm/work/p16/2401_01135_Conjecture_54/solution.lean",
+  "writeup_path": "/home/user/open-math-swarm/work/p16/2401_01135_Conjecture_54/writeup.md",
+  "summary": "Proved, and checked in Lean. The result holds in a stronger form: for any weakly regular bent f (the RF conditions and the exclusion are not used), the number of words of each weight through a point is constant, for C_f and for C_f^perp. Main lemma: if two maps into F_p have the same character sum, they have the same value distribution, because Phi_p is the minimal polynomial of zeta_p. From the Walsh identity, (1) the weight of a f + Tr(bx) + c with a != 0 depends only on f*(-b/a) + c/a; (2) K * sum_beta zeta^{f*(beta)+Tr(beta x0)-f(x0)} = q, with K = eps sqrt(p*)^e. Together these show that #{v in C_f : v(x0)=t, wt v=k} does not depend on x0. Counting is done over the parameters (a,b,c); the parametrisation is linear, so all fibres have the same size. For the dual, a MacWilliams-type character-sum generating function shows that sum_{v in C_f^perp, v(x0)=1} X^{wt v} does not depend on x0. Designs: minimum-weight words with v(x0)=1 are in bijection with the blocks through x0. lambda >= 1 because a nonzero word exists; for the dual it comes from rank-nullity, since e+2 < p^e.",
+  "references": ["arXiv:2401.01135"],
+  "next_step": "None needed. Optionally, a reviewer can compare Swarm.Statement with Conjecture 54, Definition 12, Eq. (5)/(6) and Section 2 (definition of designs) of the paper."
+}

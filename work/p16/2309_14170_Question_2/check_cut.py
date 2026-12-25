@@ -64,10 +64,8 @@ for n in range(1,int(sys.argv[1])+1):
         Ks=list(parts(list(s),list(range(n)))); Is=list(itertools.combinations(range(n),len(s)))
         E={(a,b) for a,K in enumerate(Ks) for b,I in enumerate(Is) if all(len(set(B)&set(I))==1 for B in K)}
         g=G(E,len(Ks),len(Is))
-        # weight: prefer covering non-loop vertices
         g.remove_edges_from([(u,v) for u,v in g.edges if u in E and v in E])
-        M=nx.max_weight_matching(g,maxcardinality=False) if False else None
-        import networkx.algorithms.matching as mt
+        pass
         L=[v for v in g if v in E]
         for u,v in itertools.combinations(L,2) if len(L)<400 else zip(L,L[1:]): g.add_edge(u,v)
         if len(g)%2:

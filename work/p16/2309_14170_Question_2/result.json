@@ -1,0 +1,20 @@
+{
+ "statement": "For every n, the full transformation semigroup T_n (all maps {1..n}->{1..n} under composition) has an involution matching: a map phi:T_n->T_n with phi(phi(a))=a and phi(a) an inverse of a (a phi(a) a=a, phi(a) a phi(a)=phi(a)) for every a. (Higgins, arXiv:2309.14170, Question 2, affirmative answer.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Yes. General theorem: let E be a connected biregular relation between finite sets R, C (row degree d, column degree e). On RxC join (i,j)~(i',j') iff iEj' and i'Ej; this is de-regular with loops exactly at E. Then RxC has an involution along edges. Key lemma: every nonempty loopless S has edge boundary >= de. With M(i,i')=|S_i cap N(i')| the boundary is the sum of M(i,i')(d-M(i',i)); each unordered row pair contributes 0 if (M,M')=(0,0) or (d,d), otherwise at least d. If the boundary is < de, there are < e unbalanced row pairs and (dually) < d unbalanced column pairs; connectedness puts every active row in an unbalanced pair, and for a column c met by S the disjoint sets S^c and N(c) give at least 2e active rows, hence >= e unbalanced pairs, a contradiction. Tutte's theorem on two copies of the graph with all loops made a clique gives the involution. For T_n take R = partitions of a fixed type, C = sets of the matching size, E = transversality: biregular by S_n-transitivity, connected because K and (x y)K share a transversal containing x and y. An involution on (kernel, image) pairs lifts uniquely to mutual inverses. Fully checked in Lean. The writeup also extends the theorem to disconnected E (paper proof only, not formalized, not needed for T_n). Numerically the cut bound held in all 813 sampled vertices of random biregular graphs. Prior-art check is partial: GitHub search was rate-limited, the body of a GitHub issue preregistering the paper's Question 3 (the-omega-institute/trureturing #20482) could not be read, and Zenodo, Palomar, Semantic Scholar and MathOverflow 325477 could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2309_14170_Question_2_3ee522ec",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2309_14170_Question_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2309_14170_Question_2/writeup.md",
+ "next_step": "Independent review of the Lean statement against the paper; look at GitHub issue the-omega-institute/trureturing #20482 and MathOverflow 325477 for earlier solutions; try to extend the cut bound to non-biregular relations with a permutation matching (Questions 3 and 4).",
+ "references": [
+  "arXiv:2309.14170",
+  "arXiv:2610.01912",
+  "arXiv:1811.04472",
+  "Higgins, Semigroup Forum 89 (2014) 169-182",
+  "Tutte, J. London Math. Soc. 22 (1947) 107-111"
+ ]
+}

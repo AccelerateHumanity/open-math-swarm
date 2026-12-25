@@ -102,7 +102,7 @@ lemma algConn_lt {n : ℕ} (hn : 2 ≤ n) (G : SimpleGraph (Fin n)) {a : ℝ} (h
   have h1 : ∀ j, j ≠ l → b j ⬝ᵥ (1 : Fin n → ℝ) = 0 := by
     intro j hj
     have h := hsym (b j) 1
-    have h0 : G.lapMatrix ℝ *ᵥ (1 : Fin n → ℝ) = 0 := G.lapMatrix_mulVec_one_eq_zero
+    have h0 : G.lapMatrix ℝ *ᵥ (1 : Fin n → ℝ) = 0 := SimpleGraph.lapMatrix_mulVec_one_eq_zero (R := ℝ) G
     rw [h0, heig, dotProduct_zero, smul_dotProduct, smul_eq_mul] at h
     have := hbig j hj
     rcases mul_eq_zero.1 h.symm with h | h
@@ -186,11 +186,22 @@ lemma five_le_algConn_W : 5 ≤ algConn (by norm_num) W := by
       intro v
       have h := congrFun (heig j) v
       rw [SimpleGraph.lapMatrix_mulVec_apply] at h
-      have hd : (W.degree v : ℝ) = 6 := by exact_mod_cast W_reg v
-      rw [hd] at h
+      have hd : ∀ inst : Fintype (W.neighborSet v),
+          ((@SimpleGraph.degree _ W v inst : ℕ) : ℝ) = 6 := by
+        intro inst
+        have h' := W_reg v
+        have h'' : @SimpleGraph.degree _ W v inst = 6 := by convert h'
+        rw [h'']; norm_num
+      have e : ∀ inst : Fintype (W.neighborSet v),
+          ∑ u ∈ @SimpleGraph.neighborFinset _ W v inst, b j u
+            = ∑ k, (if W.Adj v k then (1 : ℝ) else 0) * b j k := by
+        intro inst
+        simp only [ite_mul, one_mul, zero_mul]
+        rw [← Finset.sum_filter]
+        refine Finset.sum_congr ?_ (fun _ _ => rfl)
+        ext k; simp
+      rw [hd, e] at h
       simp only [Pi.smul_apply, smul_eq_mul] at h
-      simp only [ite_mul, one_mul, zero_mul]
-      rw [← Finset.sum_filter, ← SimpleGraph.neighborFinset_eq_filter]
       linarith
     have hSS : ∀ v, (6 - μ j) * ((6 - μ j) * b j v)
         = 3 * b j v - 2 * ((6 - μ j) * b j v) + 3 * ∑ k, b j k := by
@@ -226,9 +237,9 @@ lemma five_le_algConn_W : 5 ≤ algConn (by norm_num) W := by
   have h1 := horth ⟨15 - 2, by norm_num⟩ ⟨15 - 2, by norm_num⟩
   have h2 := horth 14 14
   have h3 := horth ⟨15 - 2, by norm_num⟩ 14
-  rw [if_neg (by decide)] at h3
+  rw [ite_eq_right (by decide)] at h3
   simp only [dotProduct, hc, hc', Finset.sum_const, Finset.card_univ, Fintype.card_fin,
-    if_true, nsmul_eq_mul] at h1 h2 h3
+    ite_true, nsmul_eq_mul] at h1 h2 h3
   have : c * c' = 0 := by push_cast at h3; linarith
   rcases mul_eq_zero.1 this with h | h
   · rw [h] at h1; simp at h1
@@ -312,7 +323,8 @@ lemma exists_five_walk (hG : Reg 6 G) (htri : ∀ x y z, G.Adj x y → G.Adj y z
       · have hx : P x := by
           by_contra hx
           exact hQi y x h (hcov y (Finset.mem_filter.1 hy).2) (hcov x hx)
-        simp [h, h.symm, hx]
+        simp only [h, h.symm, ite_true]
+        exact (ite_eq_left hx).symm
       · have h' : ¬ G.Adj x y := fun h' => h h'.symm
         simp [h, h']
     rw [Finset.sum_congr rfl e1, Finset.sum_congr rfl e2, Finset.sum_comm]
@@ -338,7 +350,7 @@ lemma algConn_triangleFree (hG : Reg 6 G)
     exact htri _ _ _ (hc i) h2 h1
   have hsum : ∑ v, #(N v) = 30 := by
     have e : ∀ v, #(N v) = ∑ i : Fin 5, if G.Adj (c i) v then 1 else 0 := by
-      intro v; simp [N, Finset.card_filter]
+      intro v; exact Finset.card_filter _ _
     rw [Finset.sum_congr rfl fun v _ => e v, Finset.sum_comm]
     have e' : ∀ i : Fin 5, (∑ v, if G.Adj (c i) v then 1 else 0) = 6 := by
       intro i
@@ -361,8 +373,8 @@ lemma algConn_triangleFree (hG : Reg 6 G)
     intro v h1 h2
     have h1 := (Finset.mem_filter.1 h1).2
     have h2 := (Finset.mem_filter.1 h2).2
-    rw [h1] at h2
-    revert h2; clear h1; revert i; decide
+    have hne : ∀ i : Fin 5, i - 1 ≠ i + 1 := by decide
+    exact hne i (h1.symm.trans h2)
   have hk6 : ∀ i, k (i - 1) + k (i + 1) = 6 := by
     intro i
     rw [← hpair, ← hdeg (c i), SimpleGraph.neighborFinset_eq_filter]
@@ -422,7 +434,19 @@ lemma algConn_triangleFree (hG : Reg 6 G)
     rw [hnb, Finset.sum_filter,
       hfib (fun i => if i = t v - 1 ∨ i = t v + 1 then w i else 0)]
     generalize t v = p
-    fin_cases p <;> simp [Fin.sum_univ_five, w, Fin.ext_iff, Fin.val_add, Fin.val_sub] <;> norm_num
+    have hne : ∀ i : Fin 5, i - 1 ≠ i + 1 := by decide
+    have hs : ∀ i : Fin 5, (3 : ℝ) * (if i = p - 1 ∨ i = p + 1 then w i else 0)
+        = (if i = p - 1 then 3 * w i else 0) + (if i = p + 1 then 3 * w i else 0) := by
+      intro i
+      by_cases h1 : i = p - 1
+      · have h2 : ¬ i = p + 1 := fun h2 => hne p (h1.symm.trans h2)
+        simp only [h1, true_or, ite_true, hne p, ite_false, add_zero]
+      · by_cases h2 : i = p + 1
+        · simp only [h2, or_true, ite_true, (hne p).symm, ite_false, zero_add]
+        · simp only [h1, h2, or_self, ite_false, mul_zero, add_zero]
+    rw [Finset.sum_congr rfl fun i _ => hs i, Finset.sum_add_distrib, Finset.sum_ite_eq',
+      Finset.sum_ite_eq', ite_eq_left (Finset.mem_univ _), ite_eq_left (Finset.mem_univ _)]
+    ring
   refine algConn_lt (by norm_num) G (by norm_num) (fun v => w (t v)) ?_ ?_
   · simp only [dotProduct, Pi.one_apply, one_mul]
     rw [hfib w]

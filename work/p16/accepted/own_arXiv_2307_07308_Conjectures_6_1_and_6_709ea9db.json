@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2307.07308, Conjectures 6.1 and 6.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db (15s)\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean:147:37: Variable name `i` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _i\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean:147:39: Variable name `j` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _j\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean:155:37: Variable name `i` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _i\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean:155:39: Variable name `j` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _j\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean:483:39: This simp argument is unused:\n  h2.ne'\n\nHint: Omit it from the simp argument list.\n  [apply] simp [h1.ne, h2.ne, h3.ne, h1.ne', h3.ne']\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db:irArts\nwarning: Swarm/Cown_arXiv_2307_07308_Conjectures_6_1_and_6_709ea9db.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Or Swarm.Conjecture61 Swarm.Conjecture62\",\"Swarm.Conjecture61 : Prop := ∀ (d n : Nat) (hn : instLENat.le 2 n) (G : SimpleGraph (Fin n)),\\n  Swarm.Reg d G →\\n    (∀ (H : SimpleGraph (Fin n)), Swarm.Reg d H → Real.instLE.le (Swarm.algConn hn H) (Swarm.algConn hn G)) →\\n      ∀ (H : SimpleGraph (Fin n)), Swarm.Reg d H → instLEENat.le H.egirth G.egirth\",\"Swarm.Reg : {n : Nat} → Nat → SimpleGraph (Fin n) → Prop := fun {n} d G => G.IsRegularOfDegree d\",\"Swarm.algConn : {n : Nat} → instLENat.le 2 n → SimpleGraph (Fin n) → Real := fun {n} hn G => ⋯.eigenvalues₀ ⟨instHSub.hSub n 2, ⋯⟩\",\"Swarm.algConn._proof_2 : ∀ {n : Nat} (G : SimpleGraph (Fin n)), (SimpleGraph.lapMatrix Real G).IsHermitian := (no value)\",\"Swarm.algConn._proof_3 : ∀ {n : Nat}, instLENat.le 2 n → instLTNat.lt (instHSub.hSub n 2) (Fintype.card (Fin n)) := (no value)\",\"Swarm.algConn._proof_1 : ∀ {n : Nat}, instLENat.le 2 n → Not (instLTNat.lt (instHSub.hSub n 2) n) → False := (no value)\",\"Swarm.Conjecture62 : Prop := ∀ (d n : Nat) (hn : instLENat.le 2 n) (g g' : Nat) (a b : Real),\\n  instLTNat.lt g g' → Swarm.IsF hn d g a → Swarm.IsF hn d g' b → Real.instLE.le a b\",\"Swarm.IsF : {n : Nat} → instLENat.le 2 n → Nat → Nat → Real → Prop := fun {n} hn d g a =>\\n  IsGreatest\\n    { Mem := fun x => Exists fun G => And (Swarm.Reg d G) (And (Eq G.egirth g.cast) (Eq (Swarm.algConn hn G) x)) } a\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Or Swarm.Conjecture61 Swarm.Conjecture62",
+   "Swarm.Conjecture61 : Prop := ∀ (d n : Nat) (hn : instLENat.le 2 n) (G : SimpleGraph (Fin n)),\n  Swarm.Reg d G →\n    (∀ (H : SimpleGraph (Fin n)), Swarm.Reg d H → Real.instLE.le (Swarm.algConn hn H) (Swarm.algConn hn G)) →\n      ∀ (H : SimpleGraph (Fin n)), Swarm.Reg d H → instLEENat.le H.egirth G.egirth",
+   "Swarm.Reg : {n : Nat} → Nat → SimpleGraph (Fin n) → Prop := fun {n} d G => G.IsRegularOfDegree d",
+   "Swarm.algConn : {n : Nat} → instLENat.le 2 n → SimpleGraph (Fin n) → Real := fun {n} hn G => ⋯.eigenvalues₀ ⟨instHSub.hSub n 2, ⋯⟩",
+   "Swarm.algConn._proof_2 : ∀ {n : Nat} (G : SimpleGraph (Fin n)), (SimpleGraph.lapMatrix Real G).IsHermitian := (no value)",
+   "Swarm.algConn._proof_3 : ∀ {n : Nat}, instLENat.le 2 n → instLTNat.lt (instHSub.hSub n 2) (Fintype.card (Fin n)) := (no value)",
+   "Swarm.algConn._proof_1 : ∀ {n : Nat}, instLENat.le 2 n → Not (instLTNat.lt (instHSub.hSub n 2) n) → False := (no value)",
+   "Swarm.Conjecture62 : Prop := ∀ (d n : Nat) (hn : instLENat.le 2 n) (g g' : Nat) (a b : Real),\n  instLTNat.lt g g' → Swarm.IsF hn d g a → Swarm.IsF hn d g' b → Real.instLE.le a b",
+   "Swarm.IsF : {n : Nat} → instLENat.le 2 n → Nat → Nat → Real → Prop := fun {n} hn d g a =>\n  IsGreatest\n    { Mem := fun x => Exists fun G => And (Swarm.Reg d G) (And (Eq G.egirth g.cast) (Eq (Swarm.algConn hn G) x)) } a"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
