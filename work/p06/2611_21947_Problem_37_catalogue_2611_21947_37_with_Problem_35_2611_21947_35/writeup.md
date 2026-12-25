@@ -162,6 +162,12 @@ Two files were accepted by the checker (axioms: propext, Classical.choice, Quot.
 * The optimal constant in Problem 35, and the maximum of `vr(P,C)` for n >= 3, remain open.
 * Novelty. We found no earlier counterexample. The original papers of Makeev and Radziszewski were not opened (only an abstract and the source's account of them). GitHub searches were mostly refused because of rate limits, and Zenodo, Semantic Scholar and similar sites could not be reached.
 
+## Correction (December 25, 2026): not first
+
+Project Diderot, 'Discrete mathematics and number theory: Batch 29', result 1, 'The simplex is not extremal for enclosing parallelotopes', 27 November 2026, https://projectdiderot.com/papers/312d9fd0-d54c-4df1-8808-d8f89816b46d , already refutes both problems (Problem 35 in dimension 3, Problem 37 in every dimension n of at least 3 where n+1 admits a Hadamard matrix). Our example covers every dimension from 3 on and gives a larger ratio in dimension 3 (24/7).
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 1. Banach-Mazur distance and related methods of comparing convex bodies, arXiv:2611.21947 (Problems 35, 37; Theorems 39, 43).
