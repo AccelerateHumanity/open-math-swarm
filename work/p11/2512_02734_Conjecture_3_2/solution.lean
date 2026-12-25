@@ -3,6 +3,7 @@ import Mathlib
 namespace Swarm
 
 open Finset
+open scoped MatrixOrder
 
 /-- An `m × n` real biquadratic tensor `A = (a_{ijkl})`, with `i, k ∈ [m]` and `j, l ∈ [n]`;
 the entry `a_{ijkl}` is `A i j k l`. -/
@@ -128,12 +129,12 @@ lemma b0_matrix {ι : Type*} [Fintype ι] [DecidableEq ι] (M : ι → ι → �
 /-- If the unfolding of `A` is a positive semidefinite matrix, then `A` is SOS. -/
 lemma sos_of_psd {m n : ℕ} (A : BQ m n)
     (h : (Matrix.of fun p q : Fin m × Fin n => A p.1 p.2 q.1 q.2).PosSemidef) : IsSOS A := by
-  obtain ⟨C, hC⟩ := Matrix.posSemidef_iff_eq_conjTranspose_mul_self.1 h
+  obtain ⟨C, hC⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.mp h.nonneg
   let e := Fintype.equivFin (Fin m × Fin n)
   refine ⟨_, fun r i j => C (e.symm r) (i, j), fun x y => ?_⟩
   have hA : ∀ p q : Fin m × Fin n, A p.1 p.2 q.1 q.2 = ∑ r, C r p * C r q := fun p q => by
     have := congrFun (congrFun hC p) q
-    simpa [Matrix.mul_apply] using this
+    simpa [Matrix.mul_apply, Matrix.star_eq_conjTranspose] using this
   have h1 : form A x y = ∑ p : Fin m × Fin n, ∑ q : Fin m × Fin n,
       A p.1 p.2 q.1 q.2 * x p.1 * y p.2 * x q.1 * y q.2 := by
     simp only [form, Fintype.sum_prod_type]
@@ -143,9 +144,9 @@ lemma sos_of_psd {m n : ℕ} (A : BQ m n)
         (C r p * x p.1 * y p.2) * (C r q * x q.1 * y q.2) := fun r => by
     rw [← Finset.sum_mul_sum, ← sq, Fintype.sum_prod_type]
   simp only [h2]
-  rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [Finset.sum_comm]
+  conv_rhs => rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [hA, Finset.sum_mul, Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]
   exact Finset.sum_congr rfl fun r _ => by ring
@@ -182,7 +183,7 @@ theorem solution : Statement := by
       (fun p q h => by
         have h1 := (le_max_left _ _).trans (hB.2 p.1 q.1 p.2 q.2 q.2)
         have h2 : ¬(p.1 = q.1 ∧ p.2 = q.2) := fun h' => h (Prod.ext h'.1 h'.2)
-        rw [hsum, offDiag, if_neg h2] at h1
+        rw [hsum, offDiag, ite_eq_right h2] at h1
         refine h1.trans (le_of_eq ?_)
         have hm : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fin.pos p.1).ne'
         have hn : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (Fin.pos p.2).ne'

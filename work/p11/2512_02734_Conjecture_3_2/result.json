@@ -1,0 +1,17 @@
+{
+"statement": "arXiv:2512.02734v2 Conjecture 3.2: for all m, n, every symmetric (a_ijkl=a_kjil=a_klij) real m x n biquadratic tensor satisfying the B0 conditions (3) and (4) is SOS, i.e. its form sum a_ijkl x_i y_j x_k y_l is a finite sum of squares of bilinear forms.",
+"verdict": "claimed_proof",
+"confidence": 0.99,
+"complete_argument": true,
+"summary": "True, by the unfolding used in the source's own Theorem 2.1. Let M_{(ij),(kl)}=a_ijkl, an N x N symmetric matrix, N=mn. By symmetry a_ilkj=a_ijkl, so (3),(4) say that the row means t_p satisfy t_p>=0 and t_p>=M_pq for q!=p (M is a symmetric B0-matrix). Put K_pq=min(t_p,t_q), which is PSD by induction (split off the minimum of t). L=M-K is symmetric with off-diagonal entries <=0 and row sums >= N t_p - N t_p = 0, so L is PSD. Hence M=C^T C and the form at z=x tensor y is a sum of at most mn squares of bilinear forms. No product index sets are needed, so the doubtful step in Theorem 5.5 of arXiv:2502.06447 is avoided.",
+"references": [
+"arXiv:2512.02734v2",
+"arXiv:2502.06447v2 (Section 5)"
+],
+"writeup_path": "work/p11/2512_02734_Conjecture_3_2/writeup.md",
+"lean_status": "accepted",
+"lean_id": "own_arXiv_2512_02734_Conjecture_3_2_70d877ef",
+"lean_mode": "proof",
+"lean_path": "work/p11/2512_02734_Conjecture_3_2/solution.lean",
+"next_step": "Before publication compare Conjecture 3.2 with the journal version, doi:10.1007/s42967-026-00586-7, and rerun the GitHub issue search for the arXiv number (rate-limited); Zenodo, Palomar and citation indexes were not searchable."
+}

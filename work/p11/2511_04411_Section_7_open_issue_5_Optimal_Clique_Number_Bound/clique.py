@@ -29,7 +29,7 @@ def cyc(n,*cs):
     return tuple(p)
 Gs={'A5':([cyc(5,(0,1,2)),cyc(5,(0,1,2,3,4))],5),'S5':([cyc(5,(0,1)),cyc(5,(0,1,2,3,4))],5),
 'L27':([cyc(7,(0,1,2,3,4,5,6)),tuple(2*i%7 for i in range(7)),cyc(7,(1,2),(3,6))],7)}
-for nm in sys.argv[1:]:
+for nm in (sys.argv[1:] if __name__=="__main__" else []):
     g,n=Gs[nm]; G=gen(g,n); L=[H for H in subs(G,n) if 1<len(H)<len(G)]
     L.sort(key=lambda H:(len(H),sorted(H)))
     maxl=[H for H in L if not any(H<K for K in L)]

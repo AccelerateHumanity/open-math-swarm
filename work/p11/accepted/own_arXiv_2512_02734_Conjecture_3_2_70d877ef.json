@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2512_02734_Conjecture_3_2_70d877ef",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2512.02734, Conjecture 3.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_02734_Conjecture_3_2_70d877ef (6.5s)\nwarning: Swarm/Cown_arXiv_2512_02734_Conjecture_3_2_70d877ef.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_02734_Conjecture_3_2_70d877ef:irArts\nwarning: Swarm/Cown_arXiv_2512_02734_Conjecture_3_2_70d877ef.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m n : Nat) (A : Swarm.BQ m n), Swarm.IsSymmetric A → Swarm.IsB0 A → Swarm.IsSOS A\",\"Swarm.BQ : Nat → Nat → Type := fun m n => Fin m → Fin n → Fin m → Fin n → Real\",\"Swarm.IsSymmetric : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\\n  ∀ (i : Fin m) (j : Fin n) (k : Fin m) (l : Fin n), And (Eq (A i j k l) (A k j i l)) (Eq (A k j i l) (A k l i j))\",\"Swarm.IsB0 : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\\n  And\\n    (∀ (i : Fin m) (j : Fin n),\\n      Real.instLE.le 0\\n        (instHMul.hMul (1 / 2)\\n          (Finset.univ.sum fun i₂ =>\\n            instHAdd.hAdd (Finset.univ.sum fun j₂ => A i j i₂ j₂) (Finset.univ.sum fun j₁ => A i j₁ i₂ j))))\\n    (∀ (i i₂ : Fin m) (j j₁ j₂ : Fin n),\\n      Real.instLE.le (Real.instMax.max (Swarm.offDiag A i j i₂ j₂) (Swarm.offDiag A i j₁ i₂ j))\\n        (instHMul.hMul (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 2 m.cast) n.cast))\\n          (Finset.univ.sum fun i₂' =>\\n            instHAdd.hAdd (Finset.univ.sum fun j₂' => A i j i₂' j₂') (Finset.univ.sum fun j₁' => A i j₁' i₂' j))))\",\"Swarm.IsB0._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.offDiag : {m n : Nat} → Swarm.BQ m n → Swarm.BQ m n := fun {m n} A i j k l => ite (And (Eq i k) (Eq j l)) 0 (A i j k l)\",\"Swarm.IsSOS : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\\n  Exists fun N =>\\n    Exists fun c =>\\n      ∀ (x : Fin m → Real) (y : Fin n → Real),\\n        Eq (Swarm.form A x y)\\n          (Finset.univ.sum fun r =>\\n            instHPow.hPow\\n              (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (c r i j) (x i)) (y j)) 2)\",\"Swarm.form : {m n : Nat} → Swarm.BQ m n → (Fin m → Real) → (Fin n → Real) → Real := fun {m n} A x y =>\\n  Finset.univ.sum fun i =>\\n    Finset.univ.sum fun j =>\\n      Finset.univ.sum fun k =>\\n        Finset.univ.sum fun l =>\\n          instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (A i j k l) (x i)) (y j)) (x k)) (y l)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m n : Nat) (A : Swarm.BQ m n), Swarm.IsSymmetric A → Swarm.IsB0 A → Swarm.IsSOS A",
+   "Swarm.BQ : Nat → Nat → Type := fun m n => Fin m → Fin n → Fin m → Fin n → Real",
+   "Swarm.IsSymmetric : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\n  ∀ (i : Fin m) (j : Fin n) (k : Fin m) (l : Fin n), And (Eq (A i j k l) (A k j i l)) (Eq (A k j i l) (A k l i j))",
+   "Swarm.IsB0 : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\n  And\n    (∀ (i : Fin m) (j : Fin n),\n      Real.instLE.le 0\n        (instHMul.hMul (1 / 2)\n          (Finset.univ.sum fun i₂ =>\n            instHAdd.hAdd (Finset.univ.sum fun j₂ => A i j i₂ j₂) (Finset.univ.sum fun j₁ => A i j₁ i₂ j))))\n    (∀ (i i₂ : Fin m) (j j₁ j₂ : Fin n),\n      Real.instLE.le (Real.instMax.max (Swarm.offDiag A i j i₂ j₂) (Swarm.offDiag A i j₁ i₂ j))\n        (instHMul.hMul (instHDiv.hDiv 1 (instHMul.hMul (instHMul.hMul 2 m.cast) n.cast))\n          (Finset.univ.sum fun i₂' =>\n            instHAdd.hAdd (Finset.univ.sum fun j₂' => A i j i₂' j₂') (Finset.univ.sum fun j₁' => A i j₁' i₂' j))))",
+   "Swarm.IsB0._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.offDiag : {m n : Nat} → Swarm.BQ m n → Swarm.BQ m n := fun {m n} A i j k l => ite (And (Eq i k) (Eq j l)) 0 (A i j k l)",
+   "Swarm.IsSOS : {m n : Nat} → Swarm.BQ m n → Prop := fun {m n} A =>\n  Exists fun N =>\n    Exists fun c =>\n      ∀ (x : Fin m → Real) (y : Fin n → Real),\n        Eq (Swarm.form A x y)\n          (Finset.univ.sum fun r =>\n            instHPow.hPow\n              (Finset.univ.sum fun i => Finset.univ.sum fun j => instHMul.hMul (instHMul.hMul (c r i j) (x i)) (y j)) 2)",
+   "Swarm.form : {m n : Nat} → Swarm.BQ m n → (Fin m → Real) → (Fin n → Real) → Real := fun {m n} A x y =>\n  Finset.univ.sum fun i =>\n    Finset.univ.sum fun j =>\n      Finset.univ.sum fun k =>\n        Finset.univ.sum fun l =>\n          instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (A i j k l) (x i)) (y j)) (x k)) (y l)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

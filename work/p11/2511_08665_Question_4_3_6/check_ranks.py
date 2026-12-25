@@ -107,8 +107,9 @@ class Rank:
                     c = pow(v[i], -1, P); s.rows[i] = [x * c % P for x in v]; return True
         return False
 
-RELAXED = {8: "0-6 1-5 1-6 2-5 3-5 3-6 4-5 4-6", 9: "0-2 0-3 0-4 0-5 0-6 0-7 1-7",
- 10: "0-8 2-8 3-6 3-8 4-7 5-6 5-8", 11: "1-6 1-8 1-9 2-5 3-7 3-9"}
+RELAXED = {8: "0-1 1-2 1-3 0-5 3-6", 9: "0-2 0-3 0-4 0-5 0-6 0-7 1-7",
+ 10: "0-2 1-3 0-4 2-5 1-6 0-7 2-8", 11: "1-6 1-8 1-9 2-5 3-7 3-9"}  # forests
+MAXHOM = 10**8  # keep the certificate cheap to recheck by plain enumeration
 
 def brute(n, edges, N):
     from itertools import product
@@ -127,38 +128,28 @@ def selftest(rng):
         assert brute(7, e, N) == dict(k2_k3m(2, N))
     print("self-test ok")
 
-def run(name, n, count, pad, tmax):
-    ps = sorted(parts(n), key=len); need = defaultdict(int)
-    for p in ps: need[len(p)] += 1
-    R = Rank(); H = []; t0 = time.time(); rng = random.Random(1)
-    for l in range(1, n + 1):          # k active vertices, k near l
-        got = tries = 0
-        while got < need[l] and time.time() - t0 < tmax and tries < 400:
-            tries += 1
+def run(kind, n, gedges, count, pad, tmax):
+    """greedy search, l = number of active vertices of H = number of parts"""
+    ps = sorted(parts(n), key=len); R = Rank(); H = []
+    t0 = time.time(); rng = random.Random(1)
+    for l in range(1, n + 1):
+        need = sum(len(p) == l for p in ps); got = 0
+        while got < need and time.time() - t0 < tmax:
             N = rand_graph(l, n if pad else l, rng)
             d = count(N)
-            if R.insert([d.get(p, 0) for p in ps]): got += 1; H.append(N)
-        if got < need[l]: print("  shortfall at length", l, got, need[l])
-    print(name, "n =", n, "rank", len(R.rows), "of", len(ps), "%.0fs" % (time.time() - t0), flush=True)
-    for N in H:
-        print("   H:", len(N), "vertices;", " ".join(f"{i}-{j}" for i in range(len(N)) for j in N[i] if j >= i))
+            if sum(d.values()) <= MAXHOM and R.insert([d.get(p, 0) for p in ps]):
+                got += 1; H.append(N)
+    print(kind, "n =", n, "rank", len(R.rows), "of", len(ps), "%.0fs" % (time.time() - t0), flush=True)
+    return dict(kind=kind, n=n, G=gedges,
+                H=[[len(N), [[i, j] for i in range(len(N)) for j in N[i] if j >= i]] for N in H])
 
 if __name__ == "__main__":
-    selftest(random.Random(0))
-    for n in (8, 9): run("exact   K2+K_{3,%d}" % (n - 5), n, lambda N: k2_k3m(n - 5, N), True, 300)
+    import json
+    selftest(random.Random(0)); out = []
+    for n in (8, 9):
+        E = [[0, 1]] + [[a, b] for a in (2, 3, 4) for b in range(5, n)]
+        out.append(run("exactly n vertices", n, E, lambda N: k2_k3m(n - 5, N), True, 200))
     for n in (8, 9, 10, 11):
-        E = [tuple(map(int, s.split("-"))) for s in RELAXED[n].split()]
-        if n == 8:   # contains a 4-cycle? handled by brute quotient below
-            pass
-        A = {}
-        # union-find cycle test
-        par = list(range(n))
-        def find(x):
-            while par[x] != x: x = par[x]
-            return x
-        cyc = False
-        for a, b in E:
-            if find(a) == find(b): cyc = True
-            par[find(a)] = find(b)
-        if cyc: print("n =", n, "listed G is not a forest: skipped"); continue
-        run("relaxed", n, lambda N: forest(n, E, N), False, 500)
+        E = [list(map(int, s.split("-"))) for s in RELAXED[n].split()]
+        out.append(run("at most n vertices", n, E, lambda N: forest(n, E, N), False, 300))
+    json.dump(out, open(sys.argv[1], "w"))

@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2502_00777_Conjecture_1_3_c7f6661d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2502.00777, Conjecture 1.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2502_00777_Conjecture_1_3_c7f6661d (12s)\nwarning: Swarm/Cown_arXiv_2502_00777_Conjecture_1_3_c7f6661d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2502_00777_Conjecture_1_3_c7f6661d:irArts\nwarning: Swarm/Cown_arXiv_2502_00777_Conjecture_1_3_c7f6661d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Swarm.AncestorConjecture →\\n  ∀ (B W : Type) [inst : Group W] [Finite W] (M : CoxeterMatrix B) (cs : CoxeterSystem M W) (w : W) (k : Nat),\\n    Swarm.IsInvolutionLength cs w k → instLENat.le k (Nat.card B)\",\"Swarm.AncestorConjecture : Prop := ∀ (B W : Type) [inst : Group W] [Finite W] (M : CoxeterMatrix B) (cs : CoxeterSystem M W) (w : W),\\n  Ne w 1 → Swarm.HasAncestorProperty cs w\",\"Swarm.HasAncestorProperty : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Prop := fun {B W} [Group W] {M} cs w => ExistsUnique fun a => Set.instMembership.mem (Swarm.ancestors cs w) a\",\"Swarm.ancestors : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Set W := fun {B W} [Group W] {M} cs w =>\\n  {\\n    Mem := fun u =>\\n      And (Set.instMembership.mem (Swarm.involutionPrefixes cs w) u)\\n        (∀ (v : W),\\n          Set.instMembership.mem (Swarm.involutionPrefixes cs w) v → instLENat.le (cs.length v) (cs.length u)) }\",\"Swarm.involutionPrefixes : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Set W := fun {B W} [Group W] {M} cs w => { Mem := fun u => And (Swarm.IsPrefix cs u w) (Eq (orderOf u) 2) }\",\"Swarm.IsPrefix : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → W → Prop := fun {B W} [Group W] {M} cs u w =>\\n  Exists fun v => And (Eq w (instHMul.hMul u v)) (Eq (cs.length w) (instHAdd.hAdd (cs.length u) (cs.length v)))\",\"Swarm.IsInvolutionLength : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Nat → Prop := fun {B W} [Group W] {M} cs w k => Exists fun l => And (Swarm.IsAncestorDecomposition cs w l) (Eq l.length k)\",\"Swarm.IsAncestorDecomposition : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → List W → Prop := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Swarm.AncestorConjecture →\n  ∀ (B W : Type) [inst : Group W] [Finite W] (M : CoxeterMatrix B) (cs : CoxeterSystem M W) (w : W) (k : Nat),\n    Swarm.IsInvolutionLength cs w k → instLENat.le k (Nat.card B)",
+   "Swarm.AncestorConjecture : Prop := ∀ (B W : Type) [inst : Group W] [Finite W] (M : CoxeterMatrix B) (cs : CoxeterSystem M W) (w : W),\n  Ne w 1 → Swarm.HasAncestorProperty cs w",
+   "Swarm.HasAncestorProperty : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Prop := fun {B W} [Group W] {M} cs w => ExistsUnique fun a => Set.instMembership.mem (Swarm.ancestors cs w) a",
+   "Swarm.ancestors : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Set W := fun {B W} [Group W] {M} cs w =>\n  {\n    Mem := fun u =>\n      And (Set.instMembership.mem (Swarm.involutionPrefixes cs w) u)\n        (∀ (v : W),\n          Set.instMembership.mem (Swarm.involutionPrefixes cs w) v → instLENat.le (cs.length v) (cs.length u)) }",
+   "Swarm.involutionPrefixes : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Set W := fun {B W} [Group W] {M} cs w => { Mem := fun u => And (Swarm.IsPrefix cs u w) (Eq (orderOf u) 2) }",
+   "Swarm.IsPrefix : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → W → Prop := fun {B W} [Group W] {M} cs u w =>\n  Exists fun v => And (Eq w (instHMul.hMul u v)) (Eq (cs.length w) (instHAdd.hAdd (cs.length u) (cs.length v)))",
+   "Swarm.IsInvolutionLength : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → Nat → Prop := fun {B W} [Group W] {M} cs w k => Exists fun l => And (Swarm.IsAncestorDecomposition cs w l) (Eq l.length k)",
+   "Swarm.IsAncestorDecomposition : {B W : Type} → [inst : Group W] → {M : CoxeterMatrix B} → CoxeterSystem M W → W → List W → Prop := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
