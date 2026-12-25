@@ -1,0 +1,31 @@
+{
+  "read": "24 abstracts read; 14 papers opened (2405.12341, 2405.14635, 2408.01477, 2408.09467, 2408.04086, 2406.05841, 2407.00204, 2408.01396, 2406.13176, 2409.10129, 2405.13328, 2405.17797, 2406.13974; full conjecture sections read for 2405.14635, 2408.01477, 2408.04086, 2406.13176, 2405.13328, 2407.00204)",
+  "candidates": [
+    {
+      "source_id": "2405.14635",
+      "label": "Conjecture 3.11",
+      "title": "The Defective Parking Space and Defective Kreweras Numbers",
+      "url": "https://arxiv.org/abs/2405.14635",
+      "statement": "Let m,n >= 1 and d >= 0. For a partition lambda of m with k parts, let mu_i(lambda) be the number of parts of lambda equal to i. The defective Kreweras number Krew_{d,n}(lambda) is the number of weakly increasing tuples x = (x_1 <= x_2 <= ... <= x_m) in [n+1]^m whose multiset of value-multiplicities (sizes of the runs of equal entries, sorted decreasingly) equals lambda and with max(max_j (x_j - j), 0) = d. Conjecture: for n >= d + m - 1, Krew_{d,n}(lambda) = (m + d k)/(m + d) * 1/(m + d + 1) * multinomial(m + d + 1; m + d + 1 - k, mu_1(lambda), ..., mu_m(lambda)), where multinomial(N; a_0,...,a_m) = N!/(a_0! a_1! ... a_m!). (For d = 0 this is Kreweras' formula.)",
+      "known": "Stated as a conjecture in all versions up to v4 (authors list a proof as the first future-work item). d = 0, m = n is the classical Kreweras count. I checked the formula by brute force for all partitions with m <= 8, d <= 4 and m = 9,10, d <= 3 (n = d+m-1): no mismatch.",
+      "why": "Looks provable in a few lines. Write N_{<=d}(lambda) for the number of such tuples with x_j <= j + d for all j. A cycle-lemma argument (Dvoretzky-Motzkin / Raney) on weak compositions of m into m+d+1 parts with part-multiset lambda plus zeros should give N_{<=d}(lambda) = (d+1)/(m+d+1) * multinomial(m+d+1; m+d+1-k, mu). I checked by hand that N_{<=d} - N_{<=d-1} simplifies exactly to the conjectured expression, since (d+1)(m+d) - d(m+d+1-k) = m + dk. For n >= d+m-1 the bound x_j <= n+1 is automatic, so only the cycle-lemma count is left to prove. The Lean statement is finite-set counting, suitable for Finset.card plus Nat.multinomial.",
+      "status_check": "prior.py: no tracker hits; its GitHub queries hit the API rate limit, and Zenodo and the citation search were blocked. WebSearch for 'defective Kreweras numbers conjecture proof', for 'defective parking Kreweras formula cycle lemma proof', and for the authors and title: only the paper itself (v3/v4) and the 2008 Cameron et al. defective parking paper turned up; no proof or counterexample was found. Could not open the arXiv listing or the citing papers.",
+      "tractability": 8,
+      "interest": 4,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2408.01477",
+      "label": "Conjecture (Section 5)",
+      "title": "On the max min of the algebraic degree and the nonlinearity of a Boolean function on an affine subspace",
+      "url": "https://arxiv.org/abs/2408.01477",
+      "statement": "For a Boolean function f: F_2^n -> F_2 and k <= n, let alpha(f,k) be the minimum, over all k-dimensional affine subspaces (flats) A of F_2^n, of the algebraic degree of the restriction f|_A (viewed as a function on F_2^k via an affine bijection), and let g(n,k) = max_f alpha(f,k). Conjecture: for every integer k >= 2, g(k+2, k) = k - 2. Equivalently, given the known lower bound: every f: F_2^{k+2} -> F_2 has a k-dimensional flat on which its restriction has degree <= k-2.",
+      "known": "k = 2 follows from Dubuc's thesis; the author checked k = 3, 4, 5 by computer (g(5,3)=1, g(6,4)=2, g(7,5)=3) using Langevin's affine classifications. The lower bound g(k+2,k) >= k-2 holds for all k (Corollary 2.3.1). There is a heuristic for the upper bound. The first open case is k = 6, i.e. n = 8.",
+      "why": "The case k = 6 could be settled by computer. The restriction degree >= k-1 depends only on the coset f + RM(k-2, k+2), so only f modulo RM(4,8) matters (93 bits of degree >= 5 coefficients) up to the AGL(8,2) action. A search for a counterexample, or an orbit enumeration with a test for a degree <= 4 six-flat, is heavy but conceivable. A general proof would need a new idea, such as an averaging or counting argument over the flats that strengthens the heuristic. Settling the whole conjecture in a day is unlikely, but k = 6 alone would be news.",
+      "status_check": "prior.py: no tracker hits; its GitHub queries hit the rate limit, and Zenodo and the citation search were blocked. WebSearch on 'g(k+2,k) Boolean function algebraic degree flat conjecture' and on related works (Carlet-Feukoua-Salagean 2409.20211 and 2504.03307, Kaspers 2603.28266, 'Nonvanishing flats ...' 2612.07480): I saw only extracts, and none claims the conjecture. I found no resolution.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 6
+    }
+  ]
+}
