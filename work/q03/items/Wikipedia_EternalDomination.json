@@ -1,0 +1,19 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/EternalDomination.lean",
+   "target": "EternalDomination.eternal_domination_boxProd",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "summary": "The question is not settled; the formal statement is faithful and has no edge-case flaw. Partial results, with g = eternal domination number, a = independence number, t = clique cover number: (A) g(G□H) >= a(G)g(H), so the inequality holds if g=a for either factor (e.g. a perfect factor). (B) t(G□H) >= t(G)t(H), so a counterexample must have g(G□H) < t(G□H). (C) It holds whenever a(G), a(H) <= 2. (D) Computer-assisted: it holds for all G, H with at most 10 vertices each. The reduction is to the 5528 connected clique-cover-critical graphs on 5 to 10 vertices; in all 15,282,156 pairs an independent set of size t(G)t(H) was found in the product, except for C5 with four graphs H, where an exhaustive attacker search from an independent 14-set excludes 14 guards (15 needed). The attacker search was repeated in separate Python code; the enumeration and independent-set steps were not independently reimplemented. No novelty is claimed for A-D. Not opened: full text of the AKCE 2020 paper (search extracts only), Zenodo, Palomar registry; some GitHub searches hit the rate limit. The sources reached show no earlier resolution.",
+   "references": [
+    "Klostermeyer, Mynhardt, Protecting a graph with mobile guards, arXiv:1407.5228, Problem 10.7 (passage read)",
+    "Driscoll, Klostermeyer, Krop, Magnant, Taylor, On eternal domination and Vizing-type inequalities, AKCE Int. J. Graphs Comb. 17 (2020) 708-712 (search extract only)"
+   ],
+   "next_step": "Decide whether g(C5□H) >= 3g(H) for every H, or test C5□H for critical H with larger g/a (at least 11 vertices), where independent sets are too small.",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/Wikipedia/EternalDomination.md"
+  }
+ ]
+}

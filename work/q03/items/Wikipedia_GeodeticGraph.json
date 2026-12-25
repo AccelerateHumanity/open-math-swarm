@@ -1,0 +1,40 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/GeodeticGraph.lean",
+   "target": "GeodeticGraph.strongly_regular_geodetic_infinite",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.93,
+   "summary": "Formal statement is faithful: G != top on Fin n forces a non-adjacent pair, mu=1 forces connected diameter 2, l and k are uniquely determined, and having a triangle is the same as l>0; no edge case (n=0, disconnected, complete) helps. No earlier resolution in the sources that could be reached. By Hoffman-Singleton, a positive answer implies strongly_regular_geodetic_not_moore. Elementary parameter analysis: with a=l-1 and d^2=a^2+4(k-1), integrality of multiplicities forces d | (a+2)^2(a-2)(a^2+2a-4), nonzero for integers a>=-1 except a=2, so for each l != 3 only finitely many parameter sets survive (plus the pentagon conference case at l=0). For l=3 the sets (m^4-3m^2+1, m^2, 3, 1), m even, m>=8, m = 0,2,3 mod 5, pass integrality, clique-divisibility and k>=(l+1)(l+2), so these conditions cannot refute infinitude. Finiteness for l != 3 is already stated in the public PR Okidoki9903/unsolved-science#1739 (its description was read, its Lean proof was not checked), so it is not claimed as progress. Not opened: Brouwer's SRG table, the papers BB88 and DF01, Zenodo, Palomar (hosts blocked); 1337isnot1337/solved-conjectures#1636 and #1664 (Weetman's finiteness conjecture, seen only as titles). GitHub search was rate limited for part of the run.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/no_progress/Wikipedia_GeodeticGraph.md",
+   "references": [
+    "Blokhuis, Brouwer, Geodetic graphs of diameter two, Geom. Dedicata 25 (1988) 527-533 (cited in the Lean file; not opened)",
+    "Deutsch, Fisher, On strongly regular graphs with mu=1, European J. Combin. 22 (2001) 303-306 (cited in the Lean file; not opened)",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1739 (description read)",
+    "https://github.com/lefttosolve2/open-math-agents/pull/192405 (most of the single Lean file read; an unproved reduction to a fibre structure for (400,21,2,1), not a resolution)",
+    "https://en.wikipedia.org/wiki/Geodetic_graph (search extract only)"
+   ],
+   "next_step": "Needs an infinite construction or a new nonexistence argument; the l=3 family is the only one with fixed l and infinitely many candidates."
+  },
+  {
+   "file": "Wikipedia/GeodeticGraph.lean",
+   "target": "GeodeticGraph.strongly_regular_geodetic_not_moore",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "summary": "Formal statement is faithful: G != top on Fin n forces a non-adjacent pair, mu=1 forces connected diameter 2, l and k are uniquely determined, and having a triangle is the same as l>0; no edge case (n=0, disconnected, complete) helps. No earlier resolution in the sources that could be reached. Smallest feasible case with a triangle is (400,21,2,1): 700 lines of size 4, 7 on each point. l=1 is impossible. Elementary parameter analysis: with a=l-1 and d^2=a^2+4(k-1), integrality of multiplicities forces d | (a+2)^2(a-2)(a^2+2a-4), nonzero for integers a>=-1 except a=2, so for each l != 3 only finitely many parameter sets survive (plus the pentagon conference case at l=0). For l=3 the sets (m^4-3m^2+1, m^2, 3, 1), m even, m>=8, m = 0,2,3 mod 5, pass integrality, clique-divisibility and k>=(l+1)(l+2), so these conditions cannot refute infinitude. Finiteness for l != 3 is already stated in the public PR Okidoki9903/unsolved-science#1739 (its description was read, its Lean proof was not checked), so it is not claimed as progress. Not opened: Brouwer's SRG table, the papers BB88 and DF01, Zenodo, Palomar (hosts blocked); 1337isnot1337/solved-conjectures#1636 and #1664 (Weetman's finiteness conjecture, seen only as titles). GitHub search was rate limited for part of the run.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/no_progress/Wikipedia_GeodeticGraph.md",
+   "references": [
+    "Blokhuis, Brouwer, Geodetic graphs of diameter two, Geom. Dedicata 25 (1988) 527-533 (cited in the Lean file; not opened)",
+    "Deutsch, Fisher, On strongly regular graphs with mu=1, European J. Combin. 22 (2001) 303-306 (cited in the Lean file; not opened)",
+    "https://github.com/Okidoki9903/unsolved-science/pull/1739 (description read)",
+    "https://github.com/lefttosolve2/open-math-agents/pull/192405 (most of the single Lean file read; an unproved reduction to a fibre structure for (400,21,2,1), not a resolution)",
+    "https://en.wikipedia.org/wiki/Geodetic_graph (search extract only)"
+   ],
+   "next_step": "Search for srg(400,21,2,1) under an assumed automorphism group (not attempted here)."
+  }
+ ]
+}

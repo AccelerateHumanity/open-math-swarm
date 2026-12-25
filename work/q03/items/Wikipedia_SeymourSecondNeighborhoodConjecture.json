@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/SeymourSecondNeighborhoodConjecture.lean",
+   "target": "SeymourSecondNeighborhoodConjecture.seymour_second_neighborhood_conjecture",
+   "verdict": "solved_in_literature",
+   "tractability": 8,
+   "confidence": 0.98,
+   "lean_status": "none",
+   "summary": "Proved, so the statement is true. (1) OpenAI, 'A proof of Seymour's second-neighborhood conjecture' (preprint dated 23 Sep 2026, github.com/openai/math), with Lean theorem OAI.SeymourSecondNeighborhood.exists_goodVertex. (2) Bourneuf, Charbit, Coulomb, Thomassé, 'A short proof of Seymour's Second Neighborhood Conjecture', arXiv:2611.32872v1 (24 Nov 2026), which uses Lemma 2.2 of (1) and then a different argument. The OpenAI Lean definitions have the same defining conditions as the target's for r := D.Adj, with the same Fintype/DecidableEq/Nonempty assumptions. I found no formalization flaw. I checked Lemma 2.2 of (1) and all of (2) by hand, step by step; together they are a complete proof and I found no gap. I read the rest of (1) but did not check it line by line. A text search of OpenAI's SecondNeighborhood Lean folder found no sorry, axiom or native_decide, but I did not compile it. I found no refereed publication. Formal-conjectures PR 10409 (markprizmic1-source) links (1) but keeps the open tag. Not confirmed: Palomar and Zenodo, because the lookup script had not finished. arXiv:2501.00614 (Glover, v14) also claims a proof; I read only its abstract and do not rely on it.",
+   "references": [
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/A-proof-of-Seymours-second-neighborhood-conjecture-September-23-2026/paper.pdf",
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/SecondNeighborhood/Main.lean",
+    "https://arxiv.org/abs/2611.32872",
+    "https://github.com/google-deepmind/formal-conjectures/pull/10409"
+   ],
+   "next_step": "Optional: formalize Lemma 2.2 of (1) plus arXiv:2611.32872 against the exact target. It needs only finite sets, submodularity and Hall's theorem.",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/solved_in_literature/Wikipedia_SeymourSecondNeighborhoodConjecture.md"
+  }
+ ]
+}
