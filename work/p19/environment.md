@@ -7,3 +7,5 @@
   (arXiv's bulk copy).
 - The Workflow tool is available. Pushing to the branch `cloud/p19` works.
 - Checker test: all 9 cases as expected (2 min 7 s, three cases at a time).
+- Agents at once: up to 7 observed (one per batch). The cap is 8, set in cloud/papers.js; processor and memory
+  were mostly idle, so the number of scouted batches and conjectures is what limits it here.
