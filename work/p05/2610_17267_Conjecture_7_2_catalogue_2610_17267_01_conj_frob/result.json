@@ -1,8 +1,18 @@
-{"statement": "For all relatively prime a,b>=2, g(a,b) >= 4 f(a,b), where f(a,b)=ab-a-b and g(a,b) is the largest integer (or infinity) not expressible as ax+by with x,y nonnegative and gcd(x,y)=1 (Jaffe, arXiv:2610.17267, Conjecture 7.2).",
- "verdict": "claimed_proof", "confidence": 0.97, "complete_argument": true,
+{
+ "statement": "For all relatively prime a,b>=2, g(a,b) >= 4 f(a,b), where f(a,b)=ab-a-b and g(a,b) is the largest integer (or infinity) not expressible as ax+by with x,y nonnegative and gcd(x,y)=1 (Jaffe, arXiv:2610.17267, Conjecture 7.2).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
  "summary": "If n=(m-1)ab+au+bv with u<b, v<a, the nonnegative solutions of ax+by=n are exactly P_k=(u+kb, v+(m-1-k)a), k<m. Choosing u,v by congruences so that each P_k has a common prime factor gives a non-representable n. a=2: n=4b-2. a>=15,b>=25: m=5, u=24b mod 30, v=2a mod 30 (divisors 2,5,2,3,2). 3<=a<=14, b>=L_a in {30,42,66,110}: one family per a. 325 remaining pairs: explicit witnesses. Lean-checked.",
- "lean_status": "accepted", "lean_id": "own_arXiv_2610_17267_Conjecture_7_2_745e0185", "lean_mode": "proof",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_17267_Conjecture_7_2_745e0185",
+ "lean_mode": "proof",
  "lean_path": "/home/user/open-math-swarm/work/p05/2610_17267_Conjecture_7_2_catalogue_2610_17267_01_conj_frob/solution.lean",
  "writeup_path": "/home/user/open-math-swarm/work/p05/2610_17267_Conjecture_7_2_catalogue_2610_17267_01_conj_frob/writeup.md",
- "references": ["arXiv:2610.17267"],
- "next_step": "Referee review of the Lean statement's faithfulness (existential form of g>=4f)."}
+ "references": [
+  "arXiv:2610.17267",
+  "doi:10.5281/zenodo.23480212 (S. Shimizu; not read, cited through the-omega-institute/trureturing)"
+ ],
+ "next_step": "Referee review of the Lean statement's faithfulness (existential form of g>=4f).",
+ "priority_note": "NOT TO BE PRESENTED AS FIRST. An earlier manuscript addresses this same conjecture: Shunpei Shimizu, 'A factor-four lower bound for the Frobenius problem with relatively prime multipliers (Jaffe's Conjecture 7.2)', draft v0.1.1, doi:10.5281/zenodo.23480212. Known to us only through citations in the-omega-institute/trureturing (Library/ArithUnits/jaffe2026denominators.md, issue 20244); zenodo.org is blocked on this machine, so the manuscript was not read and its completeness is not known to us. The same repository has a preregistration for Conjecture 7.2 (issue 16796), seen only as a search extract."
+}

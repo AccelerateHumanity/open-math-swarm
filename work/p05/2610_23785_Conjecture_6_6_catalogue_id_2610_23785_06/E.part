@@ -1,0 +1,621 @@
+/-- existence of multipliers, uniform in the exponent -/
+lemma multipliers {L1 L2 L3 L4 K1 K2 K3 : ℝ} (h12 : L2 ≤ L1) (h23 : L3 ≤ L2) (h34 : L4 ≤ L3)
+    (h4 : 0 < L4) (hL : L1 + L2 + L3 + L4 = 1) (hK : K1 + K2 + K3 = 1)
+    (k1 : 0 ≤ K1) (k2 : 0 ≤ K2) (k3 : 0 ≤ K3) (t0 : L1 ≤ L2 + L3 + L4)
+    (t1 : K1 ≤ L3 + L4) (t1' : K1 ≤ L1 + L2) (t2 : K2 ≤ L2 + L4) (t2' : K2 ≤ L1 + L3)
+    (t3 : K3 ≤ L2 + L3) (t3' : K3 ≤ L1 + L4) :
+    ∃ a1 a2 a3 a4 b1 b2 b3 : ℝ, 0 ≤ a1 ∧ 0 ≤ a2 ∧ 0 ≤ a3 ∧ 0 ≤ a4 ∧ 0 ≤ b1 ∧ 0 ≤ b2 ∧ 0 ≤ b3 ∧
+      a1 + a2 + a3 + a4 ≤ b1 + b2 + b3 ∧ 0 < b1 + b2 + b3 ∧
+      (K1 = 0 → b1 = 0) ∧ (K2 = 0 → b2 = 0) ∧ (K3 = 0 → b3 = 0) ∧
+      ∀ r : ℝ, 2 - 1/1000000000 ≤ r → r ≤ 2 → ∀ u v w : ℝ,
+        b1 * |(v + w) / K1| ^ r + b2 * |(u + w) / K2| ^ r + b3 * |(u + v) / K3| ^ r ≤
+        a1 * |(u + v + w) / L1| ^ r + a2 * |u / L2| ^ r + a3 * |v / L3| ^ r + a4 * |w / L4| ^ r := by
+  have ex : ∀ Y K : ℝ, ∃ ι : ℝ, (ι = 1 ∧ Y / 4 ≤ K) ∨ (ι = 0 ∧ K < Y / 4) := by
+    intro Y K
+    rcases le_or_gt (Y / 4) K with h | h
+    · exact ⟨1, Or.inl ⟨rfl, h⟩⟩
+    · exact ⟨0, Or.inr ⟨rfl, h⟩⟩
+  obtain ⟨ι1, hι1⟩ := ex (L3 + L4) K1
+  obtain ⟨ι2, hι2⟩ := ex (L2 + L4) K2
+  obtain ⟨ι3, hι3⟩ := ex (L2 + L3) K3
+  have i1 : 0 ≤ ι1 := by rcases hι1 with h | h <;> rw [h.1] <;> norm_num
+  have i2 : 0 ≤ ι2 := by rcases hι2 with h | h <;> rw [h.1] <;> norm_num
+  have i3 : 0 ≤ ι3 := by rcases hι3 with h | h <;> rw [h.1] <;> norm_num
+  obtain ⟨d1, hd1⟩ : ∃ d, d = L3 + L4 - K1 := ⟨_, rfl⟩
+  obtain ⟨d2, hd2⟩ : ∃ d, d = L2 + L4 - K2 := ⟨_, rfl⟩
+  obtain ⟨d3, hd3⟩ : ∃ d, d = L2 + L3 - K3 := ⟨_, rfl⟩
+  have eK1 : L3 + L4 - d1 = K1 := by rw [hd1]; ring
+  have eK2 : L2 + L4 - d2 = K2 := by rw [hd2]; ring
+  have eK3 : L2 + L3 - d3 = K3 := by rw [hd3]; ring
+  have eD : L2 + L3 + L4 - d3 - d2 - d1 = L1 := by rw [hd1, hd2, hd3]; linarith
+  have pL2 : 0 < L2 := by linarith
+  have pL3 : 0 < L3 := by linarith
+  have pL1 : 0 < L1 := by linarith
+  have hA : 1/6 ≤ L2 := by linarith
+  obtain ⟨P0, P1, P2, P3, P4⟩ := P_bounds (A := L2) (B := L3) (C := L4) (d1 := d1) (d2 := d2)
+    (d3 := d3) hA h23 h34 h4 (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith) (by linarith)
+  have eP : PP L2 L3 L4 d1 d2 d3 = K1 ^ 2 + K2 ^ 2 + K3 ^ 2 - (L1 ^ 2 + L2 ^ 2 + L3 ^ 2 + L4 ^ 2) := by
+    rw [← eD, ← eK1, ← eK2, ← eK3]; unfold PP; ring
+  obtain ⟨P, hP⟩ : ∃ P, P = PP L2 L3 L4 d1 d2 d3 := ⟨_, rfl⟩
+  have key := fun e he he1 a b c => key_norm (e := e) (a := a) (b := b) (c := c) (ι1 := ι1)
+    (ι2 := ι2) (ι3 := ι3) he he1 hA h23 h34 h4 (d1 := d1) (d2 := d2) (d3 := d3) (by linarith)
+    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith) (by linarith) (by linarith) (by linarith) (by rw [eK1]; exact hι1)
+    (by rw [eK2]; exact hι2) (by rw [eK3]; exact hι3)
+  rw [eK1, eK2, eK3, eD] at key
+  rw [← hP] at P0 P1 P2 P3 P4 eP key
+  have B1 : K1 - ι1 * K1 ≤ 24 * P := by
+    rcases hι1 with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h] <;> linarith
+  have B2 : K2 - ι2 * K2 ≤ 24 * P := by
+    rcases hι2 with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
+    · linarith
+    · have : 1/8 ≤ d2 := by linarith
+      have : 1/8 * d2 ≤ (d1 + d2 + d3) * d2 :=
+        mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+      linarith
+  have B3 : K3 - ι3 * K3 ≤ 24 * P := by
+    rcases hι3 with ⟨h, h'⟩ | ⟨h, h'⟩ <;> rw [h]
+    · linarith
+    · have : 1/8 ≤ L4 := by linarith
+      have : d3 * (1/8) ≤ d3 * L4 := mul_le_mul_of_nonneg_left this (by linarith)
+      linarith
+  have sqpos : 0 < K1 ^ 2 + K2 ^ 2 + K3 ^ 2 := by
+    nlinarith [sq_nonneg (K1 - K2), sq_nonneg (K1 - K3), sq_nonneg (K2 - K3)]
+  have n1 : 0 ≤ ι1 * K1 := mul_nonneg i1 k1
+  have n2 : 0 ≤ ι2 * K2 := mul_nonneg i2 k2
+  have n3 : 0 ≤ ι3 * K3 := mul_nonneg i3 k3
+  refine ⟨L1 ^ 2 + 1/30000 * L1 + P / 8, L2 ^ 2 + 1/30000 * L2 + P / 8,
+    L3 ^ 2 + 1/30000 * L3 + P / 8, L4 ^ 2 + 1/30000 * L4 + P / 8,
+    K1 ^ 2 + 1/30000 * (ι1 * K1), K2 ^ 2 + 1/30000 * (ι2 * K2), K3 ^ 2 + 1/30000 * (ι3 * K3),
+    by positivity, by positivity, by positivity, by positivity, by positivity, by positivity,
+    by positivity, by linarith, by linarith, fun h => by rw [h]; ring, fun h => by rw [h]; ring,
+    fun h => by rw [h]; ring, ?_⟩
+  intro r hr1 hr2 u v w
+  obtain ⟨e, he⟩ : ∃ e, e = 2 - r := ⟨_, rfl⟩
+  have hre : r = 2 - e := by rw [he]; ring
+  rw [hre]
+  have he0 : 0 ≤ e := by linarith
+  have hr0 : 2 - e ≠ 0 := by linarith
+  obtain ⟨t, ht⟩ : ∃ t, t = max |u / L2| (max |v / L3| |w / L4|) := ⟨_, rfl⟩
+  have tu : |u / L2| ≤ t := ht ▸ le_max_left _ _
+  have tv : |v / L3| ≤ t := ht ▸ (le_max_left _ _).trans (le_max_right _ _)
+  have tw : |w / L4| ≤ t := ht ▸ (le_max_right _ _).trans (le_max_right _ _)
+  have t0 : 0 ≤ t := (abs_nonneg _).trans tu
+  rcases t0.eq_or_lt with h0 | tpos
+  · rw [← h0] at tu tv tw
+    have zu : u = 0 := by
+      have := abs_eq_zero.mp (le_antisymm tu (abs_nonneg _))
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact h
+      · linarith
+    have zv : v = 0 := by
+      have := abs_eq_zero.mp (le_antisymm tv (abs_nonneg _))
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact h
+      · linarith
+    have zw : w = 0 := by
+      have := abs_eq_zero.mp (le_antisymm tw (abs_nonneg _))
+      rcases div_eq_zero_iff.mp this with h | h
+      · exact h
+      · linarith
+    simp [zu, zv, zw, Real.zero_rpow hr0]
+  · have mem : ∀ x : ℝ, |x| ≤ t → x / t ∈ Set.Icc (-1:ℝ) 1 := by
+      intro x hx
+      rw [← abs_le, abs_div, abs_of_pos tpos, div_le_one tpos]; exact hx
+    have one : ∀ x : ℝ, t = |x| → |x / t| = 1 := by
+      intro x hx
+      rw [abs_div, abs_of_pos tpos, ← hx, div_self tpos.ne']
+    have k := key e he0 (by linarith) (u / L2 / t) (v / L3 / t) (w / L4 / t) (mem _ tu) (mem _ tv)
+      (mem _ tw) (by
+        rcases max_choice |u / L2| (max |v / L3| |w / L4|) with h | h
+        · exact Or.inl (one _ (ht.trans h))
+        · rcases max_choice |v / L3| |w / L4| with h' | h'
+          · exact Or.inr (Or.inl (one _ (ht.trans (h.trans h'))))
+          · exact Or.inr (Or.inr (one _ (ht.trans (h.trans h')))))
+    have sc : ∀ x y : ℝ, y = x / t → |x| ^ (2 - e) = t ^ (2 - e) * |y| ^ (2 - e) := by
+      intro x y hy
+      rw [← Real.mul_rpow t0 (abs_nonneg _), hy, abs_div, abs_of_pos tpos, mul_div_cancel₀ _ tpos.ne']
+    rw [sc ((v + w) / K1) ((L3 * (v / L3 / t) + L4 * (w / L4 / t)) / K1) (by field_simp),
+      sc ((u + w) / K2) ((L2 * (u / L2 / t) + L4 * (w / L4 / t)) / K2) (by field_simp),
+      sc ((u + v) / K3) ((L2 * (u / L2 / t) + L3 * (v / L3 / t)) / K3) (by field_simp),
+      sc ((u + v + w) / L1) ((L2 * (u / L2 / t) + L3 * (v / L3 / t) + L4 * (w / L4 / t)) / L1)
+        (by field_simp),
+      sc (u / L2) (u / L2 / t) rfl, sc (v / L3) (v / L3 / t) rfl, sc (w / L4) (w / L4 / t) rfl]
+    have := mul_le_mul_of_nonneg_left k (Real.rpow_nonneg t0 (2 - e))
+    linarith
+
+/-! ### Nakano spaces -/
+
+open MeasureTheory ENNReal
+
+/-- Lebesgue measure on the interval `(0,1)`. -/
+noncomputable def unitMeasure : Measure ℝ := volume.restrict (Set.Ioo 0 1)
+
+/-- The modular `∫₀¹ |f(t)|^{p(t)} dt`, with values in `[0,∞]`. -/
+noncomputable def modular (p f : ℝ → ℝ) : ℝ≥0∞ :=
+  ∫⁻ t, ENNReal.ofReal (|f t| ^ p t) ∂unitMeasure
+
+/-- `f` belongs to the Nakano space `L^{p(·)}(0,1)`: it is measurable and
+`∫₀¹ |f(t)/l|^{p(t)} dt` is finite for some `l > 0`. -/
+def MemNakano (p f : ℝ → ℝ) : Prop :=
+  AEMeasurable f unitMeasure ∧ ∃ l : ℝ, 0 < l ∧ modular p (fun t => f t / l) < ⊤
+
+/-- The Luxemburg norm `inf {l > 0 : ∫₀¹ |f(t)/l|^{p(t)} dt ≤ 1}`. -/
+noncomputable def nakanoNorm (p f : ℝ → ℝ) : ℝ :=
+  sInf {l : ℝ | 0 < l ∧ modular p (fun t => f t / l) ≤ 1}
+
+/-- The Nakano space `L^{p(·)}(0,1)` is Hornich-Hlawka:
+`‖x+y‖+‖y+z‖+‖z+x‖ ≤ ‖x‖+‖y‖+‖z‖+‖x+y+z‖` for all its elements. -/
+def IsHornichHlawka (p : ℝ → ℝ) : Prop :=
+  ∀ x y z : ℝ → ℝ, MemNakano p x → MemNakano p y → MemNakano p z →
+    nakanoNorm p (fun t => x t + y t) + nakanoNorm p (fun t => y t + z t)
+        + nakanoNorm p (fun t => z t + x t) ≤
+      nakanoNorm p x + nakanoNorm p y + nakanoNorm p z + nakanoNorm p (fun t => x t + y t + z t)
+
+/-- **Conjecture 6.6 of arXiv:2610.23785.** If the Nakano space `L^{p(·)}(0,1)` with a (measurable)
+variable exponent `p(·) : (0,1) → [1,2]` is Hornich-Hlawka, then `p(·)` is constant almost
+everywhere. -/
+def Statement : Prop :=
+  ∀ p : ℝ → ℝ, Measurable p → (∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) →
+    IsHornichHlawka p → ∃ c : ℝ, ∀ᵐ t ∂(volume.restrict (Set.Ioo (0:ℝ) 1)), p t = c
+
+section
+variable {p : ℝ → ℝ}
+
+lemma ae_unit {q : ℝ → Prop} (h : ∀ t ∈ Set.Ioo (0:ℝ) 1, q t) : ∀ᵐ t ∂unitMeasure, q t :=
+  (ae_restrict_iff' measurableSet_Ioo).mpr (Filter.Eventually.of_forall h)
+
+lemma modular_mono (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f g : ℝ → ℝ}
+    (h : ∀ t, |f t| ≤ |g t|) : modular p f ≤ modular p g := by
+  refine lintegral_mono_ae (ae_unit fun t ht => ?_)
+  exact ENNReal.ofReal_le_ofReal (Real.rpow_le_rpow (abs_nonneg _) (h t) (by linarith [(hp t ht).1]))
+
+lemma modular_scale_le (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) (f : ℝ → ℝ) {s : ℝ}
+    (hs : 1 ≤ s) : modular p (fun t => s * f t) ≤ ENNReal.ofReal (s ^ 2) * modular p f := by
+  unfold modular
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine lintegral_mono_ae (ae_unit fun t ht => ?_)
+  simp only
+  rw [← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ s), Real.mul_rpow (by linarith) (abs_nonneg _),
+    ← Real.rpow_two s]
+  exact mul_le_mul_of_nonneg_right (Real.rpow_le_rpow_of_exponent_le hs (hp t ht).2)
+    (Real.rpow_nonneg (abs_nonneg _) _)
+
+lemma modular_scale_ge (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) (f : ℝ → ℝ) {s : ℝ}
+    (hs : 1 ≤ s) : ENNReal.ofReal s * modular p f ≤ modular p (fun t => s * f t) := by
+  unfold modular
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+  refine lintegral_mono_ae (ae_unit fun t ht => ?_)
+  simp only
+  rw [← ENNReal.ofReal_mul (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  rw [abs_mul, abs_of_nonneg (by linarith : 0 ≤ s), Real.mul_rpow (by linarith) (abs_nonneg _)]
+  have : s ≤ s ^ p t := by
+    calc s = s ^ (1:ℝ) := (Real.rpow_one s).symm
+      _ ≤ _ := Real.rpow_le_rpow_of_exponent_le hs (hp t ht).1
+  exact mul_le_mul_of_nonneg_right this (Real.rpow_nonneg (abs_nonneg _) _)
+
+lemma norm_set_bdd (f : ℝ → ℝ) : BddBelow {l : ℝ | 0 < l ∧ modular p (fun t => f t / l) ≤ 1} :=
+  ⟨0, fun _ h => h.1.le⟩
+
+lemma norm_nonneg' (f : ℝ → ℝ) : 0 ≤ nakanoNorm p f := Real.sInf_nonneg fun _ h => h.1.le
+
+lemma norm_set_nonempty (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f : ℝ → ℝ}
+    (hf : MemNakano p f) : {l : ℝ | 0 < l ∧ modular p (fun t => f t / l) ≤ 1}.Nonempty := by
+  obtain ⟨_, l, hl, hfin⟩ := hf
+  obtain ⟨R, hR⟩ : ∃ R, R = (modular p (fun t => f t / l)).toReal := ⟨_, rfl⟩
+  have hR0 : 0 ≤ R := hR ▸ ENNReal.toReal_nonneg
+  have hm : modular p (fun t => f t / l) = ENNReal.ofReal R := by
+    rw [hR, ENNReal.ofReal_toReal hfin.ne]
+  refine ⟨(1 + R) * l, by positivity, ?_⟩
+  have h := modular_scale_ge hp (fun t => f t / ((1 + R) * l)) (s := 1 + R) (by linarith)
+  have e : (fun t => (1 + R) * (f t / ((1 + R) * l))) = fun t => f t / l := by
+    funext t; field_simp
+  rw [e, hm] at h
+  by_contra hn
+  rw [not_le] at hn
+  have h1 : ENNReal.ofReal (1 + R) * 1 ≤ ENNReal.ofReal R := (mul_le_mul_right hn.le _).trans h
+  rw [mul_one, ENNReal.ofReal_le_ofReal_iff hR0] at h1
+  linarith
+
+lemma modular_le_of_gt (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f : ℝ → ℝ}
+    (hf : MemNakano p f) {l : ℝ} (hl : nakanoNorm p f < l) :
+    modular p (fun t => f t / l) ≤ 1 := by
+  obtain ⟨l', ⟨h0, h1⟩, h2⟩ := exists_lt_of_csInf_lt (norm_set_nonempty hp hf) hl
+  refine (modular_mono hp fun t => ?_).trans h1
+  rw [abs_div, abs_div, abs_of_pos h0, abs_of_pos (h0.trans h2)]
+  exact div_le_div_of_nonneg_left (abs_nonneg _) h0 h2.le
+
+lemma norm_le {f : ℝ → ℝ} {l : ℝ} (hl : 0 < l) (h : modular p (fun t => f t / l) ≤ 1) :
+    nakanoNorm p f ≤ l := csInf_le (norm_set_bdd f) ⟨hl, h⟩
+
+lemma modular_norm_le (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f : ℝ → ℝ}
+    (hf : MemNakano p f) (hN : 0 < nakanoNorm p f) :
+    modular p (fun t => f t / nakanoNorm p f) ≤ 1 := by
+  obtain ⟨N, hNe⟩ : ∃ N, N = nakanoNorm p f := ⟨_, rfl⟩
+  rw [← hNe] at hN ⊢
+  have h : ∀ s : ℝ, 1 < s → modular p (fun t => f t / N) ≤ ENNReal.ofReal (s ^ 2) := by
+    intro s hs
+    have h1 := modular_le_of_gt hp hf (l := s * N) (by rw [← hNe]; nlinarith)
+    have h2 := modular_scale_le hp (fun t => f t / (s * N)) hs.le
+    have e : (fun t => s * (f t / (s * N))) = fun t => f t / N := by
+      funext t; have : s ≠ 0 := by linarith
+      field_simp
+    rw [e] at h2
+    calc _ ≤ _ := h2
+      _ ≤ ENNReal.ofReal (s ^ 2) * 1 := mul_le_mul_right h1 _
+      _ = _ := mul_one _
+  have hlim : Filter.Tendsto (fun s : ℝ => ENNReal.ofReal (s ^ 2)) (nhdsWithin 1 (Set.Ioi 1))
+      (nhds (ENNReal.ofReal (1 ^ 2))) :=
+    ((ENNReal.continuous_ofReal.comp (continuous_pow 2)).tendsto 1).mono_left nhdsWithin_le_nhds
+  have := ge_of_tendsto hlim (Filter.eventually_of_mem self_mem_nhdsWithin fun s hs => h s hs)
+  simpa using this
+
+lemma one_le_modular (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f : ℝ → ℝ}
+    {K : ℝ} (hK : 0 < K) (h : K ≤ nakanoNorm p f) : 1 ≤ modular p (fun t => f t / K) := by
+  by_contra hn
+  rw [not_le] at hn
+  obtain ⟨R, hR⟩ : ∃ R, R = (modular p (fun t => f t / K)).toReal := ⟨_, rfl⟩
+  have hR0 : 0 ≤ R := hR ▸ ENNReal.toReal_nonneg
+  have hm : modular p (fun t => f t / K) = ENNReal.ofReal R := by
+    rw [hR, ENNReal.ofReal_toReal (hn.trans ENNReal.one_lt_top).ne]
+  have hR1 : R < 1 := by
+    rw [hm] at hn; exact ENNReal.ofReal_lt_one.mp hn
+  -- s = 1 + (1-R)/4
+  obtain ⟨s, hs⟩ : ∃ s, s = 1 + (1 - R) / 4 := ⟨_, rfl⟩
+  have hs1 : 1 < s := by linarith
+  have hsR : s ^ 2 * R ≤ 1 := by rw [hs]; nlinarith [mul_nonneg hR0 (sub_nonneg.mpr hR1.le), mul_nonneg (mul_nonneg hR0 hR0) (sub_nonneg.mpr hR1.le)]
+  have h2 := modular_scale_le hp (fun t => f t / K) hs1.le
+  rw [hm, ← ENNReal.ofReal_mul (by positivity)] at h2
+  have e : (fun t => s * (f t / K)) = fun t => f t / (K / s) := by
+    funext t; have : s ≠ 0 := by linarith
+    field_simp
+  rw [e] at h2
+  have h3 : nakanoNorm p f ≤ K / s := norm_le (by positivity)
+    (h2.trans (by rw [← ENNReal.ofReal_one]; exact ENNReal.ofReal_le_ofReal hsR))
+  have h4 : K / s < K := div_lt_self hK hs1
+  linarith
+
+lemma theta_le_modular (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) {f : ℝ → ℝ}
+    {K θ : ℝ} (hK : 0 < K) (hθ : 1 ≤ θ) (h : θ * K = nakanoNorm p f) :
+    ENNReal.ofReal θ ≤ modular p (fun t => f t / K) := by
+  have h1 := one_le_modular hp (f := f) (K := θ * K) (by positivity) h.le
+  have h2 := modular_scale_ge hp (fun t => f t / (θ * K)) hθ
+  have e : (fun t => θ * (f t / (θ * K))) = fun t => f t / K := by
+    funext t; have : θ ≠ 0 := by linarith
+    field_simp
+  rw [e] at h2
+  calc ENNReal.ofReal θ = ENNReal.ofReal θ * 1 := (mul_one _).symm
+    _ ≤ _ := mul_le_mul_right h1 _
+    _ ≤ _ := h2
+
+lemma norm_neg' (f : ℝ → ℝ) : nakanoNorm p (fun t => - f t) = nakanoNorm p f := by
+  unfold nakanoNorm modular
+  simp only [neg_div, abs_neg]
+
+lemma aemeas_term (hpm : Measurable p) {f : ℝ → ℝ} (hf : AEMeasurable f unitMeasure) (l : ℝ) :
+    AEMeasurable (fun t => ENNReal.ofReal (|f t / l| ^ p t)) unitMeasure := by
+  have h1 : AEMeasurable (fun t => |f t / l|) unitMeasure :=
+    (continuous_abs.measurable.comp_aemeasurable (hf.div_const l))
+  exact (h1.pow hpm.aemeasurable).ennreal_ofReal
+
+lemma modular_add_le (hpm : Measurable p) (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2)
+    {f g : ℝ → ℝ} (hf : AEMeasurable f unitMeasure) {k l : ℝ} (hk : 0 < k) (hl : 0 < l) :
+    modular p (fun t => (f t + g t) / (k + l)) ≤
+      ENNReal.ofReal (k / (k + l)) * modular p (fun t => f t / k) +
+      ENNReal.ofReal (l / (k + l)) * modular p (fun t => g t / l) := by
+  unfold modular
+  rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+    ← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top,
+    ← lintegral_add_left' ((aemeas_term hpm hf k).const_mul _)]
+  refine lintegral_mono_ae (ae_unit fun t ht => ?_)
+  simp only
+  have hkl : 0 < k + l := by linarith
+  rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)]
+  refine ENNReal.ofReal_le_ofReal ?_
+  have hc := (convexOn_rpow (hp t ht).1).2 (x := |f t / k|) (abs_nonneg _) (y := |g t / l|)
+    (abs_nonneg _) (show 0 ≤ k / (k + l) by positivity) (show 0 ≤ l / (k + l) by positivity)
+    (by field_simp)
+  simp only [smul_eq_mul] at hc
+  refine le_trans (Real.rpow_le_rpow (abs_nonneg _) ?_ (by linarith [(hp t ht).1])) hc
+  rw [show (f t + g t) / (k + l) = k / (k + l) * (f t / k) + l / (k + l) * (g t / l) by field_simp]
+  refine (abs_add_le _ _).trans (le_of_eq ?_)
+  rw [abs_mul, abs_mul, abs_of_pos (show 0 < k / (k + l) by positivity),
+    abs_of_pos (show 0 < l / (k + l) by positivity)]
+
+lemma mem_add (hpm : Measurable p) (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2)
+    {f g : ℝ → ℝ} (hf : MemNakano p f) (hg : MemNakano p g) :
+    MemNakano p (fun t => f t + g t) := by
+  obtain ⟨mf, k, hk, fk⟩ := hf
+  obtain ⟨mg, l, hl, gl⟩ := hg
+  refine ⟨mf.add mg, k + l, by linarith, (modular_add_le hpm hp mf hk hl).trans_lt ?_⟩
+  exact ENNReal.add_lt_top.mpr ⟨ENNReal.mul_lt_top ENNReal.ofReal_lt_top fk,
+    ENNReal.mul_lt_top ENNReal.ofReal_lt_top gl⟩
+
+lemma mem_neg {f : ℝ → ℝ} (hf : MemNakano p f) : MemNakano p (fun t => - f t) := by
+  obtain ⟨mf, k, hk, fk⟩ := hf
+  refine ⟨mf.neg, k, hk, ?_⟩
+  unfold modular at fk ⊢
+  simpa only [neg_div, abs_neg] using fk
+
+lemma norm_add (hpm : Measurable p) (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2)
+    {f g : ℝ → ℝ} (hf : MemNakano p f) (hg : MemNakano p g) :
+    nakanoNorm p (fun t => f t + g t) ≤ nakanoNorm p f + nakanoNorm p g := by
+  refine le_of_forall_pos_le_add fun ε hε => ?_
+  have hk : 0 < nakanoNorm p f + ε / 2 := by linarith [norm_nonneg' (p := p) f]
+  have hl : 0 < nakanoNorm p g + ε / 2 := by linarith [norm_nonneg' (p := p) g]
+  have h1 := modular_le_of_gt hp hf (l := nakanoNorm p f + ε / 2) (by linarith)
+  have h2 := modular_le_of_gt hp hg (l := nakanoNorm p g + ε / 2) (by linarith)
+  have h := modular_add_le hpm hp (g := g) hf.1 hk hl
+  have h3 := norm_le (p := p) (f := fun t => f t + g t) (add_pos hk hl) (h.trans ?_)
+  · linarith
+  · calc _ ≤ ENNReal.ofReal _ * 1 + ENNReal.ofReal _ * 1 :=
+          add_le_add (mul_le_mul_right h1 _) (mul_le_mul_right h2 _)
+      _ = 1 := by
+          rw [mul_one, mul_one, ← ENNReal.ofReal_add (by positivity) (by positivity), ← add_div,
+            div_self (add_pos hk hl).ne', ENNReal.ofReal_one]
+
+/-- The sorted case. -/
+lemma sorted_case (hpm : Measurable p)
+    (hp' : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (2 - 1/1000000000 : ℝ) 2)
+    {u v w : ℝ → ℝ} (hu : MemNakano p u) (hv : MemNakano p v) (hw : MemNakano p w)
+    (h12 : nakanoNorm p u ≤ nakanoNorm p (fun t => u t + v t + w t))
+    (h23 : nakanoNorm p v ≤ nakanoNorm p u) (h34 : nakanoNorm p w ≤ nakanoNorm p v) :
+    nakanoNorm p (fun t => v t + w t) + nakanoNorm p (fun t => u t + w t)
+      + nakanoNorm p (fun t => u t + v t) ≤
+    nakanoNorm p (fun t => u t + v t + w t) + nakanoNorm p u + nakanoNorm p v + nakanoNorm p w := by
+  have hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2 := fun t ht =>
+    ⟨by linarith [(hp' t ht).1], (hp' t ht).2⟩
+  have huv := mem_add hpm hp hu hv
+  have huw := mem_add hpm hp hu hw
+  have hvw := mem_add hpm hp hv hw
+  have hs := mem_add hpm hp huv hw
+  have t0 := norm_add hpm hp huv hw
+  have t1 := norm_add hpm hp hv hw
+  have t2 := norm_add hpm hp hu hw
+  have t3 := norm_add hpm hp hu hv
+  have t1' := norm_add hpm hp hs (mem_neg hu)
+  have t2' := norm_add hpm hp hs (mem_neg hv)
+  have t3' := norm_add hpm hp hs (mem_neg hw)
+  rw [norm_neg', show (fun t => u t + v t + w t + -u t) = fun t => v t + w t by funext t; ring]
+    at t1'
+  rw [norm_neg', show (fun t => u t + v t + w t + -v t) = fun t => u t + w t by funext t; ring]
+    at t2'
+  rw [norm_neg', show (fun t => u t + v t + w t + -w t) = fun t => u t + v t by funext t; ring]
+    at t3'
+  have n4 := norm_nonneg' (p := p) w
+  have m1 := norm_nonneg' (p := p) (fun t => v t + w t)
+  have m2 := norm_nonneg' (p := p) (fun t => u t + w t)
+  have m3 := norm_nonneg' (p := p) (fun t => u t + v t)
+  obtain ⟨L1, hL1⟩ : ∃ L, L = nakanoNorm p (fun t => u t + v t + w t) := ⟨_, rfl⟩
+  obtain ⟨L2, hL2⟩ : ∃ L, L = nakanoNorm p u := ⟨_, rfl⟩
+  obtain ⟨L3, hL3⟩ : ∃ L, L = nakanoNorm p v := ⟨_, rfl⟩
+  obtain ⟨L4, hL4⟩ : ∃ L, L = nakanoNorm p w := ⟨_, rfl⟩
+  obtain ⟨K1, hK1⟩ : ∃ L, L = nakanoNorm p (fun t => v t + w t) := ⟨_, rfl⟩
+  obtain ⟨K2, hK2⟩ : ∃ L, L = nakanoNorm p (fun t => u t + w t) := ⟨_, rfl⟩
+  obtain ⟨K3, hK3⟩ : ∃ L, L = nakanoNorm p (fun t => u t + v t) := ⟨_, rfl⟩
+  rw [← hL1, ← hL2, ← hL3, ← hL4, ← hK1, ← hK2, ← hK3]
+  rw [← hL1, ← hL2] at h12
+  rw [← hL2, ← hL3] at h23
+  rw [← hL3, ← hL4] at h34
+  rw [← hL1, ← hK3, ← hL4] at t0
+  rw [← hK1, ← hL3, ← hL4] at t1
+  rw [← hK2, ← hL2, ← hL4] at t2
+  rw [← hK3, ← hL2, ← hL3] at t3
+  rw [← hK1, ← hL1, ← hL2] at t1'
+  rw [← hK2, ← hL1, ← hL3] at t2'
+  rw [← hK3, ← hL1, ← hL4] at t3'
+  rw [← hL4] at n4
+  rw [← hK1] at m1
+  rw [← hK2] at m2
+  rw [← hK3] at m3
+  by_contra hcon
+  rw [not_le] at hcon
+  rcases n4.eq_or_lt with h0 | pL4
+  · linarith
+  have pL3 : 0 < L3 := by linarith
+  have pL2 : 0 < L2 := by linarith
+  have pL1 : 0 < L1 := by linarith
+  obtain ⟨S, hS⟩ : ∃ S, S = L1 + L2 + L3 + L4 := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T, T = K1 + K2 + K3 := ⟨_, rfl⟩
+  have hST : S < T := by linarith
+  have hS0 : 0 < S := by linarith
+  have hT0 : 0 < T := by linarith
+  have kk : ∀ K X : ℝ, 0 ≤ K → K ≤ X → K / T ≤ X / S := fun K X hK hX =>
+    div_le_div₀ (hK.trans hX) hX hS0 hST.le
+  obtain ⟨a1, a2, a3, a4, b1, b2, b3, pa1, pa2, pa3, pa4, pb1, pb2, pb3, hab, hb0, z1, z2, z3, hpt⟩ :=
+    multipliers (L1 := L1 / S) (L2 := L2 / S) (L3 := L3 / S) (L4 := L4 / S) (K1 := K1 / T)
+      (K2 := K2 / T) (K3 := K3 / T) (by gcongr) (by gcongr) (by gcongr) (by positivity)
+      (by rw [← add_div, ← add_div, ← add_div, ← hS, div_self hS0.ne'])
+      (by rw [← add_div, ← add_div, ← hT, div_self hT0.ne'])
+      (by positivity) (by positivity) (by positivity)
+      (by rw [← add_div, ← add_div]; gcongr; linarith)
+      (by rw [← add_div]; exact kk _ _ m1 t1) (by rw [← add_div]; exact kk _ _ m1 t1')
+      (by rw [← add_div]; exact kk _ _ m2 t2) (by rw [← add_div]; exact kk _ _ m2 t2')
+      (by rw [← add_div]; exact kk _ _ m3 t3) (by rw [← add_div]; exact kk _ _ m3 t3')
+  -- integrate
+  have hint : ENNReal.ofReal b1 * modular p (fun t => (v t + w t) / (S * (K1 / T))) +
+      ENNReal.ofReal b2 * modular p (fun t => (u t + w t) / (S * (K2 / T))) +
+      ENNReal.ofReal b3 * modular p (fun t => (u t + v t) / (S * (K3 / T))) ≤
+      ENNReal.ofReal a1 * modular p (fun t => (u t + v t + w t) / L1) +
+      ENNReal.ofReal a2 * modular p (fun t => u t / L2) +
+      ENNReal.ofReal a3 * modular p (fun t => v t / L3) +
+      ENNReal.ofReal a4 * modular p (fun t => w t / L4) := by
+    unfold modular
+    simp only [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    rw [← lintegral_add_left' ((aemeas_term hpm hvw.1 _).const_mul _),
+      ← lintegral_add_left' (((aemeas_term hpm hvw.1 _).const_mul _).add
+        ((aemeas_term hpm huw.1 _).const_mul _)),
+      ← lintegral_add_left' ((aemeas_term hpm hs.1 _).const_mul _),
+      ← lintegral_add_left' (((aemeas_term hpm hs.1 _).const_mul _).add
+        ((aemeas_term hpm hu.1 _).const_mul _)),
+      ← lintegral_add_left' ((((aemeas_term hpm hs.1 _).const_mul _).add
+        ((aemeas_term hpm hu.1 _).const_mul _)).add ((aemeas_term hpm hv.1 _).const_mul _))]
+    refine lintegral_mono_ae (ae_unit fun t ht => ?_)
+    have h := hpt (p t) (hp' t ht).1 (hp' t ht).2 (u t / S) (v t / S) (w t / S)
+    have e1 : ∀ x y K : ℝ, (x / S + y / S) / K = (x + y) / (S * K) := by
+      intro x y K; rw [← add_div, div_div]
+    have e2 : ∀ x L : ℝ, x / S / (L / S) = x / L := by
+      intro x L; rw [div_div_div_cancel_right₀ hS0.ne']
+    rw [e1, e1, e1, ← add_div, ← add_div, e2, e2, e2, e2] at h
+    simp only [Pi.add_apply]
+    rw [← ENNReal.ofReal_mul pb1, ← ENNReal.ofReal_mul pb2, ← ENNReal.ofReal_mul pb3,
+      ← ENNReal.ofReal_mul pa1, ← ENNReal.ofReal_mul pa2, ← ENNReal.ofReal_mul pa3,
+      ← ENNReal.ofReal_mul pa4, ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    exact ENNReal.ofReal_le_ofReal h
+  have hθ : 1 < T / S := (one_lt_div hS0).mpr hST
+  have low : ∀ (b K : ℝ) (f : ℝ → ℝ), 0 ≤ b → 0 ≤ K → K = nakanoNorm p f → (K / T = 0 → b = 0) →
+      ENNReal.ofReal (b * (T / S)) ≤ ENNReal.ofReal b * modular p (fun t => f t / (S * (K / T))) := by
+    intro b K f hb hK hKf hz
+    rcases hK.eq_or_lt with h | h
+    · rw [hz (by rw [← h, zero_div])]; simp
+    · rw [ENNReal.ofReal_mul hb]
+      refine mul_le_mul_right (theta_le_modular hp (by positivity) hθ.le ?_) _
+      rw [← hKf]; field_simp
+  have l1 := low b1 K1 _ pb1 m1 hK1 z1
+  have l2 := low b2 K2 _ pb2 m2 hK2 z2
+  have l3 := low b3 K3 _ pb3 m3 hK3 z3
+  have u1 : modular p (fun t => (u t + v t + w t) / L1) ≤ 1 := by
+    rw [hL1]; exact modular_norm_le hp hs (hL1 ▸ pL1)
+  have u2 : modular p (fun t => u t / L2) ≤ 1 := by
+    rw [hL2]; exact modular_norm_le hp hu (hL2 ▸ pL2)
+  have u3 : modular p (fun t => v t / L3) ≤ 1 := by
+    rw [hL3]; exact modular_norm_le hp hv (hL3 ▸ pL3)
+  have u4 : modular p (fun t => w t / L4) ≤ 1 := by
+    rw [hL4]; exact modular_norm_le hp hw (hL4 ▸ pL4)
+  have hup : ENNReal.ofReal a1 * modular p (fun t => (u t + v t + w t) / L1) +
+      ENNReal.ofReal a2 * modular p (fun t => u t / L2) +
+      ENNReal.ofReal a3 * modular p (fun t => v t / L3) +
+      ENNReal.ofReal a4 * modular p (fun t => w t / L4) ≤ ENNReal.ofReal (a1 + a2 + a3 + a4) := by
+    rw [ENNReal.ofReal_add (by positivity) pa4, ENNReal.ofReal_add (by positivity) pa3,
+      ENNReal.ofReal_add pa1 pa2]
+    refine add_le_add (add_le_add (add_le_add ?_ ?_) ?_) ?_
+    · exact (mul_le_mul_right u1 _).trans (mul_one _).le
+    · exact (mul_le_mul_right u2 _).trans (mul_one _).le
+    · exact (mul_le_mul_right u3 _).trans (mul_one _).le
+    · exact (mul_le_mul_right u4 _).trans (mul_one _).le
+  have hlow := add_le_add (add_le_add l1 l2) l3
+  have hTS : 0 ≤ T / S := by positivity
+  rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+    ← ENNReal.ofReal_add (by positivity) (by positivity)] at hlow
+  have hfin := (hlow.trans hint).trans hup
+  rw [ENNReal.ofReal_le_ofReal_iff (by positivity)] at hfin
+  nlinarith
+
+/-- Every Nakano space with exponent in `[2 - 10⁻⁹, 2]` is Hornich-Hlawka. -/
+theorem hornichHlawka_of_near_two (hpm : Measurable p)
+    (hp' : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (2 - 1/1000000000 : ℝ) 2) :
+    IsHornichHlawka p := by
+  have hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2 := fun t ht =>
+    ⟨by linarith [(hp' t ht).1], (hp' t ht).2⟩
+  intro x y z hx hy hz
+  have S : ∀ f1 f2 f3 f4 : ℝ → ℝ, MemNakano p f2 → MemNakano p f3 → MemNakano p f4 →
+      (∀ t, f1 t + f2 t + f3 t + f4 t = 0) → nakanoNorm p f2 ≤ nakanoNorm p f1 →
+      nakanoNorm p f3 ≤ nakanoNorm p f2 → nakanoNorm p f4 ≤ nakanoNorm p f3 →
+      nakanoNorm p (fun t => f3 t + f4 t) + nakanoNorm p (fun t => f2 t + f4 t)
+        + nakanoNorm p (fun t => f2 t + f3 t) ≤
+      nakanoNorm p f1 + nakanoNorm p f2 + nakanoNorm p f3 + nakanoNorm p f4 := by
+    intro f1 f2 f3 f4 m2 m3 m4 h0 h12 h23 h34
+    have e : nakanoNorm p (fun t => f2 t + f3 t + f4 t) = nakanoNorm p f1 := by
+      rw [← norm_neg' f1]; congr 1; funext t; linarith [h0 t]
+    have := sorted_case hpm hp' m2 m3 m4 (by rw [e]; exact h12) h23 h34
+    rwa [e] at this
+  obtain ⟨s, hs⟩ : ∃ s : ℝ → ℝ, s = fun t => -(x t + y t + z t) := ⟨_, rfl⟩
+  have ms : MemNakano p s := by
+    rw [hs]; exact mem_neg (mem_add hpm hp (mem_add hpm hp hx hy) hz)
+  have hst : ∀ t, s t = -(x t + y t + z t) := fun t => by rw [hs]
+  have ns : nakanoNorm p (fun t => x t + y t + z t) = nakanoNorm p s := by
+    rw [hs, norm_neg' (p := p) (fun t => x t + y t + z t)]
+  have com : ∀ f g : ℝ → ℝ, nakanoNorm p (fun t => f t + g t) = nakanoNorm p (fun t => g t + f t) :=
+    fun f g => by congr 1; funext t; ring
+  have xs : nakanoNorm p (fun t => x t + s t) = nakanoNorm p (fun t => y t + z t) := by
+    rw [← norm_neg' (p := p) (fun t => y t + z t)]; congr 1; funext t; rw [hst]; ring
+  have ys : nakanoNorm p (fun t => y t + s t) = nakanoNorm p (fun t => z t + x t) := by
+    rw [← norm_neg' (p := p) (fun t => z t + x t)]; congr 1; funext t; rw [hst]; ring
+  have zs : nakanoNorm p (fun t => z t + s t) = nakanoNorm p (fun t => x t + y t) := by
+    rw [← norm_neg' (p := p) (fun t => x t + y t)]; congr 1; funext t; rw [hst]; ring
+  have c1 := com x y
+  have c2 := com y z
+  have c3 := com z x
+  have c4 := com x s
+  have c5 := com y s
+  have c6 := com z s
+  rw [ns]
+  rcases le_total (nakanoNorm p x) (nakanoNorm p y) with a1 | a1 <;>
+  rcases le_total (nakanoNorm p x) (nakanoNorm p z) with a2 | a2 <;>
+  rcases le_total (nakanoNorm p x) (nakanoNorm p s) with a3 | a3 <;>
+  rcases le_total (nakanoNorm p y) (nakanoNorm p z) with a4 | a4 <;>
+  rcases le_total (nakanoNorm p y) (nakanoNorm p s) with a5 | a5 <;>
+  rcases le_total (nakanoNorm p z) (nakanoNorm p s) with a6 | a6 <;>
+  first
+  | linarith [S x y z s hy hz ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S x y s z hy ms hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S x z y s hz hy ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S x z s y hz ms hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S x s y z ms hy hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S x s z y ms hz hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y x z s hx hz ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y x s z hx ms hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y z x s hz hx ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y z s x hz ms hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y s x z ms hx hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S y s z x ms hz hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z x y s hx hy ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z x s y hx ms hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z y x s hy hx ms (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z y s x hy ms hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z s x y ms hx hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S z s y x ms hy hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s x y z hx hy hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s x z y hx hz hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s y x z hy hx hz (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s y z x hy hz hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s z x y hz hx hy (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+  | linarith [S s z y x hz hy hx (fun t => by rw [hst]; ring) (by assumption) (by assumption) (by assumption)]
+
+end
+
+/-- the two-valued exponent -/
+noncomputable def pex (t : ℝ) : ℝ := if t < 1/2 then 2 - 1/1000000000 else 2
+
+lemma pex_measurable : Measurable pex :=
+  Measurable.ite measurableSet_Iio measurable_const measurable_const
+
+/-- Conjecture 6.6 is false. -/
+theorem solution : ¬ Statement := by
+  intro h
+  have hr : ∀ t ∈ Set.Ioo (0:ℝ) 1, pex t ∈ Set.Icc (2 - 1/1000000000 : ℝ) 2 := by
+    intro t _
+    unfold pex
+    split_ifs <;> constructor <;> norm_num
+  obtain ⟨c, hc⟩ := h pex pex_measurable
+    (fun t ht => ⟨by linarith [(hr t ht).1], (hr t ht).2⟩)
+    (hornichHlawka_of_near_two pex_measurable hr)
+  have get : ∀ a b : ℝ, 0 ≤ a → a < b → b ≤ 1 → ∃ t, a < t ∧ t < b ∧ pex t = c := by
+    intro a b ha hab hb
+    have h1 : ∀ᵐ t ∂(volume.restrict (Set.Ioo a b)), pex t = c :=
+      ae_mono (Measure.restrict_mono (Set.Ioo_subset_Ioo ha hb) le_rfl) hc
+    have h2 : ∀ᵐ t ∂(volume.restrict (Set.Ioo a b)), t ∈ Set.Ioo a b :=
+      ae_restrict_mem measurableSet_Ioo
+    have hne : (volume.restrict (Set.Ioo a b)) ≠ 0 := by
+      rw [Ne, Measure.restrict_eq_zero, Real.volume_Ioo, ENNReal.ofReal_eq_zero, not_le]; linarith
+    haveI : (ae (volume.restrict (Set.Ioo a b))).NeBot := ae_neBot.mpr hne
+    obtain ⟨t, ht1, ht2⟩ := (h1.and h2).exists
+    exact ⟨t, ht2.1, ht2.2, ht1⟩
+  obtain ⟨t, _, ht2, ht3⟩ := get 0 (1/2) le_rfl (by norm_num) (by norm_num)
+  obtain ⟨s, hs1, _, hs3⟩ := get (1/2) 1 (by norm_num) (by norm_num) le_rfl
+  have e1 : pex t = 2 - 1/1000000000 := by unfold pex; rw [if_pos ht2]
+  have e2 : pex s = 2 := by unfold pex; rw [if_neg (not_lt.mpr hs1.le)]
+  rw [e1] at ht3
+  rw [e2, ← ht3] at hs3
+  norm_num at hs3
+
+end Swarm

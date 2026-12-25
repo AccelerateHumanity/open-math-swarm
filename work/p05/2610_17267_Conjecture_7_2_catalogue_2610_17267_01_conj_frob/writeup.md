@@ -1,5 +1,7 @@
 # Conjecture 7.2 of arXiv:2610.17267: proof
 
+**Priority note (added after the search below).** NOT TO BE PRESENTED AS FIRST. An earlier manuscript addresses this same conjecture: Shunpei Shimizu, 'A factor-four lower bound for the Frobenius problem with relatively prime multipliers (Jaffe's Conjecture 7.2)', draft v0.1.1, doi:10.5281/zenodo.23480212. Known to us only through citations in the-omega-institute/trureturing (Library/ArithUnits/jaffe2026denominators.md, issue 20244); zenodo.org is blocked on this machine, so the manuscript was not read and its completeness is not known to us. The same repository has a preregistration for Conjecture 7.2 (issue 16796), seen only as a search extract.
+
 **Source.** G. N. Jaffe, *Denominators in the Farey Sequence, the Stern Sequence, and the Frobenius Problem with Relatively Prime Multipliers*, arXiv:2610.17267, Conjecture 7.2.
 
 **Definitions (paper, Section 3).** Take coprime positive integers a, b. g(a,b) is the largest integer that cannot be written as n = ax + by with x, y non-negative, relatively prime integers. The paper sets g = ∞ if there is no largest such integer, so g = sup(ℤ \ S). Note that gcd(x,0) = x, so (1,0) and (0,1) are allowed. The Frobenius number is f(a,b) = ab - a - b.

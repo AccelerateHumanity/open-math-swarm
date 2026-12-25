@@ -1,0 +1,12 @@
+{
+  "statement": "Conjecture 7.3 of arXiv:2610.17267 (Jaffe): for all relatively prime a,b >= 3, with c(a,b) the least integer c > b with gcd(c,a)=1, g(a,c(a,b))/g(a,b) <= 5, where g(a,b) is the largest integer not of the form ax+by with x,y >= 0 and gcd(x,y)=1. The statement as printed covers all a,b >= 3, including a > b.",
+  "verdict": "claimed_disproof",
+  "confidence": 0.97,
+  "complete_argument": true,
+  "lean_status": "accepted",
+  "lean_mode": "disproof",
+  "lean_id": "own_arXiv_2610_17267_Conjecture_7_3_f73059f3",
+  "lean_path": "work/p05/2610_17267_Conjecture_7_3_catalogue_2610_17267_02_conj_bstar/solution.lean",
+  "writeup_path": "work/p05/2610_17267_Conjecture_7_3_catalogue_2610_17267_02_conj_bstar/writeup.md",
+  "summary": "Counterexample a=1939938=2*3*7*11*13*17*19, b=5: c(a,5)=23, g(a,5)=148826202 exactly, g(a,23)>=895859370, ratio >6. Fully checked in Lean (PASS): Legendre sieve with error 2^|S|-1 gives a general tail bound for any coprime a,b; a 41-node case tree covers 148826203..5.085e12 for (a,5); the tail with K=16 also shows g(a,23) is finite."
+}

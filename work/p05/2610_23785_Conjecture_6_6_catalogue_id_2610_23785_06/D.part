@@ -104,6 +104,7 @@ lemma step {r X Y d w p δ1 δ2 T ι : ℝ} (h1 : 1 < r) (h2 : r ≤ 2) (hd : 0 
         mul_le_mul_of_nonneg_left (by linarith) hr
       linarith
 
+set_option maxHeartbeats 4000000 in
 /-- normalised pointwise inequality -/
 lemma key_norm {e A B C d1 d2 d3 a b c ι1 ι2 ι3 : ℝ} (he : 0 ≤ e) (he1 : e ≤ 1/1000000000)
     (hA : 1/6 ≤ A) (hBA : B ≤ A) (hCB : C ≤ B) (hC : 0 < C)
@@ -210,6 +211,7 @@ lemma key_norm {e A B C d1 d2 d3 a b c ι1 ι2 ι3 : ℝ} (he : 0 ≤ e) (he1 : 
   have final1 := mul_le_mul_of_nonneg_left sum1 P0
   have eT : e * Th B C a b c ≤ 1/1000000000 * Th B C a b c := mul_le_mul_of_nonneg_right he1 T0
   have eP : e * P ≤ 1/1000000000 * P := mul_le_mul_of_nonneg_right he1 P0
+  have eP0 : 0 ≤ e * P := mul_nonneg he P0
   have s31 := s3.1
   have s32 := s3.2
   have s21 := s2.1
@@ -232,11 +234,11 @@ lemma key_norm {e A B C d1 d2 d3 a b c ι1 ι2 ι3 : ℝ} (he : 0 ≤ e) (he1 : 
   generalize |b| ^ (2 - e) = fb at *
   generalize |c| ^ (2 - e) = fc at *
   generalize Th B C a b c = θ at *
-  have R1 : ι1 * (B + C - d1) * y1 + ι2 * (A + C - d2) * y2 + ι3 * (A + B - d3) * y3 ≤
+  have R1 : ι1 * (B + C - d1) * y1 + ι2 * (A + C - d2) * y2 + ι3 * (A + B - d3) * y3 + θ / 24 ≤
       (A + B + C - d3 - d2 - d1) * z0 + A * fa + B * fb + C * fc + 1776 * P := by linarith
   have R2 : (B + C - d1) ^ 2 * y1 + (A + C - d2) ^ 2 * y2 + (A + B - d3) ^ 2 * y3 ≤
       (A + B + C - d3 - d2 - d1) ^ 2 * z0 + A ^ 2 * fa + B ^ 2 * fb + C ^ 2 * fc
-        + 192 * (e * θ) + 4000 * (e * P) - 1/30000 * 0 := by linarith
-  sorry
+        + 192 * (e * θ) + 4000 * (e * P) := by linarith
+  clear j q s31 s32 s21 s22 c1 c2 c3 c4 c4' na nb nc nw sum1
+  linarith
 
-end Swarm
