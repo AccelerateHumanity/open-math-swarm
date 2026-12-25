@@ -712,4 +712,330 @@ lemma zono_bound (Z : Set (Fin 3 → ℝ)) (hZ : IsZonotope Z) (hsub : Z ⊆ T0)
     ring
   rw [this]; linarith
 
+lemma isZonotope_W (X : Fin 6 → ℝ) (hX : ∀ e, 0 ≤ X e) : IsZonotope (W X) := by
+  refine ⟨6, fun _ => 0, fun e => X e • ve e, ?_⟩
+  ext z
+  rw [Set.mem_fintype_sum]
+  constructor
+  · rintro ⟨t, ht, rfl⟩
+    refine ⟨fun e => t e • ve e, fun e => ?_, rfl⟩
+    rw [segment_eq_image']
+    rcases (hX e).eq_or_lt with h | h
+    · refine ⟨0, ⟨le_rfl, zero_le_one⟩, ?_⟩
+      have : t e = 0 := le_antisymm (h ▸ (ht e).2) (ht e).1
+      simp [this]
+    · refine ⟨t e / X e, ⟨div_nonneg (ht e).1 h.le, (div_le_one h).2 (ht e).2⟩, ?_⟩
+      simp only [sub_zero, zero_add, smul_smul]
+      rw [div_mul_cancel₀ _ h.ne']
+  · rintro ⟨w, hw, rfl⟩
+    simp only [segment_eq_image'] at hw
+    choose θ hθ hw using hw
+    refine ⟨fun e => θ e * X e, fun e => ⟨mul_nonneg (hθ e).1 (hX e), ?_⟩, ?_⟩
+    · have := mul_le_mul_of_nonneg_right (hθ e).2 (hX e)
+      linarith
+    · refine Finset.sum_congr rfl fun e _ => ?_
+      rw [← hw e]; simp [smul_smul]
+
+lemma IsZonotope.image {F G : Type*} [AddCommGroup F] [Module ℝ F] [AddCommGroup G] [Module ℝ G]
+    {Z : Set F} (hZ : IsZonotope Z) (f : F →ᵃ[ℝ] G) : IsZonotope (f '' Z) := by
+  obtain ⟨k, a, b, rfl⟩ := hZ
+  refine ⟨k + 1, Fin.cons (f 0) fun i => f.linear (a i), Fin.cons (f 0) fun i => f.linear (b i), ?_⟩
+  have hf : ∀ x, f x = f 0 + f.linear x := by
+    intro x
+    have := f.map_vadd 0 x
+    simp only [vadd_eq_add, add_zero] at this
+    rw [this, add_comm]
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.cons_zero, Fin.cons_succ, segment_same]
+  ext z
+  rw [Set.singleton_add]
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    rw [Set.mem_fintype_sum] at hx
+    obtain ⟨w, hw, rfl⟩ := hx
+    refine ⟨∑ i, f.linear (w i), ?_, ?_⟩
+    · rw [Set.mem_fintype_sum]
+      refine ⟨_, fun i => ?_, rfl⟩
+      have := image_segment ℝ f.linear.toAffineMap (a i) (b i)
+      exact this ▸ mem_image_of_mem _ (hw i)
+    · rw [hf (∑ i, w i), map_sum]
+  · rintro ⟨x, hx, rfl⟩
+    rw [Set.mem_fintype_sum] at hx
+    obtain ⟨w, hw, rfl⟩ := hx
+    have : ∀ i, ∃ u ∈ segment ℝ (a i) (b i), f.linear u = w i := by
+      intro i
+      have := image_segment ℝ f.linear.toAffineMap (a i) (b i)
+      have h : w i ∈ segment ℝ (f.linear.toAffineMap (a i)) (f.linear.toAffineMap (b i)) := hw i
+      rw [← this] at h
+      exact h
+    choose u hu hu' using this
+    refine ⟨∑ i, u i, ?_, ?_⟩
+    · rw [Set.mem_fintype_sum]; exact ⟨u, hu, rfl⟩
+    · rw [hf (∑ i, u i), map_sum]; simp only [hu']
+
+/-- Vertices of the model tetrahedron. -/
+def q : Fin 4 → Fin 3 → ℝ := ![![0,0,0], ![1,0,0], ![0,1,0], ![0,0,1]]
+
+/-- Six times the coordinates of the vertices of the truncated octahedron. -/
+def Vz (i j k : Fin 4) (l : Fin 3) : ℤ :=
+  if l.succ = i then 3 else if l.succ = j then 2 else if l.succ = k then 1 else 0
+
+lemma q_apply (m : Fin 4) (l : Fin 3) : q m l = if l.succ = m then 1 else 0 := by
+  fin_cases m <;> fin_cases l <;> simp [q, Fin.ext_iff]
+
+lemma vertex_eq (i j k : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k) :
+    AffineMap.lineMap (midpoint ℝ (q i) (q j)) (midpoint ℝ (q i) (q k)) (1 / 3 : ℝ)
+      = fun l => (Vz i j k l : ℝ) / 6 := by
+  funext l
+  have : (AffineMap.lineMap (midpoint ℝ (q i) (q j)) (midpoint ℝ (q i) (q k)) (1 / 3 : ℝ)
+      : Fin 3 → ℝ) l = q i l / 2 + q j l / 3 + q k l / 6 := by
+    simp [AffineMap.lineMap_apply, midpoint_eq_smul_add]; ring
+  rw [this, q_apply, q_apply, q_apply, Vz]
+  by_cases h1 : l.succ = i
+  · have h2 : l.succ ≠ j := h1 ▸ hij
+    have h3 : l.succ ≠ k := h1 ▸ hik
+    simp only [h1, hij, hik, ite_true, ite_false]; norm_num
+  · by_cases h2 : l.succ = j
+    · simp only [h1, h2, hij.symm, hjk, ite_true, ite_false]; norm_num
+    · by_cases h3 : l.succ = k
+      · simp only [h3, hik.symm, hjk.symm, ite_true, ite_false]; norm_num
+      · simp only [h1, h2, h3, ite_false]; norm_num
+
+lemma vert_W : ∀ i j k : Fin 4, i ≠ j → i ≠ k → j ≠ k → ∃ t0 t1 t2 t3 t4 t5 : Fin 2,
+    ∀ l : Fin 3, Vz i j k l = (l.val : ℤ) + ∑ e, ((![t0,t1,t2,t3,t4,t5] e).val : ℤ) * vz e l := by
+  decide +kernel
+
+lemma W_vert : ∀ t0 t1 t2 t3 t4 t5 : Fin 2, ∃ i j k : Fin 4, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
+    ∃ i' j' k' : Fin 4, i' ≠ j' ∧ i' ≠ k' ∧ j' ≠ k' ∧ ∀ l : Fin 3,
+    2 * ((l.val : ℤ) + ∑ e, ((![t0,t1,t2,t3,t4,t5] e).val : ℤ) * vz e l)
+      = Vz i j k l + Vz i' j' k' l := by
+  decide +kernel
+
+/-- The affine map sending the six edge parameters to the model space. -/
+noncomputable def Phi : (Fin 6 → ℝ) →ᵃ[ℝ] (Fin 3 → ℝ) :=
+  (∑ e, (LinearMap.proj e : (Fin 6 → ℝ) →ₗ[ℝ] ℝ).smulRight (ve e)).toAffineMap
+    + AffineMap.const ℝ _ (fun l : Fin 3 => (l.val : ℝ) / 6)
+
+lemma Phi_apply (t : Fin 6 → ℝ) :
+    Phi t = (fun l : Fin 3 => (l.val : ℝ) / 6) + ∑ e, t e • ve e := by
+  simp [Phi, add_comm]
+
+lemma trunc_model : truncatedOctahedron q
+    = (fun x => (fun l : Fin 3 => (l.val : ℝ) / 6) + x) '' W (fun _ => 1/6) := by
+  have hW : (fun x => (fun l : Fin 3 => (l.val : ℝ) / 6) + x) '' W (fun _ => 1/6)
+      = Phi '' (univ.pi fun _ : Fin 6 => segment ℝ (0:ℝ) (1/6)) := by
+    ext z
+    constructor
+    · rintro ⟨_, ⟨t, ht, rfl⟩, rfl⟩
+      refine ⟨t, fun e _ => ?_, Phi_apply t⟩
+      rw [segment_eq_Icc (by norm_num)]; exact ht e
+    · rintro ⟨t, ht, rfl⟩
+      refine ⟨_, ⟨t, fun e => ?_, rfl⟩, (Phi_apply t).symm⟩
+      have := ht e (mem_univ _)
+      rwa [segment_eq_Icc (by norm_num)] at this
+  rw [hW]
+  apply Subset.antisymm
+  · apply convexHull_min
+    · rintro x ⟨i, j, k, hij, hik, hjk, rfl⟩
+      rw [vertex_eq i j k hij hik hjk]
+      obtain ⟨t0, t1, t2, t3, t4, t5, ht⟩ := vert_W i j k hij hik hjk
+      refine ⟨fun e => ((![t0,t1,t2,t3,t4,t5] e).val : ℝ) / 6, fun e _ => ?_, ?_⟩
+      · rw [segment_eq_Icc (by norm_num)]
+        have h1 : (((![t0,t1,t2,t3,t4,t5] e).val : ℕ) : ℝ) ≤ 1 := by
+          exact_mod_cast Nat.lt_succ_iff.1 (![t0,t1,t2,t3,t4,t5] e).isLt
+        have h0 : (0:ℝ) ≤ (((![t0,t1,t2,t3,t4,t5] e).val : ℕ) : ℝ) := Nat.cast_nonneg _
+        exact ⟨by linarith, by linarith⟩
+      · rw [Phi_apply]
+        funext l
+        have h : (Vz i j k l : ℝ) = (l.val : ℝ)
+            + ∑ e, ((![t0,t1,t2,t3,t4,t5] e).val : ℝ) * (vz e l : ℝ) := by exact_mod_cast ht l
+        rw [h, add_div, Finset.sum_div]
+        simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ve]
+        congr 1
+        exact Finset.sum_congr rfl fun e _ => by ring
+    · exact (convex_pi fun _ _ => convex_segment _ _).affine_image Phi
+  · have : (univ.pi fun _ : Fin 6 => segment ℝ (0:ℝ) (1/6))
+        = convexHull ℝ (univ.pi fun _ : Fin 6 => ({0, 1/6} : Set ℝ)) := by
+      rw [convexHull_pi]; simp only [convexHull_pair]
+    rw [this, AffineMap.image_convexHull]
+    apply convexHull_min _ (convex_convexHull ℝ _)
+    rintro _ ⟨t, ht, rfl⟩
+    have hb : ∀ e, ∃ b : Fin 2, t e = (b.val : ℝ) / 6 := by
+      intro e
+      rcases ht e (mem_univ _) with h | h
+      · exact ⟨0, by simp [h]⟩
+      · exact ⟨1, by rw [mem_singleton_iff.1 h]; simp⟩
+    choose b hb using hb
+    have hvec : ![b 0, b 1, b 2, b 3, b 4, b 5] = b := by
+      funext e; fin_cases e <;> rfl
+    obtain ⟨i, j, k, hij, hik, hjk, i', j', k', hij', hik', hjk', h⟩ :=
+      W_vert (b 0) (b 1) (b 2) (b 3) (b 4) (b 5)
+    rw [hvec] at h
+    have m1 : (fun l => (Vz i j k l : ℝ) / 6) ∈ truncatedOctahedron q :=
+      subset_convexHull ℝ _ ⟨i, j, k, hij, hik, hjk, (vertex_eq i j k hij hik hjk).symm⟩
+    have m2 : (fun l => (Vz i' j' k' l : ℝ) / 6) ∈ truncatedOctahedron q :=
+      subset_convexHull ℝ _ ⟨i', j', k', hij', hik', hjk', (vertex_eq i' j' k' hij' hik' hjk').symm⟩
+    have := (convex_convexHull ℝ _).midpoint_mem m1 m2
+    convert this using 1
+    rw [Phi_apply]
+    funext l
+    have h : 2 * ((l.val : ℝ) + ∑ e, ((b e).val : ℝ) * (vz e l : ℝ))
+        = (Vz i j k l : ℝ) + (Vz i' j' k' l : ℝ) := by exact_mod_cast h l
+    have e1 : ∑ e, t e * (vz e l : ℝ) = (∑ e, ((b e).val : ℝ) * (vz e l : ℝ)) / 6 := by
+      rw [Finset.sum_div]
+      exact Finset.sum_congr rfl fun e _ => by rw [hb e]; ring
+    simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, ve, e1,
+      midpoint_eq_smul_add, invOf_eq_inv]
+    linarith
+
+lemma vol_trunc_model : volume (truncatedOctahedron q) = ENNReal.ofReal (2/27) := by
+  rw [trunc_model, image_add_left, measure_preimage_add]
+  have h : ∑ B : Fin 16, ∏ j : Fin 3, (fun _ : Fin 6 => (1/6 : ℝ)) (tr B j) = 2/27 := by
+    simp; norm_num
+  apply le_antisymm
+  · exact W_bound (fun _ => 1/6) (fun _ => by norm_num) (by simp)
+  · rw [← h]; exact lower (fun _ => 1/6) fun _ => by norm_num
+
+lemma hull_q : convexHull ℝ (range q) = T0 := by
+  apply Subset.antisymm
+  · apply convexHull_min
+    · rintro _ ⟨i, rfl⟩
+      fin_cases i <;> simp [q, T0]
+    · intro x hx y hy a b ha hb hab
+      obtain ⟨h1, h2, h3, h4⟩ := hx
+      obtain ⟨k1, k2, k3, k4⟩ := hy
+      refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+      · positivity
+      · positivity
+      · positivity
+      · nlinarith [mul_nonneg ha (sub_nonneg.2 h4), mul_nonneg hb (sub_nonneg.2 k4)]
+  · rintro x ⟨h1, h2, h3, h4⟩
+    have hx : x = ∑ i : Fin 4, (![1 - (x 0 + x 1 + x 2), x 0, x 1, x 2] : Fin 4 → ℝ) i • q i := by
+      funext l
+      fin_cases l <;> simp [Fin.sum_univ_succ, q]
+    rw [hx]
+    refine (convex_convexHull ℝ _).sum_mem (fun i _ => ?_) ?_
+      (fun i _ => subset_convexHull ℝ _ (mem_range_self i))
+    · fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_succ]; ring
+
+/-- Three dimensional Euclidean space. -/
+abbrev E3 := EuclideanSpace ℝ (Fin 3)
+
+lemma exists_affine (p : Fin 4 → E3) (hp : AffineIndependent ℝ p) :
+    ∃ A : (Fin 3 → ℝ) ≃ᵃ[ℝ] E3, ∀ i, A (q i) = p i := by
+  have h1 := (affineIndependent_iff_linearIndependent_vsub ℝ p 0).1 hp
+  have h2 : LinearIndependent ℝ (fun i : Fin 3 => p i.succ - p 0) :=
+    h1.comp (fun i : Fin 3 => (⟨i.succ, Fin.succ_ne_zero i⟩ : {x : Fin 4 // x ≠ 0}))
+      (fun i j h => Fin.succ_injective _ (Subtype.ext_iff.1 h))
+  let b := basisOfLinearIndependentOfCardEqFinrank h2 (by simp)
+  have hb : ∀ i, b i = p i.succ - p 0 := fun i => by simp [b]
+  refine ⟨b.equivFun.symm.toAffineEquiv.trans (AffineEquiv.constVAdd ℝ E3 (p 0)), fun i => ?_⟩
+  have : ∀ x : Fin 3 → ℝ, (b.equivFun.symm.toAffineEquiv.trans (AffineEquiv.constVAdd ℝ E3 (p 0))) x
+      = p 0 + ∑ i, x i • b i := by
+    intro x; simp [Module.Basis.equivFun_symm_apply]
+  rw [this]
+  simp only [hb]
+  fin_cases i <;> simp [q, Fin.sum_univ_succ]
+
+lemma vol_affine (A : (Fin 3 → ℝ) ≃ᵃ[ℝ] E3) :
+    ∃ c : ENNReal, ∀ s : Set (Fin 3 → ℝ), volume (A '' s) = c * volume s := by
+  let L : (Fin 3 → ℝ) ≃L[ℝ] E3 := A.linear.toContinuousLinearEquiv
+  let μ : Measure (Fin 3 → ℝ) := (volume : Measure E3).map L.symm
+  have : μ.IsAddHaarMeasure := L.symm.isAddHaarMeasure_map volume
+  refine ⟨μ.addHaarScalarFactor volume, fun s => ?_⟩
+  have h1 : A '' s = (fun x => A 0 + x) '' (L '' s) := by
+    rw [image_image]
+    refine image_congr fun x _ => ?_
+    have := A.map_vadd 0 x
+    simp only [vadd_eq_add, add_zero] at this
+    rw [this, add_comm]; rfl
+  have h2 : μ s = volume (L '' s) := by
+    have : μ s = volume (L.symm ⁻¹' s) :=
+      L.symm.toHomeomorph.toMeasurableEquiv.map_apply s
+    rw [this]
+    congr 1
+    exact (L.toEquiv.image_eq_preimage_symm s).symm
+  rw [h1, image_add_left, measure_preimage_add, ← h2]
+  conv_lhs => rw [Measure.isAddLeftInvariant_eq_smul μ volume]
+  rfl
+
+lemma trunc_image (A : (Fin 3 → ℝ) ≃ᵃ[ℝ] E3) (p : Fin 4 → E3) (h : ∀ i, A (q i) = p i) :
+    truncatedOctahedron p = A '' truncatedOctahedron q := by
+  have h0 := AffineMap.image_convexHull (𝕜 := ℝ) (A : (Fin 3 → ℝ) →ᵃ[ℝ] E3)
+    {x | ∃ i j k : Fin 4, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧
+      x = AffineMap.lineMap (midpoint ℝ (q i) (q j)) (midpoint ℝ (q i) (q k)) (1 / 3 : ℝ)}
+  have key : ∀ i j k, A (AffineMap.lineMap (midpoint ℝ (q i) (q j)) (midpoint ℝ (q i) (q k)) (1/3 : ℝ))
+      = AffineMap.lineMap (midpoint ℝ (p i) (p j)) (midpoint ℝ (p i) (p k)) (1/3 : ℝ) := by
+    intro i j k
+    rw [AffineEquiv.apply_lineMap, AffineEquiv.map_midpoint, AffineEquiv.map_midpoint, h, h, h]
+  refine Eq.trans ?_ h0.symm
+  unfold truncatedOctahedron
+  congr 1
+  ext x
+  constructor
+  · rintro ⟨i, j, k, h1, h2, h3, rfl⟩
+    exact ⟨_, ⟨i, j, k, h1, h2, h3, rfl⟩, key i j k⟩
+  · rintro ⟨_, ⟨i, j, k, h1, h2, h3, rfl⟩, rfl⟩
+    exact ⟨i, j, k, h1, h2, h3, key i j k⟩
+
+/-- **Lassak's zonotope conjecture** (M. Lassak, Parallelotopes of maximum volume in a simplex,
+Discrete Comput. Geom. 21 (1999), p. 456, as reported in arXiv:2611.40050, Section 1).
+Let `T` be a tetrahedron in `ℝ³` with vertices `p 0, …, p 3` (in particular, a regular one), and let
+`K` be the truncated octahedron that comes from truncating the octahedron spanned by the edge
+midpoints of `T`. Then `K` is a zonotope contained in `T`, it occupies exactly `4/9` of the volume of
+`T`, and it has maximum volume among all zonotopes (finite Minkowski sums of segments)
+contained in `T`. -/
+def Statement : Prop :=
+  ∀ p : Fin 4 → EuclideanSpace ℝ (Fin 3), AffineIndependent ℝ p →
+    IsZonotope (truncatedOctahedron p) ∧
+    truncatedOctahedron p ⊆ convexHull ℝ (range p) ∧
+    volume (truncatedOctahedron p) = 4 / 9 * volume (convexHull ℝ (range p)) ∧
+    ∀ Z : Set (EuclideanSpace ℝ (Fin 3)), IsZonotope Z → Z ⊆ convexHull ℝ (range p) →
+      volume Z ≤ volume (truncatedOctahedron p)
+
+theorem solution : Statement := by
+  intro p hp
+  obtain ⟨A, hA⟩ := exists_affine p hp
+  obtain ⟨c, hc⟩ := vol_affine A
+  have hK := trunc_image A p hA
+  have hT : convexHull ℝ (range p) = A '' T0 := by
+    have h0 := AffineMap.image_convexHull (𝕜 := ℝ) (A : (Fin 3 → ℝ) →ᵃ[ℝ] E3) (range q)
+    rw [← hull_q]
+    refine Eq.trans ?_ h0.symm
+    congr 1
+    rw [← range_comp]
+    congr 1
+    funext i; exact (hA i).symm
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h1 : IsZonotope (truncatedOctahedron q) := by
+      have := (isZonotope_W (fun _ => 1/6) fun _ => by norm_num).image
+        (AffineEquiv.constVAdd ℝ (Fin 3 → ℝ) (fun l : Fin 3 => (l.val : ℝ) / 6)).toAffineMap
+      rw [trunc_model]; exact this
+    rw [hK]; exact h1.image A.toAffineMap
+  · have cv := convex_convexHull ℝ (range p)
+    have hm : ∀ i, p i ∈ convexHull ℝ (range p) := fun i => subset_convexHull ℝ _ (mem_range_self i)
+    apply convexHull_min _ cv
+    rintro _ ⟨i, j, k, -, -, -, rfl⟩
+    exact cv.lineMap_mem (cv.midpoint_mem (hm i) (hm j)) (cv.midpoint_mem (hm i) (hm k))
+      ⟨by norm_num, by norm_num⟩
+  · rw [hK, hT, hc, hc, vol_trunc_model, vol_T0, mul_left_comm]
+    congr 1
+    rw [show (4/9 : ENNReal) = ENNReal.ofReal (4/9) by
+      rw [ENNReal.ofReal_div_of_pos (by norm_num)]; norm_num,
+      ← ENNReal.ofReal_mul (by norm_num)]
+    norm_num
+  · intro Z hZ hsub
+    have hZ' : Z = A '' (A.symm '' Z) := by
+      rw [image_image]; simp
+    have h1 : A.symm '' Z ⊆ T0 := by
+      rintro _ ⟨z, hz, rfl⟩
+      have := hsub hz
+      rw [hT] at this
+      obtain ⟨x, hx, rfl⟩ := this
+      simpa using hx
+    rw [hZ', hK, hc, hc, vol_trunc_model]
+    gcongr
+    exact zono_bound _ (hZ.image A.symm.toAffineMap) h1
+
 end Swarm

@@ -1,0 +1,16 @@
+{
+ "statement": "Problem 6.16 (arXiv:2610.23633): for q>=3, m>=2, is there an MSRD system of dimension m+1 over F_{q^m} with profile (m,...,m) and q blocks? Worked on the case m=2: q two-dimensional F_q-subspaces of F_{q^2}^3 spanning it with sum_i dim(U_i cap H) <= 2 for every F_{q^2}-hyperplane H.",
+ "verdict": "partial",
+ "confidence": 0.9,
+ "complete_argument": false,
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/s02/2610_23633_Problem_6_16/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/s02/2610_23633_Problem_6_16/writeup.md",
+ "summary": "For m=2 the answer is yes iff q=3. Reduction: the blocks are q Baer sublines B_i on distinct lines l_i of PG(2,q^2), with B_j disjoint from l_i (j!=i) and no line meeting three B_i. Each X in B_i lies on a unique tangent t_X (Prop. 6.17). Projecting from X, the other q-1 sublines form a flock of the Miquelian inversive plane PG(1,q^2) with carriers l_i and t_X. By the flock theorem (Thas q even, Orr q odd; every flock is linear), the Baer involution sigma_j of each circle swaps the carriers, so sigma_j(l_i cap l_j) = t_X cap l_j for all X in B_i. Hence all tangents at B_i pass through one point W_i lying on every l_j with j!=i. For q>=4, W_0=W_1=W lies on all lines; then W=sigma_1(W) lies in B_1 and in l_0, a contradiction. An exhaustive computer search with symmetry reduction (no flock theorem needed) confirms nonexistence for q=4,5,7,8,9, with a maximum of q-1 blocks, and a unique system for q=3. Cases m>=3 remain open.",
+ "next_step": "Look for an analogue of the flock theorem (partitions of PG(1,q^m) minus 2 points into q-1 maximum scattered linear sets) to treat m>=3; or run a computer search for (q,m)=(3,3).",
+ "references": [
+  "arXiv:2610.23633 (Astore, Zullo), Problem 6.16, Prop. 6.17, Thm 6.18",
+  "J. A. Thas, Flocks of finite egglike inversive planes, 1973 (q even)",
+  "W. F. Orr, PhD thesis, 1973 (q odd)"
+ ]
+}

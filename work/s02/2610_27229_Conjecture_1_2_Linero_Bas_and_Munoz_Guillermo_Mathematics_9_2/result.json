@@ -1,0 +1,17 @@
+{
+ "statement": "For every Cournot map F(x,y)=(f2(y),f1(x)) on [0,1]^2 with f1,f2:[0,1]->[0,1] continuous and every z, omega_F(z) is connected iff (C1) both coordinate projections of omega_F(z) are connected and (C2) omega_{F^2}(z) meets omega_{F^2}(F(z)). (arXiv:2610.27229, Conjecture 1.2; omega = set of accumulation points of the orbit.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The 'if' direction is false. Take f1=id, f2=T the full tent map, F(x,y)=(T(y),x), so F^2=TxT. Let x(a) be the point with tent itinerary a in {0,1}^N, c(a) the bitwise complement, h(a)=(x(a),x(c(a))), A=h({0,1}^N), B=F(A). Then F^2 h = h shift. For a* with shift orbit accumulating everywhere and z=h(a*): omega_{F^2}(z)=A, omega_{F^2}(F(z))=B, omega_F(z)=A u B. (C1): pi_1(A)=pi_2(B)=[0,1]. (C2): (2/3,0)=h(1^inf)=F(h(0^inf)) is in both A and B. Not connected: the disjoint open sets U={x<9/32, y<13/32} and V={x>9/32 or y>13/32} cover A u B (exact check on the 16 cylinders of length 4 and their images), (2/3,0) is in V and F(1/3,1)=(0,1/3) is in U. In fact A u B is totally disconnected (proved in the write-up, not in Lean). Lean proof of the negation accepted. Caveats: the 2021 source article was not opened (conjecture read as quoted in the 2026 paper); Zenodo, Palomar and Semantic Scholar were unreachable and the GitHub search was partly rate-limited; issue trureturing 26272 names the paper, by its title concerns Problem 2, and its text could not be opened. The scout's brief supplied the example; this run checked it, replaced the numerical component check by the explicit separation U, V, and formalised it.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_27229_Conjecture_1_2_e6fe7ffc",
+ "lean_mode": "disproof",
+ "lean_path": "work/s02/2610_27229_Conjecture_1_2_Linero_Bas_and_Munoz_Guillermo_Mathematics_9_2/solution.lean",
+ "writeup_path": "work/s02/2610_27229_Conjecture_1_2_Linero_Bas_and_Munoz_Guillermo_Mathematics_9_2/writeup.md",
+ "next_step": "Repeat the prior-art search on the sources that were unreachable and compare with section 6 of the 2021 article. Mathematically: find the condition that replaces (C2), and which nowhere dense sets are omega-limit sets.",
+ "references": [
+  "arXiv:2610.27229 (read)",
+  "A. Linero Bas, M. Munoz Guillermo, Mathematics 9 (2021), no. 4, 452 (not opened; cited through arXiv:2610.27229)"
+ ]
+}

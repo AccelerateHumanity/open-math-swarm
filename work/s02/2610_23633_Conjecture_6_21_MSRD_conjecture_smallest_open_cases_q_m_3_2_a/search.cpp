@@ -59,7 +59,7 @@ int main(int argc,char**argv){
       for(size_t i=0;i<lp.size();i++)if(g[i])for(size_t j=0;j<lp.size();j++)if(j!=i&&g[j])for(int lam=1;lam<Q;lam++){
         V P=lp[i],R; for(int k=0;k<4;k++)R[k]=MUL[lam][lp[j][k]];
         bool all=true; for(int c:Fq){if(!c)continue;V v;for(int k=0;k<4;k++)v[k]=ADD[P[k]][MUL[c][R[k]]];if(!good(v)){all=false;break;}}
-        if(all){sols++; if(!printed){printed=true;printf("SOLUTION w6=(%d,%d,%d,%d) P=(%d,%d,%d,%d) R=(%d,%d,%d,%d)\n",w6[0],w6[1],w6[2],w6[3],P[0],P[1],P[2],P[3],R[0],R[1],R[2],R[3]);}}
+        if(all){sols++; if(!printed){printed=true; if(getenv("FIRST")){printf("SOLUTION w6=(%d,%d,%d,%d) P=(%d,%d,%d,%d) R=(%d,%d,%d,%d)\n",w6[0],w6[1],w6[2],w6[3],P[0],P[1],P[2],P[3],R[0],R[1],R[2],R[3]);exit(0);}printf("SOLUTION w6=(%d,%d,%d,%d) P=(%d,%d,%d,%d) R=(%d,%d,%d,%d)\n",w6[0],w6[1],w6[2],w6[3],P[0],P[1],P[2],P[3],R[0],R[1],R[2],R[3]);}}
       }
     }
   }
