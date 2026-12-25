@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/555.lean",
+   "target": "Erdos555.erdos_555",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "summary": "No progress on the mathematics. The target asks for an explicit function giving R_k(C_{2n}) for all k>=1, n>=2. The formalization looks faithful: colours on the diagonal are never used, n>=2 excludes degenerate cycles, k=0 is excluded, and the least m exists by Ramsey's theorem. I found no edge-case flaw. In the sources I could reach the general value is unknown: for fixed k>=4 and even cycle length N, Knierim and Su (arXiv:1801.04128) prove R_k(C_N) <= (k-1/2+o(1))N, and they cite Sun Yongqi et al. for the lower bound (k-1+o(1))N. So even the leading constant is not settled there.\n\nCAVEAT ON THE PLACEHOLDER: because the answer is an unconstrained function N->N->N, the Lean statement by itself can be closed by any computable or sInf re-encoding of the definition, with no mathematical content. The open pull request 260921 in lefttosolve2/open-math-agents (proofs/Erdos555.erdos_555.lean) is of this kind. I read it in full but did not compile it. Its formula counts the m below an explicit Kovari-Sos-Turan-type cutoff for which an inclusion-exclusion sum over all sets of 2n-cycles in K_m is positive. That sum equals the number of k-colourings of K_m with no monochromatic C_{2n}, so the formula is a finite brute-force evaluation of the definition of R_k(C_{2n}). It gives no closed form, asymptotics or new values. I do not count it as a resolution of Erdos problem 555, and I did not submit a similar answer because our rules exclude restating the original expression.\n\nSOURCES NOT OPENED: erdosproblems.com, the Palomar registry and Zenodo (blocked), the paper of Sun Yongqi et al., and the GitHub issue/PR content searches (rate limited; only the search by theorem name returned results). None of the formal-conjectures pull request branches present in the local clone changes this file.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/260921 (file read, not compiled; brute-force re-encoding of the definition)",
+    "C. Knierim, P. Su, Improved bounds on the multicolor Ramsey numbers of paths and even cycles, arXiv:1801.04128 (introduction read)",
+    "Sun Yongqi et al., New lower bounds on the multicolor Ramsey numbers R_r(C_2m) (not opened; cited via arXiv:1801.04128)",
+    "https://fanchung.ucsd.edu/erdosprb/erdos/newproblems/MulticolorREvenCycles.html (search extract only)"
+   ],
+   "next_step": "None recommended for the full statement. If the swarm wants a policy, decide whether brute-force formulas count as explicit answers for 'determine' problems; this one should be labelled as a re-encoding if it is ever listed."
+  }
+ ]
+}

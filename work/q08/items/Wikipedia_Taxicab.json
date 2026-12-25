@@ -1,0 +1,10 @@
+{"problems": [
+{"file": "Wikipedia/Taxicab.lean", "target": "Taxicab.taxicab_for_5_2_2", "verdict": "no_progress", "tractability": 0, "confidence": 0.95, "lean_status": "none",
+ "summary": "The formal statement is the same as the classical open question of whether a^5+b^5=c^5+d^5 has a solution in positive integers with {a,b} != {c,d}. If the set {x | IsTaxicabFor' 5 2 2 x} is nonempty, it has a least element by well-foundedness of N, and two distinct card-2 multisets with no zero entry are exactly two different representations. No formalization flaw found: a representation as a sum of two positive fifth powers in two ways is required, and the trivial swap b,a is identified with a,b by using multisets. MathWorld cites Guy (UPNT, 1994, p.140) for a search with no solution up to 1.02e26 (seen only as a search extract). Asiryan, arXiv:2512.11072v3 (read): any solution has 30 | (c+d)-(a+b); the paper calls the existence of solutions open.",
+ "references": ["R. K. Guy, Unsolved Problems in Number Theory, D1 (via MathWorld extract)", "arXiv:2512.11072 (Asiryan 2026)", "https://en.wikipedia.org/wiki/Generalized_taxicab_number"],
+ "next_step": "None practical; famous open problem (a computer search only extends the bound and cannot prove nonexistence)."},
+{"file": "Wikipedia/Taxicab.lean", "target": "Taxicab.taxicab_for_5_2_n", "verdict": "no_progress", "tractability": 0, "confidence": 0.95, "lean_status": "none",
+ "summary": "This statement is equivalent to taxicab_for_5_2_2. Since n >= 2, IsTaxicabFor' 5 2 n x implies IsTaxicabFor' 5 2 2 x, and the n = 2 case gives the converse. So it is again the open question of whether a^5+b^5=c^5+d^5 has a nontrivial solution in positive integers. No solution is known (searches reach about 1e26), and no proof of nonexistence is known.",
+ "references": ["R. K. Guy, Unsolved Problems in Number Theory, D1", "arXiv:2512.11072"],
+ "next_step": "None; famous open problem."}
+]}
