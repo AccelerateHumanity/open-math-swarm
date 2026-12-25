@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2606.27131v2, Conjecture 1.2: Let G be a nontrivial 3-critical graph that is not obtained from smaller 3-critical graphs by a vertex-blowup, a Hajos-join, or a Meredith-type extension. If |V(G)| is odd, then G is obtained from a snark by deleting exactly one vertex; if |V(G)| is even, then G is obtained from a snark by deleting exactly two independent edges.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The odd-order part is false at order 25, so the conjecture as stated is false; the even-order part stays open. The counterexample X has 25 vertices, 35 edges, girth 5 and five vertices of degree 2 (edge list in the write-up). It is not 3-edge-colourable, and every X-e is (explicit colourings). It is nontrivial, since a subgraph missing an edge splits into 3 matchings and X itself has 35 <= 36 edges. It has no triangle, so it is no vertex-blowup. Every vertex set left by at most 2 edges has size <=1 or >=24, whereas a Hajos-join with maximum degree 3 has a cut of at most 2 edges with both shores of size >=3. Every vertex set left by at most 3 edges and containing no degree-2 vertex has size <=1, whereas a Meredith-type extension through H makes V(H) such a set of size >=3. A cubic graph minus one vertex has exactly three degree-2 vertices, and X has five. All of this is proved in Lean with kernel-run searches proved correct in the file. A graph of order 33 with seven degree-2 vertices is a further counterexample, checked by SAT solver and cut enumeration only, not in Lean. Theorem 1.1 of the paper is not affected.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2606_27131_Conjecture_1_2_27d75128",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p01/2606_27131_Conjecture_1_2_catalogue_2606_27131_01_conj_snark_cases/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p01/2606_27131_Conjecture_1_2_catalogue_2606_27131_01_conj_snark_cases/writeup.md",
+ "references": [
+  "arXiv:2606.27131v2 (read)",
+  "github.com/chenle02/edge-3-critical-graphs-data (README and reports searched)"
+ ],
+ "next_step": "Publish and tell the authors. Then look for an infinite family with unboundedly many degree-2 vertices, and test the even-order part, for which no evidence was found either way. Zenodo, the Palomar registry and Semantic Scholar could not be searched from this machine."
+}

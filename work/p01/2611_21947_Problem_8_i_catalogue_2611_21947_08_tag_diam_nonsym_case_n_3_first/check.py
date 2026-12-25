@@ -17,7 +17,13 @@ class Norm:
     val=staticmethod(lambda L:np.linalg.norm(L,axis=-1)); grad=staticmethod(lambda L:L/np.linalg.norm(L,axis=-1,keepdims=True))
 nw=40; W=rg.normal(size=(nw,n)); W/=np.linalg.norm(W,axis=1)[:,None]
 ev=Ridge(W,rg.normal(size=nw)/nw**.5,6)
+def mincurv(f,N=3000): # smallest tangential Hessian eigenvalue on the sphere (must be >0 for convexity)
+    m=9e9
+    for _ in range(N):
+        u=rg.normal(size=n); u/=np.linalg.norm(u); H=np.array([(f.grad(u+1e-5*d)-f.grad(u-1e-5*d))/2e-5 for d in np.eye(n)]); m=min(m,np.linalg.eigvalsh((H+H.T)/2+9*np.outer(u,u))[0])
+    return m
 h=Sum((1,Norm),(delta,ev))
+print('min curvature radius of h',mincurv(h))
 full=lambda L:np.vstack([L,-L.sum(0)])
 def psi_grad(x): # gradient wrt first n rows
     L=x.reshape(n,n); G=h.grad(full(L)); return ((G[:n]-G[n])-np.linalg.inv(L).T).ravel()
@@ -33,7 +39,7 @@ for _ in range(starts):
 print('critical simplices mod +-:',len(crit)); 
 dirs=np.vstack(crit); U=dirs/np.linalg.norm(dirs,axis=1)[:,None]; g=np.abs(U@U.T)-np.eye(len(U)); print('max |cos| between directions',g.max(), 'Phi=n check',max(abs(h.val(C).sum()-n) for C in crit))
 # conditions for o
-rowsG=[];rhs=[];pred=[]
+rowsG=[];rhs=[];pred=[]; idx=[]
 P=17 if n>2 else 15; M=400 if n>2 else 60; Wo=rg.normal(size=(M,n)); Wo/=np.linalg.norm(Wo,axis=1)[:,None]
 ps=list(range(P,2,-2))
 def gradmat(l): # n x (M*len(ps)) matrix of gradients of basis
@@ -45,9 +51,11 @@ for C in crit:
     tr=np.array([np.trace(a) for a in X]); N=np.linalg.svd(tr[None])[2][1:].T
     from scipy.linalg import eigh
     w,V=eigh(N.T@B@N,N.T@A@N); mu=w[-1]; v=N@V[:,-1]; assert mu>0; pred.append((np.linalg.eigvalsh(A+B)[np.abs(np.linalg.eigvalsh(A+B)).argmin()],mu,2*mu/(1+mu)**2))
+    ev_=np.linalg.eigvalsh(A+B); idx.append(int((ev_<0).sum()))
     gk=(A@v).reshape(n,n) # functional eta-> sum gk[i].eta_i on first n rows
     Gs=[gradmat(l) for l in C]
     for i in range(n): rowsG.append(Gs[i]-Gs[n]); rhs.append(gk[i])
+print('Morse indices',sorted(idx),'alternating sum',sum((-1)**i for i in idx))
 Mx=np.vstack(rowsG); y=np.hstack(rhs); c=np.linalg.lstsq(Mx,y,rcond=1e-13)[0]; print('interpolation residual',np.abs(Mx@c-y).max(),'coef',np.abs(c).max())
 print('min |Hess eig|, mu range, predicted lower bound of (d-n)/eps^2:',min(abs(p[0]) for p in pred),min(p[1] for p in pred),max(p[1] for p in pred),min(p[2] for p in pred))
 o=Sum(*[(1,Ridge(Wo,c[j*M:(j+1)*M],p)) for j,p in enumerate(ps)])
@@ -60,10 +68,10 @@ for eps in [float(t) for t in sys.argv[5].split(',')]:
         except np.linalg.LinAlgError: return 1e3
         return he.val(-L).sum()
     st=[sg*C for C in crit for sg in(1,-1)]
-    for _ in range(max(20,2*len(crit))): st.append(reg@np.linalg.qr(rg.normal(size=(n,n)))[0])
-    vals=[]
+    for _ in range(12): st.append(reg@np.linalg.qr(rg.normal(size=(n,n)))[0])
+    vals=[]; print('min curvature radius of h+eps*o',mincurv(he,500))
     for z in st:
         z=np.array(z)/np.linalg.norm(z,axis=1)[:,None]
-        r=minimize(Lam,z.ravel(),method='BFGS',options=dict(gtol=1e-12)); r=minimize(Lam,r.x,method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-15,maxiter=3000)); vals.append(r.fun)
+        r=minimize(Lam,z.ravel(),method='BFGS',options=dict(gtol=1e-12)); r=minimize(Lam,r.x,method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-15,maxiter=600)); vals.append(r.fun)
     vals=np.array(vals); k=2*len(crit); 
     print('eps',eps,'min (Lambda-n)/eps^2 near critical:',(vals[:k].min()-n)/eps**2,' from random starts:',(vals[k:].min()-n)/eps**2,flush=True)

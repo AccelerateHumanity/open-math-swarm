@@ -1,0 +1,19 @@
+{
+ "statement": "arXiv:2611.21947, Problem 12, second part, qualitative form: for every n >= 2 there is a constant c_n < n+2 such that d_BM(C,T) <= c_n for every convex body C in R^n, T the n-simplex. (The first part of Problem 12, the constant 13/3 for n = 3, is not addressed.)",
+ "verdict": "partial",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Estimate (24), d_BM(C,T) <= n+2, is not sharp in any dimension: sup_C d_BM(C,T) < n+2. No explicit constant; 13/3 for n = 3 is untouched; new only for n >= 4, since better constants were known for n = 2, 3. Idea: for a simplex conv(p) in C with barycentric coordinates L_i, d <= 1 + sum max_C(-L_i). For maximal volume |L_i| <= 1. Lemma: some maximal-volume simplex has an index j with L_j > -1 on all of C. Proof by induction on a flag: keep k vertices fixed and a linear functional h vanishing on them and positive on all other vertices of maximal simplices containing them; the next vertex is an extreme point (after dividing by h, modulo the span of the fixed vertices) and the next functional comes from separation. At k = n, a point with L_j = -1 could be swapped in, giving h > 0 and h < 0 there. Compactness (Hausdorff metric, maximal simplex normalised) gives a uniform c_n. Statement and proof accepted by the Lean checker.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2611_21947_Problem_12_general_n_803da4ca",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Make the constant explicit, or treat n = 3 (13/3) by a computer-assisted bound; have the Lassak, Guo and Novotny papers opened to confirm that strictness of n+2 was not already noted there.",
+ "references": [
+  "arXiv:2611.21947 (Section 4 read)",
+  "M. Lassak, J. Geom. 44 (1992) (not opened)",
+  "M. Lassak, Beitr. Algebra Geom. 52 (2011) (extract only)",
+  "P. Novotny, Geom. Dedicata 50 (1994) (not opened)"
+ ]
+}
