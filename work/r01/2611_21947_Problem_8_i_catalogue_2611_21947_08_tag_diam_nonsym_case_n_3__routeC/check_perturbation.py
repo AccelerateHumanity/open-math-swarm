@@ -46,6 +46,7 @@ for n in (2,3):
     g,dg=make(n,terms)
     f=lambda q:Cpred(regular(n)@np.linalg.qr(q.reshape(n,n))[0],g,dg)
     print('n',n,'residuals (solvability, sum g):',f(rng.normal(size=n*n))[1:])
-    C=min(minimize(lambda q:f(q)[0],rng.normal(size=n*n),method='Nelder-Mead',options={'maxiter':3000}).fun for _ in range(12))
+    cand=sorted(((f(q)[0],i,q) for i,q in enumerate(rng.normal(size=(6000,n*n)))),key=lambda t:t[0])[:12]
+    C=min(minimize(lambda q:f(q)[0],q,method='Nelder-Mead',options={'maxiter':4000,'fatol':1e-10}).fun for _,_,q in cand)
     print(' predicted C',C)
     for eps in (.02,.01,.005): print('  eps',eps,'(Fmin-n)/eps^2 =',(Fmin(n,g,dg,eps,60)-n)/eps**2)
