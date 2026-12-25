@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2609.19372, Conjecture 7.1: for finite connected simple graphs G let r(G) be the least k such that (V(G), d_G) embeds isometrically into a product of k metric trees with the supremum metric, and rho(G)=r(G)/|V(G)|. Then lim_{n->infinity} max_{|V(G)|=n} rho(G) = 1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Let H be a C4-free graph whose complement G has diameter 2. If d_G is a maximum of k tree metrics, the four-point condition shows that any two pairs at distance 2 in one tree metric share a vertex, so each tree covers only H-edges at one vertex s_i plus at most one further edge. Deleting all s_i leaves a set U of u >= n-k vertices spanning at most k edges of H. Take H as an n-vertex induced subgraph of the affine polarity graph (a,b)~(c,d) iff b+d=ac over F_p, with sqrt(n) < p <= 2 sqrt(n) by Bertrand. A second-moment (expander mixing) bound gives u^2/p - u sqrt(p) <= u + 2k <= u + 2n, so u <= eps n for large n, and r(G) >= (1-eps)n. With r(G) <= n this gives limit 1. The argument also gives r(G) >= n - O(n^{3/4}) (prose only, not in Lean). The Lean statement and proof were accepted by the checker. The formal definition maps vertices of G to vertices of finite weighted trees; equivalence with maps to interior points of edges (by subdivision) is explained but not formalised. No earlier proof was found; an open preregistration of the conjecture (trureturing issue 13327, 2026-10-05) could not be opened, and Zenodo, Palomar and Semantic Scholar were unreachable. The C4-free-graph idea for l_infinity goes back to K. Ball (1990), known here only through arXiv:0903.4355.",
+ "references": [
+  "arXiv:2609.19372",
+  "arXiv:0903.4355 (Petrov, Stolyarov, Zatitskiy)",
+  "K. Ball, Isometric embedding in l_p-spaces, European J. Combin. 11 (1990) (not seen, cited after arXiv:0903.4355)"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2609_19372_Conjecture_7_1_2a006b8d",
+ "lean_path": "/home/user/open-math-swarm/work/p01/2609_19372_Conjecture_7_1_catalogue_2609_19372_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p01/2609_19372_Conjecture_7_1_catalogue_2609_19372_02/writeup.md",
+ "next_step": "Independent review of the formal definitions against the paper, and a check of trureturing issue 13327 for a competing result before publication."
+}

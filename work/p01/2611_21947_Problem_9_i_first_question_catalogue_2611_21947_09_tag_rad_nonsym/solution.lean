@@ -632,10 +632,9 @@ lemma Low.perturb {C K : Set (E n)} (h : Low C) (hn : 0 < n) (hK : closedBall 0 
       conv_lhs => rw [h1]
       rw [norm_neg, norm_smul, Real.norm_eq_abs, abs_of_pos hδ]
     have h3 := hAn p
-    have h4 : ‖p‖ ≤ 1 / 2 * (4 / 3 * ‖p‖) := by
-      rw [h2]
-      conv_rhs => rw [← h2]
-      gcongr
+    have h4 : ‖p‖ ≤ 1 / 2 * (4 / 3 * ‖p‖) :=
+      calc ‖p‖ = δ * ‖A p‖ := h2
+        _ ≤ 1 / 2 * (4 / 3 * ‖p‖) := by gcongr
     exact norm_eq_zero.mp (by linarith [norm_nonneg p])
   let a : E n ≃ᵃ[ℝ] E n := ((LinearEquiv.ofInjectiveEndo _ hinj).toAffineEquiv.trans
     (AffineEquiv.constVAdd ℝ (E n) (δ • e))).trans (scal 0 (n - ν) hρ.ne')
@@ -851,7 +850,7 @@ lemma reg_of_simplex (hn : 0 < n) {C : Set (E n)} (p : Fin (n + 1) → E n)
       have hwpos : 0 < ‖w‖ := norm_pos_iff.mpr hw0
       have h1 : (-(1 / (n : ℝ)) * ‖w‖⁻¹) • w ∈ C := hb (by
         simp only [mem_closedBall, dist_zero_right, norm_smul, norm_neg, norm_mul, norm_inv,
-          norm_norm, Real.norm_eq_abs]
+          Real.norm_eq_abs]
         rw [abs_of_pos (by positivity), abs_of_pos hwpos, mul_assoc, inv_mul_cancel₀ hwpos.ne', mul_one])
       have h2 := hf0 i _ h1
       rw [hdec, map_smul, ← hwx, real_inner_self_eq_norm_sq, heq, smul_eq_mul] at h2
@@ -901,7 +900,7 @@ lemma exists_reg (hn : 0 < n) : ∃ v : Fin (n + 1) → E n, Reg v := by
     · simp [hg0, hq0]
     · simp [hg0, hqs, (Fin.succ_ne_zero _).symm]
     · simp [hgs, hq0]
-    · simp [hgs, hqs, Pi.single_apply]
+    · simp [hgs, hqs]
   have hgsum : ∀ x, ∑ i, g i x = 1 := by
     intro x; rw [Fin.sum_univ_succ, hg0]; simp only [hgs]; ring
   have hgc : ∀ i, Continuous (g i) := fun i => (g i).continuous_of_finiteDimensional
@@ -930,7 +929,8 @@ lemma exists_reg (hn : 0 < n) : ∃ v : Fin (n + 1) → E n, Reg v := by
       have : {x : E n | ∀ i, 0 < g i x} = ⋂ i, {x | 0 < g i x} := by ext; simp
       rw [this]; exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (hgc i)
     refine ⟨WithLp.toLp 2 fun _ => 1 / ((n : ℝ) + 1),
-      interior_maximal (s := {x : E n | ∀ i, 0 < g i x}) (fun x hx i => (hx i).le) hO ?_⟩
+      interior_maximal
+        (show {x : E n | ∀ i, 0 < g i x} ⊆ L from fun x hx i => (hx i).le) hO ?_⟩
     intro i
     refine Fin.cases ?_ (fun i => ?_) i
     · rw [hg0]
@@ -948,5 +948,488 @@ lemma exists_reg (hn : 0 < n) : ∃ v : Fin (n + 1) → E n, Reg v := by
   · intro i
     refine ⟨q i, fun j => ?_, rfl⟩
     rw [hgq]; split_ifs <;> norm_num
+
+/-! ### The bad contact points -/
+
+lemma bad_sum {C : Set (E n)} (h : Dec C) (hn : 0 < n) (F : Finset (E n))
+    (hF : ∀ v ∈ F, Bad C v) : (∀ v ∈ F, ⟪v, ∑ u ∈ F, u⟫ = ((n : ℝ) + 1 - F.card) / n) ∧
+      ‖∑ u ∈ F, u‖ ^ 2 = F.card * (((n : ℝ) + 1 - F.card) / n) := by
+  classical
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have h1 : ∀ v ∈ F, ⟪v, ∑ u ∈ F, u⟫ = ((n : ℝ) + 1 - F.card) / n := by
+    intro v hv
+    rw [inner_sum, ← Finset.add_sum_erase _ _ hv, real_inner_self_eq_norm_sq, (hF v hv).1,
+      Finset.sum_congr rfl (g := fun _ => -(1 / (n : ℝ))) (fun u hu =>
+        (h.bad hn (hF u (Finset.mem_of_mem_erase hu))).2 v (hF v hv)
+          (Finset.ne_of_mem_erase hu).symm), Finset.sum_const, Finset.card_erase_of_mem hv,
+      nsmul_eq_mul, Nat.cast_sub (Finset.card_pos.mpr ⟨v, hv⟩)]
+    field_simp
+    push_cast
+    ring
+  refine ⟨h1, ?_⟩
+  rw [← real_inner_self_eq_norm_sq, sum_inner, Finset.sum_congr rfl h1, Finset.sum_const,
+    nsmul_eq_mul]
+
+lemma bad_dich {C : Set (E n)} (h : Dec C) (hn : 3 ≤ n) :
+    (∃ e : E n, ‖e‖ = 1 ∧ ∀ v, Bad C v → 1 / 3 + ⟪e, v⟫ ^ 2 < -(n * ⟪e, v⟫)) ∨
+      ∃ v : Fin (n + 1) → E n, Reg v ∧ ∀ i, Bad C (v i) := by
+  classical
+  have hn0 : 0 < n := by omega
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn0
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have hcard : ∀ F : Finset (E n), (∀ v ∈ F, Bad C v) → F.card ≤ n + 1 := by
+    intro F hF
+    by_contra hcon
+    have hc : (n : ℝ) + 1 < F.card := by exact_mod_cast not_le.mp hcon
+    have h1 := (bad_sum h hn0 F hF).2
+    have h2 := sq_nonneg ‖∑ u ∈ F, u‖
+    rw [h1] at h2
+    have h3 : ((n : ℝ) + 1 - F.card) / n < 0 := div_neg_of_neg_of_pos (by linarith) hn'
+    have h4 : (0 : ℝ) < F.card := by linarith
+    nlinarith [mul_neg_of_pos_of_neg h4 h3]
+  have hfin : {v | Bad C v}.Finite := by
+    by_contra hinf
+    obtain ⟨F, hF, hFc⟩ := Set.Infinite.exists_subset_card_eq (s := {v | Bad C v}) hinf (n + 2)
+    have := hcard F fun v hv => hF hv
+    omega
+  set F := hfin.toFinset with hFdef
+  have hF : ∀ v, v ∈ F ↔ Bad C v := fun v => by simp [hFdef]
+  have hFb : ∀ v ∈ F, Bad C v := fun v hv => (hF v).mp hv
+  obtain ⟨hs1, hs2⟩ := bad_sum h hn0 F hFb
+  have hle := hcard F hFb
+  rcases hle.lt_or_eq with hlt | heq
+  · left
+    rcases Nat.eq_zero_or_pos F.card with h0 | hpos
+    · refine ⟨EuclideanSpace.single ⟨0, hn0⟩ 1, by simp, fun v hv => ?_⟩
+      have := (hF v).mpr hv
+      rw [Finset.card_eq_zero.mp h0] at this
+      simp at this
+    · set w := ∑ u ∈ F, u with hw
+      have hk1 : (1 : ℝ) ≤ F.card := by exact_mod_cast hpos
+      have hk2 : (F.card : ℝ) ≤ n := by exact_mod_cast Nat.lt_succ_iff.mp hlt
+      set k : ℝ := (F.card : ℝ)
+      have hwpos : 0 < ‖w‖ := by
+        have : 0 < ‖w‖ ^ 2 := by
+          rw [hs2]; exact mul_pos (by linarith) (div_pos (by linarith) hn')
+        exact lt_of_le_of_ne (norm_nonneg _) fun h0 => by rw [← h0] at this; norm_num at this
+      refine ⟨-(‖w‖⁻¹ • w), by simp [norm_smul, hwpos.ne'], fun v hv => ?_⟩
+      have h1 := hs1 v ((hF v).mpr hv)
+      set σ : ℝ := ‖w‖⁻¹ * ((n + 1 - k) / n) with hσ
+      have hin : ⟪-(‖w‖⁻¹ • w), v⟫ = -σ := by
+        rw [inner_neg_left, real_inner_smul_left, real_inner_comm, h1]
+      have hσ0 : 0 < σ := mul_pos (inv_pos.mpr hwpos) (div_pos (by linarith) hn')
+      have hσ2 : σ ^ 2 * (n * k) = n + 1 - k := by
+        rw [hσ, mul_pow, inv_pow, hs2]
+        have : (n : ℝ) + 1 - k ≠ 0 := by linarith
+        have : k ≠ 0 := by linarith
+        field_simp
+      have hσ1 : σ ≤ 1 := by
+        rw [← sq_le_one_iff₀ hσ0.le]
+        by_contra hcon
+        have : 1 * (n * k) < σ ^ 2 * (n * k) := by
+          apply mul_lt_mul_of_pos_right (not_le.mp hcon); positivity
+        nlinarith
+      have hσn : 1 ≤ n * σ := by
+        have h5 : 1 ≤ (n * σ) ^ 2 := by
+          have h6 : k * (n * σ) ^ 2 = n * (n + 1 - k) := by rw [← hσ2]; ring
+          by_contra hcon
+          have : k * (n * σ) ^ 2 < k * 1 := by
+            apply mul_lt_mul_of_pos_left (not_le.mp hcon); linarith
+          nlinarith
+        exact (one_le_sq_iff₀ (by positivity)).mp h5
+      rw [hin]
+      nlinarith
+  · right
+    have e := (F.equivFinOfCardEq heq).symm
+    refine ⟨fun i => e i, fun i j => ?_, fun i => hFb _ (e i).2⟩
+    have hi := hFb _ (e i).2
+    have hj := hFb _ (e j).2
+    split_ifs with hij
+    · rw [hij, real_inner_self_eq_norm_sq, hj.1]; norm_num
+    · exact (h.bad hn0 hj).2 _ hi fun hc => hij (e.injective (Subtype.ext hc))
+
+/-! ### The new centre -/
+
+lemma cvx_img {C : Set (E n)} (h : Convex ℝ C) (a : E n ≃ᵃ[ℝ] E n) : Convex ℝ (a '' C) :=
+  h.affine_image (a : E n →ᵃ[ℝ] E n)
+
+/-- The convex hull of the unit ball and the slightly enlarged vertices `(1 + ε) v i`. -/
+noncomputable def Kt (v : Fin (n + 1) → E n) (ε : ℝ) : Set (E n) :=
+  convexHull ℝ (closedBall 0 1 ∪ range fun i => (1 + ε) • v i)
+
+lemma ball_sub_Kt (v : Fin (n + 1) → E n) (ε : ℝ) : closedBall 0 1 ⊆ Kt v ε :=
+  subset_union_left.trans (subset_convexHull ℝ _)
+
+lemma tip_mem_Kt (v : Fin (n + 1) → E n) (ε : ℝ) (i) : (1 + ε) • v i ∈ Kt v ε :=
+  subset_convexHull ℝ _ (Or.inr ⟨i, rfl⟩)
+
+lemma Kt_rel_ball {v : Fin (n + 1) → E n} (hv : Reg v) {ε : ℝ} (hε : 0 < ε) :
+    Rel (Kt v ε) (closedBall 0 1) (1 + ε) := by
+  have h0 : 0 < 1 + ε := by linarith
+  refine ⟨h0, scal 0 (1 + ε) h0.ne', 0, ?_, ?_⟩
+  · refine convexHull_min ?_ (cvx_img (convex_closedBall _ _) _)
+    rintro x (hx | ⟨i, rfl⟩)
+    · refine ⟨(1 + ε)⁻¹ • x, ?_, ?_⟩
+      · have hx : ‖x‖ ≤ 1 := by simpa using hx
+        simp only [mem_closedBall, dist_zero_right, norm_smul, norm_inv, Real.norm_eq_abs,
+          abs_of_pos h0]
+        rw [inv_mul_le_iff₀ h0]; linarith
+      · change scal 0 (1 + ε) h0.ne' _ = _
+        rw [scal_apply, zero_add, smul_smul, mul_inv_cancel₀ h0.ne', one_smul]
+    · refine ⟨v i, by simp [hv.norm], ?_⟩
+      change scal 0 (1 + ε) h0.ne' _ = _
+      rw [scal_apply, zero_add]
+  · rintro _ ⟨x, hx, rfl⟩
+    exact ⟨x, ball_sub_Kt v ε hx, by simp [scal_apply]⟩
+
+lemma Kt_rel_Kt {v v' : Fin (n + 1) → E n} (hv : Reg v) (hv' : Reg v') (hn : 0 < n) (ε : ℝ) :
+    Rel (Kt v ε) (Kt v' ε) 1 := by
+  obtain ⟨T, hT⟩ := hv'.isometry hv hn
+  have h1 : T.toLinearEquiv.toAffineEquiv '' (Kt v' ε) = Kt v ε := by
+    have := (T.toLinearEquiv : E n →ₗ[ℝ] E n).image_convexHull
+      (closedBall 0 1 ∪ range fun i => (1 + ε) • v' i)
+    unfold Kt
+    refine Eq.trans this ?_
+    congr 1
+    rw [image_union]
+    congr 1
+    · have := T.image_closedBall 0 1
+      rw [map_zero] at this
+      exact this
+    · rw [← range_comp]
+      congr 1
+      ext1 i
+      change T ((1 + ε) • v' i) = _
+      rw [map_smul, hT]
+  rw [← h1]
+  exact Rel.image _ _
+
+lemma Kt_support {v : Fin (n + 1) → E n} {ε s : ℝ} {x : E n} (hx : ‖x‖ = 1) (hs : 1 ≤ s)
+    (h : ∀ i, (1 + ε) * ⟪x, v i⟫ ≤ s) : ∀ y ∈ Kt v ε, ⟪x, y⟫ ≤ s := by
+  have hc : Convex ℝ {y : E n | ⟪x, y⟫ ≤ s} :=
+    convex_halfSpace_le (innerₗ (E n) x).isLinear s
+  refine fun y hy => convexHull_min (t := {y : E n | ⟪x, y⟫ ≤ s}) ?_ hc hy
+  rintro z (hz | ⟨i, rfl⟩)
+  · have h1 := real_inner_le_norm x z
+    have h2 : ‖z‖ ≤ 1 := by simpa using hz
+    rw [hx, one_mul] at h1
+    exact h1.trans (h2.trans hs)
+  · change ⟪x, (1 + ε) • v i⟫ ≤ s
+    rw [real_inner_smul_right]; exact h i
+
+/-- Bodies in maximal position close to the regular simplex, but not simplices. -/
+lemma near_case {C : Set (E n)} (h : Low C) (hn : 3 ≤ n) {v : Fin (n + 1) → E n}
+    {e : E n} (he : ‖e‖ = 1) (hbad : ∀ v, Bad C v → 1 / 3 + ⟪e, v⟫ ^ 2 < -(n * ⟪e, v⟫))
+    {ε : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) (hnear : ∀ i, ∃ p ∈ C, ‖v i - p‖ ≤ 1 / 6) :
+    ∃ ρ < (n : ℝ), Rel (Kt v ε) C ρ := by
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  refine h.perturb (by omega) (ball_sub_Kt v ε) he hbad (μ := 1 / 2) (by norm_num) fun x hx => ?_
+  by_cases hall : ∀ i, (1 + ε) * ⟪x, v i⟫ ≤ 1
+  · exact Or.inl (Kt_support hx le_rfl hall)
+  · right
+    push Not at hall
+    obtain ⟨i0, hi0⟩ := hall
+    obtain ⟨i, hi⟩ := Finite.exists_max fun i => ⟪x, v i⟫
+    have hτ : 1 < (1 + ε) * ⟪x, v i⟫ := by nlinarith [hi i0]
+    have hτ2 : 2 / 3 ≤ ⟪x, v i⟫ := by nlinarith
+    obtain ⟨p, hp, hpv⟩ := hnear i
+    refine ⟨p, hp, ?_⟩
+    have h1 := real_inner_le_norm x (v i - p)
+    rw [hx, one_mul, inner_sub_right] at h1
+    have h2 : 3 * ⟪x, p⟫ ≤ n * ⟪x, p⟫ := by
+      apply mul_le_mul_of_nonneg_right hn3; linarith
+    refine Kt_support hx (by linarith) fun j => ?_
+    have h3 : (1 + ε) * ⟪x, v j⟫ ≤ (1 + ε) * ⟪x, v i⟫ := by
+      apply mul_le_mul_of_nonneg_left (hi j); linarith
+    nlinarith
+
+/-- Simplices in maximal position. -/
+lemma simplex_case {C : Set (E n)} (h : Low C) (hn : 3 ≤ n) {w : Fin (n + 1) → E n}
+    (hw : Reg w) (hbad : ∀ i, Bad C (w i)) {ε : ℝ} (hε : 0 < ε) (hε2 : ε ≤ 1 / 2) :
+    ∃ ρ < (n : ℝ), Rel (Kt w ε) C ρ := by
+  have hn0 : 0 < n := by omega
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn0
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  have h0 : 0 < 1 + ε := by linarith
+  have h0C : (0 : E n) ∈ C := h.ball hn0 (by simp)
+  refine ⟨n / (1 + ε), div_lt_self hn' (by linarith), by positivity, scal 0 n hn'.ne', 0, ?_, ?_⟩
+  · refine convexHull_min ?_ (cvx_img h.cvx _)
+    rintro x (hx | ⟨i, rfl⟩)
+    · refine ⟨(1 / (n : ℝ)) • x, h.ball hn0 ?_, ?_⟩
+      · have hx : ‖x‖ ≤ 1 := by simpa using hx
+        simp only [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs]
+        rw [abs_of_pos (by positivity)]
+        exact mul_le_of_le_one_right (by positivity) hx
+      · change scal 0 n hn'.ne' _ = _
+        rw [scal_apply, zero_add, smul_smul, mul_one_div_cancel hn'.ne', one_smul]
+    · refine ⟨((1 + ε) / n) • w i, ?_, ?_⟩
+      · exact h.cvx.smul_mem_of_zero_mem h0C ((h.dec hn0).bad hn0 (hbad i)).1
+          ⟨by positivity, by rw [div_le_one hn']; linarith⟩
+      · change scal 0 n hn'.ne' _ = _
+        rw [scal_apply, zero_add, smul_smul, mul_div_cancel₀ _ hn'.ne']
+  · rintro _ ⟨p, hp, rfl⟩
+    refine ⟨(1 + ε) • p, ?_, ?_⟩
+    · have h1 := hw.subset_hull hn0 (fun i => (hbad i).2) hp
+      have h2 : Convex ℝ {q : E n | (1 + ε) • q ∈ Kt w ε} := by
+        intro x hx y hy s t hs ht hst
+        have h3 := (convex_convexHull ℝ _ : Convex ℝ (Kt w ε)) hx hy hs ht hst
+        change (1 + ε) • (s • x + t • y) ∈ Kt w ε
+        have e : (1 + ε) • (s • x + t • y) = s • ((1 + ε) • x) + t • ((1 + ε) • y) := by module
+        rw [e]; exact h3
+      exact convexHull_min (t := {q : E n | (1 + ε) • q ∈ Kt w ε})
+        (by rintro _ ⟨i, rfl⟩; exact tip_mem_Kt w ε i) h2 h1
+    · simp only [scal_apply, zero_add, smul_smul]
+      rw [div_mul_cancel₀ _ h0.ne']
+
+/-! ### Compactness of the set of normalised bodies -/
+
+open TopologicalSpace in
+/-- Convex bodies between `B/n` and `B`, with the Hausdorff metric. -/
+def KK (n : ℕ) : Set (NonemptyCompacts (E n)) :=
+  {L | (L : Set (E n)) ⊆ closedBall 0 1} ∩
+    {L | Convex ℝ (L : Set (E n)) ∧ closedBall 0 (1 / (n : ℝ)) ⊆ (L : Set (E n))}
+
+open TopologicalSpace in
+lemma near_pt {L M : NonemptyCompacts (E n)} {η : ℝ} (h : dist L M < η) {x : E n}
+    (hx : x ∈ (L : Set (E n))) : ∃ y ∈ (M : Set (E n)), dist x y < η :=
+  Metric.exists_dist_lt_of_hausdorffDist_lt hx h
+    (hausdorffEDist_ne_top_of_nonempty_of_bounded L.nonempty M.nonempty
+      L.isCompact.isBounded M.isCompact.isBounded)
+
+open TopologicalSpace in
+lemma KK_compact : IsCompact (KK n) := by
+  refine (NonemptyCompacts.isCompact_subsets_of_isCompact
+    (isCompact_closedBall (0 : E n) 1)).inter_right ?_
+  rw [← closure_subset_iff_isClosed]
+  intro L hL
+  rw [Metric.mem_closure_iff] at hL
+  have hLc : IsClosed (L : Set (E n)) := L.isCompact.isClosed
+  constructor
+  · intro x hx y hy s t hs ht hst
+    rw [← hLc.closure_eq, Metric.mem_closure_iff]
+    intro η hη
+    obtain ⟨M, ⟨hM, -⟩, hLM⟩ := hL (η / 2) (by linarith)
+    obtain ⟨x', hx', h1⟩ := near_pt hLM hx
+    obtain ⟨y', hy', h2⟩ := near_pt hLM hy
+    obtain ⟨z, hz, h3⟩ := near_pt (by rwa [dist_comm] at hLM) (hM hx' hy' hs ht hst)
+    refine ⟨z, hz, ?_⟩
+    have h4 : dist (s • x + t • y) (s • x' + t • y') ≤ η / 2 := by
+      rw [dist_eq_norm] at h1 h2 ⊢
+      have : s • x + t • y - (s • x' + t • y') = s • (x - x') + t • (y - y') := by module
+      rw [this]
+      refine (norm_add_le _ _).trans ?_
+      rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg hs,
+        abs_of_nonneg ht]
+      nlinarith
+    linarith [dist_triangle (s • x + t • y) (s • x' + t • y') z]
+  · intro y hy
+    change y ∈ (L : Set (E n))
+    rw [← hLc.closure_eq, Metric.mem_closure_iff]
+    intro η hη
+    obtain ⟨M, ⟨-, hM⟩, hLM⟩ := hL η hη
+    exact near_pt (by rwa [dist_comm] at hLM) (hM hy)
+
+lemma inflate {C D : Set (E n)} (hn : 0 < n) (hD : Convex ℝ D)
+    (hb : closedBall 0 (1 / (n : ℝ)) ⊆ D) {η : ℝ} (hη : 0 < η)
+    (h : ∀ x ∈ C, ∃ y ∈ D, dist x y < η) : ∀ x ∈ C, ∃ z ∈ D, (1 + n * η) • z = x := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  intro x hx
+  obtain ⟨y, hy, hxy⟩ := h x hx
+  have h0 : 0 < 1 + n * η := by positivity
+  have h1 : (1 / (n * η)) • (x - y) ∈ D := hb (by
+    rw [dist_eq_norm] at hxy
+    simp only [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs]
+    rw [abs_of_pos (by positivity), div_mul_eq_mul_div, one_mul, div_le_div_iff₀
+      (by positivity) hn']
+    nlinarith)
+  refine ⟨(1 / (1 + n * η)) • y + ((n * η) / (1 + n * η)) • ((1 / (n * η)) • (x - y)),
+    hD hy h1 (by positivity) (by positivity) (by field_simp), ?_⟩
+  have e1 : (1 + n * η) * (1 / (1 + n * η)) = 1 := by field_simp
+  have e2 : (1 + n * η) * ((n * η) / (1 + n * η) * (1 / (n * η))) = 1 := by field_simp
+  rw [smul_add, smul_smul, smul_smul, smul_smul, mul_assoc] at *
+  rw [e1, e2]
+  module
+
+open TopologicalSpace in
+lemma rel_of_dist {L M : NonemptyCompacts (E n)} (hn : 0 < n) (hL : L ∈ KK n) (hM : M ∈ KK n)
+    {η : ℝ} (hη : 0 < η) (h : dist L M < η) :
+    Rel (L : Set (E n)) (M : Set (E n)) ((1 + n * η) ^ 2) := by
+  have h0 : 0 < 1 + n * η := by positivity
+  refine ⟨by positivity, scal 0 (1 + n * η) h0.ne', 0, ?_, ?_⟩
+  · intro x hx
+    obtain ⟨z, hz, hzx⟩ := inflate hn hM.2.1 hM.2.2 hη (fun x hx => near_pt h hx) x hx
+    exact ⟨z, hz, by rw [scal_apply, zero_add, hzx]⟩
+  · rintro _ ⟨x, hx, rfl⟩
+    obtain ⟨z, hz, hzx⟩ := inflate hn hL.2.1 hL.2.2 hη
+      (fun x hx => near_pt (by rwa [dist_comm] at h) hx) x hx
+    refine ⟨z, hz, ?_⟩
+    simp only [scal_apply, zero_add]
+    rw [← hzx, smul_smul, sq]
+
+/-! ### Conclusion -/
+
+lemma KK_low {L : Set (E n)} (hn : 0 < n) (hc : Convex ℝ L) (hK : IsCompact L)
+    (hi : (interior L).Nonempty) : ∃ (a : E n ≃ᵃ[ℝ] E n) (M : TopologicalSpace.NonemptyCompacts (E n)),
+      M ∈ KK n ∧ Low (M : Set (E n)) ∧ (M : Set (E n)) = a '' L := by
+  obtain ⟨a, ha⟩ := exists_low hc hK hi
+  exact ⟨a, ⟨⟨a '' L, ha.cpt⟩, (ha.dec hn).nonempty⟩, ⟨ha.sub, ha.cvx, ha.ball hn⟩, ha, rfl⟩
+
+lemma KK_interior {L : TopologicalSpace.NonemptyCompacts (E n)} (hn : 0 < n) (hL : L ∈ KK n) :
+    (interior (L : Set (E n))).Nonempty := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  exact ⟨0, interior_maximal (ball_subset_closedBall.trans hL.2.2) isOpen_ball
+    (mem_ball_self (by positivity))⟩
+
+lemma small_param {ρ : ℝ} (hρ : ρ < n) :
+    ∃ t > 0, t ≤ 1 ∧ (1 + t) * ρ * (1 + n * t) ^ 2 < n - t := by
+  have hc : Continuous fun t : ℝ => n - t - (1 + t) * ρ * (1 + n * t) ^ 2 := by fun_prop
+  have h1 := hc.tendsto 0
+  have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < n - t - (1 + t) * ρ * (1 + n * t) ^ 2 :=
+    (h1.eventually (lt_mem_nhds (by simpa using hρ))).filter_mono nhdsWithin_le_nhds
+  have h3 : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ≤ 1 :=
+    (ge_mem_nhds one_pos).filter_mono nhdsWithin_le_nhds
+  obtain ⟨t, ⟨h4, h5⟩, h6⟩ := ((h2.and h3).and self_mem_nhdsWithin).exists
+  exact ⟨t, h6, h5, by linarith⟩
+
+/-- A simplex between `B/n` and `B` has vertices forming a regular simplex. -/
+lemma limit_simplex {C : Set (E n)} (hn : 0 < n) (hb : closedBall 0 (1 / (n : ℝ)) ⊆ C)
+    (hB : C ⊆ closedBall 0 1) (a : E n ≃ᵃ[ℝ] E n) {w : Fin (n + 1) → E n} (hw : Reg w)
+    (hd : Dec (a '' C)) (hbad : ∀ i, Bad (a '' C) (w i)) :
+    ∃ p : Fin (n + 1) → E n, Reg p ∧ ∀ i, p i ∈ C := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  have hp : ∀ i, a.symm (w i) ∈ C := by
+    intro i
+    obtain ⟨x, hx, hxw⟩ := (hd.bad hn (hbad i)).1
+    rw [← hxw]; simpa using hx
+  let f : Fin (n + 1) → (E n →ᵃ[ℝ] ℝ) := fun i =>
+    ((1 / ((n : ℝ) + 1)) • (AffineMap.const ℝ (E n) (1 : ℝ) +
+      (n : ℝ) • (innerₗ (E n) (w i)).toAffineMap)).comp (a : E n →ᵃ[ℝ] E n)
+  have hf : ∀ i x, f i x = 1 / ((n : ℝ) + 1) * (1 + n * ⟪w i, a x⟫) := by
+    intro i x; simp [f]; ring
+  refine ⟨fun i => a.symm (w i), reg_of_simplex hn _ f ?_ ?_ ?_ hp hb hB, hp⟩
+  · intro i j
+    rw [hf, AffineEquiv.apply_symm_apply, hw i j]
+    split_ifs <;> field_simp <;> ring
+  · intro x
+    simp only [hf]
+    rw [← Finset.mul_sum, Finset.sum_add_distrib, ← Finset.mul_sum, ← sum_inner, hw.sum hn]
+    simp
+    field_simp
+  · intro i x hx
+    rw [hf]
+    have h1 := (hbad i).2 _ ⟨x, hx, rfl⟩
+    have h2 : (n : ℝ) * -(1 / n) ≤ n * ⟪w i, a x⟫ := by gcongr
+    have h3 : (n : ℝ) * -(1 / n) = -1 := by field_simp
+    have h4 : 0 ≤ 1 + n * ⟪w i, a x⟫ := by linarith
+    positivity
+
+/-- For small `ε` every body in maximal position is at distance less than `n` from `Kt v ε`. -/
+lemma step_one (hn : 3 ≤ n) {v : Fin (n + 1) → E n} (hv : Reg v) :
+    ∃ ε > 0, ∀ L ∈ KK n, Low (L : Set (E n)) → ∃ ρ < (n : ℝ), Rel (Kt v ε) L ρ := by
+  have hn0 : 0 < n := by omega
+  have key : ∀ᶠ ε in 𝓝 (0 : ℝ), ∀ L ∈ KK n, 0 < ε → Low (L : Set (E n)) →
+      ∃ ρ < (n : ℝ), Rel (Kt v ε) L ρ := by
+    refine KK_compact.eventually_forall_of_forall_eventually
+      (P := fun ε L => 0 < ε → Low (L : Set (E n)) → L ∈ KK n → ∃ ρ < (n : ℝ), Rel (Kt v ε) L ρ)
+      (fun C hC => ?_) |>.mono fun ε h L hL h1 h2 => h L hL h1 h2 hL
+    obtain ⟨a, M, hMK, hM, hMa⟩ := KK_low hn0 hC.2.1 C.isCompact (KK_interior hn0 hC)
+    rcases bad_dich (hM.dec hn0) hn with ⟨e, he, hbad⟩ | ⟨w, hw, hbad⟩
+    · obtain ⟨ρ, hρ, hrel⟩ := hM.perturb hn0 (K := closedBall 0 1) subset_rfl he hbad one_pos
+        (fun x hx => Or.inl fun y hy => by
+          have h1 := real_inner_le_norm x y
+          rw [hx, one_mul] at h1
+          exact h1.trans (by simpa using hy))
+      have hrel2 : Rel (closedBall 0 1) (C : Set (E n)) ρ := by
+        have := hrel.trans (hMa ▸ Rel.image (C : Set (E n)) a)
+        rwa [mul_one] at this
+      obtain ⟨t, ht, -, ht2⟩ := small_param hρ
+      rw [nhds_prod_eq]
+      filter_upwards [prod_mem_prod (Iio_mem_nhds ht) (ball_mem_nhds C ht)]
+      rintro ⟨ε, L⟩ ⟨hε, hL⟩ hε0 - hLK
+      have h1 := ((Kt_rel_ball hv hε0).trans hrel2).trans
+        (rel_of_dist hn0 hC hLK ht (by rw [dist_comm]; exact hL))
+      refine ⟨_, ?_, h1⟩
+      have hε : ε < t := hε
+      have h2 : (1 + ε) * ρ * (1 + n * t) ^ 2 ≤ (1 + t) * ρ * (1 + n * t) ^ 2 := by
+        have := hrel.1
+        gcongr
+      simp only at h2 ⊢
+      linarith
+    · rw [hMa] at hbad
+      obtain ⟨p, hp, hpC⟩ := limit_simplex hn0 hC.2.2 hC.1 a hw (hMa ▸ hM.dec hn0) hbad
+      rw [nhds_prod_eq]
+      filter_upwards [prod_mem_prod (Iio_mem_nhds (show (0 : ℝ) < 1 / 2 by norm_num))
+        (ball_mem_nhds C (show (0 : ℝ) < 1 / 6 by norm_num))]
+      rintro ⟨ε, L⟩ ⟨hε, hL⟩ hε0 hLlow hLK
+      have hε : ε < 1 / 2 := hε
+      have hL : dist C L < 1 / 6 := by rw [dist_comm]; exact hL
+      rcases bad_dich (hLlow.dec hn0) hn with ⟨e, he, hbad'⟩ | ⟨w', hw', hbad'⟩
+      · obtain ⟨ρ, hρ, hrel⟩ := near_case hLlow hn (v := p) he hbad' hε0 hε.le (fun i => by
+          obtain ⟨y, hy, hd⟩ := near_pt hL (hpC i)
+          exact ⟨y, hy, by rw [← dist_eq_norm]; exact hd.le⟩)
+        have := (Kt_rel_Kt hv hp hn0 ε).trans hrel
+        rw [one_mul] at this
+        exact ⟨ρ, hρ, this⟩
+      · obtain ⟨ρ, hρ, hrel⟩ := simplex_case hLlow hn hw' hbad' hε0 hε.le
+        have := (Kt_rel_Kt hv hw' hn0 ε).trans hrel
+        rw [one_mul] at this
+        exact ⟨ρ, hρ, this⟩
+  obtain ⟨ε, h1, h2⟩ := ((key.filter_mono nhdsWithin_le_nhds).and
+    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+  exact ⟨ε, h2, fun L hL => h1 L hL h2⟩
+
+/-- Problem 9 (i), first question, has a positive answer. -/
+theorem solution : Statement := by
+  intro n hn
+  have hn0 : 0 < n := by omega
+  have hn3 : (3 : ℝ) ≤ n := by exact_mod_cast hn
+  obtain ⟨v, hv⟩ := exists_reg hn0
+  obtain ⟨ε, hε, h1⟩ := step_one hn hv
+  let K : Body n :=
+    { carrier := Kt v ε
+      convex := convex_convexHull ℝ _
+      isCompact := compact_hull ((isCompact_closedBall _ _).union (finite_range _).isCompact)
+      interior_nonempty := ⟨0, interior_maximal (ball_subset_closedBall.trans (ball_sub_Kt v ε))
+        isOpen_ball (mem_ball_self one_pos)⟩ }
+  have hKne : (Kt v ε).Nonempty := ⟨0, ball_sub_Kt v ε (by simp)⟩
+  have key : ∀ᶠ t in 𝓝 (0 : ℝ), ∀ L ∈ KK n, 0 < t → Rel (Kt v ε) L (n - t) := by
+    refine KK_compact.eventually_forall_of_forall_eventually
+      (P := fun t L => 0 < t → L ∈ KK n → Rel (Kt v ε) L (n - t))
+      (fun C hC => ?_) |>.mono fun t h L hL h1 => h L hL h1 hL
+    obtain ⟨a, M, hMK, hM, hMa⟩ := KK_low hn0 hC.2.1 C.isCompact (KK_interior hn0 hC)
+    obtain ⟨ρ, hρ, hrel⟩ := h1 M hMK hM
+    have hrel2 : Rel (Kt v ε) (C : Set (E n)) ρ := by
+      have := hrel.trans (hMa ▸ Rel.image (C : Set (E n)) a)
+      rwa [mul_one] at this
+    obtain ⟨t, ht, -, ht2⟩ := small_param hρ
+    rw [nhds_prod_eq]
+    filter_upwards [prod_mem_prod (Iio_mem_nhds ht) (ball_mem_nhds C ht)]
+    rintro ⟨s, L⟩ ⟨hs, hL⟩ hs0 hLK
+    have hs : s < t := hs
+    refine (hrel2.trans (rel_of_dist hn0 hC hLK ht (by rw [dist_comm]; exact hL))).mono
+      (convex_convexHull ℝ _) hKne ?_
+    have h2 : 1 * ρ * (1 + n * t) ^ 2 ≤ (1 + t) * ρ * (1 + n * t) ^ 2 := by
+      have := hrel.1
+      gcongr
+      linarith
+    simp only
+    linarith
+  obtain ⟨t, h2, h3⟩ := ((key.filter_mono nhdsWithin_le_nhds).and
+    (self_mem_nhdsWithin : Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+  have h3 : 0 < t := h3
+  set r : ℝ := max (n - t) 2 with hr
+  have hrn : r < n := max_lt (by linarith) (by linarith)
+  have hr1 : 1 < r := lt_of_lt_of_le (by norm_num) (le_max_right _ _)
+  have hall : ∀ L : Body n, dBM K L ≤ ENNReal.ofReal r := by
+    intro L
+    obtain ⟨a, M, hMK, -, hMa⟩ := KK_low hn0 L.convex L.isCompact L.interior_nonempty
+    have h4 := (h2 M hMK h3).trans (hMa ▸ Rel.image L.carrier a)
+    rw [mul_one] at h4
+    exact dBM_le hr1 (h4.mono (convex_convexHull ℝ _) hKne (le_max_left _ _)).symm
+  calc radius n ≤ ⨆ L : Body n, dBM K L := iInf_le _ K
+    _ ≤ ENNReal.ofReal r := iSup_le hall
+    _ < (n : ENNReal) := by
+      rw [← ENNReal.ofReal_natCast]
+      exact (ENNReal.ofReal_lt_ofReal_iff (by linarith)).mpr hrn
 
 end Swarm

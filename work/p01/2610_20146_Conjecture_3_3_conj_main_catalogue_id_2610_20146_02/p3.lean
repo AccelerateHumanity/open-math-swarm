@@ -197,17 +197,18 @@ theorem Nop_add (β : Module.Dual ℂ V) (p q : MvPolynomial (Idx V) (Coef V)) :
     Nop β (p + q) = Nop β p + Nop β q := by
   simp only [Nop, map_add, mul_add, Finset.sum_add_distrib]
 
+theorem fn_algebraMap (r : ℂ) : fn (algebraMap ℂ (RatFun V) r) = algebraMap ℂ (Amb V) r := by
+  unfold fn emb
+  change (C (C (mulOp (algebraMap ℂ (RatFun V) r))) : (Op V)[X][X]) = algebraMap ℂ (Op V)[X][X] r
+  rw [Polynomial.algebraMap_apply, Polynomial.algebraMap_apply]
+  congr 2
+  refine op_ext fun f => ?_
+  change algebraMap ℂ (RatFun V) r * f = r • f
+  rw [Algebra.smul_def]
+
 theorem fn_const_comm (r : ℂ) (x : Amb V) :
     fn (algebraMap ℂ _ r) * x = x * fn (algebraMap ℂ _ r) := by
-  have : fn (algebraMap ℂ (RatFun V) r) = algebraMap ℂ (Amb V) r := by
-    unfold fn emb
-    change (C (C (mulOp (algebraMap ℂ (RatFun V) r))) : (Op V)[X][X]) = algebraMap ℂ (Op V)[X][X] r
-    rw [Polynomial.algebraMap_apply, Polynomial.algebraMap_apply]
-    congr 2
-    refine op_ext fun f => ?_
-    change algebraMap ℂ (RatFun V) r * f = r • f
-    rw [Algebra.smul_def]
-  rw [this, Algebra.commutes]
+  rw [fn_algebraMap, Algebra.commutes]
 
 set_option maxHeartbeats 1000000 in
 theorem al_mul_fn (β : Module.Dual ℂ V) (q : MvPolynomial (Idx V) (Coef V)) :

@@ -1,0 +1,15 @@
+{
+ "statement": "arXiv:2606.13161, Conjecture 8: for every genus-one knot diagram D with N crossings (crossing assignment on a cellularly embedded 4-regular torus map), span_a(X_D) <= 4N, where X_D = (-a)^{-3w(D)} sum_s a^{A(s)-B(s)} (-a^2-a^{-2})^{gamma(s)} x^{delta(s)} and gamma, delta count contractible and essential state circles.",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Special case of Boden-Karimi-Sikora, arXiv:2008.09895v3, Theorem 13(i): span([D]_Sigma) <= 4c(D)+4|D|-2r(D) for every link diagram, with r(D) the rank of H_1(D;Z/2)->H_1(Sigma;Z/2). A cellular diagram on the torus has |D|=1 and r(D)=2, so the bound is 4N. The paper's bracket is exactly their reduced homotopy bracket Psi([D]) (essential multicurve mu -> x^{|mu|}), whose span is at most that of [D]; the writhe factor does not change the span. It holds for links and all N. Correction to the brief: the Boden-Karimi homological bracket (1908.06453) weights k(S)=dim ker(H_1(S)->H_1(Sigma)), not the number of contractible circles, so its span theorem concerns a different polynomial; its Lemma 2.10(b) still implies the key inequality since gamma<=k. The write-up also has a short direct proof: edge vectors of the circles of a state t and its opposite t* satisfy at most one F_2-linear relation (connectedness), and dim im(d_2)=N-1, so gamma(t)+gamma(t*)<=N; one smoothing change raises gamma by at most 1, so span <= 2N+2(gamma(s_A)+gamma(s_B)) <= 4N. Random check for N=2..8 agrees.",
+ "references": [
+  "H. U. Boden, H. Karimi, A. S. Sikora, Adequate links in thickened surfaces and the generalized Tait conjectures, arXiv:2008.09895v3, Theorem 13(i), Corollary 5, Proposition 28(i) (arXiv text read)",
+  "H. U. Boden, H. Karimi, The Jones-Krushkal polynomial and minimal diagrams of surface links, arXiv:1908.06453, Lemma 2.10, Theorem 4.1 (arXiv text read)",
+  "A. Omelchenko, arXiv:2606.13161, Conjecture 8 (source)"
+ ],
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p01/2606_13161_Conjecture_8_catalogue_2606_13161_03_conj_span/writeup.md",
+ "next_step": "None needed for the mathematics. Optional: formalize the short direct proof in Lean as a known result."
+}

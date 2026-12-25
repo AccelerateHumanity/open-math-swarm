@@ -295,24 +295,31 @@ def gaudin (A : Subalgebra ℂ (RatFun V)) : Set (W → A[X]) :=
   {b | ∃ v, IsLogVF W α A v ∧ (∀ s ∈ refl W, ∃ a : A, (a : RatFun V) = dlogCoeff W α v s ∧
     b s = X * C a) ∧ ∀ w ∉ refl W, b w = 0}
 
+/-- The constants `κ_s = -ε(s) = -det(s)` in the residues `f_s ∈ κ_s χ_{H'_s}(v)` of the
+Etingof–Dunkl operators. The paper writes `f_{H'_s} ∈ χ_{H'_s}(ξ)` and takes as standard Dunkl
+operators `ℏ ∂_ξ - c ∑_s ε(s) (⟨ξ, α_s⟩/α_s) s`; the standard operators are Etingof–Dunkl operators
+(which the definition of the good Dunkl operators `J = F ∩ j_* J|_{V_reg}` presupposes) exactly for
+`κ_s = -ε(s)`. For real reflection groups `ε(s) = -1`, and this is literally the paper's convention. -/
+def normConst {V : Type} [AddCommGroup V] [Module ℂ V] (W : Subgroup (V ≃ₗ[ℂ] V)) : W → ℂ :=
+  fun s => -LinearMap.det (s : V ≃ₗ[ℂ] V).toLinearMap
+
 end Defs
 
 /-- **Conjecture 3.3** of M. McMillan, *Gaudin from Cherednik* (arXiv:2610.20146), together with
 Conjecture 3.2 and Proposition 3.1 on which its formulation depends. -/
 def Statement : Prop :=
   ∀ (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-    (W : Subgroup (V ≃ₗ[ℂ] V)) [Fintype W] (α : W → Module.Dual ℂ V) (κ : W → ℂ),
+    (W : Subgroup (V ≃ₗ[ℂ] V)) [Fintype W] (α : W → Module.Dual ℂ V),
     Subgroup.closure {s : V ≃ₗ[ℂ] V | s ∈ W ∧ IsReflection s} = W →
     (∀ x : V, (∀ w ∈ W, w x = x) → x = 0) →
     (∀ s ∈ refl W, LinearMap.ker (α s) =
       LinearMap.ker ((s : V ≃ₗ[ℂ] V).toLinearMap - LinearMap.id)) →
-    (∀ s w : W, κ (w * s * w⁻¹) = κ s) →
     ∀ A : Subalgebra ℂ (RatFun V), IsAffineOpen W α A → IsStable W A →
-      ∃ (hi : ∀ b, groupElt W A b ∈ smallCherednik W α κ A)
-        (hψ : ∀ v, IsLogVF W α A v → hv v ∈ smallCherednik W α κ A)
-        (hρ : Function.Bijective (rho W α κ A hi)),
-        Function.Injective ((Equiv.ofBijective _ hρ).symm ∘ piPsi W α κ A hψ) ∧
-        Set.range ((Equiv.ofBijective _ hρ).symm ∘ piPsi W α κ A hψ) = gaudin W α A
+      ∃ (hi : ∀ b, groupElt W A b ∈ smallCherednik W α (normConst W) A)
+        (hψ : ∀ v, IsLogVF W α A v → hv v ∈ smallCherednik W α (normConst W) A)
+        (hρ : Function.Bijective (rho W α (normConst W) A hi)),
+        Function.Injective ((Equiv.ofBijective _ hρ).symm ∘ piPsi W α (normConst W) A hψ) ∧
+        Set.range ((Equiv.ofBijective _ hρ).symm ∘ piPsi W α (normConst W) A hψ) = gaudin W α A
 
 end
 

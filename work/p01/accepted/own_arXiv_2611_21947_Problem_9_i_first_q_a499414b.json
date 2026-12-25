@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_9_i_first_q_a499414b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 9 (i), first question"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b (57s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:343:9: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead\n\nNote: The updated constant has a different type:\n  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)\ninstead of\n  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:362:10: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead\n\nNote: The updated constant has a different type:\n  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]\n    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],\n    CompactSpace (Convexity.StdSimplex R M)\ninstead of\n  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]\n    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],\n    IsCompact (stdSimplex 𝕜 ι)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:465:46: Variable name `hB` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hB\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:1077:8: Unused tactic linter: `change scal 0 (1 + ε) h0.ne' _ = _` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:1080:6: Unused tactic linter: `change scal 0 (1 + ε) h0.ne' _ = _` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:1163:8: Unused tactic linter: `change scal 0 n hn'.ne' _ = _` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean:1168:8: Unused tactic linter: `change scal 0 n hn'.ne' _ = _` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_9_i_first_q_a499414b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt (Swarm.radius n) n.cast\",\"Swarm.radius : Nat → ENNReal := fun n => iInf fun K => iSup fun L => Swarm.dBM K L\",\"Swarm.Body : Nat → Type := (no value)\",\"Swarm.dBM : {n : Nat} → Swarm.Body n → Swarm.Body n → ENNReal := fun {n} C D => iInf fun a => iInf fun c => iInf fun l => iInf fun x => iInf fun x => ENNReal.ofReal l\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.Body.carrier : {n : Nat} → Swarm.Body n → Set (Swarm.E n) := fun n self => self.1\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt (Swarm.radius n) n.cast",
+   "Swarm.radius : Nat → ENNReal := fun n => iInf fun K => iSup fun L => Swarm.dBM K L",
+   "Swarm.Body : Nat → Type := (no value)",
+   "Swarm.dBM : {n : Nat} → Swarm.Body n → Swarm.Body n → ENNReal := fun {n} C D => iInf fun a => iInf fun c => iInf fun l => iInf fun x => iInf fun x => ENNReal.ofReal l",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.Body.carrier : {n : Nat} → Swarm.Body n → Set (Swarm.E n) := fun n self => self.1"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

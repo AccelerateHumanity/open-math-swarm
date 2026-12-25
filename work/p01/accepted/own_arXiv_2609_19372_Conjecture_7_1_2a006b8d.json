@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2609_19372_Conjecture_7_1_2a006b8d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2609.19372, Conjecture 7.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2609_19372_Conjecture_7_1_2a006b8d (8.9s)\nwarning: Swarm/Cown_arXiv_2609_19372_Conjecture_7_1_2a006b8d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2609_19372_Conjecture_7_1_2a006b8d:irArts\nwarning: Swarm/Cown_arXiv_2609_19372_Conjecture_7_1_2a006b8d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Filter.Tendsto (fun n => iSup fun G => Swarm.phylogeneticDensity G.val) Filter.atTop (nhds 1)\",\"Swarm.phylogeneticDensity : {V : Type} → SimpleGraph V → Real := fun {V} G => instHDiv.hDiv (Swarm.phylogeneticRank G).cast (Nat.card V).cast\",\"Swarm.phylogeneticRank : {V : Type} → SimpleGraph V → Nat := fun {V} G => Nat.instInfSet.sInf { Mem := fun k => Swarm.HasTreeEmbedding G k }\",\"Swarm.HasTreeEmbedding : {V : Type} → SimpleGraph V → Nat → Prop := fun {V} G k =>\\n  Exists fun Γ => Exists fun ι => ∀ (x y : V), Eq (G.dist x y).cast (iSup fun i => (Γ i).dist (ι i x) (ι i y))\",\"Swarm.MetricTree : Type 1 := (no value)\",\"Swarm.MetricTree.Vert : Swarm.MetricTree → Type := fun self => self.1\",\"Swarm.MetricTree.dist : (Γ : Swarm.MetricTree) → Γ.Vert → Γ.Vert → Real := fun Γ x y => (List.map Γ.len (Exists.choose ⋯).edges).sum\",\"Swarm.MetricTree.len : (self : Swarm.MetricTree) → Sym2 self.Vert → Real := fun self => self.5\",\"Swarm.MetricTree.graph : (self : Swarm.MetricTree) → SimpleGraph self.Vert := fun self => self.3\",\"Swarm.MetricTree.dist._proof_1 : ∀ (Γ : Swarm.MetricTree) (x y : Γ.Vert), ExistsUnique fun p => p.IsPath := (no value)\",\"Swarm.MetricTree.isTree : ∀ (self : Swarm.MetricTree), self.graph.IsTree := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Filter.Tendsto (fun n => iSup fun G => Swarm.phylogeneticDensity G.val) Filter.atTop (nhds 1)",
+   "Swarm.phylogeneticDensity : {V : Type} → SimpleGraph V → Real := fun {V} G => instHDiv.hDiv (Swarm.phylogeneticRank G).cast (Nat.card V).cast",
+   "Swarm.phylogeneticRank : {V : Type} → SimpleGraph V → Nat := fun {V} G => Nat.instInfSet.sInf { Mem := fun k => Swarm.HasTreeEmbedding G k }",
+   "Swarm.HasTreeEmbedding : {V : Type} → SimpleGraph V → Nat → Prop := fun {V} G k =>\n  Exists fun Γ => Exists fun ι => ∀ (x y : V), Eq (G.dist x y).cast (iSup fun i => (Γ i).dist (ι i x) (ι i y))",
+   "Swarm.MetricTree : Type 1 := (no value)",
+   "Swarm.MetricTree.Vert : Swarm.MetricTree → Type := fun self => self.1",
+   "Swarm.MetricTree.dist : (Γ : Swarm.MetricTree) → Γ.Vert → Γ.Vert → Real := fun Γ x y => (List.map Γ.len (Exists.choose ⋯).edges).sum",
+   "Swarm.MetricTree.len : (self : Swarm.MetricTree) → Sym2 self.Vert → Real := fun self => self.5",
+   "Swarm.MetricTree.graph : (self : Swarm.MetricTree) → SimpleGraph self.Vert := fun self => self.3",
+   "Swarm.MetricTree.dist._proof_1 : ∀ (Γ : Swarm.MetricTree) (x y : Γ.Vert), ExistsUnique fun p => p.IsPath := (no value)",
+   "Swarm.MetricTree.isTree : ∀ (self : Swarm.MetricTree), self.graph.IsTree := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

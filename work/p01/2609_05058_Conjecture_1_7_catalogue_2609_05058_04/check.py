@@ -3,7 +3,7 @@ Main theorem: 4*Delta<m, n*Delta<m^2, 2m<n  ==>  complement of F is generically 
 Key lemma: for random m x n matrices Y,Z the tensors y_u (x) z_v, uv an arc of F, are independent.
 Also reports the true rig(complement F), computed as a rank of the rigidity matrix, for comparison."""
 import numpy as np, random, itertools, math
-P=2147483629 if False else 32749
+P=32749
 def rank(M):
     M=np.array(M,dtype=np.int64)%P; r=0; R,C=M.shape
     for c in range(C):
