@@ -1,4 +1,4 @@
-lemma sublevel (u v m η : ℝ) (hm : 0 < m) (hη : 0 < η) (h : m ^ 2 ≤ u ^ 2 + v ^ 2) :
+lemma sublevel (u v m η : ℝ) (hm : 0 < m) (h : m ^ 2 ≤ u ^ 2 + v ^ 2) :
     volume {θ ∈ Set.Icc 0 Real.pi | |u * Real.cos θ + v * Real.sin θ| ≤ η} ≤
       ENNReal.ofReal (4 * Real.pi * η / m) := by
   have hπ := Real.pi_pos
@@ -83,11 +83,11 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
   set N : ℤ := (ν : ℤ) ^ 2 with hN
   have hN1 : 1 ≤ N := by rw [hN]; have : (1 : ℤ) ≤ ν := by exact_mod_cast hν
                          nlinarith
-  have hNr : (1 : ℝ) ≤ (ν : ℝ) ^ 2 := by exact_mod_cast hN1
+  have hNr : (1 : ℝ) ≤ (ν : ℝ) ^ 2 := one_le_pow₀ (by exact_mod_cast hν)
   set w : ℤ := (k : ℤ) * l ^ 2 with hw
   have hwk : (k : ℤ) ≤ w := by
     rw [hw]
-    have : (1 : ℤ) ≤ (l : ℤ) ^ 2 := by exact_mod_cast Nat.pos_pow (n := 2) hl
+    have : (1 : ℤ) ≤ (l : ℤ) ^ 2 := one_le_pow₀ (by exact_mod_cast hl)
     nlinarith
   have hw1 : 1 ≤ w := by linarith [(by exact_mod_cast hk : (2 : ℤ) ≤ k)]
   have hw1r : (1 : ℝ) ≤ w := by exact_mod_cast hw1
@@ -105,7 +105,9 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
     simp only [Set.mem_iUnion]
     refine ⟨(α, β), Finset.mem_product.2 ⟨Finset.mem_Icc.2 (abs_le.1 hα),
       Finset.mem_Icc.2 (abs_le.1 hβ)⟩, max a.natAbs b.natAbs, ?_, (a, b), Int.mem_box.2 rfl, h0, ?_, h3⟩
-    · rw [Finset.mem_range]; omega
+    · have a1 := Int.abs_eq_natAbs a
+      have b1 := Int.abs_eq_natAbs b
+      rw [Finset.mem_range, max_lt_iff]; constructor <;> omega
     · rintro ⟨h4, h5⟩; exact h2 h4 h5
   have hZ0 : ∀ q p, volume (Z q p) ≤ ENNReal.ofReal (4 * Real.pi * η) := by
     intro q p
@@ -113,8 +115,8 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
     · have : Z q p = ∅ := by ext θ; simp [Z, h]
       rw [this]; simp
     · refine (measure_mono (t := {θ ∈ Set.Icc 0 Real.pi | |((w * p.1 + q.1 : ℤ) : ℝ) * Real.cos θ
-        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) fun θ hθ => ⟨hθ.1, hθ.2.2⟩).trans ?_
-      refine (sublevel _ _ 1 η one_pos hη ?_).trans (by simp)
+        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) (fun θ (hθ : θ ∈ Z q p) => ⟨hθ.1, hθ.2.2⟩)).trans ?_
+      refine (sublevel _ _ 1 η one_pos ?_).trans (by simp)
       have : 1 ≤ (w * p.1 + q.1) ^ 2 + (w * p.2 + q.2) ^ 2 := by
         rcases not_and_or.1 h with h | h
         · nlinarith [Int.one_le_abs h, sq_abs (w * p.1 + q.1), sq_nonneg (w * p.2 + q.2)]
@@ -130,8 +132,8 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
     · have : Z q p = ∅ := by ext θ; simp [Z, h]
       rw [this]; simp
     · refine (measure_mono (t := {θ ∈ Set.Icc 0 Real.pi | |((w * p.1 + q.1 : ℤ) : ℝ) * Real.cos θ
-        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) fun θ hθ => ⟨hθ.1, hθ.2.2⟩).trans ?_
-      refine (sublevel _ _ (w * j / (4 * ν ^ 2)) η (by positivity) hη ?_).trans
+        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) (fun θ (hθ : θ ∈ Z q p) => ⟨hθ.1, hθ.2.2⟩)).trans ?_
+      refine (sublevel _ _ (w * j / (4 * ν ^ 2)) η (by positivity) ?_).trans
         (ENNReal.ofReal_le_ofReal (le_of_eq (by field_simp; ring)))
       rw [Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hq
       have q1 := abs_le.2 hq.1
@@ -184,11 +186,11 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
     have hpos : 0 ≤ 128 * Real.pi * η * ν ^ 2 / w := by positivity
     by_cases hj : j = 0
     · subst hj
-      rw [Finset.box_zero, Finset.sum_singleton, if_pos rfl]
+      rw [Finset.box_zero, Finset.sum_singleton, ite_eq_left rfl]
       exact (hZ0 _ _).trans (ENNReal.ofReal_le_ofReal (by linarith))
     · refine (Finset.sum_le_card_nsmul _ _ _ (hZj q hq j hj)).trans ?_
       rw [Int.card_box hj, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
-        ← ENNReal.ofReal_mul (Nat.cast_nonneg _), if_neg hj, zero_add]
+        ← ENNReal.ofReal_mul (Nat.cast_nonneg _), ite_eq_right hj, zero_add]
       refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
       have : (j : ℝ) ≠ 0 := by exact_mod_cast hj
       push_cast; field_simp; ring
@@ -199,7 +201,7 @@ lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ)
     rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => by split_ifs <;> positivity)]
     refine ENNReal.ofReal_le_ofReal ?_
     rw [Finset.sum_add_distrib, Finset.sum_ite_eq' , Finset.sum_const, Finset.card_range,
-      if_pos (Finset.mem_range.2 (by omega)), nsmul_eq_mul]
+      ite_eq_left (Finset.mem_range.2 (by omega)), nsmul_eq_mul]
     have : (k : ℝ) * (128 * Real.pi * η * ν ^ 2 / w) ≤ 128 * Real.pi * η * ν ^ 2 := by
       rw [← mul_div_assoc, div_le_iff₀ (by positivity), mul_comm]
       gcongr

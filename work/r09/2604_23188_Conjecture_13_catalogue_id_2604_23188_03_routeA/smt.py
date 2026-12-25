@@ -88,7 +88,18 @@ def prove(r,c,tmo):
                     cons.append(z3.Implies(z3.And(dist) if dist else z3.BoolVal(True),t>=sum(N[p,p+l-1] for p in sub)))
     FA,FB=z3.Ints('FA FB'); cons+=[4*FA<=A+2,A+2<=4*FA+3,4*FB<=B+2,B+2<=4*FB+3]
     cons.append(sum(Ts)<=FA+FB+c-1)
-    S.add(cons); t0=time.time(); res=S.check(); print('r=%d c=%d'%(r,c),res,'%.1fs'%(time.time()-t0),flush=True)
+    S.add(cons); t0=time.time()
+    if len(sys.argv)>4:                      # cross-check with cvc5 on the exported SMT-LIB text
+        import cvc5
+        txt='(set-logic QF_LIA)\n'+S.to_smt2().replace('(set-info :status unknown)','')
+        tm=cvc5.TermManager(); sl=cvc5.Solver(tm); sl.setOption('tlimit',str(int(tmo*1000))); p=cvc5.InputParser(sl)
+        p.setStringInput(cvc5.InputLanguage.SMT_LIB_2_6,txt,'q'); sm=p.getSymbolManager()
+        while True:
+            cm=p.nextCommand()
+            if cm.isNull(): break
+            out=cm.invoke(sl,sm)
+            if str(out).strip(): print('cvc5 r=%d c=%d'%(r,c),str(out).strip(),'%.1fs'%(time.time()-t0),flush=True)
+        return; res=S.check(); print('r=%d c=%d'%(r,c),res,'%.1fs'%(time.time()-t0),flush=True)
     if res==z3.sat: m=S.model(); print('  not certified:',[m[v] for v in x])
 if __name__=='__main__':
     if sys.argv[1]=='test': test()
