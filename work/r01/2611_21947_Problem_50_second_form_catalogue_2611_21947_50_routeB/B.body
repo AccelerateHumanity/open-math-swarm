@@ -85,6 +85,11 @@ lemma exists_opt {g : E → ℝ} (hg : Nrm g) : ∃ (T : E →L[ℝ] E) (d : ℝ
     exact hT (show (T', r) ∈ P from ⟨h, this, hr⟩)
   · exact hT3.trans (not_le.1 hr).le
 
+lemma lim_le {F G : ℝ × (E × E) → ℝ} (cF : Continuous F) (cG : Continuous G)
+    {u : ℕ → ℝ × (E × E)} {q : ℝ × (E × E)} (hu : Filter.Tendsto u Filter.atTop (nhds q))
+    (h : ∀ n, F (u n) ≤ G (u n)) : F q ≤ G q :=
+  le_of_tendsto_of_tendsto' ((cF.tendsto q).comp hu) ((cG.tendsto q).comp hu) h
+
 lemma ader_aux {g : E → ℝ} {d : ℝ} (h : ∀ x, g x ≤ ‖x‖ ∧ ‖x‖ ≤ d * g x) (A : E →L[ℝ] E)
     {t : ℝ} (t0 : 0 < t) {y z : E} (n1 : ‖y‖ = 1) (n2 : ‖z‖ = 1)
     (hh : d * ‖z + t • A z‖ * g y ≤ ‖y + t • A y‖ * g z) :
@@ -178,8 +183,7 @@ lemma ader {g : E → ℝ} (hg : Nrm g) {d : ℝ} (hd : 0 < d) (h : ∀ x, g x �
       (((continuous_snd.fst).add
         (continuous_fst.smul (A.continuous.comp continuous_snd.fst))).norm).mul
         (hg.cont.comp continuous_snd.snd)
-    exact le_of_tendsto_of_tendsto' ((c1.tendsto _).comp hall) ((c2.tendsto _).comp hall)
-      fun n => hpt (φ n)
+    exact lim_le c1 c2 hall fun n => hpt (φ n)
   simp only [zero_smul, add_zero, hy1, hz1, one_mul, mul_one] at lim1
   have u1 := (h q.1).2
   have u2 := (h q.2).1
@@ -195,9 +199,8 @@ lemma ader {g : E → ℝ} (hg : Nrm g) {d : ℝ} (hd : 0 < d) (h : ∀ x, g x �
       2 * ⟪f w, A (f w)⟫ + w.1 * ‖A (f w)‖ ^ 2 := fun f hf =>
     (continuous_const.mul (hf.inner (A.continuous.comp hf))).add
       (continuous_fst.mul ((A.continuous.comp hf).norm.pow 2))
-  have F := le_of_tendsto_of_tendsto'
-    (((cc (fun w => w.2.2) continuous_snd.snd).tendsto _).comp hall)
-    (((cc (fun w => w.2.1) continuous_snd.fst).tendsto _).comp hall) fin
+  have F := lim_le (cc (fun w => w.2.2) continuous_snd.snd) (cc (fun w => w.2.1) continuous_snd.fst)
+    hall fin
   simp only [zero_mul, add_zero] at F
   linarith
 

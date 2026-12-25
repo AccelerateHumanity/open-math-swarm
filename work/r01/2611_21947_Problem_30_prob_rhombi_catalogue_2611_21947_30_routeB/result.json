@@ -1,0 +1,16 @@
+{
+ "statement": "Problem 30 of arXiv:2611.21947: is d^class_BM(C,R^n) <= n for every n >= 1 and every convex body C in E^n, where R^n is the class of rectangular orthoplexes (polars of rectangular parallelotopes centered at 0, and translates of such polars)?",
+ "verdict": "duplicate",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The answer is no for n=3, and route C already has an accepted Lean disproof (own_arXiv_2611_21947_Problem_30_prob_rhomb_88461245). This route found an independent second disproof with other tetrahedra: T_eps = conv(0, eps e3, e1, e1+e2) has d > 3 for all small eps > 0. If ratio <= 3+eps held along eps -> 0, rescaling the third coordinate and compactness give a limit configuration in which one half-axis is vertical and the other two are orthogonal in the plane. Summing barycentric coordinates forces equality everywhere, and a short case analysis shows that this needs the triangle (0,0),(1,0),(1,1) to have a right angle at 0 or to be isosceles with apex 0; it is neither. draft.lean states the problem and proves its negation; it compiles in probe mode without errors or sorry, but was not submitted because route C was already accepted. No explicit eps is certified; numerical (uncertified) estimates of the ratio are about 3.23 to 3.33.",
+ "lean_status": "draft",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/r01/2611_21947_Problem_30_prob_rhombi_catalogue_2611_21947_30_routeB/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r01/2611_21947_Problem_30_prob_rhombi_catalogue_2611_21947_30_routeB/writeup.md",
+ "references": [
+  "arXiv:2611.21947, Problem 30, Definition 9, Theorem 33",
+  "Route C: own_arXiv_2611_21947_Problem_30_prob_rhomb_88461245"
+ ],
+ "next_step": "None needed for the problem as posed; use route C's accepted proof. Optional: explicit eps, best constant for n=3, dimensions n>=4."
+}

@@ -63,9 +63,15 @@ OAB has a right angle at O or |OA| = |OB|; the triangle (0,0),(1,0),(1,1) has ne
 
 ## Verification
 
-* Lean 4: `solution.lean` in this folder states the problem (`Swarm.Statement`) and proves its negation.
+* Lean 4: `draft.lean` in this folder states the problem (`Swarm.Statement`) and proves its negation. It compiles without errors and without sorry in probe mode; it was not submitted, because route C had already been accepted.
 * Numerics (`flat.py`, `minratio.py`; SLSQP from random starts, so only upper estimates of the minimum): about 3.333, 3.253, 3.236, 3.234
-  for eps = 1, 0.3, 0.1, 0.03; exactly 3.000 for the regular tetrahedron and 3.264 for conv(0,e1,e2,e3). `sample_ext.py` samples the affine positions with ratio 3.
+  for eps = 1, 0.3, 0.1, 0.03; 3.000 (to solver precision) for the regular tetrahedron and 3.264 for conv(0,e1,e2,e3). `sample_ext.py` samples the affine positions with ratio 3.
+
+## Relation to route C
+
+Route C of this project settled the same problem first, with an accepted Lean disproof
+(own_arXiv_2611_21947_Problem_30_prob_rhomb_88461245). It uses other tetrahedra, (0,0,0),(0,eps,0),(1,0,eps),(2,0,0), and another case analysis; the
+compactness step eps -> 0 is the same. The present proof was found independently and serves as a second check. The result should be credited once.
 
 ## What is not settled
 
