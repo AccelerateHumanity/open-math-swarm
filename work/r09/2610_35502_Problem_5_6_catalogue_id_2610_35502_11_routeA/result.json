@@ -1,0 +1,18 @@
+{
+ "statement": "Let gamma(theta)=(cos 2 pi theta, sin 2 pi theta, 1)/sqrt2 and rho_theta(x)=x.gamma(theta). If E in R^3 is compact, purely 1-unrectifiable (H^1(E cap Gamma)=0 for every Lipschitz graph Gamma over a line, the survey's Definition 2.2 carried over to R^3; the version with all rectifiable curves follows) and 0<H^1(E)<infinity, then H^1(rho_theta(E))=0 for H^1-a.e. theta in [0,1).",
+ "verdict": "duplicate",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer to Problem 5.6 is yes. This route has its own complete proof, accepted by the Lean checker (own_arXiv_2610_35502_Problem_5_6_a3dd4863). The verdict is 'duplicate' only because the routeC agent's independently written Lean proof of the same theorem was accepted 20 seconds earlier (own_arXiv_2610_35502_Problem_5_6_4be0c9c1). Idea: call (a,theta) n-good if H^1|_E{|rho_theta(x-a)|<=s} <= n s for all s, and no other x in E within 1/(n+1) of a has rho_theta(x-a)=0. If some projection set of positive measure were not null, the good pairs would have positive product measure for some n. Fix eta ~ 1/(200000(n+1)), then an arc J of length d and a set A of a's for which the bad theta fill less than eta d of J. Use the J-adapted norm N(x)=max|rho_theta(x)| over the endpoints and midpoint of J (at most |x|) and l(x)=sum of those three values. If |l(x)|<N(x), then rho_theta(x)=0 for some theta in J, and |rho_s(x)-rho_t(x)|<=20(|s-t|/d)N(x) on J, with constants independent of J. A Vitali cover of the bad theta gives mass <=140 n eta r for {N(x-a)<=r, |l(x-a)|<N(x-a)}. The standard cone lemma with pure unrectifiability then gives H^1(A cap {N(x-a)<=r}) <= r/2 for small r. Since N<=|.|, covering A by small sets gives H^1(A)<=H^1(A)/2, so H^1(A)=0. The rescaling removes the loss caused by the light cone. The counterexample search planned for this route was not run. Prior-art check incomplete: GitHub issue queries were mostly rate limited; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_35502_Problem_5_6_a3dd4863",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_6_catalogue_id_2610_35502_11_routeA/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_6_catalogue_id_2610_35502_11_routeA/writeup.md",
+ "references": [
+  "arXiv:2610.35502, Problem 5.6 and Definition 2.2",
+  "arXiv:2511.12636 (abstract, opening of the introduction and theorem list only)",
+  "P. Mattila, Geometry of Sets and Measures in Euclidean Spaces, Chapters 15 and 18 (cited from memory)"
+ ],
+ "next_step": "Publish one of the two accepted proofs after an independent comparison of its Statement with the paper; then try general non-degenerate curves and Problem 5.7."
+}

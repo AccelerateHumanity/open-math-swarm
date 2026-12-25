@@ -904,6 +904,7 @@ lemma G_near (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) (H x
   rw [abs_sub_comm (vl c s p) y] at h2
   linarith
 
+set_option maxHeartbeats 1000000 in
 lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (ν : ℕ), ν = 7 * M0 → ∀ (F T0 L : Finset ℕ) (k l : ℕ) (_ : Blk F T0 L k l ν)
       (c s : ℝ) (_ : |c| ≤ 1) (_ : |s| ≤ 1) (_ : Gen k l ν η c s) (x : ℝ)
@@ -947,7 +948,7 @@ lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
       (by rw [abs_one]; have : (1 : ℤ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
           nlinarith) (by simp)
     simpa using this
-  have hcs1 : |c * s| ≤ 1 := by rw [abs_mul]; exact mul_le_one₀ hc (abs_nonneg _) hs
+  have hcs1 : |c * s| ≤ 1 := by rw [abs_mul]; nlinarith [abs_nonneg c, abs_nonneg s]
   have hcs2 : η ^ 2 ≤ |c * s| := by rw [abs_mul, sq]; gcongr
   have hcs0 : 0 < |c * s| := lt_of_lt_of_le (by positivity) hcs2
   set v : ℝ := ((a + 1 : ℕ) : ℝ) * c with hv
@@ -1007,7 +1008,6 @@ lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
     refine le_trans ?_ (Finset.single_le_sum (f := fun a : ℕ =>
       (Ef c s F y - Ef c s F (y + ((a + 1 : ℕ) : ℝ) * c)) ^ 2) (fun _ _ => sq_nonneg _)
       (Finset.mem_range.2 ha))
-    simp only
     rw [← hv]
     have hyy : |y - y0| ≤ δ2 := by rw [abs_le]; constructor <;> linarith [hy.1, hy.2]
     have hh := sq_nonneg (N : ℝ)
@@ -1057,5 +1057,394 @@ lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
           (Ef c s F y - Ef c s F (y + ((a + 1 : ℕ) : ℝ) * c)) ^ 2) :=
         setLIntegral_mono' measurableSet_Icc hlow
     _ ≤ _ := lintegral_mono_set hsub
+
+lemma shift_int (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) (m : ℕ) :
+    ∫ y, (Ef c s F y - Ef c s F (y + (m : ℝ) * c)) ^ 2 ≤
+      m ^ 2 * ∫ y, (Ef c s F y - Ef c s F (y + c)) ^ 2 := by
+  have ii : ∀ i : ℕ, Integrable fun y =>
+      (Ef c s F (y + (i : ℝ) * c) - Ef c s F (y + (i : ℝ) * c + c)) ^ 2 := fun i =>
+    (D_int c s hc hs F c).comp_add_right ((i : ℝ) * c)
+  have h : ∫ y, (Ef c s F y - Ef c s F (y + (m : ℝ) * c)) ^ 2 ≤ ∫ y, (m : ℝ) *
+      ∑ i ∈ Finset.range m, (Ef c s F (y + (i : ℝ) * c) - Ef c s F (y + (i : ℝ) * c + c)) ^ 2 := by
+    refine integral_mono (D_int c s hc hs F _)
+      ((integrable_finsetSum _ fun i _ => ii i).const_mul _) fun y => ?_
+    have h1 := Finset.sum_range_sub' (fun i : ℕ => Ef c s F (y + (i : ℝ) * c)) m
+    have h2 := sq_sum_le_card_mul_sum_sq (s := Finset.range m)
+      (f := fun i : ℕ => Ef c s F (y + (i : ℝ) * c) - Ef c s F (y + ((i + 1 : ℕ) : ℝ) * c))
+    rw [h1, Finset.card_range] at h2
+    simp only [Nat.cast_zero, zero_mul, add_zero] at h2
+    refine h2.trans (le_of_eq ?_)
+    congr 1
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [show y + ((i + 1 : ℕ) : ℝ) * c = y + (i : ℝ) * c + c by push_cast; ring]
+  refine h.trans (le_of_eq ?_)
+  rw [integral_const_mul, integral_finsetSum _ fun i _ => ii i]
+  have e : ∀ i ∈ Finset.range m, ∫ y,
+      (Ef c s F (y + (i : ℝ) * c) - Ef c s F (y + (i : ℝ) * c + c)) ^ 2 =
+      ∫ y, (Ef c s F y - Ef c s F (y + c)) ^ 2 := fun i _ =>
+    integral_add_right_eq_self (fun y => (Ef c s F y - Ef c s F (y + c)) ^ 2) ((i : ℝ) * c)
+  rw [Finset.sum_congr rfl e]
+  simp; ring
+
+lemma tonelli (q : ℝ → ℝ≥0∞) (hq : Measurable q) (H : ℝ) :
+    Measurable (fun x => ∫⁻ y in Set.Icc (x - H) (x + H), q y) ∧
+    ∫⁻ x, ∫⁻ y in Set.Icc (x - H) (x + H), q y = ENNReal.ofReal (2 * H) * ∫⁻ y, q y := by
+  have hS : MeasurableSet {z : ℝ × ℝ | z.1 - H ≤ z.2 ∧ z.2 ≤ z.1 + H} :=
+    (measurableSet_le (measurable_fst.sub_const H) measurable_snd).inter
+      (measurableSet_le measurable_snd (measurable_fst.add_const H))
+  have hm : Measurable ({z : ℝ × ℝ | z.1 - H ≤ z.2 ∧ z.2 ≤ z.1 + H}.indicator fun z => q z.2) :=
+    (hq.comp measurable_snd).indicator hS
+  have e : ∀ x, ∫⁻ y in Set.Icc (x - H) (x + H), q y =
+      ∫⁻ y, ({z : ℝ × ℝ | z.1 - H ≤ z.2 ∧ z.2 ≤ z.1 + H}.indicator fun z => q z.2) (x, y) := by
+    intro x
+    rw [← lintegral_indicator measurableSet_Icc]
+    rfl
+  simp_rw [e]
+  refine ⟨hm.lintegral_prod_right', ?_⟩
+  rw [lintegral_lintegral_swap (f := fun x y =>
+    ({z : ℝ × ℝ | z.1 - H ≤ z.2 ∧ z.2 ≤ z.1 + H}.indicator fun z => q z.2) (x, y)) hm.aemeasurable, ← lintegral_const_mul _ hq]
+  refine lintegral_congr fun y => ?_
+  have e2 : ∀ x, ({z : ℝ × ℝ | z.1 - H ≤ z.2 ∧ z.2 ≤ z.1 + H}.indicator fun z => q z.2) (x, y) =
+      (Set.Icc (y - H) (y + H)).indicator (fun _ => q y) x := by
+    intro x
+    by_cases h : x ∈ Set.Icc (y - H) (y + H)
+    · rw [Set.indicator_of_mem h, Set.indicator_of_mem]
+      exact ⟨by linarith [h.2], by linarith [h.1]⟩
+    · rw [Set.indicator_of_notMem h, Set.indicator_of_notMem]
+      rintro ⟨h1, h2⟩
+      exact h ⟨by simp only at h2; linarith, by simp only at h1; linarith⟩
+  simp_rw [e2]
+  rw [lintegral_indicator measurableSet_Icc, setLIntegral_const, Real.volume_Icc, mul_comm]
+  congr 2; ring
+
+lemma crowd {F T0 L : Finset ℕ} {k l ν M0 : ℕ} (h : Blk F T0 L k l ν) (hM : 1 ≤ M0)
+    {c s : ℝ} (hc : |c| ≤ 1) (hs : |s| ≤ 1) :
+    volume {x : ℝ | M0 < ((near c s F (4 * ν ^ 2 + 10) x).image (cls k l)).card} ≤
+      ENNReal.ofReal (32 * (k ^ 2 * l ^ 2 * T0.card ^ 2) / M0) := by
+  set ρ : ℕ := k ^ 2 * l ^ 2 with hρ
+  have hk := h.hk
+  have hl := h.hl
+  have hρ1 : 1 ≤ ρ := Nat.mul_pos (by positivity) (by positivity)
+  have hρν : ν ^ 2 ≤ ρ := by rw [hρ, ← mul_pow]; exact Nat.pow_le_pow_left h.h6 2
+  have hρ1r : (1 : ℝ) ≤ ρ := by exact_mod_cast hρ1
+  have hρνr : (ν : ℝ) ^ 2 ≤ ρ := by exact_mod_cast hρν
+  set H : ℝ := 4 * ν ^ 2 + 10 with hH
+  have hHρ : H ≤ 14 * ρ := by linarith
+  let J : ℕ × ℕ → Set ℝ := fun q => Set.Icc (ρ * vl c s q - 16 * ρ) (ρ * vl c s q + 16 * ρ)
+  let g : ℝ → ℝ≥0∞ := fun x => ∑ q ∈ T0 ×ˢ T0, (J q).indicator (fun _ => 1) x
+  have hg : Measurable g := Finset.measurable_fun_sum _ fun q _ =>
+    measurable_const.indicator measurableSet_Icc
+  have hgi : ∫⁻ x, g x = (T0.card ^ 2 : ℕ) * ENNReal.ofReal (32 * ρ) := by
+    simp only [g]
+    rw [lintegral_finsetSum _ fun q _ => measurable_const.indicator measurableSet_Icc]
+    have : ∀ q ∈ T0 ×ˢ T0, ∫⁻ x, (J q).indicator (fun _ => (1 : ℝ≥0∞)) x = ENNReal.ofReal (32 * ρ) := by
+      intro q _
+      rw [lintegral_indicator measurableSet_Icc, setLIntegral_const, Real.volume_Icc, one_mul]
+      congr 1; ring
+    rw [Finset.sum_congr rfl this, Finset.sum_const, Finset.card_product, nsmul_eq_mul, sq]
+  have hsub : {x : ℝ | M0 < ((near c s F H x).image (cls k l)).card} ⊆ {x | (M0 : ℝ≥0∞) ≤ g x} := by
+    intro x hx
+    simp only [Set.mem_ofPred_eq] at hx ⊢
+    have h1 : (near c s F H x).image (cls k l) ⊆ (T0 ×ˢ T0).filter fun q => x ∈ J q := by
+      intro a ha
+      obtain ⟨p, hp, rfl⟩ := Finset.mem_image.1 ha
+      obtain ⟨p1, p2⟩ := Finset.mem_filter.1 hp
+      rw [Finset.mem_product] at p1
+      refine Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨h.h2 _ p1.1, h.h2 _ p1.2⟩, ?_⟩
+      have a1 : ((ρ * (p.1 / ρ) + p.1 % ρ : ℕ) : ℝ) = p.1 := by rw [Nat.div_add_mod]
+      have a2 : ((ρ * (p.2 / ρ) + p.2 % ρ : ℕ) : ℝ) = p.2 := by rw [Nat.div_add_mod]
+      have a3 : ((p.1 % ρ : ℕ) : ℝ) ≤ ρ := by exact_mod_cast (Nat.mod_lt p.1 hρ1).le
+      have a4 : ((p.2 % ρ : ℕ) : ℝ) ≤ ρ := by exact_mod_cast (Nat.mod_lt p.2 hρ1).le
+      have a5 : |c * ((p.1 % ρ : ℕ) : ℝ)| ≤ ρ := by
+        rw [abs_mul, Nat.abs_cast]; exact (mul_le_of_le_one_left (Nat.cast_nonneg _) hc).trans a3
+      have a6 : |s * ((p.2 % ρ : ℕ) : ℝ)| ≤ ρ := by
+        rw [abs_mul, Nat.abs_cast]; exact (mul_le_of_le_one_left (Nat.cast_nonneg _) hs).trans a4
+      have e : vl c s p = ρ * vl c s (cls k l p) + c * ((p.1 % ρ : ℕ) : ℝ) + s * ((p.2 % ρ : ℕ) : ℝ) := by
+        unfold vl cls
+        simp only [← hρ]
+        push_cast at a1 a2 ⊢
+        linear_combination (-c) * a1 - s * a2
+      rw [e] at p2
+      rw [abs_le] at p2 a5 a6
+      exact ⟨by linarith [p2.1, p2.2, a5.1, a5.2, a6.1, a6.2], by linarith [p2.1, p2.2, a5.1, a5.2, a6.1, a6.2]⟩
+    have h2 := hx.le.trans (Finset.card_le_card h1)
+    have h3 : g x = (((T0 ×ˢ T0).filter fun q => x ∈ J q).card : ℝ≥0∞) := by
+      simp only [g, Set.indicator_apply]
+      rw [Finset.sum_ite]; simp
+    rw [h3]; exact_mod_cast h2
+  have hmk := mul_meas_ge_le_lintegral (μ := volume) hg (M0 : ℝ≥0∞)
+  have hM0 : (M0 : ℝ≥0∞) ≠ 0 := by exact_mod_cast (by omega : M0 ≠ 0)
+  refine (measure_mono hsub).trans ?_
+  have hM0r : (0 : ℝ) < M0 := by exact_mod_cast hM
+  rw [ENNReal.ofReal_div_of_pos hM0r, ENNReal.ofReal_natCast,
+    ENNReal.le_div_iff_mul_le (Or.inl hM0) (Or.inl (ENNReal.natCast_ne_top _)), mul_comm]
+  refine hmk.trans (le_of_eq ?_)
+  rw [hgi, show (32 : ℝ) * ((k : ℝ) ^ 2 * l ^ 2 * T0.card ^ 2) = ((T0.card ^ 2 : ℕ) : ℝ) * (32 * ρ) by
+    rw [hρ]; push_cast; ring, ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast]
+
+lemma glob (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) :
+    ∃ C : ℝ, 0 < C ∧ ∀ (F T0 L : Finset ℕ) (k l : ℕ) (_ : Blk F T0 L k l (7 * M0))
+      (c s : ℝ) (_ : |c| ≤ 1) (_ : |s| ≤ 1) (_ : Gen k l (7 * M0) η c s),
+      volume {x : ℝ | ∃ p ∈ F ×ˢ F, |vl c s p - x| ≤ 2} ≤
+      ENNReal.ofReal (32 * (k ^ 2 * l ^ 2 * T0.card ^ 2) / M0 +
+        C * ∫ y, (Ef c s F y - Ef c s F (y + c)) ^ 2) := by
+  obtain ⟨κ, hκ, hloc⟩ := loc M0 hM η hη hη1
+  set ν := 7 * M0 with hν
+  set H : ℝ := 4 * (ν : ℝ) ^ 2 + 10 with hH
+  have hH0 : 0 < H := by positivity
+  have hν0 : (0 : ℝ) < ν := by exact_mod_cast (by omega : 0 < ν)
+  refine ⟨2 * H * (ν ^ 2 * (ν ^ 2) ^ 2) / κ, by positivity, ?_⟩
+  intro F T0 L k l h c s hc hs hg
+  set Dc := ∫ y, (Ef c s F y - Ef c s F (y + c)) ^ 2 with hDc
+  have hD0 : 0 ≤ Dc := integral_nonneg fun y => sq_nonneg _
+  let q : ℝ → ℝ := fun y => ∑ a ∈ Finset.range (ν ^ 2),
+          (Ef c s F y - Ef c s F (y + ((a + 1 : ℕ) : ℝ) * c)) ^ 2
+  have hq : Continuous q := by
+    have := Ef_cont c s F
+    fun_prop
+  have hqi : ∫⁻ y, ENNReal.ofReal (q y) ≤ ENNReal.ofReal ((ν ^ 2 * (ν ^ 2) ^ 2) * Dc) := by
+    rw [← ofReal_integral_eq_lintegral_ofReal (integrable_finsetSum _ fun a _ => D_int c s hc hs F _)
+      (Eventually.of_forall fun y => Finset.sum_nonneg fun a _ => sq_nonneg _)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [integral_finsetSum _ fun a _ => D_int c s hc hs F _]
+    refine (Finset.sum_le_card_nsmul _ _ (((ν : ℝ) ^ 2) ^ 2 * Dc) fun a ha => ?_).trans (le_of_eq ?_)
+    · refine (shift_int c s hc hs F (a + 1)).trans ?_
+      have : ((a + 1 : ℕ) : ℝ) ≤ ν ^ 2 := by exact_mod_cast Finset.mem_range.1 ha
+      gcongr
+    · simp; ring
+  obtain ⟨t1, t2⟩ := tonelli (fun y => ENNReal.ofReal (q y)) (hq.measurable.ennreal_ofReal) H
+  have hmk := mul_meas_ge_le_lintegral (μ := volume) t1 (ENNReal.ofReal κ)
+  rw [t2] at hmk
+  have hsub : {x : ℝ | ∃ p ∈ F ×ˢ F, |vl c s p - x| ≤ 2} ⊆
+      {x : ℝ | M0 < ((near c s F (4 * ν ^ 2 + 10) x).image (cls k l)).card} ∪
+      {x | ENNReal.ofReal κ ≤ ∫⁻ y in Set.Icc (x - H) (x + H), ENNReal.ofReal (q y)} := by
+    rintro x ⟨p, hp, hpx⟩
+    by_cases hx : M0 < ((near c s F (4 * ν ^ 2 + 10) x).image (cls k l)).card
+    · exact Or.inl hx
+    · exact Or.inr (hloc ν rfl F T0 L k l h c s hc hs hg x (not_lt.1 hx) p hp hpx)
+  refine (measure_mono hsub).trans ((measure_union_le _ _).trans ?_)
+  rw [ENNReal.ofReal_add (by positivity) (by positivity)]
+  refine add_le_add (crowd h hM hc hs) ?_
+  have hκ0 : ENNReal.ofReal κ ≠ 0 := by simpa using hκ
+  rw [show 2 * H * ((ν : ℝ) ^ 2 * (ν ^ 2) ^ 2) / κ * Dc = (2 * H * (((ν : ℝ) ^ 2 * (ν ^ 2) ^ 2) * Dc)) / κ by ring,
+    ENNReal.ofReal_div_of_pos hκ, ENNReal.le_div_iff_mul_le (Or.inl hκ0) (Or.inl ENNReal.ofReal_ne_top),
+    mul_comm, ENNReal.ofReal_mul (by positivity)]
+  exact hmk.trans (by gcongr)
+
+lemma sublevel (u v m η : ℝ) (hm : 0 < m) (hη : 0 < η) (h : m ^ 2 ≤ u ^ 2 + v ^ 2) :
+    volume {θ ∈ Set.Icc 0 Real.pi | |u * Real.cos θ + v * Real.sin θ| ≤ η} ≤
+      ENNReal.ofReal (4 * Real.pi * η / m) := by
+  have hπ := Real.pi_pos
+  set z : ℂ := ⟨v, u⟩ with hz
+  set φ := Complex.arg z with hφ
+  set r := ‖z‖ with hr
+  have hrr : r ^ 2 = v ^ 2 + u ^ 2 := by
+    rw [hr, Complex.sq_norm, Complex.normSq_apply]; simp [hz, sq]
+  have hmr : m ≤ r := by
+    refine le_of_sq_le_sq ?_ (norm_nonneg _)
+    rw [hrr]; linarith
+  have hv : r * Real.cos φ = v := Complex.norm_mul_cos_arg z
+  have hu : r * Real.sin φ = u := Complex.norm_mul_sin_arg z
+  have hsub : {θ ∈ Set.Icc 0 Real.pi | |u * Real.cos θ + v * Real.sin θ| ≤ η} ⊆
+      ⋃ j ∈ Finset.Icc (-1 : ℤ) 2, Set.Icc (j * Real.pi - φ - Real.pi / 2 * (η / m))
+        (j * Real.pi - φ + Real.pi / 2 * (η / m)) := by
+    rintro θ ⟨⟨h0, h1⟩, h2⟩
+    have e : u * Real.cos θ + v * Real.sin θ = r * Real.sin (θ + φ) := by
+      rw [Real.sin_add, ← hu, ← hv]; ring
+    rw [e, abs_mul, abs_of_nonneg (norm_nonneg _)] at h2
+    have h3 : |Real.sin (θ + φ)| ≤ η / m := by
+      rw [le_div_iff₀ hm]
+      nlinarith [abs_nonneg (Real.sin (θ + φ))]
+    set j := round ((θ + φ) / Real.pi) with hj
+    have a1 := abs_sub_round ((θ + φ) / Real.pi)
+    rw [← hj] at a1
+    have a2 : |θ + φ - j * Real.pi| ≤ Real.pi / 2 := by
+      rw [show θ + φ - j * Real.pi = ((θ + φ) / Real.pi - j) * Real.pi by field_simp, abs_mul,
+        abs_of_pos hπ]
+      nlinarith
+    have a3 := Real.mul_abs_le_abs_sin a2
+    rw [Real.sin_sub_int_mul_pi, abs_mul, abs_zpow, abs_neg, abs_one, one_zpow, one_mul] at a3
+    have a4 : |θ + φ - j * Real.pi| ≤ Real.pi / 2 * (η / m) := by
+      have : |θ + φ - j * Real.pi| = Real.pi / 2 * (2 / Real.pi * |θ + φ - j * Real.pi|) := by
+        field_simp
+      rw [this]
+      gcongr
+      exact a3.trans h3
+    have p1 := Complex.neg_pi_lt_arg z
+    have p2 := Complex.arg_le_pi z
+    rw [← hφ] at p1 p2
+    rw [abs_le] at a2 a4
+    have j1 : (-2 : ℝ) < j := by
+      by_contra hh
+      have := mul_le_mul_of_nonneg_right (not_lt.1 hh) hπ.le
+      linarith [a2.1, a2.2]
+    have j2 : (j : ℝ) < 3 := by
+      by_contra hh
+      have := mul_le_mul_of_nonneg_right (not_lt.1 hh) hπ.le
+      linarith [a2.1, a2.2]
+    have j3 : -2 < j := by exact_mod_cast j1
+    have j4 : j < 3 := by exact_mod_cast j2
+    refine Set.mem_biUnion (x := j) (by simp; omega) ⟨by linarith [a4.1], by linarith [a4.2]⟩
+  refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans ?_)
+  have : ∀ j ∈ Finset.Icc (-1 : ℤ) 2, volume (Set.Icc (j * Real.pi - φ - Real.pi / 2 * (η / m))
+        (j * Real.pi - φ + Real.pi / 2 * (η / m))) = ENNReal.ofReal (Real.pi * (η / m)) := by
+    intro j _
+    rw [Real.volume_Icc]; congr 1; ring
+  rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul]
+  have hc : (Finset.Icc (-1 : ℤ) 2).card = 4 := by decide
+  rw [hc, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (by positivity)]
+  refine le_of_eq ?_
+  congr 1; push_cast; ring
+
+/-- constant in the measure bound for non-generic directions -/
+noncomputable def Cb (ν : ℕ) : ℝ :=
+  (4 * ν ^ 2 + 1) ^ 2 * (4 * Real.pi + 128 * Real.pi * ν ^ 2)
+
+lemma low_abs (w t a N : ℤ) (hN : 1 ≤ N) (hw : 1 ≤ w) (ha : |a| ≤ 2 * N) (h : w * t + a ≠ 0) :
+    w * |t| ≤ 4 * N * |w * t + a| := by
+  have h1 : 1 ≤ |w * t + a| := Int.one_le_abs h
+  have h2 : w * |t| ≤ |w * t + a| + 2 * N := by
+    calc w * |t| = |w * t| := by rw [abs_mul, abs_of_pos (by linarith : 0 < w)]
+      _ = |(w * t + a) - a| := by rw [add_sub_cancel_right]
+      _ ≤ _ := (abs_sub _ _).trans (by linarith)
+  nlinarith
+
+lemma bad (k l ν : ℕ) (hk : 2 ≤ k) (hl : 0 < l) (hν : 1 ≤ ν) (η : ℝ) (hη : 0 < η) :
+    volume {θ ∈ Set.Icc 0 Real.pi | ¬ Gen k l ν η (Real.cos θ) (Real.sin θ)} ≤
+      ENNReal.ofReal (Cb ν * η) := by
+  have hπ := Real.pi_pos
+  set N : ℤ := (ν : ℤ) ^ 2 with hN
+  have hN1 : 1 ≤ N := by rw [hN]; have : (1 : ℤ) ≤ ν := by exact_mod_cast hν
+                         nlinarith
+  have hNr : (1 : ℝ) ≤ (ν : ℝ) ^ 2 := by exact_mod_cast hN1
+  set w : ℤ := (k : ℤ) * l ^ 2 with hw
+  have hwk : (k : ℤ) ≤ w := by
+    rw [hw]
+    have : (1 : ℤ) ≤ (l : ℤ) ^ 2 := by exact_mod_cast Nat.pos_pow (n := 2) hl
+    nlinarith
+  have hw1 : 1 ≤ w := by linarith [(by exact_mod_cast hk : (2 : ℤ) ≤ k)]
+  have hw1r : (1 : ℝ) ≤ w := by exact_mod_cast hw1
+  have hwkr : (k : ℝ) ≤ w := by exact_mod_cast hwk
+  let Z : (ℤ × ℤ) → (ℤ × ℤ) → Set ℝ := fun q p => {θ ∈ Set.Icc 0 Real.pi |
+    ¬ (w * p.1 + q.1 = 0 ∧ w * p.2 + q.2 = 0) ∧
+    |((w * p.1 + q.1 : ℤ) : ℝ) * Real.cos θ + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}
+  set Q := Finset.Icc (-(2 * N)) (2 * N) ×ˢ Finset.Icc (-(2 * N)) (2 * N) with hQ
+  have hsub : {θ ∈ Set.Icc 0 Real.pi | ¬ Gen k l ν η (Real.cos θ) (Real.sin θ)} ⊆
+      ⋃ q ∈ Q, ⋃ j ∈ Finset.range k, ⋃ p ∈ (Finset.box j : Finset (ℤ × ℤ)), Z q p := by
+    rintro θ ⟨h0, h1⟩
+    unfold Gen at h1
+    push Not at h1
+    obtain ⟨a, b, α, β, ha, hb, hα, hβ, h2, h3⟩ := h1
+    simp only [Set.mem_iUnion]
+    refine ⟨(α, β), Finset.mem_product.2 ⟨Finset.mem_Icc.2 (abs_le.1 hα),
+      Finset.mem_Icc.2 (abs_le.1 hβ)⟩, max a.natAbs b.natAbs, ?_, (a, b), Int.mem_box.2 rfl, h0, ?_, h3⟩
+    · rw [Finset.mem_range]; omega
+    · rintro ⟨h4, h5⟩; exact h2 h4 h5
+  have hZ0 : ∀ q p, volume (Z q p) ≤ ENNReal.ofReal (4 * Real.pi * η) := by
+    intro q p
+    by_cases h : w * p.1 + q.1 = 0 ∧ w * p.2 + q.2 = 0
+    · have : Z q p = ∅ := by ext θ; simp [Z, h]
+      rw [this]; simp
+    · refine (measure_mono (t := {θ ∈ Set.Icc 0 Real.pi | |((w * p.1 + q.1 : ℤ) : ℝ) * Real.cos θ
+        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) fun θ hθ => ⟨hθ.1, hθ.2.2⟩).trans ?_
+      refine (sublevel _ _ 1 η one_pos hη ?_).trans (by simp)
+      have : 1 ≤ (w * p.1 + q.1) ^ 2 + (w * p.2 + q.2) ^ 2 := by
+        rcases not_and_or.1 h with h | h
+        · nlinarith [Int.one_le_abs h, sq_abs (w * p.1 + q.1), sq_nonneg (w * p.2 + q.2)]
+        · nlinarith [Int.one_le_abs h, sq_abs (w * p.2 + q.2), sq_nonneg (w * p.1 + q.1)]
+      have h2 : ((1 : ℤ) : ℝ) ≤ (((w * p.1 + q.1) ^ 2 + (w * p.2 + q.2) ^ 2 : ℤ) : ℝ) := by
+        exact_mod_cast this
+      push_cast at h2 ⊢; linarith
+  have hZj : ∀ q ∈ Q, ∀ j : ℕ, j ≠ 0 → ∀ p ∈ (Finset.box j : Finset (ℤ × ℤ)),
+      volume (Z q p) ≤ ENNReal.ofReal (16 * Real.pi * η * ν ^ 2 / (w * j)) := by
+    intro q hq j hj p hp
+    have hj1 : (1 : ℝ) ≤ j := by exact_mod_cast Nat.pos_of_ne_zero hj
+    by_cases h : w * p.1 + q.1 = 0 ∧ w * p.2 + q.2 = 0
+    · have : Z q p = ∅ := by ext θ; simp [Z, h]
+      rw [this]; simp
+    · refine (measure_mono (t := {θ ∈ Set.Icc 0 Real.pi | |((w * p.1 + q.1 : ℤ) : ℝ) * Real.cos θ
+        + ((w * p.2 + q.2 : ℤ) : ℝ) * Real.sin θ| ≤ η}) fun θ hθ => ⟨hθ.1, hθ.2.2⟩).trans ?_
+      refine (sublevel _ _ (w * j / (4 * ν ^ 2)) η (by positivity) hη ?_).trans
+        (ENNReal.ofReal_le_ofReal (le_of_eq (by field_simp; ring)))
+      rw [Finset.mem_product, Finset.mem_Icc, Finset.mem_Icc] at hq
+      have q1 := abs_le.2 hq.1
+      have q2 := abs_le.2 hq.2
+      -- the coordinate with the largest absolute value
+      have key : ∃ x : ℤ, w * j ≤ 4 * N * |x| ∧
+          x ^ 2 ≤ (w * p.1 + q.1) ^ 2 + (w * p.2 + q.2) ^ 2 := by
+        rw [Int.mem_box] at hp
+        have one : ∀ (t a : ℤ), |a| ≤ 2 * N → t.natAbs = j → w * t + a = 0 → w * j ≤ 2 * N := by
+          intro t a ha ht h0
+          have : w * |t| = |a| := by
+            rw [show a = -(w * t) by linarith, abs_neg, abs_mul, abs_of_pos (by linarith : 0 < w)]
+          rw [Int.abs_eq_natAbs t, ht] at this
+          linarith
+        have two : ∀ (t a : ℤ), |a| ≤ 2 * N → t.natAbs = j → w * t + a ≠ 0 →
+            w * j ≤ 4 * N * |w * t + a| := by
+          intro t a ha ht h0
+          have := low_abs w t a N hN1 hw1 ha h0
+          rwa [Int.abs_eq_natAbs t, ht] at this
+        have three : ∀ x : ℤ, x ≠ 0 → w * j ≤ 2 * N → w * j ≤ 4 * N * |x| := by
+          intro x hx h1
+          have := Int.one_le_abs hx
+          nlinarith
+        rcases max_choice p.1.natAbs p.2.natAbs with hm | hm
+        · rw [hm] at hp
+          by_cases h1 : w * p.1 + q.1 = 0
+          · have h2 : w * p.2 + q.2 ≠ 0 := fun h2 => h ⟨h1, h2⟩
+            exact ⟨_, three _ h2 (one _ _ q1 hp h1), by nlinarith [sq_nonneg (w * p.1 + q.1)]⟩
+          · exact ⟨_, two _ _ q1 hp h1, by nlinarith [sq_nonneg (w * p.2 + q.2)]⟩
+        · rw [hm] at hp
+          by_cases h1 : w * p.2 + q.2 = 0
+          · have h2 : w * p.1 + q.1 ≠ 0 := fun h2 => h ⟨h2, h1⟩
+            exact ⟨_, three _ h2 (one _ _ q2 hp h1), by nlinarith [sq_nonneg (w * p.2 + q.2)]⟩
+          · exact ⟨_, two _ _ q2 hp h1, by nlinarith [sq_nonneg (w * p.1 + q.1)]⟩
+      obtain ⟨x, hx1, hx2⟩ := key
+      have hx1r : (w : ℝ) * j ≤ 4 * ν ^ 2 * |(x : ℝ)| := by
+        have : ((w * j : ℤ) : ℝ) ≤ ((4 * N * |x| : ℤ) : ℝ) := by exact_mod_cast hx1
+        rw [hN] at this; push_cast at this; exact this
+      have hx2r : (x : ℝ) ^ 2 ≤ ((w * p.1 + q.1 : ℤ) : ℝ) ^ 2 + ((w * p.2 + q.2 : ℤ) : ℝ) ^ 2 := by
+        exact_mod_cast hx2
+      refine le_trans ?_ hx2r
+      rw [← sq_abs (x : ℝ)]
+      refine pow_le_pow_left₀ (by positivity) ?_ 2
+      rw [div_le_iff₀ (by positivity)]; linarith
+  have hbox : ∀ q ∈ Q, ∀ j ∈ Finset.range k,
+      volume (⋃ p ∈ (Finset.box j : Finset (ℤ × ℤ)), Z q p) ≤
+      ENNReal.ofReal ((if j = 0 then 4 * Real.pi * η else 0) + 128 * Real.pi * η * ν ^ 2 / w) := by
+    intro q hq j _
+    refine (measure_biUnion_finset_le _ _).trans ?_
+    have hpos : 0 ≤ 128 * Real.pi * η * ν ^ 2 / w := by positivity
+    by_cases hj : j = 0
+    · subst hj
+      rw [Finset.box_zero, Finset.sum_singleton, if_pos rfl]
+      exact (hZ0 _ _).trans (ENNReal.ofReal_le_ofReal (by linarith))
+    · refine (Finset.sum_le_card_nsmul _ _ _ (hZj q hq j hj)).trans ?_
+      rw [Int.card_box hj, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+        ← ENNReal.ofReal_mul (Nat.cast_nonneg _), if_neg hj, zero_add]
+      refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
+      have : (j : ℝ) ≠ 0 := by exact_mod_cast hj
+      push_cast; field_simp; ring
+  have hq : ∀ q ∈ Q, volume (⋃ j ∈ Finset.range k, ⋃ p ∈ (Finset.box j : Finset (ℤ × ℤ)), Z q p) ≤
+      ENNReal.ofReal ((4 * Real.pi + 128 * Real.pi * ν ^ 2) * η) := by
+    intro q hq
+    refine (measure_biUnion_finset_le _ _).trans ((Finset.sum_le_sum (hbox q hq)).trans ?_)
+    rw [← ENNReal.ofReal_sum_of_nonneg (fun j _ => by split_ifs <;> positivity)]
+    refine ENNReal.ofReal_le_ofReal ?_
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq' , Finset.sum_const, Finset.card_range,
+      if_pos (Finset.mem_range.2 (by omega)), nsmul_eq_mul]
+    have : (k : ℝ) * (128 * Real.pi * η * ν ^ 2 / w) ≤ 128 * Real.pi * η * ν ^ 2 := by
+      rw [← mul_div_assoc, div_le_iff₀ (by positivity), mul_comm]
+      gcongr
+    linarith
+  refine (measure_mono hsub).trans ((measure_biUnion_finset_le _ _).trans
+    ((Finset.sum_le_card_nsmul _ _ _ hq).trans ?_))
+  have hQc : Q.card = (4 * ν ^ 2 + 1) ^ 2 := by
+    rw [hQ, Finset.card_product, Int.card_Icc, ← sq]
+    congr 1
+    rw [hN]; zify; rw [Int.toNat_of_nonneg (by nlinarith)]; ring
+  rw [hQc, nsmul_eq_mul, ← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)]
+  refine ENNReal.ofReal_le_ofReal (le_of_eq ?_)
+  unfold Cb; push_cast; ring
 
 end Swarm

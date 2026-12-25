@@ -9,6 +9,7 @@ lemma G_near (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) (H x
   rw [abs_sub_comm (vl c s p) y] at h2
   linarith
 
+set_option maxHeartbeats 1000000 in
 lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1) :
     ∃ κ : ℝ, 0 < κ ∧ ∀ (ν : ℕ), ν = 7 * M0 → ∀ (F T0 L : Finset ℕ) (k l : ℕ) (_ : Blk F T0 L k l ν)
       (c s : ℝ) (_ : |c| ≤ 1) (_ : |s| ≤ 1) (_ : Gen k l ν η c s) (x : ℝ)
@@ -52,7 +53,7 @@ lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
       (by rw [abs_one]; have : (1 : ℤ) ≤ N := by exact_mod_cast (by omega : 1 ≤ N)
           nlinarith) (by simp)
     simpa using this
-  have hcs1 : |c * s| ≤ 1 := by rw [abs_mul]; exact mul_le_one₀ hc (abs_nonneg _) hs
+  have hcs1 : |c * s| ≤ 1 := by rw [abs_mul]; nlinarith [abs_nonneg c, abs_nonneg s]
   have hcs2 : η ^ 2 ≤ |c * s| := by rw [abs_mul, sq]; gcongr
   have hcs0 : 0 < |c * s| := lt_of_lt_of_le (by positivity) hcs2
   set v : ℝ := ((a + 1 : ℕ) : ℝ) * c with hv
@@ -112,7 +113,6 @@ lemma loc (M0 : ℕ) (hM : 1 ≤ M0) (η : ℝ) (hη : 0 < η) (hη1 : η ≤ 1)
     refine le_trans ?_ (Finset.single_le_sum (f := fun a : ℕ =>
       (Ef c s F y - Ef c s F (y + ((a + 1 : ℕ) : ℝ) * c)) ^ 2) (fun _ _ => sq_nonneg _)
       (Finset.mem_range.2 ha))
-    simp only
     rw [← hv]
     have hyy : |y - y0| ≤ δ2 := by rw [abs_le]; constructor <;> linarith [hy.1, hy.2]
     have hh := sq_nonneg (N : ℝ)

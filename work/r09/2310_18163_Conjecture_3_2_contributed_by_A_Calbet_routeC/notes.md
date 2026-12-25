@@ -5,3 +5,8 @@ Unreviewed notes (route C)
    M_ij = coefficient of (complement of B_j) in D(A_i) is nonzero iff A_i cap B_j is an edge; so M is triangular and
    |I| <= rank D_a <= C(n,a-2) - rank D_(a-2) = C(n,a-2)-C(n,a-4)+C(n,a-6)-... = N(a,b) (when D is exact in low degrees).
    OPEN: the generic projection for larger ground sets (omega does not descend).
+3. Skew version is false for a=b=4 on 7 points (15 > 14), so a purely triangular argument cannot work for large ground sets.
+4. Bernoulli(p) version is true and easy: for R random, events {A_i in R, B_i-C_i out} and {A_i-C_i in R, B_i out} are 2|I| disjoint events,
+   so sum_i p^(a_i-2) q^(b_i-2) <= 1/(p^2+q^2) = 1/(1-2pq). Equality structures = partitions of the cube into paired subcubes (11<->00 flip on C_i).
+   For such a structure F(x,y)=sum x^(k_i-2) y^(l_i-2) = 1/(1-2xy) + (1-x-y) g(x,y) and the count at (a,b) is N(a,b)+g_(a-2,b-2):
+   a counterexample = structure with a positive coefficient in g.
