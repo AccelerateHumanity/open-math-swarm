@@ -660,7 +660,6 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
       · have v := (single_sgn i l m s1).1
         rw [s2] at v; push_cast at v hε
         rw [v, hε]
-        push_cast at u2
         have u3 : ((T (r i1) l : ℝ) * T (r i1) m) * ((T (r i1) l : ℝ) * T (r i1) m) = 1 := by
           rw [hε] at u2; exact u2
         linear_combination (-(cf i * g i l)) * u3)
@@ -1143,7 +1142,8 @@ lemma affine_ver (f : E 3 →ᵃ[ℝ] E 3) (x : E 3) (k : Fin 3) :
     rw [hf x]
     conv_lhs => rw [hx]
     simp [map_sum]
-  rw [h1, Fin.sum_univ_succ]
+  rw [h1]
+  conv_rhs => rw [Fin.sum_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ, ver_zero, ver_succ]
   have h2 : ∑ l, x l * f (bas l) k = ∑ l, x l * f.linear (bas l) k + (∑ l, x l) * f 0 k := by
     rw [Finset.sum_mul, ← Finset.sum_add_distrib]
