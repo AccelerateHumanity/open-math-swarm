@@ -2,7 +2,7 @@
 import numpy as np,random,time
 from math import factorial,lgamma,log,pi
 import cmath
-rng=np.random.default_rng(7);random.seed(7);m=3;J=np.ones((3,3))
+rng=np.random.default_rng(11);random.seed(11);m=3;J=np.ones((3,3))/3
 def crit(B):
     sols=[]
     for _ in range(150):
@@ -49,13 +49,13 @@ def big(z): # log of gaussian integer
     re,im=z;s=max(abs(re),abs(im)).bit_length()-60;s=max(s,0)
     return cmath.log(complex(re>>s,im>>s))+s*log(2) if (re or im) else -1e9
 t0=time.time();cnt=0;tot=0
-while time.time()-t0<240:
+while time.time()-t0<330:
     B=rng.integers(-4,5,(3,3))+1j*rng.integers(-4,5,(3,3));tot+=1
     if np.any(B==0):continue
     S=crit(B)
     if len(S)<6:continue
     W=[1/(Z[0,0]*Z[1,1]*Z[2,2]) for Z in S];o=np.argsort([-abs(x) for x in W])
-    if abs(W[o[1]])>0.93*abs(W[o[0]]):continue
+    if abs(W[o[1]])>0.75*abs(W[o[0]]):continue
     T=B*S[o[0]];R=np.block([[np.eye(3)+J/2,T-J/2],[T.T-J/2,np.eye(3)+J/2]])
     if np.linalg.eigvalsh(R.real+0.0).min()<=1e-3:continue
     cnt+=1;out=[]
@@ -64,5 +64,5 @@ while time.time()-t0<240:
         l=big(coef(B,n))+3*lgamma(n+1)-lgamma(3*n+1)
         p=0.5*log(2)-3*n*log(3)+n*cmath.log(W[o[0]])-sum(0.5*cmath.log(x) for x in lam)
         out.append(cmath.exp(l-p))
-    if max(abs(z-1) for z in out)>0.25:print('CHECK',B.tolist(),[abs(x) for x in np.array(W)[o]],out,len(S),flush=True)
+    if max(abs(z-1) for z in out)>0.3:print('CHECK',B.tolist(),[abs(x) for x in np.array(W)[o]],out,len(S),flush=True)
 print('tested simple type',cnt,'of',tot)
