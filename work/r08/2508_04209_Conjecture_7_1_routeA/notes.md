@@ -8,3 +8,7 @@ LP dual form (numerically true, 0 = max): for every projection P (rank k,P1=0), 
  sum_{i<j}(P_ii+P_jj-2P_ij-1-(theta_i+theta_j)/2)_+ <= (1/2)[k(t+1)+r(k-t)-t sum theta].
 KEY GUESS (numerically true, tight): write P=P0+P1, P0 = projection on {x in Im P : x_H=0} (rank m>=k-r), theta=diag P0. Then
  sum_{i<j}(P_ii+P_jj-2P_ij-1-(theta_i+theta_j)/2)_+ <= k(r+1)/2.  m=0 is Kothari-Tudose, r=0 is Lemma A. This implies Conjecture 7.1.
+P0 may be ANY subprojection of P (numerically). Idea: M''=a1+a0/2-1 satisfies the Kothari-Tudose routing inequality with N'=C-2P1-P0 (norm<=1), v=nC(phi+theta/2);
+testing x=phi=diag P1 in routing (cert2.py).
+cert4.py: routing certificate with BEST x (LP) holds numerically for M_alpha = a1+alpha*a0/2-1, alpha=0,1,2. Need explicit x. alpha=2 (K-T's own M): claim becomes
+ sum_{i<j}[(a_ij-1-(th_i+th_j)/2)_+ + |x_i-x_j| min(p_j-P_ij,1-p_i+P_ij)] <= k(r+1)/2 (x_i>=x_j).
