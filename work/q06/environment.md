@@ -8,3 +8,14 @@
   free again `prior.py` answers "no answer" for GitHub; that is not a search result.
 - A clone of the current Formal Conjectures main branch, with the pull requests named in the slice, was added by hand
   (the prompts refer to it; `setup.sh` does not make it).
+
+## Changes to the kit made here (local copy only, not on this branch)
+
+- Checker tests: all 9 cases as expected (68 seconds, two groups at once). With three groups at once the machine ran
+  out of memory and two good cases failed for that reason; a full check can need 8 GB. So `leancheck.py` now runs one
+  full check at a time (two quick probes besides), and `run.py` two computations at a time instead of three.
+- GitHub search: 30 requests a minute are shared by all sessions of the account and were used up most of the time.
+  `prior.py` now says NOT SEARCHED at once instead of retrying, and a slow background job fills its cache.
+- New local index: all 8,451 Formal Conjectures pull request heads fetched with git (commits only, 50 MB, under a
+  minute), their commit messages in one text file; `prior.py --name` searches it by problem number, without any API.
+- `swarm.js`: two sentences about both of these in the paragraph on this machine's limits.
