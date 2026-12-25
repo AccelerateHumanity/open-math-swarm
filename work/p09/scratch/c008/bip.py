@@ -48,4 +48,4 @@ for k in (8,9):
     for T in nx.nonisomorphic_trees(k):
         a,b,s=info(T)
         if s>=min(a-b,b-1):continue
-        print(k,(a,b,s),sorted(T.edges),{(m,n):r for m in range(b,8) for n in range(m,9) for r in [test(T,m,n,8)] if r and r!='ok'},flush=True)
+        print(k,(a,b,s),sorted(T.edges),{(m,n):r for m in range(b,7) for n in range(m,8) for r in [test(T,m,n,3)] if r and r!='ok'},flush=True)
