@@ -15,3 +15,4 @@
 ## After ten minutes
 
 - Eight agents run at once (the scheduler cap in `cloud/swarm.js`). Load average 3 to 7.5 on 4 CPUs after 15 minutes (Lean runs and computations share the CPUs); memory not limiting (1 to 2 GB in use).
+- Workflow: 46 agents, about 57 minutes, no errors; every one of the 40 problem files has a result.
