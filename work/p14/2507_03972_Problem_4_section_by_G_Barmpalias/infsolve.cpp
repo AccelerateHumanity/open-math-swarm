@@ -38,4 +38,5 @@ bool win(const string& s0,int d){
   memo[key]=res; return res;
 }
 int main(int argc,char**argv){ K=atoi(argv[1]); E=atoi(argv[2]); int D=atoi(argv[3]);
-  for(int d=1; d<=D; d++){ bool r=win(string(1,1),d); printf("k=%d E=%d depth=%d P1wins=%d states=%zu\n",K,E,d,(int)r,memo.size()); fflush(stdout); if(r) break; } }
+  string st; for(int a=4;a<argc;a++) st.push_back((char)atoi(argv[a])); if(st.empty()) st=string(1,1);
+  for(int d=1; d<=D; d++){ bool r=win(st,d); printf("k=%d E=%d depth=%d P1wins=%d states=%zu\n",K,E,d,(int)r,memo.size()); fflush(stdout); if(r) break; } }

@@ -41,4 +41,4 @@ def disc(S, M):
         z.append(max((s - z[h - s] for s in S if s <= h), default=0))
         if z[h] != o[h][0] - o[h][1]: return h
 from itertools import combinations
-print("first |S|=3 discrepancies:", [(S, disc(S, 300)) for S in combinations(range(1, 9), 3) if disc(S, 300) is not None][:5])
+print("first |S|=3 discrepancies:", [(S, disc(S, 300)) for S in combinations(range(1, 21), 3) if disc(S, 300) is not None][:5])
