@@ -28,3 +28,7 @@ ns=[100,200,400,800,1600,3200,5000]
 A=np.array([[1]+[np.log(n)**j/n for j in range(3)]+[np.log(n)**j/n**2 for j in range(3)] for n in ns],float)
 y=np.array([float((a[n]+1/L(2*n+1))*L(n)**2-np.log(L(n))/pi2) for n in ns])
 print("fit C, then 1/n*(1,log,log2):",np.linalg.solve(A,y))
+print("test: alpha_{n-1} = -1/(2n+1+4*S_n); S_n - log(n)/pi^2 - C_lin, scaled by n and n/log n")
+for n in [100,400,1600,5000]:
+    S=float((-1/a[n]-(2*n+1))/4-np.log(L(n))/pi2)-0.08225251457
+    print(n,S,S*n,S*n/np.log(n))

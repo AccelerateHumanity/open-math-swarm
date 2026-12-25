@@ -10,3 +10,13 @@
   It needs `$HOME/.elan/bin` on the PATH; without it the script stops with "No such file or directory: lake".
 - Workflow tool available. The script starts at most 8 agents at once.
 - Pushing to the branch `cloud/p08` works.
+
+## Change made to this session's copy of the kit
+
+`cloud/prior.py` (not pushed: only `work/p08/` is saved to the branch). The script expects GitHub's GraphQL
+search, which this environment refuses, and then fell back to REST search with 0.5 s between calls. REST
+search allows 30 requests a minute for the whole account, probably shared with the other sessions, so many
+searches failed. Now: no GraphQL attempt, 3 s between REST requests, and after a limit error all GitHub
+searches here pause for a minute and answer "NOT SEARCHED, run this again" instead of hammering.
+
+Consequence: scouts that ran before 07:52 UTC have incomplete GitHub searches; they say so in `status_check`.

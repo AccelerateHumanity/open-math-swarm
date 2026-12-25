@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 29 (prob:rectangles); catalogue 2611.21947-29",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Notation: E^n is Euclidean n-space, C^n the convex bodies (compact, nonempty interior) in E^n, M^n the centrally symmetric ones, T a simplex. K^n is the class of rectangular parallelotopes (boxes with pairwise orthogonal edge directions, any orientation) in E^n. For a class D put d^class_BM(C,D) = inf{lambda : D in the class, h_lambda a homothety of ratio lambda>0, D subset C subset h_lambda(D)}. Question: Does the bound from Theorem 31 (d^class_BM(C,K^2) <= 2 for every C in C^2) generalize to d^class_BM(C,K^n) <= n, valid for every dimension n and for every C in C^n?",
+   "known": "n=2 true (Lassak 1993), sharp for the triangle. For every n there are SIMILAR, not nec. homothetic, rectangular boxes P1 subset C subset P2 with ratio <= n (Makeev, who asked the same question). For non-rectangular parallelotopes ratio n is a theorem (Chakerian-Stein; Lassak).",
+   "why": "Answer appears to be NO already for n=3 and a tetrahedron. Sketch: fix an orthonormal frame e_i, let w_i be the width of the simplex T in direction e_i and d_i its longest chord in that direction. A box with sides b_i has a translate in T iff sum b_i/d_i <= 1, so the best ratio for the frame is sum w_i/d_i. Each term is >= 1, so ratio 3 forces w_i=d_i for all i, i.e. three pairwise orthogonal double normals (chords with both perpendicular end planes supporting). A tetrahedron has finitely many double normals generically: some edges, vertex-edge and vertex-face altitudes, edge-edge common perpendiculars. The systematic orthogonal triples are flags (edge AB, altitude C to AB, altitude D to ABC); a flag at AB works iff D projects into the bounding strip rectangle of ABC, and an obtuse dihedral angle at a long edge AB kills both of its flags while the other edges fail too. Numerical minima over SO(3) (multistart): 3.25 for vertices (-4,0,0),(4,0,0),(1,2,1),(-1,-2,1); 3.297 for (-4,0,0),(4,0,0),(2,1,.5),(-2,-1,.5); 3.0 for the regular one; about half of the random tetrahedra tried exceed 3. The infimum is attained by compactness, so excluding 3 is enough. First attack: finite case list of double normals for the first tetrahedron. Scripts t1.py in work/p08/scratch/c007. The double-normal case list is not yet written out.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Searches for boxes, homothetic, ratio n, tetrahedron, Makeev, Lassak: no solution found; the survey of November 2026 lists it as open.",
+   "tractability": 9,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 15; catalogue 2611.21947-15",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Notation: E^n is Euclidean n-space, C^n the convex bodies (compact, nonempty interior) in E^n, M^n the centrally symmetric ones, T a simplex. For C in C^n and M in M^n, d^ctr_BM(C,M) = inf{lambda : M subset a(C) subset h_lambda(M)}, a affine, h_lambda the homothety of positive ratio lambda whose center is the center of M. For M in M^n put xi_M = sup{d^ctr_BM(C,M) : C in C^n}. Question: Is it true that xi_M = 3 for every M in M^3?",
+   "known": "Stated as a conjecture by Lassak. In the plane 2 <= xi_M <= sqrt2+1 and the M with xi_M=2 are described. General upper bound 2n-1. For n+1 a Hadamard number and M a cube or cross-polytope, d^ctr(T,M)=n.",
+   "why": "Answer appears to be NO, with C a simplex. Lemma (derived here): d^ctr(T,M) >= n, and equality holds iff T can be placed with M subset T, centroid 0, vertices n*w_j, where all w_j lie on the boundary of M and the functionals y_j with y_j(w_j)=1, y_j(w_k)=-1/n (k != j) have norm 1 (sum of c_j=1 and 1 = c_j+<u_j,v_j> <= (n+1)c_j force all equalities). For n=3 this is 12 conditions on 9 parameters, so a generic M should fail. Numerics (SLSQP, multistart, best values repeated): M = conv(+-e1,+-e2,+-e3,+-(2,2,2)) gives 3.2039; (2,3,3) gives 3.1613; (3,3,3) gives 3.1712; random symmetric polytopes give 3.02 to 3.15 in about half of the cases; cube, octahedron, icosahedron give 3.000. First attack: for M = conv(+-e_i,+-(2,2,2)), 4 vertex pairs and 12 facets, enumerate which facets carry the w_j and show the equality system has no solution; the infimum is attained, so this gives xi_M > 3. A rational Farkas certificate per case would also suit Lean. The same body answers the 'at least' parts of Problems 14 and 18.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Searches for center Banach-Mazur distance, capability, Lassak, dimension three: nothing found that settles it.",
+   "tractability": 9,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 14 (center), the 'at the very least' part; catalogue 2611.21947-14",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Notation: E^n is Euclidean n-space, C^n the convex bodies (compact, nonempty interior) in E^n, M^n the centrally symmetric ones, T a simplex. d^ctr_BM(C,M) = inf{lambda : M subset a(C) subset h_lambda(M)}, a affine, h_lambda with center at the center of M. Problem: Given n >= 3, find max{d^ctr_BM(C,M) : C in C^n, M in M^n}. At the very least, prove an upper estimate better than 2n-1 or a lower estimate better than n.",
+   "known": "n=2: the maximum is sqrt2+1 (Lassak), for triangle and parallelogram. Upper bound 2n-1 for all n; d^ctr(T,M)=d^ctr(T,polar of M).",
+   "why": "The lower estimate better than n looks settled for n=3 by the simplex and M = conv(+-e1,+-e2,+-e3,+-(2,2,2)): numerically 3.204 (see Problem 15 for the equality lemma). For n=4 the simplex and the cube give numerically 4.1249 in my run. For all n>=3 one needs a symmetric body admitting no 'perfect' simplex: try the dimension count, or an explicit family. The exact maximum is NOT within reach by this. Rating refers to the lower estimate, for every n>=3.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Nevskii and Ukhalov study S subset Q_n subset nS for the cube; a search extract of their 2017 paper says existence for even n>=4 was open then. I did not open those papers: check whether a later one already gives xi_4>4, which would give the n=4 case.",
+   "tractability": 8,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 30 (prob:rhombi); catalogue 2611.21947-30",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Notation: E^n is Euclidean n-space, C^n the convex bodies (compact, nonempty interior) in E^n, M^n the centrally symmetric ones, T a simplex. Let R^n be the class of n-dimensional rectangular orthoplexes, i.e. the polars of rectangular parallelotopes with center at 0, and translates of such polars (convex hulls of p +- r_i e_i for an orthonormal basis e_i and r_i>0). d^class_BM(C,R^n) = inf{lambda : R in R^n, h_lambda homothety of ratio lambda>0, R subset C subset h_lambda(R)}. Question: Does the bound from Theorem 33 (d^class_BM(C,R^2) <= 2 for every C in C^2) generalize to d^class_BM(C,R^n) <= n, valid for every dimension n and for every C in C^n?",
+   "known": "n=2 true (Lassak). Not formally implied by Problem 29 or its negation.",
+   "why": "Answer appears to be NO for n=3 and a tetrahedron. With barycentric gradients u_j, R subset T iff lambda_j(c) >= m_j := max_i r_i|<u_j,e_i>|, and T subset nR+t gives 1-lambda_j(t) <= n*m_j; summing gives ratio >= n with equality only if every v_j - t is supported on the axes attaining the maximum m_j. This is a finite list of cases. Numerics (SLSQP over rotation, half-axes and centers, 60 starts): 3.000 for the regular tetrahedron, 3.250 for (-4,0,0),(4,0,0),(1,2,1),(-1,-2,1), 3.200 for (-4,0,0),(4,0,0),(2,2,1),(-2,-2,1), and all 8 random tetrahedra gave 3.14 to 3.45. The optimisation is nonconvex, so these are upper estimates of the minimum, not certified bounds. First attack: the case list by the support sets, for one of those tetrahedra; compactness as in Problem 29 (check that half-axes cannot degenerate).",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Nothing found beyond the survey.",
+   "tractability": 8,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 18, the 'at the very least' part; catalogue 2611.21947-18",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Notation: E^n is Euclidean n-space, C^n the convex bodies (compact, nonempty interior) in E^n, M^n the centrally symmetric ones, T a simplex. cen(K) is the centroid of K and d^cen_BM(C,D) = inf{lambda : C subset a(D) subset h_lambda(C), cen(C)=cen(a(D))=cen(h_lambda(C))}, a affine, h_lambda a homothety of positive ratio lambda. Problem (the paper prints C^2; C^n is meant): For n=3 (and other small values of n), determine max_{C in C^2} d^cen_BM(C,T) and max_{C,D in C^2} d^cen_BM(C,D). At the very least, find instances for which these quantities are strictly larger than n.",
+   "known": "n=2: d^cen(P,T)=5/2 for the parallelogram P. In general O(n log(1+n)). d^cen >= d^ctr for symmetric C; for the cube with n+1 Hadamard the value is n.",
+   "why": "Follows from Problem 15: for symmetric M one has d^cen(T,M) >= d^ctr(T,M), so M = conv(+-e1,+-e2,+-e3,+-(2,2,2)) with numerical d^ctr = 3.204 is an instance larger than 3 (n=3). Same attack, and it should be done together with Problem 15. The exact maxima are out of reach. Rating refers to the instances.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Problem 17 on the same distance was disproved in November 2026 (s66lem/conjectures, README and Lean file name seen, code not checked); that work does not address Problem 18.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 21 (1-infty); catalogue 2611.21947-21",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Theorem 25 (eq. (43)): sqrt(n)/sqrt2 <= d(l_1^n, l_infty^n) <= (1+sqrt2) sqrt(n) for all n, d the Banach-Mazur distance of real normed spaces. Problem: Improve the constant in the second inequality in (43).",
+   "known": "d(l_1^n,l_infty^n) <= sqrt(m)+d(l_1^{n-m},l_infty^{n-m}) for Hadamard m<=n; value 9/5 for n=3 and 2 for n=4 (Kobos-Varivoda); asymptotically (1+o(1)) sqrt(n) (Theorem 27 there). The survey itself says chasing constants should give progress.",
+   "why": "Easy improvement: iterating the inequality with d(1)=d(2)=1, d(3)=9/5 and only the classical orders b*2^a, b in {1,3,5,7}, gave max d/sqrt(n) = 1.54 for n<20000 (at 2559); with all orders 4k except 668 it gave 1.4363, attained at n=7 (sqrt4+9/5)/sqrt7 (orders above 668 were assumed there, so only the first run is close to unconditional; which orders b*2^a exist must be checked, and all n by scaling induction). Better matrices for n=5,6,7,11,15 lower it further. Natural target: the optimal constant 9/(5 sqrt3)=1.0392 from n=3, which needs good explicit matrices for small and medium n; that is much harder (I would say 2 to 3 out of 10). Rating is for an improved constant.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Web search found no improved constant for all n, only the survey, Xue (1705.01353, text only skimmed by keyword) and a paper on the complex case.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 19; catalogue 2611.21947-19",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "P is a parallelogram, P_m the affine-regular m-gon, d_BM the Banach-Mazur distance. Theorem 22 states for every j in {1,2,...}: (ii) d_BM(P,P_{8j+2}) <= (1/2) sec(2j pi/(8j+2)) + cos(2j pi/(8j+2)); (iv) d_BM(P,P_{8j+6}) <= sin((2j+2)pi/(8j+6)) csc((4j+2)pi/(8j+6)) + cos((2j+2)pi/(8j+6)). Problem: Show that the inequalities in parts (ii) and (iv) of Theorem 22 are actually equalities.",
+   "known": "(i) d_BM(P,P_{8j})=sqrt2 and (iii) d_BM(P,P_{8j+4})=sqrt2 cos(pi/(8j+4)) are proved (Lassak); d_BM(P,P_6)=3/2. Proposition 4: an optimal parallelogram is inscribed and its homothet circumscribed.",
+   "why": "Numerical minimisation over all centred parallelograms (2 parameters) agrees with the formulas to about 1e-12 for m = 10, 14, 18, 22, 26. Attack: take P=conv(+-a,+-b) with a,b on the boundary of the regular m-gon; the ratio is max over vertices of |alpha|+|beta|; by Proposition 4 it reduces to a one-parameter family on each pair of edges, then monotonicity and trigonometry uniformly in j. Laborious but elementary. Single cases such as m=10 are finite. (Affine position can be taken centred since both bodies are symmetric.)",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Search finds only Lassak 2021 (values conjectured) and the survey.",
+   "tractability": 6,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 28; catalogue 2611.21947-28",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Let C in C^n and let P subset C be a parallelotope inscribed in C (all vertices of P belong to the boundary of C). Let u_i, i=1..n, be the unit vector perpendicular to the i-th pair of parallel facets of P and w(C,u)=max_{x in C}<x,u> - min_{x in C}<x,u>. Is it true that we necessarily have sum_{i=1}^n 1/w(C,u_i) >= 1 ? NORMALISATION: as printed this is not scale invariant and fails trivially for large C; the intended statement (Lassak; Nevskii) has relative widths w(C,u_i)/w(P,u_i), i.e. P=[0,1]^n after an affine map and w_i the width of C along the i-th axis.",
+   "known": "True for n=2 (Lassak). Partial results for n=3 (Lassak 2001) and equality for all simplices with an inscribed cube (Nevskii 2011); I saw only extracts of these.",
+   "why": "Numerics support the conjecture: SLSQP over the 2n extremal points and 2^n supporting normals gives minimum 1.000000 for n=3 (150 starts) and n=4, on a large family of equality cases. New reduction: if a point x of int C has |x_i-1/2|>=1/2 for all i, then the cube vertex on its side is interior to C. So the conjecture says that n planks 0<x_i<1 with sum of relative widths <1 cannot cover int C: it follows from Bang's affine plank conjecture, and it is a theorem for centrally symmetric C by Ball's plank theorem. What is left is non-symmetric C, with the extra information [0,1]^n subset C. Try n=3 via a non-symmetric Bang lemma: signs d with |(Md)_i+t_i|>=1 for a matrix M with unit diagonal, using convexity for the freedom in M.",
+   "status_check": "Ran cloud/prior.py (arXiv number and several phrasings) and web searches with content, title and author names. The only GitHub hit that settles anything in this paper is s66lem/conjectures PR 4, on Problem 17 (pentagon-triangle centroid distance), which is a different problem. NOT COMPLETE: most GitHub phrase searches failed with rate limits; Zenodo, Palomar and Semantic Scholar are blocked here. Rerun prior.py before starting. Search shows no proof for n>=3; a 2026 note on the affine plank conjecture (arXiv 2602.20290, extract only) describes that conjecture as open.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "Batch c007 has 20 statements, all from one paper (arXiv 2611.21947, Lassak-Szarek survey); all read. Opened that paper (relevant sections 2-9), skimmed 1705.01353 by keyword, read the README of s66lem/conjectures on Problem 17. Dropped as settled: Problem 17 (disproved there) and Problem 25 (S subset Q_5 subset 5S exists though 6 is not a Hadamard number, by Nevskii-Ukhalov according to a search extract of arXiv 1709.06068; my numerics also find ratio 5.000 for n=5). Also noted, not returned: Problem 31/32, where 7/2 looks far from optimal (numerically worst about 2.118 for isosceles, 2.332 for right triangles, both at the regular pentagon; search was small and coarse)."
+}

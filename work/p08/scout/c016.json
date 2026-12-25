@@ -1,0 +1,57 @@
+{
+  "read": "Read all 20 statements in batch c016. Opened 7 papers in full or in part: 2609.14295, 2609.14167, 2609.09260, 2608.27541, 2305.17864 (Yang, broken k-diamond), 2312.10909 (Yang, finite differences), 2605.07502 (Zhong). Seen as search extracts only: about 25 results. Could not open: zenodo, Palomar, Semantic Scholar (blocked). GitHub search inside prior.py was mostly rate-limited, so not searched.",
+  "candidates": [
+    {
+      "source_id": "2609.14295",
+      "label": "Conjecture F = Yang [arXiv:2305.17864, Conjecture 6.2] (catalogue 2609.14295-06, brokenLagconj1)",
+      "title": "The Jensen--Pólya program and inequalities for arithmetic sequences",
+      "url": "https://arxiv.org/abs/2609.14295",
+      "statement": "Let Delta_k(n) be the number of broken k-diamond partitions (Andrews-Paule), with sum_{n>=0} Delta_k(n) q^n = prod_{n>=1} (1-q^{2n})(1-q^{(2k+1)n}) / ((1-q^n)^3 (1-q^{(4k+2)n})) = (-q;q)_inf / ((q;q)_inf^2 (-q^{2k+1};q^{2k+1})_inf). For r in N let L_r(a)(n) = (1/2) sum_{m=0}^{2r} (-1)^{m+r} binom(2r,m) a(n+m) a(n+2r-m). Conjecture (Yang, Conj. 6.2; restated as Conjecture F in 2609.14295): for k in {1,2} and 1<=r<=14, L_r(Delta_k)(n) >= 0 for all n >= N_{Delta_k}(r), where N_{Delta_1}(r) = 1,12,53,132,251,420,639,912,1245,1636,2091,2612,3201,3858 and N_{Delta_2}(r) = 1,10,45,106,211,354,539,774,1059,1398,1781,2240,2749,3318 (r=1,...,14). NOTE: the catalogue's generating function has (q;q)^4; the paper and Andrews-Paule have (q;q)^3, as written here.",
+      "known": "Yang proved r=2 (n>=12 resp. 10) and Turán (r=1). 2609.14295 (Thm 1.8) proves L_r(b_k)(n)>0 only for n large, with no explicit bound. Zhong (2605.07502) gives an explicit error bound for Delta_k(n) and Laguerre inequalities for large n.",
+      "why": "DISPROVED by exact integer computation. Delta_2(0..11) = 1,3,8,19,41,82,158,291,519,901,1527,2533; this was checked twice, with a log-derivative recurrence and by direct product expansion. For k=2, r=4: L_4(Delta_2)(109) = -13805633620107050665 < 0 (also L_4(105)<0), but 109 >= N_{Delta_2}(4) = 106. The true threshold is 110. For k=2, r=11: L_11(Delta_2)(n) < 0 for n = 1782, 1784, 1786, 1788, 1790, all >= 1781. The true threshold is 1791. Every other entry of both rows equals the exact minimal threshold, with no failures up to n=9000. So my convention is the paper's, and these are real counterexamples, not an index shift. The proof is a finite exact integer check that Lean can do with decide/norm_num on explicit big integers. Scripts: work/p08/scratch/c016/broken.py, broken2.py, indep.py.",
+      "status_check": "prior.py: no trackers or GitHub issues name 2609.14295; the GitHub word searches were rate-limited. WebSearch ('broken k-diamond Laguerre thresholds proof', 'Yang conjecture 6.2'): only Yang 2023, Zhong 2026 and 2609.14295, none of which notices the error. I read the table in the PDF of 2305.17864v1 (pdftotext): 106 and 1781 are printed there. I could not check the Ramanujan J. published version.",
+      "tractability": 10,
+      "interest": 3,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2609.14295",
+      "label": "Conjecture H = Yang [arXiv:2312.10909, Conjecture 5.1(1)] (catalogue 2609.14295-08, Yangconj1)",
+      "title": "The Jensen--Pólya program and inequalities for arithmetic sequences",
+      "url": "https://arxiv.org/abs/2609.14295",
+      "statement": "Let p(n) be the partition function and pbar(n) the overpartition function. Let Delta f(n) = f(n+1) - f(n) (Yang's forward difference; 2609.14295 writes the backward difference f(n)-f(n-1), which shifts indices by k). Let Delta^k = Delta(Delta^{k-1}) and L_m(a)(n) = (1/2) sum_{j=0}^{2m} (-1)^{j+m} binom(2m,j) a(n+j) a(n+2m-j). Conjecture (Yang 5.1(1); Conjecture H in 2609.14295): for 1<=m<=11 and 1<=k<=5, L_m(Delta^k p)(n) >= 0 for n >= L_p(k,m) and L_m(Delta^k pbar)(n) >= 0 for n >= L_pbar(k,m). The thresholds are Yang's Tables 1 and 2, e.g. L_p(3,4)=1767, L_p(4,5)=2346, L_pbar(1,9)=2146, L_pbar(2,8)=1859, L_pbar(2,11)=3785, L_pbar(3,6)=1126.",
+      "known": "Yang proved k=1, m<=2. 2609.14295 (Thm 1.12) proves the inequalities only for n large, with no explicit bound.",
+      "why": "DISPROVED by exact integer computation with Yang's literal forward-difference convention. For k=1 the computed minimal thresholds of Delta p agree exactly with Table 1 for every m, which confirms the convention. Counterexamples (n in Yang's indexing): L_4(Delta^3 p)(2162) < 0 vs claimed 1767 (202 failures in 1767..2162; Table 1 repeats 1767 from k=2). L_5(Delta^4 p)(3898) < 0 vs claimed 2346 (2346 repeated from k=1). L_9(Delta pbar)(2151) < 0 vs claimed 2146 (k=1, convention certain). L_8(Delta^2 pbar)(1860) < 0 vs 1859. L_11(Delta^2 pbar)(3873) < 0 vs 3785 (probably 3875 with digits swapped). L_6(Delta^3 pbar)(1129) < 0 vs 1126. With the backward convention of 2609.14295 every index grows by k, so all of these are still counterexamples, and L_4(Delta^4 pbar) also fails at 591 >= 588. The Turán (Table 5) and determinant (Tables 3-4) thresholds agree with the data up to an index shift of 1-2 that depends on the convention. That makes Conjectures G and L as written in 2609.14295 (backward difference) off by one, but those are convention-dependent and I do not claim them. Scripts: work/p08/scratch/c016/yangdiff.py, verify.py; output yang_differences_results.txt.",
+      "status_check": "prior.py: nothing names 2609.14295; the GitHub word searches were rate-limited. WebSearch for counterexamples or corrected thresholds of Yang's finite-difference conjectures: none found. I read the tables in the PDF of 2312.10909v1 (pdftotext). I could not check a published version.",
+      "tractability": 10,
+      "interest": 3,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2609.14167",
+      "label": "Conjecture 1.1(3) [Bandini-Valentino BV19a], remaining odd-dimension case (catalogue 2609.14167-01)",
+      "title": "On Decomposition of Drinfeld cusp forms of level t",
+      "url": "https://arxiv.org/abs/2609.14167",
+      "statement": "Let q be a power of an odd prime p, A=F_q[t], k in N, m in Z/(q-1) with k = 2m mod (q-1). Then S^1_{k,m}(Gamma_0(t)) = S^{1,old}_{k,m}(Gamma_0(t)) (+) S^{1,new}_{k,m}(Gamma_0(t)). (Oldforms = {f + g|(t 0;0 1)}, f,g level 1. Newforms = ker Tr ∩ ker(Tr∘W_t).) By Dalal, what remains is the case n = dim S^1_{k,m}(Gamma_0(t)) odd. Equivalent finite form (Dalal, Lemma 3.4 + Prop. 3.2): write k = 2(j+1)+(n-1)(q-1) with 0<=j<=q-2, eps=(-1)^{j+1}, eta(a,b)=binom(j+(n-a)(q-1), j+(n-b)(q-1)) mod p, T_{ab} = 1(a=b) - eta(a,b) - eps*eta(a,n+1-b) + eps*1(a=n+1-b) (an idempotent n x n matrix over F_p), c=(n+1)/2. Conjecture: det(T*diag(w^{1-c},...,w^{n-c}) - I) is a nonzero Laurent polynomial in F_p[w,w^{-1}] (here w = t^{q-1}).",
+      "known": "de Vries (2026): part (1), and part (3) when dim S(GL2) < p. Dalal: no eigenvalue -t^{k/2}, and (3) when n is even (by specialising at a root of unity). Earlier cases dim <= 2.",
+      "why": "Exact finite reformulation (above), which I checked against Dalal's matrices: T is idempotent and its rank matches dim S(GL2). Random evaluation in GF(p^e) found the determinant nonzero for every j and every odd n<40, for q in {3,5,7,9,11,13,25,27}: no counterexample. The single specialisations I tried do not work. w=-1 gives 0 in many cases. The first-order term at w=1, the compression of diag(i-c) to Im T, also vanishes mod p in many cases. The principal minor of the r largest indices (leading coefficient) is always 0. The likely attack is to find which subset S, with |S|=rank T and det T_S != 0 mod p, carries the extreme exponent sum_{i in S}(i-c), using the Lucas-theorem block structure of T. T has visible block support on residues of indices mod p-adic digits. Then show its coefficient survives. This is a real research step; I would give it 2/10 for a day.",
+      "status_check": "prior.py: nothing for 2609.14167; the GitHub word searches were rate-limited. WebSearch (Bandini Valentino conjecture oldforms newforms 2026; T_t eigenvalue t^{k/2}): only de Vries 2407.04555 and Dalal; still open.",
+      "tractability": 2,
+      "interest": 5,
+      "lean_difficulty": 9
+    },
+    {
+      "source_id": "2609.14295",
+      "label": "Conjecture K = Yang [arXiv:2305.17864, Conjecture 6.3] (catalogue 2609.14295-11, Detconj3)",
+      "title": "The Jensen--Pólya program and inequalities for arithmetic sequences",
+      "url": "https://arxiv.org/abs/2609.14295",
+      "statement": "With Delta_k(n) the broken k-diamond partition function (generating function prod (1-q^{2n})(1-q^{(2k+1)n})/((1-q^n)^3(1-q^{(4k+2)n}))), for k in {1,2} and 1<=r<=14: det(Delta_k(n-i+j))_{1<=i,j<=r} > 0 for all n >= N_{Delta_k}(r), where N_{Delta_1}(r) = 1,1,20,84,194,362,594,890,1258,1700,2218,2818,3498,4264 and N_{Delta_2}(r) = 1,1,18,72,168,308,506,762,1082,1464,1914,2436,3028,3696.",
+      "known": "Yang proved r=3 (n>=18). 2609.14295 proves positivity for n >> 1 only.",
+      "why": "No violation for n up to 9000. The check was exhaustive for r<=8 and every 7th n for r=9..14, so it is not complete. Unlike Conj. 6.2, the table seems right. A proof needs Zhong's explicit error bound (2605.07502) together with the Wang-Yang iterated determinant method for each r, plus a finite check. Doable for small r but laborious; a complete proof for all r<=14 in a day is unlikely. First step: finish the exhaustive check for r=9..14 (cheap). A sporadic failure, like the one in Conj. 6.2, would settle it negatively.",
+      "status_check": "Same searches as for Conjecture F: no later proof or disproof found.",
+      "tractability": 3,
+      "interest": 2,
+      "lean_difficulty": 7
+    }
+  ]
+}
