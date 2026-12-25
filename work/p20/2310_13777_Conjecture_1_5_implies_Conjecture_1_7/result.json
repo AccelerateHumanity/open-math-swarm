@@ -1,0 +1,18 @@
+{
+ "statement": "If n>=1, d, k are integers with n >= d(k-1)+1, then the value of the Multiple Caching Game is v_M(n,d,k) = k^d / binom(n+d-1,d). (The paper's Definition 1.3 of 'accurate' also asks v_A = the same number, for Alpern's continuous game; this follows from v_M <= v_A <= k^d/binom(n+d-1,d), Theorem 2.7 and Remark 2.6 of the paper.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Conjecture 1.5 is true. The searcher picks uniformly at random an acyclic forest with the n boxes as leaves and d labelled markers, each with exactly k children, and plays markers children first; a played marker stands for the box where its treasure was found. Counting lemma: for vertices V (|V|=N>=1), blocks i owned by beta(i) in V, sizes r_i with sum r_i + s = N, the number C of acyclic attachments p:V->blocks or none with fibre sizes r_i satisfies C*s!*prod r_i! = s*(N-1)!, independent of beta (induction: delete a vertex owning no nonempty block; Pascal recursion). It gives the number T of forests, T*s!*k!^d = s*(n+d-1)!, with s=n-d(k-1). For a fixed hiding multiset m, the attachments of boxes to treasures with fibres of size k-1 number P with P*s!*(k-1)!^d = s*(n-1)!. Each pair (naming of treasures by markers, attachment) gives a distinct forest that wins against m for every reveal rule, because each query contains exactly one nonempty box. So P(win) >= d!P/T = k^d/binom(n+d-1,d) for every m, which matches Palvolgyi's upper bound. Consequences by hand, not in Lean: (n,d,k) with n,d,k>=1 is accurate iff n>=d(k-1)+1, hence Conjecture 1.7 for positive integers, and Csoka's Conjecture 1.4 for integer k. Lean proves maximin = minimax = formula for v_M over fully adaptive mixed strategies; Alpern's continuous game v_A is not formalized, its inequalities are quoted from the paper. Brute force on 12 small triples confirmed the counts exactly.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2310_13777_Conjecture_1_5_666d1bd3",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7/writeup.md",
+ "next_step": "Statement review against the paper (v_M only; v_A disclosed in the docstring). Repeat the rate-limited GitHub queries and check citations, Zenodo and Palomar, which could not be opened here; then possibly contact the authors.",
+ "references": [
+  "arXiv:2310.13777 (read)",
+  "arXiv:1702.00635 (search extract only)",
+  "arXiv:1505.06984 (search extract only)"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "statement": "For all integers l>=1, s>=0 and b>=s+2: tau_s(s+2,b)=l iff C(l+s+1,l)(l+s+1)^(s+1) <= b <= C(l+s+2,l+1)(l+s+2)^(s+1)-1, where tau_s(a,b) is the least p>=0 with chi_l(K_p v K_{a,b})-chi(K_p v K_{a,b})<=s.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True. Put k=p+s+2. Counting lemma: if A_1..A_m are pairwise disjoint k-sets, C_1..C_n arbitrary k-sets and R a set of k-t forbidden colours, then at least k^(m-1)*C(t,n+1) images of systems of distinct representatives avoid R. Proof by induction on n and t: for n=0 the number is prod|A_i\\R| >= k^(m-1)*t; for n>=1 pick e in C_1\\R and split into images avoiding e (induct on t) and images B'+e with e representing C_1 (induct on n), then use Pascal's rule. With R empty, m=s+2, n=p this gives at least T(p)=C(k,p+1)k^(s+1) colour sets of size k on K_p and the small side when its lists are disjoint; if b<T(p), one of them is not a list on the b-side, so the colouring extends. If two lists on the small side share a colour, at most k-1 colours are used and the colouring extends. Together with the construction of the paper's Theorem 6, K_p v K_{s+2,b} is (p+s+2)-choosable iff b<T(p); T is monotone, so tau=l iff T(l-1)<=b<T(l). No earlier proof was found; closest is arXiv:2611.07924 (related Gravier-Maffray-Mohar conjecture, triangle-free case). Not searched: Zenodo, Palomar, Semantic Scholar (blocked), some GitHub queries (rate limit); the 2003 and 2006 originals were not read.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2403_06291_Conjecture_13_3bfca0b8",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2403_06291_Conjecture_13/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2403_06291_Conjecture_13/writeup.md",
+ "references": [
+  "arXiv:2403.06291v3",
+  "arXiv:2611.07924v1",
+  "Gravier, Maffray, Mohar, On a list-coloring problem, Discrete Math. 268 (2003), not read, cited via 2611.07924",
+  "Wu, Zhang, Extension of a list coloring problem, Appl. Math. Lett. 19 (2006), not read, cited via 2611.07924"
+ ],
+ "next_step": "Independent comparison of the Lean statement with the paper; check Gravier-Maffray-Mohar 2003 and Wu-Zhang 2006 for any overlap with the case K_p v I_{s+2}."
+}

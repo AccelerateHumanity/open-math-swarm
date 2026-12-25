@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2401_11152_Question_6_11_d739ee70",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2401.11152, Question 6.11"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2401_11152_Question_6_11_d739ee70 (4.9s)\nwarning: Swarm/Cown_arXiv_2401_11152_Question_6_11_d739ee70.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2401_11152_Question_6_11_d739ee70:irArts\nwarning: Swarm/Cown_arXiv_2401_11152_Question_6_11_d739ee70.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun n =>\\n  Exists fun T => And T.Connected (And (instLTNat.lt n 14) (GT.gt T.f₀.cast (instHAdd.hAdd (instHDiv.hDiv n.cast 2) 4)))\",\"Swarm.Triangulation4 : Nat → Type := (no value)\",\"Swarm.Triangulation4.Connected : {n : Nat} → Swarm.Triangulation4 n → Prop := fun {n} T => ∀ (s t : Fin n), Relation.EqvGen (fun a b => Exists fun i => Eq b (T.nbr a i)) s t\",\"Swarm.Triangulation4.nbr : {n : Nat} → Swarm.Triangulation4 n → Fin n → Fin 5 → Fin n := fun n self => self.1\",\"Swarm.Triangulation4.f₀ : {n : Nat} → Swarm.Triangulation4 n → Nat := fun {n} T => Nat.card T.Vertex\",\"Swarm.Triangulation4.Vertex : {n : Nat} → Swarm.Triangulation4 n → Type := fun {n} T => Quot T.VertexStep\",\"Swarm.Triangulation4.VertexStep : {n : Nat} → Swarm.Triangulation4 n → Prod (Fin n) (Fin 5) → Prod (Fin n) (Fin 5) → Prop := fun {n} T a b =>\\n  Exists fun i =>\\n    And (Ne i a.snd) (Eq b { fst := T.nbr a.fst i, snd := EquivLike.toFunLike.coe (T.perm a.fst i) a.snd })\",\"Swarm.Triangulation4.perm : {n : Nat} → Swarm.Triangulation4 n → Fin n → Fin 5 → Equiv.Perm (Fin 5) := fun n self => self.2\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun n =>\n  Exists fun T => And T.Connected (And (instLTNat.lt n 14) (GT.gt T.f₀.cast (instHAdd.hAdd (instHDiv.hDiv n.cast 2) 4)))",
+   "Swarm.Triangulation4 : Nat → Type := (no value)",
+   "Swarm.Triangulation4.Connected : {n : Nat} → Swarm.Triangulation4 n → Prop := fun {n} T => ∀ (s t : Fin n), Relation.EqvGen (fun a b => Exists fun i => Eq b (T.nbr a i)) s t",
+   "Swarm.Triangulation4.nbr : {n : Nat} → Swarm.Triangulation4 n → Fin n → Fin 5 → Fin n := fun n self => self.1",
+   "Swarm.Triangulation4.f₀ : {n : Nat} → Swarm.Triangulation4 n → Nat := fun {n} T => Nat.card T.Vertex",
+   "Swarm.Triangulation4.Vertex : {n : Nat} → Swarm.Triangulation4 n → Type := fun {n} T => Quot T.VertexStep",
+   "Swarm.Triangulation4.VertexStep : {n : Nat} → Swarm.Triangulation4 n → Prod (Fin n) (Fin 5) → Prod (Fin n) (Fin 5) → Prop := fun {n} T a b =>\n  Exists fun i =>\n    And (Ne i a.snd) (Eq b { fst := T.nbr a.fst i, snd := EquivLike.toFunLike.coe (T.perm a.fst i) a.snd })",
+   "Swarm.Triangulation4.perm : {n : Nat} → Swarm.Triangulation4 n → Fin n → Fin 5 → Equiv.Perm (Fin 5) := fun n self => self.2"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

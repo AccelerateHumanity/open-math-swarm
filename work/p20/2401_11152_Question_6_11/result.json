@@ -1,0 +1,16 @@
+{
+ "statement": "Question 6.11 of arXiv:2401.11152: there is a (closed, connected, generalised) 4-dimensional triangulation with f_0 > f_4/2 + 4 that has fewer than 14 pentachora.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is yes. Take 3 central pentachora C_0,C_1,C_2 and 9 double snapped balls B_{c,j} (c,j in {0,1,2}). In each ball glue facet 0 to 1 and facet 2 to 3; glue facet 4 of B_{c,j} to facet j of C_c; glue facet 4 of C_c to facet 3 of C_{c+1} (mod 3). All gluings preserve the order of the vertices. The vertices of every C_c fall into the classes {0,1,2} and {3,4}, which the ring gluings match up, and each ball adds one interior vertex. So f_0 = 9 + 2 = 11 > 12/2 + 4 = 10 with f_4 = 12. As the gluings preserve order, no face is identified with itself non-trivially, so it is a pseudomanifold; computed f-vector (11,25,34,30,12), with one singular edge. Accepted in Lean, with the pseudomanifold condition in a separate theorem of the same file. Extra, by exhaustive computer search and not formalized: the exact maximum of f_0 for f_4 = 2,4,...,14 is 5,6,7,8,9,11,12, so 12 pentachora is the minimum (n=2 and n=4 cross-checked by independent programs, n=6 to 14 by one program only). The brief expected a negative answer through f_0 <= (3f_4+6)/4; this example violates that bound. Prior art: none found, but PR 292637 of open-math-agents, Zenodo, Palomar and the citation index could not be opened, and one GitHub query was rate limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2401_11152_Question_6_11_d739ee70",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2401_11152_Question_6_11/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2401_11152_Question_6_11/writeup.md",
+ "next_step": "Optional: an independent second program for the minimality of 12 (n = 6, 8, 10), and a check of the example in Regina.",
+ "references": [
+  "J. Spreer, L. Tobin, Vertex Bounds in Triangulated d-Manifolds and an Application to 4-Manifold Complexity, arXiv:2401.11152v2"
+ ]
+}
