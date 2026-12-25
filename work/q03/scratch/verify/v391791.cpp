@@ -14,7 +14,7 @@ ll W(int n,int op){
     // pass 1: sizes
     u32 mask=(1u<<m)-1; ll tot=0;
     for(ll r=0;r<cnt;r++){ int s=0; for(u32 t=mask;t;t&=t-1) s+=v[__builtin_ctz(t)];
-      int sC=S-s,l=min(sC,s),p=sC&1; int k=l>=p?(l-p)/2+1:1; Q.off[r]=tot; tot+=k-1; if(tot>4000000000LL)abort();
+      int sC=S-s,p=sC&1; int k=sC<=s?(sC-p)/2+1:(s>=p?(s-p+1)/2+1:1); Q.off[r]=tot; tot+=k-1; if(tot>4000000000LL)abort();
       if(r+1<cnt){u32 c=mask&-mask,q=mask+c; mask=(((q^mask)>>2)/c)|q;} }
     Q.off[cnt]=tot; if(wide)Q.d32.resize(tot); else Q.d16.resize(tot);
     mask=(1u<<m)-1; ll lim=2LL<<m;
@@ -31,8 +31,7 @@ ll W(int n,int op){
         int need=(p+2*(k-1)+c-p2)/2+1; // entries for d up to dmax+c
         ll*z=buf+600; ll x=P.base[cr]; z[0]=x; int g=min(kk,need); u32 o=P.off[cr];
         if(pw) for(int j=1;j<g;j++) z[j]=x+=P.d32[o+j-1]; else for(int j=1;j<g;j++) z[j]=x+=P.d16[o+j-1];
-        for(int j=g;j<need;j++) z[j]=(ll)(p2+2*j)<<(m-1);
-        if(s-c==0) z[0]=(ll)p2<<(m-1);
+        for(int j=g;j<need;j++) z[j]=z[j-1]+(1LL<<m);
         // negatives: value d=p2+2j, j<0 -> -d=p2+2j', j'=-j-p2
         int nm=(c+1)/2+1; for(int j=1;j<=nm;j++) z[-j]=z[j-p2];
         const ll*u=z+(p+c-p2)/2,*t=z+(p-c-p2)/2; // exact divisions (even)
@@ -47,8 +46,7 @@ ll W(int n,int op){
   }
   // state d=op (sC=op)
   int p=op&1; ll x=P.base[0]; int k=P.off[1]-P.off[0]+1,j=(op-p)/2; 
-  if(j>=k) return (ll)op<<N;
-  for(int i=0;i<j;i++) x+=(N>=15)?P.d32[i]:P.d16[i]; return x;
+  for(int i=0;i<j;i++) x+=i>=k-1?(2LL<<N):(N>=15)?P.d32[i]:P.d16[i]; return x;
 }
 int main(int c,char**a){for(int i=0;i<40;i++){B[i][0]=1;for(int j=1;j<40;j++)B[i][j]=i?B[i-1][j-1]+B[i-1][j]:0;}
  for(int n=atoi(a[1]);n<=atoi(a[2]);n++){printf("%d:",n);for(int o=1;o<=n;o++){ll s=n*(n+1)/2;printf(" %lld",((s<<(n-1))+W(n,o))/2);fflush(stdout);}puts("");fflush(stdout);}}
