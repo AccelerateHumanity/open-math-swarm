@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2407_18152_Conjecture_17_96919751",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2407.18152, Conjecture 17"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2407_18152_Conjecture_17_96919751 (50s)\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean:201:2: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean:207:0: automatically included section variable(s) unused in theorem `Swarm.mult_irr`:\n  [Finite G]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Finite G] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean:341:34: `Module.End.mul_apply` has been deprecated: Use `mul_apply_eq_comp` instead\n\nNote: The updated constant has a different type:\n  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : Mul F} [self : IsMulApplyEqComp F]\n    (f g : F) (x : α), (f * g) x = f (g x)\ninstead of\n  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M]\n    (f g : Module.End R M) (x : M), (f * g) x = f (g x)\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.mul_apply` to `mul_apply_eq_comp x`).\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean:371:14: `Module.End.one_apply` has been deprecated: Use `one_apply_eq_self` instead\n\nNote: The updated constant has a different type:\n  ∀ {F : Type u_1} {α : outParam (Type u_2)} {inst : FunLike F α α} {inst_1 : One F} [self : IsOneApplyEqSelf F]\n    (x : α), 1 x = x\ninstead of\n  ∀ {R : Type u_1} {M : Type u_4} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : Module R M] (x : M), 1 x = x\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2407_18152_Conjecture_17_96919751:irArts\nwarning: Swarm/Cown_arXiv_2407_18152_Conjecture_17_96919751.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 2 n → IsKleinFour (Units (Swarm.RepRing (Equiv.Perm (Fin n))))\",\"Swarm.RepRing : (G : Type) → [Group G] → Type 1 := fun G [Group G] =>\\n  Ideal.instHasQuotient_1.Quotient (MonoidAlgebra Int (CategoryTheory.Skeleton (FDRep Complex G))) (Swarm.relIdeal G)\",\"Swarm.relIdeal : (G : Type) → [inst : Group G] → Ideal (MonoidAlgebra Int (CategoryTheory.Skeleton (FDRep Complex G))) := fun G [Group G] =>\\n  Ideal.span\\n    {\\n      Mem := fun x =>\\n        Exists fun V =>\\n          Exists fun W =>\\n            Eq x\\n              (instHSub.hSub\\n                (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\\n                  (CategoryTheory.toSkeleton (Swarm.dirSum V W)))\\n                (instHAdd.hAdd\\n                  (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\\n                    (CategoryTheory.toSkeleton V))\\n                  (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\\n                    (CategoryTheory.toSkeleton W)))) }\",\"Swarm.dirSum : {G : Type} → [inst : Group G] → FDRep Complex G → FDRep Complex G → FDRep Complex G := fun {G} [Group G] V W => FDRep.of (Representation.prod V.ρ W.ρ)\",\"Swarm.dirSum._proof_1 : ∀ {G : Type} [inst : Group G] (V W : FDRep Complex G), Module.Finite Complex (Prod V.V.carrier W.V.carrier) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 2 n → IsKleinFour (Units (Swarm.RepRing (Equiv.Perm (Fin n))))",
+   "Swarm.RepRing : (G : Type) → [Group G] → Type 1 := fun G [Group G] =>\n  Ideal.instHasQuotient_1.Quotient (MonoidAlgebra Int (CategoryTheory.Skeleton (FDRep Complex G))) (Swarm.relIdeal G)",
+   "Swarm.relIdeal : (G : Type) → [inst : Group G] → Ideal (MonoidAlgebra Int (CategoryTheory.Skeleton (FDRep Complex G))) := fun G [Group G] =>\n  Ideal.span\n    {\n      Mem := fun x =>\n        Exists fun V =>\n          Exists fun W =>\n            Eq x\n              (instHSub.hSub\n                (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\n                  (CategoryTheory.toSkeleton (Swarm.dirSum V W)))\n                (instHAdd.hAdd\n                  (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\n                    (CategoryTheory.toSkeleton V))\n                  (MonoidHom.instFunLike.coe (MonoidAlgebra.of Int (CategoryTheory.Skeleton (FDRep Complex G)))\n                    (CategoryTheory.toSkeleton W)))) }",
+   "Swarm.dirSum : {G : Type} → [inst : Group G] → FDRep Complex G → FDRep Complex G → FDRep Complex G := fun {G} [Group G] V W => FDRep.of (Representation.prod V.ρ W.ρ)",
+   "Swarm.dirSum._proof_1 : ∀ {G : Type} [inst : Group G] (V W : FDRep Complex G), Module.Finite Complex (Prod V.V.carrier W.V.carrier) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

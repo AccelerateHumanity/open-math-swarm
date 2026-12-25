@@ -263,7 +263,7 @@ def eqv : G ≃ ZMod 5 × ZMod 5 × ZMod 5 × Fin 12 where
 instance : Fintype G := Fintype.ofEquiv _ eqv.symm
 
 lemma card_G : Nat.card G = 1500 := by
-  rw [Nat.card_congr eqv]; simp [Nat.card_prod]
+  rw [Nat.card_congr eqv]; simp
 
 lemma forall_G {P : G → Prop} (h : ∀ x y z : Fin 5, ∀ k : Fin 12, P ⟨x, y, z, k⟩) (g : G) : P g :=
   h g.x g.y g.z g.h
@@ -295,8 +295,11 @@ lemma wit_spec : ∀ g, wit g * g = rep (cls g) * wit g :=
 lemma cls_rep : ∀ j, cls (rep j) = j := by decide +kernel
 lemma cls_inv : ∀ g : G, cls g⁻¹ = ic (cls g) :=
   forall_G (by decide +kernel)
-lemma cls_zero : ∀ g : G, cls g = 0 ↔ g = 1 :=
+lemma cls_zero' : ∀ g : G, cls g ≠ 0 ∨ g = ⟨0, 0, 0, 0⟩ :=
   forall_G (by decide +kernel)
+lemma cls_one : cls 1 = 0 := by decide +kernel
+lemma cls_zero (g : G) : cls g = 0 ↔ g = 1 :=
+  ⟨fun h => (cls_zero' g).resolve_left (fun h' => h' h), fun h => h ▸ cls_one⟩
 
 /-- elements whose conjugation action preserves the class number -/
 def good (k : G) : Prop := ∀ g, cls (k * g) = cls (g * k)
@@ -405,7 +408,7 @@ lemma G.mul_h (g k : G) : (g * k).h = hm g.h k.h := rfl
 
 /-- linear characters -/
 noncomputable def L1 (l : Fin 4) : G →* Matrix (Fin 1) (Fin 1) ℂ where
-  toFun g := fun _ _ => ph (l1 l g.h)
+  toFun g := Matrix.of fun _ _ => ph (l1 l g.h)
   map_one' := by
     ext i j
     change ph (l1 l 0) = _
@@ -416,7 +419,7 @@ noncomputable def L1 (l : Fin 4) : G →* Matrix (Fin 1) (Fin 1) ℂ where
 
 /-- representations of degree 2 -/
 noncomputable def L2 (l : Fin 2) : G →* Matrix (Fin 2) (Fin 2) ℂ where
-  toFun g := fun i j => ph (l2 l g.h i j)
+  toFun g := Matrix.of fun i j => ph (l2 l g.h i j)
   map_one' := by
     ext i j
     change ph (l2 l 0 i j) = _
@@ -434,7 +437,8 @@ lemma lT_rep (l : Fin 6) : ∃ (n : Type) (_ : Fintype n) (_ : DecidableEq n) (�
     ∀ g, (ρ g).trace = ph (lT l g.h) := by
   by_cases hl : l.val < 4
   · refine ⟨Fin 1, inferInstance, inferInstance, L1 ⟨l.val, hl⟩, fun g => ?_⟩
-    simp [lT, hl, Matrix.trace, L1]
+    simp only [lT, hl, dite_true]
+    exact Matrix.trace_fin_one _
   · refine ⟨Fin 2, inferInstance, inferInstance, L2 (Fin.ofNat 2 (l.val - 4)), fun g => ?_⟩
     simp only [lT, hl, Matrix.trace, L2, dite_false, ph_add, Fin.sum_univ_two, Matrix.diag]
     rfl
@@ -455,7 +459,7 @@ lemma oy_hm (o a b) : oy o (hm a b) = m2 a * ox o b + m3 a * oy o b := by
 
 /-- monomial representations -/
 noncomputable def Ind (o : Fin 2) : G →* Matrix (Fin 12) (Fin 12) ℂ where
-  toFun g := fun k k' => if k = hm g.h k' then p5 0 (Z5.pz (g.x * oy o k - g.y * ox o k)) else 0
+  toFun g := Matrix.of fun k k' => if k = hm g.h k' then p5 0 (Z5.pz (g.x * oy o k - g.y * ox o k)) else 0
   map_one' := by
     ext k k'
     change (if k = hm 0 k' then p5 0 (Z5.pz ((0 : ZMod 5) * oy o k - 0 * ox o k)) else 0) = _
@@ -463,7 +467,7 @@ noncomputable def Ind (o : Fin 2) : G →* Matrix (Fin 12) (Fin 12) ℂ where
   map_mul' a b := by
     ext k k'
     rw [Matrix.mul_apply, Finset.sum_eq_single (hm b.h k')]
-    · simp only [G.mul_def, hm_assoc, if_true]
+    · simp only [Matrix.of_apply, G.mul_def, hm_assoc, ite_true]
       split_ifs with h
       · rw [← p5_pz_add, h, ox_hm, oy_hm]
         congr 2
@@ -498,11 +502,11 @@ def s5 (h : Fin 12) (i j : Fin 5) : Z5 := dec (sTab / 2 ^ (4 * (25 * h.val + 5 *
 lemma s5_mul : ∀ a b i j, rsum 5 (fun k => s5 a i k * s5 b k j) = Z5.ofInt 5 * s5 (hm a b) i j := by
   decide +kernel
 lemma s5_one : ∀ i j, s5 0 i j = Z5.ofInt (if i = j then 5 else 0) := by decide +kernel
-lemma s5_twine : ∀ (h : Fin 12) (x y i k : Fin 5),
-    s5 h i k * Z5.pz ((y : ZMod 5) * ((k : ZMod 5) - x) + 3 * x * y) =
-    Z5.pz ((m2 h * x + m3 h * y) * ((i : ZMod 5) - (m0 h * x + m1 h * y))
+lemma s5_twine : ∀ (h : Fin 12) (x y i k : ZMod 5),
+    s5 h i k * Z5.pz (y * (k - x) + 3 * x * y) =
+    Z5.pz ((m2 h * x + m3 h * y) * (i - (m0 h * x + m1 h * y))
       + 3 * (m0 h * x + m1 h * y) * (m2 h * x + m3 h * y)) *
-      s5 h ((i : ZMod 5) - (m0 h * x + m1 h * y) : ZMod 5) ((k : ZMod 5) - x : ZMod 5) := by
+      s5 h (i - (m0 h * x + m1 h * y) : ZMod 5) (k - x : ZMod 5) := by
   decide +kernel
 
 /-- the matrices of the Weil representation, times 5 -/
@@ -541,24 +545,26 @@ lemma w5_mul (c : Fin 4) (a b : G) (i j : ZMod 5) :
     linear_combination (p5 c (Z5.pz (a.z + (a.y * (i - a.x) + 3 * a.x * a.y))) * p5 c (Z5.pz b.z) *
       p5 c (s5 b.h (k - b.x : ZMod 5) j)) * h
   simp only [key]
-  rw [← Finset.mul_sum, Equiv.sum_comp (Equiv.subRight b.x)
-    (fun k : ZMod 5 => p5 c (s5 a.h (i - (a * b).x : ZMod 5) k) * p5 c (s5 b.h k j)), s_mul]
+  have hs := Equiv.sum_comp (Equiv.subRight b.x)
+    (fun k : ZMod 5 => p5 c (s5 a.h (i - (a * b).x : ZMod 5) k) * p5 c (s5 b.h k j))
+  simp only [Equiv.subRight_apply] at hs
+  rw [← Finset.mul_sum, hs, s_mul]
   simp only [w5, p5_mul, G.mul_h]
   ring
 
 /-- the Weil representations -/
 noncomputable def Wl (c : Fin 4) : G →* Matrix (ZMod 5) (ZMod 5) ℂ where
-  toFun g := fun i k => (1 / 5) * p5 c (w5 g i k)
+  toFun g := Matrix.of fun i k => (1 / 5) * p5 c (w5 g i k)
   map_one' := by
     ext i k
     have h : w5 1 i k = Z5.ofInt (if i = k then 5 else 0) := by
       revert i k; decide +kernel
-    rw [h, p5_ofInt, Matrix.one_apply]; split_ifs <;> simp
+    rw [Matrix.of_apply, h, p5_ofInt, Matrix.one_apply]; split_ifs <;> simp
   map_mul' a b := by
     ext i k
     have h := w5_mul c a b i k
     rw [Matrix.mul_apply]
-    simp only [mul_mul_mul_comm, ← Finset.mul_sum, h]
+    simp only [Matrix.of_apply, mul_mul_mul_comm, ← Finset.mul_sum, h]
     ring
 
 /-- traces of `5 S(h)` divided by 5 -/
@@ -653,12 +659,12 @@ lemma orth {χ ψ : G → ℂ} (h1 : χ ∈ irrChars G) (h2 : ψ ∈ irrChars G)
   obtain ⟨V, _, rfl⟩ := h1
   obtain ⟨W, _, rfl⟩ := h2
   have hc : (Nat.card G : ℂ) = 1500 := by rw [card_G]; norm_num
-  letI : Invertible (Nat.card G : ℂ) := invertibleOfNonzero (by rw [hc]; norm_num)
+  let _ : Invertible (Nat.card G : ℂ) := invertibleOfNonzero (by rw [hc]; norm_num)
   split_ifs with h
   · have := (FDRep.simple_iff_char_is_norm_one V).1 inferInstance
     rw [← h, this, hc]
   · have := FDRep.char_orthonormal V W
-    rw [if_neg (fun ⟨i⟩ => h (FDRep.char_iso i)), hc] at this
+    rw [ite_eq_right (fun ⟨i⟩ => h (FDRep.char_iso i)), hc] at this
     simpa using this
 
 open scoped Classical in
@@ -691,7 +697,7 @@ lemma ch_inj : Function.Injective ch := by
       have := deg_pos i'
       split_ifs <;> positivity
   rw [Finset.sum_pair hne, h2] at h3
-  simp only [hik, if_true] at h3
+  simp only [hik, ite_true] at h3
   have := deg_pos i
   omega
 
@@ -702,7 +708,7 @@ lemma irr_eq : irrChars G = Set.range ch := by
     by_contra hn
     have h := reg_pair hψ
     have h0 : ∀ i, ch i ≠ ψ := fun i hi => hn ⟨i, hi⟩
-    simp only [h0, if_false, mul_zero, Finset.sum_const_zero] at h
+    simp only [h0, ite_false, mul_zero, Finset.sum_const_zero] at h
     have h1 : ψ 1 = 0 := by
       rcases mul_eq_zero.1 h.symm with h | h
       · norm_num at h

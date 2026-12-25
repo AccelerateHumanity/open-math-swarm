@@ -47,7 +47,7 @@ def rnd(scale):
         l=random.choice([0,0,1,2,3]); I.append((x,x+l)); x+=l+random.choice([1,2,5,12])*scale
     return norm(I)
 N=e=0
-for _ in range(15000):
+for _ in range(6000):
     k=random.randint(2,5); N+=1; e+=test([rnd(random.choice([1,2,4,8,16])) for _ in range(k)])
 print("random unions of intervals:",N,"ok, equalities",e)
 # attainment

@@ -1,0 +1,18 @@
+{
+ "statement": "For every n >= 2, the unit group U(R(S_n)) of the complex representation ring of S_n is isomorphic to the Klein four-group. (The paper prints 'for any n in N', which is false for n <= 1, where R = Z has two units.)",
+ "verdict": "already_solved",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "True for all n >= 2, with units exactly 1, -1, [sgn], -[sgn]. It is an immediate consequence of K. Yamauchi, On the units in a character ring, Hokkaido Math. J. 20 (1991) 477-479: the finite order units of the character ring R_K(G) are exactly +-(linear characters). That theorem was read only as quoted in R. Carman, arXiv:1611.00848; the original could not be opened. No text was found that states the S_n corollary or mentions Conjecture 17 as settled, so 'already solved' means implied by a published theorem. Self-contained proof: g is conjugate to g^k for k prime to its order, so by the Galois action characters of S_n are rational algebraic integers, hence integers. If uv=1 then u(g)v(g)=1 in Z, so u(g)=+-1 for all g; hence <u,u>=1 and u=+-chi with chi irreducible; chi(1)=1; the linear characters of S_n are 1 and sgn. The four units are distinct for n >= 2 and each squares to 1. The full proof is accepted by the Lean checker, including that the irreducible classes form a Z-basis of the ring and that there are exactly two units for n <= 1. A direct enumeration for n = 0..6 agrees. Not searched: GitHub issues (rate limit), Zenodo, Palomar, Semantic Scholar.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2407_18152_Conjecture_17_96919751",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2407_18152_Conjecture_17/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2407_18152_Conjecture_17/writeup.md",
+ "references": [
+  "J. Sun, C. Zhang, H. Zhu, arXiv:2407.18152v4, Conjecture 17",
+  "K. Yamauchi, On the units in a character ring, Hokkaido Math. J. 20 (1991), 477-479 (not opened; quoted in arXiv:1611.00848)",
+  "R. Carman, Unit groups of representation rings and their ghost rings as inflation functors, arXiv:1611.00848"
+ ],
+ "next_step": "Publish as a formalized note crediting Yamauchi, not as a new result; check Yamauchi's paper itself when it can be opened."
+}
