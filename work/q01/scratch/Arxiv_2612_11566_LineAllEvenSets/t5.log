@@ -1,0 +1,22 @@
+CONTROL A10 x generic K5: line-all-even = True 50
+perturbed control: False
+solver on control pool: FOUND 50
+planar8 gold FOUND 8
+[(534040511832504, 0, 1), (1125899906843220, 1125899906843220, 1), (1125899906843220, 1, 1), (534040511832505, 0, 1), (0, 591859395010717, 1), (1, 1125899906843220, 1), (1, 1, 1), (591859395010717, 0, 1)]
+S8 x K5 LAE True
+cone S8 K5 None FOUND 40 0.0
+cone S8 K5 38 UNSAT 6 0.1
+cone S8 t^-1..3 signed None FOUND 40 0.2
+cone S8 t^-1..3 signed 38 UNSAT 9 1.9
+cone S8 t 3 signed None FOUND 40 0.0
+cone S8 t 3 signed 38 UNSAT 7 0.2
+A10 x K5 LAE True
+cone A10 K5 None FOUND 50 0.0
+cone A10 K5 38 UNSAT 6 0.3
+cone A10 t^-1..3 signed None FOUND 50 0.3
+cone A10 t^-1..3 signed 38 UNSAT 9 7.7
+cone A10 t 3 signed None FOUND 50 0.0
+cone A10 t 3 signed 38 UNSAT 7 0.9
+3layer best (5, 14, ((0, 1),), 0, (0, 1))
+3layer best (1, 10, ((0, 1), (0, 2)), 0, (0, 4))
+3layer checked 50064 fewest odd directions (1, 10, ((0, 1), (0, 2)), 0, (0, 4))

@@ -1,0 +1,38 @@
+{
+ "problems": [
+  {
+   "file": "Paper/DeGiorgi.lean",
+   "target": "DeGiorgi.DeGiorgi_six",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.85,
+   "lean_status": "none",
+   "summary": "No new mathematics from us. A resolution is CLAIMED but we could not confirm it: OpenAI, 'A positive resolution of De Giorgi's conjecture in dimension eight' (26 Sept 2026, unrefereed preprint, github.com/openai/math), Theorem 1.1, asserts the conjecture on R^8. If that theorem is correct, this formal statement (dimension 6) is true, by the following elementary reduction. Let u be C^2 and bounded on R^6 with Lap u + u - u^3 = 0 and d_1 u > 0. The maximum principle (translate a maximizing sequence and pass to a limit; then the strong maximum principle) gives |u|<1. Put U(x,y)=u(x) on R^8 and permute coordinates so that the monotone direction is the eighth; the theorem gives U(z)=tanh((e.z-c)/sqrt 2) with |e|=1. Since U does not depend on y, the y-components of e vanish, so every nonempty level set of u is a hyperplane with direction of rank 5, exactly HasHyperplaneLevelSets. The formal statement looks faithful and we found no edge-case flaw. What we checked in the preprint's LaTeX source: we read the introduction, the strategy section, the deduction of the monotone theorem from the stable classification in R^7 (its Theorem 1.2), and the final radial section, and found no error there; that is a reading, not a line-by-line verification. We recomputed several constants of the final section (0.08327, 0.08785, 0.8197, 0.7143, 0.1973) and they agree. We did NOT read Sections 'diffuse', 'finite-density', 'reach', 'interface', 'growth', on which the stable theorem depends, nor check the cited theorems. The repository's Lean library (Dec 2026) contains partial Allen-Cahn material; it defines MonotoneRigidityEight and StableRigiditySeven only as propositions, and we found no proof of either. The repository's own README warns that unformalized results could have issues. Formal-conjectures PR 9379 (VictorLiwentao), at its current head, marks dimension 4 as solved and keeps 5 to 8 open because this proof is unrefereed. Not opened: the text and comments of issue 6915 and PRs 9379/4322 (GitHub search was rate-limited; the diff of PR 9379 was read by git), arXiv, Zenodo, the Palomar registry, and the pages of math20.org and B. Grechuk on this result. From search extracts only: arXiv 2609.21680 and 2609.30194 (dimension 4), 2509.02739, 2602.03136, 2610.08499. The searches we ran showed no independent confirmation and no refutation.",
+   "references": [
+    "https://github.com/openai/math/blob/main/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+    "https://github.com/google-deepmind/formal-conjectures/pull/9379",
+    "https://github.com/google-deepmind/formal-conjectures/issues/6915",
+    "https://arxiv.org/abs/2609.30194 (search extract only)",
+    "https://arxiv.org/abs/2609.21680 (search extract only)"
+   ],
+   "next_step": "Have an expert referee the preprint, starting with the unread sections (finite-density, reach, interface, growth), or wait for independent confirmation or a Lean proof. If it is confirmed, change the verdict to solved_in_literature, credited to OpenAI, using the reduction above."
+  },
+  {
+   "file": "Paper/DeGiorgi.lean",
+   "target": "DeGiorgi.DeGiorgi_seven",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.85,
+   "lean_status": "none",
+   "summary": "No new mathematics from us. A resolution is CLAIMED but we could not confirm it: OpenAI, 'A positive resolution of De Giorgi's conjecture in dimension eight' (26 Sept 2026, unrefereed preprint, github.com/openai/math), Theorem 1.1, asserts the conjecture on R^8. If that theorem is correct, this formal statement (dimension 7) is true, by the following elementary reduction. Let u be C^2 and bounded on R^7 with Lap u + u - u^3 = 0 and d_1 u > 0. The maximum principle (translate a maximizing sequence and pass to a limit; then the strong maximum principle) gives |u|<1. Put U(x,y)=u(x) on R^8 and permute coordinates so that the monotone direction is the eighth; the theorem gives U(z)=tanh((e.z-c)/sqrt 2) with |e|=1. Since U does not depend on y, the y-components of e vanish, so every nonempty level set of u is a hyperplane with direction of rank 6, exactly HasHyperplaneLevelSets. The formal statement looks faithful and we found no edge-case flaw. What we checked in the preprint's LaTeX source: we read the introduction, the strategy section, the deduction of the monotone theorem from the stable classification in R^7 (its Theorem 1.2), and the final radial section, and found no error there; that is a reading, not a line-by-line verification. We recomputed several constants of the final section (0.08327, 0.08785, 0.8197, 0.7143, 0.1973) and they agree. We did NOT read Sections 'diffuse', 'finite-density', 'reach', 'interface', 'growth', on which the stable theorem depends, nor check the cited theorems. The repository's Lean library (Dec 2026) contains partial Allen-Cahn material; it defines MonotoneRigidityEight and StableRigiditySeven only as propositions, and we found no proof of either. The repository's own README warns that unformalized results could have issues. Formal-conjectures PR 9379 (VictorLiwentao), at its current head, marks dimension 4 as solved and keeps 5 to 8 open because this proof is unrefereed. Not opened: the text and comments of issue 6915 and PRs 9379/4322 (GitHub search was rate-limited; the diff of PR 9379 was read by git), arXiv, Zenodo, the Palomar registry, and the pages of math20.org and B. Grechuk on this result. From search extracts only: arXiv 2609.21680 and 2609.30194 (dimension 4), 2509.02739, 2602.03136, 2610.08499. The searches we ran showed no independent confirmation and no refutation.",
+   "references": [
+    "https://github.com/openai/math/blob/main/preprints/De-Giorgis-conjecture-in-dimension-eight-September-26-2026/article.pdf",
+    "https://github.com/google-deepmind/formal-conjectures/pull/9379",
+    "https://github.com/google-deepmind/formal-conjectures/issues/6915",
+    "https://arxiv.org/abs/2609.30194 (search extract only)",
+    "https://arxiv.org/abs/2609.21680 (search extract only)"
+   ],
+   "next_step": "Have an expert referee the preprint, starting with the unread sections (finite-density, reach, interface, growth), or wait for independent confirmation or a Lean proof. If it is confirmed, change the verdict to solved_in_literature, credited to OpenAI, using the reduction above."
+  }
+ ]
+}
