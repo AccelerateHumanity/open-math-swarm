@@ -29,10 +29,10 @@ int main(int c,char**a){int mx=atoi(a[1]);for(int n=1;n<14;n++)for(int T=0;T<(1<
  set<X>cur;Can C;X F{4,3,{0,1,2,4}};cur.insert(C.run(F));cur.insert(C.run(tr(F)));
  ofstream f("/root/lab/tmp/pcz/B.txt");
  for(int sz=7;sz<=mx;sz++){map<pair<int,int>,int>h,mxl;set<X>nx;
-  for(auto&x:cur){h[{x.n,x.r}]++;int ext=0;string info;
+  for(auto&x:cur){h[{x.n,x.r}]++;int ext=0,rext=0;string info;
    for(int t=0;t<2;t++){X y=t?tr(x):x;vector<int8_t>mm((size_t)1<<(y.n+1+y.r),0);mm[0]=1;bool ok;for(int i=0;i<y.n;i++){addrow(mm,y.r,i,y.b[i],ok);if(!ok){puts("bad");return 1;}}
-     unsigned full=(1u<<y.r)-1;for(unsigned v=0;v<=full/2;v++){bool dup=false;for(auto q:y.b)if(q==v||q==(full^v))dup=true;if(dup)continue;addrow(mm,y.r,y.n,v,ok);if(!ok)continue;ext++;if(sz<mx){X z=y;z.n++;z.b.push_back(v);nx.insert(C.run(t?tr(z):z));}}}
-   if(!ext)mxl[{x.n,x.r}]++;
-   f<<x.n<<" "<<x.r<<" "<<ext;for(auto q:x.b)f<<" "<<q;f<<"\n";}
+     unsigned full=(1u<<y.r)-1;for(unsigned v=0;v<=full/2;v++){bool dup=false;for(auto q:y.b)if(q==v||q==(full^v))dup=true;if(dup)continue;addrow(mm,y.r,y.n,v,ok);if(!ok)continue;ext++;if(!t)rext++;if(sz<mx){X z=y;z.n++;z.b.push_back(v);nx.insert(C.run(t?tr(z):z));}}}
+   if(!rext)mxl[{x.n,x.r}]++;
+   f<<x.n<<" "<<x.r<<" "<<rext;for(auto q:x.b)f<<" "<<q;f<<"\n";}
   printf("size %d:",sz);for(auto&p:h)printf(" (%d,%d):%d[max %d]",p.first.first,p.first.second,p.second,mxl[p.first]);puts("");fflush(stdout);cur=nx;}
 }

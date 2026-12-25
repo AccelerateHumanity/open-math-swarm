@@ -9,20 +9,20 @@ def dK(i,b,c):
     if i==0: return 1 if b in(c,c+1) else 2 if b%2 else 0
     if i==1: return 1 if b==c else -1 if b==c+1 else 0
     if i==2: return -2 if b%2 else 0
-SH=4; C1=5; C2=9
+AA=8; SH=4; C1=5; C2=9
 def params(h):
-    if h%2==0: return dict(X=[(0,0),(4,SH)],K=[(8,13)],p=14)
-    return dict(X=[(0,0)],K=[(4,7),(7,11)],p=11)
+    if h%2==0: return dict(X=[(0,0),(4,SH)],K=[(8,13)],t=14)
+    return dict(X=[(0,0)],K=[(4,7),(7,11)],t=11)
 def delta(h,r,c):
     n=2*h; P=params(h)
     for a,s in P['X']:
         if a<=r<a+4: return dX(r-a,(c-s)%n)
     for a,cc in P['K']:
         if a<=r<a+3: return dK(r-a,c,cc)
-    p=P['p']; D=h-p
+    D=h-P['t']; q=n-AA; p=q-D      # swap pair p=h+t-AA, q=2h-AA
     if D>0 and c%2:
         if r==p: return D
-        if r==h: return -D
+        if r==q: return -D
     return 0
 def specials(h):
     P=params(h)

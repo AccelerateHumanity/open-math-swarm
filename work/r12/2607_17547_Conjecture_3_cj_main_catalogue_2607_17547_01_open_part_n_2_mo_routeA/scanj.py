@@ -22,7 +22,7 @@ def scanj(lay,n0,maxc=40,shifts=(0,)):
     return res
 if __name__=="__main__":
     n0=int(sys.argv[1]); lim=float(sys.argv[2]); random.seed(int(sys.argv[3])); t0=time.time()
-    L={28:'PPQ',30:'PQQBB',32:'PPQB',34:'PQQBBB',36:'PPQBB'}[n0]
+    L={28:'PPQ',30:'PQQBB',32:'PPQB',34:'PQQBBB',36:'PPQBB',38:'PQQBBBB',40:'PPQBBB',42:'PQQBBBBB'}[n0]
     free=n0-sum(SZ[c] for c in L); k=0
     while time.time()-t0<lim:
         x=list(L)+['F']*random.randrange(0,free+1); random.shuffle(x); lay=''.join(x)

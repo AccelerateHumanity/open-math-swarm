@@ -89,19 +89,21 @@ if __name__=="__main__":
         if time.time()-t0>lim: break
         f,b=scan(l,n0,30)
         if b>=2: print(l,n0,len(f),b,f[:12],round(time.time()-t0),flush=True)
-def joint(cfg,C1,C2,tl=30):
+def joint(cfg,C1,C2,tl=30,extra=()):
     n=cfg.n0; M=cp_model.CpModel(); V=[]
-    for miss in range(3):
+    for lr in [x[0] for x in cfg.sp]+list(extra):
         cs=[[] for _ in range(n)]; ss=[[] for _ in range(n)]; X={}
         for r in range(n):
             l=[]
-            for c,s in rowdom(cfg,r,C1,C2,1 if r==cfg.sp[miss][0] else 0):
+            for c,s in rowdom(cfg,r,C1,C2,1 if r==lr else 0):
                 v=M.NewBoolVar(''); X[r,c]=v; l.append(v); cs[c].append(v); ss[s].append(v)
+            if not l: return None
             M.AddExactlyOne(l)
+        if any(not x for x in cs+ss): return None
         for x in cs+ss: M.AddExactlyOne(x)
         V.append(X)
     for k in V[0]:
-        if k in V[1] and k in V[2]: M.Add(V[0][k]+V[1][k]+V[2][k]<=2)
+        if all(k in X for X in V): M.Add(sum(X[k] for X in V)<=len(V)-1)
     S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=tl; S.parameters.num_workers=1
     st=S.Solve(M)
     if st in(cp_model.OPTIMAL,cp_model.FEASIBLE): return [[k for k in X if S.Value(X[k])] for X in V]

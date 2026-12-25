@@ -1,0 +1,17 @@
+{
+ "statement": "For every finite connected graph G (multi-edges, whole-loops and half-loops allowed) with half of its vertices of degree 2 and half of degree 3, the spectral radius rho(G) of the non-backtracking matrix is at least rho(H23) = 1.52137..., the real root of x^3 = x+2; i.e. rho(H23) is the minimum of rho over D(H23).",
+ "verdict": "duplicate",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Route A's different proof was accepted in Lean about a minute earlier (own_arXiv_2401_01238_Section_6_Conjecture_b8f6ee23), so this is a duplicate; route C is an independent entropy/LP-duality proof, also accepted in Lean. Idea: let p^3=p+2 and suppose rho(G)<r<p. Gelfand's formula gives x>0 with Bx<=rx. Give a directed edge weight w=A=4/p^3 if both ends have degree 3, else 1. Let F(e)=w(e)(log r-log p+log x(e^-1)-log x(e))-0.03(c(head)-c(tail)), c the indicator of degree 3. By the two-term Jensen inequality for log, the sum of F over edges leaving a vertex is >= 2 log p+0.06 at degree 3 and >= -(2 log p+0.06) at degree 2. There are only 4 cases, by the number k of degree-3 neighbours; k=1, the type of H23, is an exact identity. Vertex counts are equal, so the total is >=0; by symmetry under inversion it equals (log r-log p)*sum w, so r>=p, a contradiction. A random test on 20000 small graphs found no rho below p beyond rounding. Lean defines rho as the spectral radius of B over C; equality with the growth rate of the universal cover is Corollary 2.5 of the paper and is cited, not formalized. Prior art: none found, but some GitHub queries were rate limited, web results were extracts only, and Zenodo, the Palomar registry and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2401_01238_Section_6_Conjecture_710af7c1",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeC/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeC/writeup.md",
+ "references": [
+  "arXiv:2401.01238",
+  "arXiv:2410.10337"
+ ],
+ "next_step": "Publish route A's shorter proof as the main one. The weighted local inequality with a Lagrange multiplier here may extend to other degree distributions."
+}

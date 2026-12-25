@@ -1,0 +1,5 @@
+Route C note (for routes A,B). For the family with the single swapped pair (p,h), bulk rows A..h-B-1 -> c=r+u, h+C..2h-E-1 -> c=r+v:
+* counting columns near h forces v=u+1.
+* the largest free symbols are u+2A-2 (only from rows near 0) and u+2C-1 (only from rows near h); induction from the top shows the
+  zero-delta rows are forced to follow the bulk pattern unless C is about A; same at the bottom with B and E.
+  So take C ~ A (>= p+1) and B ~ E, not small C.

@@ -1,0 +1,19 @@
+{
+ "statement": "Conjecture 1.15 of arXiv:2607.03116: for all k and all partitions lambda, mu, the expansion of s_{lambda v mu}(x_k;y) s_{lambda ^ mu}(x_k;y) - s_lambda(x_k;y) s_mu(x_k;y) in the double (factorial) Schur basis s_nu(x_k;y) has coefficients that are polynomials in alpha_i = y_{i+1}-y_i with nonnegative coefficients.",
+ "verdict": "claimed_proof",
+ "confidence": 0.92,
+ "complete_argument": true,
+ "summary": "The conjecture is true, conditional only on quoted published theorems (main one: Baumann-Kamnitzer-Knutson, MV basis, Thm 5.2 and Lemma 7.10). Route A's search found no counterexample. The proof extends the degeneration of Guo-Kang-Liu-Xiong, arXiv:2610.34607 (non-equivariant Grothendieck case), which does not treat the equivariant statement. (1) By Lagrange interpolation, s_lambda(x;y) = int^T over the opposite Schubert variety Y(lambda) in Gr(k,k+m) of prod_i c_m(Q; x_i). (2) The Beilinson-Drinfeld degeneration of Y(lambda) x Y(mu) inside Gr(2k, C^n[t]/t(t-s)) is torus-equivariant, so s_lambda s_mu is the same integral over the special fibre. The components of that fibre are stable under T and N^-(C[t]/t^2). (3) The special fibre cycle is the sum of MV cycles Z_{tau,D} over noncrossing matchings tau compatible with (lambda,mu), since the MV basis of L(2 omega_m) equals the Temperley-Lieb basis. Compatible matchings for (lambda,mu) are also compatible with (join,meet), so the difference is the integral over an effective cycle. (4) For each such Z the coefficient of s_nu is int^T over Z x X(nu) of c_top Hom(S',Q). Over a product of projective spaces approximating BT, a general upper triangular map E -> E[t]/t^2 is a section whose zero scheme has the expected dimension, because N^-(R) B(R) is open in GL_n(R) and Z is N^-(R)-stable. The upper triangular weights are sums of alpha_i, hence globally generated, so each alpha-monomial coefficient is a count of points with positive multiplicities. This gives the stronger result that every Temperley-Lieb component F_{tau,D} is Graham-positive. That stronger statement was also tested numerically (all pairs of nonzero alpha_i for boxes up to n=8, and k=2, n=9; random specializations up to n=8) with no failure. Not refereed; Lean has the statement only. Prior art check was incomplete: GitHub lookups were mostly rate-limited, Zenodo and Palomar were blocked, and the text of issue 194 of 1337isnot1337/solved-conjectures could not be read.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/r12/2607_03116_Conjecture_1_15_equivariant_Schur_LPP_inequality_catalogue_26_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r12/2607_03116_Conjecture_1_15_equivariant_Schur_LPP_inequality_catalogue_26_routeA/writeup.md",
+ "references": [
+  "arXiv:2607.03116 (Guo, Kang, Liu)",
+  "arXiv:2610.34607 (Guo, Kang, Liu, Xiong)",
+  "arXiv:1905.08460 (Baumann, Kamnitzer, Knutson), Thm 5.2, Lemma 7.10, Remark 5.3",
+  "arXiv:1404.3317 (Lam), Thm 3.1",
+  "arXiv:math/0502446 (Lam, Postnikov, Pylyavskyy)",
+  "W. Fulton, Intersection Theory, Prop. 7.1 and 14.1 (quoted from memory)"
+ ],
+ "next_step": "Have an expert in geometric Satake/Schubert calculus referee Proposition 3 (GL_n conventions for the MV basis) and Proposition 4 (positivity step), and read issue 194 of 1337isnot1337/solved-conjectures before publishing a priority claim. A full Lean proof would need an algebraic replacement for the geometry; draft.lean compiles with the statement and one sorry."
+}

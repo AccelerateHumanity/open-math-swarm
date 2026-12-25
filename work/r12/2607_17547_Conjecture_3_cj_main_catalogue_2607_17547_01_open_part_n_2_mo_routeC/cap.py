@@ -34,13 +34,13 @@ def istrans(h,T):
     n=2*h
     return sorted(T)==list(range(n)) and len({(r+T[r]+delta(h,r,T[r]))%n for r in range(n)})==n
 if __name__=="__main__":
-    a,B,C,E=map(int,sys.argv[1:5]); t0=time.time(); got={}
+    a,B,dC,E=map(int,sys.argv[1:5]); t0=time.time(); got={}
     for tl in (4,30,120):
         for u in range(-8,22):
             for h in (51,50):
                 for miss in range(3):
                     if got.get((h,miss),0)>=3: continue
-                    A=params(h)['p']+1+a; T=solve(h,miss,set(),A,B,C,E,u,tl)
+                    A=params(h)['p']+1+a; C=A+dC; T=solve(h,miss,set(),A,B,C,E,u,tl)
                     if T is None or T=='inf': continue
                     if T=='to': print(h,miss,u,'to',flush=True); continue
                     assert istrans(h,T); got[h,miss]=got.get((h,miss),0)+1
