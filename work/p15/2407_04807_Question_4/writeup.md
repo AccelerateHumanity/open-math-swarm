@@ -79,6 +79,12 @@ With all D_i empty, Steps 3 and 4 give: every full 2l-fold cover of K_n has at m
 
 Prior art: web searches (extracts only) and the project's GitHub and tracker lookup found no earlier answer; one of the GitHub queries was rate-limited. Zenodo, the Palomar registry and Semantic Scholar's citation index could not be reached from this machine and were not searched. Only the arXiv version of the source was read, not the journal version.
 
+## Correction (December 25, 2026): not first
+
+Proof (with a Lean version) in the repository blakestone-x/math, 23 December 2026, by AI agents: https://github.com/blakestone-x/math/tree/main/Graph-Coloring/Dual-DP-Complete-All-Even-Palettes-0025 . It goes further than ours and gives a closed formula.
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - J. A. Mudrock, G. Sharbel, arXiv:2407.04807 (introduction, definitions, Questions 4 and 5 read; its proof of Theorem 3 is not used).

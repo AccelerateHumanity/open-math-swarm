@@ -79,6 +79,12 @@ No refutation of Conjecture 4 was found by web searches and GitHub lookups. Left
 refutes Conjecture 3 only. Not searched: Zenodo, the Palomar registry, Semantic Scholar and citing papers (unreachable); GitHub issue searches by
 content were rate-limited. The journal version was not read, so it may have changed or dropped the conjecture.
 
+## Correction (December 25, 2026): not first
+
+FlareZ123/sniper, problems/strong-arboricity-high-girth/proof.md, 7 December 2026, https://github.com/FlareZ123/sniper/commit/5e0680cc5d7ffaeedfabb30579c250e6a1047a26 , refutes the conjecture for every k and every girth with the same counting argument. Its review notes that graphs of Greenhill, Kim and Wormald (J. Combin. Theory Ser. B 90, 2004, 195-222) already give counterexamples.
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 * arXiv:2303.08771.

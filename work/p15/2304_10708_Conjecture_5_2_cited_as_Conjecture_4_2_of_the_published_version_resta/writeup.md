@@ -75,6 +75,12 @@ In Lean, `Swarm.Statement` uses `Nat.Partition`, its sorted list of parts and Ma
 
 Only novelty. Web searches and the parts of the lookup that answered showed no earlier proof. The GitHub issue searches were partly refused by rate limits, and Zenodo, the Palomar registry and Semantic Scholar (citing papers) could not be reached. The ingredients (identity (2), the Fibonacci-type bound) are standard.
 
+## Correction (December 25, 2026): not first
+
+mjkang-estrella/math, 'Harada partition statistic inequality', paper of 14 November 2026, committed 19 November 2026, https://github.com/mjkang-estrella/math/commit/74ca01e0ca8c48e7d57f41a983ca7e626324a418 , proves the same inequality with the same method.
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 1. M. Sugimoto, arXiv:2304.10708; published in Int. J. Group Theory 14 (2025), no. 4, 285–296 (published version not opened).
