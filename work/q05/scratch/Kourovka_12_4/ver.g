@@ -1,0 +1,10 @@
+LoadPackage("nq");
+F:=FreeGroup("a","b","g","x","y");
+N:=NqEpimorphismNilpotentQuotient(F/[Comm(F.4,F.5)^3,F.1^3,F.2^3,F.3^3],[F.4,F.5],8);
+Q:=Image(N); m:=MappingGeneratorsImages(N)[2]; one:=One(Q); c:=Comm(m[1],m[2]);
+Print("order ",FactorsInt(Size(Q))[1],"^",Length(FactorsInt(Size(Q)))," gens ",List(m,Order),"\n");
+Print("(cc^g)^3 trivial? ",(c*c^m[3])^3=one," c^3=1? ",c^3=one,"\n");
+z:=(c*c^m[3])^3; Print("z central? ",ForAll(m{[1..3]},t->Comm(z,t)=one)," 4-Engel [g,c,c,c]=1? ",Comm(Comm(Comm(m[3],c),c),c)=one," [g,4c]=1? ",Comm(Comm(Comm(Comm(m[3],c),c),c),c)=one,"\n");
+bad:=0; w:=function() local r,i; r:=one; for i in [1..Random([1..12])] do r:=r*Random(m{[1..3]}); od; return r; end;
+for i in [1..1500] do if Comm(w(),w())^3<>one then bad:=bad+1; fi; od; Print("random word pairs violating: ",bad,"\n");
+Print("derived length ",Length(DerivedSeriesOfGroup(Q))-1,"\n");

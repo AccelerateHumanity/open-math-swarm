@@ -19,7 +19,6 @@ lemma Hole.shift {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} (h : Hole G c l
   · have := h.per (i + k)
     rw [← this]; congr 1; ring
   · have := h.adj (i + k) (j + k) (by omega) (by omega)
-    dsimp only
     rw [this]; omega
 
 lemma Hole.refl {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} (h : Hole G c l) (k : ℤ) :
@@ -28,7 +27,6 @@ lemma Hole.refl {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} (h : Hole G c l)
   · have := h.per (k - (i + l))
     rw [← this]; congr 1; ring
   · have := h.adj (k - j) (k - i) (by omega) (by omega)
-    dsimp only
     rw [G.adj_comm, this]; omega
 
 lemma Hole.per_mul {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} (h : Hole G c l) (i : ℤ) (n : ℕ) :
@@ -87,7 +85,6 @@ lemma Hole.mk' {G : SimpleGraph α} {q : ℤ → α} {l : ℤ} (hl : 0 < l)
     · exact (h _ _ a1 (by omega) b2).1
     · exact (h _ _ b1 (by omega) a2).1.symm
   · obtain ⟨⟨a1, a2, b1, b2⟩, h3⟩ := main i j h1 h2
-    dsimp only
     rcases h3 with h3 | h3
     · rw [(h _ _ a1 (by omega) b2).2]; omega
     · rw [G.adj_comm, (h _ _ b1 (by omega) a2).2]; omega
@@ -119,7 +116,7 @@ lemma pend {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} {v w z : α} (h : Hol
       by_cases hi : i = 0
       · subst hi
         have := hz (k - 1 + j) (by omega) (by omega)
-        simp only [if_true, if_neg (by omega : ¬ j = 0)]
+        simp only [ite_true, if_neg (by omega : ¬ j = 0)]
         refine ⟨this.1, ?_⟩
         rw [this.2 (by omega)]; omega
       · simp only [if_neg hi, if_neg (by omega : ¬ j = 0)]
@@ -129,20 +126,18 @@ lemma pend {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} {v w z : α} (h : Hol
       obtain ⟨j, b1, b2, b3⟩ := h.window (by omega) (k - 1) i
       have : j ≠ k - 1 := by rintro rfl; exact h1 b3
       refine ⟨j - (k - 1), by omega, by omega, ?_⟩
-      dsimp only
       rw [if_neg (by omega), ← b3]; congr 1; ring
     · obtain ⟨i, rfl⟩ := hw
       obtain ⟨j, b1, b2, b3⟩ := h.window (by omega) (k - 1) i
       have : j ≠ k - 1 := by rintro rfl; exact h2 b3
       refine ⟨j - (k - 1), by omega, by omega, ?_⟩
-      dsimp only
       rw [if_neg (by omega), ← b3]; congr 1; ring
   · refine hnp (fun i => if i = 0 then z else c (k + 1 - i)) ?_ ?_ ?_
     · intro i j a1 a2 a3
       by_cases hi : i = 0
       · subst hi
         have := hz' (k + 1 - j) (by omega) (by omega)
-        simp only [if_true, if_neg (by omega : ¬ j = 0)]
+        simp only [ite_true, if_neg (by omega : ¬ j = 0)]
         refine ⟨this.1, ?_⟩
         rw [this.2 (by omega) (by omega)]; omega
       · simp only [if_neg hi, if_neg (by omega : ¬ j = 0)]
@@ -152,13 +147,11 @@ lemma pend {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} {v w z : α} (h : Hol
       obtain ⟨j, b1, b2, b3⟩ := h.window (by omega) (k + 2 - l) i
       have : j ≠ k + 1 := by rintro rfl; exact h1 b3
       refine ⟨k + 1 - j, by omega, by omega, ?_⟩
-      dsimp only
       rw [if_neg (by omega), ← b3]; congr 1; ring
     · obtain ⟨i, rfl⟩ := hw
       obtain ⟨j, b1, b2, b3⟩ := h.window (by omega) (k + 2 - l) i
       have : j ≠ k + 1 := by rintro rfl; exact h2 b3
       refine ⟨k + 1 - j, by omega, by omega, ?_⟩
-      dsimp only
       rw [if_neg (by omega), ← b3]; congr 1; ring
 
 /-- A vertex cannot have exactly one neighbour on a hole that is as long as possible. -/
@@ -193,12 +186,12 @@ lemma no_two {G : SimpleGraph α} {c : ℤ → α} {l : ℤ} {v w z : α} (h : H
     {k : ℤ} (hz : Sees G c l z k (fun i => i = k ∨ i = k + 1)) : False := by
   have a1 : G.Adj (c k) (c (k + 1)) := (h.adj k (k + 1) (by omega) (by omega)).mpr (by omega)
   by_cases hc : c k ≠ v ∧ c k ≠ w
-  · refine pend h hl hnp hv hw hvw hne (k := k + 1) (m := k) (Or.inl (by ring)) ?_ hc.1 hc.2
+  · refine pend h hl hnp hv hw hvw hne (z := z) (k := k + 1) (m := k) (Or.inl (by ring)) ?_ hc.1 hc.2
     intro i b1 b2
     have := hz i (by omega) (by omega)
     refine ⟨this.1, fun hi => ?_⟩
     rw [this.2]; omega
-  · refine pend h hl hnp hv hw hvw hne (k := k) (m := k + 1) (Or.inr rfl) ?_ ?_ ?_
+  · refine pend h hl hnp hv hw hvw hne (z := z) (k := k) (m := k + 1) (Or.inr rfl) ?_ ?_ ?_
     · intro i b1 b2
       by_cases hi : i = k - 1
       · subst hi

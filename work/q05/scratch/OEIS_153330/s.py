@@ -1,5 +1,5 @@
 import sys
-N=10**7
+N=2*10**6
 st=[0]*(N+2)
 for n in range(2,N+2):
     m=n;c=0
