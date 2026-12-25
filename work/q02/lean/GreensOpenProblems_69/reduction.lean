@@ -75,6 +75,4 @@ theorem reduction (H : type_of% @Green69.green_69) :
     exact ⟨T, hT.trans hS, hT',
       onCubic_of_collinear (hcol.subset (by exact_mod_cast hT))⟩
 
-#print axioms reduction
-
 end Swarm

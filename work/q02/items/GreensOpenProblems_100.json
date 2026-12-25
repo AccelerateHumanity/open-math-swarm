@@ -1,0 +1,38 @@
+{
+ "problems": [
+  {
+   "file": "GreensOpenProblems/100.lean",
+   "target": "Green100.green_100.variants.higman_isSofic",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "summary": "No proof or disproof found, and no serious attempt at one was made: this is a famous hard problem. By inspection the formal statement is the genuine question: the relators encode a_{i+1}^{-1} a_i a_{i+1} = a_i^2 for i in Z/4, IsSofic is the usual finite-subset characterisation with separation 1/4, and n = 0 gives no loophole because all distances are then 0. No formalization flaw seen (not tested in Lean). The sources reached show no resolution: the 2026 non-sofic groups are other groups, and the 2026 soficity proof for Thompson's groups F, T, V does not treat the Higman group. PR 10212 only adds a Matrix Spencer file and does not touch these statements. Not checked: GitHub issue/PR search (rate limited on every attempt), Palomar registry, Zenodo and Semantic Scholar (blocked), and the Liu nonhyperlinear preprint [Li26] (not opened).",
+   "lean_status": "none",
+   "next_step": "Decide whether maps f on Z/n with f(x+1)=2f(x) for almost all x and f^4=id exist for large odd n. Nonexistence for some epsilon at arbitrarily large odd n would give non-soficity via Helfgott-Juschenko; existence alone is not known here to give soficity.",
+   "references": [
+    "arXiv:1512.02135v4 (Helfgott-Juschenko; local text, passages mentioning Higman only)",
+    "arXiv:1712.07191 (Kassabov-Kuperberg-Riley; search extract only)",
+    "arXiv:2608.02025, arXiv:2608.06222 (searched local text for 'Higman': no statement about this group)",
+    "arXiv:2610.25415 (Chaudkhari-Juschenko-Muliarchyk, Thompson's groups are sofic; introduction and Section 6 end read)",
+    "arXiv:2604.19174 (names Higman's group as a candidate non-sofic group; passage read)"
+   ]
+  },
+  {
+   "file": "GreensOpenProblems/100.lean",
+   "target": "Green100.green_100.variants.higman_isHyperlinear",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "summary": "No proof or disproof found, and no serious attempt at one was made. The formal statement matches the intended question by inspection (normalised Hilbert-Schmidt distance, separation 1/4, no n = 0 loophole); no formalization flaw seen (not tested in Lean). It would follow from higman_isSofic by the known theorem that sofic groups are hyperlinear, so a disproof here would also disprove higman_isSofic. The sources reached show no resolution; according to the Lean docstring, the 2026 nonhyperlinear example of Liu is a wreath product, not the Higman group. PR 10212 is unrelated. Not checked: GitHub issue/PR search (rate limited on every attempt), Palomar registry, Zenodo and Semantic Scholar (blocked), and the Liu nonhyperlinear preprint [Li26] (not opened).",
+   "lean_status": "none",
+   "next_step": "Retry the GitHub and Palomar searches when available; otherwise this depends on progress on soficity of the Higman group.",
+   "references": [
+    "arXiv:1512.02135v4 (Helfgott-Juschenko; local text, passages mentioning Higman only)",
+    "arXiv:1712.07191 (Kassabov-Kuperberg-Riley; search extract only)",
+    "arXiv:2608.02025, arXiv:2608.06222 (searched local text for 'Higman': no statement about this group)",
+    "arXiv:2610.25415 (Chaudkhari-Juschenko-Muliarchyk, Thompson's groups are sofic; introduction and Section 6 end read)",
+    "arXiv:2604.19174 (names Higman's group as a candidate non-sofic group; passage read)"
+   ]
+  }
+ ]
+}

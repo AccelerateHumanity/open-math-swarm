@@ -1,0 +1,26 @@
+{
+ "problems": [
+  {
+   "file": "GreensOpenProblems/69.lean",
+   "target": "Green69.green_69.variants.elekes_szabo",
+   "verdict": "solved_in_literature",
+   "tractability": 9,
+   "confidence": 0.9,
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q02/lean/GreensOpenProblems_69/reduction.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/69.md",
+   "summary": "The variant is an elementary corollary of Green69.green_69, for which others report proofs. Reduction: apply green_69 with k=9, delta=c to get d>0, and take n0=ceil(10/d). If A has at most 9 points on every line, then c n^2 <= #tripleLines(A) <= numPairsWithThird(A) (distinct triple lines come from distinct rich ordered pairs), so a cubic contains at least d*n > 10 points of A. Otherwise 10 points of A are collinear and lie on a degenerate cubic. This implication compiles in Lean in our probe mode without sorry, using only propext, Classical.choice and Quot.sound. It is conditional on green_69, so it is not an accepted proof of the target. Reported proofs of green_69: Sarkar, arXiv:2612.21250, Cor. 1.2 (seen only in search extracts and as cited in the Formal Conjectures file); a Lean proof by CongressionalInsights (open-math-agents PR 286368, page not opened), revised by nikcron with final theorem `type_of% @Green69.green_69` and an author-supplied kernel replay log; and Gruder's Palomar entry, cited in Formal Conjectures PR 11122. We read only the header, end and logs of nikcron's file; we neither built it nor reviewed its proof. We found no source that states the closure of this variant explicitly, but GitHub search was rate limited. Not reachable: the arXiv paper, Palomar, Zenodo, Semantic Scholar.",
+   "references": [
+    "https://arxiv.org/abs/2612.21250",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11122",
+    "https://github.com/google-deepmind/formal-conjectures/pull/10651",
+    "https://github.com/lefttosolve2/open-math-agents/pull/286368",
+    "https://github.com/nikcron/discrete-math-research/blob/main/green69/GreenCandidate.lean",
+    "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-16-000042",
+    "https://arxiv.org/abs/1302.5777"
+   ],
+   "next_step": "Independently build one of the public Lean proofs of green_69 in a sandbox and combine it with Swarm.reduction, crediting its authors, then tell Formal Conjectures that the variant follows. Check open pull requests of open-math-agents for a direct proof of the variant."
+  }
+ ]
+}

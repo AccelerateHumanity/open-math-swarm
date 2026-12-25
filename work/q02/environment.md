@@ -8,3 +8,10 @@
   `data.palomar-registry.org`, `cache.mathlib.org`. arXiv papers are read from the public bulk copy (`cloud/paper.py`).
 - Working: GitHub (git and issue search, a few searches a minute), `pypi.org`, and the WebSearch tool.
 - Consequence: Zenodo, the Palomar registry and citation lists could not be searched directly.
+- Checker tests: all 9 cases as expected, 2 min 12 s while eight agents were working.
+
+## After ten minutes
+
+- Eight agents really run at once: the Workflow tool's own cap on this machine. The load average is about 5 on 4 CPUs and
+  memory is not a limit.
+- GitHub's issue search is sometimes rate-limited (30 requests a minute, shared by all sessions of the account).

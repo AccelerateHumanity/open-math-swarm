@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "GreensOpenProblems/78.lean",
+   "target": "Green78.green_78.variants.strong_breuillard_green",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.93,
+   "summary": "The general statement stays open. Proved on paper (no Lean), mu(A^2) >= min{1,4mu(A)(1-mu(A))} for two classes, with T the stabiliser of a unit vector u: (1) all open A with TAT=A; (2) all open connected A with AT=A or TA=A. Proof of (2): A corresponds to a connected open Omega in S^2 of area cap(theta); for alpha in d(u,Omega), A^2 contains the points at distance exactly alpha from Omega; connectedness and Levy's isoperimetric inequality give area >= cap(theta+alpha)-cap(alpha-theta)=sin(alpha)sin(theta) >= sin^2(theta)=4mu(1-mu) when theta<=alpha<=pi-theta, and a limit handles the other cases. General and disconnected one-sided invariant sets are not covered. A Monte Carlo hill climb (about 600 runs, unions of up to 5 balls and tubes) found no counterexample; the only ratios below 1 were single tubes, i.e. sampling error. No formalization flaw found. Side remark on the source: the equality clause of JTZ23 Conjecture 1.3 (not in the Lean statement) is wrong as printed: the radius should be arccos(1-2mu), and Nw with w a half-turn sending u to -u is a further equality case. Prior art: the sources reached show no resolution; Machado's v5 (29 Oct 2026) still lists sharp error and exact minimisers as open for small sets. Issue 1733, Zenodo and Palomar could not be opened and GitHub search was mostly rate-limited, so the prior-art check is incomplete; no novelty is claimed.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/78.md",
+   "next_step": "Remove connectedness from Proposition 2 (one-sided SO(2)-invariant sets, a problem about open subsets of the sphere). Retry the GitHub search and issue 1733 when the rate limit clears.",
+   "references": [
+    "arXiv:2304.09619v1 (Jing-Tran-Zhang), Conjecture 1.3 and Section 3; relevant parts read",
+    "arXiv:2401.14062v5 (Machado), introduction and Section 5.1 read",
+    "https://github.com/google-deepmind/formal-conjectures/issues/1733 (not opened: rate limit)"
+   ]
+  }
+ ]
+}

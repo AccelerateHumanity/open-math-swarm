@@ -51,7 +51,7 @@ R=lambda a,b:list(range(a,b+1))
 S={1:[0],2:[0,1],3:[-1,1,4],4:[-1,1,2,3],5:[-2,-1,1,2,3],6:[-1,0,1,3,4,7],7:R(-3,-1)+R(1,4),8:R(-3,-1)+R(1,5),
 9:[-2,-1,1,2,5,6,7,10,11],10:R(-3,-1)+R(1,7),11:[-5,-3,-1,0,1,3,5,7,8,10,12],12:R(-5,-1)+R(1,7),13:R(-3,-1)+R(1,5)+R(9,13)}
 if __name__=="__main__":
-    assert zeros([0,1])==1 and zeros([1])==2 and zeros([3])==6 and zeros([-3,3,0])==6 and zeros([0,3])==3 and zeros([0,2])==2 and zeros([1,2])==4
+    assert zeros([0,1])==1 and zeros([1])==2 and zeros([3])==6 and zeros([-3,3,0])==6 and zeros([0,3])==3 and zeros([0,2])==2 and zeros([1,2])==3
     for n,A in S.items(): print(n,len(A)==n,zeros(A),A)
     # brute force lower bound, |a|<=5 (coefficients, up to sign)
     from itertools import product

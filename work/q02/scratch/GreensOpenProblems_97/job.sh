@@ -1,6 +1,7 @@
 cd /home/user/open-math-swarm/work/q02/scratch/GreensOpenProblems_97
-time ./tq 23
-time ./mc 19 6 200000 1
-time ./mc 31 12 20000 1
-time ./mc 37 17 20000 1
-time ./mc 41 20 20000 1
+{ timeout 60 ./mc 23 8 2000000 2
+timeout 60 ./mc 25 10 1000000 2
+timeout 60 ./mc 29 13 1000000 2
+timeout 120 ./mc 31 14 1000000 2
+timeout 120 ./mc 35 17 1000000 2
+timeout 120 ./mc 37 18 1000000 2; } > mc.txt 2>&1

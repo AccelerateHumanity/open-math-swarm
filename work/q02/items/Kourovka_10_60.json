@@ -1,0 +1,36 @@
+{
+ "problems": [
+  {
+   "target": "Kourovka.«10.60».kourovka_10_60",
+   "tractability": 1,
+   "summary": "The formal statement matches the source and I found no flaw: V=0 is excluded by faithfulness plus nontriviality of A, and freeness is stated correctly. The sources I could reach show no resolution. Elementary observations, checked by hand, no novelty claimed. (1) If a has prime order p and N=1+a+...+a^(p-1), then (a-1)N=0, so freeness gives N=0 on V, and hence V has no p-torsion for p dividing the order of an element of A; commuting elements of order p generate a cyclic group. (2) An involution t satisfies t+1=0, so t=-1 is central. (3) If the smallest prime s occurring in A is such that A has a unique subgroup C of order s, then C is normal and Aut(C) has order s-1, whose prime divisors are smaller than s, so C is central. (4) Hence the answer is yes for locally finite A: with no involutions, finite subgroups are metacyclic Frobenius complements of odd order, in which each subgroup of prime order is unique for its order; so (3) applies. Any counterexample is therefore not locally finite, and by the Notebook's comment (Zhurtov) has no elements of order 2 or 3. The general case was not settled. Not opened: the papers of Zhurtov (2000), Jabara (2004), Lytkina (2010), Zhurtov-Lytkina-Mazurov-Sozutov (2013) (search extracts only); Zenodo and the Palomar registry (blocked); GitHub issue/PR search partly rate-limited (the one query that answered, 'Kourovka 10.60', gave only the tracking issue 209 and the PR adding the file). Kourovka Notebook arXiv 1401.0300v51 was read at entry 10.60; it lists only the 2001 comment.",
+   "file": "Kourovka/10_60.lean",
+   "verdict": "no_progress",
+   "confidence": 0.9,
+   "lean_status": "none",
+   "references": [
+    "The Kourovka Notebook, Problem 10.60, arXiv:1401.0300v51 (entry read)",
+    "A. Kh. Zhurtov, Siberian Math. J. 41 (2000), 268-275 (cited in the Notebook; not opened)",
+    "E. Jabara, Fixed point free actions of groups of exponent 5, J. Aust. Math. Soc. 77 (2004), 297-304 (search extract only)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/10851"
+   ],
+   "next_step": "Decide whether a periodic group with two non-commuting subgroups of the same prime order p>=5 can satisfy 1+a+...+a^(p-1)=0 in a nonzero ring for each a of prime order p. A counterexample would seem to need a ring analogue of Burnside-type small cancellation (compare group-like small cancellation theory for rings); not attempted in detail."
+  },
+  {
+   "target": "Kourovka.«10.60».kourovka_10_60.variants.p_group",
+   "tractability": 1,
+   "summary": "The formal statement matches the source and I found no flaw: V=0 is excluded by faithfulness plus nontriviality of A, and freeness is stated correctly. The sources I could reach show no resolution. Elementary observations, checked by hand, no novelty claimed. (1) If a has prime order p and N=1+a+...+a^(p-1), then (a-1)N=0, so freeness gives N=0 on V, and hence V has no p-torsion for p dividing the order of an element of A; commuting elements of order p generate a cyclic group. (2) An involution t satisfies t+1=0, so t=-1 is central. (3) If the smallest prime s occurring in A is such that A has a unique subgroup C of order s, then C is normal and Aut(C) has order s-1, whose prime divisors are smaller than s, so C is central. (4) So for a p-group A, the centre is nontrivial if and only if A has exactly one subgroup of order p: 'if' is (3), and 'only if' holds because a central element of order p commutes with every element of order p. By the Notebook's comment (Zhurtov) the answer is yes for p=2,3; for exponent 5 a search extract of Jabara's paper reports that A is cyclic when V is a vector space over a field of positive characteristic other than 5. The case p>=5 was not settled. Not opened: the papers of Zhurtov (2000), Jabara (2004), Lytkina (2010), Zhurtov-Lytkina-Mazurov-Sozutov (2013) (search extracts only); Zenodo and the Palomar registry (blocked); GitHub issue/PR search partly rate-limited (the one query that answered, 'Kourovka 10.60', gave only the tracking issue 209 and the PR adding the file). Kourovka Notebook arXiv 1401.0300v51 was read at entry 10.60; it lists only the 2001 comment.",
+   "file": "Kourovka/10_60.lean",
+   "verdict": "no_progress",
+   "confidence": 0.9,
+   "lean_status": "none",
+   "references": [
+    "The Kourovka Notebook, Problem 10.60, arXiv:1401.0300v51 (entry read)",
+    "A. Kh. Zhurtov, Siberian Math. J. 41 (2000), 268-275 (cited in the Notebook; not opened)",
+    "E. Jabara, Fixed point free actions of groups of exponent 5, J. Aust. Math. Soc. 77 (2004), 297-304 (search extract only)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/10851"
+   ],
+   "next_step": "Decide whether a periodic group with two non-commuting subgroups of the same prime order p>=5 can satisfy 1+a+...+a^(p-1)=0 in a nonzero ring for each a of prime order p. A counterexample would seem to need a ring analogue of Burnside-type small cancellation (compare group-like small cancellation theory for rings); not attempted in detail."
+  }
+ ]
+}
