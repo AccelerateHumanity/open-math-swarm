@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.26028",
+   "label": "Conjecture 2 / Conjecture 20 (Hivert-Thiery q-deformed hit conjecture), with Remark 26; stronger form: D'Adderio-Moci Conjecture 2 (arXiv 1010.4985)",
+   "title": "Twisted logarithmic de Rham complexes and the rational hit conjecture",
+   "url": "https://arxiv.org/abs/2610.26028",
+   "statement": "Let n >= 1 and let mu be a nonzero complex number not of the form -s/r with r in {1,...,n}, s a positive integer, r <= s. Consider the quotient of the vector space of polynomials C[z_1,...,z_n] by the joint image (sum of the images) of the operators D_k = sum_{i=1}^n (z_i^{k+1} d/dz_i + mu z_i^k), k >= 1. Then this quotient is isomorphic, as a graded S_n-module, to the coinvariant ring of S_n (so it has dimension n! and Hilbert series prod_{i=1}^n (1-q^i)/(1-q)). [In Hivert-Thiery's formulation the operators are sum_i (z_i^k + alpha z_i^{k+1} d/dz_i) with alpha = 1/mu.] Stronger conjecture of D'Adderio and Moci: the values alpha = -a/b with integers b >= n >= a >= 1 are the only singular values.",
+   "known": "Theorem 25 of the paper proves it when r*mu is not in {0,-1,-2,...} for every r = 1..n. What remains of the Hivert-Thiery conjecture is only mu = -s/r with 1 <= s < r <= n, i.e. finitely many rational values in (-1,0) for each n; the D'Adderio-Moci form adds a few more values, e.g. mu = -4/3 for n = 5. D'Adderio-Moci prove that alpha = -a/b with b >= n >= a >= 1 is singular. Method: twisted logarithmic de Rham complexes of multiarrangements, deletion-restriction. My own scouting computation (ranks modulo one large prime, not a proof): the Hilbert series is the predicted one for all such values with n = 3, 4 (up to degrees 14 and 11) and for n = 5 with mu = -1/2, -1/3, -2/3, -4/3, -1/5 (up to degree 13); mu = -4/3 is singular for n = 3 and 4, as predicted.",
+   "why": "A named conjecture from 2008 of which a two-month-old theorem leaves only finitely many rational parameters per n; the author says 'a more precise analysis is needed'. First attack: redo the proof while tracking the grading. The obstruction at a flat where r coordinates vanish sits only in total weight r*mu + (degree) = 0, i.e. in degree s; for s < r one should show that the local twisted complex has no lower cohomology in that degree because the relevant log forms start in higher degree. Alternative: straightening argument giving n! as an upper bound for the exceptional mu, with the lower bound by semicontinuity. A failure for n = 6, 7 can be sought by linear algebra.",
+   "status_check": "Web search (two phrasings, incl. authors of the 2008-2010 papers): only the original papers and an Emergent Mind page derived from this paper that lists it as open; no proof or counterexample found. GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 5.5,
+   "interest": 8,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2501.07710",
+   "label": "Conjecture 1.4 and Conjecture 9.3 (stated open again in arXiv 2612.09107, Section 1.1)",
+   "title": "Asymptotic regularity of graded families of ideals (Ha, Nguyen, Nguyen); batch paper: The regularity function of symbolic powers of homogeneous ideals (2612.09107)",
+   "url": "https://arxiv.org/abs/2501.07710",
+   "statement": "Let k be a field of characteristic 2, S = k[x,y,z,a,b], Q = (x^3, y^3), f = axy - b(x^2 + y^2), I = Q \\cap (f, z). For the symbolic powers I^(n) = Q^n \\cap (f,z)^n, the limit lim_{n->infinity} reg I^(n) / n does not exist (reg = Castelnuovo-Mumford regularity). It follows from Conjecture 9.3: there exists eps > 0 such that, in R = k[x,y,a,b], reg(Q^n + (f^k)) <= (5 - eps) n + k for all integers 1 <= k <= n with n = 2^s for some s in N.",
+   "known": "Proved: limsup of reg I^(n)/n is at least 6 (n = 3*2^s, s odd, s >= 3). Conjecture 9.3 is proved when k is a power of 2: 3n+3k-1 <= reg <= 3n+3k+2 for k < n, and 5n <= reg <= 5n+2 for k = n. Macaulay2 suggests eps = 1/2. In characteristic 0 the regularity is quadratic (2612.09107), which answers Herzog-Hoa-Trung negatively, but the characteristic 2 conjecture 'remains open' there. My scouting computation over F_2 of the contribution of the top (x,y)-degree 3n+1 only (a lower bound for reg): for n = 32 the maximum over 14 tested values of k between 18 and 32 of (reg - k)/n is 4.41; for n = 16 (k = 11..16) it is 4.38; n = 8 (all degrees) 4.125. All consistent with eps = 1/2.",
+   "why": "2612.09107 supplies a new tool made after the conjecture: R/(Q^n + (f^k)) splits by (x,y)-degree into cokernels of explicit banded matrices over k[a,b], and the regularity is read off from degrees of free kernel generators. In characteristic 2 with n = 2^s, f^n = a^n x^n y^n + b^n(x^{2n} + y^{2n}), which gives low-degree relations; relations for f^k come from f^{n-k} times these and from the next power of 2 above k, so one has to bound the kernel degree by (2 - eps)n (only a non-sharp constant is needed). Self-similarity k -> 2k lets one compute large s and guess the exact piecewise formula.",
+   "status_check": "Read the statement in 2501.07710v3 and the sentence 'That question remains open' in 2612.09107 (5 Dec 2026). Web search with two phrasings: no solution. prior.py: one unrelated hit (atlas-lean PR 51257, on depths, judged by its title only). GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 5,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.41226",
+   "label": "Question in Section 5; five-generator case of the Ciolan-Garcia-Sanchez-Moree conjecture",
+   "title": "Cyclotomic numerical semigroups with four minimal generators",
+   "url": "https://arxiv.org/abs/2611.41226",
+   "statement": "Let S = <n_1,...,n_5> be a symmetric numerical semigroup with five minimal generators, F its Frobenius number, H_S(t) = sum_{s in S} t^s, K(t) = H_S(t) prod_{i=1}^5 (1 - t^{n_i}) and Delta = F + n_1 + ... + n_5 = deg K. For N >= 1 let s_N(K) be the sum of rho^{-N} over the complex roots rho of K with multiplicity. If Q[S] is not a complete intersection, must there be an integer 1 <= N <= Delta with |s_N(K)| > Delta? A positive answer proves the conjecture of Ciolan, Garcia-Sanchez and Moree for five generators: if every root of P_S(t) = (1-t) H_S(t) is a root of unity (S is cyclotomic), then S is a complete intersection.",
+   "known": "The conjecture is proved for at most 4 generators (this paper; s_Delta = -4 Delta there), for proper gluings with 5 generators, and for polynomial length at most 2. The question was checked in the paper on 746 semigroups (multiplicity at most 15, largest generator at most 32). My scouting run: all symmetric 5-generator semigroups with smallest generator >= 6 and largest generator at most 59 (22470 of them): no exception, every semigroup without such an N is a complete intersection.",
+   "why": "Four generators fell to a single coefficient of log K; for five generators the resolution is a self-dual complex of length 4 (Gorenstein, codimension 4) and structure theorems and the grading can restrict K. First attack: work with the smallest degrees where K deviates from a product of four factors 1 - t^e, show that log K = -sum over N of a_N t^N has a coefficient exceeding Delta/N; alternatively show directly that K being a product of cyclotomic polynomials forces four relations. A bigger search (generators to several hundred, multiplicity-structured families) could refute the Question, and a cyclotomic non-complete-intersection would refute the well-known conjecture.",
+   "status_check": "Web search: conjecture open beyond 4 generators, no later paper found; no GitHub repository names the paper. GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 3.5,
+   "interest": 8,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.39469",
+   "label": "Conjecture 1.1 (Cuong-Kien-Matsuoka-Truong), open implication (AP) => (PP); equivalent to Question 4.6",
+   "title": "Arithmetic pseudo-Frobenius numbers and Koszul homology in numerical semigroup rings",
+   "url": "https://arxiv.org/abs/2611.39469",
+   "statement": "Let n >= 3 and let H = <a_1,...,a_n> be a numerical semigroup minimally generated by n elements, I_H the kernel of k[X_1,...,X_n] -> k[t], X_i -> t^{a_i}, and PF(H) = {f in Z \\ H : f + h in H for all h in H, h != 0}. Suppose PF(H) = {h + j alpha : 1 <= j <= n-1} for some integers h and alpha > 0. Then, after a permutation of a_1,...,a_n, there are positive integers l_1,...,l_n, m_1,...,m_n such that I_H is generated by the 2x2 minors of the 2 x n matrix with first row (X_1^{l_1}, X_2^{l_2}, ..., X_n^{l_n}) and second row (X_2^{m_2}, X_3^{m_3}, ..., X_n^{m_n}, X_1^{m_1}). Equivalent elementary form (Kien's theorem): the integer h has exactly one expression as a nonnegative integer combination of a_1,...,a_n.",
+   "known": "Proved for n = 4 (this paper), for Golod semigroup rings, maximal embedding dimension, h = 0, stretched rings, multiplicity at most 2n - 2 (2512.14025), and when h has a unique factorization. My scouting run for n = 5: the 3301 semigroups with (AP) found with smallest generator >= 5 and largest generator up to 67 all have a uniquely factorized h.",
+   "why": "The conjecture is the subject of at least five recent papers and reduces to a purely elementary statement on Apery sets, so counterexamples for n = 5, 6 can be searched far beyond Macaulay2 range by constructing Apery sets (Kunz coordinates) with n-1 maximal elements in arithmetic progression and a doubly factored h. For a proof: a second factorization of h gives a nonzero Koszul product A_1 A_{n-2}; for n = 4 the Avramov-Kustin-Miller classification finishes, and for general n one may use the shift h + j alpha -> h + (j+1) alpha as a combinatorial exchange argument on factorizations.",
+   "status_check": "prior.py (complete for GitHub on this number): nothing. Web search: only partial results (2512.14025, 2609.18136, 2609.39218, 2501.06415), seen as extracts; none settles n = 5. An AIMS Math. paper on determinantal semigroup ideals (10.3934/math.20261151) was also seen only as an extract. GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 4,
+   "interest": 7.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.18940",
+   "label": "Conjecture 2",
+   "title": "Index for a mutation loop",
+   "url": "https://arxiv.org/abs/2610.18940",
+   "statement": "A seed is a skew-symmetric integer matrix B = (b_ij) with variables y_i (i in I). Mutation at k sends B to b'_ij = -b_ij if k in {i,j}, else b_ij + [b_ik]_+[b_kj]_+ - [-b_ik]_+[-b_kj]_+, and y'_k = 1/y_k, y'_i = y_i (1 + y_k^{-sgn(b_ki)})^{-b_ki} for i != k. A mutation loop phi is a composition of mutations and label permutations that returns B to itself; it acts as a birational map of (G_m)^I. It is non-degenerate if det(1 - (d phi)_x) != 0 at every fixed point x of phi in the domain of definition in (Qbar^*)^I; it is primitive if it is not psi^m for a mutation loop psi and m >= 2. For g >= 0 put I_g = sum over the fixed points x of det(1 - (d phi)_x)^{g-1}. Conjecture: if B is indecomposable (connected quiver) and phi is non-degenerate and either of finite order or primitive, then I_g is an integer for every g >= 1.",
+   "known": "Proved for finite order, for loops all of whose fixed-point shape parameters 1/(1+y) are algebraic integers, and for the period-one loops of Fordy-Marsh. The refined index can be non-integral (z = 1/2 occurs for the period-one loop a = (1,1,-4,1,1)). The authors report a limited AI-assisted search without a counterexample. Analogue of the Gang-Kim-Yoon integrality conjecture for 3-manifolds.",
+   "why": "Outside the integral-shape-parameter case there is no mechanism known that forces integrality, so a systematic search is promising: enumerate quivers with 2 to 5 vertices and multiplicities up to 4 or 5, closed mutation words up to length about 10, solve the fixed-point equations by Groebner bases over Q, and compute the trace I_2 = sum of det(1 - d phi) exactly. Aim at loops whose equations force y with 1+y a non-unit denominator, e.g. perturbations and compositions of the period-one examples with z = 1/2. One rational number with a denominator is a short, checkable disproof; primitivity then needs a separate argument (e.g. via the abelian or tropical action).",
+   "status_check": "Web search for the title with counterexample/proof: only the paper itself. prior.py: no tracker entry and no repository naming the paper. GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 5,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.09441",
+   "label": "Question at the end of Section 8",
+   "title": "A uniform bound for sums of powers of complex forms",
+   "url": "https://arxiv.org/abs/2612.09441",
+   "statement": "For k, d >= 1 let S_2(k,d) be the least s such that every complex binary form of degree kd is a sum of s k-th powers of binary forms of degree d, and let g_2(k,d) be the least s for which this holds for a general form; g_2(k,d) = ceil((kd+1)/(d+1)). Is S_2(k,d) <= g_2(k,d) + 1 for all k and all d >= 2? In particular, is S_2(8,2) = 6 or 7?",
+   "known": "S_2(k,d) <= k for all k, d (this paper), hence the bound g_2 + 1 for k <= 2d+2, and S_2 = g_2 = k for d >= k-1. S_2(4,2) = 4 = g_2 + 1. 6 <= S_2(8,2) <= 7 (Shitov for the upper bound); xy^15 is a sum of six eighth powers of quadratic forms (Ferudun). First case not covered: k = 7, d = 2, where g_2 = 5 and S_2 <= 7. In general S_2 <= 2 g_2 (Blekherman-Teitler).",
+   "why": "The question is new (6 Dec 2026) and its first open cases are small: is every binary form of degree 14 a sum of six 7th powers of quadratics (18 parameters against 15 coefficients), and is every form of degree 16 a sum of six 8th powers (18 against 17)? The short route of the paper for more variables (a regular zero of the power-sum map) cannot work here: a zero with surjective differential would lie on a fibre of dimension 3 (or 1), but GL_2 moves a non-degenerate zero in a 4-dimensional family. First attack: look for a form of rank 7 among special forms with a one-parameter stabilizer or very high root multiplicity (x^a y^b, x^{kd-1}y plus lower terms) by weight-graded Groebner bases; for the upper bound, treat forms with a root of low multiplicity by the finite weighted map of the paper with some constant terms set to zero.",
+   "status_check": "Web search: only this paper and the older papers 1711.05014 and 1901.11354. prior.py: Papers With Lean notes Lean code for the paper's theorem, no solution of the question found. GitHub lookup partly rate-limited; Zenodo, Palomar registry and Semantic Scholar blocked on this machine and not searched.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "All 40 abstracts read; statement extraction run on all 40 papers. Longer passages read in about 9 papers of the batch (2611.41226, 2611.39469, 2610.26028, 2612.09107, 2612.09441, 2611.38692, 2610.18940, 2612.09596, 2612.01065) and in two older sources (2501.07710, 1010.4985); none read completely. Dropped: Question 6.6 of 2611.38692, because the repository truth-mines/transfer-krull-positive-semirings announces a Lean disproof (description seen, not checked). arXiv pages, Zenodo, Palomar registry and Semantic Scholar could not be opened; the GitHub search was partly rate-limited, so a second prior.py run is advisable before work starts."
+}

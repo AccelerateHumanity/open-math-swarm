@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "math/0505541",
+   "label": "Conjecture 4 (C_infinity)",
+   "title": "Upper and lower bounds for an eigenvalue associated with a positive eigenvector",
+   "url": "https://arxiv.org/abs/math/0505541",
+   "statement": "For N distinct points x_1,...,x_N in R^3 let F_N = sum over all triangles {i,j,k} of the sum of the cosines of its three interior angles, i.e. F_N = sum_i sum_{j<k; j,k != i} <x_j-x_i, x_k-x_i>/(|x_j-x_i||x_k-x_i|), and let Q_N be the set of all such configurations. Source text: 'When d = 3 and N -> infinity, the configuration that maximizes F_N corresponds to N points uniformly distributed on a sphere and sup_{Q_N} F_N ~ (2/9) N^3 + o(N^3).' Precise core: lim_{N->infinity} N^{-3} sup_{Q_N} F_N = 2/9.",
+   "known": "The paper gives only the trivial bound N(N-1)(N-2)/4 and the value 2/9 for the uniform sphere. Zhao (2610.03207, Oct 2026) refuted the exact eight-point conjecture C8 and says that the five-point, six-point and asymptotic questions are unaffected.",
+   "why": "I found a short argument that seems to prove the asymptotic formula; it has not been refereed. (1) sum_i |S_i|^2 = N(N-1) + 2F_N, where S_i = sum_{j != i} u_ij and u_ij is the unit vector from x_i to x_j. (2) For a direction w on S^2 with uniform probability s, put g_i(w) = sum_{j != i} sign<w,x_j-x_i>. Since the integral of w sign<w,u> ds is u/2 in R^3, the integral of w g_i(w) ds is S_i/2. (3) Bessel's inequality for the three functions sqrt(3) w_a gives (3/4)|S_i|^2 <= integral of g_i^2 ds. (4) For almost every w the projections of the points are distinct, so sum_i g_i(w)^2 = sum_{k=0}^{N-1} (N-1-2k)^2 = N(N^2-1)/3. Hence sum_i |S_i|^2 <= (4/9)N(N^2-1), that is F_N <= N(N-1)(4N-5)/18 for every N, with leading term 2/9. The lower bound comes from equidistributed points on a sphere. Numerical check: random configurations stay below the bound and random points on a sphere reach 0.957 of it at N=60 and 0.999 at N=600. Left to do: the uniqueness half (limits of near-optimal configurations are uniform on a sphere, from the equality case of Bessel), other dimensions, and Lean.",
+   "status_check": "Read the source text and the conclusion of 2610.03207. Three web searches (Mouchet conjecture with 2/9 N^3, with C_infinity and sphere, and average cosine of random triangles) gave no proof. Cloned kyleglsn22-spec/open-problems-lab: it treats only C8. I did not open Hiriart-Urruty's 2009 problem list, which contains the eight-point question. GitHub search through cloud/prior.py (no hit that touches it; earlier calls hit rate limits, the last ones with the content words succeeded). Not searchable from here: Zenodo, the Palomar registry, Semantic Scholar citations.",
+   "tractability": 9.5,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.04948",
+   "label": "Concluding remarks, second open question",
+   "title": "Social Optimality Does Not Imply Coalitional Stability in Unweighted Max-k-Cut Games",
+   "url": "https://arxiv.org/abs/2610.04948",
+   "statement": "Let G be a finite simple graph and k >= 3. In the Max-k-Cut game a coloring s: V -> [k] gives vertex v the utility u_v(s) = number of neighbours of v with a color different from s(v). A coloring is optimal if it maximizes the number of bichromatic edges. It is a strong equilibrium if there is no nonempty S subset V and coloring t equal to s outside S with u_v(t) > u_v(s) for all v in S. Question (source: 'does it always admit an optimal coloring that is a strong equilibrium?'): does every finite simple unweighted graph have, for every k >= 3, an optimal coloring that is a strong equilibrium?",
+   "known": "k = 2: every optimal coloring is a strong equilibrium (Gourves-Monnot 2009). Optimal colorings resist coalitions of size at most 7 (Garuglieri et al. 2024) and are strong equilibria if the maximum degree is at most 2k-1 (Carosi et al. 2019). The paper gives, for every k >= 3, a graph with one optimal coloring that is not a strong equilibrium; there the deviation leads to another optimal coloring.",
+   "why": "The answer seems to be no, by a blow-up of the paper's own graph (my argument, not refereed). Keep its 16 core vertices with their anchor degrees and replace each core vertex by t = 2 independent copies, doubling the anchor degrees. The number of cut edges is multilinear in the color distributions of the copies, so blowing up the paper's optimal coloring s is still optimal. Then join each core copy to one new anchor vertex in every anchor class except the one of color s(v), and make the anchor classes larger than the total number of core edges, so that anchors are rigid. Now s is the unique optimal coloring up to renaming colors. The paper's deviation t still helps everybody: each member saves 2 conflicts from the blow-up and pays 1. Checked by computer for k = 3: the core coloring s is optimal (24 conflicts, 148 optimal core colorings by exhaustive search with fixed anchors), and in the blown-up graph the conflicts per member drop 8->7, 2->1, 2->1, 8->7. To do: write the anchor rigidity carefully for all k, minimize the graph, Lean.",
+   "status_check": "Read the paper. Two web searches on strong equilibria of Max-k-Cut games found only the papers of Gourves-Monnot, Carosi et al., Garuglieri et al., Madeo et al. and this one. The title of Madeo et al. (Mathematics 2022) promises a proof for optimal colorings, but according to 2610.04948 it covers monochromatic coalitions only. GitHub search through cloud/prior.py (no hit that touches it; earlier calls hit rate limits, the last ones with the content words succeeded). Not searchable from here: Zenodo, the Palomar registry, Semantic Scholar citations.",
+   "tractability": 9,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.04948",
+   "label": "Concluding remarks, first open question; existence conjecture of Gourves and Monnot (2010)",
+   "title": "Social Optimality Does Not Imply Coalitional Stability in Unweighted Max-k-Cut Games",
+   "url": "https://arxiv.org/abs/2610.04948",
+   "statement": "With the definitions of the Max-k-Cut game (finite simple graph G, k >= 3, coloring s: V -> [k], u_v(s) = number of neighbours of v colored differently from v; s is a strong equilibrium if no nonempty coalition S can recolor itself, all others fixed, so that every member of S strictly gains): does every unweighted Max-k-Cut game admit a strong equilibrium? The same question for graphs with positive edge weights, where u_v is the total weight of the edges from v to differently colored neighbours, is open as well.",
+   "known": "Open since Gourves-Monnot 2009/2010; 2006.05464 says that they conjecture that a strong equilibrium always exists, 1810.09278 calls it open for weighted and unweighted graphs. True for k = 2, for k >= n-2, for maximum degree <= 2k-1, and for large girth. Improving coalition moves can cycle on weighted graphs, so no potential argument works there. The natural route (optimal colorings are strong equilibria) fails since October 2026.",
+   "why": "Two or more papers are built around it and the main support for the conjecture has just collapsed. Search for a counterexample: large anchor classes turn the problem into a small core graph with arbitrary integer costs a_v(c) per vertex and color, and vertex blow-up helps to pass from weights to unweighted graphs. My annealing for k = 3 over weighted cores with 4, 5 and 6 vertices (weights up to 12, color costs up to 20, about 2*10^8 games in all) always found at least one strong equilibrium, and very often exactly one. Next steps: cores with 8 to 16 vertices built from the known deviation cycles, with SAT or CEGAR to exclude all Nash equilibria; combine gadgets as in PPAD or matching-pennies constructions. If small weighted cores always have an equilibrium, look for a proof for them.",
+   "status_check": "Same searches as for the other question of this paper; read the statements in 1810.09278 and 2006.05464. No solution found. I did not read Gourves-Monnot 2010 itself. GitHub search through cloud/prior.py (no hit that touches it; earlier calls hit rate limits, the last ones with the content words succeeded). Not searchable from here: Zenodo, the Palomar registry, Semantic Scholar citations.",
+   "tractability": 3.5,
+   "interest": 7.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.01029",
+   "label": "Section 4.3 and Remark 18: Pareto half of Yen's Question 9.8 (2012)",
+   "title": "A connectedness result for convex polynomial multi-objective optimization without boundedness",
+   "url": "https://arxiv.org/abs/2610.01029",
+   "statement": "Let K be a nonempty polyhedral convex set in R^n and f_1,...,f_m convex quadratic functions, f_i(x) = x^T Q_i x/2 + c_i^T x + a_i with Q_i positive semidefinite (possibly 0). The Pareto solution set Sol(K,f) is the set of x* in K for which no x in K satisfies f_i(x) <= f_i(x*) for all i with at least one strict inequality. Question: is Sol(K,f) always connected (the empty set counts as connected)? As quoted in the source, Yen asks 'for Pareto and for weak Pareto solutions alike, whether a convex quadratic problem can have a disconnected solution set'. The extension to convex polynomial f_i and K given by convex polynomial inequalities is open too.",
+   "known": "Weak Pareto solutions: connected for all convex polynomial data (this paper, October 2026). Linear data: classical. The author says that his method does not reach Sol(K,f), and that no explicit convex problem with a disconnected (weak) Pareto set is known (also 2312.14783, Remark 6.1).",
+   "why": "For polyhedral K I have a proof sketch (not refereed). Let S+ be the set of minimizers over K of sum xi_i f_i with all xi_i > 0. S+ is contained in Sol and is connected by the paper's segment lemma and the Frank-Wolfe theorem. Claim: Sol is contained in the closure of S+, hence connected. Take x* in Sol and a closed ball B around x*. For small e a minimax point x_e of xi.(f(x)-f(x*)) over x in K cap B and weights xi_i >= e minimizes a positive combination on K cap B; a limit x' satisfies f(x') <= f(x*), hence f(x') = f(x*), and by convexity Q_i(x'-x*) = 0 and c_i.(x'-x*) = 0. By Hoffman's error bound the polyhedra {y in K: Q_i y = Q_i x_e, c_i.y = c_i.x_e} contain points y_e -> x*. They have the same values f as x_e and lie inside B, so they are global minimizers and belong to S+. Then try convex polynomial data, where Hoffman's bound is missing. Companion remark: for general convex data the paper's other question (is the weak Pareto set always connected?) has a negative answer in the plane: f_1 = distance to A = {xy >= 1, x > 0}, f_2 = distance to B = {y <= 0}, K = R^2. The weak Pareto set is the union of the disjoint closed sets A and B, because both functions can be made arbitrarily small together.",
+   "status_check": "Read the paper and Remark 6.1 of 2312.14783; two web searches on connected Pareto sets of convex quadratic problems found nothing newer. I did not see Yen's chapter: whether his Question 9.8 assumes linear constraints is to be checked. GitHub search through cloud/prior.py (no hit that touches it; earlier calls hit rate limits, the last ones with the content words succeeded). Not searchable from here: Zenodo, the Palomar registry, Semantic Scholar citations.",
+   "tractability": 8.5,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "math/0505541",
+   "label": "Conjecture 2 (C6)",
+   "title": "Upper and lower bounds for an eigenvalue associated with a positive eigenvector",
+   "url": "https://arxiv.org/abs/math/0505541",
+   "statement": "For six distinct points x_1,...,x_6 in R^3 let F_6 be the sum, over the 20 triangles formed by three of the points, of the cosines of the three interior angles. Conjecture: sup F_6 = 12(1+sqrt 2) = 28.970..., and it is obtained when the six points form a regular octahedron.",
+   "known": "Numerical evidence in the source. N = 3 and N = 4 (regular tetrahedron, sup F_4 = 6) are proved. The neighbouring eight-point conjecture turned out to be false in the sixth decimal; the six-point case is untouched according to 2610.03207.",
+   "why": "Equivalent to sum_i |S_i|^2 <= 54 + 24 sqrt 2 with S_i the sum of the unit vectors from x_i to the other points. The projection inequality of candidate 1 gives F_6 <= 31.67 and the trivial bound is 30, so a sharper argument is needed: use the possible orders of the projections in all directions (the zonotope of the differences) or higher odd harmonics, or a semidefinite certificate in the Gram matrix of the 15 unit vectors with the triangle relations, rounded to exact numbers. My 40 random hill climbs never exceeded 28.9705627, the octahedral value, and at least five reached it.",
+   "status_check": "Same searches as for candidate 1; nothing found. GitHub search through cloud/prior.py (no hit that touches it; earlier calls hit rate limits, the last ones with the content words succeeded). Not searchable from here: Zenodo, the Palomar registry, Semantic Scholar citations.",
+   "tractability": 2.5,
+   "interest": 5.5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "40 abstracts; --statements output read for all 40 papers of the batch; about 8 papers opened further, plus 1810.09278, 2006.05464, 2312.14783 and math/0505541. Most of the batch is analysis, statistics or dynamics with heavy theory. Considered and left out: Open Problems 1 and 2 of 2611.12680 (polynomial insertion rule for Wolfe's method; superpolynomial Fujishige-Wolfe runs on base polytopes), important but not a one-day problem."
+}
