@@ -1,0 +1,170 @@
+[
+{
+"id": "2410.19405",
+"date": "2024-10-25",
+"subject": "cs.FL",
+"title": "New Fault Domains for Conformance Testing of Finite State Machines",
+"abstract": "A fault domain reflects a tester's assumptions about faults that may occur in an implementation and that need to be detected during testing. A fault domain that has been widely studied in the literature on black-box conformance testing is the class of finite state machines (FSMs) with at most $m$ states. Numerous strategies for generating test suites have been proposed that guarantee fault coverage for this class. These so-called $m$-complete test suites grow exponentially in $m-n$, where $n$ is the number of states of the specification, so one can only run them for small values of $m-n$. But the assumption that $m-n$ is small is not realistic in practice. In his seminal paper from 1964, Hennie raised the challenge to design checking experiments in which the number of states may increase appreciably. In order to solve this long-standing open problem, we propose (much larger) fault domains that capture the assumption that all states in an implementation can be reached by first performing a sequence from some set $A$ (typically a state cover for the specification), followed by $k$ arbitrary inputs, for some small $k$. The number of states of FSMs in these fault domains grows exponentially in $k$. We present a sufficient condition for $k$-$A$-completeness of test suites with respect to these fault domains. Our condition implies $k$-$A$-completeness of two prominent $m$-complete test suite generation strategies, the Wp and HSI methods. Thus these strategies are complete for much larger fault domains than those for which they were originally designed, and thereby solve Hennie's challenge. We show that three other prominent $m$-complete methods (H, SPY and SPYH) do not always generate $k$-$A$-complete test suites."
+},
+{
+"id": "2411.10866",
+"date": "2024-11-16",
+"subject": "math.GN",
+"title": "Borel complexity of sets of ideal limit points",
+"abstract": "Let $X$ be an uncountable Polish space and let $\\mathcal{I}$ be an ideal on $ω$. A point $η\\in X$ is an $\\mathcal{I}$-limit point of a sequence $(x_n)$ taking values in $X$ if there exists a subsequence $(x_{k_n})$ convergent to $η$ such that the set of indexes $\\{k_n: n \\in ω\\}\\notin \\mathcal{I}$. Denote by $\\mathscr{L}(\\mathcal{I})$ the family of subsets $S\\subseteq X$ such that $S$ is the set of $\\mathcal{I}$-limit points of some sequence taking values in $X$ or $S$ is empty. In this paper, we study the relationships between the topological complexity of ideals $\\mathcal{I}$, their combinatorial properties, and the families of sets $\\mathscr{L}(\\mathcal{I})$ which can be attained. On the positive side, we provide several purely combinatorial (not dependind on the space $X$) characterizations of ideals $\\mathcal{I}$ for the inclusions and the equalities between $\\mathscr{L}(\\mathcal{I})$ and the Borel classes $Π^0_1$, $Σ^0_2$, and $Π^0_3$. As a consequence, we prove that if $\\mathcal{I}$ is a $Π^0_4$ ideal then exactly one of the following cases holds: $\\mathscr{L}(\\mathcal{I})=Π^0_1$ or $\\mathscr{L}(\\mathcal{I})=Σ^0_2$ or $\\mathscr{L}(\\mathcal{I})=Σ^1_1$ (however we do not have an example of a $Π^0_4$ ideal with $\\mathscr{L}(\\mathcal{I})=Σ^1_1$). In addition, we provide an explicit example of a coanalytic ideal $\\mathcal{I}$ for which $\\mathscr{L}(\\mathcal{I})=Σ^1_1$. On the negative side, we show that there are no ideals $\\mathcal{I}$ such that $\\mathscr{L}(\\mathcal{I})=Π^0_2$ or $\\mathscr{L}(\\mathcal{I})=Σ^0_3$. We conclude with several open questions."
+},
+{
+"id": "2407.03638",
+"date": "2024-07-04",
+"subject": "cs.FL",
+"title": "Weighted basic parallel processes and combinatorial enumeration",
+"abstract": "We study weighted basic parallel processes (WBPP), a nonlinear recursive generalisation of weighted finite automata inspired from process algebra and Petri net theory. Our main result is an algorithm of 2-EXPSPACE complexity for the WBPP equivalence problem. While (unweighted) BPP language equivalence is undecidable, we can use this algorithm to decide multiplicity equivalence of BPP and language equivalence of unambiguous BPP, with the same complexity. These are long-standing open problems for the related model of weighted context-free grammars. Our second contribution is a connection between WBPP, power series solutions of systems of polynomial differential equations, and combinatorial enumeration. To this end we consider constructible differentially finite power series (CDF), a class of multivariate differentially algebraic series introduced by Bergeron and Reutenauer in order to provide a combinatorial interpretation to differential equations. CDF series generalise rational, algebraic, and a large class of D-finite (holonomic) series, for which decidability of equivalence was an open problem. We show that CDF series correspond to commutative WBPP series. As a consequence of our result on WBPP and commutativity, we show that equivalence of CDF power series can be decided with 2-EXPTIME complexity. The complexity analysis is based on effective bounds from algebraic geometry, namely on the length of chains of polynomial ideals constructed by repeated application of finitely many, not necessarily commuting derivations of a multivariate polynomial ring. This is obtained by generalising a result of Novikov and Yakovenko in the case of a single derivation, which is noteworthy since generic bounds on ideal chains are non-primitive recursive in general. On the way, we develo"
+},
+{
+"id": "2411.06904",
+"date": "2024-11-11",
+"subject": "cs.FL",
+"title": "The Equivalence Problem of E-Pattern Languages with Length Constraints is Undecidable",
+"abstract": "Patterns are words with terminals and variables. The language of a pattern is the set of words obtained by uniformly substituting all variables with words that contain only terminals. Length constraints restrict valid substitutions of variables by associating the variables of a pattern with a system (or disjunction of systems) of linear diophantine inequalities. Pattern languages with length constraints contain only words in which all variables are substituted to words with lengths that fulfill such a given set of length constraints. We consider membership, inclusion, and equivalence problems for erasing and non-erasing pattern languages with length constraints. Our main result shows that the erasing equivalence problem - one of the most prominent open problems in the realm of patterns - becomes undecidable if length constraints are allowed in addition to variable equality. Additionally, it is shown that the terminal-free inclusion problem, a prominent problem which has been shown to be undecidable in the binary case for patterns without any constraints, is also generally undecidable for all larger alphabets in this setting. Finally, we also show that considering regular constraints, i.e., associating variables also with regular languages as additional restrictions together with length constraints for valid substitutions, results in undecidability of the non-erasing equivalence problem. This sets a first upper bound on constraints to obtain undecidability in this case, as this problem is trivially decidable in the case of no constraints and as it has unknown decidability if only regular- or only length-constraints are considered."
+},
+{
+"id": "2411.07275",
+"date": "2024-11-11",
+"subject": "cs.FL",
+"title": "The Equivalence Problem of E-Pattern Languages with Regular Constraints is Undecidable",
+"abstract": "Patterns are words with terminals and variables. The language of a pattern is the set of words obtained by uniformly substituting all variables with words that contain only terminals. Regular constraints restrict valid substitutions of variables by associating with each variable a regular language representable by, e.g., finite automata. Pattern languages with regular constraints contain only words in which each variable is substituted according to a set of regular constraints. We consider the membership, inclusion, and equivalence problems for erasing and non-erasing pattern languages with regular constraints. Our main result shows that the erasing equivalence problem, one of the most prominent open problems in the realm of patterns, becomes undecidable if regular constraints are allowed in addition to variable equality."
+},
+{
+"id": "2403.19789",
+"date": "2024-03-28",
+"subject": "math.GN",
+"title": "On Traditional Menger and Rothberger Variations",
+"abstract": "We present a comprehensive report on the relationships between variations of the Menger and Rothberger selection properties with respect to $ω$-covers and $k$-covers in the most general topological setting and address the finite productivity of some of these properties. We collect various examples that separate certain properties and we carefully identify which separation axioms simplify aspects of these properties. We finish with a consolidated list of open questions focused on topological examples."
+},
+{
+"id": "2401.11807",
+"date": "2024-01-22",
+"subject": "math.LO",
+"title": "The weakness of finding descending sequences in ill-founded linear orders",
+"abstract": "We explore the Weihrauch degree of the problems ``find a bad sequence in a non-well quasi order'' ($\\mathsf{BS}$) and ``find a descending sequence in an ill-founded linear order'' ($\\mathsf{DS}$). We prove that $\\mathsf{DS}$ is strictly Weihrauch reducible to $\\mathsf{BS}$, correcting our mistaken claim in [arXiv:2010.03840]. This is done by separating their respective first-order parts. On the other hand, we show that $\\mathsf{BS}$ and $\\mathsf{DS}$ have the same finitary and deterministic parts, confirming that $\\mathsf{BS}$ and $\\mathsf{DS}$ have very similar uniform computational strength. We prove that König's lemma $\\mathsf{KL}$ and the problem $\\mathsf{wList}_{2^{\\mathbb{N}},\\leqω}$ of enumerating a given non-empty countable closed subset of $2^{\\mathbb{N}}$ are not Weihrauch reducible to $\\mathsf{DS}$ or $\\mathsf{BS}$, resolving two main open questions raised in [arXiv:2010.03840]. We also answer the question, raised in [arXiv:1804.10968], on the existence of a ``parallel quotient'' operator, and study the behavior of $\\mathsf{BS}$ and $\\mathsf{DS}$ under the quotient with some known problems."
+},
+{
+"id": "2403.15939",
+"date": "2024-03-23",
+"subject": "math.LO",
+"title": "Cyclic Group Spectra for Some Small Relation Algebras",
+"abstract": "The question of characterizing the (finite) representable relation algebras in a ``nice\" way is open. The class $\\mathbf{RRA}$ is known to be not finitely axiomatizable in first-order logic. Nevertheless, it is conjectured that ``almost all'' finite relation algebras are representable. All finite relation algebras with three or fewer atoms are representable. So one may ask, Over what cardinalities of sets are they representable? This question was answered completely by Andréka and Maddux (``Representations for small relation algebras,'' \\emph{Notre Dame J. Form. Log.}, \\textbf{35} (1994)); they determine the spectrum of every finite relation algebra with three or fewer atoms. In the present paper, we restrict attention to cyclic group representations, and completely determine the cyclic group spectrum for all seven symmetric integral relation algebras on three atoms. We find that in some instances, the spectrum and cyclic spectrum agree; in other instances, the spectra disagree for finitely many $n$; finally, for other instances, the spectra disagree for infinitely many $n$. The proofs employ constructions, SAT solvers, and the probabilistic method."
+},
+{
+"id": "2404.00468",
+"date": "2024-03-30",
+"subject": "math.LO",
+"title": "On P=NP Either False or Independent of ZFC",
+"abstract": "Our main result, Theorem 3.3, uses Friedman's Jump Free Theorem, Theorem 2.7, which he has shown to be independent of ZFC, the usual axioms of set theory. We conjecture that Theorem 3.3, a straight forward translation of the statement of Theorem 2.7 into sets and functions, is also independent of ZFC as is its immediate Corollary 3.4. It is easy to show that a proof that P=NP will also prove Corollary 3.4. If Corollary 3.4 is in fact independent of ZFC then a ZFC proof of P=NP is impossible, perhaps because it is false."
+},
+{
+"id": "2405.18431",
+"date": "2024-05-28",
+"subject": "math.LO",
+"title": "A Ramsey theorem for the reals",
+"abstract": "We prove that for every colouring of pairs of reals with finitely-many colours, there is a set homeomorphic to the rationals which takes no more than two colours. This was conjectured by Galvin in 1970, and a colouring of Sierpi{ń}ski from 1933 witnesses that the number of colours cannot be reduced to one. Previously in 1985 Shelah had shown that a stronger statement is consistent with a forcing construction assuming the existence of large cardinals. Then in 2018 Raghavan and Todorčević had proved it assuming the existence of large cardinals. We prove it in $ZFC$. In fact Raghavan and Todorčević proved, assuming more large cardinals, a similar result for a large class of topological spaces. We prove this also, again in $ZFC$."
+},
+{
+"id": "2407.03722",
+"date": "2024-07-04",
+"subject": "math.LO",
+"title": "More on the indivisibility of $\\mathbb{Q}$",
+"abstract": "We study the complexity of the computational task ``Given a colouring $c : \\mathbb{Q} \\to \\mathbf{k}$, find a monochromatic $S \\subseteq \\mathbb{Q}$ such that $(S,<) \\cong (\\mathbb{Q},<)$''. The framework is Weihrauch reducibility. Our results answer some open questions recently raised by Gill, and by Dzhafarov, Solomon and Valenti."
+},
+{
+"id": "2411.11841",
+"date": "2024-11-18",
+"subject": "math.LO",
+"title": "Remarks on Halin's end-degree Conjecture",
+"abstract": "We prove new instances of Halin's end degree conjecture (HC) in ZFC. In particular, we show that there is a proper class of cardinals kappa for which Halin's conjecture holds, answering two questions posed by Geschke, Kurkofka, Melcher, and Pitz (2023). We also investigate the relationship between HC and the Singular Cardinal Hypothesis, deriving consistency strength from failures of the former. Moreover, we verify that Halin's conjecture fails on finite intervals of successors of singular cardinals in Merimovich's model, yielding a new independence result concerning HC."
+},
+{
+"id": "2412.16612",
+"date": "2024-12-21",
+"subject": "cs.FL",
+"title": "The Tractability Border of Reachability in Simple Vector Addition Systems with States",
+"abstract": "Vector Addition Systems with States (VASS), equivalent to Petri nets, are a well-established model of concurrency. The central algorithmic challenge in VASS is the reachability problem: is there a run from a given starting state and counter values to a given target state and counter values? When the input is encoded in binary, reachability is computationally intractable: even in dimension one, it is NP-hard. In this paper, we comprehensively characterise the tractability border of the problem when the input is encoded in unary. For our main result, we prove that reachability is NP-hard in unary encoded 3-VASS, even when structure is heavily restricted to be a simple linear path scheme. This improves upon a recent result of Czerwiński and Orlikowski (2022), in both the number of counters and expressiveness of the considered model, as well as answers open questions of Englert, Lazić, and Totzke (2016) and Leroux (2021). The underlying graph structure of a simple linear path scheme (SLPS) is just a path with self-loops at each node. We also study the exceedingly weak model of computation that is SPLS with counter updates in {-1,0,+1}. Here, we show that reachability is NP-hard when the dimension is bounded by O(α(k)), where αis the inverse Ackermann function and k bounds the size of the SLPS. We complement our result by presenting a polynomial-time algorithm that decides reachability in 2-SLPS when the initial and target configurations are specified in binary. To achieve this, we show that reachability in such instances is well-structured: all loops, except perhaps for a constant number, are taken either polynomially many times or almost maximally. This extends the main result of Englert, Lazić, and Totzke (2016) who showed the problem is in NL when the initial and target "
+},
+{
+"id": "2402.10080",
+"date": "2024-02-15",
+"subject": "cs.FL",
+"title": "Navigational hierarchies of regular languages",
+"abstract": "We study the class of star-free languages. A long-standing goal is to classify them by the complexity of their descriptions. The most influential research effort involves concatenation hierarchies, which measure alternations between ``complement'' and ``union plus concatenation''. We explore alternative hierarchies that also stratify star-free languages. They are built with an operator $C\\mapsto TL(C)$. From an input class $C$, it produces a larger one $TL(C)$, consisting of all languages definable in a variant of unary temporal logic, where temporal modalities depend on $C$. Level $n$ in the navigational hierarchy of basis $C$ is constructed by applying this operator $n$ times to $C$. As bases $G$, we focus on group languages and natural extensions thereof, denoted $G^+$. We prove that the navigational hierarchies of bases $G$ and $G^+$ are strictly intertwined and conduct a thorough investigation of their relationships with concatenation hierarchies. We also look at two problems on classes of languages: membership (decide if a language is in the class) and separation (decide, for two languages $L_1,L_2$, if there is a language $K$ in the class with $L_1\\subseteq K$ and $L_2\\cap K=\\emptyset$). We prove that if separation is decidable for $G$, then so is membership for level \\emph{two} in the navigational hierarchies of bases $G$ and $G^+$. We take a look at the trivial class $ST=\\{\\emptyset,A^*\\}$. For the bases $ST$ and $ST^+$, the levels \\emph{one} are standard variants of unary temporal logic. The levels \\emph{two} correspond to variants of two-variable logic, investigated recently by Krebs, Lodaya, Pandya and Straubing. We solve one of their conjectures. We also prove that for these two bases, level \\emph{two} has decidable \\emph{separation}. Combined with earlier "
+},
+{
+"id": "2409.08024",
+"date": "2024-09-12",
+"subject": "cs.FL",
+"title": "Subshifts defined by nondeterministic and alternating plane-walking automata",
+"abstract": "Plane-walking automata were introduced by Salo & Törma to recognise languages of two-dimensional infinite words (subshifts), the counterpart of $4$-way finite automata for two-dimensional finite words. We extend the model to allow for nondeterminism and alternation of quantifiers. We prove that the recognised subshifts form a strict subclass of sofic subshifts, and that the classes corresponding to existential and universal nondeterminism are incomparable and both larger that the deterministic class. We define a hierarchy of subshifts recognised by plane-walking automata with alternating quantifiers, which we conjecture to be strict."
+},
+{
+"id": "2410.05947",
+"date": "2024-10-08",
+"subject": "cs.FL",
+"title": "Maximal Length Cellular Automata : A Survey",
+"abstract": "This article surveys some theoretical aspects of Cellular Automata (CAs) research. In particular, we discuss on maximal length CA. An n-cell CA is a maximal length CA, if all the configurations except one form a single cycle. There is a bonding between maximal length CA and primitive polynomial. So, primitive polynomials occupy a good amount of space in this survey. The main goal of this survey is to provide a tutorial on maximal length CA theory to researchers with classical and new results on maximality. We also give a compact collection of known results with references to their proofs, and to suggest some open problems. Additionally, some new theorems and corollaries are added to bridge the gaps among several known results."
+},
+{
+"id": "2402.03069",
+"date": "2024-02-05",
+"subject": "math.LO",
+"title": "Fixed Point Theorems in Computability Theory",
+"abstract": "We give a quick survey of the various fixed point theorems in computability theory, partial combinatory algebra, and the theory of numberings, as well as generalizations based on those. We also point out several open problems connected to these."
+},
+{
+"id": "2404.07442",
+"date": "2024-04-11",
+"subject": "math.LO",
+"title": "Logics of False Belief and Radical Ignorance",
+"abstract": "In the literature, the question about how to axiomatize the transitive logic of false belief is thought of as hard and left as an open problem. In this paper, among other contributions, we deal with this problem. In more details, although the standard doxastic operator is undefinable with the operator of false belief, the former is {\\em almost definable} with the latter. On one hand, the involved almost definability schema guides us to find the desired core axioms for the transitive logic and the Euclidean logic of false belief. On the other hand, inspired by the schema and other considerations, we propose a suitable canonical relation, which can uniformly handle the completeness proof of various logics of false belief, including the transitive logic. We also extend the results to the logic of radical ignorance, due to the interdefinability of the operators of false belief and radical ignorance."
+},
+{
+"id": "2405.03069",
+"date": "2024-05-05",
+"subject": "math.LO",
+"title": "On Probabilistic and Causal Reasoning with Summation Operators",
+"abstract": "Ibeling et al. (2023). axiomatize increasingly expressive languages of causation and probability, and Mosse et al. (2024) show that reasoning (specifically the satisfiability problem) in each causal language is as difficult, from a computational complexity perspective, as reasoning in its merely probabilistic or \"correlational\" counterpart. Introducing a summation operator to capture common devices that appear in applications -- such as the $do$-calculus of Pearl (2009) for causal inference, which makes ample use of marginalization -- van der Zander et al. (2023) partially extend these earlier complexity results to causal and probabilistic languages with marginalization. We complete this extension, fully characterizing the complexity of probabilistic and causal reasoning with summation, demonstrating that these again remain equally difficult. Surprisingly, allowing free variables for random variable values results in a system that is undecidable, so long as the ranges of these random variables are unrestricted. We finally axiomatize these languages featuring marginalization (or more generally summation), resolving open questions posed by Ibeling et al. (2023)."
+},
+{
+"id": "2401.02951",
+"date": "2024-01-05",
+"subject": "math.LO",
+"title": "Critical embeddings",
+"abstract": "Hayut and the first author isolated the notion of a critical cardinal in [1]. In this work, we answer several questions raised in the original paper. We show that it is consistent for a critical cardinal not to have any ultrapower elementary embeddings, as well as that it is consistent that no target model is closed. We also prove that if $κ$ is a critical point by any ultrapower embedding, then it is the critical point of an ultrapower embedding by a normal measure. The paper concludes by presenting several open questions of interest in the study of critical cardinals."
+},
+{
+"id": "2402.00226",
+"date": "2024-01-31",
+"subject": "math.LO",
+"title": "Forcing Over a Free Suslin Tree",
+"abstract": "We introduce a forcing for adding almost disjoint automorphisms of a normal infinitely splitting $ω_1$-tree $T$ with countable approximations. Assuming that $T$ is a free Suslin tree, this forcing is totally proper, preserves the Suslinness of $T$, and does not add new cofinal branches of $ω_1$-trees existing in intermediate extensions. If $κ$ is an inaccessible cardinal, then the product of the automorphism forcing of length $κ$ with the Lévy collapse of $κ$ to become $ω_2$ forces that there exists an almost Kurepa Suslin tree and there does not exist a Kurepa tree. This model solves open problems due to Bilaniuk, Jin, Shelah, and Moore."
+},
+{
+"id": "2402.09876",
+"date": "2024-02-15",
+"subject": "math.LO",
+"title": "Equational theories of idempotent semifields",
+"abstract": "This paper provides answers to several open problems about equational theories of idempotent semifields. In particular, it is proved that (i) no equational theory of a non-trivial class of idempotent semifields has a finite basis; (ii) there are continuum-many equational theories of classes of idempotent semifields; and (iii) the equational theory of the class of idempotent semifields is co-NP-complete."
+},
+{
+"id": "2404.04893",
+"date": "2024-04-07",
+"subject": "math.LO",
+"title": "On the unification problem for GLP",
+"abstract": "We show that the polymodal provability logic GLP, in a language with at least two modalities and one variable, has nullary unification type. More specifically, we show that the formula [1]p does not have maximal unifiers, and exhibit an infinite complete set of unifiers for it. Further, we discuss the algorithmic problem of whether a given formula is unifiable in GLP and remark that this problem has a positive solution. Finally, we state the arithmetical analogues of the unification and admissibility problems for GLP and formulate a number of open questions."
+},
+{
+"id": "2404.05899",
+"date": "2024-04-08",
+"subject": "math.LO",
+"title": "Theories of Frege structure equivalent to Feferman's system $\\mathsf{T}_0$",
+"abstract": "Feferman (1975) defines an impredicative system $\\mathsf{T}_0$ of explicit mathematics, which is proof-theoretically equivalent to the subsystem $Δ^1_2$-$\\mathsf{CA} + \\mathsf{BI}$ of second-order arithmetic. In this paper, we propose several systems of Frege structure with the same proof-theoretic strength as $\\mathsf{T}_0$. To be precise, we first consider the Kripke--Feferman theory, which is one of the most famous truth theories, and we extend it by two kinds of induction principles inspired by (Jäger et al. 2001). In addition, we give similar results for the system based on Aczel's original Frege structure (Aczel 1980). Finally, we equip Cantini's supervaluation-style theory with the notion of universes, the strength of which was an open problem in (Kahle 2001)."
+}
+]

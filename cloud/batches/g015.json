@@ -1,0 +1,170 @@
+[
+{
+"id": "2309.03848",
+"date": "2023-09-07",
+"subject": "math.CO",
+"title": "Bipartite Friends and Strangers Walking on Bipartite Graphs",
+"abstract": "Given $n$-vertex simple graphs $X$ and $Y$, the friends-and-strangers graph $\\mathsf{FS}(X, Y)$ has as its vertices all $n!$ bijections from $V(X)$ to $V(Y)$, where two bijections are adjacent if and only if they differ on two adjacent elements of $V(X)$ whose mappings are adjacent in $Y$. We consider the setting where $X$ and $Y$ are both edge-subgraphs of $K_{r,r}$: due to a parity obstruction, $\\mathsf{FS}(X,Y)$ is always disconnected in this setting. Modestly improving a result of Bangachev, we show that if $X$ and $Y$ respectively have minimum degrees $δ(X)$ and $δ(Y)$ and they satisfy $δ(X) + δ(Y) \\geq \\lfloor 3r/2 \\rfloor + 1$, then $\\mathsf{FS}(X,Y)$ has exactly two connected components. This proves that the cutoff for $\\mathsf{FS}(X,Y)$ to avoid isolated vertices is equal to the cutoff for $\\mathsf{FS}(X,Y)$ to have exactly two connected components. We also consider a probabilistic setup in which we fix $Y$ to be $K_{r,r}$, but randomly generate $X$ by including each edge in $K_{r,r}$ independently with probability $p$. Invoking a result of Zhu, we exhibit a phase transition phenomenon with threshold function $(\\log r)/r$: below the threshold, $\\mathsf{FS}(X,Y)$ has more than two connected components with high probability, while above the threshold, $\\mathsf{FS}(X,Y)$ has exactly two connected components with high probability. Altogether, our results settle a conjecture and completely answer two problems of Alon, Defant, and Kravitz."
+},
+{
+"id": "2309.03878",
+"date": "2023-09-07",
+"subject": "math.CO",
+"title": "On generalized corners and matrix multiplication",
+"abstract": "Suppose that $S \\subseteq [n]^2$ contains no three points of the form $(x,y), (x,y+δ), (x+δ,y')$, where $δ\\neq 0$. How big can $S$ be? Trivially, $n \\le |S| \\le n^2$. Slight improvements on these bounds are obtained from Shkredov's upper bound for the corners problem [Shk06], which shows that $|S| \\le O(n^2/(\\log \\log n)^c)$ for some small $c > 0$, and a construction due to Petrov [Pet23], which shows that $|S| \\ge Ω(n \\log n/\\sqrt{\\log \\log n})$. Could it be that for all $\\varepsilon > 0$, $|S| \\le O(n^{1+\\varepsilon})$? We show that if so, this would rule out obtaining $ω= 2$ using a large family of abelian groups in the group-theoretic framework of Cohn, Kleinberg, Szegedy and Umans [CU03,CKSU05] (which is known to capture the best bounds on $ω$ to date), for which no barriers are currently known. Furthermore, an upper bound of $O(n^{4/3 - \\varepsilon})$ for any fixed $\\varepsilon > 0$ would rule out a conjectured approach to obtain $ω= 2$ of [CKSU05]. Along the way, we encounter several problems that have much stronger constraints and that would already have these implications."
+},
+{
+"id": "2309.12265",
+"date": "2023-09-21",
+"subject": "math.CO",
+"title": "Cost-sharing in Parking Games",
+"abstract": "In this paper, we study the total displacement statistic of parking functions from the perspective of cooperative game theory. We introduce parking games, which are coalitional cost-sharing games in characteristic function form derived from the total displacement statistic. We show that parking games are supermodular cost-sharing games, indicating that cooperation is difficult (i.e., their core is empty). Next, we study their Shapley value, which formalizes a notion of \"fair\" cost-sharing and amounts to charging each car for its expected marginal displacement under a random arrival order. Our main contribution is a polynomial-time algorithm to compute the Shapley value of parking games, in contrast with known hardness results on computing the Shapley value of arbitrary games. The algorithm leverages the permutation-invariance of total displacement, combinatorial enumeration, and dynamic programming. We conclude with open questions around an alternative solution concept for supermodular cost-sharing games and connections to other areas in combinatorics."
+},
+{
+"id": "2309.14103",
+"date": "2023-09-25",
+"subject": "math.CO",
+"title": "The Upper Clique Transversal Problem: Hardness and Algorithms",
+"abstract": "A clique transversal in a graph is a set of vertices intersecting all maximal cliques. The problem of determining the minimum size of a clique transversal has received considerable attention in the literature. In this paper, we initiate the study of the ''upper'' variant of this parameter, the upper clique transversal number, defined as the maximum size of a minimal clique transversal. We investigate this parameter from the algorithmic and complexity points of view, with a focus on various graph classes. We show that the corresponding decision problem is NP-complete in the classes of chordal graphs, chordal bipartite graphs, cubic planar bipartite graphs, and line graphs of bipartite graphs, but solvable in linear time in the classes of split graphs, proper interval graphs, and cographs, and in polynomial time for graphs of bounded cliquewidth. We conclude the paper with a number of open questions."
+},
+{
+"id": "2309.17419",
+"date": "2023-09-29",
+"subject": "cs.DM",
+"title": "Enumerating minimal solution sets for metric graph problems",
+"abstract": "Problems from metric graph theory like Metric Dimension, Geodetic Set, and Strong Metric Dimension have recently had a strong impact in parameterized complexity by being the first known problems in NP to admit double-exponential lower bounds in the treewidth, and even in the vertex cover number for the latter, assuming the Exponential Time Hypothesis. We initiate the study of enumerating minimal solution sets for these problems and show that they are also of great interest in enumeration. Specifically, we show that enumerating minimal resolving sets in graphs and minimal geodetic sets in split graphs are equivalent to enumerating minimal transversals in hypergraphs (denoted Trans-Enum), whose solvability in total-polynomial time is one of the most important open problems in algorithmic enumeration. This provides two new natural examples to a question that emerged in recent works: for which vertex (or edge) set graph property $Π$ is the enumeration of minimal (or maximal) subsets satisfying $Π$ equivalent to Trans-Enum? As very few properties are known to fit within this context -- namely, those related to minimal domination -- our results make significant progress in characterizing such properties, and provide new angles to approach Trans-Enum. In contrast, we observe that minimal strong resolving sets can be enumerated with polynomial delay. Additionally, we consider cases where our reductions do not apply, namely graphs with no long induced paths, and show both positive and negative results related to the enumeration and extension of partial solutions."
+},
+{
+"id": "2310.02839",
+"date": "2023-10-04",
+"subject": "math.CO",
+"title": "On a Traveling Salesman Problem for Points in the Unit Cube",
+"abstract": "Let $X$ be an $n$-element point set in the $k$-dimensional unit cube $[0,1]^k$ where $k \\geq 2$. According to an old result of Bollobás and Meir (1992), there exists a cycle (tour) $x_1, x_2, \\ldots, x_n$ through the $n$ points, such that $\\left(\\sum_{i=1}^n |x_i - x_{i+1}|^k \\right)^{1/k} \\leq c_k$, where $|x-y|$ is the Euclidean distance between $x$ and $y$, and $c_k$ is an absolute constant that depends only on $k$, where $x_{n+1} \\equiv x_1$. From the other direction, for every $k \\geq 2$ and $n \\geq 2$, there exist $n$ points in $[0,1]^k$, such that their shortest tour satisfies $\\left(\\sum_{i=1}^n |x_i - x_{i+1}|^k \\right)^{1/k} = 2^{1/k} \\cdot \\sqrt{k}$. For the plane, the best constant is $c_2=2$ and this is the only exact value known. Bollob{á}s and Meir showed that one can take $c_k = 9 \\left(\\frac23 \\right)^{1/k} \\cdot \\sqrt{k}$ for every $k \\geq 3$ and conjectured that the best constant is $c_k = 2^{1/k} \\cdot \\sqrt{k}$, for every $k \\geq 2$. Here we significantly improve the upper bound and show that one can take $c_k = 3 \\sqrt5 \\left(\\frac23 \\right)^{1/k} \\cdot \\sqrt{k}$ or $c_k = 2.91 \\sqrt{k} \\ (1+o_k(1))$. Our bounds are constructive. We also show that $c_3 \\geq 2^{7/6}$, which disproves the conjecture for $k=3$. Connections to matching problems, power assignment problems, related problems, including algorithms, are discussed in this context. A slightly revised version of the Bollobás--Meir conjecture is proposed."
+},
+{
+"id": "2310.04223",
+"date": "2023-10-06",
+"subject": "math.CO",
+"title": "Boundary rigidity of finite CAT(0) cube complexes",
+"abstract": "In this note, we prove that finite CAT(0) cube complexes can be reconstructed from their boundary distances (computed in their 1-skeleta). This result was conjectured by Haslegrave, Scott, Tamitegama, and Tan (2023). The reconstruction of a finite cell complex from the boundary distances is the discrete version of the boundary rigidity problem, which is a classical problem from Riemannian geometry. In the proofs, we use the bijection between CAT(0) cube complexes and median graphs and the corner peelings of median graphs."
+},
+{
+"id": "2310.05733",
+"date": "2023-10-09",
+"subject": "cs.DM",
+"title": "Polyhedral approach to weighted connected matchings in general graphs",
+"abstract": "A connected matching in a graph G consists of a set of pairwise disjoint edges whose covered vertices induce a connected subgraph of G. While finding a connected matching of maximum cardinality is a well-solved problem, it is NP-hard to determine an optimal connected matching in an edge-weighted graph, even in the planar bipartite case. We present two mixed integer programming formulations and a sophisticated branch-and-cut scheme to find weighted connected matchings in general graphs. The formulations explore different polyhedra associated to this problem, including strong valid inequalities both from the matching polytope and from the connected subgraph polytope. We conjecture that one attains a tight approximation of the convex hull of connected matchings using our strongest formulation, and report encouraging computational results over DIMACS Implementation Challenge benchmark instances. The source code of the complete implementation is also made available."
+},
+{
+"id": "2310.06203",
+"date": "2023-10-09",
+"subject": "math.CO",
+"title": "Graphs with three and four distinct eigenvalues based on circulants",
+"abstract": "In this paper, we aim to address the open questions raised in various recent papers regarding characterization of circulant graphs with three or four distinct eigenvalues in their spectra. Our focus is on providing characterizations and constructing classes of graphs falling under this specific category. We present a characterization of circulant graphs with prime number order and unitary Cayley graphs with arbitrary order, both of which possess spectra displaying three or four distinct eigenvalues. Various constructions of circulant graphs with composite orders are provided whose spectra consist of four distinct eigenvalues. These constructions primarily utilize specific subgraphs of circulant graphs that already possess two or three eigenvalues in their spectra, employing graph operations like the tensor product, the union, and the complement. Finally, we characterize the iterated line graphs of unitary Cayley graphs whose spectra contain three or four distinct eigenvalues, and we show their non-circulant nature."
+},
+{
+"id": "2311.02743",
+"date": "2023-11-05",
+"subject": "math.CO",
+"title": "Linear extensions of finite posets",
+"abstract": "We give a broad survey of inequalities for the number of linear extensions of finite posets. We review many examples, discuss open problems, and present recent results on the subject. We emphasize the bounds, the equality conditions of the inequalities, and the computational complexity aspects of the results."
+},
+{
+"id": "2311.03234",
+"date": "2023-11-06",
+"subject": "math.CO",
+"title": "Combinatorics of nondeterministic walks",
+"abstract": "This paper introduces nondeterministic walks, a new variant of one-dimensional discrete walks. The main difference to classical walks is that its nondeterministic steps consist of sets of steps from a predefined set such that all possible extensions are explored in parallel. We discuss in detail the most natural nondeterministic step sets (Dyck and Motzkin step sets), and show that several nondeterministic classes of lattice paths, such as nondeterministic bridges, excursions, and meanders are algebraic. The key concept is the generalization of the ending point of a walk to its reachable points, i.e., a set of ending points. We extend our results to general step sets: We show that nondeterministic bridges and several subclasses of nondeterministic meanders are always algebraic. We conjecture the same is true for nondeterministic excursions, and we present python and Maple packages to support our conjecture. This research is motivated by the study of networks involving encapsulation and decapsulation of protocols. Our results are obtained using generating functions, analytic combinatorics, and additive combinatorics. Keywords. Random walks, analytic combinatorics, generating functions, limit laws, networking, encapsulation."
+},
+{
+"id": "2311.05262",
+"date": "2023-11-09",
+"subject": "math.CO",
+"title": "$K_2$-Hamiltonian Graphs: II",
+"abstract": "In this paper we use theoretical and computational tools to continue our investigation of $K_2$-hamiltonian graphs, that is, graphs in which the removal of any pair of adjacent vertices yields a hamiltonian graph, and their interplay with $K_1$-hamiltonian graphs, that is, graphs in which every vertex-deleted subgraph is hamiltonian. Perhaps surprisingly, there exist graphs that are both $K_1$- and $K_2$-hamiltonian, yet non-hamiltonian, for example, the Petersen graph. Grünbaum conjectured that every planar $K_1$-hamiltonian graph must itself be hamiltonian; Thomassen disproved this conjecture. Here we show that even planar graphs that are both $K_1$- and $K_2$-hamiltonian need not be hamiltonian, and that the number of such graphs grows at least exponentially. Motivated by results of Aldred, McKay, and Wormald, we determine for every integer $n$ that is not 14 or 17 whether there exists a $K_2$-hypohamiltonian, that is, non-hamiltonian and $K_2$-hamiltonian, graph of order $n$, and characterise all orders for which such cubic graphs and such snarks exist. We also describe the smallest cubic planar graph which is $K_2$-hypohamiltonian, as well as the smallest planar $K_2$-hypohamiltonian graph of girth $5$. We conclude with open problems and by correcting two inaccuracies from the first article."
+},
+{
+"id": "2311.07130",
+"date": "2023-11-13",
+"subject": "math.CO",
+"title": "Reconfiguration of basis pairs in regular matroids",
+"abstract": "In recent years, combinatorial reconfiguration problems have attracted great attention due to their connection to various topics such as optimization, counting, enumeration, or sampling. One of the most intriguing open questions concerns the exchange distance of two matroid basis sequences, a problem that appears in several areas of computer science and mathematics. In 1980, White proposed a conjecture for the characterization of two basis sequences being reachable from each other by symmetric exchanges, which received a significant interest also in algebra due to its connection to toric ideals and Gröbner bases. In this work, we verify White's conjecture for basis sequences of length two in regular matroids, a problem that was formulated as a separate question by Farber, Richter, and Shan and Andres, Hochstättler, and Merkel. Most of previous work on White's conjecture has not considered the question from an algorithmic perspective. We study the problem from an optimization point of view: our proof implies a polynomial algorithm for determining a sequence of symmetric exchanges that transforms a basis pair into another, thus providing the first polynomial upper bound on the exchange distance of basis pairs in regular matroids. As a byproduct, we verify a conjecture of Gabow from 1976 on the serial symmetric exchange property of matroids for the regular case."
+},
+{
+"id": "2311.07995",
+"date": "2023-11-14",
+"subject": "math.CO",
+"title": "EPPA numbers of graphs",
+"abstract": "If $G$ is a graph, $A$ and $B$ its induced subgraphs, and $f\\colon A\\to B$ an isomorphism, we say that $f$ is a \\emph{partial automorphism} of $G$. In 1992, Hrushovski proved that graphs have the \\emph{extension property for partial automorphisms} (\\emph{EPPA}, also called the \\emph{Hrushovski property}), that is, for every finite graph $G$ there is a finite graph $H$, an \\emph{EPPA-witness} for $G$, such that $G$ is an induced subgraph of $H$ and every partial automorphism of $G$ extends to an automorphism of $H$. The EPPA number of a graph $G$, denoted by $\\mathop{\\mathrm{eppa}}\\nolimits(G)$, is the smallest number of vertices of an EPPA-witness for $G$, and we put $\\mathop{\\mathrm{eppa}}\\nolimits(n) = \\max\\{\\mathop{\\mathrm{eppa}}\\nolimits(G) : \\lvert G\\rvert = n\\}$. In this note we review the state of the area, prove several lower bounds (in particular, we show that $\\mathop{\\mathrm{eppa}}\\nolimits(n)\\geq \\frac{2^n}{\\sqrt{n}}$, thereby identifying the correct base of the exponential) and pose many open questions. We also briefly discuss EPPA numbers of hypergraphs, directed graphs, and $K_k$-free graphs."
+},
+{
+"id": "2311.13980",
+"date": "2023-11-23",
+"subject": "cs.DM",
+"title": "On the Permutation-Representation Number of Bipartite Graphs using Neighborhood Graphs",
+"abstract": "The problems of determining the permutation-representation number (prn) and the representation number of bipartite graphs are open in the literature. Moreover, the decision problem corresponding to the determination of the prn of a bipartite graph is NP-complete. However, these numbers were established for certain subclasses of bipartite graphs, e.g., for crown graphs. Further, it was conjectured that the crown graphs have the highest representation number among the bipartite graphs. In this work, first, we reconcile the relation between the prn of a comparability graph and the dimension of its induced poset and review the upper bounds on the prn of bipartite graphs. Then, we study the prn of bipartite graphs using the notion called neighborhood graphs. This approach substantiates the aforesaid conjecture and gives us theoretical evidence. In this connection, we devise a polynomial-time procedure to construct a word that represents a given bipartite graph permutationally. Accordingly, we provide a better upper bound for the prn of bipartite graphs. Further, we construct a class of bipartite graphs, viz., extended crown graphs, defined over posets and investigate its prn using the neighborhood graphs."
+},
+{
+"id": "2312.08911",
+"date": "2023-12-14",
+"subject": "math.CO",
+"title": "Contributions to the Domino Problem: Seeding, Recurrence and Satisfiability",
+"abstract": "We study the seeded domino problem, the recurring domino problem and the $k$-SAT problem on finitely generated groups. These problems are generalization of their original versions on $\\mathbb{Z}^2$ that were shown to be undecidable using the domino problem. We show that the seeded and recurring domino problems on a group are invariant under changes in the generating set, are many-one reduced from the respective problems on subgroups, and are positive equivalent to the problems on finite index subgroups. This leads to showing that the recurring domino problem is decidable for free groups. Coupled with the invariance properties, we conjecture that the only groups in which the seeded and recurring domino problems are decidable are virtually free groups. In the case of the $k$-SAT problem, we introduce a new generalization that is compatible with decision problems on finitely generated groups. We show that the subgroup membership problem many-one reduces to the $2$-SAT problem, that in certain cases the $k$-SAT problem many one reduces to the domino problem, and finally that the domino problem reduces to $3$-SAT for the class of scalable groups."
+},
+{
+"id": "2312.12960",
+"date": "2023-12-20",
+"subject": "math.CO",
+"title": "Maximizing Matching Cuts",
+"abstract": "A matching cut in a graph G is an edge cut of G that is also a matching. This short survey gives an overview of old and new results and open problems for Maximum Matching Cut, which is to determine the size of a largest matching cut in a graph. We also compare this problem with the related problems Matching Cut, Minimum Matching Cut, and Perfect Matching Cut, which are to determine if a graph has a matching cut; the size of a smallest matching cut in a graph; and if a graph has a matching cut that is a perfect matching, respectively. Moreover, we discuss a relationship between Maximum Matching Cut and Max Cut, which is to determine the size of a largest edge cut in a graph, as well as a relationship between Minimum Matching Cut and Min Cut, which is to determine the size of a smallest edge cut in a graph."
+},
+{
+"id": "2312.16052",
+"date": "2023-12-26",
+"subject": "math.CO",
+"title": "Pattern Avoidance for Fibonacci Sequences using $k$-Regular Words",
+"abstract": "Two $k$-ary Fibonacci recurrences are $a_k(n) = a_k(n-1) + k \\cdot a_k(n-2)$ and $b_k(n) = k \\cdot b_k(n-1) + b_k(n-2)$. We provide a simple proof that $a_k(n)$ is the number of $k$-regular words over $[n] = \\{1,2,\\ldots,n\\}$ that avoid patterns $\\{121, 123, 132, 213\\}$ when using base cases $a_k(0) = a_k(1) = 1$ for any $k \\geq 1$. This was previously proven by Kuba and Panholzer in the context of Wilf-equivalence for restricted Stirling permutations, and it creates Simion and Schmidt's classic result on the Fibonacci sequence when $k=1$, and the Jacobsthal sequence when $k=2$. We complement this theorem by proving that $b_k(n)$ is the number of $k$-regular words over $[n]$ that avoid $\\{122, 213\\}$ with $b_k(0) = b_k(1) = 1$ for any~$k \\geq 2$. Finally, we conjecture that $|Av^{2}_{n}(\\underline{121}, 123, 132, 213)| = a_1(n)^2$ for $n \\geq 0$. That is, vincularizing the Stirling pattern in Kuba and Panholzer's Jacobsthal result gives the Fibonacci-squared numbers."
+},
+{
+"id": "2303.07658",
+"date": "2023-03-14",
+"subject": "math.CO",
+"title": "Sign-twisted generating functions of the odd length for Weyl groups of type $D$",
+"abstract": "The odd length in Weyl groups is a new statistic analogous to the classical Coxeter length, and features combinatorial and parity conditions. We establish explicit closed product formulas for the sign-twisted generating functions of the odd length for parabolic quotients of Weyl groups of type $D$. As a consequence, we verify three conjectures of Brenti and Carnevale on evaluating closed forms for these generating functions. We then give an equivalent condition for the sign-twisted generating functions to be expressible as products of cyclotomic polynomials, settling a conjecture of Stembridge."
+},
+{
+"id": "2305.00279",
+"date": "2023-04-29",
+"subject": "math.CO",
+"title": "Integral Cayley graphs of symmetric groups on transpositions",
+"abstract": "We study subsets $T$ consisting of some transpositions $(i,j)$ of the symmetric group $S_n$ on $\\{1,\\dots,n\\}$ such that the Cayley graph $Γ_T:=Cay(S_n,T)$ is an integral graph, i.e., all eigenvalues of an adjacency matrix of $Γ_T$ are integers. Graph properties of $Γ_T$ are determined in terms of ones of the graph $G_T$ whose vertex set is $\\{1,\\dots,n\\}$ and $\\{i,j\\}$ is an edge if and only if $(i,j)\\in T$. Here we prove that if $G_T$ is a tree then $Γ_T$ is integral if and only if $T$ is isomorphic to the star graph $K_{1,n-1}$, answering Problem 5 of [Electron. J. Comnin., 29(2) (2022) \\# P2.9]. Problem 6 of the latter article asks to find necessary and sufficient conditions on $T$ for integralness of $Cay(S_n,T)$ without any further assumption on $T$. We show that if $G_T$ is a graph which we call it a ``generalized complete multipartite graph\" then $Cay(S_n,T)$ is integral. We conjecture that $Cay(S_n,T)$ is integral only if $G_T$ is a generalized complete multipartitie graph. To support the latter conjecture we show its validity whenever $G_T$ is some classes of graphs including cycles and cubic graphs."
+},
+{
+"id": "2305.12007",
+"date": "2023-05-19",
+"subject": "math.CO",
+"title": "Ramanujan sums and rectangular power sums",
+"abstract": "For a fixed nonnegative integer $u$ and positive integer $n$, we investigate the symmetric function \\[\\sum_{d|n} \\left(c_d(\\tfrac{n}{d})\\right)^u p_d^{\\tfrac{n}{d}},\\] where $p_n$ denotes the $n$th power sum symmetric function, and $c_d(r)$ is a Ramanujan sum, equal to the sum of the $r$th powers of all the primitive $d$th roots of unity. We establish the Schur positivity of these functions for $u=0$ and $u=1$, showing that, in each case, the associated representation of the symmetric group $\\mathfrak{S}_n$ decomposes into a sum of Foulkes representations, that is, representations induced from the irreducibles of the cyclic subgroup generated by the long cycle. We also conjecture Schur positivity for the case $u= 2$."
+},
+{
+"id": "2307.15012",
+"date": "2023-07-27",
+"subject": "math.CO",
+"title": "The last patch for classifying shuffle groups",
+"abstract": "Divide a deck of $kn$ cards into $k$ equal piles and place them from left to right. The standard shuffle $σ$ is performed by picking up the top cards one by one from left to right and repeating until all cards have been picked up. For every permutation $τ$ of the $k$ piles, use $ρ_τ$ to denote the induced permutation on the $kn$ cards. The shuffle group $G_{k,kn}$ is generated by $σ$ and the $k!$ permutations $ρ_τ$. It was conjectured by Cohen et al in 2005 that the shuffle group $G_{k,kn}$ contains $A_{kn}$ if $k\\geq3$, $(k,n)\\ne\\{4,2^f\\}$ for any positive integer $f$ and $n$ is not a power of $k$. Very recently, Xia, Zhang and Zhu reduced the proof of the conjecture to that of the $2$-transitivity of the shuffle group and then proved the conjecture under the condition that $k\\ge4$ or $k\\nmid n$. In this paper, we proved that the group $G_{3,3n}$ is $2$-transitive for any positive integer $n$ which is a multiple of $3$ but not a power of $3$. This result leads to the complete classification of the shuffle groups $G_{k,kn}$ for all $k\\ge2$ and $n\\ge1$."
+},
+{
+"id": "2309.14170",
+"date": "2023-09-25",
+"subject": "math.CO",
+"title": "Finite regular semigroups with permutations that map elements to inverses",
+"abstract": "We give an account on what is known on the subject of permutation matchings, which are bijections of a finite regular semigroup that map each element to one of its inverses. This includes partial solutions to some open questions, including a related novel combinatorial problem."
+},
+{
+"id": "2311.05737",
+"date": "2023-11-09",
+"subject": "math.CO",
+"title": "Affine extended weak order is a lattice",
+"abstract": "Coxeter groups are equipped with a partial order known as the weak order, such that $u \\leq v$ if the inversions of $u$ are a subset of the inversions of $v$. In finite Coxeter groups, weak order is a complete lattice, but in infinite Coxeter groups it is only a meet semi-lattice. Motivated by questions in Kazhdan-Lusztig theory, Matthew Dyer introduced a larger poset, now known as extended weak order, which contains the weak order as an order ideal and coincides with it for finite Coxeter groups. The extended weak order is the containment order on certain sets of positive roots: those which satisfy a geometric condition making them \"biclosed\". The finite biclosed sets are precisely the inversion sets of Coxeter group elements. Generalizing the result for finite Coxeter groups, Dyer conjectured that the extended weak order is always a complete lattice, even for infinite Coxeter groups. In this paper, we prove Dyer's conjecture for Coxeter groups of affine type. To do so, we introduce the notion of a clean arrangement, which is a hyperplane arrangement where the regions are in bijection with biclosed sets. We show that root poset order ideals in a finite or rank 3 untwisted affine root system are clean. We set up a general framework for reducing Dyer's conjecture to checking cleanliness of certain subarrangements. We conjecture this framework can be used to prove Dyer's conjecture for all Coxeter groups."
+}
+]

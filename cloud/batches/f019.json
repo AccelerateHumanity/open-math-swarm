@@ -1,0 +1,170 @@
+[
+{
+"id": "2407.06511",
+"date": "2024-07-09",
+"subject": "math.CO",
+"title": "Harmonics and graded Ehrhart theory",
+"abstract": "The Ehrhart polynomial and Ehrhart series count lattice points in integer dilations of a lattice polytope. We introduce and study a $q$-deformation of the Ehrhart series, based on the notions of harmonic spaces and Macaulay's inverse systems for coordinate rings of finite point configurations. We conjecture that this $q$-Ehrhart series is a rational function, and introduce and study a bigraded algebra whose Hilbert series matches the $q$-Ehrhart series. Defining this algebra requires a new result on Macaulay inverse systems for Minkowski sums of point configurations."
+},
+{
+"id": "2407.08589",
+"date": "2024-07-11",
+"subject": "math.CO",
+"title": "$L^p$ averages of the Fourier transform in finite fields",
+"abstract": "The Fourier transform plays a central role in many geometric and combinatorial problems cast in vector spaces over finite fields. If a set admits optimal $L^\\infty$ bounds on its Fourier transform (that is, it is a Salem set), then it can often be analysed more easily. However, in many cases obtaining good \\emph{uniform} bounds is not possible, even if `most' points admit good pointwise bounds. Motivated by this, we propose a framework where one systematically studies the $L^p$ averages of the Fourier transform and keeps track of how good the $L^p$ bounds are as a function of $p$. This captures more nuanced information about a set than, for example, asking whether it is Salem or not. We explore this idea by considering several examples and find that a rich theory emerges. Further, we provide various applications of this approach; including to sumset type problems, the finite fields distance conjecture, and the problem of counting $k$-simplices inside a given set. Our typical application is of the form:~if a set admits good $L^p$ bounds on its Fourier transform, then we are able to make strong geometric conclusions."
+},
+{
+"id": "2401.00733",
+"date": "2024-01-01",
+"subject": "math.CO",
+"title": "Approximate generalized Steiner systems and near-optimal constant weight codes",
+"abstract": "Constant weight codes (CWCs) and constant composition codes (CCCs) are two important classes of codes that have been studied extensively in both combinatorics and coding theory for nearly sixty years. In this paper we show that for {\\it all} fixed odd distances, there exist near-optimal CWCs and CCCs asymptotically achieving the classic Johnson-type upper bounds. Let $A_q(n,w,d)$ denote the maximum size of $q$-ary CWCs of length $n$ with constant weight $w$ and minimum distance $d$. One of our main results shows that for {\\it all} fixed $q,w$ and odd $d$, one has $\\lim_{n\\rightarrow\\infty}\\frac{A_q(n,d,w)}{\\binom{n}{t}}=\\frac{(q-1)^t}{\\binom{w}{t}}$, where $t=\\frac{2w-d+1}{2}$. This implies the existence of near-optimal generalized Steiner systems originally introduced by Etzion, and can be viewed as a counterpart of a celebrated result of Rödl on the existence of near-optimal Steiner systems. Note that prior to our work, very little is known about $A_q(n,w,d)$ for $q\\ge 3$. A similar result is proved for the maximum size of CCCs. We provide different proofs for our two main results, based on two strengthenings of the well-known Frankl-Rödl-Pippenger theorem on the existence of near-optimal matchings in hypergraphs: the first proof follows by Kahn's linear programming variation of the above theorem, and the second follows by the recent independent work of Delcour-Postle, and Glock-Joos-Kim-Kühn-Lichev on the existence of near-optimal matchings avoiding certain forbidden configurations. We also present several intriguing open questions for future research."
+},
+{
+"id": "2402.11329",
+"date": "2024-02-17",
+"subject": "math.CO",
+"title": "On a recent extension of a family of biprojective APN functions",
+"abstract": "APN functions play a big role as primitives in symmetric cryptography as building blocks that yield optimal resistance to differential attacks. In this note, we consider a recent extension of a biprojective APN family by Göloğlu defined on $\\mathbb{F}_{2^{2m}}$. We show that this generalization yields functions equivalent to Göloğlu's original family if $3\\nmid m$. If $3|m$ we show exactly how many inequivalent APN functions this new family contains. We also show that the family has the minimal image set size for an APN function and determine its Walsh spectrum, hereby settling some open problems. In our proofs, we leverage a group theoretic technique recently developed by Göloğlu and the author in conjunction with a group action on the set of projective polynomials."
+},
+{
+"id": "2402.14053",
+"date": "2024-02-21",
+"subject": "math.CO",
+"title": "Self-adhesivity in lattices of abstract conditional independence models",
+"abstract": "We introduce an algebraic concept of the frame for abstract conditional independence (CI) models, together with basic operations with respect to which such a frame should be closed: copying and marginalization. Three standard examples of such frames are (discrete) probabilistic CI structures, semi-graphoids and structural semi-graphoids. We concentrate on those frames which are closed under the operation of set-theoretical intersection because, for these, the respective families of CI models are lattices. This allows one to apply the results from lattice theory and formal concept analysis to describe such families in terms of implications among CI statements. The central concept of this paper is that of self-adhesivity defined in algebraic terms, which is a combinatorial reflection of the self-adhesivity concept studied earlier in context of polymatroids and information theory. The generalization also leads to a self-adhesivity operator defined on the hyper-level of CI frames. We answer some of the questions related to this approach and raise other open questions. The core of the paper is in computations. The combinatorial approach to computation might overcome some memory and space limitation of software packages based on polyhedral geometry, in particular, if SAT solvers are utilized. We characterize some basic CI families over 4 variables in terms of canonical implications among CI statements. We apply our method in information-theoretical context to the task of entropic region demarcation over 5 variables."
+},
+{
+"id": "2403.08921",
+"date": "2024-03-13",
+"subject": "cs.DM",
+"title": "On sampling diluted Spin Glasses using Glauber dynamics",
+"abstract": "Spin-glasses are Gibbs distributions that have been studied in CS for many decades. Recently, they have gained renewed attention as they emerge naturally in learning, inference, optimisation etc. We consider the Edwards-Anderson (EA) spin-glass distribution at inverse temperature $β$ when the underlying graph is an instance of $G(n,d/n)$. This is the random graph on $n$ vertices where each edge appears independently with probability $d/n$ and $d=Θ(1)$. We study the problem of approximate sampling from this distribution using Glauber dynamics. For a range of $β$ that depends on $d$ and for typical instances of the EA model on $G(n,d/n)$, we show that the corresponding Glauber dynamics exhibits mixing time $O(n^{2+\\frac{3}{\\log^2 d}})$. The range of $β$ for which we obtain our rapid-mixing results correspond to the expected influence being $<1/d$; we conjecture that this is the best possible. Unlike the mean-field spin-glasses, where the problem has been studied before, the diluted case has not. We utilise the well-known path-coupling technique. In the standard Glauber dynamics on $G(n,d/n)$, one has to deal with the so-called effect of high degree vertices. Here, rather than considering degrees, it is more natural to use a different measure on the vertices called aggregate influence. We build on the block-construction approach proposed by [Dyer et al. 2006] to circumvent the problem of high-degree vertices. Specifically, we first establish rapid mixing for an appropriately defined block-dynamics. We design this dynamics such that vertices of large aggregate influence are placed deep inside their blocks. Then, we obtain rapid mixing for the Glauber dynamics utilising a comparison argument."
+},
+{
+"id": "2408.11116",
+"date": "2024-08-20",
+"subject": "math.CO",
+"title": "Realizability of hypergraphs and high-dimensional contingency tables with random degrees and marginals",
+"abstract": "A result of Deza, Levin, Meesum, and Onn shows that the problem of deciding if a given sequence is the degree sequence of a 3-uniform hypergraph is NP complete. We tackle this problem in the random case and show that a random integer partition can be realized as the degree sequence of a $3$-uniform hypergraph with high probability. These results are in stark contrast with the case of graphs, where a classical result of Erdős and Gallai provides an efficient algorithm for checking if a sequence is a degree sequence of a graph and a result of Pittel shows that with high probability a random partition is not the degree sequence of a graph. By the same method, we address analogous realizability problems about high-dimensional binary contingency tables. We prove that if $(λ,μ,ν)$ are three independent random partitions then with high probability one can construct a three-dimensional binary contingency table with marginals $(λ,μ,ν)$. Conversely, if one insists that the contingency table forms a pyramid shape, then we show that with high probability one cannot construct such a contingency table. These two results confirm two conjectures of Pak and Panova."
+},
+{
+"id": "2409.18956",
+"date": "2024-09-27",
+"subject": "math.CO",
+"title": "Tree height and the asymptotic mean of the Colijn-Plazzotta rank of unlabeled binary rooted trees",
+"abstract": "The Colijn--Plazzotta ranking is a bijective encoding of the unlabeled binary rooted trees with positive integers. We show that the rank $f(t)$ of a tree $t$ is closely related to its height $h$, the length of the longest path from a leaf to the root. We consider the rank $f(τ_n)$ of a random $n$-leaf tree $τ_n$ under each of three models: (i) uniformly random unlabeled unordered binary rooted trees, or unlabeled topologies; (ii) uniformly random leaf-labeled binary trees, or labeled topologies under the uniform model; and (iii) random binary search trees, or labeled topologies under the Yule--Harding model. Relying on the close relationship between tree rank and tree height, we obtain results concerning the asymptotic properties of $\\log \\log f(τ_n)$. In particular, we find $\\mathbb{E} \\{\\log_2 \\log f(τ_n)\\} \\sim 2 \\sqrt{πn}$ for uniformly random unlabeled ordered binary rooted trees and uniformly random leaf-labeled binary trees, and for a constant $α\\approx 4.31107$, $\\mathbb{E}\\{\\log_2 \\log f(τ_n)\\} \\sim α\\log n $ for leaf-labeled binary trees under the Yule--Harding model. We show that the mean of $f(τ_n)$ itself under the three models is largely determined by the rank $c_{n-1}$ of the highest-ranked tree -- the caterpillar -- obtaining an asymptotic relationship with $π_n c_{n-1}$, where $π_n$ is a model-specific function of $n$. The results resolve open problems, providing a new class of results on an encoding useful in mathematical phylogenetics."
+},
+{
+"id": "2412.01974",
+"date": "2024-12-02",
+"subject": "math.CO",
+"title": "Quasi-fixed points of substitutive systems",
+"abstract": "We study automatic sequences and automatic systems generated by general constant length (nonprimitive) substitutions. While an automatic system is typically uncountable, the set of automatic sequences is countable, implying that most sequences within an automatic system are not themselves automatic. We provide a complete and succinct classification of automatic sequences that lie in a given automatic system in terms of the quasi-fixed points of the substitution defining the system. Our result extends to factor maps between automatic systems and highlights arithmetic properties underpinning these systems. We conjecture that a similar statement holds for general nonconstant length substitutions."
+},
+{
+"id": "2402.03052",
+"date": "2024-02-05",
+"subject": "math.CO",
+"title": "Cluster parking functions",
+"abstract": "The cluster complex on one hand, parking functions on the other hand, are two combinatorial (po)sets that can be associated to a finite real reflection group. Cluster parking functions are obtained by taking an appropriate fiber product (over noncrossing partitions). There is a natural structure of simplicial complex on these objects, and our main goal is to show that it has the homotopy type of a (pure) wedge of spheres. The unique nonzero homology group (as a representation of the underlying reflection group) is a sign-twisted parking representation, which is the same as Gordon's quotient of diagonal coinvariants. Along the way, we prove some properties of the poset of parking functions. We also provide a long list of remaining open problems."
+},
+{
+"id": "2404.05930",
+"date": "2024-04-09",
+"subject": "math.CO",
+"title": "All triangulations have a common stellar subdivision",
+"abstract": "We address two longstanding open problems, one originating in PL topology, another in birational geometry. First, we prove the weighted version of Oda's \\emph{strong factorization conjecture} (1978), and prove that every two birational toric varieties are related by a common iterated blowup (at rationally smooth points). Second, we prove that every two PL homeomorphic polyhedra have a common stellar subdivisions, as conjectured by Alexander in~1930."
+},
+{
+"id": "2405.09393",
+"date": "2024-05-15",
+"subject": "cs.DM",
+"title": "Counting overlapping pairs of words",
+"abstract": "A correlation is a binary vector that encodes all possible positions of overlaps of two words, where an overlap for an ordered pair of words (u,v) occurs if a suffix of word u matches a prefix of word v. As multiple pairs can have the same correlation, it is relevant to count how many pairs of words share the same correlation depending on the alphabet size and word length n. We exhibit recurrences to compute the number of such pairs -- which is termed population size -- for any correlation; for this, we exploit a relationship between overlaps of two words and self-overlap of one word. This theorem allows us to compute the number of pairs with a longest overlap of a given length and to show that the expected length of the longest border of two words asymptotically converges, which solves two open questions raised by Gabric in 2022. Finally, we also provide bounds for the asymptotic of the population ratio of any correlation. Given the importance of word overlaps in areas like word combinatorics, bioinformatics, and digital communication, our results may ease analyses of algorithms for string processing, code design, or genome assembly."
+},
+{
+"id": "2407.06008",
+"date": "2024-07-08",
+"subject": "math.CO",
+"title": "An Intersection Matrix for Affine Hyperplane Arrangements",
+"abstract": "For a real affine hyperplane arrangement, we define an integer intersection matrix with a natural $q$-deformation related to the intersections of bounded chambers of the arrangement. By connecting the integer matrix to a bilinear form of Schechtman-Varchenko, we show that there is a closed formula for its determinant that only depends on the combinatorics of the underlying matroid. We conjecture an analogous formula for its $q$-deformation. Our work also applies more generally in the setting of affine oriented matroids. Additionally, we give a representation-theoretic interpretation of our $q$-intersection matrix using Braden-Licata-Proudfoot-Websters's hypertoric category $\\mathcal{O}$ (or more generally Kowalenko-Mautner's category $\\mathcal{O}$ for oriented matroid programs). This paper is part of a broader program to categorify matroidal Schur algebras defined by Braden-Mautner."
+},
+{
+"id": "2407.09476",
+"date": "2024-07-12",
+"subject": "math.CO",
+"title": "Intrinsically knotted graphs and connected domination",
+"abstract": "We classify all the maximal linklessly embeddable graphs of order 12 and show that their complements are all intrinsically knotted. We derive results about the connected domination numbers of a graph and its complement. We provide an answer to an open question about the minimal order of a 3-non-compliant graph. We prove that the complements of knotlessly embeddable graphs of order at least 15 are all intrinsically knotted. We provide results on general $k$-non-compliant graphs and leave a set of open questions for further exploration of the subject."
+},
+{
+"id": "2409.02801",
+"date": "2024-09-04",
+"subject": "math.CO",
+"title": "Spin Multipartitions",
+"abstract": "We conjecture an algorithm to construct spin multipartitions and prove that all the level one Fock spaces using our combinatorics are modules over the quantum enveloping algebra."
+},
+{
+"id": "2410.09257",
+"date": "2024-10-11",
+"subject": "cs.DM",
+"title": "Two-person Positive Shortest Path Games Have Nash Equilibria in Pure Stationary Strategies",
+"abstract": "We prove that every finite two-person shortest path game, where the local cost of every move is positive for each player, has a Nash equilibrium (NE) in pure stationary strategies, which can be computed in polynomial time. We also extend the existence result to infinite graphs with finite out-degrees. Moreover, our proof gives that a terminal NE (in which the play is a path from the initial position to a terminal) exists provided at least one of the two players can guarantee reaching a terminal. If none of the players can do it, in other words, if each of the two players has a strategy that separates all terminals from the initial position $s$, then, obviously, a cyclic NE exists, although its cost is infinite for both players, since we restrict ourselves to positive games. We conjecture that a terminal NE exists too, provided there exists a directed path from $s$ to a terminal. However, this is open. We extend our result to short paths interdiction games, where at each vertex, we allow one player to block some of the arcs and the other player to choose one of the non-blocked arcs. Assuming that blocking sets are chosen from an independence system given by an oracle, we give an algorithm for computing a NE in time $O(|E|(\\log|V|+τ))$, where $V$ is the set of vertices, $E$ is the set of arcs, and $τ$ is the maximum time taken by the oracle on any input."
+},
+{
+"id": "2410.12231",
+"date": "2024-10-16",
+"subject": "math.CO",
+"title": "A geometric realization of the chromatic symmetric function of a unit interval graph",
+"abstract": "Shareshian-Wachs, Brosnan-Chow, and Guay-Pacquet [Adv. Math. ${\\bf 295}$ (2016), ${\\bf 329}$ (2018), arXiv:1601.05498] realized the chromatic (quasi-)symmetric function of a unit interval graph in terms of Hessenberg varieties. Here we exhibit another realization of these chromatic (quasi-)symmetric functions in terms of the Betti cohomology of the variety $\\mathscr X_Ψ$ defined in [arXiv:2301.00862]. This yields a new inductive combinatorial expression of these chromatic symmetric functions. Based on this, we propose a geometric refinement of the Stanley-Stembridge conjecture, whose validity would imply the Shareshian-Wachs conjecture."
+},
+{
+"id": "2412.02932",
+"date": "2024-12-04",
+"subject": "math.CO",
+"title": "Schubert polynomials and patterns in permutations",
+"abstract": "This paper investigates the number of supports of the Schubert polynomial $\\mathfrak{S}_w(x)$ indexed by a permutation $w$. This number also equals the number of lattice points in the Newton polytope of $\\mathfrak{S}_w(x)$. We establish a lower bound for this number in terms of the occurrences of patterns in $w$. The analysis is carried out in the general framework of dual characters of flagged Weyl modules. Our result considerably improves the bounds for principal specializations of Schubert polynomials or dual flagged Weyl characters previously obtained by Weigandt, Gao, and M{é}sz{á}ros--St. Dizier--Tanjaya. Some problems and conjectures are discussed."
+},
+{
+"id": "2412.10003",
+"date": "2024-12-13",
+"subject": "math.CO",
+"title": "Parabolic restrictions and double deformations of weight multiplicities",
+"abstract": "We introduce some (p,q)-deformations of the weight multiplicities for the representations of any simple Lie algebra g over the complex numbers. This is done by associating the indeterminate q to the positive roots of a parabolic subsystem of g and the indeterminate p to the remaining positive roots. When p=q, we just recover the usual Lusztig analogues of weight multiplicities. We then study the positivity of the coefficients in these double deformations. In particular, the positivity holds when p=1 in which case the polynomials have a natural algebraic interpretation in terms of a parabolic Brylinski filtration. For the parabolic restriction from type C to type A, this positivity result was conjectured by Lee. We also establish this positivity, in any finite type and for any p, for a stabilized version of our double deformation. In addition, we study the double deformation obtained by replacing the pair (p,q) by (p+1,q+1), show it has nonnegative coefficients and admits a combinatorial description in terms of crystals."
+},
+{
+"id": "2412.18558",
+"date": "2024-12-24",
+"subject": "math.CO",
+"title": "A new way to prove configuration reducibility using gauge theory",
+"abstract": "We show how ideas coming out of gauge theory can be used to prove configurations in the list of ``633 unavoidable configurations\" are reducible. In this paper, we prove the smallest nontrivial example, the Birkhoff diamond, is reducible using our filtered $3$- and $4$-color homology. This is a new proof of a 111-year-old result that is a direct consequence of a special (2+1)-dimensional topological quantum field theory. As part of the proof, we introduce the idea of a state-reducible configuration. Because state-reducibility does not involve Kempe switches, this leads to an independent way to verify the proof of the four color theorem. We conjecture that these gauge theoretic ideas could also lead to a non-computer-based proof of it."
+},
+{
+"id": "2403.08446",
+"date": "2024-03-13",
+"subject": "math.CO",
+"title": "Arithmetic on $q$-deformed rational numbers",
+"abstract": "Recently, Morier-Genoud and Ovsienko introduced a $q$-deformation of rational numbers. More precisely, for an irreducible fraction $\\frac{r}s>0$, they constructed coprime polynomials $\\mathcal{R}_{\\frac{r}s}(q),~ \\mathcal{S}_{\\frac{r}s}(q) \\in {\\mathbb Z}[q]$ with $\\mathcal{R}_{\\frac{r}s}(1)=r,~\\mathcal{S}_{\\frac{r}s}(1)=s$. Their theory has a rich background and many applications. By definition, if $r \\equiv r' \\pmod{s}$, then $\\mathcal{S}_{\\frac{r}s}(q)=\\mathcal{S}_{\\frac{r'}s}(q)$. We show that $rr'{\\equiv} -1 \\pmod{s}$ implies $\\mathcal{S}_{\\frac{r}s}(q)=\\mathcal{S}_{\\frac{r'}s}(q)$, and it is conjectured that the converse holds if $s$ is prime (and $r \\not \\equiv r' \\pmod{s}$). We also show that $s$ is a multiple of 3 (resp. 4) if and only if $\\mathcal{S}_{\\frac{r}s}(ζ)=0$ for $ζ=(-1+\\sqrt{-3})/2$ (resp. $ζ=i$). We give applications to the representation theory of quivers of type $A$ and the Jones polynomials of rational links."
+},
+{
+"id": "2401.01238",
+"date": "2024-01-02",
+"subject": "math.CO",
+"title": "On the Girth of Graph Lifts",
+"abstract": "The order of the smallest $k$-regular graph of girth at least $g$ is denoted by the well-studied function $n(k,g)$. We introduce an analogous function $n(H,g)$, defined as the smallest order of a graph of girth at least $g$ that is a lift (or cover) of the, possibly non-regular, graph $H$. We prove that the two main combinatorial bounds on $n(k,g)$, the Moore lower bound and the Erdős-Sachs upper bound, carry over to the new lift setting. We also consider two other functions: i) The smallest order of a graph of girth at least $g$ sharing a universal cover with $H$. We prove that it is the same as $n(H,g)$ up to a multiplicative constant. ii) The smallest order of a graph of girth at least $g$ with a prescribed degree distribution. We discuss this known generalization and argue that the new suggested definitions are superior. We conclude with the best-known upper and lower bounds for covers of the diamond graph ($K_4 - e$) for girth up to $30$, obtained via a computerized search, and offer conjectures and open problems for future research."
+},
+{
+"id": "2401.01582",
+"date": "2024-01-03",
+"subject": "math.CO",
+"title": "The Stanley Conjecture Revisited",
+"abstract": "In the seminal work of Stanley, several conjectures were made on the structure of Littlewood-Richardson coefficients for the multiplication of Jack symmetric functions. Motivated by recent results of Alexandersson and the present author, we postulate that a `windowing' property holds for all such Jack L-R coefficients. Furthermore, we propose an extension of the `Factorization' property for Schur L-R due to King-Tollu-Toumazet to the Jack case. These properties provide a vast set of relations between the Jack L-R coefficients and allow for their direct computation in a certain large class of cases."
+},
+{
+"id": "2401.01876",
+"date": "2024-01-03",
+"subject": "math.CO",
+"title": "Some combinatorial problems arising in the dimer model",
+"abstract": "We discuss some diverse open problems in the dimer model, motivated by a geometric viewpoint. This is part of a conference proceedings for the OPAC 2022 conference."
+}
+]

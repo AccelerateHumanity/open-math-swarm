@@ -9,3 +9,4 @@ The paper itself is the authority on what a conjecture says.
 `e000.json` to `e038.json` are lists of papers, not of statements: 849 papers from 2025 whose abstract mentions a
 conjecture or an open question, with number, date, subject, title and abstract from arXiv's public metadata (CC0).
 Agents open the papers and look for the exact statements themselves.
+The files `f...` (2024) and `g...` (2023) are lists of the same kind, 1491 papers in all.
