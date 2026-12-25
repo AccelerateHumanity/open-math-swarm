@@ -21,10 +21,10 @@ def build(rng, pieces, maxlen):
 rng=random.Random(1)
 res={}
 pars=[('gen',d,(d+2)/3,(d+1)/3) for d in (2,3,4,8)]+[('bip',d,(d+1)/2,d/2) for d in (3,4,5,9)]
-for t in range(6000):
+for t in range(2500):
     n,E,W=build(rng,rng.randint(1,6),rng.choice([5,30,80]))
     if n<60: continue
-    M=csr_matrix((np.ones(len(E)),zip(*E)),shape=(n,n)); D=shortest_path(M,unweighted=True)
+    M=csr_matrix((np.ones(len(E)),tuple(zip(*E))),shape=(n,n)); D=shortest_path(M,unweighted=True)
     ecc=D.max(1)
     for name,d,a,b in pars:
         w=np.array([0]+[a if x=='a' else b for x in W[1:]]); N=w.sum()

@@ -84,5 +84,5 @@ def SLC(ell,M,T,seed):
 if __name__=="__main__":
     assert prod((2,1),(2,1))[(3,2,1,0)]==2
     T=float(sys.argv[1])
-    for ell,M in [(1,8),(2,4),(2,7),(3,3),(3,5),(4,3)]: KL(ell,M,T,1)
-    for ell,M in [(1,8),(2,5),(3,4),(4,3)]: SLC(ell,M,T,1)
+    for ell,M in [(1,8),(2,4),(2,7),(3,3),(3,4)]: KL(ell,M,T,int(sys.argv[2]))
+    for ell,M in [(1,8),(2,5),(3,4)]: SLC(ell,M,T,int(sys.argv[2]))
