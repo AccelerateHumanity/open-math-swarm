@@ -155,3 +155,15 @@ check whether the barrier `B_c` appears elsewhere in the literature.
 1. R. Ben Belgacem, M. Majdoub, arXiv:2611.06318v2: Assumption 2.1, Definition 2.2, Lemmas 2.4 and 2.7,
    Corollary 1.3, Section 5.
 2. Reference [29] of that paper (well-posedness) and Otto's chain rule, reference [58]; both used only through it.
+
+## Lean status (second pass, 25 December 2026)
+
+`draft.lean` was recompiled with the checker's toolchain: it compiles, with the single `sorry` in
+`comparison` (line 195). The formal `Statement` was compared again with the paper (Assumption 2.1,
+problem (R_η), condition (5.1), Conjecture 5.2): quantifiers, ranges and the definition of the solution as
+the monotone limit of the regularised problems agree. The remaining gap is a comparison principle for
+every weak solution of (R_η) in the formal class against the explicit barrier, i.e. Lemma 2.4 of the paper
+for this barrier. Its proof needs Steklov averaging in time, extension of the weak formulation to H¹
+test functions by mollification, and the chain rule for Lipschitz functions of H¹ functions (Kato's
+inequality). Mathlib has no weak derivatives or Sobolev spaces, so this was not attempted. The disproof is
+therefore still **not** Lean-verified; the mathematical argument above is unchanged.

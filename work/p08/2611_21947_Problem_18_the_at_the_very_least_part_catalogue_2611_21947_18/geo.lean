@@ -1,0 +1,663 @@
+/-! ### The gradient equations and compactness -/
+
+/-- the quartic form in the coordinates of a simplex -/
+def G (A : Fin 3 → Fin 3 → ℝ) (u v w : ℝ) : ℝ :=
+  (u * A 0 0 + v * A 1 0 + w * A 2 0) ^ 4 + 2 * (u * A 0 1 + v * A 1 1 + w * A 2 1) ^ 4
+  + 3 * (u * A 0 2 + v * A 1 2 + w * A 2 2) ^ 4
+  + 4 * ((u * A 0 0 + v * A 1 0 + w * A 2 0) + (u * A 0 1 + v * A 1 1 + w * A 2 1)
+    + (u * A 0 2 + v * A 1 2 + w * A 2 2)) ^ 4
+
+/-- the body lies in the simplex and in its negative -/
+def Adm (A : Fin 3 → Fin 3 → ℝ) : Prop :=
+  ∀ u v w : ℝ, (u + v + w) ^ 4 ≤ G A u v w ∧ (u - v - w) ^ 4 ≤ G A u v w ∧
+    (-u + v - w) ^ 4 ≤ G A u v w ∧ (-u - v + w) ^ 4 ≤ G A u v w
+
+/-- the sum of the values at the vertices of the simplex -/
+def H (A : Fin 3 → Fin 3 → ℝ) : ℝ :=
+  G A 1 1 1 + G A 1 (-1) (-1) + G A (-1) 1 (-1) + G A (-1) (-1) 1
+
+lemma quart {p1 q1 p2 q2 p3 q3 p4 q4 m : ℝ}
+    (h : ∀ t : ℝ, (3 + t * m) ^ 4 ≤ (p1 + t * q1) ^ 4 + 2 * (p2 + t * q2) ^ 4
+      + 3 * (p3 + t * q3) ^ 4 + 4 * (p4 + t * q4) ^ 4)
+    (h0 : p1 ^ 4 + 2 * p2 ^ 4 + 3 * p3 ^ 4 + 4 * p4 ^ 4 = 81) :
+    p1 ^ 3 * q1 + 2 * (p2 ^ 3 * q2) + 3 * (p3 ^ 3 * q3) + 4 * (p4 ^ 3 * q4) = 27 * m := by
+  have hd : ∀ p q : ℝ, HasDerivAt (fun t : ℝ => (p + t * q) ^ 4) (4 * p ^ 3 * q) 0 := by
+    intro p q
+    have h1 : HasDerivAt (fun t : ℝ => p + t * q) (1 * q) 0 :=
+      ((hasDerivAt_id (0 : ℝ)).mul_const q).const_add p
+    have h2 := h1.pow 4
+    convert! h2 using 1
+    norm_num
+  have hf : HasDerivAt (fun t : ℝ => (p1 + t * q1) ^ 4 + 2 * (p2 + t * q2) ^ 4
+      + 3 * (p3 + t * q3) ^ 4 + 4 * (p4 + t * q4) ^ 4 - (3 + t * m) ^ 4)
+      (4 * p1 ^ 3 * q1 + 2 * (4 * p2 ^ 3 * q2) + 3 * (4 * p3 ^ 3 * q3) + 4 * (4 * p4 ^ 3 * q4)
+        - 4 * 3 ^ 3 * m) 0 :=
+    ((((hd p1 q1).add ((hd p2 q2).const_mul 2)).add ((hd p3 q3).const_mul 3)).add
+      ((hd p4 q4).const_mul 4)).sub (hd 3 m)
+  have hm : IsLocalMin (fun t : ℝ => (p1 + t * q1) ^ 4 + 2 * (p2 + t * q2) ^ 4
+      + 3 * (p3 + t * q3) ^ 4 + 4 * (p4 + t * q4) ^ 4 - (3 + t * m) ^ 4) 0 := by
+    refine Filter.Eventually.of_forall fun t => ?_
+    have := h t
+    simp only [zero_mul, add_zero]
+    linarith
+  have := hm.hasDerivAt_eq_zero hf
+  linarith
+
+lemma strict {A : Fin 3 → Fin 3 → ℝ} (hA : Adm A) : 324 < H A := by
+  have a0 := (hA 1 1 1).1
+  have a1 := (hA 1 (-1) (-1)).2.1
+  have a2 := (hA (-1) 1 (-1)).2.2.1
+  have a3 := (hA (-1) (-1) 1).2.2.2
+  norm_num at a0 a1 a2 a3
+  by_contra hlt
+  unfold H at hlt
+  have b0 : G A 1 1 1 = 81 := by linarith
+  have b1 : G A 1 (-1) (-1) = 81 := by linarith
+  have b2 : G A (-1) 1 (-1) = 81 := by linarith
+  have b3 : G A (-1) (-1) 1 = 81 := by linarith
+  have hD : (Matrix.of A).det ≠ 0 := by
+    intro hdet
+    obtain ⟨v, hv, hv'⟩ := Matrix.exists_vecMul_eq_zero_iff.2 hdet
+    have c : ∀ k, v 0 * A 0 k + v 1 * A 1 k + v 2 * A 2 k = 0 := by
+      intro k
+      have := congrFun hv' k
+      simpa [Matrix.vecMul, dotProduct, Fin.sum_univ_three] using this
+    have g0 : G A (v 0) (v 1) (v 2) = 0 := by
+      unfold G; rw [c 0, c 1, c 2]; norm_num
+    obtain ⟨d0, d1, d2, d3⟩ := hA (v 0) (v 1) (v 2)
+    rw [g0] at d0 d1 d2 d3
+    have z : ∀ x : ℝ, x ^ 4 ≤ 0 → x = 0 := fun x hx =>
+      pow_eq_zero_iff (n := 4) (by norm_num) |>.1 (le_antisymm hx (by positivity))
+    have d0 := z _ d0
+    have d1 := z _ d1
+    have d2 := z _ d2
+    have d3 := z _ d3
+    apply hv
+    ext i
+    fin_cases i <;> simp <;> linarith
+  -- directional derivatives at the four vertices
+  have grad : ∀ s1 s2 s3 : ℝ, G A s1 s2 s3 = 81 →
+      (∀ u v w : ℝ, (s1 * u + s2 * v + s3 * w) ^ 4 ≤ G A u v w) → s1 * s1 + s2 * s2 + s3 * s3 = 3 →
+      ∀ e1 e2 e3 : ℝ,
+      (s1 * A 0 0 + s2 * A 1 0 + s3 * A 2 0) ^ 3 * (e1 * A 0 0 + e2 * A 1 0 + e3 * A 2 0)
+      + 2 * ((s1 * A 0 1 + s2 * A 1 1 + s3 * A 2 1) ^ 3
+        * (e1 * A 0 1 + e2 * A 1 1 + e3 * A 2 1))
+      + 3 * ((s1 * A 0 2 + s2 * A 1 2 + s3 * A 2 2) ^ 3
+        * (e1 * A 0 2 + e2 * A 1 2 + e3 * A 2 2))
+      + 4 * (((s1 * A 0 0 + s2 * A 1 0 + s3 * A 2 0) + (s1 * A 0 1 + s2 * A 1 1 + s3 * A 2 1)
+        + (s1 * A 0 2 + s2 * A 1 2 + s3 * A 2 2)) ^ 3
+        * ((e1 * A 0 0 + e2 * A 1 0 + e3 * A 2 0) + (e1 * A 0 1 + e2 * A 1 1 + e3 * A 2 1)
+        + (e1 * A 0 2 + e2 * A 1 2 + e3 * A 2 2))) = 27 * (s1 * e1 + s2 * e2 + s3 * e3) := by
+    intro s1 s2 s3 hs hle hss e1 e2 e3
+    apply quart
+    · intro t
+      have := hle (s1 + t * e1) (s2 + t * e2) (s3 + t * e3)
+      have e : s1 * (s1 + t * e1) + s2 * (s2 + t * e2) + s3 * (s3 + t * e3)
+          = 3 + t * (s1 * e1 + s2 * e2 + s3 * e3) := by linear_combination hss
+      rw [e] at this
+      refine this.trans (le_of_eq ?_)
+      unfold G; ring
+    · rw [← hs]; unfold G; ring
+  have g0 := grad 1 1 1 b0 (fun u v w => by
+    have := (hA u v w).1; convert this using 2; ring) (by norm_num)
+  have g1 := grad 1 (-1) (-1) b1 (fun u v w => by
+    have := (hA u v w).2.1; convert this using 2; ring) (by norm_num)
+  have g2 := grad (-1) 1 (-1) b2 (fun u v w => by
+    have := (hA u v w).2.2.1; convert this using 2; ring) (by norm_num)
+  have g3 := grad (-1) (-1) 1 b3 (fun u v w => by
+    have := (hA u v w).2.2.2; convert this using 2; ring) (by norm_num)
+  have x0 := g0 1 0 0
+  have x1 := g1 1 0 0
+  have x2 := g2 1 0 0
+  have x3 := g3 1 0 0
+  have y0 := g0 0 1 0
+  have y1 := g1 0 1 0
+  have y2 := g2 0 1 0
+  have y3 := g3 0 1 0
+  have z0 := g0 0 0 1
+  have z1 := g1 0 0 1
+  have z2 := g2 0 0 1
+  have z3 := g3 0 0 1
+  clear g0 g1 g2 g3 grad hA a0 a1 a2 a3 b0 b1 b2 b3 hlt
+  rw [Matrix.det_fin_three] at hD
+  simp only [Matrix.of_apply] at hD
+  generalize A 0 0 = a00 at *
+  generalize A 0 1 = a01 at *
+  generalize A 0 2 = a02 at *
+  generalize A 1 0 = a10 at *
+  generalize A 1 1 = a11 at *
+  generalize A 1 2 = a12 at *
+  generalize A 2 0 = a20 at *
+  generalize A 2 1 = a21 at *
+  generalize A 2 2 = a22 at *
+  -- the odd moments; `X s` is the first component at the vertex `s`, etc.
+  refine core (x1 := a00) (x2 := a01) (x3 := a02) (y1 := a10) (y2 := a11) (y3 := a12)
+    (z1 := a20) (z2 := a21) (z3 := a22) (by intro h; apply hD; linear_combination h) ?_ ?_ ?_ ?_ ?_ ?_
+  · -- x y^3 = (3 [y-comp, s1] - [x-comp, s2]) / 8
+    linear_combination (3 / 32) * (y0 + y1 - y2 - y3) - (1 / 32) * (x0 - x1 + x2 - x3)
+      - (1 / 16) * (z0 + z1 + z2 + z3)
+  · linear_combination (1 / 24) * (y0 + y1 + y2 + y3)
+  · linear_combination (1 / 24) * (z0 + z1 + z2 + z3)
+  · linear_combination (3 / 32) * (z0 + z1 - z2 - z3) - (1 / 32) * (x0 - x1 - x2 + x3)
+      - (1 / 16) * (y0 + y1 + y2 + y3)
+  · linear_combination (3 / 32) * (x0 - x1 + x2 - x3) - (1 / 32) * (y0 + y1 - y2 - y3)
+      - (1 / 16) * (z0 + z1 + z2 + z3)
+  · linear_combination (3 / 32) * (x0 - x1 - x2 + x3) - (1 / 32) * (z0 + z1 - z2 - z3)
+      - (1 / 16) * (y0 + y1 + y2 + y3)
+
+lemma G_cont (u v w : ℝ) : Continuous fun A : Fin 3 → Fin 3 → ℝ => G A u v w := by
+  unfold G; fun_prop
+
+lemma H_cont : Continuous H := by
+  unfold H
+  exact (((G_cont _ _ _).add (G_cont _ _ _)).add (G_cont _ _ _)).add (G_cont _ _ _)
+
+lemma G_nonneg (A : Fin 3 → Fin 3 → ℝ) (u v w : ℝ) : 0 ≤ G A u v w := by
+  unfold G; positivity
+
+lemma le_six {x : ℝ} (h : x ^ 4 ≤ 1024) : |x| ≤ 6 := by
+  by_contra hc
+  push Not at hc
+  have h2 : (6 : ℝ) ^ 4 < |x| ^ 4 := pow_lt_pow_left₀ hc (by norm_num) (by norm_num)
+  have h3 : |x| ^ 4 = x ^ 4 := by rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul, sq_abs, ← pow_mul]
+  rw [h3] at h2
+  norm_num at h2
+  linarith
+
+lemma gap : ∃ d : ℝ, 0 < d ∧ ∀ A, Adm A → 324 + d ≤ H A := by
+  let K : Set (Fin 3 → Fin 3 → ℝ) := {A | Adm A ∧ H A ≤ 1024}
+  have hclosed : IsClosed K := by
+    have h1 : IsClosed {A | Adm A} := by
+      unfold Adm
+      simp only [Set.setOf_forall]
+      refine isClosed_iInter fun u => isClosed_iInter fun v => isClosed_iInter fun w => ?_
+      exact (isClosed_le continuous_const (G_cont u v w)).inter
+        ((isClosed_le continuous_const (G_cont u v w)).inter
+        ((isClosed_le continuous_const (G_cont u v w)).inter
+          (isClosed_le continuous_const (G_cont u v w))))
+    exact h1.inter (isClosed_le H_cont continuous_const)
+  have hbdd : K ⊆ Metric.closedBall 0 6 := by
+    rintro A ⟨-, hH⟩
+    have n0 := G_nonneg A 1 1 1
+    have n1 := G_nonneg A 1 (-1) (-1)
+    have n2 := G_nonneg A (-1) 1 (-1)
+    have n3 := G_nonneg A (-1) (-1) 1
+    have hG : ∀ u v w : ℝ, G A u v w ≤ 1024 → ∀ k,
+        |u * A 0 k + v * A 1 k + w * A 2 k| ≤ 6 := by
+      intro u v w h k
+      apply le_six
+      unfold G at h
+      have q0 : 0 ≤ (u * A 0 0 + v * A 1 0 + w * A 2 0) ^ 4 := by positivity
+      have q1 : 0 ≤ (u * A 0 1 + v * A 1 1 + w * A 2 1) ^ 4 := by positivity
+      have q2 : 0 ≤ (u * A 0 2 + v * A 1 2 + w * A 2 2) ^ 4 := by positivity
+      have q3 : 0 ≤ ((u * A 0 0 + v * A 1 0 + w * A 2 0) + (u * A 0 1 + v * A 1 1 + w * A 2 1)
+        + (u * A 0 2 + v * A 1 2 + w * A 2 2)) ^ 4 := by positivity
+      fin_cases k <;> simp <;> linarith
+    unfold H at hH
+    have e0 := hG 1 1 1 (by linarith)
+    have e1 := hG 1 (-1) (-1) (by linarith)
+    have e2 := hG (-1) 1 (-1) (by linarith)
+    have e3 := hG (-1) (-1) 1 (by linarith)
+    rw [mem_closedBall_zero_iff, pi_norm_le_iff_of_nonneg (by norm_num)]
+    intro i
+    rw [pi_norm_le_iff_of_nonneg (by norm_num)]
+    intro k
+    have e0 := abs_le.1 (e0 k)
+    have e1 := abs_le.1 (e1 k)
+    have e2 := abs_le.1 (e2 k)
+    have e3 := abs_le.1 (e3 k)
+    rw [Real.norm_eq_abs, abs_le]
+    fin_cases i <;> simp <;> constructor <;> linarith
+  have hK : IsCompact K := (isCompact_closedBall _ _).of_isClosed_subset hclosed hbdd
+  rcases K.eq_empty_or_nonempty with hem | hne
+  · refine ⟨700, by norm_num, fun A hA => ?_⟩
+    by_contra h
+    have : A ∈ K := ⟨hA, by linarith⟩
+    rw [hem] at this
+    exact this
+  · obtain ⟨A0, h0, hmin⟩ := hK.exists_isMinOn hne H_cont.continuousOn
+    have hs := strict h0.1
+    refine ⟨min (H A0 - 324) 700, lt_min (by linarith) (by norm_num), fun A hA => ?_⟩
+    by_cases h : H A ≤ 1024
+    · have : H A0 ≤ H A := hmin ⟨hA, h⟩
+      have := min_le_left (H A0 - 324) 700
+      linarith
+    · have := min_le_right (H A0 - 324) 700
+      linarith
+
+/-! ### Centroids -/
+
+open MeasureTheory
+
+lemma cen_image {n : ℕ} (a : E n ≃ᵃ[ℝ] E n) {K : Set (E n)} (hK : IsConvexBody K) :
+    cen (a '' K) = a (cen K) := by
+  set L : E n →L[ℝ] E n := LinearMap.toContinuousLinearMap (a.linear : E n →ₗ[ℝ] E n) with hL
+  have ha : ∀ x, a x = L x + a 0 := by
+    intro x
+    have := a.map_vadd 0 x
+    simpa [hL] using this
+  have hm : MeasurableSet K := hK.compact.measurableSet
+  have hd : ∀ x ∈ K, HasFDerivWithinAt a L K x := by
+    intro x _
+    have h1 : HasFDerivAt (fun x => L x + a 0) L x := L.hasFDerivAt.add_const _
+    have h2 : (a : E n → E n) = fun x => L x + a 0 := funext ha
+    rw [h2]
+    exact h1.hasFDerivWithinAt
+  have hv : volume K ≠ 0 := by
+    have := (isOpen_interior.measure_pos volume hK.interior_nonempty)
+    exact (this.trans_le (measure_mono interior_subset)).ne'
+  have hvt : volume K ≠ ⊤ := hK.compact.measure_lt_top.ne
+  have hvr : volume.real K ≠ 0 := by
+    simp [Measure.real, ENNReal.toReal_eq_zero_iff, hv, hvt]
+  have hdet : |L.det| ≠ 0 := by
+    rw [abs_ne_zero]
+    have : L.det = LinearMap.det (a.linear : E n →ₗ[ℝ] E n) := rfl
+    rw [this]
+    exact (LinearEquiv.isUnit_det' a.linear).ne_zero
+  have hint : IntegrableOn (fun x : E n => x) K := continuous_id.continuousOn.integrableOn_compact hK.compact
+  have i1 := integral_image_eq_integral_abs_det_fderiv_smul volume hm hd a.injective.injOn
+    (fun x => x)
+  have i2 := integral_image_eq_integral_abs_det_fderiv_smul volume hm hd a.injective.injOn
+    (fun _ => (1 : ℝ))
+  have i3 : volume.real (a '' K) = |L.det| * volume.real K := by
+    simpa [mul_comm] using i2
+  have i4 : ∫ x in K, a x = L (∫ x in K, x) + volume.real K • a 0 := by
+    have : ∫ x in K, a x = ∫ x in K, (L x + a 0) := by simp only [← ha]
+    rw [this, integral_add (L.integrable_comp hint) (integrableOn_const hvt),
+      L.integral_comp_comm hint]
+    simp
+  unfold cen
+  rw [setAverage_eq, setAverage_eq, i1, i3, integral_smul, i4, ha, map_smul, smul_add, smul_add,
+    smul_smul, smul_smul, smul_smul]
+  congr 1
+  · congr 1; field_simp
+  · have : (|L.det| * volume.real K)⁻¹ * |L.det| * volume.real K = 1 := by field_simp
+    rw [← mul_assoc, this, one_smul]
+
+lemma exists_equiv {n : ℕ} (b b' : AffineBasis (Fin (n + 1)) ℝ (E n)) :
+    ∃ e : E n ≃ᵃ[ℝ] E n, ∀ i, e (b i) = b' i := by
+  let L : E n ≃ₗ[ℝ] E n := (b.basisOf 0).equiv (b'.basisOf 0) (Equiv.refl _)
+  refine ⟨AffineEquiv.mk' (fun x => L (x - b 0) + b' 0) L (b 0) (by intro p; simp), ?_⟩
+  intro i
+  change L (b i - b 0) + b' 0 = b' i
+  by_cases hi : i = 0
+  · subst hi; simp
+  · have h1 : L (b.basisOf 0 ⟨i, hi⟩) = b'.basisOf 0 ⟨i, hi⟩ := by
+      simp [L, Module.Basis.equiv_apply]
+    rw [AffineBasis.basisOf_apply, AffineBasis.basisOf_apply] at h1
+    simp only [vsub_eq_sub] at h1
+    rw [h1]; abel
+
+/-- the affine basis of the vertices of a simplex -/
+lemma simplex_basis {n : ℕ} {T : Set (E n)} (hT : IsSimplex T) :
+    ∃ b : AffineBasis (Fin (n + 1)) ℝ (E n), T = convexHull ℝ (Set.range b) := by
+  obtain ⟨v, hv, rfl⟩ := hT
+  refine ⟨⟨v, hv, ?_⟩, rfl⟩
+  rw [hv.affineSpan_eq_top_iff_card_eq_finrank_add_one]
+  simp
+
+lemma simplex_body {n : ℕ} (b : AffineBasis (Fin (n + 1)) ℝ (E n)) :
+    IsConvexBody (convexHull ℝ (Set.range b)) :=
+  ⟨convex_convexHull _ _, (Set.finite_range b).isCompact_convexHull (𝕜 := ℝ),
+    ⟨_, b.centroid_mem_interior_convexHull⟩⟩
+
+lemma image_simplex {n : ℕ} (a : E n ≃ᵃ[ℝ] E n) (v : Fin (n + 1) → E n) :
+    a '' convexHull ℝ (Set.range v) = convexHull ℝ (Set.range fun i => a (v i)) := by
+  have h := (a : E n →ᵃ[ℝ] E n).image_convexHull (Set.range v)
+  rw [← Set.range_comp] at h
+  exact h
+
+lemma cen_simplex {n : ℕ} (b : AffineBasis (Fin (n + 1)) ℝ (E n)) :
+    cen (convexHull ℝ (Set.range b)) = ∑ i, ((n : ℝ) + 1)⁻¹ • b i := by
+  set g := cen (convexHull ℝ (Set.range b)) with hg
+  have key : ∀ i j, b.coord i g = b.coord j g := by
+    intro i j
+    let π : Fin (n + 1) ≃ Fin (n + 1) := Equiv.swap i j
+    obtain ⟨e, he⟩ := exists_equiv b (b.reindex π)
+    have he' : ∀ k, e (b k) = b (π k) := by
+      intro k; rw [he, AffineBasis.reindex_apply]; simp [π]
+    have himg : e '' convexHull ℝ (Set.range b) = convexHull ℝ (Set.range b) := by
+      rw [image_simplex]
+      congr 1
+      have : (fun i => e (b i)) = b ∘ π := funext he'
+      rw [this, π.surjective.range_comp]
+    have h1 : e g = g := by
+      have := cen_image e (simplex_body b)
+      rw [himg] at this
+      exact this.symm
+    have h2 : g = ∑ k, b.coord k g • b k := (b.linear_combination_coord_eq_self g).symm
+    have h3 : e g = Finset.univ.affineCombination ℝ (b ∘ π) (fun k => b.coord k g) := by
+      conv_lhs => rw [← b.affineCombination_coord_eq_self g]
+      have := Finset.univ.map_affineCombination (⇑b) (fun k => b.coord k g)
+        (b.sum_coord_apply_eq_one g) (e : E n →ᵃ[ℝ] E n)
+      rw [AffineEquiv.coe_toAffineMap] at this
+      rw [this]
+      congr 1
+      exact congrArg _ (funext he')
+    have h4 : b.coord j (e g) = b.coord i g := by
+      rw [h3, Finset.map_affineCombination _ _ _ (b.sum_coord_apply_eq_one g),
+        Finset.affineCombination_eq_linear_combination _ _ _ (b.sum_coord_apply_eq_one g),
+        Finset.sum_eq_single i]
+      · simp [π]
+      · intro k _ hk
+        have : j ≠ π k := by
+          intro h
+          apply hk
+          have : π i = j := Equiv.swap_apply_left i j
+          exact (π.injective (this.trans h)).symm
+        simp [b.coord_apply_ne this]
+      · simp
+    rw [← h4, h1]
+  have hs := b.sum_coord_apply_eq_one g
+  have hc : ∀ i, b.coord i g = ((n : ℝ) + 1)⁻¹ := by
+    intro i
+    rw [Finset.sum_congr rfl (fun j _ => key j i)] at hs
+    simp at hs
+    exact eq_inv_of_mul_eq_one_right hs
+  conv_lhs => rw [← b.linear_combination_coord_eq_self g]
+  simp only [hc]
+
+/-! ### The body -/
+
+/-- the quartic form of the body -/
+def F (x : E 3) : ℝ := x 0 ^ 4 + 2 * x 1 ^ 4 + 3 * x 2 ^ 4 + 4 * (x 0 + x 1 + x 2) ^ 4
+
+/-- The body `x₁⁴ + 2x₂⁴ + 3x₃⁴ + 4(x₁+x₂+x₃)⁴ ≤ 1`. -/
+def M : Set (E 3) := {x | F x ≤ 1}
+
+lemma F_cont : Continuous F := by unfold F; fun_prop
+
+lemma F_smul (t : ℝ) (x : E 3) : F (t • x) = t ^ 4 * F x := by
+  simp only [F, PiLp.smul_apply, smul_eq_mul]; ring
+
+lemma M_neg {x : E 3} (hx : x ∈ M) : -x ∈ M := by
+  have := F_smul (-1) x
+  simp only [neg_smul, one_smul] at this
+  change F (-x) ≤ 1
+  rw [this]; norm_num; exact hx
+
+lemma M_body : IsConvexBody M := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro x hx y hy a b ha hb hab
+    have hc := (Even.convexOn_pow (𝕜 := ℝ) (n := 4) (by decide)).2
+    have q : ∀ s t : ℝ, (a * s + b * t) ^ 4 ≤ a * s ^ 4 + b * t ^ 4 := fun s t => by
+      have := hc (Set.mem_univ s) (Set.mem_univ t) ha hb hab
+      simpa using this
+    change F x ≤ 1 at hx
+    change F y ≤ 1 at hy
+    change F (a • x + b • y) ≤ 1
+    have q0 := q (x 0) (y 0)
+    have q1 := q (x 1) (y 1)
+    have q2 := q (x 2) (y 2)
+    have q3 := q (x 0 + x 1 + x 2) (y 0 + y 1 + y 2)
+    have hF : F (a • x + b • y) ≤ a * F x + b * F y := by
+      simp only [F, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+      have e : a * x 0 + b * y 0 + (a * x 1 + b * y 1) + (a * x 2 + b * y 2)
+        = a * (x 0 + x 1 + x 2) + b * (y 0 + y 1 + y 2) := by ring
+      rw [e]; linarith
+    calc F (a • x + b • y) ≤ a * F x + b * F y := hF
+      _ ≤ a * 1 + b * 1 := by gcongr
+      _ = 1 := by linarith
+  · refine (isCompact_closedBall (0 : E 3) 2).of_isClosed_subset
+      (isClosed_le F_cont continuous_const) ?_
+    intro x hx
+    change F x ≤ 1 at hx
+    have p : ∀ s : ℝ, s ^ 4 ≤ 1 → s ^ 2 ≤ 1 := fun s hs => by nlinarith [sq_nonneg (s ^ 2 - 1)]
+    have q0 : 0 ≤ x 0 ^ 4 := by positivity
+    have q1 : 0 ≤ x 1 ^ 4 := by positivity
+    have q2 : 0 ≤ x 2 ^ 4 := by positivity
+    have q3 : 0 ≤ (x 0 + x 1 + x 2) ^ 4 := by positivity
+    unfold F at hx
+    have r0 := p (x 0) (by linarith)
+    have r1 := p (x 1) (by linarith)
+    have r2 := p (x 2) (by linarith)
+    rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq, Fin.sum_univ_three]
+    simp only [Real.norm_eq_abs, sq_abs]
+    rw [Real.sqrt_le_left (by norm_num)]
+    linarith
+  · refine ⟨0, mem_interior.2 ⟨{x | F x < 1}, fun x hx => le_of_lt hx,
+      isOpen_lt F_cont continuous_const, ?_⟩⟩
+    simp [F]
+
+lemma cen_M : cen M = 0 := by
+  have h := cen_image (LinearEquiv.neg ℝ : E 3 ≃ₗ[ℝ] E 3).toAffineEquiv M_body
+  have h2 : (LinearEquiv.neg ℝ : E 3 ≃ₗ[ℝ] E 3).toAffineEquiv '' M = M := by
+    ext x
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      simpa using M_neg hy
+    · intro hx
+      exact ⟨-x, M_neg hx, by simp⟩
+  rw [h2] at h
+  have h3 : cen M = -cen M := by simpa using h
+  exact self_eq_neg.1 h3
+
+lemma cen_homothety {c : E 3} {l : ℝ} (hl : 0 < l) :
+    cen (AffineMap.homothety c l '' M) = AffineMap.homothety c l (0 : E 3) := by
+  have h := cen_image (AffineEquiv.homothetyUnitsMulHom c (Units.mk0 l hl.ne')) M_body
+  rw [AffineEquiv.coe_homothetyUnitsMulHom_apply, cen_M] at h
+  exact h
+
+/-- Every admissible ratio is bounded below. -/
+lemma bound {d : ℝ} (hd : ∀ A, Adm A → 324 + d ≤ H A) {T : Set (E 3)} (hT : IsSimplex T)
+    {l : ℝ} (hl : 0 < l) {a : E 3 ≃ᵃ[ℝ] E 3} {c : E 3} (h1 : M ⊆ a '' T)
+    (h2 : a '' T ⊆ AffineMap.homothety c l '' M) (h3 : cen M = cen (a '' T))
+    (h4 : cen (a '' T) = cen (AffineMap.homothety c l '' M)) : 81 + d / 4 ≤ l ^ 4 := by
+  -- the vertices of `a '' T`
+  obtain ⟨b, hb⟩ : ∃ b : AffineBasis (Fin 4) ℝ (E 3), a '' T = convexHull ℝ (Set.range b) := by
+    obtain ⟨v, hv, rfl⟩ := hT
+    refine simplex_basis ⟨fun i => a (v i), ?_, image_simplex a v⟩
+    exact hv.map' (a : E 3 →ᵃ[ℝ] E 3) a.injective
+  have hsum : b 0 + b 1 + b 2 + b 3 = 0 := by
+    have h := cen_simplex b
+    rw [← hb, ← h3, cen_M, ← Finset.smul_sum] at h
+    have h' := (smul_eq_zero.1 h.symm).resolve_left (by norm_num)
+    rw [Fin.sum_univ_four] at h'
+    exact h'
+  have hhom : ∀ x : E 3, AffineMap.homothety c l x = l • x := by
+    have h0 : AffineMap.homothety c l (0 : E 3) = 0 := by
+      rw [← cen_homothety hl, ← h4, ← h3, cen_M]
+    intro x
+    rw [AffineMap.homothety_apply] at h0 ⊢
+    simp only [vsub_eq_sub, vadd_eq_add] at h0 ⊢
+    have : l • (x - c) + c = l • x + (l • (0 - c) + c) := by
+      rw [smul_sub, smul_sub, smul_zero]; abel
+    rw [this, h0, add_zero]
+  have hvert : ∀ i, F (b i) ≤ l ^ 4 := by
+    intro i
+    have : b i ∈ a '' T := by rw [hb]; exact subset_convexHull ℝ _ ⟨i, rfl⟩
+    obtain ⟨x, hx, hx'⟩ := h2 this
+    rw [hhom] at hx'
+    rw [← hx', F_smul]
+    have hx : F x ≤ 1 := hx
+    have : 0 < l ^ 4 := by positivity
+    nlinarith
+  -- the half sums of vertices
+  let B : Fin 3 → E 3 := ![(2 : ℝ)⁻¹ • (b 0 + b 1), (2 : ℝ)⁻¹ • (b 0 + b 2), (2 : ℝ)⁻¹ • (b 0 + b 3)]
+  let A : Fin 3 → Fin 3 → ℝ := fun i k => B i k
+  have hG : ∀ u v w : ℝ, G A u v w = F (u • B 0 + v • B 1 + w • B 2) := by
+    intro u v w
+    simp only [G, F, A, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  have b3 : b 3 = -b 0 - b 1 - b 2 := by
+    have : b 3 = (b 0 + b 1 + b 2 + b 3) - b 0 - b 1 - b 2 := by abel
+    rw [this, hsum]; abel
+  have hcoord : ∀ u v w : ℝ, ∀ i, b.coord i (u • B 0 + v • B 1 + w • B 2)
+      = (![1 + (u + v + w), 1 + (u - v - w), 1 + (-u + v - w), 1 + (-u - v + w)] i) / 4 := by
+    intro u v w i
+    have hw : ∑ i : Fin 4, (![1 + (u + v + w), 1 + (u - v - w), 1 + (-u + v - w),
+        1 + (-u - v + w)] i) / 4 = 1 := by
+      simp [Fin.sum_univ_four]; ring
+    have e : u • B 0 + v • B 1 + w • B 2 = Finset.univ.affineCombination ℝ b
+        (fun i => (![1 + (u + v + w), 1 + (u - v - w), 1 + (-u + v - w),
+        1 + (-u - v + w)] i) / 4) := by
+      rw [Finset.affineCombination_eq_linear_combination _ _ _ hw, Fin.sum_univ_four]
+      simp only [B, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+      rw [b3]
+      module
+    rw [e, b.coord_apply_combination_of_mem (Finset.mem_univ i) hw]
+  have hin : ∀ x ∈ M, ∀ i, 0 ≤ b.coord i x := by
+    intro x hx
+    have := h1 hx
+    rw [hb, b.convexHull_eq_nonneg_coord] at this
+    exact this
+  -- bound for the coordinates on the body
+  have hone : ∀ u v w : ℝ, G A u v w ≤ 1 →
+      |u + v + w| ≤ 1 ∧ |u - v - w| ≤ 1 ∧ |-u + v - w| ≤ 1 ∧ |-u - v + w| ≤ 1 := by
+    intro u v w h
+    have m1 : u • B 0 + v • B 1 + w • B 2 ∈ M := by
+      change F _ ≤ 1; rw [← hG]; exact h
+    have m2 : (-u) • B 0 + (-v) • B 1 + (-w) • B 2 ∈ M := by
+      have := M_neg m1
+      convert this using 1
+      module
+    have c1 := hin _ m1
+    have c2 := hin _ m2
+    simp only [hcoord] at c1 c2
+    have c10 := c1 0
+    have c11 := c1 1
+    have c12 := c1 2
+    have c13 := c1 3
+    have c20 := c2 0
+    have c21 := c2 1
+    have c22 := c2 2
+    have c23 := c2 3
+    simp at c10 c11 c12 c13 c20 c21 c22 c23
+    refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;>
+      linarith
+  have hhomG : ∀ t u v w : ℝ, G A (t * u) (t * v) (t * w) = t ^ 4 * G A u v w := by
+    intro t u v w; unfold G; ring
+  have habs : ∀ s : ℝ, |s| ≤ 1 → s ^ 4 ≤ 1 := by
+    intro s hs
+    have h := pow_le_one₀ (n := 4) (abs_nonneg s) hs
+    rwa [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul, sq_abs, ← pow_mul] at h
+  have hAdm : Adm A := by
+    intro u v w
+    have main : ∀ e : ℝ, 0 < e → ∃ t : ℝ, 0 < t ^ 4 ∧ t ^ 4 * (G A u v w + e) = 1 := by
+      intro e he
+      have hp : 0 < G A u v w + e := add_pos_of_nonneg_of_pos (G_nonneg _ _ _ _) he
+      refine ⟨Real.sqrt (Real.sqrt (G A u v w + e)⁻¹), by positivity, ?_⟩
+      rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul, Real.sq_sqrt (Real.sqrt_nonneg _),
+        Real.sq_sqrt (by positivity)]
+      exact inv_mul_cancel₀ hp.ne'
+    have fin : ∀ s : ℝ, (∀ t : ℝ, G A (t * u) (t * v) (t * w) ≤ 1 → (t * s) ^ 4 ≤ 1) →
+        s ^ 4 ≤ G A u v w := by
+      intro s hs
+      refine le_of_forall_pos_le_add fun e he => ?_
+      obtain ⟨t, ht, ht'⟩ := main e he
+      have := hs t (by rw [hhomG]; nlinarith)
+      rw [mul_pow, ← ht'] at this
+      exact le_of_mul_le_mul_left this ht
+    refine ⟨fin _ fun t ht => ?_, fin _ fun t ht => ?_, fin _ fun t ht => ?_, fin _ fun t ht => ?_⟩
+    · have := habs _ (hone _ _ _ ht).1; convert this using 2; ring
+    · have := habs _ (hone _ _ _ ht).2.1; convert this using 2; ring
+    · have := habs _ (hone _ _ _ ht).2.2.1; convert this using 2; ring
+    · have := habs _ (hone _ _ _ ht).2.2.2; convert this using 2; ring
+  have hH := hd A hAdm
+  have v0 : (1 : ℝ) • B 0 + (1 : ℝ) • B 1 + (1 : ℝ) • B 2 = b 0 := by
+    simp only [B, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; rw [b3]; module
+  have v1 : (1 : ℝ) • B 0 + (-1 : ℝ) • B 1 + (-1 : ℝ) • B 2 = b 1 := by
+    simp only [B, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; rw [b3]; module
+  have v2 : (-1 : ℝ) • B 0 + (1 : ℝ) • B 1 + (-1 : ℝ) • B 2 = b 2 := by
+    simp only [B, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; rw [b3]; module
+  have v3 : (-1 : ℝ) • B 0 + (-1 : ℝ) • B 1 + (1 : ℝ) • B 2 = b 3 := by
+    simp only [B, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; rw [b3]; module
+  unfold H at hH
+  rw [hG, hG, hG, hG, v0, v1, v2, v3] at hH
+  linarith [hvert 0, hvert 1, hvert 2, hvert 3]
+
+/-- the vertices of a large regular simplex around the body -/
+noncomputable def tet : Fin 4 → E 3 :=
+  ![!₂[3, 3, 3], !₂[3, -3, -3], !₂[-3, 3, -3], !₂[-3, -3, 3]]
+
+lemma tet_comb (x : E 3) : ∑ i, (![1 + (x 0 + x 1 + x 2) / 3, 1 + (x 0 - x 1 - x 2) / 3,
+    1 + (-x 0 + x 1 - x 2) / 3, 1 + (-x 0 - x 1 + x 2) / 3] i / 4) • tet i = x := by
+  ext k
+  fin_cases k <;> simp [tet, Fin.sum_univ_four] <;> ring
+
+lemma tet_indep : AffineIndependent ℝ tet := by
+  rw [affineIndependent_iff]
+  intro s w hw h i hi
+  have hw' : ∑ j, (if j ∈ s then w j else 0) = 0 := by simpa using hw
+  have h' : ∑ j, (if j ∈ s then w j else 0) • tet j = 0 := by
+    simpa [ite_smul] using h
+  have : (if i ∈ s then w i else 0) = 0 := by
+    generalize (fun j => if j ∈ s then w j else 0) = W at hw' h' ⊢
+    have e0 := congrArg (fun x : E 3 => x 0) h'
+    have e1 := congrArg (fun x : E 3 => x 1) h'
+    have e2 := congrArg (fun x : E 3 => x 2) h'
+    simp [Fin.sum_univ_four, tet] at e0 e1 e2 hw'
+    fin_cases i <;> simp <;> linarith
+  simpa [hi] using this
+
+lemma set_nonempty {T : Set (E 3)} (hT : IsSimplex T) :
+    {l : ℝ | 0 < l ∧ ∃ (a : E 3 ≃ᵃ[ℝ] E 3) (c : E 3),
+    M ⊆ a '' T ∧ a '' T ⊆ AffineMap.homothety c l '' M ∧
+    cen M = cen (a '' T) ∧ cen (a '' T) = cen (AffineMap.homothety c l '' M)}.Nonempty := by
+  obtain ⟨b, rfl⟩ := simplex_basis hT
+  obtain ⟨b', hb'⟩ : ∃ b' : AffineBasis (Fin 4) ℝ (E 3), ⇑b' = tet := by
+    refine ⟨⟨tet, tet_indep, ?_⟩, rfl⟩
+    rw [tet_indep.affineSpan_eq_top_iff_card_eq_finrank_add_one]
+    simp
+  obtain ⟨a, ha⟩ := exists_equiv b b'
+  have him : a '' convexHull ℝ (Set.range b) = convexHull ℝ (Set.range tet) := by
+    rw [image_simplex]; congr 1; rw [← hb']; exact congrArg _ (funext ha)
+  have hc : cen (convexHull ℝ (Set.range tet)) = 0 := by
+    rw [← hb', cen_simplex, hb', ← Finset.smul_sum]
+    have : ∑ i, tet i = 0 := by
+      ext k; fin_cases k <;> simp [tet, Fin.sum_univ_four]
+    rw [this, smul_zero]
+  have hh : ∀ x : E 3, AffineMap.homothety (0 : E 3) (100 : ℝ) x = (100 : ℝ) • x := by
+    intro x; simp [AffineMap.homothety_apply]
+  refine ⟨100, by norm_num, a, 0, ?_, ?_, ?_, ?_⟩
+  · rw [him]
+    intro x hx
+    rw [← tet_comb x]
+    have hx : F x ≤ 1 := hx
+    have p : ∀ s : ℝ, s ^ 4 ≤ 1 → |s| ≤ 1 := fun s hs => by
+      rw [← sq_le_one_iff_abs_le_one]; nlinarith [sq_nonneg (s ^ 2 - 1)]
+    have q0 : 0 ≤ x 0 ^ 4 := by positivity
+    have q1 : 0 ≤ x 1 ^ 4 := by positivity
+    have q2 : 0 ≤ x 2 ^ 4 := by positivity
+    have q3 : 0 ≤ (x 0 + x 1 + x 2) ^ 4 := by positivity
+    unfold F at hx
+    have r0 := abs_le.1 (p (x 0) (by linarith))
+    have r1 := abs_le.1 (p (x 1) (by linarith))
+    have r2 := abs_le.1 (p (x 2) (by linarith))
+    refine (convex_convexHull ℝ _).sum_mem ?_ ?_ (fun i _ => subset_convexHull ℝ _ ⟨i, rfl⟩)
+    · intro i _
+      fin_cases i <;> simp <;> linarith
+    · simp [Fin.sum_univ_four]; ring
+  · rw [him]
+    refine convexHull_min ?_ ?_
+    · rintro _ ⟨i, rfl⟩
+      refine ⟨(100 : ℝ)⁻¹ • tet i, ?_, ?_⟩
+      · change F _ ≤ 1
+        rw [F_smul]
+        fin_cases i <;> simp [F, tet] <;> norm_num
+      · rw [hh, smul_smul]; norm_num
+    · have := M_body.convex.affine_image (AffineMap.homothety (0 : E 3) (100 : ℝ))
+      exact this
+  · rw [him, hc, cen_M]
+  · rw [him, hc, cen_homothety (by norm_num), hh, smul_zero]
+
+lemma main {T : Set (E 3)} (hT : IsSimplex T) : (3 : ℝ) < dcen M T := by
+  obtain ⟨d, hd, hgap⟩ := gap
+  obtain ⟨r, hr3, hr⟩ : ∃ r : ℝ, 3 < r ∧ r ^ 4 ≤ 81 + d / 4 := by
+    refine ⟨Real.sqrt (Real.sqrt (81 + d / 4)), ?_, ?_⟩
+    · rw [Real.lt_sqrt (by norm_num), Real.lt_sqrt (by norm_num)]
+      linarith
+    · rw [show (4 : ℕ) = 2 * 2 by norm_num, pow_mul, Real.sq_sqrt (Real.sqrt_nonneg _),
+        Real.sq_sqrt (by positivity)]
+  refine hr3.trans_le (le_csInf (set_nonempty hT) ?_)
+  rintro l ⟨hl, a, c, h1, h2, h3, h4⟩
+  have := bound hgap hT hl h1 h2 h3 h4
+  exact (pow_le_pow_iff_left₀ (by linarith) hl.le (by norm_num : (4 : ℕ) ≠ 0)).1 (hr.trans this)
+
+theorem solution : Statement := by
+  refine ⟨⟨M, M_body, fun T hT => main hT⟩, M, convexHull ℝ (Set.range tet), M_body, ?_,
+    main ⟨tet, tet_indep, rfl⟩⟩
+  obtain ⟨b, hb⟩ := simplex_basis (T := convexHull ℝ (Set.range tet)) ⟨tet, tet_indep, rfl⟩
+  rw [hb]
+  exact simplex_body b
+
+end Swarm

@@ -2,7 +2,7 @@ import Mathlib
 namespace Swarm
 
 /-- two rows survive -/
-lemma two_rows {a b r x x' y y' z z' : ℝ} (hb : b ≠ 0) (ha : a ≠ 0) (hab : a ^ 2 ≠ b ^ 2)
+lemma two_rows {a b r x x' y y' z z' : ℝ} (hb : b ≠ 0) (_ha : a ≠ 0) (hab : a ^ 2 ≠ b ^ 2)
     (hx : x' ≠ 0) (hr : r ^ 2 = 1) (hxx : x = r * x')
     (h1 : a * (x * y ^ 3) + b * (x' * y' ^ 3) = 0) (h4 : a * (x * z ^ 3) + b * (x' * z' ^ 3) = 0)
     (h5 : a * (x ^ 3 * y) + b * (x' ^ 3 * y') = 0)
@@ -87,7 +87,7 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     have a3 : x3 * r ^ 3 = 0 := by
       rw [hr]; linear_combination (-1 / 3) * T y2 z2 (y2 + y3) (z2 + z3) y2 z2
     have a4 : (x1 + x2 + x3) * r ^ 3 = 0 := by
-      rw [hr]; linear_combination (-1 / 4) * T y2 z2 y3 z3 y2 z2
+      rw [hr]; linear_combination (1 / 4) * T y2 z2 y3 z3 y2 z2
     have r3 := pow_ne_zero 3 r0
     have b2 := (mul_eq_zero.1 a2).resolve_right r3
     have b3 := (mul_eq_zero.1 a3).resolve_right r3
@@ -107,7 +107,7 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     have a3 : x3 * q ^ 3 = 0 := by
       rw [hq]; linear_combination (-1 / 3) * T y1 z1 (y1 + y3) (z1 + z3) y1 z1
     have a4 : (x1 + x2 + x3) * q ^ 3 = 0 := by
-      rw [hq]; linear_combination (-1 / 4) * T y1 z1 y3 z3 y1 z1
+      rw [hq]; linear_combination (1 / 4) * T y1 z1 y3 z3 y1 z1
     have r3 := pow_ne_zero 3 r0
     have b2 := (mul_eq_zero.1 a2).resolve_right r3
     have b3 := (mul_eq_zero.1 a3).resolve_right r3
@@ -127,7 +127,7 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     have a3 : x2 * p ^ 3 = 0 := by
       rw [hp]; linear_combination (-1 / 2) * T y1 z1 (y1 + y2) (z1 + z2) y1 z1
     have a4 : (x1 + x2 + x3) * p ^ 3 = 0 := by
-      rw [hp]; linear_combination (-1 / 4) * T y1 z1 y2 z2 y1 z1
+      rw [hp]; linear_combination (1 / 4) * T y1 z1 y2 z2 y1 z1
     have r3 := pow_ne_zero 3 r0
     have b2 := (mul_eq_zero.1 a2).resolve_right r3
     have b3 := (mul_eq_zero.1 a3).resolve_right r3
