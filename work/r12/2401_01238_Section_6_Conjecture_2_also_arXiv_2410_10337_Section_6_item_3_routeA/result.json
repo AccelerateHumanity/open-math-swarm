@@ -1,0 +1,19 @@
+{
+ "statement": "For every finite connected graph G (multi-edges, whole-loops and half-loops allowed) with half of its vertices of degree 2 and half of degree 3, the spectral radius rho(G) of the non-backtracking matrix satisfies rho(G) >= rho(H23) = 1.52137..., the real root of x^3 = x+2; i.e. the minimum of rho over D(H23) is rho(H23).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Let z = 1/rho_0 (2z^3+z^2=1) and F(u,x) = sum_v x_v^2(1+u^2(d_v-1)) - u sum_{directed e} x_tail x_head, the form of Q(u) = I-uA+u^2(D-I). (1) If Q(u)y=0, y nonzero, 0<u<1, then g(e)=y_head-u*y_tail is a nonzero eigenvector of B with eigenvalue 1/u. (2) If F(z,x)<=0 for some x nonzero, then, as F(0,.) is positive definite, compactness gives a least u in (0,z] where the form degenerates, so rho(G)>=1/u>=1/z. (3) Take x=1 on degree 3 and c=2z/(1+z^2) on degree 2; counting directed edges gives exactly F(z,x) = -z*m*(1-c)^2 <= 0, with m the number of directed edges joining two degree-2 vertices. (4) A positive left eigenvector gives rho(H23)=rho_0. Equality holds iff G is a lift of H23 (proved in the write-up, not in Lean). The Lean file defines rho as the spectral radius of B; the identity with the growth rate of the universal cover is Corollary 2.5 of the paper and is not formalized. Prior art: none found; arXiv:2607.17895 (July 2026, same authors) still asks for such results for B. GitHub issue search was rate limited; Zenodo, Palomar registry and Semantic Scholar were not reachable. Route C also has an accepted Lean file for the same statement, accepted about a minute after this one.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2401_01238_Section_6_Conjecture_b8f6ee23",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeA/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeA/writeup.md",
+ "references": [
+  "arXiv:2401.01238",
+  "arXiv:2410.10337",
+  "arXiv:2607.17895",
+  "Angel, Friedman, Hoory, Trans. AMS 367 (2015) 4287-4318"
+ ],
+ "next_step": "Merge with routes B and C; try the paper's Conjecture 1 (girth bound with base rho(H23)) and other degree distributions with the same quadratic-form method."
+}

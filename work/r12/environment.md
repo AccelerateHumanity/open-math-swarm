@@ -6,3 +6,4 @@
 - The Workflow tool is available. `cloud/papers.js` was started with three routes for each of nine conjectures and `agents` = 10.
 - Pushing to `cloud/r12` works.
 - Eight agents really run at once: the script asks for 10, the Workflow tool on 4 CPUs starts 8. CPU was not the limit at the start (load about 1).
+- Checker self-test: all 9 cases as expected (5 min 42 s, with the agents running beside it).

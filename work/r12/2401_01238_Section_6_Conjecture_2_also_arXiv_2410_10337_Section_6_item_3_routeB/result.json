@@ -1,0 +1,17 @@
+{
+ "statement": "For every finite connected graph G (multi-edges, whole-loops and half-loops allowed) with half of its vertices of degree 2 and half of degree 3, the spectral radius rho(G) of the non-backtracking matrix is at least rho(H23) = 1.52137..., the real root of x^3 = x+2; i.e. rho(H23) is the minimum of rho over D(H23).",
+ "verdict": "duplicate",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Route A had a Lean proof accepted first (id own_arXiv_2401_01238_Section_6_Conjecture_b8f6ee23), and route C also has an accepted file, so this is a duplicate for settling the statement. Route B is an independent proof, also accepted in Lean. Idea: if rho(G)<s<rho0, take x>0 with Bx<=s x. Give each directed edge a weight by the length class (1, 2, >=3) of its path through degree-2 vertices: 4/rho0^3, 1, 3/4. The log-sum inequality at each degree-3 vertex with turn weights w_ij=(p_i+p_j-p_k)/2, plus a discharging step with constant K=1.3 log 2 between degree-2 and degree-3 vertices, reduces the claim to 10 numerical inequalities over vertex types; (1,2,2) is an exact equality and the rest have slack >=0.0084. Summing gives log s >= log rho0, a contradiction. Extra result, proved in the write-up and tested on 2788 random graphs but not in Lean: log(rho(G)/rho0) >= 0.0014*beta, with beta the fraction of degree-3 vertices not of type (1,2,2). Lean defines rho as the spectral radius of B; equality with the growth rate of the universal cover is Corollary 2.5 of the paper and is cited, not formalized. Prior art: none found, but GitHub issue search was mostly rate limited, web results were extracts only, and Zenodo, the Palomar registry and Semantic Scholar were not reachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2401_01238_Section_6_Conjecture_723ac21c",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeB/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r12/2401_01238_Section_6_Conjecture_2_also_arXiv_2410_10337_Section_6_item_3_routeB/writeup.md",
+ "references": [
+  "arXiv:2401.01238",
+  "arXiv:2410.10337"
+ ],
+ "next_step": "Publish route A's shorter proof as the main one and add route B's stability estimate as a remark; optionally formalize that estimate."
+}

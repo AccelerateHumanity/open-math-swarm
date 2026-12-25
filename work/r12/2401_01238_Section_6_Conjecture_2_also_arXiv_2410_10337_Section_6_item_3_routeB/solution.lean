@@ -122,6 +122,7 @@ lemma P_pos {r : ℝ} (h1 : 1.52137 ≤ r) (i : Fin 3) : 0 < P r i := by
   fin_cases i <;> simp [P]
   positivity
 
+set_option maxHeartbeats 4000000 in
 lemma ent_bound {r : ℝ} (h1 : 1.52137 ≤ r) (h2 : r ≤ 1.52138) (h3 : r ^ 3 = r + 2)
     (i j k : Fin 3) :
     Real.log r * (P r i + P r j + P r k) + 13 / 10 * Real.log 2 - (Q r i + Q r j + Q r k)
@@ -209,7 +210,7 @@ lemma exists_subeigen (M : Matrix n n ℂ) (N : Matrix n n ℝ) (hN : ∀ i j, 0
     (hM : M = N.map (fun x : ℝ => (x : ℂ))) (s : ℝ) (hs : 0 < s)
     (h : spectralRadius ℂ M < ENNReal.ofReal s) :
     ∃ x : n → ℝ, (∀ i, 0 < x i) ∧ ∀ i, ∑ j, N i j * x j ≤ s * x i := by
-  have hg := spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius M
+  have hg := spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius M
   obtain ⟨k, hk, hk1⟩ := ((hg.eventually_lt_const h).and (Filter.eventually_ge_atTop 1)).exists
   have hk0 : (0 : ℝ) < k := by exact_mod_cast hk1
   have hnorm : ‖M ^ k‖ ≤ s ^ k := by
@@ -217,7 +218,7 @@ lemma exists_subeigen (M : Matrix n n ℂ) (N : Matrix n n ℝ) (hN : ∀ i j, 0
     rw [← ENNReal.rpow_mul, one_div_mul_cancel hk0.ne', ENNReal.rpow_one, ENNReal.rpow_natCast,
       ← ENNReal.ofReal_pow hs.le] at h1
     have h2 : ENNReal.ofReal ‖M ^ k‖ < ENNReal.ofReal (s ^ k) := by
-      rwa [ofReal_norm_eq_enorm]
+      rwa [ofReal_norm]
     exact ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).1 h2).le
   have hpow : ∀ m, M ^ m = (N ^ m).map (fun x : ℝ => (x : ℂ)) := by
     intro m
@@ -236,7 +237,9 @@ lemma exists_subeigen (M : Matrix n n ℂ) (N : Matrix n n ℝ) (hN : ∀ i j, 0
     have h1 : ∑ j, ‖(M ^ k) i j‖₊ ≤ ‖M ^ k‖₊ := by
       rw [Matrix.linfty_opNNNorm_def]
       exact Finset.le_sup (f := fun i => ∑ j, ‖(M ^ k) i j‖₊) (mem_univ i)
-    have h2 : ∑ j, ‖(M ^ k) i j‖ ≤ ‖M ^ k‖ := by exact_mod_cast h1
+    have h2 : ∑ j, ‖(M ^ k) i j‖ ≤ ‖M ^ k‖ := by
+      have h3 := NNReal.coe_le_coe.2 h1
+      rw [NNReal.coe_sum] at h3; exact h3
     refine le_trans (le_of_eq ?_) h2
     refine sum_congr rfl fun j _ => ?_
     rw [hpow, Matrix.map_apply, Complex.norm_real, Real.norm_of_nonneg (hNn _ _ _)]
@@ -269,10 +272,14 @@ lemma exists_subeigen (M : Matrix n n ℂ) (N : Matrix n n ℝ) (hN : ∀ i j, 0
     linarith
 
 lemma spectralRadius_le_of_supereigen (M : Matrix n n ℂ) (N : Matrix n n ℝ)
-    (hN : ∀ i j, 0 ≤ N i j) (hM : M = N.map (fun x : ℝ => (x : ℂ))) (s : ℝ) (hs : 0 ≤ s)
+    (hN : ∀ i j, 0 ≤ N i j) (hM : M = N.map (fun x : ℝ => (x : ℂ))) (s : ℝ)
     (x : n → ℝ) (hx : ∀ i, 0 < x i) (h : ∀ i, ∑ j, N i j * x j ≤ s * x i) :
     spectralRadius ℂ M ≤ ENNReal.ofReal s := by
   refine iSup₂_le fun μ hμ => ?_
+  rw [quasispectrum_eq_spectrum_union_zero] at hμ
+  rcases hμ with hμ | hμ
+  swap
+  · rw [Set.mem_singleton_iff.1 hμ]; simp
   rw [← Matrix.spectrum_toLin', ← Module.End.hasEigenvalue_iff_mem_spectrum] at hμ
   obtain ⟨v, hv⟩ := hμ.exists_hasEigenvector
   have hv1 : M.mulVec v = μ • v := by
@@ -300,7 +307,7 @@ lemma spectralRadius_le_of_supereigen (M : Matrix n n ℂ) (N : Matrix n n ℝ)
       _ ≤ ‖v i‖ / x i * (s * x i) := mul_le_mul_of_nonneg_left (h i) hpos.le
       _ = s * ‖v i‖ := by have := (hx i).ne'; field_simp
   have h2 : ‖μ‖ ≤ s := le_of_mul_le_mul_right h1 hvi
-  rw [← enorm_eq_nnnorm, ← ofReal_norm_eq_enorm]
+  rw [← eNorm_eq_nnNorm, ← ofReal_norm]
   exact ENNReal.ofReal_le_ofReal h2
 
 end spec
@@ -308,6 +315,9 @@ end spec
 /-- The real non-backtracking matrix. -/
 def Graph.nbR (G : Graph) : Matrix G.E G.E ℝ :=
   Matrix.of fun f e => if G.head f = G.tail e ∧ e ≠ G.inv f then 1 else 0
+
+lemma nbR_apply (G : Graph) (i j : G.E) :
+    G.nbR i j = if G.head i = G.tail j ∧ j ≠ G.inv i then 1 else 0 := rfl
 
 lemma nbR_nonneg (G : Graph) (i j : G.E) : 0 ≤ G.nbR i j := by
   simp only [Graph.nbR, Matrix.of_apply]; split_ifs <;> norm_num
@@ -383,9 +393,13 @@ lemma head_inv (e : G.E) : G.head (G.inv e) = G.tail e := by
 
 lemma tail_inv (e : G.E) : G.tail (G.inv e) = G.head e := rfl
 
+open Classical in
 lemma cls_inv (e : G.E) : cls G (G.inv e) = cls G e := by
   unfold cls
-  rw [head_inv, tail_inv, G.inv_inv, and_comm, or_comm]
+  refine ite_congr (propext ?_) (fun _ => rfl)
+    (fun _ => ite_congr (propext ?_) (fun _ => rfl) (fun _ => rfl))
+  · rw [head_inv, tail_inv, and_comm]
+  · rw [G.inv_inv, or_comm]
 
 open Classical in
 /-- Charge sent along `e` from a degree two head to a degree three tail. -/
@@ -406,9 +420,8 @@ lemma sub_vertex {x : G.E → ℝ} {s : ℝ}
   ext e; simp [eq_comm, and_comm]
 
 lemma vertex2 {r s : ℝ} {x : G.E → ℝ} (h1 : 1.52137 ≤ r)
-    (h2 : r ≤ 1.52138) (h3 : r ^ 3 = r + 2) (hs : 0 < s) (hx : ∀ i, 0 < x i)
-    (h : ∀ i, ∑ j, G.nbR i j * x j ≤ s * x i) (hd : ∀ v, G.deg v = 2 ∨ G.deg v = 3)
-    (v : G.V) (hv : G.deg v = 2) :
+    (h2 : r ≤ 1.52138) (hs : 0 < s) (hx : ∀ i, 0 < x i)
+    (h : ∀ i, ∑ j, G.nbR i j * x j ≤ s * x i) (v : G.V) (hv : G.deg v = 2) :
     -(13 / 10 * Real.log 2) ≤ ∑ e with G.tail e = v,
       (P r (cls G e) * (Real.log (x (G.inv e)) - Real.log (x e) + Real.log s - Real.log r)
         + chg G r e - chg G r (G.inv e)) := by
@@ -545,10 +558,10 @@ theorem lower_bound {r : ℝ} (h1 : 1.52137 ≤ r) (h2 : r ≤ 1.52138) (h3 : r 
       - (if G.deg v = 2 then 13 / 10 * Real.log 2 else 0) ≤ ∑ e with G.tail e = v, F e := by
     intro v
     rcases hd v with hh | hh
-    · have := vertex2 G h1 h2 h3 hs0 hx h hd v hh
-      simpa [hh] using this
+    · have := vertex2 G h1 h2 hs0 hx h v hh
+      rw [hh, ite_eq_right (by norm_num), ite_eq_left rfl, zero_sub]; exact this
     · have := vertex3 G h1 h2 h3 hs0 hx h hd v hh
-      simpa [hh] using this
+      rw [hh, ite_eq_left rfl, ite_eq_right (by norm_num), sub_zero]; exact this
   have hsum := sum_le_sum fun v (_ : v ∈ (univ : Finset G.V)) => hv v
   rw [sum_sub_distrib, ← sum_filter, ← sum_filter, sum_const, sum_const, hc, sub_self,
     sum_fiberwise] at hsum
@@ -598,15 +611,33 @@ lemma H23_count (k : ℕ) : #{v : H23.V | H23.deg v = k} = if k = 2 ∨ k = 3 th
   rw [this, Fin.sum_univ_two, H23_deg0, H23_deg1]
   split_ifs <;> omega
 
+/-- The entries of the non-backtracking matrix of `H₂₃`. -/
+def T23 : Fin 5 → Fin 5 → ℕ :=
+  ![![0, 0, 0, 1, 1], ![0, 0, 1, 0, 1], ![0, 1, 0, 0, 0], ![1, 0, 0, 0, 0], ![0, 0, 1, 1, 0]]
+
+lemma nbR_H23 (i j : Fin 5) : H23.nbR i j = (T23 i j : ℝ) := by
+  have h : ∀ i j : Fin 5,
+      (((![0, 0, 1, 1, 1] : Fin 5 → Fin 2) ((![2, 3, 0, 1, 4] : Fin 5 → Fin 5) i)
+        = (![0, 0, 1, 1, 1] : Fin 5 → Fin 2) j ∧ j ≠ (![2, 3, 0, 1, 4] : Fin 5 → Fin 5) i)
+        ↔ T23 i j = 1) ∧ (T23 i j = 0 ∨ T23 i j = 1) := by decide
+  obtain ⟨h1, h2⟩ := h i j
+  rw [show H23.nbR i j = _ from nbR_apply H23 i j]
+  split_ifs with c
+  · rw [h1.1 c]; simp
+  · rcases h2 with h2 | h2
+    · rw [h2]; simp
+    · exact absurd (h1.2 h2) c
+
 lemma H23_upper {r : ℝ} (h1 : 1.52137 ≤ r) (h3 : r ^ 3 = r + 2) :
     H23.rho ≤ ENNReal.ofReal r := by
   have r0 : 0 < r := by linarith
-  refine spectralRadius_le_of_supereigen (n := Fin 5) _ H23.nbR (nbR_nonneg H23) (nb_eq H23) r r0.le
+  refine spectralRadius_le_of_supereigen (n := Fin 5) _ H23.nbR (nbR_nonneg H23) (nb_eq H23) r
     ![r ^ 2, r ^ 2, r, r, 2] ?_ ?_
   · intro i; fin_cases i <;> simp <;> positivity
   · intro i
     rw [Fin.sum_univ_five]
-    fin_cases i <;> simp [Graph.nbR, Graph.head, H23] <;> nlinarith
+    simp only [nbR_H23]
+    fin_cases i <;> simp [T23] <;> nlinarith
 
 /-- `ρ(H₂₃)` is the real root `1.5213...` of `x^3 = x + 2`. -/
 theorem rho_H23 : ∃ r : ℝ, 1.52137 ≤ r ∧ r ≤ 1.52138 ∧ r ^ 3 = r + 2 ∧
@@ -628,7 +659,7 @@ theorem solution : Statement := by
   · intro v
     by_contra hv
     have := hD (G.deg v)
-    rw [H23_count, if_neg hv, zero_mul] at this
+    rw [H23_count, ite_eq_right hv, zero_mul] at this
     have h0 : #{w : G.V | G.deg w = G.deg v} = 0 := by
       rcases Nat.mul_eq_zero.1 this with h | h
       · exact h
@@ -639,7 +670,7 @@ theorem solution : Statement := by
   · have a2 := hD 2
     have a3 := hD 3
     rw [H23_count] at a2 a3
-    simp only [true_or, or_true, if_true] at a2 a3
+    simp only [true_or, or_true, ite_true] at a2 a3
     exact Nat.eq_of_mul_eq_mul_right (by decide : 0 < Fintype.card H23.V) (a2.trans a3.symm)
 
 end Swarm

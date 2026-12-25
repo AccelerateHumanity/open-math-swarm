@@ -1,0 +1,51 @@
+{
+ "id": "own_arXiv_2401_01238_Section_6_Conjecture_723ac21c",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2401.01238, Section 6, Conjecture 2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2401_01238_Section_6_Conjecture_723ac21c (49s)\nwarning: Swarm/Cown_arXiv_2401_01238_Section_6_Conjecture_723ac21c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2401_01238_Section_6_Conjecture_723ac21c:irArts\nwarning: Swarm/Cown_arXiv_2401_01238_Section_6_Conjecture_723ac21c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := IsLeast { Mem := fun r => Exists fun G => And (Swarm.InD Swarm.H23 G) (Eq G.rho r) } Swarm.H23.rho\",\"Swarm.Graph : Type 1 := (no value)\",\"Swarm.InD : Swarm.Graph → Swarm.Graph → Prop := fun H G =>\\n  And G.Connected\\n    (∀ (k : Nat),\\n      Eq (instHMul.hMul (Finset.filter (fun v => Eq (G.deg v) k) Finset.univ).card (Fintype.card H.V))\\n        (instHMul.hMul (Finset.filter (fun v => Eq (H.deg v) k) Finset.univ).card (Fintype.card G.V)))\",\"Swarm.Graph.Connected : Swarm.Graph → Prop := fun G =>\\n  And (Nonempty G.V)\\n    (∀ (u v : G.V), Relation.ReflTransGen (fun a b => Exists fun e => And (Eq (G.tail e) a) (Eq (G.head e) b)) u v)\",\"Swarm.Graph.V : Swarm.Graph → Type := fun self => self.1\",\"Swarm.Graph.E : Swarm.Graph → Type := fun self => self.2\",\"Swarm.Graph.tail : (self : Swarm.Graph) → self.E → self.V := fun self => self.7\",\"Swarm.Graph.head : (G : Swarm.Graph) → G.E → G.V := fun G e => G.tail (G.inv e)\",\"Swarm.Graph.inv : (self : Swarm.Graph) → self.E → self.E := fun self => self.8\",\"Swarm.Graph.deg : (G : Swarm.Graph) → G.V → Nat := fun G v => (Finset.filter (fun e => Eq (G.tail e) v) Finset.univ).card\",\"Swarm.Graph.dV : (self : Swarm.Graph) → DecidableEq self.V := fun self => self.5\",\"Swarm.Graph.fE : (self : Swarm.Graph) → Fintype self.E := fun self => self.4\",\"Swarm.Graph.fV : (self : Swarm.Graph) → Fintype self.V := fun self => self.3\",\"Swarm.H23 : Swarm.Graph := { V := Fin 2, E := Fin 5, fV := Fin.fintype 2, fE := Fin.fintype 5, dV := instDecidableEqFin 2,\\n  dE := instDecidableEqFin 5,\\n  tail := Matrix.vecCons 0 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 1 (Matrix.vecCons 1 Matrix.vecEmpty)))),\\n  inv := Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty)))),\\n  inv_inv := Swarm.H23._proof_3 }\",\"Swarm.Graph.mk : (V E : Type) →\\n  [fV : Fintype V] →\\n    [fE : Fintype E] →\\n      [dV : DecidableEq V] →\\n        [dE : DecidableEq E] → (E → V) → (inv : E → E) → (∀ (e : E), Eq (inv (inv e)) e) → Swarm.Graph := (no value)\",\"Swarm.H23._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)\",\"Swarm.H23._proof_2 : NeZero (instHAdd.hAdd 4 1) := (no value)\",\"Swarm.H23._proof_3 : ∀ (e : Fin 5),\\n  Eq\\n    (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty))))\\n      (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty)))) e))\\n    e := (no value)\",\"Swarm.Graph.rho : Swarm.Graph → ENNReal := fun G => spectralRadius Complex G.nbMatrix\",\"Swarm.Graph.nbMatrix : (G : Swarm.Graph) → Matrix G.E G.E Complex := fun G => EquivLike.toFunLike.coe Matrix.of fun f e => ite (And (Eq (G.head f) (G.tail e)) (Ne e (G.inv f))) 1 0\",\"Swarm.Graph.dE : (self : Swarm.Graph) → DecidableEq self.E := fun self => self.6\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := IsLeast { Mem := fun r => Exists fun G => And (Swarm.InD Swarm.H23 G) (Eq G.rho r) } Swarm.H23.rho",
+   "Swarm.Graph : Type 1 := (no value)",
+   "Swarm.InD : Swarm.Graph → Swarm.Graph → Prop := fun H G =>\n  And G.Connected\n    (∀ (k : Nat),\n      Eq (instHMul.hMul (Finset.filter (fun v => Eq (G.deg v) k) Finset.univ).card (Fintype.card H.V))\n        (instHMul.hMul (Finset.filter (fun v => Eq (H.deg v) k) Finset.univ).card (Fintype.card G.V)))",
+   "Swarm.Graph.Connected : Swarm.Graph → Prop := fun G =>\n  And (Nonempty G.V)\n    (∀ (u v : G.V), Relation.ReflTransGen (fun a b => Exists fun e => And (Eq (G.tail e) a) (Eq (G.head e) b)) u v)",
+   "Swarm.Graph.V : Swarm.Graph → Type := fun self => self.1",
+   "Swarm.Graph.E : Swarm.Graph → Type := fun self => self.2",
+   "Swarm.Graph.tail : (self : Swarm.Graph) → self.E → self.V := fun self => self.7",
+   "Swarm.Graph.head : (G : Swarm.Graph) → G.E → G.V := fun G e => G.tail (G.inv e)",
+   "Swarm.Graph.inv : (self : Swarm.Graph) → self.E → self.E := fun self => self.8",
+   "Swarm.Graph.deg : (G : Swarm.Graph) → G.V → Nat := fun G v => (Finset.filter (fun e => Eq (G.tail e) v) Finset.univ).card",
+   "Swarm.Graph.dV : (self : Swarm.Graph) → DecidableEq self.V := fun self => self.5",
+   "Swarm.Graph.fE : (self : Swarm.Graph) → Fintype self.E := fun self => self.4",
+   "Swarm.Graph.fV : (self : Swarm.Graph) → Fintype self.V := fun self => self.3",
+   "Swarm.H23 : Swarm.Graph := { V := Fin 2, E := Fin 5, fV := Fin.fintype 2, fE := Fin.fintype 5, dV := instDecidableEqFin 2,\n  dE := instDecidableEqFin 5,\n  tail := Matrix.vecCons 0 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 1 (Matrix.vecCons 1 Matrix.vecEmpty)))),\n  inv := Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty)))),\n  inv_inv := Swarm.H23._proof_3 }",
+   "Swarm.Graph.mk : (V E : Type) →\n  [fV : Fintype V] →\n    [fE : Fintype E] →\n      [dV : DecidableEq V] →\n        [dE : DecidableEq E] → (E → V) → (inv : E → E) → (∀ (e : E), Eq (inv (inv e)) e) → Swarm.Graph := (no value)",
+   "Swarm.H23._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)",
+   "Swarm.H23._proof_2 : NeZero (instHAdd.hAdd 4 1) := (no value)",
+   "Swarm.H23._proof_3 : ∀ (e : Fin 5),\n  Eq\n    (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty))))\n      (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 0 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty)))) e))\n    e := (no value)",
+   "Swarm.Graph.rho : Swarm.Graph → ENNReal := fun G => spectralRadius Complex G.nbMatrix",
+   "Swarm.Graph.nbMatrix : (G : Swarm.Graph) → Matrix G.E G.E Complex := fun G => EquivLike.toFunLike.coe Matrix.of fun f e => ite (And (Eq (G.head f) (G.tail e)) (Ne e (G.inv f))) 1 0",
+   "Swarm.Graph.dE : (self : Swarm.Graph) → DecidableEq self.E := fun self => self.6"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
