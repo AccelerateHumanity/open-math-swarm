@@ -66,6 +66,9 @@ the Type containing {a_1,b_1} has strictly more.)
 **3e. d_1 = d_2 > d_3 >= d_4 >= 3** (Section 7). Cases 1, 2 and 4 (Lemmas 7.4, 7.5, 7.9) were rechecked by hand; their size estimates hold in the range needed.
 (In the last variation in Lemma 7.4 the triton B_{i-j,j:2,3,d_3+1} fits if S >= 7; S = 6 is in 3a.) Case 3 is Lemma 7.8; it is replaced by the following.
 
+In Lemma 7.5 one also needs b_2-h >= 1; this follows from b_2-b_1 > r/3-7/2 for all r >= 15 except when r = 16, b_1 = 1, b_2 = 3. There the
+multiset of degrees at distance 1 from v_1 and v_3 is {d(v_2), d(v_2), d(v_4)}, so d(v_2) is known and the Climbing Lemma 7.3 finishes.
+%LOCAL2%
 *Case 3, 28 <= n <= 47.* The indices b_1 < min(b_2, r+1-b_2) are known. First find e(b_1-i) for 1 <= i < b_1. Known are:
 the multiset of e at the positions b_1±i, b_2±i, the multiset at 2b_1, b_2±b_1 (short maximal batons at a vertex of degree d_1), the level pairs, and
 for every card-size choice of s, t the numbers
