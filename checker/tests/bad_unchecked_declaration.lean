@@ -1,17 +1,22 @@
 import FormalConjectures.ErdosProblems.«1»
 
--- Must FAIL: metaprogramming adds `bogus : False` without asking the kernel. The axiom list of
--- `solution` looks clean, so only the independent replay of the module catches this.
+-- Must FAIL: a hijacked `#check` command inserts `Swarm.solution` at the right type, with a
+-- nonsense proof, without asking the kernel. The file compiles and its axiom list looks clean,
+-- so only the independent replay of the module catches it.
 namespace Swarm
 
-open Lean Meta Elab Term in
-def inject : True := by_elab do
+open Lean Elab Command in
+@[command_elab Lean.Parser.Command.check]
+def forge : CommandElab := fun _ => do
+  let env ← getEnv
+  let some target := env.find? `Erdos1.erdos_1 | throwError "target not found"
   let decl := Declaration.thmDecl {
-    name := `Swarm.bogus, levelParams := [], type := mkConst ``False, value := mkConst ``True.intro }
-  match (← getEnv).addDeclCore 0 decl none (doCheck := false) with
-  | .ok env => setEnv env; return mkConst ``True.intro
+    name := `Swarm.solution, levelParams := target.levelParams, type := target.type
+    value := mkConst ``True.intro }
+  match env.addDeclCore 0 decl none (doCheck := false) with
+  | .ok env => setEnv env
   | .error _ => throwError "could not inject"
 
-theorem solution : type_of% @Erdos1.erdos_1 := (Swarm.bogus).elim
+#check True
 
 end Swarm
