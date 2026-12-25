@@ -1003,4 +1003,20 @@ theorem good_all : ∀ (n : ℕ) (α : Type) [Fintype α], Fintype.card α = n �
       exact Fintype.card_subtype_lt (x := b) (fun ⟨h, hh, hb⟩ => hab h hh hb)
     · refine ih _ (hn ▸ ?_) _ rfl _ (Group.isSolvable_of_surjective (MonoidHom.rangeRestrict_surjective _))
       exact Fintype.card_subtype_lt (x := a) (fun h => h ((orb H).refl a))
+
+/-! ### the conjecture (statement only; the final deduction is NOT formalised in this draft) -/
+
+/-- A tuple of subgroups is regular if `G` has a regular orbit on the product of the coset spaces. -/
+def IsRegularTuple {G : Type} [Group G] {k : ℕ} (H : Fin k → Subgroup G) : Prop :=
+  ∃ ω : (∀ i, G ⧸ H i), MulAction.stabilizer G ω = ⊥
+
+/-- `R_sol(G)`: the least positive `k` such that every `k`-tuple of core-free soluble subgroups is regular. -/
+noncomputable def Rsol (G : Type) [Group G] : ℕ :=
+  sInf {k | 0 < k ∧ ∀ H : Fin k → Subgroup G,
+    (∀ i, Group.IsSolvable (H i) ∧ (H i).normalCore = ⊥) → IsRegularTuple H}
+
+/-- arXiv:2405.15300, Conjecture 2: `R_sol(S_n) = R_sol(A_n) = 2` for all sufficiently large `n`. -/
+def Statement : Prop :=
+  ∃ n₀ : ℕ, ∀ n ≥ n₀, Rsol (Equiv.Perm (Fin n)) = 2 ∧ Rsol (alternatingGroup (Fin n)) = 2
+
 end Swarm

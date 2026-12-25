@@ -199,7 +199,7 @@ Everything agrees. These programs only test the general arguments, except for n=
 * No Lean proof. `draft.lean` contains the statement (taken from the parallel route C, compared with the paper) and one small lemma of the argument.
 * The proof of 8.4 relies on Theorem 4.13/Proposition 3.8 of the paper (published proof with one SAT check in S_5) and on the finite check n=3.
 * The argument was checked by its author and by the programs above, not by a second reader. The parallel route C reports the same result with a different proof (not checked here; rank-two restrictions instead of the criterion of Lemma 7).
-* Prior art: `prior.py`, GitHub and web search (2026-12-25) show only a type D result (github.com/kolinhuang0427/open-math-results, targets/schwob-2606.12129-conj8.7). Its splitting criterion is the source of the idea of Lemma 7; the proof here is written independently. Zenodo, Semantic Scholar and the Palomar registry could not be searched.
+* Prior art: `prior.py`, GitHub and web search (2026-12-25) show only a type D result (github.com/kolinhuang0427/open-math-results, targets/schwob-2606.12129-conj8.7). Its splitting criterion is the source of the idea of Lemma 7; the proof here is written independently. Zenodo, Semantic Scholar and the Palomar registry could not be searched. One GitHub phrase search ran into a rate limit, and a tracker entry `omr/results` that names the paper could not be located or opened; what it contains is not known here.
 
 ## References
 * L. Schwob, arXiv:2606.12129v2. * D. Armstrong, The sorting order on a Coxeter group, JCTA 116 (2009). * A. Bjoerner, F. Brenti, Combinatorics of Coxeter Groups, GTM 231 (Bruhat projections, Prop. 2.5.1; type B, Ch. 8).

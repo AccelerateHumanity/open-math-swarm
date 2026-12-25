@@ -1,0 +1,19 @@
+{
+ "statement": "arXiv:2606.12129v2. (8.4 for W=B_n) For n>=3 every middle order on B_n is, for some k and J=S\\{s_k}, the product of a middle order on W_J and a middle order on ^JW. (8.6) For J=S\\{s_k} in B_n, every middle order on ^JW is one of the two distributive sorting orders of the words (i) pi_{k,1}...pi_{k,k}, (ii) omega_{k,1}...omega_{n-1,n-k}omega_{n,1}...omega_{n,k}.",
+ "verdict": "claimed_proof",
+ "confidence": 0.94,
+ "complete_argument": true,
+ "summary": "Both statements are true for all B_n; no counterexample exists. Search: SAT enumeration gives 8, 25, 81 middle orders on B_3..B_5, and exactly two orders (one for k=1,n) on every maximal quotient up to B_10 (paper: B_6). Proof of 8.6: write ^JW as words in {+,0,-}, +<0<-. The non-weak Bruhat covers are A_j: + -^j 0 -> 0 -^j + and B_j: 0 +^j - -> - +^j 0. The rhombus property at +0- gives A xor B, and local rhombi show the status of A_j is independent of j and of the context, so there are at most two orders. Explicit integer vectors closed under componentwise min/max show both are distributive lattices, and a greedy argument identifies them with the sorting orders of (ii) and (i). Proof of 8.4: induction on n from the finite check for B_3. Cosets uW_I carry middle orders. The roots K_x of the restrictions to words with fixed first letter x fit together to one k. An edge is called violating if it changes both factors of w=w_J.^Jw. Position-swapping edges lie in cosets of S_n, where Theorem 4.13 gives a binary tree; blocks +,0,- that are clusters in all leaf-deleted trees are clusters when n>=4, so there are no violating swaps. Violating sign-change and negated-swap edges at position 1 are moved to position 2 by rhombi, contradicting induction. No violating edge implies the product splitting. Inputs not reproved: Theorem 4.13 (its proof uses SAT on S_5) and Proposition 3.8 of the paper, and the B_3 computation. The covers, violation lists and shifts were checked by computer for n<=5, the cluster lemma and quotient models for n<=7. Not reachable: Zenodo, Semantic Scholar, Palomar; GitHub keyword search was rate-limited. Routes B and C also wrote proofs; I did not check them in detail.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r10/2606_12129_Conjecture_8_6_with_Conjecture_8_4_for_W_B_n_arXiv_v2_numberi_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r10/2606_12129_Conjecture_8_6_with_Conjecture_8_4_for_W_B_n_arXiv_v2_numberi_routeA/writeup.md",
+ "next_step": "Independent line-by-line reading, comparing the proofs of routes A, B and C. For Lean: start with the 8.6 part (words in +,0,-), which does not need Theorem 4.13; the 8.4 part needs a formal proof of Theorem 4.13 for S_n.",
+ "references": [
+  "L. Schwob, arXiv:2606.12129v2 (Thm 4.13, Prop 3.8, Prop 4.1, Def 8.3, Conj 8.4, 8.6)",
+  "D. Armstrong, The sorting order on a Coxeter group, JCTA 116 (2009)",
+  "A. Bjorner, F. Brenti, Combinatorics of Coxeter Groups, 2005",
+  "A. Bjorner, P. Edelman, G. Ziegler, Hyperplane arrangements with a lattice of regions, 1990",
+  "github.com/kolinhuang0427/open-math-results, targets/schwob-2606.12129-conj8.7 (type D, claimed)"
+ ]
+}

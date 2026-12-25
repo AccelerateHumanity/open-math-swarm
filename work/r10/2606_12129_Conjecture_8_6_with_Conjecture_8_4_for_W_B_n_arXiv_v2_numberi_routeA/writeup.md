@@ -185,6 +185,9 @@ This proves Theorem 2. []
 The proof depends on Theorem 4.13 and Proposition 3.8 of the source paper (read, not re-proved; 4.13 uses a SAT run for S_5) and on the finite check for B_3. No Lean proof. Independent reading is welcome.
 Consequence: with Lemma 2, formula (8.1) of the paper gives the numbers of middle orders in its Table 2 for all n.
 
+**Prior art.** On 2026-12-25 web searches and the repository lookup found no solution of the type B statements. Not reachable: Zenodo, Semantic Scholar, Palomar registry; GitHub issue search by keywords was rate-limited.
+Two parallel routes of this project (B, C) wrote separate proofs of the same statements; I did not check those line by line and do not use them, except that `draft.lean` shares the definitions of route C.
+
 ## References
 L. Schwob, arXiv:2606.12129v2. D. Armstrong, The sorting order on a Coxeter group, JCTA 116 (2009). A. Bjorner, F. Brenti, Combinatorics of Coxeter Groups (2005). A. Bjorner, P. Edelman, G. Ziegler, Hyperplane arrangements with a lattice of regions (1990).
 The type D analogue: a claimed proof in github.com/kolinhuang0427/open-math-results (its Theorem 3, a splitting criterion, suggested the use of Lemma 1; the argument here is different and does not rely on it).

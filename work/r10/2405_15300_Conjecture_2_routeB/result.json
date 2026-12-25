@@ -1,0 +1,16 @@
+{
+ "statement": "arXiv:2405.15300v2, Conjecture 2: R_sol(S_n) = R_sol(A_n) = 2 for all sufficiently large n; i.e. for large n, G = S_n or A_n, and all soluble H, K <= G there is x in G with H ∩ K^x = 1 (and R_sol > 1 since nontrivial core-free soluble subgroups exist).",
+ "verdict": "already_solved",
+ "confidence": 0.96,
+ "complete_argument": false,
+ "summary": "The statement is Kourovka Notebook Problem 21.3(a), by the same authors; arXiv:1401.0300v51 marks it 'Yes, we can (A. Rizzoli, Preprint, 2026)'. Entry re-read here; the preprint could not be opened, so its proof was not checked. Part (b), n >= 21, is not marked as answered. Before this was known here, an independent argument was found (no priority claimed). (1) Counting lemma, by induction through orbits of an abelian normal subgroup: for soluble H <= S_n, sum_{g in H} z^{|supp g|} <= exp(C n z^2), and there is an equivalence relation R with classes of size <= 4 such that elements not preserving all R-classes contribute at most C n z^3 exp(C n z^2). (2) So a union bound over those elements costs O(n^{-1/2}). (3) A switching argument shows that with probability bounded below no pair is related both by R_H and by the conjugate of R_K, which excludes the remaining elements; half of these x are even, which covers A_n. Step 1 is formalised in Lean and compiles without sorry; steps 2 and 3 and the conclusion are on paper only, without a second check.",
+ "references": [
+  "A. Rizzoli, Preprint, 2026, https://kourovkanotebookorg.wordpress.com/wp-content/uploads/2026/09/kourovka_21_3a.pdf (cited via the notebook, not read)",
+  "Kourovka Notebook No. 21, Problem 21.3, arXiv:1401.0300v51",
+  "arXiv:2405.15300v2, Conjecture 2"
+ ],
+ "lean_status": "draft",
+ "lean_path": "work/r10/2405_15300_Conjecture_2_routeB/draft.lean",
+ "writeup_path": "work/r10/2405_15300_Conjecture_2_routeB/writeup.md",
+ "next_step": "Optional: a Lean specialist could finish the formal proof from draft.lean (good_all and Statement are there; missing are the centraliser/union bound, the switching lemma and the final deduction). The open remainder is Kourovka 21.3(b): does n >= 21 suffice?"
+}
