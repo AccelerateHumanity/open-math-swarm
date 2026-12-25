@@ -1,6 +1,29 @@
 import Mathlib
+
+/-!
+# arXiv:2606.20311, Conjecture 5.7 (Fiore, Nasr, Stone, "Dice Relabeling Using Square-Sided Dice")
+
+For distinct primes `p, q` let `Q_01(x) = x * Φ_q(x)^2 * Φ_{p^2 q}(x)`.
+Conjecture 5.7: `Q_01` has nonnegative coefficients if and only if `p = 2` and `q ≡ 1 (mod 4)`.
+
+Proof idea: `Q_01/x * (1-x)^2 (1-x^{p^2}) (1-x^{pq}) = (1-x^q)^2 (1-x^p) (1-x^{p^2 q})`, so in the ring of
+power series `Q_01/x * (1-x^{pq}) = (1-x^q)^2 (1-x^{p^2 q}) * H` where `H` has the explicit coefficients
+`Hf p n = p * (n / p^2) + min (n % p^2 + 1) p`. This gives every coefficient of `Q_01/x` below degree `pq`
+(and for `p = 2` all coefficients), and an explicit negative coefficient is exhibited for every odd `p`.
+-/
+
 open Polynomial
+
 namespace Swarm
+
+/-- The polynomial `Q_01(x) = x Φ_q(x)^2 Φ_{p^2 q}(x)` of the paper, with integer coefficients. -/
+noncomputable def Q01 (p q : ℕ) : ℤ[X] := X * cyclotomic q ℤ ^ 2 * cyclotomic (p ^ 2 * q) ℤ
+
+/-- Conjecture 5.7 of arXiv:2606.20311 (Fiore, Nasr, Stone): for distinct primes `p` and `q`,
+`Q_01 = x Φ_q^2 Φ_{p^2 q}` has nonnegative coefficients if and only if `p = 2` and `q ≡ 1 (mod 4)`. -/
+def Statement : Prop :=
+  ∀ p q : ℕ, p.Prime → q.Prime → p ≠ q →
+    ((∀ n : ℕ, 0 ≤ (Q01 p q).coeff n) ↔ (p = 2 ∧ q % 4 = 1))
 
 theorem poly_id (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     cyclotomic (q*p*p) ℤ * ((X:ℤ[X])^(q*p) - 1) * (X^(p*p) - 1) = (X^(q*p*p) - 1) * (X^p - 1) := by
@@ -132,5 +155,134 @@ theorem coeff_A2 (q : ℕ) (hq : q.Prime) (hpq : 2 ≠ q) (k : ℕ) :
   simp only [map_sub, map_add, PowerSeries.coeff_mul_X_pow', PowerSeries.coeff_mk]
   unfold cf2
   split_ifs <;> linarith
+
+
+theorem cf2_nonneg (q k : ℕ) (hq : q % 4 = 1) : 0 ≤ cf2 q k := by
+  unfold cf2 Hf
+  norm_num
+  split_ifs <;> omega
+
+theorem cf2_neg (q : ℕ) (hq : q % 4 = 3) : cf2 q (2 * q - 2) < 0 := by
+  unfold cf2 Hf
+  norm_num
+  split_ifs <;> omega
+
+theorem H_eq (p a b n : ℕ) (hp : 0 < p) (hn : n = p * p * a + b) (hb : b < p * p) :
+    Hf p n = (p:ℤ) * a + min ((b:ℤ) + 1) p := by
+  subst hn
+  unfold Hf
+  rw [Nat.mul_add_div (Nat.mul_pos hp hp), Nat.mul_add_mod, Nat.div_eq_of_lt hb, Nat.mod_eq_of_lt hb]
+  push_cast; ring
+
+theorem H_small (p n : ℕ) (hp : 0 < p) (hn : n < p * p) : Hf p n = min ((n:ℤ) + 1) p := by
+  rw [H_eq p 0 n n hp (by ring) hn]; ring
+
+theorem odd_neg (p q : ℕ) (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (h2 : p ≠ 2) :
+    ∃ k, k < q * p ∧ cf p q k < 0 := by
+  obtain ⟨m, hm⟩ := hp.odd_of_ne_two h2
+  have hp3 : 3 ≤ p := by have := hp.two_le; omega
+  have hq2 := hq.two_le
+  have hp0 : 0 < p := by omega
+  have hPp : 3 * p ≤ p * p := Nat.mul_le_mul_right p hp3
+  have hqp : q * 3 ≤ q * p := Nat.mul_le_mul_left q hp3
+  have hqp2 : 2 * p ≤ q * p := Nat.mul_le_mul_right p hq2
+  by_cases hB : 2 * q < p
+  · refine ⟨p, by omega, ?_⟩
+    unfold cf
+    rw [if_pos (by omega), if_pos (by omega), H_small p p hp0 (by omega),
+      H_small p (p - q) hp0 (by omega), H_small p (p - 2 * q) hp0 (by omega)]
+    push_cast [show q ≤ p by omega, show 2 * q ≤ p by omega]
+    omega
+  by_cases hA : q + m < p * p
+  · refine ⟨q + m, by omega, ?_⟩
+    unfold cf
+    rw [if_pos (by omega), if_neg (by omega), H_small p (q + m) hp0 hA,
+      H_small p (q + m - q) hp0 (by omega)]
+    push_cast [show q ≤ q + m by omega]
+    omega
+  -- large q
+  have hbig : 2 * q + p * p ≤ q * p := by
+    by_cases hp3' : p = 3
+    · subst hp3'
+      have hq8 : q ≠ 8 := by rintro rfl; norm_num at hq
+      omega
+    · have hp5 : 5 ≤ p := by omega
+      have h5 : q * 5 ≤ q * p := Nat.mul_le_mul_left q hp5
+      have h6 : 5 * p ≤ p * p := Nat.mul_le_mul_right p hp5
+      omega
+  have hPpos : 0 < p * p := Nat.mul_pos hp0 hp0
+  obtain ⟨a, t, hqat, htP, ht0⟩ : ∃ a t, q = p * p * a + t ∧ t < p * p ∧ t ≠ 0 := by
+    refine ⟨q / (p * p), q % (p * p), (Nat.div_add_mod q (p * p)).symm, Nat.mod_lt q hPpos, ?_⟩
+    intro h0
+    have hdvd : p ∣ q := Dvd.dvd.trans (dvd_mul_right p p) (Nat.dvd_of_mod_eq_zero h0)
+    exact hpq ((Nat.prime_dvd_prime_iff_eq hp hq).1 hdvd)
+  have e1 : p * p * (2 * a) = 2 * (p * p * a) := by ring
+  have e2 : p * p * (a + 1) = p * p * a + p * p := by ring
+  have e3 : p * p * (2 * a + 1) = 2 * (p * p * a) + p * p := by ring
+  have e4 : p * p * (2 * a + 2) = 2 * (p * p * a) + 2 * (p * p) := by ring
+  have f1 : (p:ℤ) * ((2 * a : ℕ) : ℤ) = 2 * ((p:ℤ) * a) := by push_cast; ring
+  have f2 : (p:ℤ) * ((a + 1 : ℕ) : ℤ) = (p:ℤ) * a + p := by push_cast; ring
+  have f3 : (p:ℤ) * ((2 * a + 1 : ℕ) : ℤ) = 2 * ((p:ℤ) * a) + p := by push_cast; ring
+  have f4 : (p:ℤ) * ((2 * a + 2 : ℕ) : ℤ) = 2 * ((p:ℤ) * a) + 2 * p := by push_cast; ring
+  by_cases h1 : t < p
+  · refine ⟨q + p * p * a + (p - 1), by omega, ?_⟩
+    unfold cf
+    rw [if_pos (by omega), if_pos (by omega),
+      H_eq p (2 * a) (t + (p - 1)) _ hp0 (by omega) (by omega),
+      H_eq p a (p - 1) _ hp0 (by omega) (by omega),
+      H_small p _ hp0 (show q + p * p * a + (p - 1) - 2 * q < p * p by omega), f1]
+    have : ((q + p * p * a + (p - 1) - 2 * q : ℕ) : ℤ) = (p:ℤ) - 1 - t := by omega
+    rw [this]
+    omega
+  by_cases h3 : t + (p - 1) < p * p
+  · refine ⟨q + p * p * a + p * p + (p - 1), by omega, ?_⟩
+    unfold cf
+    rw [if_pos (by omega), if_pos (by omega),
+      H_eq p (2 * a + 1) (t + (p - 1)) _ hp0 (by omega) (by omega),
+      H_eq p (a + 1) (p - 1) _ hp0 (by omega) (by omega),
+      H_small p _ hp0 (show q + p * p * a + p * p + (p - 1) - 2 * q < p * p by omega), f2, f3]
+    have : ((q + p * p * a + p * p + (p - 1) - 2 * q : ℕ) : ℤ) = ((p * p : ℕ) : ℤ) + p - 1 - t := by
+      omega
+    rw [this]
+    omega
+  · refine ⟨q + p * p * a + p * p + (p - 1), by omega, ?_⟩
+    unfold cf
+    rw [if_pos (by omega), if_pos (by omega),
+      H_eq p (2 * a + 2) (t + (p - 1) - p * p) _ hp0 (by omega) (by omega),
+      H_eq p (a + 1) (p - 1) _ hp0 (by omega) (by omega),
+      H_small p _ hp0 (show q + p * p * a + p * p + (p - 1) - 2 * q < p * p by omega), f2, f4]
+    have : ((q + p * p * a + p * p + (p - 1) - 2 * q : ℕ) : ℤ) = ((p * p : ℕ) : ℤ) + p - 1 - t := by
+      omega
+    rw [this]
+    omega
+
+
+theorem coeffQ (p q k : ℕ) : (Q01 p q).coeff (k + 1) = PowerSeries.coeff k (Aps p q) := by
+  unfold Q01 Aps
+  rw [Polynomial.coeff_coe, show p ^ 2 * q = q * p * p by ring, mul_assoc, Polynomial.coeff_X_mul]
+
+theorem solution : Statement := by
+  intro p q hp hq hpq
+  constructor
+  · intro hnn
+    by_cases h2 : p = 2
+    · subst h2
+      refine ⟨rfl, ?_⟩
+      have hodd : q % 2 = 1 := Nat.odd_iff.mp (hq.eq_two_or_odd'.resolve_left (Ne.symm hpq))
+      by_contra h
+      have h3 : q % 4 = 3 := by omega
+      have := hnn (2 * q - 2 + 1)
+      rw [coeffQ, coeff_A2 q hq hpq] at this
+      exact absurd this (not_le.mpr (cf2_neg q h3))
+    · obtain ⟨k, hk, hc⟩ := odd_neg p q hp hq hpq h2
+      have := hnn (k + 1)
+      rw [coeffQ, coeff_A p q hp hq hpq k hk] at this
+      linarith
+  · rintro ⟨rfl, h1⟩ n
+    cases n with
+    | zero => simp [Q01, mul_assoc]
+    | succ k =>
+      rw [coeffQ, coeff_A2 q hq hpq]
+      exact cf2_nonneg q k h1
 
 end Swarm
