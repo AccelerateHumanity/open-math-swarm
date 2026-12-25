@@ -5,7 +5,9 @@
 **Conjecture 1.20.** For r, n, m >= 1 and every r-partite r-pattern P,
 ex_<(n, P^(m)) = C(n,r) - C((n - r(m-1))^+, r).
 
-**Verdict: partial.** The conjecture is proved here for a large family of patterns and all n, m (Theorem 1). For r = 3 this leaves only the pattern |AB|AB|AB|. For all patterns the upper bound is improved from O(r^2 (m-1) C(n,r-1)) for large n to 2r(m-1) C(n-1,r-1) for all n (Theorem 3), which is asymptotically twice the conjectured value for fixed r and m = o(n). The full conjecture remains open.
+**Verdict: partial.** The conjecture is proved here for a large family of patterns and all n, m (Theorem 1). It is contained in a stronger theorem of route B, see below. For r = 3 this leaves only the pattern |AB|AB|AB|. For all patterns the upper bound is improved from O(r^2 (m-1) C(n,r-1)) for large n to 2r(m-1) C(n-1,r-1) for all n (Theorem 3), which is asymptotically twice the conjectured value for fixed r and m = o(n). The full conjecture remains open.
+
+**Relation to route B of this project** (`../2308_12268_Conjecture_1_20_routeB/writeup.md`, found independently at the same time). Its Theorem 1 gives the exact value whenever eps has no three consecutive equal signs. That contains Theorem 1 below, and strictly more (for example ++-++). The proof here is different and shorter: it uses only the Capoyleas-Pach theorem instead of RSK. Theorems 2 and 3, for all patterns, are not in route B.
 
 ## 0. Conventions and what was known
 
@@ -100,6 +102,8 @@ Let G be P^(m)-free. For e in G consider the numbers: gap_i for equal pairs i; g
 
 Adding up: (r-1) 2k C(n-1,r-1) + 2k C(n-1,r-1) = 2rk C(n-1,r-1). QED
 
+**Remark (combination with route B; conditional on its lemma on stack regions, which was read but not checked line by line here).** Let l >= 2 be the length of the longest run of equal signs in eps. Split E into J_1,...,J_{l-1}, each with at most one equal pair from every run. Between two consecutive members of J_a of the same sign there is then a pair (+,-), at which tau may also change; the classes become stack regions. A good chain in route B's sense spans a box inside the region, so its displacement in either variable is less than the smallest J_a-gap of one of its end edges, and the argument of Section 4 goes through. This gives the bound of Theorem 2 with p = l-1.
+
 ## 6. An observation on the general case (computational evidence only)
 
 Let U be a subspace of K^n of codimension r(m-1). If no nonzero element of the exterior power Lambda^r U is supported (in the standard basis) on G, then |G| <= C(n,r) - dim Lambda^r U = C(n,r) - C(n-r(m-1),r). So the conjecture would follow from:
@@ -114,7 +118,7 @@ Let U be a subspace of K^n of codimension r(m-1). If no nonzero element of the e
 
 ## 8. What remains open
 
-All patterns in which two consecutive equal pairs have the same sign, first of all |AB|AB|AB| with m = 3. There the class argument loses a factor p.
+Together with route B: all patterns with three consecutive equal signs, for m >= 3, first of all |AB|AB|AB| with m = 3. There the class argument loses a factor.
 
 **Literature check.** The project's tracker/GitHub lookup and three web searches found no settlement and no statement of Theorems 1-3. Zenodo, the Palomar registry and Semantic Scholar's citation list could not be opened. Capoyleas-Pach and Furedi et al. were used as quoted in the source, not read.
 

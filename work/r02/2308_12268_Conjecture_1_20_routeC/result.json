@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 1.20 of arXiv:2308.12268: for r,n,m>=1 and every r-partite r-pattern P, ex_<(n,P^(m)) = C(n,r) - C((n-r(m-1))^+, r). (Brief accurate.)",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "The full conjecture stays open; three partial results are proved. Write P as signs eps (AB=+, BA=-), k=m-1; an equal pair is i with eps_i=eps_{i+1}; q is their number. (1) The conjecture holds for all n,m if the signs of the equal pairs alternate from left to right (e.g. ++-, +--, ++--, ++-+); for r=3 only |AB|AB|AB| remains. Idea: slice the r-sets into two-parameter classes (coordinates move by eps_j*x or eps_j*y, switching variable at equal pairs); each class is a truncated triangle {x in X, y in Y, x<y} in which a graph crossing clique is a P-clique; the sharp bound there follows from Capoyleas-Pach by adding all edges of length <=k outside the region; the losses sum to C(n-rk,r). Route B independently proved a stronger exact theorem (no three consecutive equal signs), which contains (1); the proof here is different. (2) If the equal pairs split into p alternating subsequences J_a, then ex <= sum_a [C(n,r)-C((n-(r-q+|J_a|)k)^+,r)] (assign each edge to its smallest equal-pair gap). (3) For every P and all n,m: ex <= 2r(m-1)C(n-1,r-1), improving the paper's O(r^2(m-1)C(n,r-1)) for large n; for fixed r and m=o(n) this is asymptotically twice the lower bound. (2) and (3) are not in route B. Computational evidence only: every sampled P^(m)-free family was independent modulo Lambda^r U for a random U of codimension r(m-1), which would imply the conjecture if true in general. No settlement or earlier version was found; Zenodo, Palomar and Semantic Scholar could not be opened, and Capoyleas-Pach was used as quoted in the source.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r02/2308_12268_Conjecture_1_20_routeC/writeup.md",
+ "next_step": "Case r=3, P=|AB|AB|AB|, m=3: prove that every nonzero element of Lambda^r U (U generic of codimension r(m-1)) has a P^(m) in its support, or find another argument for the strip x<y<x+c.",
+ "references": [
+  "arXiv:2308.12268 (read)",
+  "Capoyleas-Pach, JCTB 1992 (as quoted in arXiv:2308.12268)",
+  "Furedi-Jiang-Kostochka-Mubayi-Verstraete (as quoted in arXiv:2308.12268)",
+  "route B writeup in this project"
+ ]
+}

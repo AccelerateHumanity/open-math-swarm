@@ -70,20 +70,30 @@ bool prove(const Cfg&c,int depth){
     if(all){auto&I=M[k];I.ok=depth;return true;}}
   M[k].fail=depth;return false;}
 struct T{int kind;vector<int> col;int op;vector<T> ch;long size=1;};
+// smallest tree size within the depth bound (memoised on the canonical form); -1 = not provable
+unordered_map<string,long> SZ;int LB;
+vector<int> opsOf(const Cfg&c,bool&single){int n=c.cl.size();vector<int> v(n,0);for(auto&e:c.s)v[e.u]++;single=false;
+  for(int u=0;u<n;u++)if(!c.cl[u]&&v[u]==1){single=true;return {100+u};}
+  vector<pair<int,int>> o;auto add=[&](int op){int b=0;for(auto&x:raw(c,op))if(simple(x)&&!prove(x,0))b++;o.push_back({b,op});};
+  for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)add(i);for(int u=0;u<n;u++)if(!c.cl[u])add(100+u);
+  sort(o.begin(),o.end());vector<int> r;for(int i=0;i<(int)o.size()&&i<LB;i++)r.push_back(o[i].second);return r;}
+long size_(const Cfg&c,int depth){
+  if(!simple(c))return 1;if(prove(c,0))return 1;if(!prove(c,depth))return -1;
+  string k=canon(c)+"@"+to_string(depth);auto it=SZ.find(k);if(it!=SZ.end())return it->second;
+  bool single;long best=-1;auto ops=opsOf(c,single);int nd=single?depth:depth-1;if(nd<0)return -1;
+  for(int op:ops){long t=1;for(auto&x:raw(c,op)){long z=size_(x,nd);if(z<0){t=-1;break;}t+=z;if(best>=0&&t>=best){t=-1;break;}}if(t>=0&&(best<0||t<best))best=t;}
+  return SZ[k]=best;}
 bool build(const Cfg&c,int depth,T&t){
   if(!simple(c)){t=T{1,{},0,{}};return true;}
   vector<int> col;if(solveC(c,&col)){t=T{0,col,0,{}};return true;}
-  if(!prove(c,depth))return false;while(depth>0&&prove(c,depth-1))depth--;
-  int n=c.cl.size();vector<int> v(n,0);for(auto&e:c.s)v[e.u]++;int single=-1;for(int u=0;u<n;u++)if(!c.cl[u]&&v[u]==1)single=u;
-  vector<int> ops;if(single>=0)ops={100+single};else{for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)ops.push_back(i);for(int u=0;u<n;u++)if(!c.cl[u])ops.push_back(100+u);}
-  T best;bool have=false;int nd=single>=0?depth:depth-1;
-  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(auto&x:ch)if(!prove(x,nd)){ok=false;break;}if(!ok)continue;
-    T b{2,{},op,{}};for(auto&x:ch){T z;if(!build(x,nd,z)){ok=false;break;}b.size+=z.size;b.ch.push_back(z);if(have&&b.size>=best.size){ok=false;break;}}
-    if(ok&&(!have||b.size<best.size)){best=b;have=true;}}
-  if(have)t=best;return have;}
+  long want=size_(c,depth);if(want<0)return false;bool single;auto ops=opsOf(c,single);int nd=single?depth:depth-1;
+  for(int L:{0,1}){ if(L){ops.clear();for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)ops.push_back(i);for(size_t u=0;u<c.cl.size();u++)if(!c.cl[u])ops.push_back(100+u);}
+  for(int op:ops){long s=1;bool ok=true;auto ch=raw(c,op);for(auto&x:ch){long z=size_(x,nd);if(z<0||s+z>want){ok=false;break;}s+=z;}if(!ok||s!=want)continue;
+    t=T{2,{},op,{}};for(auto&x:ch){T z;if(!build(x,nd,z))return false;t.size+=z.size;t.ch.push_back(z);}return true;}}
+  return false;}
 void pr(FILE*f,const T&t){if(t.kind==0){fprintf(f,"c[");for(size_t i=0;i<t.col.size();i++)fprintf(f,"%s%d",i?",":"",t.col[i]);fprintf(f,"]");}
   else if(t.kind==1)fprintf(f,"b");else{fprintf(f,"e%d(",t.op);for(size_t i=0;i<t.ch.size();i++){if(i)fprintf(f," ");pr(f,t.ch[i]);}fprintf(f,")");}}
-int main(int argc,char**argv){int D=atoi(argv[1]);LIM=atoi(argv[2]);FILE*f=argc>3?fopen(argv[3],"w"):nullptr;
+int main(int argc,char**argv){int D=atoi(argv[1]);LIM=atoi(argv[2]);LB=argc>4?atoi(argv[4]):3;FILE*f=argc>3?fopen(argv[3],"w"):nullptr;
   for(int cl=1;cl>=0;cl--)for(int t=0;t<4;t++){Cfg c{{cl},{{0,t}}};bool done=false;
     for(int d=0;d<=D&&!done;d++){done=prove(c,d);printf("%s depth %d: %d  configs %zu\n",show(c).c_str(),d,done,M.size());fflush(stdout);
       if(done&&f){T z;bool r=build(c,d,z);printf("  built %d size %ld\n",r,z.size);fflush(stdout);fprintf(f,"%s| ",show(c).c_str());pr(f,z);fprintf(f,"\n");}}}

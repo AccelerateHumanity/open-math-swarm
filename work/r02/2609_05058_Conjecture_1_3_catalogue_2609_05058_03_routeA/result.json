@@ -1,0 +1,18 @@
+{
+ "statement": "Every k-regular n-vertex graph G with k >= (3n-6)/4 is Maxwell-sharp, i.e. the largest 0<=d<=n-1 for which G is generically d-rigid equals the largest 0<=d<=n-1 with dn - C(d+1,2) <= |E(G)|. (Conjecture 1.3 of arXiv:2609.05058.)",
+ "verdict": "partial",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "No counterexample found; the conjecture is proved outside a thin window. Let F be the complement, D-regular with D=n-1-k (so n>=4D-2), and r minimal with |E(F)|<=r(r+1)/2. Duality: Maxwell-sharp iff the products a_i a_j (ij in F) are independent in Sym^2(K^r) for generic a_i in K^r. PROVED: (A) for any F with max degree <=D and r>=4D-4, the complement is (n-1-r)-rigid; (B) for D-regular F with t=r-2D>=1 and 2t^2+t>=r+2, the complement is Maxwell-sharp; (C) hence the conjecture holds for 1<=D<=n/4-sqrt(n). Consequences: every G with min degree >=n-3 is Maxwell-sharp (the C3/C4 exclusion in Theorem 1.4 is removed), the conjecture holds for k>=n-4, and for k=n-5 except possibly n=18, and Conjecture 1.7 of the paper follows. Small cases rest on complete computer lists (max degree <=2 with at most 6 edges; cubic F with n<=18; 4-regular F with n=14), rank checked mod 2^31-1. IDEA: count over F_Q the symmetric zero-diagonal C supported on F of rank p with ACA^T=0; for p=2h<2r the condition on A has codimension hr-h(h-1)/2. C is determined by its entries on edges meeting suitable row/column bases. These are taken relative to a set S maximising lambda|S|-rank C[S,V], with marginals in four matroid base polytopes and swap rounding, which gives at most (1-lambda)Dp+lambda^2|F|+max_{q<=p} q(1-q/n)/2 entries; then lambda=p/n. SEARCH: no counterexample in 89890 circulant/bicirculant F (n<=34), 781181 other structured F (n<=50), and annealing on the tight case n=18, D=5. OPEN: the window -2<=n-4D<4sqrt(n), listed exactly for D<=40 by table.py; the first open case is D=4, n=18.",
+ "lean_status": "draft",
+ "lean_path": "work/r02/2609_05058_Conjecture_1_3_catalogue_2609_05058_03_routeA/draft.lean",
+ "lean_mode": "proof",
+ "writeup_path": "work/r02/2609_05058_Conjecture_1_3_catalogue_2609_05058_03_routeA/writeup.md",
+ "next_step": "Independent line-by-line review of Lemma 4 (section 4). Then attack the window: use the unused relations (zero diagonal and nonadjacent pairs outside the row basis) to save about (3/2)h(1-h/r) parameters, first for r=2D and r=2D-1. The Lean draft contains only the statement (it compiles).",
+ "references": [
+  "arXiv:2609.05058 (Haslegrave, Michaeli, Nixon; read)",
+  "arXiv:2412.14364 (Krivelevich, Lew, Michaeli; search extract only)",
+  "arXiv:2510.25689 (Jordan, Liu, Villanyi; search extract only)",
+  "Chekuri, Vondrak, Zenklusen, swap rounding, FOCS 2010 (from memory; proof included)"
+ ]
+}
