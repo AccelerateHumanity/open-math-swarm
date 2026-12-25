@@ -19,7 +19,8 @@ satisfies both statements (`√2 ≤ |A| ≤ 1` is impossible).
 * Selfridge's conjectured value for even n, maximal zero-sum free size ⌊√(2n-3)⌋ in C_n, equals ⌈√(2n)⌉-1 for
   even n. So the lower bound below is a known kind of construction; no novelty is claimed for it.
 * No proof for all orders and no counterexample was found. arxiv.org, zenodo.org and the Palomar registry
-  could not be opened.
+  could not be opened. For issue 9801 and pull requests 9802 and 11462 only the merged code was read, not the
+  discussion; that code leaves both targets as `sorry`.
 
 ## 1. For even order, Erdős's threshold implies Subocz's inequality
 
@@ -39,13 +40,13 @@ zero-sum free set of the same size.
 `work/q01/lean/Arxiv_2612_03591_OlsonConstants/EvenOrder.lean`; (a) is `Swarm.exists_zeroSumFree` there. This was
 compiled with the checker's `--probe` mode. It was not submitted, because it proves neither target.
 
-For odd order, size t in C_n is reached by {1,-2,3,...,t} once n > t(t+1)/2 - 2 (t ≥ 3), so given the Erdős
+For odd order, size t in C_n is reached by {1,-2,3,...,t} once n > t(t+1)/2 - 2 (t ≥ 4), so given the Erdős
 threshold only t²/2 < n ≤ t(t+1)/2 - 2 is left to treat.
 
 ## 2. Exhaustive computation
 
-**Result.** For every abelian group G with 2 ≤ |G| ≤ @@N@@: no zero-sum free set of size ⌈√(2|G|)⌉ exists, and
-Ol(G) ≤ Ol(C_|G|). So any counterexample to either statement has order at least @@N1@@.
+**Result.** For every abelian group G with 2 ≤ |G| ≤ 128: no zero-sum free set of size ⌈√(2|G|)⌉ exists, and
+Ol(G) ≤ Ol(C_|G|). So any counterexample to either statement has order at least 129.
 This is a computation, not a Lean proof. Per-order results, with Ol(C_n), are in `summary_2_128.txt`.
 
 Program `zsfg.cpp`, driver `drive.py`, in `work/q01/scratch/Arxiv_2612_03591_OlsonConstants/`; logs `r*.txt`.
@@ -65,6 +66,6 @@ No run timed out.
 
 ## What remains open
 
-Orders above @@N@@ and below the threshold in the Han–Liu–Zhong theorem. I could not read whether that threshold is
+Orders above 128 and below the threshold in the Han–Liu–Zhong theorem. I could not read whether that threshold is
 explicit. Closing the gap needs an effective |Σ(A)| ≥ ⌈|A|²/2⌉ for all zero-sum free A with |A| ≥ 17 or so; I have no
 argument for that.

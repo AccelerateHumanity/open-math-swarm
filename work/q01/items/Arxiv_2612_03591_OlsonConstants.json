@@ -1,0 +1,40 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2612.03591/OlsonConstants.lean",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2612.03591/OlsonConstants.md",
+   "references": [
+    "Han, Liu, Zhong, Zero-Sum Free Subset Sums and Olson Constants, arXiv:2612.03591 (search extracts only)",
+    "J. Subocz (2000), Olson constants of abelian groups of order <= 55 (search extracts only)",
+    "https://github.com/google-deepmind/formal-conjectures/issues/9801",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11462"
+   ],
+   "next_step": "Make the Han-Liu-Zhong 'sufficiently large' bound explicit, or prove |Sigma(A)| >= |A|^2/2 for all zero-sum free A with |A| >= 17.",
+   "target": "Arxiv.«2612.03591».erdos_olson_threshold",
+   "summary": "Not resolved. Exhaustive pruned search (a computation, not a Lean proof) finds no zero-sum free set of size ceil(sqrt(2|G|)) in any abelian group with 2 <= |G| <= 128, so a counterexample needs |G| >= 129. The pruning relies on the published minima 1,3,5,8,13,19,24 for the number of subset sums of zero-sum free sets of size 1..7. A separate naive program agrees on the Olson constants of all 44 groups of order 2 to 28. No formalization flaw found. Not opened: arXiv, Zenodo, Palomar, and the bodies of issue 9801 and PRs 9802/11462 (their merged code was read; it leaves both targets as sorry). The reachable sources show no resolution for all orders; Han-Liu-Zhong cover only sufficiently large orders."
+  },
+  {
+   "file": "Arxiv/2612.03591/OlsonConstants.lean",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "draft",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2612.03591/OlsonConstants.md",
+   "references": [
+    "Han, Liu, Zhong, Zero-Sum Free Subset Sums and Olson Constants, arXiv:2612.03591 (search extracts only)",
+    "J. Subocz (2000), Olson constants of abelian groups of order <= 55 (search extracts only)",
+    "https://github.com/google-deepmind/formal-conjectures/issues/9801",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11462"
+   ],
+   "next_step": "Make the Han-Liu-Zhong 'sufficiently large' bound explicit, or prove |Sigma(A)| >= |A|^2/2 for all zero-sum free A with |A| >= 17.",
+   "target": "Arxiv.«2612.03591».subocz_conjecture",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q01/lean/Arxiv_2612_03591_OlsonConstants/EvenOrder.lean",
+   "summary": "Not resolved. (1) If |G| is even and G satisfies the Erdos threshold, then Ol(G) <= Ol(C_|G|): C_{2m} has a zero-sum free set of every size t with t^2 < 4m, namely the elements floor((i+1)/2) + m*((i+1) mod 2) for 0 <= i < t. This implication compiles in Lean without sorry (probe mode only; it does not prove the target, so it was not submitted). The lower bound matches Selfridge's known formula, so no novelty is claimed. (2) Exhaustive pruned search (not a Lean proof) confirms Ol(G) <= Ol(C_|G|) for all abelian G with 2 <= |G| <= 128; search extracts credit Subocz with tables up to order 55. Not opened: arXiv, Zenodo, Palomar, and the bodies of issue 9801 and PRs 9802/11462 (their merged code was read; it leaves both targets as sorry). The reachable sources show no resolution for all orders; Han-Liu-Zhong cover only sufficiently large orders."
+  }
+ ]
+}
