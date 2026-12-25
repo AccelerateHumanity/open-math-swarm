@@ -4,6 +4,13 @@ def Nb (θ : Fin 3 → ℝ) (i : Fin 3) (y z : ℝ) : Prop :=
   (∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∃ r, ∀ m, s3 m (θ (i+1) - θ i) = σ * fA y (m + r)) ∧
   (∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∃ r, ∀ m, s3 m (θ (i+2) - θ i) = σ * fB z (m + r))
 
+lemma fin3_cov : ∀ i j : Fin 3, j = i ∨ j = i + 1 ∨ j = i + 2 := by decide
+
+lemma fa1 : ∀ k r : Fin 3, k - (k + r - 1) + r = 1 := by decide
+lemma fa2 : ∀ k r : Fin 3, k - (k + r - 2) + r = 2 := by decide
+lemma fa3 : ∀ k m r : Fin 3, k - m + r = k + r - m := by decide
+lemma fa4 : ∀ k m r : Fin 3, k - r - m + r = k - m := by decide
+
 lemma sg_mul {a b : ℝ} (ha : a = 1 ∨ a = -1) (hb : b = 1 ∨ b = -1) : a * b = 1 ∨ a * b = -1 := by
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> simp
 
@@ -30,7 +37,7 @@ lemma W_seg (a b c : Fin 3) (hab : a ≠ b) (h : W c ∈ segment ℝ (W a) (W b)
       Complex.add_im, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im]
     ring
   rw [this, G, G] at h1
-  simp only [hc.1, hc.2, if_true, if_false] at h1
+  simp only [hc.1, hc.2, ite_true, ite_false] at h1
   linarith
 
 /-- The relative displacement seen from triangle `i`. -/
@@ -66,7 +73,6 @@ lemma inc_fwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hP 
     rw [← h1, ← h2] at e
     have hst' : (s : ℂ) + t = 1 := by exact_mod_cast hst
     have e' := congrArg (fun x => V * x) e
-    simp only at e'
     rw [hτ]
     linear_combination e' - (s * W (a i) + t * W (b i) - W (w i)) * VU
       - V * ((ε (i+1) : ℂ) * ph (θ (i+1)) * W (a (i+1)) + (ε (i+2) : ℂ) * ph (θ (i+2)) * W (a (i+2))) * hst'
@@ -81,8 +87,7 @@ lemma inc_fwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hP 
   · by_cases c2 : w (i+2) = a (i+2)
     · have : τ = 0 := by rw [hτ, c1, c2]; ring
       rw [this, add_zero] at hseg
-      have cov : ∀ j, j = i ∨ j = i + 1 ∨ j = i + 2 := by
-        intro j; revert i j; decide
+      have cov : ∀ j, j = i ∨ j = i + 1 ∨ j = i + 2 := fin3_cov i
       rcases W_seg _ _ _ h0 hseg with h | h
       · exact hwa (funext fun j => by rcases cov j with rfl | rfl | rfl <;> assumption)
       · exact hwb (funext fun j => by
@@ -93,7 +98,7 @@ lemma inc_fwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hP 
     · obtain ⟨σ, hσ, k, hD⟩ := D_gen _ _ c2
       have b1 := bd (k + r2 - 1)
       rw [eF, c1, sub_self, mul_zero, mul_zero, Complex.zero_re, mul_zero, zero_add, hD, hB,
-        show k - (k + r2 - 1) + r2 = 1 by ring] at b1
+        fa1] at b1
       have hs := sg_mul (sg_mul (hε i) (hε (i+2))) (sg_mul hσ hσ2)
       rw [show ε i * ε (i+2) * (√3 * (σ * (σ2 * fB z 1)))
         = √3 * ((ε i * ε (i+2) * (σ * σ2)) * fB z 1) by ring, ← s33] at b1
@@ -106,7 +111,7 @@ lemma inc_fwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hP 
     by_cases c2 : w (i+2) = a (i+2)
     · have b1 := bd (k + r1 - 2)
       rw [eF, c2, sub_self, mul_zero, mul_zero, Complex.zero_re, mul_zero, add_zero, hD, hA,
-        show k - (k + r1 - 2) + r1 = 2 by ring] at b1
+        fa2] at b1
       rw [show ε i * ε (i+1) * (√3 * (σ * (σ1 * fA y 2)))
         = √3 * ((ε i * ε (i+1) * (σ * σ1)) * fA y 2) by ring, ← s33] at b1
       have : fA y 2 = -(Real.sin y + Real.sin (Real.pi/3 - y)) := rfl
@@ -118,8 +123,8 @@ lemma inc_fwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hP 
       have eG : ∀ m, (star (W m) * τ).re = √3 * ((ε i * ε (i+1) * (σ * σ1)) * fA y (k + r1 - m)
           + (ε i * ε (i+2) * (σ' * σ2)) * fB z (k' + r2 - m)) := by
         intro m
-        rw [eF, hD, hD', hA, hB, show k - m + r1 = k + r1 - m by ring,
-          show k' - m + r2 = k' + r2 - m by ring]
+        rw [eF, hD, hD', hA, hB, fa3 k m r1,
+          fa3 k' m r2]
         ring
       refine core F _ _ hs hs' (k + r1) (k' + r2) (fun m => ?_) ⟨m0, ?_⟩
       · have := bd m
@@ -154,7 +159,7 @@ lemma inc_bwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hN 
   have eF : ∀ m, (star (W m) * τ).re = √3 * f m := by
     intro m
     rw [hτ, mul_add, Complex.add_re, rel_re, rel_re, hD1, hD2, hA, hB, hf,
-      show k - r1 - m + r1 = k - m by ring, show k' - r2 - m + r2 = k' - m by ring]
+      fa4 k m r1, fa4 k' m r2]
     have e0 := sg_sq (hε i)
     have e1 := sg_sq (hε (i+1))
     have e2 := sg_sq (hε (i+2))
@@ -184,9 +189,9 @@ lemma inc_bwd {θ ε : Fin 3 → ℝ} (hε : Sg ε) (i : Fin 3) {y z : ℝ} (hN 
     rcases hbad with h | h
     · left; rw [h, mul_zero]
     · right; rw [h, mul_neg, s33])
-  have n1 : i + 1 ≠ i := by revert i; decide
-  have n2 : i + 2 ≠ i := by revert i; decide
-  have n3 : i + 2 ≠ i + 1 := by revert i; decide
+  have n1 : i + 1 ≠ i := (by decide : ∀ i : Fin 3, i + 1 ≠ i) i
+  have n2 : i + 2 ≠ i := (by decide : ∀ i : Fin 3, i + 2 ≠ i) i
+  have n3 : i + 2 ≠ i + 1 := (by decide : ∀ i : Fin 3, i + 2 ≠ i + 1) i
   let vt : Fin 3 → Fin 3 → Fin 3 → Vt := fun p q r j => if j = i then p else if j = i + 1 then q else r
   have v0 : ∀ p q r, vt p q r i = p := fun p q r => by simp [vt]
   have v1 : ∀ p q r, vt p q r (i+1) = q := fun p q r => by simp [vt]

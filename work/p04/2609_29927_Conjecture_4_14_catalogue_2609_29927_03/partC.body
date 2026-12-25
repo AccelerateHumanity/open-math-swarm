@@ -239,6 +239,7 @@ lemma ext_nestR {E D : Finset α} {k : ℕ} {r : Finset α → ℕ} {hr : IsRk r
     · exact hF1 hxD
     · exact (mem_sdiff.1 (h1 (mem_sdiff.2 ⟨hx, hxD⟩))).1
 
+omit [DecidableEq α] in
 lemma free_rk {E X : Finset α} (hX : X ⊆ E) : rkf (Matroid.freeOn (E : Set α)) X = X.card :=
   (indep_iff_rkf _ _).1 (Matroid.freeOn_indep (by exact_mod_cast hX))
 
@@ -398,7 +399,7 @@ theorem fam {α : Type} [DecidableEq α] (S : Finset α) : Fam S := by
   | _ n IH =>
   subst hn
   let I := {D : Finset α // D ∈ S.powerset.filter fun D => 2 ≤ D.card}
-  letI fI : Fintype I := Finset.Subtype.fintype _
+  let fI : Fintype I := Finset.Subtype.fintype _
   have hI : ∀ D : I, D.1 ⊆ S ∧ 2 ≤ D.1.card := fun D => by
     have h := mem_filter.1 D.2
     exact ⟨mem_powerset.1 h.1, h.2⟩
@@ -409,8 +410,8 @@ theorem fam {α : Type} [DecidableEq α] (S : Finset α) : Fam S := by
     omega
   choose ι fι N hcard hN hind using IH'
   let J := Option (Σ D : I, Fin (D.1.card - 1) × ι D)
-  letI fS : ∀ D : I, Fintype (Fin (D.1.card - 1) × ι D) := fun D => inferInstance
-  letI fJ : Fintype J := inferInstanceAs (Fintype (Option (Σ D : I, Fin (D.1.card - 1) × ι D)))
+  let fS : ∀ D : I, Fintype (Fin (D.1.card - 1) × ι D) := fun D => inferInstance
+  let fJ : Fintype J := inferInstanceAs (Fintype (Option (Σ D : I, Fin (D.1.card - 1) × ι D)))
   let M : J → Matroid α := fun x => match x with
     | none => Matroid.freeOn (S : Set α)
     | some ⟨D, k, j⟩ => ext S D.1 (k.val + 1) (rkf (N D j)) (isRk_rkf _)
@@ -422,8 +423,8 @@ theorem fam {α : Type} [DecidableEq α] (S : Finset α) : Fam S := by
   · change Fintype.card (Option (Σ D : I, Fin (D.1.card - 1) × ι D)) = _
     rw [Fintype.card_option, Fintype.card_sigma, ← count_nested S, add_comm]
     congr 1
-    rw [← sum_coe_sort]
-    refine sum_congr rfl fun D _ => ?_
+    refine Eq.trans (sum_congr rfl fun D _ => ?_) (sum_coe_sort
+      (S.powerset.filter fun D => 2 ≤ D.card) fun D => (D.card - 1) * (S \ D).card.factorial)
     rw [Fintype.card_prod, Fintype.card_fin, hcard]
   · rintro (_ | ⟨D, k, j⟩)
     · refine ⟨rfl, loopless_of_rkf _ S rfl fun e he => ?_, free_nestR S⟩

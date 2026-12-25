@@ -1,0 +1,64 @@
+
+/-- A set composition `(π₁, …, π_k)` of `[d]`: an ordered partition of `[d]` into nonempty
+blocks. The ground set `[d]` is modelled by `Fin d` with its usual order. -/
+@[ext] structure SetComposition (d : ℕ) where
+  /-- The blocks `π₁, …, π_k`, in this order. -/
+  blocks : List (Finset (Fin d))
+  nonempty : ∀ B ∈ blocks, B.Nonempty
+  disjoint : blocks.Pairwise Disjoint
+  cover : ∀ a : Fin d, ∃ B ∈ blocks, a ∈ B
+
+/-- The weight function of a set composition: `f(a) = j` for `a ∈ π_j`, with `j` counted
+from `1`. -/
+def SetComposition.weight {d : ℕ} (π : SetComposition d) (a : Fin d) : ℕ :=
+  π.blocks.findIdx (fun B => decide (a ∈ B)) + 1
+
+/-- A set composition is max-min if `max π_i > min π_{i+1}` for all consecutive blocks. -/
+def SetComposition.IsMaxMin {d : ℕ} (π : SetComposition d) : Prop :=
+  ∀ (i : ℕ) (h : i + 1 < π.blocks.length),
+    (π.blocks[i]).max' (π.nonempty _ (List.getElem_mem _)) >
+      (π.blocks[i + 1]).min' (π.nonempty _ (List.getElem_mem _))
+
+/-- `π` is `N`-generic if exactly one basis of `N` has maximum weight, where the weight of a
+basis is the sum of the weights of its elements. -/
+def IsGeneric {d : ℕ} (N : Matroid (Fin d)) (π : SetComposition d) : Prop :=
+  ∃! B : Finset (Fin d), N.IsBase (B : Set (Fin d)) ∧
+    ∀ B' : Finset (Fin d), N.IsBase (B' : Set (Fin d)) →
+      ∑ a ∈ B', π.weight a ≤ ∑ a ∈ B, π.weight a
+
+/-- The loopless nested matroids on `[d]`. -/
+abbrev LooplessNested (d : ℕ) : Type :=
+  {N : Matroid (Fin d) // N.E = Set.univ ∧ N.Loopless ∧ IsNested N}
+
+/-- The max-min set compositions of `[d]`. -/
+abbrev MaxMin (d : ℕ) : Type := {π : SetComposition d // π.IsMaxMin}
+
+lemma un_reverse {α : Type*} [DecidableEq α] (L : List (Finset α)) : un L.reverse = un L := by
+  ext a; simp [mem_un]
+
+lemma SetComposition.isComp {d : ℕ} (π : SetComposition d) :
+    IsComp univ π.blocks.reverse := by
+  refine ⟨fun B hB => π.nonempty B (by simpa using hB), ?_, ?_⟩
+  · rw [List.pairwise_reverse]
+    exact π.disjoint.imp fun h => h.symm
+  · ext a; rw [un_reverse, mem_un]; simpa using π.cover a
+
+instance (d : ℕ) : Finite (SetComposition d) :=
+  Finite.of_injective
+    (fun π => (⟨π.blocks.reverse, mem_comps.2 π.isComp⟩ : {L // L ∈ comps (univ : Finset (Fin d))}))
+    fun π σ h => SetComposition.ext (List.reverse_injective (Subtype.ext_iff.1 h))
+
+/-- There are finitely many max-min set compositions of `[d]`. -/
+noncomputable instance (d : ℕ) : Fintype (MaxMin d) := Fintype.ofFinite _
+
+open Classical in
+/-- The matrix with rows indexed by loopless nested matroids `N` on `[d]` and columns indexed by
+max-min set compositions `π` of `[d]`, with entry `1` if `π` is `N`-generic and `0` otherwise. -/
+noncomputable def genericityMatrix (d : ℕ) : Matrix (LooplessNested d) (MaxMin d) ℚ :=
+  fun N π => if IsGeneric N.1 π.1 then 1 else 0
+
+/-- Conjecture 4.14 of "Chromatic word-quasisymmetric functions of matroids" (arXiv:2609.29927):
+for every `d`, the matrix with rows indexed by loopless nested matroids `N` on `[d]` and columns
+indexed by max-min set compositions `π` of `[d]`, with entry `1` if `π` is `N`-generic and `0`
+otherwise, has full rank `d!`. -/
+def Statement : Prop := ∀ d : ℕ, (genericityMatrix d).rank = d.factorial

@@ -45,7 +45,7 @@ lemma seg_fwd (a b c : Fin 3) (hab : a ≠ b) (τ : ℂ) (h : W c + τ ∈ segme
       (by decide : ∀ a b : Fin 3, ∃ m, m ≠ a ∧ m ≠ b) a b
     refine ⟨m, ?_⟩
     rw [F]
-    simp only [hma, hmb, if_false]
+    simp only [hma, hmb, ite_false]
     split_ifs
     · right; ring
     · left; ring

@@ -1,0 +1,433 @@
+
+section Bridge
+
+variable {α : Type*} [DecidableEq α]
+
+/-- The upper sets of a list of blocks written with the heaviest block first. -/
+def us : Finset α → List (Finset α) → List (Finset α)
+  | _, [] => []
+  | T, B :: L => (T ∪ B) :: us (T ∪ B) L
+
+lemma subset_of_us (L : List (Finset α)) : ∀ T, ∀ U ∈ us T L, T ⊆ U := by
+  induction L with
+  | nil => intro T U hU; simp [us] at hU
+  | cons B L ih =>
+    intro T U hU
+    rcases List.mem_cons.1 hU with rfl | hU
+    · exact subset_union_left
+    · exact subset_union_left.trans (ih _ U hU)
+
+lemma us_count_all (L : List (Finset α)) (T : Finset α) (a : α) (ha : a ∈ T) :
+    (us T L).countP (fun U => decide (a ∈ U)) = L.length := by
+  induction L generalizing T with
+  | nil => rfl
+  | cons B L ih => simp [us, ha, ih (T ∪ B) (by simp [ha])]
+
+lemma us_count (L : List (Finset α)) (T : Finset α) (a : α) (ha : a ∉ T) (haL : a ∈ un L)
+    (hL : L.Pairwise Disjoint) : (us T L).countP (fun U => decide (a ∈ U)) =
+      L.reverse.findIdx (fun B => decide (a ∈ B)) + 1 := by
+  induction L generalizing T with
+  | nil => simp at haL
+  | cons B L ih =>
+    rw [List.pairwise_cons] at hL
+    rw [List.reverse_cons, List.findIdx_append]
+    by_cases hB : a ∈ B
+    · have h1 : L.reverse.findIdx (fun B => decide (a ∈ B)) = L.reverse.length := by
+        rw [List.findIdx_eq_length]
+        intro C hC
+        simpa using disjoint_left.1 (hL.1 C (by simpa using hC)) hB
+      rw [h1, us, List.countP_cons, us_count_all L _ a (by simp [hB])]
+      simp [hB]
+    · have haL' : a ∈ un L := by simpa [hB] using haL
+      have h1 : L.reverse.findIdx (fun B => decide (a ∈ B)) < L.reverse.length := by
+        rw [List.findIdx_lt_length]
+        obtain ⟨C, hC, haC⟩ := mem_un.1 haL'
+        exact ⟨C, by simpa using hC, by simpa using haC⟩
+      rw [ite_eq_left h1, us, List.countP_cons, ih (T ∪ B) (by simp [ha, hB]) haL' hL.2]
+      simp [ha, hB]
+
+lemma sum_countP (l : List (Finset α)) (B : Finset α) :
+    ∑ a ∈ B, l.countP (fun U => decide (a ∈ U)) = (l.map fun U => (B ∩ U).card).sum := by
+  induction l with
+  | nil => simp
+  | cons U l ih =>
+    simp only [List.countP_cons, List.map_cons, List.sum_cons, sum_add_distrib, ih]
+    rw [add_comm]; congr 1
+    simp only [decide_eq_true_eq]
+    rw [← card_filter, filter_mem_eq_inter]
+
+variable (N : Matroid α)
+
+lemma indep_union_card {N : Matroid α} {J : Finset α} (hJ : N.Indep (J : Set α)) {X : Finset α}
+    (hX : J ⊆ X) : J.card ≤ rkf N X := by
+  rw [← (indep_iff_rkf N J).1 hJ]; exact (isRk_rkf N).mono _ _ hX
+
+/-- An independent set extends to a set of full rank in any larger set. -/
+lemma extend_indep {N : Matroid α} {J X : Finset α} (hJ : N.Indep (J : Set α)) (hX : J ⊆ X) :
+    ∃ J' ⊆ X, J ⊆ J' ∧ N.Indep (J' : Set α) ∧ J'.card = rkf N X := by
+  classical
+  obtain ⟨K, hK, hmax⟩ := exists_max_image
+    (X.powerset.filter fun K => J ⊆ K ∧ N.Indep (K : Set α)) card
+    ⟨J, by simp [hX, hJ]⟩
+  simp only [mem_filter, mem_powerset] at hK hmax
+  obtain ⟨hKX, hJK, hKi⟩ := hK
+  refine ⟨K, hKX, hJK, hKi, ?_⟩
+  have h1 := (indep_iff_rkf N K).1 hKi
+  have h2 : rkf N (K ∪ X) = rkf N K := by
+    apply (isRk_rkf N).clos
+    intro e he
+    by_contra hne
+    have heK : e ∉ K := fun h => hne (by rw [insert_eq_self.2 h])
+    have h3 := (isRk_rkf N).ins e K
+    have h4 := (isRk_rkf N).mono K (insert e K) (subset_insert _ _)
+    have h5 : N.Indep ((insert e K : Finset α) : Set α) := by
+      rw [indep_iff_rkf, card_insert_of_notMem heK]; omega
+    have h6 := hmax (insert e K) ⟨insert_subset he hKX, hJK.trans (subset_insert _ _), h5⟩
+    rw [card_insert_of_notMem heK] at h6; omega
+  rw [union_eq_right.2 hKX] at h2
+  omega
+
+/-- Independent sets inside `T ∪ un L` that extend `J` and have full rank in all upper sets. -/
+def Ext (T J : Finset α) (L : List (Finset α)) (B : Finset α) : Prop :=
+  N.Indep (B : Set α) ∧ B ⊆ T ∪ un L ∧ B ∩ T = J ∧ ∀ U ∈ us T L, (B ∩ U).card = rkf N U
+
+variable {N}
+
+/-- One step of the extension. -/
+lemma ext_step {T J B0 : Finset α} (hJ : N.Indep (J : Set α)) (hJT : J ⊆ T)
+    (hJc : J.card = rkf N T) {J' : Finset α} (hJ' : N.Indep (J' : Set α)) (h1 : J ⊆ J') :
+    J' ∩ T = J := by
+  refine (eq_of_subset_of_card_le (subset_inter h1 hJT) ?_).symm
+  rw [hJc]
+  exact indep_union_card (hJ'.subset (by exact_mod_cast inter_subset_left)) inter_subset_right
+
+lemma ext_cons {T J J1 B0 B : Finset α} {L : List (Finset α)} (h1 : J1 ∩ T = J)
+    (h2 : J1.card = rkf N (T ∪ B0)) (h : Ext N (T ∪ B0) J1 L B) : Ext N T J (B0 :: L) B := by
+  obtain ⟨a1, a2, a3, a4⟩ := h
+  refine ⟨a1, by rwa [un_cons, ← union_assoc], ?_, ?_⟩
+  · rw [← h1, ← a3, inter_assoc, inter_eq_right.2 (subset_union_left : T ⊆ T ∪ B0)]
+  · intro U hU
+    rcases List.mem_cons.1 hU with rfl | hU
+    · rw [a3, h2]
+    · exact a4 U hU
+
+lemma ext_exists (L : List (Finset α)) : ∀ T J : Finset α, N.Indep (J : Set α) → J ⊆ T →
+    J.card = rkf N T → ∃ B, Ext N T J L B := by
+  induction L with
+  | nil =>
+    intro T J h1 h2 h3
+    exact ⟨J, h1, by simpa using h2, inter_eq_left.2 h2, by simp [us]⟩
+  | cons B0 L ih =>
+    intro T J h1 h2 h3
+    obtain ⟨J', a1, a2, a3, a4⟩ := extend_indep h1 (h2.trans (subset_union_left : T ⊆ T ∪ B0))
+    obtain ⟨B, hB⟩ := ih (T ∪ B0) J' a3 a1 a4
+    exact ⟨B, ext_cons (ext_step (B0 := B0) h1 h2 h3 a3 a2) a4 hB⟩
+
+/-- The new elements of an extension are nonloops. -/
+lemma ext_nl {T J J1 B0 : Finset α} (hJc : J.card = rkf N T) (hJ1 : N.Indep (J1 : Set α))
+    (h1 : J1 ∩ T = J) (h2 : J1 ⊆ T ∪ B0) :
+    J1 \ T ⊆ nl (rkf N) T B0 ∧ (J1 \ T).card + rkf N T = J1.card := by
+  constructor
+  · intro e he
+    obtain ⟨he1, he2⟩ := mem_sdiff.1 he
+    rw [(isRk_rkf N).nl_iff]
+    refine ⟨(mem_union.1 (h2 he1)).resolve_left he2, fun h3 => ?_⟩
+    have h4 : insert e J ⊆ J1 := insert_subset he1 (h1 ▸ inter_subset_left)
+    have h5 : e ∉ J := fun h => he2 (mem_inter.1 (h1 ▸ h : e ∈ J1 ∩ T)).2
+    have h6 := indep_union_card (N := N) (J := insert e J) (X := insert e T)
+      (hJ1.subset (by exact_mod_cast h4))
+      (insert_subset_insert _ (h1 ▸ inter_subset_right))
+    rw [card_insert_of_notMem h5] at h6; omega
+  · rw [← hJc, ← h1, card_sdiff_add_card_inter]
+
+lemma ext_decomp {T J B0 B : Finset α} {L : List (Finset α)} (h : Ext N T J (B0 :: L) B) :
+    N.Indep ((B ∩ (T ∪ B0) : Finset α) : Set α) ∧ (B ∩ (T ∪ B0)) ∩ T = J ∧
+      (B ∩ (T ∪ B0)).card = rkf N (T ∪ B0) ∧ Ext N (T ∪ B0) (B ∩ (T ∪ B0)) L B := by
+  obtain ⟨a1, a2, a3, a4⟩ := h
+  refine ⟨a1.subset (by exact_mod_cast inter_subset_left), ?_, a4 _ (by simp [us]),
+    a1, by rwa [un_cons, ← union_assoc] at a2, rfl, fun U hU => a4 U (by simp [us, hU])⟩
+  rw [inter_assoc, inter_eq_right.2 (subset_union_left : T ⊆ T ∪ B0), a3]
+
+lemma ext_unique (L : List (Finset α)) : ∀ T J : Finset α, N.Indep (J : Set α) → J ⊆ T →
+    J.card = rkf N T →
+    ((G (rkf N) T L = 1 ∧ ∀ B B', Ext N T J L B → Ext N T J L B' → B = B') ∨
+      (G (rkf N) T L = 0 ∧ ∃ B B', Ext N T J L B ∧ Ext N T J L B' ∧ B ≠ B')) := by
+  induction L with
+  | nil =>
+    intro T J h1 h2 h3
+    left
+    refine ⟨rfl, ?_⟩
+    rintro B B' ⟨-, b2, b3, -⟩ ⟨-, c2, c3, -⟩
+    rw [un_nil, union_empty] at b2 c2
+    rw [← inter_eq_left.2 b2, ← inter_eq_left.2 c2, b3, c3]
+  | cons B0 L ih =>
+    intro T J h1 h2 h3
+    obtain ⟨J', a1, a2, a3, a4⟩ := extend_indep h1 (h2.trans (subset_union_left : T ⊆ T ∪ B0))
+    have a5 := ext_step (B0 := B0) h1 h2 h3 a3 a2
+    obtain ⟨a6, a7⟩ := ext_nl h3 a3 a5 a1
+    by_cases ht : tv (rkf N) T B0
+    · have ht' := ht
+      unfold tv at ht'
+      have huniq : ∀ J1 : Finset α, N.Indep (J1 : Set α) → J1 ∩ T = J → J1 ⊆ T ∪ B0 →
+          J1.card = rkf N (T ∪ B0) → J1 = J ∪ nl (rkf N) T B0 := by
+        intro J1 b1 b2 b3 b4
+        obtain ⟨b5, b6⟩ := ext_nl h3 b1 b2 b3
+        have b7 := eq_of_subset_of_card_le b5 (by omega)
+        rw [← b7, ← b2]
+        ext e; simp only [mem_union, mem_inter, mem_sdiff]; tauto
+      rw [G, ite_eq_left ht, one_mul]
+      rcases ih (T ∪ B0) J' a3 a1 a4 with ⟨c1, c2⟩ | ⟨c1, B, B', c2, c3, c4⟩
+      · left
+        refine ⟨c1, fun B B' hB hB' => ?_⟩
+        obtain ⟨d1, d2, d3, d4⟩ := ext_decomp hB
+        obtain ⟨e1, e2, e3, e4⟩ := ext_decomp hB'
+        have hJ' := huniq J' a3 a5 a1 a4
+        rw [huniq _ d1 d2 inter_subset_right d3, ← hJ'] at d4
+        rw [huniq _ e1 e2 inter_subset_right e3, ← hJ'] at e4
+        exact c2 B B' d4 e4
+      · right
+        exact ⟨c1, B, B', ext_cons a5 a4 c2, ext_cons a5 a4 c3, c4⟩
+    · right
+      rw [G, ite_eq_right ht, zero_mul]
+      refine ⟨rfl, ?_⟩
+      obtain ⟨e, he, heJ⟩ : ∃ e ∈ nl (rkf N) T B0, e ∉ J' \ T := by
+        by_contra hcon
+        push Not at hcon
+        apply ht
+        have := Subset.antisymm a6 hcon
+        unfold tv
+        rw [← this]; omega
+      rw [(isRk_rkf N).nl_iff] at he
+      have heT : e ∉ T := fun h => he.2 (by rw [insert_eq_self.2 h])
+      have heJ' : e ∉ J' := fun h => heJ (mem_sdiff.2 ⟨h, heT⟩)
+      have heJ0 : e ∉ J := fun h => heT (h2 h)
+      have hi : N.Indep ((insert e J : Finset α) : Set α) := by
+        rw [indep_iff_rkf, card_insert_of_notMem heJ0]
+        have b1 := (isRk_rkf N).ins e J
+        have b2 := (isRk_rkf N).mono J (insert e J) (subset_insert _ _)
+        have b3 := (indep_iff_rkf N J).1 h1
+        by_contra hcon
+        have b4 : rkf N (insert e J) = rkf N J := by omega
+        exact he.2 ((isRk_rkf N).up h2 b4)
+      obtain ⟨K, k1, k2, k3, k4⟩ := extend_indep (X := T ∪ B0) hi
+        (insert_subset (by simp [he.1]) (h2.trans subset_union_left))
+      have k5 := ext_step (B0 := B0) h1 h2 h3 k3 ((subset_insert _ _).trans k2)
+      obtain ⟨B, hB⟩ := ext_exists L (T ∪ B0) J' a3 a1 a4
+      obtain ⟨B', hB'⟩ := ext_exists L (T ∪ B0) K k3 k1 k4
+      refine ⟨B, B', ext_cons a5 a4 hB, ext_cons k5 k4 hB', ?_⟩
+      rintro rfl
+      have : J' = K := by rw [← hB.2.2.1, ← hB'.2.2.1]
+      exact heJ' (this ▸ k2 (mem_insert_self _ _))
+
+end Bridge
+
+section Final
+
+variable {d : ℕ}
+
+lemma list_sum_eq {β : Type*} (l : List β) (f g : β → ℕ) (h : ∀ x ∈ l, f x ≤ g x) :
+    (l.map f).sum ≤ (l.map g).sum ∧
+      ((l.map g).sum ≤ (l.map f).sum → ∀ x ∈ l, f x = g x) := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    have h1 := h a (by simp)
+    have h2 := ih fun x hx => h x (by simp [hx])
+    simp only [List.map_cons, List.sum_cons]
+    refine ⟨by omega, fun h3 x hx => ?_⟩
+    rcases List.mem_cons.1 hx with rfl | hx
+    · omega
+    · exact h2.2 (by omega) x hx
+
+lemma us_last {α : Type*} [DecidableEq α] (L : List (Finset α)) (hL : L ≠ []) :
+    ∀ T, T ∪ un L ∈ us T L := by
+  induction L with
+  | nil => exact absurd rfl hL
+  | cons B L ih =>
+    intro T
+    rw [us, un_cons, ← union_assoc]
+    by_cases h : L = []
+    · subst h; simp
+    · exact List.mem_cons_of_mem _ (ih h _)
+
+/-- Genericity in terms of ranks: the matrix entry is the word `G`. -/
+theorem entry_eq (N : Matroid (Fin d)) (hE : N.E = Set.univ) (π : SetComposition d) :
+    (open Classical in if IsGeneric N π then (1 : ℚ) else 0) = G (rkf N) ∅ π.blocks.reverse := by
+  classical
+  set L := π.blocks.reverse with hLdef
+  have hc : IsComp univ L := π.isComp
+  have hw : ∀ B : Finset (Fin d), ∑ a ∈ B, π.weight a = ((us ∅ L).map fun U => (B ∩ U).card).sum := by
+    intro B
+    rw [← sum_countP]
+    refine sum_congr rfl fun a _ => ?_
+    rw [us_count L ∅ a (by simp) (by rw [hc.2.2]; simp) hc.2.1, SetComposition.weight, hLdef,
+      List.reverse_reverse]
+  have hle : ∀ B : Finset (Fin d), N.IsBase (B : Set (Fin d)) → ∀ U ∈ us ∅ L,
+      (B ∩ U).card ≤ rkf N U := fun B hB U _ =>
+    indep_union_card (hB.indep.subset (by exact_mod_cast inter_subset_left)) inter_subset_right
+  have hbase : ∀ B : Finset (Fin d), Ext N ∅ ∅ L B → N.IsBase (B : Set (Fin d)) := by
+    intro B hB
+    have h1 : B.card = rkf N univ := by
+      by_cases hL : L = []
+      · have : (univ : Finset (Fin d)) = ∅ := by rw [← hc.2.2, hL]; rfl
+        have h2 : B = ∅ := by rw [← subset_empty, ← this]; exact subset_univ _
+        rw [h2, this, (isRk_rkf N).empty]; rfl
+      · have := hB.2.2.2 _ (us_last L hL ∅)
+        rwa [empty_union, hc.2.2, inter_univ] at this
+    apply hB.1.isBase_of_eRk_ge B.finite_toSet
+    rw [← N.eRk_ground, hE, ← coe_univ, ← coe_rkf, ← coe_rkf, (indep_iff_rkf N B).1 hB.1, h1]
+  have hmax : ∀ B : Finset (Fin d), (N.IsBase (B : Set (Fin d)) ∧
+      ∀ B' : Finset (Fin d), N.IsBase (B' : Set (Fin d)) →
+        ∑ a ∈ B', π.weight a ≤ ∑ a ∈ B, π.weight a) ↔ Ext N ∅ ∅ L B := by
+    intro B
+    constructor
+    · rintro ⟨h1, h2⟩
+      refine ⟨h1.indep, by rw [empty_union, hc.2.2]; exact subset_univ _, inter_empty _, ?_⟩
+      obtain ⟨B1, hB1⟩ := ext_exists (N := N) L ∅ ∅ (by simp) subset_rfl
+        (by rw [(isRk_rkf N).empty]; rfl)
+      have h3 := h2 B1 (hbase B1 hB1)
+      rw [hw, hw, List.map_congr_left (g := rkf N) hB1.2.2.2] at h3
+      exact (list_sum_eq _ _ _ (hle B h1)).2 h3
+    · intro h
+      refine ⟨hbase B h, fun B' hB' => ?_⟩
+      rw [hw, hw, List.map_congr_left (g := rkf N) h.2.2.2]
+      exact (list_sum_eq _ _ _ (hle B' hB')).1
+  have hgen : IsGeneric N π ↔ ∃! B, Ext N ∅ ∅ L B := by
+    unfold IsGeneric; exact existsUnique_congr hmax
+  rcases ext_unique (N := N) L ∅ ∅ (by simp) subset_rfl (by rw [(isRk_rkf N).empty]; rfl) with
+    ⟨h1, h2⟩ | ⟨h1, B, B', h2, h3, h4⟩
+  · rw [h1, ite_eq_left]
+    rw [hgen]
+    obtain ⟨B1, hB1⟩ := ext_exists (N := N) L ∅ ∅ (by simp) subset_rfl
+      (by rw [(isRk_rkf N).empty]; rfl)
+    exact ⟨B1, hB1, fun B' hB' => h2 _ _ hB' hB1⟩
+  · rw [h1, ite_eq_right]
+    rw [hgen]
+    rintro ⟨B1, -, h5⟩
+    exact h4 ((h5 B h2).trans (h5 B' h3).symm)
+
+lemma isMaxMin_iff (π : SetComposition d) : π.IsMaxMin ↔ π.blocks.IsChain
+    fun X Y => ∃ x ∈ X, ∃ y ∈ Y, y < x := by
+  rw [List.isChain_iff_getElem]
+  unfold SetComposition.IsMaxMin
+  refine forall₂_congr fun i h => ?_
+  constructor
+  · intro h1
+    exact ⟨_, max'_mem _ _, _, min'_mem _ _, h1⟩
+  · rintro ⟨x, hx, y, hy, hxy⟩
+    exact (min'_le _ y hy).trans_lt (hxy.trans_le (le_max' _ x hx))
+
+/-- The max-min set composition with a given list of blocks, heaviest first. -/
+def ofList (L : List (Finset (Fin d))) (h : IsComp univ L) : SetComposition d where
+  blocks := L.reverse
+  nonempty B hB := h.1 B (by simpa using hB)
+  disjoint := by rw [List.pairwise_reverse]; exact h.2.1.imp fun h => h.symm
+  cover a := by
+    have : a ∈ un L := by rw [h.2.2]; simp
+    obtain ⟨B, hB, ha⟩ := mem_un.1 this
+    exact ⟨B, by simpa using hB, ha⟩
+
+/-- The sorted blocks. -/
+def sorts (l : List (Finset (Fin d))) : List (List (Fin d)) := l.map fun B => B.sort (· ≤ ·)
+
+lemma split_sorts (π : SetComposition d) (h : π.IsMaxMin) :
+    (sorts π.blocks).flatten.splitBy (fun a b => decide (a < b)) = sorts π.blocks := by
+  apply List.splitBy_flatten
+  · intro hm
+    obtain ⟨B, hB, h1⟩ := List.mem_map.1 hm
+    have h2 := congrArg List.toFinset h1
+    rw [sort_toFinset] at h2
+    exact (π.nonempty B hB).ne_empty (by simpa using h2)
+  · intro m hm
+    obtain ⟨B, hB, rfl⟩ := List.mem_map.1 hm
+    have := (B.sortedLT_sort).pairwise
+    simpa using this.isChain
+  · rw [isMaxMin_iff] at h
+    unfold sorts
+    rw [List.isChain_map]
+    refine List.IsChain.imp_of_mem_imp ?_ h
+    rintro X Y hX hY ⟨x, hx, y, hy, hxy⟩
+    have hX' : X.sort (· ≤ ·) ≠ [] := fun h => by
+      have : x ∈ X.sort (· ≤ ·) := by simpa using hx
+      rw [h] at this; simp at this
+    have hY' : Y.sort (· ≤ ·) ≠ [] := fun h => by
+      have : y ∈ Y.sort (· ≤ ·) := by simpa using hy
+      rw [h] at this; simp at this
+    refine ⟨hX', hY', ?_⟩
+    have h1 : x ≤ (X.sort (· ≤ ·)).getLast hX' :=
+      (X.pairwise_sort (· ≤ ·)).rel_getLast (by simpa using hx)
+    have h2 : (Y.sort (· ≤ ·)).head hY' ≤ y :=
+      (Y.pairwise_sort (· ≤ ·)).rel_head (by simpa using hy)
+    simpa using h2.trans (hxy.le.trans h1)
+
+lemma card_maxMin_le (d : ℕ) : Fintype.card (MaxMin d) ≤ d.factorial := by
+  classical
+  have h0 : (List.finRange d).permutations.toFinset.card ≤ d.factorial := by
+    refine (List.toFinset_card_le _).trans ?_
+    rw [List.length_permutations, List.length_finRange]
+  refine le_trans ?_ h0
+  rw [← card_univ]
+  refine card_le_card_of_injOn (fun π => (sorts π.1.blocks).flatten) ?_ ?_
+  · intro π _
+    simp only [coe_toFinset, Set.mem_ofPred_eq, List.mem_permutations]
+    rw [List.perm_ext_iff_of_nodup ?_ (List.nodup_finRange d)]
+    · intro a
+      simp only [List.mem_finRange, iff_true, List.mem_flatten, sorts, List.mem_map]
+      obtain ⟨B, hB, ha⟩ := π.1.cover a
+      exact ⟨_, ⟨B, hB, rfl⟩, by simpa using ha⟩
+    · rw [List.nodup_flatten]
+      constructor
+      · intro l hl
+        obtain ⟨B, -, rfl⟩ := List.mem_map.1 hl
+        exact B.sort_nodup _
+      · unfold sorts
+        rw [List.pairwise_map]
+        refine π.1.disjoint.imp fun {X Y} h => ?_
+        intro a ha hb
+        exact disjoint_left.1 h (by simpa using ha) (by simpa using hb)
+  · intro π _ σ _ h
+    have h1 := split_sorts π.1 π.2
+    have h2 := split_sorts σ.1 σ.2
+    simp only at h
+    rw [h, h2] at h1
+    apply Subtype.ext
+    apply SetComposition.ext
+    have h3 := congrArg (List.map List.toFinset) h1
+    simpa [sorts, Function.comp_def] using h3.symm
+
+theorem solution : Statement := by
+  classical
+  intro d
+  apply le_antisymm
+  · exact (Matrix.rank_le_card_width _).trans (card_maxMin_le d)
+  · obtain ⟨ι, fι, N, hcard, hN, hind⟩ := fam (univ : Finset (Fin d))
+    rw [card_univ, Fintype.card_fin] at hcard
+    let row : ι → LooplessNested d := fun i =>
+      ⟨N i, by rw [(hN i).1, coe_univ], (hN i).2.1, nested_of_nestR _ _ (hN i).1 (hN i).2.2⟩
+    have h1 := Matrix.rank_submatrix_le (genericityMatrix d) row (id : MaxMin d → MaxMin d)
+    refine le_trans (le_of_eq ?_) h1
+    rw [← hcard]
+    symm
+    apply LinearIndependent.rank_matrix
+    rw [Fintype.linearIndependent_iff]
+    intro a ha
+    have hR : ∀ i, IsRk (rkf (N i)) := fun i => isRk_rkf _
+    refine from_chains hR a univ hind (straighten hR a univ fun L hL hm => ?_)
+    have hc := mem_comps.1 hL
+    have hmm : (ofList L hc).IsMaxMin := by
+      rw [isMaxMin_iff]
+      change L.reverse.IsChain _
+      rw [List.isChain_reverse]
+      exact hm.imp fun X Y ⟨x, hx, y, hy, h⟩ => ⟨y, hy, x, hx, h⟩
+    have h2 := congrFun ha ⟨ofList L hc, hmm⟩
+    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at h2
+    rw [← h2]
+    refine sum_congr rfl fun i _ => ?_
+    congr 1
+    have h3 := entry_eq (N i) (by rw [(hN i).1, coe_univ]) (ofList L hc)
+    have h4 : (ofList L hc).blocks.reverse = L := List.reverse_reverse L
+    rw [h4] at h3
+    rw [← h3]
+    simp [genericityMatrix, row, Matrix.row]
+
+end Final

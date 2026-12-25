@@ -8,3 +8,6 @@
 - Workflow tool: available. Eight agents run at once (the limit set in `cloud/papers.js`).
 - Pushes to `cloud/p04` are accepted.
 - Checker tests: all 9 cases as expected (5 min 57 s with eight agents working at the same time).
+- Agents at once: 8 throughout (the script's limit); the load average stayed between 3.5 and 6.7 on 4 CPUs, memory was never short.
+- The run was stopped early at 09:04 UTC at the project owner's request (usage), with seven attacks and one referee still open.
+- Script note: the second ("opposite side") attack uses the same folder as the first one, so it can find the first result.json and return "duplicate" (2607.27702), or overwrite it (2606.01919, whose new result keeps the first finding).
