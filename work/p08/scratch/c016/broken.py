@@ -8,7 +8,7 @@ def seq(k):
     K=2*k+1
     e=[0]*(N+1)
     for d in range(1,N+1):
-        v=4
+        v=3
         if d%2==0: v-=1
         if d%K==0: v-=1
         if d%(2*K)==0: v+=1
@@ -48,6 +48,6 @@ for k in (1,2):
     for m in range(1,15):
         step=1 if m<=8 else 7
         bad=[]
-        for n in range(max(ND[k][m-1],m),N,step):
+        for n in range(max(ND[k][m-1],m),N-m,step):
             if detint([[a[n-i+j] if n-i+j>=0 else 0 for j in range(1,m+1)] for i in range(1,m+1)])<=0: bad.append(n)
         print("D k=%d m=%d violations:%s"%(k,m,bad[:5]),flush=True)
