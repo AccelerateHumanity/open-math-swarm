@@ -1,0 +1,57 @@
+{
+ "read": "10 abstracts read; 3 papers opened (2307.06325, 2306.03459, 2307.14769). Could not open: Semantic Scholar, Zenodo, Palomar (blocked); GitHub search in prior.py partly hit API rate limits.",
+ "candidates": [
+  {
+   "source_id": "2307.06325",
+   "label": "Conjecture 4.15 and Conjecture 4.16",
+   "title": "Reversed Dickson polynomials (Fang, Fernando, Wu; Involve 18(2), 2025)",
+   "url": "https://arxiv.org/abs/2307.06325",
+   "statement": "Let E_n(1,x) in F_p[x] be defined by E_0=1, E_1=1, E_n = E_{n-1} - x E_{n-2} (equivalently E_n(1,x) = sum_{i=0}^{floor(n/2)} C(n-i,i)(-x)^i), and let E'_n(1,x) = sum_{i=1}^{floor(n/2)} C(n-i,i) i (-1)^i x^{i-1} be its derivative in x. Conjecture 4.15: for a prime p>3 that is not a Mersenne prime, the sequence (E'_n(1,1/4) mod p)_{n>=1} has period p(p-1). Conjecture 4.16: for a Mersenne prime p>3, it has period p(p-1)/2.",
+   "known": "The paper computes the sequence for p=5 (period 20) and p=7 (period 21). Our own quick computation (recurrence E'_n = E'_{n-1} - E_{n-2} - x E'_{n-2} at x=1/4) gives minimal period p*ord_p(2) for every prime 5<=p<=139. That matches p=5,7,11,13,... but breaks both conjectures: p=17 (non-Mersenne) has period 136, not 272, and p=31 (Mersenne) has period 155, not 465. Also p=41, 43, 47, 73, 89, ... and p=127 (period 889).",
+   "why": "Both conjectures look false, with small counterexamples. For a Lean disproof, check by decide that the state sequence mod 17 repeats after 136 steps. The general correct statement is that the minimal period equals p*ord_p(2). It should follow from E_n(1,1/4)=(n+1)/2^n and a closed form for E'_n(1,1/4) of the form P(n)/2^n with P a polynomial of degree 3. Conjecture 4.18 (if n1≡n2 mod p(p^2-1) then E'_{n1}(1,x)=E'_{n2}(1,x) on F_p) follows the same way: away from x=1/4 the roots are distinct and lie in F_{p^2}^*.",
+   "status_check": "prior.py found nothing, but its GitHub queries were rate-limited. Web searches on reversed Dickson derivative periods, Mersenne primes and the Fang-Fernando-Wu conjecture found nothing on these conjectures. I could not check whether the published Involve version changed them. Searches found a 2025 arXiv paper (2508.08621) with period formulas for reversed Dickson sequences of the first kind; from the extract, it does not cover this case.",
+   "tractability": 10,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2307.06325",
+   "label": "Conjecture 4.29 and Conjecture 4.30",
+   "title": "Reversed Dickson polynomials (Fang, Fernando, Wu)",
+   "url": "https://arxiv.org/abs/2307.06325",
+   "statement": "With E_n(1,x) as above (E_0=E_1=1, E_n=E_{n-1}-xE_{n-2}): (4.29) for p=5, the map x -> E_n(1,x) is a permutation of F_5 if and only if n ≡ 2, 3, 15, 94 (mod 120); (4.30) for p=7, x -> E_n(1,x) is a permutation of F_7 if and only if n ≡ 2, 3, 170 (mod 336).",
+   "known": "The paper proves the 'if' direction (Theorem 4.27 and its analogue for p=7). It also proves Corollary 4.3: E_{n1}(1,x)=E_{n2}(1,x) for all x in F_p whenever n1≡n2 mod p(p^2-1). Our own exhaustive check over all residues confirms both conjectures (permutation residues {2,3,15,94} mod 120 and {2,3,170} mod 336). It also gives exactly {2,3} mod p(p^2-1) for every prime 11<=p<=43, which supports Conjecture 4.31 for those p.",
+   "why": "Corollary 4.3 makes both statements finite checks, so they are effectively settled: prove the periodicity in Lean (closed form via y with x=y(1-y), or a direct argument), then check by decide over ZMod 5 and ZMod 7 with 120 and 336 residues. The 'only if' part looks like something the authors overlooked.",
+   "status_check": "Same searches as above found nothing on these conjectures; Hong-Qin-Zhao (FFA 2016) and arXiv 1404.2127 give only necessary conditions for general q.",
+   "tractability": 9,
+   "interest": 2,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2307.06325",
+   "label": "Conjecture 4.31 (and 4.32)",
+   "title": "Reversed Dickson polynomials (Fang, Fernando, Wu)",
+   "url": "https://arxiv.org/abs/2307.06325",
+   "statement": "Let p>7 be prime and E_n(1,x) = sum_{i=0}^{floor(n/2)} C(n-i,i)(-x)^i. Then E_n(1,x) permutes F_p if and only if n ≡ 2 or 3 (mod p(p^2-1)). (4.32: for p>=5, E_n(1,x) is a complete permutation polynomial of F_p, i.e. both E_n(1,x) and E_n(1,x)+x permute F_p, if and only if n ≡ 3 mod p(p^2-1).)",
+   "known": "The 'if' direction is easy (E_2=1-x, E_3=1-2x). Hong-Qin-Zhao (2016) give necessary conditions for general q. Our computation confirms the statement for 11<=p<=43.",
+   "why": "This is a classification of permutation polynomials for every prime p, so it is hard. A team could extend the computer check and look for a counterexample at larger p (each p costs about p^4 operations), but a proof needs a Hermite-criterion or character-sum argument. Low chance in a day.",
+   "status_check": "Web searches for a proof of the mod p(p^2-1) condition found nothing. Hong-Qin-Zhao's papers and arXiv 1404.2127 give only partial necessary conditions.",
+   "tractability": 2,
+   "interest": 3,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2307.14769",
+   "label": "Conjecture 2",
+   "title": "Rigidity of nonconvex polyhedra with respect to edge lengths and dihedral angles",
+   "url": "https://arxiv.org/abs/2307.14769",
+   "statement": "Consider a spherical n-gon, which may be nonconvex and self-intersecting. Assume that the n-gon satisfies: (i) all edge lengths are less than pi, and (ii) no two edges are collinear (lie on a common great circle). Then the spherical n-gon is uniquely determined, up to isometry of the sphere, by n-3 of its edge lengths and all its interior angles.",
+   "known": "The case n=4 is proved (Theorem 5.8, with one edge length and all angles, under non-singular angles). The paper gives counterexamples when (i) is dropped or when (ii) is weakened to non-singular angles (Examples 5.5-5.7). The case n>=5 is open, and the paper does not say which n-3 edges are given (presumably any).",
+   "why": "Counting gives 2n-3 degrees of freedom and 2n-3 data. For n=5 or 6, a numerical search for two non-congruent pentagons or hexagons with the same angles and the same chosen n-3 edges (Newton or homotopy continuation, then exact certification) might find a counterexample. A proof would need case analysis, as for n=4. Spherical geometry is hard to formalize in Lean.",
+   "status_check": "prior.py was not run for this one (GitHub rate limit). Its ambiguous wording lowers its value.",
+   "tractability": 3,
+   "interest": 3,
+   "lean_difficulty": 9
+  }
+ ]
+}

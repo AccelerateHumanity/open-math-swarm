@@ -1,0 +1,44 @@
+{
+ "read": "24 abstracts read; 10 papers fetched (2301.05758, 2311.11636, 2302.01253, 2305.07770, 2307.03086, 2308.12406, 2309.01231, 2302.03936, 2307.02749, 2303.02037); 5 read in detail (2309.01231, 2305.07770, 2301.05758, 2308.12406, 2302.01253). Could not open: arxiv.org abstract pages, Zenodo, Palomar registry, citation search (blocked); GitHub search in prior.py partly rate-limited. Pell Conjecture 32 (false at k=12) dropped: already settled in GitHub the-omega-institute/trureturing per kolinhuang0427/open-math-results; Question 30 of the same paper also settled there.",
+ "candidates": [
+  {
+   "source_id": "2309.01231",
+   "label": "Conjecture 2",
+   "title": "Two Games on Arithmetic Functions: SALIQUANT and NONTOTIENT",
+   "url": "https://arxiv.org/abs/2309.01231",
+   "statement": "Saliquant is the impartial game on positions n in N (n >= 1) in which a move from n goes to n-k for any k with 1 <= k <= n and k not dividing n. Let SG(n) = mex{SG(n-k) : 1<=k<=n, k does not divide n} be its Sprague-Grundy value. Conjecture: for every fixed a >= 1 there is B(a) such that for all b >= B(a), SG((2a+1)2^b) = (2a+1)2^(b-1) - a - 1. (Equivalently M(a,b)=0, where by the paper's Theorem 3.1 SG((2a+1)2^b) = (2a+1)2^(b-1) - (d+1)/2 for some divisor d of 2a+1 and M(a,b)=m with d=(2a+1)/(2m+1).)",
+   "known": "Proved for a = 0,1,2,4 for all b >= 1 (Lemma 2.10); for a=10 only m in {0,1} (Lemma 2.12). Paper gives table for a<=11, b<=10. I recomputed SG up to 2*10^6 with a fast C mex using Theorem 3.1 (values matched the paper): for every a <= 200 the nonzero M(a,b) stop early; latest nonzero values seen at b around 9-11 (e.g. a=49, 67, 73 at b=11), within the range computed.",
+   "why": "SG((2a+1)2^b) >= n/2-a-1 always and odd option n-2a-1 is excluded; only even options n-k with k even, k<=2a, k not dividing n can hit the value n/2-a-1. For large b every even k<=2a whose odd part divides 2a+1 divides n, so only finitely many k matter, and Lemma 2.5 forces (2a+1-k) | k(2^b-1). Attack: show SG(n-k) is strictly below n/2-a-1 for these k by exhibiting a missing smaller value, using the structure of SG at n-k = 2^v(2^(b-v)(2a+1)-j); first push computation to 10^9 to see whether M(a,b)>0 recurs periodically in b (it is periodic-looking for a=6,9), which would be a counterexample route.",
+   "status_check": "prior.py (arXiv number, 'saliquant', 'Sprague-Grundy subtract non-divisor', 'nontotient game'): nothing (GitHub partly rate-limited). WebSearch 'saliquant game Sprague-Grundy conjecture proved': only the paper itself and the Iannucci-Larsson source; no follow-up found.",
+   "tractability": 3,
+   "interest": 3,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2305.07770",
+   "label": "Conjecture 2",
+   "title": "Odd Vector Cycles in Z^m",
+   "url": "https://arxiv.org/abs/2305.07770",
+   "statement": "Let T be the set of positive integers t with t = 2 (mod 4) whose square-free part has at least one odd prime factor p with p = 2 (mod 3) (T = {10,22,30,34,46,...}). For t in T, let G(Q^3, sqrt t) be the graph on Q^3 in which x,y are adjacent iff |x-y|^2 = t. Conjecture: for every t in T this graph has odd girth 5; equivalently, there exist v1,...,v5 in Q^3 with |vi|^2 = t for all i and v1+...+v5 = 0 (equivalently, for some positive integer n there are five vectors in Z^3 of squared length n^2 t summing to 0).",
+   "known": "Odd girth >= 5 is proved (no rational equilateral triangles for t in T). Exhaustive search shows C3(t)=5 (integer 5-cycle) for all t in T, t<10^6, except 16 values, and C3(9t)=5 for those. Two binary-form parameterizations (6x^2+2xy+6y^2 and 98x^2+154xy+110y^2) give 5-cycles, but Theorem 4.4 shows no finite set of binary parameterizations covers T. Authors: 'we rather sheepishly admit that we were unable to prove it'.",
+   "why": "Over Q there is far more room than over Z. Split 5 = 3 + 2: choose rational v1,v2,v3 on the sphere |v|^2=t (dense rational points exist since t != 7 mod 8), put u = v1+v2+v3; then v4,v5 = -u/2 +- x with x in u-perp and |x|^2 = t - |u|^2/4, a single rational conic condition (Hilbert symbols at finitely many primes). With a 6-parameter family of choices one should be able to satisfy local conditions everywhere (Hasse-Minkowski), or find ternary-form families whose union of represented square classes covers T. Small-case data are already in hand.",
+   "status_check": "prior.py (arXiv number, 'odd vector cycles', 'odd girth Euclidean distance graph Z^3'): nothing. WebSearch with several phrasings ('odd vector cycles' conjecture; rational distance graph Q^3 odd girth 5; follow-up 'Triangle-free 4-chromatic Q^3 scavenger hunt' by Joe-Noble): only computational evidence (t<10^6) found, no proof. Integers proceedings version (Colgate) exists; not opened.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2308.12406",
+   "label": "Open Question 4 (first part)",
+   "title": "Constructing Thick B_h-sets",
+   "url": "https://arxiv.org/abs/2308.12406",
+   "statement": "Let q be a prime power, theta a generator of the multiplicative group of F_{q^2}, and BoseCh_2(q,1) = {a in Z/(q^2-1)Z : theta^a - theta in F_q} (the Bose-Chowla Sidon set, q elements). Question: does BoseCh_2(q,1) always contain two elements whose difference is coprime to q^2-1? (Equivalently: is there an affine image of it containing {1,2}?) Second part: is there any q, m, s with {0,1,4,10,18,23,25} contained in m*BoseCh_2(q,1)+s (mod q^2-1)?",
+   "known": "Posed as open by the author. The first part appears to follow from the classical fact that the Bose set is a (q^2-1, q+1, q, 1) relative difference set: every d not divisible by q+1 is a difference exactly once. Direct check: write theta^d = alpha*theta + beta with alpha != 0 (since theta^d is not in F_q), theta^2 = s*theta + r; then v' = (1 - beta - alpha*s)/alpha gives theta^{a'} = theta + v' and theta^{a'+d} - theta in F_q. Any d coprime to q^2-1 works.",
+   "why": "First part: one-paragraph proof, likely overlooked; formalization needs finite fields of order q^2 in Mathlib (available: GaloisField, cyclic unit group). Second part is a finite search over q, m, s for a 7-mark Golomb ruler and could be attacked by computer for q up to a few thousand.",
+   "status_check": "Not run through prior.py separately (rate limit); the relative difference set property is textbook (Bose 1942, Halberstam-Laxton), so the first part is settled in effect by known theory. Second part: no search done.",
+   "tractability": 8,
+   "interest": 2,
+   "lean_difficulty": 6
+  }
+ ]
+}
