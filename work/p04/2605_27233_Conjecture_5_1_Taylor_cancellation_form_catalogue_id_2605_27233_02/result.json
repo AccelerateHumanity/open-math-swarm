@@ -1,0 +1,8 @@
+{"statement": "Conjecture 5.1 (Taylor-cancellation form) of arXiv:2605.27233: for every d>=2, k>=1 there exist positive integers A_i, integers u_i,v_i, real lambda != 0 such that for infinitely many M, sum A_i((M+u_i)^d+v_i)^{1/d} = L(M) + lambda M^{-(dk-1)} + O(M^{-dk}), L integer-valued linear.",
+ "verdict": "claimed_disproof", "confidence": 0.97, "complete_argument": true,
+ "summary": "False for every d>=3 and 3<=k<=d; Lean-verified for d=k=3. The M^{-(d-1)}..M^{-(2d-2)} coefficients give sum A_i v_i u_i^r=0 for r<d; reducing x^d mod prod(x-u_i) (degree k<=d) gives r=d as well; the M^{-(2d-1)} coefficient (needed since k>=3) then gives binom(1/d,2) sum A_i v_i^2=0, so all v_i=0, the sum is exactly linear, and lambda=0.",
+ "lean_status": "accepted", "lean_id": "own_arXiv_2605_27233_Conjecture_5_1_31fa2296", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p04/2605_27233_Conjecture_5_1_Taylor_cancellation_form_catalogue_id_2605_27233_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p04/2605_27233_Conjecture_5_1_Taylor_cancellation_form_catalogue_id_2605_27233_02/writeup.md",
+ "references": ["arXiv:2605.27233, Inhomogeneous Approximation by Sums of Roots, Conjecture 5.1, Proposition 5.2"],
+ "next_step": "Investigate k > d >= 3 (e.g. d=3,k=4) and whether the bound g_{k,d}(N) << N^{-(k-1/d)} itself holds."}

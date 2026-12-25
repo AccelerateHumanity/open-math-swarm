@@ -1,0 +1,17 @@
+{
+ "statement": "N>=2, Omega in R^N a bounded domain with C^2 boundary, lambda=k^2>0, c>0, u in C^2(closure) nonconstant, Delta u+lambda u=0 in Omega, u=c and d_nu u=0 on the boundary. (a) Does (H1) u<c in Omega imply that Omega is a ball? (b) For N>=3, does exactly one critical point of u in Omega force kR*<=j_{N/2,1}, hence the ball?",
+ "verdict": "already_solved",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Both answers are yes, as a direct special case of a published theorem: D. Ruiz, ARMA 247 (2023) no. 40, arXiv:2201.09762, Theorem 6.1 (Serrin-type symmetry for -Delta phi=f(phi), phi>0 in Omega, phi=0, d_nu phi=c_0 on the boundary, with c_0=0 allowed when f(0)!=0; phi in C^3 up to the boundary). Take phi=c-u: (H1) gives phi>0, c_0=0, f(s)=lambda s-lambda c, f(0)=-lambda c!=0; the C^3 regularity is Kinderlehrer-Nirenberg. (b): one critical point gives (H1) (Seck's Corollary 5.3 proof, any N), so Omega is a ball, and then kR*=j_{N/2,1} by Seck's Theorem 5.1. No source found states this for the Schiffer problem, and Seck's paper poses it as open, so the link itself may be unrecorded, but the mathematics is not new. The write-up also has a self-contained elementary proof under the C^2 hypotheses, with several boundary components allowed: extend v=c-u by 0; v and grad v vanish and D^2 v=lambda c nu(x)nu on the boundary; moving planes with w=V(reflected)-V>=0, Delta w=-lambda w<=0 in the cap; explicit exponential barriers give Hopf (interior tangency) and the corner estimate w>=const s^2 against w=o(s^2) (orthogonal position). Checked by hand only; no computation and no Lean. Not opened: Serrin 1971, Kinderlehrer-Nirenberg 1977, Aviles 1986, Willms-Gladwell 1994, Liu 2007; Zenodo, Palomar and Semantic Scholar were blocked.",
+ "lean_status": "none",
+ "references": [
+  "D. Ruiz, Symmetry results for compactly supported steady solutions of the 2D Euler equations, Arch. Ration. Mech. Anal. 247 (2023), no. 40, arXiv:2201.09762, Theorem 6.1",
+  "J. Serrin, A symmetry problem in potential theory, Arch. Rational Mech. Anal. 43 (1971), 304-318 (not opened)",
+  "D. Kinderlehrer, L. Nirenberg, Regularity in free boundary problems, Ann. Scuola Norm. Sup. Pisa 4 (1977), 373-391 (not opened)",
+  "D. Seck, arXiv:2611.11620, Theorem 5.1, Corollary 5.3, Problem 5.4",
+  "D. Seck, arXiv:2611.11615, Problem 5.2"
+ ],
+ "next_step": "Optional: tell the author that Problem 5.4 follows from Ruiz's Theorem 6.1 / Serrin. If a Lean version is wanted, section 2 of the write-up uses only the second-derivative test, explicit barriers and compactness, and Mathlib already has Complex.besselJ for part (b).",
+ "writeup_path": "work/p04/2611_11620_Problem_5_4_catalogue_2611_11620_01_same_question_in_the_plane_Proble/writeup.md"
+}

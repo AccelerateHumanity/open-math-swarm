@@ -1,0 +1,31 @@
+{
+ "id": "own_arXiv_2605_27233_Conjecture_5_1_31fa2296",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2605.27233, Conjecture 5.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296 (20s)\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:238:48: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:241:37: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:238:44: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:238:48: Unused tactic linter: `ring` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:241:33: Unused tactic linter: `<;>` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean:241:37: Unused tactic linter: `ring` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296:irArts\nwarning: Swarm/Cown_arXiv_2605_27233_Conjecture_5_1_31fa2296.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (d : Nat),\\n  instLENat.le 2 d →\\n    ∀ (k : Nat),\\n      instLENat.le 1 k →\\n        Exists fun A =>\\n          Exists fun u =>\\n            Exists fun v =>\\n              Exists fun lam =>\\n                And (∀ (i : Fin k), instLTNat.lt 0 (A i))\\n                  (And (Ne lam 0)\\n                    (Exists fun α =>\\n                      Exists fun β =>\\n                        And (∀ (m : Int), Exists fun n => Eq (instHAdd.hAdd (instHMul.hMul α m.cast) β) n.cast)\\n                          (Exists fun C =>\\n                            {\\n                                Mem := fun M =>\\n                                  Real.instLE.le\\n                                    (abs\\n                                      (instHSub.hSub\\n                                        (instHSub.hSub\\n                                          (Finset.univ.sum fun i =>\\n                                            instHMul.hMul (A i).cast\\n                                              (instHPow.hPow\\n                                                (instHAdd.hAdd (instHPow.hPow (instHAdd.hAdd M.cast (u i).cast) d)\\n                                                  (v i).cast)\\n                                                (instHDiv.hDiv 1 d.cast)))\\n                                          (instHAdd.hAdd (instHMul.hMul α M.cast) β))\\n                                        (instHDiv.hDiv lam\\n                                          (instHPow.hPow M.cast (instHSub.hSub (instHMul.hMul d k) 1)))))\\n                                    (instHDiv.hDiv C (instHPow.hPow M.cast (instHMul.hMul d k))) }.Infinite)))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (d : Nat),\n  instLENat.le 2 d →\n    ∀ (k : Nat),\n      instLENat.le 1 k →\n        Exists fun A =>\n          Exists fun u =>\n            Exists fun v =>\n              Exists fun lam =>\n                And (∀ (i : Fin k), instLTNat.lt 0 (A i))\n                  (And (Ne lam 0)\n                    (Exists fun α =>\n                      Exists fun β =>\n                        And (∀ (m : Int), Exists fun n => Eq (instHAdd.hAdd (instHMul.hMul α m.cast) β) n.cast)\n                          (Exists fun C =>\n                            {\n                                Mem := fun M =>\n                                  Real.instLE.le\n                                    (abs\n                                      (instHSub.hSub\n                                        (instHSub.hSub\n                                          (Finset.univ.sum fun i =>\n                                            instHMul.hMul (A i).cast\n                                              (instHPow.hPow\n                                                (instHAdd.hAdd (instHPow.hPow (instHAdd.hAdd M.cast (u i).cast) d)\n                                                  (v i).cast)\n                                                (instHDiv.hDiv 1 d.cast)))\n                                          (instHAdd.hAdd (instHMul.hMul α M.cast) β))\n                                        (instHDiv.hDiv lam\n                                          (instHPow.hPow M.cast (instHSub.hSub (instHMul.hMul d k) 1)))))\n                                    (instHDiv.hDiv C (instHPow.hPow M.cast (instHMul.hMul d k))) }.Infinite)))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

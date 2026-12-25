@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 6.1 of arXiv:2609.11072: with (x/log(1+x))^l = sum G_n^{(l)} x^n and Gr(l) the least positive integer such that (-1)^{n-1} G_n^{(l)} > 0 for all n >= Gr(l), one has 0.47*3^l < Gr(l) < 0.477*3^l for all l >= 5.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False. G_n^{(l)} = E[binom(S,n)] with S a sum of l independent uniforms on [0,1]. Bernoulli's inequality bounds n(-1)^{n-1}binom(s,n) below by s(1-s)e^{-as} minus a tiny correction from s>=3, a=log(n-1), and E[S^2 e^{-aS}] <= ((l+1)/a) E[S e^{-aS}] gives the right sign once log(n-1) is slightly above l+1. So Gr(l) is at most of order e^l, and Gr(l)/3^l -> 0. Lean proves: Gr(l) exists and Gr(l) < 0.47*3^l for every l >= 28, hence the negation of the conjecture. Outside Lean (same argument plus numerical/ball arithmetic): the lower bound also fails for l = 5 and 8 <= l <= 27, e.g. Gr(5)=113 < 114.21 and Gr(8)=2995 < 3083.67, so the conjectured inequalities hold only for l = 6, 7. No matching lower bound of order e^l is proved.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2609_11072_Conjecture_6_1_fbf1f5c9",
+ "lean_path": "/home/user/open-math-swarm/work/p04/2609_11072_Conjecture_6_1_catalogue_2609_11072_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p04/2609_11072_Conjecture_6_1_catalogue_2609_11072_02/writeup.md",
+ "references": [
+  "C. Xu, J. Zhao, arXiv:2609.11072v1, Theorem 5.1, Section 6, Conjecture 6.1",
+  "https://github.com/lefttosolve2/open-math-agents/pull/239052 (proves Conjecture 1.3 of the same paper, not 6.1)"
+ ],
+ "next_step": "Optional: prove a matching lower bound Gr(l) >= c*e^l. GitHub issue search was rate limited and Zenodo, Semantic Scholar and Palomar were blocked, so repeat the prior-art search there before publishing."
+}

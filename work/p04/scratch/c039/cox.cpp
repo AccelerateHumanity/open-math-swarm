@@ -56,7 +56,8 @@ int main(int c,char**v){
    vector<u64> Isb(N);for(int b=0;b<N;b++)Isb[b]=inv[refW[b]];
    auto inP=[&](u64 A,int b){if(A>>b&1)return true;st++;vector<int>Q={0};stamp[0]=st;for(size_t q=0;q<Q.size();q++){int w=Q[q];for(u64 x=A;x;x&=x-1){int a=__builtin_ctzll(x);int r=perm[w][a];if(r<0||!(Isb[b]>>(r-1)&1))continue;if(r-1==b)return true;int z=up[w][a];if(stamp[z]!=st){stamp[z]=st;Q.push_back(z);}}}return false;};
    long K=c>4&&T!="I"?atol(v[4]):0;long cnt=0,bad=0;unordered_set<u64>seen;
-   auto test=[&](int x,int y){u64 A=inv[x]|inv[y];if(!seen.insert(A).second)return;u64 cl=close(A);cnt++;for(u64 z=cl&~A;z;z&=z-1){int b=__builtin_ctzll(z);if(!inP(A,b)){bad++;if(bad<=4){printf("CEX 4.3 l=%d,%d b=",__builtin_popcountll(inv[x]),__builtin_popcountll(inv[y]));for(double q:R[b])printf("%.3g ",q);printf(" A=");for(int i=0;i<N;i++)if(A>>i&1){printf("(");for(double q:R[i])printf("%.3g ",q);printf(")");}puts("");}break;}}};
+   auto test=[&](int x,int y){u64 A=inv[x]|inv[y];if(N<60&&!seen.insert(A).second)return;u64 cl=close(A);cnt++;for(u64 z=cl&~A;z;z&=z-1){int b=__builtin_ctzll(z);if(!inP(A,b)){bad++;if(bad<=4){printf("CEX 4.3 l=%d,%d b=",__builtin_popcountll(inv[x]),__builtin_popcountll(inv[y]));for(double q:R[b])printf("%.3g ",q);printf(" A=");for(int i=0;i<N;i++)if(A>>i&1){printf("(");for(double q:R[i])printf("%.3g ",q);printf(")");}puts("");}break;}}};
+   {long c1=0,c2=0;for(int k=0;k<20000;k++){u64 A=0;for(int t=0;t<4;t++)A|=1ull<<(rng()%N);u64 cl=close(A);c1++;for(u64 z=cl&~A;z;z&=z-1)if(!inP(A,__builtin_ctzll(z))){c2++;break;}}printf("control random 4-sets %ld, pbr not closed %ld\n",c1,c2);}
    if(!K){for(int x=0;x<M;x++)for(int y=0;y<x;y++)test(x,y);}else for(long k=0;k<K;k++)test(rng()%M,rng()%M);
    printf("%s%d pbr unions tested %ld bad %ld\n",T.c_str(),n,cnt,bad);}
 
