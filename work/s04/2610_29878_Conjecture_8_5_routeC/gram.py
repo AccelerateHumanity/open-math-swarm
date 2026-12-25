@@ -94,7 +94,7 @@ def run(t,n,dg,kap,L,seed=1,fvec=None,verbose=True):
                 X=P(i,-mm,l-mm)@W[l-mm]
                 vecs.append(X); tags+= [(i,mm,c) for c in range(X.shape[1])]
         A=np.hstack(vecs)
-        A=A/np.linalg.norm(A,axis=0)*1.0; nr=np.linalg.norm(np.hstack(vecs),axis=0)
+        nr=np.linalg.norm(A,axis=0); nr=np.where(nr<1e-9*nr.max(),1e30,nr); A=A/nr
         Q,R,piv=sl.qr(A,mode='economic',pivoting=True)
         dg_=abs(np.diag(R)); rk=int((dg_>1e-8).sum())
         sel=sorted(piv[:rk]); W[l]=np.hstack(vecs)[:,sel]

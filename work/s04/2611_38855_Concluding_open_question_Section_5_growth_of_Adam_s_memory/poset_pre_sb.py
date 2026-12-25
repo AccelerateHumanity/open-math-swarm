@@ -56,4 +56,8 @@ if r:
     m=set(l for l in S.get_model() if l>0)
     name=lambda u:("a" if u%2==0 else "b")+str(u//2+1)
     rel=[(name(u),name(v)) for (u,v),x in le.items() if x in m]
+    import json
+    d={'k':k,'rel':rel}
+    if 'pre' in globals(): d['pre']=[name(u) for u in range(n) if pre[u] in m]
+    json.dump(d,open(f'sol_{"pre" if "pre" in globals() else "basic"}_{k}.json','w'))
     print(rel); print('pre',[name(u) for u in range(n) if pre[u] in m])
