@@ -62,6 +62,12 @@ Theorem 19 says that if each f_i is surjective and f_{1,∞} is strongly transit
 
 No earlier answer was found in web searches or in a text search of arXiv:2509.06416 (same author), 2410.13614, 2501.11359 and 2305.15995. Searches of GitHub issues were mostly refused because of rate limits. Zenodo, the Palomar registry and Semantic Scholar could not be reached. Reference [22] was not read; the autonomous case is quoted from the paper. Given how short the counterexamples are, an earlier appearance elsewhere cannot be excluded.
 
+## Correction (December 25, 2026): follows from known results
+
+Examples 3.1 and 3.3 of J. Pi, T. Lu, W. Anwar, Z. Mo, 'Further studies of topological transitivity in non-autonomous discrete dynamical systems', J. Appl. Anal. Comput. 14 (2024), 1508-1521, https://doi.org/10.11948/20230264 , together give a counterexample.
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - H. Zeng, arXiv:2505.24657.

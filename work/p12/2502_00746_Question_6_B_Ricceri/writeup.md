@@ -73,6 +73,12 @@ E is infinite-dimensional, so it contains a biorthogonal sequence: y_m ∈ E, y_
 - Theorem 2 and Corollary 3 have not been formalized or refereed.
 - Prior art: no later answer was found by web search or in the public trackers searched. GitHub was searched for the arXiv number, but the searches by content were refused by rate limits. Zenodo, the Palomar registry and Semantic Scholar could not be opened. The mathematical ingredients are standard, and it is well known that operators from c₀(Γ) to ℓ₁(Γ) are very restricted.
 
+## Correction (December 25, 2026): follows from known results
+
+Lemma 12.2 of S. Janson, S. Kaijser, 'Higher moments of Banach space valued random variables', Mem. Amer. Math. Soc. 238 (2015), gives the same example: https://arxiv.org/abs/1208.4272
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - N. N. Thieu, N. D. Yen, arXiv:2502.00746.
