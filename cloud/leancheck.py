@@ -59,7 +59,7 @@ if a.probe:
         if r.returncode:
             sys.exit("IMPORT FAILED\n" + (r.stdout + r.stderr)[-4000:])
     try:
-        r = subprocess.run(["lake", "env", "lean", str(src)], cwd=FC, capture_output=True, text=True, timeout=1200)
+        r = subprocess.run(["lake", "env", "lean", "-M", "8000", str(src)], cwd=FC, capture_output=True, text=True, timeout=1200)
     except subprocess.TimeoutExpired:
         sys.exit("PROBE: stopped after 20 minutes")
     out = r.stdout + r.stderr
