@@ -1,0 +1,13 @@
+{
+ "statement": "arXiv:2410.15118v2, Conjecture 3.3(b) (equivalent to (a),(c)): for 1<p<2, r=2p/(2-p), every real or complex matrix B satisfies ||B: l_2->l_p|| >= ||B||_{S_r}, the operator norm being taken over the respective scalar field. Equivalently, for A psd, ||A: l_{p'}->l_p|| >= ||A||_{S_{p/(2-p)}}.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "Proved: (1) the conjecture over COMPLEX scalars for all 1<p<2 and all matrices; (2) over REAL scalars for all matrices when 1<p<=4/3 (including the Hilbert-Schmidt case p=4/3); (3) the consequence lambda'>=d^{1/p-1/2} for real d-dimensional subspaces when 1<=p<=pi/(pi-1)=1.4669. OPEN: real matrices for 4/3<p<2 (real subspaces for p>pi/(pi-1)). Idea of (1): reduce to B psd, put C=B^{2/(2-p)}, x=C^{p/2}u with u independent uniform on the unit circle; then Bx=Cu, E|x|^2=Tr C^p=Tr B^r, and it suffices that E||Cu||_p^p>=Tr C^p. Row by row, (C^p)_kk<=C_kk^{2-p}((C^2)_kk)^{p-1} by Holder, so one needs E|1+W|^p>=(1+s)^{p-1} for a Steinhaus sum W with E|W|^2=s. log E|1+W|^p is convex in p, so this follows from the slope at p=2, i.e. E Y log Y<=2(1+s)log(1+s), Y=|1+W|^2. For s>=1 use Jensen and EY^2<=1+4s+2s^2<=(1+s)^3; for s<=1 the rotation average of Y log Y is psi(t)=2t (t<=1), (1+t)log t+2 (t>=1), and psi(t)<=2t+t^2/4 with E|W|^4<=2s^2. Idea of (2),(3): Gaussian sign rounding z_k=a_k sign(v_k), v Gaussian with the correlation matrix of A, a_k=A_kk^{(s-1)/2}, s=p/(2-p). Grothendieck's identity and t arcsin t>=t^2 (pi/2 on the diagonal) give E z^TAz>=(2/pi)V+(1-2/pi)Z>=sqrt(VZ), with V=sum A_jk^2(A_jjA_kk)^{(s-2)/2}, Z=sum A_kk^s; Schatten-Holder gives ||A||_{S_s}<=V^{1/2}Z^{1/s-1/2} for s<=2. (3) is the analogous computation for projections plus monotonicity of Renyi entropies. Independent random signs cannot simply replace u in the real case: E||Cu||_p^p>=Tr C^p then fails numerically for random projections. Not formalized in Lean. Prior-art search: GitHub, local trackers and two web searches found nothing; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r04/2410_15118_Conjecture_3_3_b_equivalent_to_a_and_c_routeC/writeup.md",
+ "next_step": "Real scalars, 4/3<p<2: find correlated sign vectors u with E||Cu||_p^p-(p/2)E u^TC^pu>=(1-p/2)Tr C^p (heuristically, for near-identity projections P the mean of |(I-P)u|^2 must fall to at most 1/p of its independent-sign value; u=sign(Pg) reaches 1-2/pi, but no rigorous bound is known for general C). The complex theorem is elementary enough to formalize separately.",
+ "references": [
+  "S. J. Szarek, P. Wolff, Radii of Euclidean sections of l_p-balls, arXiv:2410.15118v2, Conjecture 3.3"
+ ]
+}

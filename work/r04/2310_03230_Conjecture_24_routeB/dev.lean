@@ -130,7 +130,7 @@ def Statement : Prop :=
 
 /-! ### Signed tilings -/
 
-/-- Integer combinations of tiles, with the parity `b` of the number of stones. -/
+/-- `f` is an integer combination of tiles. -/
 def Comb (f : Pt → ℤ) : Prop :=
   ∃ T : Multiset (Finset Pt × ℤˣ), (∀ x ∈ T, IsTile x.1) ∧
     ∀ c : Pt, (T.map (fun x => (x.2 : ℤ) * ind x.1 c)).sum = f c
