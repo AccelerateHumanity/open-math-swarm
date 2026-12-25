@@ -1,0 +1,19 @@
+{
+ "statement": "For a finite Weyl group (W,S) (proved for every finite Coxeter group), delta an automorphism of W preserving S, and d>=1: if c.delta and c'.delta are good roots, i.e. (bold c delta)^d = bold w0^2 delta^d in Br_W x| <delta> and l((c delta)^i)=i l(c) for 1<=i<=floor(d/2), and likewise for c', then g (bold c delta) g^-1 = bold c' delta for some g in Br_W.",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "The conjecture is true for all delta; no counterexample exists. Step 1 (reduction): Let b=bold c.delta, eta=ad(w0) as diagram automorphism, Z=bold w0.eta, which is central with Z^2=FT and acts as -1 on V. If d=2m, goodness gives b^m=bold w0 delta^m; put y=b, omega=eta delta^m. If d=2p+1, b commutes with sigma=delta^d; put y=b^{-p}Z, a simple braid times a diagram automorphism of length N/d, with y^2=b sigma^{-1} and y^d=sigma^{-p}Z; put m=d, omega=sigma. Then y=bold z.tau with z in W^omega, y^m=-1 on V^omega and m l(z)=N, and conjugating the y's inside the lift of W^omega conjugates the b's. Step 2: in W^omega every hyperplane is crossed exactly once by C,yC,...,y^mC, so the first Fourier coefficient shows that y has a regular e^{i pi/m}-eigenvector, and Springer's theorem for cosets makes y,y' conjugate under W^omega. Step 3: any w with w^m=-1 has m l(w)>=N, so y,y' have minimal length in their class; by He-Nie (arXiv:1108.0282, Thm 3.2(2)) they are strongly conjugate, and strong conjugations lift to the braid group. The write-up also gives a self-contained proof of Step 3 by the flow exp(t(y+y^{-1})) and wall crossings. An exhaustive computer check (A1-A5, 2A2-2A6, B2-B4, twisted I2(4..8), D4, 2D4, 3D4, D5, 2D5, 2D6, H3, H4, F4, 2F4, 2E6, several permuted products) found one class in every case. Not refereed; the Lean file has the statement and the group identities of the reduction, with the main theorem left as sorry. GitHub search was rate-limited and Zenodo, Palomar and Semantic Scholar were blocked, so novelty is not fully checked; Bessis's paper was not opened. The routeB folder contains an independent topological proof, which I only skimmed.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/s08/2611_16017_Conjecture_1_0_3_3_1_7_Digne_Michel_Conjecture_2_2_of_Endomor_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/s08/2611_16017_Conjecture_1_0_3_3_1_7_Digne_Michel_Conjecture_2_2_of_Endomor_routeA/writeup.md",
+ "references": [
+  "arXiv:2611.16017 Conjecture 1.0.3 = 3.1.7",
+  "arXiv:math/0509011 Conjecture 2.2",
+  "arXiv:1108.0282 Theorem 3.2(2) (He-Nie)",
+  "T. A. Springer, Regular elements of finite reflection groups, 1974 (not opened; proof included)",
+  "D. Bessis, Finite complex reflection arrangements are K(pi,1), Thm 12.4 (quoted from the source)"
+ ],
+ "next_step": "Expert reading of the short proof (writeup sections 2 and 5b); repeat the GitHub/Zenodo prior-art search. For Lean: formalize the root system, chamber geometry and fixed subgroups W^omega, then Springer's coset theorem and the wall-crossing lemma."
+}

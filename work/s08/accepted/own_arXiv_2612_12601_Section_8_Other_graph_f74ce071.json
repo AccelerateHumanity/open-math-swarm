@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2612_12601_Section_8_Other_graph_f74ce071",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2612.12601, Section 8, Other graphs"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2612_12601_Section_8_Other_graph_f74ce071 (7.6s)\nwarning: Swarm/Cown_arXiv_2612_12601_Section_8_Other_graph_f74ce071.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2612_12601_Section_8_Other_graph_f74ce071:irArts\nwarning: Swarm/Cown_arXiv_2612_12601_Section_8_Other_graph_f74ce071.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (∀ (m n : Nat),\\n    instLENat.le 1 m →\\n      instLENat.le 1 n →\\n        Swarm.HasPrimeLabeling ((SimpleGraph.pathGraph m).boxProd (SimpleGraph.cycleGraph (instHMul.hMul 2 n))))\\n  (∀ (m n : Nat),\\n    instLENat.le 2 m →\\n      instLENat.le 2 n →\\n        Swarm.HasPrimeLabeling\\n          ((SimpleGraph.cycleGraph (instHMul.hMul 2 m)).boxProd (SimpleGraph.cycleGraph (instHMul.hMul 2 n))))\",\"Swarm.HasPrimeLabeling : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\\n  Exists fun f => And (Set.BijOn f Set.univ (Set.Icc 1 (Fintype.card V))) (∀ (u v : V), G.Adj u v → (f u).Coprime (f v))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (∀ (m n : Nat),\n    instLENat.le 1 m →\n      instLENat.le 1 n →\n        Swarm.HasPrimeLabeling ((SimpleGraph.pathGraph m).boxProd (SimpleGraph.cycleGraph (instHMul.hMul 2 n))))\n  (∀ (m n : Nat),\n    instLENat.le 2 m →\n      instLENat.le 2 n →\n        Swarm.HasPrimeLabeling\n          ((SimpleGraph.cycleGraph (instHMul.hMul 2 m)).boxProd (SimpleGraph.cycleGraph (instHMul.hMul 2 n))))",
+   "Swarm.HasPrimeLabeling : {V : Type u_1} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\n  Exists fun f => And (Set.BijOn f Set.univ (Set.Icc 1 (Fintype.card V))) (∀ (u v : V), G.Adj u v → (f u).Coprime (f v))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

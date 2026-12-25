@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.29904",
+   "label": "Kelly's voter-monotonicity conjecture (1974), even electorates (left open by Theorem 1.1)",
+   "title": "Kelly's conjectures on Condorcet winner probabilities for odd electorates",
+   "url": "https://arxiv.org/abs/2610.29904",
+   "statement": "Let m candidates be ranked by n voters, each voter choosing independently and uniformly one of the m! strict rankings. A candidate a is a (weak) Condorcet winner if for every other candidate b the number of voters ranking a above b is at least the number ranking b above a (ties allowed). Let C(m,n) be the probability that at least one such candidate exists. Conjecture (Kelly 1974; wording recalled in the 1979 papers of Fishburn, Gehrlein and Maskin): C(m,n) > C(m,n+2) for all m >= 3 and n >= 3. Open part: n even, n >= 4. First sub-case: C(3,n) > C(3,n+2) for every even n >= 4.",
+   "known": "Odd n: proved for all m >= 3 by Kim and Shin with the integral C(m,n)=m*int W_n^(m-1), which needs uniqueness of the winner and therefore fails for even n with ties. According to a search extract, Fishburn-Gehrlein-Maskin proved C(3,n) > C(3,n+2) for all even n beyond some non-explicit N. My exact enumeration confirms it for m=3, even n from 4 to 16 (1, 0.99614, 0.99200, 0.98823, 0.98490, 0.98196, 0.97936) and for m=4, n=4,6,8 (0.999566, 0.991523, 0.982700).",
+   "why": "For m=3 there is no weak winner exactly when there is a strict majority 3-cycle, so 1-C(3,n)=2*P(S_n lies in the open positive octant), where S_n is a walk in Z^3 with steps uniform on {-1,1}^3 without (1,1,1) and (-1,-1,-1). The claim says that this orthant probability increases with even n: write the two-step difference as a boundary sum near the tie planes and find its sign, or get a P-recursive recurrence and an effective error bound, then finish by computer. For general m use inclusion-exclusion over sets of mutually tied candidates, or the monotone interpolation through n+1 used by Kim-Shin. The case m=3 looks better than even; all m is much harder. A counterexample search for m=5,6 and small n is also unexplored here.",
+   "status_check": "Lookup prior.py (several GitHub queries were refused by the rate limit): google-deepmind/formal-conjectures PR 11310 (open, 22 Dec 2026) states both of Kelly's conjectures, marks the odd case solved by Kim-Shin and the even case 'research open'. Web search extracts of MathWorld (Condorcet Winner) say the Kim-Shin results do not settle even electorates. Repository mxym/math has only an exponent for log Q with STRICT winners (research/condorcet-joint-growth), not this. The 1979 papers of Fishburn, Gehrlein and Maskin (Discrete Appl. Math. 1, 229-252; Economics Letters 2, 313-314) were seen only as search extracts, so the exact list of their special cases must be checked. Zenodo, Semantic Scholar, Palomar not reachable.",
+   "tractability": 4,
+   "interest": 7.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.29904",
+   "label": "Kelly's alternative-monotonicity conjecture (1974), even electorates (left open by Theorem 1.2)",
+   "title": "Kelly's conjectures on Condorcet winner probabilities for odd electorates",
+   "url": "https://arxiv.org/abs/2610.29904",
+   "statement": "Let m candidates be ranked by n voters, each voter choosing independently and uniformly one of the m! strict rankings. A candidate a is a (weak) Condorcet winner if for every other candidate b the number of voters ranking a above b is at least the number ranking b above a (ties allowed). Let C(m,n) be the probability that at least one such candidate exists. Conjecture (Kelly 1974; wording recalled by Fishburn, Gehrlein and Maskin 1979): C(m,n) > C(m+1,n) for all m >= 3 and all n with n = 3 or n >= 5. Open part: n even, n >= 6.",
+   "known": "Odd n: proved for all m >= 2, n >= 3 by Kim and Shin. For n=2 always C(m,2)=1. My exact enumeration for even n: C(3,6)=0.996142 > C(4,6)=0.991523 and C(3,8)=0.991998 > C(4,8)=0.982700; also C(3,4)=1 > C(4,4)=0.999566.",
+   "why": "With scores u in [0,1]^n and G_n(u) the probability that a rival does not strictly beat a candidate with scores u, the expected number of weak winners is m*int G_n(u)^(m-1) du; the only new difficulty is several weak winners tied with each other. Try: (1) couple m and m+1 candidates by deleting a random candidate and compare the probability that the deleted one was the only weak winner with the probability that it was the only one beating the would-be winner; (2) small even n (n=6) for all m by explicit analysis and asymptotics; (3) exact computation for m up to 6 or 7 to look for a failure.",
+   "status_check": "Lookup prior.py (several GitHub queries were refused by the rate limit): google-deepmind/formal-conjectures PR 11310 (open, 22 Dec 2026) states both of Kelly's conjectures, marks the odd case solved by Kim-Shin and the even case 'research open'. Web search extracts of MathWorld (Condorcet Winner) say the Kim-Shin results do not settle even electorates. Repository mxym/math has only an exponent for log Q with STRICT winners (research/condorcet-joint-growth), not this. The 1979 papers of Fishburn, Gehrlein and Maskin (Discrete Appl. Math. 1, 229-252; Economics Letters 2, 313-314) were seen only as search extracts, so the exact list of their special cases must be checked. Zenodo, Semantic Scholar, Palomar not reachable.",
+   "tractability": 3,
+   "interest": 7.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.15716",
+   "label": "Question in Section VIII-A, inequality (60)",
+   "title": "Sharp Rogers-Shephard Inequalities for Renyi Entropy",
+   "url": "https://arxiv.org/abs/2610.15716",
+   "statement": "For a real random variable X with density f let h(X) = -int f log f. For independent real-valued random variables X, Y with log-concave densities, is it true that e^{h(X-Y)} <= e^{h(X)} + e^{h(Y)}? (As -Y is again log-concave, the same bound for X+Y is equivalent.)",
+   "known": "Proved in the paper when X and Y are positive dilations and translations of one common law (X=aZ, Y=bZ' gives h(aZ-bZ') <= h(Z)+log(a+b)), with equality for one-sided exponentials. Related to the Ball-Nayar-Tkocz conjecture (symmetric, possibly dependent pairs). The analogue in R^2 fails for Gaussians.",
+   "why": "It is an equality for ALL pairs of same-sided exponentials, X=aE, Y=bE'. My hill climbing over pairs of piecewise log-linear densities (supports in the ratio 1 to 100) never exceeded 1 for e^{h(X-Y)}/(e^{h(X)}+e^{h(Y)}); the best values, 0.9995 to 0.9999, are of the size that discretised exponentials themselves give. So it is probably true. Attack: extend the paper's proof (weighted convex intersections and exponential lift, deficit = relative entropy + conditional mutual information) to two different potentials, with weights a=e^{h(X)}, b=e^{h(Y)}. Warning: the interval majorisation that settles the identical case yields int log(L_X'+L_Y') and then a Jensen step in the wrong direction, so it is not enough alone. A counterexample could only come from shapes away from my piecewise family.",
+   "status_check": "prior.py found mxym/math PR 69 (merged 18 Nov 2026). I read research/sharp-log-concave-difference-entropy there: it settles the paper's question (63) (integer-valued, identical laws) and (61) in dimension one, and says explicitly that neither (60) nor (62) follows. Two web searches (inequality in words, Ball-Nayar-Tkocz) showed no proof or counterexample. Zenodo, Semantic Scholar and Palomar were not reachable; some GitHub queries were rate limited.",
+   "tractability": 3.5,
+   "interest": 6.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.26570",
+   "label": "Conjecture 1.4 (with Conjecture 6.1 as intermediate step)",
+   "title": "On Romik's rationality conjectures for critical percolation",
+   "url": "https://arxiv.org/abs/2611.26570",
+   "statement": "In the completely packed O(1) loop model on the upper half-plane (each plaquette of the square lattice independently gets one of its two arc pairings with probability 1/2), the boundary points are matched by a random noncrossing perfect matching. Let F_k be the event that point i is matched with point 2k+1-i for i=1,...,k. Conjecture 1.4: for every k >= 1 there is an odd integer a_k with P(F_k) = a_k / 2^{2k^2+k}. Equivalent finite form (Corollary 4.2, Lemma 4.3 and (6.1) of the paper): P(F_k) is the Pfaffian of an explicit 2k x 2k antisymmetric matrix of rationals given by finite hypergeometric sums, and after the scaling by 2^{2r+2s+3} of its 2x2 blocks (r,s) the Pfaffian is an odd integer. Conjecture 6.1: for integers 1 <= c2 < c1 the limiting sum H_infinity(c1,c2) defined in (5.28) of the paper lies in 2^{-2c1-2c2+2} Z.",
+   "known": "P(F_1)=3/2^3, P(F_2)=59/2^10, P(F_3)=7737/2^21, table up to k=8 and k=17; the odd-integer property was checked for k <= 13. Rationality is proved. Conjecture 6.1 is proved for c2=1 and, without printed details, c2=2.",
+   "why": "A pure 2-adic statement about explicit sums. First compute H_infinity(c1,c2) for c1 up to several hundred to test 6.1, guess a dyadic closed form or generating function (Catalan-type kernels), then read the scaled matrix modulo a power of 2 and factor the Pfaffian. If the entries have a generating function with coefficients in Z[1/2], both dyadicity and oddness may follow from a congruence with a triangular matrix. The equivalent Pfaffian statement can be formalised without percolation.",
+   "status_check": "RISK: Remark 1.5 of the paper reports that Dan Romik obtained a full solution of his rationality conjectures with the help of AI (Akyazi-Zavdaski, Berestycki, Chhita, Romik, 'A proof of Romik's algebraicity conjecture for loop percolation', in preparation). That should cover rationality/dyadicity and Conjecture 1.3 (N=k), which I therefore left out; the paper does not say that it covers the exact denominator. prior.py found issues 3526 and 3528 of the-omega-institute/trureturing-requests (25 Dec 2026): another AI project works on the finite-N denominators for m <= 5, no general proof seen. Web search found nothing else.",
+   "tractability": 4,
+   "interest": 5.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2510.09206",
+   "label": "Conjecture 1.1 (folklore), case d = 1; restated as (62) in arXiv 2610.15716",
+   "title": "A reverse entropy power inequality for i.i.d. log-concave random variables",
+   "url": "https://arxiv.org/abs/2510.09206",
+   "statement": "Let X and X' be independent identically distributed real random variables with a log-concave density f, and let h(X) = -int f log f. Then h(X+X') - h(X) <= gamma, where gamma = 0.5772... is the Euler-Mascheroni constant; equality holds for exponential X. (The folklore conjecture in R^n has the bound n*gamma.)",
+   "known": "Bound log 2 in place of gamma (Cover-Zhang). The analogues for Renyi order p >= 2 (Melbourne-Tkocz) and for min-entropy in dimension one (Fu-Li) are proved. An improvement of the Cover-Zhang bound in high dimension would give progress on Hadwiger's covering problem (Huang-Slomka-Tkocz-Vritsiou). My optimisation over 5-piece log-linear densities converged from several starts to the exponential law and never exceeded gamma.",
+   "why": "Dimension one is a variational problem over concave potentials. The functional is not concave, but localisation (degrees of freedom of log-concave functions) may cut the extremisers down to a few parameters, after which interval arithmetic can finish; a second-order analysis at the exponential is the first test. Another idea is to use the exponential lift of arXiv 2610.15716 for sums. Hard and well known, hence the low tractability.",
+   "status_check": "Read version 4 (9 Nov 2026) statements of Fu-Li and Section VIII-B of arXiv 2610.15716 (Oct 2026): both give it as open. mxym/math states that its difference theorem does not settle the positive sum. Two web searches found no proof. Citation services not reachable.",
+   "tractability": 2,
+   "interest": 8,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "All 40 abstracts; statement extraction run on all 40 papers (statement lists read; the list of 2611.24934 was truncated by the tool). Longer passages of 7 papers read: 2610.29904, 2610.15716, 2611.26570, 2610.16834, 2611.29929, 2610.08980, 2610.28477, plus the open-question section of 2610.09135 and the statement list of 2510.09206. No PDF pages opened. Most of the batch is analysis and probability without elementary open statements. By-product, not a candidate because it is too easy: Question 6.9 of 2610.16834 (is n -> log|B_{2n}| concave for every group of exponential growth?) has a negative answer by my computation: Z_3 * Z_5 with its standard generators violates |B_{2n}|^2 >= |B_{2n-2}||B_{2n+2}| at n=8 (single script, not independently checked). Not reachable: Zenodo, Palomar registry, Semantic Scholar; GitHub search was often rate limited, so the novelty check is incomplete."
+}

@@ -39,7 +39,6 @@ MOM = moments()
 MASKS = [(0,0),(1,0),(0,1),(1,1)]
 c = lambda M: (1 if M[0] else 2)*(1 if M[1] else 4)
 PAIRS = [(A, D) for A in MASKS for D in MASKS if not (A[0] and D[0]) and not (A[1] and D[1])]
-MU = lambda A, D: F(1, 5) if (A[1], D[1]) == (0, 0) and 1 else None
 def mu(A, D):
     m3 = F(1, 3); m5 = F(3, 5) if A[1] == D[1] == 0 else F(1, 5)
     return m3*m5
@@ -212,3 +211,48 @@ if __name__ == '__main__' and sys.argv[1] == 'try':
         r = [I.minimal(P) for P in PAIRS]
         if None in r: print(a, float(lim), 'chain fail'); continue
         print(Nlo, Nhi, 'lim %.4f'%float(lim), ok, 'omega', ww/S, 'budget', I.budget([x[0] for x in r])/S, 'eps', ['%.4f'%(x[0]/S) for x in r], sum(len(x[1]) for x in r), flush=True)
+
+# ---------- the certificate file
+def build(Nlo, Nhi, wcap=None):
+    lim, ok = omega_limits(Nlo, Nhi)
+    if not ok: return None
+    w = int(lim*10**4)*S//10**4
+    th = [S*t//1000 for t in range(130, 260, 4)] if Nlo < 2*10**5 else []
+    I = Interval(Nlo, Nhi, w, th)
+    r = [I.minimal(P) for P in PAIRS]
+    if None in r or I.budget([x[0] for x in r]) > w: return None
+    return dict(Nlo=Nlo, Nhi=Nhi, omega=w, thresholds=th,
+                chains=[dict(eps=x[0], steps=x[1]) for x in r])
+
+def check_interval(rec):
+    Nlo, Nhi, w = rec['Nlo'], rec['Nhi'], rec['omega']
+    ok = 60000 <= Nlo < Nhi
+    lim, ok3 = omega_limits(Nlo, Nhi)
+    ok &= ok3 and F(w, S) <= lim                                     # (4.4)-(4.6)
+    ok &= 10*w <= 1999*S//1000 and w*isqrt(Nlo) >= 10*S and w*(Nlo//2) >= 65*S      # (4.3)
+    I = Interval(Nlo, Nhi, w, rec['thresholds'])
+    p = 1
+    for q in Q[:I.bQ+1]: p *= q
+    ok &= Nhi < p and Nhi < 1009**(I.binf+1)                          # (4.2)
+    ok &= len(rec['chains']) == 9
+    good = [I.check_chain(P, ch['eps'], ch['steps']) for P, ch in zip(PAIRS, rec['chains'])]
+    b = I.budget([ch['eps'] for ch in rec['chains']])
+    ok &= all(good) and b <= w
+    print(f"[{Nlo}, {Nhi}] omega={w/S:.4f} (limit {float(lim):.5f}) bQ={I.bQ} binf={I.binf} chains {sum(good)}/9 "
+          f"steps {sum(len(ch['steps']) for ch in rec['chains'])} budget {b/S:.6f} {'ok' if ok else 'FAIL'}")
+    return bool(ok)
+
+if __name__ == '__main__' and sys.argv[1] == 'search':
+    out, Nlo, END = [], 60000, 2**84
+    while Nlo < END:
+        for f in (2**16, 2**12, 2**10, 2**8, 64, 16, 8, 4, 2, 1.5, 1.25, 1.1, 1.05, 1.02):
+            r = build(Nlo, min(END, int(Nlo*f)))
+            if r: break
+        else: sys.exit(f'stuck at {Nlo}')
+        print(r['Nlo'], r['Nhi'], r['omega']/S, flush=True); out.append(r); Nlo = r['Nhi']
+    json.dump(out, open(sys.argv[2], 'w'), separators=(',', ':'))
+if __name__ == '__main__' and sys.argv[1] == 'check':
+    recs = json.load(open(sys.argv[2]))
+    ok = recs[0]['Nlo'] == 60000 and recs[-1]['Nhi'] == 2**84 and all(a['Nhi'] == b['Nlo'] for a, b in zip(recs, recs[1:]))
+    ok = all([check_interval(r) for r in recs]) and ok
+    print('ALL CHECKS PASSED' if ok else 'FAILED'); sys.exit(0 if ok else 1)
