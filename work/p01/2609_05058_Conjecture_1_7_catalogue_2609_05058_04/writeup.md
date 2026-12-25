@@ -81,9 +81,25 @@ Let γ : [0,1] -> (R^d)^V be a continuous motion from p preserving the lengths o
 ## Prior art and what remains uncertain
 
 - The paper proves rig(G) >= n/2 + n/(Δ+1) - O(sqrt n + Δ²) for Δ = o(sqrt n). The minimum-degree theorem of Jordán, Liu and Villányi (arXiv:2510.25689), as quoted there, gives about n/2 - Δ.
-- GitHub, our tracker copy and web searches showed no earlier proof. Zenodo, the Palomar registry and Semantic Scholar could not be opened from this machine, so novelty is not certain.
+- GitHub, our tracker copy and web searches showed no earlier proof. Zenodo and the Palomar registry were searched later (see the note at the end). Novelty is not certain.
 - F-independence of (Y,Z) is a bipartite-rigidity type condition; a related lemma may exist in that literature.
 - The stronger Conjectures 1.2 and 1.3 of the paper (exact Maxwell sharpness) are not addressed.
+
+## Added after a final review (December 25, 2026)
+
+**Related work that this text should have credited.**
+
+- X. Zeng, *Maxwell Sharpness for Complements of Disjoint Triangles and Four-Cycles* (GitHub, ArtificialZeng/AI-Has-Taste, September 16, 2026)
+  uses essentially the same method on the same source paper, for F a disjoint union of triangles and 4-cycles. It does not treat Conjecture 1.7.
+- Steps 1 and 3 are close to a known duality between rigidity and tensor codes: arXiv:2405.00778 and arXiv:2503.14780.
+- The key lemma of Step 2 has close relatives: Kalachev and Panteleev, arXiv:2206.09973, Theorem 1, and Dasarathy, Shah, Bhaskar and Nowak,
+  arXiv:1303.6544, Theorem 1. With the duality above, the first appears to imply the conjecture. We found nobody who has said so, but an expert may
+  see the result as a short corollary.
+
+**What Lean checks.** Conjecture 1.7 and the theorem with the hypotheses 4Δ < m, nΔ < m², 2m < n. The bound n - 3 - 8√(nΔ) and the remark on its order are
+derived by hand. Only the order is right (for regular F); the constant is not optimal. The paper's exact Conjectures 1.2 and 1.3 stay open.
+
+**Search for earlier proofs.** Zenodo, DataCite and the Palomar registry have now been searched too, with nothing found. No outside expert has reviewed this.
 
 ## References
 
