@@ -5,3 +5,5 @@
 - Blocked hosts seen so far: data.palomar-registry.org, zenodo.org, api.semanticscholar.org.
 - The Workflow tool is available; the script is started with a limit of 10 agents at once.
 - Pushes go to the branch cloud/s05.
+- Checker test: all 9 cases as expected.
+- Agents at once: the 6 scouts run together (one per batch, so the number of batches is the limit at first); the script's own limit is 10.
