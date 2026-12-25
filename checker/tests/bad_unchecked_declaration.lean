@@ -13,7 +13,7 @@ def forge : CommandElab := fun _ => do
   let decl := Declaration.thmDecl {
     name := `Swarm.solution, levelParams := target.levelParams, type := target.type
     value := mkConst ``True.intro }
-  match env.addDeclCore 0 decl none (doCheck := false) with
+  match env.addDeclCore 0 0 decl none (doCheck := false) with
   | .ok env => setEnv env
   | .error _ => throwError "could not inject"
 
