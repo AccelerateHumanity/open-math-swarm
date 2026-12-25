@@ -1,6 +1,6 @@
 # A: fibre formula vs direct 2D quadrature with the half-plane kernel -1/(pi (z-conj w)^2)
 import numpy as np, time
-from mpmath import mp, mpf, quad, exp, polyfit
+from mpmath import mp, mpf, exp
 gl,wl=np.polynomial.legendre.leggauss(60)
 def F(y): return np.where(y<1,1+2*y,0)
 def Phi(a):

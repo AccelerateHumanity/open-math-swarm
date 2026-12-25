@@ -1,0 +1,40 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2612.03291/RecamanAtHighAltitude.lean",
+   "target": "Arxiv.«2612.03291».recaman_little_o",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "summary": "No proof or disproof of a(N)=o(N^2). Prior art: the sources reached show no resolution. They leave both the statement and the sufficient Witness-descent conjecture W<=D (Chardine, Conj. 7.3) open. Not opened: Zenodo, Palomar, arXiv, OEIS, Semantic Scholar pages, the AFTD blog; the open-math-agents pull requests were seen only as bodies returned by GitHub search. Formalization: read against the definition in OEIS/5132 (strict positive subtraction, equivalent to the OEIS rule since 0 is always visited); no flaw found. Best bounds found: limsup a(N)/N^2 <= 1/14 (Chardine), then 1/22 and 1/38 (Kapre, compiler-trusted finite checks; not re-run here). Attempt at W<=D, unsuccessful. Mod 2, the descent identity turns each witnessed rise (witness s, rise t) into an edge between up-run(s) and up-run(t) on the D+1 up-runs; if one witness per rise could always be chosen so that the edges form a forest, W<=D would follow. Neither canonical choice works. Farthest witness: a cycle already occurs at length 24 (shortest length not determined; none for length <=16), e.g. ------+--+-++++-+-++-+++. Nearest witness: no cycle in any of the words of length <=25 (exhaustive), but cycles occur in random words, e.g. of length 157. Whether some mixed choice always gives a forest was not decided. Searches: the nearest-witness run implies W<=D for all words of length <=25 (within the range already checked by others); no word with W>D was found among 2.66 million biased random words of length 60-399 (max W/D 1.000). Annealing of periodic words (775 runs) never even reached the known ties, so it is weak evidence. ",
+   "lean_status": "none",
+   "references": [
+    "arXiv:2612.03291 (C. Chardine), TeX source and Lean files read at https://github.com/eyusd/recaman-growth",
+    "https://github.com/google-deepmind/formal-conjectures/pull/9798 (adds this file)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/recaman-nineteen (S. Kapre: limsup a(N)/N^2 <= 1/38, uses native_decide; README read)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/witnessed-rise-bound (S. Kapre: 5W <= 6D; TeX read)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/witness-reuse (S. Kapre: W<=D if every witness distance <= 38; README and result files read)",
+    "https://github.com/lefttosolve2/open-math-agents/pull/346150 (Conjecture 7.3 posted as an open statement only, 2026-12-23)"
+   ],
+   "next_step": "Prove W<=D, or that Chardine's game has reach rate 0, by an argument that is not a run-graph forest with a nearest or farthest witness rule."
+  },
+  {
+   "file": "Arxiv/2612.03291/RecamanAtHighAltitude.lean",
+   "target": "Arxiv.«2612.03291».recaman_subtraction_frequency",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "summary": "No proof or disproof of S(N)/N -> 1/2. By Chardine's Theorem on frequency (master identity for the balance N-2S(N)), it is equivalent to recaman_little_o, so the same obstacle applies. Prior art: the sources reached show no resolution. They leave both the statement and the sufficient Witness-descent conjecture W<=D (Chardine, Conj. 7.3) open. Not opened: Zenodo, Palomar, arXiv, OEIS, Semantic Scholar pages, the AFTD blog; the open-math-agents pull requests were seen only as bodies returned by GitHub search. Formalization: read against the definition in OEIS/5132 (strict positive subtraction, equivalent to the OEIS rule since 0 is always visited); no flaw found. Known: S(N) <= N/2 for all N, and liminf S(N)/N >= 3/7 (Chardine), 5/11 and 9/19 (Kapre, compiler-trusted; not re-run here). Attempt at W<=D, unsuccessful. Mod 2, the descent identity turns each witnessed rise (witness s, rise t) into an edge between up-run(s) and up-run(t) on the D+1 up-runs; if one witness per rise could always be chosen so that the edges form a forest, W<=D would follow. Neither canonical choice works. Farthest witness: a cycle already occurs at length 24 (shortest length not determined; none for length <=16), e.g. ------+--+-++++-+-++-+++. Nearest witness: no cycle in any of the words of length <=25 (exhaustive), but cycles occur in random words, e.g. of length 157. Whether some mixed choice always gives a forest was not decided. Searches: the nearest-witness run implies W<=D for all words of length <=25 (within the range already checked by others); no word with W>D was found among 2.66 million biased random words of length 60-399 (max W/D 1.000). Annealing of periodic words (775 runs) never even reached the known ties, so it is weak evidence. ",
+   "lean_status": "none",
+   "references": [
+    "arXiv:2612.03291 (C. Chardine), TeX source and Lean files read at https://github.com/eyusd/recaman-growth",
+    "https://github.com/google-deepmind/formal-conjectures/pull/9798 (adds this file)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/recaman-nineteen (S. Kapre: limsup a(N)/N^2 <= 1/38, uses native_decide; README read)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/witnessed-rise-bound (S. Kapre: 5W <= 6D; TeX read)",
+    "https://github.com/sarveshkapre/discoveries/tree/main/solves/witness-reuse (S. Kapre: W<=D if every witness distance <= 38; README and result files read)",
+    "https://github.com/lefttosolve2/open-math-agents/pull/346150 (Conjecture 7.3 posted as an open statement only, 2026-12-23)"
+   ],
+   "next_step": "Settle recaman_little_o; the equivalence then gives this statement."
+  }
+ ]
+}

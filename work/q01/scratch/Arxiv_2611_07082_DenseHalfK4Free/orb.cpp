@@ -36,7 +36,7 @@ int main(int c,char**v){ rng.seed(atoi(v[1])); R T=atof(v[2]); auto t0=time(0); 
         if(bad)for(auto[x,y]:e)a[x][y]=a[y][x]=0; else desc.push_back(to_string(u)+"-"+to_string(w)); }
     int O=L+f; vector<R>ow(O); auto exp=[&](vector<R>&o){vector<R>w(k);R s=0;for(int i=0;i<k;i++){w[i]=o[orb[i]]/(orb[i]<L?m:1);s+=w[i];}for(auto&y:w)y/=s;return w;};
     R f0=0; vector<R>o; for(int t=0;t<12;t++){vector<R>q(O);for(auto&y:q)y=-log(U());R g=F(exp(q),12,f0);if(g>f0){f0=g;o=q;}}
-    R sg=.3; int fail=0; while(fail<60){auto q=o;for(auto&y:q)y*=::exp(sg*N()*pow(U(),2)*1.5);R g=F(exp(q),20,f0);if(g>f0+1e-9){fail=0;f0=g;o=q;}else fail++; if(fail==30){sg*=.3; f0=F(exp(o),200,0); } if(f0<.05)break;}
+    R sg=.3; int fail=0,itn=0; while(fail<60&&itn++<250){auto q=o;for(auto&y:q)y*=::exp(sg*N()*pow(U(),2)*1.5);R g=F(exp(q),20,f0);if(g>f0+1e-9){fail=0;f0=g;o=q;}else fail++; if(fail==30){sg*=.3; f0=F(exp(o),200,0); } if(f0<.05)break;}
     f0=F(exp(o),1500,0); 
     runs++; hist[(int)(f0*1e3)]++; if(f0>G+1e-6||f0>.065405){G=max(G,f0);printf("m=%d L=%d f=%d val %.8f run %ld w:",m,L,f,f0,runs);R s=0;for(R y:o)s+=y;for(R y:o)printf(" %.4f",y/s);printf(" | ");for(auto&d:desc)printf("%s ",d.c_str());puts("");fflush(stdout);} }
   printf("runs %ld hist(1e-3):",runs);for(auto&x:hist)printf(" %d:%d",x.first,x.second);puts("");}

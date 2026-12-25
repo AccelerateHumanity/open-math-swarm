@@ -1,0 +1,54 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2402.04572/ThomassenChord.lean",
+   "target": "Arxiv.«2402.04572».zhan_conjecture",
+   "verdict": "solved_in_literature",
+   "tractability": 10,
+   "confidence": 0.99,
+   "summary": "FALSE as stated, because it includes k=2. Du and Zhan (arXiv:2612.21926, Dec 2026; seen only through search extracts) give 2-connected counterexamples of every order n>=62. We found a different order-62, size-87 graph with the same parameters, guided by the parameters in those extracts, and the Lean checker accepted a full disproof. The graph is a path 0..36 plus 25 independent vertices with neighbourhoods {1,18,35},{0,2},{0,3},{4,6},{0,5},{0,7},{8,10},{9,27},{11,36},{12,14},{13,36},{15,36},{16,36},{17,19},{0,20},{0,21},{22,24},{0,23},{0,25},{26,28},{29,36},{30,32},{31,36},{33,36},{34,36}. It is 2-connected, the path is a longest (0,36)-path, and every internal path vertex has a neighbour off the path. The disproof does not touch k>=3, which remains open as the revised conjecture.",
+   "lean_status": "accepted",
+   "lean_id": "Arxiv_2402_04572_ThomassenChord_21bd91da",
+   "lean_path": "/home/user/open-math-swarm/work/q01/lean/Arxiv_2402_04572_ThomassenChord/Zhan.lean",
+   "lean_mode": "disproof",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2402.04572/ThomassenChord.md",
+   "references": [
+    "Rong Du, Xingzhi Zhan, The ST conjecture on longest paths and its revised version, arXiv:2612.21926 (Dec 2026) - seen only as search extracts",
+    "Xingzhi Zhan, arXiv:2402.04572 - search extracts only"
+   ],
+   "next_step": "Read arXiv:2612.21926 in full to confirm the attribution; suggest restating the formal conjecture with k >= 3."
+  },
+  {
+   "file": "Arxiv/2402.04572/ThomassenChord.lean",
+   "target": "Arxiv.«2402.04572».harvey_conjecture",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "summary": "No proof, counterexample or formalization flaw found. Sources reachable (search extracts and GitHub search; arXiv, Zenodo, Palomar not opened) describe it as open, including arXiv:2612.21926 (Dec 2026). A restricted SAT search (chordless C_n, independent outside vertices of degree >=3, exactly one outside neighbour per cycle vertex) found no counterexample for n=8 and 10 to 20; this is unverified solver output, not a theorem. The k=2 counterexample to Zhan's conjecture has outside vertices of degree 2, so it does not refute this statement.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2402.04572/ThomassenChord.md",
+   "references": [
+    "arXiv:2511.03422 (large circumference), extract only",
+    "arXiv:2410.19005, extract only"
+   ],
+   "next_step": "Extend the search to several outside neighbours per cycle vertex, or to larger n with an even-degree outside vertex."
+  },
+  {
+   "file": "Arxiv/2402.04572/ThomassenChord.lean",
+   "target": "Arxiv.«2402.04572».thomassen_chord_conjecture",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No proof, counterexample or formalization flaw found. Sources reachable (search extracts and GitHub search; arXiv, Zenodo, Palomar not opened) describe it as open, including arXiv:2612.21926 (Dec 2026). Famous conjecture from 1976. Partial cases reported in the extracts: cubic graphs (Thomassen), 3-connected K_{3,3}-minor-free graphs (Birmele), large circumference (Wu and Zhang). Public Lean work in lefttosolve2/open-math-agents and lean4human covers reductions and special cases only, judging by the pull request and issue texts.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2402.04572/ThomassenChord.md",
+   "references": [
+    "arXiv:0711.2360, extract only",
+    "arXiv:2511.03422, extract only",
+    "github.com/lefttosolve2/open-math-agents pull request 167522 (description read)",
+    "github.com/lean4human/L4H-20261222-035351-06B3-ThomassenEveryLongestCycleHasAChord issue 2 (read)"
+   ],
+   "next_step": "None within a day."
+  }
+ ]
+}
