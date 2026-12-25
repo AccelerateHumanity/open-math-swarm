@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2604_08724_Section_1_4_e2_a7c69f72",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2604.08724, Section 1.4 (e2)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2604_08724_Section_1_4_e2_a7c69f72 (6.7s)\nwarning: Swarm/Cown_arXiv_2604_08724_Section_1_4_e2_a7c69f72.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2604_08724_Section_1_4_e2_a7c69f72:irArts\nwarning: Swarm/Cown_arXiv_2604_08724_Section_1_4_e2_a7c69f72.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (∀ (α : Cardinal),\\n    Cardinal.instLE.le Cardinal.aleph0 α →\\n      And\\n        (Exists fun G =>\\n          Exists fun x =>\\n            And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G α))\\n        (Exists fun G =>\\n          Exists fun x =>\\n            And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a))) (Swarm.HasSubsetWithIndices G α)))\\n  (∀ (n : Nat),\\n    instLENat.le 2 n →\\n      And\\n        (Exists fun G =>\\n          Exists fun x =>\\n            And (Finite G)\\n              (And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G n.cast)))\\n        (And\\n          (Exists fun G =>\\n            Exists fun x =>\\n              And (Infinite G)\\n                (And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G n.cast)))\\n          (And\\n            (Exists fun G =>\\n              Exists fun x =>\\n                And (Finite G)\\n                  (And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)))\\n                    (Swarm.HasSubsetWithIndices G n.cast)))\\n            (Exists fun G =>\\n              Exists fun x =>\\n                And (Infinite G)\\n                  (And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)))\\n                    (Swarm.HasSubsetWithIndices G n.cast))))))\",\"Swarm.HasSubsetWithIndices : (G : Type u) → [Group G] → Cardinal → Prop := fun G [Group G] α => Exists fun A => And (Eq (Swarm.rightLowerIndex A) 2) (Eq (Swarm.rightUpperIndex A) α)\",\"Swarm.rightLowerIndex : {G : Type u} → [Group G] → Set G → Cardinal := fun {G} [Group G] A =>\\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\\n    { Mem := fun κ => Exists fun B => And (Swarm.IsRightSubfactor A B) (Eq (Cardinal.mk B.Elem) κ) }\",\"Swarm.IsRightSubfactor : {G : Type u} → [Group G] → Set G → Set G → Prop := fun {G} [Group G] A B => Maximal (fun B => Swarm.IsDirectProduct A B) B\",\"Swarm.IsDirectProduct : {G : Type u} → [Group G] → Set G → Set G → Prop := fun {G} [Group G] A B =>\\n  ∀ (a : G),\\n    Set.instMembership.mem A a →\\n      ∀ (a' : G),\\n        Set.instMembership.mem A a' →\\n          ∀ (b : G),\\n            Set.instMembership.mem B b →\\n              ∀ (b' : G),\\n                Set.instMembership.mem B b' → Eq (instHMul.hMul a b) (instHMul.hMul a' b') → And (Eq a a') (Eq b b')\",\"Swarm.HasSubsetWithIndices._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.rightUpperIndex : {G : Type u} → [Group G] → Set G → Cardinal := fun {G} [Group G] A =>\\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.sSup\\n    { Mem := fun κ => Exists fun B => And (Swarm.IsRightSubfactor A B) (Eq (Cardinal.mk B.Elem) κ) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (∀ (α : Cardinal),\n    Cardinal.instLE.le Cardinal.aleph0 α →\n      And\n        (Exists fun G =>\n          Exists fun x =>\n            And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G α))\n        (Exists fun G =>\n          Exists fun x =>\n            And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a))) (Swarm.HasSubsetWithIndices G α)))\n  (∀ (n : Nat),\n    instLENat.le 2 n →\n      And\n        (Exists fun G =>\n          Exists fun x =>\n            And (Finite G)\n              (And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G n.cast)))\n        (And\n          (Exists fun G =>\n            Exists fun x =>\n              And (Infinite G)\n                (And (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)) (Swarm.HasSubsetWithIndices G n.cast)))\n          (And\n            (Exists fun G =>\n              Exists fun x =>\n                And (Finite G)\n                  (And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)))\n                    (Swarm.HasSubsetWithIndices G n.cast)))\n            (Exists fun G =>\n              Exists fun x =>\n                And (Infinite G)\n                  (And (Not (∀ (a b : G), Eq (instHMul.hMul a b) (instHMul.hMul b a)))\n                    (Swarm.HasSubsetWithIndices G n.cast))))))",
+   "Swarm.HasSubsetWithIndices : (G : Type u) → [Group G] → Cardinal → Prop := fun G [Group G] α => Exists fun A => And (Eq (Swarm.rightLowerIndex A) 2) (Eq (Swarm.rightUpperIndex A) α)",
+   "Swarm.rightLowerIndex : {G : Type u} → [Group G] → Set G → Cardinal := fun {G} [Group G] A =>\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\n    { Mem := fun κ => Exists fun B => And (Swarm.IsRightSubfactor A B) (Eq (Cardinal.mk B.Elem) κ) }",
+   "Swarm.IsRightSubfactor : {G : Type u} → [Group G] → Set G → Set G → Prop := fun {G} [Group G] A B => Maximal (fun B => Swarm.IsDirectProduct A B) B",
+   "Swarm.IsDirectProduct : {G : Type u} → [Group G] → Set G → Set G → Prop := fun {G} [Group G] A B =>\n  ∀ (a : G),\n    Set.instMembership.mem A a →\n      ∀ (a' : G),\n        Set.instMembership.mem A a' →\n          ∀ (b : G),\n            Set.instMembership.mem B b →\n              ∀ (b' : G),\n                Set.instMembership.mem B b' → Eq (instHMul.hMul a b) (instHMul.hMul a' b') → And (Eq a a') (Eq b b')",
+   "Swarm.HasSubsetWithIndices._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.rightUpperIndex : {G : Type u} → [Group G] → Set G → Cardinal := fun {G} [Group G] A =>\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.sSup\n    { Mem := fun κ => Exists fun B => And (Swarm.IsRightSubfactor A B) (Eq (Cardinal.mk B.Elem) κ) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

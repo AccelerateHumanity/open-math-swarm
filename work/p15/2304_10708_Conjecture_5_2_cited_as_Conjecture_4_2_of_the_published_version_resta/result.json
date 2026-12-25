@@ -1,0 +1,17 @@
+{
+ "statement": "For every n >= 7, p(n)*C(n,2) - sum_{lambda |- n} Psi(lambda) > 0, where Psi(lambda) = C(l(lambda),2) + sum_i (i-1) lambda_i + sum_j lambda'_j lambda'_{j+1} (Sugimoto, arXiv:2304.10708, Conjecture 5.2). Equivalently N(n) = sum_{lambda |- n} n(lambda) < n(n-1)p(n)/6 for n >= 7.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Counting partitions with multiplicity m_j >= k gives sum Psi = 3N(n) and 2N(n) = sum_m sigma_2(m)p(n-m) - n p(n). Applying n p(n) = sum sigma(m)p(n-m) twice gives n(n-1)p(n) - 2 sum Psi = sum_{m=1}^n c(m) p(n-m), with c(m) = m sigma(m) + (sigma*sigma)(m) + 2 sigma(m) - 3 sigma_2(m). Here c(1..9) = 0,-2,-4,-4,2,16,38,80,128 and c(m) >= 0 for m >= 5 (finite check to 31, then sigma(m) >= m and sigma_2(m) <= 2m^2). For n >= 9, p(n) <= p(n-1)+p(n-2) bounds the negative terms by 78p(n-8)+48p(n-9) < 80p(n-8)+128p(n-9); n = 7, 8 are direct (sums 12 and 86). Corollary (not in Lean): the weaker inequality N(n) <= n(n-1)(p(n)+1)/6 holds for all n. Lean proof accepted. Prior-art limits: GitHub issue searches were partly refused by rate limits; Zenodo, Palomar and Semantic Scholar were unreachable; the published journal version was not opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2304_10708_Conjecture_5_2_fdaeb668",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2304_10708_Conjecture_5_2_cited_as_Conjecture_4_2_of_the_published_version_resta/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2304_10708_Conjecture_5_2_cited_as_Conjecture_4_2_of_the_published_version_resta/writeup.md",
+ "references": [
+  "arXiv:2304.10708",
+  "arXiv:2501.03527"
+ ],
+ "next_step": "Repeat the GitHub part of prior.py when the rate limit resets, and have a reviewer compare Swarm.Statement with the paper."
+}

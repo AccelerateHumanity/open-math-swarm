@@ -1,0 +1,19 @@
+{
+ "statement": "arXiv:2604.08724, Section 1.4 (e2): for every infinite cardinal alpha there exist an abelian and a non-abelian group G with A ⊆ G such that |G:A|^- = 2 and |G:A|^+ = alpha (inf and sup of |B| over inclusion-maximal B with AB direct); and for every finite alpha >= 2 there are finite and infinite such groups, abelian as well as non-abelian.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "True. For a field F with 2≠0 let G=F^3 with (x,y,z)(x',y',z')=(x+x',y+y',z+z'+l x y'), l=0 (abelian) or l=1 (Heisenberg). For C=-C ⊆ F with 0∉C put A={(x,y,x²+y²)} ∪ {(x,y,x²+y²+x): x∉C}. Differences of the paraboloid give every element with (x,y)≠(0,0), and the extra points give A^{-1}A = G \\ (0×0×C). So the right subfactors are the sets {(x,y)}×T with T a maximal clique of Cay(F,C). It remains to choose C with all cliques of size ≤alpha, one of size alpha, and a maximal clique {0,b}. Finite alpha=n: C={±1..±(n-1),±2n} in Q (infinite) or Z/p, p>6n (finite), b=2n. Infinite alpha: F=Frac Q[X_i: i in I], |I|=alpha, C={nonzero polynomials with constant term 0} ∪ {±1}, clique {X_i}, b=1. For infinite alpha |G|=alpha. The same A also works for left indices (written proof, not in Lean). Statement and proof accepted by the Lean checker. Prior art: no later solution found, but the search was incomplete (Zenodo, Palomar registry, Semantic Scholar not reachable; part of the GitHub queries refused by a rate limit).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2604_08724_Section_1_4_e2_a7c69f72",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2604_08724_Section_1_4_item_e2_from_Problems_and_questions_III_of_the_2020_paper/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2604_08724_Section_1_4_item_e2_from_Problems_and_questions_III_of_the_2020_paper/writeup.md",
+ "references": [
+  "arXiv:2604.08724",
+  "arXiv:2602.22876",
+  "arXiv:2602.06770",
+  "arXiv:2607.08805"
+ ],
+ "next_step": "Repeat the GitHub part of prior.py when the rate limit has reset, before publishing any priority claim."
+}

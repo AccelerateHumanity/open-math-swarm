@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2406_12941_Question_6_5_48afe2cd",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2406.12941, Question 6.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2406_12941_Question_6_5_48afe2cd (22s)\nwarning: Swarm/Cown_arXiv_2406_12941_Question_6_5_48afe2cd.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2406_12941_Question_6_5_48afe2cd:irArts\nwarning: Swarm/Cown_arXiv_2406_12941_Question_6_5_48afe2cd.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (t m k : Nat),\\n  instLENat.le 1 t →\\n    instLENat.le 2 m →\\n      instLENat.le 1 k →\\n        instLENat.le k (instHSub.hSub m 1) →\\n          Exists fun P =>\\n            And (Eq P.natDegree k)\\n              (∀ (n : Nat),\\n                instLENat.le (instHSub.hSub m 1) n → Eq (Swarm.luckyCount t m k n).cast (Polynomial.eval n.cast P))\",\"Swarm.luckyCount : Nat → Nat → Nat → Nat → Nat := fun t m k n =>\\n  (Finset.filter\\n      (fun a =>\\n        Exists fun p => And (Swarm.Parks t a p) (Eq (Finset.filter (fun i => Eq (p i) (a i)) Finset.univ).card k))\\n      Finset.univ).card\",\"Swarm.Parks : {m n : Nat} → Nat → (Fin m → Fin n) → (Fin m → Fin n) → Prop := fun {m n} t a p =>\\n  ∀ (i : Fin m),\\n    And (instLEFin.le (a i) (p i))\\n      (And (∀ (j : Fin m), instLTFin.lt j i → instLENat.le i.val (instHAdd.hAdd j.val t) → Ne (p j) (p i))\\n        (∀ (s : Fin n),\\n          instLEFin.le (a i) s →\\n            instLTFin.lt s (p i) →\\n              Exists fun j => And (instLTFin.lt j i) (And (instLENat.le i.val (instHAdd.hAdd j.val t)) (Eq (p j) s))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (t m k : Nat),\n  instLENat.le 1 t →\n    instLENat.le 2 m →\n      instLENat.le 1 k →\n        instLENat.le k (instHSub.hSub m 1) →\n          Exists fun P =>\n            And (Eq P.natDegree k)\n              (∀ (n : Nat),\n                instLENat.le (instHSub.hSub m 1) n → Eq (Swarm.luckyCount t m k n).cast (Polynomial.eval n.cast P))",
+   "Swarm.luckyCount : Nat → Nat → Nat → Nat → Nat := fun t m k n =>\n  (Finset.filter\n      (fun a =>\n        Exists fun p => And (Swarm.Parks t a p) (Eq (Finset.filter (fun i => Eq (p i) (a i)) Finset.univ).card k))\n      Finset.univ).card",
+   "Swarm.Parks : {m n : Nat} → Nat → (Fin m → Fin n) → (Fin m → Fin n) → Prop := fun {m n} t a p =>\n  ∀ (i : Fin m),\n    And (instLEFin.le (a i) (p i))\n      (And (∀ (j : Fin m), instLTFin.lt j i → instLENat.le i.val (instHAdd.hAdd j.val t) → Ne (p j) (p i))\n        (∀ (s : Fin n),\n          instLEFin.le (a i) s →\n            instLTFin.lt s (p i) →\n              Exists fun j => And (instLTFin.lt j i) (And (instLENat.le i.val (instHAdd.hAdd j.val t)) (Eq (p j) s))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

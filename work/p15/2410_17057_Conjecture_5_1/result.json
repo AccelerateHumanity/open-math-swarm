@@ -1,0 +1,15 @@
+{
+ "statement": "For all n >= 1: Sort_n(SC_312) = Sort_n(SC_{31-2}) = Sort_n(SC_{3-12}), and the three maps agree on every permutation of this common class. In 31-2 the letters 3,1 are adjacent, in 3-12 the letters 1,2 are adjacent; Sort_n(SC) is the set of t in S_n with SC(t) avoiding 231 (equivalently s(SC(t)) = identity).",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": false,
+ "summary": "Already proved, in Lean, in the public repository the-omega-institute/trureturing (issue 12193, PR 12300, both dated 2026-10-02 in our GitHub search listing, the PR shown as merged): theorem VincularStackThree.result. The statement was compared with page 20 of the paper and matches; all four proof files were read and contain no sorry or axiom. They were not recompiled here. No new result is claimed.",
+ "lean_status": "none",
+ "references": [
+  "arXiv:2410.17057v1, Conjecture 5.1",
+  "https://github.com/the-omega-institute/trureturing/pull/12300",
+  "https://github.com/the-omega-institute/trureturing/issues/12193",
+  "D5/S3/Combinatorics/VincularStack/VincularStackThree.lean in the-omega-institute/trureturing"
+ ],
+ "next_step": "None for this conjecture. The same repository lists a merged proof of Conjecture 3.30 (PR 12258, 2026-10-02); the novelty wording of work/p15/2410_17057_Conjecture_3_30 should be corrected."
+}

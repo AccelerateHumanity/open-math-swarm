@@ -33,25 +33,26 @@ def Covers {B : Type*} [BooleanAlgebra B] (Y X : Set B) : Prop :=
 def WBChain {B : Type*} [BooleanAlgebra B] (C : B → B → Prop) (A : Set B) : Prop :=
   ∀ u ∈ A, ∀ v ∈ A, u = v ∨ WB C u v ∨ WB C v u
 
-/-- Abstractive sets: (r0) `0 ∉ A`, (r1), and (A) no non-zero region is below all members.
-The paper prints (A) without the word "non-zero"; since `0` is below everything, no set would be
-abstractive under that literal reading, against all examples of the paper. -/
+/-- Abstractive sets: non-empty, (r0) `0 ∉ A`, (r1), and (A) no member of `A` is below all members.
+arXiv:2303.08664v2 prints (A) with `x ∈ 𝔅`, which `x = 0` always violates; arXiv:2103.14446v3 by the
+first author prints it with `x ∈ A`, as here. The other repair, "no non-zero `x ∈ 𝔅`", gives a
+stronger condition (`IsAbstractiveStrong`), which is covered too. -/
 def IsAbstractive {B : Type*} [BooleanAlgebra B] (C : B → B → Prop) (A : Set B) : Prop :=
-  ⊥ ∉ A ∧ WBChain C A ∧ ¬ ∃ x : B, x ≠ ⊥ ∧ ∀ y ∈ A, x ≤ y
+  A.Nonempty ∧ ⊥ ∉ A ∧ WBChain C A ∧ ¬ ∃ x ∈ A, ∀ y ∈ A, x ≤ y
+
+/-- The other repair of (A): no non-zero region is below all members. -/
+def IsAbstractiveStrong {B : Type*} [BooleanAlgebra B] (C : B → B → Prop) (A : Set B) : Prop :=
+  A.Nonempty ∧ ⊥ ∉ A ∧ WBChain C A ∧ ¬ ∃ x : B, x ≠ ⊥ ∧ ∀ y ∈ A, x ≤ y
 
 /-- Whitehead representatives: abstractive sets `A` such that every abstractive set covered
 by `A` covers `A` (condition (3.1) of the paper). -/
 def IsWRep {B : Type*} [BooleanAlgebra B] (C : B → B → Prop) (A : Set B) : Prop :=
   IsAbstractive C A ∧ ∀ D : Set B, IsAbstractive C D → Covers A D → Covers D A
 
-/-- R. Gruszczynski and S. Jockwich Martinez, "Grzegorczyk and Whitehead points: the story
-continues" (arXiv:2303.08664), Problem 6: is there a Boolean contact algebra in which both (GIA)
-and (C6) hold and which has at least one W-representative? `Statement` says that there is one;
-it is refuted below. `Nontrivial B` (that is, `0 ≠ 1`) only excludes the one-element algebra, in
-which the empty set would vacuously be abstractive; the paper notes that abstractive sets are
-infinite. `no_nonempty_abstractive` below does not need it. -/
+/-- arXiv:2303.08664v2, Problem 6: is there a Boolean contact algebra in which both (GIA) and (C6)
+hold and which has at least one W-representative? Refuted below. -/
 def Statement : Prop :=
-  ∃ (B : Type u) (_ : BooleanAlgebra B) (_ : Nontrivial B) (C : B → B → Prop),
+  ∃ (B : Type u) (_ : BooleanAlgebra B) (C : B → B → Prop),
     IsContact C ∧ GenInterpolation C ∧ Coherence C ∧ ∃ A : Set B, IsWRep C A
 
 section
@@ -115,21 +116,15 @@ theorem gia_coherence_iff :
     · intro x hx hx1
       exact (hC _ _).2 ⟨hx, fun h => hx1 (compl_eq_bot.1 h)⟩
 
-/-- Under (GIA) and (C6) there is no non-empty abstractive set (in any Boolean algebra). -/
-theorem no_nonempty_abstractive (h : IsContact C) (hG : GenInterpolation C) (h6 : Coherence C)
-    {A : Set B} (hA : IsAbstractive C A) : ¬ A.Nonempty := by
-  rintro ⟨a, ha⟩
-  obtain ⟨h0, h1, h2⟩ := hA
-  have key : ∀ c ∈ A, c = ⊤ → ∃ b ∈ A, b ≠ ⊤ := by
-    intro c hc hct
+/-- Under (GIA) and (C6) there is no abstractive set. -/
+theorem no_abstractive (h : IsContact C) (hG : GenInterpolation C) (h6 : Coherence C)
+    (A : Set B) : ¬ IsAbstractive C A := by
+  rintro ⟨⟨a, ha⟩, h0, h1, h2⟩
+  obtain ⟨b, hb, hbt⟩ : ∃ b ∈ A, b ≠ ⊤ := by
     by_contra hn
     push Not at hn
-    exact h2 ⟨c, fun hb => h0 (hb ▸ hc), fun y hy => by rw [hn y hy]; exact le_top⟩
-  obtain ⟨b, hb, hbt⟩ : ∃ b ∈ A, b ≠ ⊤ := by
-    by_cases hat : a = ⊤
-    · exact key a ha hat
-    · exact ⟨a, ha, hat⟩
-  refine h2 ⟨b, fun hb0 => h0 (hb0 ▸ hb), fun y hy => ?_⟩
+    exact h2 ⟨a, ha, fun y hy => by rw [hn a ha, hn y hy]⟩
+  refine h2 ⟨b, hb, fun y hy => ?_⟩
   rcases h1 b hb y hy with h3 | h3 | h3
   · exact h3.le
   · exact h3.le h
@@ -137,19 +132,20 @@ theorem no_nonempty_abstractive (h : IsContact C) (hG : GenInterpolation C) (h6 
     · exact absurd (h4 ▸ hy) h0
     · exact absurd h4 hbt
 
-/-- Under (GIA) and (C6) a non-trivial algebra has no abstractive set at all. -/
-theorem no_abstractive [Nontrivial B] (h : IsContact C) (hG : GenInterpolation C)
-    (h6 : Coherence C) (A : Set B) : ¬ IsAbstractive C A := by
-  intro hA
-  refine no_nonempty_abstractive h hG h6 hA ?_
-  by_contra hn
-  exact hA.2.2 ⟨⊤, top_ne_bot, fun y hy => absurd ⟨y, hy⟩ hn⟩
+theorem IsAbstractiveStrong.isAbstractive {A : Set B} (hA : IsAbstractiveStrong C A) :
+    IsAbstractive C A :=
+  ⟨hA.1, hA.2.1, hA.2.2.1, fun ⟨x, hx, hl⟩ => hA.2.2.2 ⟨x, fun h => hA.2.1 (h ▸ hx), hl⟩⟩
+
+/-- The same under the stronger reading of (A). -/
+theorem no_abstractiveStrong (h : IsContact C) (hG : GenInterpolation C) (h6 : Coherence C)
+    (A : Set B) : ¬ IsAbstractiveStrong C A :=
+  fun hA => no_abstractive h hG h6 A hA.isAbstractive
 
 end
 
 /-- The negative answer to Problem 6. -/
 theorem solution : ¬ Statement.{u} := by
-  rintro ⟨B, _, _, C, h, hG, h6, A, hA⟩
+  rintro ⟨B, _, C, h, hG, h6, A, hA⟩
   exact no_abstractive h hG h6 A hA.1
 
 /-- The algebra of finite and cofinite sets of natural numbers. -/
@@ -210,7 +206,7 @@ theorem gia_with_wrep : ∃ (B : Type) (_ : BooleanAlgebra B) (_ : Nontrivial B)
     have : (0 : ℕ) ∈ ((t 0 : FinCofin) : Set ℕ) := Set.mem_Ici.2 le_rfl
     rw [h1] at this
     exact this⟩⟩
-  refine ⟨FinCofin, inferInstance, hnt, C, hc, ?_, fun _ _ => Iff.rfl, Set.range t, ⟨?_, ?_, ?_⟩, ?_⟩
+  refine ⟨FinCofin, inferInstance, hnt, C, hc, ?_, fun _ _ => Iff.rfl, Set.range t, ⟨Set.range_nonempty t, ?_, ?_, ?_⟩, ?_⟩
   · intro x Y hY
     exact ⟨x, (hW _ _).2 le_rfl, hY⟩
   · rintro ⟨n, hn⟩
@@ -222,11 +218,10 @@ theorem gia_with_wrep : ∃ (B : Type) (_ : BooleanAlgebra B) (_ : Nontrivial B)
     rcases le_total m n with h | h
     · exact Or.inr (Or.inr ((hW _ _).2 (Set.Ici_subset_Ici.2 h)))
     · exact Or.inr (Or.inl ((hW _ _).2 (Set.Ici_subset_Ici.2 h)))
-  · rintro ⟨x, hx, hl⟩
-    refine hx ((hbot x).2 (Set.eq_empty_iff_forall_notMem.2 fun k hk => ?_))
-    have : k + 1 ≤ k := hl (t (k + 1)) ⟨_, rfl⟩ hk
+  · rintro ⟨x, ⟨m, rfl⟩, hl⟩
+    have : m + 1 ≤ m := hl (t (m + 1)) ⟨_, rfl⟩ (Set.mem_Ici.2 le_rfl)
     omega
-  · rintro D ⟨h0, h1, _⟩ hcov d hd
+  · rintro D ⟨_, h0, h1, _⟩ hcov d hd
     have hcof : (d : Set ℕ)ᶜ.Finite := by
       rcases d.2 with hf | hf
       · exfalso
