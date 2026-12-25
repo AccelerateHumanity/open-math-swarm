@@ -1,0 +1,44 @@
+{
+ "read": "Read all 20 statements in batch c042 (10 papers). Opened 6 papers: 2609.16702, 2601.19571 (Lei-Mueller, source of the Defect Conjecture), 2609.18522, 2609.28509, 2609.17478, 2612.14360 (checked as possible prior work). Left out without opening: 2609.16843 conj:except (ndesmo/leaning PR 184 already disproves it: the modulus is 8d-3), and the Kolyvagin, CFKRS, Jacquet-Rallis and TRZ statements (too hard or not pinned down).",
+ "candidates": [
+  {
+   "source_id": "2609.16702",
+   "label": "Defect Conjecture = Lei-Mueller Conjecture 7.11 (arXiv 2601.19571); catalogue id 2609.16702-01",
+   "title": "Iwasawa theory of (directed) Cayley graphs",
+   "url": "https://arxiv.org/abs/2609.16702",
+   "statement": "Defect Conjecture: let (X_m)_m be a constant Z_p-tower of strongly connected digraphs; then the defect is constant along the tower, i.e. delta(X_m) = delta(X) for all m. Definitions (Def. 2.8-2.13 of 2609.16702, Def. 7.1 and Sec. 7 of 2601.19571): X is a finite digraph, loops and multiple arcs allowed, with adjacency matrix A_X. A constant Z_p-tower uses the voltage assignment that sends every arc to one fixed element tau of Z_p (a topological generator, e.g. tau=1). X_m is the derived digraph with vertex set V(X) x Z/p^m, with one arc (v,g) -> (w, g+tau) for each arc v -> w of X. The defect is delta(Y) = a(Y) - b(Y), where a(Y) is the algebraic multiplicity of the eigenvalue 1 of A_Y (equivalently -ord_{u=1} Z_Y(u), with Z_Y(u) = det(I - u A_Y)^{-1}) and b(Y) = rank_Z coker(I - A_Y) is the geometric multiplicity of 1.",
+   "known": "Lei-Mueller (Lemma 7.9) prove delta(X_m) is nondecreasing and eventually constant, and constant for all m when p-1 > |V(X)|. Theorem 7.16 there proves it for supersingular isogeny graphs. 2609.16702 proves delta(X_m) = 0 for all m for Cayley digraphs of abelian groups, dihedral groups and certain groups Z/p semidirect Z/(p-1). Arbitrary digraphs with |V(X)| >= p-1 are not covered.",
+   "why": "OUR TEST DISPROVES IT; the proof is a one-page argument. A_{X_m} = A_X (x) P, with P the cyclic permutation matrix of order p^m. P is diagonalisable, so A_{X_m} is similar to the direct sum of zeta*A_X over zeta in mu_{p^m}. Hence delta(X_m) is the sum over zeta in mu_{p^m} of delta_{zeta^{-1}}(A_X), where delta_mu means algebraic minus geometric multiplicity of the eigenvalue mu. The defect therefore jumps whenever A_X has a nontrivial Jordan block at a nontrivial p-power root of unity. Counterexample for p=2, tau=1: the simple digraph on 4 vertices with A = [[0,0,0,1],[0,0,0,1],[1,1,0,1],[1,1,1,0]]. It is strongly connected and aperiodic, so every layer is strongly connected. Its characteristic polynomial is x(x-2)(x+1)^2 and rank(A+I)=3, so there is a Jordan block at -1. Exact sympy computation on the explicit derived graphs gives (a,b,delta) = (0,0,0) for m=0 and (2,1,1) for m=1,2,3. Smith forms of I-A_{X_m}: diag(...,4); (...,2,0); (...,20,0); (...,680,0). A multigraph example on 3 vertices, A=[[0,0,1],[1,0,1],[1,2,0]] with charpoly (x-2)(x+1)^2, also gives delta 0,1,1,1. For p=3, A=[[0,0,1,1,0],[1,0,0,0,1],[0,1,0,1,0],[1,1,0,0,0],[1,0,0,1,0]] (charpoly (x-2)(x^2+x+1)^2) gives delta = 0,2,2 for m=0,1,2, with all layers strongly connected. The Lean side is a decidable finite check: build the explicit 4x4 and 8x8 integer matrices, compute rank(I-A) over Q, and certify the multiplicity of the root 1 by factoring the characteristic polynomial. Scripts: work/p07/scratch/c042/defect.py, defect2.py, defect3.py, defect_tower.py.",
+   "status_check": "prior.py on 2609.16702 and 2601.19571: no tracker hits. The GitHub search half could not run (API rate limit), so GitHub is NOT fully checked. The batch lists the-omega-institute/trureturing issue 26521 (open, 2026-11-04), a preregistration to refute exactly this conjecture. I could not read it (repo not enabled, gh 403), so somebody may already have this counterexample; check that issue first. WebSearch (3 phrasings) found no counterexample. arXiv 2612.14360 (Bowen-Franks Iwasawa formulas, Dec 2026) cites the defect but only assumes delta=0 and does not address the conjecture. 2609.16702v2 still calls it open. Zenodo, the Palomar registry and Semantic Scholar were blocked.",
+   "tractability": 9,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2609.28509",
+   "label": "Conjecture 7.3 (conj:dual-quadratic); catalogue id 2609.28509-03",
+   "title": "Rank-two Nahm sums, modularity obstructions, and the McKay--Thompson series T_{31A}",
+   "url": "https://arxiv.org/abs/2609.28509",
+   "statement": "Let F^vee_{a,b} be the rank-two Nahm sums for the dual quadratic datum A^{-1}D of the paper (quadratic form (1/2)(r,s)A^{-1}D(r,s)^T, positive definite; linear shifts (a,b)). Put S*(tau) = q^{-1}F^vee_{0,0}(q) + q^{12/5}F^vee_{-13/5,93/5}(q) - q^{2/5}F^vee_{3/5,62/5}(q) (eq. 7.2), with q^c = e^{2 pi i c tau}. Split it uniquely as S* = S_0 + S_2 + S_3 with S_j in q^{j/5}Z((q)) (eq. 7.3). Initial terms: S_0 = q^{-1}+1+q+3q^2+..., S_2 = 2q^{7/5}+4q^{12/5}+..., S_3 = 2q^{-2/5}+2q^{3/5}+.... Let T_{31A} = q^{-1}U(1,31)^3, with U(1,31) = H(q)G(q^{31}) - q^6 G(q)H(q^{31}), where G and H are the Rogers-Ramanujan functions sum q^{n^2}/(q;q)_n and sum q^{n^2+n}/(q;q)_n. Conjecture: S_0(tau)^2 + S_2(tau)S_3(tau) + 4 = (T_{31A}(tau)+1)^2.",
+   "known": "Exact coefficient check through q^519. The Fricke law (Conj. 7.1) was checked numerically. The icosahedral matrix relations and the formula T_{31A} = q^{-1}U(1,31)^3 are proved in the paper. The matrix A and the exact Nahm-sum definition (eq. 1.2) must be taken from Sec. 1-2 of the paper.",
+   "why": "If S_0, S_2, S_3 can be written as theta quotients or Hecke-type theta series, both sides become modular functions on Gamma_0(155) or similar, and a Sturm-bound check settles the identity. The paper already has 519 coefficients, likely more than enough. First attack: use the denominator steps (1,31) to rewrite each dual Nahm sum as an indefinite theta series by the Andrews/Bailey-pair or constant-term method, then compare with Fricke-eigen combinations. Not tested by us.",
+   "status_check": "The batch lists open-math-agents PRs 191366 and 236392 (merged, 'arxiv-2609.28509.R1.H1/H2') and PR 300424 (open, R1.H3). Their content is unknown because GitHub search was rate-limited. Someone may have partial results on this paper; check those files before working on it. No web search done for this one.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.18522",
+   "label": "Conjecture 5 (conj:per) and Conjecture 9 (conj:pre); catalogue ids 2609.18522-02/-03",
+   "title": "Periodicity conjectures for all 2-sumfree sequences",
+   "url": "https://arxiv.org/abs/2609.18522",
+   "statement": "For integers g > f >= 1, the strict greedy 2-sumfree sequence S_{f,g} has s_0=f, s_1=g. Each later term is the smallest integer greater than the previous term that is not a sum of two distinct earlier terms. Conjecture 5: for all f, d=g-f >= 1, S_{f,g} is ultimately periodic (its difference sequence is eventually periodic), and the least period length P(d,f) equals L_f(d), the explicit piecewise function of Definition 3. Conjecture 9: the preperiod length of the difference sequence equals K_r(d,f) (Definition 8, with r = d mod 2f in {1..2f}).",
+   "known": "Proved for g <= 2f-1 (Thm 12, from [1]) and for g = 2f (Thm 14). Checked by computer: period and preperiod for f, d <= 250; period for f, d <= 500. Theorem 15 turns ultimate periodicity of a single sequence into a finite check.",
+   "why": "We extended the check beyond the paper's range with our own C++ bitset program, work/p07/scratch/c042/sumfree2.cpp. For f=3..8 the period matches L_f(d) for all d in 501..~900, and for f=9..40 for all d in 501..640: 0 mismatches in about 5900 cases. The preperiod formulas K_r for f=2,3,4 also matched every computed d, including the quadratic class: f=3, d=995 has preperiod 288090 = K_5(165,3). For f=1, odd d gives period d+4. No counterexample, so a disproof looks unlikely. A proof of the whole conjecture is out of reach in a day. A full single-f result, e.g. f=1 for all d by block induction as ndesmo/leaning did for 3-sumfree S_{1,d-1,2d-1}, is plausible but settles only a special case. One discrepancy to report: Definition 3 as printed gives L_4(7)=9 (the 'subtract k' correction for f<=4), but Example 6 and the data give 10.",
+   "status_check": "The batch lists only a daily-paper digest issue and an unrelated PR. prior.py was not run for this paper; the GitHub search budget was exhausted.",
+   "tractability": 1,
+   "interest": 3,
+   "lean_difficulty": 7
+  }
+ ]
+}
