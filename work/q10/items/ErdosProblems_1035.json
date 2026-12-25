@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1035.lean",
+   "target": "Erdos1035.erdos_1035",
+   "verdict": "solved_in_literature",
+   "tractability": 2,
+   "confidence": 0.98,
+   "lean_status": "none",
+   "summary": "Settled positively by Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer, 'Spanning hypercubes in graphs of high minimum degree' (12 Dec 2026, github.com/Ghuffy1/erdos-1035): c = 1/(2*10^250) works for every n, which is exactly the formal statement (equal vertex counts make the contained copy spanning). I read the whole paper proof from its TeX source and rederived every step by hand: the exchange argument for r <= 10^130, the bipartite reduction, the fixed family of Hall tests, the joint-moment tail lemma, the shared samples, the column laws, the heights, the greedy-plus-switching random permutation, the score bounds and the final matching. I found no gap. A script also evaluated about 35 of the parameter inequalities at six sample values of n from 10^130 to 10^300, at every level, with no failure. By reading only, I confirmed that the final theorem in their Erdos1035.lean has the target's text and the same hypercube definition; a text search found no sorry, added axiom, native_decide, macro or custom notation there, and the file's SHA-256 matches their list. A second Lean development of the same argument is in 1337isnot1337/solved-conjectures (SpanningCubeMain.lean, theorem spanning_hypercube), whose author also has an earlier strategy note and a contemporaneous written proof by a different method (not checked). Caveats: I did not compile either Lean project, so the claim that they build rests on the authors' logs; I found no refereed review. Not opened: erdosproblems.com, Erdos's 1993 paper, Palomar, Zenodo, Goldbach (lists a module for this problem); GitHub issue searches were rate limited. Nothing here is a new theorem.",
+   "references": [
+    "https://github.com/Ghuffy1/erdos-1035/blob/a02763479f438d594f013702d746c251490cf29b/paper/Spanning_Hypercubes.pdf",
+    "https://github.com/Ghuffy1/erdos-1035/blob/a02763479f438d594f013702d746c251490cf29b/Erdos1035.lean",
+    "https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-1035-spanning-hypercube/FORMALIZATION.md"
+   ],
+   "next_step": "Compile Erdos1035.lean in an isolated environment, compare it with the Formal Conjectures statement, and propose upstream that the tag be changed to solved with credit to the authors.",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/ErdosProblems/1035.md"
+  }
+ ]
+}
