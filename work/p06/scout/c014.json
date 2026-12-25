@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 37 (catalogue 2611.21947-37), with Problem 35 (2611.21947-35)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Problem 37: Is vr(P,T) = max_{C in C^n} vr(P,C)? Problem 35: What is the optimal constant in (66) [every C in C^3 lies in a parallelepiped P' with vol(P') <= 3 sqrt2 vol(C)]? Is it equal to 3? Equivalently, do we have max_{C in C^3} vr(P,C) = 3^{1/3}? Here C^n is the set of convex bodies in R^n, P a parallelotope, T an n-simplex, and vr(K,L)=inf (vol K/vol a(L))^{1/n} over affine a with a(L) ⊂ K, so vr(P,C)^n is the least volume of a parallelotope containing C divided by vol C.",
+   "known": "n=2: the maximum is 2, attained by the triangle. n=3: 3 <= constant <= 3 sqrt2 = 4.243 (Makeev); vr(P,T)^3 = 3.",
+   "why": "Our computation gives a counterexample for n=3, answering NO to Problem 37 and to 'is it 3?': C = conv{(0,0,0),(2,0,0),(0,2,0),(0,0,2),(1,-1,0),(0,-1,1)} has volume 7/3, every circumscribed parallelepiped has volume >= 8, ratio 24/7 = 3.4286 > 3. Check: vr(P,C)^{-3} = vol(C) * max|det(u1,u2,u3)| over functionals u_i of width <= 1 on C; |det| is convex in each u_i, so the maximum is at vertices of (C-C)^polar. Exact rational enumeration over all normals spanned by two vertex differences gives max|det| = 1/8. Independent numerical minimisation over all triples (300 starts) reached 3.42857 and no lower; 2 million random triples gave >= 3.4987. Scripts in work/p06/scratch/c014: check247.py (certificate), vr3.py and vr3b.py (search). First step: write the short proof and the Lean certificate (finite vertex check). The optimal constant stays open: 264 random climbs all stopped at or below 24/7, so 24/7 is a natural conjecture. For n=4 a short non-exhaustive search found nothing above the simplex value 8.",
+   "status_check": "Searched minimal volume parallelepiped, Makeev, Radziszewski, 24/7: found Makeev's 3 sqrt2 and no counterexample. Radziszewski's and Makeev's original papers were not opened; check them for this example. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 43 (catalogue 2611.21947-43)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "C^n = convex bodies (compact, convex, nonempty interior) in E^n, M^n = centrally symmetric ones. d_BM(C,D)=inf{lambda: D ⊂ a(C) ⊂ h_lambda(D)}, a affine, h_lambda a homothety of positive ratio lambda. Projective distance (82): d_pi(C,D)=inf{lambda: Phi(D) ⊂ Psi(C) ⊂ h_lambda(Phi(D))} over projective maps Phi,Psi with Phi(D) ⊂ E^n (each defined on the whole body it is applied to) and homotheties h_lambda of positive ratio lambda. Question: If C, D in M^n, is d_pi(C,D) = d_BM(C,D)?",
+   "known": "Trivially d_pi <= d_BM. The author says d_pi has not been studied in depth, if at all.",
+   "why": "Looks false for an elementary reason. Put a vertex of a polygon at 0 with its edges along the axes and apply Psi_eps(x)=x/(eps+x1+x2): the images converge to the triangle conv(0,e1,e2). So for ANY two polygons both tend to the same triangle and d_pi=1, while d_BM(square, regular hexagon)=3/2 (known). For n>=3 blow up along a flag of faces: any two polytopes have d_pi=1, e.g. cube and cross-polytope. Numerically the square and hexagon images are within factor 1+eps of the triangle for eps=0.1, 0.01, 0.001 (flat.py). For Lean, n=2 needs only the explicit maps plus d_BM(square,hexagon)>1, which follows from attainment and affine inequivalence. The author may have intended a less degenerate definition; the literal one is settled by this.",
+   "status_check": "Searched projective Banach-Mazur distance, Benzecri orbit closure, distance between cones: nothing on these questions. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 44 (catalogue 2611.21947-44)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "C^n = convex bodies (compact, convex, nonempty interior) in E^n, M^n = centrally symmetric ones. d_BM(C,D)=inf{lambda: D ⊂ a(C) ⊂ h_lambda(D)}, a affine, h_lambda a homothety of positive ratio lambda. Projective distance (82): d_pi(C,D)=inf{lambda: Phi(D) ⊂ Psi(C) ⊂ h_lambda(Phi(D))} over projective maps Phi,Psi with Phi(D) ⊂ E^n (each defined on the whole body it is applied to) and homotheties h_lambda of positive ratio lambda. Question: For C, D in C^n, is the infimum in (82) always attained?",
+   "known": "Nothing stated in the paper; for d_BM the infimum is attained by compactness.",
+   "why": "Looks false for n>=2 by the same blow-up: C = square, D = triangle. Quadrangles with one tiny cut corner converge to a triangle, so d_pi=1, but value 1 attained would make a projective image of a square a triangle. Second family: a smooth strictly convex non-ellipsoid against the ball (Benzecri: the projective orbit closure contains the ellipsoid). Lean: explicit rational maps in R^2 and a count of extreme points. Best written up together with Problem 43.",
+   "status_check": "Same searches as Problem 43: nothing found. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 52, first question (catalogue 2611.21947-52)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Does there exist a sequence k_n -> infinity such that if C in C^n verifies d_BM(C,B) = Omega(n), then there is C', a k_n-dimensional affine image of C, such that d_BM(C',T^{k_n}) = O(1)? Is it possible to have k_n = Omega(n)? (C^n: convex bodies in R^n; B: Euclidean ball; T^k: k-dimensional simplex; d_BM: Banach-Mazur distance with affine maps and positive homotheties.)",
+   "known": "Theorem 53 of the paper: d_BM(K,B) <= sqrt(n as(K)), as = Minkowski asymmetry. Symmetric analogue with k ~ log n (Theorem 55). Stability only when the distance is within a constant of n (Theorem 52).",
+   "why": "I have a sketch (not checked by anyone) giving YES with k_n >= c(alpha) sqrt n. d_BM(C,B)>=alpha n gives s=as(C)>=alpha^2 n. Contact data of -C in sC: m+1<=n+1 functionals f_i<=1 on C, sum lambda_i f_i=0, sum lambda_i=1, points x_i in C with f_i(x_i)=-s, hence lambda_i<=1/(s+1). The barycentric coordinates lambda_i(1-f_i) map C into a simplex, and x_j has weight p_jj=lambda_j(1+s)>=c at vertex j for at least cn indices j. Rows of (p_jk) sum to 1, so the graph {p_jk > eps/k} has out-degree <= k/eps, and a Turan argument gives k+1 ~ sqrt n indices with all off-diagonal entries <= eps/k. Projecting to those coordinates gives diagonally dominant points whose hull contains a homothet rho T^k with rho=rho(alpha), while the image lies in T^k. First step: write the matrix-inverse estimate carefully. k_n=Omega(n) remains open: this extraction seems to stop at sqrt n.",
+   "status_check": "Searched large asymmetry, projection close to simplex, proportional dimension; grepped arXiv:2607.27041 (stability near the simplex) for projections: it did not show such a result, though I did not read it in full. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 7.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 50, second form (catalogue 2611.21947-50)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "If K in M^3 and d_BM(K,B) >= sqrt3 - eps, does it follow that min{d_BM(K,B_1^3), d_BM(K,B_infty^3)} - 1 = O(eps), or at least O(eps^alpha) for some (universal) alpha in (0,1)? (M^3: centrally symmetric convex bodies in R^3; B: Euclidean ball; B_1^3: octahedron; B_infty^3: cube.)",
+   "known": "Equality case known: only parallelepipeds and octahedra (Grundbacher-Kobos). n=2 has a linear stability result. For n>=4 there are infinitely many maximizers.",
+   "why": "The O(eps^alpha) form should follow from Helly plus semialgebraic geometry (sketch, unchecked). d_BM(K,B)^2 = inf over positive definite A of max_{x in K}<Ax,x> * max_{u in K polar}<A^{-1}u,u>. Both sublevel conditions are convex in A, which lives in a 6-dimensional space, so by Helly 7 points x_j, u_i already certify the bound. With K in John position these range over a compact semialgebraic set. The worst distance to the extremal bodies, as a function of eps, is semialgebraic and tends to 0 by compactness and the equality theorem, hence is O(eps^alpha) by Puiseux. Care needed: bodies squeezed between two extremal certificates must coincide. The linear rate needs an explicit first-order analysis at the cube and the octahedron and is less certain.",
+   "status_check": "Searches show Grundbacher-Kobos (arXiv:2407.08829) with stability only in the plane, and arXiv:2607.27041 whose introduction again mentions stability only for n=2 in the symmetric case (text grepped, not read in full). No n=3 result found. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 7,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 38 (catalogue 2611.21947-38, simplex-nonH)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "If M is either the parallelotope or the cross-polytope, derive reasonable estimates for d^ctr_BM(T,M) and d^cen_BM(T,M) for the dimensions n such that n+1 is not a Hadamard number, possibly appealing to the relative ubiquity of Hadamard numbers in the spirit of Theorem 27. Here T is an n-simplex, d^ctr_BM(C,M)=inf{lambda: M ⊂ a(C) ⊂ h_lambda(M)} with h_lambda centred at the centre of M, d^cen_BM is the same infimum with all centroids required to coincide, and a Hadamard number is the order of a +-1 matrix with orthogonal rows.",
+   "known": "Both equal n if n+1 is a Hadamard number (Theorem 28); always >= n; d^ctr <= 2n-1.",
+   "why": "Concrete target: n <= d^ctr <= d^cen <= n + O(n^{2/3}). An N x N orthogonal matrix (N=n+1) with first column constant and entries <= (1+delta)/sqrt N gives a simplex in the cube with centroid 0 and d^cen <= (1+O(delta))n. Take a Hadamard matrix of order h=N+d, delete d rows and columns, take the polar orthogonal factor: it differs from A/sqrt h by a rank-d term with entries <= d/h, and a plane rotation fixes the constant column, so delta=O(d/sqrt N). Hadamard gaps d=O(n^{1/6}) (Livinskyi, as cited by Brent-Osborn) give the bound; the cross-polytope follows by polarity. Numerics (flat.py), h=1024: ratio to n is 1.030, 1.042, 1.137 for d=1,2,5, shrinking as h grows, as predicted. The wording is open-ended, so 'settled' is a matter of judgement.",
+   "status_check": "Searched near-flat orthogonal matrices with simplex/parallelotope distance: nothing. The Livinskyi gap bound was seen only in a search extract; open the source. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 7.5,
+   "interest": 4,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 36 (catalogue 2611.21947-36)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Find an upper bound for vr(P,T) when n+1 is not a Hadamard number, which nearly matches the delta(n)^{-1/n}, for example in the spirit of Theorem 27. At the very least, show that vr(P,T) ~ delta(n)^{-1/n}. Here vr(P,T)^n is the least volume of a parallelotope containing an n-simplex T divided by vol T, and delta(n) = (n+1)^{(n+1)/2}/(2^n n!) is Hadamard's bound, an equality iff n+1 is a Hadamard number.",
+   "known": "vr(P,T)^n = 2^n n!/g_{n+1}, g_m the largest determinant of an m x m +-1 matrix.",
+   "why": "The asymptotic claim has a self-contained proof: averaging over random off-diagonal blocks gives g_{a+b} >= g_a g_b; Hadamard orders 2^a 12^b have consecutive ratios tending to 1; so with m=h+d, d=o(m), the loss in g_m^{1/m}/sqrt m tends to 0. This suits Lean. Quantitatively, known determinant bounds (Brent-Osborn) with Hadamard gaps O(n^{1/6}) should give vr(P,T) = delta(n)^{-1/n}(1+O(n^{-5/6})). Caveat: this is essentially a corollary of existing literature, so novelty is low.",
+   "status_check": "Search extracts from Brent-Osborn papers (e.g. arXiv:1211.3248) show strong lower bounds on maximal determinants in all orders, which appear to imply the statement, but none was seen to state it as a volume ratio. Treat it as known in substance. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 45 (catalogue 2611.21947-45, proj-diam)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "C^n = convex bodies (compact, convex, nonempty interior) in E^n, M^n = centrally symmetric ones. d_BM(C,D)=inf{lambda: D ⊂ a(C) ⊂ h_lambda(D)}, a affine, h_lambda a homothety of positive ratio lambda. Projective distance (82): d_pi(C,D)=inf{lambda: Phi(D) ⊂ Psi(C) ⊂ h_lambda(Phi(D))} over projective maps Phi,Psi with Phi(D) ⊂ E^n (each defined on the whole body it is applied to) and homotheties h_lambda of positive ratio lambda. Question: What is sup_{C,D in C^2} d_pi(C,D)? What are the extremal sets (assuming the supremum is attained)? What about the same questions for higher dimensions?",
+   "known": "Nothing in the paper beyond d_pi <= d_BM.",
+   "why": "Lower bound: projective images of triangles and ellipses are triangles and ellipses, so d_pi(T,B)=d_BM(T,B)=n and the supremum is >= n, i.e. >= 2 in the plane. Conjecture: exactly 2 for n=2. By blow-up all polygons are at d_pi=1 from each other and from T, and bodies with a boundary point of positive curvature are at d_pi=1 from the disc. If each of C and D degenerates to T or to the disc, then d_pi <= 2. The hard remaining case is bodies whose projective orbit closure contains neither (e.g. non-elliptic divisible convex domains, whose orbits are closed). First attack: find for such C a projective image that is nearly symmetric and use d_BM(M,D) <= n for M symmetric.",
+   "status_check": "Same searches as Problem 43: nothing found. Lookup limits: prior.py found nothing in the trackers and only one unrelated GitHub item naming the paper (open-math-agents PR 329898, listed there as a proposal on the P_lambda problem; title only seen). Nearly all GitHub content searches failed on API rate limits, and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat the GitHub search before investing. Web results were extracts only, except where stated.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "20 statements, all from one paper (arXiv:2611.21947); read the relevant sections of its text for all of them. Also fetched 2607.27041 (grepped only) and 2612.13590 (fetched, not read). No PDF pages viewed."
+}

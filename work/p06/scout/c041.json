@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2607.09624",
+   "label": "Conjecture 2 (catalogue 2607.09624-01)",
+   "title": "The maximum number of odd cycles in planar graphs forbidding shorter odd cycles",
+   "url": "https://arxiv.org/abs/2607.09624",
+   "statement": "For k >= 3, the maximum number of induced copies of C_{2k+1} in a planar graph on n vertices is h_k(n). This value can be attained by evenly blowing up k pairwise non-adjacent vertices in a C_{2k+1}. [Here h_k(n) = max{x_1 x_2 ... x_k : x_1+...+x_k = n-k-1, each x_i a positive integer}; graphs are finite and simple; blowing up a vertex replaces it by an independent set of copies with the same neighbours.]",
+   "known": "Paper: true if G has no C_3, C_5, ..., C_{2k-1}. Same conjecture for n sufficiently large as the odd case of Conjecture 3 in Savery, arXiv:2108.00526; Ghosh-Gyori-Janzer-Paulos-Salia-Zamora arXiv:2004.01162 only say that (n/k)^k+o(n^k) remains possible. C_5 and C_6 are solved exactly for large n.",
+   "why": "FALSE for every k >= 3 and all large n in the residue class checked below; explicit construction found here (hand proof below, counts confirmed by computer). Take the blow-up of C_{2k+1} with hubs H_0,...,H_k, classes V_1,...,V_k of size m (V_i joined to H_{i-1} and H_i) and the edge H_0H_k. Add one vertex w adjacent to H_0, H_k, one outer vertex y in V_1 and one outer vertex z in V_k (all four on one face, so the graph stays planar). Besides the m^k old cycles there are the induced (2k+1)-cycles through z,w,H_0,y' with y' in V_1 minus y (avoiding H_k), and symmetrically through y,w,H_k: together 2(m-1)m^{k-2} new ones. So n = km+k+2 has m^k+2(m-1)m^{k-2} > m^k+m^{k-1} = h_k(n) for m >= 3. A second such vertex on the other side of H_0H_k gains again. Checked by direct counting with a planarity test for k=3,4,5: e.g. k=3: n=14: 39 > 36, n=17: 88 > 80, n=24: 336 > 294, n=30: 736 > 648; k=4: n=18: 117 > 108; k=5: n=22: 351 > 324. Smallest example found: a cubic planar graph on 10 vertices with 10 induced 7-cycles while h_3(10)=8 (checked independently over all 7-subsets with networkx): edges 12 23 14 34 45 06 26 37 67 08 58 78 09 19 59. Annealing also gave 120 against 64 at n=16. To do: write the unbalanced case for all n (add w next to the two largest classes), remark that the leading term (n/k)^k is not affected, optionally look for the true second-order term. Lean: the 10-vertex graph refutes the all-n statement, but planarity needs a certificate; the large-n statement needs the family. Scripts: work/p06/scratch/c041/family.py, ind.cpp, planar.py.",
+   "status_check": "prior.py: no tracker and no repository names the paper; issue search rate limited. Three web searches (content, authors, 'counterexample', 'better construction') show only the paper and the older papers of Savery and Ghosh et al. Read the relevant passages of 2607.09624, 2108.00526, 2110.07319, 2004.01162 and 2604.25829: no correction or better construction there. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2608.14987",
+   "label": "Conjecture 4.1 (catalogue 2608.14987-01)",
+   "title": "Extending the Bipartite Parking Space",
+   "url": "https://arxiv.org/abs/2608.14987",
+   "statement": "For any simple graph G with a distinguished vertex v, Res^{aut(G)}_{aut_v(G)}(Slim_G) is isomorphic to Park_G as an aut_v(G)-representation. [G is connected with vertex set [n+1], v = n+1; aut_v(G) is the stabiliser of v in aut(G). For S subset of V(G) and s in S let d_S(s) be the number of edges from s to vertices outside S. A G-parking function is (a_1,...,a_n) in Z_{>=0}^n such that every nonempty S subset of V(G)\\{v} contains s with a_s < d_S(s). Park_G = C[x_1,...,x_n]/<prod_{s in S} x_s^{d_S(s)}>, with basis the monomials x^a, a a G-parking function, permuted by aut_v(G). H subset of E(G) is slim if G minus the edges H is connected; p(H) = product over edges ij in H, i<j, of (x_i-x_j); Slim_G is the span of all p(H), H slim, in C[x_1,...,x_{n+1}], with aut(G) permuting the variables.]",
+   "known": "Known for K_{n+1} (Berget-Rhoades 2014) and K_{n,m} (this paper, by a new partial order on lattice paths), trees, cycles, and many small graphs by computer. The paper asks for orbit representatives and a partial order for general G.",
+   "why": "It appears to follow in a few lines from Theorem 3.1 of Postnikov-Shapiro (math/0301110, the very paper cited): the monomials x^b, b a G-parking function, are ALSO a basis of B_G = C[x_1..x_n]/<(sum_{i in I} x_i)^{D_I} : I nonempty subset of [n]>, D_I = number of edges leaving I. aut_v(G) permutes the variables, preserves this ideal and permutes that basis, so B_G is the permutation module Park_G. And Slim_G is the Macaulay inverse system of B_G: for slim H the product p(H) contains at most D_I - 1 edges of the cut of I, and only these are moved by sum_{i in I} d/dx_i, so its D_I-th power kills p(H); setting x_v=0 is injective on Slim_G (translation invariance) and dim Slim_G = number of spanning trees = dim B_G, so Slim_G is the whole graded dual of B_G. The pairing is aut_v(G)-equivariant and permutation modules are self-dual. This even gives a graded isomorphism, also for multigraphs. Theorem 3.1 was read in the source. Trace comparison over F_1000003 agrees for all roots and all automorphisms fixing them on the 40 connected graphs with 3 to 6 vertices and at most 6 edges (slim.py). To do: write the duality carefully; in Lean either assume Theorem 3.1 or prove it (main work).",
+   "status_check": "prior.py: no tracker, repository or issue names the paper; the one GitHub hit (graph parking functions, open-math-agents) concerns another question judging by its title. Two web searches (Postnikov-Shapiro algebra, equivariant, Slim_G, Woodruff) show no proof. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 9.3,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2607.16690",
+   "label": "Conjecture 8.2 (catalogue 2607.16690-01)",
+   "title": "Euler's partition theorem and lecture hall partition theorem",
+   "url": "https://arxiv.org/abs/2607.16690",
+   "statement": "Suppose that lambda is an odd partition where the largest part occurs exactly r times. If pi = phi(lambda), then r = r_pi. [phi: group the parts of an odd partition from the largest down into blocks (t^a,(t-2)^b), a>=1, b>=0, taking t-2 into the block of t whenever it occurs; a block has weight 1 if it consists of 1's only, else 2; b_o is the sum of the weights. tau replaces in each block one part t by t-2 (removes a 1 if t=1). Iterating tau until nothing is left gives s=(b_o(lambda), b_o(tau(lambda)), ...), and pi_i is the number of entries of s that are >= i; pi has distinct parts. For pi=(pi_1>...>pi_k>0), pi_{k+1}=0, m_j=pi_j-pi_{j+1}, the lecture hall length is l_h=max_j(ceil(pi_j/m_j)+j-1). Among the j attaining the maximum write pi_j=(l_h-j)m_j+r_j with 1<=r_j<=m_j; the lecture hall position is the smallest j with r_j maximal, and r_pi is that r_j, so r_pi = pi_j mod m_j in {1,...,m_j}.]",
+   "known": "Paper: phi is a bijection and l_h(pi)=(largest part of lambda + 1)/2 (Theorem 1.8, Sections 6-7); numerical evidence for the conjecture; the authors expect their techniques to work but could not finish.",
+   "why": "True in all tests here: all 16856 odd partitions of n <= 45 (lh.py; the tie rule 'largest r_j' is needed, first or last tight j fails) and 20000 random large ones with up to 9 different parts (lh2.py). Attack: together with Theorem 1.8 the claim says that the pair (largest part, multiplicity) of lambda is the lexicographic maximum over j of (ceil(pi_j/m_j)+j-1, r_j). Read the inverse map as a process that adds weights 1^{m_1} 2^{m_2} ... k^{m_k} and prove by induction over the weights a monotone formula for (largest part, multiplicity), i.e. a max-plus recursion; possibly prove a stronger statement for all large parts at once. Finite combinatorics, good for Lean.",
+   "status_check": "Web search on lecture hall length, bijection and multiplicity finds only the paper. prior.py for it was interrupted before it answered, and a direct GitHub search was refused by the rate limit: must be repeated. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 5.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2608.15398",
+   "label": "Conjecture 5.1 (catalogue 2608.15398-01)",
+   "title": "On the Laplacian spectral gap of generalized pancake graphs",
+   "url": "https://arxiv.org/abs/2608.15398",
+   "statement": "psi_{m,n} = beta_{m,n} if and only if (i) m=6 and n>=7, or (ii) 2<=m<=5 and n>=2. [m,n>=2. On words (c_1 pi_1,...,c_n pi_n), pi in S_n, c_j in Z_m, the generalized prefix reversal r_i^{+-} (1<=i<=n) reverses the first i entries and adds +-1 to their colours. P(m,n) is the Cayley graph of Z_m wr S_n for these generators; psi_{m,n} is the spectral gap of its unnormalized Laplacian and beta_{m,n} that of the Schreier graph on Z_m x [n] recording colour and position of one symbol.]",
+   "known": "Paper: min(psi_{m,n-1},beta_{m,n}) <= psi_{m,n} <= beta_{m,n}; psi_{6,2}=1 < beta_{6,2}=4-2 sqrt 2 (Gu), which refutes equality for all m (Conjecture 2 of Greaves-Zhu 2509.09425); conjecture from numerical experiments.",
+   "why": "Structure found here: beta_{m,n} is 2 times the minimum over k != 0 of the least eigenvalue of D-cos(2 pi k/m)H, D=diag(1..n), H_{jl}=1 iff j+l>=n+1 (half of it for m=2; the colour 0 block gives 2). The competitor is the two-symbol block with colour characters (1,-1), because neighbouring symbols cancel their colours. It explains the conjecture: for m=6 it is below beta for n<=6 (1.0000 < 1.1716 at n=2, 1.5814 < 1.5845 at n=6) and above for n=8 to 50; for m<=5 and n<=7 no two-symbol block is below beta; for m=7,8 it stays below up to n=150 (m=7: 1.98565 < 1.98884). Extrapolated: n(2-pair gap) -> 2c(1+c), c=cos(2 pi/m), and n(2-beta) -> 2 max_k cos^2(2 pi k/m), and 2c(1+c) is larger exactly for m>=7. Three- and four-symbol blocks tested are above 2 as soon as n>=6 for m=6,7. First target: the strict half (m>=7, all n) by an explicit test vector on adjacent pairs plus a lower bound for beta and a finite check. Second half: show that blocks with >=3 symbols have gap >=2 (induction by restriction to n-1, base by computer) and that the pair block is >= beta for m<=5 and m=6, n>=7. beta increases with n, so the semi-recursive inequality alone does not give equality. The full 'iff' is hard; the strict half alone looks better than even. Scripts pan.py, pan2.py, pan3.py.",
+   "status_check": "prior.py: no tracker names the paper, GitHub part rate limited. Web search on pancake spectral gap, coset Schreier graph, Greaves-Zhu, Blanco-Buehrle finds only 2509.09425, 2603.10406 and this paper; nothing on Conjecture 5.1. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 3.5,
+   "interest": 4.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2608.15005",
+   "label": "Conjecture 7.1 (catalogue 2608.15005-01)",
+   "title": "Spanning Structures in Multipartite Graph Traversals",
+   "url": "https://arxiv.org/abs/2608.15005",
+   "statement": "pi_{K_{r,r}}(T_{2r}) = 1/2 for all r >= 1. [A K_{r,r}-partite graph G has nonempty finite parts L_1..L_r,R_1..R_r and edges only between some L_i and some R_j; d(L_i,R_j)=e(L_i,R_j)/(|L_i||R_j|). A traversal is the subgraph induced by one vertex from each part. The conjecture: if all d(L_i,R_j) > 1/2 then some traversal is connected (contains a spanning tree on its 2r vertices), and 1/2 is best possible.]",
+   "known": "Lower bound 1/2 from Badakhshian-Falgas-Ravry-Sharifzadeh. The paper gives short arguments for r=2,3 and the limit as r tends to infinity; Theorem 1.3 proves it for every r > 7000 (constant not optimized). The case r=1 is degenerate as worded.",
+   "why": "Only thought about, not computed. Attack: average to get l in L_1 and r' in R_1 whose densities to the other side sum to more than r/2, so each has neighbours in more than half of the parts; join the two neighbourhoods by the paper's Lemma 2.3; then attach the remaining parts. The obstacle is attaching parts in which l or r' has no neighbour. Alternatively make the large-r argument quantitative to bring 7000 down and treat small r (r=4 first) by a flag-algebra or LP search on weighted vertex types, which would also reveal a counterexample. A proof for r=4 or 5 alone would be progress.",
+   "status_check": "prior.py: no tracker names the paper, no issue on multipartite traversal, part of the queries rate limited. Web search shows only this paper and arXiv:2305.05713. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 3,
+   "interest": 4.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2608.12531",
+   "label": "Conjecture 4.9 (catalogue 2608.12531-02)",
+   "title": "An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture",
+   "url": "https://arxiv.org/abs/2608.12531",
+   "statement": "For every numerical semigroup S != N, t(S) <= e(S) - 1 + sigma(S). [S contains 0, is closed under addition and has finite complement; e is the number of minimal generators; F the largest gap; PF(S) the set of integers x not in S with x+s in S for all nonzero s in S; t=|PF(S)|; sigma(S) = sum over f in PF(S) of |S intersected with (f,F]|.]",
+   "known": "Paper: true for genus <= 35; proved with Xi(S) or Theta(S) in place of sigma(S).",
+   "why": "No counterexample here among about 317000 semigroups with t>=e whose generators lie in [m,m+16] (m up to 160 in parts), Backelin's family with e=4, and annealing over generator sets with m<=90. But equality occurs again and again with t-e growing, far beyond the genus checked in the paper: <19,20,21,24,25> (genus 39, e=5, t=7, sigma=3) and <33,34,35,36,40,41> (genus 86, e=6, t=9, sigma=4). So a proof must explain this family and a nearby family may break the bound: first extend these two examples to an infinite family and vary it. Proof idea: pseudo-Frobenius numbers above the largest element of S below F cost nothing, so bound their number by e-1 plus the number of the others, using translates by minimal generators. Not implied by Wilf's conjecture. The companion Conjecture 5.2 implies Wilf's conjecture and is out of reach unless false; no counterexample to it appeared. Scripts semi.py, semi.cpp, anneal.cpp.",
+   "status_check": "prior.py: no tracker names the paper; one issue hit (formal-conjectures PR 10987) concerns Wilf's conjecture for small e judging by its title; other queries rate limited. Web search finds only the paper. Not reachable: zenodo, Palomar, Semantic Scholar, closedmath, arxiv.org; GitHub search was partly rate limited, so rerun cloud/prior.py. ",
+   "tractability": 2.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "all 20 statements of the batch; 11 papers of the batch fetched and their conjecture sections read in extracts (not whole papers), plus passages of 5 related papers (2108.00526, 2110.07319, 2004.01162, 2509.09425, math/0301110) and the start of 2604.25829"
+}

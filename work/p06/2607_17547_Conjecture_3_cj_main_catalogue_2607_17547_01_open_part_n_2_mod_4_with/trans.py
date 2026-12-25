@@ -26,13 +26,9 @@ def cells(n0,p1,p2,arr):
     al={}
     for r in range(n0):
         for c in range(n0):
-            v=set()
-            for m,mp in zip(ms,maps):
-                R,Co=lift(n0,m,p1,p2,r,c);d=delta(n0,m,R,Co)
-                v.add((d,mp.get((R+Co+d)%(n0+4*m))))
-            if len(v)==1:
-                d,s=v.pop()
-                if s is not None: al[r,c]=(d,s)
+            ds=[(delta(n0,m,*lift(n0,m,p1,p2,r,c)),sum(lift(n0,m,p1,p2,r,c)),n0+4*m) for m in ms]
+            if len({d for d,_,_ in ds})==1 and all((t+d)%n in mp for (d,t,n),mp in zip(ds,maps)):
+                d=ds[0][0];al[r,c]=(d,(r+c+d)%n0)
     return al
 def solve(n0,p1,p2,arr,miss,T=20,avoid=(),seed=0):
     al=cells(n0,p1,p2,arr)

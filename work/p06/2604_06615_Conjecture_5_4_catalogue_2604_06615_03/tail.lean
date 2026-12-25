@@ -12,7 +12,8 @@ def boxEquiv (a b : ℕ) : Fin (a + 1 + b) ≃ (hook a b).cells where
     have := i.2
     split_ifs <;> rw [mem_hook] <;> omega⟩
   invFun c := ⟨if c.1.1 = 0 then c.1.2 else a + c.1.1, by
-    have := mem_hook.mp (YoungDiagram.mem_cells.mp c.2)
+    have : c.1.1 ≤ b ∧ c.1.2 ≤ a ∧ (c.1.1 = 0 ∨ c.1.2 = 0) :=
+      mem_hook.mp ((YoungDiagram.mem_cells _).mp c.2)
     split_ifs <;> omega⟩
   left_inv i := by
     ext
@@ -23,7 +24,7 @@ def boxEquiv (a b : ℕ) : Fin (a + 1 + b) ≃ (hook a b).cells where
       omega
   right_inv c := by
     obtain ⟨⟨i, j⟩, hc⟩ := c
-    have := mem_hook.mp (YoungDiagram.mem_cells.mp hc)
+    have := mem_hook.mp ((YoungDiagram.mem_cells _).mp hc)
     apply Subtype.ext
     by_cases h : i = 0
     · subst h
@@ -49,7 +50,7 @@ lemma isSemistandard_iff {a b : ℕ} (T : (hook a b).cells → Fin 4) :
       exact h1 _ _ (by simp [hv, hja, hia]) (by simp [hv, hja, hia, hij])
     · have haj' : ¬ j ≤ a := by omega
       rcases hia with rfl | hia
-      · exact h2 _ _ (by simp [hv, haj']) (by simp [hv, haj'])
+      · exact h2 _ _ (by simp [hv, haj']) (by simp [hv, haj', haj])
       · have hia' : ¬ i ≤ a := by omega
         exact h2 _ _ (by simp [hv, haj', hia']) (by simp [hv, haj', hia']; omega)
   · intro h
@@ -86,17 +87,23 @@ lemma term_one {m : ℕ} (R : Type*) [CommRing R] (w : List (Fin m)) :
     congr 1
     simp [term, X]
 
+lemma sum_map_flatMap {M α β : Type*} [AddCommMonoid M] (L : List α) (g : α → List β) (F : β → M) :
+    ((L.flatMap g).map F).sum = (L.map fun i => ((g i).map F).sum).sum := by
+  induction L with
+  | nil => simp
+  | cons i L ih => simp [ih]
+
 lemma sum_seqs {M : Type*} [AddCommMonoid M] (n m : ℕ) (F : List (Fin n) → M) :
     ∑ t : Fin m → Fin n, F (List.ofFn t) = ((seqs n m).map F).sum := by
   induction m generalizing F with
   | zero => simp [seqs]
   | succ m ih =>
     rw [← (Fin.consEquiv fun _ : Fin (m + 1) => Fin n).sum_comp, Fintype.sum_prod_type]
-    simp only [seqs, List.map_flatMap, List.map_map, List.sum_flatMap, Function.comp_def]
+    rw [seqs, sum_map_flatMap]
     rw [← List.sum_ofFn, List.ofFn_eq_map]
     congr 1
     refine List.map_congr_left fun i _ => ?_
-    rw [← ih fun w => F (i :: w)]
+    rw [List.map_map, Function.comp_def, ← ih fun w => F (i :: w)]
     refine Finset.sum_congr rfl fun t _ => ?_
     simp [Fin.consEquiv, List.ofFn_succ]
 
@@ -170,7 +177,7 @@ lemma character_hook (σ : Equiv.Perm (Fin 3)) (L : List (ℤ × List (Fin 3)))
     have h2 : (hook 1 1).rowLen 2 = 0 := rowLen_eq fun j => by rw [mem_hook]; omega
     ext i
     rw [Multiset.toFinsupp_apply, Multiset.coe_count]
-    fin_cases i <;> simp [h0, h1, h2] <;> decide
+    fin_cases i <;> simp [h0, h1, h2]
   rw [character, he, ← hL, ← poly_vandL, ← poly_mul, coeff_poly]
   simp
 
@@ -193,7 +200,7 @@ lemma character_eq (σ : Equiv.Perm (Fin 3)) : character (hook 1 1) σ = chi σ 
     have h1 : σ ≠ 1 := by rintro rfl; simp at h
     rw [chi, ite_eq_right h1, ite_eq_left h]
     decide +kernel
-  · have hc : σ.cycleType = {3} := (Equiv.Perm.card_support_eq_three_iff.mp h).cycleType
+  · have hc : σ.cycleType = {3} := (card_support_eq_three_iff.mp h).cycleType
     rw [character_hook σ (psumL 3) (by simp [poly_psumL, Equiv.Perm.parts_partition, hc, h])]
     have h1 : σ ≠ 1 := by rintro rfl; simp at h
     rw [chi, ite_eq_right h1, ite_eq_right (by omega)]
@@ -247,12 +254,20 @@ lemma coeff_immanant (w : List (Fin 4)) :
   have : ((chi σ : ℤ) : MvPolynomial (Fin 4) ℝ) = C (chi σ : ℝ) := by simp
   rw [this, coeff_C_mul, coeff_poly, Int.cast_mul]
 
-set_option maxRecDepth 4000 in
-lemma immCoeff_table : ∀ i j : Fin 4,
+/-- The table of the coefficients needed, as a Boolean test. -/
+def tableOK : Bool :=
+  (List.finRange 4).all fun i => (List.finRange 4).all fun j =>
+    immCoeff (i :: j :: [0, 0, 0, 0, 1, 1, 1, 2, 2, 3]) ==
+      ![![0, 0, 2, 3], ![0, 0, 3, 6], ![2, 3, 3, 16], ![3, 6, 16, 16]] i j
+
+lemma tableOK_eq : tableOK = true := by decide +kernel
+
+lemma immCoeff_table (i j : Fin 4) :
     immCoeff (i :: j :: [0, 0, 0, 0, 1, 1, 1, 2, 2, 3]) =
-      (!![0, 0, 2, 3; 0, 0, 3, 6; 2, 3, 3, 16; 3, 6, 16, 16] : Matrix (Fin 4) (Fin 4) ℤ) i j := by
-  intro i j
-  fin_cases i <;> fin_cases j <;> decide +kernel
+      ![![0, 0, 2, 3], ![0, 0, 3, 6], ![2, 3, 3, 16], ![3, 6, 16, 16]] i j := by
+  have h := tableOK_eq
+  simp only [tableOK, List.all_eq_true, beq_iff_eq] at h
+  exact h i (List.mem_finRange i) j (List.mem_finRange j)
 
 lemma coeff_immanant_n {n : ℕ} {ι : Fin 4 → Fin n} (hι : StrictMono ι) (w : List (Fin 4)) :
     (immanant (hook 1 1) (giambelli n lam0 3)).coeff

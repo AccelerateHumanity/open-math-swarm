@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_26110_Conjecture_21_a26e4bf2",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.26110, Conjecture 21"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_26110_Conjecture_21_a26e4bf2 (41s)\nwarning: Swarm/Cown_arXiv_2611_26110_Conjecture_21_a26e4bf2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_26110_Conjecture_21_a26e4bf2:irArts\nwarning: Swarm/Cown_arXiv_2611_26110_Conjecture_21_a26e4bf2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Monotone fun d => Swarm.NV (Swarm.Koz2 n d)\",\"Swarm.NV : {N : Nat} → Set (EuclideanSpace Real (Fin N)) → ENNReal := fun {N} P =>\\n  instHMul.hMul (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (vectorSpan Real P) x)).factorial.cast\\n    (MeasureTheory.Measure.instFunLike.coe\\n      (MeasureTheory.Measure.euclideanHausdorffMeasure\\n        (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (vectorSpan Real P) x)))\\n      P)\",\"Swarm.NV._proof_1 : ∀ {N : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)\",\"Swarm.Koz2 : (n d : Nat) → Set (EuclideanSpace Real (Fin (instHAdd.hAdd (instHAdd.hAdd n d) 1))) := fun n d =>\\n  instHAdd.hAdd (Set.image (Swarm.shift n 0 (instHAdd.hAdd n d)) (Swarm.Koz n))\\n    (Set.image (Swarm.shift n d (instHAdd.hAdd n d)) (Swarm.Koz n))\",\"Swarm.shift : (n : Nat) → Nat → (N : Nat) → (Fin (instHAdd.hAdd n 1) → Real) → EuclideanSpace Real (Fin (instHAdd.hAdd N 1)) := fun n d N x =>\\n  {\\n    ofLp := fun k =>\\n      if h : And (instLENat.le d k.val) (instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1)) then\\n        x ⟨instHSub.hSub k.val d, ⋯⟩\\n      else 0 }\",\"Swarm.shift._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.shift._proof_2 : ∀ (n d N : Nat) (k : Fin (instHAdd.hAdd N 1)),\\n  And (instLENat.le d k.val) (instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1)) →\\n    instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1) := (no value)\",\"Swarm.Koz : (n : Nat) → Set (Fin (instHAdd.hAdd n 1) → Real) := fun n =>\\n  (ClosureOperator.instFunLike (Set (Fin (instHAdd.hAdd n 1) → Real))).coe (convexHull Real)\\n    { Mem := fun x => Exists fun j => And (instLENat.le 1 j) (And (instLENat.le j n) (Eq x (Swarm.skel n j))) }\",\"Swarm.skel : (n : Nat) → Nat → Fin (instHAdd.hAdd n 1) → Real := fun n j k => ite (instLENat.le k.val j) (n.choose k.val).cast 0\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Monotone fun d => Swarm.NV (Swarm.Koz2 n d)",
+   "Swarm.NV : {N : Nat} → Set (EuclideanSpace Real (Fin N)) → ENNReal := fun {N} P =>\n  instHMul.hMul (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (vectorSpan Real P) x)).factorial.cast\n    (MeasureTheory.Measure.instFunLike.coe\n      (MeasureTheory.Measure.euclideanHausdorffMeasure\n        (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem (vectorSpan Real P) x)))\n      P)",
+   "Swarm.NV._proof_1 : ∀ {N : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)",
+   "Swarm.Koz2 : (n d : Nat) → Set (EuclideanSpace Real (Fin (instHAdd.hAdd (instHAdd.hAdd n d) 1))) := fun n d =>\n  instHAdd.hAdd (Set.image (Swarm.shift n 0 (instHAdd.hAdd n d)) (Swarm.Koz n))\n    (Set.image (Swarm.shift n d (instHAdd.hAdd n d)) (Swarm.Koz n))",
+   "Swarm.shift : (n : Nat) → Nat → (N : Nat) → (Fin (instHAdd.hAdd n 1) → Real) → EuclideanSpace Real (Fin (instHAdd.hAdd N 1)) := fun n d N x =>\n  {\n    ofLp := fun k =>\n      if h : And (instLENat.le d k.val) (instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1)) then\n        x ⟨instHSub.hSub k.val d, ⋯⟩\n      else 0 }",
+   "Swarm.shift._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.shift._proof_2 : ∀ (n d N : Nat) (k : Fin (instHAdd.hAdd N 1)),\n  And (instLENat.le d k.val) (instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1)) →\n    instLTNat.lt (instHSub.hSub k.val d) (instHAdd.hAdd n 1) := (no value)",
+   "Swarm.Koz : (n : Nat) → Set (Fin (instHAdd.hAdd n 1) → Real) := fun n =>\n  (ClosureOperator.instFunLike (Set (Fin (instHAdd.hAdd n 1) → Real))).coe (convexHull Real)\n    { Mem := fun x => Exists fun j => And (instLENat.le 1 j) (And (instLENat.le j n) (Eq x (Swarm.skel n j))) }",
+   "Swarm.skel : (n : Nat) → Nat → Fin (instHAdd.hAdd n 1) → Real := fun n j k => ite (instLENat.le k.val j) (n.choose k.val).cast 0"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

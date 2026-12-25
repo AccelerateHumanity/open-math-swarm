@@ -1,19 +1,20 @@
 # The two families.  n = 28+4m (head A,A,C: 11 rows) and n = 30+4m (head B,B,A: 12 rows), m >= 0.
-# After the head come 4m bulk rows (+2 on odd columns / 0 / -2 on odd columns / 0), then 17 resp. 18 zero rows.
+# After the head come 17 resp. 18 zero rows, then 4m bulk rows (+2 on odd columns / 0 / -2 on odd columns / 0).
 A=([[0,1,3,0,0],[0,1,1,2,0],[1,-2,-2,-1,0],[-1,0,-2,-1,0]],[(0,2),(0,2),(0,-2),(0,-2)])
 B=([[0,1,2,0,3,0],[1,2,0,2,0,1],[-1,0,-2,0,-2,-1],[0,-3,0,-2,-1,0]],[(0,2),(2,0),(0,-2),(-2,0)])
 C=([[0,2],[1,-1],[-1,-1]],[(0,2),(0,0),(0,-2)])
 SPEC={'A':(2,0),'B':(0,4),'C':(1,0)}
 BL={'A':A,'B':B,'C':C}
+Z={28:0,30:0}   # number of zero rows before the head
 CFG={28:[('A',0),('A',6),('C',12)],30:[('B',0),('B',6),('A',12)]}
 def head(n0):
-    out=[]
+    out=[([],(0,0),0)]*Z[n0]
     for nm,w in CFG[n0]:
         t,per=BL[nm]
         for i in range(len(t)): out.append((t[i],per[i],w))
     return out
 def specials(n0):
-    r=0;o=[]
+    r=Z[n0];o=[]
     for nm,w in CFG[n0]:
         a,b=SPEC[nm];o.append((r+a,w+b));r+=len(BL[nm][0])
     return o
@@ -24,7 +25,7 @@ def delta(n0,m,a,b):
         t,per,w=H[a]
         if w<=b<w+len(t): return t[b-w]
         return per[b%2]
-    if a<h+4*m and b%2==1: return (2,0,-2,0)[(a-h)%4]
+    if a>=n0 and b%2==1: return (2,0,-2,0)[(a-n0)%4]
     return 0
 def check(n0,m):
     n=n0+4*m

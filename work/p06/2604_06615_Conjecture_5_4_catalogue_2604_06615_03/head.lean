@@ -210,7 +210,7 @@ lemma prod_factorial_succ {n : ℕ} (e : Fin n →₀ ℕ) (i : Fin n) :
     ← Finset.mul_prod_erase univ (fun j => ((e j).factorial : ℝ)) (mem_univ i)]
   have : ∀ j ∈ univ.erase i, (((e + Finsupp.single i 1 : Fin n →₀ ℕ) j).factorial : ℝ) = (e j).factorial := by
     intro j hj
-    simp [Finsupp.single_apply, (ne_of_mem_erase hj).symm]
+    simp [(ne_of_mem_erase hj).symm]
   rw [Finset.prod_congr rfl this]
   simp [Nat.factorial_succ]
   ring

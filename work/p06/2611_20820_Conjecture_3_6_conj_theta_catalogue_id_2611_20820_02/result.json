@@ -1,0 +1,11 @@
+{
+ "statement": "For all integers n and r with n >= r+1 >= 2, theta(VR(I_n; r)) = 2^r (arXiv:2611.20820, Conjecture 3.6).",
+ "verdict": "already_solved",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "Settled as an immediate corollary of published work. The AFTD project (arXiv:2612.25922, repository rainwangphy/aftd, items OP-1859 and OP-1858, 1 December 2026) gives Lean proofs of Conjecture 5.9 for all n > r >= 1, by the same doubling argument as our brief plus the binary Gao-Zhao bound, and of Shukla's Conjecture 1.1. Section 5.7 of the source states that Conjecture 5.9 implies Conjecture 3.6, via theta <= d' (Theorem 2.13), Lemma 5.1 and the lower bound of Theorem 3.2. We found no explicit statement about theta in the AFTD files searched. We read the key statements and short proofs but did not compile them, and saw only search extracts of arXiv:2612.25922.",
+ "references": ["arXiv:2611.20820", "arXiv:2607.17261", "arXiv:2612.25922", "https://github.com/rainwangphy/aftd"],
+ "lean_status": "none",
+ "writeup_path": "work/p06/2611_20820_Conjecture_3_6_conj_theta_catalogue_id_2611_20820_02/writeup.md",
+ "next_step": "Do not claim priority. Optionally formalize the theta corollary with attribution to AFTD and Gao-Zhao."
+}
