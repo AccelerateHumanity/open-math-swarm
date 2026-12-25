@@ -1,5 +1,6 @@
+SizeScreen([4000,30]);;
 LoadPackage("ctbllib");;
-names:=AllCharacterTableNames(IsSimple,true,IsAbelian,false,IsDuplicateTable,false);;
+names:=Filtered(AllCharacterTableNames(IsSimple,true,IsAbelian,false,IsDuplicateTable,false),n->HasMaxes(CharacterTable(n)));; SortBy(names,n->NrConjugacyClasses(CharacterTable(n)));;
 Print("simple tables: ",Length(names),"\n");
 for nm in names do
   t:=CharacterTable(nm);

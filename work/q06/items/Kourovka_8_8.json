@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/8_8.lean",
+   "target": "Kourovka.«8.8».kourovka_8_8b",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Not settled in either direction; the formal statement is faithful. Elementary necessary conditions with full proofs in the write-up (not checked in Lean, no novelty claimed). If (G,a) is an example and m=|G/G'|, then m is finite, G' is perfect, and (G',a^m) is again an example, so 8.8b holds iff it holds with G perfect. A perfect example has no nontrivial finite quotient or finite-dimensional linear representation. Any example is torsion-free or an infinite finitely presented group of finite exponent, has a fixed point in every action on a tree (so no nontrivial amalgam or HNN splitting), and has solvable word problem. A torsion-free finitely presented group with two conjugacy classes would be an example. A negative answer would be a special case of Question B of von Puttkamer-Wu, left open there. Prior art: Kourovka Notebook v51 lists it without a solution; formal-conjectures PR 5857 (commit message read) only formalizes it; open-math-agents PR 245221 (files read, not built) proves only step H2 of a reduction whose step H3 its own file calls open. Zenodo and the Palomar registry were not reachable, and most GitHub issue searches were refused by rate limits, so those were not searched.",
+   "next_step": "None realistic within a day. A construction would need a finitely presented group, which may be taken perfect, with this property; a refutation would need a new obstruction for finitely presented groups.",
+   "references": [
+    "https://arxiv.org/abs/1401.0300",
+    "https://arxiv.org/abs/1607.03790",
+    "https://arxiv.org/abs/1704.05304",
+    "https://github.com/google-deepmind/formal-conjectures/pull/5857",
+    "https://github.com/lefttosolve2/open-math-agents/pull/245221"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q06/triage/no_progress/Kourovka_8_8.md"
+  }
+ ]
+}
