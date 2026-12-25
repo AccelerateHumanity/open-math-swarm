@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "Paper/BaranyLarmanColoredTverbergConjecture.lean",
+   "target": "BaranyLarmanColoredTverbergConjecture.barany_larman_colored_tverberg_conjecture",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Not settled; the formal statement is faithful and no flaw was found. Known cases: d <= 2, r = 2, r+1 prime (Blagojevic-Matschke-Ziegler), r prime (Soberon). A December 2026 paper, arXiv:2611.41670v2, still lists r = 8, d = 3 as the first open case. Known obstacles: the direct join test map (Delta_{r,r})^{*(d+1)} -> S(W_r^{d+1}) exists S_r-equivariantly for all r, d (BMZ), so that scheme proves nothing; the indirect route via the optimal colored Tverberg theorem would need 8 or 9 parts, both non-prime, and that theorem already fails for 4 parts, d >= 3. Elementary remark, proved in the write-up, no novelty claimed: the case (d+1, r) implies (d, r), by adding a class with r-1 points at height 1 and one at height -1; so a counterexample in one dimension gives one in every higher dimension. A heuristic hill-climbing search for a counterexample at r = 8, d = 3 (3 runs, about 27000 configurations) found none; the final configurations have partitions verified in exact arithmetic, intermediate ones only in floating point. This is weak evidence. Not checked: GitHub issue and PR search (rate-limited), Zenodo, Palomar registry, Semantic Scholar (blocked).",
+   "references": [
+    "arXiv:2609.37876 (Soberon; read)",
+    "arXiv:2611.41670v2 (M. Blagojevic, P. Blagojevic; introduction read)",
+    "arXiv:0910.4987 (Blagojevic-Matschke-Ziegler; relevant passages read)",
+    "arXiv:1605.07321 (Blagojevic-Ziegler; searched by keyword only)"
+   ],
+   "next_step": "r = 8, d = 3 needs an argument that uses affinity, or a structured rather than random counterexample search. No route found that looks feasible within a day.",
+   "writeup_path": "/home/user/open-math-swarm/work/q04/triage/no_progress/BaranyLarmanColoredTverbergConjecture.md"
+  }
+ ]
+}
