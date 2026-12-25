@@ -1,0 +1,83 @@
+{
+  "read": "40 abstracts read; paper.py --statements run on all 40 papers; texts opened for 2610.23633, 2612.15139, 2611.40050, 2612.09159, 2612.09059, 2612.01755, 2610.29593, 2610.10618, 2610.18351, 2610.18905, 2611.16204, 2610.03740, 2611.00156, 2610.39026, 2610.28820, 2611.13664, 2612.14978 (17 papers). prior.py was run for 2610.23633, 2612.09159, 2612.01755, 2612.15139 and 2611.40050, but GitHub hit its rate limit, so almost all GitHub queries returned nothing usable. Zenodo, Palomar and Semantic Scholar are blocked from this machine. The web searches gave extracts only.",
+  "candidates": [
+    {
+      "source_id": "2610.23633",
+      "label": "Conjecture 6.21 (MSRD conjecture), smallest open cases (q,m)=(3,2) and (2,3)",
+      "title": "On the Length of Maximum Sum-Rank Distance Codes",
+      "url": "https://arxiv.org/abs/2610.23633",
+      "statement": "Let Q=q^m. An [n,k]_{Q/q} system is a tuple U=(U_1,...,U_t), where each U_i is an n_i-dimensional F_q-subspace of F_Q^k, 1<=n_i<=m, and the U_i together span F_Q^k over F_Q. Write N=n_1+...+n_t and kappa=min{k,N-k}. For an F_Q-hyperplane H of F_Q^k put wt(H)=sum_i dim_{F_q}(U_i cap H). U is an MSRD system if wt(H)<=k-1 for every hyperplane H. Let theta_{r}=(q^{r+1}-1)/(q-1), so theta_0=1 and theta_1=q+1, and put M(n)=sum_i theta_{n_i-1}. Conjecture 6.21: if an MSRD [n,k]_{Q/q} system exists with kappa>=4, then M(n)<=Q+1. For n=(1,...,1) this is the MDS conjecture. Concrete first cases not excluded by the paper's Corollaries 6.10, 6.11 and 6.14 (my check): over F_9/F_3 the profile (2,2,1,1,1,1) with k=4 (M=12>10) and the profiles (2,1^7) and (2,1^8) with k=4 (M=11 and 12); over F_8/F_2 the profiles (2,2,1,1,1,1), (2,1^7) with k=4 (M=10>9). Does any of these MSRD systems exist?",
+      "known": "The conjecture is proposed in this paper (Section 6.5). It is the MDS conjecture for classical profiles. The paper proves the bound M(n)<=Q+1+lambda_{kappa-2}(n) (Cor. 6.10), several length bounds (Cor. 6.11), and t<=q-1 for full blocks with kappa<=m (Cor. 6.14). For kappa=3 it fails (hyperovals; an explicit [(2,2,2),3]_{9/3} system with M=12). No computations for kappa>=4 are reported.",
+      "why": "Over F_9 every MSRD code is an MDS code of length N<=10 and dimension 4. For (2,1^8), the ten columns form a 10-arc in PG(3,9), so they lie on a twisted cubic (Segre, q odd). The search then reduces to choosing two cubic points a,b and a ratio in F_9^*/F_3^*, and checking that the points <a+b> and <a-b> of the F_3-subline lie on no plane spanned by three of the other cubic points. That takes seconds. The profile (2,2,1,1,1,1) needs a search over pairs of scattered F_3-sublines plus 4 points in PG(3,9), modulo PGL(4,9): a few minutes with a SAT solver or clique search. Either outcome is publishable: a counterexample refutes the conjecture as stated, and an exhaustive non-existence proof settles its first open case. A finite certificate (explicit vectors over F_9 and a hyperplane check) is easy to verify in Lean with decide or native_decide.",
+      "status_check": "The paper is from Oct 2026. A web search on 'MSRD conjecture sum-rank analogue MDS conjecture' found only the paper itself and older MSRD construction papers (Martinez-Penas, Neri-Santonastaso-Zullo); there was no follow-up. prior.py found nothing in the trackers; GitHub was rate-limited and Zenodo blocked, so neither was searched.",
+      "tractability": 7,
+      "interest": 6,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2610.23633",
+      "label": "Problem 6.16",
+      "title": "On the Length of Maximum Sum-Rank Distance Codes",
+      "url": "https://arxiv.org/abs/2610.23633",
+      "statement": "(Notation as in Conjecture 6.21 of the same paper.) Let q>=3 and m>=2. Is there an MSRD system of dimension k=m+1 over F_{q^m} with profile (m,...,m) consisting of t=q blocks? For m=2 this asks for q two-dimensional F_q-subspaces U_1,...,U_q of F_{q^2}^3, spanning F_{q^2}^3, such that for every nonzero x in F_{q^2}^3 we have sum_i dim_{F_q}(U_i cap x^perp) <= 2. The answer is yes for (q,m)=(3,2) (Theorem 6.18). Open first cases: (q,m)=(4,2), (5,2), (7,2), (3,3).",
+      "known": "Corollary 6.14 gives t<=q when kappa=m+1, so q blocks would make that bound tight. For (q,m)=(3,2) the paper's construction is U_0={(0,y,a y^3)}, U_1={(a y^3,0,y)}, U_2={(y,a y^3,0)} with a^4=-1. Remark 6.19: the same formula works over F_{q^2} for q not in {2,4} but gives only 3 blocks, so it exceeds the q-1 blocks of linearized Reed-Solomon codes only when q=3. Proposition 6.17 gives a necessary condition: every point of the linear sets lies on exactly one tangent line when m=2.",
+      "why": "For m=2 this is a finite search in PG(2,q^2) for q pairwise disjoint F_q-sublines (each with q+1 points), with every line of weight at most 2. For q=4 (PG(2,16)) and q=5 (PG(2,25)), exact cover, SAT or clique search modulo PGL(3,q^2), using the tangent-line condition of Prop. 6.17 as a filter, should finish within hours. Natural algebraic ansatz: cyclic families U_j={(y, c_j y^q, 0)} permuted by coordinate shifts or by a Singer-type collineation. A positive answer for q=4 or 5 would show that the bound t<=q of Cor. 6.14 is not tight only at q=3; a negative answer would show q=3 is exceptional. Both outcomes are verifiable finite certificates.",
+      "status_check": "The same searches as for Conjecture 6.21 found no follow-up. The authors write that 'Understanding whether further exceptions exist, particularly in the parameter range considered in Problem 6.16, remains an interesting problem.'",
+      "tractability": 6,
+      "interest": 5,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2612.09159",
+      "label": "Complex illumination conjecture (Rotem-Schejter-Slomka, Conjecture 1.1 of arXiv 2410.12021), remaining case n=3",
+      "title": "Counterexamples to the complex illumination conjectures",
+      "url": "https://arxiv.org/abs/2612.09159",
+      "statement": "A complex convex body is a convex body L in C^n (compact, nonempty interior) with e^{i theta} L = L for all real theta. A direction u in C^n = R^{2n} illuminates a boundary point x of L if x+tu lies in the interior of L for some t>0, and ill(L) is the least number of directions that illuminate every boundary point. Conjecture: for every complex convex body L in C^3, ill(L) <= ill(D^3) = 2^4-1 = 15, where D is the closed unit disc. (Equivalently, find a complex convex body in C^3 that needs 16 directions, or prove that 15 always suffice.)",
+      "known": "The conjecture is posed for all n by Rotem-Schejter-Slomka, who show ill(D^n)=2^{n+1}-1. It holds for complex zonoids and for complex 1-symmetric bodies (2612.09059). For n=2, seven directions always suffice (Schejter, preliminary version). For n>=4 it is false: with K=conv(D v_0 cup D v_1 cup D v_2), v_j=(omega^j, omega^{-j}), omega=e^{2 pi i/3}, one has ill*(K)=9/2 and ill(K x D^m) >= 9*2^m-4, so ill(K x D^2) >= 32 > 31. In C^3 this family gives only ill(K x D) >= 14 <= 15, so n=3 is open. The paper also shows 5 <= ill(K) <= 6.",
+      "why": "Settled in dimensions 2 and >=4, so n=3 is the only open dimension of a named conjecture. Attack: (i) compute ill(K) exactly (5 or 6) and get sharper lower bounds for K x D than the fractional product bound, for example via a finite set of boundary points no two of which share an illuminating direction (a finite check of pairwise open-cone intersections, then a clique bound). (ii) Search convex hulls of several complex lines' discs in C^3, conv(D w_1 cup ... cup D w_r) with symmetric w_j, for ill* > 15 by LP discretization of the fractional illumination problem. A counterexample is a finite, checkable certificate; a proof of 15 for all bodies in C^3 is out of reach. Honest tractability is low.",
+      "status_check": "The web search for 'complex illumination conjecture C^3' found only 2410.12021, 2612.09059 and 2612.09159; none settles n=3. prior.py: nothing in the trackers (GitHub rate-limited).",
+      "tractability": 2,
+      "interest": 7,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2611.40050",
+      "label": "Lassak's zonotope conjecture (cited on p. 3 of 2611.40050 from Lassak, DCG 21 (1999), p. 456)",
+      "title": "A criterion for lattice coverings and the lattice covering density of a tetrahedron",
+      "url": "https://arxiv.org/abs/2611.40050",
+      "statement": "Let T be a tetrahedron in R^3. Conjecture (Lassak, as reported in 2611.40050): every zonotope Z (finite Minkowski sum of segments) contained in T satisfies vol(Z) <= (4/9) vol(T), with equality for the regular truncated octahedron obtained by truncating the octahedron spanned by the edge midpoints of T (the zonotope whose generators are parallel to the six edges of T). Equivalent reformulation (for the regular tetrahedron with unit outer facet normals u_1..u_4 and support numbers b_i): a centered zonotope Z = sum_j [-g_j/2, g_j/2] has a translate inside T iff (1/2) sum_j sum_i |<g_j,u_i>| <= sum_i b_i, and vol(Z) = sum_{a<b<c} |det(g_a,g_b,g_c)|. So the claim is that sum_{a<b<c}|det(g_a,g_b,g_c)| <= (4/9) vol(T) * ((2 sum_i b_i)/(sum_j sum_i |<g_j,u_i>|))^3 for all finite families g_j.",
+      "known": "Fary-Redei: no centrally symmetric convex subset of T has more than half its volume (the octahedron T cap -T attains 1/2, but it is not a zonotope). Lassak proved that parallelotopes have at most n!/n^n = 2/9 of a simplex. 2611.40050 uses the 4/9 zonotope (the 84-shape is a nonconvex tile occupying 63/125). My quick random local search (no external code) with k=3..10 generators found maximum ratios 0.2222, 0.375, 0.390, 0.4423, 0.4419, 0.4413, 0.4366, all below 4/9, so the conjecture looks true.",
+      "why": "The reformulation turns this into a clean finite-dimensional inequality between the sum of |3x3 minors| of a k x 3 matrix and the cube of an l1-type norm N(g)=sum_i|<g,u_i>|. Note N is the support function of the projection body of the regular octahedron O, so the constraint is a mixed volume V(Z,O,O); Minkowski's inequality gives only the octahedron bound 1/2, and the zonotope restriction must be used. Attack: show that, for fixed sum_j N(g_j), the volume is maximized when the generators are concentrated on the six edge directions (a variational or 'merging' argument on the generating measure of the zonoid), then solve the 6-variable problem exactly. Numerics first, to rule out a zonoid counterexample (smooth generating measures).",
+      "status_check": "Web searches for 'Lassak conjecture zonotope tetrahedron' and 'Parallelotopes of maximum volume in a simplex conjecture zonotope' found Lassak's parallelotope work, Akopyan-Glazyrin's reproofs of Lassak's parallelotope theorem, and nothing on the zonotope conjecture. 2611.40050 (Nov 2026) cites it as a conjecture. prior.py: nothing (GitHub rate-limited). I could not read Lassak's original 1999 paper, so the wording here is the one in 2611.40050.",
+      "tractability": 3,
+      "interest": 6,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2612.15139",
+      "label": "Open Problem 7.3",
+      "title": "Tight Bounds for Strong Epsilon-Nets for Three-Dimensional Balls and Axis-Parallel Ellipses",
+      "url": "https://arxiv.org/abs/2612.15139",
+      "statement": "For a finite set P in R^3 and an integer r, let tau(P,r) be the least size of a set S subset P that meets every open ball B with |B cap P| >= r. Let H_N = max{ tau(P,3) : P subset R^3, |P| = N } (that is, tau_{B^3}(P,3/N)). It is known that H_N <= N-3 for all N>=6 (balanced 3+3 Radon partitions) and that (H_6,...,H_10)=(3,4,5,6,7). Question: is H_11 = 7 or 8, and is H_12 = 8 or 9? Equivalently, H_11 = 8 iff there are 11 points in R^3 such that every 4-element subset Q contains a subset T with |T|>=3 that is cut out by an open ball (T = B cap P).",
+      "known": "Lower bounds H_11>=7 and H_12>=8 come from explicit integer samples (81 and 97 exact three-point traces). The values for N<=10 come from explicit integer witnesses together with the Radon upper bound. The paper also refutes the proposed bound H_N <= floor(2N/3).",
+      "why": "A ball trace is linear separability after lifting x -> (x,|x|^2), so whether T is a trace is an LP feasibility test. Finding an 11-point set with H_11=8 is a local-search problem: 330 four-subsets, each needing a trace inside it. Simulated annealing over integer points with exact rational checks should decide quickly whether such a set exists in practice. Proving H_11=7 needs a combinatorial argument, for example enumerating realizable uniform rank-5 oriented matroids or Delaunay-type structures on 11 lifted points, which is much harder. Low specialist interest.",
+      "status_check": "prior.py: the only tracker hit is Papers With Lean (Lean code exists for this paper itself); GitHub search for 'strong epsilon-net balls' found nothing. There was no later paper in the web search.",
+      "tractability": 4,
+      "interest": 4,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2612.01755",
+      "label": "Conjecture 1.3 (and Question 5 of Section 6)",
+      "title": "When Positivity Matters II: Reuleaux Triangle",
+      "url": "https://arxiv.org/abs/2612.01755",
+      "statement": "For a compact set X in R^2 let M^+(X) = sup over Borel probability measures mu on X of the integral of |x-y| dmu(x)dmu(y). Let Gamma^+ = sup{ M^+(X) : X compact planar of diameter 1 }. Conjecture: Gamma^+ = M^+(R) = 0.6675277364..., where R is the Reuleaux triangle of width 1, and the Reuleaux triangle is the only maximizer. (By Prop. 1.2 the supremum is attained by a curve of constant width 1.) Question 5: compute M^+ for Reuleaux pentagons and other curves of constant width.",
+      "known": "Numerical M^+(R) = 0.667527736432367 (error estimate 2e-15). The vertex measure gives 2/3. The circle of diameter 1 gives 2/pi. The problem reduces to curves of constant width 1. It is related to the Cleary-Morris-Yost / Nickolas-Yost 'magic number' conjecture. It is unproved even for the class of Reuleaux polygons.",
+      "why": "For a disproof, M^+ of any Reuleaux polygon (regular or not) is a finite QP after discretization, and a lower bound from an explicit finitely supported measure is rigorous. Optimizing over irregular Reuleaux pentagons and heptagons could find a value above 0.6675278 + margin, which would be a certified counterexample. For a proof restricted to Reuleaux polygons, a computer-assisted branch-and-bound over polygon shapes would be needed. The conjecture is probably true and a full proof is hard; tractability is low.",
+      "status_check": "The web search found 2612.01755, Part I (2611.31045) and older distance-energy papers; nothing settles Conjecture 1.3. prior.py: no tracker hits (GitHub rate-limited).",
+      "tractability": 2,
+      "interest": 5,
+      "lean_difficulty": 8
+    }
+  ]
+}
