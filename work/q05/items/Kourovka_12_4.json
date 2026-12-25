@@ -1,0 +1,34 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/12_4.lean",
+   "tractability": 1,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q05/triage/Kourovka/12_4.md",
+   "target": "Kourovka.«12.4».kourovka_12_4.parts.i",
+   "verdict": "partial",
+   "confidence": 0.85,
+   "references": [
+    "Kourovka Notebook, arXiv:1401.0300 (v51 text read; 12.4 is listed there among the open problems)",
+    "Jabara, Traustason, Left 3-Engel elements of odd order in groups, Proc. AMS 147 (2019) 1921-1927 (search extract only)"
+   ],
+   "summary": "Not settled; partial facts only, not claimed new. V is the variety [x,y]^3=1. (1) Proved: if all groups in V are soluble, the derived length is bounded by some d and G' has exponent dividing 3^(d-1), so part (ii) implies part (i). (2) Proved: for a commutator c and any g, <c,c^g> is a quotient of a group of order 81 and class 3, so [g,c,c,c,c]=1. (3) Computed with GAP nq: in the class-8 nilpotent quotient of the V-group on a,b,g with a^3=b^3=g^3=1 (order 3^435), c=[a,b] has (c c^g)^3 != 1. So G' can contain elements of order 9: the exponent of G', if finite, is at least 9, and 'G' has exponent 3' is false in general. Commutators also need not be left 3-Engel there, so the Jabara-Traustason theorem does not apply directly. The identity was enforced by nq and spot-checked on 1500 random word pairs. Prior art: the web searches and the v51 Notebook showed no resolution, but coverage was incomplete. GitHub issue/PR search was rate-limited, Zenodo, Palomar and Semantic Scholar were blocked, and the 1967 Gupta-Mendelsohn paper was not found.",
+   "next_step": "Decide whether G' is locally finite: look for a nontrivial left 3-Engel element of order 3, for example among the elements [g,c,c,c], in every nonabelian group of V."
+  },
+  {
+   "file": "Kourovka/12_4.lean",
+   "tractability": 1,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q05/triage/Kourovka/12_4.md",
+   "target": "Kourovka.«12.4».kourovka_12_4.parts.ii",
+   "verdict": "partial",
+   "confidence": 0.85,
+   "references": [
+    "Kourovka Notebook, arXiv:1401.0300 (v51 text read; 12.4 is listed there among the open problems)",
+    "Jabara, Traustason, Left 3-Engel elements of odd order in groups, Proc. AMS 147 (2019) 1921-1927 (search extract only)"
+   ],
+   "summary": "Not settled; partial facts only, not claimed new. (1) Proved: for H in V={[x,y]^3=1} and an F_3 H-module M, M:H is in V iff M(h-1)([h,g]-1)^2=0 for all g,h in H. (2) Computed with GAP nq: V contains a finite 3-group (class 8, order 3^435, 3 generators of order 3) of derived length 4, so any bound on derived length is at least 4. (3) Heuristic Lie data, not a statement about groups: for the linearised identity over F_3, the relatively free Lie superalgebra on two odd generators has dimension 6(n-4) in degrees 11..19. Its third derived algebra is nonzero in degrees 8..19 and its fourth is zero in degrees 16..19, the first where it could appear. This is consistent with solubility but does not prove it. Prior art: the web searches and the v51 Notebook showed no resolution, but coverage was incomplete. GitHub issue/PR search was rate-limited, Zenodo, Palomar and Semantic Scholar were blocked, and the 1967 Gupta-Mendelsohn paper was not found.",
+   "next_step": "Prove or refute that the relatively free Lie superalgebra on k odd generators with the linearised identity has derived length bounded independently of k; k=3 needs degree at least 16."
+  }
+ ]
+}
