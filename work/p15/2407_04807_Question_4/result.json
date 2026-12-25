@@ -1,0 +1,16 @@
+{
+ "statement": "arXiv:2407.04807, Question 4: for G = K_n, sigma identically -1 and SG = (G, sigma), P*_DP(K_n, 2l) = P_SG(2l) for every n >= 1 and l >= 1, where P*_DP is the maximum number of proper colourings over all full 2l-fold covers and P_SG(2l) counts maps f from the vertices to {-l,...,-1,1,...,l} with f(u) != -f(v) for all distinct u, v.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Yes for all n, l >= 1. Generalise to covers of K_n with a_i of the m = 2l colours deleted at vertex i. Define Psi_0 = 1 and Psi_n(a_1,...,a_n) = sum_{0 <= s < m-a_1} Psi_{n-1}(a_j + [a_j <= s])_{j>=2}. By induction Psi_n is nonincreasing and supermodular, because x -> x+[x<=s] is monotone and so commutes with max and min. Colouring vertex 1 with x deletes one more colour at the vertices of a set J(x), and each j lies in at least m-a_1-a_j of these sets. A rearrangement inequality for supermodular functions says nested sets J(x) are the worst case, so every cover has at most Psi_n(a) colourings. For the cover in which all matchings are one fixed-point-free involution, with the same set E deleted everywhere and E disjoint from its image, the recursion is an equality. Taking a = 0 gives the maximum = P_SG(2l). The paper had n <= 4; no uniqueness of the extremal cover is claimed.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2407_04807_Question_4_f2404726",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2407_04807_Question_4/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2407_04807_Question_4/writeup.md",
+ "references": [
+  "arXiv:2407.04807 (arXiv version read in part: introduction, definitions, Theorem 3 statement, Questions 4 and 5)"
+ ],
+ "next_step": "Independent review of the Lean statement against the paper; search Zenodo, Palomar and citation indexes, which were unreachable here. Possible extension: the exact value for odd m, where Psi_n(0) is an upper bound that is not always attained."
+}

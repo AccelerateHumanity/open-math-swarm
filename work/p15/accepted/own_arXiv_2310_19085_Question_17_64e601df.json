@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2310_19085_Question_17_64e601df",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2310.19085, Question 17"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2310_19085_Question_17_64e601df (20s)\nwarning: Swarm/Cown_arXiv_2310_19085_Question_17_64e601df.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2310_19085_Question_17_64e601df:irArts\nwarning: Swarm/Cown_arXiv_2310_19085_Question_17_64e601df.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (X : Type) [inst : TopologicalSpace X],\\n  Swarm.Suborderable X →\\n    Swarm.QuasiTotallyDisconnected X →\\n      ∀ (Z : Set X),\\n        IsClosed Z →\\n          Z.Nonempty →\\n            ∀ (g : Swarm.HyperTwo Z.Elem → Z.Elem),\\n              Swarm.IsContinuousWeakSelection g →\\n                Exists fun f =>\\n                  And (Swarm.IsContinuousWeakSelection f) (∀ (T : Swarm.HyperTwo Z.Elem), Eq (f T.incl) (g T).val)\",\"Swarm.Suborderable : (X : Type) → [TopologicalSpace X] → Prop := fun X [TopologicalSpace X] =>\\n  Exists fun Y => Exists fun x => Exists fun x_1 => Exists fun x => Exists fun e => Topology.IsEmbedding e\",\"Swarm.QuasiTotallyDisconnected : (X : Type) → [TopologicalSpace X] → Prop := fun X [TopologicalSpace X] =>\\n  ∀ (x : X),\\n    Eq { Mem := fun U => And (IsClopen U) (Set.instMembership.mem U x) }.sInter (Set.instSingletonSet.singleton x)\",\"Swarm.HyperTwo : Type u_1 → Type u_1 := fun X => Subtype fun S => And S.Nonempty (instLEENat.le S.encard 2)\",\"Swarm.HyperTwo._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.IsContinuousWeakSelection : {X : Type u_1} → [TopologicalSpace X] → (Swarm.HyperTwo X → X) → Prop := fun {X} [TopologicalSpace X] f => And (Continuous f) (∀ (S : Swarm.HyperTwo X), Set.instMembership.mem S.val (f S))\",\"Swarm.instTopologicalSpaceHyperTwo : (X : Type u_1) → [TopologicalSpace X] → TopologicalSpace (Swarm.HyperTwo X) := fun X [TopologicalSpace X] => TopologicalSpace.induced Subtype.val (TopologicalSpace.vietoris X)\",\"Swarm.HyperTwo.incl : {X : Type u_1} → {Z : Set X} → Swarm.HyperTwo Z.Elem → Swarm.HyperTwo X := fun {X} {Z} T => ⟨Set.image Subtype.val T.val, ⋯⟩\",\"Swarm.HyperTwo.incl._proof_1 : ∀ {X : Type u_1} {Z : Set X} (T : Swarm.HyperTwo Z.Elem),\\n  And (Set.image Subtype.val T.val).Nonempty (instLEENat.le (Set.image Subtype.val T.val).encard 2) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (X : Type) [inst : TopologicalSpace X],\n  Swarm.Suborderable X →\n    Swarm.QuasiTotallyDisconnected X →\n      ∀ (Z : Set X),\n        IsClosed Z →\n          Z.Nonempty →\n            ∀ (g : Swarm.HyperTwo Z.Elem → Z.Elem),\n              Swarm.IsContinuousWeakSelection g →\n                Exists fun f =>\n                  And (Swarm.IsContinuousWeakSelection f) (∀ (T : Swarm.HyperTwo Z.Elem), Eq (f T.incl) (g T).val)",
+   "Swarm.Suborderable : (X : Type) → [TopologicalSpace X] → Prop := fun X [TopologicalSpace X] =>\n  Exists fun Y => Exists fun x => Exists fun x_1 => Exists fun x => Exists fun e => Topology.IsEmbedding e",
+   "Swarm.QuasiTotallyDisconnected : (X : Type) → [TopologicalSpace X] → Prop := fun X [TopologicalSpace X] =>\n  ∀ (x : X),\n    Eq { Mem := fun U => And (IsClopen U) (Set.instMembership.mem U x) }.sInter (Set.instSingletonSet.singleton x)",
+   "Swarm.HyperTwo : Type u_1 → Type u_1 := fun X => Subtype fun S => And S.Nonempty (instLEENat.le S.encard 2)",
+   "Swarm.HyperTwo._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.IsContinuousWeakSelection : {X : Type u_1} → [TopologicalSpace X] → (Swarm.HyperTwo X → X) → Prop := fun {X} [TopologicalSpace X] f => And (Continuous f) (∀ (S : Swarm.HyperTwo X), Set.instMembership.mem S.val (f S))",
+   "Swarm.instTopologicalSpaceHyperTwo : (X : Type u_1) → [TopologicalSpace X] → TopologicalSpace (Swarm.HyperTwo X) := fun X [TopologicalSpace X] => TopologicalSpace.induced Subtype.val (TopologicalSpace.vietoris X)",
+   "Swarm.HyperTwo.incl : {X : Type u_1} → {Z : Set X} → Swarm.HyperTwo Z.Elem → Swarm.HyperTwo X := fun {X} {Z} T => ⟨Set.image Subtype.val T.val, ⋯⟩",
+   "Swarm.HyperTwo.incl._proof_1 : ∀ {X : Type u_1} {Z : Set X} (T : Swarm.HyperTwo Z.Elem),\n  And (Set.image Subtype.val T.val).Nonempty (instLEENat.le (Set.image Subtype.val T.val).encard 2) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

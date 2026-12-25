@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2411.01530",
+   "label": "Problems 5 and 6",
+   "title": "Extremizing antiregular graphs by modifying total sigma-irregularity",
+   "url": "https://arxiv.org/abs/2411.01530",
+   "statement": "For a simple graph G on n vertices and a real f > 0 put IR_f(G) = sum over unordered pairs {u,v} of distinct vertices of |d(u)-d(v)|^f, with 0^f = 0 (d = degree). The connected antiregular graph A_n is the unique connected graph on n >= 2 vertices with exactly n-1 distinct degrees; its degrees are 1,...,n-1 with floor(n/2) occurring twice. Problem 6 (paper's wording): Let f(n) = c, where c is a real number in the interval (0,1). Is it true that the maximum value of sigma_t^{f(n)}(G) is achieved when G is an antiregular graph? Problem 5 is the same question with f(n) = 1/n. Expected answer to both: yes, i.e. IR_c(G) <= IR_c(A_n) for every graph G on n vertices and every c in (0,1).",
+   "known": "The paper proves maximality for very small exponents, f(n) <= log_{n-2}((n-1)/(n-2)), and reports a computer check of f = 1/n for n <= 11. For c = 1 (total irregularity) antiregular graphs are known to be among the maximizers, according to a search extract. Our own quick checks (floating point): no graphic sequence with all degrees >= 1 beats A_n for n = 4..10 at c = 1/n and 12 constants from 0.05 to 0.99; no connected threshold graph beats it for n = 5..21 at 1/n and 9 constants up to 0.98.",
+   "why": "Reduction to try first: k -> k^c is concave on the nonnegative integers and 0 at 0, so it is a nonnegative combination of the functions min(k,s), s >= 1. It is therefore enough to show that A_n maximizes T_s(G) = sum over pairs of min(|d(u)-d(v)|, s) for every s = 1,...,n-1. The case s = 1 (number of pairs with distinct degrees) is easy and large s is the known total irregularity theorem. We tested the T_s statement: no violation among graphic sequences with degrees >= 1 for n <= 10 or connected threshold graphs for n <= 19. This would settle both problems for all c in (0,1] at once. T_s is a sum over thresholds of products of counts of high-degree and low-degree vertices, so Erdos-Gallai type bounds should apply. The intermediate T_s inequality is not proved here.",
+   "status_check": "prior.py: only trureturing issue 24964, which concerns Conjecture 10 (chemical graphs), not these problems. Web search extracts: Dimitrov, Filipovski, Knor, Skrekovski, Discrete Math. Lett. 18 (2026) 1-7, disproves the constant-exponent Conjecture 11 for chemical graphs, and the repository Aurantium-47/chemical-graph-sigma-extremizers claims Conjecture 10; both concern maximum degree 4. Nothing found on Problems 5 and 6 for general graphs. The DML paper was seen only as an extract and should be read first. arXiv, MathOverflow, Zenodo, Semantic Scholar and the Palomar registry could not be opened; several GitHub searches in prior.py were cut by rate limits.",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2411.02667",
+   "label": "Conjecture 13",
+   "title": "A note on the lacking polynomial of the complete bipartite graph",
+   "url": "https://arxiv.org/abs/2411.02667",
+   "statement": "Let m,n >= 2 and let K_{m,n} have a distinguished vertex s (the sink) in the part of size m. A stable configuration assigns to each non-sink vertex v an integer 0 <= c(v) < d(v), d(v) the degree. It is stochastically recurrent if there is an orientation O of the edges with in_O(v) >= d(v) - c(v) for all non-sink v. The lacking polynomial is L_{m,n}(x) = sum over stochastically recurrent c of x^{l(c)}, l(c) = sum over non-sink v of (d(v) - c(v) - 1). Conjecture 13. Let m,n >= 2. (i) The sequence of coefficients of L_{m,n}(x) is log-concave. (ii) The sequence of coefficients of L_{m,n}(x) is unimodal.",
+   "known": "Proved in the paper for K_{2,n} and K_{m,2}. The coefficients are positive without gaps, so (i) implies (ii). Our computation: log-concavity holds for all (m,n) with 2 <= m <= 5, 2 <= n <= 9, and for m = 6, 7 with 2 <= n <= 7 (m = n = 7 included).",
+   "why": "With l(v) = d(v)-c(v)-1, the counted vectors are the l >= 0 with l(v)+1 <= in_O(v) for some orientation; by Hall's condition this is sum over S of (l+1) <= number of edges touching S, for all sets S of non-sink vertices. So the coefficients count the independent vectors of a discrete polymatroid by size. First attack: realize this sequence as the h-vector of a matroid (as is known for lattice path matroids) and use the Ardila-Denham-Huh theorem on log-concavity of matroid h-vectors; this could give the result for every graph. Caution: the ready-made polymatroid theorems (Branden-Huh; Chan-Pak, arXiv 2110.10740, Theorems 1.20 and 1.21) weight each vector a by 1/a!, so they do not give the plain count directly. For K_{m,n} an explicit formula by sorted vectors is a fallback.",
+   "status_check": "prior.py: hits in trureturing (PR 10727) and Open Math Agents (PRs 59643, 59656) all concern Question 6 of the same paper (at most half of the stable configurations); we read the Open Math Agents statement file and it does not include log-concavity. Web search found no proof of Conjecture 13. The GitHub search for 'lacking polynomial log-concave' got no answer because of rate limits. arXiv, MathOverflow, Zenodo, Semantic Scholar and the Palomar registry could not be opened; several GitHub searches in prior.py were cut by rate limits.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2411.12034",
+   "label": "Conjecture 1.5 (the (n-2)! Conjecture)",
+   "title": "Promotion, Tangled Labelings, and Sorting Generating Functions",
+   "url": "https://arxiv.org/abs/2411.12034",
+   "statement": "Let P be an n-element poset. A labeling is a bijection L: P -> {1,...,n}; it is natural if x <_P y implies L(x) < L(y). Extended promotion of L: let v_1 = L^{-1}(1); given v_i, if v_i is not maximal let v_{i+1} be the element above v_i in P with the smallest label; stop at a maximal v_m. The new labeling dL has dL(v_i) = L(v_{i+1}) - 1 for i < m, dL(v_m) = n, and dL(x) = L(x) - 1 for all other x. After n-1 applications every labeling is natural; L is tangled if d^{n-2}L is not natural. Conjecture 1.5. Let P be an n-element poset with n >= 2. For all x in P, let |T_x(P)| denote the number of tangled labelings of P such that x is labeled n-1. Then |T_x(P)| <= (n-2)! with equality if and only if there is a unique minimal element y in P such that y <_P x.",
+   "known": "Verified by computer for all posets with at most nine elements; proved for inflated rooted forest posets and shoelace posets. It implies the Defant-Kravitz conjecture (at most (n-1)! tangled labelings) and Hodges' bound (n-m)(n-2)! for m minimal elements.",
+   "why": "Self-contained statement with a finer induction parameter than the older conjectures. First try an injection from T_x(P) into permutations of n-2 letters, by tracking the element labeled n-1 through the promotions; in parallel run a targeted search on posets with 10 to 13 elements and several basins, since the case of one basin is already covered for the (n-1)! bound. Several papers have worked on the weaker conjecture without settling it, so the chance is modest.",
+   "status_check": "prior.py: no tracker, repository or issue for the paper or for 'tangled labelings' (one search by paper number was rate limited). Three web searches found no proof or counterexample, only the original papers. arXiv, MathOverflow, Zenodo, Semantic Scholar and the Palomar registry could not be opened; several GitHub searches in prior.py were cut by rate limits.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2410.18304",
+   "label": "Question 2",
+   "title": "On a clique-building game of Erdos",
+   "url": "https://arxiv.org/abs/2410.18304",
+   "statement": "Star(H), for a finite graph H: two players alternately claim one unclaimed edge of H, Player 1 first, until all edges are claimed. Player 1 wins if and only if the maximum degree of the graph formed by Player 1's edges is strictly larger than the maximum degree of the graph formed by Player 2's edges. Question 2. Do there exist infinitely many regular graphs H such that Star(H) is a Player 1 win?",
+   "known": "Player 1 wins on K_2 and K_3. Cambie and Provoost (arXiv 2505.03497, Conjecture 7) conjecture that Player 2 wins on every other regular graph, which would answer the question negatively. Our solver found a Player 2 win on K_4, Petersen, Heawood and all other cubic graphs we sampled with 10, 12 or 14 vertices (samples, not all graphs), and on five sampled 4-regular graphs with 7 or 8 vertices, each tested only for Player 1 getting degree 3, or only degree 4.",
+   "why": "The source does not require H connected. That gives a cheap route to 'yes': find one cubic graph G where Player 1 gets a vertex of degree 3 while Player 2 never does, and add any number of copies of K_4. On K_4 (6 edges) the second player prevents degree 3 (checked by computer), so Player 1 answers there whenever Player 2 moves there. The same works for higher degrees with suitable blocks. Search cubic graphs with 16 to 20 vertices and 4- and 5-regular graphs with a threat-based solver. If none turn up, try to prove a Player 2 win for cubic graphs.",
+   "status_check": "Web searches found only the paper itself and Cambie-Provoost, whose Conjecture 7 we read in version 2; no later proof or counterexample found. prior.py for this paper timed out twice, so GitHub was not checked for this item. arXiv, MathOverflow, Zenodo, Semantic Scholar and the Palomar registry could not be opened; several GitHub searches in prior.py were cut by rate limits.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "Went through all 24 abstracts; fetched 19 of the 24 papers, extracted and read the conjecture and question passages (no paper read in full), plus parts of 5 follow-up papers. Dropped as settled: 2411.04881 Conj. 24 (formal-math-studies; an extract also points to Furedi-Kundgen 2006) and Conj. 25 (Cambie-Chang, arXiv 2604.25341); 2411.11914 Conj. 6.1 and 6.2 (trureturing); 2411.02667 Question 6 (trureturing, Open Math Agents); 2410.19076 Conj. 3-4 (proof file in Open Math Agents, not checked); 2411.06941 Conj. 2 (disproved, arXiv 2504.01548); 2411.12917 Conj. 1.1 (reported proved in arXiv 2611.09111, seen as extract); 2411.01530 Conj. 10 and 11 (reported settled, seen as extracts). arXiv, MathOverflow, Zenodo, Semantic Scholar and the Palomar registry could not be opened; several GitHub searches in prior.py were cut by rate limits."
+}

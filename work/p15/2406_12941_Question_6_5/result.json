@@ -1,0 +1,16 @@
+{
+ "statement": "Question 6.5 of arXiv:2406.12941, affirmative claim: for all t>=1, m>=2, 1<=k<=m-1, the number a_k(n) of t-metered (m,n)-parking functions with exactly k lucky cars agrees for all n>=m-1 with a polynomial in n of degree k.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The claim is true. Let U be the set of spots ever used, split into maximal runs. Each car's preference and parking spot lie in the same run (it only passes occupied spots), so the number of preference lists with k lucky cars and used set U depends only on the run lengths c=(c_1,...,c_r) of U; call it w(c). The number of U in [n] with run lengths c is binom(n+1-|c|, r) whenever n+1-|c|>=0, and |c|<=m, so a_k(n)=sum_c w(c) binom(n+1-|c|, r(c)) is polynomial for all n>=m-1. The car parked at the left end of a run is lucky, so r<=k. The degree is exactly k because the weights are nonnegative and a configuration with k runs and k lucky cars exists (k far-apart lucky cars, every later car preferring the spot of the previous one). The proof also covers k=m. Lean checker printed PASS. A brute-force check of the formula (m<=4 with n<=9, m=5 with n<=7, 1<=t<=m+1) found no discrepancy. Prior art: web searches and a clone of facebookresearch/atlas-lean (which formalises other results of this paper) showed no earlier answer; GitHub issue search was rate-limited and only partly completed; Zenodo, Palomar and Semantic Scholar could not be opened.",
+ "references": [
+  "S. Daugherty, P. E. Harris, I. Klein, M. McClinton, Metered Parking Functions, arXiv:2406.12941; Integers 25 (2025), A73 (arXiv version read)"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2406_12941_Question_6_5_48afe2cd",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2406_12941_Question_6_5/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2406_12941_Question_6_5/writeup.md",
+ "next_step": "Before publishing, repeat the GitHub issue search (rate-limited here) and search Zenodo, Palomar and a citation index for an earlier answer."
+}

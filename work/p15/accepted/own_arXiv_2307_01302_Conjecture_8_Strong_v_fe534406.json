@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2307_01302_Conjecture_8_Strong_v_fe534406",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2307.01302, Conjecture 8 (Strong variant)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_01302_Conjecture_8_Strong_v_fe534406 (4.3s)\nwarning: Swarm/Cown_arXiv_2307_01302_Conjecture_8_Strong_v_fe534406.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_01302_Conjecture_8_Strong_v_fe534406:irArts\nwarning: Swarm/Cown_arXiv_2307_01302_Conjecture_8_Strong_v_fe534406.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (Q A : Type) [Finite Q] [Finite A] [Nonempty A] (δ : Q → A → Q),\\n  Swarm.IsPrimitive δ →\\n    (∀ (a : A),\\n        Or (Function.Bijective fun q => δ q a)\\n          (Or (Eq (Swarm.deficiency fun q => δ q a) 1) (Swarm.OneComponentShortCycle fun q => δ q a))) →\\n      Not (∀ (a : A), Function.Bijective fun q => δ q a) → Swarm.IsSynchronizing δ\",\"Swarm.IsPrimitive : {Q A : Type} → (Q → A → Q) → Prop := fun {Q A} δ =>\\n  ∀ (ρ : Setoid Q),\\n    (∀ (a : A) (p q : Q), ρ.r p q → ρ.r (δ p a) (δ q a)) →\\n      Or (Eq ρ CompleteLattice.toCompletePartialOrder.bot) (Eq ρ Setoid.completeLattice.top)\",\"Swarm.deficiency : {Q : Type} → (Q → Q) → Nat := fun {Q} t => instHSub.hSub (Nat.card Q) (Set.range t).ncard\",\"Swarm.OneComponentShortCycle : {Q : Type} → (Q → Q) → Prop := fun {Q} t =>\\n  Exists fun c =>\\n    And\\n      (Exists fun r =>\\n        And (Set.instMembership.mem (Swarm.component t c) r)\\n          (And (Set.instMembership.mem (Function.periodicPts t) r) (instLENat.le (Function.minimalPeriod t r) 2)))\\n      (∀ (q : Q),\\n        Not (Set.instMembership.mem (Swarm.component t c) q) →\\n          Set.instLE.le (Swarm.component t q) (Function.periodicPts t))\",\"Swarm.component : {Q : Type} → (Q → Q) → Q → Set Q := fun {Q} t c => { Mem := fun q => Relation.EqvGen (fun p p' => Eq (t p) p') c q }\",\"Swarm.IsSynchronizing : {Q A : Type} → (Q → A → Q) → Prop := fun {Q A} δ => Exists fun w => Exists fun q₀ => ∀ (q : Q), Eq (Swarm.run δ q w) q₀\",\"Swarm.run : {Q A : Type} → (Q → A → Q) → Q → List A → Q := fun {Q A} δ q w => List.foldl δ q w\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (Q A : Type) [Finite Q] [Finite A] [Nonempty A] (δ : Q → A → Q),\n  Swarm.IsPrimitive δ →\n    (∀ (a : A),\n        Or (Function.Bijective fun q => δ q a)\n          (Or (Eq (Swarm.deficiency fun q => δ q a) 1) (Swarm.OneComponentShortCycle fun q => δ q a))) →\n      Not (∀ (a : A), Function.Bijective fun q => δ q a) → Swarm.IsSynchronizing δ",
+   "Swarm.IsPrimitive : {Q A : Type} → (Q → A → Q) → Prop := fun {Q A} δ =>\n  ∀ (ρ : Setoid Q),\n    (∀ (a : A) (p q : Q), ρ.r p q → ρ.r (δ p a) (δ q a)) →\n      Or (Eq ρ CompleteLattice.toCompletePartialOrder.bot) (Eq ρ Setoid.completeLattice.top)",
+   "Swarm.deficiency : {Q : Type} → (Q → Q) → Nat := fun {Q} t => instHSub.hSub (Nat.card Q) (Set.range t).ncard",
+   "Swarm.OneComponentShortCycle : {Q : Type} → (Q → Q) → Prop := fun {Q} t =>\n  Exists fun c =>\n    And\n      (Exists fun r =>\n        And (Set.instMembership.mem (Swarm.component t c) r)\n          (And (Set.instMembership.mem (Function.periodicPts t) r) (instLENat.le (Function.minimalPeriod t r) 2)))\n      (∀ (q : Q),\n        Not (Set.instMembership.mem (Swarm.component t c) q) →\n          Set.instLE.le (Swarm.component t q) (Function.periodicPts t))",
+   "Swarm.component : {Q : Type} → (Q → Q) → Q → Set Q := fun {Q} t c => { Mem := fun q => Relation.EqvGen (fun p p' => Eq (t p) p') c q }",
+   "Swarm.IsSynchronizing : {Q A : Type} → (Q → A → Q) → Prop := fun {Q A} δ => Exists fun w => Exists fun q₀ => ∀ (q : Q), Eq (Swarm.run δ q w) q₀",
+   "Swarm.run : {Q A : Type} → (Q → A → Q) → Q → List A → Q := fun {Q A} δ q w => List.foldl δ q w"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

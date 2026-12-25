@@ -1,0 +1,42 @@
+{
+ "id": "own_arXiv_2407_04807_Question_4_f2404726",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2407.04807, Question 4"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2407_04807_Question_4_f2404726 (6.6s)\nwarning: Swarm/Cown_arXiv_2407_04807_Question_4_f2404726.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2407_04807_Question_4_f2404726.lean:71:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2407_04807_Question_4_f2404726:irArts\nwarning: Swarm/Cown_arXiv_2407_04807_Question_4_f2404726.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (l : Nat),\\n      instLENat.le 1 l →\\n        Eq (Swarm.dualDP SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (instHMul.hMul 2 l))\\n          (Swarm.signedCount SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (fun x => -1)\\n            (instHMul.hMul 2 l))\",\"Swarm.dualDP : {V : Type} → SimpleGraph V → Nat → Nat := fun {V} G m =>\\n  Nat.instSupSet.sSup\\n    {\\n      Mem := fun k =>\\n        Exists fun W => Exists fun x => Exists fun K => And (K.IsFold m) (And (K.IsFull m) (Eq k K.numColorings)) }\",\"Swarm.DPCover : {V : Type} → SimpleGraph V → Type → Type := (no value)\",\"Swarm.DPCover.IsFold : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat → Prop := fun {V W} {G} K m => ∀ (v : V), Eq (K.L v).ncard m\",\"Swarm.DPCover.L : {V : Type} → {G : SimpleGraph V} → {W : Type} → Swarm.DPCover G W → V → Set W := fun V G W self => self.2\",\"Swarm.DPCover.IsFull : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat → Prop := fun {V W} {G} K m => ∀ (u v : V), G.Adj u v → Eq (K.edgesBetween u v).ncard m\",\"Swarm.DPCover.edgesBetween : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → V → V → Set (Sym2 W) := fun {V W} {G} K u v =>\\n  {\\n    Mem := fun e =>\\n      And (Set.instMembership.mem K.H.edgeSet e)\\n        (Exists fun a =>\\n          And (Set.instMembership.mem (K.L u) a)\\n            (Exists fun b => And (Set.instMembership.mem (K.L v) b) (Eq e (Sym2.mk a b)))) }\",\"Swarm.DPCover.H : {V : Type} → {G : SimpleGraph V} → {W : Type} → Swarm.DPCover G W → SimpleGraph W := fun V G W self => self.1\",\"Swarm.DPCover.numColorings : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat := fun {V W} {G} K => { Mem := fun T => K.IsColoring T }.ncard\",\"Swarm.DPCover.IsColoring : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Set W → Prop := fun {V W} {G} K T =>\\n  And (∀ (v : V), ExistsUnique fun w => And (Set.instMembership.mem T w) (Set.instMembership.mem (K.L v) w))\\n    (K.H.IsIndepSet T)\",\"Swarm.signedCount : {V : Type} → (G : SimpleGraph V) → (G.edgeSet.Elem → Units Int) → Nat → Nat := fun {V} G σ lam =>\\n  {\\n      Mem := fun f =>\\n        And (∀ (v : V), Set.instMembership.mem (Swarm.signedColors lam) (f v))\\n          (∀ (u v : V) (h : G.Adj u v), Ne (f u) (instHMul.hMul (σ ⟨Sym2.mk u v, h⟩).val (f v))) }.ncard\",\"Swarm.signedColors : Nat → Set Int := fun lam => { Mem := fun z => And (Int.instLEInt.le (abs z) (instHDiv.hDiv lam 2).cast) (Even lam → Ne z 0) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (l : Nat),\n      instLENat.le 1 l →\n        Eq (Swarm.dualDP SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (instHMul.hMul 2 l))\n          (Swarm.signedCount SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (fun x => -1)\n            (instHMul.hMul 2 l))",
+   "Swarm.dualDP : {V : Type} → SimpleGraph V → Nat → Nat := fun {V} G m =>\n  Nat.instSupSet.sSup\n    {\n      Mem := fun k =>\n        Exists fun W => Exists fun x => Exists fun K => And (K.IsFold m) (And (K.IsFull m) (Eq k K.numColorings)) }",
+   "Swarm.DPCover : {V : Type} → SimpleGraph V → Type → Type := (no value)",
+   "Swarm.DPCover.IsFold : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat → Prop := fun {V W} {G} K m => ∀ (v : V), Eq (K.L v).ncard m",
+   "Swarm.DPCover.L : {V : Type} → {G : SimpleGraph V} → {W : Type} → Swarm.DPCover G W → V → Set W := fun V G W self => self.2",
+   "Swarm.DPCover.IsFull : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat → Prop := fun {V W} {G} K m => ∀ (u v : V), G.Adj u v → Eq (K.edgesBetween u v).ncard m",
+   "Swarm.DPCover.edgesBetween : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → V → V → Set (Sym2 W) := fun {V W} {G} K u v =>\n  {\n    Mem := fun e =>\n      And (Set.instMembership.mem K.H.edgeSet e)\n        (Exists fun a =>\n          And (Set.instMembership.mem (K.L u) a)\n            (Exists fun b => And (Set.instMembership.mem (K.L v) b) (Eq e (Sym2.mk a b)))) }",
+   "Swarm.DPCover.H : {V : Type} → {G : SimpleGraph V} → {W : Type} → Swarm.DPCover G W → SimpleGraph W := fun V G W self => self.1",
+   "Swarm.DPCover.numColorings : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Nat := fun {V W} {G} K => { Mem := fun T => K.IsColoring T }.ncard",
+   "Swarm.DPCover.IsColoring : {V W : Type} → {G : SimpleGraph V} → Swarm.DPCover G W → Set W → Prop := fun {V W} {G} K T =>\n  And (∀ (v : V), ExistsUnique fun w => And (Set.instMembership.mem T w) (Set.instMembership.mem (K.L v) w))\n    (K.H.IsIndepSet T)",
+   "Swarm.signedCount : {V : Type} → (G : SimpleGraph V) → (G.edgeSet.Elem → Units Int) → Nat → Nat := fun {V} G σ lam =>\n  {\n      Mem := fun f =>\n        And (∀ (v : V), Set.instMembership.mem (Swarm.signedColors lam) (f v))\n          (∀ (u v : V) (h : G.Adj u v), Ne (f u) (instHMul.hMul (σ ⟨Sym2.mk u v, h⟩).val (f v))) }.ncard",
+   "Swarm.signedColors : Nat → Set Int := fun lam => { Mem := fun z => And (Int.instLEInt.le (abs z) (instHDiv.hDiv lam 2).cast) (Even lam → Ne z 0) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
