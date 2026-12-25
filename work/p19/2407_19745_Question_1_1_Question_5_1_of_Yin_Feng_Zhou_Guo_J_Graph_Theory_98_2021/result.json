@@ -1,0 +1,13 @@
+{
+ "statement": "Determine Aut A(n,k,r), 2<=r<=k<=n (Question 1.1 of arXiv:2407.19745). Answer for n>=3: (1) k<n, (n,k,r)!=(4,3,2): S_n x S_k, order n!k!. (2) k=n, r!=3 (or n=3), (n,r)!=(6,4): (S_n x S_n):Z_2, order 2(n!)^2. (3) Exceptions: (4,3,2) order 1728; (6,6,4) order 4(6!)^2; k=n>=4, r=3: Aut(Cay(A_n,3-cycles)) wr Z_2, order 2(n!)^4 for n>=5 and 2((4!)^3 3!)^2 for n=4.",
+ "verdict": "claimed_proof",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "Common neighbours are counted. For k<n, n>=6, 2<=r<=k, the number of common neighbours of two tuples is strictly largest exactly when they differ in one coordinate, so Aut A(n,k,r) lies in Aut A(n,k,1) = S_n x S_k (Yin et al.). For k=n, r>=6, the strict maximum is at pairs differing by a transposition, and Ganesan's theorem finishes; for r=4,5 the 3-cycles are singled out, and Huang-Huang's theorem plus a short normal-subgroup argument finishes. Both comparisons are done term by term after a Vandermonde expansion, using recurrences for derangement-type numbers. Computer-assisted parts: exact integer check over cycle types for k=n, 4<=r<=12 (valid for all n); nauty for k<n<=5 and (6,6,4). Quoted, not reproved: Yin et al. (original not read), Ganesan, Huang-Huang, Deng-Zhang. Not formalised: the Lean file only states the theorem. Prior art: no solution found, but most GitHub queries were rate-limited and Zenodo, Palomar, Semantic Scholar and MathSciNet could not be searched.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "work/p19/2407_19745_Question_1_1_Question_5_1_of_Yin_Feng_Zhou_Guo_J_Graph_Theory_98_2021/draft.lean",
+ "writeup_path": "work/p19/2407_19745_Question_1_1_Question_5_1_of_Yin_Feng_Zhou_Guo_J_Graph_Theory_98_2021/writeup.md",
+ "references": ["arXiv:2407.19745", "Yin, Feng, Zhou, Guo, J. Graph Theory 98 (2021) 234-254", "arXiv:1404.7363", "arXiv:1605.06664", "Deng, Zhang, Electron. J. Combin. 18 (2011) P198"],
+ "next_step": "Independent review of sections 2 and 4 of the write-up; then formalise part 1 (k<n), which needs the r=1 theorem and the counting inequalities."
+}

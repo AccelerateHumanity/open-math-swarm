@@ -37,3 +37,20 @@
 6 38 29 29 0.7632 OPT  
 6 39 30 30 0.7692 OPT  
 6 40 32 32 0.8000 OPT  
+6 41 30 40 0.7317 ?  
+6 42 35 35 0.8333 OPT  
+Traceback (most recent call last):
+  File "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_2/allM.py", line 25, in <module>
+    val,bd,opt,A=solve(d,N,tl)
+                 ~~~~~^^^^^^^^
+  File "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_2/allM.py", line 20, in solve
+    r=sol.Solve(m)
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 203, in deprecated_func
+    return func(*args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 2021, in Solve
+    return self.solve(model, callback)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/ortools/sat/python/cp_model.py", line 1771, in solve
+    self.__response = self.__solve_wrapper.solve(model.proto)
+                      ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+MemoryError: std::bad_alloc

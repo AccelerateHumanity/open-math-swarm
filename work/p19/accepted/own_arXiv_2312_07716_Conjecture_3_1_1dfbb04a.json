@@ -1,0 +1,45 @@
+{
+ "id": "own_arXiv_2312_07716_Conjecture_3_1_1dfbb04a",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2312.07716, Conjecture 3.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2312_07716_Conjecture_3_1_1dfbb04a (27s)\nwarning: Swarm/Cown_arXiv_2312_07716_Conjecture_3_1_1dfbb04a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2312_07716_Conjecture_3_1_1dfbb04a:irArts\nwarning: Swarm/Cown_arXiv_2312_07716_Conjecture_3_1_1dfbb04a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (P Q : Swarm.POP),\\n  Swarm.IsZigZag P →\\n    Swarm.IsZigZag Q →\\n      Swarm.SymmetricallyEquivalent (Swarm.Av P) (Swarm.Av Q) →\\n        Or (Eq Q P)\\n          (Or (Eq Q P.complementLabels) (Or (Eq Q P.reverseRelations) (Eq Q P.complementLabels.reverseRelations)))\",\"Swarm.POP : Type := (no value)\",\"Swarm.IsZigZag : Swarm.POP → Prop := fun P =>\\n  Exists fun l =>\\n    Or\\n      (∀ (i j : Fin P.size),\\n        Iff (P.order.lt (EquivLike.toFunLike.coe l i) (EquivLike.toFunLike.coe l j))\\n          (And (Eq (instHMod.hMod i.val 2) 0)\\n            (Or (Eq (instHAdd.hAdd i.val 1) j.val) (Eq (instHAdd.hAdd j.val 1) i.val))))\\n      (∀ (i j : Fin P.size),\\n        Iff (P.order.lt (EquivLike.toFunLike.coe l i) (EquivLike.toFunLike.coe l j))\\n          (And (Eq (instHMod.hMod i.val 2) 1)\\n            (Or (Eq (instHAdd.hAdd i.val 1) j.val) (Eq (instHAdd.hAdd j.val 1) i.val))))\",\"Swarm.POP.size : Swarm.POP → Nat := fun self => self.1\",\"Swarm.POP.order : (self : Swarm.POP) → PartialOrder (Fin self.size) := fun self => self.2\",\"Swarm.SymmetricallyEquivalent : Set ((N : Nat) × Equiv.Perm (Fin N)) → Set ((N : Nat) × Equiv.Perm (Fin N)) → Prop := Relation.ReflTransGen fun C D =>\\n  Or (Eq D (Set.image Swarm.reverse C)) (Or (Eq D (Set.image Swarm.complement C)) (Eq D (Set.image Swarm.inverse C)))\",\"Swarm.reverse : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.trans Fin.revPerm π.snd⟩\",\"Swarm.complement : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.trans π.snd Fin.revPerm⟩\",\"Swarm.inverse : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.symm π.snd⟩\",\"Swarm.Av : Swarm.POP → Set ((N : Nat) × Equiv.Perm (Fin N)) := fun P => { Mem := fun π => Not (Swarm.Contains π.snd P) }\",\"Swarm.Contains : {N : Nat} → Equiv.Perm (Fin N) → Swarm.POP → Prop := fun {N} π P =>\\n  Exists fun i =>\\n    ∀ (l m : Fin P.size),\\n      P.order.lt l m →\\n        instLTFin.lt (EquivLike.toFunLike.coe π ((instFunLikeOrderEmbedding (Fin P.size) (Fin N)).coe i l))\\n          (EquivLike.toFunLike.coe π ((instFunLikeOrderEmbedding (Fin P.size) (Fin N)).coe i m))\",\"Swarm.POP.complementLabels : Swarm.POP → Swarm.POP := fun P => { size := P.size, order := PartialOrder.lift Fin.rev ⋯ }\",\"Swarm.POP.mk : (size : Nat) → PartialOrder (Fin size) → Swarm.POP := (no value)\",\"Swarm.POP.complementLabels._proof_1 : ∀ (P : Swarm.POP), Function.Injective Fin.rev := (no value)\",\"Swarm.POP.reverseRelations : Swarm.POP → Swarm.POP := fun P => { size := P.size, order := OrderDual.instPartialOrder (Fin P.size) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (P Q : Swarm.POP),\n  Swarm.IsZigZag P →\n    Swarm.IsZigZag Q →\n      Swarm.SymmetricallyEquivalent (Swarm.Av P) (Swarm.Av Q) →\n        Or (Eq Q P)\n          (Or (Eq Q P.complementLabels) (Or (Eq Q P.reverseRelations) (Eq Q P.complementLabels.reverseRelations)))",
+   "Swarm.POP : Type := (no value)",
+   "Swarm.IsZigZag : Swarm.POP → Prop := fun P =>\n  Exists fun l =>\n    Or\n      (∀ (i j : Fin P.size),\n        Iff (P.order.lt (EquivLike.toFunLike.coe l i) (EquivLike.toFunLike.coe l j))\n          (And (Eq (instHMod.hMod i.val 2) 0)\n            (Or (Eq (instHAdd.hAdd i.val 1) j.val) (Eq (instHAdd.hAdd j.val 1) i.val))))\n      (∀ (i j : Fin P.size),\n        Iff (P.order.lt (EquivLike.toFunLike.coe l i) (EquivLike.toFunLike.coe l j))\n          (And (Eq (instHMod.hMod i.val 2) 1)\n            (Or (Eq (instHAdd.hAdd i.val 1) j.val) (Eq (instHAdd.hAdd j.val 1) i.val))))",
+   "Swarm.POP.size : Swarm.POP → Nat := fun self => self.1",
+   "Swarm.POP.order : (self : Swarm.POP) → PartialOrder (Fin self.size) := fun self => self.2",
+   "Swarm.SymmetricallyEquivalent : Set ((N : Nat) × Equiv.Perm (Fin N)) → Set ((N : Nat) × Equiv.Perm (Fin N)) → Prop := Relation.ReflTransGen fun C D =>\n  Or (Eq D (Set.image Swarm.reverse C)) (Or (Eq D (Set.image Swarm.complement C)) (Eq D (Set.image Swarm.inverse C)))",
+   "Swarm.reverse : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.trans Fin.revPerm π.snd⟩",
+   "Swarm.complement : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.trans π.snd Fin.revPerm⟩",
+   "Swarm.inverse : (N : Nat) × Equiv.Perm (Fin N) → (N : Nat) × Equiv.Perm (Fin N) := fun π => ⟨π.fst, Equiv.symm π.snd⟩",
+   "Swarm.Av : Swarm.POP → Set ((N : Nat) × Equiv.Perm (Fin N)) := fun P => { Mem := fun π => Not (Swarm.Contains π.snd P) }",
+   "Swarm.Contains : {N : Nat} → Equiv.Perm (Fin N) → Swarm.POP → Prop := fun {N} π P =>\n  Exists fun i =>\n    ∀ (l m : Fin P.size),\n      P.order.lt l m →\n        instLTFin.lt (EquivLike.toFunLike.coe π ((instFunLikeOrderEmbedding (Fin P.size) (Fin N)).coe i l))\n          (EquivLike.toFunLike.coe π ((instFunLikeOrderEmbedding (Fin P.size) (Fin N)).coe i m))",
+   "Swarm.POP.complementLabels : Swarm.POP → Swarm.POP := fun P => { size := P.size, order := PartialOrder.lift Fin.rev ⋯ }",
+   "Swarm.POP.mk : (size : Nat) → PartialOrder (Fin size) → Swarm.POP := (no value)",
+   "Swarm.POP.complementLabels._proof_1 : ∀ (P : Swarm.POP), Function.Injective Fin.rev := (no value)",
+   "Swarm.POP.reverseRelations : Swarm.POP → Swarm.POP := fun P => { size := P.size, order := OrderDual.instPartialOrder (Fin P.size) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

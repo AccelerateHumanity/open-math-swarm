@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2311_12318_Conjecture_3_4c0914cb",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2311.12318, Conjecture 3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2311_12318_Conjecture_3_4c0914cb (30s)\nwarning: Swarm/Cown_arXiv_2311_12318_Conjecture_3_4c0914cb.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2311_12318_Conjecture_3_4c0914cb:irArts\nwarning: Swarm/Cown_arXiv_2311_12318_Conjecture_3_4c0914cb.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (d : Nat), instLENat.le 2 d → Swarm.BoundFor d\",\"Swarm.BoundFor : Nat → Prop := fun d =>\\n  ∀ (N : Nat),\\n    instLTNat.lt 0 N →\\n      Nat.instDvd.dvd d N →\\n        ∀ (A : Finset (ZMod N)),\\n          Swarm.MultiplesFree d N A →\\n            Rat.instLE.le A.card.cast (instHMul.hMul (instHDiv.hDiv (instHSub.hSub d.cast 1) d.cast) N.cast)\",\"Swarm.MultiplesFree : Nat → (N : Nat) → Finset (ZMod N) → Prop := fun d N A =>\\n  Not\\n    (Exists fun x =>\\n      ∀ (j : Nat),\\n        instLENat.le 1 j → instLENat.le j (instHSub.hSub d 1) → SetLike.instMembership.mem A (instHMul.hMul j.cast x))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (d : Nat), instLENat.le 2 d → Swarm.BoundFor d",
+   "Swarm.BoundFor : Nat → Prop := fun d =>\n  ∀ (N : Nat),\n    instLTNat.lt 0 N →\n      Nat.instDvd.dvd d N →\n        ∀ (A : Finset (ZMod N)),\n          Swarm.MultiplesFree d N A →\n            Rat.instLE.le A.card.cast (instHMul.hMul (instHDiv.hDiv (instHSub.hSub d.cast 1) d.cast) N.cast)",
+   "Swarm.MultiplesFree : Nat → (N : Nat) → Finset (ZMod N) → Prop := fun d N A =>\n  Not\n    (Exists fun x =>\n      ∀ (j : Nat),\n        instLENat.le 1 j → instLENat.le j (instHSub.hSub d 1) → SetLike.instMembership.mem A (instHMul.hMul j.cast x))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
