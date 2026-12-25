@@ -1,0 +1,33 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/MaximalPrimeGap.lean",
+   "target": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.97,
+   "lean_status": "none",
+   "summary": "Formal statement checked: sup_primeGap x = max of g_m over indices m < primeCounting' ceil(x), i.e. over primes p_m < ceil(x); the claim (G(x) : R) ~ (log x)^2 at atTop is a faithful rendering of Shanks's 1964 conjecture, with no edge-case flaw (the finitely many small x do not affect IsEquivalent at atTop). Proving it is far beyond current methods: the best unconditional upper bound is x^0.525 (Baker-Harman-Pintz) and the best lower bound is of order log x loglog x loglogloglog x / logloglog x (Ford-Green-Konyagin-Maynard-Tao). A disproof would also need lower bounds of order (log x)^2, which are out of reach. Granville's model predicts the conjecture is false. Sources I could reach show no resolution. arXiv:2510.17065 and arXiv:2605.14871 (C.-T. Wang, independent, math.GM, v11) claim only that the gap is O(log^2 p_n), not the asymptotic, and they are unvetted.",
+   "references": [
+    "D. Shanks, Math. Comp. 18 (1964) 646-651",
+    "A. Granville, Scand. Actuar. J. 1995",
+    "arXiv:2510.17065 (unvetted, claims upper bound only)",
+    "arXiv:2605.14871 (unvetted, claims order log^2 only)"
+   ],
+   "next_step": "None feasible; famous open problem."
+  },
+  {
+   "file": "Wikipedia/MaximalPrimeGap.lean",
+   "target": "MaximalPrimeGap.shanks_maximal_prime_gap_conjecture.variants.record_indices",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.97,
+   "lean_status": "none",
+   "summary": "Formal statement checked: g_n/(log p_n)^2 -> 1 along record indices, using atTop on the subtype {n // IsMaximalPrimeGapIndex n}. That subtype is infinite (proved in the file), so the filter is not bot and the statement is not vacuous. The statement follows from the main conjecture, since G(p_n + 1) = g_n at a record index n. Whether it also implies the main conjecture is not checked here. Either way it is at least as hard as current knowledge allows and is open. Upper bounds O(log^2 p) alone would need an unproved Cram\u00e9r-type bound, and the matching lower bound is also unknown. Sources I could reach show no resolution.",
+   "references": [
+    "D. Shanks, Math. Comp. 18 (1964)"
+   ],
+   "next_step": "None feasible."
+  }
+ ]
+}
