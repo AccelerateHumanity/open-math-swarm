@@ -1,0 +1,52 @@
+{
+ "id": "own_arXiv_2411_17664_Problems_21_and_24_715e4037",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2411.17664, Problems 21 and 24"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2411_17664_Problems_21_and_24_715e4037 (21s)\nwarning: Swarm/Cown_arXiv_2411_17664_Problems_21_and_24_715e4037.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2411_17664_Problems_21_and_24_715e4037:irArts\nwarning: Swarm/Cown_arXiv_2411_17664_Problems_21_and_24_715e4037.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "...\nst_1 : InnerProductSpace Complex E] → [CompleteSpace E] → (E → E) → LinearPMap (RingHom.id Complex) E E → Prop := fun {E} [NormedAddCommGroup E] [InnerProductSpace Complex E] [CompleteSpace E] C T =>\\n  ∀ (f : Subtype fun x => SetLike.instMembership.mem T.domain x),\\n    Exists fun hf => Eq (T.toFun' f) (C (T.adjoint.toFun' ⟨C f.val, hf⟩))\",\"Swarm.H : Type := Subtype fun x => SetLike.instMembership.mem (lp (fun x => Complex) 2) x\",\"Swarm.H._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_1 : CompleteSpace (Subtype fun x => SetLike.instMembership.mem (lp (fun x => Complex) 2) x) := (no value)\",\"Swarm.weightedShift : (Nat → Complex) → LinearPMap (RingHom.id Complex) Swarm.H Swarm.H := fun lam => { domain := Swarm.shiftDomain lam, toFun := { toFun := Swarm.shiftFun lam, map_add' := ⋯, map_smul' := ⋯ } }\",\"Swarm.shiftDomain._proof_2 : ∀ (i : Nat), IsBoundedSMul Complex Complex := (no value)\",\"Swarm.shiftDomain : (Nat → Complex) → Submodule Complex Swarm.H := fun lam =>\\n  {\\n    carrier :=\\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 },\\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }\",\"Swarm.shiftDomain._proof_1 : AddSubmonoidClass (AddSubgroup (PreLp fun x => Complex)) (PreLp fun x => Complex) := (no value)\",\"Swarm.shiftDomain._proof_3 : ∀ (lam : Nat → Complex) {f g : Swarm.H},\\n  Set.instMembership.mem\\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\\n      f →\\n    Set.instMembership.mem\\n        { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\\n        g →\\n      Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) ((instHAdd.hAdd f g).val n))) 2 := (no value)\",\"Swarm.mem2 : ∀ (f : Nat → Complex), Iff (Memℓp f 2) (Summable fun n => instHPow.hPow (Complex.instNorm.norm (f n)) 2) := (no value)\",\"Swarm.shiftDomain._proof_4 : ∀ (lam : Nat → Complex),\\n  Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (Subtype.val 0 n))) 2 := (no value)\",\"Swarm.shiftDomain._proof_5 : ∀ (lam : Nat → Complex) (c : Complex) {f : Swarm.H},\\n  Set.instMembership.mem\\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\\n      f →\\n    Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) ((instHSMul.hSMul c f).val n))) 2 := (no value)\",\"Swarm.shiftFun : (lam : Nat → Complex) → (Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x) → Swarm.H := fun lam f => ⟨Swarm.shiftSeq fun m => instHMul.hMul (lam m) (f.val.val m), ⋯⟩\",\"Swarm.shiftSeq : (Nat → Complex) → Nat → Complex := fun g x => Swarm.shiftSeq.match_1 (fun x => Complex) x (fun _ => 0) fun n => g n\",\"Swarm.shiftSeq.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n\",\"Swarm.shiftFun._proof_1 : ∀ (lam : Nat → Complex) (f : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\\n  Memℓp (Swarm.shiftSeq fun m => instHMul.hMul (lam m) (f.val.val m)) 2 := (no value)\",\"Swarm.mem2_shift : ∀ {g : Nat → Complex}, Memℓp g 2 → Memℓp (Swarm.shiftSeq g) 2 := (no value)\",\"Swarm.weightedShift._proof_1 : ∀ (lam : Nat → Complex) (f g : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\\n  Eq (Swarm.shiftFun lam (instHAdd.hAdd f g)) (instHAdd.hAdd (Swarm.shiftFun lam f) (Swarm.shiftFun lam g)) := (no value)\",\"Swarm.weightedShift._proof_2 : ∀ (lam : Nat → Complex) (c : Complex) (f : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\\n  Eq (Swarm.shiftFun lam (instHSMul.hSMul c f))\\n    (instHSMul.hSMul (RingHom.instFunLike.coe (RingHom.id Complex) c) (Swarm.shiftFun lam f)) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (Exists fun lam =>\n    And (∀ (n : Nat), Real.instLT.lt 0 (lam n))\n      (Swarm.IsComplexSymmetric (Swarm.weightedShift fun n => Complex.ofReal (lam n))))\n  (Exists fun lam => And { Mem := fun i => Eq (lam i) 0 }.Finite (Swarm.IsComplexSymmetric (Swarm.weightedShift lam)))",
+   "Swarm.IsComplexSymmetric : {E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace Complex E] → [CompleteSpace E] → LinearPMap (RingHom.id Complex) E E → Prop := fun {E} [NormedAddCommGroup E] [InnerProductSpace Complex E] [CompleteSpace E] T =>\n  And (Dense (Submodule.setLike.coe T.domain)) (Exists fun C => And (Swarm.IsConjugation C) (Swarm.IsCSymmetric C T))",
+   "Swarm.IsConjugation : {E : Type u_1} → [inst : NormedAddCommGroup E] → [InnerProductSpace Complex E] → (E → E) → Prop := (no value)",
+   "Swarm.IsCSymmetric : {E : Type u_1} →\n  [inst : NormedAddCommGroup E] →\n    [inst_1 : InnerProductSpace Complex E] → [CompleteSpace E] → (E → E) → LinearPMap (RingHom.id Complex) E E → Prop := fun {E} [NormedAddCommGroup E] [InnerProductSpace Complex E] [CompleteSpace E] C T =>\n  ∀ (f : Subtype fun x => SetLike.instMembership.mem T.domain x),\n    Exists fun hf => Eq (T.toFun' f) (C (T.adjoint.toFun' ⟨C f.val, hf⟩))",
+   "Swarm.H : Type := Subtype fun x => SetLike.instMembership.mem (lp (fun x => Complex) 2) x",
+   "Swarm.H._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_1 : CompleteSpace (Subtype fun x => SetLike.instMembership.mem (lp (fun x => Complex) 2) x) := (no value)",
+   "Swarm.weightedShift : (Nat → Complex) → LinearPMap (RingHom.id Complex) Swarm.H Swarm.H := fun lam => { domain := Swarm.shiftDomain lam, toFun := { toFun := Swarm.shiftFun lam, map_add' := ⋯, map_smul' := ⋯ } }",
+   "Swarm.shiftDomain._proof_2 : ∀ (i : Nat), IsBoundedSMul Complex Complex := (no value)",
+   "Swarm.shiftDomain : (Nat → Complex) → Submodule Complex Swarm.H := fun lam =>\n  {\n    carrier :=\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 },\n    add_mem' := ⋯, zero_mem' := ⋯, smul_mem' := ⋯ }",
+   "Swarm.shiftDomain._proof_1 : AddSubmonoidClass (AddSubgroup (PreLp fun x => Complex)) (PreLp fun x => Complex) := (no value)",
+   "Swarm.shiftDomain._proof_3 : ∀ (lam : Nat → Complex) {f g : Swarm.H},\n  Set.instMembership.mem\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\n      f →\n    Set.instMembership.mem\n        { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\n        g →\n      Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) ((instHAdd.hAdd f g).val n))) 2 := (no value)",
+   "Swarm.mem2 : ∀ (f : Nat → Complex), Iff (Memℓp f 2) (Summable fun n => instHPow.hPow (Complex.instNorm.norm (f n)) 2) := (no value)",
+   "Swarm.shiftDomain._proof_4 : ∀ (lam : Nat → Complex),\n  Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (Subtype.val 0 n))) 2 := (no value)",
+   "Swarm.shiftDomain._proof_5 : ∀ (lam : Nat → Complex) (c : Complex) {f : Swarm.H},\n  Set.instMembership.mem\n      { Mem := fun f => Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) (f.val n))) 2 }\n      f →\n    Summable fun n => instHPow.hPow (Complex.instNorm.norm (instHMul.hMul (lam n) ((instHSMul.hSMul c f).val n))) 2 := (no value)",
+   "Swarm.shiftFun : (lam : Nat → Complex) → (Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x) → Swarm.H := fun lam f => ⟨Swarm.shiftSeq fun m => instHMul.hMul (lam m) (f.val.val m), ⋯⟩",
+   "Swarm.shiftSeq : (Nat → Complex) → Nat → Complex := fun g x => Swarm.shiftSeq.match_1 (fun x => Complex) x (fun _ => 0) fun n => g n",
+   "Swarm.shiftSeq.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n",
+   "Swarm.shiftFun._proof_1 : ∀ (lam : Nat → Complex) (f : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\n  Memℓp (Swarm.shiftSeq fun m => instHMul.hMul (lam m) (f.val.val m)) 2 := (no value)",
+   "Swarm.mem2_shift : ∀ {g : Nat → Complex}, Memℓp g 2 → Memℓp (Swarm.shiftSeq g) 2 := (no value)",
+   "Swarm.weightedShift._proof_1 : ∀ (lam : Nat → Complex) (f g : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\n  Eq (Swarm.shiftFun lam (instHAdd.hAdd f g)) (instHAdd.hAdd (Swarm.shiftFun lam f) (Swarm.shiftFun lam g)) := (no value)",
+   "Swarm.weightedShift._proof_2 : ∀ (lam : Nat → Complex) (c : Complex) (f : Subtype fun x => SetLike.instMembership.mem (Swarm.shiftDomain lam) x),\n  Eq (Swarm.shiftFun lam (instHSMul.hSMul c f))\n    (instHSMul.hSMul (RingHom.instFunLike.coe (RingHom.id Complex) c) (Swarm.shiftFun lam f)) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

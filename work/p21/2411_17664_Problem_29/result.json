@@ -1,0 +1,19 @@
+{
+ "statement": "Let W_lambda be the unilateral weighted shift on l^2(N) with maximal domain, C-symmetric (W contained in C W* C) for a conjugation C with C E contained in D(W_lambda). Then W_lambda is an orthogonal sum of truncated weighted shifts J_{lambda^(i)} on C^{n_i} with |lambda^(i)_k| = |lambda^(i)_{n_i-k}| for k=1,...,n_i-1 (the conclusion of Theorem 28).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Yes. Short reason: W C e_k = C W* e_k = lambda_{k-1} C e_{k-1}, so C E lies in D(W^n) for all n and the hypothesis of Theorem 28 is automatic. The proof given is independent of Theorem 28 (indices from 0): the symmetric matrix a_{jk}=<e_j,Ce_k> satisfies w_j a_{j,k+1}=w_k a_{j+1,k}, conj(w_j) a_{j+1,k}=conj(w_k) a_{j,k+1} and w_k a_{0,k}=0. A nonzero entry in the row of a block start therefore lies in the column of the end of a finite block with the reversed list of moduli. A dimension count shows that blocks with word l and with word l reversed are equinumerous. Self-reverse blocks are kept and the others are concatenated in pairs, which gives the decomposition, domains included, by relabelling the basis.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2411_17664_Problem_29_67517155",
+ "lean_path": "/home/user/open-math-swarm/work/p21/2411_17664_Problem_29/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p21/2411_17664_Problem_29/writeup.md",
+ "references": [
+  "arXiv:2411.17664 (Benhida, Budzynski), Theorem 28 and Problem 29; Linear Algebra Appl. 708 (2025), 217-235",
+  "arXiv:2503.10583 (sequel; does not settle it)",
+  "arXiv:2507.01847 (Arlinskii, Schmuedgen; text searched, no mention of weighted shifts)",
+  "facebookresearch/atlas-lean, PalindromicWeightedShifts.lean (finite nilpotent shifts with nonzero weights only)"
+ ],
+ "next_step": "Independent review of the Lean Statement against the paper. Not searched: Zenodo, Palomar registry, Semantic Scholar citations (hosts blocked)."
+}

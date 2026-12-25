@@ -1,0 +1,7 @@
+{"statement":"(H complex separable Hilbert space; T complex selfadjoint means densely defined and T = C T* C for some conjugation C; powers on natural domains.) Does there exist a complex selfadjoint T such that T^3 is complex selfadjoint while T^2 is not?",
+"verdict":"claimed_proof","confidence":0.98,"complete_argument":true,
+"summary":"Yes. On l^2(Z) take (Tf)(i)=w(i)f(-i) on its maximal domain, w(i)=i for i>0, 1/|i| for i<0, w(0)=1 (orthogonal sum of 1 and the matrices [[0,n],[1/n,0]]). With (Cf)(i)=conj f(-i), T=CT*C. Since w(i)w(-i)=1, T maps D(T) into itself and T^2 is the identity restricted to D(T), a proper dense subspace, so T^3=T is complex selfadjoint, while K(T^2)*K=I on all of H for every conjugation K, so T^2 is not. T^2 is not closed here; the variant requiring T^2 closed (a condition Problem 5 has and Problem 6 does not) is not settled. Extra remark proved by hand only: any example must have empty resolvent sets for T and T^3. The example is elementary.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2411_17664_Problem_6_9a1e2a4e",
+"lean_path":"work/p21/2411_17664_Problem_6/solution.lean","writeup_path":"work/p21/2411_17664_Problem_6/writeup.md",
+"references":["arXiv:2411.17664","arXiv:2503.10583"],
+"next_step":"Bundle with Problems 5, 7, 21, 24, 29 of the same paper; repeat the GitHub, Zenodo and Palomar prior-art searches, which were rate-limited or blocked; optionally study the variant with T^2 closed."}
