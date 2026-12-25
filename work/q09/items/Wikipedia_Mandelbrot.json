@@ -1,0 +1,95 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.MLC",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. LocallyConnectedSpace on the subtype is ordinary local connectivity of M, so the statement is exactly the MLC conjecture. Its general form is still called open in the December 2025 survey and in the June 2026 paper, which proves further infinitely renormalizable cases only. The Lean repository kirill-kondrashov/mlc describes itself as a reduction of MLC to two unproved inputs modelled on Dudko's Problems 4.3 and 4.4, not an unconditional proof. Zenodo extracts include manuscripts claiming a full proof (for example records/14977131); I could not open or assess them, and found no independent confirmation. No proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "D. Dudko, On the MLC Conjecture and the Renormalization Theory in Complex Dynamics, arXiv:2512.24171 (opening page read, rest only searched by keyword)",
+    "J. Kahn, A. Kapiamba, M. Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (first pages read)",
+    "D. Dudko, M. Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (cited, not read)",
+    "https://github.com/kirill-kondrashov/mlc (README read, code not built)",
+    "https://zenodo.org/records/14977131 (search extract only)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  },
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.MLC_general_exponent",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. The cases n=0,1 are trivial (the plane and a point); n=2 is MLC, so the statement is at least as hard as MLC. No resolution was found and no proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "D. Dudko, On the MLC Conjecture and the Renormalization Theory in Complex Dynamics, arXiv:2512.24171 (opening page read, rest only searched by keyword)",
+    "J. Kahn, A. Kapiamba, M. Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (first pages read)",
+    "D. Dudko, M. Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (cited, not read)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  },
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.density_of_hyperbolicity",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. IsAttractingCycle has the standard meaning (positive period, multiplier of modulus < 1), and the statement is the Fatou conjecture for quadratic polynomials. Boundary points are classically limits of superattracting parameters, so the open content is the absence of non-hyperbolic interior components; MLC would imply it. No resolution was found; the open-math-agents titles describe reductions of the interior case, not a proof. No proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "D. Dudko, On the MLC Conjecture and the Renormalization Theory in Complex Dynamics, arXiv:2512.24171 (opening page read, rest only searched by keyword)",
+    "J. Kahn, A. Kapiamba, M. Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (first pages read)",
+    "D. Dudko, M. Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (cited, not read)",
+    "github.com/lefttosolve2/open-math-agents: pull requests 268465, 332652 (file headers read), 283888, 283957 (titles only)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  },
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.density_of_hyperbolicity_general_exponent",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. The hypothesis 2<=n correctly excludes n=1, where multibrotSet 1={0} and no parameter has an attracting cycle. The case n=2 is the quadratic Fatou conjecture, so this is at least as hard. No resolution was found and no proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "D. Dudko, On the MLC Conjecture and the Renormalization Theory in Complex Dynamics, arXiv:2512.24171 (opening page read, rest only searched by keyword)",
+    "J. Kahn, A. Kapiamba, M. Lyubich, MLC for parabolically bounded primitive renormalization, arXiv:2606.27272 (first pages read)",
+    "D. Dudko, M. Lyubich, MLC at Feigenbaum points, arXiv:2309.02107 (cited, not read)",
+    "github.com/lefttosolve2/open-math-agents: pull requests 268465, 332652 (file headers read), 283888, 283957 (titles only)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  },
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.volume_frontier_mandelbrotSet_eq_zero",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. volume is planar Lebesgue measure, so this is exactly the zero-area question for the boundary of M. No resolution was found. arXiv:2610.36279 proves zero boundary measure for root sets of power series M_M, including M_1, which is a different set and does not settle this. No proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "J. Kewarth, Boundary and Interior of Root Sets of Power Series, arXiv:2610.36279 (opening and relevant passages read; concerns a different set)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  },
+  {
+   "file": "Wikipedia/Mandelbrot.lean",
+   "target": "Mandelbrot.volume_frontier_multibrotSet_eq_zero",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.96,
+   "summary": "No formalization flaw found: non-escape of the critical orbit is the usual Multibrot set (multibrotSet_eq is proved in the file for n>=2); by hand, multibrotSet 0 = C and multibrotSet 1 = {0}. For n=0 the frontier is empty and for n=1 it is {0}, so both have measure zero; n=2 is the open Mandelbrot case. No resolution was found. Two open pull requests in open-math-agents present reductions that leave hypotheses H1 and H2 unproved. A Zenodo extract (records/24709669) states only an upper bound for the area for large n. No proof attempt was made. Search limits: GitHub issue/PR search answered only for the words 'multibrotSet' and 'Mandelbrot hyperbolicity' (other queries were rate limited); Zenodo and the Palomar registry could not be opened; Zenodo items were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "github.com/lefttosolve2/open-math-agents: pull requests 268465, 332652 (file headers read), 283888, 283957 (titles only)",
+    "https://zenodo.org/records/24709669 (search extract only)"
+   ],
+   "next_step": "None recommended for a short effort; this is a central open problem of complex dynamics."
+  }
+ ]
+}
