@@ -36,3 +36,9 @@ blocked; some GitHub searches were rate-limited.
 
 ## Side note (Conjecture 1)
 As printed, Conjecture 1 has (2n+1)^2 where geometric progressions give (2n-1)^2 (likely typo); not treated here.
+
+## Correction (December 25, 2026): follows from known results
+
+Sets printed in the final report of the programming contest 'Sums and Products I' (Al Zimmermann's Programming Contests, February 2016), https://azspcs.com/Contest/SumsAndProducts1/FinalReport , already break the bound; so do sets plotted in Figure 11 of the source paper. We found nobody who had said so. Our file is a Lean-checked counterexample with 60 numbers.
+
+Our file is a Lean-checked proof of this, not a new result in substance.
