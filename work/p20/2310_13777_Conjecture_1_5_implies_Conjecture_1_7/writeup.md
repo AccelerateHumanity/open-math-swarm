@@ -78,6 +78,10 @@ consequences for Conjecture 1.7 and for Csóka's conjecture (integer k only) are
 **Search for earlier proofs.** Zenodo, DataCite, the Palomar registry and the citation lists have now been searched too, with nothing found. The
 paper's published title is "Caching and Accumulation Games" (Int. Game Theory Review 27(3), 2025). No outside expert has reviewed this proof.
 
+## Credit (December 25, 2026): the counting lemma is classical
+
+The counting lemma used in the proof is the classical count of planted forests by degree sequence: R. P. Stanley, 'Enumerative Combinatorics', Volume 2, Theorem 5.3.4; see also https://arxiv.org/abs/1409.2562 . We do not claim it as new. What we found no earlier source for is its use to settle the conjecture.
+
 ## References
 
 * Á. Jánosik, C. Miklós, D. G. Simon, K. Zólomy, *Caching and Accumulation Games*, arXiv:2310.13777; Int. Game Theory Rev. 27(3), 2025.
