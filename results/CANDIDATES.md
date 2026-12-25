@@ -21,6 +21,9 @@ proof of being first. The size ratings are our own judgement. No mathematician h
 
 ## Highlights
 
+- **A solid that breaks a 1989 conjecture.** M. Lassak conjectured that for every centrally symmetric convex solid M, every convex shape fits, after a
+  suitable affine stretch, between M and the copy of M scaled three times from its center. [The solid with corners ±(1,0,0), ±(0,1,0), ±(0,0,1),
+  ±(2,2,2)](https://github.com/AccelerateHumanity/open-math-swarm/tree/main/results/Lassak-1989) is a counterexample: a tetrahedron does not fit. Source: Problem 15 of arXiv:2611.21947.
 - **Caching games.** One player hides d treasures in n boxes. The searcher names up to k boxes per turn and loses the first time none of them holds
   a treasure. We proved [Conjecture 1.5](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7) of Jánosik, Miklós, Simon and Zólomy (arXiv:2310.13777): the searcher's best winning chance is exactly
   k^d / C(n+d-1, d) whenever n ≥ d(k-1)+1. The formula, the upper bound and the cases d = 2, d = 3 and very large n were known before (Csóka, Pálvölgyi

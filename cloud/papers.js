@@ -11,7 +11,8 @@ export const meta = {
 }
 
 // args: { root: this repository, lab: the folder of cloud/setup.sh, name: 'p01', catalog: ['cloud/batches/c000.json', ...],
-//         batches: ['cloud/batches/e000.json', ...] (papers whose abstract mentions a conjecture), targets: [candidate, ...], agents: how many run at once }
+//         batches: ['cloud/batches/e000.json', ...] (papers whose abstract mentions a conjecture), targets: [candidate, ...], agents: how many run at once,
+//         deep: true (three agents per conjecture at the same time, each on its own route) }
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const ROOT = A.root || '/home/user/open-math-swarm'
 const LAB = A.lab || '/root/lab'
@@ -26,7 +27,7 @@ const CATALOG = (A.catalog || []).map((p) => ({ id: p.split('/').pop().replace('
 const TARGETS = A.targets || []
 const MIN = A.min || 4
 const clean = (s) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
-const slug = (c) => clean(c.source_id + '_' + c.label).slice(0, 80)
+const slug = (c) => clean(c.source_id + '_' + c.label).slice(0, 72) + (c.route ? '_route' + c.route : '')
 
 // Scheduler: at most LIMIT agents at once (a 4-CPU machine runs 8), highest priority first.
 let active = 0, seq = 0
@@ -155,6 +156,12 @@ const ANGLES = [
   '',
   'Another agent is trying to prove this statement. Start from the opposite side: look for a counterexample or a refutation (small cases by an efficient computer search beyond the range checked in the paper, structured families, extremal and degenerate cases allowed by the exact wording), and turn to a proof only if the search convinces you that the statement is true.',
 ]
+const ROUTES = [
+  ['A', 'ROUTE A: look for a counterexample. Write an efficient search that goes well beyond the checked range, and do not stop at the usual symmetric examples: try skew, lopsided, degenerate and random ones, optimize numerically, then turn what you find into an exact object. The best outcome is a small explicit object that a reader can check in a minute.'],
+  ['B', 'ROUTE B: look for a proof. Find out exactly where the known partial proofs stop and why, look for newer theorems that supply the missing step, and test every lemma on small cases before you rely on it.'],
+  ['C', 'ROUTE C: come at it from outside. Restate the problem in another language (linear programming duality, probability, algebra, topology, a computer-checkable finite reduction, SAT), look for a neighbouring problem that has been solved, and see what carries over. Follow whichever of proof and counterexample looks more likely.'],
+]
+const routeNote = (t) => t + '\nTwo other agents work on the same conjecture at the same time on other routes, in folders whose names end in routeA, routeB and routeC. Look into their folders now and then and use what helps, after checking it. Only an accepted Lean proof there makes your work a duplicate.'
 const attackPrompt = (c, angle) => `You are a research mathematician and Lean 4 expert in "open-math-swarm", working on one open conjecture from the literature.
 
 SOURCE: ${c.title}, ${c.url} (${c.source_id}), ${c.label}
@@ -241,16 +248,28 @@ const reviewAccepted = async (c, r, first) => {
 }
 
 const seen = new Set()
+const deep = async (c) => {
+  const rs = (await Promise.all(ROUTES.map(async ([x, t]) => {
+    const d = { ...c, route: x }
+    const a = await run(80 + Math.min(10, c.interest), attackPrompt(d, routeNote(t)), { label: 'attack' + x + ':' + slug(c), phase: 'Attack', schema: RESULT }, null, d)
+    return a && { d, a }
+  }))).filter(Boolean)
+  const full = (x) => ['claimed_proof', 'claimed_disproof'].includes(x.a.value.verdict) && x.a.value.complete_argument
+  const rank = (x) => x.a.value.lean_status === 'accepted' ? 4 : full(x) ? 3 : x.a.value.verdict === 'already_solved' ? 2 : x.a.value.verdict === 'partial' ? 1 : 0
+  return rs.sort((x, y) => rank(y) - rank(x) || y.a.value.confidence - x.a.value.confidence)
+}
 const settle = async (c) => {
   const key = clean(c.source_id) + '|' + clean(c.label).toLowerCase()
   if (seen.has(key)) return null
   seen.add(key)
   const score = Math.min(9, c.tractability) * 8 + Math.min(10, c.interest)
-  let a = await run(score, attackPrompt(c, ANGLES[0]), { label: 'attack:' + slug(c), phase: 'Attack', schema: RESULT }, null, c)
+  let a = null
+  if (A.deep) { const rs = await deep(c); if (rs.length) { c = rs[0].d; a = rs[0].a } }
+  else a = await run(score, attackPrompt(c, ANGLES[0]), { label: 'attack:' + slug(c), phase: 'Attack', schema: RESULT }, null, c)
   if (!a) { log('not completed: ' + slug(c)); return { cand: c, failed: true } }
   let r = a.value
   const done = (x) => x && (x.lean_status === 'accepted' || (['claimed_proof', 'claimed_disproof'].includes(x.verdict) && x.complete_argument))
-  if (!done(r) && ['no_progress', 'partial'].includes(r.verdict) && (c.tractability >= 6.5 || r.verdict === 'partial')) {
+  if (!A.deep && !done(r) && ['no_progress', 'partial'].includes(r.verdict) && (c.tractability >= 6.5 || r.verdict === 'partial')) {
     const b = await run(score + 5, attackPrompt(c, ANGLES[1] + '\nWhat a first agent found: ' + r.verdict + '. ' + r.summary), { label: 'attack2:' + slug(c), phase: 'Attack', schema: RESULT }, a.model, c)
     if (b && (done(b.value) || (b.value.verdict === 'partial' && r.verdict === 'no_progress'))) { a = b; r = b.value }
   }

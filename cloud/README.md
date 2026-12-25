@@ -51,6 +51,16 @@ sessions `p01`, `p02`, ... The steps are the same, with these differences:
   `work/NAME/scout/`. The two literature searches of the final review are done later, on a machine that reaches all sources.
 - Finished when every batch has a scout result and every chosen conjecture a `result.json`.
 
+## Second round: named conjectures
+
+`cloud/run/r01.json`, `r02.json`, ... each hold a few conjectures that specialists know by name, already checked for earlier
+solutions on a machine that reaches all sources. The steps are the same as above, with these differences:
+
+- `scriptPath` = the absolute path of `cloud/papers.js`; `args` = the content of `cloud/run/NAME.json` plus `"root"` and `"lab"`.
+  The file sets `"deep": true`, so three agents work on each conjecture at the same time.
+- Finished when every conjecture has a `result.json` for each route. If the machine still has time after that, start the script
+  once more with only the conjectures whose best verdict is `partial`, and name the open step in `"why"`.
+
 What ends up where:
 
 | Path | Content |
