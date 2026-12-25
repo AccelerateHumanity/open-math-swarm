@@ -1,0 +1,57 @@
+{
+ "read": "20 catalogue statements read (6 papers). Opened 5 papers: 2609.33111, 2609.28869, 2609.33703, 2610.13295, 2609.37450.",
+ "candidates": [
+  {
+   "source_id": "2609.33111",
+   "label": "Conjecture 1 (catalogue 2609.33111-01); part (1) is the target",
+   "title": "Dynamics of multiples of zeta by exponential functions",
+   "url": "https://arxiv.org/abs/2609.33111",
+   "statement": "For z in C let V_z(s)=zeta(s)e^{zs} and let Phi_z={s in C\\{1}: zeta(s)e^{zs}=s} be its set of fixed points. Conjecture 1. (1) [for every z in C] The set of imaginary parts {Im phi : phi in Phi_z} is unbounded and nonempty. (2) Given a nontrivial zero rho of zeta, there is a unique zeta fixed point psi_rho (an element of Phi_0) such that |psi_rho - rho| < |psi_1 - rho| for every zeta fixed point psi_1 != psi_rho.",
+   "known": "Only numerical evidence: quadrant plots for z=0 (Brent 2017, arXiv 1703.08779) and for z=1. Nothing is proved in the paper. The paper says 'Conjecture 1 has no ray restriction', so (1) is meant for all z.",
+   "why": "Part (1) looks provable by standard methods. I checked it numerically in scratch/c002/zfix.py. (a) z not in (-inf,0]: the solutions of e^{zs}=s are s_k=-W_k(-z)/z (Lambert W branches). For Im z != 0 one sign of k gives Re s_k -> +inf linearly; for z>0 Re s_k ~ log(2pi|k|)/z -> +inf. In both cases |Im s_k| -> inf (only like log k when z is purely imaginary). Near s_k we have zeta(s)=1+O(2^{-sigma}). Rouche on a small circle compares e^{zs}-s/zeta(s) with s_k(e^{zw}-1) and gives a fixed point near every s_k. Newton from s_k converged at once for z=i, 1+i, -1+0.5i, -2-i. (b) z real (this covers z<=0, including z=0): count zeros of F(s)=zeta(s)e^{zs}-s in the box [-2,0]x[T,2T] with the argument principle. On sigma=-2, |zeta|~(t/2pi)^{5/2}|zeta(3+it)| is much larger than |s|, so the change of arg F is about -T log T from chi(s). On sigma=0, |zeta(it)|=O(t^{1/2}log t) is much smaller than |s|, so the change is O(1). The horizontal edges contribute O(log T) by a Backlund/Jensen bound. This gives about (T/2pi)log T fixed points with Im in [T,2T]. Argument-principle counts in [-1,0]x[200,220] gave 14 for z=-1 and 21 for z=-3, matching the heuristic; z=0 needs the left edge further out, at sigma about -1.03, which the -2 edge covers. Part (2) (a strict nearest fixed point, no ties, for every zero) is out of reach. So the full catalogue statement is not settled, only (1), which is the meaningful half.",
+   "status_check": "WebSearch on zeta(s)=s / fixed points of zeta / a-points with moving targets: no paper on the equation zeta(s)e^{zs}=s. The moving-target literature covers z=0 in essence: from search extracts only, Li-Steuding count solutions of zeta^{(m)}(s)=P(s) for polynomial P, and Gram's law for moving targets appears in arXiv 2611.23332. The general-z claim seems new. prior.py: trackers empty; the GitHub searches were rate-limited and Zenodo, Palomar and Semantic Scholar are blocked, so those were not searched.",
+   "tractability": 6,
+   "interest": 3,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2609.28869",
+   "label": "Conjecture 2 (catalogue 2609.28869-01)",
+   "title": "Computations of Cohomology of Arithmetic Groups, Part 1",
+   "url": "https://arxiv.org/abs/2609.28869",
+   "statement": "Conjecture 2 (Horozov). For every highest weight representation V of GL_m there is a nondegenerate pairing for the boundary cohomology H^p_∂(GL_m(Z),V) ⊗ H^{N-p}_∂(GL_m(Z),V⊗det^{m-1}) → H^N_∂(GL_m(Z),det^{m-1}) = C, where N = m(m+1)/2 - 1 is the dimension of the boundary component. Here H^•_∂ is the cohomology of the Borel–Serre boundary of Γ\\X̄, Γ=GL_m(Z), with coefficients in the local system of the complex irreducible rational representation V.",
+   "known": "Supported by the paper's GL_3 and GL_4 computations. The paper itself notes that 'H^0_∂ and H^4_∂ are dual' for GL_3. Nothing is proved in general.",
+   "why": "Settles quickly either way. As written it is false: for m=3 the paper's own computations put boundary cohomology in degrees 0..4, and for m=2 in degrees 0..1, so H^N_∂ = 0 with N=m(m+1)/2-1, not C. With N' = m(m+1)/2-2 = dim(SL_m(R)/SO(m)) - 1 it is a theorem. Γ\\∂X̄ is a compact orbifold of dimension N' (rational Poincaré duality holds). Its orientation character is the one of Γ acting on X={positive definite S, det S=1}, S ↦ gSg^T, which is det(g)^{m+1} = det(g)^{m-1}. This gives a perfect pairing H^p_∂(V) × H^{N'-p}_∂(V^*⊗det^{m-1}) → C. The automorphism g ↦ g^{-T} of Γ preserves the boundary and turns V into V^θ ≅ V^*, which removes the V versus V^* issue. The write-up is a short argument citing Borel–Serre and orbifold Poincaré duality. Low interest; it is mostly a correction of a typo.",
+   "status_check": "WebSearch: boundary cohomology Poincaré duality is standard (Harder; Bajpai–Harder–Horozov–Moya Giusti 2020). Seen in search extracts only; I did not open those sources. I found no item treating this conjecture. prior.py GitHub queries were rate-limited.",
+   "tractability": 7,
+   "interest": 2,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2609.28869",
+   "label": "Conjecture 3 (catalogue 2609.28869-02)",
+   "title": "Computations of Cohomology of Arithmetic Groups, Part 1",
+   "url": "https://arxiv.org/abs/2609.28869",
+   "statement": "Conjecture 3 (Horozov). For Γ=GL_m(Z), V a complex irreducible highest weight representation of GL_m, and every p: H^p_∂(GL_m(Z),V) = H^p_Eis(GL_m(Z),V) + H^{N-p}_Eis(GL_m(Z),V⊗det^{m-1}), N = m(m+1)/2 - 1, where H^•_∂ is Borel–Serre boundary cohomology and H^•_Eis is the image of the restriction map H^•(Γ,V) → H^•_∂(Γ,V). (Up to semisimplification.)",
+   "known": "Checked in the paper's GL_3 and GL_4 families. No proof is given.",
+   "why": "With the degree corrected to N'=m(m+1)/2-2 as above, this is the classical maximal-isotropy statement. The exact sequence of the pair (Γ\\X̄, ∂) together with Poincaré–Lefschetz duality (rational orbifold, orientation character det^{m-1}) shows that the annihilator of H^p_Eis(V) under the boundary pairing is H^{N'-p}_Eis(V^*⊗or). Hence 0 → H^p_Eis(V) → H^p_∂(V) → H^{N'-p}_Eis(V^*⊗det^{m-1})^* → 0, and the transpose-inverse automorphism identifies V^* with V up to the twist. The proof is half a page; Hecke-equivariance up to semisimplification needs a remark on adjoints. With the literal N it fails already for m=2.",
+   "status_check": "Standard (Harder's GL_2 notes, Schwermer's surveys). Search extracts did not give an explicit citation, and none of these sources was opened. No later paper treats Horozov's conjecture.",
+   "tractability": 6,
+   "interest": 2,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2609.33703",
+   "label": "Question 4.9 (related to Conjecture 1.2, catalogue 2609.33703-02)",
+   "title": "Cyclotomic factors and irreducibility of the denominators of q-deformed rational numbers",
+   "url": "https://arxiv.org/abs/2609.33703",
+   "statement": "Let r/s be an irreducible fraction with s>0, and let S_{r/s}(q) ∈ Z[q] be the denominator of the Morier-Genoud–Ovsienko q-deformed rational [r/s]_q (the first column of M_q(c_1..c_k)=∏ R_q^{c_i} S_q with R_q=[[q,1],[0,1]], S_q=[[0,-q^{-1}],[1,0]], r/s+n=[[c_1,...,c_k]] its Hirzebruch–Jung expansion, normalized so that S(0)=1). Let f ∈ Z[q] be an irreducible factor of S_{r/s}(q) with positive leading coefficient. Question 4.9: if f is not a cyclotomic polynomial, does f(1) ≥ 2 hold? (For s=p prime this is equivalent to Conjecture 1.2: S_{a/p}(q) is irreducible over Q for every a prime to p.)",
+   "known": "Conjecture 1.2 is checked for p ≤ 739 (KMRWY25) and proved for r ≡ ±b or br ≡ ±1 mod p with b ∈ {2,3,4,6} (Corollary 4.7). The method is Lemma 4.4, a factorization lemma for polynomials with a nonzero coefficients ±1, and it fails for a=12 (Remark 4.10).",
+   "why": "My script scratch/c002/qrat.py (FLINT factoring) found no counterexample to Question 4.9 for any coprime r/s with s ≤ 160. A full answer looks out of reach. A realistic partial result is to extend Theorem 4.5 to a=5,7,8 by checking the divisor property of Remark 4.10 for [a]_q J^∨_a. That is a finite computation per a, and it would add the families r ≡ ±5, ±7 to Conjecture 1.2. That is not a settlement.",
+   "status_check": "The paper is from Sept 2026. WebSearch was not done in depth. prior.py GitHub was rate-limited.",
+   "tractability": 1,
+   "interest": 5,
+   "lean_difficulty": 7
+  }
+ ]
+}

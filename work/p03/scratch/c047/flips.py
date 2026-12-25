@@ -105,7 +105,7 @@ def polygonal(N,cov):
             if any(sum(1 for w in out[z] if w in Is)!=1 for z in I if z not in(x,t)): return False
             if sum(1 for w in out[x] if w in Is)!=2: return False
     return True
-if __name__=="__main__":
+if __name__=="__main__" and "u" not in sys.argv:
     for t in sys.argv[1:]:
         n,M=cox(t)
         bad=0;cs=set()
