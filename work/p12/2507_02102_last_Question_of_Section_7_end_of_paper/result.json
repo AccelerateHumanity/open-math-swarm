@@ -1,0 +1,18 @@
+{
+ "statement": "If F ⊂ X×X is a closed relation on a compact metric space X and ent(F) > 0, then (X_F^+, σ_F^+) is turbulent, reverse turbulent, or semi-turbulent. (Posed as a question. 'Reverse turbulent' for maps is undefined in the paper and is read as f(K) ∪ f(L) ⊂ K ∩ L for nonempty closed K, L meeting in at most one point; A, B in semi-turbulence are taken nonempty.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "The answer is no, already for a finite relation. Let X={0,1,2}, F={(0,1),(0,2),(1,0),(2,0)}. X_F^+ consists of the sequences that are 0 at every second place and free in {1,2} elsewhere, so the entropy is at least (log 2)/2 > 0. (1) Not turbulent: a point of K∪L starting with 1 or 2 has its preimages in K and in L equal, so it is the image of the single point of K∩L; following preimages twice gives a contradiction. (2) Not reverse turbulent: that would give a fixed point of σ, and there is none. (3) Not semi-turbulent: the disjoint compact sets φ(A), φ(B) realise all 2^n itineraries of length n; their preimages in X_F^+ are told apart by the first m coordinates, so 2^n ≤ number of words of length n+m, which is at most 2·2^((n+m)/2) for n+m even; n=m+4 is a contradiction. F=F^{-1}, so reading 'reverse turbulent' as turbulence of the inverse relation gives the same answer. This is checked in Lean (PASS). Limit of this example: σ^2 is separated turbulent, consistent with Theorem 4.2 of the paper. The write-up therefore also proves on paper, not in Lean, that the graph of any infinite minimal homeomorphism of positive entropy (Hahn-Katznelson, Grillenberger) has no iterate of σ that is turbulent, reverse turbulent or semi-turbulent. Prior art: no answer found, but some GitHub queries were rate-limited, and Zenodo, Palomar and Semantic Scholar could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2507_02102_last_Question_of_Secti_957eb5c4",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2507_02102_last_Question_of_Section_7_end_of_paper/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2507_02102_last_Question_of_Section_7_end_of_paper/writeup.md",
+ "next_step": "Optional: formalise Theorem 2 of the write-up (no iterate helps), e.g. with an explicit Toeplitz sequence of positive entropy; rerun the rate-limited GitHub searches before publishing.",
+ "references": [
+  "J. Kennedy, C. Mouron, V. Nall, Turbulent closed relations, arXiv:2507.02102",
+  "F. Hahn, Y. Katznelson, On the entropy of uniquely ergodic transformations, Trans. AMS 126 (1967) 335-360 (seen only in search extracts)",
+  "C. Grillenberger, Constructions of strictly ergodic systems I. Given entropy, Z. Wahrsch. verw. Gebiete 25 (1973) 323-334 (seen only in search extracts)"
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2501_11541_open_problem_in_Sectio_55a1eb27",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2501.11541, open problem in Section 3 (Class I graphs)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2501_11541_open_problem_in_Sectio_55a1eb27 (16s)\nwarning: Swarm/Cown_arXiv_2501_11541_open_problem_in_Sectio_55a1eb27.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2501_11541_open_problem_in_Sectio_55a1eb27:irArts\nwarning: Swarm/Cown_arXiv_2501_11541_open_problem_in_Sectio_55a1eb27.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\\n  Swarm.IsClassOne G →\\n    ∀ (σ : G.EdgeLabeling (Fin G.maxDegree)), Filter.Tendsto (fun t => Swarm.probProper σ t) Filter.atTop (nhds 1)\",\"Swarm.IsClassOne : {V : Type} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop := fun {V} [Fintype V] G [DecidableRel G.Adj] => Eq G.lineGraph.chromaticNumber G.maxDegree.cast\",\"Swarm.probProper : {V : Type} →\\n  [Fintype V] →\\n    [DecidableEq V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → Nat → Real := fun {V} [Fintype V] [DecidableEq V] {G} [DecidableRel G.Adj] {k} σ t =>\\n  (Finset.filter (fun τ => Swarm.IsProper τ) Finset.univ).sum fun τ => instHPow.hPow (Swarm.transition G k) t σ τ\",\"Swarm.IsProper : {V : Type} → {G : SimpleGraph V} → {k : Nat} → G.EdgeLabeling (Fin k) → Prop := fun {V} {G} {k} σ => ∀ (e f : G.edgeSet.Elem), G.lineGraph.Adj e f → Ne (σ e) (σ f)\",\"Swarm.transition : {V : Type} →\\n  [Fintype V] →\\n    [DecidableEq V] →\\n      (G : SimpleGraph V) →\\n        [DecidableRel G.Adj] → (k : Nat) → Matrix (G.EdgeLabeling (Fin k)) (G.EdgeLabeling (Fin k)) Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k σ τ =>\\n  ite (Or (Swarm.IsProper σ) (Not (Exists fun ρ => Swarm.IsMove σ ρ))) (ite (Eq τ σ) 1 0)\\n    (ite (Swarm.IsMove σ τ) (Real.instInv.inv (Finset.filter (fun ρ => Swarm.IsMove σ ρ) Finset.univ).card.cast) 0)\",\"Swarm.IsMove : {V : Type} →\\n  [Fintype V] →\\n    {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → G.EdgeLabeling (Fin k) → Prop := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ τ =>\\n  And (ExistsUnique fun e => Ne (τ e) (σ e)) (instLENat.le (Swarm.potential τ) (Swarm.potential σ))\",\"Swarm.potential : {V : Type} → [Fintype V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → Nat := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ =>\\n  Finset.univ.sum fun v => Finset.univ.sum fun α => (Swarm.colorDegree σ v α).choose 2\",\"Swarm.colorDegree : {V : Type} →\\n  [Fintype V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → V → Fin k → Nat := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ v α =>\\n  (Finset.filter (fun u => Exists fun h => Eq (σ ⟨Sym2.mk v u, h⟩) α) Finset.univ).card\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],\n  Swarm.IsClassOne G →\n    ∀ (σ : G.EdgeLabeling (Fin G.maxDegree)), Filter.Tendsto (fun t => Swarm.probProper σ t) Filter.atTop (nhds 1)",
+   "Swarm.IsClassOne : {V : Type} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Prop := fun {V} [Fintype V] G [DecidableRel G.Adj] => Eq G.lineGraph.chromaticNumber G.maxDegree.cast",
+   "Swarm.probProper : {V : Type} →\n  [Fintype V] →\n    [DecidableEq V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → Nat → Real := fun {V} [Fintype V] [DecidableEq V] {G} [DecidableRel G.Adj] {k} σ t =>\n  (Finset.filter (fun τ => Swarm.IsProper τ) Finset.univ).sum fun τ => instHPow.hPow (Swarm.transition G k) t σ τ",
+   "Swarm.IsProper : {V : Type} → {G : SimpleGraph V} → {k : Nat} → G.EdgeLabeling (Fin k) → Prop := fun {V} {G} {k} σ => ∀ (e f : G.edgeSet.Elem), G.lineGraph.Adj e f → Ne (σ e) (σ f)",
+   "Swarm.transition : {V : Type} →\n  [Fintype V] →\n    [DecidableEq V] →\n      (G : SimpleGraph V) →\n        [DecidableRel G.Adj] → (k : Nat) → Matrix (G.EdgeLabeling (Fin k)) (G.EdgeLabeling (Fin k)) Real := fun {V} [Fintype V] [DecidableEq V] G [DecidableRel G.Adj] k σ τ =>\n  ite (Or (Swarm.IsProper σ) (Not (Exists fun ρ => Swarm.IsMove σ ρ))) (ite (Eq τ σ) 1 0)\n    (ite (Swarm.IsMove σ τ) (Real.instInv.inv (Finset.filter (fun ρ => Swarm.IsMove σ ρ) Finset.univ).card.cast) 0)",
+   "Swarm.IsMove : {V : Type} →\n  [Fintype V] →\n    {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → G.EdgeLabeling (Fin k) → Prop := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ τ =>\n  And (ExistsUnique fun e => Ne (τ e) (σ e)) (instLENat.le (Swarm.potential τ) (Swarm.potential σ))",
+   "Swarm.potential : {V : Type} → [Fintype V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → Nat := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ =>\n  Finset.univ.sum fun v => Finset.univ.sum fun α => (Swarm.colorDegree σ v α).choose 2",
+   "Swarm.colorDegree : {V : Type} →\n  [Fintype V] → {G : SimpleGraph V} → [DecidableRel G.Adj] → {k : Nat} → G.EdgeLabeling (Fin k) → V → Fin k → Nat := fun {V} [Fintype V] {G} [DecidableRel G.Adj] {k} σ v α =>\n  (Finset.filter (fun u => Exists fun h => Eq (σ ⟨Sym2.mk v u, h⟩) α) Finset.univ).card"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

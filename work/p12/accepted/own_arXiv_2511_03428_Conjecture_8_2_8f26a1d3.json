@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2511_03428_Conjecture_8_2_8f26a1d3",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2511.03428, Conjecture 8.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2511_03428_Conjecture_8_2_8f26a1d3 (3.8s)\nwarning: Swarm/Cown_arXiv_2511_03428_Conjecture_8_2_8f26a1d3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2511_03428_Conjecture_8_2_8f26a1d3:irArts\nwarning: Swarm/Cown_arXiv_2511_03428_Conjecture_8_2_8f26a1d3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (l₁ l₂ l₃ : Nat) (a b c b' c' : Int),\\n  Int.instLTInt.lt 0 a →\\n    Int.instLTInt.lt 0 b →\\n      Int.instLTInt.lt 0 c →\\n        Int.instLTInt.lt 0 b' →\\n          Int.instLTInt.lt 0 c' →\\n            Swarm.GenMarkov l₁ l₂ l₃ a b c →\\n              Swarm.GenMarkov l₁ l₂ l₃ a b' c' →\\n                GE.ge a b → GE.ge b c → GE.ge a b' → GE.ge b' c' → And (Eq b b') (Eq c c')\",\"Swarm.GenMarkov : Nat → Nat → Nat → Int → Int → Int → Prop := fun l₁ l₂ l₃ x₁ x₂ x₃ =>\\n  Eq\\n    (instHAdd.hAdd\\n      (instHAdd.hAdd\\n        (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x₁ 2) (instHPow.hPow x₂ 2)) (instHPow.hPow x₃ 2))\\n          (instHMul.hMul (instHMul.hMul l₃.cast x₁) x₂))\\n        (instHMul.hMul (instHMul.hMul l₁.cast x₂) x₃))\\n      (instHMul.hMul (instHMul.hMul l₂.cast x₃) x₁))\\n    (instHMul.hMul\\n      (instHMul.hMul (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 3 l₁.cast) l₂.cast) l₃.cast) x₁) x₂)\\n      x₃)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (l₁ l₂ l₃ : Nat) (a b c b' c' : Int),\n  Int.instLTInt.lt 0 a →\n    Int.instLTInt.lt 0 b →\n      Int.instLTInt.lt 0 c →\n        Int.instLTInt.lt 0 b' →\n          Int.instLTInt.lt 0 c' →\n            Swarm.GenMarkov l₁ l₂ l₃ a b c →\n              Swarm.GenMarkov l₁ l₂ l₃ a b' c' →\n                GE.ge a b → GE.ge b c → GE.ge a b' → GE.ge b' c' → And (Eq b b') (Eq c c')",
+   "Swarm.GenMarkov : Nat → Nat → Nat → Int → Int → Int → Prop := fun l₁ l₂ l₃ x₁ x₂ x₃ =>\n  Eq\n    (instHAdd.hAdd\n      (instHAdd.hAdd\n        (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHPow.hPow x₁ 2) (instHPow.hPow x₂ 2)) (instHPow.hPow x₃ 2))\n          (instHMul.hMul (instHMul.hMul l₃.cast x₁) x₂))\n        (instHMul.hMul (instHMul.hMul l₁.cast x₂) x₃))\n      (instHMul.hMul (instHMul.hMul l₂.cast x₃) x₁))\n    (instHMul.hMul\n      (instHMul.hMul (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd 3 l₁.cast) l₂.cast) l₃.cast) x₁) x₂)\n      x₃)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

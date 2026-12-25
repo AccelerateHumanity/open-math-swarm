@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2505.02767, Conjecture 1.1(i), second part"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164 (3.0s)\nwarning: Swarm/Cown_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164:irArts\nwarning: Swarm/Cown_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat), instLENat.le 2 m → Swarm.QLogConvex (Swarm.sunPoly m)\",\"Swarm.QLogConvex : (Nat → Polynomial Int) → Prop := fun P =>\\n  ∀ (n : Nat),\\n    instLENat.le 1 n →\\n      ∀ (j : Nat),\\n        Int.instLEInt.le 0\\n          (Finsupp.instFunLike.coe\\n            (instHSub.hSub (instHMul.hMul (P (instHSub.hSub n 1)) (P (instHAdd.hAdd n 1)))\\n                (instHPow.hPow (P n) 2)).coeff\\n            j)\",\"Swarm.sunPoly : Nat → Nat → Polynomial Int := fun m n =>\\n  (Finset.range (instHAdd.hAdd n 1)).sum fun k =>\\n    instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow ((instHAdd.hAdd n k).choose k).cast m))\\n      (instHPow.hPow Polynomial.X k)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat), instLENat.le 2 m → Swarm.QLogConvex (Swarm.sunPoly m)",
+   "Swarm.QLogConvex : (Nat → Polynomial Int) → Prop := fun P =>\n  ∀ (n : Nat),\n    instLENat.le 1 n →\n      ∀ (j : Nat),\n        Int.instLEInt.le 0\n          (Finsupp.instFunLike.coe\n            (instHSub.hSub (instHMul.hMul (P (instHSub.hSub n 1)) (P (instHAdd.hAdd n 1)))\n                (instHPow.hPow (P n) 2)).coeff\n            j)",
+   "Swarm.sunPoly : Nat → Nat → Polynomial Int := fun m n =>\n  (Finset.range (instHAdd.hAdd n 1)).sum fun k =>\n    instHMul.hMul (RingHom.instFunLike.coe Polynomial.C (instHPow.hPow ((instHAdd.hAdd n k).choose k).cast m))\n      (instHPow.hPow Polynomial.X k)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
