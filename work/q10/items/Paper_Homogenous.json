@@ -1,0 +1,72 @@
+{
+ "problems": [
+  {
+   "file": "Paper/Homogenous.lean",
+   "target": "Homogeneous.homogeneousSpace_exists_inj_tendsto",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Problem 13 (known as Rudin's problem for homogeneous compacta). The formal statement matches the question; no edge-case flaw found. The sources reached show no resolution; Open Math Agents posts only the case where some point has a countable neighbourhood base and marks the rest open. No progress made here. Sources not opened: Zenodo, Palomar registry, Arhangel'skii's 2013 paper; GitHub issue search was mostly rate-limited.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Homogeneous.homogeneousSpace_exists_inj_tendsto.R1.lean"
+   ],
+   "next_step": "None realistic in a day."
+  },
+  {
+   "file": "Paper/Homogenous.lean",
+   "target": "Homogeneous.firstCountableTopology_of_countablyMonolithicSpace",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/Homogenous.md",
+   "summary": "Not resolved. Elementary partial results, proved by hand, not checked in Lean, possibly folklore. (A) A homogeneous omega-monolithic compactum of countable tightness is first countable, so a counterexample has uncountable tightness. (B) Problem 15 implies Problem 16 in ZFC, and they are equivalent if c < 2^{omega_1}. (C) Say Y absorbs X if for all x in X, y in Y some homeomorphism Y -> X x Y sends y to (x,y). Problem 15 is false iff there are nonempty omega-monolithic compacta X_0, X_1, ... with X_{i+1} absorbing X_i and X_0 not first countable (the absorption idea is from the Open Math Agents proof of Problem 14). (D) The absorbing spaces of that proof, built from pairwise clopen constraints, contain 2^{omega_1} when uncountably many default points are not G_delta, so they are not omega-monolithic. (E) If a homogeneous compactum Y has the one-point compactification of a discrete set of infinite size k as a factor, then w(Y)^omega > k. Open Math Agents settles only the separable case. Sources not opened: Zenodo, Palomar registry, Arhangel'skii's 2013 paper; GitHub issue search was mostly rate-limited.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/94405",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Homogeneous.homogeneousSpace_exists_surjective.lean"
+   ],
+   "next_step": "Look for a class of omega-monolithic compacta closed under absorption that contains a non-first-countable member, using constraints where activating a coordinate forces earlier values (as in the tree of chains used for Problem 17)."
+  },
+  {
+   "file": "Paper/Homogenous.lean",
+   "target": "Homogeneous.countablyMonolithicSpace_card_lt",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/Homogenous.md",
+   "summary": "Not resolved. By hand, not checked in Lean, possibly folklore: Problem 15 implies this statement in ZFC (Arhangel'skii's bound for first countable compacta), and if c < 2^{omega_1} the two are equivalent (Cech-Pospisil). It is false iff there are nonempty omega-monolithic compacta X_0, X_1, ... with X_{i+1} absorbing X_i (for all x, y a homeomorphism X_{i+1} -> X_i x X_{i+1} sending y to (x,y)) and |X_0| > c. Open Math Agents settles only the separable case. Sources not opened: Zenodo, Palomar registry, Arhangel'skii's 2013 paper; GitHub issue search was mostly rate-limited.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Homogeneous.countablyMonolithicSpace_card_lt.R1.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Homogeneous.countablyMonolithicSpace_card_lt.R1.H2.R1.lean"
+   ],
+   "next_step": "Same as for Problem 15."
+  },
+  {
+   "file": "Paper/Homogenous.lean",
+   "target": "Homogeneous.homogeneousSpace_exists_surjective",
+   "verdict": "solved_in_literature",
+   "tractability": 0,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "Problem 14: a Lean proof of the statement is merged in Open Math Agents (author not named in the file; no review verdict there yet). I read its source: every profinite space is a factor of a homogeneous compact space, built as a countable product of absorbing spaces, and a general compactum is an image of a profinite one. I did not compile it.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Homogeneous.homogeneousSpace_exists_surjective.lean"
+   ]
+  },
+  {
+   "file": "Paper/Homogenous.lean",
+   "target": "Homogeneous.monolithicSpace_exists_nhds_generated_countable",
+   "verdict": "solved_in_literature",
+   "tractability": 0,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "summary": "Problem 17: a Lean disproof in ZFC is merged in Open Math Agents, credited in the file to @shakayami and reviewed there as faithful. The counterexample is the compact space of downward closed chains in the tree of sequences alpha+1 -> omega_1, alpha < omega_1. I read part of its source and did not compile it.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/pull/135009",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Homogeneous.monolithicSpace_exists_nhds_generated_countable.lean"
+   ]
+  }
+ ]
+}
