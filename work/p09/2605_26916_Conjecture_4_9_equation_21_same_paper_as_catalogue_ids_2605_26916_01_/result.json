@@ -1,0 +1,15 @@
+{
+ "statement": "For every preorder tau of size n on a finite set E, with P_tau the poset of lattice points of Q_tau = {x>=0 : x(I)<=|I| for all order ideals I}, Z_q(P_tau,[-1]_q) = (-1)^n sum_{a in Max(P_tau)} q^(-cov(a)), [-1]_q=-1/q (arXiv:2605.26916v1, Conjecture 4.9, eq. (21)).",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": false,
+ "summary": "Already proved (true): 'q-zeta reciprocity for preorder lattice-point posets (MathDB 374960)', by 'Principia Math In Progress', dated 18 Sep 2026 in the file, public in GitHub PrincipiaMathOrg/math-solutions since commit 34b8b15 (26 Oct 2026). A second written proof is in 1337isnot1337/solved-conjectures at commit d676ae52 (26 Nov 2026); that repository then credited the first as prior. Argument: with p=1/q the coordinate factor at m=-1 is 1, -(1+p), p, 0 for a=0,1,2,>=3, i.e. (1-p)binom(a-2,a)+p binom(a-3,a). So Z_q = sum_S p^|S|(1-p)^(n-|S|) F(-1-1_S), F being Postnikov's lattice-point polynomial for the opposite preorder. Ehrhart reciprocity gives F(-1-1_S)=(-1)^n #{b>=0: b(J)<=|J cap S|-1 for all nonempty filters J}, and Postnikov's formula applied to sum_e Delta_{S cap U(e)} shows this number is #{a in Max(P_tau): supp a in S}. Summing over S containing supp a gives p^|supp a| = q^(-cov(a)). We re-derived every step, found no gap, and tested the lemmas and the identity with our own exact code: all 389 labelled preorders with n<=4 and 12 random with n=5, plus (21) directly from the definition at q=2 for all n<=3. No Lean formalization found; nothing new is claimed. Zenodo, Palomar and Semantic Scholar could not be opened and most GitHub searches were rate limited.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p09/2605_26916_Conjecture_4_9_equation_21_same_paper_as_catalogue_ids_2605_26916_01_/writeup.md",
+ "next_step": "Drop the conjecture from the open list and credit PrincipiaMathOrg. The scout's sibling Conjecture 8.2 (M-triangle) is listed by 1337isnot1337/solved-conjectures as also proved there (mathdb-374967): check that file before any work on it. A Lean formalization of (21) would still be new as far as we found.",
+ "references": [
+  "arXiv:2605.26916",
+  "https://github.com/PrincipiaMathOrg/math-solutions/blob/47371706c400c79d06e3fb62190fcf6f7a725c85/site-backup/mathdb-374960/mathdb-374960-solution.tex",
+  "https://github.com/1337isnot1337/solved-conjectures/blob/d676ae52308b71d65beac020fb2a1a591a9e6d34/results/athanasiadis-chapoton-q-zeta/PROOF.md"
+ ]
+}

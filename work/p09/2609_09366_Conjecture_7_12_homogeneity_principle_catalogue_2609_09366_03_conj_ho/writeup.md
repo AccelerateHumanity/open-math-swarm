@@ -63,7 +63,7 @@ So G* = 1, which is constant and nonzero.
 
 Every hypothesis of Conjecture 7.12 therefore holds with gamma = 3, but alpha(G) = 2 != 3.
 
-**Why the conjecture fails here.** The homogeneous trajectory only records the response to the forcing delta_1. The forcing n^{-beta} also excites column 2, through a_2 = 2^{-beta}, and the n^{-2} defect in column 2 is invisible to the homogeneous solution because there a_2 = 0. The same construction gives alpha = 2 with any gamma > 2 (replace n^{-3} by n^{-gamma}). Exchanging the roles of the two columns gives gamma < alpha.
+**Why the conjecture fails here.** The homogeneous trajectory only records the response to the forcing delta_1. The forcing n^{-beta} also excites column 2, through a_2 = 2^{-beta}, and the n^{-2} defect in column 2 is invisible to the homogeneous solution because there a_2 = 0. The same construction gives alpha = 2 with any gamma > 2 (replace n^{-3} by n^{-gamma}).
 
 ## Verification
 
@@ -85,3 +85,11 @@ The Lean statement follows Definitions 6.1 and 6.2 literally. Two modelling choi
 * Transparency quantifies over all solutions of the defining system. The solution is unique, and our proof also constructs it explicitly.
 
 If the author intended additional implicit hypotheses, the kernel might not apply. Examples would be kernels close to a profile g(k/n), or a condition on every column, as in the Green estimate of Theorem 6.6. As printed, the conjecture is false.
+
+## Scope (added after review)
+
+- The conjecture is refuted as printed in v2 of the paper; "for all z" is read as the limit for Re z < 0 with constant
+  continuation, as in Section 6.3 of the paper.
+- The paper already warns (Section 7.4) that the homogeneous trajectory controls only the first inverse column, and its
+  Theorem 6.5 gives a counterexample when the RAF hypothesis is dropped. New here: the statement fails with that hypothesis too.
+- Nothing is said about versions with an added hypothesis on every column, nor about whether gamma < alpha can occur.

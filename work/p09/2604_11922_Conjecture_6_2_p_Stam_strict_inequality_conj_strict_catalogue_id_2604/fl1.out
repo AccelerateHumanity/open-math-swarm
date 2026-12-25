@@ -1,0 +1,8 @@
+3 1.01 0.01 min 0.467078 hermite-ish 0.502492 [-1.225  0.     1.225] [-1.414  0.707  0.707]
+3 1.01 0.1 min 3.78181 hermite-ish 4.81316 [-1.225 -0.     1.225] [-0.707 -0.707  1.414]
+3 1.01 0.3 min 8.80667 hermite-ish 13.2494 [-1.225  0.     1.225] [-1.414  0.707  0.707]
+Traceback (most recent call last):
+  File "/home/user/open-math-swarm/work/p09/2604_11922_Conjecture_6_2_p_Stam_strict_inequality_conj_strict_catalogue_id_2604/fixlam.py", line 35, in <module>
+    print(n,p,lam,'min %.6g hermite-ish %.6g'%(best[0],herm),np.round(rts(x[:n-1]),3),np.round(rts(x[n-1:]),3),flush=True)
+                                                                          ~^^^^^^
+TypeError: 'NoneType' object is not subscriptable
