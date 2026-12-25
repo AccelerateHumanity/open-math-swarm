@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2310_02499_Conjecture_4_2_9ddd7151",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2310.02499, Conjecture 4.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2310_02499_Conjecture_4_2_9ddd7151 (8.6s)\nwarning: Swarm/Cown_arXiv_2310_02499_Conjecture_4_2_9ddd7151.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2310_02499_Conjecture_4_2_9ddd7151:irArts\nwarning: Swarm/Cown_arXiv_2310_02499_Conjecture_4_2_9ddd7151.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (S : Set Swarm.Pattern), Swarm.HasForestStanleyWilfLimit S 1 → Eq S Set.instEmptyCollection.emptyCollection\",\"Swarm.Pattern : Type := (k : Nat) × Equiv.Perm (Fin k)\",\"Swarm.HasForestStanleyWilfLimit : Set Swarm.Pattern → Real → Prop := fun S L =>\\n  Filter.Tendsto (fun n => instHDiv.hDiv (instHPow.hPow (Swarm.forestCount n S).cast (instHDiv.hDiv 1 n.cast)) n.cast)\\n    Filter.atTop (nhds L)\",\"Swarm.forestCount : Nat → Set Swarm.Pattern → Nat := fun n S => Nat.card (Subtype fun F => F.Avoids S)\",\"Swarm.RootedForest : Nat → Type := (no value)\",\"Swarm.RootedForest.Avoids : {n : Nat} → Swarm.RootedForest n → Set Swarm.Pattern → Prop := fun {n} F S => ∀ (π : Swarm.Pattern), Set.instMembership.mem S π → Not (F.Contains π)\",\"Swarm.RootedForest.Contains : {n : Nat} → Swarm.RootedForest n → Swarm.Pattern → Prop := fun {n} F π =>\\n  Exists fun v =>\\n    And (∀ (i j : Fin π.fst), Eq (instHAdd.hAdd i.val 1) j.val → F.IsAncestor (v i) (v j))\\n      (∀ (i j : Fin π.fst),\\n        Iff (instLTFin.lt (v i) (v j))\\n          (instLTFin.lt (EquivLike.toFunLike.coe π.snd i) (EquivLike.toFunLike.coe π.snd j)))\",\"Swarm.RootedForest.IsAncestor : {n : Nat} → Swarm.RootedForest n → Fin n → Fin n → Prop := fun {n} F v w =>\\n  And (Ne v w)\\n    (Exists fun r =>\\n      And (Set.instMembership.mem F.roots r) (Exists fun q => And q.IsPath (List.instMembership.mem q.support v)))\",\"Swarm.RootedForest.roots : {n : Nat} → Swarm.RootedForest n → Set (Fin n) := fun n self => self.3\",\"Swarm.RootedForest.graph : {n : Nat} → Swarm.RootedForest n → SimpleGraph (Fin n) := fun n self => self.1\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (S : Set Swarm.Pattern), Swarm.HasForestStanleyWilfLimit S 1 → Eq S Set.instEmptyCollection.emptyCollection",
+   "Swarm.Pattern : Type := (k : Nat) × Equiv.Perm (Fin k)",
+   "Swarm.HasForestStanleyWilfLimit : Set Swarm.Pattern → Real → Prop := fun S L =>\n  Filter.Tendsto (fun n => instHDiv.hDiv (instHPow.hPow (Swarm.forestCount n S).cast (instHDiv.hDiv 1 n.cast)) n.cast)\n    Filter.atTop (nhds L)",
+   "Swarm.forestCount : Nat → Set Swarm.Pattern → Nat := fun n S => Nat.card (Subtype fun F => F.Avoids S)",
+   "Swarm.RootedForest : Nat → Type := (no value)",
+   "Swarm.RootedForest.Avoids : {n : Nat} → Swarm.RootedForest n → Set Swarm.Pattern → Prop := fun {n} F S => ∀ (π : Swarm.Pattern), Set.instMembership.mem S π → Not (F.Contains π)",
+   "Swarm.RootedForest.Contains : {n : Nat} → Swarm.RootedForest n → Swarm.Pattern → Prop := fun {n} F π =>\n  Exists fun v =>\n    And (∀ (i j : Fin π.fst), Eq (instHAdd.hAdd i.val 1) j.val → F.IsAncestor (v i) (v j))\n      (∀ (i j : Fin π.fst),\n        Iff (instLTFin.lt (v i) (v j))\n          (instLTFin.lt (EquivLike.toFunLike.coe π.snd i) (EquivLike.toFunLike.coe π.snd j)))",
+   "Swarm.RootedForest.IsAncestor : {n : Nat} → Swarm.RootedForest n → Fin n → Fin n → Prop := fun {n} F v w =>\n  And (Ne v w)\n    (Exists fun r =>\n      And (Set.instMembership.mem F.roots r) (Exists fun q => And q.IsPath (List.instMembership.mem q.support v)))",
+   "Swarm.RootedForest.roots : {n : Nat} → Swarm.RootedForest n → Set (Fin n) := fun n self => self.3",
+   "Swarm.RootedForest.graph : {n : Nat} → Swarm.RootedForest n → SimpleGraph (Fin n) := fun n self => self.1"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

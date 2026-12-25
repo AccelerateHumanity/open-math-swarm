@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2308_10043_Open_questions_end_of_e117ba3a",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2308.10043, Open questions (end of paper), made precise"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2308_10043_Open_questions_end_of_e117ba3a (8.7s)\nwarning: Swarm/Cown_arXiv_2308_10043_Open_questions_end_of_e117ba3a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2308_10043_Open_questions_end_of_e117ba3a:irArts\nwarning: Swarm/Cown_arXiv_2308_10043_Open_questions_end_of_e117ba3a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (p : Nat),\\n  Nat.Prime p →\\n    Eq (instHMod.hMod p 3) 1 →\\n      And\\n        (∀ (x y z : Nat),\\n          Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) (instHPow.hPow p y)) (instHPow.hPow z 2) →\\n            Or (Eq y 0) (Eq y 1))\\n        (And\\n          (∀ (x z : Nat),\\n            Iff (Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) 1) (instHPow.hPow z 2))\\n              (And (Eq (instHAdd.hAdd p 2) (instHPow.hPow 3 x)) (Eq z (instHAdd.hAdd p 1))))\\n          (And\\n            (Iff\\n              (Exists fun x =>\\n                Exists fun z => Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) p) (instHPow.hPow z 2))\\n              (Exists fun x =>\\n                Exists fun w =>\\n                  And (Odd x) (Eq (instHAdd.hAdd (instHPow.hPow 3 x) 1) (instHMul.hMul p (instHPow.hPow w 2)))))\\n            (And\\n              (∀ (x₁ z₁ x₂ z₂ : Nat),\\n                Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x₁)) p) (instHPow.hPow z₁ 2) →\\n                  Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x₂)) p) (instHPow.hPow z₂ 2) →\\n                    And (Eq x₁ x₂) (Eq z₁ z₂))\\n              (instLEENat.le\\n                {\\n                    Mem := fun s =>\\n                      Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 s.fst)) (instHPow.hPow p s.snd.fst))\\n                        (instHPow.hPow s.snd.snd 2) }.encard\\n                2))))\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (p : Nat),\n  Nat.Prime p →\n    Eq (instHMod.hMod p 3) 1 →\n      And\n        (∀ (x y z : Nat),\n          Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) (instHPow.hPow p y)) (instHPow.hPow z 2) →\n            Or (Eq y 0) (Eq y 1))\n        (And\n          (∀ (x z : Nat),\n            Iff (Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) 1) (instHPow.hPow z 2))\n              (And (Eq (instHAdd.hAdd p 2) (instHPow.hPow 3 x)) (Eq z (instHAdd.hAdd p 1))))\n          (And\n            (Iff\n              (Exists fun x =>\n                Exists fun z => Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x)) p) (instHPow.hPow z 2))\n              (Exists fun x =>\n                Exists fun w =>\n                  And (Odd x) (Eq (instHAdd.hAdd (instHPow.hPow 3 x) 1) (instHMul.hMul p (instHPow.hPow w 2)))))\n            (And\n              (∀ (x₁ z₁ x₂ z₂ : Nat),\n                Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x₁)) p) (instHPow.hPow z₁ 2) →\n                  Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 x₂)) p) (instHPow.hPow z₂ 2) →\n                    And (Eq x₁ x₂) (Eq z₁ z₂))\n              (instLEENat.le\n                {\n                    Mem := fun s =>\n                      Eq (instHAdd.hAdd (instHMul.hMul p (instHPow.hPow 3 s.fst)) (instHPow.hPow p s.snd.fst))\n                        (instHPow.hPow s.snd.snd 2) }.encard\n                2))))",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

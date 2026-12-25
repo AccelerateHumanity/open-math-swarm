@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2405.00221",
+   "label": "Problem 2.2 (with the candidate of Proposition 2.1)",
+   "title": "Measuring the convexity of compact sumsets with the Schneider non-convexity index",
+   "url": "https://arxiv.org/abs/2405.00221",
+   "statement": "For a non-empty compact A in R let c(A) = inf{t >= 0 : A + t conv(A) is convex}; for diam(A) > 0 this equals (length of the largest gap of A)/diam(A). Put r(c) = (1-c)/(1+c). Problem 2.2: find the function F_1 : [0,1]^k -> R with F_1(c_1,...,c_k) = min c(A_1+...+A_k) over all non-empty compact A_1,...,A_k in R with c(A_j) = c_j. The paper proves the upper bound F_1(c_1,...,c_k) <= max(0, min over permutations s of [k] of (1 - sum_{j=1}^k 2^{j-1} r(c_{s(j)})) / (2^k - 1 + sum_{j=1}^k 2^{j-1} r(c_{s(j)}))) and calls the right side 'a possible candidate'. Question: is this an equality for every k >= 3?",
+   "known": "Equality for k = 2 (Theorem 2.1, long case analysis); the upper bound for all k by an explicit example with two-interval sets. If equality holds, the paper gets a formula for the induced measure of non-convexity: for c(A) < 1, c*(A) = ceil(log2(1/(1-c(A)))) (Proposition 2.2).",
+   "why": "Scout's sketch, which seems to give nearly everything: adding points only helps, so each A_j may be taken as [0,d_j] minus ONE open gap of length g_j = c_j d_j (same diameter, same c). Let G be the largest gap and D the diameter of the sum. For each non-empty T in [k] with |T| = t, replace the sets outside T by intervals: 2^t translates must cover [0, D+G], hence 2^(t-1) sum_{T}(d_j-g_j) + 2^t (D_{T^c}+G) >= D+G, where D_{T^c} is the sum of d_j outside T. Minimising G/D under these 2^k-1 linear constraints is a linear program; in 3000 random instances (k = 2..5, c_j mostly in [0.3,1]) its value was never below the candidate, so the candidate is numerically optimal. What is left is a closed-form dual certificate (weights on the k nested sets T of the sets sorted by c). For equal c_j the single constraint T = [k] already gives the exact bound. Direct search with k = 3, 4 also found no violation.",
+   "status_check": "prior.py: no hits in the local trackers or the local arXiv copy; its GitHub queries were mostly refused by the API rate limit, and Zenodo, Palomar and Semantic Scholar are blocked, so those are NOT SEARCHED (rerun GitHub before starting). WebSearch with several phrasings and the author's name: only the paper itself (published in J. Inequal. Appl. 2025). Looked through the author's later papers 2604.20387, 2608.13738, 2610.26744 (abstract, introduction and mentions of Schneider's index): none settles it.",
+   "tractability": 9,
+   "interest": 3.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2608.13738",
+   "label": "Conjecture 1.1",
+   "title": "Norm rigidity and equality cases for the Dyn-Farkhi inequality",
+   "url": "https://arxiv.org/abs/2608.13738",
+   "statement": "For a non-empty compact S in R^2 let d(S) = sup_{x in conv(S)} inf_{s in S} |x - s| (Euclidean norm). Conjecture: for every nonconvex compact set A in R^2, d((A+A)/2) <= d(A)/2, where (A+A)/2 = {(a+b)/2 : a, b in A}.",
+   "known": "d((A+A)/2) < d(A)/sqrt(2) in the plane (same paper). Van Hintum (2606.10815, Theorem 1.4) gives d((A+A)/2) <= (5/6) d(A) for n = 2. The bound 1/2 is attained, e.g. by two points or three points. In R^n with n >= 3 the two-fold average need not improve at all (van Hintum).",
+   "why": "Follow-up of batch paper 2407.07033 (not itself in the batch). Elementary and planar. Reduction: x is good if 2x - a lies in conv(A) for some a in A, since then some a' in A is within d(A) of 2x - a. So for x in a triangle abc of points of A only the medial triangle matters; there z = a+b+c-2x lies in the triangle, and a vertex within d(A) of z finishes the proof; if instead the nearest point e of A is not a vertex, exchange a vertex for e (choose the triangle Delaunay or minimal) and descend. The scout's 4-minute hill-climbing search over sets of 4 to 6 points found a maximum ratio 1.0000 of d(A+A)/d(A), so no counterexample there.",
+   "status_check": "prior.py: no hits in the local trackers or the local arXiv copy; its GitHub queries were mostly refused by the API rate limit, and Zenodo, Palomar and Semantic Scholar are blocked, so those are NOT SEARCHED (rerun GitHub before starting). WebSearch with three phrasings (Dyn-Farkhi, A+A, constant 1/2, van Hintum, Meyer): no solution found. The conjecture is from August 2026; Meyer's October 2026 paper 2610.26744 is on another topic.",
+   "tractability": 6.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2410.15118",
+   "label": "Conjecture 3.3 (b), equivalent to (a) and (c)",
+   "title": "Radii of Euclidean sections of l_p-balls",
+   "url": "https://arxiv.org/abs/2410.15118",
+   "statement": "Let 1 < p < 2 and r = 2p/(2-p). Conjecture (b): for every real or complex matrix B (of any size), the operator norm satisfies ||B : l_2 -> l_p|| >= ||B||_{S_r}, where ||B||_{S_r} = (Tr (B*B)^{r/2})^{1/r} is the Schatten r-norm. Equivalent form (c): if A is positive semi-definite and p' = p/(p-1), then ||A : l_{p'} -> l_p|| >= ||A||_{S_s} with s = p/(2-p). For example p = 4/3: max of y^T A y over sum y_i^4 <= 1 is at least the Hilbert-Schmidt norm of A.",
+   "known": "True for p = 1 (average over signs, several proofs in the paper) and trivially for p = 2; diagonal matrices give equality. With a universal constant c in place of 1 a consequence for sections of l_p balls is known by volume comparison. The conjecture would give the sharp constant: if ||x||_p <= lambda' ||x||_2 on a d-dimensional subspace then lambda' >= d^{1/p-1/2}. The authors say they had hoped for years to settle 1 < p < 2.",
+   "why": "Pure matrix inequality, few definitions, and easily explored by computer. The scout minimised the ratio for sizes up to 8 x 3 and 5 x 5 and tested structured matrices (simplex, polygons, I + eJ, circulants), real and partly complex: always >= 1, with values approaching 1 only near matrices that split into orthogonal rank-one blocks. First attack: p = 4/3 (Hilbert-Schmidt case), looking for a random y with E sum y_i^4 controlled, or an optimality argument: at the maximiser of the l_2 -> l_p norm split off one direction and induct on the rank; alternatively a complex interpolation argument between p = 1 and p = 2 without loss of constant.",
+   "status_check": "prior.py: no hits in the local trackers or the local arXiv copy; its GitHub queries were mostly refused by the API rate limit, and Zenodo, Palomar and Semantic Scholar are blocked, so those are NOT SEARCHED (rerun GitHub before starting). (One rerun of the GitHub search for the title and the arXiv number gave nothing.) WebSearch for the summing-norm and the Schatten form: no solution. Looked at the start of 2611.28417 (Bennett's conjecture on summing inclusions, 1 < p < q < 2): a different range, and it does not mention Szarek.",
+   "tractability": 3.5,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2606.10815",
+   "label": "Question after Theorem 1.4",
+   "title": "The sharp threshold for Hausdorff convexification under Minkowski addition",
+   "url": "https://arxiv.org/abs/2606.10815",
+   "statement": "For a non-empty compact A in R^n let d(A) = sup_{x in conv(A)} inf_{y in A} |x - y| (Euclidean norm) and A(k) = (A+...+A)/k (k summands). Question: for n >= 2, is d(A(n)) <= (1 - 1/n) d(A) for every non-empty compact A in R^n? (In the paper: 'it would be interesting to know whether Theorem 1.4 remains true with 1 - (n-1)/(n(2n-1)) replaced by 1 - 1/n'.)",
+   "known": "Proved with the weaker factor 1 - (n-1)/(n(2n-1)) (Theorem 1.4). For k >= n, d(A(k+1)) <= (k/(k+1)) d(A(k)) (Fradelizi, Madiman, Marsiglietti, Zvavitch). For k <= n-1 there are sets with d(A(k)) = d(A). The case n = 2 is the previous candidate (Meyer's Conjecture 1.1).",
+   "why": "The same reduction works: if nx - a lies in (n-1) conv(A) suitably represented, induct; otherwise all barycentric coordinates of x in a simplex of points of A are below 1/n-type thresholds. A counterexample for n = 3 can be sought numerically with few points, starting from the paper's extremal example (triangle plus lifted vertices). Settle n = 2 first. The scout did no experiments for n >= 3.",
+   "status_check": "prior.py: no hits in the local trackers or the local arXiv copy; its GitHub queries were mostly refused by the API rate limit, and Zenodo, Palomar and Semantic Scholar are blocked, so those are NOT SEARCHED (rerun GitHub before starting). WebSearch for the 1 - 1/n bound: nothing beyond the paper. Meyer's 2608.13738 (August 2026) still treats the case n = 2 as open.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts (the whole batch). Text of 20 batch papers fetched and searched for conjectures and questions; the relevant passages read in about 12. Also fetched 7 later papers for the status check (2511.04238, 2410.11993, 2604.20387, 2606.10815, 2608.13738, 2610.26744, 2611.28417), read in part. Dropped: Dyn-Farkhi with A = B (disproved by van Hintum 2606.10815), 10-normals conjecture (generic case proved in 2411.12745), Rips complexes of Z^n at scale r >= n (n <= 5 proved in 2511.04238, general case looks hard), and polyomino, flip-graph, rigidity and free-set questions (famous, vague or heavy). Not searchable from here: Zenodo, Palomar registry, Semantic Scholar; GitHub mostly rate-limited."
+}

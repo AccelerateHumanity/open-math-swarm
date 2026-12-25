@@ -1,0 +1,8 @@
+{"statement":"For every set S of patterns (permutations of [k]), if L_S = lim f_n(S)^(1/n)/n equals 1, where f_n(S) is the number of rooted labeled forests on [n] avoiding S, then S is empty.",
+"verdict":"claimed_proof","confidence":0.98,"complete_argument":true,
+"summary":"True. For any pattern pi of length k and any S containing pi, f_n(S) <= C c^(floor(n/k)) (n+1)^n with c<1 for n>=k. Encode forests by parent functions p:[n]->[n]+{*} and count among all (n+1)^n functions, whose values are independent. Split labels into k blocks of size m=floor(n/k), B_i the pi(i)-th block; A_1=B_1, A_{i+1}={v in B_{i+1}: p(v) in A_i}. If A_k is nonempty the forest contains pi. By induction, exposing one block at a time with an exponential-moment (weight 1/2) bound, A_j has size at least m/L_j outside an exponentially small proportion of functions. So limsup f_n(S)^(1/n)/n < 1 for every nonempty S.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2310_02499_Conjecture_4_2_9ddd7151",
+"lean_path":"/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_2/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_2/writeup.md",
+"next_step":"Independent review of the Lean statement against the paper; retry the prior-art sources that were blocked or rate limited.",
+"references":["arXiv:2310.02499","arXiv:2007.12690","arXiv:2005.08889","https://github.com/lefttosolve2/open-math-agents/pull/248808 (concerns Conjecture 4.6, not 4.2)"]}
