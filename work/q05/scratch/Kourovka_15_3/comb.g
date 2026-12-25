@@ -2,6 +2,7 @@
 # obstruction present if some Hall p'-subgroup H with H∩A,H∩B Hall and an H-orbit O, |O|=n_{p'}, meeting X and Y.
 LoadPackage("transgrp");;
 pprime:=function(m,p) while m mod p=0 do m:=m/p; od; return m; end;;
+np:=1;; H0:=1;; Hs:=1;;hh:=1;;
 for n in [4..15] do for p in Set(Factors(n)) do
  tot:=0; esc:=0; skipped:=0;
  for k in [1..NrTransitiveGroups(n)] do
@@ -18,10 +19,10 @@ for n in [4..15] do for p in Set(Factors(n)) do
     if (Size(A)*Size(B)) mod Size(P)=0 and Size(A)<Size(P) and Size(B)<Size(P) then
     if Size(A)*Size(B)=Size(P)*Size(Intersection(A,B)) then
      hh:=Filtered(Hs,h->Size(Intersection(h[1],A))=pprime(Size(A),p) and Size(Intersection(h[1],B))=pprime(Size(B),p));
-     for X in Orbits(A,[1..n]) do for Y in Orbits(B,[1..n]) do
+     for xx in Orbits(A,[1..n]) do for yy in Orbits(B,[1..n]) do
       tot:=tot+1;
-      if not ForAny(hh,h->ForAny(h[2],o->Intersection(o,X)<>[] and Intersection(o,Y)<>[])) then
-       esc:=esc+1; if esc<=6 then Print("ESC n=",n," p=",p," T",k," |P|=",Size(P)," |A|=",Size(A)," |B|=",Size(B)," X=",X," Y=",Y,"\n"); fi; fi;
+      if not ForAny(hh,h->ForAny(h[2],o->Intersection(o,xx)<>[] and Intersection(o,yy)<>[])) then
+       esc:=esc+1; if esc<=6 then Print("ESC n=",n," p=",p," T",k," |P|=",Size(P)," |A|=",Size(A)," |B|=",Size(B)," X=",xx," Y=",yy,"\n"); fi; fi;
      od; od;
     fi; fi;
    od; od;

@@ -7,3 +7,11 @@
 - Blocked hosts seen so far: `cache.mathlib.org`, `reservoir.lean-lang.org`, `zenodo.org`, `data.palomar-registry.org` (proxy answers 403).
 - GitHub: REST search was rate-limited at the start (30 searches a minute, shared). GraphQL search works.
 - A clone of the current formal-conjectures main is in the lab folder as `fc-main`, with the branches pr/6596, pr/6598 and pr/6603.
+- Checker tests: every case as expected, run 07:56 to 08:02 UTC while eight agents were working. A first run failed only
+  because `lake` was not on the PATH of the shell (`export PATH=$HOME/.elan/bin:$PATH` fixes it; `leancheck.py` sets it itself).
+
+## After ten minutes
+
+- Eight agents run at once, which is the scheduler's cap in `cloud/swarm.js` (and the Workflow tool's cap per workflow).
+  Memory is not the limit (about 1 GB in use of 15). The load average was 5 to 7 on 4 CPUs, from computations and Lean checks.
+- Zenodo, the Palomar registry and Semantic Scholar are blocked (403), so `prior.py` reports them as NOT SEARCHED.
