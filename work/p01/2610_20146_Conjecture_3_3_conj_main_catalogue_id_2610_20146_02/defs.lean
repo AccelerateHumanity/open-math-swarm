@@ -1,5 +1,9 @@
 import Mathlib
 
+set_option linter.unusedSectionVars false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+
 open Polynomial
 
 namespace Swarm

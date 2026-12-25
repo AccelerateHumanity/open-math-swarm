@@ -1,0 +1,18 @@
+{
+ "statement": "For every finite preorder tau on E, with R^v_tau = conv({-e_i : i in E} u {1_I : I nonempty order ideal of tau}), h*(R^v_tau, t) = h*(R^v_{tau^op}, t) (Conjecture 6.2 of arXiv:2605.26916 = Conjecture 5.1 of arXiv:2609.28507; the brief states it accurately).",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": false,
+ "summary": "Already proved, in full, in the public repository github.com/1337isnot1337/solved-conjectures, results/athanasiadis-chapoton-polar-duality (issue #423, listed as closed, dated 2026-11-24, by our search tool). I read PROOF.md sections 1-3 and agree with them: with a the least nonnegative order-reversing majorant and d = a - z, the Stanley transfer b_C = a_C - max(0, a_D : D > C) identifies z with pairs (b,d) such that b_C > 0 forces min_{i in C} d_i = 0. That condition and the gauge (maximal b-sum on a chain + sum d) do not depend on the direction of the order, so reversal gives a bijection of lattice points in all dilates. The write-up also claims Luo's Problems 5.2 and 5.3; I did not check those parts. Their Lean theorems (AthanasiadisChapotonPolar.lean: latticePointCount_dual, ehrhartSeries_dual, hStarSeries_dual) state the conjecture for every finite preorder, with the literal polytope (preorderPolar_eq_original); I read the statements and found no sorry, axiom or native_decide in the four files, but did not rebuild them. A second Lean proof of the all-dilations count by @N3thunt3r69 (prove2.me, 2026-12-18) is archived there and marked accepted. NOT NEW, noted only as a different short argument found before the prior proof was opened: for fixed m, put d = xhat - x, k = m - sum d, Z = {d = 0}; then x -> x' with x'_i = max(0, max_{j<=i, j in Z}(k - x_j)) - d_i is a bijection from m R^v_tau n Z^E to m R^v_{tau^op} n Z^E, whose inverse is the same formula for tau^op. check.py confirmed it exhaustively for all labelled preorders on up to 4 points (m<=5 for n<=3, m<=3 for n=4) and 60 random ones on 5 points (m<=2); it was not accepted in Lean (draft.lean has 3 compile errors left) and work stopped there as instructed. Limits: the text of issue #423 itself could not be opened (GitHub API refused), the repository clone was read instead; Zenodo, Palomar and Semantic Scholar were not reachable, so an even earlier proof cannot be excluded; the source repository itself makes no priority claim.",
+ "references": [
+  "https://github.com/1337isnot1337/solved-conjectures/tree/main/results/athanasiadis-chapoton-polar-duality (PROOF.md, FORMALIZATION.md; Lean: lean/Conjectures/AthanasiadisChapotonPolar.lean and three supporting modules)",
+  "https://github.com/1337isnot1337/solved-conjectures/issues/423",
+  "https://prove2.me/submissions/0875d80a-5ec7-417b-b76f-36a907e92647 (read as archived in the repository)",
+  "arXiv:2605.26916, Conjecture 6.2",
+  "arXiv:2609.28507, Conjecture 5.1 and Proposition 2.4"
+ ],
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "work/p01/2609_28507_Conjecture_5_1_Conjecture_6_2_of_arXiv_2605_26916_catalogue_2609_2850/draft.lean",
+ "next_step": "None for the conjecture: mark it as solved in the catalogue, crediting the repository above. Problem 5.2 and 5.3 of arXiv:2609.28507 are claimed there too and should be treated as taken pending a check."
+}

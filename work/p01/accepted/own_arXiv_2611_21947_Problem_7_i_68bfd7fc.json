@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_7_i_68bfd7fc",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 7 (i)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_7_i_68bfd7fc (31s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_7_i_68bfd7fc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_7_i_68bfd7fc:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_7_i_68bfd7fc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt (Swarm.radius n) (ENNReal.ofReal n.cast.sqrt)\",\"Swarm.radius : Nat → ENNReal := fun n => iInf fun K => iSup fun L => Swarm.dBM K.val L.val\",\"Swarm.Euc : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.IsSymBody : {n : Nat} → Set (Swarm.Euc n) → Prop := (no value)\",\"Swarm.dBM : {n : Nat} → Set (Swarm.Euc n) → Set (Swarm.Euc n) → ENNReal := fun {n} C D =>\\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\\n    {\\n      Mem := fun r =>\\n        Exists fun l =>\\n          And (Eq r (ENNReal.ofReal l))\\n            (And (Real.instLE.le 1 l)\\n              (Exists fun a =>\\n                Exists fun p =>\\n                  And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\\n                    (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\\n                      (Set.image\\n                        ((AffineMap.instFunLike Real (Swarm.Euc n) (Swarm.Euc n)).coe (AffineMap.homothety p l)) D)))) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt (Swarm.radius n) (ENNReal.ofReal n.cast.sqrt)",
+   "Swarm.radius : Nat → ENNReal := fun n => iInf fun K => iSup fun L => Swarm.dBM K.val L.val",
+   "Swarm.Euc : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.IsSymBody : {n : Nat} → Set (Swarm.Euc n) → Prop := (no value)",
+   "Swarm.dBM : {n : Nat} → Set (Swarm.Euc n) → Set (Swarm.Euc n) → ENNReal := fun {n} C D =>\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\n    {\n      Mem := fun r =>\n        Exists fun l =>\n          And (Eq r (ENNReal.ofReal l))\n            (And (Real.instLE.le 1 l)\n              (Exists fun a =>\n                Exists fun p =>\n                  And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\n                    (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\n                      (Set.image\n                        ((AffineMap.instFunLike Real (Swarm.Euc n) (Swarm.Euc n)).coe (AffineMap.homothety p l)) D)))) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

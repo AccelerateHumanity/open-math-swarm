@@ -413,7 +413,7 @@ complex reflection group `W ⊂ GL(V)` with De Concini–Procesi wonderful model
 `ρ : O_X ⊗ 𝐤W → M_{0,c}` is an isomorphism of `O_X`-modules (on the `W`-equivariant Zariski
 topology). It is stated on all `W`-stable affine open sets `U ⊂ X`, a basis of this topology:
 `ρ_U` is `O_X(U)`-linear and bijective. (As `O_X ⊗ 𝐤W` is a sheaf on this basis, the quotients
-`M_{0,c}(U)` below then form a sheaf on it, namely `M_{0,c}`.) -/
+`M_{0,c}(U)` then form a sheaf on it, namely `M_{0,c}`.) -/
 def Statement : Prop :=
   ∀ (n : ℕ) (W : Subgroup (Gl n)) [Finite W],
     Subgroup.closure {s : Gl n | s ∈ W ∧ IsReflection s} = W →

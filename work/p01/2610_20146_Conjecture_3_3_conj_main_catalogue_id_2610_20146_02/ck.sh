@@ -25,4 +25,4 @@ for b in bl:
     out.append(b[:1800])
 print('\n'.join(out)[:14000])
 PY
-rm -f $O /tmp/ck_$$.txt
+cp /tmp/ck_$$.txt /root/lab/tmp/last_ck.txt; cp $O /root/lab/tmp/last.lean; rm -f $O /tmp/ck_$$.txt

@@ -56,10 +56,10 @@ theorem dlogCoeff_conj (hα : HypA W α) (w s : W) (hs : s ∈ refl W) (v : VF V
     have : ((w * s * w⁻¹ : W) : V ≃ₗ[ℂ] V).toLinearMap = (w : V ≃ₗ[ℂ] V).toLinearMap ∘ₗ
         (s : V ≃ₗ[ℂ] V).toLinearMap ∘ₗ (w : V ≃ₗ[ℂ] V).symm.toLinearMap := rfl
     rw [this, LinearMap.det_conj]
-  rw [hdet, e, map_smul, conj_apply, map_smul, funAct_lin, dualAct_inv_cancel, Derivation.map_smul,
-    map_smul, map_smul, map_div₀, funAct_lin, Algebra.smul_def, Algebra.smul_def d (lin _),
-    mul_div_mul_left]
-  simpa using hd
+  have hd' : algebraMap ℂ (RatFun V) d ≠ 0 := by simpa using hd
+  rw [hdet, e, map_smul, conj_apply, funAct_smul, funAct_lin, dualAct_inv_cancel,
+    Derivation.map_smul, funAct_smul, funAct_smul, map_div₀, funAct_lin,
+    Algebra.smul_def d (lin _), Algebra.smul_def d (funAct _ _), mul_div_mul_left _ _ hd']
 
 /-- `M = ℂ(V)[c] W`, the module `D^0 ⋊ W / (Dunkl operators)`. -/
 abbrev Mod : Type := MonoidAlgebra (RatFun V)[X] W
@@ -107,7 +107,8 @@ theorem coefAct_one (x : Mod W) : coefAct W (1 : V ≃ₗ[ℂ] V) x = x := by
 
 /-- The action of `w` on `M`. -/
 def sig (w : W) : AddMonoid.End (Mod W) :=
-  Lm W (MonoidAlgebra.single w 1) * (coefAct W (w : V ≃ₗ[ℂ] V) : Mod W →+ Mod W)
+  (AddMonoidHom.mulLeft (MonoidAlgebra.single w 1 : Mod W)).comp
+    (coefAct W (w : V ≃ₗ[ℂ] V)).toAddMonoidHom
 
 theorem sig_apply (w : W) (x : Mod W) :
     sig W w x = MonoidAlgebra.single w 1 * coefAct W (w : V ≃ₗ[ℂ] V) x := rfl

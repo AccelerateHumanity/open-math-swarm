@@ -13,6 +13,9 @@ theorem funAct_algebraMap (w : V ≃ₗ[ℂ] V) (f : Coord V) :
   erw [IsFractionRing.liftAlgHom_apply, IsFractionRing.lift_algebraMap]
   rfl
 
+theorem funAct_smul (w : V ≃ₗ[ℂ] V) (r : ℂ) (f : RatFun V) : funAct w (r • f) = r • funAct w f := by
+  rw [Algebra.smul_def, map_mul, AlgHom.commutes, ← Algebra.smul_def]
+
 theorem funAct_lin (w : V ≃ₗ[ℂ] V) (β : Module.Dual ℂ V) :
     funAct w (lin β) = lin (dualAct w β) := by
   rw [lin_eq, funAct_algebraMap, coordAct_ι, lin_eq]
