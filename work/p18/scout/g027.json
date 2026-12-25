@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2310.02499",
+   "label": "Conjecture 4.6",
+   "title": "Stanley-Wilf Limits for Patterns in Rooted Labeled Forests",
+   "url": "https://arxiv.org/abs/2310.02499",
+   "statement": "Definitions. A rooted labeled forest on [n] is a forest with vertex set {1..n} in which every component has a distinguished root (children unordered). It contains a pattern pi (a permutation of [k]) if there are vertices v1,...,vk, each v_i a proper ancestor of v_{i+1}, whose labels are in the same relative order as pi; it avoids a set S of patterns if it contains no pi in S. f_n(S) and t_n(S) are the numbers of rooted labeled forests, resp. rooted labeled trees (one component), on [n] avoiding S. L_S = lim f_n(S)^(1/n)/n (the forest Stanley-Wilf limit). S is covered if it contains a pattern beginning with its smallest element and a pattern beginning with its largest element; otherwise uncovered. The pattern 1 is excluded. Conjecture 4.6. Define the reduction pi^ of a pattern pi = pi(1)...pi(k) to be the pattern of length k-1 in the same relative order as pi(2)...pi(k). Let S = {pi_1,...,pi_m} be a covered set of patterns, and let S_i = (S \\ {pi_i}) u {pi_i^}. Then L_S = max_{1<=i<=m} L_{S_i}.",
+   "known": "The author says it may be false even for S = {132,312}, but settles nothing there; it is consistent with his Propositions 3.9 and 3.14.",
+   "why": "Our own quick computation says it is FALSE for S = {132,312}. There S_1 = {21,312} and S_2 = {132,12}, both with exactly n! avoiding forests, so the conjecture predicts L_S = 1/e = 0.3679. A forest avoids S iff every label lies outside the interval spanned by its ancestors' labels. With F(p,q) = number of such forests on p labels below and q above the interval of the ancestors, u = log of the exponential generating function F(x,y) splits as A+B with A_x = F, B_y = F. The resulting f_n = 1,3,14,87,671,6163 agree with brute force for n<=6, and F(n/2,n/2)/n! grows like exp(0.2835 n) (stable to 4 digits for n up to 240, floating point), so L_S would be about 0.488. Remaining work: a rigorous exponential lower bound, e.g. a supermultiplicative inequality or a comparison ODE along x=y, or perturbing increasing forests locally as in the paper's Proposition 3.11. If existence of L_S is an issue, a lower bound on liminf suffices.",
+   "status_check": "Local tracker copy: no entry for arXiv 2310.02499; GitHub issues, pull requests and repositories naming the arXiv number: nothing. GitHub searches by wording were refused (rate limit). Web searches on forest Stanley-Wilf limits, covered sets, Ren, 132/312: no settlement seen (extracts only). arXiv listing, citing papers, Semantic Scholar, Zenodo and Palomar could not be opened.",
+   "tractability": 8.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2310.02499",
+   "label": "Conjecture 4.2",
+   "title": "Stanley-Wilf Limits for Patterns in Rooted Labeled Forests",
+   "url": "https://arxiv.org/abs/2310.02499",
+   "statement": "Definitions. A rooted labeled forest on [n] is a forest with vertex set {1..n} in which every component has a distinguished root (children unordered). It contains a pattern pi (a permutation of [k]) if there are vertices v1,...,vk, each v_i a proper ancestor of v_{i+1}, whose labels are in the same relative order as pi; it avoids a set S of patterns if it contains no pi in S. f_n(S) and t_n(S) are the numbers of rooted labeled forests, resp. rooted labeled trees (one component), on [n] avoiding S. L_S = lim f_n(S)^(1/n)/n (the forest Stanley-Wilf limit). S is covered if it contains a pattern beginning with its smallest element and a pattern beginning with its largest element; otherwise uncovered. The pattern 1 is excluded. Conjecture 4.2. If L_S = 1, then S is empty.",
+   "known": "L_S lies in {0} u [1/e,1] when it exists, and exists for all uncovered S; the empty set gives 1 because there are (n+1)^(n-1) forests. The author suggests convergent upper bounds, no proof.",
+   "why": "It is enough to show limsup f_n({pi})^(1/n)/n < 1 for one pattern pi of length k. A uniform random rooted labeled forest on [n] has, outside an event of exponentially small probability, at least c_k n vertices whose fringe subtree is a path with k vertices; given the unlabeled shape and the label sets of these disjoint paths, their orders are independent and uniform, so all avoid pi with probability at most (1-1/k!)^(c_k n). For Lean replace the large deviation step by generating functions or an explicit counting/injection argument. This is only a sketch, not a written proof.",
+   "status_check": "Local tracker copy: no entry for arXiv 2310.02499; GitHub issues, pull requests and repositories naming the arXiv number: nothing. GitHub searches by wording were refused (rate limit). Web searches on forest Stanley-Wilf limits, covered sets, Ren, 132/312: no settlement seen (extracts only). arXiv listing, citing papers, Semantic Scholar, Zenodo and Palomar could not be opened.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2310.06192",
+   "label": "Conjecture 30 (attributed to Veselovac)",
+   "title": "Cup Stacking in Graphs",
+   "url": "https://arxiv.org/abs/2310.06192",
+   "statement": "Definitions. G is a finite connected graph with one cup on every vertex. A move u->v is allowed if u and v both carry at least one cup and dist(u,v) equals the number of cups on u; it moves all cups of u onto v. G is r-stackable if some sequence of moves brings all cups onto r, and stackable if it is r-stackable for every vertex r. Conjecture 30. The complete binary tree T_h with depth h is stackable for all h >= 1. (T_h has 2^(h+1)-1 vertices; every non-leaf has two children and all leaves are at distance h from the root.)",
+   "known": "Verified by Veselovac for h <= 3, and for the root as target for h <= 5.",
+   "why": "An explicit construction by induction on h is natural: split V(T_h) minus r into parts, each stackable onto a vertex v with part size dist(v,r). Compute partitions for h = 4,5,6 by exact cover, strengthen the hypothesis (two copies of T_(h-1) plus a root, with prescribed leftover stacks) and look for a pattern. A crude random search of ours quickly stacked T_4 onto one leaf's parent and onto a leaf but failed for the other targets and for T_5 within a few thousand tries, so better search is needed; failures prove nothing. A counterexample at h = 4 or 5 is also conceivable.",
+   "status_check": "Local tracker copy: no entry for arXiv 2310.06192. GitHub searches were refused (rate limit), so GitHub is NOT checked. The later paper arXiv 2401.06189 (Gregor, Merino, Muetze, Verciani; text searched) proves that graphs with a Hamilton path are stackable, which settles the cube and grid conjectures and answers question 5, but not this one. arXiv 2610.09650 concerns a different stacking notion (searched for keywords only); 2609.31811 seen only as a web extract. Web search on complete binary trees and cup stacking found no proof.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2310.02499",
+   "label": "Conjecture 4.5",
+   "title": "Stanley-Wilf Limits for Patterns in Rooted Labeled Forests",
+   "url": "https://arxiv.org/abs/2310.02499",
+   "statement": "Definitions. A rooted labeled forest on [n] is a forest with vertex set {1..n} in which every component has a distinguished root (children unordered). It contains a pattern pi (a permutation of [k]) if there are vertices v1,...,vk, each v_i a proper ancestor of v_{i+1}, whose labels are in the same relative order as pi; it avoids a set S of patterns if it contains no pi in S. f_n(S) and t_n(S) are the numbers of rooted labeled forests, resp. rooted labeled trees (one component), on [n] avoiding S. L_S = lim f_n(S)^(1/n)/n (the forest Stanley-Wilf limit). S is covered if it contains a pattern beginning with its smallest element and a pattern beginning with its largest element; otherwise uncovered. The pattern 1 is excluded. Conjecture 4.5. A set S of patterns is uncovered if and only if it satisfies f_n(S) = O(t_{n+1}(S)).",
+   "known": "One direction is in the paper: for uncovered S, t_{n+1} >= f_n. The author shows that S = {132,231,321} behaves as conjectured.",
+   "why": "Open part: for covered S the ratio f_n/t_{n+1} is unbounded. Our computation for S = {132,312} supports it: the ratio is 0.43 at n=5, 1.05 at 20, 15.8 at 80, 941 at 240. First compute the ratio for other small covered sets, looking for a bounded one; otherwise try to show that the root of a random avoiding tree on n+1 labels has to be nearly extremal and that both extremes are penalised by a factor tending to 0.",
+   "status_check": "Local tracker copy: no entry for arXiv 2310.02499; GitHub issues, pull requests and repositories naming the arXiv number: nothing. GitHub searches by wording were refused (rate limit). Web searches on forest Stanley-Wilf limits, covered sets, Ren, 132/312: no settlement seen (extracts only). arXiv listing, citing papers, Semantic Scholar, Zenodo and Palomar could not be opened.",
+   "tractability": 4,
+   "interest": 3,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2310.18163",
+   "label": "Conjecture 3.2 (contributed by A. Calbet)",
+   "title": "A collection of open problems in celebration of Imre Leader's 60th birthday",
+   "url": "https://arxiv.org/abs/2310.18163",
+   "statement": "Conjecture 3.2. Let b >= a >= 2 be integers and (A_i,B_i)_{i in I} a collection of pairs of finite sets, indexed by a finite set I, such that (1) |A_i| = a, |B_i| = b and |A_i n B_i| = 2 for all i in I; (2) A_i n B_j is not a subset of A_k n B_k for all i,j,k in I with i != j. Then |I| <= sum_{i=2}^{a} 2^(i-2) * binom(a+b-2i, a-i).",
+   "known": "Tight if true. Proved by Calbet when all sets lie in a ground set of size a+b-2. The general bound |I| <= binom(a+b-2,a-2) follows from Bollobas's theorem and equals the conjectured one for a = 3 (a = 2 is trivial).",
+   "why": "For a = 4 the Bollobas bound exceeds the conjectured one by exactly 1 (binom(b+2,2) against binom(b,2)+2b), so uniqueness of equality in Bollobas's theorem should already give a = 4. The first real case is a = b = 5 (56 against 48). Try weight or random-order proofs with the pairs A_k n B_k, exterior-algebra proofs, and a local or SAT search for counterexamples at a = b = 5 on ground sets larger than 8. The full statement is harder; a counterexample or a partial theorem is more likely within a day.",
+   "status_check": "Local tracker copy: no entry for this paper. GitHub: one repository settles another problem of the collection (torus asymmetry, k = 3) and one issue concerns a Milicevic variant; neither is this one. GitHub search by wording was refused (rate limit). Web search: the problem was repeated in 'Problems from BCC30' (arXiv 2409.07216, Problem 30.4, seen as an extract); no solution seen.",
+   "tractability": 3.5,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2310.18163",
+   "label": "Conjecture 8.4 (Ivan and Johnson), case k >= 2",
+   "title": "A collection of open problems in celebration of Imre Leader's 60th birthday",
+   "url": "https://arxiv.org/abs/2310.18163",
+   "statement": "Conjecture 8.4. Let k be a natural number. In any (k+1)-colouring of the edges of the hypercube Q_n, there exists a geodesic path between two antipodal vertices with at most k colour-changes. (Vertices of Q_n: {0,1}^n; an antipodal geodesic is a path of length n using each direction exactly once; a colour-change is a pair of consecutive edges of different colours.) The case k = 1 is the known Leader-Long conjecture; the target here is a counterexample with k >= 2.",
+   "known": "The authors suspect the statement is too strong and ask for a disproof. For k = 1 the literature reports computer checks up to n = 8 (web extract) and an O(sqrt n) bound (Hollom, arXiv 2605.20184, web extract).",
+   "why": "Disproof by SAT with symmetry breaking. Our small SAT runs found no counterexample for (n,k) = (3,1), (4,2), (5,2), (5,3), (6,4) (solver answer UNSAT, no proof certificate kept); (6,2) and (6,3) were not finished in 100 seconds. Next: n = 6, 7 with k = 2, 3, adding symmetric colourings (invariant under translations or coordinate permutations). A full proof is out of reach because k = 1 is open; only a counterexample would settle it.",
+   "status_check": "Local tracker copy: no entry for this paper; GitHub search by wording refused (rate limit). Two web searches on more than two colours found no proof or counterexample.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2310.06192",
+   "label": "Section 3.1, open problem 3",
+   "title": "Cup Stacking in Graphs",
+   "url": "https://arxiv.org/abs/2310.06192",
+   "statement": "Definitions. G is a finite connected graph with one cup on every vertex. A move u->v is allowed if u and v both carry at least one cup and dist(u,v) equals the number of cups on u; it moves all cups of u onto v. G is r-stackable if some sequence of moves brings all cups onto r, and stackable if it is r-stackable for every vertex r. Question. Are cartesian products of stackable graphs stackable?",
+   "known": "Yes when the product has a Hamilton path (arXiv 2401.06189).",
+   "why": "Enumerate the small stackable graphs without a Hamilton path (graphs with at most 8 or 9 vertices, by search over configurations) and test their products, e.g. a stackable tree with K2 or P3, by exact cover; look for a parity or distance obstruction. For a proof, stack inside fibres and fix the final distances. Counterexamples need non-traceable products, so small ones are few.",
+   "status_check": "Local tracker copy: no entry for arXiv 2310.06192. GitHub searches were refused (rate limit), so GitHub is NOT checked. The later paper arXiv 2401.06189 (Gregor, Merino, Muetze, Verciani; text searched) proves that graphs with a Hamilton path are stackable, which settles the cube and grid conjectures and answers question 5, but not this one. arXiv 2610.09650 concerns a different stacking notion (searched for keywords only); 2609.31811 seen only as a web extract. Web search on products of stackable graphs found no answer.",
+   "tractability": 3.5,
+   "interest": 3,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "24 abstracts read; 19 papers of the batch fetched and their conjecture/question passages searched (relevant sections read, no paper read in full), plus keyword searches in later papers."
+}

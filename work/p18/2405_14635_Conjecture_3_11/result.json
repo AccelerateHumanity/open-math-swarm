@@ -1,0 +1,16 @@
+{
+ "statement": "For m,n>=1, d>=0, n>=d+m-1 and a partition lambda of m with k parts: Krew_{d,n}(lambda) = (m+dk)/(m+d) * 1/(m+d+1) * multinomial(m+d+1; m+d+1-k, mu_1,...,mu_m).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The conjecture is true. The number of tuples with x_j<=j+d for all j is (d+1)(m+d)!/((m+d+1-k)! prod mu_i!), by induction on the length of the multiplicity composition (delete its first entry v; d becomes d+v-1). Subtracting the count for d-1 gives the formula. Brute force agrees in all 1181 cases tested (m<=8). Prior-art search was incomplete: GitHub rate limited; Zenodo, Palomar and Semantic Scholar blocked.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2405_14635_Conjecture_3_11_141a57de",
+ "lean_mode": "proof",
+ "lean_path": "work/p18/2405_14635_Conjecture_3_11/solution.lean",
+ "writeup_path": "work/p18/2405_14635_Conjecture_3_11/writeup.md",
+ "references": [
+  "arXiv:2405.14635v4, Conjecture 3.11"
+ ],
+ "next_step": "Repeat the GitHub, Zenodo and citation searches from a machine with access before announcing novelty."
+}
