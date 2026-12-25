@@ -20,3 +20,8 @@ searches failed. Now: no GraphQL attempt, 3 s between REST requests, and after a
 searches here pause for a minute and answer "NOT SEARCHED, run this again" instead of hammering.
 
 Consequence: scouts that ran before 07:52 UTC have incomplete GitHub searches; they say so in `status_check`.
+
+Second change to `cloud/prior.py`: it also lists the files that the public repository
+lefttosolve2/open-math-agents holds for a paper (git copy of its main branch of 25 December 2026, no search quota
+needed). Many papers of the batches c034, c052 and c070 already have merged proofs there. Scouts and attacks
+that ran before 08:03 UTC did not see this list.
