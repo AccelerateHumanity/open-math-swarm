@@ -49,9 +49,11 @@ theorem bary_vert {n : ℕ} (i j : Option (Fin n)) : bary i (vert j) = if i = j 
 theorem bary_comb {n : ℕ} (i : Option (Fin n)) (x y : Euc n) (r : ℝ) :
     bary i (AffineMap.homothety x r y) = (1 - r) * bary i x + r * bary i y := by
   rcases i with _ | i
-  · simp only [bary, AffineMap.homothety_apply, vsub_eq_sub, vadd_eq_add, PiLp.add_apply,
-      PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, Finset.sum_add_distrib, ← Finset.mul_sum,
-      Finset.sum_sub_distrib]
+  · have e : ∑ j, (AffineMap.homothety x r y) j = r * (∑ j, y j - ∑ j, x j) + ∑ j, x j := by
+      rw [← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun j _ => by simp [AffineMap.homothety_apply]
+    simp only [bary]
+    rw [e]
     ring
   · simp [bary, AffineMap.homothety_apply]; ring
 
@@ -102,7 +104,8 @@ theorem simplex_body (n : ℕ) : IsBody (simplex n) := by
       have : {x : Euc n | ∀ i, 0 < bary i x} = ⋂ i, {x | 0 < bary i x} := by ext; simp
       rw [this]
       exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (hc i)
-    refine interior_maximal (s := simplex n) (fun x (hx : ∀ i, 0 < bary i x) i => (hx i).le) ho ?_
+    have hsub : {x : Euc n | ∀ i, 0 < bary i x} ⊆ simplex n := fun x hx i => (hx i).le
+    refine interior_maximal hsub ho ?_
     intro i
     have hn : (0 : ℝ) < (n : ℝ) + 1 := by positivity
     rcases i with _ | i

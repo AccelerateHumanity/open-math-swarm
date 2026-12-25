@@ -16,7 +16,7 @@ class Sum:
 class Norm:
     val=staticmethod(lambda L:np.linalg.norm(L,axis=-1)); grad=staticmethod(lambda L:L/np.linalg.norm(L,axis=-1,keepdims=True))
 nw=40; W=rg.normal(size=(nw,n)); W/=np.linalg.norm(W,axis=1)[:,None]
-ev=Ridge(W,rg.normal(size=nw)/nw**.5,6)
+ev=Ridge(W,rg.normal(size=nw)/nw**.5,int(sys.argv[6]) if len(sys.argv)>6 else 6)
 def mincurv(f,N=3000): # smallest tangential Hessian eigenvalue on the sphere (must be >0 for convexity)
     m=9e9
     for _ in range(N):
@@ -68,10 +68,16 @@ for eps in [float(t) for t in sys.argv[5].split(',')]:
         except np.linalg.LinAlgError: return 1e3
         return he.val(-L).sum()
     st=[sg*C for C in crit for sg in(1,-1)]
-    for _ in range(12): st.append(reg@np.linalg.qr(rg.normal(size=(n,n)))[0])
-    vals=[]; print('min curvature radius of h+eps*o',mincurv(he,500))
+    for _ in range(40): st.append(reg@np.linalg.qr(rg.normal(size=(n,n)))[0])
+    vals=[]; mins=[]; print('min curvature radius of h+eps*o',mincurv(he,500))
     for z in st:
         z=np.array(z)/np.linalg.norm(z,axis=1)[:,None]
-        r=minimize(Lam,z.ravel(),method='BFGS',options=dict(gtol=1e-12)); r=minimize(Lam,r.x,method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-15,maxiter=600)); vals.append(r.fun)
+        r=minimize(Lam,z.ravel(),method='BFGS',options=dict(gtol=1e-12)); r=minimize(Lam,r.x,method='Nelder-Mead',options=dict(xatol=1e-10,fatol=1e-15,maxiter=600)); vals.append(r.fun); mins.append(r.x)
     vals=np.array(vals); k=2*len(crit); 
     print('eps',eps,'min (Lambda-n)/eps^2 near critical:',(vals[:k].min()-n)/eps**2,' from random starts:',(vals[k:].min()-n)/eps**2,flush=True)
+
+    # where is the minimiser from random starts? Newton on Psi from there: is it a critical simplex that the search above missed?
+    j=k+int(vals[k:].argmin()); u=mins[j].reshape(n+1,n); sv=he.grad(u); L=np.linalg.inv(np.c_[sv,np.ones(n+1)])[:n].T
+    r=least_squares(psi_grad,L[:n].ravel(),xtol=1e-15,ftol=1e-15,gtol=1e-15); F=full(r.x.reshape(n,n))
+    known=[i for i,C in enumerate(crit) if same(F,C) or same(-F,C)]
+    print('  best random-start simplex: |dPsi| before/after Newton',np.abs(psi_grad(L[:n].ravel())).max(),np.abs(r.fun).max(),'moved',np.linalg.norm(F-L),'known critical index',known,'O(l)',o.val(F).sum(),'Phi-n',h.val(F).sum()-n)
