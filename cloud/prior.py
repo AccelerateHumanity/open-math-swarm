@@ -16,7 +16,7 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+GAP = {"github": 0, "ghrest": 3 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -38,7 +38,9 @@ def slot(svc):
 def ask(svc, key, fn):
     p = CACHE / (svc + "_" + hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
     if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
-    err = None
+    err = None; pause = CACHE / "github.pause"
+    if svc == "github" and pause.exists() and time.time() < float(pause.read_text() or 0):
+        return {"error": "GitHub search quota used up: NOT SEARCHED, run this again in a few minutes"}
     for i in range(3):
         slot(svc)
         try:
@@ -46,6 +48,10 @@ def ask(svc, key, fn):
         except Exception as e:
             err = e
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
+            if "rate limit" in str(e).lower():
+                # The quota is shared by all sessions of the account: pause every GitHub search here, do not hammer.
+                (CACHE / "github.pause").write_text(str(time.time() + 60))
+                return {"error": "GitHub search quota used up: NOT SEARCHED, run this again in a few minutes"}
             time.sleep(4 * (i + 1))
     return {"error": repr(err)[:200]}
 
@@ -69,9 +75,8 @@ def gql(kind, q, n):
 
 
 def gh(kind, q, n=15):
-    if shutil.which("gh"):
-        try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
+    # GraphQL is refused on this machine: REST search, 30 requests a minute for all agents together.
+    slot("ghrest")
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
     r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
     if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
@@ -132,6 +137,16 @@ def trackers(kind, key):
     return []
 
 
+OMA = pathlib.Path.home() / "lab" / "repos" / "lts_pr"
+
+
+def oma(num):
+    """Files of the public repository lefttosolve2/open-math-agents (main branch, git copy of 25 December 2026) for one paper."""
+    f = OMA / "all.txt"
+    if not f.exists(): return {"error": "no copy on this machine: NOT SEARCHED"}
+    return [{"file": l} for l in f.read_text(encoding="utf-8").splitlines() if num in l][:30]
+
+
 def show(name, rows):
     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
     print(f"## {name}: {len(rows) or 'nothing'}")
@@ -145,6 +160,10 @@ if __name__ == "__main__":
     if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
     if num:
         show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
+        show(f"Open Math Agents, merged files for arXiv:{num}", oma(num))
+        print(f"  (proofs/arxiv-NUMBER.lean = the listed statement is settled in Lean; .R1.H1 = only a piece of a reduction. Read them with "
+              f"the Read tool under {OMA}/statements/ , /proofs/ and /reductions/ . Compare with your statement: it may be "
+              f"another one of the paper. Try also the numbers of earlier papers that posed the conjecture. Open pull requests are not included.)")
         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
         show(f"Zenodo records that name {num}", zen(f'"{num}"')); show(f"Papers citing arXiv:{num}", cites(num))
     for w in words:

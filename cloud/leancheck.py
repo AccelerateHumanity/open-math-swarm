@@ -16,9 +16,12 @@ import os
 import pathlib
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent
@@ -47,6 +50,37 @@ if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
     sys.exit("LEAN NOT READY: Mathlib is still being compiled on this machine. Do not wait and do not run lake "
              "yourself. Save the Lean file as a draft (lean_status draft, with lean_path); it is checked later.")
 
+# Two Lean processes share 16 GB here: one with a huge `decide` must fail by itself, not take the machine down.
+CAP_GB = 6.5
+CAPPED = []
+
+
+def watch_memory():
+    """Stop any Lean process below this one whose private memory passes the cap."""
+    while True:
+        time.sleep(1)
+        info = {}
+        for d in pathlib.Path("/proc").iterdir():
+            if d.name.isdigit():
+                try:
+                    f = dict(l.split(":", 1) for l in (d / "status").read_text().splitlines())
+                    info[int(d.name)] = (int(f["PPid"]), int(f.get("RssAnon", "0").split()[0]) / 2**20)
+                except (OSError, KeyError, ValueError):
+                    pass
+        for pid, (_, gb) in info.items():
+            q = pid
+            while q in info and q != os.getpid():
+                q = info[q][0]
+            if q == os.getpid() and pid != q and gb > CAP_GB:
+                CAPPED.append(pid)
+                print(f"MEMORY: Lean passed {CAP_GB} GB and was stopped. Split a large decide into lemmas.", flush=True)
+                try:
+                    os.kill(pid, signal.SIGKILL)
+                except OSError:
+                    pass
+
+
+threading.Thread(target=watch_memory, daemon=True).start()
 slot = take_slot("lean", SLOTS, 3000)
 if slot is None:
     sys.exit("BUSY: no free Lean slot after 50 minutes; try again")
