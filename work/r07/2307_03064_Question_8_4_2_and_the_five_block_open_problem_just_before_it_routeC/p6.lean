@@ -98,7 +98,7 @@ lemma ulim (V : ℕ → κ → Matrix (Fin n) (Fin n) ℂ)
   have hc : IsCompact {V : κ → Matrix (Fin n) (Fin n) ℂ |
       ∀ k, V k ∈ (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))} :=
     isCompact_pi_infinite (fun _ => compact_unitary)
-  haveI : FirstCountableTopology (Matrix (Fin n) (Fin n) ℂ) :=
+  have : FirstCountableTopology (Matrix (Fin n) (Fin n) ℂ) :=
     inferInstanceAs (FirstCountableTopology (Fin n → Fin n → ℂ))
   obtain ⟨W, hW, φ, h1, h2⟩ := hc.tendsto_subseq (x := V) (fun a => hV a)
   exact ⟨W, hW, φ, h1, h2⟩
@@ -177,6 +177,3 @@ lemma core {m : Type*} [Fintype m] (B : κ → Matrix m (Fin n) ℂ)
   refine tendsto_nhds_unique a0 (a1.congr fun a => ?_)
   simp only [Function.comp]
   rw [Hs_smul, Hs_smul, h3]
-
-end
-end Swarm

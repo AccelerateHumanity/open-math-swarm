@@ -253,9 +253,7 @@ lemma DM_J (kk : Fin d × Fin N → Fin r) (Ro : Fin r → Fin d → Prop) (Co :
     · rw [if_pos h]
       exact Finset.prod_eq_one fun s _ => if_pos ((hgood f).1 h s)
     · rw [if_neg h]
-      have h1 := fun h2 => h ((hgood f).2 h2)
-      push Not at h1
-      obtain ⟨s, hs⟩ := h1
+      obtain ⟨s, hs⟩ := not_forall.1 (fun h2 => h ((hgood f).2 h2))
       exact Finset.prod_eq_zero (Finset.mem_univ s) (if_neg hs)
   have hcomm : DM d N r n L g * (tpow n (J1 kk) * (tpow n (J1 kk))ᴴ)
       = (tpow n (J1 kk) * (tpow n (J1 kk))ᴴ) * DM d N r n L g := by

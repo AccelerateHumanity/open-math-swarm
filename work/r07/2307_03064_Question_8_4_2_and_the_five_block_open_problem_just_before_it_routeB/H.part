@@ -1,0 +1,360 @@
+
+/-! ### Statement and conclusion -/
+section Final
+open scoped ComplexOrder MatrixOrder
+
+/-- The absolute value `|X| = (X* X)^{1/2}` of a rectangular complex matrix `X`. -/
+noncomputable def matAbs {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) : Matrix (Fin m) (Fin m) ℂ :=
+  CFC.sqrt (Xᴴ * X)
+
+/-- `sv X j` is the `(j+1)`-st largest singular value `μ_{j+1}(X)` of `X` (with multiplicity);
+it is `0` when `j` is at least the number of columns of `X`. -/
+noncomputable def sv {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (j : ℕ) : ℝ :=
+  (Matrix.toEuclideanLin X).singularValues j
+
+/-- A partitioning of the index rectangle of a `d × d'` matrix into `r` rectangular blocks.
+The block `k` has size `n k × m k` and occupies the consecutive rows
+`rowStart k, …, rowStart k + n k - 1` and the consecutive columns
+`colStart k, …, colStart k + m k - 1` (counted from `0`); every cell lies in exactly one block. -/
+structure BlockPartition (d d' r : ℕ) where
+  /-- number of rows of the blocks -/
+  n : Fin r → ℕ
+  /-- number of columns of the blocks -/
+  m : Fin r → ℕ
+  /-- first row of the blocks -/
+  rowStart : Fin r → ℕ
+  /-- first column of the blocks -/
+  colStart : Fin r → ℕ
+  row_le : ∀ k, rowStart k + n k ≤ d
+  col_le : ∀ k, colStart k + m k ≤ d'
+  cover : ∀ (i : Fin d) (j : Fin d'), ∃! k : Fin r,
+    (rowStart k ≤ i ∧ (i : ℕ) < rowStart k + n k) ∧ (colStart k ≤ j ∧ (j : ℕ) < colStart k + m k)
+
+/-- The block `A_k` of `A`. -/
+def BlockPartition.block {d d' r : ℕ} (P : BlockPartition d d' r)
+    (A : Matrix (Fin d) (Fin d') ℂ) (k : Fin r) : Matrix (Fin (P.n k)) (Fin (P.m k)) ℂ :=
+  Matrix.of fun i j => A ⟨P.rowStart k + i, by have := P.row_le k; omega⟩
+    ⟨P.colStart k + j, by have := P.col_le k; omega⟩
+
+/-- Bourin–Lee, *A Journey into Matrix Analysis*, arXiv:2307.03064, Question 8.4.2 ("For which
+partitionings does Theorem 8.2.1 hold? For which partitionings does Corollary 8.2.2 hold?") and
+the open problem on five blocks just before it, answered as: for every partitioning.
+
+For every partitioning of a complex `d × d'` matrix `A` into rectangular blocks `A_k` of size
+`n_k × m_k`:
+* (Theorem 8.2.1) there are isometries `U_k ∈ M_{d', m_k}` with `|A|² = ∑ U_k |A_k|² U_k*`;
+* (Corollary 8.2.2) `μ_{j_1+⋯+j_r+1}(A)² ≤ ∑ μ_{j_k+1}(A_k)²` for all integers `j_k ≥ 0`. -/
+def Statement : Prop :=
+  ∀ (d d' r : ℕ) (P : BlockPartition d d' r) (A : Matrix (Fin d) (Fin d') ℂ),
+    (∃ U : ∀ k : Fin r, Matrix (Fin d') (Fin (P.m k)) ℂ,
+      (∀ k, (U k)ᴴ * U k = 1) ∧
+      matAbs A ^ 2 = ∑ k, U k * matAbs (P.block A k) ^ 2 * (U k)ᴴ) ∧
+    ∀ j : Fin r → ℕ, sv A (∑ k, j k) ^ 2 ≤ ∑ k, sv (P.block A k) (j k) ^ 2
+
+lemma matAbs_sq {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) : matAbs X ^ 2 = Xᴴ * X := by
+  rw [matAbs, sq]
+  exact CFC.sqrt_mul_sqrt_self _ (Matrix.nonneg_iff_posSemidef.2 (Matrix.posSemidef_conjTranspose_mul_self X))
+
+lemma unit_eq {N : ℕ} (M H : Matrix (Fin N) (Fin N) ℂ) (hM : Mᴴ = M) (hH : Hᴴ = H)
+    (h : ∀ j < 2 * N + 1, trace (M ^ j) = trace (H ^ j)) :
+    ∃ V : Matrix (Fin N) (Fin N) ℂ, Vᴴ * V = 1 ∧ M = V * H * Vᴴ := by
+  have hM' : M.IsHermitian := hM
+  have hH' : H.IsHermitian := hH
+  have he := eig_eq M H hM' hH' h
+  have s1 := hM'.spectral_theorem
+  have s2 := hH'.spectral_theorem
+  rw [Unitary.conjStarAlgAut_apply] at s1 s2
+  rw [he] at s1
+  set P : Matrix (Fin N) (Fin N) ℂ := (hM'.eigenvectorUnitary : Matrix (Fin N) (Fin N) ℂ) with hP
+  set Q : Matrix (Fin N) (Fin N) ℂ := (hH'.eigenvectorUnitary : Matrix (Fin N) (Fin N) ℂ) with hQ
+  set D : Matrix (Fin N) (Fin N) ℂ := diagonal (RCLike.ofReal ∘ hH'.eigenvalues) with hD
+  have p1 : Pᴴ * P = 1 := Unitary.coe_star_mul_self hM'.eigenvectorUnitary
+  have q1 : Qᴴ * Q = 1 := Unitary.coe_star_mul_self hH'.eigenvectorUnitary
+  have q2 : Q * Qᴴ = 1 := Unitary.coe_mul_star_self hH'.eigenvectorUnitary
+  have s1' : M = P * D * Pᴴ := s1
+  have s2' : H = Q * D * Qᴴ := s2
+  refine ⟨P * Qᴴ, ?_, ?_⟩
+  · rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+      show Q * Pᴴ * (P * Qᴴ) = Q * (Pᴴ * P) * Qᴴ by simp only [Matrix.mul_assoc], p1,
+      Matrix.mul_one, q2]
+  · rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+    conv_rhs => rw [s2']
+    rw [show P * Qᴴ * (Q * D * Qᴴ) * (Q * Pᴴ) = P * (Qᴴ * Q) * D * (Qᴴ * Q) * Pᴴ by
+      simp only [Matrix.mul_assoc], q1, Matrix.mul_one, Matrix.mul_one, ← s1']
+
+/-- coordinate isometry -/
+def coord {m N : ℕ} (e : Fin m → Fin N) : Matrix (Fin N) (Fin m) ℂ :=
+  Matrix.of fun i q => if e q = i then 1 else 0
+
+lemma coord_iso {m N : ℕ} (e : Fin m → Fin N) (he : Function.Injective e) :
+    (coord e)ᴴ * coord e = 1 := by
+  ext p q
+  simp only [coord, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply, Matrix.one_apply]
+  rw [Finset.sum_eq_single (e p)]
+  · by_cases h : p = q
+    · subst h; simp
+    · simp [h, show ¬ e q = e p from fun h' => h (he h').symm]
+  · intro b _ hb; simp [Ne.symm hb]
+  · simp
+
+lemma cut_eq {d N r n m : ℕ} (A : Matrix (Fin d) (Fin N) ℂ) (kk : Fin d × Fin N → Fin r) (k : Fin r)
+    (e : Fin n → Fin d) (f : Fin m → Fin N) (he : Function.Injective e) (hf : Function.Injective f)
+    (h : ∀ a i, kk (a, i) = k ↔ (∃ p, e p = a) ∧ ∃ q, f q = i) :
+    cut A kk k = coord e * (Matrix.of fun p q => A (e p) (f q)) * (coord f)ᴴ := by
+  ext a i
+  simp only [cut, coord, Matrix.mul_apply, Matrix.conjTranspose_apply, Matrix.of_apply]
+  by_cases hk : kk (a, i) = k
+  · obtain ⟨⟨p, rfl⟩, ⟨q, rfl⟩⟩ := (h a i).1 hk
+    rw [if_pos hk, Finset.sum_eq_single q, Finset.sum_eq_single p]
+    · simp
+    · intro b _ hb; simp [show ¬ e b = e p from fun h' => hb (he h')]
+    · simp
+    · intro b _ hb; simp [show ¬ f b = f q from fun h' => hb (hf h')]
+    · simp
+  · rw [if_neg hk]
+    symm
+    refine Finset.sum_eq_zero fun q _ => ?_
+    by_cases h1 : f q = i
+    · rw [Finset.sum_eq_zero, zero_mul]
+      intro p _
+      rw [if_neg, zero_mul]
+      intro h2
+      exact hk ((h a i).2 ⟨⟨p, h2⟩, ⟨q, h1⟩⟩)
+    · simp [h1]
+
+theorem pythagoras {d d' r : ℕ} (P : BlockPartition d d' r) (A : Matrix (Fin d) (Fin d') ℂ) :
+    ∃ U : ∀ k : Fin r, Matrix (Fin d') (Fin (P.m k)) ℂ, (∀ k, (U k)ᴴ * U k = 1) ∧
+      Aᴴ * A = ∑ k, U k * ((P.block A k)ᴴ * P.block A k) * (U k)ᴴ := by
+  classical
+  let e : ∀ k, Fin (P.n k) → Fin d := fun k p => ⟨P.rowStart k + p, by have := P.row_le k; omega⟩
+  let f : ∀ k, Fin (P.m k) → Fin d' := fun k q => ⟨P.colStart k + q, by have := P.col_le k; omega⟩
+  have he : ∀ k, Function.Injective (e k) := by
+    intro k p q h; have := congrArg Fin.val h; simp only [e] at this; ext; omega
+  have hf : ∀ k, Function.Injective (f k) := by
+    intro k p q h; have := congrArg Fin.val h; simp only [f] at this; ext; omega
+  have hblock : ∀ (A : Matrix (Fin d) (Fin d') ℂ) k,
+      P.block A k = Matrix.of fun p q => A (e k p) (f k q) := fun A k => rfl
+  by_cases hA0 : A = 0
+  · refine ⟨fun k => coord (f k), fun k => coord_iso _ (hf k), ?_⟩
+    have : ∀ k, P.block A k = 0 := by intro k; ext i j; simp [BlockPartition.block, hA0]
+    simp only [this]
+    simp [hA0]
+  -- normalisation
+  set s : ℝ := ∑ p : Fin d × Fin d', ‖A p.1 p.2‖ ^ 2 with hs
+  have hs0 : 0 < s := by
+    obtain ⟨a, i, hai⟩ : ∃ a i, A a i ≠ 0 := by
+      by_contra h; push Not at h; exact hA0 (by ext a i; exact h a i)
+    refine Finset.sum_pos' (fun p _ => by positivity) ⟨(a, i), Finset.mem_univ _, ?_⟩
+    have := norm_pos_iff.2 hai
+    positivity
+  have hsq : (((√s)⁻¹ : ℝ) : ℂ) * (((√s)⁻¹ : ℝ) : ℂ) = ((s⁻¹ : ℝ) : ℂ) := by
+    rw [← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt hs0.le]
+  set A' : Matrix (Fin d) (Fin d') ℂ := (((√s)⁻¹ : ℝ) : ℂ) • A with hA'
+  have hscale : ∀ {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ),
+      ((((√s)⁻¹ : ℝ) : ℂ) • X)ᴴ * ((((√s)⁻¹ : ℝ) : ℂ) • X) = ((s⁻¹ : ℝ) : ℂ) • (Xᴴ * X) := by
+    intro n m X
+    rw [Matrix.conjTranspose_smul, Matrix.smul_mul, Matrix.mul_smul, smul_smul, ← hsq]
+    simp
+  have hnorm : star (fun p : Fin d × Fin d' => A' p.1 p.2) ⬝ᵥ
+      (fun p : Fin d × Fin d' => A' p.1 p.2) = 1 := by
+    have h1 : ∀ p : Fin d × Fin d', star (A' p.1 p.2) * A' p.1 p.2
+        = ((s⁻¹ : ℝ) : ℂ) * ((‖A p.1 p.2‖ ^ 2 : ℝ) : ℂ) := by
+      intro p
+      rw [hA', Matrix.smul_apply, smul_eq_mul, star_mul', ← hsq]
+      have h2 : star (((√s)⁻¹ : ℝ) : ℂ) = (((√s)⁻¹ : ℝ) : ℂ) := Complex.conj_ofReal _
+      have h3 : star (A p.1 p.2) * A p.1 p.2 = ((‖A p.1 p.2‖ ^ 2 : ℝ) : ℂ) := by
+        push_cast; exact Complex.conj_mul' _
+      rw [h2, ← h3]; ring
+    simp only [dotProduct, Pi.star_apply, h1]
+    rw [← Finset.mul_sum, ← Complex.ofReal_sum, ← hs, ← Complex.ofReal_mul,
+      inv_mul_cancel₀ hs0.ne', Complex.ofReal_one]
+  choose kk hkk hkk' using fun p : Fin d × Fin d' => P.cover p.1 p.2
+  have hk : ∀ (k : Fin r) (a : Fin d) (i : Fin d'), ((P.rowStart k ≤ a ∧ (a : ℕ) < P.rowStart k + P.n k) ∧
+      (P.colStart k ≤ i ∧ (i : ℕ) < P.colStart k + P.m k)) ↔ kk (a, i) = k := by
+    intro k a i
+    refine ⟨fun h => (hkk' (a, i) k h).symm, fun h => ?_⟩
+    rw [← h]; exact hkk (a, i)
+  obtain ⟨M, hM, hM1, hM2⟩ := core A' hnorm kk
+    (fun k a => P.rowStart k ≤ a ∧ (a : ℕ) < P.rowStart k + P.n k)
+    (fun k i => P.colStart k ≤ i ∧ (i : ℕ) < P.colStart k + P.m k) hk (2 * d' + 1)
+  have hsM : (∑ k, M k)ᴴ = ∑ k, M k := by rw [Matrix.conjTranspose_sum]; simp only [hM]
+  obtain ⟨W, hW, hW'⟩ := unit_eq (A'ᴴ * A') (∑ k, M k) (by simp) hsM (fun j hj => (hM1 j hj).symm)
+  choose V hV hV' using fun k => unit_eq (M k) _ (hM k) (by simp) (hM2 k)
+  have hcut : ∀ k, (cut A' kk k)ᴴ * cut A' kk k
+      = coord (f k) * ((P.block A' k)ᴴ * P.block A' k) * (coord (f k))ᴴ := by
+    intro k
+    rw [cut_eq A' kk k (e k) (f k) (he k) (hf k) (fun a i => ?_), ← hblock]
+    · simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
+      rw [show coord (f k) * ((P.block A' k)ᴴ * (coord (e k))ᴴ) *
+          (coord (e k) * P.block A' k * (coord (f k))ᴴ) = coord (f k) * ((P.block A' k)ᴴ *
+          (((coord (e k))ᴴ * coord (e k)) * P.block A' k)) * (coord (f k))ᴴ by
+        simp only [Matrix.mul_assoc], coord_iso _ (he k), Matrix.one_mul]
+    · rw [← hk k a i]
+      refine and_congr ⟨fun h => ⟨⟨a - P.rowStart k, by omega⟩, ?_⟩, ?_⟩
+        ⟨fun h => ⟨⟨i - P.colStart k, by omega⟩, ?_⟩, ?_⟩
+      · ext; simp only [e]; omega
+      · rintro ⟨p, rfl⟩; simp only [e]; omega
+      · ext; simp only [f]; omega
+      · rintro ⟨p, rfl⟩; simp only [f]; omega
+  have hbl : ∀ k, P.block A' k = (((√s)⁻¹ : ℝ) : ℂ) • P.block A k := by
+    intro k; ext i j; simp [BlockPartition.block, hA']
+  refine ⟨fun k => W * V k * coord (f k), fun k => ?_, ?_⟩
+  · simp only [Matrix.conjTranspose_mul]
+    rw [show (coord (f k))ᴴ * ((V k)ᴴ * Wᴴ) * (W * V k * coord (f k))
+      = (coord (f k))ᴴ * ((V k)ᴴ * (Wᴴ * W) * V k) * coord (f k) by simp only [Matrix.mul_assoc],
+      hW, Matrix.mul_one, hV, Matrix.mul_one, coord_iso _ (hf k)]
+  · have h1 : ((s⁻¹ : ℝ) : ℂ) • (Aᴴ * A) = ((s⁻¹ : ℝ) : ℂ) • ∑ k, W * V k * coord (f k) *
+        ((P.block A k)ᴴ * P.block A k) * (W * V k * coord (f k))ᴴ := by
+      rw [← hscale, ← hA', hW', Matrix.mul_sum, Matrix.sum_mul, Finset.smul_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      conv_lhs => rw [hV' k, hcut, hbl, hscale]
+      simp only [Matrix.conjTranspose_mul, Matrix.mul_assoc, Matrix.smul_mul, Matrix.mul_smul]
+    have h2 : ((s⁻¹ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (inv_pos.2 hs0).ne'
+    exact smul_right_injective _ h2 h1
+
+/-- right singular basis -/
+noncomputable def rsb {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) :
+    OrthonormalBasis (Fin m) ℂ (EuclideanSpace ℂ (Fin m)) :=
+  (Matrix.toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvectorBasis finrank_euclideanSpace_fin
+
+lemma sv_quad {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (x : EuclideanSpace ℂ (Fin m)) :
+    ‖Matrix.toEuclideanLin X x‖ ^ 2 = ∑ i : Fin m, sv X i ^ 2 * ‖inner ℂ (rsb X i) x‖ ^ 2 := by
+  set T := Matrix.toEuclideanLin X
+  have hs := T.isSymmetric_adjoint_comp_self
+  have he : ∀ i : Fin m, (LinearMap.adjoint T ∘ₗ T) (rsb X i) = ((sv X i ^ 2 : ℝ) : ℂ) • rsb X i := by
+    intro i
+    have h0 := hs.apply_eigenvectorBasis (n := m) finrank_euclideanSpace_fin i
+    have h00 : sv X i ^ 2 = hs.eigenvalues finrank_euclideanSpace_fin i :=
+      T.sq_singularValues_fin finrank_euclideanSpace_fin i
+    rw [h00]
+    exact h0
+  have h1 : ((‖T x‖ ^ 2 : ℝ) : ℂ) = inner ℂ x ((LinearMap.adjoint T ∘ₗ T) x) := by
+    rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K]
+    push_cast; rfl
+  have h2 : ((‖T x‖ ^ 2 : ℝ) : ℂ) = ((∑ i : Fin m, sv X i ^ 2 * ‖inner ℂ (rsb X i) x‖ ^ 2 : ℝ) : ℂ) := by
+    rw [h1, ← OrthonormalBasis.sum_inner_mul_inner (rsb X) x, Complex.ofReal_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← hs, he, inner_smul_left, ← inner_conj_symm x (rsb X i), Complex.conj_ofReal,
+      Complex.ofReal_mul]
+    have : ((‖inner ℂ (rsb X i) x‖ ^ 2 : ℝ) : ℂ)
+        = (starRingEnd ℂ) (inner ℂ (rsb X i) x) * inner ℂ (rsb X i) x := by
+      rw [Complex.conj_mul']; push_cast; rfl
+    rw [this]; ring
+  exact_mod_cast h2
+
+lemma sv_anti {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) {i j : ℕ} (h : i ≤ j) :
+    sv X j ^ 2 ≤ sv X i ^ 2 :=
+  pow_le_pow_left₀ (LinearMap.singularValues_nonneg _ _) (LinearMap.singularValues_antitone _ h) 2
+
+lemma sv_low {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (j : ℕ) (x : EuclideanSpace ℂ (Fin m))
+    (h : ∀ i : Fin m, (i : ℕ) < j → inner ℂ (rsb X i) x = 0) :
+    ‖Matrix.toEuclideanLin X x‖ ^ 2 ≤ sv X j ^ 2 * ‖x‖ ^ 2 := by
+  rw [sv_quad, ← OrthonormalBasis.sum_sq_norm_inner_right (rsb X) x, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  by_cases hi : (i : ℕ) < j
+  · simp [h i hi]
+  · exact mul_le_mul_of_nonneg_right (sv_anti X (not_lt.1 hi)) (by positivity)
+
+lemma sv_high {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (j : ℕ) (x : EuclideanSpace ℂ (Fin m))
+    (h : ∀ i : Fin m, j < (i : ℕ) → inner ℂ (rsb X i) x = 0) :
+    sv X j ^ 2 * ‖x‖ ^ 2 ≤ ‖Matrix.toEuclideanLin X x‖ ^ 2 := by
+  rw [sv_quad, ← OrthonormalBasis.sum_sq_norm_inner_right (rsb X) x, Finset.mul_sum]
+  refine Finset.sum_le_sum fun i _ => ?_
+  by_cases hi : j < (i : ℕ)
+  · simp [h i hi]
+  · exact mul_le_mul_of_nonneg_right (sv_anti X (not_lt.1 hi)) (by positivity)
+
+lemma nrm {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (x : EuclideanSpace ℂ (Fin m)) :
+    ((‖Matrix.toEuclideanLin X x‖ ^ 2 : ℝ) : ℂ) = star x.ofLp ⬝ᵥ ((Xᴴ * X) *ᵥ x.ofLp) := by
+  have h := nsq (X *ᵥ x.ofLp)
+  rw [Matrix.star_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_vecMul,
+    ← Matrix.dotProduct_mulVec] at h
+  exact h
+
+lemma contr {N m : ℕ} (U : Matrix (Fin N) (Fin m) ℂ) (hU : Uᴴ * U = 1)
+    (x : EuclideanSpace ℂ (Fin N)) : ‖Matrix.toEuclideanLin Uᴴ x‖ ≤ ‖x‖ := by
+  set y := Matrix.toEuclideanLin Uᴴ x with hy
+  have h1 : ‖Matrix.toEuclideanLin U y‖ = ‖y‖ := by
+    have h := nrm U y
+    rw [hU, Matrix.one_mulVec, ← nsq] at h
+    have h' : ‖Matrix.toEuclideanLin U y‖ ^ 2 = ‖y‖ ^ 2 := by exact_mod_cast h
+    exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h'
+  have h2 : ((‖y‖ ^ 2 : ℝ) : ℂ) = inner ℂ (Matrix.toEuclideanLin U y) x := by
+    rw [← LinearMap.adjoint_inner_right, ← Matrix.toEuclideanLin_conjTranspose_eq_adjoint, ← hy,
+      inner_self_eq_norm_sq_to_K]
+    push_cast; rfl
+  have h3 : ‖y‖ ^ 2 ≤ ‖y‖ * ‖x‖ := by
+    have h4 : ‖((‖y‖ ^ 2 : ℝ) : ℂ)‖ ≤ ‖Matrix.toEuclideanLin U y‖ * ‖x‖ := by
+      rw [h2]; exact norm_inner_le_norm _ _
+    rw [h1, Complex.norm_real, Real.norm_of_nonneg (by positivity)] at h4
+    exact h4
+  by_contra h
+  push Not at h
+  nlinarith [norm_nonneg x, norm_nonneg y]
+
+theorem weyl {d N r : ℕ} (A : Matrix (Fin d) (Fin N) ℂ) (n m : Fin r → ℕ)
+    (B : ∀ k, Matrix (Fin (n k)) (Fin (m k)) ℂ) (U : ∀ k, Matrix (Fin N) (Fin (m k)) ℂ)
+    (hU : ∀ k, (U k)ᴴ * U k = 1) (h : Aᴴ * A = ∑ k, U k * ((B k)ᴴ * B k) * (U k)ᴴ)
+    (j : Fin r → ℕ) : sv A (∑ k, j k) ^ 2 ≤ ∑ k, sv (B k) (j k) ^ 2 := by
+  set J := ∑ k, j k with hJ
+  by_cases hJN : N ≤ J
+  · have : sv A J = 0 := LinearMap.singularValues_of_finrank_le _ (by
+      rw [finrank_euclideanSpace_fin]; exact hJN)
+    rw [this]
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
+    exact Finset.sum_nonneg fun k _ => sq_nonneg _
+  push Not at hJN
+  -- the linear conditions
+  let Λ : EuclideanSpace ℂ (Fin N) →ₗ[ℂ] ((Fin (N - (J + 1)) ⊕ (Σ k, Fin (j k))) → ℂ) :=
+    LinearMap.pi fun i => match i with
+      | Sum.inl q => (innerSL ℂ (rsb A ⟨J + 1 + q, by omega⟩)).toLinearMap
+      | Sum.inr q => if hq : (q.2 : ℕ) < m q.1 then
+          (innerSL ℂ (rsb (B q.1) ⟨q.2, hq⟩)).toLinearMap ∘ₗ Matrix.toEuclideanLin (U q.1)ᴴ else 0
+  have hker : LinearMap.ker Λ ≠ ⊥ := by
+    apply LinearMap.ker_ne_bot_of_finrank_lt
+    rw [Module.finrank_fintype_fun_eq_card, finrank_euclideanSpace_fin, Fintype.card_sum,
+      Fintype.card_sigma]
+    simp only [Fintype.card_fin]
+    omega
+  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff _).1 hker
+  have hx' : ∀ i, Λ x i = 0 := fun i => congrFun (LinearMap.mem_ker.1 hx) i
+  have h1 := sv_high A J x (fun i hi => by
+    have := hx' (Sum.inl ⟨i - (J + 1), by omega⟩)
+    have e : (⟨J + 1 + (i - (J + 1)), by omega⟩ : Fin N) = i := by ext; simp only; omega
+    simp only [Λ, LinearMap.pi_apply] at this
+    rw [e] at this
+    exact this)
+  have h2 : ∀ k, ‖Matrix.toEuclideanLin (B k) (Matrix.toEuclideanLin (U k)ᴴ x)‖ ^ 2
+      ≤ sv (B k) (j k) ^ 2 * ‖x‖ ^ 2 := by
+    intro k
+    refine (sv_low (B k) (j k) _ (fun i hi => ?_)).trans
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (contr _ (hU k) x) 2)
+        (sq_nonneg _))
+    have := hx' (Sum.inr ⟨k, ⟨i, hi⟩⟩)
+    simp only [Λ, LinearMap.pi_apply, i.2, dite_true] at this
+    exact this
+  have h3 : ‖Matrix.toEuclideanLin A x‖ ^ 2
+      = ∑ k, ‖Matrix.toEuclideanLin (B k) (Matrix.toEuclideanLin (U k)ᴴ x)‖ ^ 2 := by
+    have : ((‖Matrix.toEuclideanLin A x‖ ^ 2 : ℝ) : ℂ)
+        = ((∑ k, ‖Matrix.toEuclideanLin (B k) (Matrix.toEuclideanLin (U k)ᴴ x)‖ ^ 2 : ℝ) : ℂ) := by
+      rw [nrm, h, Complex.ofReal_sum, Matrix.sum_mulVec, dotProduct_sum]
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [nrm]
+      change _ = star ((U k)ᴴ *ᵥ x.ofLp) ⬝ᵥ (((B k)ᴴ * B k) *ᵥ ((U k)ᴴ *ᵥ x.ofLp))
+      rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose, ← Matrix.dotProduct_mulVec,
+        Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mul_assoc]
+    exact_mod_cast this
+  have h4 : 0 < ‖x‖ ^ 2 := by have := norm_pos_iff.2 hx0; positivity
+  have h5 : sv A J ^ 2 * ‖x‖ ^ 2 ≤ (∑ k, sv (B k) (j k) ^ 2) * ‖x‖ ^ 2 := by
+    rw [Finset.sum_mul]
+    exact h1.trans (h3.le.trans (Finset.sum_le_sum fun k _ => h2 k))
+  exact le_of_mul_le_mul_right h5 h4
+
+/-- Theorem 8.2.1 and Corollary 8.2.2 hold for every partitioning into rectangular blocks. -/
+theorem solution : Statement := by
+  intro d d' r P A
+  obtain ⟨U, hU, h⟩ := pythagoras P A
+  refine ⟨⟨U, hU, ?_⟩, fun j => weyl A P.n P.m (fun k => P.block A k) U hU h j⟩
+  simp only [matAbs_sq]
+  exact h
+end Final

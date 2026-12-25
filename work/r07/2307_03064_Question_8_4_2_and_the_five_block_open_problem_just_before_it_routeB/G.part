@@ -76,13 +76,12 @@ lemma norm_pv {Y : Type*} [Fintype Y] [DecidableEq Y] (x : Y → ℂ) (hx : star
   simp only [hx, Finset.prod_const_one] at h
   have h1 : ‖(WithLp.toLp 2 (pv (fun _ : Fin (n + 1) => x)) : EuclideanSpace ℂ (Fin (n + 1) → Y))‖ ^ 2 = 1 := by
     exact_mod_cast h
-  exact (sq_eq_one_iff_of_ne_neg_one (by linarith [norm_nonneg
-    (WithLp.toLp 2 (pv (fun _ : Fin (n + 1) => x)) : EuclideanSpace ℂ (Fin (n + 1) → Y))])).1 h1
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h1
 
 /-- the algebra map from matrices to operators -/
 noncomputable def cl (I : Type) [Fintype I] [DecidableEq I] :
     Matrix I I ℂ →ₐ[ℂ] (EuclideanSpace ℂ I →L[ℂ] EuclideanSpace ℂ I) :=
-  ((toEuclideanCLM (n := I) (𝕜 := ℂ)) : Matrix I I ℂ →⋆ₐ[ℂ] _).toAlgHom
+  AlgHomClass.toAlgHom (toEuclideanCLM (n := I) (𝕜 := ℂ))
 
 lemma cl_apply (I : Type) [Fintype I] [DecidableEq I] (M : Matrix I I ℂ) :
     cl I M = toEuclideanCLM (n := I) (𝕜 := ℂ) M := rfl
@@ -194,7 +193,6 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
     intro n
     simp only [wV, map_cas]
     congr 1
-    ext1 i j; simp [XV, TV, ev, tV]
   -- approximate eigenvectors
   have lD := lln_free t C hC (fun n => WithLp.toLp 2 (pv (fun _ : Fin (n + 1) => y)))
     (fun i => ((cut A kk i.1)ᴴ * cut A kk i.1) i.2.1 i.2.2) (fun i => by
@@ -251,6 +249,8 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
     rw [e]
     exact hu'
   choose u hu hu' using hex
+  have hz : ∀ K : ℝ, Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1)) * K) atTop (𝓝 0) := fun K => by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).mul_const K
   obtain ⟨c, hc1, hc2⟩ := classical_limit t C hC (fun i => (i.1, i.2.2, i.2.1))
     (fun n i => by
       change star (toEuclideanCLM (𝕜 := ℂ) (Gam n _)) = toEuclideanCLM (𝕜 := ℂ) (Gam n _)
@@ -264,7 +264,7 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
       refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_)
         (g := fun n : ℕ => (1 / ((n : ℝ) + 1)) * ‖cl _ (E2 d i.1 i.2.1 i.2.2 * E2 d j.1 j.2.1 j.2.2
             - E2 d j.1 j.2.1 j.2.2 * E2 d i.1 i.2.1 i.2.2)‖)
-        (by simpa using tendsto_one_div_add_atTop_nhds_zero_nat.mul_const _)
+        (hz _)
       rw [e, norm_smul, norm_inv, Complex.norm_natCast]
       push_cast
       rw [one_div]

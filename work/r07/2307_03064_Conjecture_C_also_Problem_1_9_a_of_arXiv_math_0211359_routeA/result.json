@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture C of arXiv:2307.03064: for every bounded operator A on an infinite dimensional separable complex Hilbert space H there is a closed subspace S with A_S unitarily equivalent to A_{S^perp}.",
+ "verdict": "partial",
+ "confidence": 0.93,
+ "complete_argument": false,
+ "summary": "Conjecture C is neither proved nor refuted. Proved: (1) Criterion. Write A=B+iC (after replacing A by e^{it}A). If B has an orthonormal eigenbasis (e_n) and L is the space of finitely supported x with Cx finitely supported, the conjecture holds for A when L=0, when dim L is infinite, or when L is finite dimensional and lives on a finite index set G with a partition G=G' u G'' such that the parts L_{G'}, L_{G''} of L have equal dimension. Idea: for F the span of e_n (n in I), with corner X=P_F C|F^perp, equal kernel dimensions of X and X* suffice (X=RV with V unitary, R self-adjoint, then a 45-degree rotation). A Baire category argument on subsets I of N shows that for comeagerly many I these kernels contain only the finitely supported vectors, which gives equality. (2) For every A and eps>0 there is a Hilbert-Schmidt K with norm below eps such that A+K satisfies the conjecture (Weyl-von Neumann, plus adding t(2^{-ij}) to C to force L=0). (3) For A=lambda+A' (orthogonal sum with a scalar) the conjecture holds if for some t Re(e^{it}A') has an eigenbasis with L'=0 and Re(e^{it}lambda) is one of its eigenvalues. (4) For A=0+(diag(1/j)+i(2^{-(i+j)^2})) every F reducing Re A with F and F^perp infinite dimensional gives kernel dimensions 0 and 1, so the finite dimensional method applied to Re A fails for every choice; this is not a counterexample. Open: operators where the criterion fails for all t, and those where no Re(e^{it}A) has an eigenbasis. No large counterexample search was run.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r07/2307_03064_Conjecture_C_also_Problem_1_9_a_of_arXiv_math_0211359_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r07/2307_03064_Conjecture_C_also_Problem_1_9_a_of_arXiv_math_0211359_routeA/writeup.md",
+ "next_step": "Settle A=lambda+(diagonal + rapidly decaying Hilbert-Schmidt part), e.g. the operator of Proposition 5, using S not coming from an F reducing some Re(e^{it}A). The Lean draft contains the statement only (proof is sorry).",
+ "references": [
+  "arXiv:2307.03064",
+  "arXiv:math/0211359"
+ ]
+}

@@ -112,7 +112,6 @@ lemma exists_types {m : Type*} [Fintype m] (B : κ → Matrix m (Fin n) ℂ)
       rw [tens_conjTranspose, tens_mul, tens_trace, htr]; simp
     rw [← e3]
     have e4 := congrArg₂ (fun X Y : Matrix (Fin N → m) (Fin N → Fin n) ℂ => (Xᴴ * Y).trace) e1 e2
-    simp only at e4
     rw [← e4, Matrix.conjTranspose_sum, Matrix.sum_mul, Matrix.trace_sum, Fintype.sum_prod_type]
     refine Finset.sum_congr rfl fun l₀ _ => ?_
     rw [Matrix.mul_sum, Matrix.trace_sum]
