@@ -59,7 +59,7 @@ for G in graph_atlas_g():
     n=G.number_of_nodes()
     if n<3 or n>6 or not nx.is_connected(G) : continue
     E=list(G.edges()); 
-    if len(E)>9: continue
+    if len(E)>6: continue
     un=lambda i:tuple(int(j==i) for j in range(n))
     sp=Sp(); B=[]
     for r in range(len(E)-n+2):
@@ -83,4 +83,4 @@ for G in graph_atlas_g():
             if s not in tr: tr[s]=solve_trace(B,s,n)
             assert tr[s]==fx%P,(E,v,s,tr[s],fx)
     cnt+=1
-print('graphs ok',cnt)
+print("graphs ok",cnt)

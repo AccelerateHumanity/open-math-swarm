@@ -1,0 +1,70 @@
+{
+  "read": "20 catalogue statements read; 11 papers fetched, 5 read in the relevant sections (2604.06615, 2611.26110, 2603.29626, 2604.00512, 2611.32201). Could not open: zenodo, Semantic Scholar, Palomar registry (blocked); GitHub search partly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2604.06615",
+      "label": "Conjecture 5.4 (catalogue 2604.06615-03)",
+      "title": "Newton polytopes of immanants of some combinatorial matrices",
+      "url": "https://arxiv.org/abs/2604.06615",
+      "statement": "Conjecture 5.4. Given a positive integer k, let lambda be a partition of rank k (Durfee square of side k), lambda=(alpha_1,...,alpha_k | beta_1,...,beta_k) in Frobenius notation, and G_lambda=(s_{(alpha_i|beta_j)})_{i,j=1}^k the Giambelli matrix of hook Schur functions. Then for any partition nu of k, the polynomial N(Imm_nu G_lambda) is Lorentzian. Here Imm_nu A = sum_{sigma in S_k} chi^nu(sigma) prod_i a_{i,sigma(i)}, f is regarded as a polynomial in x_1..x_n, N(sum c_alpha x^alpha)=sum c_alpha x^alpha/alpha!, and a homogeneous degree-d polynomial with nonnegative coefficients is Lorentzian iff its support is M-convex and every (d-2)-fold partial derivative is a quadratic form with at most one positive eigenvalue.",
+      "known": "Authors verified all lambda with |lambda|<=9 in SageMath. Rank 1 is HMMS (Schur case). The paper already notes that the analogous question for Jacobi-Trudi immanants (Problem 5.2) fails, e.g. (3,2)/(1), nu=(2).",
+      "why": "DISPROVED by our computation. lambda=(3,3,3,3) (rank 3, Frobenius (2,1,0|3,2,1), |lambda|=12), nu=(2,1). f=Imm_(2,1) G_lambda = 2 s_(2|3)s_(1|2)s_(0|1) - (two 3-cycle terms). Coefficients (checked twice, by an h/e matrix-count m-expansion and independently by sympy bialternants in 4 variables): [x^(6,3,2,1)]f=0, [x^(5,4,2,1)]f=0, [x^(5,3,3,1)]f=2, [x^(5,3,2,2)]f=3, [x^(4,4,3,1)]f=3, [x^(4,4,2,2)]f=6, [x^(4,3,3,2)]f=16. So in x1..x4 the quadratic form d1^4 d2^3 d3^2 d4 N(f) has Hessian [[0,0,2,3],[0,0,3,6],[2,3,3,16],[3,6,16,16]]: a 2x2 zero principal block with invertible off-block [[2,3],[3,6]] (det 3), hence inertia (2,2): two positive eigenvalues. N(f) is not Lorentzian in 4 variables, and so not in any n>=4 (set extra variables to 0). Charpoly exact; the same alpha fails for every n from 4 to 12. Further failures with nu=(2,1): (4,3,3,3), (3,3,3,3,1), (5,3,3,3), (4,4,3,3), (4,3,3,3,1), (3,3,3,3,2), (3,3,3,3,1,1). None with |lambda|<=11, which fits the authors' check up to 9. What is left: write up and check in Lean (explicit 4-variable polynomial coefficients plus the 2x2-zero-block inertia lemma). Scripts: work/p06/scratch/c032/imm.py, imm_v4.py, imm_n.py.",
+      "status_check": "prior.py (arXiv number, 'immanant Lorentzian', 'saturated Newton polytope immanant'): nothing. WebSearch 'immanants Giambelli matrix normalization Lorentzian conjecture counterexample': only the paper itself. No later paper found.",
+      "tractability": 10,
+      "interest": 5,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2611.26110",
+      "label": "Conjecture 21 (catalogue 2611.26110-01)",
+      "title": "Hilbert functions over the exterior algebra and f-vectors in higher rank III: Lattice points of the Kozlov polytope",
+      "url": "https://arxiv.org/abs/2611.26110",
+      "statement": "Conjecture 21. NV(Koz(n;0,d)) is weakly increasing in d (for each fixed n>=2). Here Koz(n) is the Kozlov simplex, Koz(n;0,d) is the Minkowski sum of Koz(n) and its shift by d in the degree coordinates (the convex hull of Hilbert functions of F/M, F=E+E(-d), M a proper monomial submodule), and NV = D! vol is the normalised volume in the lattice of its affine hull, D=dim. (Verified in the paper for n<=7, 0<=d<=n-1; constant for d>=n-1 by Proposition 20.)",
+      "known": "Paper proves (Theorem 15 / Corollary 16, status 'proved; verified'): for 0<=d<=n-1, NV(Koz(n;0,d)) = NV(Koz(n)) * T(n,d), T(n,d)=sum_{j=1}^{n-d} C(n-1+d,d+j-1) prod_{k=j+1}^{j+d} C(n,k); for d>=n-1 the product regime (Prop. 20) gives a constant. Section 10 lists Conjecture 21 as open.",
+      "why": "PROVED (short argument, from the paper's own Corollary 16). Write a_j(d) for the j-th term. For 0<=d<=n-2 and 1<=j<=n-d-1: a_j(d+1)/a_j(d) = (n+d)/(d+j) * C(n,j+d+1) >= 1, since j+d<=n-1. For j=1 the ratio is (n+d)/(d+1)*C(n,d+2) >= 2, since d<=n-2. The term T(d+1) lacks is a_{n-d}(d) = C(n-1+d,d) prod_{k=0}^{d-1}C(n,k) (by C(n,k)=C(n,n-k)), and a_1(d)/a_{n-d}(d) = C(n,d)C(n,d+1)/n >= 1 (=1 at d=0). Hence T(d+1) >= sum_{j<=n-d-1} a_j(d) + a_1(d) >= T(d). The step d=n-2 -> n-1 is inside the range of Corollary 16, and d>=n-1 is constant. Checked numerically for n<=200 (minimal ratio T(d+1)/T(d) at d=n-2 tends to 2); the paper's values (n=4: 192,1248,6720,11520) are reproduced. Script: work/p06/scratch/c032/koz.py. To do: write up; Lean can easily check the binomial inequality, though not the polytope-volume part.",
+      "status_check": "prior.py (arXiv number, 'Kozlov polytope', 'normalised volume Kozlov'): only a 'Papers With Lean' tracker entry for the paper. WebSearch on Snellman Kozlov polytope normalised volume: Parts I-III only, Part IV in preparation; no proof of Conjecture 21 found.",
+      "tractability": 9,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2603.29626",
+      "label": "Conjecture 8.2 (catalogue 2603.29626-06)",
+      "title": "Seymour-tight orientations",
+      "url": "https://arxiv.org/abs/2603.29626",
+      "statement": "Conjecture 8.2. Let O be an orientation (finite digraph without loops, parallel arcs or 2-cycles) such that |N_1^-(O,v)| = |N_1^+(O,v)| = |N_2^+(O,v)| = k for all v in O, where N_2^+(v) is the set of vertices at directed distance exactly 2 from v. Then |N_2^-(O,v)| = k for all v in O (N_2^-(v): vertices from which v is at directed distance exactly 2).",
+      "known": "Holds for k=1,2 (Lemmas 4.8, 4.9) and for vertex-transitive O. Fails without the in-degree condition (C3 plus a pendant source).",
+      "why": "Our SAT search (CaDiCaL; variables arcs, auxiliary y_vw='w in N2+(v)'; note N2-(v) is the column of y) asks for a k-diregular Seymour-tight orientation with |N2-(0)|>=k+1. Results: k=2, n<=10 UNSAT (agrees with the lemmas); k=3, n<=12 UNSAT; larger n and k=4,5 were still running at report time. Double counting shows a counterexample needs vertices with N2- both above and below k. The search time grows quickly (n=12: 100 s), so add symmetry breaking and push k=3 to n~16 and k=4 to n~14. Then try structured families: generalized lexicographic products of regular tournaments with non-uniform substitutions, and Cayley-sum-like circulants with one perturbed block. A proof idea for k=3 is to extend the case analysis of Lemmas 4.8/4.9. Script: work/p06/scratch/c032/sey.py.",
+      "status_check": "prior.py (arXiv number, 'Seymour-tight orientation', 'Seymour second neighbourhood diregular'): nothing. WebSearch: only an emergentmind open-problem page listing it as open, plus arXiv 2608.11530 (dense-case theorem for SSNC), which does not address it.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2603.29626",
+      "label": "Conjecture 7.3 (catalogue 2603.29626-04)",
+      "title": "Seymour-tight orientations",
+      "url": "https://arxiv.org/abs/2603.29626",
+      "statement": "Conjecture 7.3. Every Seymour Cayley orientation can be constructed by taking (possibly repeated) lexicographic products of empty graphs, the k-th power of directed cycles, and regular tournaments. (A Cayley orientation Gamma(G,S), G a finite group, S subset of G\\{1}, S cap S^{-1} empty, arcs g->gs; it is Seymour iff |AA|=2|A|-1 for A=S cup {1}.)",
+      "known": "Proved for abelian groups via Kemperman's theorem. The authors suggest DeVos's classification of critical pairs in non-abelian groups as a route and sketch a proof of concept.",
+      "why": "Exhaustive test: every S (all sizes up to 10) in the non-abelian groups D6..D20, Q8, A4, Dic3, Dic5, S3xZ2, S3xZ3, Q8xZ2, F20, Z7:Z3 (order <=21). Also |S|<=4 in order 22-24 groups (D22, D24, S4, S3xZ4, Q8xZ3, D8xZ3, A4xZ2, Dic6). About 1450 Seymour Cayley orientations, all decomposable: the module/twin decomposition test plus isomorphism to C_n^k or regular tournaments. One false alarm (Dic3, three elements of order 4) turned out to be C4[E3]. There is no counterexample, so a proof is needed: apply DeVos's (2013) structure theorem for critical pairs |AB|=|A|+|B|-1 in arbitrary groups to the pair (A,A) with A cap A^{-1}={1}, as Section 7 sketches. This is technical but finite case work. Script: work/p06/scratch/c032/cay.py.",
+      "status_check": "prior.py: nothing for the paper. WebSearch found no follow-up.",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2604.06615",
+      "label": "Conjecture 5.1 (catalogue 2604.06615-01)",
+      "title": "Newton polytopes of immanants of some combinatorial matrices",
+      "url": "https://arxiv.org/abs/2604.06615",
+      "statement": "Conjecture 5.1. For a skew partition lambda/mu of length n and any partition nu of n, each immanant Imm_nu H(lambda,mu) (in finitely many variables) is SNP, where H(lambda,mu)=(h_{lambda_i-mu_j-i+j})_{i,j=1}^n is the Jacobi-Trudi matrix and SNP means every lattice point of the Newton polytope lies in the support.",
+      "known": "Proved for nu=(1^n) (skew Schur), nu=(n), and nu=(n-1,1) for border strips. Supported by Sage experiments of unstated range.",
+      "why": "For a symmetric, m-positive polynomial, SNP in every number of variables is equivalent to the set of partitions in its m-support being a lower ideal of the dominance order. This holds by Rado's theorem on lattice points of permutohedra. Our exact test (h-product matrix counts, Murnaghan-Nakayama characters) covered all skew shapes with n<=5 rows, |lambda/mu|<=9, lambda_1<=|lambda/mu|+11 and all nu: no failure and no negative coefficient. The same scripts found the Conjecture 5.4 counterexample, so extending to n=6,7 rows and |lambda/mu| up to 14 is cheap. A proof attempt could use Greene's m-positivity via Lindstrom-Gessel-Viennot path families to show that the support is the lower ideal of the s_{lambda/mu} support.",
+      "status_check": "prior.py: nothing. WebSearch: no follow-up found.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 7
+    }
+  ]
+}
