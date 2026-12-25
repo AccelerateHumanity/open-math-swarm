@@ -1,4 +1,7 @@
 import json, subprocess, sys
+import os
+if os.path.exists('only.json'):
+    L = json.load(open('only.json')); json.dump([L[i::16] for i in range(16)], open('shards.json', 'w')); print(L); sys.exit()
 Q = '''open conjectures lean proofs|solved conjectures|open math problems AI proofs|arxiv conjecture counterexample|conjecture disproof lean|autonomous mathematical results|open problems lean4|AI mathematics results
 math discoveries agents|conjecture proofs|formal proof conjecture arXiv|open questions arxiv|counterexamples conjectures|ai math research|lean4 proofs open problems|erdos problems proofs|autoformalization conjectures|graph theory conjecture proof
 combinatorics conjecture lean|mathematics AI generated proofs|open problem solved Claude|open problem solved GPT|math research agent results|counterexample lean4|proof of a conjecture|disproof of a conjecture|resolved open questions mathematics

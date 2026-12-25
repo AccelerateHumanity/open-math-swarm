@@ -8,8 +8,13 @@ out, bad = {}, []
 for r in L:
     if time.time() - t0 > 19000: bad.append((r, 'no time')); continue
     d = 'c'; shutil.rmtree(d, ignore_errors=True)
-    try: q = subprocess.run(['git', 'clone', '-q', '--depth', '1', '--filter=blob:limit=600k', f'https://github.com/{r}.git', d], capture_output=True, text=True, timeout=1500, env={**os.environ, 'GIT_LFS_SKIP_SMUDGE': '1', 'GIT_TERMINAL_PROMPT': '0'})
-    except subprocess.TimeoutExpired: bad.append((r, 'timeout')); continue
+    for k in range(4):
+        shutil.rmtree(d, ignore_errors=True)
+        try: q = subprocess.run(['git', 'clone', '-q', '--depth', '1', *(['--filter=blob:limit=600k'] if k % 2 else []), f'https://github.com/{r}.git', d], capture_output=True, text=True, timeout=3000, env={**os.environ, 'GIT_LFS_SKIP_SMUDGE': '1', 'GIT_TERMINAL_PROMPT': '0'})
+        except subprocess.TimeoutExpired: q = None; continue
+        if not q.returncode: break
+        print(r, 'try', k, q.stderr[-200:], flush=True); time.sleep(120 * (k + 1))
+    if q is None: bad.append((r, 'timeout')); continue
     if q.returncode: bad.append((r, q.stderr[-160:])); continue
     n = 0
     for dp, dn, fn in os.walk(d):
