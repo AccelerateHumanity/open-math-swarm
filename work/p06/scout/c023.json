@@ -1,0 +1,44 @@
+{
+ "read": "20 catalogue statements read; papers opened: 2611.05623, 2611.02280, 2610.36132, 2608.27541, 2611.23315 (follow-up). Repositories read: the-omega-institute/trureturing (Problems/, Blueprint/), Javiops/open-lemma (solved-elsewhere.json, prior-records.json), Kaistarrr/arxiv-conjecture-checks (REPORT_en.md). GitHub search API was rate-limited during the run; Zenodo, Semantic Scholar and Palomar were blocked.",
+ "candidates": [
+  {
+   "source_id": "2608.27541",
+   "label": "Conjecture 4.9, symmetric part only (catalogue 2608.27541-05)",
+   "title": "Finite and Symmetric Multiple T-Values",
+   "url": "https://arxiv.org/abs/2608.27541",
+   "statement": "Let T_A(s) be the finite multiple T-value (truncate 2^d * sum over m_1>...>m_d>0 with m_j = d-j+1 (mod 2) of prod m_j^{-s_j} at m_1<p, reduce mod p, in A = prod_p F_p / sum_p F_p). Let T^S_sha(s) be the shuffle-regularised symmetric MTV of Cheng-Zhao, and s^v the Hoffman dual (swap '+' and ',' in s = (1+...+1, ..., 1+...+1)). Conjecture 4.9: T_A(s)=T_A(s^v) and T^S_sha(s) = T^S_sha(s^v) mod zeta(2)ES_{w-2} intersected with SMT_w, for (1) s=({1}^l,3,{1}^{k-l}) with k,l odd, 1<=l<=k; (2) s=({1,3}^k,1,1), k>=1. Moreover T^S_sha(n,{1}^k) = T^S_sha(k+1,{1}^{n-1}) mod zeta(2)ES_{n+k-2} cap SMT_{n+k} for all n,k>=1, and T^S_sha(n,2,{1}^k) = T^S_sha(k+1,2,{1}^{n-1}) mod zeta(2)ES_{n+k} cap SMT_{n+k+2} if n+k is odd.",
+   "known": "The finite relations for (n,1^k) and (n,2,1^k) are theorems of Cheng-Zhao. Both finite families (1),(2) are claimed proved in the preprint arXiv:2611.23315 (Srinivasa Raghava, 'Duality modulo products for finite multiple T-values'). It says explicitly that the symmetric assertions remain outside its scope. The evidence for the symmetric part is numerical only.",
+   "why": "Our check (mtv.py, mtv2.py, mtv3.py) of the finite part for primes up to 80 and weight up to 9 agreed with the conjecture. With the Hoffman dual, T_A(s)=+-T_A(s^v) holds exactly for the conjectured families plus the known (1,{1}^k), (2,{1}^k) and (n,{1}^k) reversal cases, and fails for k or l even. So the parity restrictions are sharp. The first attack would be to lift Raghava's 'duality modulo products' identity, which is an algebraic identity of quasi-shuffle type, to the shuffle-regularised symmetric side, in the way Jarossay transfers Hoffman duality from finite to symmetric MZVs. Product terms that land in zeta(2)ES would then be absorbed. A full proof for all k needs a real structural argument, so this is unlikely to be finished in a day.",
+   "status_check": "prior.py --arxiv 2608.27541 found nothing (GitHub was rate-limited). A web search on finite/symmetric MTV Hoffman duality found arXiv:2611.23315, which settles the finite half only. No source proving the symmetric half was found.",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2611.02280",
+   "label": "Conjecture 7.1 (catalogue 2611.02280-01)",
+   "title": "Deterministic Polynomial-Time Primality Testing with a Single Binomial Congruence",
+   "url": "https://arxiv.org/abs/2611.02280",
+   "statement": "Let n>3 be odd and let r be the least positive integer not dividing n(n-1). If 2^{n-1} = 1 (mod n) and (1+X)^n = 1+X^n (mod n, X^r-2), then n is prime.",
+   "known": "No proof. Kaistarrr/arxiv-conjecture-checks checked all 14,884 base-2 pseudoprimes below 10^10, plus composite Mersenne numbers, Cipolla numbers, Fermat numbers and 2,495 Chernick Carmichael numbers, and found no counterexample.",
+   "why": "Our C++ check (fixedbase.cpp) confirms that no composite below 3*10^5 passes even condition (2) alone, so the test is strong. A heuristic of Lenstra-Pomerance type suggests that counterexamples exist but are astronomically large. The only realistic route to settling it within a day is a structured construction: n=pq with p,q chosen so that 2 has a suitable order and X^r-2 splits compatibly mod p and mod q (r is tiny, about log n). The idea is a CRT search over pairs of primes with prescribed orders. Low chance.",
+   "status_check": "prior.py found only the trureturing preregistration (issue 32147, open) and the Kaistarrr check PR. A web search found no counterexample and no proof.",
+   "tractability": 1,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2608.27541",
+   "label": "Conjecture 4.10, appendix (catalogue 2608.27541-06)",
+   "title": "Finite and Symmetric Multiple T-Values",
+   "url": "https://arxiv.org/abs/2608.27541",
+   "statement": "For every weight w>=1, MT_w is contained in SMT_w, where MT_w is the Q-span of the multiple T-values T(s) of weight w (s admissible) and SMT_w is the Q-span of the symmetric MTVs T^S_sha(s) of weight w (Cheng-Zhao definition).",
+   "known": "Numerical evidence up to weight 10. The even-weight depth-2 case T(a,b) is not proved in general.",
+   "why": "The natural first step is depth 1 and depth 2: write T^S_sha(a,b) explicitly through shuffle-regularised T and S values and invert the triangular system. Already the depth-2 case is not done in the paper, and the full statement looks hard.",
+   "status_check": "Web search found nothing beyond the paper. prior.py was rate-limited on GitHub.",
+   "tractability": 1,
+   "interest": 3,
+   "lean_difficulty": 9
+  }
+ ]
+}
