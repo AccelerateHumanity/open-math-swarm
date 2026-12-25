@@ -203,12 +203,14 @@ lemma le_six {x : ℝ} (h : x ^ 4 ≤ 1024) : |x| ≤ 6 := by
   norm_num at h2
   linarith
 
+set_option maxHeartbeats 2000000 in
+/-- compactness gives a uniform gap -/
 lemma gap : ∃ d : ℝ, 0 < d ∧ ∀ A, Adm A → 324 + d ≤ H A := by
   let K : Set (Fin 3 → Fin 3 → ℝ) := {A | Adm A ∧ H A ≤ 1024}
   have hclosed : IsClosed K := by
     have h1 : IsClosed {A | Adm A} := by
       unfold Adm
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       refine isClosed_iInter fun u => isClosed_iInter fun v => isClosed_iInter fun w => ?_
       exact (isClosed_le continuous_const (G_cont u v w)).inter
         ((isClosed_le continuous_const (G_cont u v w)).inter
@@ -309,7 +311,7 @@ lemma cen_image {n : ℕ} (a : E n ≃ᵃ[ℝ] E n) {K : Set (E n)} (hK : IsConv
   rw [setAverage_eq, setAverage_eq, i1, i3, integral_smul, i4, ha ((volume.real K)⁻¹ • _), L.map_smul, smul_add, smul_add,
     smul_smul, smul_smul, smul_smul]
   have k1 : (|L.det| * volume.real K)⁻¹ * |L.det| = (volume.real K)⁻¹ := by field_simp
-  have k2 : (|L.det| * volume.real K)⁻¹ * (|L.det| * volume.real K) = 1 := by field_simp
+  have k2 : (volume.real K)⁻¹ * volume.real K = 1 := by field_simp
   rw [k1, k2, one_smul]
 
 lemma exists_equiv {n : ℕ} (b b' : AffineBasis (Fin (n + 1)) ℝ (E n)) :

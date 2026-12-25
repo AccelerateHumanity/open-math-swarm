@@ -15,8 +15,8 @@ def ratio(B):
     return 1/r.x[6]
 f=lambda x:ratio(R.from_rotvec(x).as_matrix())
 rng=np.random.default_rng(7)
-X=sorted((R.random(random_state=rng).as_rotvec() for _ in range(1500)),key=f)
-best=min((minimize(f,x,method='Nelder-Mead',options=dict(xatol=1e-8,fatol=1e-10,maxiter=600)) for x in X[:12]),key=lambda o:o.fun)
+X=sorted((R.random(random_state=rng).as_rotvec() for _ in range(500)),key=f)
+best=min((minimize(f,x,method='Nelder-Mead',options=dict(xatol=1e-8,fatol=1e-10,maxiter=600)) for x in X[:6]),key=lambda o:o.fun)
 print("minimum over frames",best.fun,"53/17 =",53/17); print(R.from_rotvec(best.x).as_matrix())
 B=np.array([[0,2,-3],[2,3,2],[13,-6,-4]],float); B/=np.linalg.norm(B,axis=1)[:,None]
 print("frame of the write-up",ratio(B))

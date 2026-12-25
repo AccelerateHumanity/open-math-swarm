@@ -101,13 +101,11 @@ lemma O_mul_E : O * (E * E) = E2 := by
     exact WithPiTopology.summable_pow_of_constantCoeff_eq_zero (by simp)
   have g := geom i
   rw [hs.tsum_eq_zero_add] at g
-  have hc : (∑' j : ℕ, (2 : ℤ) • (X ^ ((i + 1) * (j + 1)) : ℤ⟦X⟧))
-      = 2 * ∑' j : ℕ, (X ^ ((i + 1) * (j + 1)) : ℤ⟦X⟧) := by
-    rw [← tsum_mul_left]
-    refine tsum_congr fun j => ?_
-    rw [two_smul, two_mul]
-  beta_reduce
-  rw [hc]
+  have hs' : Summable fun j : ℕ => (X ^ ((i + 1) * (j + 1)) : ℤ⟦X⟧) :=
+    (summable_nat_add_iff (f := fun j : ℕ => (X ^ ((i + 1) * j) : ℤ⟦X⟧)) 1).2 hs
+  have h2C : (C (2 : ℤ) : ℤ⟦X⟧) = 2 := by simp
+  simp_rw [PowerSeries.smul_eq_C_mul, h2C]
+  rw [hs'.tsum_mul_left]
   generalize (∑' j : ℕ, (X ^ ((i + 1) * (j + 1)) : ℤ⟦X⟧)) = t at g ⊢
   rw [mul_comm 2 (i+1), pow_mul]
   simp only [mul_zero, pow_zero] at g

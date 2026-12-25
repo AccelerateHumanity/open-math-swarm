@@ -370,8 +370,8 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
 def G (A : Fin 3 → Fin 3 → ℝ) (u v w : ℝ) : ℝ :=
   (u * A 0 0 + v * A 1 0 + w * A 2 0) ^ 4 + 2 * (u * A 0 1 + v * A 1 1 + w * A 2 1) ^ 4
   + 3 * (u * A 0 2 + v * A 1 2 + w * A 2 2) ^ 4
-  + 4 * ((u * A 0 0 + v * A 1 0 + w * A 2 0) + (u * A 0 1 + v * A 1 1 + w * A 2 1)
-    + (u * A 0 2 + v * A 1 2 + w * A 2 2)) ^ 4
+  + 4 * (u * (A 0 0 + A 0 1 + A 0 2) + v * (A 1 0 + A 1 1 + A 1 2)
+    + w * (A 2 0 + A 2 1 + A 2 2)) ^ 4
 
 /-- the body lies in the simplex and in its negative -/
 def Adm (A : Fin 3 → Fin 3 → ℝ) : Prop :=
@@ -409,6 +409,55 @@ lemma quart {p1 q1 p2 q2 p3 q3 p4 q4 m : ℝ}
   have := hm.hasDerivAt_eq_zero hf
   linarith
 
+/-- the odd moments vanish -/
+lemma moments (c x y z : Fin 4 → ℝ)
+    (h : ∀ s1 s2 s3 : ℝ, (s1, s2, s3) ∈ ({(1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1)} :
+        Set (ℝ × ℝ × ℝ)) → ∀ e1 e2 e3 : ℝ,
+      ∑ k, c k * ((s1 * x k + s2 * y k + s3 * z k) ^ 3 * (e1 * x k + e2 * y k + e3 * z k))
+        = 27 * (s1 * e1 + s2 * e2 + s3 * e3)) :
+    ∑ k, c k * (x k * y k ^ 3) = 0 ∧ ∑ k, c k * (x k * y k ^ 2 * z k) = 0 ∧
+    ∑ k, c k * (x k * y k * z k ^ 2) = 0 ∧ ∑ k, c k * (x k * z k ^ 3) = 0 ∧
+    ∑ k, c k * (x k ^ 3 * y k) = 0 ∧ ∑ k, c k * (x k ^ 3 * z k) = 0 := by
+  have g0 := h 1 1 1 (by simp)
+  have g1 := h 1 (-1) (-1) (by simp)
+  have g2 := h (-1) 1 (-1) (by simp)
+  have g3 := h (-1) (-1) 1 (by simp)
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 (-1 / 32) (3 / 32) (-1 / 32))
+      (g1 (1 / 32) (3 / 32) (-1 / 32))) (congrArg₂ (· + ·) (g2 (-1 / 32) (-3 / 32) (-1 / 32))
+      (g3 (1 / 32) (-3 / 32) (-1 / 32)))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 0 (1 / 24) 0)
+      (g1 0 (1 / 24) 0)) (congrArg₂ (· + ·) (g2 0 (1 / 24) 0) (g3 0 (1 / 24) 0))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 0 0 (1 / 24))
+      (g1 0 0 (1 / 24))) (congrArg₂ (· + ·) (g2 0 0 (1 / 24)) (g3 0 0 (1 / 24)))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 (-1 / 32) (-1 / 32) (3 / 32))
+      (g1 (1 / 32) (-1 / 32) (3 / 32))) (congrArg₂ (· + ·) (g2 (1 / 32) (-1 / 32) (-3 / 32))
+      (g3 (-1 / 32) (-1 / 32) (-3 / 32)))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 (3 / 32) (-1 / 32) (-1 / 32))
+      (g1 (-3 / 32) (-1 / 32) (-1 / 32))) (congrArg₂ (· + ·) (g2 (3 / 32) (1 / 32) (-1 / 32))
+      (g3 (-3 / 32) (1 / 32) (-1 / 32)))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+  · have e := congrArg₂ (· + ·) (congrArg₂ (· + ·) (g0 (3 / 32) (-1 / 32) (-1 / 32))
+      (g1 (-3 / 32) (-1 / 32) (-1 / 32))) (congrArg₂ (· + ·) (g2 (-3 / 32) (-1 / 32) (1 / 32))
+      (g3 (3 / 32) (-1 / 32) (1 / 32)))
+    simp only [← Finset.sum_add_distrib] at e
+    norm_num at e
+    rw [← e]; exact Finset.sum_congr rfl fun k _ => by ring
+
 lemma strict {A : Fin 3 → Fin 3 → ℝ} (hA : Adm A) : 324 < H A := by
   have a0 := (hA 1 1 1).1
   have a1 := (hA 1 (-1) (-1)).2.1
@@ -429,7 +478,9 @@ lemma strict {A : Fin 3 → Fin 3 → ℝ} (hA : Adm A) : 324 < H A := by
       have := congrFun hv' k
       simpa [Matrix.vecMul, dotProduct, Fin.sum_univ_three] using this
     have g0 : G A (v 0) (v 1) (v 2) = 0 := by
-      unfold G; rw [c 0, c 1, c 2]; norm_num
+      have c3 : v 0 * (A 0 0 + A 0 1 + A 0 2) + v 1 * (A 1 0 + A 1 1 + A 1 2)
+          + v 2 * (A 2 0 + A 2 1 + A 2 2) = 0 := by linear_combination c 0 + c 1 + c 2
+      unfold G; rw [c 0, c 1, c 2, c3]; norm_num
     obtain ⟨d0, d1, d2, d3⟩ := hA (v 0) (v 1) (v 2)
     rw [g0] at d0 d1 d2 d3
     have z : ∀ x : ℝ, x ^ 4 ≤ 0 → x = 0 := fun x hx =>
@@ -442,74 +493,62 @@ lemma strict {A : Fin 3 → Fin 3 → ℝ} (hA : Adm A) : 324 < H A := by
     ext i
     fin_cases i <;> simp <;> linarith
   -- directional derivatives at the four vertices
+  let x : Fin 4 → ℝ := ![A 0 0, A 0 1, A 0 2, A 0 0 + A 0 1 + A 0 2]
+  let y : Fin 4 → ℝ := ![A 1 0, A 1 1, A 1 2, A 1 0 + A 1 1 + A 1 2]
+  let z : Fin 4 → ℝ := ![A 2 0, A 2 1, A 2 2, A 2 0 + A 2 1 + A 2 2]
   have grad : ∀ s1 s2 s3 : ℝ, G A s1 s2 s3 = 81 →
       (∀ u v w : ℝ, (s1 * u + s2 * v + s3 * w) ^ 4 ≤ G A u v w) → s1 * s1 + s2 * s2 + s3 * s3 = 3 →
       ∀ e1 e2 e3 : ℝ,
-      (s1 * A 0 0 + s2 * A 1 0 + s3 * A 2 0) ^ 3 * (e1 * A 0 0 + e2 * A 1 0 + e3 * A 2 0)
-      + 2 * ((s1 * A 0 1 + s2 * A 1 1 + s3 * A 2 1) ^ 3
-        * (e1 * A 0 1 + e2 * A 1 1 + e3 * A 2 1))
-      + 3 * ((s1 * A 0 2 + s2 * A 1 2 + s3 * A 2 2) ^ 3
-        * (e1 * A 0 2 + e2 * A 1 2 + e3 * A 2 2))
-      + 4 * (((s1 * A 0 0 + s2 * A 1 0 + s3 * A 2 0) + (s1 * A 0 1 + s2 * A 1 1 + s3 * A 2 1)
-        + (s1 * A 0 2 + s2 * A 1 2 + s3 * A 2 2)) ^ 3
-        * ((e1 * A 0 0 + e2 * A 1 0 + e3 * A 2 0) + (e1 * A 0 1 + e2 * A 1 1 + e3 * A 2 1)
-        + (e1 * A 0 2 + e2 * A 1 2 + e3 * A 2 2))) = 27 * (s1 * e1 + s2 * e2 + s3 * e3) := by
+      ∑ k, (![1, 2, 3, 4] : Fin 4 → ℝ) k * ((s1 * x k + s2 * y k + s3 * z k) ^ 3
+        * (e1 * x k + e2 * y k + e3 * z k)) = 27 * (s1 * e1 + s2 * e2 + s3 * e3) := by
     intro s1 s2 s3 hs hle hss e1 e2 e3
+    rw [Fin.sum_univ_four]
+    change 1 * ((s1 * x 0 + s2 * y 0 + s3 * z 0) ^ 3 * (e1 * x 0 + e2 * y 0 + e3 * z 0))
+      + 2 * ((s1 * x 1 + s2 * y 1 + s3 * z 1) ^ 3 * (e1 * x 1 + e2 * y 1 + e3 * z 1))
+      + 3 * ((s1 * x 2 + s2 * y 2 + s3 * z 2) ^ 3 * (e1 * x 2 + e2 * y 2 + e3 * z 2))
+      + 4 * ((s1 * x 3 + s2 * y 3 + s3 * z 3) ^ 3 * (e1 * x 3 + e2 * y 3 + e3 * z 3)) = _
+    rw [one_mul]
     apply quart
     · intro t
       have := hle (s1 + t * e1) (s2 + t * e2) (s3 + t * e3)
       have e : s1 * (s1 + t * e1) + s2 * (s2 + t * e2) + s3 * (s3 + t * e3)
           = 3 + t * (s1 * e1 + s2 * e2 + s3 * e3) := by linear_combination hss
       rw [e] at this
-      refine this.trans (le_of_eq ?_)
-      unfold G; ring
-    · rw [← hs]; unfold G; ring
-  have g0 := grad 1 1 1 b0 (fun u v w => by
-    have := (hA u v w).1; convert this using 2; ring) (by norm_num)
-  have g1 := grad 1 (-1) (-1) b1 (fun u v w => by
-    have := (hA u v w).2.1; convert this using 2; ring) (by norm_num)
-  have g2 := grad (-1) 1 (-1) b2 (fun u v w => by
-    have := (hA u v w).2.2.1; convert this using 2; ring) (by norm_num)
-  have g3 := grad (-1) (-1) 1 b3 (fun u v w => by
-    have := (hA u v w).2.2.2; convert this using 2; ring) (by norm_num)
-  have x0 := g0 1 0 0
-  have x1 := g1 1 0 0
-  have x2 := g2 1 0 0
-  have x3 := g3 1 0 0
-  have y0 := g0 0 1 0
-  have y1 := g1 0 1 0
-  have y2 := g2 0 1 0
-  have y3 := g3 0 1 0
-  have z0 := g0 0 0 1
-  have z1 := g1 0 0 1
-  have z2 := g2 0 0 1
-  have z3 := g3 0 0 1
-  clear g0 g1 g2 g3 grad hA a0 a1 a2 a3 b0 b1 b2 b3 hlt
+      have r : ∀ a b c : ℝ, (s1 + t * e1) * a + (s2 + t * e2) * b + (s3 + t * e3) * c
+          = (s1 * a + s2 * b + s3 * c) + t * (e1 * a + e2 * b + e3 * c) := by
+        intro a b c; ring
+      unfold G at this
+      rw [r, r, r, r] at this
+      exact this
+    · exact hs
+  obtain ⟨m1, m2, m3, m4, m5, m6⟩ := moments _ x y z (by
+    intro s1 s2 s3 hs
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq] at hs
+    rcases hs with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+    · exact grad 1 1 1 b0 (fun u v w => by
+        have := (hA u v w).1
+        rwa [show 1 * u + 1 * v + 1 * w = u + v + w by ring]) (by norm_num)
+    · exact grad 1 (-1) (-1) b1 (fun u v w => by
+        have := (hA u v w).2.1
+        rwa [show 1 * u + -1 * v + -1 * w = u - v - w by ring]) (by norm_num)
+    · exact grad (-1) 1 (-1) b2 (fun u v w => by
+        have := (hA u v w).2.2.1
+        rwa [show -1 * u + 1 * v + -1 * w = -u + v - w by ring]) (by norm_num)
+    · exact grad (-1) (-1) 1 b3 (fun u v w => by
+        have := (hA u v w).2.2.2
+        rwa [show -1 * u + -1 * v + 1 * w = -u - v + w by ring]) (by norm_num))
   rw [Matrix.det_fin_three] at hD
   simp only [Matrix.of_apply] at hD
-  generalize A 0 0 = a00 at *
-  generalize A 0 1 = a01 at *
-  generalize A 0 2 = a02 at *
-  generalize A 1 0 = a10 at *
-  generalize A 1 1 = a11 at *
-  generalize A 1 2 = a12 at *
-  generalize A 2 0 = a20 at *
-  generalize A 2 1 = a21 at *
-  generalize A 2 2 = a22 at *
-  -- the odd moments; `X s` is the first component at the vertex `s`, etc.
-  refine core (x1 := a00) (x2 := a01) (x3 := a02) (y1 := a10) (y2 := a11) (y3 := a12)
-    (z1 := a20) (z2 := a21) (z3 := a22) (by intro h; apply hD; linear_combination h) ?_ ?_ ?_ ?_ ?_ ?_
-  · -- x y^3 = (3 [y-comp, s1] - [x-comp, s2]) / 8
-    linear_combination (3 / 32) * (y0 + y1 - y2 - y3) - (1 / 32) * (x0 - x1 + x2 - x3)
-      - (1 / 16) * (z0 + z1 + z2 + z3)
-  · linear_combination (1 / 24) * (y0 + y1 + y2 + y3)
-  · linear_combination (1 / 24) * (z0 + z1 + z2 + z3)
-  · linear_combination (3 / 32) * (z0 + z1 - z2 - z3) - (1 / 32) * (x0 - x1 - x2 + x3)
-      - (1 / 16) * (y0 + y1 + y2 + y3)
-  · linear_combination (3 / 32) * (x0 - x1 + x2 - x3) - (1 / 32) * (y0 + y1 - y2 - y3)
-      - (1 / 16) * (z0 + z1 + z2 + z3)
-  · linear_combination (3 / 32) * (x0 - x1 - x2 + x3) - (1 / 32) * (z0 + z1 - z2 - z3)
-      - (1 / 16) * (y0 + y1 + y2 + y3)
+  rw [Fin.sum_univ_four] at m1 m2 m3 m4 m5 m6
+  refine core (x1 := A 0 0) (x2 := A 0 1) (x3 := A 0 2) (y1 := A 1 0) (y2 := A 1 1) (y3 := A 1 2)
+    (z1 := A 2 0) (z2 := A 2 1) (z3 := A 2 2) (by intro h; apply hD; linear_combination h)
+    ?_ ?_ ?_ ?_ ?_ ?_
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m1
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m2
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m3
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m4
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m5
+  · exact (congrArg (· + _ + _ + _) (one_mul _)).symm.trans m6
 
 lemma G_cont (u v w : ℝ) : Continuous fun A : Fin 3 → Fin 3 → ℝ => G A u v w := by
   unfold G; fun_prop
@@ -530,12 +569,14 @@ lemma le_six {x : ℝ} (h : x ^ 4 ≤ 1024) : |x| ≤ 6 := by
   norm_num at h2
   linarith
 
+set_option maxHeartbeats 2000000 in
+/-- compactness gives a uniform gap -/
 lemma gap : ∃ d : ℝ, 0 < d ∧ ∀ A, Adm A → 324 + d ≤ H A := by
   let K : Set (Fin 3 → Fin 3 → ℝ) := {A | Adm A ∧ H A ≤ 1024}
   have hclosed : IsClosed K := by
     have h1 : IsClosed {A | Adm A} := by
       unfold Adm
-      simp only [Set.setOf_forall]
+      simp only [Set.ofPred_forall]
       refine isClosed_iInter fun u => isClosed_iInter fun v => isClosed_iInter fun w => ?_
       exact (isClosed_le continuous_const (G_cont u v w)).inter
         ((isClosed_le continuous_const (G_cont u v w)).inter
@@ -556,8 +597,8 @@ lemma gap : ∃ d : ℝ, 0 < d ∧ ∀ A, Adm A → 324 + d ≤ H A := by
       have q0 : 0 ≤ (u * A 0 0 + v * A 1 0 + w * A 2 0) ^ 4 := by positivity
       have q1 : 0 ≤ (u * A 0 1 + v * A 1 1 + w * A 2 1) ^ 4 := by positivity
       have q2 : 0 ≤ (u * A 0 2 + v * A 1 2 + w * A 2 2) ^ 4 := by positivity
-      have q3 : 0 ≤ ((u * A 0 0 + v * A 1 0 + w * A 2 0) + (u * A 0 1 + v * A 1 1 + w * A 2 1)
-        + (u * A 0 2 + v * A 1 2 + w * A 2 2)) ^ 4 := by positivity
+      have q3 : 0 ≤ (u * (A 0 0 + A 0 1 + A 0 2) + v * (A 1 0 + A 1 1 + A 1 2)
+        + w * (A 2 0 + A 2 1 + A 2 2)) ^ 4 := by positivity
       fin_cases k <;> simp <;> linarith
     unfold H at hH
     have e0 := hG 1 1 1 (by linarith)
@@ -633,12 +674,11 @@ lemma cen_image {n : ℕ} (a : E n ≃ᵃ[ℝ] E n) {K : Set (E n)} (hK : IsConv
       L.integral_comp_comm hint]
     simp
   unfold cen
-  rw [setAverage_eq, setAverage_eq, i1, i3, integral_smul, i4, ha, map_smul, smul_add, smul_add,
+  rw [setAverage_eq, setAverage_eq, i1, i3, integral_smul, i4, ha ((volume.real K)⁻¹ • _), L.map_smul, smul_add, smul_add,
     smul_smul, smul_smul, smul_smul]
-  congr 1
-  · congr 1; field_simp
-  · have : (|L.det| * volume.real K)⁻¹ * |L.det| * volume.real K = 1 := by field_simp
-    rw [← mul_assoc, this, one_smul]
+  have k1 : (|L.det| * volume.real K)⁻¹ * |L.det| = (volume.real K)⁻¹ := by field_simp
+  have k2 : (volume.real K)⁻¹ * volume.real K = 1 := by field_simp
+  rw [k1, k2, one_smul]
 
 lemma exists_equiv {n : ℕ} (b b' : AffineBasis (Fin (n + 1)) ℝ (E n)) :
     ∃ e : E n ≃ᵃ[ℝ] E n, ∀ i, e (b i) = b' i := by
@@ -648,8 +688,8 @@ lemma exists_equiv {n : ℕ} (b b' : AffineBasis (Fin (n + 1)) ℝ (E n)) :
   change L (b i - b 0) + b' 0 = b' i
   by_cases hi : i = 0
   · subst hi; simp
-  · have h1 : L (b.basisOf 0 ⟨i, hi⟩) = b'.basisOf 0 ⟨i, hi⟩ := by
-      simp [L, Module.Basis.equiv_apply]
+  · have h1 : L (b.basisOf 0 ⟨i, hi⟩) = b'.basisOf 0 ⟨i, hi⟩ :=
+      (b.basisOf 0).equiv_apply _ _ (Equiv.refl _)
     rw [AffineBasis.basisOf_apply, AffineBasis.basisOf_apply] at h1
     simp only [vsub_eq_sub] at h1
     rw [h1]; abel
@@ -781,7 +821,7 @@ lemma M_body : IsConvexBody M := by
     simp only [Real.norm_eq_abs, sq_abs]
     rw [Real.sqrt_le_left (by norm_num)]
     linarith
-  · refine ⟨0, mem_interior.2 ⟨{x | F x < 1}, fun x hx => le_of_lt hx,
+  · refine ⟨0, mem_interior.2 ⟨{x | F x < 1}, fun x (hx : F x < 1) => show F x ≤ 1 from hx.le,
       isOpen_lt F_cont continuous_const, ?_⟩⟩
     simp [F]
 
@@ -796,7 +836,8 @@ lemma cen_M : cen M = 0 := by
       exact ⟨-x, M_neg hx, by simp⟩
   rw [h2] at h
   have h3 : cen M = -cen M := by simpa using h
-  exact self_eq_neg.1 h3
+  have h4 : (2 : ℝ) • cen M = 0 := by rw [two_smul]; nth_rewrite 1 [h3]; simp
+  exact (smul_eq_zero.1 h4).resolve_left (by norm_num)
 
 lemma cen_homothety {c : E 3} {l : ℝ} (hl : 0 < l) :
     cen (AffineMap.homothety c l '' M) = AffineMap.homothety c l (0 : E 3) := by
@@ -844,6 +885,8 @@ lemma bound {d : ℝ} (hd : ∀ A, Adm A → 324 + d ≤ H A) {T : Set (E 3)} (h
   have hG : ∀ u v w : ℝ, G A u v w = F (u • B 0 + v • B 1 + w • B 2) := by
     intro u v w
     simp only [G, F, A, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+    congr 3
+    ring
   have b3 : b 3 = -b 0 - b 1 - b 2 := by
     have : b 3 = (b 0 + b 1 + b 2 + b 3) - b 0 - b 1 - b 2 := by abel
     rw [this, hsum]; abel
@@ -891,7 +934,10 @@ lemma bound {d : ℝ} (hd : ∀ A, Adm A → 324 + d ≤ H A) {T : Set (E 3)} (h
     refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;>
       linarith
   have hhomG : ∀ t u v w : ℝ, G A (t * u) (t * v) (t * w) = t ^ 4 * G A u v w := by
-    intro t u v w; unfold G; ring
+    intro t u v w
+    have r : ∀ a b c : ℝ, t * u * a + t * v * b + t * w * c = t * (u * a + v * b + w * c) := by
+      intro a b c; ring
+    unfold G; rw [r, r, r, r]; ring
   have habs : ∀ s : ℝ, |s| ≤ 1 → s ^ 4 ≤ 1 := by
     intro s hs
     have h := pow_le_one₀ (n := 4) (abs_nonneg s) hs
@@ -947,7 +993,10 @@ lemma tet_indep : AffineIndependent ℝ tet := by
   have h' : ∑ j, (if j ∈ s then w j else 0) • tet j = 0 := by
     simpa [ite_smul] using h
   have : (if i ∈ s then w i else 0) = 0 := by
-    generalize (fun j => if j ∈ s then w j else 0) = W at hw' h' ⊢
+    obtain ⟨W, hW⟩ : ∃ W : Fin 4 → ℝ, W = fun j => if j ∈ s then w j else 0 := ⟨_, rfl⟩
+    have hWi : ∀ j, (if j ∈ s then w j else 0) = W j := fun j => by rw [hW]
+    simp only [hWi] at hw' h' ⊢
+    clear hWi hW h hw hi
     have e0 := congrArg (fun x : E 3 => x 0) h'
     have e1 := congrArg (fun x : E 3 => x 1) h'
     have e2 := congrArg (fun x : E 3 => x 2) h'

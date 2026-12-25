@@ -58,10 +58,10 @@ lemma T_digit (a : ℕ → ℕ) (N x n : ℕ) (h : ∀ i < N, a i < x) (hn : n <
     · rw [Nat.add_mul_div_right _ _ (by positivity), Nat.div_eq_of_lt (T_lt a n x h0), zero_add,
         Nat.mod_eq_of_lt (h n (by omega))]
 
-lemma digit_congr (A D N x n : ℕ) (hx : 0 < x) (hn : n < N) (h : A ≡ D [MOD x ^ N]) :
+lemma digit_congr (A D N x n : ℕ) (hn : n < N) (h : A ≡ D [MOD x ^ N]) :
     A / x ^ n % x = D / x ^ n % x := by
   have h1 : A ≡ D [MOD x ^ n * x] := h.of_dvd (by rw [← pow_succ]; exact pow_dvd_pow _ hn)
-  rw [Nat.div_mod_eq_mod_mul_div, Nat.div_mod_eq_mod_mul_div, h1]
+  rw [← Nat.mod_mul_right_div_self, ← Nat.mod_mul_right_div_self, h1]
 
 lemma cancel (A D B N : ℕ) (q r : ℤ) (hq : q % 2 = 1)
     (h1 : (((2 ^ B : ℕ) : ℤ)) ^ N ∣ (A : ℤ) * q - r) (h2 : (((2 ^ B : ℕ) : ℤ)) ^ N ∣ (D : ℤ) * q - r) :
@@ -140,7 +140,7 @@ lemma certP_spec (B N J s n : ℕ) (vs : List ℕ) (h : certP B N J s n vs = tru
   have hc := cancel _ D B N _ _ (by omega) hd hd2
   have hlt : ∀ i < N, Fintype.card (Nat.Partition i) < 2 ^ B := fun i hi =>
     (card_partition_le i).trans_lt (Nat.pow_lt_pow_right (by norm_num) (by omega))
-  have := digit_congr _ D N (2 ^ B) (n + i) (by positivity) (by omega) hc
+  have := digit_congr _ D N (2 ^ B) (n + i) (by omega) hc
   rw [T_digit _ N _ _ hlt (by omega), digits_spec D _ vs n h3 i hi] at this
   rw [p, Nat.card_eq_fintype_card, this]
 
@@ -166,7 +166,7 @@ lemma certO_spec (B N J s n : ℕ) (vs : List ℕ) (h : certO B N J s n vs = tru
   have hc := cancel _ D B N _ _ (by rw [Int.mul_emod, hodd]; rfl) hd hd2
   have hlt : ∀ i < N, opart i < 2 ^ B := fun i hi =>
     (opart_le i).trans_lt (Nat.pow_lt_pow_right (by norm_num) (by omega))
-  have := digit_congr _ D N (2 ^ B) (n + i) (by positivity) (by omega) hc
+  have := digit_congr _ D N (2 ^ B) (n + i) (by omega) hc
   rw [T_digit _ N _ _ hlt (by omega), digits_spec D _ vs n h3 i hi] at this
   rw [pbar, card_overpartition, this]
 
