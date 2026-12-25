@@ -1,0 +1,111 @@
+[
+{
+"id": "2611.33116-01",
+"arxiv": "2611.33116",
+"date": "2026-11-24",
+"subject": "math.RT",
+"paper": "Brauer classes of representations of division algebras and their Langlands parameters",
+"label": "conj:intro-sum",
+"posed_by": null,
+"statement": "Setting. Let $K/\\mathbb{Q}_p$ be a finite extension and $n\\ge 1$. Let $\\pi$ be an irreducible supercuspidal representation of $\\mathrm{GL}_n(K)$ (complex coefficients) whose central character $\\omega_\\pi$ takes values in $\\overline{\\mathbb{Q}}$. Let $\\rho=\\mathrm{JL}(\\pi)$ be its Jacquet–Langlands transfer, an irreducible representation of $D^\\times$, where $D$ is the central division algebra over $K$ of invariant $1/n$. Let $\\tau=\\varphi_\\pi\\otimes|\\cdot|^{-(n-1)/2}$ be the normalized Langlands parameter (Definition 'normalized-parameter' in the paper; the precise normalization of $\\varphi_\\pi$ and of $|\\cdot|$ is in the source and is not reproduced in the text given here). Let $E=\\mathbb{Q}(\\pi)$ be the common field of rationality of $\\rho$ and $\\tau$ (as in the paper's subsection 'intro-classes'; the exact definition is not reproduced here). Let $o_E(\\rho),o_E(\\tau)\\in \\mathrm{Br}(E)$ be the Brauer obstruction classes, i.e. the classes of the Schur algebras (the obstruction to realizing the representation over $E$).\n\nConjecture. $o_E(\\rho)+o_E(\\tau)=(n-1)\\,[B_{p,\\infty}\\otimes_{\\mathbb{Q}}E]$ in $\\mathrm{Br}(E)$, where $B_{p,\\infty}$ is the quaternion algebra over $\\mathbb{Q}$ ramified exactly at $p$ and $\\infty$.\n\nEquivalently, in local invariants: $\\mathrm{inv}_v o_E(\\rho)+\\mathrm{inv}_v o_E(\\tau)$ equals $\\frac{n-1}{2}[E_v:\\mathbb{Q}_p]$ at each place $v\\mid p$, $\\frac{n-1}{2}$ at each real place, and $0$ at all other places (invariants taken in $\\mathbb{Q}/\\mathbb{Z}$). The paper proves this for depth-zero supercuspidals, and for certain simple supercuspidals with $n=p-1$. The conjecture is for all supercuspidals.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 159506 (open, 2026-11-30): Review: arxiv-2611.33116 — statement is Lemma 4.1 of the source paper, proved there; not its open question",
+"lefttosolve2/open-math-agents PR 96667 (merged, 2026-11-29): arxiv-2611.33116",
+"lefttosolve2/open-math-agents PR 96080 (merged, 2026-11-29): arxiv-2611.33116",
+"lefttosolve2/open-math-agents issue 160398 (closed, 2026-11-30): Review: arxiv-2611.33116 — statement is the source paper's own proved result, not its open question"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Brauer classes of representations of division algebras and their Langlands parameters (2026-11-30) https://github.com/lefttosolve2/open-math-agents/pull/96667"
+]
+},
+{
+"id": "2611.33116-02",
+"arxiv": "2611.33116",
+"date": "2026-11-24",
+"subject": "math.RT",
+"paper": "Brauer classes of representations of division algebras and their Langlands parameters",
+"label": "conj:questions-inner-forms",
+"posed_by": null,
+"statement": "Setting (notation from the source paper; the text given does not define everything, so the following is a reconstruction and some points are ambiguous). Let $K/\\mathbb{Q}_p$ be a finite extension and $n\\ge 1$. Let $\\pi$ be a supercuspidal representation of $\\mathrm{GL}_n(K)$ whose central character has finite order, and let $E=\\mathbb{Q}(\\pi)$ be its field of rationality (a number field). Let $D=D^{(1)}$ be the central division algebra over $K$ of invariant $1/n$, and for an integer $t$ prime to $n$ let $D^{(t)}$ be the central division algebra over $K$ of invariant $t/n$. Let $\\rho^{(t)}=\\mathrm{JL}_{D^{(t)}}(\\pi)$ be the Jacquet–Langlands transfer of $\\pi$ to $(D^{(t)})^\\times$, with $\\rho=\\rho^{(1)}$. It also has field of rationality $E$. Let $\\tau$ be the normalized Langlands parameter $\\varphi_\\pi\\otimes|\\cdot|^{-(n-1)/2}$ of $\\pi$, also with field of rationality $E$. For a representation $\\sigma$ with field of rationality $E$, $o_E(\\sigma)\\in \\mathrm{Br}(E)$ is the Brauer obstruction to realizing $\\sigma$ over $E$, that is, the class of its Schur algebra over $E$. In the paper, $\\tau$ appears to denote this normalized parameter, and $\\rho$ is the transfer to $D^\\times$. This should be checked against the source, since the excerpt does not define $\\tau$ explicitly. Let $B_{p,\\infty}$ be the quaternion algebra over $\\mathbb{Q}$ ramified exactly at $p$ and $\\infty$, and let $\\mathrm{res}_{E/\\mathbb{Q}}[B_{p,\\infty}]=[B_{p,\\infty}\\otimes_{\\mathbb{Q}}E]\\in\\mathrm{Br}(E)$.\n\nConjecture: for $\\pi$ and $t$ as above,\n$$o_E(\\rho^{(t)})+t\\,o_E(\\tau)=t(n-1)\\,\\mathrm{res}_{E/\\mathbb{Q}}[B_{p,\\infty}]\\quad\\text{in }\\mathrm{Br}(E).$$\nFor $t=1$ this is the paper's sum-formula conjecture for finite-order central character. Given that conjecture, the statement is equivalent to $o_E(\\rho^{(t)})=t\\,o_E(\\rho)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 159506 (open, 2026-11-30): Review: arxiv-2611.33116 — statement is Lemma 4.1 of the source paper, proved there; not its open question",
+"lefttosolve2/open-math-agents PR 96667 (merged, 2026-11-29): arxiv-2611.33116",
+"lefttosolve2/open-math-agents PR 96080 (merged, 2026-11-29): arxiv-2611.33116",
+"lefttosolve2/open-math-agents issue 160398 (closed, 2026-11-30): Review: arxiv-2611.33116 — statement is the source paper's own proved result, not its open question"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Brauer classes of representations of division algebras and their Langlands parameters (2026-11-30) https://github.com/lefttosolve2/open-math-agents/pull/96667"
+]
+},
+{
+"id": "2610.20146-01",
+"arxiv": "2610.20146",
+"date": "2026-10-14",
+"subject": "math.RT",
+"paper": "Gaudin from Cherednik",
+"label": "conj:rho",
+"posed_by": null,
+"statement": "The map $\\rho$ is an isomorphism of $\\mathcal{O}_{X}$-modules.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 183273 (open, 2026-12-02): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 130355 (open, 2026-11-30): arxiv-2610.20146",
+"lefttosolve2/open-math-agents issue 198937 (open, 2026-12-05): Review: arxiv-2610.20146 — Omits general Gaudin conjecture and formalizes proved S_3 chart gluing lemma",
+"lefttosolve2/open-math-agents PR 214883 (closed, 2026-12-06): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 207887 (merged, 2026-12-06): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 130345 (merged, 2026-11-30): arxiv-2610.20146"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Gaudin from Cherednik (2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/207887"
+]
+},
+{
+"id": "2610.20146-02",
+"arxiv": "2610.20146",
+"date": "2026-10-14",
+"subject": "math.RT",
+"paper": "Gaudin from Cherednik",
+"label": "conj:main",
+"posed_by": null,
+"statement": "\\leavevmode\r\n\\begin{itemize}\r\n\\item The map $\\rho^{-1}\\circ\\pi\\circ\\psi_{0}$ is injective.\r\n\\item We have\r\n\\[\r\n\\mathrm{im}(\\rho^{-1}\\circ\\pi\\circ\\psi)=\\mathcal{G}au(W)\\subset\\mathcal{O}_{X}\\otimes\\mathfrak{t}_{W}^{1}.\r\n\\]\r\n\\end{itemize}",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 183273 (open, 2026-12-02): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 130355 (open, 2026-11-30): arxiv-2610.20146",
+"lefttosolve2/open-math-agents issue 198937 (open, 2026-12-05): Review: arxiv-2610.20146 — Omits general Gaudin conjecture and formalizes proved S_3 chart gluing lemma",
+"lefttosolve2/open-math-agents PR 214883 (closed, 2026-12-06): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 207887 (merged, 2026-12-06): arxiv-2610.20146",
+"lefttosolve2/open-math-agents PR 130345 (merged, 2026-11-30): arxiv-2610.20146"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Gaudin from Cherednik (2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/207887"
+]
+},
+{
+"id": "2609.23078-02",
+"arxiv": "2609.23078",
+"date": "2026-09-19",
+"subject": "math.RT",
+"paper": "Maximal proper extremal subset in the crystal basis of a finite-dimensional irreducible module",
+"label": "conj:main1-all-types",
+"posed_by": null,
+"statement": "Let $\\mathfrak g$ be a finite-dimensional complex simple Lie algebra (finite type) with index set $I$, weight lattice $P$, dominant weights $P^+$, Weyl group $W$ with longest element $w_\\circ$. For $\\lambda\\in P^+$ let $\\mathcal B(\\lambda)$ be the crystal basis of the irreducible $U_q(\\mathfrak g)$-module $V(\\lambda)$, with Kashiwara operators $\\tilde e_i,\\tilde f_i$, string functions $\\varepsilon_i,\\varphi_i$, and lowest element $b_{w_\\circ\\lambda}$. For $b\\in\\mathcal B(\\lambda)$ and $i\\in I$, the $i$-string $S^i(b)$ is the set of nonzero elements $\\tilde e_i^k b,\\tilde f_i^k b$ ($k\\ge0$). Its top element is $\\tilde e_i^{\\max}(b)=\\tilde e_i^{\\varepsilon_i(b)}b$.\n\n**Extremal subsets** (Assaf–Dranowski–González): $X\\subseteq\\mathcal B(\\lambda)$ is extremal if for every $i\\in I$ and every $i$-string $S$, $X\\cap S\\in\\{\\varnothing,\\,S,\\,\\{\\text{top of }S\\}\\}$. For $b\\in\\mathcal B(\\lambda)$, $\\langle b\\rangle_{\\mathrm{Ext}}$ is the smallest extremal subset containing $b$. Set $\\Gamma_\\lambda=\\{b\\in\\mathcal B(\\lambda):\\langle b\\rangle_{\\mathrm{Ext}}=\\mathcal B(\\lambda)\\}$. The paper proves that $\\mathcal B(\\lambda)\\setminus\\Gamma_\\lambda$ is the unique maximal proper extremal subset.\n\n**Checked operators** (my reconstruction, since the definition is not in the excerpt): $\\check e_i(b)=\\tilde e_i^{\\max(\\varepsilon_i(b)-1,0)}(b)$. So $\\check e_i$ sends every non-top element of an $i$-string to the element just below the top, and fixes the top. For a reduced word $w_\\circ=s_{j_1}\\cdots s_{j_\\ell}$, set $\\check e_{w_\\circ}=\\check e_{j_1}\\cdots\\check e_{j_\\ell}$. The paper states that this is well defined and idempotent. Let $\\mathbb T=\\{b:\\check e_{w_\\circ}(b)=b\\}$ and $\\mathcal C_b=\\{c:\\check e_{w_\\circ}(c)=\\check e_{w_\\circ}(b)\\}$. Define $b_\\star:=\\check e_{w_\\circ}(b_{w_\\circ\\lambda})$ and $\\mathcal F(b)=\\{\\tilde f_{i_1}\\cdots\\tilde f_{i_m}b\\ne0:\\ m\\ge0,\\ i_k\\in I\\}$.\n\n**Conjecture.** For every finite type and every $\\lambda\\in P^+$:\n$$\\Gamma_\\lambda=\\mathcal F(b_\\star)=\\mathcal C_{b_\\star}.$$\nEquivalently, $\\mathcal B(\\lambda)\\setminus\\mathcal F(b_\\star)$ is the maximal proper extremal subset. The paper proves this in type A and shows that it suffices to prove $\\mathcal F(\\mathcal C_{b_\\star})\\subseteq\\mathcal C_{b_\\star}$. The conjecture is open for types B, C, D, E, F, G.\n\n(Caveat: the exact definition of $\\check e_i$ is inferred from the surrounding propositions. It must be checked against the paper before computing.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 168769 (open, 2026-12-01): arxiv-2609.23078",
+"lefttosolve2/open-math-agents issue 197905 (open, 2026-12-05): Review: arxiv-2609.23078 — Formalizes already-proved Proposition 3.6 maximal extremal subset in arXiv:2609.23078",
+"lefttosolve2/open-math-agents PR 315163 (open, 2026-12-18): Shorter proof of arxiv-2609.23078: Eq.subset for the extremal-set case analysis",
+"lefttosolve2/open-math-agents PR 203877 (merged, 2026-12-06): arxiv-2609.23078",
+"lefttosolve2/open-math-agents PR 141530 (merged, 2026-11-30): arxiv-2609.23078",
+"lefttosolve2/open-math-agents PR 194443 (merged, 2026-12-04): [batch] 14 files: arxiv-1903.03869, arxiv-2010.06898, arxiv-2102.07529, arxiv-2112.04451, arxiv-2303.02564, arxiv-2405.09741, arxiv-2410.05598, arxiv-2504.04489"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Maximal proper extremal subset in the crystal basis of a finite-dimensional irreducible module (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/203877",
+"Left to Solve, settled elsewhere: Settled in a public results repository before any proof here (its own audited claim): Same claim (Conjecture 1 / 4.1): the complement of the maximal proper extremal subset is F(b_star), the set of nonzero lowering-operator ima",
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+}
+]

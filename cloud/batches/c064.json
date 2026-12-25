@@ -1,0 +1,300 @@
+[
+{
+"id": "2605.30781-01",
+"arxiv": "2605.30781",
+"date": "2026-05-29",
+"subject": "math.CO",
+"paper": "The NF-operator and the NF-Numbers of Simplicial Complexes",
+"label": "conj:nf-dumbbell",
+"posed_by": null,
+"statement": "Fix a finite vertex set $V$. For a simplicial complex $\\Delta$ on $V$ with facet set $\\mathcal F(\\Delta)$, the facet ideal is $I(\\Delta)=(\\prod_{v\\in F}x_v : F\\in\\mathcal F(\\Delta))\\subseteq \\Bbbk[x_v: v\\in V]$. The NF-operator sends $\\Delta$ to $\\delta_{\\mathcal{NF}}(\\Delta)$, the Stanley–Reisner complex of $I(\\Delta)$, i.e. the complex on $V$ whose faces are the subsets of $V$ containing no facet of $\\Delta$. Equivalently, the facets of $\\delta_{\\mathcal{NF}}(\\Delta)$ are the sets $V\\setminus C$, where $C$ ranges over the minimal vertex covers (minimal transversals) of $\\mathcal F(\\Delta)$. A simple graph $G$ is regarded as the 1-dimensional complex whose facets are its edges (isolated vertices do not occur here). The NF-number $\\mathcal{NF}(\\Delta)$ is the least $t\\ge 1$ such that $\\delta_{\\mathcal{NF}}^{t}(\\Delta)\\cong\\Delta$ (isomorphism of simplicial complexes, i.e. a relabelling of the vertices). Such a $t$ exists because the orbit is periodic.\n\nFor $n,m\\ge 2$, the dumbbell graph $B_{n,m}$ has vertex set $A\\cup B$ with $A=\\{x_1,\\dots,x_n\\}$ and $B=\\{y_1,\\dots,y_m\\}$. Its edges are those of a complete graph $K_n$ on $A$, a complete graph $K_m$ on $B$, and the bridge $x_1y_1$. This is consistent with the paper's results $\\delta_{\\mathcal{NF}}(B_{n,m})=K_{n,m}\\setminus\\{x_1y_1\\}$ and $\\mathcal F(\\delta^2_{\\mathcal{NF}}(B_{n,m}))=\\{A,B,\\{x_1,y_1\\}\\}$.\n\nConjecture: $\\mathcal{NF}(B_{n,m})=n+m+2$ for all $(n,m)\\neq(2,2)$ with $n,m\\ge 2$, and $\\mathcal{NF}(B_{2,2})=2$.\n\nAMBIGUITY / INCONSISTENCY: $B_{2,2}=P_4$, and $\\delta_{\\mathcal{NF}}(P_4)=K_{2,2}\\setminus\\{x_1y_1\\}\\cong P_4$. So under the up-to-isomorphism convention that the paper says it uses, $\\mathcal{NF}(B_{2,2})=1$, as Hibi–Mahmood state. The value 2 only makes sense under a labelled convention that the paper does not define precisely. Read literally, the $(2,2)$ case is false. The substantive content of the conjecture is the formula $n+m+2$ for $(n,m)\\neq(2,2)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 29013 (open, 2026-11-10): Open problem (preregistration): prove Rather Conjecture 3.7 (arXiv:2605.30781), the entire nonexceptional dumbbell NF-number formula",
+"the-omega-institute/trureturing issue 25691 (open, 2026-11-02): Open problem (preregistration): prove Rather Problem 8.1 (arXiv:2605.01565), the complete minimum vertex-cut classification for squarefree comaximal cores"
+]
+},
+{
+"id": "2606.00420-02",
+"arxiv": "2606.00420",
+"date": "2026-05-29",
+"subject": "math.CO",
+"paper": "Counterexamples regarding elementary symmetric partitions",
+"label": "conj:our conjecture",
+"posed_by": null,
+"statement": "A partition of length $\\ell$ is a weakly decreasing sequence $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_\\ell)$ of positive integers. For $j\\le \\ell$, the elementary symmetric partition $\\mathrm{pre}_j(\\lambda)$ is the partition whose parts are the $\\binom{\\ell}{j}$ products $\\prod_{i\\in S}\\lambda_i$, over all $j$-subsets $S\\subseteq\\{1,\\dots,\\ell\\}$ (i.e. the summands of $e_j(\\lambda_1,\\dots,\\lambda_\\ell)$), sorted, counted with multiplicity.\n\nConjecture: Let $\\lambda\\neq\\mu$ be partitions of the same length $\\ell$ (no condition on $|\\lambda|,|\\mu|$). Then for every $\\ell>j\\ge 2$: $\\mathrm{pre}_j(\\lambda)=\\mathrm{pre}_j(\\mu)$ if and only if $\\ell=2j$ and $\\mathrm{flip}_j(\\lambda)=\\mu$.\n\nCaveat: $\\mathrm{flip}_j$ is defined in the paper (Def. \"flip\") but its definition is not in the excerpt. The natural guess, consistent with \"flip preserves pre_j when the length is $2j$\", is $\\mathrm{flip}_j(\\lambda)=(c/\\lambda_{2j},\\dots,c/\\lambda_1)$ with $c=(\\lambda_1\\cdots\\lambda_{2j})^{1/j}$, when this is an integer partition. In particular, the conjecture implies that $\\mathrm{pre}_j$ is injective on partitions of length $\\ell$ for every $\\ell>j$ with $\\ell\\neq 2j$. That consequence does not depend on how $\\mathrm{flip}_j$ is defined.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 28880 (open, 2026-11-10): Open problem (preregistration): answer Hadelyn–Niergarth–Li–Li Remark 4.11 negatively: no rational embedding represents (90,50,45,25,12,12) (arXiv:2606.00420)",
+"the-omega-institute/trureturing issue 21960 (closed, 2026-10-25): Open problem (preregistration): prove Hemmer–Straub–Westrem Conjecture 17 (arXiv:2509.02796v1, Conjecture 6.1): the weighted Ev character average and its binomi"
+]
+},
+{
+"id": "2605.28195-02",
+"arxiv": "2605.28195",
+"date": "2026-05-27",
+"subject": "math.CO",
+"paper": "Counterexamples to Stanley's conjecture on dimer coverings",
+"label": "conj:tri_iden",
+"posed_by": null,
+"statement": "For integers $n\\ge 2$ and $1\\le j<n$ set\n$$c_n(j)=\\cos\\frac{j\\pi}{n}+\\sqrt{1+\\cos^2\\frac{j\\pi}{n}}\\quad(>0,\\ \\text{real algebraic unit, root of } x^2-2\\cos(j\\pi/n)\\,x-1).$$\nLet $k\\ge1$ and $n=k+1$. A *subset identity* for $k$ is a pair of distinct subsets $S,T\\subseteq\\{1,\\dots,\\lfloor k/2\\rfloor\\}$ such that\n$$\\prod_{j\\in S}c_n(j)=\\prod_{j\\in T}c_n(j). \\tag{*}$$\n\n**Conjecture (Guo–Tao).**\n(a) If a subset identity exists for $k$, then $7\\mid k+1$ or $30\\mid k+1$.\n(b) Suppose $S\\cap T=\\varnothing$ and the identity is *primitive*: there are no $S'\\subseteq S$, $T'\\subseteq T$ with $\\varnothing\\ne S'\\cup T'\\ne S\\cup T$ and $\\prod_{j\\in S'}c_n(j)=\\prod_{j\\in T'}c_n(j)$. Then the identity is one of the four basic identities:\n (1) $c_7(1)=c_7(2)\\,c_7(3)$;\n (2) $c_{30}(7)=c_{30}(10)\\,c_{30}(13)$;\n (3) $c_{30}(1)=c_{30}(10)\\,c_{30}(11)$ (note $c_{30}(10)=c_3(1)=(1+\\sqrt5)/2$);\n (4) $c_{30}(1)\\,c_{30}(13)=c_{30}(7)\\,c_{30}(11)$.\n\nRemarks on ambiguity. (i) The excerpt only shows (3) and (4) explicitly; (1) and (2) are labelled eq:keyeq1, eq:keyeq2 and are not reproduced. The forms above are reconstructed: (2) follows from (3),(4) since the paper says any two of (2),(3),(4) imply the third, and (1) is the natural relation for $7\\mid n$; both were checked numerically ($c_7(1)\\approx2.2470\\approx c_7(2)c_7(3)$; $c_{30}(7)\\approx1.989\\approx c_{30}(10)c_{30}(13)$), but should be confirmed against the source. (ii) Since $c_n(j)=c_{mn}(mj)$, every identity at $n$ gives an identity at each multiple $mn$ with indices multiplied by $m$. Read literally, (b) would be false for e.g. $n=14$ or $n=60$. The intended meaning, which the paper signals by \"essentially\", is that the identity is one of (1)–(4) *up to this rescaling* $j\\mapsto mj$ (and perhaps up to swapping $S$ and $T$). Motivation: by the paper's criterion, Stanley's dimer denominator $Q_k(x)$ has a repeated root iff such an identity exists with suitable parity ($|S|\\equiv|T|\\pmod 2$ when $k$ is even). The conjecture therefore implies that $Q_k$ has repeated roots iff $k=14h-1$ or $k=30h-1$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"elementalcollision/leibniz-daemon PR 306 (merged, 2026-07-05): Kernel-attested disproof of Stanley's 1985 dimer conjecture at k=13 (Guo–Tao 2026) + Cycle 20"
+]
+},
+{
+"id": "2605.28195-03",
+"arxiv": "2605.28195",
+"date": "2026-05-27",
+"subject": "math.CO",
+"paper": "Counterexamples to Stanley's conjecture on dimer coverings",
+"label": "conj:revised_conj",
+"posed_by": null,
+"statement": "Setup. For $k\\ge 1$ let $A_{k,n}$ be the number of dimer coverings (domino tilings) of the $k\\times n$ rectangle, and let $F_k(x)=\\sum_{n\\ge 0}A_{k,n}x^n$. Stanley (1985, \"On dimer coverings of rectangles of fixed width\") showed that $F_k$ is rational and gave an explicit denominator $Q_k(x)$. Write $m=\\lfloor k/2\\rfloor$ and, for $1\\le j\\le m$,\n$$c_j=c_{k+1}(j)=\\cos\\frac{j\\pi}{k+1}+\\sqrt{1+\\cos^2\\frac{j\\pi}{k+1}},$$\nwhich is a real algebraic unit, $c_j>1$. Up to normalisation, the roots of $Q_k$ are the reciprocals of the signed products $\\prod_{j=1}^{m}(\\pm c_j^{\\pm1})$ coming from the eigenvalues of the transfer matrix, as in Stanley's formula. (This statement does not reproduce Stanley's explicit formula. It relies on the authors' Lemma \"criterion\", which turns the question below into a purely multiplicative one.)\n\nEquivalent criterion (from the paper). $Q_k(x)$ has a repeated root if and only if there are distinct subsets $S,T\\subseteq\\{1,\\dots,m\\}$ with\n$$\\prod_{j\\in S}c_j=\\prod_{j\\in T}c_j .$$\nFor even $k$ the paper suggests an extra parity condition, $|S|\\equiv|T|\\pmod 2$, may also be needed. The excerpt leaves this unclear (\"When $k$ is even, which of these identities have $|S|\\equiv|T|\\pmod 2$?\"), so the exact criterion for even $k$ should be checked against the paper's Lemma.\n\nConjecture (Guo–Tao, revised form of Stanley's conjecture). $Q_k(x)$ has repeated roots if and only if $k=14h-1$ or $k=30h-1$ for some integer $h\\ge 1$, i.e. if and only if $14\\mid k+1$ or $30\\mid k+1$.\n\nKnown. The paper proves the \"if\" direction: $Q_{14h-1}$ and $Q_{30h-1}$ have repeated roots. So the open part is the \"only if\" direction: no other $k$ gives a repeated root. The authors' stronger Conjecture says that any subset identity forces $7\\mid k+1$ or $30\\mid k+1$, and that the primitive (disjoint, minimal) identities are exactly four. These are found at $k+1=14$ (one identity) and at $k+1=30$ (three identities), for example $c_{30}(1)=c_{30}(10)\\,c_{30}(11)$. The authors state that this stronger conjecture implies the revised conjecture. Note that the stronger conjecture allows $7\\mid k+1$ with $k+1$ odd, so even $k$ would also need the parity condition. Numerical evidence: $k\\le 50$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"elementalcollision/leibniz-daemon PR 306 (merged, 2026-07-05): Kernel-attested disproof of Stanley's 1985 dimer conjecture at k=13 (Guo–Tao 2026) + Cycle 20"
+]
+},
+{
+"id": "2605.21961-02",
+"arxiv": "2605.21961",
+"date": "2026-05-21",
+"subject": "math.CO",
+"paper": "Excess Obstructions and Layer-Contained Certificates for the Hypergraph Nash--Williams--Tutte Conjecture",
+"label": "conj:critical",
+"posed_by": "Critical form",
+"statement": "Let $H$ be a finite labelled multihypergraph on a vertex set $V$ with $|V|=t$. Its hyperedge occurrences $e\\in E(H)$ are labelled subsets $e\\subseteq V$; parallel copies are allowed. Assume $|e|\\ge 2$; singletons contribute nothing. Define $\\rho(H)=\\sum_{e\\in E(H)}(|e|-1)$.\n\n**Weak partition connectivity.** $H$ is $k$-weakly-partition-connected ($k$-WPC) if, for every partition $\\mathcal P$ of $V$,\n$$\\sum_{e\\in E(H)}\\big(|\\{P\\in\\mathcal P: P\\cap e\\neq\\emptyset\\}|-1\\big)\\;\\ge\\;k(|\\mathcal P|-1).$$\nThis is the standard definition. The excerpt does not restate it, so this is assumed from the literature (Guo–Li–Shangguan–Tamo–Wootters).\n\n**Tree assignment.** A tree assignment of $H$ chooses, for each occurrence $e$, a spanning tree $F_e$ on the vertex set $e$. The resulting labelled multigraph is $G=\\biguplus_e F_e$. Each graph edge remembers its label $e$, so $|E(G)|=\\rho(H)$. Parallel edges in $G$ can only come from distinct labels.\n\n**Ordered $k$-tree decomposition.** An ordered $k$-tree decomposition of $G$ is an ordered partition $E(G)=E(T_0)\\dot\\cup\\cdots\\dot\\cup E(T_{k-1})$ in which every $T_i$ is a spanning tree of $V$ in the graphic-matroid sense. In particular, no $T_i$ contains two parallel edge occurrences.\n\n**Signature.** The signature of such a decomposition $\\mathcal T$ is the vector $\\mathrm{sig}_{\\mathcal T}\\in\\mathbb Z_{\\ge0}^{E(H)}$ given by\n$$\\mathrm{sig}_{\\mathcal T}(e)=\\sum_{i=0}^{k-1} i\\,|E(T_i)\\cap E(F_e)|.$$\n\n**Distinguishability.** $G$ is $k$-distinguishable if it has an ordered $k$-tree decomposition $\\mathcal T$ such that every ordered $k$-tree decomposition $\\mathcal T'$ of $G$ with $\\mathrm{sig}_{\\mathcal T'}=\\mathrm{sig}_{\\mathcal T}$ equals $\\mathcal T$.\n\n**Criticality.** $H$ is $k$-critical if $\\rho(H)=k(t-1)$.\n\n**Conjecture (critical form).** For all positive integers $t,k$: every $k$-critical, $k$-WPC labelled multihypergraph $H$ on $t$ vertices has a $k$-distinguishable tree assignment.\n\n**Remarks.**\n- The paper shows that at criticality every tree assignment admits some ordered $k$-tree decomposition. The open part is that some tree assignment has a decomposition whose signature fiber is a singleton.\n- The \"literal\" version without criticality is false, as the paper shows.\n- Possible ambiguity: whether this formulation, via signatures, faithfully reflects the original GLSTW conjecture. That conjecture is phrased in terms of a nonvanishing minor of an intersection matrix.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lizaixi01/paper-audit-desk issue 1777 (closed, 2026-12-10): formalise 2605.21961",
+"lizaixi01/paper-audit-desk issue 716 (closed, 2026-12-10): submit 2605.21961",
+"lizaixi01/paper-audit-desk issue 709 (closed, 2026-12-10): claim 2605.21961"
+]
+},
+{
+"id": "2605.12880-01",
+"arxiv": "2605.12880",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Temperley-Lieb Immanants of Ribbon Decomposition Matrices",
+"label": "conj:KL",
+"posed_by": null,
+"statement": "**Kazhdan–Lusztig immanants.** For $w\\in S_n$, the Kazhdan–Lusztig immanant (Rhoades–Skandera) is the polynomial in the entries of an $n\\times n$ matrix $x=(x_{ij})$\n$$\\operatorname{Imm}_w(x)=\\sum_{v\\ge w}(-1)^{\\ell(v)-\\ell(w)}P_{w_0v,\\,w_0w}(1)\\;x_{1,v(1)}\\cdots x_{n,v(n)},$$\nwhere $\\le$ is the Bruhat order, $P_{u,v}$ are the Kazhdan–Lusztig polynomials and $w_0$ is the longest permutation. These immanants are (essentially) the elements of Lusztig's dual canonical basis in the coordinate ring of $\\mathrm{Mat}_n$ that have degree 1 in each row and each column. For example, $\\operatorname{Imm}_{e}=\\det$.\n\n**Ribbon decomposition matrices** (Definition def:ribbon-mat of the paper; that text is **not** reproduced in the excerpt, so what follows is a reconstruction based on Hamel–Goulden and Lascoux–Pragacz). Let $R$ be an infinite ribbon, that is, a connected lattice path, infinite in both directions, with exactly one cell on each diagonal of content $c\\in\\mathbb Z$. $R$ fixes, for each content $c$, whether the next cell is to the right or above. A skew diagram $\\lambda/\\mu$ is *compatible* with $R$ if it admits a decomposition into disjoint ribbons $\\theta_1,\\dots,\\theta_n$, each a diagonal translate of a segment of $R$ (an \"outside\" decomposition in the sense of Hamel–Goulden, with all ribbons cut from the same $R$). The matrix is $A_{\\lambda/\\mu,R}=(s_{\\theta_i\\#\\theta_j})_{i,j=1}^n$, where $\\theta_i\\#\\theta_j$ is the segment of $R$ running from the initial content of $\\theta_j$ to the final content of $\\theta_i$. The conventions are $s_{\\varnothing}=1$ if the segment has length \"zero\" and $0$ if the length is negative. It satisfies $\\det A_{\\lambda/\\mu,R}=s_{\\lambda/\\mu}$. Special cases: Jacobi–Trudi (rows), dual Jacobi–Trudi (columns), Giambelli (hooks) and Lascoux–Pragacz.\n\n**Conjecture.** For every infinite ribbon $R$, every skew diagram $\\lambda/\\mu$ compatible with $R$ (with its decomposition into $n$ ribbons) and every $w\\in S_n$, the symmetric function $\\operatorname{Imm}_w(A_{\\lambda/\\mu,R})$ is Schur-positive, that is, a combination with integer coefficients $\\ge0$ of Schur functions $s_\\nu$.\n\nNotes: the paper proves the case in which $w$ corresponds to a Temperley–Lieb immanant ($w$ avoiding 321). The Jacobi–Trudi case follows from Haiman and Rhoades–Skandera. Ambiguity: without Definition def:ribbon-mat, the notion of compatibility and the order of rows and columns cannot be pinned down completely.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 357949 (open, 2026-12-25): [batch] 3 files including Finite tests for LLT cumulants and immanants, plus Erdős 813",
+"lefttosolve2/open-math-agents PR 292667 (open, 2026-12-14): [batch] 15 verified Lean 4 files: arxiv-2412.06557, arxiv-2106.11416, arxiv-2107.06974, arxiv-2502.00122 (+11 more)",
+"lefttosolve2/open-math-agents PR 59277 (merged, 2026-11-29): arxiv-2605.12880"
+]
+},
+{
+"id": "2605.10608-01",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "eq:adjmod",
+"posed_by": "see",
+"statement": "**Setup.** $J_\\lambda = J_\\lambda(x;\\alpha)$ is the integral-form Jack symmetric function. For a box $b=(i,j)$ of a partition $\\sigma$, let $a=\\arm_\\sigma(b)$ and $l=\\leg_\\sigma(b)$. The upper and lower $\\alpha$-hook lengths are\n$$h^{U}_\\sigma(b)=\\alpha(a+1)+l,\\qquad h^{L}_\\sigma(b)=\\alpha a+l+1,$$\nand $j_\\lambda=\\prod_{b\\in\\lambda}h^U_\\lambda(b)h^L_\\lambda(b)=\\langle J_\\lambda,J_\\lambda\\rangle_\\alpha$.\n\nThe Jack LR coefficients $g^\\lambda_{\\mu\\nu}(\\alpha)$ are defined by $J_\\mu J_\\nu=\\sum_\\lambda g^\\lambda_{\\mu\\nu}(\\alpha)J_\\lambda$. The paper's notation $g_{\\mu\\nu;\\lambda}(\\alpha)$ means the polynomial $\\langle J_\\mu J_\\nu,J_\\lambda\\rangle_\\alpha=g^\\lambda_{\\mu\\nu}(\\alpha)\\,j_\\lambda$. I checked this identification on the paper's example: $g_{21,21;321}=6\\alpha^4(1+2\\alpha)(2+\\alpha)(2+11\\alpha+2\\alpha^2)$.\n\n**Pivot.** Two triples $(\\mu_1,\\nu_1,\\lambda_1)$ and $(\\mu_2,\\nu_2,\\lambda_2)$ with $|\\lambda_i|=|\\mu_i|+|\\nu_i|$ are *adjacent by a pivot* if:\n- they agree in two of the three entries;\n- in the remaining entry, $\\sigma_1$ and $\\sigma_2$ are partitions of the same size that differ by moving one box;\n- there are boxes $b_1\\in\\sigma_1$ and $b_2\\in\\sigma_2$ with $h^U_{\\sigma_1}(b_1)=h^L_{\\sigma_2}(b_2)$ as polynomials in $\\alpha$.\n\nIn the intended case $b_1=b_2=b$, and $\\sigma_2$ comes from $\\sigma_1$ by removing the box at the end of $b$'s leg and adding a box at the end of $b$'s arm. Then $a_2=a_1+1$ and $l_2=l_1-1$. Example: $\\sigma_1=2211$, $\\sigma_2=321$, $b=(0,0)$, common hook $3+2\\alpha$.\n\n**Conjecture.** For any two triples adjacent by a pivot,\n$$g_{\\mu_1\\nu_1;\\lambda_1}(\\alpha)\\equiv g_{\\mu_2\\nu_2;\\lambda_2}(\\alpha)\\pmod{h^U_{\\sigma_1}(b_1)}.$$\nThat is, the linear polynomial $h^U_{\\sigma_1}(b_1)$ divides the difference. Equivalently, over $\\mathbb{Q}[\\alpha]$, the difference vanishes at $\\alpha=-l_1/(a_1+1)$.\n\n**Ambiguities, reported rather than resolved:**\n1. \"One of the pairs in the triples\" is not defined. My reading is that exactly one of $\\mu,\\nu,\\lambda$ changes by the pivot. The paper may instead pair the partitions differently.\n2. It is not stated whether $b_1$ and $b_2$ must be the same cell. The intended case seems to be the arm/leg pivot described above.\n3. Divisibility could mean in $\\mathbb{Q}[\\alpha]$ or in $\\mathbb{Z}[\\alpha]$. These differ when $\\gcd(a+1,l)>1$, because then the linear factor is not primitive.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-03",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "conj:generalstructure",
+"posed_by": "General Structure",
+"statement": "Let $\\alpha$ be an indeterminate. For a partition $\\lambda$ and a box $b=(i,j)\\in\\lambda$, let $a(b)=\\lambda_i-j$ (arm) and $l(b)=\\lambda'_j-i$ (leg). Define the upper and lower hook lengths\n$$h^{U}_\\lambda(b)=l(b)+\\alpha\\,(a(b)+1),\\qquad h^{L}_\\lambda(b)=l(b)+1+\\alpha\\,a(b).$$\n(Check: for the single box, $h^U=\\alpha$; for $\\lambda=1^2$ the hooks $h^U$ are $\\alpha$ and $1+\\alpha$.) Let $J_\\lambda$ be the integral-form Jack symmetric functions ($J_\\lambda = h^*$-normalised, e.g. $J_1=p_1$, $J_{1^2}=p_1^2-p_2$, $J_2=p_1^2+\\alpha p_2$), and define the Jack Littlewood–Richardson coefficients $g^\\lambda_{\\mu\\nu}(\\alpha)\\in\\mathbb{Q}(\\alpha)$ by $J_\\mu J_\\nu=\\sum_\\lambda g^\\lambda_{\\mu\\nu}(\\alpha)J_\\lambda$ (so $g^{1^2}_{1,1}=\\alpha/(1+\\alpha)$).\n\nA Stanley diagram $D\\in\\mathrm{StD}^\\lambda_{\\mu\\nu}$ is a choice $D_b\\in\\{U,L\\}$ for every box $b$ of each of $\\mu,\\nu,\\lambda$ (so there are $2^{|\\mu|+|\\nu|+|\\lambda|}$ diagrams). Its evaluation is the rational function\n$$[D]=\\frac{\\prod_{b\\in\\mu}h^{D_b}_\\mu(b)\\;\\prod_{b\\in\\nu}h^{D_b}_\\nu(b)}{\\prod_{b\\in\\lambda}h^{D_b}_\\lambda(b)}\\in\\mathbb{Q}(\\alpha).$$\nA Stanley sum is a formal $\\mathbb{Z}$-linear combination $\\sum_D c_D D$, with evaluation extended linearly.\n\nConjecture (General Structure, Mickler 2024). For every triple of partitions $\\mu,\\nu,\\lambda$ (presumably with $|\\lambda|=|\\mu|+|\\nu|$; for $g^\\lambda_{\\mu\\nu}=0$ the empty sum works trivially) there exist integers $c_D$, $D\\in\\mathrm{StD}^\\lambda_{\\mu\\nu}$, such that\n$$g^\\lambda_{\\mu\\nu}(\\alpha)=\\sum_{D\\in\\mathrm{StD}^\\lambda_{\\mu\\nu}}c_D\\,[D].$$\nEquivalently, multiplying by $j_\\lambda=\\prod_{b\\in\\lambda}h^U_\\lambda(b)h^L_\\lambda(b)$: the polynomial $j_\\lambda\\,g^\\lambda_{\\mu\\nu}(\\alpha)$ lies in the $\\mathbb{Z}$-span of the polynomials $\\prod_{\\mu}h^{D_b}\\prod_{\\nu}h^{D_b}\\prod_{\\lambda}h^{\\overline{D_b}}$ (where $\\overline{U}=L,\\overline{L}=U$).\n\nNotes/ambiguity: the exact hook conventions and the normalisation of $J$ are inferred from the paper's worked example $g^{1^2}_{1,1}=\\alpha/(1+\\alpha)$; the conjecture says nothing beyond existence (no positivity or uniqueness of the $c_D$). This generalises Stanley's conjecture (1989, C8.5) for the multiplicity-free case $c^\\lambda_{\\mu\\nu}=1$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-04",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "eq:bigequation",
+"posed_by": null,
+"statement": "Setup. For a partition $\\lambda$, let $J_\\lambda(x;\\alpha)$ be the integral-form Jack symmetric function. The Jack Littlewood–Richardson coefficients $g_{\\mu\\nu}^{\\lambda}(\\alpha)\\in\\mathbb{Q}(\\alpha)$ are defined by $J_\\mu J_\\nu=\\sum_\\lambda g_{\\mu\\nu}^{\\lambda}(\\alpha)\\,J_\\lambda$. Following Mickler (Stanley-sum framework, arXiv 2024 'Mickler:2024stanley'), each box $s$ of a diagram gets an upper hook $h^U_\\lambda(s)=\\alpha(\\mathrm{arm}(s)+1)+\\mathrm{leg}(s)$ or a lower hook $h^L_\\lambda(s)=\\alpha\\,\\mathrm{arm}(s)+\\mathrm{leg}(s)+1$. A 'Stanley sum' is a formal $\\mathbb{Z}$-linear combination $\\bm g_\\star=\\sum_{\\bm D} c_{\\bm D}\\,\\bm D$ of 'hook diagrams' $\\bm D$: each $\\bm D$ assigns U or L to every box of the triple of shapes $(\\mu,\\nu,\\lambda)=(21,21,321)$ (12 boxes in total) and is read as the rational function $\\prod_{s\\in\\mu}h^{\\bm D(s)}_\\mu(s)\\prod_{s\\in\\nu}h^{\\bm D(s)}_\\nu(s)/\\prod_{s\\in\\lambda}h^{\\bm D(s)}_\\lambda(s)$. The specific sum is equation (generalsolution) of the paper, with explicit integer coefficients $c_{\\bm D}$. Mickler also defines a '7-parameter window family' $\\mathcal W=\\{W\\}$ (equation (7paramwindowronly)). Each $W$ is a triple of partitions $(\\mu_W,\\nu_W,\\lambda_W)$ obtained by inflating the triple $(21,21,321)$ with 7 integer parameters. For $W$ one gets: an evaluation $[\\bm g_\\star]_W$, in which each formal box hook is replaced by the corresponding actual hook length (arm/leg in the larger shapes) of the selected box of $W$; and an explicit 'window factor' $F_W\\in\\mathbb{Q}(\\alpha)$.\n\nConjecture. For every $W\\in\\mathcal W$: $F_W\\,[\\bm g_\\star]_W=g_{\\mu_W\\nu_W}^{\\lambda_W}(\\alpha)$ as rational functions of $\\alpha$. In other words, $\\bm g_\\star$ is a 'Rule' for $\\bm g^{321}_{21,21}$.\n\nCAVEAT: The supplied text does not reproduce the explicit Stanley sum (only fragments of it), the parametrisation of the 7-parameter window family, or the window factor $F_W$. The statement therefore cannot be pinned down without the paper and its predecessor (Mickler 2024).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-05",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": null,
+"posed_by": "Jack Windowing",
+"statement": "Setting: Jack symmetric functions $J_\\lambda^{(\\alpha)}$ in the integral normalisation, with Jack Littlewood–Richardson coefficients $g_{\\mu\\nu}^{\\lambda}(\\alpha)$ defined by $J_\\mu J_\\nu = \\sum_\\lambda g_{\\mu\\nu}^\\lambda(\\alpha) J_\\lambda$. Following Mickler (earlier work on a Stanley-type conjecture), a \"rule\" $\\bm g_T$ for a triple $T=(\\mu,\\nu;\\lambda)$ is an expression of $g_{\\mu\\nu}^\\lambda(\\alpha)$ as a sum, over assignments of hook types, of products of (upper/lower) $\\alpha$-hook lengths of the boxes of $\\mu,\\nu,\\lambda$. Upper hook: $h^U_\\lambda(b)=\\alpha(\\mathrm{arm}(b)+1)+\\mathrm{leg}(b)$. Lower hook: $h^L_\\lambda(b)=\\alpha\\,\\mathrm{arm}(b)+\\mathrm{leg}(b)+1$. Each term has the shape (product of hooks over boxes of $\\mu$ and $\\nu$) / (product over boxes of $\\lambda$).\nA window $W=(\\mu_W,\\nu_W;\\lambda_W)$ of a root triple $T$ is a triple that reduces to $T$ through a sequence of three kinds of moves: King–Tollu–Toumazet factorisation of the triple, \"windowing\" of the pair $\\mu\\subset\\lambda$, and \"windowing\" of the pair $\\nu\\subset\\lambda$. This gives an inclusion of boxes $b\\in T\\mapsto b_W\\in W$. Example: for $T=(1,1;1^2)$ the window family is $W_{m,n}=(1^{m+1},(n+1);(n+1)1^{m+1})$.\nConjecture (Jack Windowing): for every window $W$ of $T$ there is a rule $\\bm g_T$ for $T$ from which a rule $\\bm g_W$ for $g_{\\mu_W\\nu_W}^{\\lambda_W}(\\alpha)$ can be built as follows. The boxes of $W$ outside the image of $T$ get a fixed, specific hook choice $\\mathcal F_W$ (independent of the summand). The boxes in the image of $T$ get the same hook types as in $\\bm g_T$, extended by linearity, with the hooks now computed in $W$. Symbolically, $\\bm g_W=\\mathcal F_W\\circ(\\bm g_T)_W$.\nAMBIGUITY: the text does not define precisely what a \"rule\" is, what the \"windowing\" move is, or how $\\mathcal F_W$ is chosen (\"a specific choice of hooks\"). The statement relies on definitions from an earlier paper (Mickler 2024) that are not reproduced here. As given, it is a heuristic, existence-type statement and is not fully formalised.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-06",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": null,
+"posed_by": "Stanley1989",
+"statement": "Setting (Mickler, \"Hidden Structure of Jack Littlewood–Richardson Coefficients\"). Let $J_\\lambda(x;\\alpha)$ be the integral-form Jack symmetric functions, and define the Jack LR coefficients by $J_\\mu J_\\nu=\\sum_\\lambda g^\\lambda_{\\mu\\nu}(\\alpha)J_\\lambda$. Stanley (1989) conjectured that each $g^\\lambda_{\\mu\\nu}(\\alpha)$ is a polynomial in $\\alpha$ with nonnegative integer coefficients.\n\nThe paper defines a \"Stanley sum\" polynomial $\\mathbf G_\\star(\\ell,\\beta)$. It is a sum of 26 \"Stanley diagrams\" attached to the triple $(\\mu,\\nu,\\lambda)=(21,21,321)$, and it is a function of hook variables $\\ell_v$ indexed by the 10 vertices $v\\in\\{a_1,a_2,a_3,b_1,b_2,b_3,c_2,c_3,c_4,c_5\\}$ of a Petersen graph, together with $\\beta$. **The explicit formula for $\\mathbf G_\\star$ is not given in the excerpt.** Define $\\phi$ by\n$\\ell_{a_1}=2(1+x_1)+\\beta,\\ \\ell_{a_3}=2(1+x_2)+\\beta,\\ \\ell_{b_1}=2(1+x_3)+\\beta,\\ \\ell_{b_3}=2(1+x_4)+\\beta,\\ \\ell_{c_3}=2(1+x_5)+\\beta$,\n$\\ell_{b_2}=\\ell_{b_1}+\\ell_{b_3}+\\ell_{c_3}$, $\\ell_{a_2}=\\ell_{a_1}+\\ell_{a_3}+\\ell_{c_3}$, $\\ell_{c_2}=-(\\ell_{a_1}+\\ell_{b_1}+\\ell_{c_3})$, $\\ell_{c_5}=-(\\ell_{a_3}+\\ell_{b_3}+\\ell_{c_3})$, $\\ell_{c_4}=-(\\ell_{a_1}+\\ell_{a_3}+\\ell_{b_1}+\\ell_{b_3}+\\ell_{c_3})$.\nWith $\\beta=\\alpha-1$, substitute $x_1=m_1+n_1\\alpha$, $x_2=m_2+n_2\\alpha$, $x_3=m_3$, $x_4=r_2+n_4\\alpha$, $x_5=r_1$.\n\n**Conjecture.** For every $(m_1,m_2,m_3,n_1,n_2,n_4,r_1,r_2)\\in\\mathbb Z_{\\ge0}^8$ with $r_2n_4=0$, the expression $g:=-\\mathbf G_\\star(\\phi(m,n,r),\\alpha-1)$ is a polynomial in $\\alpha$ with nonnegative coefficients. Implicitly, it is also conjectured to equal the Jack LR coefficient $g^\\lambda_{\\mu\\nu}(\\alpha)$ for the corresponding family of triples of partitions, whose hook lengths are the parametrised values $\\ell_v$.\n\nRemark on ambiguity: the paper's Observation states that $-\\mathbf G_\\star(\\phi(x),\\alpha-1)$ already has nonnegative coefficients as a polynomial in $x$ and $\\alpha$. The substitution above has nonnegative coefficients, so the literal nonnegativity statement follows directly from that Observation. The author says the genuinely open part is that $\\mathbf G_\\star$ equals the Jack LR coefficients for this family. The text does not make clear which statement is meant as the conjecture, nor what role the condition $r_2n_4=0$ plays.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-07",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": null,
+"posed_by": null,
+"statement": "Setting (from Mickler, \"Hidden Structure of Jack Littlewood–Richardson Coefficients\"): for the partition triple $(\\mu,\\nu,\\lambda)=((2,1),(2,1),(3,2,1))$ the paper defines a polynomial $F(\\ell,\\beta)$ (written $\\bigstanleypoly$ or $F$), the \"Stanley sum\" of 26 Stanley diagrams. It is a function of hook-type variables $\\ell_v$ indexed by the vertices $v$ of a Petersen-graph-like structure $V_{\\mathrm{Pet}}$ (vertices $a_1,a_2,a_3,b_1,b_2,b_3,c_2,c_3,c_4,c_5$) and of a parameter $\\beta=\\alpha-1$. Conjecturally, $-F$ specialises to the Jack LR coefficient $g^{\\lambda}_{\\mu\\nu}(\\alpha)$. **The excerpt does not give the explicit definition of $F$.** It depends on the paper's Stanley diagrams and hook-space construction.\n\nParametrisation: introduce variables $y_1,\\dots,y_5$ and set\n$\\ell_{a_1}=y_1+\\beta$, $\\ell_{a_3}=y_2+\\beta$, $\\ell_{b_1}=y_3+\\beta$, $\\ell_{b_3}=y_4+\\beta$, $\\ell_{c_3}=y_5+\\beta$. The remaining coordinates are determined linearly:\n- $\\ell_{b_2}=\\ell_{b_1}+\\ell_{b_3}+\\ell_{c_3}$\n- $\\ell_{a_2}=\\ell_{a_1}+\\ell_{a_3}+\\ell_{c_3}$\n- $\\ell_{c_2}=-(\\ell_{a_1}+\\ell_{b_1}+\\ell_{c_3})$\n- $\\ell_{c_5}=-(\\ell_{a_3}+\\ell_{b_3}+\\ell_{c_3})$\n- $\\ell_{c_4}=-(\\ell_{a_1}+\\ell_{a_3}+\\ell_{b_1}+\\ell_{b_3}+\\ell_{c_3})$\n\nCall this map $\\phi(y)$.\n\nConjecture: $\\rho(y,\\beta):=-F(\\phi(y),\\beta)$ is a homogeneous polynomial in $(y_1,\\dots,y_5,\\beta)$ whose coefficients are all non-negative, and its degree in $\\beta$ is 7. The total degree is presumably 10, by analogy with the companion observation.\n\nAmbiguity: the statement depends entirely on the definition of $F$ in the paper, which is not reproduced here. Also, \"non-negative coefficients\" presumably refers to the monomial expansion in $y_i,\\beta$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-08",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "conj:adjacency",
+"posed_by": "To appear in",
+"statement": "Setting. For partitions $\\mu,\\nu,\\lambda$ with $|\\lambda|=|\\mu|+|\\nu|$, let $g_{\\mu\\nu}^{\\lambda}(\\alpha)$ be the Jack Littlewood–Richardson coefficient in the integral ($J$) normalization: $J_\\mu J_\\nu=\\sum_\\lambda g_{\\mu\\nu}^{\\lambda}(\\alpha)J_\\lambda$. For a cell $s$ of $\\lambda$, the upper and lower hook lengths are $h^{U}_\\lambda(s)=\\alpha\\,a_\\lambda(s)+l_\\lambda(s)+1$ and $h^{L}_\\lambda(s)=\\alpha(a_\\lambda(s)+1)+l_\\lambda(s)$ (or the convention with the roles of arm and leg swapped, as the paper uses; in the example $h^{L}_{321}(c_4)=3+2\\alpha$). The author claims that each $g_{\\mu\\nu}^{\\lambda}(\\alpha)$ is a specialization of a multivariate polynomial $\\boldsymbol g_{\\mu\\nu;\\lambda}$ living on a ring $\\mathrm{StDR}_{\\mu\\nu}^{\\lambda}(\\mathcal W)$ generated by formal hook variables $\\boldsymbol h^{U}_{\\sigma}(s),\\boldsymbol h^{L}_{\\sigma}(s)$ indexed by a 'window family' $\\mathcal W$.\n\nConjecture (Mickler, 'adjacency'). Let $(\\mu_1,\\nu_1,\\lambda_1)$ and $(\\mu_2,\\nu_2,\\lambda_2)$ be adjacent triples of partitions corresponding to a pivot at a cell $b$. Then there is a family of hook correspondences $\\tilde\\psi$ between window families $\\mathcal W'$ (for the first triple) and $\\mathcal W$ (for the second) inducing a ring map\n$$\\{\\tilde\\psi\\}:\\ \\mathrm{StDR}_{\\mu_1\\nu_1}^{\\lambda_1}(\\mathcal W')/\\{\\boldsymbol h^{U}_b\\}\\ \\to\\ \\mathrm{StDR}_{\\mu_2\\nu_2}^{\\lambda_2}(\\mathcal W)/\\{\\boldsymbol h^{L}_{b'}\\}$$\nunder which $\\boldsymbol g_{\\mu_1\\nu_1;\\lambda_1}\\bmod \\boldsymbol h^{A}_{\\sigma_1}(b)\\ \\mapsto\\ \\boldsymbol g_{\\mu_2\\nu_2;\\lambda_2}\\bmod \\boldsymbol h^{A}_{\\sigma_2}(b)$.\n\nMain known example: $(21,21,2211)\\to(21,21,321)$ with $b=(0,0)$, where $g_{21,21}^{321}-g_{21,21}^{2211}=2\\alpha^4(1+2\\alpha)(3+2\\alpha)(\\alpha^2+6\\alpha-4)$ is divisible by $h^{L}_{321}(b)=3+2\\alpha$. Its scalar consequence (a separate conjecture in the paper) says: for adjacent triples, $g_{\\mu_1\\nu_1}^{\\lambda_1}(\\alpha)\\equiv g_{\\mu_2\\nu_2}^{\\lambda_2}(\\alpha)$ modulo the shared hook-length polynomial.\n\nAMBIGUITY: the notions 'adjacent triples / pivot at $b$', 'window family', 'hook correspondence', the ring $\\mathrm{StDR}$, the multivariate polynomials $\\boldsymbol g$, the labels $\\sigma_i$, $A\\in\\{U,L\\}$ and the relation between $b$ and $b'$ are not defined in the supplied text (they are deferred to a forthcoming paper, Mickler2026b). So the statement cannot be pinned down exactly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-09",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "conj:congruence",
+"posed_by": null,
+"statement": "**Setup.** Let $J_\\lambda = J_\\lambda(x;\\alpha)$ be the integral-form Jack symmetric functions. Use the Jack scalar product $\\langle p_\\rho,p_\\sigma\\rangle_\\alpha=\\delta_{\\rho\\sigma}z_\\rho\\alpha^{\\ell(\\rho)}$. Following Stanley, define the Jack LR coefficients by\n$$g_{\\mu\\nu;\\lambda}(\\alpha)=\\langle J_\\mu J_\\nu, J_\\lambda\\rangle_\\alpha \\qquad(|\\lambda|=|\\mu|+|\\nu|).$$\nThese are polynomials in $\\alpha$; for example, $g_{21,21;321}=6\\alpha^4(1+2\\alpha)(2+\\alpha)(2+11\\alpha+2\\alpha^2)$ and $g_{21,21;2211}=4\\alpha^4(1+2\\alpha)^2(3+\\alpha)(4+\\alpha)$. The normalization is inferred from these examples; the excerpt does not define $g$ explicitly.\n\nFor a box $b$ of a partition $\\sigma$ with arm $a=a_\\sigma(b)$ and leg $l=l_\\sigma(b)$, the hooks are:\n- upper hook: $h^U_\\sigma(b)=l+\\alpha(a+1)$;\n- lower hook: $h^L_\\sigma(b)=l+1+\\alpha a$.\n\n**Pivot.** Two triples $(\\mu_1,\\nu_1,\\lambda_1)$ and $(\\mu_2,\\nu_2,\\lambda_2)$ differ by a pivot if they agree in two of the three positions. In the remaining position, $\\sigma_1$ and $\\sigma_2$ are partitions of the same size with a common box $b$ such that $\\sigma_2$ is obtained from $\\sigma_1$ by removing the last box of the leg of $b$ and adding a box at the end of the arm of $b$. Then $a_{\\sigma_2}(b)=a_{\\sigma_1}(b)+1$ and $l_{\\sigma_2}(b)=l_{\\sigma_1}(b)-1$, so\n$$h^U_{\\sigma_1}(b)=h^L_{\\sigma_2}(b).$$\nExamples: $2211\\to321$ and $332111\\to43211$, both at $b=(0,0)$.\n\nThe paper describes a pivot only informally, as \"a single box move with $h^U_{\\sigma_1}(b_1)=h^L_{\\sigma_2}(b_2)$\". It does not say whether more general moves, or $b_1\\neq b_2$, are allowed. The reading above is the one consistent with all the examples given.\n\n**Conjecture (Mickler).** For any two triples related by a pivot,\n$$g_{\\mu_1\\nu_1;\\lambda_1}(\\alpha)\\equiv g_{\\mu_2\\nu_2;\\lambda_2}(\\alpha)\\pmod{h^U_{\\sigma_1}(b)}$$\nin $\\mathbb{Q}[\\alpha]$. Equivalently, both coefficients take the same value at $\\alpha=-l_{\\sigma_1}(b)/(a_{\\sigma_1}(b)+1)$.\n\nThe excerpt does not say whether triples where one of the coefficients is $0$ (for example $\\mu\\not\\subseteq\\lambda$) are included.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-10",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": null,
+"posed_by": null,
+"statement": "**Note:** the source statement only says \"Conjecture (conj:congruence) holds for shifted Jack LR coefficients\". The text of conj:congruence is not in the excerpt. The version below is reconstructed from the abstract and the worked examples. In particular, the exact definition of \"adjacent/pivot\" and whether pivots in $\\nu$ are allowed are inferred, not quoted.\n\n**Setup.** Let $\\alpha$ be a formal parameter. Let $J^{\\#}_\\lambda(\\alpha)$ be the shifted (interpolation) Jack functions in the integral normalisation, i.e. with top-degree homogeneous component the integral-form Jack function $J_\\lambda(\\alpha)$ (as in Alexandersson–Féray 2019). The shifted Jack LR coefficients $g_{\\mu\\nu;\\lambda}(\\alpha)\\in\\mathbb{Q}(\\alpha)$ are defined by\n$$J^{\\#}_\\mu J^{\\#}_\\nu=\\sum_{|\\lambda|\\le|\\mu|+|\\nu|} g_{\\mu\\nu;\\lambda}\\,J^{\\#}_\\lambda.$$\nThey are known to lie in $\\mathbb{Z}[\\alpha,\\alpha^{-1}]$, and negative powers of $\\alpha$ can occur.\n\n**Hooks.** For a box $b=(i,j)$ of a partition $\\kappa$, let $a=\\arm_\\kappa(b)$ and $l=\\leg_\\kappa(b)$. Define the lower hook $h^{L}_\\kappa(b)=(l+1)+\\alpha a$ and the upper hook $h^{U}_\\kappa(b)=l+\\alpha(a+1)$. Check against the paper: for $\\kappa=43211$ and $b=(1,1)$ this gives $h^L=5+3\\alpha$.\n\n**Pivot (adjacency).** Let $b=(i,j)\\in\\kappa$ with $a\\ge1$. Let $\\kappa'$ be obtained by removing the last box $(i,\\kappa_i)$ of the arm of $b$ and adding the box $(\\kappa'_j+1,\\,j)$ directly below the end of the leg of $b$. Here $\\kappa'_j$ is the length of column $j$ of $\\kappa$. We require that $\\kappa'$ is again a partition. Then $h^{L}_\\kappa(b)=h^{U}_{\\kappa'}(b)$; this is the \"shared hook\". Examples: $43211\\to332111$ at $b=(1,1)$, $321\\to2211$ at $b=(1,1)$, and $4331\\to4322$ at $b=(3,2)$.\n\n**Conjecture.**\n- For partitions $\\mu,\\nu,\\lambda$ and a pivot $\\lambda\\to\\lambda'$ at a box $b$, the polynomial $h^{L}_\\lambda(b)=(l+1)+\\alpha a$ divides $g_{\\mu\\nu;\\lambda}(\\alpha)-g_{\\mu\\nu;\\lambda'}(\\alpha)$ in $\\mathbb{Q}[\\alpha,\\alpha^{-1}]$. Presumably this holds even in $\\mathbb{Z}[\\alpha,\\alpha^{-1}]$.\n- The same holds for a pivot $\\mu\\to\\mu'$ at $b$: $h^{L}_\\mu(b)$ divides $g_{\\mu\\nu;\\lambda}-g_{\\mu'\\nu;\\lambda}$. By symmetry the same presumably holds for pivots in $\\nu$.\n\n**Ambiguities.**\n- The exact formulation of conj:congruence is not given.\n- It is unclear whether the conjecture includes all pivots or only some, and whether coefficients equal to zero count.\n- It is unclear whether the shifted case requires $|\\lambda|=|\\lambda'|$; the pivot preserves the size, so this is automatic.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.10608-11",
+"arxiv": "2605.10608",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+"label": "eq:macadjmod2",
+"posed_by": null,
+"statement": "Setup. For a partition $\\lambda$ let $J_\\lambda(q,t)$ be the integral form of the Macdonald symmetric function, $J_\\lambda = c_\\lambda(q,t) P_\\lambda(q,t)$ with $c_\\lambda=\\prod_{b\\in\\lambda}(1-q^{\\mathrm{arm}_\\lambda(b)}t^{\\mathrm{leg}_\\lambda(b)+1})$. Let $\\langle\\cdot,\\cdot\\rangle_{q,t}$ be the Macdonald scalar product, $\\langle p_\\rho,p_\\sigma\\rangle_{q,t}=\\delta_{\\rho\\sigma}z_\\rho\\prod_i\\frac{1-q^{\\rho_i}}{1-t^{\\rho_i}}$, and write $\\langle J_\\lambda\\rangle^2_{q,t}=\\langle J_\\lambda,J_\\lambda\\rangle_{q,t}$. Define the Macdonald LR coefficients by $J_\\mu J_\\nu=\\sum_\\lambda g^{\\lambda}_{\\mu\\nu}(q,t)J_\\lambda$, set $g_{\\mu\\nu;\\lambda}(q,t)=g^{\\lambda}_{\\mu\\nu}(q,t)\\langle J_\\lambda\\rangle^2_{q,t}$, and define the modified coefficients\n$$\\tilde g_{\\mu\\nu;\\lambda}(q,t)=t^{n(\\mu)+n(\\nu)-n(\\lambda)}\\,g_{\\mu\\nu;\\lambda}(q,t^{-1}),\\qquad n(\\lambda)=\\sum_i (i-1)\\lambda_i .$$\nHook lengths: $h^{L}_\\mu(b)=1-q^{\\mathrm{arm}_\\mu(b)}t^{1+\\mathrm{leg}_\\mu(b)}$ and, presumably, $h^{U}_\\mu(b)=1-q^{1+\\mathrm{arm}_\\mu(b)}t^{\\mathrm{leg}_\\mu(b)}$.\n\nConjecture (Mickler). Let $(\\mu_1,\\nu_1,\\lambda_1)$ and $(\\mu_2,\\nu_2,\\lambda_2)$ be two triples with $|\\mu_i|+|\\nu_i|=|\\lambda_i|$ that are related by a \"pivot\": in exactly one of the three positions, the partitions $\\sigma_1$ and $\\sigma_2$ differ by moving a single box, and the other two entries are the same. The pivot comes with boxes $b_1\\in\\sigma_1$ and $b_2\\in\\sigma_2$ whose hooks agree: $h^{U}_{\\sigma_1}(b_1)=h^{L}_{\\sigma_2}(b_2)=1-q^{y}t^{x}$. If $x\\neq y$, then\n$$\\lim_{q\\to s^{x},\\ t\\to s^{-y}}\\frac{\\tilde g_{\\mu_1\\nu_1;\\lambda_1}(q,t^{-1})}{\\tilde g_{\\mu_2\\nu_2;\\lambda_2}(q,t^{-1})}\\in\\mathbb{Q}^{\\times},$$\ni.e. after substituting $q=s^x$, $t=s^{-y}$ (so the common hook vanishes) in the rational functions $\\tilde g(q,t^{-1})$ of $(q,t)$, the ratio is a nonzero rational constant independent of $s$. The author expects that with the right normalisation the constant is $1$. In the paper's example, $\\tilde g_{21,21;321}$ and $\\tilde g_{21,21;2211}$ with pivot hook $1-q^2t^3$ coincide at $q=s^3$, $t=s^{-2}$.\n\nAmbiguities. (i) The source does not define \"pivot / single box move\" or the pairing of $b_1,b_2$ precisely; this refers to an adjacency in the Young graph defined elsewhere in the paper. (ii) It is unclear which of $\\sigma_1,\\sigma_2$ carries the U hook and which the L hook. (iii) The source mixes the notations $\\tilde g(q,t)$ and $\\tilde g(q,t^{-1})$ when evaluating. (iv) It writes \"$P_\\mu$ the integral Macdonald functions\" while using $J_\\mu$. (v) It is not stated whether $\\lambda$ ranges over all partitions or o",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291796 (open, 2026-12-14): [batch] 18 verified Lean 4 files: erdos-460, arxiv-2004.00516, Erdos365.erdos_365.parts.ii, arxiv-1901.05915 (+14 more)",
+"lefttosolve2/open-math-agents PR 55220 (merged, 2026-11-29): arxiv-2605.10608"
+]
+},
+{
+"id": "2605.11137-01",
+"arxiv": "2605.11137",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "The alternating compositions of weighted differential operators yield the weights' Wronskian with which constant?",
+"label": "conj:valuation",
+"posed_by": null,
+"statement": "Fix an integer $p\\ge1$, put $N=2p$, and consider $N$ differential operators $A_j=w_j(x)\\,\\partial_x^{p}$ ($j=1,\\dots,N$) on the line, with smooth coefficients $w_j$. Their alternated composition (standard polynomial)\n$$s_N(A_1,\\dots,A_N)=\\sum_{\\sigma\\in S_N}\\operatorname{sgn}(\\sigma)\\,A_{\\sigma(1)}\\circ A_{\\sigma(2)}\\circ\\cdots\\circ A_{\\sigma(N)}$$\nis again a differential operator of order $p$, and (according to the paper) it is equal to $\\mathrm{const}(p)\\cdot\\mathrm{Wronsk}(w_1,\\dots,w_N)\\,\\partial_x^{p}$, where $\\mathrm{const}(p)\\in\\mathbb Z$ depends only on $p$. Normalization: there is no factor $1/N!$, so $p=1$ gives the Lie bracket and $\\mathrm{const}(1)=1$. Known values are $\\mathrm{const}(2)=2$ and $\\mathrm{const}(3)=90$, and the sequence is OEIS A392714. Equivalently, take $w_j=x^{j-1}$. Then $\\mathrm{Wronsk}=W=\\prod_{k=0}^{N-1}k!$, and the paper's closed form reads $\\mathrm{const}(p)\\,W=\\sum_{\\sigma\\in\\Phi_p}(-1)^{\\sigma}\\prod_{k=1}^{N-1}E_k(\\sigma)^{\\underline p}$. Here $E_k(\\sigma)$ are the intermediate exponents in the composition, and the paper shows $p\\le E_k<p^2$. The excerpt does not reproduce the exact definition of $\\Phi_p$ and $E_k$, so these should be reconstructed by applying the composition to monomials.\n\nConjecture: for every prime $p$, $v_p(\\mathrm{const}(p))=p-1$.\n\nThe paper proves $v_p(\\mathrm{const}(p))\\ge p-1$ for every prime $p$, and the equality has been checked computationally for the primes $p\\le13$. What remains to show is that $p\\nmid \\mathrm{const}(p)/p^{p-1}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing PR 6669 (merged, 2026-09-09): docs: record blocked A392714 sign-reversing involution probe",
+"bguanmath/ArXiv_MathNT issue 465 (open, 2026-12-21): Latest Papers - December 22, 2026",
+"the-omega-institute/trureturing issue 14723 (closed, 2026-10-09): Preregister: prove Shah–Kiselev Conjecture 3.1 (arXiv:2610.08636): |Φ_p|/(2p−2)! → 1 from above",
+"bguanmath/ArXiv_MathNT issue 415 (open, 2026-10-07): Latest Papers - October 08, 2026"
+]
+},
+{
+"id": "2604.27868-02",
+"arxiv": "2604.27868",
+"date": "2026-04-30",
+"subject": "math.CO",
+"paper": "Irreducible Ferrers diagrams in the Etzion-Silberstein conjecture",
+"label": "conj: product triangles",
+"posed_by": null,
+"statement": "Context: For a finite field $\\mathbb F$, a Ferrers diagram $\\mathcal D$ and an integer $d$, a maximum Ferrers diagram (MFD) code is a linear rank-metric code supported on $\\mathcal D$ with minimum rank distance $d$ that attains the Etzion–Silberstein dimension bound. For fixed $d$, a pair $(\\mathcal D,d)$ reduces to $(\\mathcal D',d)$ if an MFD code for $(\\mathcal D,d)$ can be obtained from one for $(\\mathcal D',d)$ by shortening or inclusion; non-reducible diagrams are called irreducible. The main theorem of Beeloo-Sauerbier Couvée–Neri states that, for each $d\\ge 3$, irreducible diagrams for distance $d$ correspond exactly to the integer points of a polytope $\\mathfrak P_d\\subset\\mathbb R^{2d-3}$. This polytope is defined by an explicit system of linear inequalities (equation (eq:lpoly_d) in the paper), and it is proved to be integral, with $\\dim\\mathfrak P_d = 2d-4$.\n\nConjecture: For every $d\\ge 3$, $\\mathfrak P_d$ is combinatorially equivalent to $\\Delta_2^{\\,d-2}$, the Cartesian product of $d-2$ triangles. In other words, the face lattice of $\\mathfrak P_d$ is isomorphic to the face lattice of $\\Delta_2^{d-2}$. In particular, its $f$-vector is the coefficient vector of $(3+3x+x^2)^{d-2}$.\n\nKnown evidence: the paper verifies the conjecture by computer for $d\\le 7$, with $f$-vectors (3,3,1), (9,18,15,6,1), (27,81,108,81,36,9,1), and so on.\n\nWARNING (not self-contained): the defining inequality system (eq:lpoly_d) of $\\mathfrak P_d$ is not reproduced in the given excerpt. The precise statement therefore depends on the paper, and the excerpt alone does not determine it.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"errorcorrectionzoo/eczoo_data PR 490 (merged, 2026-12-03): ferrers_diagram (arXiv:2608.08478)"
+]
+},
+{
+"id": "2604.22341-01",
+"arxiv": "2604.22341",
+"date": "2026-04-24",
+"subject": "math.CO",
+"paper": "Stacking and clearing in graph pebbling",
+"label": "conj:tree-equality",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. A configuration is a function $c:V(G)\\to\\mathbb{Z}_{\\ge 0}$, with size $\\|c\\|=\\sum_v c(v)$. A pebbling step along an edge $uv$ (in either direction) with $c(u)\\ge 2$ removes two pebbles from $u$ and adds one pebble to $v$. A configuration $c$ is stackable (at $r$) if some finite sequence of pebbling steps transforms $c$ into a configuration whose support is contained in a single vertex (namely $\\{r\\}$). $\\operatorname{stack}(G)$ is the least integer $t$ such that every configuration with $t$ pebbles is stackable. (It is not stated in the excerpt whether this means 'exactly $t$' or 'at least $t$' pebbles; monotonicity in $t$ is not obvious.)\n\nFor a tree $T$ and $r\\in V(T)$, let $d(r,v)$ denote distance and $\\deg(v)$ the degree in $T$. The paper defines\n$$\\sigma_T(r)=\\square\\{\\deg(v)\\cdot 2^{d(r,v)} : v\\in V(T),\\ v=r \\text{ or } \\deg(v)>1\\}+1,$$\nwhere the operator $\\square$ is cut off in the excerpt (from the proof of the preceding theorem, which processes support vertices one by one, each costing $\\deg(s)2^{d(r,s)}$ pebbles, it is most likely a sum $\\sum$, but this is not certain), and a quantity $\\operatorname{leaf}(r)$ whose definition is NOT included in the excerpt. Put $\\operatorname{estim}(T)=\\max\\{\\sigma_T(r)+\\operatorname{leaf}(r) : r\\in V(T)\\}$.\n\nConjecture: for every finite tree $T$, $\\operatorname{stack}(T)=\\operatorname{estim}(T)$.\n\n(Context: the paper proves $\\operatorname{stack}(P_n)=2^n-1$. It shows $\\operatorname{stack}(T)\\le\\operatorname{estim}(T)$ only under the unproved 'Almost Stacked Hypothesis' (ASH). The authors checked the equality by computer for all trees with at most 7 vertices. The precise definitions of $\\sigma$ and $\\operatorname{leaf}$ must be taken from the paper.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22998 (open, 2026-10-28): Open problem (preregistration): refute Csernák–Soukup Hypothesis 3.2(1), the Almost Stacked least-exact-size threshold (arXiv:2610.09650)"
+]
+},
+{
+"id": "2608.12207-02",
+"arxiv": "2608.12207",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "The Hajnal-Szemerédi theorem in digraphs revisited",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on $n$ vertices and $k\\ge 1$ an integer. An \\emph{equitable $k$-coloring} of $G$ is a proper vertex coloring $f:V(G)\\to\\{1,\\dots,k\\}$ such that the color classes $f^{-1}(i)$ satisfy $\\bigl||f^{-1}(i)|-|f^{-1}(j)|\\bigr|\\le 1$ for all $i,j$. Kierstead and Kostochka proved the Ore-type Hajnal–Szemerédi theorem: if $d_G(x)+d_G(y)\\le 2k-1$ for every edge $xy\\in E(G)$, then $G$ has an equitable $k$-coloring. (This generalizes Hajnal–Szemerédi: $\\Delta(G)\\le k-1$ implies an equitable $k$-coloring, and for that case Kierstead–Kostochka–Mydlarz–Szemerédi gave an $O(kn^2)$ algorithm.)\n\nConjecture (Kierstead–Kostochka–Xiang, Conjecture 1 of [KKX]): There is an algorithm that, given any positive integer $k$ and any $n$-vertex graph $G$ with $d_G(x)+d_G(y)\\le 2k-1$ for all $xy\\in E(G)$, outputs an equitable $k$-coloring of $G$ in time polynomial in $n$ (uniformly in $k$; one may assume $k\\le n$, since for $k>n$ the problem is trivial).\n\nNote: this is an algorithmic statement; the existence of the coloring is already a theorem. The paper shows that the digraph analogues (equitable acyclic colorings) would become polynomial-time constructible if this graph conjecture holds.",
+"trackers": [
+"VibeMathed: Treglown's equitable acyclic colouring conjecture (resolved) https://vibemathed.com"
+]
+}
+]

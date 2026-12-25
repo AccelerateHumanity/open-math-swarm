@@ -1,0 +1,202 @@
+[
+{
+"id": "2608.25240-02",
+"arxiv": "2608.25240",
+"date": "2026-08-25",
+"subject": "math.CO",
+"paper": "Connectivity keeping paths in digraphs",
+"label": "conj:arc-deletion",
+"posed_by": null,
+"statement": "Conventions: a digraph $D$ is finite, with no loops and no parallel arcs; opposite arcs $uv, vu$ (2-cycles) are allowed. $\\delta^0(D)=\\min\\{\\delta^+(D),\\delta^-(D)\\}$ is the minimum semidegree. $D$ is $k$-strong if $|V(D)|\\ge k+1$ and $D-S$ is strongly connected for every $S\\subseteq V(D)$ with $|S|<k$. A dipath of order $m$ is a directed path $v_1v_2\\cdots v_m$ on $m$ distinct vertices, and $A(P)$ is its set of $m-1$ arcs. $D-A(P)$ is the spanning subdigraph obtained by deleting these arcs (all vertices are kept).\n\nConjecture (Chu–Park–Ryu 2026). Let $k\\ge1$ and $m\\ge2$ be integers. Every $k$-strong digraph $D$ with $\\delta^0(D)\\ge\\max\\{k+1,m-1\\}$ contains a dipath $P$ of order $m$ such that $D-A(P)$ is $k$-strong.\n\nKnown: the case $m=2$ follows from Mader (1985), and the case $k=1$ (all $m\\ge2$) is proved in the paper. The bound is sharp: $\\overleftrightarrow{K}_{k+1}$ shows this for $m\\le k+1$, and $\\overleftrightarrow{K}_{m-1}$ for $m\\ge k+2$. The open cases are $k\\ge2$, $m\\ge3$. The paper does not state the simplicity convention explicitly; the standard one (no loops or parallel arcs) is assumed here."
+},
+{
+"id": "2608.23647-01",
+"arxiv": "2608.23647",
+"date": "2026-08-24",
+"subject": "math.CO",
+"paper": "A nowhere-zero point for several linear mappings simultaneously",
+"label": "conj:prime-field",
+"posed_by": "Moghaddamzadeh, prime-field form",
+"statement": "Let $M$ be a finite loopless matroid of rank $n$ on ground set $E(M)$, with rank function $\\mathrm{rk}_M$. Let $\\mathrm{si}(M)$ be its simplification (delete parallel copies). Define $a(M)$ as the least number of independent sets of $\\mathrm{si}(M)$ whose union is $E(\\mathrm{si}(M))$ (with $a(M)=0$ if $M$ is empty); by Edmonds' matroid-partition theorem, for nonempty $M$,\n$$a(M)=\\max_{\\varnothing\\ne A\\subseteq E(\\mathrm{si}(M))}\\left\\lceil \\frac{|A|}{\\mathrm{rk}_{\\mathrm{si}(M)}(A)}\\right\\rceil .$$\nThe characteristic polynomial is $\\chi_M(t)=\\sum_{A\\subseteq E(M)}(-1)^{|A|}t^{\\,n-\\mathrm{rk}_M(A)}$.\n\nConjecture (M. J. Moghaddamzadeh, unpublished; prime-field form). Let $p$ be a prime and let $M$ be loopless and representable over $\\mathbb F_p$. If $p>2a(M)-1$, then $\\chi_M(p)>0$.\n\nEquivalent form (finite-field method): let $p$ be prime and let $a\\ge 0$ be an integer with $p\\ge 2a$ (equivalently $p>2a-1$). If nonzero vectors $v_e\\in\\mathbb F_p^n$ ($e\\in E$) span $\\mathbb F_p^n$ and the set of distinct projective points $\\{[v_e]\\}$ can be partitioned into at most $a$ linearly independent sets, then there is a linear functional $\\varphi\\in(\\mathbb F_p^n)^*$ with $\\varphi(v_e)\\ne0$ for all $e\\in E$. Equivalently: for every prime $p$, every integer $a$ with $2a\\le p$ and every $n\\ge1$, there is no set $S$ of points of $\\mathrm{PG}(n-1,p)$ that meets every hyperplane and satisfies $|B|\\le a\\,\\mathrm{rk}(B)$ for every nonempty $B\\subseteq S$.\n\nRemarks: both hypotheses (representability over $\\mathbb F_p$, and the field being prime) are essential per the paper's examples ($\\mathrm{PG}(5,2)$ at $23$; $\\mathrm{PG}(3,2)$ over $\\mathbb F_8$). The paper notes that the variant over $\\mathbb F_{p^k}$ with condition $p>2a(M)-1$ remains open in general."
+},
+{
+"id": "2609.27927-01",
+"arxiv": "2609.27927",
+"date": "2026-08-24",
+"subject": "math.CO",
+"paper": "Resilient forest universality in percolated dense graphs",
+"label": "conj:cmw",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and $p\\in[0,1]$, $G_p$ denotes the random spanning subgraph of $G$ obtained by keeping each edge independently with probability $p$.\n\nConjecture (Christoph–Müyesser–Wigderson). For every $c>0$ there exists $K=K(c)$ such that the following holds. Let $G$ be an $n$-vertex graph with average degree $d$ (that is, $2|E(G)|/n=d$). Let $T$ be a tree on $\\lfloor (1-c)d\\rfloor$ vertices with maximum degree at most $\\Delta$. If $p\\in[0,1]$ and $p\\ge K\\Delta/d$, then $\\Pr[G_p \\text{ contains a copy of } T]\\to 1$ as $n\\to\\infty$.\n\nAmbiguities and implicit conventions in the source: (i) It does not say how $d$, $\\Delta$, $T$, $p$ and $G$ may depend on $n$. The natural reading is that they are arbitrary sequences indexed by $n$ and the probability tends to 1 uniformly; $K$ depends only on $c$ and not on $\\Delta$, so $\\Delta$ may grow with $n$. (ii) Since $p\\le 1$ is required, the condition only has content when $d\\ge K\\Delta$. (iii) It does not say whether $G$ must be connected; it need not be. The cited paper proves the case where $\\Delta$ is fixed and $G$ is dense (on $O(d)$ vertices, with edge density bounded away from 0), not the general conjecture."
+},
+{
+"id": "2608.17478-01",
+"arxiv": "2608.17478",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "A Sublinear Minimum-Degree Condition for $2$-Connected Subgraphs of All Orders",
+"label": null,
+"posed_by": "Kashima",
+"statement": "All graphs are finite and simple. A subgraph $H\\subseteq G$ is $2$-connected if $|V(H)|\\ge 3$, $H$ is connected, and $H-v$ is connected for every $v\\in V(H)$. Subgraphs need not be induced; since adding edges preserves 2-connectivity, it is enough to look at induced subgraphs.\n\nConjecture (Kashima). Let $G$ be a $2$-connected graph of order $n$ with minimum degree $\\delta(G)\\ge\\sqrt{3n}$. Then for every $\\ell\\in\\{4,5,\\dots,n\\}$, $G$ contains a $2$-connected subgraph on exactly $\\ell$ vertices.\n\nContext: Kashima's construction gives a $2$-connected graph of order $n=t(3t-2)$ with $\\delta=\\sqrt{3n+1}-2$ that has no $2$-connected subgraph of order $3t-1$. It consists of $t$ copies of $K_{3t-2}$ minus an edge, joined in a cycle through the endpoints of the deleted edges. The best known bound is $\\delta\\ge 2n^{2/3}+6n^{1/3}+2$ (Ozeki–Ueoro). Yang proved that $\\delta\\ge n/q$ suffices for $n\\ge n_0(q)$. The source leaves one point unspecified: whether the conjecture is meant for all $n$ or only for $n$ large enough. As written it applies to all $n$."
+},
+{
+"id": "2608.16321-01",
+"arxiv": "2608.16321",
+"date": "2026-08-17",
+"subject": "math.CO",
+"paper": "Supersaturation for Eventown via Generator Switching",
+"label": "conj:oneill",
+"posed_by": "O'Neill",
+"statement": "Let $n\\ge 1$ and $[n]=\\{1,\\dots,n\\}$. For a family $\\mathcal F$ of distinct even-sized subsets of $[n]$, let\n$$e(\\mathcal F)=\\#\\{\\{A,B\\}\\subseteq\\mathcal F:\\ A\\neq B,\\ |A\\cap B|\\equiv 1\\pmod 2\\},$$\nthe number of unordered pairs of distinct members with odd-sized intersection. Equivalently, $e(\\mathcal F)$ is the number of edges induced by $\\mathcal F$ in the graph on all even-sized subsets of $[n]$, where two sets are adjacent iff their intersection is odd. (By the Berlekamp–Graver eventown theorem, the independence number of this graph is $2^{\\lfloor n/2\\rfloor}$.)\n\nConjecture (O'Neill). Let $k=\\lfloor n/2\\rfloor$. If $\\mathcal F$ is a family of $2^{k}+s$ distinct even-sized subsets of $[n]$ with $1\\le s\\le 2^{k}-2^{\\lfloor n/4\\rfloor}$, then $e(\\mathcal F)\\ge s\\,2^{k-1}$.\n\nKnown: true for $s=1,2$ (O'Neill), and for $s\\le 2^{\\lfloor n/8\\rfloor}/n$ when $n$ is large (Wei–Zhao–Zhang–Ge). The present paper proves it for $1\\le s\\le 2^{k}/26$ (all $n$). The bound is attained for all $1\\le s\\le 2^k-2$ (Niu–Hang–Cao). The open part is $2^k/26< s\\le 2^k-2^{\\lfloor n/4\\rfloor}$. Ambiguity note: the sets in $\\mathcal F$ are taken distinct (a family is a set of subsets); the empty set counts as an even-sized subset."
+},
+{
+"id": "2608.15302-02",
+"arxiv": "2608.15302",
+"date": "2026-08-15",
+"subject": "math.CO",
+"paper": "Odd minors or odd immersions in graphs with independence number two",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected; they need not be connected. $\\alpha(G)$ denotes the independence number.\n\n**Odd minor.** $G$ contains $K_t$ as an odd minor if there exist pairwise vertex-disjoint trees $T_1,\\dots,T_t\\subseteq G$ and a 2-colouring $c$ of $\\bigcup_i V(T_i)$ with the following properties: (i) every edge of every $T_i$ joins vertices of different colours; (ii) for every pair $i\\neq j$ there is an edge of $G$ between $V(T_i)$ and $V(T_j)$ whose two endpoints have the same colour.\n\n**Totally odd immersion.** $G$ contains $K_t$ as a totally odd immersion if there are $t$ distinct vertices $v_1,\\dots,v_t$ (the terminals) and, for every pair $i<j$, a path $P_{ij}$ in $G$ from $v_i$ to $v_j$ of odd length, such that the paths are pairwise edge-disjoint. Convention (following Bustamante–Quiroz–Stein–Zamora): the immersion is *strong*, meaning no internal vertex of any $P_{ij}$ is a terminal. The variant where internal vertices may be terminals is called *weak* in the source (McFarland) and is explicitly treated as a different notion.\n\n**Conjecture (Bermúdez–Netto–Quiroz).** Every graph $G$ on $n\\ge 1$ vertices contains $K_{\\lceil n/\\alpha(G)\\rceil}$ as an odd minor or as a totally odd immersion.\n\nRemarks: for $\\alpha(G)=2$ this is the main theorem of the paper. Because $\\chi(G)\\ge n/\\alpha(G)$, the statement follows from the stronger conjecture \"every $G$ contains $K_{\\chi(G)}$ as an odd minor or as a totally odd immersion\". Odd Hadwiger alone fails even when $\\alpha=2$ (Kühn–Sauermann–Steiner–Wigderson)."
+},
+{
+"id": "2608.15302-03",
+"arxiv": "2608.15302",
+"date": "2026-08-15",
+"subject": "math.CO",
+"paper": "Odd minors or odd immersions in graphs with independence number two",
+"label": "conj:oddorodd",
+"posed_by": null,
+"statement": "All graphs are finite and simple. $\\chi(G)$ is the chromatic number.\n\n**Odd minor.** $G$ contains $K_t$ as an odd minor if there are $t$ pairwise vertex-disjoint trees $T_1,\\dots,T_t$ in $G$ and a 2-colouring $c: V(T_1)\\cup\\dots\\cup V(T_t)\\to\\{0,1\\}$ such that every edge of every $T_i$ is bichromatic under $c$, and for every $i\\neq j$ there is an edge of $G$ between $V(T_i)$ and $V(T_j)$ that is monochromatic under $c$. Equivalently, $K_t$ can be obtained from $G$ by deleting vertices and edges and contracting all edges of an edge cut.\n\n**Totally odd immersion.** $G$ contains $K_t$ as a totally odd immersion if there are $t$ distinct vertices $v_1,\\dots,v_t$ (terminals) and, for each pair $i<j$, a path $P_{ij}$ in $G$ from $v_i$ to $v_j$ such that (i) every $P_{ij}$ has odd length, (ii) the paths are pairwise edge-disjoint, and (iii) no internal vertex of any $P_{ij}$ is a terminal. This is the strong immersion; the paper calls the variant without (iii) a \"weak\" immersion.\n\n**Conjecture (Bermúdez–Netto–Quiroz).** Every graph $G$ contains $K_{\\chi(G)}$ as an odd minor or as a totally odd immersion.\n\nContext: the Odd Hadwiger Conjecture (always an odd minor) was disproved by Kühn–Sauermann–Steiner–Wigderson. The conjecture \"always a totally odd immersion\" (conj:tosi in the paper) is open. The paper proves an analogue for $\\alpha(G)=2$, with $\\lceil n/2\\rceil$ in place of $\\chi$. The conjecture is a generalisation of Quiroz's \"minor or immersion\" conjecture, whose first open case is $\\chi=8$. Odd Hadwiger holds for $\\chi\\le 4$ (Catlin), so the conjecture holds there. The case $\\chi=5$ is open for totally odd immersions."
+},
+{
+"id": "2608.15302-04",
+"arxiv": "2608.15302",
+"date": "2026-08-15",
+"subject": "math.CO",
+"paper": "Odd minors or odd immersions in graphs with independence number two",
+"label": "conj:quiroz",
+"posed_by": "Quiroz",
+"statement": "All graphs are finite and simple. Let $\\chi(G)$ denote the chromatic number of $G$.\n\nA graph $H$ is a \\emph{minor} of $G$ if $H$ can be obtained from a subgraph of $G$ by contracting edges. Equivalently, $G$ contains $K_t$ as a minor iff there are $t$ pairwise disjoint nonempty vertex sets $B_1,\\dots,B_t$, each inducing a connected subgraph, with an edge between $B_i$ and $B_j$ for all $i\\neq j$.\n\n$G$ contains $K_t$ as an \\emph{immersion} if there are $t$ distinct vertices $v_1,\\dots,v_t$ (branch vertices) and, for every pair $i<j$, a path $P_{ij}$ in $G$ from $v_i$ to $v_j$, such that the paths $P_{ij}$ are pairwise edge-disjoint. In the paper's convention (they separately mention \"weak immersions\" as a different, weaker notion), an immersion is presumably \\emph{strong}: no branch vertex is an internal vertex of any path $P_{ij}$. Ambiguity: the source does not define \"immersion\" explicitly in the quoted text. Under the weak reading (internal vertices of the paths may be branch vertices) the statement becomes weaker.\n\n\\textbf{Conjecture (Quiroz, CODICIS 2024).} Every graph $G$ contains $K_{\\chi(G)}$ as a minor or as an immersion.\n\nRemarks: the statement follows from Hadwiger's conjecture, and also from the Abu-Khzam–Langston conjecture (that every graph contains $K_{\\chi(G)}$ as an immersion). Hadwiger's conjecture is known for $\\chi\\le 6$ and the immersion version is known for $\\chi\\le 7$, so the first open case is $\\chi(G)=8$. The best general bound is a $K_{\\lceil\\chi(G)/11\\rceil}$ immersion (Dvořák–Yepremyan)."
+},
+{
+"id": "2608.13519-02",
+"arxiv": "2608.13519",
+"date": "2026-08-13",
+"subject": "math.CO",
+"paper": "Every fork-free graph is perfectly weight divisible",
+"label": "conj:E-free",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $F$, a graph $G$ is $F$-free if no induced subgraph of $G$ is isomorphic to $F$. $\\omega(G)$ denotes the clique number. A graph $G$ is perfectly divisible if every induced subgraph $H$ of $G$ with at least one edge has a partition $V(H)=A\\cup B$ such that $H[A]$ is perfect and $\\omega(H[B])<\\omega(H)$. Let $E=S_{1,2,2}$ be the spider with legs of lengths 1, 2 and 2: a center $c$ adjacent to $a$, $b_1$ and $d_1$, plus edges $b_1b_2$ and $d_1d_2$. Equivalently, $E$ is the path $P_5=b_2b_1cd_1d_2$ with a pendant vertex $a$ attached to the middle vertex $c$. This identification of $E$ comes from the text (\"the case $E=S_{1,2,2}$\"). Conjecture: every $E$-free graph is perfectly divisible.\n\nContext: the paper proves the result for fork-free graphs ($S_{1,1,2}$). It also gives counterexamples among $K_{1,4}$-free, $S_{1,1,3}$-free and $S_{2,2,2}$-free graphs. Since $P_5$ is an induced subgraph of $E$, the conjecture contains the case of $P_5$-free graphs."
+},
+{
+"id": "2608.11578-02",
+"arxiv": "2608.11578",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "Sparse spanning $k$-strong oriented subdigraphs in split digraphs",
+"label": "conj2",
+"posed_by": null,
+"statement": "Digraphs are finite, without loops or parallel arcs (2-cycles $xy, yx$ are allowed). A digraph $D$ on $n$ vertices is $k$-strong if $n\\ge k+1$ and $D-X$ is strongly connected for every $X\\subseteq V(D)$ with $|X|\\le k-1$. For a vertex $v$, let $d(v)=d^+(v)+d^-(v)$ be the number of out-neighbours plus the number of in-neighbours, and $\\delta(D)=\\min_v d(v)$ (so $\\delta(D)\\le 2(n-1)$). A spanning subdigraph has the same vertex set as $D$ and a subset of its arcs.\n\nConjecture (Kang, CPC 2018): There is an absolute constant $C>0$ such that for all integers $k,l,n\\ge 1$, every $k$-strong digraph $D$ of order $n$ with $\\delta(D)\\ge n-l$ contains a spanning $k$-strong subdigraph with at most $kn+kl+Ck^2$ arcs.\n\nRemarks: $C$ must be independent of $k,l,n$. The definition of $\\delta(D)$ is taken from the paper (sum of in- and out-degree); since $d(v)$ can reach $2(n-1)$, the hypothesis $\\delta(D)\\ge n-l$ is a fairly weak density condition when $l$ is small relative to $n$, but the statement is as given. The case of $k$-strong tournaments ($l=1$ up to constants) is known (Kang: $kn+800k^2$)."
+},
+{
+"id": "2608.11578-03",
+"arxiv": "2608.11578",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "Sparse spanning $k$-strong oriented subdigraphs in split digraphs",
+"label": null,
+"posed_by": null,
+"statement": "Conventions: a digraph $D=(V,A)$ is finite, without loops or parallel arcs. $D$ is \\emph{$k$-strong} if $|V|\\ge k+1$ and $D-X$ is strongly connected for every $X\\subseteq V$ with $|X|\\le k-1$. $D$ is \\emph{symmetric} if $uv\\in A \\iff vu\\in A$; a symmetric digraph is the same as a simple undirected graph $G$ with each edge replaced by a 2-cycle, and $D$ is $2k$-strong iff $G$ is $2k$-(vertex-)connected. $\\delta^0(D)=\\min_v\\min(d^+(v),d^-(v))$ is the minimum semi-degree (for symmetric $D$ this equals the minimum degree $\\delta(G)$). An \\emph{oriented graph} is a digraph with no 2-cycles. A spanning subdigraph contains all vertices of $D$.\n\nQuestion (posed as open problem): Does there exist a function $z:\\mathbb{N}\\to\\mathbb{N}$ such that for every $k\\ge 1$, every $2k$-strong symmetric digraph $D$ with $\\delta^0(D)\\ge z(k)$ contains a spanning $k$-strong oriented subdigraph?\n\nEquivalent form: Is there $z(k)$ such that every $2k$-connected simple graph $G$ with $\\delta(G)\\ge z(k)$ has a $k$-strong orientation? (Equivalent because any orientation of the remaining edges preserves $k$-strong connectivity.) Known: true for $k=1$ (Robbins) and $k=2$ (Thomassen: weakly 4-connected graphs have 2-strong orientations); every $320k^2$-connected graph has a $k$-strong orientation (Garamvölgyi et al.). The unrestricted version ($z\\equiv 0$) is the symmetric case of the Jackson–Thomassen conjecture. Open for $k\\ge 3$."
+},
+{
+"id": "2608.12531-04",
+"arxiv": "2608.12531",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "An upper bound for the type of a numerical semigroup, and a reduction of Wilf's conjecture",
+"label": "conj:final",
+"posed_by": null,
+"statement": "A numerical semigroup is a submonoid $S\\subseteq\\mathbb N=\\{0,1,2,\\dots\\}$ with finite complement. For $S\\ne\\mathbb N$ define: the multiplicity $m=\\min(S\\setminus\\{0\\})$; the Frobenius number $F=\\max(\\mathbb N\\setminus S)$; the conductor $c=F+1$; the genus $g=|\\mathbb N\\setminus S|$; $n=c-g=|S\\cap[0,c)|$; the embedding dimension $e$ = number of minimal generators of $S$; the pseudo-Frobenius numbers $\\mathrm{PF}(S)=\\{x\\in\\mathbb Z\\setminus S: x+s\\in S\\ \\forall s\\in S\\setminus\\{0\\}\\}$; and the type $t=|\\mathrm{PF}(S)|$. The Wilf number is $W(S)=e\\,n-c$ (Wilf's conjecture says $W(S)\\ge 0$).\n\nFor $m\\ge 3$, $k\\ge1$ let $T_{m,k}=m\\mathbb N\\cup[km+1,\\infty)=\\langle m,km+1,km+2,\\dots,km+m-1\\rangle$. (This definition is not given in the excerpt; it is reconstructed from the paper's remark that $T_{m,2}$ is the semigroup with $\\mathrm{Ap}(S,m)=\\{0,2m+1,\\dots,3m-1\\}$ and $T_{m,1}=\\langle m,\\dots,2m-1\\rangle$. One checks $c=km$, $n=k$, $e=m$, $t=m-1$, so $W(T_{m,k})=0$.)\n\nConjecture. Let $S\\ne\\mathbb N$ be a numerical semigroup with $W(S)=0$. Then $e(S)=t(S)+1$. Consequently (by results of the paper) either $e(S)=2$, or $S=T_{m,k}$ for some $m\\ge3$, $k\\ge1$.\n\nThe second assertion is Question 8 of Moscariello–Sammartano; the paper proves the conjecture when $t\\le e-1$ (FGH range) and when $c\\le 2m$."
+},
+{
+"id": "2608.09895-02",
+"arxiv": "2608.09895",
+"date": "2026-08-10",
+"subject": "math.CO",
+"paper": "Superlinear Lower Bounds for Monochromatic Path Partitions",
+"label": "conj:order",
+"posed_by": null,
+"statement": "Let $r\\ge 1$. An $r$-edge-colouring of the complete graph $K_n$ (simple, finite, any $n$) assigns each edge one of $r$ colours. A monochromatic path (resp. cycle) is a path (resp. cycle) all of whose edges have the same colour. The usual convention is that the empty set, a single vertex and a single edge count as (degenerate) paths and cycles of any colour. The paper does not restate this convention here, but it is standard in this literature since Erdős–Gyárfás–Pyber. Define $p_{\\mathrm{path}}(r)$ as the least $k$ such that for every $n$ and every $r$-edge-colouring of $K_n$, $V(K_n)$ can be partitioned into at most $k$ vertex-disjoint monochromatic paths. Define $p_{\\mathrm{cyc}}(r)$ in the same way with monochromatic cycles. (Some authors define these only for all sufficiently large $n$; this does not change the asymptotic order.)\n\n**Conjecture.** $p_{\\mathrm{path}}(r)=\\Theta(r\\log r)$ and $p_{\\mathrm{cyc}}(r)=\\Theta(r\\log r)$ as $r\\to\\infty$.\n\nKnown results: $p_{\\mathrm{path}}(r)\\le p_{\\mathrm{cyc}}(r)=O(r\\log r)$ (Gyárfás–Ruszinkó–Sárközy–Szemerédi). The paper proves $p_{\\mathrm{path}}(r)\\ge(1-o(1))\\,r\\log\\log r$. So the open part is the lower bound $p_{\\mathrm{path}}(r)=\\Omega(r\\log r)$, which would imply the same lower bound for $p_{\\mathrm{cyc}}$."
+},
+{
+"id": "2608.07422-02",
+"arxiv": "2608.07422",
+"date": "2026-08-07",
+"subject": "math.CO",
+"paper": "On the size of $(K_{t_1}, \\ldots, K_{t_k})$-co-critical graphs",
+"label": "c:mindeg",
+"posed_by": "Song",
+"statement": "All graphs are finite and simple. Let $k\\ge 2$ and $t_1,\\dots,t_k\\ge 2$ be integers. For a graph $G$ write $G\\to(K_{t_1},\\dots,K_{t_k})$ if every coloring of $E(G)$ with colors $\\{1,\\dots,k\\}$ contains, for some $i$, a copy of $K_{t_i}$ all of whose edges have color $i$. A graph $G$ is $(K_{t_1},\\dots,K_{t_k})$-co-critical if $G$ is not complete, $G\\not\\to(K_{t_1},\\dots,K_{t_k})$, and $G+e\\to(K_{t_1},\\dots,K_{t_k})$ for every edge $e\\in E(\\overline{G})$. Let $r=R(K_{t_1},\\dots,K_{t_k})$ be the multicolor Ramsey number.\n\nConjecture (Song): every $(K_{t_1},\\dots,K_{t_k})$-co-critical graph $G$ on $n\\ge r$ vertices satisfies $\\delta(G)\\ge r-2$.\n\nRemarks: (a) every co-critical graph has $n\\ge r$ automatically, because for $n<r$ no graph on $n$ vertices arrows. (b) The bound would be tight, as shown by $K_{r-2}+\\overline{K}_{n-r+2}$. (c) Known cases: $(K_3,K_3)$ with $r=6$ (Galluccio–Simonovits–Simonyi) and $(K_3,K_4)$ with $r=9$ (Casas-Rocha–Snyder–Song). The first open cases include $(K_3,K_5)$ with $r=14$, $(K_3,K_3,K_3)$ with $r=17$, and $(K_4,K_4)$ with $r=18$."
+},
+{
+"id": "2608.05951-01",
+"arxiv": "2608.05951",
+"date": "2026-08-06",
+"subject": "math.CO",
+"paper": "Erdős--Ko--Rado and Hilton--Milner Theorems in the Partition Lattice",
+"label": "conj:sharp-EKR-t1",
+"posed_by": "Czabarka's partition-EKR conjecture",
+"statement": "Let $\\Omega_n=\\{0,1,\\dots,n\\}$ and $M_n=M(K_{n+1})$ the graphic matroid of the complete graph on $\\Omega_n$. Its flats are in bijection with set partitions of $\\Omega_n$ (a flat = set of edges whose both ends lie in a common block); a flat has rank $k$ iff the partition has exactly $n+1-k$ blocks. Let $\\mathcal F_k(M_n)$ be the set of rank-$k$ flats, i.e. partitions of $\\Omega_n$ into $n+1-k$ blocks; $|\\mathcal F_k(M_n)|=S(n+1,n+1-k)$ (Stirling number of the second kind). The meet $A\\wedge B$ of two flats is their intersection as edge sets (the common refinement of the partitions); $\\mathrm{rk}(A\\wedge B)\\ge 1$ means some pair $\\{x,y\\}\\subseteq\\Omega_n$ lies in a common block of both partitions. A nonempty family $\\mathcal A\\subseteq\\mathcal F_k(M_n)$ is intersecting if $\\mathrm{rk}(A\\wedge B)\\ge1$ for all $A,B\\in\\mathcal A$. Notation $\\left[{n-1\\atop k-1}\\right]$ denotes the number of rank-$(k-1)$ flats of $M_{n-1}$, i.e. $S(n,n+1-k)$ (the paper's macro is not defined in the excerpt; this reading is the one consistent with the equality case, since a full edge-star $\\{A\\in\\mathcal F_k(M_n): xy\\in A\\}$ for a fixed edge $xy$ has exactly $S(n,n+1-k)$ members after contracting $x,y$).\n\nConjecture (Czabarka): for all $k\\ge2$ and $n\\ge 2k$, every intersecting $\\mathcal A\\subseteq\\mathcal F_k(M_n)$ satisfies $|\\mathcal A|\\le S(n,n+1-k)$. Strengthening (the paper's): equality holds only if $\\mathcal A$ is a full edge-star. Known: true (with uniqueness) when $n+1\\ge 8k$ (this paper); true for each fixed $k$ and $n$ large (Kupavskii)."
+},
+{
+"id": "2608.06437-01",
+"arxiv": "2608.06437",
+"date": "2026-08-06",
+"subject": "math.CO",
+"paper": "On colorful Helly numbers and the growth of Tverberg numbers",
+"label": "conj:superpoly",
+"posed_by": null,
+"statement": "A convexity space is a pair $(X,\\mathcal C)$ with $\\mathcal C\\subseteq 2^X$ such that $\\emptyset, X\\in\\mathcal C$, $\\mathcal C$ is closed under arbitrary intersections, and $\\mathcal C$ is closed under unions of chains (nested families). The convex hull is $\\conv(A)=\\bigcap\\{C\\in\\mathcal C: A\\subseteq C\\}$. For $k\\ge 2$, the Tverberg number $r_k=r_k(X,\\mathcal C)$ is the smallest integer $m$ (if it exists) such that every set of $m$ points of $X$ (finite multisets, in the usual convention) can be partitioned into $k$ parts $A_1,\\dots,A_k$ with $\\bigcap_{i}\\conv(A_i)\\neq\\emptyset$. The Radon number is $r=r_2$. It is known (Jamison; Pálvölgyi; and in this paper $r_k=O(r^{\\lceil\\log_2 r\\rceil}k)$) that $r_k\\le c\\,k$ for some finite $c$ that depends only on $r$. Define the optimal coefficient\n$$c(r)=\\sup\\Big\\{\\frac{r_k(X,\\mathcal C)}{k} : (X,\\mathcal C)\\text{ a convexity space with Radon number } r,\\ k\\ge 2\\Big\\},$$\ni.e. the least $c$ such that $r_k\\le c\\,k$ for every convexity space with Radon number $r$ and every $k\\ge2$. Known: $\\Omega(r^2)\\le c(r)\\le O(r^{\\lceil\\log_2 r\\rceil})$.\nConjecture: $c(r)$ grows superpolynomially, i.e. for every fixed $d$, $c(r)/r^d\\to\\infty$ as $r\\to\\infty$ (equivalently, $c(r)\\neq r^{O(1)}$).\nAmbiguity: the source does not say whether it means $\\lim$ (for all large $r$) or merely $\\limsup$ (not bounded by any polynomial). Since $c(r)$ is presumably nondecreasing in $r$, these are probably close, but it is not stated. The exact convention for the Radon number (smallest $m$ such that every $m$-point set has a Radon partition) and whether multisets are allowed are standard but not fixed explicitly in the excerpt."
+},
+{
+"id": "2608.06437-02",
+"arxiv": "2608.06437",
+"date": "2026-08-06",
+"subject": "math.CO",
+"paper": "On colorful Helly numbers and the growth of Tverberg numbers",
+"label": "conj:s3",
+"posed_by": null,
+"statement": "A convexity space is a pair $(X,\\mathcal C)$ where $X$ is a set and $\\mathcal C\\subseteq 2^X$ satisfies: $\\emptyset, X\\in\\mathcal C$; $\\mathcal C$ is closed under arbitrary intersections; and $\\mathcal C$ is closed under unions of chains (nested families). Members of $\\mathcal C$ are called convex sets, and $\\operatorname{conv}(A)$ is the intersection of all convex sets containing $A$. A halfspace is a convex set $H$ whose complement $X\\setminus H$ is also convex. The space is $S_3$-separable if for every $C\\in\\mathcal C$ and every point $x\\in X\\setminus C$ there is a halfspace $H$ with $C\\subseteq H$ and $x\\notin H$.\n\nFor $k\\ge2$, the Tverberg number $r_k$ is the smallest integer $m$ (or $\\infty$) such that every multiset of $m$ points of $X$ can be partitioned into $k$ parts $A_1,\\dots,A_k$ with $\\bigcap_{i=1}^k\\operatorname{conv}(A_i)\\neq\\emptyset$. The Radon number is $r=r_2$, and it is assumed finite.\n\n**Conjecture.** There is an absolute constant $C$ (not depending on $r$, $k$, or the space) such that every $S_3$-separable convexity space with Radon number $r$ satisfies $r_k\\le C r^2 k$ for all $k\\ge2$.\n\nContext: the paper constructs $S_4$-separable spaces (which are also $S_3$-separable) with $r_k=\\Omega(r^2k)$, so the conjectured bound would be optimal. Cho–Holmsen–Jung–Liu proved $r_k=O(r^2\\log r)\\,k$ for $S_3$-separable spaces, and the paper proves $r_k=O(r^2k)$ under $S_4$-separability. The source does not state whether \"point sets\" means sets or multisets; this does not affect the asymptotic statement."
+},
+{
+"id": "2608.06437-03",
+"arxiv": "2608.06437",
+"date": "2026-08-06",
+"subject": "math.CO",
+"paper": "On colorful Helly numbers and the growth of Tverberg numbers",
+"label": "conj:strong-colorful",
+"posed_by": null,
+"statement": "A convexity space is a pair $(X,\\mathcal C)$ where $X$ is a set and $\\mathcal C\\subseteq 2^X$ satisfies: $\\emptyset, X\\in\\mathcal C$; $\\mathcal C$ is closed under arbitrary intersections; and $\\mathcal C$ is closed under unions of chains (nested unions). Members of $\\mathcal C$ are convex sets, and $\\operatorname{conv}(S)$ is the intersection of all convex sets containing $S$. The Radon number $r=r(X,\\mathcal C)$ is the smallest integer $r$ such that every set $S\\subseteq X$ with $|S|= r$ (equivalently $|S|\\ge r$) admits a partition $S=A\\sqcup B$ with $\\operatorname{conv}(A)\\cap\\operatorname{conv}(B)\\neq\\emptyset$ (assumed finite). The colorful Helly number $h_c=h_c(X,\\mathcal C)$ is the smallest integer $h$ such that: for any finite nonempty families $\\mathcal F_1,\\dots,\\mathcal F_h$ of convex sets, if $\\bigcap_{i=1}^h K_i\\neq\\emptyset$ for every colorful selection $K_1\\in\\mathcal F_1,\\dots,K_h\\in\\mathcal F_h$, then $\\bigcap\\mathcal F_i\\neq\\emptyset$ for some $i$.\n\nConjecture: there is an absolute constant $C$ such that every convexity space with Radon number $r$ satisfies $h_c\\le C\\,2^r$.\n\nKnown (from the paper): $2^{r-1}-1\\le \\max h_c \\le (r-1)2^r$ (upper bound for $r\\ge3$; lower bound from Pálvölgyi's box-convexity examples). So the conjecture asks to remove the factor $O(r)$. Note: the exact convention for the Radon number (e.g. off-by-one variants in the literature) affects only constants and not the truth of the conjecture."
+},
+{
+"id": "2608.00791-01",
+"arxiv": "2608.00791",
+"date": "2026-08-01",
+"subject": "math.CO",
+"paper": "Odd-Girth Bounds for Defective Edge Coloring",
+"label": "dgs",
+"posed_by": "Aboulker, Aubian, and Huang",
+"statement": "Let $d\\ge 1$ be an integer. Let $G$ be a finite loopless multigraph (parallel edges allowed, no loops) with maximum degree $\\Delta(G)$, where degree counts edges with multiplicity. A $(k,d)$-edge coloring of $G$ is a map $c:E(G)\\to\\{1,\\dots,k\\}$ such that for every color $i$ the spanning subgraph formed by the edges of color $i$ has maximum degree at most $d$, i.e. every vertex is incident with at most $d$ edges of each color. Let $\\chi'_d(G)$ be the least $k$ for which a $(k,d)$-edge coloring exists. For $X\\subseteq V(G)$ let $|E(G[X])|$ be the number of edges, counted with multiplicity, with both ends in $X$. Define the $d$-defective density\n\\[\n\\Gamma_d(G):=\\max\\left\\{\\left\\lceil\\frac{|E(G[X])|}{\\lfloor d|X|/2\\rfloor}\\right\\rceil : X\\subseteq V(G),\\ |X|>2\\right\\}\n\\]\n(with the convention that the max is $0$ if $|V(G)|\\le 2$).\n\nConjecture (Aboulker, Aubian, Huang, 2022). Every loopless multigraph $G$ satisfies\n\\[\n\\chi'_d(G)\\le\\max\\left\\{\\Gamma_d(G),\\ \\left\\lceil\\frac{\\Delta(G)+1}{d}\\right\\rceil\\right\\}.\n\\]\nRemarks: for $d=1$ this is the Goldberg–Seymour conjecture, proved by Chen, Jing and Zang. Even sets $X$ never exceed the $\\lceil(\\Delta+1)/d\\rceil$ term, so only odd $|X|$ matter. The case of even $d$ is expected to be easy (2-factor decompositions); the substantive case is odd $d\\ge3$. The source paper proves the conjecture only in a range depending on the odd girth: writing $\\Delta=md+s$ with $0\\le s<d$ and $\\ell=\\max\\{1,\\Gamma_d(G)-m\\}$, it holds when $g_0(G)\\ge\\lceil (m+\\ell-1)/(\\ell d-s)\\rceil$."
+},
+{
+"id": "2608.00861-01",
+"arxiv": "2608.00861",
+"date": "2026-08-01",
+"subject": "math.CO",
+"paper": "Intersecting families of sets are usually trivial for $n\\ge 2k+3$",
+"label": "conj:BaloghGarciaLiWagner2024",
+"posed_by": "Balogh, Garcia, Li, and Wagner",
+"statement": "Let $[n]=\\{1,\\dots,n\\}$ and $k\\ge 1$. A family $\\mathcal F\\subseteq\\binom{[n]}{k}$ is *intersecting* if $A\\cap B\\neq\\emptyset$ for all $A,B\\in\\mathcal F$. (The empty family and single-set families count as intersecting.) $\\mathcal F$ is *trivial* if $\\bigcap_{F\\in\\mathcal F}F\\neq\\emptyset$, i.e. all members contain a common element; otherwise it is *non-trivial*. Let $I(n,k)$ be the number of intersecting families $\\mathcal F\\subseteq\\binom{[n]}{k}$, and $I(n,k,\\ge 1)$ the number of non-trivial ones.\n\nConjecture (Balogh–Garcia–Li–Wagner 2024): for $n=n(k)\\ge 2k+2$, as $k\\to\\infty$,\n$$I(n,k,\\ge 1)=o\\big(I(n,k)\\big).$$\nThat is, for any function $n(k)\\ge 2k+2$, the ratio $I(n(k),k,\\ge1)/I(n(k),k)\\to 0$ as $k\\to\\infty$.\n\nStatus: Yang (2026) proves it for all $n\\ge 2k+3$ (in fact $I(n,k,\\ge1)=o(2^{\\binom{n-1}{k-1}})$ and $I(n,k)=(n+o(1))2^{\\binom{n-1}{k-1}}$). The only remaining open case is the boundary $n=2k+2$: show $I(2k+2,k,\\ge1)=o(I(2k+2,k))$ as $k\\to\\infty$. (For $n=2k+1$ the statement is known to fail; for $n=2k$ it fails trivially.)"
+}
+]

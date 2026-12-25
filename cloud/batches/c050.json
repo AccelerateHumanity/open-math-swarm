@@ -1,0 +1,265 @@
+[
+{
+"id": "2604.02964-02",
+"arxiv": "2604.02964",
+"date": "2026-04-03",
+"subject": "math.CO",
+"paper": "The record statistic and forward stability of Schubert products",
+"label": "conj:fs-rint",
+"posed_by": "Intermediate record regime",
+"statement": "Notation. For permutations $u,v\\in S_n$, $\\mathrm{FS}(u,v)$ is the forward stability of the product of Schubert polynomials $\\mathfrak S_u\\mathfrak S_v$, as defined by Hardt and Wallach. Roughly, it is the threshold beyond which the Schubert expansion of $\\mathfrak S_{1^m\\times u}\\,\\mathfrak S_{1^m\\times v}$ (shifting both permutations forward) stabilizes. Hardt and Wallach give an explicit formula for it in terms of the record sets (left-to-right maxima) of $u$ and $v$. That formula is NOT reproduced in the excerpt, so the precise definition and normalization of $\\mathrm{FS}$ must be taken from Hardt–Wallach. In the paper's normalization, $n\\le \\mathrm{FS}(u,v)\\le 2n$ (approximately).\n\nA position $i$ is a record of $w$ if $w(i)>w(j)$ for all $j<i$.\n\nThe two permutation families are:\n- $\\mathrm{Sm}_n=\\mathrm{Av}_n(3412,4231)$, the smooth permutations.\n- $\\mathrm{Lev}_n$, the maximal Levi-spherical permutations. Let $I(w)=\\{i\\in[n-1]: w^{-1}(i)>w^{-1}(i+1)\\}$, and let $w_0(I(w))$ be the longest element of the parabolic subgroup $W_{I(w)}$. Then $w\\in\\mathrm{Lev}_n$ iff $w_0(I(w))\\,w$ is Boolean, i.e. avoids $321$ and $3412$.\n\nConjecture. Draw $u,v$ independently and uniformly at random.\n(a) If $u,v\\sim\\mathrm{Unif}(\\mathrm{Sm}_n)$, there is a constant $c_{\\mathrm{sm}}\\in[1.35,1.40]$ with $\\mathbb E[\\mathrm{FS}(u,v)]=c_{\\mathrm{sm}}n+o(n)$.\n(b) If $u,v\\sim\\mathrm{Unif}(\\mathrm{Lev}_n)$, then $\\mathbb E[\\mathrm{FS}(u,v)]=\\tfrac54 n+O(1)$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.02964-03",
+"arxiv": "2604.02964",
+"date": "2026-04-03",
+"subject": "math.CO",
+"paper": "The record statistic and forward stability of Schubert products",
+"label": "conj:fs-rsparse",
+"posed_by": "Record-sparse regime",
+"statement": "For permutations $u,v\\in S_n$ let $\\mathrm{FS}(u,v)$ denote the forward stability of the Schubert product $\\mathfrak S_u\\mathfrak S_v$, as defined by Hardt and Wallach, i.e. the integer given by their explicit \"record formula\", which expresses $\\mathrm{FS}(u,v)$ in terms of the record indicators $\\mathcal R_j(u),\\mathcal R_j(v)$ ($\\mathcal R_j(w)=1$ iff $w(j)>w(i)$ for all $i<j$, i.e. position $j$ is a left-to-right maximum). Empirically $n\\le \\mathrm{FS}(u,v)\\le 2n$. **Caveat: the excerpt does not reproduce the definition of forward stability or the record formula; the statement depends on Hardt–Wallach's precise definition (including the indexing convention, e.g. whether $u,v\\in S_n$ are embedded in $S_\\infty$, and the exact additive normalisation), which must be taken from that paper.**\n\nClasses: $\\mathrm{Av}_n(\\pi)$ = permutations of $[n]$ avoiding the pattern $\\pi$; $\\mathcal F_n$ = \"fireworks\" permutations; $\\mathrm{Vex}_n$ = vexillary (2143-avoiding) permutations; $\\mathrm{CoVex}_n$ = covexillary (3412-avoiding) permutations. (The definitions of fireworks permutations are not given in the excerpt; standard: permutations whose decreasing runs have increasing initial elements.) $u,v$ are drawn independently and uniformly from the indicated class.\n\nConjecture (record-sparse regime). As $n\\to\\infty$:\n(a) $u,v\\sim\\mathrm{Unif}(\\mathrm{Av}_n(231))$: $\\mathbb E[\\mathrm{FS}(u,v)]=2n-5+o(1)$.\n(b) $u,v\\sim\\mathrm{Unif}(\\mathrm{Av}_n(132))$: $\\mathbb E[\\mathrm{FS}(u,v)]=2n-5+o(1)$.\n(c) $u,v\\sim\\mathrm{Unif}(\\mathcal F_n)$: $\\mathbb E[\\mathrm{FS}(u,v)]=2n-\\frac{2n}{\\log n-\\log\\log n}+o(n/\\log n)$.\n(d) $u,v\\sim\\mathrm{Unif}(\\mathrm{Vex}_n)$: $\\mathbb E[\\mathrm{FS}(u,v)]=2n-O(\\sqrt n)$.\n(e) $u,v\\sim\\mathrm{Unif}(\\mathrm{CoVex}_n)$: there is a constant $c_{\\mathrm{cov}}\\in[6,9]$ with $\\mathbb E[\\mathrm{FS}(u,v)]=2n-c_{\\mathrm{cov}}-o(1)$.\n\n(The paper proves that record sets are equidistributed on $\\mathrm{Av}_n(132)$ and $\\mathrm{Av}_n(231)$, so (a) and (b) are equivalent.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2603.29626-05",
+"arxiv": "2603.29626",
+"date": "2026-03-31",
+"subject": "math.CO",
+"paper": "Seymour-tight orientations",
+"label": null,
+"posed_by": null,
+"statement": "Let $D=(V,A)$ be a finite digraph. For $u,v\\in V$ let $d(u,v)$ be the length of a shortest directed path from $u$ to $v$ ($\\infty$ if none). $D$ is an \\emph{orientation} if it has no loops and no digons (no pair of arcs $uv,vu$), i.e. its girth is at least 3. For $v\\in V$ let $N^+(v)=\\{w: d(v,w)=1\\}$ and $N^{++}(v)=\\{w: d(v,w)=2\\}$. $D$ is \\emph{Seymour-tight} if it is an orientation and $|N^{++}(v)|=|N^+(v)|$ for every $v\\in V$. $D$ is \\emph{distance transitive} (Lam) if for any two ordered pairs $(u,v),(u',v')$ with $d(u,v)=d(u',v')$ there is an automorphism $\\varphi$ of $D$ with $\\varphi(u)=u'$, $\\varphi(v)=v'$.\n\nConjecture (Guo–Kang–Zwaneveld): every distance transitive digraph is a Seymour-tight orientation.\n\nAmbiguities: (i) undirected graphs viewed as symmetric digraphs (girth 2) are distance transitive but not orientations, so the statement must be read as restricted to distance transitive digraphs without digons (girth $\\ge 3$), presumably strongly connected (or at least not of girth 2); (ii) the paper does not say whether disconnected digraphs or ones with infinite distances are allowed. The intended reading is: every finite, strongly connected distance transitive digraph of girth $\\ge 3$ satisfies $|N^{++}(v)|=|N^+(v)|$ for all $v$. Known examples (directed cycles, Paley tournaments, their lexicographic products with edgeless graphs) satisfy it; by Bannai–Cameron–Kahn these are all of odd girth, so the content is about even girth.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.00245-01",
+"arxiv": "2604.00245",
+"date": "2026-03-31",
+"subject": "math.CO",
+"paper": "Deficit and $(q,t)$-symmetry in triangular partitions",
+"label": "conj:schur",
+"posed_by": "Conjecture 1 of",
+"statement": "A partition $\\lambda$ (Young diagram in English/French convention, cells $(i,j)$) is \\emph{triangular} if there is a line cutting the positive quadrant such that the cells of $\\lambda$ are exactly the lattice cells lying below the line. Equivalently, there is an open set of slope vectors $(v,1-v)$, $0<v<1$, and intercepts that cut off exactly $\\lambda$. Bergeron–Mazin (arXiv 2022, \"Combinatorics of triangular partitions\") associate to $\\lambda$ a \\emph{mean slope} $v_\\lambda\\in(0,1)$. This is a specific canonical slope in the interval of admissible slopes of $\\lambda$; e.g. $45/112$ for the example in the paper. The precise definition is not reproduced in this excerpt and must be taken from Berg1, eq. (vl).\n\nFor a partition $\\mu\\subseteq\\lambda$ and a cell $c\\in\\mu$ with arm $a(c)$ and leg $\\ell(c)$, set $v^-(c,\\mu)=\\frac{\\ell(c)}{a(c)+\\ell(c)+1}$ and $v^+(c,\\mu)=\\frac{\\ell(c)+1}{a(c)+\\ell(c)+1}$. This matches the example $a=3,\\ell=2\\Rightarrow 1/3,1/2$. The cell $c$ is \\emph{similar} if $v_\\lambda\\in[v^-(c,\\mu),v^+(c,\\mu)]$; whether the endpoints are open or closed should be checked in Berg1. Set $\\mathrm{sim}_\\lambda(\\mu)=\\#\\{\\text{similar cells of }\\mu\\}$ and $\\mathrm{area}_\\lambda(\\mu)=|\\lambda|-|\\mu|$. Define\n$$A_\\lambda(q,t)=\\sum_{\\mu\\subseteq\\lambda} q^{\\mathrm{area}_\\lambda(\\mu)}t^{\\mathrm{sim}_\\lambda(\\mu)},$$\nwhere the sum runs over all partitions $\\mu$ contained in $\\lambda$. For example, $A_{3,2}=s_5(q,t)+s_{3,1}(q,t)$. These polynomials are known to be symmetric in $q,t$ (Blasiak–Haiman–Morse–Pun–Seelinger).\n\n\\textbf{Conjecture.} For every triangular partition $\\lambda$, $A_\\lambda(q,t)$ is a nonnegative integer combination of two-variable Schur polynomials $s_{(a,b)}(q,t)=(qt)^b\\sum_{i=0}^{a-b}q^i t^{a-b-i}$. Equivalently, for each total degree $d$ the coefficient sequence of $q^k t^{d-k}$ is symmetric and unimodal.\n\nFor $\\lambda$ a staircase this is the classical $(q,t)$-Catalan $C_n(q,t)$ with dinv, where Schur positivity follows from Haiman's $GL_2$-module theory. The paper reports computer verification for triangular partitions up to size 10.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.00245-02",
+"arxiv": "2604.00245",
+"date": "2026-03-31",
+"subject": "math.CO",
+"paper": "Deficit and $(q,t)$-symmetry in triangular partitions",
+"label": "conj:lattice",
+"posed_by": null,
+"statement": "Setting (Pons–Le Mogne, following Bergeron–Mazin). A partition $\\lambda$ is *triangular* if its cells are exactly the lattice cells lying under some line (a cut of $\\mathbb{N}^2$ by a line). Subpartitions $\\mu\\subseteq\\lambda$ play the role of triangular Dyck paths. The set of these subpartitions carries the *$\\nu$-Tamari lattice* of $\\lambda$ (with $\\nu$ the path bounding $\\lambda$). Its covering relations are the *rotations* defined in the paper: rotating $\\mu$ at a line $i$ removes the last cell of line $i$, and also cells of earlier lines according to the comparison of $\\lambda_{i-1}-\\mu_{i-1}$ with $\\lambda_i-\\mu_i$. A standard filling $\\theta$ of $\\lambda$ (the paper's \"triangular tableau\" notion) defines a statistic $\\operatorname{sim}_\\theta$, a reinterpretation of dinv via the paper's *deficit*. $\\theta$ is called *sim-sym* if $\\sum_{\\mu\\subseteq\\lambda} q^{\\operatorname{area}_\\lambda(\\mu)}t^{\\operatorname{sim}_\\theta(\\mu)}$ is symmetric in $q,t$. The *top-down tableau* of $\\lambda$ is one particular such filling, built by the paper's top-down construction. Its label order gives a maximal chain of the $\\nu$-Tamari lattice. For an interval $\\tau\\preceq\\mu$, $\\operatorname{dist}(\\tau,\\mu)$ is a distance in the lattice (presumably the number of cells or the rank difference), and $\\operatorname{sim}_\\theta(\\tau,\\mu)$ is a relative sim statistic. The paper defines all of these precisely, but the excerpt does not reproduce the definitions.\n\nConjecture. Let $\\lambda$ be triangular and let its top-down tableau $\\theta$ be sim-sym. Then there is a Schur-positive symmetric function $A_\\lambda$ in three variables $(q,t,r)$ such that\n$$A_\\lambda(q,t,1)=\\sum_{\\tau\\preceq\\mu} q^{\\operatorname{dist}(\\tau,\\mu)}\\,t^{\\operatorname{sim}_\\theta(\\tau,\\mu)},$$\nwhere the sum runs over all intervals of the $\\nu$-Tamari lattice of $\\lambda$.\n\nAmbiguities:\n- (i) The source literally says \"a Schur-positive symmetric function $\\lambda$\", which is a typo for $A_\\lambda$.\n- (ii) It is unclear whether $A_\\lambda$ must be the specific function of Bergeron (tied to diagonal harmonics, Table al-table) or any Schur-positive function. The weak reading is a mere existence statement: $P$ symmetric and equal to $f(q,t,1)$ for some Schur-positive $f$ in $\\le 3$ variables.\n- (iii) It is not said whether $A_\\lambda$ must be homogeneous.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2612.01781-03",
+"arxiv": "2612.01781",
+"date": "2026-12-01",
+"subject": "math.CO",
+"paper": "A structural extension of a random version of Sperner's theorem",
+"label": "conj:three-layers",
+"posed_by": "Balogh and Krueger",
+"statement": "Let $\\mathcal B_n=2^{[n]}$ be the Boolean lattice of all subsets of $[n]=\\{1,\\dots,n\\}$, ordered by inclusion, and let $\\mathcal L_r=\\binom{[n]}{r}$ be its $r$-th layer. For $p\\in[0,1]$, let $(\\mathcal B_n)_p$ be the random subfamily obtained by including each subset of $[n]$ independently with probability $p$. An antichain in $X\\subseteq\\mathcal B_n$ is a subfamily $\\mathcal F\\subseteq X$ in which no member is a proper subset of another. It is maximum if it has the largest possible cardinality among antichains in $X$.\n\nConjecture (Balogh–Krueger, Conjecture 2). Let $p=p(n)\\in[0,1]$ satisfy $pn\\to\\infty$ as $n\\to\\infty$. Then, with probability tending to $1$ as $n\\to\\infty$, there exists $r$ such that every maximum antichain $\\mathcal F$ in $X=(\\mathcal B_n)_p$ satisfies $\\mathcal F\\subseteq\\mathcal L_{r-1}\\cup\\mathcal L_r\\cup\\mathcal L_{r+1}$.\n\nNotes. (i) The source says \"every maximum antichain is contained in three consecutive layers\". It does not say explicitly whether the same three layers must work for all maximum antichains at once. The corollary proved for fixed $p$ uses one common middle layer for all of them. The weaker reading, in which each maximum antichain lies in some three consecutive layers that may depend on the antichain, is also possible. (ii) The paper (Yang, 2026) proves the statement for every fixed $p\\in(0,1)$. The open case is $p=p(n)\\to0$ with $pn\\to\\infty$.",
+"named_on_github": [
+"tomato414941/truth-mines PR 752 (merged, 2026-12-17): Prove an exponential lower bound on depolarizing quadratic witness length near cloning"
+]
+},
+{
+"id": "2611.41076-01",
+"arxiv": "2611.41076",
+"date": "2026-11-30",
+"subject": "math.CO",
+"paper": "On the lower bounds of the variance of a reflexive polytope",
+"label": "conj:Conj",
+"posed_by": null,
+"statement": "Let $P\\subset\\mathbb{R}^n$ be a reflexive lattice polytope: a full-dimensional lattice polytope containing the origin in its interior whose polar $P^\\circ$ is also a lattice polytope. Let $h^*(P)=(h^*_0,\\dots,h^*_n)$ be its Ehrhart $h^*$-vector, defined by $\\sum_{k\\ge0}|kP\\cap\\mathbb{Z}^n|t^k=\\sum_i h^*_i t^i/(1-t)^{n+1}$. Since $P$ is reflexive, $h^*$ is palindromic ($h^*_i=h^*_{n-i}$) and $h^*_0=1$. Let $\\mu_P=\\sum_i h^*_i=n!\\,\\mathrm{vol}(P)$ be the normalized volume. The spectrum of $P$ is the multiset of integers $i$, each taken with multiplicity $h^*_i$; its mean is $n/2$. The variance of $P$ is\n$$V_P=\\frac{1}{\\mu_P}\\sum_{i=0}^n h^*_i\\,(i-n/2)^2 .$$\n(Checks: for $n=2$ this gives $V_P=2/\\mu_P$, and for $n=3$ it gives $V_P=1/4+4/\\mu_P$.) Set $r_P:=V_P-n/12$ and $r_n:=\\min\\{r_P : P\\in\\mathrm{RP}_n\\}$, where $\\mathrm{RP}_n$ is the finite set of unimodular-equivalence classes of reflexive $n$-polytopes. Known values: $r_1=1/6$ and $r_2=r_3=1/18$.\n\nConjecture (Douai).\n(1) The sequence $(r_n)_{n\\ge1}$ is weakly decreasing and consists of positive rational numbers. Since $r_n$ is a minimum over a finite nonempty set of rationals, positivity is equivalent to $V_P>n/12$ for every reflexive $n$-polytope $P$.\n(2) Let $n\\ge4$. Then $r_n=r_{P_{\\max}}$, where $P_{\\max}$ is the reflexive $n$-polytope of maximal normalized volume. By Balletti–Kasprzyk–Nill, Cor. 1.2, $P_{\\max}$ is unique up to unimodular equivalence for $n\\ge4$. With the Sylvester sequence $s_1=2$, $s_{k+1}=s_k^2-s_k+1$ (so $2,3,7,43,1807,\\dots$), $P_{\\max}$ is the polar of the reflexive simplex with weights $\\bigl(1,1,\\tfrac{2(s_n-1)}{s_1},\\dots,\\tfrac{2(s_n-1)}{s_{n-1}}\\bigr)$, and $\\mu_{P_{\\max}}=2(s_n-1)^2$. Moreover, $r_P$ is close to $r_{P_{\\max}}$ if $\\mu_P$ is large enough. This last clause is informal and has no precise mathematical formulation in the source.\n\nRemark for $n=4$: $P_{\\max}$ is the polar of the simplex with weights $(1,1,12,28,42)$, with $\\mu=3528$, $|P_{\\max}\\cap\\mathbb{Z}^4|=680$ and $r_{P_{\\max}}=13/252$. For any reflexive 4-polytope, $r_P=(8+2h^*_1)/\\mu_P-1/3$, where $\\mu_P=2+2h^*_1+h^*_2$ and $h^*_1=|P\\cap\\mathbb{Z}^4|-5$. So the first claim of (2) for $n=4$ is equivalent to $(8+2h^*_1)/\\mu_P\\ge 97/252$ for every reflexive 4-polytope $P$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 347369 (merged, 2026-12-24): hertling-variance-lower-bound-conjecture"
+]
+},
+{
+"id": "2611.41240-01",
+"arxiv": "2611.41240",
+"date": "2026-11-30",
+"subject": "math.CO",
+"paper": "Even cycle decompositions of small regular graphs",
+"label": null,
+"posed_by": null,
+"statement": "An even cycle decomposition (ecd) of a graph $G$ is a partition of $E(G)$ into cycles of even length. The ecd index $\\operatorname{ecd}(G)$ is the minimum $k$ such that $G$ has an ecd whose cycles can be partitioned into $k$ families, each consisting of pairwise vertex-disjoint cycles (equivalently, an edge-colouring with $k$ colours in which every colour class is a disjoint union of even cycles). For $0<j_1<\\dots<j_k<n/2$, the circulant $C_n(j_1,\\dots,j_k)$ has vertex set $\\mathbb Z_n$, and $v$ is adjacent to $v\\pm j_i$ for all $i$. It is simple and $2k$-regular, and it is connected iff $\\gcd(n,j_1,\\dots,j_k)=1$.\n\nConjecture: Let $r\\ge 1$. Every connected simple $4r$-regular circulant $G=C_n(j_1,\\dots,j_{2r})$ with $n$ odd has an ecd and satisfies $\\operatorname{ecd}(G)=2r+1$, with the single exception of $K_5=C_5(1,2)$, which has no ecd.\n\n(The paper already proves the lower bound $\\operatorname{ecd}(G)\\ge 2r+1$ whenever $G$ has an ecd, because a colour class in a graph of odd order cannot be a 2-factor. The content of the conjecture is therefore that an ecd exists and that one with $2r+1$ colour classes exists.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 43750 (open, 2026-12-12): Preregister Diko–Mazák Question 3 beyond the quartic multigraph census"
+]
+},
+{
+"id": "2611.41240-02",
+"arxiv": "2611.41240",
+"date": "2026-11-30",
+"subject": "math.CO",
+"paper": "Even cycle decompositions of small regular graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite. An \\emph{even cycle decomposition} (ecd) of a graph $H$ is a partition of $E(H)$ into cycles of even length. A cycle here is a simple cycle: a connected 2-regular subgraph. For an integer $r\\ge 1$, an \\emph{$r$-graph} is an $r$-regular graph $G$ such that $|\\delta_G(S)|\\ge r$ for every vertex set $S\\subseteq V(G)$ of odd cardinality. Here $\\delta_G(S)$ is the set of edges with exactly one end in $S$. In particular $|V(G)|$ is even, because $S=V(G)$ has $\\delta(S)=\\emptyset$. The line graph $L(G)$ has vertex set $E(G)$, and two vertices of $L(G)$ are adjacent iff the corresponding edges of $G$ share an endpoint.\n\\textbf{Conjecture.} For every integer $r\\ge 3$ and every simple $r$-graph $G$, the line graph $L(G)$ has an even cycle decomposition.\nRemarks: the conjecture does not assume that $G$ is connected. If $G$ is disconnected, $L(G)$ is a disjoint union, so it suffices to treat connected $G$. For $r=3$, the connected $3$-graphs are exactly the bridgeless cubic graphs, so this case is Markström's conjecture. Every class 1 $r$-regular $G$ satisfies the conjecture (by a lemma of the source paper), so only class 2 $r$-graphs matter. $L(G)$ is $(2r-2)$-regular, so every vertex has even degree.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 43750 (open, 2026-12-12): Preregister Diko–Mazák Question 3 beyond the quartic multigraph census"
+]
+},
+{
+"id": "2611.38356-01",
+"arxiv": "2611.38356",
+"date": "2026-11-27",
+"subject": "math.CO",
+"paper": "On the parity of kth roots of permutations",
+"label": "conj:T",
+"posed_by": null,
+"statement": "For integers $k\\ge1$ and $c\\ge0$ define\n$$T_k(c)=\\sum_{\\substack{x\\in S_c\\\\ x^k=1}}\\operatorname{sgn}(x),$$\nthe signed number of solutions of $x^k=1$ in the symmetric group $S_c$ (with $S_0$ the trivial group, so $T_k(0)=1$). Equivalently, since a permutation satisfies $x^k=1$ iff all its cycle lengths divide $k$, and a $d$-cycle has sign $(-1)^{d-1}$,\n$$\\sum_{c\\ge0}T_k(c)\\frac{z^c}{c!}=\\exp\\Big(\\sum_{d\\mid k}(-1)^{d-1}\\frac{z^d}{d}\\Big).$$\nConjecture: if $k$ is even, $c\\ge2$ and $T_k(c)=0$, then $c(c-1)\\mid k$.\n(Known from the paper: $T_k(c)=0$ implies $\\operatorname{rad}(c(c-1))\\mid k$; for fixed $c$, $T_k(c)$ depends only on $\\gcd(k,\\operatorname{lcm}(1,\\dots,c))$; the conjecture is verified for $2\\le c\\le40$. The converse fails, e.g. $T_{56}(8)=2688$.)",
+"named_on_github": [
+"tomato414941/truth-mines PR 763 (merged, 2026-12-17): Prove superlinear length of laws for symmetric groups"
+]
+},
+{
+"id": "2611.35499-01",
+"arxiv": "2611.35499",
+"date": "2026-11-26",
+"subject": "math.CO",
+"paper": "On Support Enumerators of Polymatroids",
+"label": "conj:mason-polymatroid",
+"posed_by": null,
+"statement": "Let $f:2^{[n]}\\to\\mathbb{Z}_{\\ge0}$ be an integer-valued, monotone, submodular function with $f(\\emptyset)=0$. The associated integral polymatroid is $P=\\{x\\in\\mathbb{R}^n_{\\ge0}:\\ \\sum_{i\\in S}x_i\\le f(S)\\ \\text{for all } S\\subseteq[n]\\}$. For $0\\le k\\le n$ let $c_k$ be the number of lattice points $x\\in P\\cap\\mathbb{Z}^n$ with exactly $k$ strictly positive coordinates (so $c_0=1$). The support enumerator is $F_P(t)=\\sum_{k=0}^n c_kt^k$. Conjecture: for every such $P$ and every $1\\le k\\le n-1$,\n$$\\left(\\frac{c_k}{\\binom nk}\\right)^2\\ \\ge\\ \\frac{c_{k+1}}{\\binom n{k+1}}\\cdot\\frac{c_{k-1}}{\\binom n{k-1}}.$$\n(The ultra-log-concavity above is what is stated in the conjecture. The abstract speaks of 'strongly log-concave', which is a stronger notion, and the displayed inequality is only the ultra-log-concavity part. This mismatch is not resolved in the text.) For matroids, with $P$ the independence polytope, this is the strong Mason conjecture, which is known. The paper proves the conjecture for Minkowski sums of simplices $P_G$ with $G$ bipartite.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 159743 (closed, 2026-11-30): arxiv-2611.35499",
+"the-omega-institute/trureturing issue 39310 (open, 2026-12-03): Athanasiadis–Chapoton Conjecture 4.2: matrix Ehrhart–zeta duality for finite preorders",
+"the-omega-institute/trureturing PR 39342 (merged, 2026-12-03): Stage B — Freeze Athanasiadis–Chapoton matrix Ehrhart–zeta duality"
+]
+},
+{
+"id": "2611.35194-01",
+"arxiv": "2611.35194",
+"date": "2026-11-25",
+"subject": "math.CO",
+"paper": "More than $2^d$ neighbourly simplices in $\\mathbb R^d$",
+"label": "conj:34",
+"posed_by": null,
+"statement": "For words over the alphabet $\\{0,1,\\ast\\}$ of length $n$, the support is $\\supp v=\\{i: v_i\\in\\{0,1\\}\\}$ and the weight is $|\\supp v|$. Two words $u,v$ conflict at position $i$ if $\\{u_i,v_i\\}=\\{0,1\\}$. A finite set $V$ of words of length $n$ (any $n$) is a neighbourly $k$-code if every word has weight $k$, every two distinct words conflict in exactly one position, and distinct words have distinct supports. Codes are identified up to permutation of positions, swapping 0/1 in columns, and adding/deleting all-star columns. Let $M_k$ be the largest size of a neighbourly $k$-code (of any length). Define $T=\\{00\\ast,\\,1\\ast0,\\,\\ast11\\}$ and the doubling $D(G)=\\{0\\,u\\,\\ast^s: u\\in G\\}\\cup\\{1\\,\\ast^s\\,u: u\\in G\\}$ for a code $G$ of length $s$; put $G_k=D^{k-2}(T)$, a neighbourly $k$-code with $g_k=3\\cdot 2^{k-2}$ words. Conjecture: $M_k=g_k=3\\cdot 2^{k-2}$ for every $k\\ge 2$. (Equivalent: $\\lim_k M_k/2^k=3/4$. Known in the paper: $M_k=3\\cdot2^{k-2}$ for $k\\le 8$ and $M_k<\\tfrac{35}{46}2^k$ for all $k$. Note that the abstract says 18 pairwise neighbourly 4-simplices exist in $\\mathbb R^4$, with $S_4\\le M_5=24$; this conjecture concerns only the codes.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 159342 (closed, 2026-11-30): arxiv-2611.35194"
+]
+},
+{
+"id": "2611.29726-01",
+"arxiv": "2611.29726",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Counting Eulerian Orientations in Regular Graphs",
+"label": "conj:lowerbound",
+"posed_by": null,
+"statement": "Let $d\\ge 4$ be a fixed even integer. A $d$-regular pseudograph $G$ on $n$ vertices is a finite multigraph in which loops and multiple edges are allowed, and every vertex has degree $d$; a loop contributes $2$ to the degree of its vertex. An Eulerian orientation of $G$ is an orientation of each edge in which every vertex has in-degree equal to out-degree, $d/2$. Parallel edges are treated as distinct edges. Each loop is presumably counted with its two possible orientations. This convention is not restated in the excerpt, but it is consistent with the paper's statement that $n$ vertices each carrying $d/2$ loops give $2^{dn/2}$ orientations. Let $\\varepsilon(G)$ be the number of Eulerian orientations, and put $S_d(n)=2^{-dn/2}\\binom{d}{d/2}^n$ (Schrijver's lower bound gives $\\varepsilon(G)\\ge S_d(n)$). Let $\\gamma$ be Euler's constant.\n\n**Conjecture.** For every fixed even $d\\ge 4$, as $n\\to\\infty$, every $n$-vertex $d$-regular pseudograph $G$ satisfies\n$$\\varepsilon(G)\\ \\ge\\ (1-o(1))\\, e^{-\\gamma/2}\\Bigl(\\frac{\\pi n}{2\\log_{d-1} n}\\Bigr)^{1/2} S_d(n).$$\nHere the $o(1)$ term depends only on $d$ and $n$, not on $G$; equivalently,\n$$\\liminf_{n\\to\\infty}\\ \\min_{G}\\ \\frac{\\varepsilon(G)}{S_d(n)\\sqrt{\\pi n/(2\\log_{d-1}n)}}\\ \\ge e^{-\\gamma/2}.$$\nContext from the paper: it proves $\\varepsilon(G)\\ge b\\,(n/\\log^2 n)^a S_d(n)$ for simple graphs with $a\\approx 1/4$. Random high-girth pseudographs give the upper bound $\\varepsilon(G)\\le \\frac{\\sqrt{\\pi d e^{-\\gamma} n}}{\\sqrt{\\log_{d-1}n}-2}S_d(n)$. The conjecture says the order $\\sqrt{n/\\log n}\\cdot S_d(n)$ is the correct order of the minimum, with an explicit constant.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 114052 (open, 2026-11-29): arxiv-2611.29726.R1",
+"lefttosolve2/open-math-agents PR 292715 (open, 2026-12-14): [batch] 15 verified Lean 4 files: CramerConjecture.cramer_conjecture.variants.strict_bound, arxiv-2609.09972, arxiv-2306.02959, ArtinPrimitiveRootsConjecture.ar",
+"lefttosolve2/open-math-agents PR 146906 (open, 2026-11-30): Physics proposal: Residual entropy of the ice model on the diamond lattice (cubic ice Ic)",
+"lefttosolve2/open-math-agents PR 42625 (merged, 2026-11-28): arxiv-2611.29726",
+"lefttosolve2/open-math-agents PR 220521 (merged, 2026-12-07): arxiv-2611.29726.R1.H1",
+"lefttosolve2/open-math-agents PR 129734 (merged, 2026-11-30): arxiv-2611.29726.R1"
+]
+},
+{
+"id": "2611.29726-03",
+"arxiv": "2611.29726",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Counting Eulerian Orientations in Regular Graphs",
+"label": "conj:cycle-upper",
+"posed_by": null,
+"statement": "Let $d\\ge 4$ be even. A $d$-regular pseudograph $G$ is a finite multigraph in which loops and parallel edges are allowed and every vertex has degree $d$; a loop contributes $2$ to the degree of its vertex. An Eulerian orientation of $G$ is an orientation of every edge such that each vertex has in-degree equal to out-degree, namely $d/2$. Let $\\varepsilon(G)$ be the number of Eulerian orientations. Each edge, including each loop, is a distinct object; the paper's convention appears to treat the two orientations of a loop as distinct, which multiplies the count by 2 per loop. For $i\\ge1$ let $\\ell_i(G)$ be the number of cycles of length $i$ in $G$, counted as edge sets. A loop is a cycle of length 1, and each pair of parallel edges is a cycle of length 2. Define\n$$\\ell(G)=\\sum_{i=1}^{n}\\frac{\\ell_i(G)}{(d-1)^i},\\qquad S_d(n)=2^{-dn/2}\\binom{d}{d/2}^{n},$$\nwhere $n=|V(G)|$.\n\n**Conjecture.** For each fixed even $d\\ge4$ there is a constant $c_d>0$ such that every $n$-vertex $d$-regular pseudograph $G$ satisfies\n$$\\varepsilon(G)\\le \\exp\\big(c_d\\,\\ell(G)\\big)\\cdot S_d(n).$$\n\nNotes:\n- The abstract writes $\\exp(c_d\\lambda\\ell(G))$ with $\\lambda=(d-1)\\log(1+1/(d-1))$. This is equivalent, because $\\lambda$ depends only on $d$.\n- The paper proves the matching lower bound $\\varepsilon(G)\\ge \\exp(\\lambda\\,\\ell(G))\\,S_d(n)$.\n- $S_d(n)$ is the Bethe / Lieb–Wu–Schrijver value.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 114052 (open, 2026-11-29): arxiv-2611.29726.R1",
+"lefttosolve2/open-math-agents PR 292715 (open, 2026-12-14): [batch] 15 verified Lean 4 files: CramerConjecture.cramer_conjecture.variants.strict_bound, arxiv-2609.09972, arxiv-2306.02959, ArtinPrimitiveRootsConjecture.ar",
+"lefttosolve2/open-math-agents PR 146906 (open, 2026-11-30): Physics proposal: Residual entropy of the ice model on the diamond lattice (cubic ice Ic)",
+"lefttosolve2/open-math-agents PR 42625 (merged, 2026-11-28): arxiv-2611.29726",
+"lefttosolve2/open-math-agents PR 220521 (merged, 2026-12-07): arxiv-2611.29726.R1.H1",
+"lefttosolve2/open-math-agents PR 129734 (merged, 2026-11-30): arxiv-2611.29726.R1"
+]
+},
+{
+"id": "2611.28340-01",
+"arxiv": "2611.28340",
+"date": "2026-11-20",
+"subject": "math.CO",
+"paper": "Enumerative Chromatic Choosability of Complete Multipartite Graphs with Small Partite Sets",
+"label": "conj:join",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and $m\\in\\mathbb N$, $P(G,m)$ is the chromatic polynomial (the number of proper $m$-colorings of $G$). An $m$-assignment $L$ assigns to each vertex $v$ a list $L(v)$ of $m$ colors. $P(G,L)$ is the number of proper $L$-colorings, i.e. maps $c$ with $c(v)\\in L(v)$ and $c(u)\\neq c(v)$ for every edge $uv$. The list color function (Kostochka–Sidorenko) is $P_\\ell(G,m)=\\min\\{P(G,L): L \\text{ an } m\\text{-assignment of } G\\}$. It always satisfies $P_\\ell(G,m)\\le P(G,m)$. $G$ is called enumeratively chromatic-choosable if $P_\\ell(G,m)=P(G,m)$ for every $m\\in\\mathbb N$. $K_p\\vee G$ is the join: the disjoint union of $K_p$ and $G$, plus all edges between them.\n\n**Conjecture (Allred–Mudrock).** For every graph $G$ there is some $p\\in\\mathbb N$ such that $K_p\\vee G$ is enumeratively chromatic-choosable.\n\nRemarks: by known results, if $K_p\\vee G$ has the property then so does $K_{p'}\\vee G$ for all $p'\\ge p$. A weaker variant, studied in this paper, asks only for $P_\\ell(K_p\\vee G,\\chi(K_p\\vee G))=P(K_p\\vee G,\\chi(K_p\\vee G))$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 347252 (merged, 2026-12-24): complete-bipair-multipartite-enumerative-choosability"
+]
+},
+{
+"id": "2611.28360-01",
+"arxiv": "2611.28360",
+"date": "2026-11-20",
+"subject": "math.CO",
+"paper": "Triangle decompositions of two-dimensional simplicial complexes",
+"label": "conj:MainConjSTS",
+"posed_by": "Lee",
+"statement": "Let $\\mathcal{H}$ be a $3$-uniform hypergraph on a vertex set $V$ with $|V|=n$ (edges are $3$-element subsets of $V$, no repeated edges). For distinct $u,v\\in V$, the codegree is $d_{\\mathcal{H}}(uv)=|\\{w\\in V: \\{u,v,w\\}\\in E(\\mathcal{H})\\}|$, and the minimum codegree is $\\delta_2(\\mathcal{H})=\\min_{\\{u,v\\}\\in\\binom{V}{2}} d_{\\mathcal{H}}(uv)$. A Steiner triple system (STS) contained in $\\mathcal{H}$ is a set $\\mathcal{S}\\subseteq E(\\mathcal{H})$ of triples such that every pair $\\{u,v\\}\\in\\binom{V}{2}$ lies in exactly one triple of $\\mathcal{S}$. (An STS on $n$ points can exist only if $n\\equiv 1,3 \\pmod 6$.)\n\nConjecture (Lee): There is an absolute constant $C$ such that for every sufficiently large integer $n\\equiv 1,3\\pmod 6$, every $3$-uniform hypergraph $\\mathcal{H}$ on $n$ vertices with $\\delta_2(\\mathcal{H})\\ge \\tfrac34 n + C$ contains a Steiner triple system.\n\nContext: Lee built hypergraphs with $\\delta_2\\ge 3n/4-10$ that contain no STS, so $3/4$ would be optimal. The source paper proves the asymptotic version: for every $\\varepsilon>0$ and sufficiently large admissible $n$, $\\delta_2(\\mathcal{H})\\ge(3/4+\\varepsilon)n$ is enough. The exact additive-constant version stated here remains open.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335427 (open, 2026-12-22): Review: arxiv-2310.15909 — The statement matches Lee's Conjecture 7.1: one codegree-(3n/4+C) 3-graph for each of the n(n-1)/6",
+"lefttosolve2/open-math-agents issue 331979 (open, 2026-12-21): Review: arxiv-2310.15909 — statement is Lee's Conjecture 7.1 verbatim (transversal, 3n/4 + C); prior work (Delcourt–Lesgourgues–Postle, Traverso Gianini) covers"
+]
+},
+{
+"id": "2611.26277-01",
+"arxiv": "2611.26277",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Dense induced bipartite subgraphs under local sparsity",
+"label": "conj:MS-sharp",
+"posed_by": "Martinsson–Steiner",
+"statement": "Notation: all graphs are finite, simple, undirected. A graph G is d-degenerate if every subgraph of G has a vertex of degree at most d. \\chi_f(G) is the fractional chromatic number. \\log is the natural logarithm. Conjecture (Martinsson–Steiner). For every sufficiently large d, the following hold, where o(1) denotes a quantity tending to 0 as d \\to \\infty (uniform over graphs):\n1. For every triangle-free d-degenerate graph G, \\chi_f(G) \\le (1+o(1)) d/\\log d.\n2. There exists a triangle-free d-degenerate graph G with \\chi_f(G) \\ge (1-o(1)) d/\\log d.\nPart 2 is already proved by Allen–Dhawan–Noel (they construct d-degenerate graphs of arbitrarily large girth with this property). Part 1 remains open: the best known bound is (2.85+o(1)) d/\\log d (Kuang–Lin–Wang), improving the constant 4 of Martinsson–Steiner. The open task is therefore Part 1, i.e. to prove the constant 1.",
+"named_on_github": [
+"tomato414941/truth-mines PR 536 (merged, 2026-12-16): Prove a universal leading constant for fractional DP-coloring of K₁,ₜ,ₜ-free degenerate graphs"
+]
+},
+{
+"id": "2611.26277-03",
+"arxiv": "2611.26277",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Dense induced bipartite subgraphs under local sparsity",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\log$ denote the natural logarithm. All graphs are finite, simple, undirected. A graph $G$ is $d$-degenerate if every subgraph has a vertex of degree at most $d$ (equivalently, there is a vertex ordering in which each vertex has at most $d$ neighbors earlier in the ordering). $\\chi_f(G)$ is the fractional chromatic number of $G$. Conjecture (Martinsson–Steiner, restated in the paper): there is a function $\\varepsilon(d)\\to 0$ as $d\\to\\infty$ such that every triangle-free $d$-degenerate graph $G$ satisfies $\\chi_f(G)\\le (1+\\varepsilon(d))\\,d/\\log d$. Equivalently, $\\chi_f(G)\\le(1+o(1))d/\\log d$ as $d\\to\\infty$, uniformly over all triangle-free $d$-degenerate graphs. Known: the bound with constant 4 (Martinsson–Steiner) and $2.85$ (this paper); the constant 1 is attained for $K_{t,t}$-free graphs with fixed $t$, and is optimal by Allen–Dhawan–Noel (girth $\\ge5$ examples with $\\chi_f\\ge(1-o(1))d/\\log d$).",
+"named_on_github": [
+"tomato414941/truth-mines PR 536 (merged, 2026-12-16): Prove a universal leading constant for fractional DP-coloring of K₁,ₜ,ₜ-free degenerate graphs"
+]
+},
+{
+"id": "2611.26277-04",
+"arxiv": "2611.26277",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Dense induced bipartite subgraphs under local sparsity",
+"label": "conj:triangle-free-ordered-codegree",
+"posed_by": null,
+"statement": "All graphs are finite, simple, undirected. A graph G is d-degenerate if its vertices admit a linear order (a d-degeneracy ordering) in which every vertex has at most d neighbors earlier in the order. For a fixed such ordering and a vertex v, let N_L(v) be the set of neighbors of v that precede v (\"left neighbors\") and N_R(v) the set of neighbors of v that follow v (\"right neighbors\"). \\chi_f(G) denotes the fractional chromatic number. Logarithms are natural (the paper's convention for log d; in the asymptotic statement the base matters for the constant, and the source does not state it explicitly, presumably natural log as in the bound d/log d).\n\nConjecture (precise form, as stated): Let G be a triangle-free d-degenerate graph admitting a d-degeneracy ordering such that |N_L(u) \\cap N_R(v)| \\le d^{1-o(1)} for all u,v \\in V(G). Then \\chi_f(G) \\le (1+o(1)) d/\\log d.\nInterpretation: for every function \\eta(d)\\to 0 (the o(1) in the exponent), there exists a function \\epsilon(d)\\to 0 depending only on \\eta such that every such G with parameter d satisfies |N_L(u)\\cap N_R(v)|\\le d^{1-\\eta(d)} for all u,v implies \\chi_f(G)\\le(1+\\epsilon(d)) d/\\log d. The quantifier order is ambiguous in the source. Note that the intersection N_L(u)∩N_R(v) involves vertices w with w<u, w>v, adjacent to both u and v.",
+"named_on_github": [
+"tomato414941/truth-mines PR 536 (merged, 2026-12-16): Prove a universal leading constant for fractional DP-coloring of K₁,ₜ,ₜ-free degenerate graphs"
+]
+},
+{
+"id": "2611.22824-02",
+"arxiv": "2611.22824",
+"date": "2026-11-17",
+"subject": "math.CO",
+"paper": "An extremal question of Erdős et al. on cycles",
+"label": "conjectureOfMyErdosQuestion",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ on $n$ vertices and an integer $d$, let $\\theta_+^G$ be the number of vertices of $G$ with degree at least $d$. Let $n,d,k$ be positive integers with $k\\le d<n$, and put $m=\\lfloor (k-3)/4\\rfloor$. Conjecture: if $G$ is a connected $n$-vertex graph with\n$$\\theta_+^G\\ \\ge\\ m\\cdot\\frac{n-1}{d}+\\Big(1-\\frac{m}{d}\\Big)\\frac{(n-1)\\,m}{m+d(d-1)}+2,$$\nthen $G$ contains a path $P_{k+1}$.\nAmbiguity: the source does not define $P_{k+1}$. It is probably the path with $k+1$ vertices (that is, $k$ edges), as in Erdős–Faudree–Schelp–Simonovits. The other reading is $k+1$ edges. The statement should be checked against both. For $k\\le 6$ we have $m\\le 0$ and the threshold is $\\le 2$, so the interesting range is $k\\ge 7$. For $k=3$, $m=0$ and the threshold is exactly 2. For $k<3$, $m$ is negative, which looks unintended.",
+"named_on_github": [
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)"
+]
+}
+]

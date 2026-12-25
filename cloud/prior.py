@@ -8,7 +8,7 @@ Asks: GitHub issues, pull requests and repositories (Open Math Agents, Goldbach,
 the Palomar registry, papers citing the source (Semantic Scholar), and our local copy of recent arXiv abstracts that mention conjectures or open questions.
 Requests are spaced for the whole swarm and answers are cached for 12 hours.
 """
-import argparse, hashlib, json, math, os, pathlib, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
+import argparse, gzip, hashlib, json, math, os, pathlib, re, shutil, subprocess, sys, time, urllib.parse, urllib.request
 try:
     import msvcrt
     lock = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); unlock = lambda f: msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
@@ -122,6 +122,16 @@ def local(words, skip):
     return [{"date": r["date"], "title": r["title"][:180], "url": "arXiv:" + r["id"], "match": round(sum(idf[w] for w in m) / tot, 2), "abstract": r["abstract"][:330]} for m, r in hit[:7] if sum(idf[w] for w in m) / tot > .45]
 
 
+def trackers(kind, key):
+    """Our copy (25 December 2026) of public lists of solved problems: Left to Solve, ProofXiv, VibeMathed, qed.bot and others."""
+    for p, op in ((ROOT / "cloud" / "known.json.gz", gzip.open), (ROOT / "data" / "known.json", open)):
+        if p.exists():
+            with op(p, "rt", encoding="utf-8") as f: rows = json.load(f)[kind].get(key, [])
+            rows = [x if isinstance(x, dict) else dict(zip(("source", "status", "note", "url"), x)) for x in rows]
+            return [{"source": x["source"], "status": x.get("status"), "note": (x.get("note") or "")[:260], "url": x.get("url")} for x in rows]
+    return []
+
+
 def show(name, rows):
     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
     print(f"## {name}: {len(rows) or 'nothing'}")
@@ -132,8 +142,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
-    if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
+    if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
     if num:
+        show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
         show(f"Zenodo records that name {num}", zen(f'"{num}"')); show(f"Papers citing arXiv:{num}", cites(num))
     for w in words:

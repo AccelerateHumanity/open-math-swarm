@@ -1,0 +1,222 @@
+[
+{
+"id": "2607.04999-04",
+"arxiv": "2607.04999",
+"date": "2026-07-06",
+"subject": "math.CO",
+"paper": "Cluster parking functions II: $q,t$-dihedral sieving via diagonal coinvariants",
+"label": null,
+"posed_by": null,
+"statement": "Let $W$ be an irreducible finite Weyl group (the paper states it for finite Coxeter groups, but $R_W$ is defined via rational Cherednik algebras, so Weyl/real reflection groups are the setting) of rank $n$ with Coxeter number $h$, acting on its reflection representation $\\mathfrak h$. Let $R_W$ be Gordon's ring: the bigraded quotient of the diagonal coinvariant ring $\\mathbb C[\\mathfrak h\\oplus\\mathfrak h^*]/\\langle \\mathbb C[\\mathfrak h\\oplus\\mathfrak h^*]^W_+\\rangle$ constructed by Gordon (2003) as the associated graded of the finite-dimensional irreducible module $L_{(h+1)/h}(\\mathrm{triv})$ of the rational Cherednik algebra. It has dimension $(h+1)^n$ (for $W=\\mathfrak S_n$, Gordon's ring is isomorphic to Haiman's diagonal coinvariants $DR_n$, up to tensoring with the sign). For $w\\in W$, let $\\varDelta(w)=\\sum_{a,b}\\operatorname{tr}(w\\mid R_W^{(a,b)})\\,q^a t^b$ be its bigraded character, so $\\varDelta(1_W)$ is the bigraded Hilbert series.\n\nFix a bipartition $S=S_\\circ\\sqcup S_\\bullet$ of the simple reflections such that each part consists of pairwise commuting reflections (the bipartition of the Coxeter diagram, which is a tree). Let $S_W$ be the number of $w\\in W$ whose (right) descent set is exactly $S_\\circ$; by inclusion–exclusion $S_W=\\sum_{I\\subseteq S_\\circ}(-1)^{|S_\\circ\\setminus I|}\\,|W/W_{S\\setminus I}|$. (In type $A$ this is the Euler zigzag number, and in general it is Springer's number, the size of the largest descent class.)\n\nConjecture: $\\varDelta(1_W)\\big|_{q=1,\\,t=-1}=S_W$.\n\nNotes on ambiguities: the excerpt does not repeat the definition of $S_W$ or of Gordon's ring; they are reconstructed from the proof just above (the descent class of $S_\\circ$) and from the standard literature. Which part of the bipartition is $S_\\circ$ is irrelevant up to the symmetry $w\\mapsto w w_0$ when $w_0$ is central, but in general one should check that both choices give the same number. In type $A$ the statement follows from known results: the shuffle theorem/Haiman gives $\\mathrm{Hilb}(DR_n)=\\sum_{PF}q^{\\mathrm{dinv}}t^{\\mathrm{area}}$, and Kreweras's evaluation of the tree inversion enumerator at $-1$ gives the alternating permutations. The genuinely open content is for types other than $A$ (it has been checked for the dihedral types and, conditionally on Haiman's operator conjecture, for $B_3$).",
+"note": "may use notation of the paper"
+},
+{
+"id": "2607.03284-03",
+"arxiv": "2607.03284",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "Permutation module decomposition of the cohomology of Hessenberg varieties associated with lollipop graphs",
+"label": "conj:CHL",
+"posed_by": "Conjecture 1.3 in",
+"statement": "Let $k\\ge1$ and let $h:[k]\\to[k]$ be a Hessenberg function, i.e. $h$ is weakly increasing and $h(i)\\ge i$ for all $i$. Let $S$ be a regular semisimple $k\\times k$ matrix, and let $\\mathrm{Hess}(S,h)=\\{V_\\bullet\\in \\mathcal{F}\\ell(\\mathbb{C}^k): S V_i\\subseteq V_{h(i)}\\ \\forall i\\}$ be the regular semisimple Hessenberg variety. Each cohomology group $H^{2d}(\\mathrm{Hess}(S,h);\\mathbb{C})$ is a $\\mathbb{C}\\mathfrak{S}_k$-module via Tymoczko's dot action, defined through GKM theory with respect to the torus action.\n\nFor $w\\in\\mathfrak{S}_k$ define the $h$-length $\\ell_h(w)=|\\{(i,j): i<j\\le h(i),\\ w(i)>w(j)\\}|$. Cho, Hong and Lee (CHL1, CHL2) constructed a basis $\\{\\sigma_{w,h}: w\\in\\mathfrak{S}_k\\}$ of $H^*(\\mathrm{Hess}(S,h))$, with $\\sigma_{w,h}\\in H^{2\\ell_h(w)}$. In equivariant cohomology these are certain classes supported on the $h$-analogues of Schubert cells $\\Omega_{w,h}$. The definition is in CHL1/CHL2 and is not reproduced in the source excerpt. Let\n$$\\mathcal{G}_h^d=\\{w\\in\\mathfrak{S}_k:\\ \\ell_h(w)=d,\\ w^{-1}(w(j)+1)\\le h(j)\\text{ for all } j \\text{ with } w(j)\\in[k-1]\\}.$$\n\n**Conjecture (CHL2, Conj. 1.3).** For every $d$ and every $w\\in\\mathcal{G}_h^d$ there is an element $\\widehat\\sigma_{w,h}\\in\\mathbb{C}\\mathfrak{S}_k\\cdot\\sigma_{w,h}$ such that the cyclic module $\\mathbb{C}\\mathfrak{S}_k\\,\\widehat\\sigma_{w,h}$ is isomorphic to a permutation module $M^\\lambda=\\mathrm{Ind}_{\\mathfrak{S}_\\lambda}^{\\mathfrak{S}_k}\\mathbf{1}$ for some partition $\\lambda\\vdash k$, and\n$$H^{2d}(\\mathrm{Hess}(S,h))=\\bigoplus_{w\\in\\mathcal{G}_h^d}\\mathbb{C}\\mathfrak{S}_k\\,\\widehat\\sigma_{w,h}.$$\n\nThis statement implies the Shareshian–Wachs refined (graded) Stanley–Stembridge conjecture: each $H^{2d}$ is a direct sum of permutation modules, equivalently $\\omega X_{G_h}(\\mathbf{x};q)$ is $h$-positive coefficientwise in $q$. The precise definition of $\\sigma_{w,h}$ must be taken from CHL1/CHL2. The paper proves the conjecture for the lollipop Hessenberg functions $h_{m,n}$, and it was previously known for the permutohedral variety and for $d=1$ with all $h$. It remains open in general.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2607.03315-02",
+"arxiv": "2607.03315",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "A unified approach to cross-intersection problems with applications to Hilton--Milner type theorems and stability",
+"label": null,
+"posed_by": null,
+"statement": "Notation: $[n]=\\{1,\\dots,n\\}$, $\\binom{[n]}{k}$ is the set of $k$-subsets of $[n]$. A family $\\mathcal F\\subseteq\\binom{[n]}{k}$ is $t$-intersecting if $|F\\cap F'|\\ge t$ for all $F,F'\\in\\mathcal F$. The $t$-diversity of $\\mathcal F$ is\n$$\\gamma_t(\\mathcal F)=\\min_{T\\in\\binom{[n]}{t}}\\,|\\{F\\in\\mathcal F: T\\not\\subseteq F\\}|.$$\n$\\mathcal L(n,k,t,u,v)$ is a specific $t$-intersecting family of $k$-sets defined in the source paper (Wen–Lv, 2026), a $t$-intersecting analogue of the extremal families in Frankl's 1987 diversity theorem, parametrized by $u,v\\in[3,k-t+1]$; **its explicit definition is NOT given in the excerpt available here**, so the statement below is only fully determined once that definition is taken from the paper.\n\nConjecture. For every $t\\ge2$ there is a constant $C=C(t)$ such that for all $k\\ge t+2$, all $n\\ge Ck$, and all $d\\in[t+3,k-t+1]$ the following holds: if $\\mathcal F\\subseteq\\binom{[n]}{k}$ is $t$-intersecting and $|\\mathcal F|\\ge|\\mathcal L(n,k,t,d,d)|$, then $\\gamma_t(\\mathcal F)\\le\\gamma_t(\\mathcal L(n,k,t,d,d))$.\n\n(The paper proves this when $n$ is of order $(k-t)k^2$ or similar; the conjecture asks for a linear bound $n\\ge C(t)k$ when $t$ is fixed and $k$ large. The range $d\\ge t+3$ is imposed because of the Ahlswede–Khachatrian-type family $\\mathcal A(n,k,t)$.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2607.01206-01",
+"arxiv": "2607.01206",
+"date": "2026-07-01",
+"subject": "math.CO",
+"paper": "Decomposition of Greedy Tamari Intervals and Bipartite Planar Maps",
+"label": "conj:mr-interval",
+"posed_by": null,
+"statement": "Setting (following Biane–Fang, building on Dermenjian and Bousquet-Mélou–Chapoton). Let $\\mathcal{T}_N$ be the set of rooted plane trees with $N$ edges, ordered by Dermenjian's greedy Tamari order $\\le_g$ (the greedy $\\nu$-Tamari order, generated by the covering relation $\\lessdot_g$ of the paper's Definition defn:m-greedy-poset-tree). For a tree, each edge is assigned to the 'ascent' of a leaf, so ascent lengths partition the edges. For $m\\ge1$, $0\\le r\\le m$, an $(m,r)$-branch tree of size $n$ is a tree in $\\mathcal{T}_{mn+r}$ whose first ascent has length $\\equiv r \\pmod m$ and all other ascents have length divisible by $m$ (equivalently, via contour walks, the greedy $\\nu$-Tamari poset with $\\nu = NE^r(NE^m)^n$). A greedy $(m,r)$-Tamari interval of size $n$ is a pair $(T,T')$ of such trees with $T\\le_g T'$; $\\mathcal{I}^{(m,r)}_n$ denotes the set of them. For an interval $I$, with $\\mathrm{fasc}(I)=ma+r$ and ascent sequence $\\mathrm{asc}(I)=(a_1,\\dots,a_k)$ computed for $I$ as a greedy Tamari interval in $\\mathcal{T}_{mn+r}$ (as defined in the paper), set\n$$\\mathrm{wt}_{m,r}(I)=x^{(\\mathrm{fasc}(I)-r)/m}\\prod_{i\\ge2} p_{a_i/m},\\qquad F_{\\mathcal{I}^{(m,r)}}(t,x)=\\sum_{n\\ge0}t^n\\sum_{I\\in\\mathcal{I}^{(m,r)}_n}\\mathrm{wt}_{m,r}(I).$$\n(The source writes $\\prod_{i=2}^r$, apparently a typo for the product over all ascents after the first.) Let $\\Omega$ be the linear operator in $x$ used by Bousquet-Mélou–Chapoton for constellations (it involves the variables $p_1,p_2,\\dots$ and a divided difference in $x$). Its exact definition is NOT in the provided excerpt. For an operator expression, $(F+\\Omega)^{k}(1)$ means applying the operator $G\\mapsto F\\cdot G+\\Omega(G)$ $k$ times to the constant $1$.\n\nConjecture. For $m\\ge1$ and $1\\le r\\le m-1$,\n$$F_{\\mathcal{I}^{(m,r)}}(t,x)=(F_{\\mathcal{I}^{(m,0)}}(t,x)+\\Omega)^{r+1}(1),$$\nand for $r=0$,\n$$F_{\\mathcal{I}^{(m,0)}}(t,x)=1+xt\\,(F_{\\mathcal{I}^{(m,0)}}(t,x)+\\Omega)^{m+1}(1).$$\nEquivalently: $F_{\\mathcal{I}^{(m,r+1)}}=(F_{\\mathcal{I}^{(m,0)}}+\\Omega)F_{\\mathcal{I}^{(m,r)}}$ for $0\\le r\\le m-2$, and $F_{\\mathcal{I}^{(m,0)}}=1+xt(F_{\\mathcal{I}^{(m,0)}}+\\Omega)F_{\\mathcal{I}^{(m,m-1)}}$. The $r=0$ equation is the functional equation of planar $(m+1)$-constellations, which Bousquet-Mélou and Chapoton already knew (private communication). The new content is the case of general $r$. Ambiguities: the definition of $\\Omega$ and the precise definitions of $\\le_g$, fasc and asc must be taken from the paper or from Bousquet-Mélou–Chapoton.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.31702-15",
+"arxiv": "2606.31702",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "List-Coloring and Chromatic-Choosability -- A Dynamic Survey",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$, $\\chi_\\ell(G)$ (the choice number) is the least $k$ such that for every assignment of lists $L(v)$ with $|L(v)|\\ge k$ to the vertices there is a proper colouring $c$ with $c(v)\\in L(v)$ for all $v$. The Cartesian product $G_1\\Box G_2$ has vertex set $V(G_1)\\times V(G_2)$, and $(u,v)\\sim(u',v')$ iff ($u=u'$ and $vv'\\in E(G_2)$) or ($v=v'$ and $uu'\\in E(G_1)$).\n\nConjecture (Borowiecki, Jendrol', Král', Miškuf 2006): there exists an absolute constant $C$ such that for every pair of graphs $G_1,G_2$,\n$$\\chi_\\ell(G_1\\Box G_2)\\le C\\,\\bigl(\\chi_\\ell(G_1)+\\chi_\\ell(G_2)\\bigr).$$\n\nNote on ambiguity: the survey writes \"For every pair of graphs $G_1,G_2$ there exists a constant $C$\", which read literally is trivial (take $C$ depending on $G_1,G_2$, e.g. $C=|V(G_1)||V(G_2)|$). The meaningful reading, used here, has $C$ uniform over all pairs (quantifier $\\exists C\\,\\forall G_1,G_2$). Known context: $\\chi_\\ell(G_1\\Box G_2)\\le\\min\\{\\chi_\\ell(G_1)+\\mathrm{col}(G_2),\\ \\mathrm{col}(G_1)+\\chi_\\ell(G_2)\\}-1$, where $\\mathrm{col}$ is the colouring number (degeneracy $+1$). This can be exponentially larger than $\\chi_\\ell$, because $\\chi_\\ell=\\Omega(\\log \\mathrm{col})$ by Alon's theorem.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.31702-18",
+"arxiv": "2606.31702",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "List-Coloring and Chromatic-Choosability -- A Dynamic Survey",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and integers $a\\ge b\\ge 1$, $G$ is \\emph{$(a:b)$-choosable} if for \\emph{every} assignment $L$ of lists with $|L(v)|=a$ for all $v\\in V(G)$, there exist sets $L'(v)\\subseteq L(v)$ with $|L'(v)|=b$ such that $L'(x)\\cap L'(y)=\\emptyset$ for every edge $xy\\in E(G)$. $G$ is \\emph{$a$-choosable} if it is $(a:1)$-choosable. Let $(G)_b$ be the graph obtained from $G$ by replacing each vertex $v$ with a clique $K_b$ (vertices $v_1,\\dots,v_b$) and joining $u_i$ to $v_j$ for all $i,j$ whenever $uv\\in E(G)$, i.e. the lexicographic product $G[K_b]$. (Interpretation note: the survey does not define $(G)_b$ in the excerpt; this blow-up reading is the standard one in Prowse–Woodall's context. Also, the survey's definition of $(a:b)$-choosability omits the quantifier \"for every $a$-list assignment $L$\", which is restored here.)\n\\textbf{Conjecture.} For all $a,b\\in\\mathbb{N}$ and every graph $G$: $G$ is $(a:b)$-choosable if and only if $G[K_b]$ is $a$-choosable.\n(The direction \"$G[K_b]$ is $a$-choosable $\\Rightarrow$ $G$ is $(a:b)$-choosable\" is immediate by giving every copy $v_i$ the list $L(v)$; the content is the converse, where in $G[K_b]$ the $b$ copies of a vertex may receive different lists.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.26281-03",
+"arxiv": "2606.26281",
+"date": "2026-06-24",
+"subject": "math.CO",
+"paper": "Polar Degrees of Matroids",
+"label": "con:multies",
+"posed_by": null,
+"statement": "Let $L\\subseteq\\mathbb{P}^n$ be a linear subspace of dimension $d$ not contained in any coordinate hyperplane, and let $M=M(L)$ be its (realizable) matroid on the ground set $\\{0,\\dots,n\\}$. The reciprocal linear space $L^{-1}$ is the closure of the image of $L$ under the coordinate-wise inversion $[x_0:\\dots:x_n]\\mapsto[x_0^{-1}:\\dots:x_n^{-1}]$. For a flat $F$ of $M$, let $L|_F$ be the corresponding restricted linear space, i.e. the one realizing the minor associated with $F$, as in Matsubara-Heo–Telen. $L|_F^{-1}$ is its reciprocal, and $(L|_F^{-1})^\\vee$ is its projective dual. The flats of $M$ index a stratification of $L^{-1}$. Let $E_L$ be the principal matroid determinant of Matsubara-Heo–Telen (\"Principal matroid determinants\", 2026), which is an analogue of the GKZ principal $A$-determinant. By their Theorem 1.2, its zero locus is a union of dual varieties $(L|_F^{-1})^\\vee$ over flats $F$. Let $L^{-2}$ be the image of $L^{-1}$ under the coordinate-wise squaring map.\n\nConjecture (MHT, Conj. 7.1): for every flat $F$ of $M$ such that $(L|_F^{-1})^\\vee$ is a hypersurface, the defining polynomial of that hypersurface appears in the factorization of $E_L$ with exponent equal to the local multiplicity of $L^{-2}$ along the stratum indexed by $F$.\n\nCaveat: the precise definitions of $E_L$, of $L|_F$ (restriction vs. contraction), and of the \"local multiplicity of $L^{-2}$ along the stratum\" are only in MHT2026 and are not given in this excerpt.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.24110-01",
+"arxiv": "2606.24110",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "Asymptotics of the Average Stack-Sorting Depth",
+"label": "conj:r",
+"posed_by": null,
+"statement": "Let $s:S_n\\to S_n$ be West's stack-sorting map (defined recursively by $s(\\emptyset)=\\emptyset$ and $s(LnR)=s(L)s(R)n$, where $n$ is the largest entry). For $\\pi\\in S_n$, let $d(\\pi)$ be the least $t\\ge 0$ such that $s^t(\\pi)$ is the identity permutation. Let $\\mathcal{D}_n=\\frac{1}{n!}\\sum_{\\pi\\in S_n} d(\\pi)$ be the average stack-sorting depth. The paper introduces a modified quantity $\\mathcal{D}'_n$, defined through stack-sorting diagrams/tableaux and an auxiliary set $S'_n$ of permutations. The excerpt does NOT give its definition. What the excerpt does say is: $\\mathcal{D}_n/n-\\mathcal{D}'_n/n\\to 0$; for $n\\ge 2$, $\\mathcal{D}'_n-\\mathcal{D}'_{n-1}=\\frac{1}{n!}\\sum_{\\beta\\models n-1}N(\\beta)\\,t(\\beta)$, where $N(\\beta)$ counts the $\\pi\\in S'_{n-1}$ with associated composition $\\alpha_\\pi=\\beta$, and $t(\\beta)$ is a partial sum of the parts of $\\beta$; and $\\mathcal{D}'_n\\ge\\frac{n+1}{n}\\mathcal{D}'_{n-1}$. Conjecture: the sequence $(\\mathcal{D}'_n-\\mathcal{D}'_{n-1})_{n\\ge 2}$ is monotonically increasing. (Ambiguities: the exact definitions of $\\mathcal{D}'_n$, $S'_n$, $\\alpha_\\pi$, $t$ and $N$ must be taken from the source paper. It is also not specified whether \"increasing\" means weakly or strictly increasing.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.24339-01",
+"arxiv": "2606.24339",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "Tropical Regularity",
+"label": "trop",
+"posed_by": "A.Esterov",
+"statement": "Setting (definitions only partially available from the excerpt). A tropical $k$-cycle $[F]$ in $\\mathbb R^n$ is a balanced, integer-weighted rational polyhedral $k$-dimensional fan (up to refinement); $|F|$ is its support. For tropical fans/functions $T_1,\\dots,T_k$ (e.g. tropical polynomials / piecewise-linear convex functions, or fans of complementary codimension), $(T_1,\\dots,T_k,[F])$ is called a *regular tuple* when, roughly, the stable intersection $T_1\\cdots T_k\\cdot[F]$ is a point of weight (intersection number) one, generalising tropical smoothness. The paper's precise definition of 'regular tuple', 'regular $k$-cycle' (a cycle that admits some regular tuple), 'regular fibration' (Definition 'fibration') and the 'Hodge index inequality' (Definition 'Hodgeindex') is NOT included in the excerpt. A $\\mathbb Z$-linear projection $\\pi:\\mathbb R^n\\to\\mathbb R^m$ is saturated if it maps $\\mathbb Z^n$ onto $\\mathbb Z^m$; $\\pi_*$ is pushforward of cycles and $\\pi^*$ pullback of tropical functions.\n\nConjecture (A. Esterov). For each $n$ there is a finite class $\\mathcal{MD}_n$ of 'minimal model' cycles such that for every regular $k$-cycle $[F]$ in $\\mathbb R^n$ that satisfies the Hodge index inequality and has $\\mathrm{span}_{\\mathbb R}|F|=\\mathbb R^n$, and for every regular tuple $(T_1,\\dots,T_k,[F])$, at least one holds:\n(I) $(T_1,\\dots,T_k,[F])$ is a regular fibration; or\n(II) there is a saturated $\\mathbb Z$-linear surjection $\\pi:\\mathbb R^n\\to\\mathbb R^m$ with $\\pi_*[F]\\in\\mathcal{MD}_n$, and a regular tuple $(M_1,\\dots,M_k,\\pi_*[F])$ with $T_i=\\pi^*M_i$ for all $i$.\n\nAmbiguities: (a) the key notions (regular tuple, regular fibration, Hodge index inequality) are only referenced, not defined, in the excerpt; (b) the quantifier order in the source ('is one of the following: for any regular tuple ...') is ambiguous as to whether the dichotomy is per tuple or per cycle; (c) $\\mathcal{MD}_n$ is indexed by $n$ only, although $k$ and $m$ vary—presumably it is finite for each fixed $n$ (and all $k\\le n$), and 'finite' presumably means up to lattice isomorphism.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.24339-02",
+"arxiv": "2606.24339",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "Tropical Regularity",
+"label": "trop",
+"posed_by": "A.Esterov",
+"statement": "Setting (definitions only partially available in the excerpt). Let $[F]$ be a balanced rational polyhedral fan (tropical $k$-cycle) in $\\mathbb R^n$ with integer weights, and let $|F|$ be its support. A *tropical regular function* is a tropical polynomial (a convex piecewise-linear function with integer slopes, i.e. the support function of a lattice polytope); this is presumably what the paper means, but the excerpt does not define it. A tuple $(T_1,\\dots,T_k,[F])$ is called *regular* if (presumably) the tropical intersection number satisfies $\\deg(T_1\\cdots T_k\\cdot[F])=1$. This generalizes tropical smoothness and mixed volume $1$, but the exact definition is not given in the excerpt. $[F]$ is a *regular $k$-cycle* if (presumably) at least one regular tuple $(T_1,\\dots,T_k,[F])$ exists. $[F]$ satisfies the *Hodge index inequality* if $\\deg(T_1T_2[F])^2\\ge \\deg(T_1T_1[F])\\deg(T_2T_2[F])$ for all regular functions $T_1,T_2$. Examples include tropicalizations of irreducible subvarieties of tori and Bergman fans of matroids.\n\nRegular fibration: a regular tuple $(T_1,\\dots,T_k,[F])$ forms a regular fibration if there is a $\\mathbb Z$-linear projection $p:\\mathbb R^n\\to\\mathbb R^m$ such that the following hold:\n(1) $p(|F|)$ is the support of a regular tropical $r$-fan $G$ in $\\mathbb R^m$ with $0<r<k$;\n(2) there is a subset $S=\\{s_1,\\dots,s_r\\}\\subseteq\\{1,\\dots,k\\}$ with $T_{s_i}=p^*M_{s_i}$ for regular functions $M_{s_i}$ on $\\mathbb R^m$ satisfying $\\deg(M_{s_1}\\cdots M_{s_r}\\cdot[G])=1$.\n\nConjecture (A. Esterov). For each $n$ (and $k$) there is a finite class $\\mathcal{MD}_n$ of \"minimal model\" $k$-cycles, possibly living in different ambient spaces, with the following property. Let $[F]$ be any regular $k$-cycle in $\\mathbb R^n$ that satisfies the Hodge index inequality and has $\\mathrm{span}_{\\mathbb R}|F|=\\mathbb R^n$. Then every regular tuple $(T_1,\\dots,T_k,[F])$ satisfies one of these:\n(I) it forms a regular fibration; or\n(II) there is a saturated surjective $\\mathbb Z$-linear projection $\\pi:\\mathbb R^n\\to\\mathbb R^m$ with $\\pi_*[F]\\in\\mathcal{MD}_n$, together with a regular tuple $(M_1,\\dots,M_k,\\pi_*[F])$ such that $T_i=\\pi^*M_i$ for all $i$.\n\nAmbiguities:\n- The exact definitions of \"tropical regular function\", \"regular tuple\" and \"regular cycle\" are not in the excerpt.\n- It is unclear whether $\\mathcal{MD}_n$ depends on $k$, and whether \"finite\" means up to $GL_n(\\mathbb Z)$-equivalence.\n- The order of quantifiers (\"is one of the following: for any regular tuple\") is awkwardly worded.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.20311-01",
+"arxiv": "2606.20311",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Dice Relabeling Using Square-Sided Dice",
+"label": "con:q01",
+"posed_by": null,
+"statement": "Let $\\Phi_n(x)$ denote the $n$-th cyclotomic polynomial. Let $p$ and $q$ be distinct primes (assumption: the excerpt does not restate the hypotheses on $p,q$; in the paper's setting of square-sided dice with $p^2$ and $q^2$ sides, they appear to be distinct primes, and the identities used, $\\Phi_{4q}(x)=\\Phi_{2q}(x^2)=\\Phi_q(-x^2)$, require $q$ to be an odd prime when $p=2$). Define\n$$Q_{01}(x) = x\\,\\Phi_q(x)^2\\,\\Phi_{p^2q}(x).$$\nConjecture: $Q_{01}$ has all coefficients nonnegative if and only if $p=2$ and $q\\equiv 1 \\pmod 4$.\n\nThe paper proves the case $p=2$: for $p=2$, $Q_{01}$ is nonnegative iff $q\\equiv1\\pmod4$. The open part is therefore: for every odd prime $p$ and every prime $q\\neq p$, the polynomial $\\Phi_q(x)^2\\,\\Phi_{p^2q}(x)=\\Phi_q(x)^2\\,\\Phi_{pq}(x^p)$ has at least one negative coefficient.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.20311-02",
+"arxiv": "2606.20311",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Dice Relabeling Using Square-Sided Dice",
+"label": "con:pqr",
+"posed_by": null,
+"statement": "Notation. $\\phi_d(x)$ is the $d$-th cyclotomic polynomial. A die with $s$ faces labeled by positive integers is encoded by its generating function $D(x)=\\sum_i c_i x^i$ with $c_i\\in\\mathbb Z_{\\ge 0}$, $D(0)=0$ and $D(1)=s$. Two standard $n$-sided dice have sum generating function $\\big(x\\prod_{d\\mid n,\\,d>1}\\phi_d(x)\\big)^2$.\n\nSetting. Let $p,q,r$ be distinct primes and $n=pqr$. We look for a pair of dice with $(pq)^2$ and $r^2$ faces (both perfect squares, and $(pq)^2r^2=n^2$) whose sum distribution equals that of two standard $n$-sided dice. Since $\\phi_p(1)=p$, $\\phi_q(1)=q$, $\\phi_r(1)=r$ and $\\phi_m(1)=1$ when $m$ is not a prime power, the candidate generating functions are, for $(a,b,c,d)\\in\\{0,1,2\\}^4$:\n$$A_{abcd}(x)=x\\,\\phi_p^2\\phi_q^2\\,\\phi_{pq}^{a}\\phi_{pr}^{b}\\phi_{qr}^{c}\\phi_{pqr}^{d},\\qquad B_{2-a,2-b,2-c,2-d}(x)=x\\,\\phi_r^2\\,\\phi_{pq}^{2-a}\\phi_{pr}^{2-b}\\phi_{qr}^{2-c}\\phi_{pqr}^{2-d}.$$\nThe pair gives valid dice exactly when both polynomials have all coefficients nonnegative. (This assignment of the exponents to $\\phi_{pq},\\phi_{pr},\\phi_{qr},\\phi_{pqr}$ is inferred from the example $p=2,q=3,r=5$: $A_{1111}=x\\phi_2^2\\phi_3^2\\phi_6\\phi_{10}\\phi_{15}\\phi_{30}$, $B_{1111}=x\\phi_5^2\\phi_{10}\\phi_{15}\\phi_{30}$.) There are $3^4=81$ exponent vectors.\n\nConjecture (Fiore–Nasr–Stone). The paper proves, in tables not reproduced in this excerpt, that 48 of the 81 pairs consist of two polynomials with nonnegative coefficients (in some cases only under conditions on the primes). One such case is $(1,1,1,1)$, which works when $p=2$ and $q<r$, or symmetrically when $q=2$. The conjecture states that for each of the remaining 33 pairs, and also for $(1,1,1,1)$ when $p,q>2$, at least one of $A_{abcd}$ and $B_{2-a,2-b,2-c,2-d}$ has a negative coefficient, for every choice of distinct primes $p,q,r$.\n\nAMBIGUITY: the excerpt does not list which 33 exponent vectors are meant, and it does not fully pin down the convention on the order of $p,q,r$ (for example, whether $p<q$ is assumed, and how $r$ compares with $p$ and $q$). A computable reformulation consistent with the text: for every triple of distinct primes, the only vectors $(a,b,c,d)$ for which both polynomials have nonnegative coefficients are those in the paper's tables, with their stated conditions on the primes.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.23721-01",
+"arxiv": "2606.23721",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Holes in Valid-Extension Sets of Finite Gilbreath Sequences",
+"label": "conj:max",
+"posed_by": "Maximum width",
+"statement": "Let $S=(s_1,\\dots,s_n)$ be a finite sequence of integers. Its difference triangle has rows $s^0_j=s_j$ and $s^{k}_j=|s^{k-1}_{j+1}-s^{k-1}_j|$ for $1\\le k\\le n-1$, $1\\le j\\le n-k$. $S$ is called Gilbreath if $s^k_1=1$ for every $k=1,\\dots,n-1$. Let $\\mathcal G_n$ be the set of Gilbreath sequences of length $n$ normalized as in the paper, with $(s_1,s_2)=(2,3)$. (AMBIGUITY: the excerpt does not give the exact definition of $\\mathcal G_n$. It is presumably all Gilbreath sequences of length $n$ with $s_1=2$, $s_2=3$, which is a finite set because each valid-extension set is finite. The paper may add further restrictions, such as positivity or monotonicity of the entries, that are not visible in the excerpt.) For $S\\in\\mathcal G_n$, the valid-extension set is $K_S=\\{x\\in\\mathbb Z : (s_1,\\dots,s_n,x)\\text{ is Gilbreath}\\}$. It is known to be finite and symmetric about $s_n$, with $K_S=\\{s_n\\pm d: d\\in D_S\\}$ for a set $D_S$ of nonnegative even integers, so $|K_S|=2|D_S|-1$ when $0\\in D_S$. Let $U_n=(2,3,5,9,17,\\dots,2^{n-1}+1)$, i.e. $u_1=2$ and $u_i=2^{i-1}+1$ for $i\\ge2$; the paper proves $|K_{U_n}|=2^{n-1}+1$. Conjecture: for every $n\\ge2$, $\\max_{S\\in\\mathcal G_n}|K_S|=2^{n-1}+1$, and $U_n$ is the unique $S\\in\\mathcal G_n$ attaining this maximum.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.17605-03",
+"arxiv": "2606.17605",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "A coarse Menger theorem for hyperbolic graphs, finitely presented groups, and more",
+"label": "conj:FatMinors:CS",
+"posed_by": null,
+"statement": "**Conventions.** Graphs may be infinite. A graph is viewed as a metric space via its graph distance $d_G$ (it is presumably connected, or distances may be $\\infty$ between components; the source does not say). The *cycle space* of $G$ is the $\\mathbb{F}_2$-vector space of finite edge sets in which every vertex has even degree. It is *generated by cycles of length at most $\\kappa$* if every element (equivalently, every finite cycle) is a finite sum of cycles of length $\\le \\kappa$.\n\n**$K$-fat minor** (Georgakopoulos–Papasoglu). Let $X$ be a graph and $K\\in\\mathbb{N}$. $G$ contains $X$ as a $K$-fat minor if there are:\n- connected subgraphs $B_v\\subseteq G$, one for each $v\\in V(X)$; and\n- paths $P_e\\subseteq G$, one for each $e=uv\\in E(X)$, with $P_e$ joining $B_u$ to $B_v$,\n\nsuch that two members of $\\{B_v\\}\\cup\\{P_e\\}$ are at $d_G$-distance at least $K$, except for the pairs $(P_e,B_v)$ with $v$ an endpoint of $e$.\n\n**Quasi-isometry.** For $(M,A)\\in\\mathbb{N}^2$, a map $\\varphi:G\\to H$ is an $(M,A)$-quasi-isometry if\n$$M^{-1}d_G(x,y)-A\\le d_H(\\varphi x,\\varphi y)\\le M d_G(x,y)+A$$\nfor all $x,y$, and every point of $H$ lies within distance $A$ of $\\varphi(V(G))$.\n\n**Conjecture.** For every (finite) graph $X$ there is a function $f:\\mathbb{N}^2\\to\\mathbb{N}^2$ with the following property. Let $\\kappa,K\\in\\mathbb{N}$, and let $G$ be any graph whose cycle space is generated by cycles of length at most $\\kappa$. If $G$ does not contain $X$ as a $K$-fat minor, then $G$ is $f(\\kappa,K)$-quasi-isometric to a graph with no $X$ minor.\n\n**Notes.**\n- The unrestricted version (Georgakopoulos–Papasoglu) is false (Davies–Hickingbotham–Illingworth–McCarty, among others). All known counterexamples have cycle spaces that are not generated by cycles of bounded length.\n- Known special cases:\n  - $X$ planar and $G$ locally finite and quasi-transitive (Albrechtsen–Hamann).\n  - $X$ non-planar and $G$ a locally finite Cayley graph of a finitely presented group (MacManus).\n- Notable special case, the coarse Kuratowski question: $X\\in\\{K_5,K_{3,3}\\}$, with planar target graph.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.16571-02",
+"arxiv": "2606.16571",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "Quasi-kernels in Hereditary Classes and Applications to Break",
+"label": null,
+"posed_by": null,
+"statement": "Let $D$ be a finite digraph (presumably an oriented graph: no loops, no parallel arcs, no 2-cycles) on $n$ vertices. A set $Q\\subseteq V(D)$ is a \\emph{quasi-kernel} if $Q$ is independent (no arc between two vertices of $Q$) and every vertex of $D$ is reachable from $Q$ by a directed path of length at most 2, i.e. $V(D)=N^+_D[N^+_D[Q]]$. (Conventions vary in the literature: Chvátal–Lovász use the reverse orientation; this paper uses out-neighbourhoods, $N^+_D[Q]$.) By Chvátal–Lovász every digraph has a quasi-kernel.\n\\textbf{Conjecture.} Every break digraph $D$ on $n$ vertices has a quasi-kernel of size at most $n/2$.\n\\textbf{Ambiguities.} (1) The notion of \\emph{break digraph} comes from Nguyen–Scott–Seymour, ``Distant digraph domination'', and is NOT defined in the excerpt provided; the statement cannot be pinned down without that definition (it is a structured class related to split digraphs, i.e. digraphs whose vertex set splits into a tournament and a stable set, but the exact definition must be taken from NSS or from Section 2 of this paper). (2) The general Small Quasi-kernel Conjecture (Erdős–Székely) requires $D$ to have no sources (vertices of in-degree 0); without that hypothesis it is false in general (e.g. an edgeless digraph). The excerpt does not say whether \"source-free\" is implicitly assumed, or whether the definition of break digraph rules out the counterexamples; the paper's $2n/3$ theorem is stated for source-free digraphs, so the intended statement is most likely: every \\emph{source-free} break digraph on $n$ vertices has a quasi-kernel of size at most $n/2$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.16642-01",
+"arxiv": "2606.16642",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "On the chromatic number and equilateral dimension of $\\mathbb{R}^n$ with the tropical norm",
+"label": "conj:tr_chi_Rn",
+"posed_by": null,
+"statement": "Identify $\\mathbb{R}^n$ with $\\mathbb{R}^{n+1}/\\mathbb{R}\\mathbf{1}$ by setting $x_0=0$. The tropical norm is $\\|x\\|_{\\mathrm{tr}} = \\max(0,x_1,\\dots,x_n) - \\min(0,x_1,\\dots,x_n)$. Its unit ball $\\{x : |x_i|\\le 1,\\ |x_i-x_j|\\le 1\\}$ is the Voronoi cell of the lattice $A_n$: a hexagon for $n=2$ and a rhombic dodecahedron for $n=3$. The tropical unit-distance graph on $\\mathbb{R}^n$ joins $x,y$ iff $\\|x-y\\|_{\\mathrm{tr}}=1$. Its chromatic number (no measurability assumed) is $\\chi_{\\mathrm{tr}}(\\mathbb{R}^n)$.\n\n**Conjecture (Rosenmann):** $\\chi_{\\mathrm{tr}}(\\mathbb{R}^n)=2^n$ for every $n\\ge1$. The paper states the same for \"$\\mathbb{Z}^n$\".\n\n**Known:** $\\binom{n+1}{\\lfloor (n+1)/2\\rfloor}\\le\\chi_{\\mathrm{tr}}(\\mathbb{R}^n)\\le 2^n$, with equality to $2^n$ for $n\\le3$. The measurable chromatic number equals $2^n$ (via $m_1=2^{-n}$ for $A_n$ Voronoi cells, Bachoc et al.). A finite subgraph of $\\mathbb{Z}^4$ with chromatic number 11 is known. By de Bruijn–Erdős, the conjecture for $n$ is equivalent to the existence of a finite subgraph of $\\mathbb{R}^n$ with chromatic number $2^n$.\n\n**AMBIGUITY:** If \"$\\mathbb{Z}^n$\" means the integer lattice with edges at tropical distance exactly 1, the neighbours of $0$ are $\\pm(\\{0,1\\}^n\\setminus\\{0\\})$. The coloring $x\\mapsto\\sum_i x_i \\bmod (n+1)$ is then proper, so the chromatic number is at most $n+1$ ($=3$ for $n=2$, the triangular lattice). That contradicts both the claimed value $2^n$ and the 11-chromatic subgraph of $\\mathbb{Z}^4$. So the paper must use a different convention for $\\mathbb{Z}^n$ (another distance or a scaling, e.g. integer points at some fixed distance $k$, or rational points), and the excerpt does not fix it. The $\\mathbb{R}^n$ statement is unambiguous.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.14241-01",
+"arxiv": "2606.14241",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "An explicit formula for Koornwinder moments and Rains' positivity conjecture",
+"label": null,
+"posed_by": "Rains' conjecture",
+"statement": "Setting (following Corteel–Williams, \"Macdonald–Koornwinder moments and the two-species exclusion process\", Selecta 2018/2019, and Cho–Kim–Kim–Lee–Liu–Song 2026). Parameters: $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$ are indeterminates.\n\nFor integers $N\\ge 0$ and $0\\le k\\le N$, let $Z_{N,k}=Z_{N,k}(\\xi;\\alpha,\\beta,\\gamma,\\delta;q)$ be the Koornwinder-moment entry of the paper. It is the (suitably normalized) partition function of the two-species open-boundary ASEP on $N$ sites and is tied to $k$. Equivalently, up to the normalization fixed in the paper, it is the weight generating function of rhombic staircase tableaux of the corresponding size, divided by a denominator. Lemma 3 of the paper states that $Z_{N,k}=\\widetilde Z_{N,k}/D_{N,k}$. Here $\\widetilde Z_{N,k}$ is the generating polynomial of rhombic staircase tableaux, with nonnegative integer coefficients, and $D_{N,k}$ is a product of factors $(\\alpha\\beta-q^i\\gamma\\delta)$ with $i\\in\\mathbb Z_{\\ge0}$. (The exact normalization of $Z_{N,k}$ and of the tableau weights must be taken from the paper or from Corteel–Williams. The excerpt does not reproduce it.)\n\nFor a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_n\\ge0)\\in\\mathrm{Par}_n$ (at most $n$ parts), define the Koornwinder moment at $t=q$:\n$$M^Z_\\lambda=\\det\\big(Z_{\\lambda_i+n-i,\\;n-j}\\big)_{i,j=1}^n.$$\nEquivalently, it is the Corteel–Williams Koornwinder moment $K_\\lambda=\\det(Z_{\\lambda_i+2n-i-j})/\\det(Z_{2n-i-j})$, where $Z_m$ is the $m$-site two-species partition function.\n\nDefinitions:\n- A polynomial $g$ is a denominator of a rational function $f$ if $fg$ is a polynomial.\n- The minimal denominator of $M^Z_\\lambda$ is the lowest-degree polynomial of the form $D=\\prod_{i\\in I}(\\alpha\\beta-q^i\\gamma\\delta)$, with $I$ a multiset of nonnegative integers, such that $D\\,M^Z_\\lambda$ is a polynomial in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$. Such a $D$ exists because all denominators are of this form.\n- The minimal numerator is $D\\,M^Z_\\lambda$.\n\nConjecture (Rains; Corteel–Williams Conj. 4.4): for every $n$ and every $\\lambda\\in\\mathrm{Par}_n$, the minimal numerator of $M^Z_\\lambda(\\xi;\\alpha,\\beta,\\gamma,\\delta;q)$ is a polynomial in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$ with nonnegative integer coefficients.\n\nAmbiguity notes:\n1. The signs and normalizations of $D$ are fixed by the stated form $\\prod(\\alpha\\beta-q^i\\gamma\\delta)$. Positivity therefore depends on writing each factor as $\\alpha\\beta-q^i\\gamma\\delta$, not as its negative.\n2. The current paper gives an explicit formula for $M^Z_\\lambda$ and determines the minimal denominator. It proves a genera",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.14241-02",
+"arxiv": "2606.14241",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "An explicit formula for Koornwinder moments and Rains' positivity conjecture",
+"label": "con:gen_rains",
+"posed_by": "Generalized Rains' conjecture",
+"statement": "Setting (definitions only partly given in the excerpt). Work in $\\mathbb{Q}(\\xi,\\alpha,\\beta,\\gamma,\\delta,q)$. For integers $m\\ge k\\ge 0$, let $Z_{m,k}\\in\\mathbb{Q}(\\xi,\\alpha,\\beta,\\gamma,\\delta,q)$ be the Corteel–Williams Koornwinder-moment entries at $t=q$ (generalized Askey–Wilson moments). They are defined in the source paper and in Corteel–Williams, **not in this excerpt**. For partitions $\\lambda,\\mu\\in\\mathrm{Par}_n$ (at most $n$ parts), $M^Z_{\\lambda,\\mu}$ is the two-partition Koornwinder moment. It is presumably $\\det\\big(Z_{\\lambda_i+n-i,\\,\\mu_j+n-j}\\big)_{i,j=1}^n$, which is consistent with $M^Z_{(1,1)}=M^Z_{(1,1),(0,0)}=Z_{2,1}Z_{1,0}-Z_{2,0}Z_{1,1}$. The exact definition must be taken from the paper.\n\nA $(0,1)$-substitution map is an operator $\\varphi$ that sets some (possibly none) of $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$ to $0$ or $1$, such that $\\varphi(\\alpha\\beta-q^i\\gamma\\delta)$ is a non-constant polynomial for every integer $i\\ge0$. Let $D=\\prod_{i\\in I}(\\alpha\\beta-q^i\\gamma\\delta)$, with $I$ a multiset of nonnegative integers. The minimal denominator of $\\varphi(M^Z_{\\lambda,\\mu})$ is the lowest-degree $\\varphi(D)$ such that $\\varphi(D\\,M^Z_{\\lambda,\\mu})$ is a polynomial. The minimal numerator is $\\varphi(D\\,M^Z_{\\lambda,\\mu})$ for that $D$.\n\n**Conjecture.** Let $\\varphi$ be a $(0,1)$-substitution map with at least one of $\\varphi(q)=1$, $\\varphi(q)=0$, $\\varphi(\\alpha)=0$, $\\varphi(\\beta)=0$, $\\varphi(\\gamma)=0$, $\\varphi(\\delta)=0$. Then for all $n$ and all $\\lambda,\\mu\\in\\mathrm{Par}_n$, the minimal numerator of $\\varphi(M^Z_{\\lambda,\\mu})$ is a polynomial in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$ with nonnegative integer coefficients.\n\nNotes:\n- Without such a $\\varphi$ the statement fails, e.g. for $M^Z_{(3,2),(1,0)}$.\n- The paper proves only the cases $(\\xi,q)=(1,0)$ and $(\\xi,q)=(1,1)$.\n- Ambiguity: the definition of the substituted map's operation on the denominator when $\\varphi(\\alpha\\beta)=0$ is used as given.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.14241-03",
+"arxiv": "2606.14241",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "An explicit formula for Koornwinder moments and Rains' positivity conjecture",
+"label": null,
+"posed_by": null,
+"statement": "Setting (Corteel–Williams, at $t=q$). Let $P_\\lambda(x_1,\\dots,x_n;\\alpha,\\beta,\\gamma,\\delta;q,t)$ be the (symmetric) Koornwinder polynomials with $t=q$. Under Corteel–Williams' rescaling with an extra parameter $\\xi$ (the \"rescaled multivariate Askey–Wilson polynomials\"), the moments $M^Z_\\lambda=M^Z_\\lambda(\\xi;\\alpha,\\beta,\\gamma,\\delta;q)$ are rational functions in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$. The quantities $N^Z_\\lambda(\\xi;\\alpha,\\beta,\\gamma,\\delta;q)$ are coefficients that come from these rescaled polynomials; in Corteel–Williams' framework, they are the coefficients in the expansion that relates the monomial-type basis to the rescaled Koornwinder basis, with $M^Z_\\lambda$ obtained from them by inversion. **The excerpt does not give the precise definition of $N^Z_\\lambda$, so it has to be taken from the paper (or from Corteel–Williams).**\n\nMinimal denominator and minimal numerator. For a rational function $F$ in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$, take the lowest-degree polynomial $D=\\prod_{i\\in I}(\\alpha\\beta-q^i\\gamma\\delta)$, where $I$ is a multiset of nonnegative integers, such that $D\\cdot F$ is a polynomial. This $D$ is the minimal denominator, and $D\\cdot F$ is the minimal numerator. The paper defines this analogously for $\\varphi(M^Z_{\\lambda,\\mu})$. Here it is applied to $N^Z_\\lambda$ without any substitution, but this is implicit: the excerpt also does not prove that such a denominator exists for $N^Z_\\lambda$.\n\nConjecture. For every partition $\\lambda\\in\\mathrm{Par}_n$ (at most $n$ parts), the minimal numerator of $(-1)^{|\\lambda|}N^Z_\\lambda(\\xi;\\alpha,\\beta,\\gamma,\\delta;q)$ is a polynomial in $\\xi,\\alpha,\\beta,\\gamma,\\delta,q$ with nonnegative integer coefficients.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2606.14241-04",
+"arxiv": "2606.14241",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "An explicit formula for Koornwinder moments and Rains' positivity conjecture",
+"label": "con:N",
+"posed_by": null,
+"statement": "Setting (following Cho–Kim–Kim–Lee–Liu–Song, \"An explicit formula for Koornwinder moments and Rains' positivity conjecture\", 2026). Let $\\alpha,\\beta,\\gamma,\\delta,q$ be indeterminates (the ASEP rates), and let $a,b,c,d$ be the Askey–Wilson parameters attached to them by the paper's Definition (def:alpha). In particular $abcd=\\gamma\\delta/(\\alpha\\beta)$, so $1-abcd\\,q^i=(\\alpha\\beta-q^i\\gamma\\delta)/(\\alpha\\beta)$. Let $Z_k(x)$ be the rescaled Askey–Wilson polynomials used in the paper. Write $\\sigma^Z_{n,k}$ for the coefficients in $x^n=\\sum_k \\sigma^Z_{n,k}Z_k(x)$, and $\\nu^Z_{n,k}$ for the dual coefficients in $Z_n(x)=\\sum_k \\nu^Z_{n,k}x^k$. For a partition $\\lambda\\in\\mathrm{Par}_n$ (at most $n$ parts), the Koornwinder moment $M^Z_\\lambda$ is the multivariate analogue built from $\\sigma^Z$ (Corteel–Williams, at $t=q$). $N^Z_\\lambda$ is its dual, built in the same way from the $\\nu^Z$, i.e. from the coefficient matrix inverse to $\\sigma^Z$. The paper proves that $M^Z_\\lambda\\prod_{(i,j)\\in\\lambda}(\\alpha\\beta-q^{2n-2-i+j}\\gamma\\delta)$ is a polynomial, and that this product is exactly the minimal denominator of $M^Z_\\lambda$.\n\n**Conjecture.** For $\\lambda\\in\\mathrm{Par}_n$, the minimal denominator of $N^Z_\\lambda$ is\n$$\\prod_{(i,j)\\in\\lambda}\\bigl(\\alpha\\beta-q^{\\lambda_i-\\lambda'_j+2n-2-i+j}\\gamma\\delta\\bigr),$$\nwhere $(i,j)$ ranges over the cells of the Young diagram of $\\lambda$ and $\\lambda'$ is the conjugate partition. Equivalently, multiplying $N^Z_\\lambda$ by this product gives a polynomial in $\\alpha,\\beta,\\gamma,\\delta,q$, and no proper divisor of the product does so.\n\nAmbiguities: the excerpt does not give the precise definition of $N^Z_\\lambda$ (determinantal / Cauchy-dual construction), the exact map $(\\alpha,\\beta,\\gamma,\\delta)\\mapsto(a,b,c,d)$, or the normalisation of $Z_k$. It also does not say in which ring the \"minimal denominator\" is taken (presumably $\\mathbb{Z}[\\alpha,\\beta,\\gamma,\\delta,q]$, up to units or monomials). All of these must be taken from the paper.",
+"note": "may use notation of the paper"
+}
+]

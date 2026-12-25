@@ -1,0 +1,202 @@
+[
+{
+"id": "2606.24763-01",
+"arxiv": "2606.24763",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "Asymmetric induced saturation",
+"label": "conj:maindeletion",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For graphs $G,H$, say $G$ is $H$-free if $G$ has no induced subgraph isomorphic to $H$. A graph $G$ is \\emph{$H$-deletion-saturated} if (i) $G$ is $H$-free, (ii) $E(G)\\neq\\varnothing$, and (iii) for every edge $e\\in E(G)$, the graph $G-e$ (same vertex set, edge $e$ removed) contains an induced copy of $H$. $H$ is \\emph{deletion-normal} if some $H$-deletion-saturated graph $G$ exists. Similarly, $G$ is \\emph{$H$-addition-saturated} if $G$ is $H$-free, $G$ is not complete ($E(\\overline G)\\neq\\varnothing$), and for every non-edge $e$ of $G$, $G+e$ contains an induced copy of $H$; $H$ is \\emph{addition-normal} if such a $G$ exists.\n\nConjecture. Every non-complete graph $H$ (so $H$ has at least two vertices and at least one non-edge) is deletion-normal. Equivalently (by taking complements: $G$ is $H$-deletion-saturated iff $\\overline G$ is $\\overline H$-addition-saturated), every graph $H$ with at least one edge is addition-normal.\n\n(Complete graphs $K_n$, $n\\ge 2$, are not deletion-normal, since deleting an edge can never create an induced $K_n$. The authors prove the conjecture for all $H$ on at most 6 vertices and for several infinite families: complete multipartite graphs with a unique largest part, certain balanced complete multipartite graphs, graphs with two leaves at distance $\\le 3$, line graphs of trees, even cycles, etc.)"
+},
+{
+"id": "2606.23469-01",
+"arxiv": "2606.23469",
+"date": "2026-06-22",
+"subject": "math.CO",
+"paper": "Beating the Ahlswede--Khachatrian bound for the Erdős--Frankl--Pach problem",
+"label": "conj:d=3",
+"posed_by": null,
+"statement": "For a family $\\mathcal F$ of subsets of $[n]=\\{1,\\dots,n\\}$ and $S\\subseteq[n]$, the trace is $\\mathrm{Tr}_{\\mathcal F}(S)=\\{F\\cap S: F\\in\\mathcal F\\}$; $S$ is shattered if $\\mathrm{Tr}_{\\mathcal F}(S)=2^S$, and $\\mathrm{VC}(\\mathcal F)$ is the largest size of a shattered set. For integers $d\\ge1$, $n\\ge d+1$, let $M_d(n)$ be the maximum of $|\\mathcal F|$ over all $(d+1)$-uniform families $\\mathcal F\\subseteq\\binom{[n]}{d+1}$ with $\\mathrm{VC}(\\mathcal F)\\le d$ (equivalently, no $(d+1)$-subset of $[n]$ is shattered). Known: a star gives $\\binom{n-1}{d}$; Ahlswede–Khachatrian give $\\binom{n-1}{d}+\\binom{n-4}{d-2}$; Tran–Xu show $M_3(n)\\ge\\binom{n-1}{3}+n-3$ for all $n\\ge6$, and $M_3(8)\\ge45>\\binom{7}{3}+5$ is known. Conjecture (Tran–Xu): there exists $n_0$ such that for all $n\\ge n_0$,\n$$M_3(n)=\\binom{n-1}{3}+n-3.$$\n(Note: the paper mentions that Ge and Zhao independently obtained another lower bound beating Ahlswede–Khachatrian; its value is not stated in the text and could conceivably bear on this conjecture.)"
+},
+{
+"id": "2606.20043-01",
+"arxiv": "2606.20043",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Improved bound on symmetric differences of intersecting families",
+"label": null,
+"posed_by": "Frankl, Kiselev, Kupavskii",
+"statement": "Let $[n]=\\{1,\\dots,n\\}$ and $\\binom{[n]}{k}$ the family of all $k$-element subsets of $[n]$. A family $\\mathcal F\\subseteq\\binom{[n]}{k}$ is intersecting if $F\\cap F'\\neq\\emptyset$ for all $F,F'\\in\\mathcal F$. For a family $\\mathcal F$, define $\\mathcal{SD}(\\mathcal F)=\\{F\\triangle G : F,G\\in\\mathcal F\\}$, where $F\\triangle G=(F\\cup G)\\setminus(F\\cap G)$. Pairs with $F=G$ are allowed, so $\\emptyset\\in\\mathcal{SD}(\\mathcal F)$ whenever $\\mathcal F\\neq\\emptyset$. $\\mathcal{SD}(\\mathcal F)$ is a set, so repeated symmetric differences count once.\n\nConjecture (Frankl–Kiselev–Kupavskii, 2023): for all positive integers $k,n$ with $n>10k$, every intersecting family $\\mathcal F\\subseteq\\binom{[n]}{k}$ satisfies\n$$|\\mathcal{SD}(\\mathcal F)|\\le \\sum_{\\ell=0}^{k-1}\\binom{n-1}{2\\ell}.$$\nThe right-hand side equals $|\\mathcal{SD}(\\mathcal S_x)|$ for the full star $\\mathcal S_x=\\{F\\in\\binom{[n]}{k}: x\\in F\\}$.\n\nKnown: the paper proves this for $n\\ge 100k\\ln k$ and $k\\ge 50$, with equality only for stars $\\mathcal F\\subseteq\\mathcal S_x$ such that $|\\mathcal{SD}(\\mathcal F)|=|\\mathcal{SD}(\\mathcal S_x)|$. The open part is the remaining range: $10k<n<100k\\ln k$, or $k<50$ with $n>10k$."
+},
+{
+"id": "2606.20348-01",
+"arxiv": "2606.20348",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Counting q-Matroids",
+"label": null,
+"posed_by": null,
+"statement": "Let $q$ be a prime power and $E=\\mathbb F_q^n$. Let $\\mathcal L(E)$ be the lattice of $\\mathbb F_q$-subspaces of $E$. A $q$-matroid of rank $r$ on $E$ is a function $\\rho:\\mathcal L(E)\\to\\mathbb Z_{\\ge0}$ with $0\\le\\rho(A)\\le\\dim A$, $A\\le B\\Rightarrow \\rho(A)\\le\\rho(B)$, $\\rho(A+B)+\\rho(A\\cap B)\\le\\rho(A)+\\rho(B)$, and $\\rho(E)=r$. Circuits are the inclusion-minimal dependent subspaces ($\\rho(C)<\\dim C$). The $q$-matroid is paving if every circuit has dimension $\\ge r$, and sparse paving if both it and its dual are paving. We count labelled $q$-matroids, i.e. distinct rank functions on the fixed space $E$, not isomorphism classes. Let $m_q(r,n)$, $p_q(r,n)$, $s_q(r,n)$ be the numbers of $q$-matroids, paving $q$-matroids and sparse paving $q$-matroids of rank $r$ on $\\mathbb F_q^n$. For $f,g\\ge0$, write $f\\approx g$ as $t\\to\\infty$ if $\\lim_{t\\to\\infty} f(t)/g(t)$ exists and lies in $\\mathbb R_{>0}$.\n\nConjecture: for every fixed $r\\ge2$ and every fixed prime power $q$, as $n\\to\\infty$,\n$$\\log s_q(r,n)\\approx\\log p_q(r,n)\\approx\\log m_q(r,n)\\approx q^{(n-r)(r-1)}(n-r).$$\n\nKnown: $\\log s_q\\le\\log p_q\\le\\log m_q\\le u_q(r,n)$, where $u_q(r,n)=\\frac{1}{[n-r+1]_q}\\binom{n}{r}_q\\log(e[n-r+1]_q)(1+\\epsilon)\\approx q^{(n-r)(r-1)}(n-r)$, and $\\log s_q(r,n)\\ge 3(n-r)+q^{(n-r)(r-1)}$.\n\nAmbiguity: the paper defines $\\approx$ by requiring the limit of the ratio to exist. Under that literal reading the conjecture also asserts that each ratio converges, which is a much stronger claim. The paper's context (\"asymptotic gap\", comparing orders of growth) suggests the intended meaning is order of growth $\\Theta(\\cdot)$, i.e. $0<\\liminf\\le\\limsup<\\infty$. In that weaker reading, the upper bound is already known, and what remains is the lower bound $\\log s_q(r,n)=\\Omega\\big(q^{(n-r)(r-1)}(n-r)\\big)$."
+},
+{
+"id": "2606.20348-02",
+"arxiv": "2606.20348",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Counting q-Matroids",
+"label": null,
+"posed_by": null,
+"statement": "Fix a prime power $q$. For a finite-dimensional space $E=\\mathbb F_q^n$, let $\\mathcal L(E)$ be its lattice of subspaces. A $q$-matroid on $E$ is a pair $(E,\\rho)$ with $\\rho:\\mathcal L(E)\\to\\mathbb Z_{\\ge 0}$ satisfying (R1) $0\\le \\rho(A)\\le \\dim A$; (R2) $A\\le B\\Rightarrow \\rho(A)\\le\\rho(B)$; (R3) $\\rho(A+B)+\\rho(A\\cap B)\\le \\rho(A)+\\rho(B)$. Its rank is $\\rho(E)$. A subspace $A$ is independent if $\\rho(A)=\\dim A$; a circuit is a minimal dependent subspace. The $q$-matroid is paving if every circuit has dimension $\\ge r=\\rho(E)$ (equivalently all subspaces of dimension $\\le r-1$ are independent), and sparse paving if both it and its dual $q$-matroid ($\\rho^*(A)=\\dim A-\\rho(E)+\\rho(A^\\perp)$) are paving. Let $m_q(r,n)$, $p_q(r,n)$, $s_q(r,n)$ be the number of $q$-matroids, paving $q$-matroids, and sparse paving $q$-matroids of rank $r$ on the fixed ground space $\\mathbb F_q^n$ (counted as distinct rank functions, not up to isomorphism). For positive functions write $f\\approx g$ as $t\\to\\infty$ if $\\lim_{t\\to\\infty} f(t)/g(t)$ exists and lies in $\\mathbb R_{>0}$.\n\nConjecture (Jany–Jurrius–Pendavingh): for every prime power $q$,\n$$q^{r(r-1)}\\approx \\log s_q(r,2r)\\approx \\log p_q(r,2r)\\approx \\log m_q(r,2r)\\quad (r\\to\\infty).$$\n\nKnown in the paper: $\\log s_q(r,2r)\\ge l_q(r,2r)=3r+q^{r(r-1)}$ and $\\log m_q(r,2r)\\le u_q(r,2r)\\approx r\\,q^{r(r-1)}$, with $s_q\\le p_q\\le m_q$. Thus the open content is essentially the upper bound $\\log m_q(r,2r)=O(q^{r(r-1)})$ (a $q$-analogue of Pendavingh–van der Pol 2016). Ambiguity: the paper's definition of $\\approx$ requires the ratio limit to exist, which is strictly stronger than $\\Theta(\\cdot)$; the intended meaning is probably $\\Theta$ (equality up to constant factors). The logarithm base is irrelevant."
+},
+{
+"id": "2606.17549-03",
+"arxiv": "2606.17549",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "A Non-Multiplicable Upho Poset Constructed from the Petersen Graph",
+"label": "conj:upho-lattice-multiplicable",
+"posed_by": null,
+"statement": "Definitions. Let $P$ be a poset with a minimum element $\\hat 0$. For $x\\in P$ the principal filter is $V_x=\\{y\\in P: y\\ge x\\}$. $P$ is **upho** (upper homogeneous) if $V_x\\cong P$ as posets for every $x\\in P$. $P$ is **finitary** if every principal order ideal $\\{y: y\\le x\\}$ is finite. A finitary upho poset is automatically graded by rank $\\rho$; it is **finite type $\\mathbb N$-graded** if moreover each rank level $\\{x:\\rho(x)=n\\}$ is finite (equivalently, it has finitely many atoms). A **lattice** is a poset in which every two elements have a meet and a join. $P$ is **multiplicable** if there is a monoid structure $(P,\\cdot,\\hat 0)$ on the underlying set of $P$, with identity $\\hat 0$, which is left-cancellative ($xy=xz\\Rightarrow y=z$) and invertible-free ($xy=\\hat 0\\Rightarrow x=y=\\hat 0$), such that the left-divisibility order coincides with the order of $P$: $x\\le y \\iff \\exists z\\in P,\\ y=x\\cdot z$. (Then $z\\mapsto x z$ is a poset isomorphism $P\\to V_x$.)\n\nConjecture (Matsuoka). Every finitary upho lattice is multiplicable; in particular every finite-type $\\mathbb N$-graded upho lattice is multiplicable.\n\n(The paper disproves the analogous statement for general finitary upho posets via a non-lattice poset built from walks on the Petersen graph.)"
+},
+{
+"id": "2606.17549-04",
+"arxiv": "2606.17549",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "A Non-Multiplicable Upho Poset Constructed from the Petersen Graph",
+"label": "conj:upho-rank-series-monoid",
+"posed_by": null,
+"statement": "**Definiciones.** A poset $P$ is *upho* (upper homogeneous) if for every $p\\in P$ the principal filter $V_p=\\{q\\in P: q\\ge p\\}$ is isomorphic to $P$ as a poset. $P$ is *$\\mathbb N$-graded* if it has a minimum $\\hat 0$ and a rank function $\\rho\\colon P\\to\\mathbb N$ with $\\rho(\\hat 0)=0$ and $\\rho(q)=\\rho(p)+1$ whenever $q$ covers $p$; every element is reached by a finite saturated chain from $\\hat 0$. It is of *finite type* if $P_n=\\{p:\\rho(p)=n\\}$ is finite for every $n$. Its rank-generating function is $F_P(t)=\\sum_{n\\ge0}|P_n|t^n$.\nA monoid $M$ is *LCH* if it is left-cancellative ($xy=xz\\Rightarrow y=z$) and homogeneous, i.e. it has a presentation $\\langle S\\mid R\\rangle$ in which every relation $u=v$ in $R$ has $|u|=|v|$. Then the word length $\\ell(m)$ of $m\\in M$ is well defined, and $M_n=\\{m\\in M:\\ell(m)=n\\}$. (Such a monoid has no nontrivial invertible elements, and its left-divisibility order is an $\\mathbb N$-graded upho poset. Being finitely generated, $M$ has $|M_n|<\\infty$, so this poset is of finite type.)\n\n**Conjecture.** For every finite-type $\\mathbb N$-graded upho poset $P$ there is a finitely generated LCH monoid $M$ with $|P_n|=|M_n|$ for all $n\\in\\mathbb N$.\n\nEquivalently, every rank sequence of a finite-type $\\mathbb N$-graded upho poset is also the rank sequence of a *multiplicable* one, meaning one isomorphic to the left-divisibility order of an LCH monoid.\n\n**Ambiguity.** The paper does not say whether $M$ must be finitely *presented* or only finitely *generated*. Taken literally, infinite homogeneous presentations are allowed."
+},
+{
+"id": "2606.18048-01",
+"arxiv": "2606.18048",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "List coloring uncrowded hypergraphs at the shattering threshold",
+"label": "conj: Molloy",
+"posed_by": "Molloy",
+"statement": "Let $\\mathcal H$ be a $3$-uniform hypergraph (a finite set of vertices with a family of distinct $3$-element edges). A (Berge) cycle of length $\\ell\\ge 2$ is a sequence $v_1,e_1,v_2,e_2,\\dots,v_\\ell,e_\\ell$ of distinct vertices $v_i$ and distinct edges $e_i$ with $v_i,v_{i+1}\\in e_i$ (indices mod $\\ell$). The girth of $\\mathcal H$ is the length of a shortest cycle. Girth at least $4$ means that $\\mathcal H$ is linear (any two edges share at most one vertex) and has no Berge triangle (three edges pairwise meeting in three distinct vertices). The maximum degree is the largest number of edges containing a vertex. $\\chi(\\mathcal H)$ is the least $q$ such that the vertices can be colored with $q$ colors with no monochromatic edge.\n\nConjecture (Molloy, CanaDAM 2019): For every $\\varepsilon>0$ there exists $\\Delta_0$ such that every $3$-uniform hypergraph $\\mathcal H$ of girth at least $4$ and maximum degree at most $\\Delta\\ge\\Delta_0$ satisfies\n$$\\chi(\\mathcal H)\\le (1+\\varepsilon)\\sqrt{\\frac{2\\Delta}{\\log\\Delta}}.$$\n\nStatus: Dhawan–Methuku–Vo (2026) prove this, and also the list-coloring version, for uncrowded $3$-graphs. The abstract equates \"uncrowded\" with girth at least $5$, but the preceding text defines it in terms of a restricted kind of triangle. This is a source ambiguity: the exact uncrowded class (girth $\\ge5$ versus excluding only a special type of triangle) is not pinned down by the excerpt. The case of general girth-$4$ hypergraphs, which may contain the triangles that uncrowdedness excludes, is not covered by their theorem."
+},
+{
+"id": "2606.18048-02",
+"arxiv": "2606.18048",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "List coloring uncrowded hypergraphs at the shattering threshold",
+"label": "conj: linear-shattering",
+"posed_by": null,
+"statement": "A $k$-uniform hypergraph $\\mathcal H=(V,E)$ is a finite set $V$ with a family $E$ of $k$-element subsets of $V$ (edges). It is \\emph{linear} if any two distinct edges share at most one vertex. The degree of a vertex is the number of edges containing it, and $\\Delta(\\mathcal H)$ is the maximum degree. A proper coloring is a map $c:V\\to[q]$ such that no edge is monochromatic; $\\chi(\\mathcal H)$ is the least such $q$. Here $\\log$ is the natural logarithm.\n\nConjecture (Dhawan–Methuku–Vo). Let $k\\ge 3$ be an integer and $\\varepsilon>0$. There exists $\\Delta_0=\\Delta_0(k,\\varepsilon)$ such that for every $\\Delta\\ge\\Delta_0$, every $k$-uniform linear hypergraph $\\mathcal H$ with maximum degree at most $\\Delta$ satisfies\n\\[\n\\chi(\\mathcal H)\\le (1+\\varepsilon)\\Big((k-1)\\frac{\\Delta}{\\log \\Delta}\\Big)^{\\frac{1}{k-1}}.\n\\]\nContext: the paper proves this (even for list coloring) for uncrowded hypergraphs (girth at least 5, i.e. linear and without 3-cycles of edges), confirming Molloy's 2019 conjecture in that setting, and proves for linear hypergraphs the bound $(c_k+o(1))(\\Delta/\\log\\Delta)^{1/(k-1)}$ with $c_k\\to1$; for $k=3$ (Steiner triple systems of order $N$) the currently known constant is $\\sqrt7$ against the conjectured $1$ (in units of $\\sqrt{N/\\log N}$), while the best known lower bound is $1/\\sqrt3$."
+},
+{
+"id": "2606.18048-03",
+"arxiv": "2606.18048",
+"date": "2026-06-16",
+"subject": "math.CO",
+"paper": "List coloring uncrowded hypergraphs at the shattering threshold",
+"label": "conj: triangle-free-shattering",
+"posed_by": null,
+"statement": "Let $k\\ge 3$ be an integer. A $k$-uniform hypergraph $\\mathcal H=(V,E)$ is a finite set $V$ together with a set $E$ of $k$-element subsets of $V$ (edges). The degree of a vertex is the number of edges that contain it, and $\\Delta(\\mathcal H)$ is the maximum degree. A (proper) coloring is a map $V\\to[q]$ under which no edge is monochromatic, and $\\chi(\\mathcal H)$ is the least such $q$. A *triangle* in $\\mathcal H$ (following Cooper–Mubayi and Li–Postle) is a choice of three distinct edges $e,f,g$ and three distinct vertices $u,v,w$ such that $\\{u,v\\}\\subseteq e$, $\\{v,w\\}\\subseteq f$, $\\{w,u\\}\\subseteq g$, and $\\{u,v,w\\}\\cap e\\cap f\\cap g=\\varnothing$. The hypergraph $\\mathcal H$ is triangle-free if it contains no triangle. $\\log$ is the natural logarithm.\n\n**Conjecture.** For every integer $k\\ge 3$ and every $\\varepsilon>0$ there exists $\\Delta_0$ such that every $k$-uniform triangle-free hypergraph $\\mathcal H$ with maximum degree at most $\\Delta$, where $\\Delta\\ge\\Delta_0$, satisfies\n$$\\chi(\\mathcal H)\\le (1+\\varepsilon)\\Big((k-1)\\frac{\\Delta}{\\log\\Delta}\\Big)^{\\frac1{k-1}}.$$\n\n(Note: the conjecture is stated for the ordinary chromatic number $\\chi$, not for the list chromatic number. The known bound for triangle-free hypergraphs (Li–Postle) has the same order of magnitude but a worse leading constant. For uncrowded hypergraphs, i.e. girth $\\ge5$, the paper proves this bound, even for list coloring.)"
+},
+{
+"id": "2606.16114-01",
+"arxiv": "2606.16114",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "The number of cycles of a given length in dense hamiltonian graphs: proving Hilton's conjecture",
+"label": "conj:Hilton",
+"posed_by": "Hilton",
+"statement": "All graphs are finite, simple and undirected. A graph $G$ of order $n$ is hamiltonian if it contains a cycle through all $n$ vertices. Let $e(G)$ be the number of edges and, for $3\\le \\ell\\le n$, let $c_\\ell(G)$ be the number of distinct cycles of length $\\ell$ in $G$ (as subgraphs, i.e. unlabelled cycles; a cycle is counted once regardless of its starting vertex and direction).\n\nConjecture (Hilton, recorded by Sheehan 1977). Let $G$ be a hamiltonian graph of order $n$ with $e(G) > \\lfloor n^2/4\\rfloor + 1$. Then $c_\\ell(G) \\ge n-\\ell+2$ for every integer $\\ell$ with $3\\le \\ell\\le n$.\n\nStatus: Li, Xu and Zhou (2026) prove this for all $n\\ge 440$. The cases $\\ell=n$ (Sheehan) and $\\ell=3$ (from Erdős' triangle count) are known for all $n$. What remains open is $n<440$; their stronger Theorem leaves only finite exceptional ranges, for lengths $6\\le \\ell\\le 10$. (The hypothesis forces $n\\ge 4$, since $e(G)\\le \\binom n2$.)"
+},
+{
+"id": "2606.15618-01",
+"arxiv": "2606.15618",
+"date": "2026-06-14",
+"subject": "math.CO",
+"paper": "A sharp $p$-biased product bound for $r$-cross-intersecting families",
+"label": null,
+"posed_by": "Frankl–Tokushige",
+"statement": "Let $r\\ge 2$ and $n\\ge 1$. For $0\\le p\\le 1$, $\\mu_p$ is the product measure on $2^{[n]}$: $\\mu_p(\\mathcal F)=\\sum_{F\\in\\mathcal F}p^{|F|}(1-p)^{n-|F|}$ for $\\mathcal F\\subseteq 2^{[n]}$. Families $\\mathcal F_1,\\dots,\\mathcal F_r\\subseteq 2^{[n]}$ are called $r$-cross-intersecting if $A_1\\cap\\cdots\\cap A_r\\neq\\varnothing$ for every choice $A_i\\in\\mathcal F_i$, $i\\in[r]$.\n\nConjecture (Frankl–Tokushige). Let $p_1,\\dots,p_r\\in[0,1]$ satisfy $\\max_{i\\in[r]}p_i\\le \\frac{r-1}{r}$, and let $\\mathcal F_1,\\dots,\\mathcal F_r\\subseteq 2^{[n]}$ be $r$-cross-intersecting. Then\n$$\\prod_{i=1}^r \\mu_{p_i}(\\mathcal F_i)\\le \\prod_{i=1}^r p_i .$$\nEquality is attained when every $\\mathcal F_i$ is the same 1-star $\\{A\\subseteq[n]: j\\in A\\}$. The equal-bias case $p_1=\\cdots=p_r=p\\le (r-1)/r$ is proved in the source paper (Chang–Liu–Liu 2026), so the open content is the case of distinct biases $p_i$. (The source attributes the conjecture to the Frankl–Tokushige monograph; whether the original version has exactly this hypothesis $\\max p_i\\le (r-1)/r$, or something stronger, is not checked here. Families may be assumed increasing (up-sets) without loss of generality, because taking up-closures keeps the cross-intersecting property and does not decrease the measures.)"
+},
+{
+"id": "2606.15891-01",
+"arxiv": "2606.15891",
+"date": "2026-06-14",
+"subject": "math.CO",
+"paper": "On the number of symmetric chain decompositions of the minuscule lattices $L(m,n)$ and $M(n)$",
+"label": "lconj",
+"posed_by": null,
+"statement": "Let $L(m,n)$ be the poset of integer partitions $\\lambda=(\\lambda_1\\ge\\cdots\\ge\\lambda_m\\ge 0)$ with at most $m$ parts, each at most $n$ (Young diagrams fitting in an $m\\times n$ box), ordered by inclusion of Young diagrams. It is graded by $|\\lambda|$, with ranks $0,\\dots,mn$. A symmetric chain in $L(m,n)$ is a saturated chain $x_1\\lessdot x_2\\lessdot\\cdots\\lessdot x_k$ (each step a cover relation, i.e. adding one box) with $\\operatorname{rank}(x_1)+\\operatorname{rank}(x_k)=mn$. A symmetric chain decomposition (SCD) is a partition of the element set of $L(m,n)$ into symmetric chains. Let $\\#\\mathrm{SCD}(L(m,n))$ be the number of distinct SCDs (as unordered sets of chains).\nConjecture: for every fixed integer $m>1$ and every fixed $k\\in\\mathbb N$,\n$$\\lim_{n\\to\\infty}\\frac{\\#\\mathrm{SCD}(L(m,n))}{k^n}=\\infty,$$\ni.e. $\\#\\mathrm{SCD}(L(m,n))$ grows super-exponentially in $n$ for each fixed $m\\ge 2$.\nNote: for $m\\ge 7$ even the existence of a single SCD of $L(m,n)$ for all $n$ is an open problem (Stanley's question), so the conjecture in particular implies existence of SCDs for all large $n$ at each fixed $m$."
+},
+{
+"id": "2606.15891-02",
+"arxiv": "2606.15891",
+"date": "2026-06-14",
+"subject": "math.CO",
+"paper": "On the number of symmetric chain decompositions of the minuscule lattices $L(m,n)$ and $M(n)$",
+"label": "mconj",
+"posed_by": null,
+"statement": "For $n\\ge 1$ let $M(n)$ be the poset of all partitions into distinct parts, each part at most $n$ (equivalently, all subsets of $\\{1,\\dots,n\\}$, the empty partition included). The order is containment of Young diagrams: $\\lambda=(\\lambda_1>\\dots>\\lambda_k)\\le\\mu=(\\mu_1>\\dots>\\mu_j)$ iff $k\\le j$ and $\\lambda_i\\le\\mu_i$ for all $i\\le k$. $M(n)$ is a graded distributive lattice of rank $N=n(n+1)/2$, graded by $|\\lambda|=\\sum\\lambda_i$. It is the minuscule lattice of type $B_n$ (equivalently, of the spin representation). A symmetric chain decomposition (SCD) of a graded poset $P$ of rank $N$ partitions $P$ into chains $x_r\\lessdot x_{r+1}\\lessdot\\dots\\lessdot x_{N-r}$. Each chain is saturated, so consecutive elements are cover relations, and runs from some rank $r$ up to rank $N-r$. Let $\\#\\mathrm{SCD}(P)$ be the number of distinct SCDs of $P$.\n\nConjecture: for every fixed $k\\in\\mathbb N$, $\\lim_{n\\to\\infty}\\#\\mathrm{SCD}(M(n))/k^n=\\infty$. That is, $\\#\\mathrm{SCD}(M(n))$ grows super-exponentially in $n$.\n\nRemark: the conjecture implies that $M(n)$ has an SCD for all sufficiently large $n$. This existence question is itself a long-standing open problem (Stanley 1980 proved that $M(n)$ is Sperner and rank-unimodal, but only by algebraic methods)."
+},
+{
+"id": "2606.14974-01",
+"arxiv": "2606.14974",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "Coarse Balanced Separators in Biclique-Induced-Minor-Free Graphs",
+"label": "conj: coarse bal sep and tw",
+"posed_by": "Conjecture 1.1 in",
+"statement": "All graphs are finite and simple, not necessarily connected. $\\operatorname{dist}_G$ is the shortest-path distance in $G$, which is $\\infty$ between different components. For $S\\subseteq V(G)$, $N^r_G[S]=\\{v: \\operatorname{dist}_G(v,S)\\le r\\}$. A set $\\hat S\\subseteq V(G)$ is an $r$-cover of $S$ if $S\\subseteq N^r_G[\\hat S]$. The set $S$ is $(k,r)$-coverable (in $G$) if it has an $r$-cover of size at most $k$. Distances are measured in $G$ itself, not in $G[S]$.\n\nFor a weight function $w:V(G)\\to\\mathbb R_{\\ge 0}$, a set $X\\subseteq V(G)$ is a $w$-balanced separator if every connected component $C$ of $G\\setminus X$ satisfies $w(C)\\le \\tfrac12 w(V(G))$. The graph $G$ admits $(k,r)$-balanced separators if for every $w:V(G)\\to\\mathbb R_{\\ge0}$ there is a $w$-balanced separator that is $(k,r)$-coverable in $G$. A tree decomposition $(T,\\beta)$ of $G$ is $(k,r)$-coverable if every bag $\\beta(t)$ is $(k,r)$-coverable in $G$.\n\n**Conjecture** (Abrishami, Czyżewska, Kluk, Pilipczuk, Pilipczuk, Rzążewski 2025, Conj. 1.1). For all $k,r\\in\\mathbb N$ there exist $k',r'\\in\\mathbb N$ such that every graph $G$ that admits $(k,r)$-balanced separators has a $(k',r')$-coverable tree decomposition.\n\nRemarks. The hypothesis is placed on $G$ itself and is not hereditary. The converse implication is standard. A stronger variant, Conjecture 1.2, asks for $r'=r$. The source reduces the conjecture to the case $r=1$. The present paper proves a stronger variant for $K_{t,t}$-induced-minor-free graphs of bounded clique number. Here $k',r'$ may depend only on $k,r$ and must be uniform over all graphs."
+},
+{
+"id": "2606.14974-02",
+"arxiv": "2606.14974",
+"date": "2026-06-12",
+"subject": "math.CO",
+"paper": "Coarse Balanced Separators in Biclique-Induced-Minor-Free Graphs",
+"label": "conj: coarse bal sep and tw constant radius",
+"posed_by": null,
+"statement": "All graphs are finite and simple (not necessarily connected). For a graph $G$, $S\\subseteq V(G)$ and $r\\in\\mathbb{N}$, let $N^r_G[S]$ be the set of vertices at distance at most $r$ in $G$ from some vertex of $S$. A set $\\hat S$ is an $r$-cover of $S$ if $S\\subseteq N^r_G[\\hat S]$. $S$ is $(k,r)$-coverable if it has an $r$-cover of size at most $k$. Distances are measured in $G$, not in $G[S]$. Given a weight function $w:V(G)\\to\\mathbb{R}_{\\ge 0}$, a set $X\\subseteq V(G)$ is a $w$-balanced separator if every connected component $C$ of $G-X$ satisfies $w(C)\\le w(V(G))/2$. This is the standard convention; the excerpt truncates the exact definition. $G$ admits $(k,r)$-balanced separators if for every $w:V(G)\\to\\mathbb{R}_{\\ge0}$ there is a $(k,r)$-coverable $w$-balanced separator. A tree decomposition of $G$ is $(k,r)$-coverable if every bag is $(k,r)$-coverable in $G$.\n\n**Conjecture** (the constant-radius strengthening of Conjecture 1.1 of Abrishami–Czyżewska–Kluk–Pilipczuk–Pilipczuk–Rzążewski 2025). For every $k,r\\in\\mathbb{N}$ there exists $k'\\in\\mathbb{N}$ such that every graph $G$ that admits $(k,r)$-balanced separators admits a $(k',r)$-coverable tree decomposition. The radius $r$ is kept, and only the number of balls may grow."
+},
+{
+"id": "2606.13161-02",
+"arxiv": "2606.13161",
+"date": "2026-06-11",
+"subject": "cs.DM",
+"paper": "Exhaustive Generation of Genus-One Knot and Link Diagrams via Maps on the Torus",
+"label": "conj:equiquad",
+"posed_by": null,
+"statement": "Let $M$ be a cellular 4-regular map on the torus $T^2$ with $N$ vertices (loops and multiple edges allowed a priori), encoded by permutations $(\\alpha,\\sigma)$ on $4N$ darts, with $\\alpha$ a fixed-point-free involution (edges), $\\sigma$ with cycle type $(4^N)$ (vertex rotations), $\\varphi=\\sigma\\alpha$ the face permutation, and $\\langle\\sigma,\\alpha\\rangle$ transitive; genus one means $N - 2N + |\\mathrm{cyc}(\\varphi)| = 0$. $M$ is called equi-quadrilateral if every face has degree 4, i.e. $\\varphi$ has cycle type $(4^N)$. A straight-ahead component is a closed curve obtained by always leaving each vertex through the edge opposite to the one you arrived on; equivalently, the components correspond to pairs of mutually reverse cycles of $\\rho=\\sigma^2\\alpha$. $M$ is prime in the sense of the paper (roughly: no 2-edge-cut / not a nontrivial diagrammatic connected sum; the exact definition is not reproduced in the excerpt). Conjecture: every prime equi-quadrilateral 4-regular map on the torus has at least 2 straight-ahead components. Equivalently: if $\\sigma$ and $\\sigma\\alpha$ both have cycle type $(4^N)$ and the group is transitive, must $\\rho=\\sigma^2\\alpha$ have at least 4 cycles?"
+},
+{
+"id": "2606.13960-03",
+"arxiv": "2606.13960",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "The Gröbner Version of White's Conjecture is False",
+"label": "conj:dyadic",
+"posed_by": null,
+"statement": "Let $M$ be a matroid on a finite ground set $E=\\{1,\\dots,n\\}$ with set of bases $\\mathcal B(M)$. Its matroid base polytope is $P_M=\\operatorname{conv}\\{e_B : B\\in\\mathcal B(M)\\}\\subset\\mathbb R^n$, where $e_B=\\sum_{i\\in B}e_i$. Its lattice points are exactly the vertices $e_B$. A *quadratic triangulation* of $P_M$ is a triangulation of $P_M$ that uses only the vertices $e_B$ and is (i) regular, i.e. induced by a height function; (ii) unimodular, i.e. every maximal simplex has normalized volume 1 with respect to the lattice $\\mathbb Z^n\\cap\\operatorname{aff}(P_M)$; and (iii) flag, i.e. every minimal non-face has 2 elements. Equivalently, by Sturmfels' correspondence, the toric ideal $I_M\\subset k[x_B : B\\in\\mathcal B(M)]$ (the kernel of $x_B\\mapsto\\prod_{i\\in B}t_i$) has a squarefree quadratic initial ideal, i.e. a quadratic Gröbner basis for some term order. A matroid is *dyadic* if it is representable over the dyadic partial field $\\mathbb D=(\\mathbb Z[1/2],\\langle -1,2\\rangle)$. Equivalently, it is representable over $GF(3)$ and over $GF(5)$, or equivalently over every field of characteristic different from 2. This class contains all regular matroids, and hence all graphic matroids.\n\n**Conjecture.** For every dyadic matroid $M$, the base polytope $P_M$ has a quadratic triangulation. Equivalently, $I_M$ has a quadratic Gröbner basis.\n\n(The paper only states this for matroids. Loops and coloops do not affect the question.)"
+},
+{
+"id": "2606.11178-05",
+"arxiv": "2606.11178",
+"date": "2026-06-09",
+"subject": "math.CO",
+"paper": "A Proof of Nash-Williams' Conjecture",
+"label": "conj:ResolvableNW",
+"posed_by": "Resolvable Nash-Williams' Conjecture",
+"statement": "All graphs are finite, simple and undirected. A \\emph{triangle factor} of a graph $G$ on $n$ vertices (with $3\\mid n$) is a spanning subgraph consisting of $n/3$ vertex-disjoint triangles. A \\emph{resolvable triangle decomposition} of $G$ is a partition of $E(G)$ into triangle factors; equivalently, a triangle decomposition of $G$ whose triangles can be grouped into classes, each class covering every vertex exactly once. If $G$ is $d$-regular, such a decomposition consists of exactly $d/2$ triangle factors, so $d$ must be even.\n\n\\textbf{Conjecture (Resolvable Nash-Williams).} There exists $n_0$ such that the following holds for every $n\\ge n_0$ with $3\\mid n$: if $G$ is a $d$-regular graph on $n$ vertices with $d$ even and $d\\ge \\tfrac34 n$, then $G$ has a resolvable triangle decomposition.\n\nRemarks: the case $G=K_n$ ($n\\equiv 3 \\pmod 6$) is Kirkman's schoolgirl problem (Ray-Chaudhuri–Wilson). The statement is the exact (non-approximate) version, for $F$ a triangle factor, of the Approximate Oberwolfach Nash-Williams Conjecture of Glock–Joos–Kim–Kühn–Osthus. The constant $3/4$ is tight because of the extremal examples for Nash-Williams' conjecture. The statement is asymptotic (\"$n$ sufficiently large\"), so no finite graph can refute it."
+},
+{
+"id": "2606.08958-02",
+"arxiv": "2606.08958",
+"date": "2026-06-08",
+"subject": "math.CO",
+"paper": "A spectral correlation inequality for increasing Boolean functions",
+"label": "conj:semigroup-convolution",
+"posed_by": null,
+"statement": "Notation. For $m\\ge 0$ equip $\\{0,1\\}^m$ with the uniform probability measure; $\\langle u,v\\rangle=\\mathbb E_x[u(x)v(x)]$, $\\|u\\|_2^2=\\mathbb E_x[u(x)^2]$. For $0\\le\\rho\\le1$ the noise operator is $T_\\rho u(x)=\\mathbb E[u(y)]$, where independently for each coordinate $y_j=x_j$ with probability $\\rho$ and otherwise $y_j$ is uniform in $\\{0,1\\}$. Equivalently, in the Walsh basis $\\chi_S(x)=(-1)^{\\sum_{j\\in S}x_j}$, $T_\\rho u=\\sum_S\\rho^{|S|}\\hat u(S)\\chi_S$. The normalized convolution on $\\mathbb F_2^m$ is $(u*v)(z)=\\mathbb E_x[u(x)v(x\\oplus z)]$, so $\\widehat{u*v}(S)=\\hat u(S)\\hat v(S)$. A function $f:\\{0,1\\}^n\\to\\{0,1\\}$ is increasing if $x\\le y$ coordinatewise implies $f(x)\\le f(y)$. For $i\\in[n]$ and $x\\in\\{0,1\\}^{[n]\\setminus\\{i\\}}$ define $\\partial_i h(x)=h(x^{(i\\to1)})-h(x^{(i\\to0)})$, where $x^{(i\\to b)}$ inserts $b$ in coordinate $i$. So $\\partial_i h$ is a function on the $(n-1)$-cube $\\{0,1\\}^{[n]\\setminus\\{i\\}}$, and it is $\\{0,1\\}$-valued when $h$ is increasing and Boolean.\n\nConjecture (Chang; equivalent to the spectral conjecture of Friedgut–Kahn–Kalai–Keller, $\\mathrm{Cov}(f,g)\\ge 4\\sum_{S\\ne\\emptyset}|S|\\hat f(S)^2\\hat g(S)^2$ with the paper's Fourier normalization). For every $n\\ge1$ and all increasing $f,g:\\{0,1\\}^n\\to\\{0,1\\}$,\n$$\\sum_{i=1}^n\\int_0^1\\langle\\partial_i f,T_\\rho\\partial_i g\\rangle\\,d\\rho\\;\\ge\\;\\sum_{i=1}^n\\|\\partial_i f*\\partial_i g\\|_2^2,$$\nwhere all inner products, norms and convolutions are taken on $\\{0,1\\}^{[n]\\setminus\\{i\\}}$ with the uniform measure. In Fourier form, writing $a_i=\\partial_i f$ and $b_i=\\partial_i g$, this reads $\\sum_i\\sum_{S}\\frac{\\hat a_i(S)\\hat b_i(S)}{|S|+1}\\ge\\sum_i\\sum_S\\hat a_i(S)^2\\hat b_i(S)^2$. Both sides are rational for each fixed pair.\n\n(Known in the paper: the inequality holds with the right-hand side multiplied by $1/2$, and also by $(n+1)/(2n)$. Chang–Chen proved it when $f,g$ are both submodular or both supermodular. Equality holds for $n=1$, $f=g=x_1$.)"
+}
+]

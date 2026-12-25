@@ -1,0 +1,306 @@
+[
+{
+"id": "2611.02249-01",
+"arxiv": "2611.02249",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "How the eigenvalue region of standardized Laplacians leaves the 2005 polygon",
+"label": "c:harm",
+"posed_by": null,
+"statement": "Setting. Fix integers n \\ge 5 and m \\ge 1 with 2(m+1) < n, put p = m+1 and \\mu = e^{2\\pi i/n}. For arc weights w_k \\in [0,1] on the arcs k \\to k+p (indices mod n), consider the weighted digraph on \\mathbb Z_n with arcs k \\to k+s of weight 1 for 1 \\le s \\le m, plus arcs k \\to k+p of weight w_k. Its Laplacian is L = \\sum_{s=1}^m (I-S^s) + \\operatorname{diag}(w)(I-S^p), where (Sx)_k = x_{k+1}. The standardized Laplacian is \\tfrac1n L. Take w_k = \\tau + \\varepsilon\\eta_k, with \\tau \\in [0,1] and \\eta \\in \\mathbb R^n. At \\varepsilon = 0 the matrix is circulant. Its eigenvector f_a = (\\mu^{ak})_k has eigenvalue\n\\kappa_a(\\tau) = \\tfrac1n\\bigl(p - F(a) + \\tau(1-\\mu^{pa})\\bigr),\\qquad F(a) = \\sum_{s=0}^{m}\\mu^{sa}.\nIn particular \\kappa_1(\\tau) = \\lambda_m + \\tau(\\lambda_{m+1}-\\lambda_m), where \\lambda_k = \\tfrac1n\\sum_{s=1}^k(1-\\mu^s) are the upper vertices of the 2005 polygon S_n. This point lies on the edge [\\lambda_m,\\lambda_{m+1}], and \\kappa_1 is simple.\n\nSecond-order coefficients. Write \\hat\\eta(j) = \\tfrac1n\\sum_k \\eta_k\\mu^{-jk}. Standard second-order perturbation theory for the simple eigenvalue \\kappa_1 of a normal matrix gives \\lambda(\\varepsilon) = \\kappa_1 + \\varepsilon\\,\\tfrac{1-\\mu^p}{n}\\hat\\eta(0) + \\varepsilon^2\\sum_{j=1}^{n-1}\\frac{(1-\\mu^p)(1-\\mu^{(j+1)p})}{n^2(\\kappa_1-\\kappa_{j+1})}|\\hat\\eta(j)|^2 + O(\\varepsilon^3).\nProject the \\varepsilon^2 term onto the outward unit normal of S_n along the edge [\\lambda_m,\\lambda_{m+1}]. This gives \\sum_j c_j(\\tau)|\\hat\\eta(j)|^2, where, up to a positive normalization,\nc_j(\\tau) = \\pm\\,\\operatorname{Im}\\frac{1-\\mu^{(j+1)p}}{n\\,(\\kappa_1(\\tau)-\\kappa_{j+1}(\\tau))},\nwith the sign fixed so that c_j > 0 means \"outward from S_n\". Calibration from the paper: c_1(\\tau) > 0 iff \\tau < \\tau^*_m, and c_{n-1} \\equiv 0.\n\nThreshold: \\tau^*_m = \\dfrac{\\sin(\\pi m/n)}{2\\cos(\\pi/n)\\sin(\\pi(m+1)/n)}.\n\nConjecture (Chebotarev). For all n \\ge 5 and all m with 2(m+1) < n, every pair sum c_j(\\tau) + c_{n-j}(\\tau) with 2 \\le j \\le n/2 is \\le 0 for all \\tau \\in [\\tau^*_m, 1].\n\nCaveat. The paper defines c_j by reference to its Theorem t:thresh and to [Che26arXi], which are not reproduced here. The formula above is reconstructed from the surrounding text: the expression for \\kappa_k, the fact that the numerator vanishes at j = n-1, and the form \\operatorname{Im}(A/(B+\\tau C)). The exact positive normalization does not affect signs. The orientation sign must be fixed by checking that c_1 > 0 \\iff \\tau < \\tau^*_m. It is also unclear whether for j = n/2 the \"pair sum\" means c_{n/2} counted twice or once; this does not affect the sign.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 27022 (open, 2026-11-05): Open problem (preregistration): prove Chebotarev’s global exterior-arc assertion after Proposition 10 (arXiv:2611.02249v1)"
+]
+},
+{
+"id": "2611.02249-02",
+"arxiv": "2611.02249",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "How the eigenvalue region of standardized Laplacians leaves the 2005 polygon",
+"label": "c:eight",
+"posed_by": null,
+"statement": "**Setting (convention inferred from the source; see the ambiguity notes).** Let $n\\ge2$ and $\\mu=e^{2\\pi i/n}$. A weighted digraph on the vertices $\\mathbb Z_n$ has arc weights $w_{jk}\\in[0,1]$ for $j\\ne k$. Its Laplacian is $L=\\operatorname{diag}(A\\mathbf 1)-A$, where $A=(w_{jk})$, so that $(Lx)_j=\\sum_k w_{jk}(x_j-x_k)$. The *standardized Laplacian* is $\\widetilde L=\\frac1n L$. Equivalently, it is any real $n\\times n$ matrix with zero row sums whose off-diagonal entries lie in $[-1/n,0]$. Let $\\Lambda_n\\subset\\mathbb C$ be the set of all eigenvalues of all such matrices. Put $\\lambda_k=\\frac1n\\sum_{s=1}^{k}(1-\\mu^s)$ for $k=0,\\dots,n-1$, so $\\lambda_0=0$ and $\\lambda_{n-1}=1$. Then $S_n$ is the 2005 Agaev–Chebotarev polygon whose upper vertices are $\\lambda_0,\\dots,\\lambda_{n-1}$, closed under complex conjugation. It is known that $S_n\\subseteq\\Lambda_n$, and that $S_n=\\Lambda_n$ if and only if $n\\le4$.\n\n**The specific family ($n=8$, $m=2$).** For $w\\in[0,1]$, let $G(w)$ be the digraph on $\\mathbb Z_8$ with these arcs:\n- $k\\to k+1$ and $k\\to k+2$ of weight 1, for every $k$;\n- $k\\to k+3$ of weight $w$, for even $k$ only.\n\nLet $N(w)$ be its (unscaled) Laplacian. The subspace $\\operatorname{span}\\{f_1,f_5\\}$, where $(f_j)_k=\\mu^{jk}$, is invariant under $\\frac18N(w)$. On it, $\\frac18N(w)$ acts by\n$$\\begin{pmatrix}\\lambda_2+\\frac w2\\alpha&\\frac w2\\beta\\\\ \\frac w2\\alpha&\\kappa_b+\\frac w2\\beta\\end{pmatrix},$$\nwith $\\kappa_b=\\frac18\\sum_{s=1}^2(1-(-\\mu)^s)$, $\\alpha=(1-\\mu^3)/8$ and $\\beta=(1+\\mu^3)/8$. Let $\\lambda(w)$ be the eigenvalue branch of this $2\\times2$ matrix that continuously continues $\\lambda(0)=\\lambda_2$. Let $q_2=\\lambda^{(4)}_1=\\frac28(1-\\mu^2)$ be the vertex of $S_4$ lying on the edge $[\\lambda_2,\\lambda_3]$ of $S_8$. The paper reports that numerically $\\lambda(1)=q_2$, and that $\\lambda(w)\\notin S_8$ for $0<w<1$.\n\n**Conjecture.** The part of $\\partial\\Lambda_8$ lying \"over\" (on the outer side of) the edge $[\\lambda_2,\\lambda_3]$ of $S_8$ is exactly the curve $\\{\\lambda(w):0\\le w\\le1\\}$ followed by the straight segment $[q_2,\\lambda_3]$. The arc and the segment meet at a corner (non-smooth point) at $q_2$.\n\n**Ambiguity notes.**\n1. The normalization of \"standardized Laplacian\" (weights in $[0,1]$ with factor $1/n$) is reconstructed from the formulas for $\\lambda_k$ and $\\kappa_a=\\lambda_m$. The source excerpt does not restate it.\n2. \"Over the edge\" is not formally defined. The natural reading is the portion of $\\partial\\Lambda_8$ between the boundary points $\\lambda_2$ and $\\lambda_3$, lying in the outer half-plane determined by the line thr",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 27022 (open, 2026-11-05): Open problem (preregistration): prove Chebotarev’s global exterior-arc assertion after Proposition 10 (arXiv:2611.02249v1)"
+]
+},
+{
+"id": "2611.02249-03",
+"arxiv": "2611.02249",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "How the eigenvalue region of standardized Laplacians leaves the 2005 polygon",
+"label": "c:five",
+"posed_by": null,
+"statement": "**Setting (reconstructed; see the ambiguity notes).** Fix $n=5$. For a weighted digraph on vertices $\\mathbb Z_5$ with arc weights $w_{ij}\\in[0,1]$, let $L$ be its Laplacian: $L_{ij}=-w_{ij}$ for $i\\ne j$, and $L_{ii}=\\sum_{j\\ne i}w_{ij}$. The standardized Laplacian is $\\widetilde L=L/n$. (This normalization matches all the data in the paper: with it, the directed $n$-cycle gives $\\lambda_1=(1-e^{-2\\pi i/5})/5$ up to conjugation, and the circulant with arcs $k\\to k+s$, $1\\le s\\le m$, gives $\\lambda_m=\\frac1n\\sum_{s=1}^m(1-\\omega^s)$, so that $\\lambda_{n-1}=1$. The original 2005 definition by Agaev–Chebotarev should be checked.) Let $\\Lambda_5\\subset\\mathbb C$ be the set of all eigenvalues of all such $5\\times5$ matrices. $S_5$ is the 2005 polygon. Its upper vertices are $\\lambda_0=0,\\lambda_1,\\lambda_2,\\lambda_3,\\lambda_4=1$, with $\\lambda_m=\\frac15\\sum_{s=1}^m(1-\\omega^{s})$ and $\\omega=e^{2\\pi i/5}$, taken in the upper half-plane. We have $\\lambda_1\\approx0.138197+0.190211i$. Let $g_2=\\lambda_2-\\lambda_1$ and $\\tau_1^*=(3-\\sqrt5)/2$, and put $q_1=\\lambda_1+\\tau_1^*g_2$.\n\n**Families.** Take the directed 5-cycle $k\\to k+1$ with weight 1, plus chords $k\\to k+2$ with weights $(\\omega_0,\\dots,\\omega_4)\\in[0,1]^5$. Put $u=1-5\\lambda$. Let $P(u;\\omega)$ be the characteristic polynomial with the factor for $\\lambda=0$ removed (it is multilinear in $\\omega$). The families are:\n- A: $(a,s,a,0,0)$\n- T$_1$: $(a,1,a,0,0)$\n- T$_2$: $(a,1,a,b,b)$\n- B: $(a,s,a,b,b)$\n\nFor A, the characteristic equation is $(u+a)^2(u+s)u^2=1+2as+(2a+s+a^2s)u+a^2u^2$. In each family, $\\lambda$ is the eigenvalue continued from $\\lambda_1$ (the eigenvalue at $a=s=b=0$), and it stays simple. $P_a,P_s,P_b$ are partial derivatives. The switching function of an arc $i\\to j$ at a matrix with simple eigenvalue $\\lambda$ is built from the right eigenvector $x$, the left eigenvector $y$ and the outward normal $\\nu$. My reconstruction is $\\sigma_{ij}=\\mathrm{Re}\\big(\\bar\\nu\\,\\overline{y_i}(x_i-x_j)/(y^*x)\\big)$, which is proportional to $\\partial\\lambda/\\partial w_{ij}$ projected on $\\nu$. The paper's exact definition is in an earlier section.\n\n**Conjecture.** The upper boundary of $\\Lambda_5$ between $\\lambda_1$ and $\\lambda_2$ consists of the following pieces, in order starting from $\\lambda_1$:\n- (A) The component through $\\lambda_1$ ($a=s=0$) of the curve $\\{P=0,\\ \\mathrm{Im}(P_a\\overline{P_s})=0\\}$ for family A, up to the point where $s=1$. It lies on an algebraic curve of degree 20 in $5\\lambda$ that is irreducible over $\\mathbb Q$.\n- (T$_1$) The eigenvalue curve of T$_1$ (implicit degree 6; ",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 27022 (open, 2026-11-05): Open problem (preregistration): prove Chebotarev’s global exterior-arc assertion after Proposition 10 (arXiv:2611.02249v1)"
+]
+},
+{
+"id": "2610.38469-01",
+"arxiv": "2610.38469",
+"date": "2026-10-28",
+"subject": "math.CO",
+"paper": "Hilbert functions of filtered graphical zonotopal algebras",
+"label": "conj:low-coefficients",
+"posed_by": null,
+"statement": "**Setup.** Let $G=(V,E)$ be a connected simple graph with $n=|V|$ vertices, over a field $\\mathbf k$ of characteristic $0$. Fix an orientation of $G$. Let $\\Lambda=\\mathbf k[\\varphi_e : e\\in E]/(\\varphi_e^2 : e\\in E)$, a commutative algebra. For $v\\in V$ put $X_v=\\sum_{e\\ni v} c_{v,e}\\varphi_e$, where $c_{v,e}=\\pm1$ and the two endpoints of $e$ get opposite signs. The subalgebra generated by the $X_v$ is the external zonotopal algebra $\\mathscr C_G$ (Postnikov–Shapiro); its dimension is the number of spanning forests of $G$. Since $X_v^{\\deg v+1}=0$, any power series can be evaluated at $X_v$.\n\nLet $f(u)=u+\\alpha u^2+\\beta u^3+\\cdots\\in\\mathbf k[[u]]$ (normalized: no constant term, linear coefficient $1$), and put $Y_v=f(X_v)$. Let $F_d\\subseteq\\Lambda$ be the span of all products of at most $d$ of the $Y_v$, with $F_0=\\mathbf k$. Define $h_d=\\dim F_d-\\dim F_{d-1}$; this is the Hilbert function of the associated graded algebra. \"$f$ generic\" means the coefficients of $f$ avoid a proper Zariski-closed subset, i.e. $h_d$ takes its generic value.\n\n**Invariants.** These are inferred from the paper's proof and are not defined explicitly in the excerpt.\n- $p(G)$ is the number of independent quadratic initial relations of type (i): one relation $Y_\\ell^2$ for each leaf $\\ell$, plus one relation $X_w^2+2X_\\ell X_w$ for each leaf $\\ell$ whose neighbour $w$ has degree $2$.\n- $d_2(G)$ is the number of vertices of degree $2$, which give the relations $Y_v^3=0$.\n- $e_{22}(G)$ is the number of edges both of whose endpoints have degree $2$, which give the cubic relations $X_vX_w(X_v+X_w)$.\n\n**Known bounds.** The paper proves that, if $G$ is not a tree,\n$$h_2\\le\\binom{n+1}{2}-p(G)-\\epsilon_2,\\qquad h_3\\le\\binom{n+2}{3}-d_2(G)-e_{22}(G)-\\epsilon_3.$$\nHere $\\epsilon_2=1$ if $G$ is a cycle and $\\alpha\\ne0$, and $\\epsilon_3=1$ if the maximum degree is $\\Delta(G)=3$ and $\\beta\\ne2\\alpha^2$. In every other case $\\epsilon_2=\\epsilon_3=0$. For generic $f$: $\\epsilon_2=1$ exactly when $G$ is a cycle, and $\\epsilon_3=1$ exactly when $\\Delta(G)=3$.\n\n**Conjecture.** Let $G$ be a connected simple non-tree graph and let $f$ be generic.\n- (i) If $n\\ge4$ and $G$ is neither $C_4$ nor the triangle with a pendant edge, then $h_2=\\binom{n+1}{2}-p(G)-\\epsilon_2$.\n- (ii) If $G$ is bridgeless with $|E|-|V|+1\\ge3$ and $G\\ne K_4$, then $h_3=\\binom{n+2}{3}-d_2(G)-e_{22}(G)-\\epsilon_3$.\n\n**Status and caveats.** The paper verifies this by computer for all graphs with at most $7$ vertices: $968$ graphs for (i) and $557$ for (ii). The definitions of $p,d_2,e_{22}$ above are reconstructed from the pr",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 28336 (open, 2026-11-09): Open problem (preregistration): prove Boris Shapiro Conjecture 1(ii), the cycle identity-word formula for every n ≥ 3 (arXiv:2610.14373)"
+]
+},
+{
+"id": "2610.38469-02",
+"arxiv": "2610.38469",
+"date": "2026-10-28",
+"subject": "math.CO",
+"paper": "Hilbert functions of filtered graphical zonotopal algebras",
+"label": "conj:cycles",
+"posed_by": "Cycle congruence",
+"statement": "**Setting (as reconstructed from the paper; some conventions are only implicit in the excerpt).** Let $\\mathbf k$ be a field of characteristic 0. Let $G=(V,E)$ be a loopless multigraph. Let $\\Phi_G$ be the commutative algebra generated by the edge variables $\\phi_e$, $e\\in E$, subject to $\\phi_e^2=0$. For a vertex $v$, let $X_v=\\sum_{e\\ni v}\\phi_e\\in\\Phi_G$. These elements are nilpotent. The external zonotopal algebra $\\mathscr C_G$ is the subalgebra of $\\Phi_G$ generated by the $X_v$. Its total dimension equals the number of spanning forests of $G$. Fix a power series $f(u)=u+\\alpha u^2+O(u^3)\\in\\mathbf k[[u]]$. It is normalized with linear coefficient $1$, and $\\alpha$ denotes the quadratic coefficient; this reading of $\\alpha$ is inferred from the abstract. Since the $X_v$ are nilpotent, $f(X_v)\\in\\mathscr C_G$ is well defined. Filter $\\mathscr C_G$ by word length: $F_0=\\mathbf k$, and $F_m$ is the span of all products of at most $m$ elements $f(X_v)$. The filtered Hilbert series is $\\mathscr H^f_G(t)=\\sum_{m\\ge0}\\dim(F_m/F_{m-1})\\,t^m$. It is not stated whether the conjecture is claimed for every $f$ with $\\alpha\\neq0$ or only for generic such $f$. The paper writes \"Let $\\alpha\\ne0$\", which suggests every such $f$. That reading should be confirmed against the full paper.\n\n**Conjecture.** Let $H_n=\\mathscr H^f_{C_n}$ for the cycle $C_n$, $n\\ge3$. For a set $S$ of vertices of $C_n$, let $c(S)$ be the number of vertices $v\\notin S$ whose two neighbours both lie in $S$. Define\n$$\\mathrm{tr}_n(t)=\\sum_{S\\subseteq V(C_n)\\ \\text{independent}}3^{c(S)}t^{|S|}.$$\nEquivalently, $\\mathrm{tr}_n(t)=\\operatorname{tr}M(t)^n$ for the $3\\times3$ transfer matrix on states $e_0,e_1,e_2$ whose only nonzero transition weights are $e_0\\to e_1$: $2$; $e_1\\to e_0$: $t$; $e_1\\to e_2$: $1$; $e_2\\to e_1$: $t$; $e_2\\to e_2$: $1$. Then for every $n\\ge3$,\n$$H_n(t)\\equiv \\mathrm{tr}_n(t)-t^2 \\pmod{t^{\\lceil n/2\\rceil}}.$$\nEquivalently, for all $d$ with $2d<n$, $[t^d]H_n=\\sum_{S\\text{ indep},\\,|S|=d}3^{c(S)}-\\delta_{d,2}$. The paper reports $H_3=1+3t+2t^2+t^3$. It proves the top-degree term and the first three stable coefficients, and verifies the conjecture for $n\\le17$ modulo two primes. It also states an equivalent recurrence for an operator $L$ (not defined in the excerpt).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 28336 (open, 2026-11-09): Open problem (preregistration): prove Boris Shapiro Conjecture 1(ii), the cycle identity-word formula for every n ≥ 3 (arXiv:2610.14373)"
+]
+},
+{
+"id": "2610.38469-03",
+"arxiv": "2610.38469",
+"date": "2026-10-28",
+"subject": "math.CO",
+"paper": "Hilbert functions of filtered graphical zonotopal algebras",
+"label": "conj:subdivision",
+"posed_by": "Subdivision stabilization",
+"statement": "Setup (reconstructed; see the ambiguity notes at the end). Let $G=(V,E)$ be a loopless multigraph and $\\mathbf k$ a field of characteristic $0$. Let $\\Phi_G$ be the commutative $\\mathbf k$-algebra generated by edge variables $\\varphi_e$ ($e\\in E$) with relations $\\varphi_e^2=0$. The external zonotopal algebra of $G$ is the subalgebra generated by the vertex elements $X_v=\\sum_{e\\ni v} c_{v,e}\\varphi_e$, $v\\in V$. Here $c_{v,e}$ are the incidence coefficients used in the source; the standard graphical version is $c_{v,e}=1$ for $e\\ni v$, or a signed version $\\pm1$ from an orientation. Each $X_v$ is nilpotent. Fix a power series $f(u)=u+\\alpha u^2+\\cdots\\in\\mathbf k[[u]]$ with $\\alpha\\neq 0$. Because the $X_v$ are nilpotent, the elements $f(X_v)$ are well defined. Define the increasing filtration $F_0=\\mathbf k\\subseteq F_1\\subseteq\\cdots$, where $F_d$ is the linear span of all products of at most $d$ factors from $\\{f(X_v): v\\in V\\}$ (word-length filtration). The filtered Hilbert series is $\\mathscr H^f_G(t)=\\sum_{d\\ge0}\\dim(F_d/F_{d-1})\\,t^d$, which is a polynomial. The paper writes $L(\\mathscr H^f_G)$ for a polynomial attached to this series. Its definition is not in the excerpt; it is presumably $\\mathscr H^f_G$ itself or a normalized/\"leading\" version of it.\n\nSubdivision: let $W$ be a loopless multigraph with a marked non-loop edge $e=\\{a,b\\}$. For $n\\ge1$, $W_n$ is obtained by replacing $e$ with a path of $n$ edges from $a$ to $b$ through $n-1$ new internal vertices. For example, if $W$ is a doubled edge, then $W_n=C_{n+1}$.\n\nConjecture. For every such $W$, every $f=u+\\alpha u^2+\\cdots$ with $\\alpha\\neq0$, and every $j\\ge0$, the coefficient $[t^j]\\,L(\\mathscr H^f_{W_n})$ is independent of $n$ for all sufficiently large $n$.\n\nKnown (per the paper): this is true when $e$ is a bridge; the paper's Theorem \"longneck\" gives constancy for $n\\ge5$. For the doubled edge (cycles), it would follow from the open cycle conjecture, which is proved there only for coefficients $j\\le3$ in the stable range. It has been checked computationally for the theta graph ($n\\le8$) and for $K_4$ ($n\\le5$).\n\nAmbiguities: the operator $L(\\cdot)$, the exact sign convention of $X_v$, and the cycle normalization are defined elsewhere in the paper and are not reproduced in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 28336 (open, 2026-11-09): Open problem (preregistration): prove Boris Shapiro Conjecture 1(ii), the cycle identity-word formula for every n ≥ 3 (arXiv:2610.14373)"
+]
+},
+{
+"id": "2610.36620-07",
+"arxiv": "2610.36620",
+"date": "2026-10-27",
+"subject": "math.CO",
+"paper": "Diameter Bounds and Finiteness of Graphs from Local Intersection Data",
+"label": "conj:scak",
+"posed_by": null,
+"statement": "All graphs are simple, undirected and connected, and may a priori be infinite but are locally finite. Let $s\\ge2$, $c\\ge1$, $a\\ge0$ and $k\\ge1$ be integers. Following Terwilliger (1983) and Brouwer–Cohen–Neumaier, §1.17, a connected graph $G$ is an $(s,c,a,k)$-graph if:\n(i) $G$ is $k$-regular;\n(ii) any two vertices at distance $i<s$ are joined by a unique geodesic, and no edge joins two vertices at the same distance $i<s-1$ from a vertex. Equivalently, $G$ has girth at least $2s-1$, so the intersection numbers $c_i=1$ for $1\\le i\\le s-1$ and $a_i=0$ for $i\\le s-2$ are well defined.\n(iii) For any two vertices $x,y$ with $d(x,y)=s$, there are exactly $c$ geodesics (paths of length $s$) from $x$ to $y$.\n(iv) For any two vertices $x,y$ with $d(x,y)=s-1$, there are exactly $a$ neighbours $z$ of $y$ with $d(x,z)=s-1$.\nFor $s=2$ this is exactly an amply regular graph with $\\lambda=a$ and $\\mu=c$. (Ambiguity: the paper does not restate the definition. The version above is the standard one and matches the paper's examples: $C_{2s}$ is an $(s,2,0,2)$-graph and the doubled Odd graphs are $(3,2,0,k)$-graphs.)\n\nConjecture: For every integer $s\\ge2$ there exists a constant $C_s$, depending only on $s$, such that every connected $(s,c,a,k)$-graph $G$ with $c>1$ and $c\\ge a$ satisfies\n$$\\operatorname{diam}(G)\\le C_s\\,\\frac{k}{c}.$$\n(In particular such $G$ would be finite.) Known lower bounds on the constant are $C_s\\ge s$ (from $C_{2s}$) and $C_3\\ge4$ (from doubled Odd graphs). The case $s=2$ follows from the paper's bound $\\operatorname{diam}\\le 2k/\\mu+1$, which proves the Qiao–Park–Koolen conjecture.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 1666 (open, 2026-12-12): Terwilliger’s finiteness conjecture for (s, c, a, k)-graphs",
+"1337isnot1337/solved-conjectures issue 1636 (closed, 2026-12-12): Weetman’s finiteness conjecture for locally strongly regular graphs"
+]
+},
+{
+"id": "2610.33676-01",
+"arxiv": "2610.33676",
+"date": "2026-10-24",
+"subject": "math.CO",
+"paper": "Extremal diagonal-coherent binary codes: shortened Hamming cores, deep holes, and the 64 I-Ching hexagrams",
+"label": "pb:dcoherent",
+"posed_by": null,
+"statement": "The bound of Proposition~\\ref{prop:genbound} is a different inequality for each\n$d$. Call $\\C \\le \\FF_2^{2m}$ with $d(\\C)\\ge d$ \\emph{$d$-diagonal-coherent} if it\nattains that bound, i.e.,\\ if\n$|\\C\\cap\\Delta_m|=2^{k_2(m,\\lceil d/2\\rceil)}$, and let $\\kappa(2m,d)$ denote\nthe largest dimension of a binary code of length $2m$ with minimum distance at\nleast $d$. Is there, for every $m$ and every $d$, a $d$-diagonal-coherent code\nof dimension $\\kappa(2m,d)$? Theorem~\\ref{thm:nocost} answers this\naffirmatively for $d=3$, where $k_2(m,2)=m-1$.\n\nThe first case beyond $d=3$ is already instructive. For $d=5$ we have\n$\\lceil d/2\\rceil=3$, so the bound involves $k_2(m,3)$, itself a Hamming-type\nquantity. Taking $m=7$ and the Hamming $[7,4,3]$ code $\\mathcal{H}_3$, the doubled\ncode $\\iot(\\mathcal{H}_3)$ has dimension $k_2(7,3)=4$ and weights $6$ and $8$, so\nit is $5$-diagonal-coherent, and a computer search produces codes of length\n$14$ and minimum distance $5$ containing $\\iot(\\mathcal{H}_3)$ whose dimension\nequals $\\kappa(14,5)=6$ by~\\cite{Grassl}. Decide whether this ``no loss'' behaviour persists in\ngeneral, and characterise the extremal $d$-diagonal-coherent codes.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22756 (open, 2026-10-27): Preregister: Kim Problem 6.30 optimal-code diagonal no-loss obstruction"
+]
+},
+{
+"id": "2610.33676-02",
+"arxiv": "2610.33676",
+"date": "2026-10-24",
+"subject": "math.CO",
+"paper": "Extremal diagonal-coherent binary codes: shortened Hamming cores, deep holes, and the 64 I-Ching hexagrams",
+"label": "pb:sfold",
+"posed_by": null,
+"statement": "For $s\\ge2$ let $\\iot_s:\\FF_2^m\\to\\FF_2^{sm}$, $u\\mapsto(u,u,\\dots,u)$, so that\n$\\wt(\\iot_s(u))=s\\wt(u)$. The argument of Proposition~\\ref{prop:genbound}\nyields $d\\bigl(\\iot_s^{-1}(\\C\\cap\\Delta_m^{(s)})\\bigr)\\ge\\lceil d/s\\rceil$ for\nany $\\C \\le \\FF_2^{sm}$ with $d(\\C)\\ge d$. Develop the analogue of\nTheorem~\\ref{thm:nocost} in this setting, and identify the codes attaining the\nbound.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22756 (open, 2026-10-27): Preregister: Kim Problem 6.30 optimal-code diagonal no-loss obstruction"
+]
+},
+{
+"id": "2610.33676-03",
+"arxiv": "2610.33676",
+"date": "2026-10-24",
+"subject": "math.CO",
+"paper": "Extremal diagonal-coherent binary codes: shortened Hamming cores, deep holes, and the 64 I-Ching hexagrams",
+"label": "pb:qary",
+"posed_by": null,
+"statement": "Over $\\FF_q$ the diagonal $\\Delta_m=\\{(u,u)\\}$ still satisfies\n$\\wt(\\iot(u))=2\\wt(u)$, so Proposition~\\ref{prop:genbound} holds verbatim. For\n$d=3$ the relevant quantity is again the largest dimension of an\n$[m,k,\\ge2]_q$ code, namely $m-1$, but the codes attaining it are no longer\nunique when $q>2$. Determine the $q$-ary analogues of\nTheorems~\\ref{thm:nocost} and~\\ref{thm:count}, and of\nCorollary~\\ref{cor:d4}. Note that Theorem~\\ref{thm:maxd} is genuinely binary:\nover $\\FF_q$ the columns of a parity-check matrix are only required to be\npairwise linearly independent, and the sum-free argument of\nLemma~\\ref{lem:sumfree} has no immediate analogue.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22756 (open, 2026-10-27): Preregister: Kim Problem 6.30 optimal-code diagonal no-loss obstruction"
+]
+},
+{
+"id": "2610.31785-09",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "For a finite simple graph $G=(V,E)$, a proper coloring is a map $\\kappa:V\\to\\mathbb{Z}_{>0}$ with $\\kappa(u)\\neq\\kappa(v)$ for every edge $uv$. The $t$-chromatic symmetric function is\n$$Z_G(\\mathbf{x};t)=\\sum_{\\kappa\\text{ proper}} t^{|\\kappa(V)|}\\prod_{v\\in V} x_{\\kappa(v)},$$\nso $t$ records the number of distinct colors used ($Z_G(\\mathbf{x};1)=X_G(\\mathbf{x})$ is Stanley's chromatic symmetric function). Let $\\mathsf{ps}$ denote the principal specialization $x_i\\mapsto q^{i-1}$ for all $i\\ge 1$, which turns $Z_G$ into a formal power series (in fact a rational function) in $q$ with coefficients in $\\mathbb{Z}[t]$. (By contrast, $\\mathsf{ps}_n$ sets $x_i=q^{i-1}$ for $1\\le i\\le n$ and $x_i=0$ for $i>n$.)\n\n**Conjecture.** If $T_1,T_2$ are finite trees with $\\mathsf{ps}(Z_{T_1}(\\mathbf{x};t))=\\mathsf{ps}(Z_{T_2}(\\mathbf{x};t))$, then $T_1\\cong T_2$.\n\nAmbiguity: the source writes only $\\mathsf{ps}$ with no subscript. It most likely means the stable principal specialization over all $i\\ge 1$ defined above. The paper presents it as the $t$-analogue of the Bajo–Beck–Vindas-Meléndez conjecture (the $q$-chromatic polynomial distinguishes trees) and says it is \"strictly weaker\" than that conjecture. Another possible reading is the whole family $\\{\\mathsf{ps}_n\\}_{n\\ge1}$. Note that under either reading the conjecture implies that $Z_T$, and hence $X_T$, distinguishes trees (Stanley's tree conjecture).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+},
+{
+"id": "2610.22875-01",
+"arxiv": "2610.22875",
+"date": "2026-10-16",
+"subject": "math.CO",
+"paper": "Overtake and the recursive-line equality for second-order Zarankiewicz numbers",
+"label": "conj:budget",
+"posed_by": "Sharp hole budget",
+"statement": "Notation (only partly recoverable from the excerpt): $z(m,n)$ is the classical Zarankiewicz number, i.e. the maximum number of 1's in an $m\\times n$ $0$-$1$ matrix with no $2\\times 2$ all-ones submatrix. $\\mathcal Z(m,n)=\\lfloor (mn+z(m,n))/2\\rfloor$ is the \"universal cell bound\". The second-order Zarankiewicz number $z_2(m,n)$ and the second-order augmented number $z_{2A}(m,n)$ are maxima of the \"displayed length\" $R(G)$ over certain configurations $G$ on the $m\\times n$ grid (defined in earlier papers of Qi and coauthors, e.g. [qc26], [lq26]; definitions NOT given in this excerpt). Each configuration $G$ has a number $H(G)$ of unoccupied cells (\"holes\") and a one-edge deficit $d(G)\\ge 0$; $G$ is \"limited\" when $d(G)=0$. The following cell identity holds: $2R(G)=mn+(z(m,n)-d(G))-H(G)$. $H_{\\mathrm{limited}}(m,n)$ is the number of unoccupied cells in a limited extremal configuration, so that $2z_2(m,n)=mn+z(m,n)-H_{\\mathrm{limited}}(m,n)$. It is known that $z_{2A}\\ge z_2$.\n\nConjecture (sharp hole budget). For all $m,n\\ge 2$,\n$$z_{2A}(m,n)\\le z_2(m,n)+\\left\\lfloor \\frac{H_{\\mathrm{limited}}(m,n)}{3}\\right\\rfloor,$$\nequivalently every configuration $G$ counted by $z_{2A}(m,n)$ satisfies $H(G)+d(G)\\ge H_{\\mathrm{limited}}-2\\lfloor H_{\\mathrm{limited}}/3\\rfloor$, equivalently (by the parity constraint $H(G)+d(G)\\equiv H_{\\mathrm{limited}}\\pmod 2$) $H(G)+d(G)\\ge\\lceil H_{\\mathrm{limited}}/3\\rceil$. The paper shows this holds for $H_{\\mathrm{limited}}\\in\\{0,1,2,3,4,6\\}$ and, for $H_{\\mathrm{limited}}\\in\\{5,7\\}$, is equivalent to $z_{2A}(m,n)<\\mathcal Z(m,n)$. It is sharp at $(4,4)$ ($H_{\\mathrm{limited}}=5$, $z_{2A}-z_2=1$).\n\nAMBIGUITY: the exact definitions of \"configuration\", $z_2$, $z_{2A}$, displayed length, irreducibility, $H(G)$ and $d(G)$ are not in the provided text; the statement cannot be fixed without the cited papers.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 343755 (open, 2026-12-23): [batch] 9 files: DirichletDivisorProblem.dirichlet_divisor_problem.R1.H2.R1.H2.R2, Erdos677.erdos_677.R2.H2.R1.H2.R2.H1.R1.H3.R1, Erdos78.erdos_78.R3.H1.R2, arx",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292504 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1811.12857, arxiv-2605.20131, Erdos945.erdos_945, arxiv-2312.08911 (+14 more)",
+"lefttosolve2/open-math-agents PR 264833 (merged, 2026-12-12): arxiv-2610.22875.R1.H2",
+"lefttosolve2/open-math-agents PR 77987 (merged, 2026-11-29): arxiv-2610.22875",
+"lefttosolve2/open-math-agents PR 112871 (merged, 2026-11-29): arxiv-2610.22875.R1"
+]
+},
+{
+"id": "2610.22875-02",
+"arxiv": "2610.22875",
+"date": "2026-10-16",
+"subject": "math.CO",
+"paper": "Overtake and the recursive-line equality for second-order Zarankiewicz numbers",
+"label": "conj:threshold",
+"posed_by": "Threshold",
+"statement": "Setting (definitions are NOT given in the excerpt; they come from earlier papers by Qi and coauthors, refs [lq26], [qc26]). For an $m\\times n$ grid, $z(m,n)$ is the classical Zarankiewicz number (the maximum number of 1's in an $m\\times n$ 0-1 matrix with no $2\\times2$ all-ones submatrix). $\\Z(m,n)=\\lfloor (mn+z(m,n))/2\\rfloor$ is the \"universal cell bound\". $z_2(m,n)$ is the second-order Zarankiewicz number: the maximum displayed length of a \"limited irreducible\" configuration $G$ on the $m\\times n$ grid. $z_{2A}(m,n)\\ge z_2(m,n)$ is the second-order augmented number: the same maximum taken over a larger (\"augmented\") class of configurations. For a configuration $G$, $H(G)$ is its number of unoccupied cells and $d(G)$ its one-edge deficit. The cell identity is $2\\,\\mathrm{length}(G)=mn+(z(m,n)-d(G))-H(G)$. $H_{\\mathrm{limited}}(m,n)$ is the number of unoccupied cells in a limited extremal configuration, so that $2z_2(m,n)=mn+z(m,n)-H_{\\mathrm{limited}}(m,n)$. An \"overtake\" at $(m,n)$ means $z_{2A}(m,n)>z_2(m,n)$.\n\nConjecture (Threshold). For all $m,n$ with $\\min(m,n)\\ge3$: $z_{2A}(m,n)>z_2(m,n)$ if and only if $H_{\\mathrm{limited}}(m,n)\\ge5$.\n\nKnown facts from the paper: if $H_{\\mathrm{limited}}\\le2$ there is no overtake, and in general $z_{2A}-z_2\\le\\lfloor (H_{\\mathrm{limited}}-1)/2\\rfloor$. At $(4,4)$, $H_{\\mathrm{limited}}=5$ and $z_{2A}-z_2=1$ (overtake). For $n\\le7$ the only overtake is at $(4,4)$. At width 2 the conjecture fails ($H_{\\mathrm{limited}}(6,2)=5$, no overtake), which is why $\\min(m,n)\\ge3$ is assumed.\n\nAmbiguity: the precise definitions of \"configuration\", \"limited\", \"irreducible\", \"augmented\", \"displayed length\" and \"one-edge deficit\" are not in the excerpt. The statement cannot be fixed without the cited papers.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 343755 (open, 2026-12-23): [batch] 9 files: DirichletDivisorProblem.dirichlet_divisor_problem.R1.H2.R1.H2.R2, Erdos677.erdos_677.R2.H2.R1.H2.R2.H1.R1.H3.R1, Erdos78.erdos_78.R3.H1.R2, arx",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292504 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1811.12857, arxiv-2605.20131, Erdos945.erdos_945, arxiv-2312.08911 (+14 more)",
+"lefttosolve2/open-math-agents PR 264833 (merged, 2026-12-12): arxiv-2610.22875.R1.H2",
+"lefttosolve2/open-math-agents PR 77987 (merged, 2026-11-29): arxiv-2610.22875",
+"lefttosolve2/open-math-agents PR 112871 (merged, 2026-11-29): arxiv-2610.22875.R1"
+]
+},
+{
+"id": "2610.22142-01",
+"arxiv": "2610.22142",
+"date": "2026-10-15",
+"subject": "math.CO",
+"paper": "Wild number for spanning trees in complete and complete bipartite graphs",
+"label": "conj:proper-kn-exact",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple connected graph and $\\rho:E\\to\\{1,\\dots,k\\}$ an edge-coloring, with color classes $E_i=\\rho^{-1}(i)$. A set $W\\subseteq E$ is a *wild set* (color-connecting set) if for every color $i$ the spanning subgraph $(V, E_i\\cup W)$ is connected, i.e. when the edges of $W$ are treated as \"wild\" (usable as any color), every color contains a spanning tree. The *wild number* $\\mathrm{wld}_\\rho(G)$ is the minimum size of a wild set. (Convention taken from the cited paper \"WildNumber\"; it is assumed that $W$ is a subset of $E(G)$ and only colors actually used by $\\rho$ are required to be connected; the statement here does not restate the definition explicitly, so this should be checked against the source.)\nA *minimum proper coloring* of $K_n$ is a proper edge-coloring using $\\chi'(K_n)$ colors: $n-1$ colors (a 1-factorization) if $n$ is even, $n$ colors (each class a matching of size $(n-1)/2$ missing one vertex) if $n$ is odd.\n**Conjecture.** For every $n\\ge 3$ and every minimum proper coloring $\\rho$ of $K_n$,\n$$\\mathrm{wld}_\\rho(K_n)=\\left\\lfloor \\frac{4\\lceil n/2\\rceil}{3}\\right\\rfloor .$$\nThe paper proves that the right-hand side is a lower bound for all $n$ and that equality holds for $3\\le n\\le 12$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures PR 245 (merged, 2026-11-22): Prove the wild-number conjecture for complete graphs for every n ≥ 155 (partial result)"
+]
+},
+{
+"id": "2610.17988-02",
+"arxiv": "2610.17988",
+"date": "2026-10-13",
+"subject": "math.CO",
+"paper": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+"label": "conj:ineq",
+"posed_by": "Coefficient-wise inequality",
+"statement": "Setting. Let $M\\cong\\mathbb Z^d$ be a lattice and $P\\subset M_\\mathbb R$ a $d$-dimensional lattice polytope. Let $\\sigma$ be an affine lattice automorphism of order two with $\\sigma(P)=P$; call $P$ \"$\\sigma$-invariant\". Homogenise: $\\sigma$ acts linearly on $\\widetilde M=M\\oplus\\mathbb Z$ (the cone over $P\\times\\{1\\}$). This gives an integral representation $\\rho$ of $\\mathbb Z/2$ of rank $d+1$. Let $p$ be the dimension of its invariant (+1) eigenspace and $q$ the dimension of its anti-invariant (−1) eigenspace, so $p+q=d+1$. Equivalently, $p-1=\\dim P^\\sigma$, where $P^\\sigma=\\{x\\in P:\\sigma x=x\\}$ is the fixed polytope. $P^\\sigma$ is a rational polytope whose vertices have denominators dividing 2.\n\nLet $h^*_P(t)$ be the usual $h^*$-polynomial: $\\sum_{m\\ge0}|mP\\cap M|t^m = h^*_P(t)/(1-t)^{d+1}$. Let $H(t)$ be the polynomial defined by $\\sum_{m\\ge0}|mP^\\sigma\\cap M|\\,t^m = H(t)/(1-t^2)^{p}$. Equivalently, $\\sum_m |(mP\\cap M)^\\sigma|t^m$. The paper (its Lemma Hform) states that $H$ has nonnegative integer coefficients.\n\nConjecture. For every such $(P,\\sigma)$ and every $i$:\n- if $p\\ge q$: $[(1+t)^{p-q}h^*_P(t)]_i \\ge [H(t)]_i$;\n- if $p<q$: $[h^*_P(t)]_i \\ge [(1+t)^{q-p}H(t)]_i$.\n\nHere $[f]_i$ is the coefficient of $t^i$.\n\nContext. The $\\sigma$-trace of the equivariant $H^*$-series is $\\varphi_\\sigma(t)=H(t)(1+t)^{q-p}$. If $\\varphi[t]$ is an effective polynomial, then $h^*_i\\ge|\\varphi_{\\sigma,i}|$, and the conjecture follows. The conjecture strengthens a known inequality (Prop. known-ineq, which this triage text does not include).\n\nAmbiguity. The precise definitions of $p$, $q$ and $H$ are not in the quoted excerpt; they are reconstructed from context. In particular, it is assumed that $p$ is the rank of the invariant part of $\\rho$ on $\\widetilde M$, and that $H$ is defined using the Ehrhart series of $P^\\sigma$ in $M$ with denominator $(1-t^2)^p$. These should be checked against the paper's Lemma Hform.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26354 (open, 2026-11-04): Open problem (preregistration): prove Clarke Conjecture 8.5 on the fixed-polytope coefficient bound (arXiv:2610.17988v1)",
+"the-omega-institute/trureturing issue 26306 (open, 2026-11-04): Open problem (preregistration): prove Clarke Conjecture 8.7 on effectiveness of every positive integral dilation (arXiv:2610.17988v1)"
+]
+},
+{
+"id": "2610.17078-01",
+"arxiv": "2610.17078",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Sustainable trees",
+"label": "op:GTS-connectivity",
+"posed_by": null,
+"statement": "Let $X$ be a sustainable tree on $n$ vertices. Does there exist a sequence of trees\n    \\[\n        X_1,X_2,\\dots,X_k\n    \\]\n    such that $X_1\\cong P_n$, $X_k\\cong X$, each $X_{i+1}$ is obtained from $X_i$ by a single generalized tree shift, and every $X_i$ is sustainable?\n\n    Analogously, let $X$ be a non-sustainable tree on $n$ vertices. Does there exist a sequence of trees\n    \\[\n        X_1,X_2,\\dots,X_k\n    \\]\n    such that $X_1\\cong X$, $X_k\\cong K_{1,n-1}$, each $X_{i+1}$ is obtained from $X_i$ by a single generalized tree shift, and every $X_i$ is non-sustainable?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20211 (open, 2026-10-22): [NEW][Open Problem] Bencs–van Dijk–Guo sustainable trees, Problem 6.3 (complete asymptotic question)",
+"the-omega-institute/trureturing issue 26870 (open, 2026-11-05): Open problem (preregistration): prove Bai–Cheng–Hua Remark 5(2) and Section 5.2 on asymmetric tree Ricci subdivision limits (arXiv:2605.30949)"
+]
+},
+{
+"id": "2610.17078-02",
+"arxiv": "2610.17078",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Sustainable trees",
+"label": "op:asymptotic-density",
+"posed_by": null,
+"statement": "Does the sequence $(\\alpha_n)$ converge and has limit $1-\\rho\\approx 0.661$? More basically, is\n\\[\n    \\liminf_{n\\to\\infty}\\alpha_n>0?\n\\]",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20211 (open, 2026-10-22): [NEW][Open Problem] Bencs–van Dijk–Guo sustainable trees, Problem 6.3 (complete asymptotic question)",
+"the-omega-institute/trureturing issue 26870 (open, 2026-11-05): Open problem (preregistration): prove Bai–Cheng–Hua Remark 5(2) and Section 5.2 on asymmetric tree Ricci subdivision limits (arXiv:2605.30949)"
+]
+},
+{
+"id": "2610.17078-03",
+"arxiv": "2610.17078",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Sustainable trees",
+"label": "op:rooted attachment centers",
+"posed_by": null,
+"statement": "Given a rooted tree $(Y,y)$, give necessary and sufficient conditions for a vertex of a tree $T$ to be the $(Y,y)$-centers of $T$. In particular, how do these centers depend on the Perron vector of $T$ and on the structure of the rooted tree $(Y,y)$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20211 (open, 2026-10-22): [NEW][Open Problem] Bencs–van Dijk–Guo sustainable trees, Problem 6.3 (complete asymptotic question)",
+"the-omega-institute/trureturing issue 26870 (open, 2026-11-05): Open problem (preregistration): prove Bai–Cheng–Hua Remark 5(2) and Section 5.2 on asymmetric tree Ricci subdivision limits (arXiv:2605.30949)"
+]
+},
+{
+"id": "2610.16245-01",
+"arxiv": "2610.16245",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Tournaments with many Hamilton cycles",
+"label": null,
+"posed_by": null,
+"statement": "Let $R_d$ ($d$ odd) be the cyclic (rotational) tournament on $\\mathbb{Z}_d$ with arc $i\\to j$ iff $j-i\\in\\{1,\\dots,(d-1)/2\\}\\pmod d$. For a tournament $T^*$ on $d$ vertices and an integer $n$, Wormald defines a random tournament model $\\mathcal{T}(T^*)$ on $dn$ vertices. In it, each vertex of $T^*$ is replaced by a class of $n$ vertices, and the arcs between classes are mostly dictated by $T^*$, with the remaining arcs random. The text describes $\\mathcal{T}(R_d)$ as a \"regular version\" of $\\mathcal{R}(R_d)$, whose tournaments contain about a $(d-1)/d$ fraction of the arcs of $R_{dn}$ and have random other arcs. The exact definitions of $\\mathcal{T}(\\cdot)$ and $\\mathcal{R}(\\cdot)$ are given earlier in the paper and are NOT reproduced in the excerpt. Let $H(T)$ be the number of Hamilton cycles of $T$. Conjecture (Wormald, Conj. 1): for every odd $d\\ge 3$ and all sufficiently large $n$, the maximum of $\\mathbf{E}[H(\\mathcal{T}(T^*))]$ over all tournaments $T^*$ on $d$ vertices is achieved at $T^*=R_d$. Ambiguities: (i) the text says \"for all $d\\ge3$\" but also \"$d$ odd\", so presumably only odd $d$ is meant; (ii) \"for $n$ sufficiently large\" may mean literally for each large $n$, or asymptotically, i.e. comparing the constants $\\rho_{\\mathcal{T}}(T^*)=\\sqrt{d/\\mathcal{H}}$ that appear in the asymptotic formula $\\mathbf{E}[H]\\sim\\rho\\,g(dn)$; (iii) it is unclear whether the model requires $T^*$ to be regular.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21941 (open, 2026-10-25): Open problem: Wormald (Tournaments with many Hamilton cycles) Conjecture 6 — d/𝓗 is a rational square, with closed form",
+"lefttosolve2/open-math-agents issue 355598 (open, 2026-12-24): Review: mo-415359 — Asymptotic sub-optimality of Paley tournament Hamilton paths follows from Divoux-Wang (Oct 2026) Proposition 8.2 and Theorem 1.4",
+"the-omega-institute/trureturing-experiments PR 151 (merged, 2026-10-25): Add exact Hessian computation for Wormald Conjecture 6",
+"anaxia-research/Breakthrough-problems-1 PR 1 (merged, 2026-10-14): Prove Wormald's Conjectures 2 and 6 on Hamilton cycles in tournaments"
+]
+},
+{
+"id": "2610.16245-02",
+"arxiv": "2610.16245",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Tournaments with many Hamilton cycles",
+"label": null,
+"posed_by": null,
+"statement": "Let $R_d$ ($d$ odd, $d\\ge 3$) be the cyclic (rotational) tournament on $\\mathbb{Z}_d$ with an arc $i\\to j$ iff $j-i\\in\\{1,\\dots,(d-1)/2\\}\\pmod d$. For a tournament $T^*$ on $d$ vertices, Wormald defines a class $\\mathcal{R}(T^*)$ of random tournaments on $dn$ vertices: the vertex set is split into $d$ parts of size $n$ indexed by $V(T^*)$, the arcs between parts follow $T^*$ in a randomised/regular way, and the arcs inside the parts are random. (The exact model, including the precise role of $\\mathcal{R}$ versus $\\mathcal{T}$ and $\\mathcal{R}_0$, is defined earlier in the paper and is **not** given in the excerpt.) Let $g(N)=(N-1)!/2^N$ be the expected number of Hamilton cycles in a uniformly random $N$-tournament, and let $H(T)$ be the number of Hamilton cycles of $T$. Define\n$$\\rho_{\\mathcal R}(T^*)=\\lim_{n\\to\\infty}\\frac{\\mathbb{E}[H(\\mathcal{R}(T^*))]}{g(dn)},$$\na constant depending only on $T^*$, which the paper shows to exist. The excerpt also states $\\rho_{\\mathcal T}(R_d)=\\sqrt{d/\\mathcal{H}}$ for some quantity $\\mathcal{H}$ (seemingly rational and given by a determinant-type expression).\n\n**Conjecture (Wormald, Conj. 2).** The limit $\\lim_{d\\to\\infty,\\ d\\text{ odd}}\\rho_{\\mathcal R}(R_d)$ exists. (Numerical extrapolation suggests it is about $2.8559579$.)\n\nCaveat: the statement is not self-contained without the paper's definitions of $\\mathcal{R}(T^*)$ and $\\rho_{\\mathcal R}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21941 (open, 2026-10-25): Open problem: Wormald (Tournaments with many Hamilton cycles) Conjecture 6 — d/𝓗 is a rational square, with closed form",
+"lefttosolve2/open-math-agents issue 355598 (open, 2026-12-24): Review: mo-415359 — Asymptotic sub-optimality of Paley tournament Hamilton paths follows from Divoux-Wang (Oct 2026) Proposition 8.2 and Theorem 1.4",
+"the-omega-institute/trureturing-experiments PR 151 (merged, 2026-10-25): Add exact Hessian computation for Wormald Conjecture 6",
+"anaxia-research/Breakthrough-problems-1 PR 1 (merged, 2026-10-14): Prove Wormald's Conjectures 2 and 6 on Hamilton cycles in tournaments"
+]
+}
+]

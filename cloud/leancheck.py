@@ -5,6 +5,8 @@ Quick look at compiler output (no verdict):
 Full check, the same steps as the public CI (checker/ci_check.py):
   python3 cloud/leancheck.py --slice NAME --lean FILE.lean --target Erdos123.erdos_123 \
       --problem ErdosProblems/123.lean [--mode proof|disproof|answer] [--answer-const NAME]
+A conjecture that is not in Formal Conjectures, stated in the file itself as `def Statement : Prop`:
+  python3 cloud/leancheck.py --slice NAME --lean FILE.lean --own "arXiv:2603.16004, Conjecture 2.9" [--mode disproof]
 Prints PASS or FAIL. Accepted files are kept in work/NAME/accepted/<id>.lean and .json.
 """
 import argparse
@@ -37,6 +39,7 @@ ap.add_argument("--target")
 ap.add_argument("--problem")
 ap.add_argument("--mode", default="proof", choices=["proof", "disproof", "answer"])
 ap.add_argument("--answer-const")
+ap.add_argument("--own", metavar="SOURCE", help="where the conjecture stated in the file comes from")
 a = ap.parse_args()
 
 if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
@@ -63,13 +66,22 @@ if a.probe:
     print(f"PROBE exit {r.returncode}\n" + (out if len(out) < 14000 else out[:9000] + "\n...\n" + out[-4500:]))
     sys.exit(r.returncode)
 
-if not (a.lean and a.target and a.problem):
-    sys.exit("--lean, --target and --problem are required")
+if not (a.lean and (a.own or (a.target and a.problem))):
+    sys.exit("--lean and either --own or --target with --problem are required")
 src = pathlib.Path(a.lean).read_text(encoding="utf-8")
-meta = {"target": a.target, "problem": a.problem, "mode": a.mode}
+if re.search(r"/root/|/home/|/tmp/", src + (a.own or "")):
+    sys.exit("FAIL: submitted files become public; remove local paths from the file")
+if a.own:
+    if a.mode == "answer" or not re.search(r"\bdef\s+Statement\s*:\s*Prop\b", src):
+        sys.exit("FAIL: with --own the file must contain `def Statement : Prop := ...` in namespace Swarm, and the "
+                 "mode is proof or disproof")
+    meta = {"target": "Swarm.Statement", "mode": "own" if a.mode == "proof" else "own-disproof", "source": a.own}
+else:
+    meta = {"target": a.target, "problem": a.problem, "mode": a.mode}
 if a.answer_const:
     meta["answer_const"] = a.answer_const
-stem = re.sub(r"[^A-Za-z0-9]+", "_", re.sub(r"\.lean$", "", a.problem)).strip("_")
+stem = "own_" + a.own[:40] if a.own else re.sub(r"\.lean$", "", a.problem)
+stem = re.sub(r"[^A-Za-z0-9]+", "_", stem).strip("_")
 cid = stem + "_" + hashlib.sha256((src + json.dumps(meta, sort_keys=True)).encode()).hexdigest()[:8]
 with tempfile.TemporaryDirectory() as t:
     t = pathlib.Path(t)

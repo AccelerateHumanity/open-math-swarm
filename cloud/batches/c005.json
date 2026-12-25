@@ -1,0 +1,274 @@
+[
+{
+"id": "2605.05618-02",
+"arxiv": "2605.05618",
+"date": "2026-05-07",
+"subject": "cs.DS",
+"paper": "Algorithmic Phase Transition for Large Independent Sets in Dense Hypergraphs",
+"label": "conj:Future",
+"posed_by": null,
+"statement": "Setting. Fix an integer $r\\ge 2$ (the source writes $r\\in\\mathbb N$). Let $H_r(n,p)$ be the $r$-uniform Erdős–Rényi hypergraph on $[n]$: each of the $\\binom{n}{r}$ $r$-subsets is an edge independently with probability $p$, in the dense regime ($p$ constant or not too small, as in the paper). Let $H(r,n,p)$ be the $r$-uniform $r$-partite random hypergraph with parts $V_1,\\dots,V_r$, $|V_i|=n$, where each transversal $r$-tuple is an edge independently with probability $p$. Set $b=1/(1-p)$. For $\\gamma\\in\\mathbb Q^r$ with $\\gamma_i\\ge0$ and $\\sum_i\\gamma_i=1$, a set $I$ is $\\gamma$-balanced if $|I\\cap V_i|=\\gamma_i|I|$ for every $i$. An independent set contains no edge.\n\nThresholds. $\\mathrm{compunif}$ and $\\mathrm{comppartite}$ are the paper's macros for the sizes reached by online algorithms, which the paper proves are optimal for online algorithms. The macro definitions are not in the excerpt. From the stated gap factors, presumably $\\mathrm{compunif}\\approx((r-1)!\\,\\log_b(np))^{1/(r-1)}$ (the statistical optimum being about $(r!\\log_b(np))^{1/(r-1)}$), and $\\mathrm{comppartite}$ is the statistical optimum for $\\gamma$-balanced sets multiplied by $(\\max_i\\gamma_i)^{1/(r-1)}$. These exact forms are an inference and must be checked against the source.\n\nModel. An online algorithm sees the vertices one at a time and decides irrevocably whether to put each one into $\\mathcal A(G)$, using the edges among the vertices seen so far. It may also query some \"future edges\", meaning edges that contain at least one vertex not yet seen. This follows Gamarnik et al. 2025. Let $E$ be the set of all future edges ever revealed to the algorithm, and let $\\binom{\\mathcal A(G)}{r}$ be the set of $r$-sets contained in the output.\n\nConjecture. (1) For every $\\epsilon>0$ and $r$ there exist $c_{\\epsilon,r}>0$ and an online algorithm $\\mathcal A$ with future queries that, with high probability in $H_r(n,p)$, outputs an independent set of size at least $(1+\\epsilon)\\,\\mathrm{compunif}$, provided $|E\\cap\\binom{\\mathcal A(G)}{r}|\\le c_{\\epsilon,r}(\\log_b(np))^{r/(r-1)}$. (2) The same holds for $\\gamma$-balanced independent sets in $H(r,n,p)$, with threshold $(1+\\epsilon)\\,\\mathrm{comppartite}$.\n\nAmbiguities. The order of quantifiers in \"provided\" is unclear: the budget looks like a constraint on the algorithm, not a hypothesis. The query model, the range of $p$, and whether $\\epsilon$ must be below the statistical gap are not fully specified. Presumably $\\epsilon$ must be small enough that $(1+\\epsilon)\\,\\mathrm{compunif}$ stays below the statistical optimum.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.07234-02",
+"arxiv": "2604.07234",
+"date": "2026-04-08",
+"subject": "cs.IT",
+"paper": "The Random Subsequence Model and Uniform Codes for the Deletion Channel",
+"label": "conj:MF-rank-one-comp",
+"posed_by": null,
+"statement": "**General partition function.** Let $B=(B_{ij})\\in\\mathbb{R}_{\\ge 0}^{N\\times M}$ with $M\\le N$. Define $Z_{n,m}$ for $0\\le m\\le n$ by $Z_{n,0}=1$, $Z_{n,m}=0$ for $m>n$, and\n$$Z_{n,m}=B_{n,m}\\,Z_{n-1,m-1}+Z_{n-1,m}.$$\nEquivalently, $Z_{N,M}(B)=\\sum_{1\\le i_1<\\dots<i_M\\le N}\\prod_{j=1}^M B_{i_j,j}$, where the sum runs over all strictly increasing maps $[M]\\to[N]$.\n\n**Models.**\n- *Null Random Subsequence Model:* $X\\in\\{0,1\\}^N$ and $Y\\in\\{0,1\\}^M$ are independent and uniform, and $B_{ij}=\\mathbf 1\\{X_i=Y_j\\}$. Then $Z_{N,M}$ counts the embeddings of $Y$ as a subsequence of $X$. This $B$ is a \"rank-one\" structured matrix.\n- *Bernoulli Matching Model (BMM):* the $B_{ij}$ are i.i.d. $\\mathrm{Unif}\\{0,1\\}$.\n- *Strict-Weak polymer $\\mathrm{SW}(a,b)$:* the $B_{ij}$ are i.i.d. $\\mathrm{Gamma}(a,b)$, with $(a,b)=(1,1/2)$. This is an exponential law. The text does not say whether $b=1/2$ is a rate (mean $2$) or a scale (mean $1/2$).\n\n**Free energies.** For $\\alpha=M/N$ fixed with $N\\to\\infty$, each quenched free energy is $f(\\alpha)=\\lim_{N\\to\\infty}\\frac1N\\mathbb E\\log Z_{N,\\lfloor\\alpha N\\rfloor}$, assuming the limit exists. This gives $f_{\\mathrm{null}}(\\alpha)$, $f^{\\mathrm{BMM}}(\\alpha)$ and $f^{\\mathrm{SW}(1,1/2)}(\\alpha)$.\n\n**Conjecture (Jeong–Pernice).** For all $\\alpha\\in[0,1]$,\n$$f_{\\mathrm{null}}(\\alpha)\\le f^{\\mathrm{BMM}}(\\alpha)\\le f^{\\mathrm{SW}(1,1/2)}(\\alpha).$$\n\n**Ambiguities, stated explicitly:**\n1. Normalisation: $1/N$ versus $1/M$, and possibly a convention involving $\\log\\binom{N}{M}$. The excerpt does not define it.\n2. Gamma parametrisation: rate versus scale.\n3. In the null model and in BMM, $Z=0$ with positive probability, and for $\\alpha$ above a threshold (about $1/2$, or the LCS constant) it is $0$ with high probability. So $\\mathbb E\\log Z=-\\infty$ there. The paper presumably uses a convention (e.g. conditioning on $Z>0$, or the value $-\\infty$) that the excerpt does not show.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2612.02321-02",
+"arxiv": "2612.02321",
+"date": "2026-12-01",
+"subject": "cs.DS",
+"paper": "Removing Spanning Trees Better Than Nash-Williams",
+"label": "conj:coloring-conjecture",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite graph. Multigraphs, meaning parallel edges, are presumably allowed, since the paper works with $k$-edge-connected graphs in general. Suppose $G$ contains $t\\ge 1$ pairwise edge-disjoint spanning trees. A cut is a bipartition $\\{S, V\\setminus S\\}$ with $\\emptyset\\neq S\\subsetneq V$; its value is $|\\delta(S)|$, the number of edges with exactly one endpoint in $S$. Two cuts $\\{S,\\bar S\\}$ and $\\{T,\\bar T\\}$ cross if all four sets $S\\cap T$, $S\\cap\\bar T$, $\\bar S\\cap T$, $\\bar S\\cap\\bar T$ are nonempty. A family of cuts is laminar (cross-free) if no two of its members cross; equivalently, the sides can be chosen so that they form a laminar family of sets.\n\nConjecture: for every $\\epsilon>0$ there is a number $f(\\epsilon)$, depending only on $\\epsilon$ and not on $t$, $|V|$ or $G$, with the following property. For every such $G$, the set $\\mathcal C_\\epsilon(G)=\\{\\{S,\\bar S\\}: |\\delta(S)|\\le (2-\\epsilon)t\\}$ can be partitioned into at most $f(\\epsilon)$ laminar families. Equivalently, the crossing graph on $\\mathcal C_\\epsilon(G)$ has chromatic number at most $f(\\epsilon)$.\n\nContext:\n- The constant 2 is tight. Take a cycle on $n$ vertices with every edge of multiplicity $w\\approx t$. By Nash-Williams it has about $t$ disjoint trees, and its interval cuts, which cross a lot, have value $2w\\approx 2t$.\n- The paper proves a version that adds the hypothesis that $G$ is $(1-\\epsilon)k$-edge-connected, with cuts below $(1-\\tfrac34\\epsilon)k$ and $t\\approx k/2$. In that version the cuts split into $O(\\epsilon^{-2})$ laminar families. The open question is whether the connectivity hypothesis can be dropped.",
+"named_on_github": [
+"BedrockInstitute/Organon PR 2 (merged, 2026-12-09): Weekly data update",
+"BedrockInstitute/Organon PR 1 (merged, 2026-12-09): Weekly data update"
+]
+},
+{
+"id": "2612.02321-03",
+"arxiv": "2612.02321",
+"date": "2026-12-01",
+"subject": "cs.DS",
+"paper": "Removing Spanning Trees Better Than Nash-Williams",
+"label": null,
+"posed_by": "Proportional Splitting Hypothesis",
+"statement": "Conventions (from the paper): graphs are finite undirected multigraphs (parallel edges allowed; loops irrelevant since they lie in no cut) on at least two vertices. For $S\\subseteq V$, $\\delta(S)$ is the set of edges with exactly one endpoint in $S$. $G$ is $k$-edge-connected if $|\\delta(S)|\\ge k$ for every $\\emptyset\\subsetneq S\\subsetneq V$.\n\nConjecture (Proportional Splitting Hypothesis, Klein–Olver–Yeoh). For every $\\epsilon\\in(0,\\tfrac12)$ there exists an integer $k=k(\\epsilon)$ such that every $k$-edge-connected multigraph $G=(V,E)$ has a subset $F\\subseteq E$ such that for every $\\emptyset\\subsetneq S\\subsetneq V$,\n$$\\tfrac12-\\epsilon\\;\\le\\;\\frac{|F\\cap\\delta(S)|}{|\\delta(S)|}\\;\\le\\;\\tfrac12+\\epsilon .$$\nEquivalently, $E$ can be 2-coloured so that every cut is $\\epsilon$-balanced in proportion. (The paper does not state explicitly whether simple graphs or multigraphs are intended in this conjecture; its global convention is multigraphs, adopted here.) Note that the statement is of the form \"for each $\\epsilon$ there exists $k$\", so no single finite graph can refute it: a disproof requires, for some fixed $\\epsilon$, an infinite family of $k$-edge-connected graphs for arbitrarily large $k$ with no balanced $F$.",
+"named_on_github": [
+"BedrockInstitute/Organon PR 2 (merged, 2026-12-09): Weekly data update",
+"BedrockInstitute/Organon PR 1 (merged, 2026-12-09): Weekly data update"
+]
+},
+{
+"id": "2611.26446-01",
+"arxiv": "2611.26446",
+"date": "2026-11-19",
+"subject": "cs.CC",
+"paper": "Degree Lower Bounds for Symmetric Boolean Functions: Breaking the Prime-Gap Barrier",
+"label": "conj:deficit-at-most-three",
+"posed_by": "von zur Gathen–Roche",
+"statement": "Let n ≥ 1. A profile is a function F:{0,1,...,n} → {0,1} (equivalently a symmetric Boolean function f on n variables with f(x)=F(|x|)), and F is nonconstant if it takes both values. Let q_F ∈ Q[X] be the unique polynomial of degree at most n interpolating F on the grid {0,...,n}; then deg_R(f) = deg q_F (the exact real multilinear polynomial degree of f). Define the degree deficit δ(F) = n − deg q_F, and Δ(n) = max over nonconstant profiles F of δ(F). Conjecture (von zur Gathen–Roche): for every n ≥ 1, Δ(n) ≤ 3, i.e. every nonconstant symmetric Boolean function on n variables has degree at least n−3. Known: deficit 3 is attained in two families (so 3 is sharp); Δ(n)=0 when n+1 is prime; a computer search verified the bound for all n ≤ 128; the paper proves deg ≥ n − O(n^{1/3}(log n)^{2/3}).",
+"named_on_github": [
+"tomato414941/truth-mines PR 1436 (merged, 2026-12-24): Results(SymmetricCompositeDegree): asymmetric composite-modulus polynomial degree bound for symmetric Boolean functions"
+]
+},
+{
+"id": "2611.01064-01",
+"arxiv": "2611.01064",
+"date": "2026-10-31",
+"subject": "cs.IT",
+"paper": "Maximal input entropy for binary two-deletion and two-insertion channels",
+"label": "conj:3",
+"posed_by": null,
+"statement": "For binary words $u,v$, let $e(u,v)$ denote the number of index sets $S$ with $|S|=|v|$ such that $u$ restricted to $S$ equals $v$ (the number of embeddings of $v$ as a subsequence of $u$). Let $A_n=0101\\cdots$ be the alternating binary word of length $n$ starting with 0, and $\\overline{A_n}=1010\\cdots$ its complement.\n\n**$k$-deletion channel with uniform input.** The input $X$ is uniform on $\\{0,1\\}^{n+k}$, and $k$ positions chosen uniformly at random are deleted. For a received word $y\\in\\{0,1\\}^n$, the posterior is $P(X=x\\mid Y=y)=e(x,y)/\\sum_{x'}e(x',y)$, where $\\sum_{x'\\in\\{0,1\\}^{n+k}}e(x',y)=\\binom{n+k}{k}2^k$ does not depend on $y$. Define $H_{D,k}(y)$ as the Shannon entropy of this posterior distribution.\n\n**$k$-insertion channel with uniform input.** The input $X$ is uniform on $\\{0,1\\}^{n-k}$ and $k$ symbols are inserted, so that $P(Y=y\\mid X=x)\\propto e(y,x)$. For $y\\in\\{0,1\\}^n$ ($n\\ge k$), the posterior is $P(X=x\\mid Y=y)=e(y,x)/\\binom{n}{k}$. Define $H_{I,k}(y)$ as its entropy.\n\nIn both cases the normalizer is constant in $y$. Maximizing the entropy is therefore equivalent to minimizing $Q(y)=\\prod_x e^{e}$, where $e$ is $e(x,y)$ (deletion) or $e(y,x)$ (insertion) and the product runs over the words $x$ with $e>0$.\n\n**Conjecture.**\n(a) For every $n\\ge1$, the maximizers of $H_{D,3}$ over $y\\in\\{0,1\\}^n$ are exactly $A_n$ and $\\overline{A_n}$.\n(b) For every $n\\ge7$, the maximizers of $H_{I,3}$ over $y\\in\\{0,1\\}^n$ are exactly $A_n$ and $\\overline{A_n}$.\n\nExact exceptions occur for smaller $n$, e.g. for $n=6$ the maximizers are $011001$ and $100110$.\n\nThe paper proves the case $k=2$. It verifies part (a) for $n\\le12$ and part (b) for $n\\le18$ by exact integer computation.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26534 (open, 2026-11-04): Research unit (preregistration): full Ma–Zhang Conjecture 6.2 binary three-error input-entropy maximizer classification (arXiv:2611.01064v1)"
+]
+},
+{
+"id": "2609.38243-01",
+"arxiv": "2609.38243",
+"date": "2026-09-29",
+"subject": "cs.IT",
+"paper": "Approximate Uniformity in Finite Convolution Models",
+"label": null,
+"posed_by": null,
+"statement": "Let $n\\ge 3$ and $\\Delta_{n-1}=\\{\\mathbf p\\in\\mathbb R_{\\ge 0}^n:\\sum_{i=0}^{n-1}p_i=1\\}$ (probability vectors on $\\{0,1,\\dots,n-1\\}$). For $\\mathbf p,\\mathbf q\\in\\Delta_{n-1}$ let $\\mathbf p*\\mathbf q\\in\\Delta_{2n-2}$ be the convolution, $(\\mathbf p*\\mathbf q)_k=\\sum_{i+j=k}p_iq_j$ for $k=0,\\dots,2n-2$ (the law of $X+Y$ with $X\\sim\\mathbf p$, $Y\\sim\\mathbf q$ independent). Let $\\mathcal M_{n,n}=\\{\\mathbf p*\\mathbf q:\\mathbf p,\\mathbf q\\in\\Delta_{n-1}\\}$ and let $\\mathbf u=\\frac{1}{2n-1}(1,\\dots,1)\\in\\Delta_{2n-2}$ be the uniform law on $\\{0,\\dots,2n-2\\}$.\nConjecture: for every $n\\ge 3$,\n$$\\min_{\\mathbf r\\in\\mathcal M_{n,n}}\\|\\mathbf r-\\mathbf u\\|_1=\\frac{1}{2n-1}.$$\nThe upper bound is attained, e.g. by $\\mathbf p=\\tfrac12(1,0,\\dots,0,1)$ and $\\mathbf q=\\tfrac{1}{2n-1}(t,2,\\dots,2,3-t)$ with $1\\le t\\le 2$; what remains open is the lower bound $\\|\\mathbf p*\\mathbf q-\\mathbf u\\|_1\\ge 1/(2n-1)$ for all $\\mathbf p,\\mathbf q\\in\\Delta_{n-1}$.",
+"named_on_github": [
+"Javiops/open-lemma PR 26 (merged, 2026-12-06): A2609_38243_01: proved (2609.38243-01)",
+"the-omega-institute/trureturing issue 11735 (closed, 2026-10-01): Preregister Metya–Mukherjee Conjecture 4.7: exact L1 minimum for independent finite convolution"
+]
+},
+{
+"id": "2604.01105-01",
+"arxiv": "2604.01105",
+"date": "2026-04-01",
+"subject": "cs.IT",
+"paper": "On the Construction of Recursively Differentiable Quasigroups and an Example of a Recursive $[4,2,3]_{26}$-Code",
+"label": "hyp",
+"posed_by": "Couselo-González-Markov-Nechaev",
+"statement": "Let $\\Omega$ be a finite set with $|\\Omega|=q$. A binary operation $*$ on $\\Omega$ is a quasigroup if its Cayley table is a Latin square, i.e. for all $a,b$ the equations $a*x=b$ and $y*a=b$ have unique solutions. Define $a*_{-2}b=a$, $a*_{-1}b=b$, and $a*_n b=(a*_{n-2}b)*(a*_{n-1}b)$ for $n\\ge 0$. So $a*_0 b=a*b$ and $a*_1 b=b*(a*b)$. The quasigroup $(\\Omega,*)$ is recursively $n$-differentiable if $(\\Omega,*_k)$ is a quasigroup for every $0\\le k\\le n$. \"Recursively differentiable\" means recursively 1-differentiable.\n\nA full 2-recursive code of length 4 over $\\Omega$ given by $f:\\Omega^2\\to\\Omega$ is $C=\\{(u_1,u_2,u_3,u_4): u_1,u_2\\in\\Omega,\\ u_3=f(u_1,u_2),\\ u_4=f(u_2,u_3)\\}$. It is a $[4,2,3]_q$ MDS code if any two coordinates determine the codeword, i.e. its minimum Hamming distance is 3. By Couselo–González–Markov–Nechaev (Theorem 4), such a code is MDS iff $(\\Omega,f)$ is a recursively 1-differentiable quasigroup.\n\n**Conjecture (Couselo–González–Markov–Nechaev, 1998).** For every integer $q\\ge 1$ with $q\\notin\\{2,6\\}$ there is a full recursive $[4,2,3]_q$ code. Equivalently, there is a Latin square $*$ of order $q$ such that $(a,b)\\mapsto b*(a*b)$ is also a Latin square.\n\n**Status.** The 1998 paper proved this for all $q$ except $14,18,26,42$. The case $q=42$ was settled in 2008, and the present paper (Klimov, 2026) settles $q=26$. So the only remaining open cases are $q=14$ and $q=18$. Settling them requires exhibiting such a quasigroup of order 14 and one of order 18, or proving that none exists for one of them.",
+"named_on_github": [
+"marcosmartinsalvador/conjecture-proofs PR 28 (merged, 2026-12-10): Correct author names on two pages (Fernando et al., Klimov)"
+]
+},
+{
+"id": "2611.30030-01",
+"arxiv": "2611.30030",
+"date": "2026-11-23",
+"subject": "cs.IT",
+"paper": "Evidence Toward a Conjecture in List Recoverability of Folded Reed--Solomon Codes",
+"label": "conj:main",
+"posed_by": null,
+"statement": "**Definitions.** Let $q$ be a prime power, let $\\gamma$ be a generator of $\\mathbb{F}_q^\\times$, and let $s,n,k$ be positive integers. Take evaluation points $\\alpha_1,\\dots,\\alpha_n\\in\\mathbb{F}_q$ such that the $sn$ elements $\\alpha_i\\gamma^j$ ($1\\le i\\le n$, $0\\le j<s$) are pairwise distinct. The folded Reed–Solomon code $\\mathsf{FRS}^{(s,\\gamma)}_{n,k}(\\alpha_1,\\dots,\\alpha_n)\\subseteq(\\mathbb{F}_q^s)^n$ is the set of words\n$$c_f=\\big((f(\\alpha_i),f(\\gamma\\alpha_i),\\dots,f(\\gamma^{s-1}\\alpha_i))\\big)_{i=1}^n,\\qquad f\\in\\mathbb{F}_q[x],\\ \\deg f<k.$$\nIts rate is $R=k/(sn)$. A code $C\\subseteq\\Sigma^n$ is $(\\rho,\\ell,L)$-list-recoverable if for every choice of input lists $S_1,\\dots,S_n\\subseteq\\Sigma$ with $|S_i|\\le\\ell$, there are at most $L$ codewords $c\\in C$ with $|\\{i: c_i\\notin S_i\\}|\\le\\rho n$.\n\n**Known upper bound (Chen–Zhang, STOC 2025).** For $\\ell,a\\ge2$ and $L=\\ell^a-1$, if a folded RS code of rate $R$ is $(\\rho,\\ell,L)$-list-recoverable, then asymptotically $\\rho\\le\\frac{L+1-\\ell}{L+1}\\big(1-\\frac{aR}{a-1}\\big)$.\n\n**Conjecture (CZ25, Conj. 3.6).** Fix constants $\\epsilon>0$, integers $\\ell\\ge2$ and $a\\ge2$, $L=\\ell^a-1$, a rate $R\\le\\frac{a-1}{a}$, and (for each $q$) a generator $\\gamma$ of $\\mathbb{F}_q^\\times$. Then there is a constant $C$ such that, whenever $s\\ge C$, $\\frac{k-1}{s}\\ge a$, and $n$ is large enough, every folded RS code $\\mathsf{FRS}^{(s,\\gamma)}_{n,k}(\\alpha_1,\\dots,\\alpha_n)$ of rate $R=k/(sn)$ with *appropriate* evaluation points is $(\\rho-\\epsilon,\\ell,L)$-list-recoverable, where\n$$\\rho=\\frac{L+1-\\ell}{L+1}\\Big(1-\\frac{aR}{a-1}\\Big).$$\n\n**Ambiguities.** (i) \"Appropriate evaluation points\" is not defined. It could mean that some choice of points exists, that generic or random points work, or that a specific explicit choice works. The quantifier \"any ... code ... with appropriate evaluation points\" makes this unclear. (ii) The alphabet size $q$ is not specified. The same paper shows that, at some rates, reaching the bound forces $q$ to be exponentially large, so the conjecture must allow $q$ to grow with $n$. (iii) \"Rate $R$\" means $k/(sn)$, which can only approximate a given real number $R$.\n\n**Known cases.** The case $\\ell=2$, $L=3$ (that is, $a=2$) is proved in CZ25. The present paper proves the case $\\rho=0$, $\\ell=2$ (zero-error list recovery at rate approaching $\\frac{a-1}{a}$).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 103601 (open, 2026-11-29): arxiv-2611.30030",
+"lefttosolve2/open-math-agents PR 102778 (closed, 2026-11-29): arxiv-2611.30030"
+]
+},
+{
+"id": "2611.08203-01",
+"arxiv": "2611.08203",
+"date": "2026-11-05",
+"subject": "cs.IT",
+"paper": "Common zeros of homogeneous polynomials and the weight hierarchy of projective Reed-Muller codes",
+"label": "conj:general",
+"posed_by": null,
+"statement": "Let $q$ be a prime power, $m\\ge1$, $d\\ge1$, and let $\\mathbb P^m(\\mathbb F_q)$ have $p_m=(q^{m+1}-1)/(q-1)$ rational points (with the convention $p_{-1}=0$). Let $S_d\\subset\\mathbb F_q[X_0,\\dots,X_m]$ be the space of homogeneous forms of degree $d$. The projective Reed–Muller code $\\mathrm{PRM}_q(d,m)$ is the image of the evaluation map $\\mathrm{ev}:S_d\\to\\mathbb F_q^{p_m}$ at fixed representatives of the points of $\\mathbb P^m(\\mathbb F_q)$. Its dimension is denoted $k_d(m)$. For $1\\le r\\le k_d(m)$, the $r$-th generalized Hamming weight $d_r(\\mathrm{PRM}_q(d,m))$ is the minimum support size of an $r$-dimensional subcode. Equivalently, $d_r=p_m-e_r(d,m)$, where $e_r(d,m)$ is the maximum number of common rational zeros of $r$ forms of degree $d$ whose evaluation vectors are linearly independent.\n\nThe paper defines an explicit upper bound $\\mathcal B_r(q,d,m)$ that holds in every degree. From the context, it is (presumably) $\\mathcal B_r(q,d,m)=p_m-\\max\\{n: h_d(n)\\le k_d(m)-r\\}$, where $h_d(n)$ is the minimum, or a canonical value, of the Hilbert function in degree $d$ of a set of $n$ rational points of $\\mathbb P^m(\\mathbb F_q)$, built from a canonical decomposition of $n$ via $p_s$ and digits in base $q$. The exact definition (equations \"canonicalprofile\" and \"canonicaldigits\") is NOT in the excerpt. For $d<q$ it is known to coincide with the formula of Beelen–Datta–Ghorpade (Conj. 2.4 of BDG22, proved in this paper).\n\nConjecture: for all $q$, $m,d\\ge1$ and $1\\le r\\le k_d(m)$, $d_r(\\mathrm{PRM}_q(d,m))=\\mathcal B_r(q,d,m)$. The paper proves this for $d<q$, for sufficiently large degrees (via Wei duality), and for every degree when $m=2$. The open cases are therefore $m\\ge3$ with $q\\le d$ in the intermediate range.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 104957 (closed, 2026-11-29): arxiv-2611.08203"
+]
+},
+{
+"id": "2611.05956-01",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:CL-in-P",
+"posed_by": null,
+"statement": "$$\\text{Is }\\CL \\subseteq \\P?$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-02",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:CL-in-NC",
+"posed_by": null,
+"statement": "$$\\text{Is }\\CL \\subseteq \\NC?$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-03",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob-intro:FLCLvsSCL",
+"posed_by": null,
+"statement": "$$\\text{Is }\\FL^{\\CL} = \\SCL?$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-04",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob-intro:stablesearchcl",
+"posed_by": null,
+"statement": "$$\\text{Is }\\StCL = \\SCL?$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-05",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:upd-in-fp",
+"posed_by": null,
+"statement": "Is $\\upd \\in \\FP$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-06",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:upd-nco-in-fp",
+"posed_by": null,
+"statement": "Is $\\updc{\\NCo} \\in \\FP$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-07",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:nbupd-in-nc",
+"posed_by": null,
+"statement": "Is $\\nbupdc{\\TCo} \\in \\NC$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-08",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:nbupd-nco-in-fp",
+"posed_by": null,
+"statement": "Is $\\nbupdc{\\NCo} \\in \\NC$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-09",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": "prob:stableupd",
+"posed_by": null,
+"statement": "Is $\\updc{\\TCo} \\in \\StCL$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+},
+{
+"id": "2611.05956-10",
+"arxiv": "2611.05956",
+"date": "2026-11-04",
+"subject": "cs.CC",
+"paper": "The Complexity of Unpredictability",
+"label": null,
+"posed_by": null,
+"statement": "Construct a non-restorable $\\SCL$ algorithm for $\\updc{\\TCo}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Aryanagarwala/personal-website PR 1 (merged, 2026-11-05): Add The Complexity of Unpredictability and Simons talk"
+]
+}
+]

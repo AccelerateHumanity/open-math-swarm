@@ -1,0 +1,319 @@
+[
+{
+"id": "2608.27058-02",
+"arxiv": "2608.27058",
+"date": "2026-08-27",
+"subject": "math.NT",
+"paper": "Modular periodicity of the Euler up/down numbers at odd prime powers",
+"label": null,
+"posed_by": null,
+"statement": "Let $E_n$ be the Euler up/down (zig-zag) numbers, $\\sum_{n\\ge0}E_n z^n/n! = \\sec z+\\tan z$ (so $E_0=E_1=E_2=1, E_3=2, E_4=5, E_5=16, E_6=61,\\dots$). For an integer $q\\ge1$ the sequence $(E_n \\bmod q)_{n\\ge0}$ is eventually periodic; let $d(q)$ be its minimal eventual period and $s(q)$ its preperiod, i.e. the least $s\\ge0$ such that $E_{n+d(q)}\\equiv E_n \\pmod q$ for all $n\\ge s$. Known: for odd primes $p$, $d(p^r)=p^{r-1}\\operatorname{lcm}(p-1,4)$ and $1\\le s(p^r)\\le r$.\n\nConjecture A (Güleç): for every odd prime $p$ and every $r\\ge2$, $s(p^r)\\ge r-2$.\n\nStatement under consideration (Conjecture B): If Conjecture A is false (i.e. there exist an odd prime $p$ and $r\\ge2$ with $s(p^r)\\le r-3$), then for every integer $k\\ge3$ there exist an odd prime $p$ and an integer $r\\ge2$ with $s(p^r)=r-k$.\n\nRemarks: B is a conditional (meta) statement; it holds vacuously if A is true. Since $s(p^r)\\ge1$, $s(p^r)=r-k$ requires $r\\ge k+1$. The paper reduces $s(p^r)$ to a table of divisibility tests (apparently $s(p^r)<r$ iff $p\\mid E_{r-1}$, and deeper drops need further conditions such as $p^2\\mid E_{r-2}$, etc.), but the excerpt does not state that criterion completely.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 299535 (open, 2026-12-15): [batch] 5 files: OeisA1599.eq_one_of_odd_of_a.R1.H2.R2.H2.R1, arxiv-2608.27058.R1.H3.R1.H1.R1.H1.R1, oeis-a165722.R1.H1.R1, oeis-a235363.R1.H1.R1, oeis-a357741.",
+"lefttosolve2/open-math-agents PR 299869 (open, 2026-12-15): [batch] 5 files: OeisA245211.conjecture.R2.H3.R1.H2.R1.H2.R1.H1.R1, arxiv-2608.27058.R1.H3.R1.H1.R1.H2.R1.H1.R1, erdos-528.R2.H1.R1, oeis-a242169.R1.H3.R1.H1.R1",
+"lefttosolve2/open-math-agents PR 287568 (open, 2026-12-13): [batch] 15 verified Lean 4 files: DirichletCharacter.simple_prop_lt, wp-oberwolfach-problem, erdos-301, wp-monomial-conjecture-on-noetherian-local-rings (+10 mo",
+"lefttosolve2/open-math-agents PR 193148 (open, 2026-12-04): [batch] 10 files: arxiv-2608.27058.R1.H3.R1.H2.R1.H1, Erdos936.erdos_936.variants.factorial_add_one.R1.H3.R1.H3, Erdos936.erdos_936.variants.factorial_add_one.R",
+"FBS3R/FBS3R-Research-Archive PR 24 (merged, 2026-12-16): APEX-PXP-16: universal modular periodicity of A131454 (analytic proof; Lean certification pending)",
+"lefttosolve2/open-math-agents PR 293607 (closed, 2026-12-14): [batch] 2 files: arxiv-2608.27058.R1.H3.R1.H1.R1.H2.R1.H2.R1, arxiv-2608.27058.R1.H3.R1.H1.R1.H2.R1.H2.R1.H1"
+]
+},
+{
+"id": "2608.22297-02",
+"arxiv": "2608.22297",
+"date": "2026-08-23",
+"subject": "math.NT",
+"paper": "The strong form of Van der Waerden's conjecture via twisted Chowla",
+"label": null,
+"posed_by": null,
+"statement": "Notation. For a prime $p$, let $\\mathcal M_n(\\mathbb F_p)$ be the set of monic polynomials of degree exactly $n$ in $\\mathbb F_p[X]$, and $\\mathcal A_{\\le n-1}(\\mathbb F_p)$ the set of all polynomials of degree $\\le n-1$ (including $0$). $\\mu_p$ is the Möbius function on monic polynomials of $\\mathbb F_p[X]$: $\\mu_p(g)=(-1)^r$ if $g$ is squarefree with $r$ monic irreducible factors, and $\\mu_p(g)=0$ otherwise. For monic $g=X^n+b_1X^{n-1}+\\dots+b_n$ and $\\theta=X^n+c_1X^{n-1}+\\dots+c_n$, set $g\\cdot\\theta=\\sum_{j=1}^n b_jc_j\\in\\mathbb F_p$. Let $e_p(x)=\\exp(2\\pi i x/p)$; this is well defined for $x\\in\\mathbb F_p$. $\\mathbb E_{g\\in\\mathcal M_n(\\mathbb F_p)}$ denotes the average over the $p^n$ monic polynomials of degree $n$. For $n\\in\\mathbb N$ and $\\tau>0$, the statement $\\mathrm{TC}(n,\\tau)$ says: there is a constant $C=C(n,\\tau)$ such that for all sufficiently large primes $p$,\n$$\\sup_{0\\ne h\\in\\mathcal A_{\\le n-1}(\\mathbb F_p),\\ \\theta\\in\\mathcal M_n(\\mathbb F_p)}\\Big|\\mathbb E_{g\\in\\mathcal M_n(\\mathbb F_p)}\\mu_p(g)\\mu_p(g+h)\\,e_p(g\\cdot\\theta)\\Big|\\le C\\,p^{-\\tau}.$$\nConjecture: for every $n\\ge 3$, $\\mathrm{TC}(n,\\tfrac{n-1}{2})$ holds.\n\nRemarks. By Plancherel, $\\mathrm{TC}(n,\\tau)$ fails for every $\\tau>n/2$. The exponent $(n-1)/2$ allows for the loss of one dimension caused by translation invariance $g(X)\\mapsto g(X+t)$ when $\\theta=0$. The paper proves $\\mathrm{TC}(n,k/2)$ for $n\\ge 4k+8$ (Theorem ChowlaMain), and shows that $\\mathrm{TC}(n,\\tau)$ with $4n/(n+2)<\\tau\\le n/2$ implies the strong Van der Waerden conjecture in degree $n\\ge 7$.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 401 (open, 2026-09-22): Latest Papers - September 23, 2026"
+]
+},
+{
+"id": "2608.18014-02",
+"arxiv": "2608.18014",
+"date": "2026-08-18",
+"subject": "math.NT",
+"paper": "Products of point counts of higher genus curves over finite fields",
+"label": "ourconj",
+"posed_by": null,
+"statement": "Let $X/\\mathbb{Q}$ be a smooth projective geometrically irreducible curve of genus $g\\ge 2$. For a prime $p$ of good reduction for $X$, fix a smooth proper $\\mathbb{Z}_p$-model of $X$ and let $N_p=\\#\\mathcal{X}_{\\mathbb{F}_p}(\\mathbb{F}_p)$ (independent of the model). Let $S_X$ be the finite set consisting of the primes of bad reduction of $X$ together with the primes $p$ for which $N_p=0$ (finite by the Hasse–Weil bound). Let $\\mathrm{rk}(\\mathrm{Jac}(X))$ be the Mordell–Weil rank of $\\mathrm{Jac}(X)(\\mathbb{Q})$ and $\\mathrm{rk}(\\mathrm{NS}(\\mathrm{Jac}(X)))$ the rank of the Néron–Severi group of $\\mathrm{Jac}(X)$ over $\\mathbb{Q}$ (equivalently, by Costa–Fité–Sutherland, the first $a_2$-moment of the Sato–Tate group $\\mathrm{ST}(X)$). Conjecture: there is a constant $C=C(X)$ (implicitly $C>0$) such that\n$$\\prod_{\\substack{p\\le x\\\\ p\\notin S_X}} \\frac{N_p}{p} \\sim C\\,(\\log x)^{\\mathrm{rk}(\\mathrm{Jac}(X))-\\mathrm{rk}(\\mathrm{NS}(\\mathrm{Jac}(X)))+1}\\qquad (x\\to\\infty).$$\n(For $g=1$ this recovers the original Birch–Swinnerton-Dyer asymptotic, since $\\mathrm{rk}\\,\\mathrm{NS}(E)=1$.) The paper derives it heuristically from Kurokawa's conjecture on convergence of Euler products of entire $L$-functions on the critical line, applied to $L(\\mathrm{Jac}(X),s)$ and the exterior-square $L$-function.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 374 (open, 2026-08-19): Latest Papers - August 20, 2026"
+]
+},
+{
+"id": "2608.18014-03",
+"arxiv": "2608.18014",
+"date": "2026-08-18",
+"subject": "math.NT",
+"paper": "Products of point counts of higher genus curves over finite fields",
+"label": "AVconj",
+"posed_by": null,
+"statement": "Let $A/\\mathbb{Q}$ be an abelian variety of dimension $g\\ge 1$. Let $S_A$ be the (finite) set of primes of bad reduction of $A$. For each prime $p\\notin S_A$, let $N_p=\\#\\tilde A(\\mathbb{F}_p)$ be the number of $\\mathbb{F}_p$-points of the reduction of $A$ modulo $p$ (equivalently $N_p=P_p(1)$, where $P_p(T)=\\det(1-\\mathrm{Frob}_p T\\mid H^1_{\\text{ét}})$ reversed, i.e. the characteristic polynomial of Frobenius evaluated at $1$). Let $\\mathrm{rk}(A)$ be the rank of the Mordell–Weil group $A(\\mathbb{Q})$. Conjecture: there is a constant $C=C(A)>0$ such that\n$$\\prod_{\\substack{p\\le x\\\\ p\\notin S_A}} \\frac{N_p}{p^g}\\;\\sim\\; C\\,(\\log x)^{\\mathrm{rk}(A)}\\qquad (x\\to\\infty).$$\nRemark: the product equals the reciprocal of the partial Euler product of $L(A,s)$ at the central point $s=1$ (good primes only), so the statement is an \"original Birch–Swinnerton-Dyer\" type asymptotic for $A$; it is known (Goldfeld, Kuo–Murty, Conrad) that such Euler-product asymptotics at the central point imply GRH for $L(A,s)$ and the order-of-vanishing part of BSD, so the conjecture is at least as strong as those. The constant $C$ is not specified.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 374 (open, 2026-08-19): Latest Papers - August 20, 2026"
+]
+},
+{
+"id": "2608.04391-01",
+"arxiv": "2608.04391",
+"date": "2026-08-05",
+"subject": "math.NT",
+"paper": "On the Burgess bound and Pythagorean triples involving primitive roots",
+"label": "Conj. Sun quadratic",
+"posed_by": "Z.-W. Sun",
+"statement": "Let $p>100$ be a prime and let $\\rho(x)=\\left(\\frac{x}{p}\\right)$ be the Legendre symbol: $\\rho(x)=1$ if $x$ is a nonzero square mod $p$, $\\rho(x)=-1$ if $x$ is a non-square mod $p$, and $\\rho(0)=0$. Conjecture (Z.-W. Sun): for every choice of signs $\\varepsilon_1,\\varepsilon_2,\\varepsilon_3\\in\\{-1,1\\}$ there exist positive integers $x,y,z$ with $x^2+y^2=z^2$ and $0<x,y,z<p$ such that $(\\rho(x),\\rho(y),\\rho(z))=(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3)$. Here $(x,y,z)$ is an ordered triple, so $x$ and $y$ play distinguishable roles; nonprimitive triples are allowed. Since $0<x,y,z<p$, none of them is $0 \\bmod p$, so all three Legendre symbols are $\\pm1$. Known results: Xi and Zheng proved the statement for all sufficiently large $p$ using the higher-dimensional Burgess bound of Pierce and Xu. The open part is the finite range of primes between 100 and the effective threshold implicit in that proof, which is presumably astronomically large or not stated explicitly.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 24763 (closed, 2026-10-31): Open problem (preregistration): prove Donovan Sneider González May’s OEIS A397683 odd-modulus zero conjecture (finite-field input arXiv:1410.6210)"
+]
+},
+{
+"id": "2608.04391-02",
+"arxiv": "2608.04391",
+"date": "2026-08-05",
+"subject": "math.NT",
+"paper": "On the Burgess bound and Pythagorean triples involving primitive roots",
+"label": "Conj. primitive",
+"posed_by": "Z.-W. Sun",
+"statement": "Conjecture (Z.-W. Sun). Let $p>7$ be a prime. Then there exist positive integers $a,b,c$ with $a^2+b^2=c^2$ and $a,b,c\\in\\{1,2,\\dots,p-1\\}$ such that the area $ab/2$ (which is always an integer) is a primitive root modulo $p$, i.e. its multiplicative order in $(\\mathbb{Z}/p\\mathbb{Z})^\\times$ is exactly $p-1$.\n\nStatus in the source: Wu and Ni prove the statement for all sufficiently large primes $p$. Their proof combines the Pierce–Xu higher-dimensional Burgess bound with the classical Burgess bound, and the threshold is not made explicit. So the conjecture is still open in full only for a finite but unspecified range of primes. Equivalently, using the parametrization $(d(m^2-n^2),2dmn,d(m^2+n^2))$, one needs $d^2mn(m^2-n^2)$ to be a primitive root mod $p$ with $d(m^2+n^2)<p$. Since $d^2$ is a square, the useful case is essentially $d=1$ with $m^2+n^2<p$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 24763 (closed, 2026-10-31): Open problem (preregistration): prove Donovan Sneider González May’s OEIS A397683 odd-modulus zero conjecture (finite-field input arXiv:1410.6210)"
+]
+},
+{
+"id": "2607.07638-01",
+"arxiv": "2607.07638",
+"date": "2026-07-08",
+"subject": "math.NT",
+"paper": "A new kind of numbers and related congruences",
+"label": null,
+"posed_by": null,
+"statement": "For $n\\in\\mathbb N=\\{0,1,2,\\dots\\}$ let the Domb numbers be\n$$D(n)=\\sum_{k=0}^n\\binom nk^2\\binom{2k}k\\binom{2(n-k)}{n-k}$$\n(so $D(0),D(1),\\dots = 1,4,28,256,2716,\\dots$). Conjecture (Z.-W. Sun, 2011; Conjecture 5.1 in Sun 2013 and Conjecture 76 in Sun 2019): for every prime $p>5$,\n$$\\sum_{k=0}^{p-1}D(k)\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1,4 \\pmod{15} \\text{ and } p=x^2+15y^2\\ (x,y\\in\\mathbb Z),\\\\ 2p-12x^2 \\pmod{p^2} & \\text{if } p\\equiv 2,8 \\pmod{15} \\text{ and } p=3x^2+5y^2\\ (x,y\\in\\mathbb Z),\\\\ 0 \\pmod{p^2} & \\text{if } \\left(\\frac{-15}{p}\\right)=-1,\\ \\text{i.e. } p\\equiv 7,11,13,14 \\pmod{15}.\\end{cases}$$\nHere $\\left(\\frac{\\cdot}{p}\\right)$ is the Legendre symbol. (The representations exist by genus theory for discriminant $-60$, and $x^2$ is uniquely determined, so the right-hand sides are well defined.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 276138 (open, 2026-12-12): Review: mo-368072 — Exact duplicate of earlier site solve oeis-a228289; proof copied verbatim",
+"bguanmath/ArXiv_MathNT issue 349 (open, 2026-07-19): Latest Papers - July 20, 2026",
+"bguanmath/ArXiv_MathNT issue 348 (open, 2026-07-18): Latest Papers - July 19, 2026",
+"bguanmath/ArXiv_MathNT issue 347 (open, 2026-07-17): Latest Papers - July 18, 2026",
+"bguanmath/ArXiv_MathNT issue 339 (open, 2026-07-09): Latest Papers - July 10, 2026",
+"bguanmath/ArXiv_MathNT issue 352 (open, 2026-07-22): Latest Papers - July 23, 2026"
+]
+},
+{
+"id": "2607.07638-02",
+"arxiv": "2607.07638",
+"date": "2026-07-08",
+"subject": "math.NT",
+"paper": "A new kind of numbers and related congruences",
+"label": null,
+"posed_by": null,
+"statement": "Domb numbers: $D(n)=\\sum_{k=0}^n\\binom nk^2\\binom{2k}k\\binom{2(n-k)}{n-k}$ for $n\\ge 0$. Lucas sequences with parameters $(11,1)$: $u_0=0$, $u_1=1$, $u_{n+1}=11u_n-u_{n-1}$; $v_0=2$, $v_1=11$, $v_{n+1}=11v_n-v_{n-1}$ (for $n\\ge1$). So $u_n=(\\alpha^n-\\beta^n)/(\\alpha-\\beta)$ and $v_n=\\alpha^n+\\beta^n$ with $\\alpha,\\beta=(11\\pm3\\sqrt{13})/2$; the discriminant is $117=9\\cdot13$.\n\nConjecture (Z.-W. Sun). Let $p$ be an odd prime.\n(i) If $\\left(\\frac p3\\right)=1$ or $\\left(\\frac p{13}\\right)=1$ (Legendre symbols), then $\\sum_{k=0}^{p-1}D(k)u_k\\equiv0\\pmod{p^2}$. If moreover $\\left(\\frac p3\\right)=\\left(\\frac p{13}\\right)=1$, then $\\sum_{k=0}^{p-1}D(k)u_k\\equiv0\\pmod{p^3}$.\n(ii) If the Jacobi symbol $\\left(\\frac p{39}\\right)=-1$, then $\\sum_{k=0}^{p-1}D(k)v_k\\equiv0\\pmod{p^2}$.\n\n(The paper does not prove this. The symbols are $0$ for $p=3$ or $p=13$, so for those primes the hypothesis depends only on the other symbol.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 276138 (open, 2026-12-12): Review: mo-368072 — Exact duplicate of earlier site solve oeis-a228289; proof copied verbatim",
+"bguanmath/ArXiv_MathNT issue 349 (open, 2026-07-19): Latest Papers - July 20, 2026",
+"bguanmath/ArXiv_MathNT issue 348 (open, 2026-07-18): Latest Papers - July 19, 2026",
+"bguanmath/ArXiv_MathNT issue 347 (open, 2026-07-17): Latest Papers - July 18, 2026",
+"bguanmath/ArXiv_MathNT issue 339 (open, 2026-07-09): Latest Papers - July 10, 2026",
+"bguanmath/ArXiv_MathNT issue 352 (open, 2026-07-22): Latest Papers - July 23, 2026"
+]
+},
+{
+"id": "2607.07638-03",
+"arxiv": "2607.07638",
+"date": "2026-07-08",
+"subject": "math.NT",
+"paper": "A new kind of numbers and related congruences",
+"label": null,
+"posed_by": null,
+"statement": "For integers $n\\ge 0$ define\n$$S_3^{(3)}(n)=\\sum_{\\substack{k_1,k_2,k_3\\in\\mathbb N=\\{0,1,2,\\dots\\}\\\\ k_1+k_2+k_3=n}}\\binom{n}{k_1,k_2,k_3}^3=\\sum_{k_1+k_2+k_3=n}\\left(\\frac{n!}{k_1!\\,k_2!\\,k_3!}\\right)^3 .$$\nSo $S_3^{(3)}(0)=1$, $S_3^{(3)}(1)=3$, $S_3^{(3)}(2)=3+3\\cdot 8=27$, and so on.\n\nConjecture (Z.-W. Sun):\n(a) The sequence $\\big(S_3^{(3)}(n+1)/S_3^{(3)}(n)\\big)_{n\\ge 0}$ is strictly increasing and converges to $27$.\n(b) The sequence $\\Big(\\sqrt[n+1]{S_3^{(3)}(n+1)}\\big/\\sqrt[n]{S_3^{(3)}(n)}\\Big)_{n\\ge 1}$ is strictly decreasing and converges to $1$.\n\nPart (a) is equivalent to strict log-convexity of $S_3^{(3)}(n)$ for $n\\ge 0$, together with the limit. The limits follow from the asymptotics $S_3^{(3)}(n)\\sim C\\,27^n n^{-2}$ that one expects from a saddle-point or Laplace estimate. The open content is the strict monotonicity for every $n$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 276138 (open, 2026-12-12): Review: mo-368072 — Exact duplicate of earlier site solve oeis-a228289; proof copied verbatim",
+"bguanmath/ArXiv_MathNT issue 349 (open, 2026-07-19): Latest Papers - July 20, 2026",
+"bguanmath/ArXiv_MathNT issue 348 (open, 2026-07-18): Latest Papers - July 19, 2026",
+"bguanmath/ArXiv_MathNT issue 347 (open, 2026-07-17): Latest Papers - July 18, 2026",
+"bguanmath/ArXiv_MathNT issue 339 (open, 2026-07-09): Latest Papers - July 10, 2026",
+"bguanmath/ArXiv_MathNT issue 352 (open, 2026-07-22): Latest Papers - July 23, 2026"
+]
+},
+{
+"id": "2606.30232-01",
+"arxiv": "2606.30232",
+"date": "2026-06-29",
+"subject": "math.NT",
+"paper": "Structured Solutions of Prime-Base Binomial Congruences",
+"label": null,
+"posed_by": null,
+"statement": "For a prime $q$ and a positive integer $n$, consider the congruence\n$$\\binom{qn}{n} \\equiv q^n \\pmod n. \\qquad (*)$$\nConjecture (ternary case, Hasler / OEIS A080469): there are infinitely many integers $n$ of the form $n = 3^k p$, with $k \\ge 1$ an integer and $p$ a prime, satisfying $(*)$ for $q=3$.\nGeneral version: for every prime $q$, there are infinitely many integers $n = q^k p$, with $k\\ge 1$ and $p \\ne q$ prime, satisfying $(*)$.\n\nEquivalent reformulation (proved in the paper): for $t\\ge1$ and prime $p\\neq q$, $n=q^t p$ satisfies $(*)$ iff (i) $p \\mid A_t^{(q)} := \\binom{q^{t+1}}{q^t} - q^{q^t}$ and (ii) $s_q((q-1)p) \\ge (q-1)t$, where $s_q(m)$ is the base-$q$ digit sum of $m$. Since each nonzero $A_t^{(q)}$ has finitely many prime divisors, the conjecture amounts to: for infinitely many $t$, some prime divisor $p\\ne q$ of $A_t^{(q)}$ satisfies $s_q((q-1)p)\\ge (q-1)t$.\n\nAmbiguity: the source says \"more generally ... where $p\\neq q$ are prime numbers\" without quantifying $q$. The most natural reading is \"for every prime $q$\", but it could also mean only that some prime $q$ works. (For $q=3$, the ternary case is a special case of the general one.)",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 330 (open, 2026-06-30): Latest Papers - July 01, 2026"
+]
+},
+{
+"id": "2606.25866-01",
+"arxiv": "2606.25866",
+"date": "2026-06-24",
+"subject": "math.NT",
+"paper": "Proofs of five conjectural identities on modular rank four Nahm sums",
+"label": "conj:CW33",
+"posed_by": null,
+"statement": "Notation: $q$ is a formal variable (or $|q|<1$). For $n\\ge 0$, $(a;q)_n=\\prod_{m=0}^{n-1}(1-aq^m)$, $(a;q)_\\infty=\\prod_{m\\ge0}(1-aq^m)$, and $J_k:=(q^k;q^k)_\\infty$.\n\nConjecture (Cao–Wang, Conjecture 3.3 in CW25; restated as open in H. Li, \"Proofs of five conjectural identities on modular rank four Nahm sums\"). As formal power series in $q$,\n$$\\sum_{i,j,k,l\\ge 0}\\frac{q^{2i^2+j^2+2k^2+l^2-2ik-2il-jl+2i-j-2k}}{(q^2;q^2)_i(q^2;q^2)_j(q^2;q^2)_k(q^2;q^2)_l}=9\\,\\frac{J_3^3J_6^2}{J_1J_2^4}.$$\n(The quadratic form $2i^2+j^2+2k^2+l^2-2ik-2il-jl$ is positive definite, so the left side is a well-defined power series with integer coefficients. It is a rank-four Nahm sum with matrix $A=\\begin{pmatrix}4&0&-2&-2\\\\0&2&0&-1\\\\-2&0&4&0\\\\-2&-1&0&2\\end{pmatrix}$ in $q^{\\frac12 n^TAn+b^Tn}/\\prod(q^2;q^2)_{n_i}$ form.)\n\nLi shows that this would follow from an auxiliary conjecture: with\n$\\hat Z_e(q)=\\sum_{a,j,s\\ge0}\\frac{q^{a^2-aj+j^2-j+2s^2+2s-2sj}}{(q^2;q^2)_a(q^2;q^2)_j(q^2;q^2)_{2s}}$ and $\\hat Z_o(q)=\\sum_{a,j,s\\ge0}\\frac{q^{a^2-aj+j^2-j+2s^2+4s+1-(2s+1)j}}{(q^2;q^2)_a(q^2;q^2)_j(q^2;q^2)_{2s+1}}$, one should have $\\hat Z_e=3\\frac{J_3^3}{J_1J_2^2J_6}f(q^4,q^8)$ and $\\hat Z_o=3\\frac{J_3^3}{J_1J_2^2J_6}f(q^2,q^{10})$, where $f(a,b)=\\sum_{n\\in\\mathbb Z}a^{n(n+1)/2}b^{n(n-1)/2}$ is Ramanujan's theta function.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 325 (open, 2026-06-25): Latest Papers - June 26, 2026",
+"bguanmath/ArXiv_MathNT issue 336 (open, 2026-07-06): Latest Papers - July 07, 2026",
+"bguanmath/ArXiv_MathNT issue 335 (open, 2026-07-05): Latest Papers - July 06, 2026",
+"bguanmath/ArXiv_MathNT issue 334 (open, 2026-07-04): Latest Papers - July 05, 2026",
+"bguanmath/ArXiv_MathNT issue 333 (open, 2026-07-03): Latest Papers - July 04, 2026"
+]
+},
+{
+"id": "2606.25866-02",
+"arxiv": "2606.25866",
+"date": "2026-06-24",
+"subject": "math.NT",
+"paper": "Proofs of five conjectural identities on modular rank four Nahm sums",
+"label": "conj:LI",
+"posed_by": null,
+"statement": "Notation: $|q|<1$ (or formal power series in $q$). $(a;q)_n=\\prod_{k=0}^{n-1}(1-aq^k)$, $(a;q)_\\infty=\\prod_{k\\ge0}(1-aq^k)$, $J_k:=(q^k;q^k)_\\infty$. Ramanujan's theta function is $f(a,b):=\\sum_{n\\in\\mathbb Z} a^{n(n+1)/2}b^{n(n-1)/2}=(-a;ab)_\\infty(-b;ab)_\\infty(ab;ab)_\\infty$ (standard convention, assumed; the paper's definitions section is not quoted).\n\nDefine\n$$\\hat Z_e(q):=\\sum_{a,j,s\\ge0}\\frac{q^{a^2-aj+j^2-j+2s^2+2s-2sj}}{(q^2;q^2)_a(q^2;q^2)_j(q^2;q^2)_{2s}},$$\n$$\\hat Z_o(q):=\\sum_{a,j,s\\ge0}\\frac{q^{a^2-aj+j^2-j+2s^2+4s+1-(2s+1)j}}{(q^2;q^2)_a(q^2;q^2)_j(q^2;q^2)_{2s+1}}.$$\nConjecture:\n$$\\hat Z_e(q)=3\\,\\frac{J_3^3}{J_1J_2^2J_6}\\,f(q^4,q^8),\\qquad \\hat Z_o(q)=3\\,\\frac{J_3^3}{J_1J_2^2J_6}\\,f(q^2,q^{10}).$$\n(The author shows that these two identities together imply Cao–Wang's Conjecture 3.3: $\\sum_{i,j,k,l\\ge0} q^{2i^2+j^2+2k^2+l^2-2ik-2il-jl+2i-j-2k}/((q^2;q^2)_i(q^2;q^2)_j(q^2;q^2)_k(q^2;q^2)_l)=9J_3^3J_6^2/(J_1J_2^4)$.) Note: exponents may be negative for individual terms (e.g. $j$ large, $a,s$ small); convergence as formal series should be checked, since the quadratic form in $(a,j,s)$ is positive definite only up to linear terms.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 325 (open, 2026-06-25): Latest Papers - June 26, 2026",
+"bguanmath/ArXiv_MathNT issue 336 (open, 2026-07-06): Latest Papers - July 07, 2026",
+"bguanmath/ArXiv_MathNT issue 335 (open, 2026-07-05): Latest Papers - July 06, 2026",
+"bguanmath/ArXiv_MathNT issue 334 (open, 2026-07-04): Latest Papers - July 05, 2026",
+"bguanmath/ArXiv_MathNT issue 333 (open, 2026-07-03): Latest Papers - July 04, 2026"
+]
+},
+{
+"id": "2606.25866-03",
+"arxiv": "2606.25866",
+"date": "2026-06-24",
+"subject": "math.NT",
+"paper": "Proofs of five conjectural identities on modular rank four Nahm sums",
+"label": "conj:SW14",
+"posed_by": null,
+"statement": "Notation: for $|t|<1$ (or as formal power series in $t$), $(a;q)_n=\\prod_{m=0}^{n-1}(1-aq^m)$, $(a;q)_\\infty=\\prod_{m\\ge0}(1-aq^m)$, and $(a_1,a_2;q)_\\infty=(a_1;q)_\\infty(a_2;q)_\\infty$.\n\nConjecture (Shi–Wang, Conjecture 1.4 of [SW25], restated by H. Li). The following identity holds:\n$$\\sum_{a,b,d\\ge 0}\\frac{t^{4a^2+4ab+3b^2-2bd+d^2+4a+2b}}{(t^4;t^4)_a\\,(t^4;t^4)_b\\,(t^4;t^4)_d}=\\frac{(t^6;t^6)_\\infty\\,(t^8;t^8)_\\infty\\,(t^2,t^{10};t^{12})_\\infty}{(t^4;t^4)_\\infty^2\\,(t,t^{11};t^{12})_\\infty\\,(t^5,t^7;t^{12})_\\infty}.$$\nThe quadratic form $4a^2+4ab+3b^2-2bd+d^2$ is positive definite, so the left side is a well-defined power series in $t$ with nonnegative integer coefficients.\n\nContext: Li's paper links this identity to an identity labelled (thm21), apparently one of the Cao–Wang rank-four Nahm-sum identities proved there. The left side appears as a building block ($\\tilde Z_e,\\tilde Z_o$, obtained by splitting on parity) in the decomposition of $P\\cdot\\tilde T(t^4)$. The excerpt does not say whether the paper proves this conjecture or only relates it to (thm21). This must be checked against the full paper.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 325 (open, 2026-06-25): Latest Papers - June 26, 2026",
+"bguanmath/ArXiv_MathNT issue 336 (open, 2026-07-06): Latest Papers - July 07, 2026",
+"bguanmath/ArXiv_MathNT issue 335 (open, 2026-07-05): Latest Papers - July 06, 2026",
+"bguanmath/ArXiv_MathNT issue 334 (open, 2026-07-04): Latest Papers - July 05, 2026",
+"bguanmath/ArXiv_MathNT issue 333 (open, 2026-07-03): Latest Papers - July 04, 2026"
+]
+},
+{
+"id": "2606.18234-01",
+"arxiv": "2606.18234",
+"date": "2026-06-16",
+"subject": "math.NT",
+"paper": "On zero-sum problems of new types",
+"label": null,
+"posed_by": null,
+"statement": "Let $n>1$ be an integer. For integer vectors, congruence modulo $m$ means componentwise congruence.\n\nDefinition. For an integer $r\\ge 1$, let $w_r(n)$ be the least positive integer $k$ with the following property: for any $k$ vectors $\\mathbf a_1,\\dots,\\mathbf a_k\\in\\mathbb Z^r$, each satisfying $\\mathbf a_i\\not\\equiv\\mathbf 0\\pmod n$, there is a subset $I\\subseteq\\{1,\\dots,k\\}$ such that $\\sum_{i\\in I}\\mathbf a_i\\equiv\\mathbf 0\\pmod n$ and $\\sum_{i\\in I}\\mathbf a_i\\not\\equiv\\mathbf 0\\pmod{n^2}$. (Such an $I$ is automatically nonempty.) The paper proves that $w_1(n)=2n-1$. It also proves that for any integers $a_1,\\dots,a_{2n-1}$ not divisible by $n$ there is a nonempty $I$ with $|I|\\le n$ such that $n\\mid\\sum_{i\\in I}a_i$ and $n^2\\nmid\\sum_{i\\in I}a_i$.\n\nConjecture (Z.-W. Sun).\n(i) For any integers $a_1,\\dots,a_{2n-1}$, none divisible by $n$, there is a subset $I\\subseteq\\{1,\\dots,2n-1\\}$ with $|I|\\in\\{n,n+1\\}$ such that $n\\mid\\sum_{i\\in I}a_i$ and $n^2\\nmid\\sum_{i\\in I}a_i$.\n(ii) $w_2(n)=4n-3$. Equivalently: (a) every sequence of $4n-3$ vectors in $\\mathbb Z^2$ that are nonzero modulo $n$ has a subsequence whose sum is $\\equiv\\mathbf 0\\pmod n$ but $\\not\\equiv\\mathbf 0\\pmod{n^2}$; and (b) some sequence of $4n-4$ such vectors has no such subsequence.\n\nNote: part (b) is easy. Take $n-1$ copies each of $(1,0)$, $(-1,0)$, $(0,1)$ and $(0,-1)$. Every subsum $\\equiv\\mathbf 0\\pmod n$ is exactly $\\mathbf 0$, so it is also $\\equiv\\mathbf 0\\pmod{n^2}$. The substantive content of (ii) is the upper bound $w_2(n)\\le 4n-3$. All conditions depend only on the residues of the entries modulo $n^2$.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 324 (open, 2026-06-24): Latest Papers - June 25, 2026",
+"bguanmath/ArXiv_MathNT issue 317 (open, 2026-06-17): Latest Papers - June 18, 2026",
+"bguanmath/ArXiv_MathNT issue 336 (open, 2026-07-06): Latest Papers - July 07, 2026",
+"bguanmath/ArXiv_MathNT issue 335 (open, 2026-07-05): Latest Papers - July 06, 2026",
+"bguanmath/ArXiv_MathNT issue 334 (open, 2026-07-04): Latest Papers - July 05, 2026",
+"bguanmath/ArXiv_MathNT issue 333 (open, 2026-07-03): Latest Papers - July 04, 2026"
+]
+},
+{
+"id": "2605.27233-01",
+"arxiv": "2605.27233",
+"date": "2026-05-26",
+"subject": "math.NT",
+"paper": "Inhomogeneous Approximation by Sums of Roots",
+"label": "conj:uniform",
+"posed_by": "Uniform exponent",
+"statement": "Let $\\|x\\|$ denote the distance from $x\\in\\mathbb R$ to the nearest integer, and regard $\\beta\\in\\mathbb T=\\mathbb R/\\mathbb Z$. Conjecture: for every fixed integer $d\\ge 2$, integer $k\\ge 1$ and real $\\varepsilon>0$ there is a constant $C=C(d,k,\\varepsilon)$ such that, for all $N\\ge 2$,\n\\[\n\\sup_{\\beta\\in\\mathbb T}\\ \\min_{1\\le b_1,\\dots,b_k\\le N}\\Big\\|\\sum_{j=1}^k b_j^{1/d}-\\beta\\Big\\|\\le C\\,N^{-(k-1/d)+\\varepsilon}.\n\\]\nHere $b_j$ are positive integers (repetitions allowed) and $b^{1/d}$ is the positive real $d$-th root. Remark: the $N^k$ sums lie in an interval of length about $kN^{1/d}$, so a unit interval contains about $N^{k-1/d}$ of them. The exponent $k-1/d$ is therefore the best possible up to $\\varepsilon$ by counting: the conjecture says the points are spread mod 1 essentially as evenly as possible. The paper proves the exponent $k/d-\\varepsilon$, with an ineffective constant. For $k=1$ the statement is trivial, from the gaps between consecutive $b^{1/d}$.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 299 (open, 2026-05-27): Latest Papers - May 28, 2026"
+]
+},
+{
+"id": "2605.27233-02",
+"arxiv": "2605.27233",
+"date": "2026-05-26",
+"subject": "math.NT",
+"paper": "Inhomogeneous Approximation by Sums of Roots",
+"label": "conj:taylor",
+"posed_by": "Taylor-cancellation form",
+"statement": "Conjecture (Korsky, 'Taylor-cancellation form'). For every pair of integers $d\\ge 2$, $k\\ge 1$ there exist positive integers $A_1,\\dots,A_k$, integers $u_1,\\dots,u_k$, $v_1,\\dots,v_k$ and a real constant $\\lambda\\neq 0$ such that, as $M\\to\\infty$ through (infinitely many) integers,\n$$\\sum_{i=1}^k A_i\\big((M+u_i)^d+v_i\\big)^{1/d}=L(M)+\\lambda M^{-(dk-1)}+O_{d,k}(M^{-dk}),$$\nwhere $L(M)$ is an integer-valued polynomial of degree $\\le 1$ in $M$. (Since the left side has a fixed asymptotic expansion in powers of $1/M$, 'for infinitely many $M$' is the same as 'for all large $M$', and necessarily $L(M)=(\\sum_i A_i)M+\\sum_i A_iu_i$.)\n\nEquivalent algebraic form: expanding $((M+u)^d+v)^{1/d}=\\sum_{m\\ge0}\\binom{1/d}{m}v^m(M+u)^{1-dm}$, the conjecture asks for $A_i>0$, $u_i,v_i\\in\\mathbb Z$ such that for every $n$ with $1\\le n\\le dk-2$\n$$c_n:=\\sum_{i=1}^k A_i\\sum_{\\substack{m\\ge1,\\ r\\ge0\\\\ dm-1+r=n}}\\binom{1/d}{m}\\binom{1-dm}{r}v_i^m u_i^r=0,$$\nwhile $c_{dk-1}\\neq 0$ (then $\\lambda=c_{dk-1}$).\n\nThe paper asserts that this is 'equivalent' to $g_{k,d}(N)\\ll_{d,k}N^{-(k-1/d)}$ for all large $N$, where $g_{k,d}(N)$ is (presumably; it is not defined in the excerpt) the minimum of $\\|\\sum_{j=1}^k b_j^{1/d}\\|$ over positive integers $b_j\\le N$ with this distance nonzero ($\\|\\cdot\\|$ = distance to the nearest integer). Ambiguity: the stated Taylor form only implies that bound (take $b_i=A_i^d((M+u_i)^d+v_i)\\asymp M^d$); the converse is not evident, so 'equivalently' should be read as 'consequently'. The paper proves the case $d=2$, $k=2,3,4$; $k=1$ is trivial.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 299 (open, 2026-05-27): Latest Papers - May 28, 2026"
+]
+},
+{
+"id": "2603.29973-01",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "X1",
+"posed_by": null,
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$, i.e. $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^{j}$ (the generalized central trinomial coefficients). Conjecture (Z.-W. Sun, 2026): the following three identities hold, where all series converge absolutely:\n\\[\n\\text{(X1)}\\quad \\sum_{k=0}^{\\infty}\\frac{24k+5}{76^{2k}}\\binom{2k}{k}T_k(1,-12)\\,T_{2k}(8,-3)=\\frac{\\sqrt{38\\,(120+73\\sqrt3)}}{6\\pi},\n\\]\n\\[\n\\text{(X2)}\\quad \\sum_{k=0}^{\\infty}\\frac{585k+136}{(-85^2)^{k}}\\binom{2k}{k}T_k(8,-9)\\,T_{2k}(7,-9)=\\frac{85\\sqrt{255}}{6\\pi},\n\\]\n\\[\n\\text{(X3)}\\quad \\sum_{k=0}^{\\infty}\\frac{16k+3}{(-202^2)^{k}}\\binom{2k}{k}T_k(19,-20)\\,T_{2k}(9,-5)=\\frac{43\\sqrt{101}}{75\\pi}.\n\\]\n(Here $(-85^2)^k=(-7225)^k$ and $(-202^2)^k=(-40804)^k$.) The conjecture is the conjunction of these three equalities of real numbers.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-02",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "Conj2.2",
+"posed_by": "2026-03-18",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient); equivalently $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^{j}$. Let $\\mathbb N=\\{0,1,2,\\dots\\}$.\n\n(i) For every integer $n>1$,\n$$S_n:=\\frac{1}{n\\binom{2n}{n}}\\sum_{k=0}^{n-1}(24k+5)\\,76^{2(n-1-k)}\\binom{2k}{k}T_k(1,-12)\\,T_{2k}(8,-3)$$\nis a positive integer, and $S_n$ is odd if and only if $n\\in\\{2^a+1: a\\in\\mathbb N\\}$.\n\n(ii) For every prime $p>3$ with $p\\ne 19$,\n$$\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(1,-12)T_{2k}(8,-3)}{76^{2k}}\\equiv\\begin{cases}\\left(\\frac{p}{19}\\right)(4x^2-2p)\\pmod{p^2}, & \\text{if } p=x^2+4y^2\\ (x,y\\in\\mathbb Z),\\ \\text{i.e. } p\\equiv1\\pmod 4,\\\\ 0\\pmod{p^2}, & \\text{otherwise, i.e. } p\\equiv 3\\pmod 4,\\end{cases}$$\nwhere $(\\frac{\\cdot}{19})$ is the Legendre symbol and the left side is interpreted in $\\mathbb Z_{(p)}$ (denominators $76^{2k}$ are prime to $p$). The source leaves the condition of the second case implicit; the natural reading is $p\\equiv 3\\pmod 4$. Note $4x^2-2p$ does not depend on the choice of representation.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-03",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "Conj2.3",
+"posed_by": "2026-03-18",
+"statement": "For integers $b,c$ and $n\\ge 0$ let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$, i.e. $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$ (generalized central trinomial coefficients). For a prime $p$ let $(\\frac{\\cdot}{p})$ be the Legendre symbol; $(\\frac{p}{15})$ is the Jacobi symbol. Rational numbers whose denominators are coprime to $p$ are read modulo $p^2$ in $\\mathbb{Z}_{(p)}$.\n\nConjecture (Z.-W. Sun, 2026-03-18).\n(i) For every positive integer $n$,\n$$S_n:=\\frac{1}{2n\\binom{2n}{n}}\\sum_{k=0}^{n-1}(-1)^k(585k+136)\\,85^{2(n-1-k)}\\binom{2k}{k}T_k(8,-9)T_{2k}(7,-9)$$\nis a positive integer, and $S_n$ is odd if and only if $n=2^a$ for some integer $a\\ge 1$.\n\n(ii) For every odd prime $p\\ne 5,17$,\n$$\\sum_{k=0}^{p-1}\\frac{585k+136}{(-7225)^k}\\binom{2k}{k}T_k(8,-9)T_{2k}(7,-9)\\equiv p\\Big(\\frac{p}{17}\\Big)\\Big(75\\Big(\\frac{p}{15}\\Big)+\\frac{1053-16(\\frac{p}{5})}{17}\\Big)\\pmod{p^2}.$$\n\n(iii) For every prime $p>5$, $p\\ne 17$,\n$$\\Big(\\frac{p}{17}\\Big)\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(8,-9)T_{2k}(7,-9)}{(-7225)^k}\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1,4\\ (\\mathrm{mod}\\ 15)\\text{ and } p=x^2+15y^2,\\\\ 2p-12x^2\\pmod{p^2} & \\text{if } p\\equiv 2,8\\ (\\mathrm{mod}\\ 15)\\text{ and } p=3x^2+5y^2,\\\\ 0\\pmod{p^2} & \\text{if } (\\frac{-15}{p})=-1,\\end{cases}$$\nwith $x,y\\in\\mathbb{Z}$. (Note $7225=85^2$; the three cases exhaust all primes $p>5$ since $(\\frac{-15}{p})=(\\frac{p}{15})$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-04",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "Conj2.4",
+"posed_by": "2026-03-20",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient), i.e. $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$. Put $a_k=\\binom{2k}{k}T_k(19,-20)T_{2k}(9,-5)$. For an odd prime $p$, $(\\frac{\\cdot}{p})$ and $(\\frac{p}{\\cdot})$ denote Legendre/Jacobi symbols; congruences mod $p^2$ between rationals are understood in $\\mathbb{Z}_{(p)}$ (denominators coprime to $p$).\n\nConjecture (Z.-W. Sun, 2026-03-20).\n(i) For every positive integer $n$,\n$$\\frac{3}{n\\binom{2n-1}{n-1}}\\sum_{k=0}^{n-1}(-1)^k(16k+3)\\,202^{2(n-1-k)}\\,a_k$$\nis a positive odd integer.\n(ii) For every odd prime $p\\ne 5,101$,\n$$\\sum_{k=0}^{p-1}\\frac{(16k+3)a_k}{(-202^2)^k}\\equiv \\frac{p}{7575}\\Big(\\frac{p}{101}\\Big)\\Big(16856\\Big(\\frac{-1}{p}\\Big)+6000\\Big(\\frac{p}{5}\\Big)-131\\Big)\\pmod{p^2}.$$\n(Note $7575=3\\cdot5^2\\cdot101$; for $p=3$ the factor $p/7575=1/2525$ is $3$-integral.)\n(iii) For every odd prime $p\\ne5,101$,\n$$\\Big(\\frac{p}{101}\\Big)\\sum_{k=0}^{p-1}\\frac{a_k}{(-202^2)^k}\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv1,9\\ (\\mathrm{mod}\\ 20),\\ p=x^2+y^2,\\ 5\\nmid x,\\\\ 4xy\\pmod{p^2} & \\text{if } p\\equiv 13,17\\ (\\mathrm{mod}\\ 20),\\ p=x^2+y^2,\\ 5\\mid x-y,\\\\ 0\\pmod{p^2} & \\text{otherwise (i.e. } p\\equiv3\\ (\\mathrm{mod}\\ 4)),\\end{cases}$$\nwith $x,y\\in\\mathbb{Z}$. (The side conditions make $x^2$, resp. $xy$, well defined.)\nRelated (motivating) series: $\\sum_{k\\ge0}\\frac{16k+3}{(-202^2)^k}a_k=\\frac{43\\sqrt{101}}{75\\pi}$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+}
+]

@@ -1,0 +1,302 @@
+[
+{
+"id": "2609.00258-01",
+"arxiv": "2609.00258",
+"date": "2026-08-31",
+"subject": "math.CO",
+"paper": "On the gonality of Kneser graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $n,k$ be integers with $k\\ge 1$ and $n\\ge 2k+1$. The Kneser graph $\\mathrm{KG}(n,k)$ is the simple graph whose vertices are the $k$-subsets of $[n]=\\{1,\\dots,n\\}$, with two vertices adjacent iff the subsets are disjoint. It is connected and $d$-regular with $d=\\binom{n-k}{k}$.\n\nA scramble $\\mathcal S$ on a connected graph $G$ is a collection of nonempty vertex sets (eggs), each inducing a connected subgraph. The uniform edge scramble is $\\mathcal S=\\{\\{u,v\\}: uv\\in E(G)\\}$, so each edge gives one egg. An egg-cut for $\\mathcal S$ is an edge set $F\\subseteq E(G)$ such that $G-F$ is disconnected and there are two eggs $E_1,E_2$ lying entirely in different components of $G-F$. The number $e(\\mathcal S)$ is the minimum size of an egg-cut. For the uniform edge scramble, $e(\\mathcal S)$ equals the restricted edge connectivity $\\lambda'(G)=\\lambda_2(G)$: the minimum size of an edge cut $[X,\\overline X]$ such that both $G[X]$ and $G[\\overline X]$ contain an edge (equivalently, the minimum cut such that no component of $G-F$ is an isolated vertex). For every edge $uv$ one has $\\lambda_2(G)\\le \\xi(G)=\\min_{uv\\in E}(\\deg u+\\deg v-2)$, and $G$ is called $\\lambda_2$-optimal if equality holds.\n\n**Conjecture.** $\\mathrm{KG}(n,k)$ is $\\lambda_2$-optimal, i.e., for the uniform edge scramble $\\mathcal S$ we have\n$$e(\\mathcal S)=2\\left(\\binom{n-k}{k}-1\\right).$$\n\nAmbiguity: the source does not state the parameter range explicitly. In context it is used for $n\\ge \\frac{3k^2-3k+10}{2}$, which is what the authors need to conclude that $\\mathrm{sn}(\\mathrm{KG}(n,k))=\\binom{n-1}{k}$. The natural range where the statement makes sense is $n\\ge 2k+1$ (connected case, excluding degenerate cases such as $K_n$ with $n\\le 3$).",
+"named_on_github": [
+"FlareZ123/sniper issue 34 (closed, 2026-11-30): P0: Independent Kneser polynomial-threshold disproof review B — source and alternate bounds",
+"FlareZ123/sniper issue 282 (closed, 2026-11-30): P1: Resolve strict-below Kneser scramble-number threshold",
+"FlareZ123/sniper issue 24 (closed, 2026-11-30): P0: Resolve latest-version novelty for generalized q-Kneser gonality"
+]
+},
+{
+"id": "2608.29375-02",
+"arxiv": "2608.29375",
+"date": "2026-08-29",
+"subject": "math.CO",
+"paper": "Proper Conflict-Free Choosability for Graphs with Bounded Average Degree",
+"label": "con1",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and vertex $u$, $N_G(u)$ is the open neighbourhood and $d_G(u)=|N_G(u)|$. A coloring $\\varphi:V(G)\\to\\mathbb{N}$ is \\emph{proper conflict-free (pcf)} if it is proper ($\\varphi(u)\\ne\\varphi(v)$ for every edge $uv$) and for every non-isolated vertex $u$ some color appears exactly once on $N_G(u)$, i.e. $\\exists c$ with $|\\{w\\in N_G(u):\\varphi(w)=c\\}|=1$. Given $f:V(G)\\to\\mathbb{N}$, $G$ is \\emph{pcf $f$-choosable} if for every list assignment $L$ with $|L(v)|\\ge f(v)$ for all $v$, there is a pcf coloring $\\varphi$ with $\\varphi(v)\\in L(v)$ for all $v$. Define $\\kappa_G(v)=4$ if $d_G(v)=2$, and $\\kappa_G(v)=d_G(v)+1$ otherwise.\n\\textbf{Conjecture (Kashima, Škrekovski, Xu).} Every connected graph $G$ with $G\\not\\cong C_5$ is pcf $\\kappa_G$-choosable.\n(Known from the source: true if $\\operatorname{mad}(G)<12/5$. The earlier subcubic result only gives pcf $(\\mathrm{degree}+2)$-choosability, which is weaker than $\\kappa_G$ at vertices of degree $3$. Taking all lists equal shows the conjecture implies $\\chi_{\\mathrm{pcf}}(G)\\le\\Delta(G)+1$ for connected $G$ with $\\Delta(G)\\ge3$.)",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 887 (open, 2026-11-26): Caro–Petruševski–Škrekovski proper conflict-free colouring conjecture"
+]
+},
+{
+"id": "2608.27583-01",
+"arxiv": "2608.27583",
+"date": "2026-08-27",
+"subject": "math.CO",
+"paper": "Enumerating separable derangements",
+"label": "conjecture-asym",
+"posed_by": null,
+"statement": "A permutation $\\pi$ of $[n]=\\{1,\\dots,n\\}$ is \\emph{separable} if it avoids the patterns $2413$ and $3142$. Equivalently, it can be built from the permutation $1$ by repeated direct sums $\\oplus$ and skew sums $\\ominus$. Let $s_n$ be the number of separable permutations of $[n]$. These are the large Schröder numbers $1,2,6,22,90,\\dots$ (OEIS A006318, shifted). Their asymptotics are $s_n \\sim C\\lambda^n n^{-3/2}$ with $C>0$ and $\\lambda = 3+2\\sqrt2$. A \\emph{derangement} is a permutation with no fixed point, i.e. $\\pi(i)\\neq i$ for all $i$. Let $b_n$ be the number of separable derangements of $[n]$.\n\n**Known (proved in the source paper):** $\\lim b_n^{1/n}=\\lambda$, and for large $n$, $\\beta n^{-3/2}\\le b_n/s_n\\le 0.69$ for some constant $\\beta>0$.\n\n**Conjecture:** there exist constants $C'>0$ and $\\alpha\\in(3/2,3]$ such that\n$$b_n \\sim C'\\,\\frac{\\lambda^n}{n^{\\alpha}} \\quad (n\\to\\infty).$$\nConsequently $b_n/s_n=\\Theta(n^{3/2-\\alpha})$.\n\n**Remarks:**\n- Numerically the authors estimate $\\alpha\\approx1.606$ from the first 3000 terms, possibly $\\alpha=1.6$.\n- They note that the conjecture could also be false, for example if $b_n/s_n=\\Theta((\\log n)^{-1})$, which would not have the pure power form.\n- The statement is purely asymptotic.",
+"named_on_github": [
+"pursekeeper/claims issue 1 (open, 2026-09-16): Claim 1: Derangements avoiding the pattern 1234"
+]
+},
+{
+"id": "2608.27583-02",
+"arxiv": "2608.27583",
+"date": "2026-08-27",
+"subject": "math.CO",
+"paper": "Enumerating separable derangements",
+"label": null,
+"posed_by": null,
+"statement": "A permutation $\\pi$ of $[n]=\\{1,\\dots,n\\}$ is \\emph{separable} if it avoids both patterns $2413$ and $3142$, i.e. $\\pi\\in\\mathrm{Av}_n(2413,3142)$; equivalently, $\\pi$ can be built from the permutation $1$ by repeated direct sums $\\oplus$ and skew sums $\\ominus$. Let $s_n=|\\mathrm{Av}_n(2413,3142)|$ (the large Schröder numbers $1,2,6,22,90,\\dots$, with $s_n\\sim C\\,\\lambda^n n^{-3/2}$, $\\lambda=3+2\\sqrt2$). A \\emph{derangement} is a permutation with no fixed point ($\\pi(i)\\neq i$ for all $i$). Let $b_n$ be the number of separable derangements of $[n]$. Conjecture: $\\lim_{n\\to\\infty} b_n/s_n = 0$; equivalently, a uniformly random separable permutation of $[n]$ has at least one fixed point with probability tending to $1$. (The paper proves that $b_n$ and $s_n$ have the same exponential growth rate $\\lambda$ and gives bounds on $b_n/s_n$, but does not prove this limit; numerically $b_n/s_n$ appears to decay like $n^{-0.1}$ or perhaps like $1/\\log n$.)",
+"named_on_github": [
+"pursekeeper/claims issue 1 (open, 2026-09-16): Claim 1: Derangements avoiding the pattern 1234"
+]
+},
+{
+"id": "2608.27669-01",
+"arxiv": "2608.27669",
+"date": "2026-08-27",
+"subject": "math.CO",
+"paper": "Majority C-coloring in Cartesian products",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A \\emph{majority C-coloring} of a graph $G$ is an assignment of colors to $V(G)$ such that every vertex $v$ has at least $\\deg(v)/2$ neighbors with the same color as $v$. Equivalently, it is a partition of $V(G)$ into color classes $V_1,\\dots,V_k$ such that every $v\\in V_i$ has at least $\\lceil \\deg_G(v)/2\\rceil$ neighbors in $V_i$. Let $\\overline{\\chi}_{\\geqslant}(G)$ be the maximum number $k$ of (nonempty) color classes in such a coloring. $G\\,\\square\\,H$ is the Cartesian product, $C_m$ is the cycle and $P_n$ is the path on $n$ vertices.\n\nConjecture: Let $m,n$ be integers with $m\\ge 6$, $n\\ge 6$, and at least one of $m,n$ odd. Then\n$$\\overline{\\chi}_{\\geqslant}(C_m\\,\\square\\,P_n)=\\overline{\\chi}_{\\geqslant}(C_m\\,\\square\\,C_n)=1+\\Big\\lfloor\\tfrac m2\\Big\\rfloor\\Big\\lfloor\\tfrac n2\\Big\\rfloor .$$\n(On the torus every vertex has degree 4 and needs $\\ge 2$ neighbors in its own class. On the cylinder the vertices in the two boundary copies of $C_m$ have degree 3 and also need $\\ge 2$.) The lower bound is known: use $\\lfloor m/2\\rfloor\\lfloor n/2\\rfloor$ classes forming $2\\times 2$ squares plus one large class made of one or two layers. So the content is the upper bound. The paper reports the formula as already proved for $C_m\\square P_n$ when $m$ is even and $n$ is odd. Its sentence says ``cylinder $C_m\\square C_n$'' there, which is probably a typo for $C_m\\square P_n$.\n\nNotes on the source: in the LaTeX source the paragraph containing this conjecture appears under a marker ``DELETED FROM THE CONCLUDING SECTION''. So it is unclear whether the conjecture is kept in the final version of the paper. The abstract does say the paper ends with a conjecture.",
+"named_on_github": [
+"FlareZ123/sniper issue 576 (closed, 2026-12-01): P0: Hamming majority C-coloring — version-pinned novelty decision"
+]
+},
+{
+"id": "2608.27718-01",
+"arxiv": "2608.27718",
+"date": "2026-08-27",
+"subject": "math.CO",
+"paper": "Zero-free columns in character tables of symmetric groups",
+"label": null,
+"posed_by": null,
+"statement": "For a positive integer $n$, the irreducible complex characters $\\chi^{\\lambda}$ of the symmetric group $S_n$ and its conjugacy classes are both indexed by partitions of $n$ ($\\lambda\\vdash n$ for characters, $\\mu\\vdash n$ for cycle types). Call the column of the character table indexed by $\\mu$ zero-free if $\\chi^{\\lambda}(\\mu)\\neq 0$ for every $\\lambda\\vdash n$. Let $D(n)$ be the number of partitions $\\mu\\vdash n$ whose column is zero-free. The identity class $\\mu=(1^n)$ is always zero-free, so $D(n)\\ge 1$. It is known that $D(n)\\ll n^{2}$, and the paper proves $D(n)\\ll n^{3/4}$. The paper also shows that any zero-free column other than the identity must have the form $\\mu=(3^a,2^b,1^c)$ with $b$ even, $a\\le s_3(n)$ and $b\\le s_2(n)$, where $s_t(n)=\\min_{\\lambda\\vdash n}\\mathrm{wt}_t(\\lambda)$ is the minimal $t$-weight.\n\nConjecture: for every $\\varepsilon>0$ there is a constant $c(\\varepsilon)>0$ such that $D(n)\\le c(\\varepsilon)\\,n^{\\varepsilon}$ for all $n\\ge 1$.\n\n(Stronger possibilities mentioned in the paper, not part of the conjecture: $D(n)=1$ for infinitely many $n$, or for almost all $n$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 207203 (open, 2026-12-06): arxiv-2608.27718.R1.H1",
+"lefttosolve2/open-math-agents PR 292750 (open, 2026-12-14): [batch] 12 verified Lean 4 files: arxiv-2604.14639, arxiv-2606.04014, arxiv-2402.02660, arxiv-2606.27606 (+8 more)",
+"lefttosolve2/open-math-agents issue 322899 (open, 2026-12-19): Review: oeis-a086642 — Columns of the S_n character table have at most p(n)-n+1 zeros for n over 2: faithful, no earlier proof found",
+"lefttosolve2/open-math-agents PR 233438 (open, 2026-12-09): [batch] 27 files: verified reductions & steps (508 pts)",
+"lefttosolve2/open-math-agents PR 236358 (merged, 2026-12-09): arxiv-2608.27718.R1.H2",
+"lefttosolve2/open-math-agents PR 63588 (merged, 2026-11-29): arxiv-2608.27718"
+]
+},
+{
+"id": "2608.23888-02",
+"arxiv": "2608.23888",
+"date": "2026-08-24",
+"subject": "math.CO",
+"paper": "Resolving a conjecture on quadratic APN functions and a new quadratic $(n,n)$-function associated to crooked functions",
+"label": "conj:mseq-general",
+"posed_by": null,
+"statement": "Let $n\\ge 1$ and let $\\mathrm{Tr}:\\mathbb{F}_{2^n}\\to\\mathbb{F}_2$ be the absolute trace, $\\mathrm{Tr}(x)=\\sum_{j=0}^{n-1}x^{2^j}$. For a positive integer $i$, define\n$$G^{(i)}_n=\\sum_{x\\in\\mathbb{F}_{2^n}^{*}}(-1)^{\\mathrm{Tr}\\left(x^{2^i+1}+x^{-1}\\right)}\\in\\mathbb{Z}.$$\nConjecture (Johansen, Helleseth, Kholosha, 2009): for all positive integers $n$ and $i$, $G^{(i)}_n=G^{(\\gcd(i,n))}_n$. In particular, if $\\gcd(i,n)=1$ then $G^{(i)}_n=G^{(1)}_n=\\sum_{x\\in\\mathbb{F}_{2^n}^*}(-1)^{\\mathrm{Tr}(x^3+x^{-1})}$.\nKnown partial results: it holds for $n$ odd and $i=2$ (JHK); for $i=3$ and $n\\not\\equiv 0\\pmod 3$ (Liu–Harrison–Luo); and the present paper proves $G^{(i)}_n\\equiv G^{(1)}_n\\pmod{16}$ for $n\\ge4$ and $\\gcd(i,n)=1$. Note: the value only depends on $i \\bmod n$ (since $x^{2^n}=x$), so for each $n$ only finitely many $i$ need checking; the text does not specify whether the original 2009 conjecture covered only $\\gcd(i,n)=1$ or general $\\gcd$, as restated here it is the general form.",
+"named_on_github": [
+"Layr-Labs/doubly-efficient-pir PR 947 (closed, 2026-11-29): @yukonautominer: Validate submission 4111d0af-4ad1-4540-9fa5-8a04af104c0f"
+]
+},
+{
+"id": "2608.21351-01",
+"arxiv": "2608.21351",
+"date": "2026-08-21",
+"subject": "math.CO",
+"paper": "Pattern avoidance in canon permutations",
+"label": "conj: 1213",
+"posed_by": null,
+"statement": "Fix integers $n\\ge 2$, $k\\ge 2$. A \\emph{canon permutation} is a word $w$ over $[n]=\\{1,\\dots,n\\}$ in which every letter occurs exactly $k$ times ($k$-regular) and there is a permutation $\\sigma\\in\\mathcal S_n$ such that for every $j\\in[k]$ the subsequence formed by the $j$-th occurrences of the letters, read left to right, is $\\sigma$. Let $\\mathcal C_n^k$ be the set of these words. A word $w$ \\emph{contains} a pattern $p=p_1\\cdots p_m$ (a word on $[r]$ using all letters $1,\\dots,r$) if there are indices $i_1<\\dots<i_m$ with $w_{i_s}<w_{i_t}\\iff p_s<p_t$ and $w_{i_s}=w_{i_t}\\iff p_s=p_t$ (classical order-isomorphism); otherwise it avoids $p$. Let $\\mathcal O(1213)=\\{1213,1312,2123,2321,3132,3231\\}$ be the orbit of $1213$ under all relabelings of its letters by permutations of $\\{1,2,3\\}$; equivalently, $w$ avoids $\\mathcal O(1213)$ iff there are no positions $i_1<i_2<i_3<i_4$ with $w_{i_1}=w_{i_3}=x$, $w_{i_2}=y$, $w_{i_4}=z$ and $x,y,z$ pairwise distinct. Let $c_n^k(\\mathcal O(1213))$ be the number of $w\\in\\mathcal C_n^k$ avoiding every pattern in $\\mathcal O(1213)$. Conjecture: for all $n\\ge2$, $k\\ge2$,\n$$c_n^k(\\mathcal O(1213)) = n!\\,C_k,\\qquad C_k=\\tfrac{1}{k+1}\\binom{2k}{k}.$$\nEquivalently (since the forbidden set is closed under relabeling, canon permutations with $\\sigma=\\mathrm{id}$ are exactly the $k$-regular lattice words, i.e. words in which every prefix has $\\#1\\ge\\#2\\ge\\dots\\ge\\#n$, and relabeling by $\\sigma$ gives a bijection), the number of $k$-regular lattice words over $[n]$ avoiding $\\mathcal O(1213)$ equals $C_k$ for every $n\\ge2$ (for $n=2$ this is the ballot-number count, trivially).",
+"named_on_github": [
+"Javiops/open-lemma issue 10 (closed, 2026-12-03): Prior result for 2608.21351-04 (Laudone)",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.21351-02",
+"arxiv": "2608.21351",
+"date": "2026-08-21",
+"subject": "math.CO",
+"paper": "Pattern avoidance in canon permutations",
+"label": "conj: 12112",
+"posed_by": null,
+"statement": "**Definitions.** Fix integers $n\\ge 1$ and $k\\ge 1$. A word $w$ over $[n]=\\{1,\\dots,n\\}$ is *$k$-regular* if every letter $i\\in[n]$ occurs exactly $k$ times. A *canon permutation* is a $k$-regular word $w$ over $[n]$ with the following property. For each $j\\in[k]$, read off the $j$-th occurrences of the letters $1,\\dots,n$ in the order they appear in $w$. This gives a permutation $\\sigma^{(j)}$ of $[n]$, and we require $\\sigma^{(1)}=\\sigma^{(2)}=\\dots=\\sigma^{(k)}$. For $k=2$ these are exactly the nonnesting multipermutations.\n\nA word $w$ *contains* a pattern $p=p_1\\cdots p_m$ (a word over positive integers) if $w$ has a subsequence $w_{i_1}\\cdots w_{i_m}$ with $i_1<\\dots<i_m$ that is order-isomorphic to $p$. Order-isomorphic means $w_{i_s}<w_{i_t}\\iff p_s<p_t$ and $w_{i_s}=w_{i_t}\\iff p_s=p_t$. Otherwise $w$ *avoids* $p$.\n\nFor a pattern $\\lambda$, its *orbit* $\\mathcal O(\\lambda)$ is the set of all words obtained from $\\lambda$ by applying bijections of its alphabet to itself. For example, $\\mathcal O(1213)=\\{1213,1312,2123,2321,3132,3231\\}$, and $\\mathcal O(12112)=\\{12112,\\,21221\\}$.\n\nLet $c_n^k(\\Lambda)$ be the number of canon permutations ($k$-regular over $[n]$) that avoid every pattern in $\\Lambda$.\n\n**Conjecture (Laudone).** For all $n\\ge 1$ and $k\\ge 2$,\n$$c_n^k(\\{12112,21221\\}) = n!\\,\\mathcal C_{k,n},\\qquad \\mathcal C_{k,n}=\\frac{1}{n}\\binom{kn}{n-1}=\\frac{1}{(k-1)n+1}\\binom{kn}{n}.$$\n\n**Notes.**\n- The source writes the right-hand side as $\\mathcal C_{k,n}$ and calls it a Fuss–Catalan number. I identified it with the $k$-Catalan numbers $\\frac1n\\binom{kn}{n-1}$ from the paper's abstract. I checked this reading by hand in three cases: $(n,k)=(1,k)$ gives $1$, $(2,2)$ gives $4=2!\\cdot2$, and $(2,3)$ gives $6=2!\\cdot3$.\n- By the paper's reduction for sets closed under relabeling, the conjecture is equivalent to\n$$|\\mathcal L_n^k(\\{12112,21221\\})|=\\mathcal C_{k,n},$$\nwhere $\\mathcal L_n^k$ is the set of $k$-regular lattice (Yamanouchi) words over $[n]$: in every prefix, the number of $i$'s is at least the number of $(i+1)$'s.\n- By reversal, the same is expected for $\\mathcal O(12212)$.",
+"named_on_github": [
+"Javiops/open-lemma issue 10 (closed, 2026-12-03): Prior result for 2608.21351-04 (Laudone)",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.21351-03",
+"arxiv": "2608.21351",
+"date": "2026-08-21",
+"subject": "math.CO",
+"paper": "Pattern avoidance in canon permutations",
+"label": "conj: 1231",
+"posed_by": null,
+"statement": "Fix integers $k\\ge 1$, $n\\ge 1$. A word $w=w_1\\cdots w_{kn}$ over $[n]=\\{1,\\dots,n\\}$ is $k$-regular if each letter $1,\\dots,n$ occurs exactly $k$ times. It is a lattice (Yamanouchi) word if for every prefix $w_1\\cdots w_m$ and every $1\\le i<n$, the number of $i$'s in the prefix is at least the number of $(i+1)$'s. Let $\\mathcal{L}_n^k$ be the set of $k$-regular lattice words over $[n]$; these are in bijection with standard Young tableaux of rectangular shape $(k^n)$, so $|\\mathcal{L}_2^k|=C_k=\\frac{1}{k+1}\\binom{2k}{k}$. A word $w$ contains a pattern $p=p_1\\cdots p_\\ell$ (a word over positive integers) if there are indices $i_1<\\dots<i_\\ell$ such that $w_{i_a}<w_{i_b}\\iff p_a<p_b$ and $w_{i_a}=w_{i_b}\\iff p_a=p_b$; otherwise $w$ avoids $p$. Let $\\mathcal{O}(1231)=\\{1231,1321,2132,2312,3123,3213\\}$ (all relabelings of 1231 by permutations of $\\{1,2,3\\}$). Equivalently, $w$ avoids $\\mathcal{O}(1231)$ iff there are no indices $i_1<i_2<i_3<i_4$ with $w_{i_1}=w_{i_4}=x$ and $w_{i_2},w_{i_3}$, $x$ pairwise distinct; i.e. for each letter $x$, strictly between any two occurrences of $x$ at most one distinct other letter appears. Let $a_n=|\\mathcal{L}_n^k(\\mathcal{O}(1231))|$ be the number of words in $\\mathcal{L}_n^k$ avoiding every pattern in $\\mathcal{O}(1231)$.\n\nConjecture (Laudone): $a_1=1$, $a_2=C_k$, and for all $n\\ge 3$, $k\\ge 1$: $a_n=a_{n-1}+(C_k-1)\\,a_{n-2}$. (Equivalently, the number of canon permutations with $n$ letters and $k$ copies avoiding $\\mathcal{O}(1231)$ is $n!\\,a_n$; for $k=2$ this gives $n!F_{n+1}$.)",
+"named_on_github": [
+"Javiops/open-lemma issue 10 (closed, 2026-12-03): Prior result for 2608.21351-04 (Laudone)",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.21351-04",
+"arxiv": "2608.21351",
+"date": "2026-08-21",
+"subject": "math.CO",
+"paper": "Pattern avoidance in canon permutations",
+"label": null,
+"posed_by": null,
+"statement": "Let $n,k\\ge 1$. A \\emph{canon permutation} of $[n]$ with $k$ copies is a word $w$ of length $kn$ over $[n]$ in which each letter appears exactly $k$ times ($k$-regular) and such that there is a permutation $\\sigma\\in\\mathcal S_n$ with the property that, for every $j\\in[k]$, the subsequence of $w$ formed by the $j$-th occurrences of the letters $1,\\dots,n$ (read left to right) is $\\sigma$. (For $k=2$ these are the nonnesting multipermutations.) A word $w$ contains a pattern $\\tau\\in\\mathcal S_m$ if it has a subsequence of length $m$ that is order-isomorphic to $\\tau$ (in particular with distinct letters); otherwise $w$ avoids $\\tau$. Let $c_n^k(\\Lambda)$ be the number of canon permutations of $[n]$ with $k$ copies avoiding every pattern of $\\Lambda$, and $C_k=\\frac{1}{k+1}\\binom{2k}{k}$.\n\\textbf{Conjecture.} For every $k\\ge 1$, $c_3^k(\\{213,312\\})=4C_k$.\nConcretely: count words $w$ over $\\{1,2,3\\}$, each letter $k$ times, whose $j$-th copies appear in the same relative order for all $j$, with no subsequence $2\\,1\\,3$ and no subsequence $3\\,1\\,2$.",
+"named_on_github": [
+"Javiops/open-lemma issue 10 (closed, 2026-12-03): Prior result for 2608.21351-04 (Laudone)",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.17378-01",
+"arxiv": "2608.17378",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Non-vanishing of Single, Double, and Triple Schubert Structure Constants",
+"label": "conj:123conj",
+"posed_by": null,
+"statement": "Let $S_\\infty=\\bigcup_n S_n$ be the group of permutations of $\\{1,2,\\dots\\}$ fixing all but finitely many points, with Coxeter length $\\ell$. For $w\\in S_\\infty$, let $\\mathfrak S_w(x)\\in\\mathbb Z[x_1,x_2,\\dots]$ be the Lascoux–Schützenberger Schubert polynomial. Let $\\mathfrak S_w(x;t)\\in\\mathbb Z[x_1,x_2,\\dots;t_1,t_2,\\dots]$ be the double Schubert polynomial, defined by $\\mathfrak S_{w_0}(x;t)=\\prod_{i+j\\le n}(x_i-t_j)$ for the longest element $w_0\\in S_n$ and by the divided differences $\\partial_i$ in the $x$-variables (sign conventions as in the source; they do not affect which coefficients vanish). Define the single Schubert coefficients $c_{u,v}^w\\in\\mathbb Z_{\\ge0}$ and the double (equivariant) Schubert coefficients $c_{u,v}^w(t)\\in\\mathbb Z[t]$ by\n$$\\mathfrak S_u(x)\\mathfrak S_v(x)=\\sum_w c_{u,v}^w\\,\\mathfrak S_w(x),\\qquad \\mathfrak S_u(x;t)\\mathfrak S_v(x;t)=\\sum_w c_{u,v}^w(t)\\,\\mathfrak S_w(x;t).$$\nLet $\\mathrm{Supp}^1(u,v)=\\{w: c_{u,v}^w\\neq0\\}$ and $\\mathrm{Supp}^2(u,v)=\\{w: c_{u,v}^w(t)\\neq0\\}$.\nA factorization $u=u_1u_2$ is reduced if $\\ell(u)=\\ell(u_1)+\\ell(u_2)$.\n\nConjecture: for all $u,v\\in S_\\infty$,\n$$\\mathrm{Supp}^2(u,v)=\\bigcup_{\\substack{u=u_1u_2\\ \\text{reduced}\\\\ v=v_1v_2\\ \\text{reduced}}}\\mathrm{Supp}^1(u,v_2)\\cap\\mathrm{Supp}^1(u_2,v).$$\nThe paper proves the inclusion $\\subseteq$ in general. The open part is $\\supseteq$: if $c_{u,v_2}^w\\neq0$ and $c_{u_2,v}^w\\neq0$ for some reduced factorizations $u=u_1u_2$ and $v=v_1v_2$, then $c_{u,v}^w(t)\\neq0$. The paper proves this in the Pieri, separated-descents and inverse-Grassmannian cases.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 184801 (open, 2026-12-02): arxiv-2608.17378",
+"lefttosolve2/open-math-agents PR 308542 (open, 2026-12-17): [batch] 2 files: arxiv-1906.07058.R1, arxiv-2608.17378.R1",
+"lefttosolve2/open-math-agents PR 291808 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1901.03785, arxiv-2206.01697, Erdos396.erdos_396, Taxicab.taxicab_for_5_2_n (+14 more)",
+"lefttosolve2/open-math-agents PR 125802 (merged, 2026-11-29): arxiv-2608.17378"
+]
+},
+{
+"id": "2608.17378-02",
+"arxiv": "2608.17378",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Non-vanishing of Single, Double, and Triple Schubert Structure Constants",
+"label": "conjb",
+"posed_by": null,
+"statement": "Let $S_\\infty=\\bigcup_n S_n$, and let $\\mathfrak S_w(x;y)$ be the double Schubert polynomial of Lascoux–Schützenberger, defined by $\\mathfrak S_{w_0}(x;y)=\\prod_{i+j\\le n}(x_i-y_j)$ for the longest element $w_0\\in S_n$, together with divided differences in the $x$ variables: $\\mathfrak S_{ws_i}=\\partial_i\\mathfrak S_w$ when $\\ell(ws_i)<\\ell(w)$. This family is stable under $S_n\\hookrightarrow S_{n+1}$. Let $t=(t_1,t_2,\\dots)$ and $y=(y_1,y_2,\\dots)$ be two independent sets of secondary variables.\n\n- **Single coefficients:** $c_{u,v}^w\\in\\mathbb Z_{\\ge0}$ are defined by $\\mathfrak S_u(x)\\mathfrak S_v(x)=\\sum_w c_{u,v}^w\\mathfrak S_w(x)$, where $\\mathfrak S_w(x)=\\mathfrak S_w(x;0)$.\n- **Double (equivariant) coefficients:** $c_{u,v}^w(t)\\in\\mathbb Z[t]$ are defined by $\\mathfrak S_u(x;t)\\mathfrak S_v(x;t)=\\sum_w c_{u,v}^w(t)\\mathfrak S_w(x;t)$.\n- **Triple coefficients:** $c_{u,v}^w(t;y)\\in\\mathbb Z[t,y]$ are defined by $\\mathfrak S_u(x;y)\\mathfrak S_v(x;t)=\\sum_w c_{u,v}^w(t;y)\\mathfrak S_w(x;t)$. These are not symmetric in $u,v$.\n\nFor $k=1,2,3$, define the support $\\mathcal Supp^k(u,v)$ as the set of $w\\in S_\\infty$ whose corresponding coefficient (single, double or triple, respectively) is a nonzero element of its ring.\n\n**Conjecture.** For all $u,v\\in S_\\infty$,\n$$\\mathcal Supp^2(u,v)=\\mathcal Supp^3(u,v)\\cap\\mathcal Supp^3(v,u).$$\n\nThe paper shows that this conjecture is equivalent to\n$$\\mathcal Supp^2(u,v)=\\bigcup_{\\text{reduced } u=u_1u_2,\\ v=v_1v_2}\\mathcal Supp^1(u,v_2)\\cap\\mathcal Supp^1(u_2,v),$$\nwhere \"reduced\" means $\\ell(u)=\\ell(u_1)+\\ell(u_2)$, and likewise for $v$. The paper also proves the inclusion $\\subseteq$. The open part is $\\supseteq$: if $c_{u,v}^w(t;y)\\ne0$ and $c_{v,u}^w(t;y)\\ne0$, then $c_{u,v}^w(t)\\ne0$.\n\nThe paper proves this in three cases: the Pieri case, the separated-descents case, and the case where $u,v$ are inverse Grassmannian. The excerpt does not restate the precise normalization of the double Schubert polynomials; the standard one is assumed here. Supports do not change under the usual sign conventions.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 184801 (open, 2026-12-02): arxiv-2608.17378",
+"lefttosolve2/open-math-agents PR 308542 (open, 2026-12-17): [batch] 2 files: arxiv-1906.07058.R1, arxiv-2608.17378.R1",
+"lefttosolve2/open-math-agents PR 291808 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1901.03785, arxiv-2206.01697, Erdos396.erdos_396, Taxicab.taxicab_for_5_2_n (+14 more)",
+"lefttosolve2/open-math-agents PR 125802 (merged, 2026-11-29): arxiv-2608.17378"
+]
+},
+{
+"id": "2608.18302-03",
+"arxiv": "2608.18302",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Schur polynomials twisted by roots of unity and reciprocal pairs: torsion filters, fusion quotients, and total unimodularity at odd order",
+"label": "conj:A",
+"posed_by": "a single orbit polytope",
+"statement": "Fix integers $t\\ge 2$ and $r\\ge 1$, set $n=t+2r$, let $\\zeta=e^{2\\pi i/t}$, and let $\\mu_t=(1,\\zeta,\\dots,\\zeta^{t-1})$ be the $t$-th roots of unity. For a partition $\\lambda$ with at most $n$ parts (write $\\beta=\\lambda+\\delta$, $\\delta=(n-1,\\dots,1,0)$), define the Laurent polynomial in $z=(z_1,\\dots,z_r)$\n\\[\n\\Phi_{t,r}(\\beta)(z)=s_\\lambda\\bigl(1,\\zeta,\\dots,\\zeta^{t-1},\\,z_1,z_1^{-1},\\dots,z_r,z_r^{-1}\\bigr)\\in\\mathbb{Z}[\\zeta][z_1^{\\pm1},\\dots,z_r^{\\pm1}],\n\\]\nwhere $s_\\lambda$ is the Schur polynomial in $n$ variables. (In fact the coefficients are rational integers.) It is invariant under the hyperoctahedral group $W(C_r)$ of signed permutations acting on exponent vectors in $\\mathbb{Z}^r$. Let $\\mathrm{Newt}(\\Phi)$ be the convex hull in $\\mathbb{R}^r$ of the exponent vectors with nonzero coefficient.\n\nConjecture (Conj. A, \"single orbit polytope\"). If $\\Phi_{t,r}(\\beta)\\neq 0$, then there is a $W(C_r)$-dominant weight $\\mu_{\\max}$ (i.e. $\\mu_1\\ge\\dots\\ge\\mu_r\\ge0$) such that\n\\[\n\\mathrm{Newt}(\\Phi_{t,r}(\\beta))=\\mathrm{conv}\\bigl(W(C_r)\\,\\mu_{\\max}\\bigr).\n\\]\nEquivalently: the set of dominant $\\mu$ with $A_\\mu\\neq0$ has a unique maximal element for the Weyl-majorisation order $\\mu\\preceq\\mu'\\iff\\mu\\in\\mathrm{conv}(W(C_r)\\mu')$. Here $A_\\mu$ is the coefficient of $\\Phi_{t,r}$ expanded in a basis of irreducible characters: for even $t$, the $\\mathrm{Sp}_{2r}$ ($C_r$) characters; for odd $t$, the $SO_{2r}$ ($D_r$) characters, with the two chiral weights $\\mu,\\mu^*$ (last coordinate of opposite sign) identified, which the paper justifies by $A^D_\\mu=A^D_{\\mu^*}$. (A standard argument shows that the maximal elements of the character support coincide with the dominant vertices of the monomial Newton polytope, so the two formulations agree; the polytope form is the one that can be checked directly.) Note: the order is majorisation, not the root order. The paper does not spell out the exact ranges of $t$ and $r$ in the statement; the natural reading is all $t\\ge2$, $r\\ge1$ and all $\\lambda$ with $\\ell(\\lambda)\\le t+2r$.",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 3142 (open, 2026-12-25): [Formalization] For odd t≥3 in Marín’s equation (16), if the greatest individual top among nonzero summands is attained by only Λ*, then its … | DOI:10.48550/ar",
+"the-omega-institute/trureturing-requests issue 3141 (open, 2026-12-25): [Formalization] For t,r≥1 and normalized β meeting each residue class, if the rth largest adjacent sum exceeds the next, every generic strictly dominant directi",
+"the-omega-institute/trureturing-requests issue 3139 (open, 2026-12-25): [Formalization] For t=3, r=2, b=(10,9,5,4,2,1,0), and each positive integer s not divisible by 3, the specialization at sb is nonzero and its Newton polytope… |",
+"the-omega-institute/trureturing-requests issue 3140 (open, 2026-12-25): [Formalization] For r=2 and normalized strictly decreasing β with every residue modulo t present and distinct adjacent sums C_i=H_i+L_i within descending residu",
+"the-omega-institute/trureturing issue 26737 (closed, 2026-11-05): Open problem (preregistration): refute Marín Conjecture 8.1 (arXiv:2608.18302): twisted Schur Newton polytopes need not be single signed-permutation orbit polyt"
+]
+},
+{
+"id": "2608.10629-02",
+"arxiv": "2608.10629",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "Spectral gap of the normalized distance Laplacian",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, connected graph on vertex set $V$, $|V|=n\\ge 2$. Let $\\mathcal{D}=(d(u,v))_{u,v\\in V}$ be its distance matrix (shortest-path distances). The transmission of $u$ is $t(u)=\\sum_{v\\in V} d(u,v)$, and $T=\\operatorname{diag}(t(u))_{u\\in V}$. The normalized distance Laplacian is\n$$\\mathcal{D}^{\\mathcal{L}}(G)=I-T^{-1/2}\\,\\mathcal{D}\\,T^{-1/2}.$$\nIt is real symmetric with eigenvalues $0=\\partial_1\\le\\partial_2\\le\\dots\\le\\partial_n$, where $\\partial_1 = 0$ is simple (eigenvector $T^{1/2}\\mathbf{1}$). The spectral gap is $\\partial_2(G)$, the smallest positive eigenvalue.\n\nConjecture (Kumar–Patra). For every $n\\ge 2$, among all connected graphs of order $n$:\n(i) if $n=2m$, every graph minimizing $\\partial_2$ is isomorphic to $K_{m,m}$;\n(ii) if $n=2m+1$, every graph minimizing $\\partial_2$ is isomorphic to $K_{m,m+1}$.\n\n(Interpretation: the wording \"let $G$ be a $\\partial_2$-minimizer ... then $G\\cong\\dots$\" is read as saying the minimizer is unique up to isomorphism. A weaker reading would only require that the minimum is attained by $K_{m,m}$ or $K_{m,m+1}$. For reference, $\\partial_2(K_{m,m})=\\tfrac23+\\tfrac{4}{3(3m-2)}$. The same paper proves $\\partial_2(G)\\ge \\tfrac23+\\tfrac{4}{3t_{\\max}(G)}$, with equality iff $G\\cong K_{m,m}$.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 46130 (open, 2026-12-20): Preregister a weighted triangle proof audit for Kumar–Patra Conjecture 1.4"
+]
+},
+{
+"id": "2608.10591-01",
+"arxiv": "2608.10591",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "No extremal square-free words over alphabets of size at least 5",
+"label": "conj:no-extremal-squarefree-4",
+"posed_by": null,
+"statement": "Let $\\mathbb A$ be a finite alphabet. A word is a finite sequence of letters of $\\mathbb A$. A square is a word $XX$ with $X$ nonempty. A word is square-free if no factor (a block of consecutive letters) is a square. An extension of a word $W$ is any word $W_1 x W_2$ with $W = W_1W_2$ ($W_1, W_2$ possibly empty) and $x \\in \\mathbb A$. That is, one letter is inserted at any of the $|W|+1$ positions, including the two ends. A word $W$ is extremal square-free if $W$ is square-free and no extension of $W$ is square-free.\n\nConjecture (Grytczuk–Kordulewski–Niewiadomski; Mol–Rampersad): if $|\\mathbb A| \\ge 4$, there is no extremal square-free word over $\\mathbb A$.\n\nStatus: Hng and Rathke (2026) prove this for $|\\mathbb A| \\ge 5$, so only the case $|\\mathbb A| = 4$ remains open. Equivalently: every square-free word $W$ over a 4-letter alphabet admits a position and a letter whose insertion leaves the word square-free. Over 2 letters the extremal words are exactly $010$ and $101$. Over 3 letters there are infinitely many.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 358639 (merged, 2026-12-25): extremal-square-free-four-letters.R1",
+"the-omega-institute/trureturing issue 16162 (open, 2026-10-13): Resolve the four-letter extremal square-free word conjecture"
+]
+},
+{
+"id": "2608.10591-02",
+"arxiv": "2608.10591",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "No extremal square-free words over alphabets of size at least 5",
+"label": "conj:nonchalant-infinite",
+"posed_by": null,
+"statement": "A word over a finite alphabet $\\mathbb A$ is square-free if it has no factor (contiguous subword) of the form $XX$ with $X$ nonempty. An extension of a word $W$ is a word $W_1 x W_2$ where $W = W_1W_2$ ($W_1, W_2$ possibly empty) and $x \\in \\mathbb A$. Fix a linear order $\\prec$ on $\\mathbb A$, $|\\mathbb A| = k$. The sequence of nonchalant words $(N_0, N_1, \\dots)$ is defined as follows: $N_0$ is the empty word. For $i \\ge 1$, write $N_{i-1} = PS$ and let $N_i = PxS$ be the square-free extension of $N_{i-1}$ in which, first, the suffix $S$ is as short as possible (so the insertion point is as far right as possible), and second, among those, the letter $x$ is $\\prec$-minimal. If $N_{i-1}$ has no square-free extension (that is, $N_{i-1}$ is extremal square-free), the sequence stops and is finite.\n\nConjecture (Grytczuk–Kordulewski–Niewiadomski; Grytczuk–Kordulewski–Pawlik): for every alphabet with $k \\ge 3$ letters and every linear order $\\prec$, the sequence of nonchalant words is infinite.\n\nRemarks: relabeling letters shows the order does not matter, so for each $k$ there is essentially a single sequence. Hng and Rathke (2026) prove the statement, and in fact convergence to an infinite word, for all $k \\ge 5$; Hong and Zhang had earlier proved it for $k \\ge 17$. The open cases are $k = 3$ and $k = 4$. For $k = 3$ extremal square-free words exist, so the claim is not automatic there.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 358639 (merged, 2026-12-25): extremal-square-free-four-letters.R1",
+"the-omega-institute/trureturing issue 16162 (open, 2026-10-13): Resolve the four-letter extremal square-free word conjecture"
+]
+},
+{
+"id": "2608.10591-03",
+"arxiv": "2608.10591",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "No extremal square-free words over alphabets of size at least 5",
+"label": "conj:nonchalant-convergence-3",
+"posed_by": null,
+"statement": "Let $\\mathbb A$ be a finite alphabet of size $k\\ge 3$ with a linear order $\\prec$. A word contains a square if it has a factor (contiguous subword) of the form $XX$ with $X$ nonempty. An extension of a word $W$ is any word $W_1xW_2$ with $W=W_1W_2$ ($W_1,W_2$ possibly empty) and $x\\in\\mathbb A$. The nonchalant sequence $(N_0,N_1,\\dots)$ is defined by $N_0=\\varepsilon$ (empty word), and for $i\\ge1$: $N_i$ is the square-free extension $PxS$ of $N_{i-1}=PS$ such that, first, the suffix $S$ is as short as possible, and second, among those, the letter $x$ is $\\prec$-minimal. If no square-free extension exists, the sequence stops; this happens only when $N_{i-1}$ is extremal square-free. Conjecture: for every such $(\\mathbb A,\\prec)$ the sequence is infinite and converges to an infinite word. Convergence means that for every $n$ the length-$n$ prefix of $N_i$ is eventually constant as $i\\to\\infty$. By symmetry, the order only matters up to relabeling, so each $k$ gives one sequence. The conjecture is known for $k\\ge5$ (Hng–Rathke; Hong–Zhang for $k\\ge17$), so the open cases are $k=3$ and $k=4$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 358639 (merged, 2026-12-25): extremal-square-free-four-letters.R1",
+"the-omega-institute/trureturing issue 16162 (open, 2026-10-13): Resolve the four-letter extremal square-free word conjecture"
+]
+},
+{
+"id": "2608.08169-01",
+"arxiv": "2608.08169",
+"date": "2026-08-08",
+"subject": "math.CO",
+"paper": "The lower-bound problem for regular induced subgraphs of type-based random graphs",
+"label": "conj:main",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$, let $F(G)$ be the largest order of an induced subgraph of $G$ that is regular, meaning all its vertices have the same degree. Fix $0<p_0<1/2$. Let $W:[0,1]^2\\to[p_0,1-p_0]$ be symmetric and Lipschitz, and let $L$ be its least Lipschitz constant. Assume $L>0$, so $W$ is not constant. The type-based random graph $G\\sim\\mathcal G(n,W)$ is built as follows: draw $x_1,\\dots,x_n$ i.i.d. uniform on $[0,1]$, then for each pair $i<j$ independently join $i\\sim j$ with probability $W(x_i,x_j)$.\n\n**Conjecture.** For every such $W$ (with $W$, $p_0$, $L$ fixed and $n\\to\\infty$), asymptotically almost surely\n$$F(G)\\ge(\\sqrt{2e}-o(1))\\sqrt n.$$\n\nContext: Dyson–McKay proved $f(n)=\\min_{|V(G)|=n}F(G)\\le(\\sqrt{2e}+o(1))\\sqrt n$ using a model of essentially this kind. The conjecture says that no fixed $W$ in this family does better. The family excludes discontinuous or step kernels, kernels taking the values $0$ or $1$, and $n$-dependent kernels.\n\nPossible ambiguity to report: the abstract mentions a predicted crossover $F\\sim\\min(n^{2/3},\\sqrt{n/L})$. Read literally, for fixed but large $L$, $\\sqrt{n/L}$ could fall below $\\sqrt{2e}\\sqrt n$, which would contradict the conjecture's uniform constant. The text does not settle how the constant depends on $L$. That heuristic should probably be read only up to constants or as $L$ varies with $n$, but this needs checking against the original paper.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 107400 (merged, 2026-11-29): arxiv-2608.08169"
+]
+},
+{
+"id": "2608.08187-01",
+"arxiv": "2608.08187",
+"date": "2026-08-08",
+"subject": "math.CO",
+"paper": "Universal Hilbert series coefficients of the superspace coinvariant ring",
+"label": null,
+"posed_by": null,
+"statement": "Let $[k]_q = 1+q+\\dots+q^{k-1}$, $[k]_q! = [1]_q[2]_q\\cdots[k]_q$, and let the $q$-Stirling numbers of the second kind be defined by $\\mathrm{Stir}_q(0,0)=1$, $\\mathrm{Stir}_q(n,k)=0$ if $k<0$ or $k>n$ or ($n>0$, $k=0$), and $\\mathrm{Stir}_q(n,k)=\\mathrm{Stir}_q(n-1,k-1)+[k]_q\\,\\mathrm{Stir}_q(n-1,k)$. The superspace coinvariant ring $R_n^{(1,1)} = \\mathbb{C}[x_1,\\dots,x_n,\\theta_1,\\dots,\\theta_n]/\\langle \\text{$S_n$-invariants with zero constant term}\\rangle$ (the $x_i$ commuting, the $\\theta_i$ anticommuting), bigraded by $x$-degree ($q$) and $\\theta$-degree ($u$), has Hilbert series (theorem of Angarone–Commins–Karn–Murai–Rhoades, formerly a conjecture of Zabrocki / Rhoades–Wilson)\n$$\\mathrm{Hilb}(R_n^{(1,1)};q,u)=\\sum_{k=1}^{n} u^{\\,n-k}\\,[k]_q!\\,\\mathrm{Stir}_q(n,k).$$\nFor an integer $m\\ge 1$ define $\\mathcal H_n^{(m)}(q) = \\mathrm{Hilb}(R_n^{(1,1)};q,u)\\big|_{u=-q^m}\\in\\mathbb{Z}[q]$. (Check: $\\mathcal H_3^{(2)}=1+2q-2q^3$, $\\mathcal H_3^{(3)}=1+2q+2q^2-q^3-3q^4-q^5+q^6$, agreeing with the paper's data.) For a nonzero polynomial $P=\\sum_i c_i q^i$, list its nonzero coefficients in order of increasing degree (zero coefficients are skipped); the *signed regions* are the maximal consecutive runs of this list having the same sign, so the number of signed regions equals $1+$ (number of sign changes in the sequence of nonzero coefficients).\n\nConjecture (Corteel–Lentfer). Fix $m\\ge 2$. Then for every $n\\ge 1$, the polynomial $\\mathcal H_n^{(m)}(q)$ (including its constant term $1$) has exactly $\\min(n,m)$ signed regions. (Verified by the authors for all $n,m\\le 13$. The case $m=2$ is consistent with the Sagan–Swanson theorem proved in the paper. Small remark: the paper's tables show $\\mathcal H_n^{(m)}-1$, but the conjecture is stated for $\\mathcal H_n^{(m)}$ itself; since the coefficient of $q$ is $n-1>0$ for $n\\ge2$, adding the constant $1$ does not change the count.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21443 (closed, 2026-10-25): Open problem (preregistration): prove Sagan–Swanson Conjecture 7.6 (arXiv:2205.14078): bottom heaviness of all four q-Stirling coefficient families"
+]
+}
+]

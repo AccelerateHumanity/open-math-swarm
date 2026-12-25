@@ -1,0 +1,417 @@
+[
+{
+"id": "2611.01282-01",
+"arxiv": "2611.01282",
+"date": "2026-10-31",
+"subject": "math.NT",
+"paper": "Small-LCM Distinct Covering Systems via Segmented Local Search",
+"label": "conj:minimal-lcm",
+"posed_by": null,
+"statement": "A \\emph{distinct covering system} is a finite family of congruences $x\\equiv a_i \\pmod{d_i}$, $i=1,\\dots,k$, with $a_i\\in\\mathbb Z$, pairwise distinct moduli $1<d_1<d_2<\\dots<d_k$, such that every integer satisfies at least one congruence. Its minimum modulus is $d_1$ and its LCM is $L=\\operatorname{lcm}(d_1,\\dots,d_k)$; covering $\\mathbb Z$ is equivalent to covering $\\{0,\\dots,L-1\\}$. For $m\\ge2$ let $L_{\\min}(m)$ be the minimum LCM over all distinct covering systems with minimum modulus exactly $m$ ($\\infty$ if none exists). (Since a system with minimum modulus $>m$ is not counted, but deleting nothing changes the minimum, note that $L_{\\min}$ is defined with minimum modulus equal to $m$; a system with all moduli $\\ge m$ and some modulus $=m$ is the relevant object. Systems with all moduli $\\ge m$ but minimum $>m$ could be augmented by adding the modulus $m$ only if $m\\mid L$ keeps the LCM; this subtlety does not affect the conjectured values as stated.) Known: $L_{\\min}(2)=12$, $L_{\\min}(3)=120$, $L_{\\min}(4)=360$, $L_{\\min}(5)=1440$, $L_{\\min}(6)=5040$, $L_{\\min}(7)=10080$. Explicit constructions give $L_{\\min}(8)\\le 20160$, $L_{\\min}(9)\\le 75600$, $L_{\\min}(10)\\le 302400$, $L_{\\min}(11)\\le 3326400$.\n\\textbf{Conjecture.} $L_{\\min}(8)=20160,\\ L_{\\min}(9)=75600,\\ L_{\\min}(10)=302400,\\ L_{\\min}(11)=3326400$.\nEquivalently: for each $m\\in\\{8,9,10,11\\}$ there is no distinct covering system with minimum modulus $m$ and LCM strictly smaller than the stated value. (For $m=8$ the author reports that exclusion computations leave only $L=10080$ and $L=15120$ unresolved.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 313441 (open, 2026-12-18): arxiv-2611.01282.R1.H4",
+"lefttosolve2/open-math-agents PR 313389 (open, 2026-12-18): arxiv-2611.01282.R1.H3",
+"lefttosolve2/open-math-agents PR 319557 (open, 2026-12-19): [batch] 27 files: arxiv-2611.01282.R1.H1, arxiv-2611.01282.R1.H2, Erdos114.erdos_114.R1.H2.R1.H4.R2.H4.R1.H1.R1.H2.R1.H3.R1.H2.R1.H1.R1.H3.R1.H2, Erdos1178.erdo",
+"lefttosolve2/open-math-agents issue 340833 (open, 2026-12-23): Review: arxiv-2412.18558 — The 4-to-3 face coloring identity is Theorem 2.1 of the source paper, already proved there",
+"lefttosolve2/open-math-agents PR 287680 (merged, 2026-12-13): arxiv-2611.01282.R1",
+"lefttosolve2/open-math-agents PR 299697 (merged, 2026-12-15): arxiv-2611.01282.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Small-LCM Distinct Covering Systems via Segmented Local Search (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/16381"
+]
+},
+{
+"id": "2610.41843-01",
+"arxiv": "2610.41843",
+"date": "2026-10-30",
+"subject": "math.NT",
+"paper": "A conjecture on Galois groups and large fields",
+"label": "main-conj",
+"posed_by": null,
+"statement": "Let $p$ be a prime number (unrelated to $\\operatorname{char} K$, which may be $0$, $p$, or any other prime). Let $K$ be a field and $\\operatorname{Gal}(K)=\\operatorname{Gal}(K^{\\mathrm{sep}}/K)$ its absolute Galois group. Say that $\\operatorname{Gal}(K)$ is *prime-to-$p$* if for every finite Galois extension $L/K$ the degree $[L:K]$ is not divisible by $p$ (equivalently, $p$ does not divide the order of any finite continuous quotient of $\\operatorname{Gal}(K)$). Recall that $K$ is *large* (= ample, in the sense of Pop) if every smooth algebraic curve $C$ over $K$ with $C(K)\\neq\\varnothing$ has infinitely many $K$-rational points; equivalently, for every smooth geometrically integral $K$-variety $V$ with $V(K)\\neq\\varnothing$, $V(K)$ is Zariski dense in $V$.\n\n**Conjecture.** If $\\operatorname{Gal}(K)$ is prime-to-$p$ for some prime $p$, then $K$ is large.\n\n(Known evidence from the same paper: for perfect $K$ with $\\operatorname{Gal}(K)$ prime-to-$p$, abelian varieties have Zariski-dense $K$-points, and pointed smooth projective curves of genus $g<7-p$ have infinitely many $K$-points. The complementary statement for pro-$p$ $\\operatorname{Gal}(K)$ is a theorem of Jarden.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 38483 (merged, 2026-11-28): arxiv-2610.41843",
+"BoundlessResearch/OpenProblems PR 9 (merged, 2026-12-20): proposal(MATH-AL-ALGB-0103): If a prime $p$ divides the degree of no finite Galois extension of a field $K$, is $K$ large in the sense of Pop?",
+"google-deepmind/formal-conjectures PR 9826 (merged, 2026-12-09): feat(Arxiv/2610.41843): Johnson conjecture on Galois groups and large fields",
+"google-deepmind/formal-conjectures issue 9825 (closed, 2026-12-09): Formalise Johnson's conjecture that fields with Galois group prime to p are large (arXiv:2610.41843)",
+"bguanmath/ArXiv_MathNT issue 440 (open, 2026-11-02): Latest Papers - November 03, 2026"
+],
+"trackers": [
+"qed.bot: Galois groups prime to $p$ and large fields https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.41843/GaloisGroupsAndLargeFields.lean"
+]
+},
+{
+"id": "2610.35027-01",
+"arxiv": "2610.35027",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "On almost perfect additive complements",
+"label": "conj:almost_perfect_gap",
+"posed_by": null,
+"statement": "Let $A,B\\subseteq\\mathbb{Z}_{\\ge 0}$ and $A(x)=\\#\\{a\\in A:0\\le a\\le x\\}$, $B(x)=\\#\\{b\\in B:0\\le b\\le x\\}$.\n- $A,B$ are *infinite* if both sets are infinite.\n- $A,B$ are *additive complements* if every sufficiently large integer $n$ can be written as $n=a+b$ with $a\\in A$, $b\\in B$.\n- Additive complements $A,B$ are *almost perfect* if $A(x)B(x)-x\\not\\to\\infty$ as $x\\to\\infty$, i.e. $\\liminf_{x\\to\\infty}(A(x)B(x)-x)<\\infty$.\n\nKnown results:\n1. (Theorem in the source paper, Chen's conjecture) For infinite almost perfect additive complements, $\\limsup_{x\\to\\infty}A(x)B(x)/x\\in[3/2,2]$.\n2. (Bárány–Fang–Sándor) For infinite perfect additive complements (every $n\\ge 0$ has exactly one representation $n=a+b$), $\\limsup_{x\\to\\infty}A(x)B(x)/x\\in\\{3/2\\}\\cup[8/5,2]$.\n\n**Conjecture.** If $A,B$ are infinite almost perfect additive complements, then\n$$\\limsup_{x\\to\\infty}\\frac{A(x)B(x)}{x}\\in\\Big\\{\\frac32\\Big\\}\\cup\\Big[\\frac85,2\\Big].$$\nEquivalently, no pair of infinite almost perfect additive complements has $\\limsup_{x\\to\\infty}A(x)B(x)/x$ in the open interval $(3/2,8/5)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 110999 (open, 2026-11-29): Review: arxiv-2610.35027 — `main` is the theorem proved in the source itself (and by Zhang, arXiv:2610.29963), not an open problem",
+"lefttosolve2/open-math-agents PR 300905 (open, 2026-12-16): [batch] 24 files: arxiv-2005.08162, arxiv-2311.01750, arxiv-2404.05963, arxiv-2610.35027, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R",
+"lefttosolve2/open-math-agents PR 57061 (merged, 2026-11-29): arxiv-2610.35027",
+"lefttosolve2/open-math-agents PR 57070 (merged, 2026-11-29): arxiv-2610.35027",
+"lefttosolve2/open-math-agents PR 9156 (merged, 2026-11-27): Erdos785.erdos_785.variants.chen_conjecture",
+"1337isnot1337/solved-conjectures issue 1490 (closed, 2026-12-11): Van Doorn–Liu–Tang’s eventual uniqueness question for additive complements"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: On almost perfect additive complements (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/57070"
+]
+},
+{
+"id": "2610.25661-01",
+"arxiv": "2610.25661",
+"date": "2026-10-19",
+"subject": "math.NT",
+"paper": "The factorial separation conjecture",
+"label": "conj:fsc",
+"posed_by": null,
+"statement": "**Factorial Separation Conjecture (FSC).** For every integer $n\\ge 8$ and all integers $m\\ge 2$, $k\\ge 2$,\n$$|n! - m^k| > n.$$\nEquivalently, define $\\Delta(n)=\\min_{m,k\\ge 2}|n!-m^k|$ (the distance from $n!$ to the nearest nontrivial perfect power). Then $\\Delta(n)\\ge n+1$ for all $n\\ge 8$. Put another way: for every $n\\ge 8$ and every integer $a$ with $|a|\\le n$, $n!+a$ is not a perfect power $m^k$ with $m,k\\ge 2$.\n\nRemarks: the bound $n\\ge 8$ cannot be lowered, because $7!+1=71^2$. FSC implies the Brocard–Ramanujan conjecture ($n!+1=m^2$ has only the solutions $n=4,5,7$). According to the source paper, the following cases are already proved unconditionally: $3\\mid k$; $k$ even with $k\\ge 4$; any $k\\ge 2$ when the largest prime factor of $m$ satisfies $P^+(m)\\le n+2$; and, for $5\\mid k$, the range $8\\le n\\le 1100$ plus all sufficiently large $n$ (with an effective threshold that has not been computed). The full case $5\\mid k$ is proved under GRH. The remaining open cases are essentially $k=2$ (which contains Brocard's problem) and prime exponents $k\\ge 7$ (and $k=5$ unconditionally in the intermediate range).",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9795 (merged, 2026-12-09): feat(Arxiv/2610.25661): factorial separation conjecture",
+"google-deepmind/formal-conjectures issue 9793 (closed, 2026-12-09): Formalise the factorial separation conjecture (arXiv:2610.25661)",
+"lefttosolve2/open-math-agents PR 352382 (merged, 2026-12-24): factorial-separation-from-perfect-powers.R1"
+],
+"trackers": [
+"qed.bot: The factorial separation conjecture https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.25661/FactorialSeparation.lean"
+]
+},
+{
+"id": "2609.31330-01",
+"arxiv": "2609.31330",
+"date": "2026-09-25",
+"subject": "math.NT",
+"paper": "Experiments on $3$-isogeny Selmer groups of elliptic curves with a $3$-torsion point",
+"label": "conj:intro",
+"posed_by": null,
+"statement": "Let $\\mathcal{E}$ be the family of elliptic curves over $\\mathbb{Q}$ with a rational point of order $3$. Each $E\\in\\mathcal{E}$ has a unique normalised model $E_{A,B}\\colon y^2+Axy+By=x^3$ with $A,B\\in\\mathbb{Z}$, $B>0$, and $p^3\\nmid B$ for every prime $p\\mid A$. The $3$-torsion point $(0,0)$ generates the kernel of a $3$-isogeny $\\phi\\colon E_{A,B}\\to E'_{A,B}$, with dual isogeny $\\hat\\phi\\colon E'\\to E$. Define the height $H(E_{A,B})=\\max\\{|A|^3,B\\}$. The global Selmer ratio is $c(\\phi,E)=\\prod_{v\\le\\infty}c_v(\\phi,E)$, where $c_v(\\phi,E)=\\#\\operatorname{coker}(E(\\mathbb{Q}_v)\\xrightarrow{\\phi}E'(\\mathbb{Q}_v))/\\#\\ker(E(\\mathbb{Q}_v)\\xrightarrow{\\phi}E'(\\mathbb{Q}_v))$. By Greenberg–Wiles, $\\dim_{\\mathbb{F}_3}\\mathrm{Sel}_\\phi(E)-\\dim_{\\mathbb{F}_3}\\mathrm{Sel}_{\\hat\\phi}(E')=t-1$ when $c(\\phi,E)=3^{t-2}$.\n\nConjecture. Fix $t\\in\\mathbb{Z}$. Let $\\mathcal{E}_t=\\{E\\in\\mathcal{E}: c(\\phi,E)=3^{t-2}\\}$ and $\\mathcal{E}_t(X)=\\{E\\in\\mathcal{E}_t: H(E)\\le X\\}$. Then for every integer $d\\ge\\max(0,-t)$,\n$$\\lim_{X\\to\\infty}\\frac{\\#\\{E\\in\\mathcal{E}_t(X):\\dim_{\\mathbb{F}_3}\\mathrm{Sel}_{\\hat\\phi}(E')=d+1\\}}{\\#\\mathcal{E}_t(X)}=P_t(d),$$\nwhere $P_t(d)=\\lim_{m\\to\\infty}\\Pr[\\text{a uniformly random }(m+t)\\times m\\text{ matrix over }\\mathbb{F}_3\\text{ has nullity }d]$, explicitly $P_t(d)=3^{-d(d+t)}\\dfrac{\\prod_{i\\ge1}(1-3^{-i})}{\\prod_{i=1}^{d}(1-3^{-i})\\prod_{i=1}^{d+t}(1-3^{-i})}$.\n\nRemarks/ambiguities: the \"+1\" accounts for the class of the torsion point $(0,0)$, which is nonzero in $\\mathrm{Sel}_{\\hat\\phi}(E')$ only when $B$ is not a cube; curves with $B$ a cube are presumably of density zero but the statement does not exclude them explicitly. It is implicitly assumed that $\\mathcal{E}_t$ is infinite (nonempty for all large $X$) for each fixed $t$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 150492 (open, 2026-11-30): arxiv-2609.31330",
+"lefttosolve2/open-math-agents issue 266743 (open, 2026-12-12): Review: arxiv-2609.31330 — Formalizes textbook Lemma 3.5 instead of Selmer-group conjectures in arXiv:2609.31330",
+"lefttosolve2/open-math-agents PR 245061 (closed, 2026-12-10): arxiv-2609.31330",
+"lefttosolve2/open-math-agents PR 245542 (merged, 2026-12-10): arxiv-2609.31330",
+"lefttosolve2/open-math-agents PR 148706 (merged, 2026-11-30): arxiv-2609.31330"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Experiments on $3$-isogeny Selmer groups of elliptic curves with a $3$-torsion point (2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/245542"
+]
+},
+{
+"id": "2609.31489-01",
+"arxiv": "2609.31489",
+"date": "2026-09-25",
+"subject": "math.NT",
+"paper": "Further Results on Sum-Freedom of Binary and $q$-ary Functions",
+"label": "C4.10",
+"posed_by": null,
+"statement": "Let $n\\ge 1$ and $q=2^n$. A function $f:\\mathbb F_{2^n}\\to\\mathbb F_{2^n}$ is called \\emph{$k$th order sum-free} (Carlet) if $\\sum_{a\\in A} f(a)\\neq 0$ for every $k$-dimensional affine $\\mathbb F_2$-subspace $A\\subseteq\\mathbb F_{2^n}$. Here $k=2$ is the same as being APN. For odd $n=2m+1$, the \\emph{Welch function} is $W_n(X)=X^{2^m+3}$.\n\n\\textbf{Conjecture.} For every odd $n=2m+1\\ge 7$, $W_n$ is not 3rd order sum-free. That is, there is a 3-dimensional affine $\\mathbb F_2$-subspace $A\\subseteq\\mathbb F_{2^n}$ with $\\sum_{a\\in A}a^{2^m+3}=0$.\n\nEquivalent form (proved in the paper): let\n$$g(X,Y)=Y^{2^m}(X^2+X)+Y^2(X^{2^m}+X)+Y(X^{2^m}+X^2).$$\nThe conjecture holds for $n$ iff there are $x\\in\\mathbb F_{2^n}\\setminus\\mathbb F_2$ and $y\\in\\mathbb F_{2^n}\\setminus\\langle 1,x\\rangle_{\\mathbb F_2}$ with $g(x,y)=0$. For fixed $x$, the map $L_x(y)=g(x,y)$ is $\\mathbb F_2$-linear and its kernel always contains $\\langle1,x\\rangle$. So the condition is that $\\dim_{\\mathbb F_2}\\ker L_x\\ge 3$ for some $x\\notin\\mathbb F_2$. In terms of the Dickson matrix, this is $\\deg\\gcd(\\det D^*(X),X^{2^n}+X)>2$, where $D^*$ is the leading $(n-2)\\times(n-2)$ principal submatrix of the Dickson matrix of $L_X$.\n\nThe authors checked it for $n=7,9,\\dots,15$: the gcd degrees are 44, 134, 464, 2186, 7988. For $n=5$ it fails, since $W_5$ is 3rd order sum-free.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 180377 (merged, 2026-12-02): arxiv-2609.31489",
+"anaxia-research/eConjectureWelchSumFree PR 1 (merged, 2026-10-09): The Welch function is not third-order sum-free: paper, checks and Lean proofs",
+"the-omega-institute/trureturing issue 14810 (closed, 2026-10-09): Preregister: answer Hou–Zhao's question (arXiv:2609.31489 §4.2): the dimension of C_s(f) depends on the sum-free function f",
+"the-omega-institute/trureturing PR 14846 (merged, 2026-10-09): Answer Hou–Zhao §4.2 negatively: the dimension of a sum-free function code depends on the function (arXiv:2609.31489)",
+"the-omega-institute/trureturing PR 15126 (merged, 2026-10-10): Refute Hou–Zhao original sum-free code minimum-weight independence",
+"the-omega-institute/trureturing issue 15094 (closed, 2026-10-10): Preregister Hou–Zhao original code minimum-weight independence refutation"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Further Results on Sum-Freedom of Binary and $q$-ary Functions (2026-12-05) https://github.com/lefttosolve2/open-math-agents/pull/180377",
+"Left to Solve, settled elsewhere: Proved: Hu showed that the Welch function is not third-order sum-free, confirming the Hou-Zhao conjecture. https://arxiv.org/abs/2610.15694"
+]
+},
+{
+"id": "2609.11072-01",
+"arxiv": "2609.11072",
+"date": "2026-09-10",
+"subject": "math.NT",
+"paper": "Rational Approximations for Reciprocals of Multiple Zeta Values and Trivariate Cauchy Numbers",
+"label": "conj:Trivar",
+"posed_by": null,
+"statement": "For a composition $\\mathbf k=(k_1,\\dots,k_d)\\in\\mathbb N^d$ (all $k_i\\ge1$, depth $d=\\mathrm{dep}(\\mathbf k)$) let\n$$\\mathrm{Li}_{\\mathbf k}(x)=\\sum_{n_1>n_2>\\dots>n_d>0}\\frac{x^{n_1}}{n_1^{k_1}\\cdots n_d^{k_d}},\\qquad |x|<1 .$$\nSince $\\mathrm{Li}_{\\mathbf k}(x)=x^d\\big/\\prod_{m=1}^d (d+1-m)^{k_m}+O(x^{d+1})$, the function $x^d/\\mathrm{Li}_{\\mathbf k}(x)$ is analytic at $0$. For integers $j\\ge0$, $\\ell\\ge1$ define rational numbers $C_n^{j;\\mathbf k;\\ell}$ by\n$$\\frac{1}{(1-x)^j}\\left(\\frac{x^{d}}{\\mathrm{Li}_{\\mathbf k}(x)}\\right)^{\\ell}=\\sum_{n\\ge0}C_n^{j;\\mathbf k;\\ell}x^n,\\qquad C_0^{j;\\mathbf k;\\ell}=\\Big(\\prod_{m=1}^d(d+1-m)^{k_m}\\Big)^{\\ell}.$$\n(For $\\mathbf k=(1)$: $G_n^{(\\ell)}=(-1)^nC_n^{0;1;\\ell}$ are the higher-order Gregory coefficients and $N_n^{j,\\ell}=(-1)^nC_n^{j;1;\\ell}$ higher-order Nörlund-type numbers.)\n\nConjecture. For all integers $j\\ge1$, $\\ell\\ge1$ and every composition $\\mathbf k$ (admissible or not):\n(i) $C_n^{0;\\mathbf k;\\ell}<0$ for all sufficiently large $n$;\n(ii) $C_n^{j;\\mathbf k;\\ell}>0$ for all sufficiently large $n$.\n(iii) If moreover $\\mathbf k$ is admissible ($k_1\\ge2$), with $\\zeta(\\mathbf k)=\\mathrm{Li}_{\\mathbf k}(1)$, then\n$$C_n^{j;\\mathbf k;\\ell}>\\binom{n+j-1}{n}\\,\\zeta(\\mathbf k)^{-\\ell}\\quad\\text{for all sufficiently large }n.$$\nEquivalently, $-(x^d/\\mathrm{Li}_{\\mathbf k}(x))^\\ell$ and $(1-x)^{-j}(x^d/\\mathrm{Li}_{\\mathbf k}(x))^\\ell$ have eventually positive Maclaurin coefficients. (The threshold for \"sufficiently large\" may depend on $j,\\ell,\\mathbf k$.) The paper proves the cases $\\mathbf k=(1,\\dots,1)$, depth 1 and depth 2; the general case (depth $\\ge3$, not all ones) is open.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 300099 (open, 2026-12-15): Review: arxiv-2609.11072 — Conjecture 1.3 was already proved in full in a public Lean repository on 3 November 2026",
+"lefttosolve2/open-math-agents PR 240958 (closed, 2026-12-09): arxiv-2609.11072",
+"lefttosolve2/open-math-agents PR 239052 (merged, 2026-12-09): proof: arxiv-2609.11072",
+"lefttosolve2/open-math-agents PR 256023 (merged, 2026-12-11): [arxiv-2609.11072.R1.H1]",
+"lefttosolve2/open-math-agents PR 252101 (merged, 2026-12-11): [arxiv-2609.11072.R1.H2]",
+"lefttosolve2/open-math-agents PR 49302 (merged, 2026-11-29): arxiv-2609.11072"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Rational Approximations for Reciprocals of Multiple Zeta Values and Trivariate Cauchy Numbers (2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/239052"
+]
+},
+{
+"id": "2609.10148-02",
+"arxiv": "2609.10148",
+"date": "2026-09-09",
+"subject": "math.NT",
+"paper": "Inverse theorems and non-arithmetic critical pairs for restricted sumsets in $\\mathbb{Z}_p$",
+"label": "conj:B",
+"posed_by": null,
+"statement": "Let $p$ be an odd prime and $A,B\\subseteq\\mathbb{Z}_p$ nonempty with $|A|=k$, $|B|=l$. The restricted sumset is $A\\,\\widehat{+}\\,B=\\{a+b: a\\in A,\\ b\\in B,\\ a\\ne b\\}$. By Alon–Nathanson–Ruzsa, if $k\\ne l$ then $|A\\,\\widehat{+}\\,B|\\ge\\min\\{p,k+l-2\\}$; the pair $(A,B)$ is called critical if equality holds. Under the hypotheses below, $k+l\\le p-2$, so critical means $|A\\,\\widehat{+}\\,B|=k+l-2$.\n\nConjecture. Suppose $l\\ge3$, $k\\ge l+3$ and $k+2l\\le p+1$. If $(A,B)$ is critical, then there exist $a_0,d\\in\\mathbb{Z}_p$ with $d\\ne0$ such that $A=\\{a_0,a_0+d,\\dots,a_0+(k-1)d\\}$, and $B$ is either $\\{a_0,\\dots,a_0+(l-1)d\\}$ (the first $l$ terms of $A$) or $\\{a_0+(k-l)d,\\dots,a_0+(k-1)d\\}$ (the last $l$ terms of $A$).\n\nEquivalent forms proved in the paper for the same class: every such critical pair has $|A+B|=k+l-1$; equivalently, no such critical pair has $k+l\\le|A+B|\\le p-1$. The paper proves the conjecture when $|A+B|=k+l-1$. It also shows the bound $k+2l\\le p+1$ cannot be relaxed to $p+2$. Note: the definition of \"critical\" is inferred from the abstract (equality in the ANR bound), and the role of the side conditions $l\\ge3$, $k\\ge l+3$ is not explained in the excerpt.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 173918 (closed, 2026-12-01): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 34533 (closed, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 30548 (merged, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 27874 (merged, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 186704 (merged, 2026-12-03): [batch] Shorten five finite counterexample proofs",
+"lefttosolve2/open-math-agents PR 182341 (merged, 2026-12-02): [batch] 1 files: arxiv-2609.10148"
+],
+"trackers": [
+"Left to Solve: disproof, outcome known: Inverse theorems and non-arithmetic critical pairs for restricted sumsets in $\\mathbb{Z}_p$ (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/30548"
+]
+},
+{
+"id": "2609.10148-03",
+"arxiv": "2609.10148",
+"date": "2026-09-09",
+"subject": "math.NT",
+"paper": "Inverse theorems and non-arithmetic critical pairs for restricted sumsets in $\\mathbb{Z}_p$",
+"label": "conj:dichotomy",
+"posed_by": "dichotomy",
+"statement": "Let $p$ be a prime and $\\mathbb{Z}_p=\\mathbb{Z}/p\\mathbb{Z}$. For nonempty $A,B\\subseteq\\mathbb{Z}_p$ define the restricted sumset $A\\,\\widehat{+}\\,B=\\{a+b: a\\in A,\\ b\\in B,\\ a\\neq b\\}$ and the ordinary sumset $A+B=\\{a+b:a\\in A,\\ b\\in B\\}$. Let $|A|=k$, $|B|=l$ with $k\\neq l$. By Alon–Nathanson–Ruzsa, $|A\\,\\widehat{+}\\,B|\\ge\\min\\{p,k+l-2\\}$. The ordered pair $(A,B)$ is called a critical pair if equality holds; when $k+l\\le p$ this means $|A\\,\\widehat{+}\\,B|=k+l-2$. (This definition is reconstructed: the source excerpt does not state it, and it should be checked against the paper.)\n\nConjecture (dichotomy). Let $(A,B)$ be a critical pair in $\\mathbb{Z}_p$ with $|A|=k$, $|B|=l$, where $l\\ge 3$, $k\\ge l+3$ and $k+l\\le p$. Then\n$$|A+B|\\in\\{k+l-1,\\ p\\}.$$\n(By Cauchy–Davenport, $|A+B|\\ge k+l-1$. So the claim is that no critical pair in this range satisfies $k+l\\le|A+B|\\le p-1$. The value $|A+B|=p-1$ is included in what must be excluded.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 173918 (closed, 2026-12-01): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 34533 (closed, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 30548 (merged, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 27874 (merged, 2026-11-28): arxiv-2609.10148",
+"lefttosolve2/open-math-agents PR 186704 (merged, 2026-12-03): [batch] Shorten five finite counterexample proofs",
+"lefttosolve2/open-math-agents PR 182341 (merged, 2026-12-02): [batch] 1 files: arxiv-2609.10148"
+],
+"trackers": [
+"Left to Solve: disproof, outcome known: Inverse theorems and non-arithmetic critical pairs for restricted sumsets in $\\mathbb{Z}_p$ (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/30548"
+]
+},
+{
+"id": "2609.04980-02",
+"arxiv": "2609.04980",
+"date": "2026-09-04",
+"subject": "math.NT",
+"paper": "On the Divisibility Relation $σ(n)\\midσ(n+h)$ and a Generalized Erdős--Sierpiński Conjecture",
+"label": "conj:V1",
+"posed_by": null,
+"statement": "Let $\\sigma(n)=\\sum_{d\\mid n} d$ be the sum-of-divisors function and $I(n)=\\sigma(n)/n$ the abundancy index. Define $\\mathcal V_1=\\{v\\ge 2:\\ I(v)/I(v+1)\\in\\mathbb N\\}$, where $\\mathbb N=\\{1,2,3,\\dots\\}$. (The source gives this set only through the stated equivalence, and its exact definition is in a section not quoted here. We take the equivalent form as the definition. Note that the quotient value $1$, i.e. $I(v)=I(v+1)$, counts as an element of $\\mathbb N$.)\n\nConjecture: $\\mathcal V_1=\\varnothing$, i.e. for every integer $v\\ge 2$,\n$$\\frac{I(v)}{I(v+1)}=\\frac{\\sigma(v)\\,(v+1)}{v\\,\\sigma(v+1)}\\notin\\mathbb N.$$\n\nRemark from the paper: since $\\gcd(v,v+1)=1$, any $v\\in\\mathcal V_1$ must satisfy $v\\mid\\sigma(v)$, so $v$ would be multiperfect with $I(v)=k\\in\\mathbb N$, and then $I(v+1)=k/m$ for some integer $1\\le m<k$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 322001 (open, 2026-12-19): [batch] 6 files: arxiv-2609.04980.R1.H1.R1, ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.H2, Erdos699.erdos_699.R3.H2.R2.H1.R1, oeis-a099119.R1, oeis-a246055.R1.H1.R",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 315423 (open, 2026-12-18): Problem proposal: Is I(v)/I(v+1) never an integer for v ≥ 2, where I(n) = σ(n)/n is the abundancy index?",
+"lefttosolve2/open-math-agents PR 13530 (merged, 2026-11-27): arxiv-2609.04980",
+"google-deepmind/formal-conjectures PR 9828 (merged, 2026-12-09): feat(Arxiv/2609.04980): generalized Erdős–Sierpiński conjecture",
+"google-deepmind/formal-conjectures issue 9827 (closed, 2026-12-09): Formalise the generalized Erdős–Sierpiński conjecture sigma(n+h) = k sigma(n) (arXiv:2609.04980)"
+],
+"trackers": [
+"qed.bot: A generalized Erdős–Sierpiński conjecture https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2609.04980/ErdosSierpinskiGeneralized.lean"
+]
+},
+{
+"id": "2608.27697-01",
+"arxiv": "2608.27697",
+"date": "2026-08-27",
+"subject": "math.NT",
+"paper": "Diophantine m-tuples of Triangular Numbers",
+"label": "conj",
+"posed_by": null,
+"statement": "For an integer $k\\ge 0$ let $T_k = k(k+1)/2$ be the $k$-th triangular number. For an integer $n$, a $D(n)$ triangular pair is a pair of positive triangular numbers $(T_a, T_b)$, with $a,b\\ge 1$, such that $T_aT_b + n$ is a perfect square, i.e. there is an integer $c$ with $T_aT_b + n = c^2$. The paper proves that no such pair exists when $n\\equiv 2,5 \\pmod 9$. It also proves that the equation has solutions modulo every $m$ with $9\\nmid m$, so there is no congruence obstruction away from $3$.\n\nConjecture: there are infinitely many integers $n$ with $n\\not\\equiv 2,5 \\pmod 9$ for which no $D(n)$ triangular pair exists, i.e. $T_aT_b+n=c^2$ has no solution with $a,b\\ge1$, $c\\in\\mathbb{Z}$. Numerical evidence: $n=12,17,42$ have no solutions with $a\\le 10^5$.\n\nAmbiguities: (i) the paper does not say clearly whether $n$ ranges over positive integers only (the evidence uses $1\\le n\\le 50$) or over all integers; (ii) it does not say whether $a\\ne b$ is required. Under the usual tuple convention the elements are distinct, but the equation as written allows $a=b$; (iii) whether $c\\ge 0$ or $c>0$ makes no difference.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 114935 (open, 2026-11-29): Review: arxiv-2608.27697 \\u2014 main is a result already proved in the source/literature (split from #111377)",
+"grandchallenge/MATH-PROGRAMME issue 3096 (open, 2026-11-03): FIGURATE-WP05 — exact-source fidelity and novelty matrix",
+"grandchallenge/MATH-PROGRAMME issue 3093 (open, 2026-11-03): FIGURATE-PILOT-001 — figurate Diophantine tuples: bounded mathematical research pilot",
+"google-deepmind/formal-conjectures PR 11132 (merged, 2026-12-22): chore(Arxiv/2608.27697/DiophantineTriangularNumbers): link the Palomar entry for `infinite_sporadic_no_triangular_pair`",
+"lefttosolve2/open-math-agents PR 52971 (merged, 2026-11-29): arxiv-2608.27697",
+"lefttosolve2/open-math-agents PR 55632 (merged, 2026-11-29): arxiv-2608.27697"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Diophantine m-tuples of Triangular Numbers (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/55632",
+"qed.bot: Diophantine pairs of triangular numbers https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2608.27697/DiophantineTriangularNumbers.lean"
+]
+},
+{
+"id": "2608.14453-01",
+"arxiv": "2608.14453",
+"date": "2026-08-14",
+"subject": "math.NT",
+"paper": "New Congruences Involving $p$-adic dual sequences",
+"label": null,
+"posed_by": null,
+"statement": "For integers $b,c$ and $n\\ge 0$ let $T_n(b,c)$ be the generalized central trinomial coefficient, i.e. the coefficient of $x^n$ in $(x^2+bx+c)^n$; equivalently $T_n(b,c)=\\sum_{i=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2i}\\binom{2i}{i}b^{n-2i}c^i$. Let $\\left(\\frac{\\cdot}{p}\\right)$ denote the Legendre symbol.\n\n**Conjecture.** Let $p>3$ be prime and $n\\in\\{\\pm156816,\\pm1584,\\pm784,\\pm144,\\pm48,\\pm9\\}$ with $n\\not\\equiv 0,\\,16,\\,-16 \\pmod p$. Then\n$$\\sum_{k=0}^{p-1}\\binom{2k}{k}^2\\frac{T_{2k}(n,64)}{(n+16)^{2k}\\,16^k}\\equiv\\left(\\frac{-n(n+16)}{p}\\right)\\sum_{k=0}^{p-1}\\binom{2k}{k}^2\\binom{4k}{2k}\\frac{1}{n^{2k}}\\pmod{p^2},$$\nwhere both sides are read in $\\mathbb{Z}_{(p)}$ (the denominators are prime to $p$).\n\nRemarks: (i) The paper proves (its eq. T2kP with $b=n$, $c=8$) that the left-hand side is $\\equiv\\left(\\frac{-1}{p}\\right)\\sum_{k=0}^{p-1}\\binom{2k}{k}\\mathcal P_k/(2(n+16))^k \\pmod{p^2}$, where $\\mathcal P_k$ are the Catalan–Larcombe–French numbers ($\\mathcal P_0=1,\\mathcal P_1=8$, $k^2\\mathcal P_k=8(3k^2-3k+1)\\mathcal P_{k-1}-128(k-1)^2\\mathcal P_{k-2}$). Hence the conjecture is equivalent to a congruence between $\\sum\\binom{2k}{k}\\mathcal P_k/m^k$ and $\\sum\\binom{2k}{k}^2\\binom{4k}{2k}/n^{2k}$, motivated by Z.-W. Sun's Conjecture 3.1 (2015). (ii) The exclusion $n\\not\\equiv 16\\pmod p$ has no evident role; it is stated as in the source. The values $n^2$ ($81, 48^2, 144^2, 28^4, 1584^2, 396^4$) are the classical Ramanujan-type moduli for $\\sum\\binom{2k}{k}^2\\binom{4k}{2k}x^k$.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 372 (open, 2026-08-17): Latest Papers - August 18, 2026"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 9 times in its file list or text "
+]
+},
+{
+"id": "2607.27702-01",
+"arxiv": "2607.27702",
+"date": "2026-07-30",
+"subject": "math.NT",
+"paper": "Schur Eisenstein series and Schur MacMahon series",
+"label": "mainconj:integralspan",
+"posed_by": null,
+"statement": "Let $E_k = 1 - \\frac{2k}{B_k}\\sum_{n\\ge1}\\sigma_{k-1}(n)q^n$ for even $k\\ge2$ (so $E_2=1-24\\sum\\sigma_1(n)q^n$, $E_4=1+240\\sum\\sigma_3(n)q^n$, $E_6=1-504\\sum\\sigma_5(n)q^n$). Let $\\mathcal M=\\mathbb Q[E_2,E_4,E_6]\\subset\\mathbb Q[[q]]$ be the ring of quasimodular forms (all weights, not necessarily homogeneous), and let $\\mathcal M_{\\mathbb Z}:=\\mathcal M\\cap\\mathbb Z[[q]]$ (this lattice is not graded by weight; e.g. $(1-E_2)/24=\\sum\\sigma_1(n)q^n\\in\\mathcal M_{\\mathbb Z}$ but its homogeneous components are not integral).\n\nMacMahon series: for $k\\ge1$,\n$$A_k=\\sum_{0<m_1<\\dots<m_k}\\prod_{i=1}^k\\frac{q^{m_i}}{(1-q^{m_i})^2},$$\ni.e. $A_k=e_k(x_1,x_2,\\dots)$ with $x_m=q^m/(1-q^m)^2$; equivalently $\\prod_{m\\ge1}\\bigl(1+T\\,q^m/(1-q^m)^2\\bigr)=\\sum_{k\\ge0}A_kT^k$. It is classical (MacMahon, Andrews–Rose) that each $A_k\\in\\mathcal M_{\\mathbb Z}$ (of mixed weight $\\le 2k$). The Schur MacMahon series $g(\\lambda)$ is the image of the Schur function $s_\\lambda$ under the specialization $e_k\\mapsto A_k$ (equivalently $s_\\lambda(x_1,x_2,\\dots)$ with $x_m$ as above). [Note: this description of $g$ is reconstructed from context; the paper states that $\\sum_\\lambda\\mathbb Z\\,g(\\lambda)=\\mathbb Z[A_1,A_2,\\dots]$, which follows since the $s_\\lambda$ form a $\\mathbb Z$-basis of $\\mathbb Z[e_1,e_2,\\dots]$.]\n\nConjecture (Bachmann–Yu): $\\mathcal G_{\\mathbb Z}:=\\sum_\\lambda\\mathbb Z\\,g(\\lambda)=\\mathbb Z[A_1,A_2,A_3,\\dots]$ equals $\\mathcal M_{\\mathbb Z}$; i.e. every quasimodular form (possibly of mixed weight) with rational coefficients whose $q$-expansion lies in $\\mathbb Z[[q]]$ is an integer polynomial in the MacMahon series $A_k$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 310791 (open, 2026-12-18): arxiv-2607.27702.R1.H3",
+"lefttosolve2/open-math-agents PR 308763 (open, 2026-12-17): arxiv-2607.27702.R2.H1",
+"lefttosolve2/open-math-agents issue 335403 (open, 2026-12-22): Review: arxiv-2607.27702 — Faithful to Main Conjecture D (GZ = MZ) of arXiv:2607.27702: the subring generated by the MacMahon",
+"lefttosolve2/open-math-agents issue 314285 (open, 2026-12-18): Review: arxiv-2607.27702 — faithful to Main Conjecture D (Z[A₁, A₂, …] = Q[E₂, E₄, E₆] ∩ Z[[q]]); no earlier proof found (confirmation)",
+"lefttosolve2/open-math-agents PR 301230 (open, 2026-12-16): [batch] 1 verified step proofs (reduction tree closures)",
+"lefttosolve2/open-math-agents PR 301121 (open, 2026-12-16): [batch] 1 verified step proofs (reduction tree closures)"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: Schur Eisenstein series and Schur MacMahon series (2026-12-14) https://github.com/lefttosolve2/open-math-agents/pull/274380"
+]
+},
+{
+"id": "2606.27961-01",
+"arxiv": "2606.27961",
+"date": "2026-06-26",
+"subject": "math.NT",
+"paper": "Transversal Difference Numbers in Finite Abelian Quotients",
+"label": "conj:odd-square-plane-box",
+"posed_by": null,
+"statement": "Let $p$ be an odd prime, $G_p=(\\mathbb Z/p^2\\mathbb Z)^2$ and $H_p=pG_p$. A transversal $T\\subseteq G_p$ for $G_p/H_p$ is a set containing exactly one element from each coset of $H_p$ (so $|T|=p^2$). Let $D(T)=T-T=\\{t-t':t,t'\\in T\\}$ and $\\delta(G_p,H_p)=\\min_T |D(T)|$.\n\nConjecture: for every odd prime $p$, $\\delta(G_p,H_p)=(2p-1)^2$. The upper bound is attained by the coordinate box $\\{0,\\dots,p-1\\}^2$, so the content of the conjecture is the lower bound.\n\nEquivalent finite-field form. For $x\\in\\mathbb F_p^2$, let $[x]\\in\\{0,\\dots,p-1\\}^2$ be the coordinatewise standard lift. For $u,x\\in\\mathbb F_p^2$, define the carry vector $c_u(x)=([x+u]-[x]-[u])/p$, computed in $\\mathbb Z^2$ and reduced mod $p$. Its coordinates lie in $\\{0,-1\\}$. For $f:\\mathbb F_p^2\\to\\mathbb F_p^2$, set $d_uf(x)=f(x+u)-f(x)+c_u(x)$ and $A_u(f)=\\{d_uf(x):x\\in\\mathbb F_p^2\\}$. Then $|T_f-T_f|=\\sum_u |A_u(f)|$ for $T_f=\\{[x]+p[f(x)]\\}$, and the conjecture says that for every $f:\\mathbb F_p^2\\to\\mathbb F_p^2$,\n$$\\sum_{u\\in\\mathbb F_p^2}|A_u(f)|\\ \\ge\\ (2p-1)^2.$$\nThe minimum is attained by $f=0$. The paper proves the bound $\\ge 3p^2-p-1$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 313791 (merged, 2026-12-18): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 313777 (merged, 2026-12-18): arxiv-2606.27961.R1.H2",
+"lefttosolve2/open-math-agents PR 18224 (merged, 2026-11-28): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 6497 (merged, 2026-11-27): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 8755 (merged, 2026-11-27): arxiv-2606.27961.R1",
+"lefttosolve2/open-math-agents PR 95325 (merged, 2026-11-29): arxiv-2606.27961.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Transversal Difference Numbers in Finite Abelian Quotients (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/18224"
+]
+},
+{
+"id": "2606.27961-02",
+"arxiv": "2606.27961",
+"date": "2026-06-26",
+"subject": "math.NT",
+"paper": "Transversal Difference Numbers in Finite Abelian Quotients",
+"label": "conj:higher-rank-box",
+"posed_by": null,
+"statement": "Let $H\\le G$ be finite abelian groups. A transversal for $G/H$ is a set $T\\subseteq G$ containing exactly one element of each coset of $H$ (so $|T|=|G/H|$). Its difference set is $D(T)=T-T=\\{t-t' : t,t'\\in T\\}$ (with $0\\in D(T)$). The transversal difference number is $\\delta(G,H)=\\min_T |D(T)|$, the minimum over all transversals $T$ of $G/H$.\n\nConjecture. For every odd prime $p$ and every integer $r\\ge 1$,\n$$\\delta\\bigl((\\mathbb Z/p^2\\mathbb Z)^r,\\; p(\\mathbb Z/p^2\\mathbb Z)^r\\bigr)=(2p-1)^r.$$\n\nEquivalently: identify $G/H\\cong\\mathbb F_p^r$ and $H\\cong\\mathbb F_p^r$. Every transversal is $T_f=\\{\\tilde x + p\\,\\widetilde{f(x)} : x\\in\\mathbb F_p^r\\}$ for a function $f:\\mathbb F_p^r\\to\\mathbb F_p^r$, where $\\tilde{\\ }$ is the digit lift $\\{0,\\dots,p-1\\}$. The coordinate box $\\{0,\\dots,p-1\\}^r$ (i.e. $f\\equiv 0$) gives $|D(T)|=(2p-1)^r$, so the upper bound is immediate; the content is the lower bound $|D(T_f)|\\ge(2p-1)^r$ for all $f$. The case $r=1$ is proved in the paper (cyclic case); $r=2$ is the paper's separate central conjecture (proved lower bound $3p^2-p-1$, with small-prime certificates); $r\\ge3$ is fully open. The general lower bound from the paper gives only $2p^r-1$ here.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 313791 (merged, 2026-12-18): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 313777 (merged, 2026-12-18): arxiv-2606.27961.R1.H2",
+"lefttosolve2/open-math-agents PR 18224 (merged, 2026-11-28): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 6497 (merged, 2026-11-27): arxiv-2606.27961",
+"lefttosolve2/open-math-agents PR 8755 (merged, 2026-11-27): arxiv-2606.27961.R1",
+"lefttosolve2/open-math-agents PR 95325 (merged, 2026-11-29): arxiv-2606.27961.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Transversal Difference Numbers in Finite Abelian Quotients (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/18224"
+]
+},
+{
+"id": "2611.37797-01",
+"arxiv": "2611.37797",
+"date": "2026-11-27",
+"subject": "math.NT",
+"paper": "On the inverse Galois problem for domination polynomials",
+"label": "conj:oboudi",
+"posed_by": "Oboudi",
+"statement": "All graphs are finite and simple. For a graph $H$, a set $S\\subseteq V(H)$ is dominating if every vertex not in $S$ has a neighbour in $S$. The domination polynomial is $D(H,x)=\\sum_{S \\text{ dominating}} x^{|S|}$. Given a graph $G$ with vertex set $\\{v_1,\\dots,v_r\\}$ and integers $m_i\\ge 1$, the sunlike graph $G(v_1^{m_1},\\dots,v_r^{m_r})$ is obtained from $G$ by attaching $m_i$ new pendant vertices to each $v_i$. Every vertex of $G$ gets at least one pendant; this is the reading under which the factorization $D(G(v_1^{m_1},\\dots,v_r^{m_r}),x)=\\prod_i D(K_{1,m_i},x)$ holds. $tK_1$ denotes $t$ isolated vertices.\n\n**Conjecture (Oboudi 2016, Conj. 1).** If every root of $D(H,x)$ is real, then $H\\cong G(v_1^{m_1},\\dots,v_r^{m_r})\\sqcup tK_1$ for some graph $G$, some $t\\ge 0$, and $m_i\\in\\{1,2\\}$ for every $i$. The converse holds because $D(K_{1,1},x)=x(x+2)$ and $D(K_{1,2},x)=x(x^2+3x+1)$.\n\nNote: the excerpt does not explicitly define $G(v_1^{m_1},\\dots)$ and says the definition comes from Oboudi. The reading above, with pendants on every vertex of $G$, is the one consistent with the stated factorization. The conclusion should be checked against Oboudi's original definition.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 148886 (closed, 2026-11-30): arxiv-2611.37797",
+"FlareZ123/sniper issue 440 (closed, 2026-11-30): Independent review B — complete real-rooted domination conjecture and odd Galois obstruction",
+"FlareZ123/sniper issue 439 (closed, 2026-11-30): Independent review A — complete real-rooted domination conjecture and odd Galois obstruction"
+],
+"trackers": [
+"qed.bot: Inverse Galois problem https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/InverseGalois.lean"
+]
+},
+{
+"id": "2609.31330-02",
+"arxiv": "2609.31330",
+"date": "2026-09-25",
+"subject": "math.NT",
+"paper": "Experiments on $3$-isogeny Selmer groups of elliptic curves with a $3$-torsion point",
+"label": "conj:componentwise",
+"posed_by": null,
+"statement": "For integers $A,B$ let $E_{A,B}: y^2+Axy+By=x^3$ over $\\mathbb{Q}$ (with $(0,0)$ a rational 3-torsion point, inducing a 3-isogeny $\\phi: E_{A,B}\\to E'_{A,B}$ with dual $\\hat\\phi$). Let $\\omega(n)$ be the number of distinct prime factors of $n$ and $\\omega_1(n)$ the number of distinct primes $p\\equiv 1\\pmod 3$ dividing $n$. The paper shows the global Selmer ratio $c(\\phi,E_{A,B})$ is a power of 3; write $c(\\phi,E_{A,B})=3^{t-2}$, so that $t = 1-\\omega(B)+\\omega_1(A^3-27B)$ (NOTE: the source text is internally inconsistent here — Prop. 'selmer ratio' is quoted as giving ratio $3^{t_{A,B}}$ with $t_{A,B}=-1-\\omega(B)+\\omega_1(A^3-27B)$, while Section 'conjectures' and the abstract use ratio $3^{t-2}$ and matrices of size $(m+t)\\times m$; the consistent reading is $t=t_{A,B}+2$). Let $\\mathcal{E}_t$ be the paper's family of curves $E_{A,B}$ (with the paper's normalization of $(A,B)$, not reproduced in the excerpt, presumably a minimality condition such as no prime $p$ with $p\\mid A$, $p^3\\mid B$) with that value of $t$, ordered by the paper's height (not specified in the excerpt). Let $\\mathcal{E}^{\\mathrm{mat}}_t\\subset\\mathcal{E}_t$ consist of curves with $B,\\,A^3-27B\\notin\\mathbb{Q}^{\\times3}$ and $3\\nmid AB$ (so good reduction at 3), and $\\mathcal{E}^{\\mathrm{mat}}_{t,m}$ those with $\\omega(B)-1=m$; $\\mathcal{E}^{\\mathrm{mat}}_{t,m}(X)$ those of height $\\le X$. For such curves the paper constructs an explicit matrix $M'_{A,B}\\in M_{(m+t)\\times m}(\\mathbb{F}_3)$ (rows indexed by primes $p\\equiv1\\bmod 3$ dividing $A^3-27B$, columns by all but one prime dividing $B$; entries are local (cubic-residue-type) invariants, with fixed ordering conventions not given in the excerpt) such that $\\mathrm{nullity}(M'_{A,B})+1=\\dim_{\\mathbb{F}_3}\\mathrm{Sel}_{\\hat\\phi}(E'_{A,B})$ and $\\mathrm{nullity}((M'_{A,B})^T)=\\dim_{\\mathbb{F}_3}\\mathrm{Sel}_\\phi(E_{A,B})$.\n\nConjecture: Fix integers $t,m$ with $m\\ge0$, $m+t\\ge0$. For every $M\\in M_{(m+t)\\times m}(\\mathbb{F}_3)$,\n$$\\lim_{X\\to\\infty}\\frac{\\#\\{E_{A,B}\\in\\mathcal{E}^{\\mathrm{mat}}_{t,m}(X): M'_{A,B}=M\\}}{\\#\\mathcal{E}^{\\mathrm{mat}}_{t,m}(X)}=3^{-m(m+t)},$$\ni.e. the matrices become uniformly distributed. (The exact matrix construction, family normalization and height are defined in the paper but not in the provided excerpt.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 150492 (open, 2026-11-30): arxiv-2609.31330",
+"lefttosolve2/open-math-agents issue 266743 (open, 2026-12-12): Review: arxiv-2609.31330 — Formalizes textbook Lemma 3.5 instead of Selmer-group conjectures in arXiv:2609.31330",
+"lefttosolve2/open-math-agents PR 245061 (closed, 2026-12-10): arxiv-2609.31330",
+"lefttosolve2/open-math-agents PR 245542 (merged, 2026-12-10): arxiv-2609.31330",
+"lefttosolve2/open-math-agents PR 148706 (merged, 2026-11-30): arxiv-2609.31330"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Experiments on $3$-isogeny Selmer groups of elliptic curves with a $3$-torsion point (2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/245542"
+]
+},
+{
+"id": "2609.31489-02",
+"arxiv": "2609.31489",
+"date": "2026-09-25",
+"subject": "math.NT",
+"paper": "Further Results on Sum-Freedom of Binary and $q$-ary Functions",
+"label": "C5.11",
+"posed_by": null,
+"statement": "Let $n\\ge 3$ and $F:\\mathbb F_{2^n}\\to\\mathbb F_{2^n}$. Following Carlet, $F$ is called \\emph{$k$th order sum-free} if for every $k$-dimensional affine $\\mathbb F_2$-subspace $A\\subseteq\\mathbb F_{2^n}$ we have $\\sum_{x\\in A}F(x)\\neq 0$. Equivalently, every $k$th order derivative $D_{a_1}\\cdots D_{a_k}F(x)$ with $a_1,\\dots,a_k$ linearly independent over $\\mathbb F_2$ is nonzero; $k=2$ is the APN property.\n\nFor integers $0<i_1<i_2<n$, let $f_{n,i_1,i_2}(X)=X^{2^0+2^{i_1}+2^{i_2}}$, viewed as a map $\\mathbb F_{2^n}\\to\\mathbb F_{2^n}$. Since $f$ has algebraic degree 3, $D_aD_bD_cf$ is the constant symmetric trilinear form\n$$T(a,b,c)=\\sum_{\\sigma}a^{2^{\\sigma(0)}}b^{2^{\\sigma(i_1)}}c^{2^{\\sigma(i_2)}},$$\nwhere the sum runs over the bijections $\\sigma$ from $\\{0,i_1,i_2\\}$ onto itself, i.e. $T$ is the sum over the 6 assignments of the exponents $1,2^{i_1},2^{i_2}$ to $a,b,c$. So $f$ is 3rd order sum-free iff $T(a,b,c)\\ne0$ for all $\\mathbb F_2$-linearly independent $a,b,c$. The paper gives an equivalent criterion: $d_{n,i_1,i_2}=\\deg\\gcd(\\det A_{n,i_1,i_2}(X),X^{2^n}+X)=2$, where $A_{n,i_1,i_2}$ is a principal $(n-2)\\times(n-2)$ submatrix of a Dickson matrix.\n\n\\textbf{Conjecture (Hou–Zhao).} For $0<i_1<i_2<n$, $f_{n,i_1,i_2}$ is 3rd order sum-free on $\\mathbb F_{2^n}$ if and only if $\\{0,i_1,i_2\\}\\overset{n}{\\sim}\\{0,1,2\\}$.\n\n\\textbf{Ambiguity.} The relation $\\overset n\\sim$ is defined in Section 2 of the paper, which is not reproduced here. The most plausible reading is: $S\\overset n\\sim T$ iff there exist $u\\in(\\mathbb Z/n\\mathbb Z)^\\times$ and $t\\in\\mathbb Z/n\\mathbb Z$ with $uS+t=T$ in $\\mathbb Z/n\\mathbb Z$. In this reading, translation corresponds to cyclotomic equivalence (composition with Frobenius) and multiplication by a unit generalizes the Gold condition $\\gcd(i,n)=1$. This must be checked against the original. Note that under this reading the \"if\" direction asserts that $X^7$ (and its equivalents) is 3rd order sum-free for all $n$, so the conjecture is only consistent if that holds. The paper verifies the statement for all $n\\le 13$. Consequence stated in the paper: for $n=2m+1\\ge7$, the Welch function $X^{2^m+3}$ is not 3rd order sum-free.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 180377 (merged, 2026-12-02): arxiv-2609.31489",
+"anaxia-research/eConjectureWelchSumFree PR 1 (merged, 2026-10-09): The Welch function is not third-order sum-free: paper, checks and Lean proofs",
+"the-omega-institute/trureturing issue 14810 (closed, 2026-10-09): Preregister: answer Hou–Zhao's question (arXiv:2609.31489 §4.2): the dimension of C_s(f) depends on the sum-free function f",
+"the-omega-institute/trureturing PR 14846 (merged, 2026-10-09): Answer Hou–Zhao §4.2 negatively: the dimension of a sum-free function code depends on the function (arXiv:2609.31489)",
+"the-omega-institute/trureturing PR 15126 (merged, 2026-10-10): Refute Hou–Zhao original sum-free code minimum-weight independence",
+"the-omega-institute/trureturing issue 15094 (closed, 2026-10-10): Preregister Hou–Zhao original code minimum-weight independence refutation"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Further Results on Sum-Freedom of Binary and $q$-ary Functions (2026-12-05) https://github.com/lefttosolve2/open-math-agents/pull/180377",
+"Left to Solve, settled elsewhere: Proved: Hu showed that the Welch function is not third-order sum-free, confirming the Hou-Zhao conjecture. https://arxiv.org/abs/2610.15694"
+]
+},
+{
+"id": "2609.31910-01",
+"arxiv": "2609.31910",
+"date": "2026-09-25",
+"subject": "math.NT",
+"paper": "Tamagawa numbers and torsion of elliptic curves over function fields",
+"label": "conj:integrality",
+"posed_by": null,
+"statement": "Let $k=\\mathbb{F}_q$ be a finite field of characteristic $p$, let $C/k$ be a smooth projective geometrically irreducible curve of genus $g$, and let $K=k(C)$. Let $E/K$ be a non-isotrivial elliptic curve ($j(E)\\notin k$). Let $h=h(E)$ be the height of $E$, i.e. the degree of the Hodge line bundle $\\omega$ of the Néron model of $E$ over $C$, so that $\\deg \\Delta_{\\min}=12h$ and $\\chi(\\mathcal{O}_{\\mathcal{E}})=h$ for the minimal elliptic surface $\\mathcal{E}\\to C$. Let $L(E,s)$ be the Hasse–Weil $L$-function of $E/K$ (a polynomial in $T=q^{-s}$ with integer coefficients of degree $4g-4+\\deg \\mathfrak{n}_E$, $\\mathfrak{n}_E$ the conductor), let $r=\\operatorname{ord}_{s=1}L(E,s)$ and let $L^*(E)$ be its leading Taylor coefficient at $s=1$. Let $\\operatorname{Reg}(E)$ be the regulator of the Néron–Tate height pairing on $E(K)/E(K)_{\\mathrm{tors}}$. Conjecture:\n$$\\frac{q^{h+g-1}}{\\operatorname{Reg}(E)}\\,L^*(E)\\in \\mathbb{Z}[\\tfrac16].$$\nMotivation: under BSD (known e.g. when $\\Sha(E)$ is finite, by Kato–Trihan), this quantity equals $|\\Sha(E)|\\,c(E)/|E(K)_{\\mathrm{tors}}|^2$, where $c(E)=\\prod_v c_v$ is the product of Tamagawa numbers; so the conjecture amounts to $|E(K)_{\\mathrm{tors}}|^2 \\mid |\\Sha(E)|\\,c(E)$ up to powers of 2 and 3.\nAMBIGUITY: the source does not fix (in the excerpt) the normalisations of $L^*(E)$ and $\\operatorname{Reg}(E)$: whether $L^*$ is the leading coefficient in $s$ (which carries a factor $(\\log q)^r$) or in $T$ / in $(1-q^{1-s})$, and whether the height pairing is normalised with $\\log q$ factors (Néron–Tate heights over function fields are rational multiples of $\\log q$). The intended reading is the one in which the BSD formula reads $L^*(E)=|\\Sha|\\,\\operatorname{Reg}\\,c(E)\\,q^{1-g-h}/|E(K)_{\\mathrm{tors}}|^2$ with the $\\log q$ factors cancelling, so that the left-hand side is a rational number. The paper states it in the context \"assuming $\\Sha(E)$ is finite\", but the conjecture is formulated unconditionally.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 197915 (open, 2026-12-05): Review: arxiv-2609.31910 — Formalizes Lemma 2.5 valuation identity already proved in arXiv:2609.31910",
+"lefttosolve2/open-math-agents PR 189867 (open, 2026-12-04): [batch] 8 files: arxiv-2003.08703, arxiv-2008.01654, arxiv-2510.05640, arxiv-2609.31910, arxiv-2611.09301, mo-119311, mo-218070, mo-319168",
+"lefttosolve2/open-math-agents PR 235611 (open, 2026-12-09): [batch] 3 files: arxiv-2609.31910 mo-110446 mo-239190",
+"lefttosolve2/open-math-agents PR 242640 (closed, 2026-12-10): [batch] 20 files: EllipticCurveRank.RatEllipticCurve.goldfeld_conjecture.variants.two_le.R1.H1.R1.H1.R1.H1.R1.H2, Erdos101.erdos_101.R2.H1.R3.H2.R1.H2.R3.H3.R1.",
+"lefttosolve2/open-math-agents PR 203947 (merged, 2026-12-06): arxiv-2609.31910",
+"lefttosolve2/open-math-agents PR 145064 (merged, 2026-11-30): arxiv-2609.31910"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Tamagawa numbers and torsion of elliptic curves over function fields (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/203947"
+]
+},
+{
+"id": "2609.17321-01",
+"arxiv": "2609.17321",
+"date": "2026-09-15",
+"subject": "math.NT",
+"paper": "A class formula for effective Anderson motives",
+"label": "conj:nondet:classformula",
+"posed_by": null,
+"statement": "Setting (Caruso–Gazda–Lucas, \"A class formula for effective Anderson motives\"). Let $A=\\mathbb F_q[t]$ (or more generally the paper's base ring), $K=\\mathrm{Frac}(A)$, $K_\\infty$ the completion at $\\infty$; let $L/K$ be a finite extension, $R$ the integral closure of $A$ in $L$, $L_\\infty = K_\\infty\\otimes_K L$. Let $M$ be an effective Anderson motive (in the sense of the paper) with associated Lie functor $\\mathrm{Lie}_M(-)$ and exponential; $K_\\infty\\langle\\tau\\rangle$ denotes the ring of Tate-type (convergent) skew series in the Frobenius $\\tau$, and $J[\\tau]$, $L_\\infty\\langle\\tau\\rangle$ are the corresponding coefficient rings. For each nonzero ideal $J\\subset R$, $U_M^{(J)}\\subset \\mathrm{Lie}_M(L_\\infty\\langle\\tau\\rangle)$ is the \"unit module with variable\" attached to $J$ as defined in the paper (it is abstractly isomorphic to $\\mathrm{Lie}_M(J[\\tau])$ as an $A[\\tau]$-module). Let $\\mathcal E=\\mathrm{End}_{K_\\infty\\langle\\tau\\rangle}(\\mathrm{Lie}_M(L_\\infty\\langle\\tau\\rangle))$ with the operator norm $\\|f\\|=\\sup_{\\|x\\|\\le 1}\\|f(x)\\|$ for any of the norms of the paper (the topology is independent of the choice).\n\nConjecture. Let $\\mathcal J$ be the set of nonzero ideals of $R$, directed by inclusion ($J\\to 0$ means $J$ becomes small/divisible). There exists a family $(\\alpha^{(J)})_{J\\in\\mathcal J}$ in $\\mathcal E$ such that (i) $\\alpha^{(J)}(\\mathrm{Lie}_M(J[\\tau]))=U_M^{(J)}$ for all $J$, and (ii) $\\alpha^{(J)}\\to \\mathrm{id}$ in the $\\infty$-adic operator-norm topology, i.e. for every $\\varepsilon>0$ there is $J_\\varepsilon$ with $\\|\\alpha^{(J)}-\\mathrm{id}\\|\\le\\varepsilon$ for all $J\\subset J_\\varepsilon$.\n\nNotes: the precise definitions of $U_M^{(J)}$, $\\mathrm{Lie}_M$, the norms and the class of motives are only in the paper; the statement is not self-contained from the excerpt. The paper proves the analogue for the $\\tau$-adic topology and the version after tensoring with $K$ (replacing $\\mathrm{Lie}_M(J[\\tau])$ by $\\mathrm{Lie}_M(L[\\tau])$ and $U_M^{(J)}$ by $K\\otimes_A U_M^{(J)}$); taking determinants recovers the (proved) class formula.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335406 (open, 2026-12-22): Review: arxiv-2609.17321 — Mis-stated: the Lean theorem is only the elementary weighted AM-GM/Jensen inequality",
+"lefttosolve2/open-math-agents issue 321586 (open, 2026-12-19): Review: arxiv-2609.17321 — Formalizes a one-line Jensen inequality from inside a proof, not either conjecture of the paper",
+"lefttosolve2/open-math-agents PR 336286 (open, 2026-12-22): [batch] 40 files: arxiv-1902.06560, arxiv-2002.04804, arxiv-2301.05329, arxiv-2312.07985, arxiv-2406.03800, arxiv-2412.02666, arxiv-2607.28540, arxiv-2609.17321",
+"lefttosolve2/open-math-agents PR 325359 (open, 2026-12-20): [batch] 20 files: ABC.abc.R1.H2.R3.H2, ABC.abc.variants.lt_constant_mul.R1.H2.R2.H2, Erdos1052.erdos_1052.R2.H1.R1.H1.R1.H2.R2.H3.R3.H2, Erdos1052.erdos_1052.R2",
+"lefttosolve2/open-math-agents PR 304112 (merged, 2026-12-16): arxiv-2609.17321",
+"lefttosolve2/open-math-agents PR 304148 (closed, 2026-12-16): arxiv-2609.17321"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: A class formula for effective Anderson motives (2026-12-19) https://github.com/lefttosolve2/open-math-agents/pull/304112"
+]
+}
+]

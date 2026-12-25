@@ -1,0 +1,304 @@
+[
+{
+"id": "2611.03879-05",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, connected graph with $n\\ge 2$ vertices and $m$ edges. Let $A$ be its adjacency matrix and $\\operatorname{rk}(A)$ its rank over $\\mathbb{R}$. Let $L=D-A$ be the Laplacian, with eigenvalues $\\mu_1\\ge\\mu_2\\ge\\dots\\ge\\mu_n=0$, so $\\mu_2$ is the second largest Laplacian eigenvalue. Conjecture: $\\mu_2+\\operatorname{rk}(A)\\le 2m$.\n\nConvention note: the source does not define $\\mu_i$ in the excerpt. The reading \"$\\mu_2$ = second largest Laplacian eigenvalue\" fits the stated equality cases: $K_2$ gives $0+2=2$, $K_3$ gives $3+3=6$, and $P_4$ gives $2+4=6$. For a tree, $\\operatorname{rk}(A)=2\\nu$, where $\\nu$ is the matching number.",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+},
+{
+"id": "2611.03879-06",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": null,
+"posed_by": "unproved mined lemmas",
+"statement": "Let $G$ be a finite, simple, connected graph with $n\\ge 2$ vertices and $m$ edges. Notation:\n- $A$ is the adjacency matrix, $\\operatorname{rk}(A)$ is its rank over $\\mathbb{R}$, and $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_n$ are its eigenvalues.\n- $L=D-A$ is the combinatorial Laplacian, with eigenvalues $\\mu_1\\ge\\mu_2\\ge\\dots\\ge\\mu_n=0$. This reading is confirmed by the stated equality for stars ($\\mu_2=1$, $\\lambda_2=0$) and by the path asymptotics ($\\mu_1\\to4$).\n- $R=\\sum_{uv\\in E}(d_ud_v)^{-1/2}$ is the Randić index.\n\nThe source lists four separate conjectural inequalities, called \"unproved mined lemmas\". Each is to hold for every such $G$:\n(i) $R^2\\ge \\frac{m+1}{2}$.\n(ii) $\\mu_2^2\\ge 4\\lambda_2+1$. Equality holds for stars $K_{1,n-1}$.\n(iii) $\\mu_1^2\\ge 4\\lambda_2+8$. This is asymptotically tight on paths.\n(iv) $R\\ge \\frac23\\sqrt m+\\frac13$ and $R\\ge \\frac32\\sqrt{\\operatorname{rk}(A)}+1-\\frac{3\\sqrt2}{2}$. Equality holds for $K_2$ in both.\n\nRemarks:\n- These are four independent statements. Refuting any one of them refutes that item only.\n- (i) does not imply the first part of (iv): at $m=2$, $\\sqrt{3/2}<\\frac23\\sqrt2+\\frac13$.\n- The text only says the related strengthenings were checked up to $n=10$. It does not state the search range for these items.",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+},
+{
+"id": "2611.00572-02",
+"arxiv": "2611.00572",
+"date": "2026-10-31",
+"subject": "math.CO",
+"paper": "Total dominating sets and four-colorings of planar triangulations",
+"label": "conj:FIJR",
+"posed_by": null,
+"statement": "A near-triangulation is a simple 2-connected plane graph $G$ in which every bounded face is a triangle; the outer face is bounded by a cycle of arbitrary length. (This is the usual convention; the excerpt does not define it.) A planar triangulation is the special case where the outer face is also a triangle. A 4-coloring is any map $c: V(G)\\to\\{1,2,3,4\\}$. It does not have to be proper. A vertex $v$ sees the colors in $c(N(v))$, where $N(v)$ is the open neighborhood of $v$.\n\nConjecture (Francis, Illickan, Jose, Rajendraprasad 2024, Conj. 1): every near-triangulation $G$ has a 4-coloring $c$ such that $|c(N(v))|\\ge \\min\\{\\deg(v),3\\}$ for every $v\\in V(G)$.\n\nEquivalently, when $\\delta(G)\\ge 3$: there are color classes $C_1,\\dots,C_4$ such that $C_i\\cup C_j$ is a total dominating set for every $i\\ne j$.\n\nStatus: Kwon–Park–Sano (2026) prove this for every planar triangulation. The case of near-triangulations whose outer face is not a triangle is not covered by their theorem and is still open. It does not follow trivially: adding an apex vertex adjacent to the whole outer cycle gives a triangulation, but the outer vertices then lose a neighbor, so the property is not inherited.",
+"named_on_github": [
+"ianmogensen/math-notes PR 3 (merged, 2026-12-02): Add proof of the near-triangulation four-coloring conjecture (arXiv:2205.06464, Conjecture 1)",
+"kyleglsn22-spec/open-problems-lab PR 58 (merged, 2026-11-28): GHT-1: Lean disproof of Goddard–Henning Conjecture 32"
+]
+},
+{
+"id": "2611.01172-02",
+"arxiv": "2611.01172",
+"date": "2026-10-31",
+"subject": "math.CO",
+"paper": "Coefficientwise Hankel-total positivity from a universal cumulant lifting",
+"label": "conj:sgs-joint",
+"posed_by": "Sokal, Conjecture 6.1(b),(c) in",
+"statement": "Define polynomials $P_n(x;a,b)\\in\\mathbb Z[x,a,b]$ by $P_0=1$ and, for $n\\ge1$,\n$$P_n(x;a,b)=x\\prod_{h=1}^{n-1}\\bigl(x+ha+(n-h)b\\bigr).$$\nCombinatorially, $P_n(x;a,b)=\\sum_F x^{k(F)}a^{n-p(F)}b^{p(F)-k(F)}$, where the sum runs over the rooted labeled forests $F$ on $[n]$, $k(F)$ is the number of components, and $p(F)$ is the number of proper vertices. A vertex is proper if every other vertex in its descendant subtree has a larger label. Equivalently, $\\sum_n P_n t^n/n! = e^{xG_{a,b}(t)}$, where $G_{a,b}$ is the compositional inverse of $(e^{-bu}-e^{-au})/(a-b)$. Write $P_{n,k}(a,b)=[x^k]P_n(x;a,b)$, so that $P_{n+1,1}(a,b)=\\prod_{h=1}^{n}(ha+(n+1-h)b)$.\n\nA sequence $(s_n)_{n\\ge0}$ in a polynomial ring $\\mathbb R[\\mathbf y]$ is *coefficientwise Hankel-totally positive* if every minor (of every order, with arbitrary row and column index sets) of the infinite Hankel matrix $H=(s_{i+j})_{i,j\\ge0}$ is a polynomial in $\\mathbf y$ with all coefficients nonnegative.\n\nConjecture (Sokal 2023, Conj. 6.1(b),(c)):\n(b) $(P_n(x;a,b))_{n\\ge0}$ is coefficientwise Hankel-totally positive in $\\mathbb R[x,a,b]$, jointly in the three indeterminates.\n(c) $(P_{n+1,1}(a,b))_{n\\ge0}$ is coefficientwise Hankel-totally positive in $\\mathbb R[a,b]$, jointly in $a$ and $b$.\n\nThe paper proves only the weaker version with $a,b\\ge0$ fixed as real numbers and coefficientwise positivity in $x$, plus extra component intensities. The joint statement remains open.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 27040 (open, 2026-11-05): Open problem (preregistration): refute Bao-Xuan Zhu's joint q,y coefficientwise Hankel-total positivity assertion for the coloured functional-digraph extension,",
+"FlareZ123/sniper issue 790 (closed, 2026-12-01): P1: Vincular-pattern moment positivity — new target, exact rank recurrence and positive law"
+]
+},
+{
+"id": "2610.41977-02",
+"arxiv": "2610.41977",
+"date": "2026-10-30",
+"subject": "math.CO",
+"paper": "Hedetniemi's conjecture for Shannon OR-capacity: counterexamples and asymptotic separation",
+"label": "conj:weak",
+"posed_by": "Weak Hedetniemi conjecture for Shannon OR-capacity",
+"statement": "All graphs are finite and simple (loopless, undirected). For graphs $G,H$:\n- The OR-product (co-normal product) $G\\vee H$ has vertex set $V(G)\\times V(H)$, with distinct pairs $(g,h),(g',h')$ adjacent iff $gg'\\in E(G)$ or $hh'\\in E(H)$. Write $G^{\\vee r}$ for the $r$-fold OR-power.\n- The Shannon OR-capacity is $C_{\\mathrm{OR}}(G)=\\lim_{r\\to\\infty}\\omega(G^{\\vee r})^{1/r}$, where $\\omega$ is the clique number. Equivalently $C_{\\mathrm{OR}}(G)=\\Theta(\\overline G)$, the ordinary (AND) Shannon capacity of the complement, $\\Theta(F)=\\lim_r\\alpha(F^{\\boxtimes r})^{1/r}$.\n- The categorical (tensor) product $G\\times H$ has vertex set $V(G)\\times V(H)$, with $(g,h)\\sim(g',h')$ iff $gg'\\in E(G)$ and $hh'\\in E(H)$.\n\nConjecture (weak Hedetniemi for OR-capacity): for every sequence of pairs of graphs $(G_n,H_n)_{n\\ge1}$, if $C_{\\mathrm{OR}}(G_n)\\to\\infty$ and $C_{\\mathrm{OR}}(H_n)\\to\\infty$, then $C_{\\mathrm{OR}}(G_n\\times H_n)\\to\\infty$. Equivalently: for every $B$ there is $T(B)$ such that $C_{\\mathrm{OR}}(G),C_{\\mathrm{OR}}(H)\\ge T(B)$ implies $C_{\\mathrm{OR}}(G\\times H)\\ge B$. (Refuting it means finding some $B$ and pairs with both capacities arbitrarily large but $C_{\\mathrm{OR}}(G\\times H)\\le B$.)\n\nContext: the paper disproves the strong identity $C_{\\mathrm{OR}}(G\\times H)=\\min\\{C_{\\mathrm{OR}}(G),C_{\\mathrm{OR}}(H)\\}$ and gives families (with one complete factor $K_m$) in which both capacities tend to infinity while the product capacity is subpolynomial in the smaller one. It leaves the weak version open.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 292850 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2512.17451, arxiv-2610.26409, arxiv-2610.27437, arxiv-2512.22413 (+12 more)",
+"lefttosolve2/open-math-agents PR 304018 (open, 2026-12-16): [batch] 24 files: ArtinPrimitiveRootsConjecture.artin_primitive_roots.parts.i.R1.H1.R1.H1, arxiv-2610.41977.R1.H3, Erdos101.erdos_101.R57.H1, Erdos1052.erdos_10",
+"lefttosolve2/open-math-agents PR 255029 (merged, 2026-12-11): [arxiv-2610.41977.R1.H2]",
+"lefttosolve2/open-math-agents PR 255026 (merged, 2026-12-11): arxiv-2610.41977.R1.H1",
+"lefttosolve2/open-math-agents PR 255024 (merged, 2026-12-11): arxiv-2610.41977.R1.H3",
+"lefttosolve2/open-math-agents PR 184092 (merged, 2026-12-02): arxiv-2610.41977.R1"
+]
+},
+{
+"id": "2610.39021-03",
+"arxiv": "2610.39021",
+"date": "2026-10-28",
+"subject": "math.CO",
+"paper": "Hook monomial immanants are Kazhdan-Lusztig positive",
+"label": "conj:B",
+"posed_by": null,
+"statement": "**Setup.** Let $x=(x_{ab})_{a,b\\in[n]}$ be an $n\\times n$ matrix of indeterminates. For $v\\in S_n$ write $x^v=x_{1,v(1)}\\cdots x_{n,v(n)}$. Let $\\le$ be the Bruhat order and $P_{v,w}(q)$ the Kazhdan–Lusztig polynomials of $S_n$. Put $C'_w(1)=\\sum_{v\\le w}P_{v,w}(1)\\,v\\in\\mathbb Z[S_n]$. The Kazhdan–Lusztig immanants $\\mathrm{Imm}_w$ of Rhoades–Skandera form a basis of $\\mathrm{span}\\{x^v\\}$. They are dual to $\\{C'_w(1)\\}$ under the pairing $\\langle x^v,u\\rangle=\\delta_{uv}$. So for $F=\\sum_v c_v x^v$, the coefficient of $\\mathrm{Imm}_w$ in $F$ is $F(C'_w(1))=\\sum_{v\\le w}c_v P_{v,w}(1)$.\n\n**Definition of $B_{ij}$.** For $i<j$ let $F_{ij}=x_{ij}x_{ji}\\det x[\\{i,j\\}^c,\\{i,j\\}^c]$. Then\n$$B_{ij}(w)=\\sum_{v\\le w,\\ v(i)=j,\\ v(j)=i}\\operatorname{sgn}\\big(v|_{[n]\\setminus\\{i,j\\}}\\big)\\,P_{v,w}(1).$$\nThe paper states that $B_{ij}(w)\\ge 0$.\n\n**Patterns and cycles.** For $Q\\subseteq[n]$, \"$w$ fixes $[n]\\setminus Q$\" means $w(k)=k$ for all $k\\notin Q$. In that case $w$ permutes $Q$, and its pattern on $Q$ is the induced permutation in $S_{|Q|}$ (the order-preserving relabeling). A transposition $(a\\,b)$ of elements of $Q$ is read as a pattern in $S_{|Q|}$ in the same way. Cycles $(c_1,\\dots,c_5)$ are in cycle notation, $c_1\\mapsto c_2\\mapsto\\cdots\\mapsto c_5\\mapsto c_1$.\n\n**Conjecture.** Let $1\\le i<j\\le n$.\n\n1. Suppose $j-i\\ge 2$, and let $Q=\\{i-1,i,j,j+1\\}\\cap[n]$. Then $B_{ij}(w)=1$ if $w$ fixes $[n]\\setminus Q$ and its pattern on $Q$ lies in the Bruhat interval $[(i\\,j),(\\min Q\\,\\max Q)]$ of $S_{|Q|}$. Otherwise $B_{ij}(w)=0$. For interior pairs this interval is $[1324,4231]\\subset S_4$, which has 16 elements.\n\n2. Suppose $j=i+1$, and let $Q=\\{i-1,i,i+1,i+2\\}\\cap[n]$.\n   - $B_{i,i+1}(w)=1$ if $w$ fixes $[n]\\setminus Q$ and its pattern on $Q$ is $\\ge(i\\ i{+}1)$, with one exception: when $|Q|=4$, the longest element $4321$ is excluded.\n   - $B_{i,i+1}(w)=2$ if $|Q|=4$, $w$ fixes $[n]\\setminus Q$ and its pattern on $Q$ is $3412$.\n   - $B_{i,i+1}(w)=1$ for the following $5$-cycles:\n     - $(i{-}2,i,i{+}2,i{-}1,i{+}1)$ and $(i{-}2,i{+}1,i{-}1,i{+}2,i)$, when $i\\ge3$;\n     - $(i{-}1,i{+}1,i{+}3,i,i{+}2)$ and $(i{-}1,i{+}2,i,i{+}3,i{+}1)$, when $i+3\\le n$.\n   - $B_{i,i+1}(w)=0$ for every other $w$.\n   - For example, with $n=6$ and $i=3$ the support has 23 elements, and the four 5-cycles are $345126, 451236, 145623, 156234$.\n\n**Notes on reading.**\n- In (2), the phrase \"patterns $\\ge(i\\,i{+}1)$ on $\\{i-1,\\dots,i+2\\}$\" is read as requiring that $w$ fixes the complement of $Q$, and $Q$ is truncated to $[n]$. The paper's table confirms this in the interior case.\n- The 3412",
+"named_on_github": [
+"keithmcnulty/personal_website PR 8 (merged, 2026-12-08): Differentiate the two hook-shape Haiman conjecture summaries"
+]
+},
+{
+"id": "2610.39021-04",
+"arxiv": "2610.39021",
+"date": "2026-10-28",
+"subject": "math.CO",
+"paper": "Hook monomial immanants are Kazhdan-Lusztig positive",
+"label": "conj:rooted",
+"posed_by": null,
+"statement": "Let $S_n$ act on $[n]=\\{1,\\dots,n\\}$. For $w\\in S_n$ let $C'_w(1)=\\sum_{u\\le w}P_{u,w}(1)\\,u\\in\\mathbb Z[S_n]$, where $\\le$ is Bruhat order and $P_{u,w}(q)$ are the Kazhdan–Lusztig polynomials (so $C'_w(1)$ is the Kazhdan–Lusztig basis element $C'_w$ specialised at $q=1$). Any function $f:S_n\\to\\mathbb Z$ is extended linearly to $\\mathbb Z[S_n]$, so $f(C'_w(1))=\\sum_{u\\le w}P_{u,w}(1)f(u)$.\n\nCuttings. For $\\sigma\\in S_n$, a cutting of $\\sigma$ means choosing, for every cycle of $\\sigma$, a nonempty set of \"start points\" among its elements. Each start point $x$ determines an arc $x,\\sigma(x),\\dots,\\sigma^{l-1}(x)$, which runs along the cycle until just before the next start point. A cycle of length $k$ with exactly one start point is a single arc of length $k$, and there are $k$ such choices. The arc lengths of a cutting form a partition of $n$. With this convention, the brick-tabloid expansion of $p_k$ in the $h$-basis gives $\\phi^\\lambda(\\sigma)=(-1)^{n-\\ell(\\lambda)}\\operatorname{sgn}(\\sigma)N_\\lambda(\\sigma)$. Here $N_\\lambda(\\sigma)$ is the number of cuttings with arc-length multiset $\\lambda$, and $\\phi^\\lambda$ is the class function with Frobenius characteristic the monomial symmetric function $m_\\lambda$ (the monomial immanant).\n\nRooted functions. Fix a vertex $r\\in[n]$, an integer $a\\ge1$ and a partition $\\mu\\vdash n-a$. Let $M=M^{(a;\\mu)}_r(\\sigma)$ count the cuttings of $\\sigma$ such that some arc has length $a$ and starts at $r$, and the remaining arcs have length multiset $\\mu$. In this count, arcs of equal length $\\ge 2$ are treated as ordered (distinguishable): each unordered cutting is counted $\\prod_{j\\ge2}m_j(\\mu)!$ times, where $m_j(\\mu)$ is the multiplicity of $j$ in $\\mu$. Arcs of length 1 are not ordered. Define $G^{(a;\\mu)}_r(\\sigma)=(-1)^{n-1-\\ell(\\mu)}\\operatorname{sgn}(\\sigma)\\,M$. Then for every $r$ one has $\\phi^\\lambda=\\sum_{a}\\frac{a}{\\operatorname{aut}(\\lambda\\setminus a)}G^{(a;\\lambda\\setminus a)}_r$, where the sum runs over the distinct parts $a$ of $\\lambda$ and $\\operatorname{aut}(\\mu)=\\prod_{j\\ge2}m_j(\\mu)!$.\n\nConjecture. For $r\\in\\{1,n\\}$, every $n\\ge1$, every $a\\ge1$, every $\\mu\\vdash n-a$ and every $w\\in S_n$:\n$$G^{(a;\\mu)}_r(C'_w(1))=\\sum_{u\\le w}P_{u,w}(1)\\,G^{(a;\\mu)}_r(u)\\ \\ge 0.$$\n\n(Ambiguity note: the precise meaning of \"arcs of equal length $\\ge2$ being ordered\" is read here as multiplying by $\\operatorname{aut}(\\mu)$. This reading is consistent with the displayed decomposition, but the source does not spell it out. For $a=\\lambda_1$ with hook-shaped $\\lambda$ the paper proves the statement. The conjecture imp",
+"named_on_github": [
+"keithmcnulty/personal_website PR 8 (merged, 2026-12-08): Differentiate the two hook-shape Haiman conjecture summaries"
+]
+},
+{
+"id": "2610.36620-05",
+"arxiv": "2610.36620",
+"date": "2026-10-27",
+"subject": "math.CO",
+"paper": "Diameter Bounds and Finiteness of Graphs from Local Intersection Data",
+"label": "conj:weetman-finite",
+"posed_by": "Weetman",
+"statement": "All graphs are simple and undirected. A graph may be infinite; G is assumed connected (otherwise infinite disjoint unions trivially give counterexamples) and locally finite. A finite graph $H$ is strongly regular with parameters $(v,k,\\lambda,\\mu)$, written $H\\in\\mathrm{SRG}(v,k,\\lambda,\\mu)$, if it has $v$ vertices, is $k$-regular, is neither complete nor edgeless, any two adjacent vertices have exactly $\\lambda$ common neighbours, and any two distinct nonadjacent vertices have exactly $\\mu$ common neighbours. A graph $G$ is locally $\\mathrm{SRG}(v,k,\\lambda,\\mu)$ if for every vertex $x$ the subgraph induced on the neighbourhood $N(x)$ is strongly regular with these fixed parameters (local graphs at different vertices may be non-isomorphic).\n\nConjecture (Weetman): every connected locally strongly regular graph is finite.\n\nConventions and ambiguity: the statement needs $\\mu\\ge1$ (i.e. connected local graphs). If disconnected SRGs ($\\mu=0$, disjoint unions of cliques $mK_{n}$) are allowed, the conjecture is trivially false: for example, the line graph of an infinite regular tree is locally $2K_{n}$ and is infinite. The source paper proves the conjecture for all $\\mu>1$, with $\\mathrm{diam}(G)\\le\\lfloor 4v/(k+4)\\rfloor$. Weetman's earlier results cover $\\mu=1,\\lambda=0$ (since then $\\mu>\\lambda$). So the only case still open is: local graphs in $\\mathrm{SRG}(v,k,\\lambda,1)$ with $\\lambda\\ge1$. No strongly regular graph with $\\mu=1$ and $\\lambda\\ge1$ is currently known.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 1666 (open, 2026-12-12): Terwilliger’s finiteness conjecture for (s, c, a, k)-graphs",
+"1337isnot1337/solved-conjectures issue 1636 (closed, 2026-12-12): Weetman’s finiteness conjecture for locally strongly regular graphs"
+]
+},
+{
+"id": "2610.36620-08",
+"arxiv": "2610.36620",
+"date": "2026-10-27",
+"subject": "math.CO",
+"paper": "Diameter Bounds and Finiteness of Graphs from Local Intersection Data",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, connected graph on $v$ vertices. $G$ is called amply regular with parameters $(v,k,\\lambda,\\mu)$ if (i) $G$ is $k$-regular, (ii) any two adjacent vertices have exactly $\\lambda$ common neighbours, and (iii) any two vertices at distance exactly $2$ have exactly $\\mu$ common neighbours. Let $\\operatorname{diam}(G)$ be the maximum graph distance between two vertices.\n\nConjecture: every connected amply regular graph with parameters $(v,k,\\lambda,\\mu)$ and $\\mu>2$ satisfies\n$$\\operatorname{diam}(G)\\le \\frac{2k}{\\lambda+2}.$$\n\nContext: this restricts the conjecture of Brouwer, Cohen and Neumaier (Distance-Regular Graphs, 1989). Their version says that every amply regular graph with $\\mu>1$, except the icosahedron, satisfies this bound. The paper refutes that version with $\\mu=\\lambda=2$: the $m$-fold Cartesian powers of the icosahedron, which have parameters $(12^m,5m,2,2)$ and diameter $3m$. For $\\mu>\\lambda+1$ the paper proves the bound. So the remaining open range is $3\\le\\mu\\le\\lambda+1$.\n\nConventions: the source does not state finiteness or connectedness explicitly. The standard reading, assumed here, is finite and connected; for a disconnected graph the diameter would be infinite. Equality holds, for example, for hypercubes ($\\mu=2$), halved $n$-cubes with $n$ even, $J(2d,d)$, the Gosset graph and the halved 6-cube.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 1666 (open, 2026-12-12): Terwilliger’s finiteness conjecture for (s, c, a, k)-graphs",
+"1337isnot1337/solved-conjectures issue 1636 (closed, 2026-12-12): Weetman’s finiteness conjecture for locally strongly regular graphs"
+]
+},
+{
+"id": "2610.36290-02",
+"arxiv": "2610.36290",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "Cops and Robbers on Graphs without Long or Short Holes",
+"label": "Conj: no short no long",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A hole is an induced cycle of length at least 4; $C_\\ell$ denotes the cycle on $\\ell$ vertices. For a family $\\mathcal F$ of graphs, $G$ is $\\mathcal F$-free if it has no induced subgraph isomorphic to a member of $\\mathcal F$. The cop number $c(G)$ is the minimum number of cops that guarantee capture of the robber in the standard Cops and Robbers game on $G$ (cops choose positions first, then the robber; players alternate; on each move every piece either stays or moves to an adjacent vertex; the cops win if some cop occupies the robber's vertex). For disconnected graphs, take $c(G)$ to be the maximum over components (the usual convention; the paper does not specify it).\n\nConjecture. There exists an absolute integer $N$ such that for all integers $k \\ge t \\ge 4$, every graph $G$ with no induced $C_\\ell$ for $\\ell \\in \\{4,5,\\dots,t\\} \\cup \\{k, k+1, k+2, \\dots\\}$ (i.e. every hole of $G$ has length in $\\{t+1,\\dots,k-1\\}$) satisfies\n$$c(G) \\le \\frac{2k}{t} + N.$$\n\nRemarks: when $k \\le t+1$ the class consists of chordal graphs (cop number 1), so the content is in the regime $k \\ge t+2$. The paper proves $c(G) \\le \\lceil (k-2)/\\lfloor t/4 \\rfloor \\rceil + 1$ for $t \\ge 13$; the conjecture improves the constant $4$ in the multiplicative factor to $2$ (up to an additive constant). The original LaTeX contains the typo \"$C_{k+1,\\dots}$\", read as \"$C_{k+1}, C_{k+2}, \\dots$\".",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31482 (open, 2026-11-18): Open problem (preregistration): refute Clow–van Bommel Conjecture 8.2 (arXiv:2308.00054)"
+]
+},
+{
+"id": "2610.36290-03",
+"arxiv": "2610.36290",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "Cops and Robbers on Graphs without Long or Short Holes",
+"label": "Conj: Meta-conj",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A class $\\mathcal{H}$ of graphs is hereditary if it is closed under isomorphism and under taking induced subgraphs. For a graph $G$, $c(G)$ denotes the cop number of $G$ in the Cops and Robbers game (cops and robber move alternately along edges or stay put, with perfect information; $c(G)$ is the minimum number of cops that guarantees capture). For a disconnected graph, take the maximum over its components, which is the usual convention. $\\mathrm{tw}$ denotes treewidth.\n\nConjecture (Clow, posed as a 'meta conjecture'): Let $\\mathcal{H}$ be a hereditary class of graphs. Suppose that for every integer $t\\ge 1$ there is a constant $w(t)$ such that every graph $G\\in\\mathcal{H}$ with no subgraph isomorphic to $K_t$ and no subgraph isomorphic to $K_{t,t}$ has $\\mathrm{tw}(G)\\le w(t)$. Then there is a constant $C$ with $c(G)\\le C$ for all $G\\in\\mathcal{H}$.\n\nAmbiguity: the source does not say whether '$(K_t,K_{t,t})$-free' means forbidding induced copies or arbitrary (not necessarily induced) subgraphs. For $K_t$ the two readings coincide. For $K_{t,t}$ they do not, but the conditions are equivalent up to a change of $t$, by Ramsey's theorem in the presence of $K_t$-freeness. So the hypothesis is the same under either reading. The author also says that 'hereditary' may be too strong a notion and that the conjecture might hold only for some more restricted kind of graph class.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31482 (open, 2026-11-18): Open problem (preregistration): refute Clow–van Bommel Conjecture 8.2 (arXiv:2308.00054)"
+]
+},
+{
+"id": "2610.36290-04",
+"arxiv": "2610.36290",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "Cops and Robbers on Graphs without Long or Short Holes",
+"label": "Conj: construction is correct",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A hole is an induced cycle of length at least 4, and $C_\\ell$ denotes the cycle on $\\ell$ vertices. A graph $G$ is $(C_k, C_{k+1}, \\dots)$-free if it has no induced cycle of length $\\ell$ for any $\\ell \\ge k$, i.e. it has no hole of length at least $k$.\n\nThe cop number $c(G)$ is the minimum number of cops that guarantees capture of the robber in the standard game of Cops and Robbers. The cops choose their starting vertices, then the robber chooses theirs. Players then alternate moves, and each move consists of staying put or moving to an adjacent vertex. The cops win if some cop eventually occupies the robber's vertex.\n\nThe paper does not specify a convention for disconnected graphs. The standard convention is that $G$ is connected; equivalently, $c(G)$ is the maximum of $c$ over the components of $G$.\n\n**Conjecture.** There exists an absolute integer $N$ such that for every integer $k$ (implicitly $k \\ge 4$) and every $(C_k, C_{k+1}, \\dots)$-free graph $G$,\n$$c(G) \\le \\frac{k}{2} + N.$$\n\n**Remarks.**\n- This statement implies Sivaraman's conjecture, that $P_k$-free graphs have $c \\le k-3$, for all sufficiently large $k$, because $P_k$-free graphs have no hole of length at least $k+1$.\n- According to the author, a construction in prior work (Clow, 2026) shows that this bound would be tight up to the choice of $N$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31482 (open, 2026-11-18): Open problem (preregistration): refute Clow–van Bommel Conjecture 8.2 (arXiv:2308.00054)"
+]
+},
+{
+"id": "2610.34772-01",
+"arxiv": "2610.34772",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "The $e$-expansion of integral form Macdonald polynomials",
+"label": "conj:epositivity",
+"posed_by": null,
+"statement": "Let $J_\\mu(x;q,t)$ be Macdonald's integral form Macdonald polynomial indexed by a partition $\\mu\\vdash n$: $J_\\mu = c_\\mu(q,t)P_\\mu(x;q,t)$, with $c_\\mu(q,t)=\\prod_{s\\in\\mu}(1-q^{a(s)}t^{l(s)+1})$, where $a(s)$ and $l(s)$ are the arm and leg lengths and $P_\\mu$ is the monic Macdonald $P$-function. Equivalently (Macdonald's identity, as used in the paper), $J_\\mu(x;q,t^{-1}) = t^{-\\sum_{i\\ge1} i\\mu_i}\\,\\tilde H_\\mu[(t-1)X;q,t]$, where $\\tilde H_\\mu$ is the modified Macdonald polynomial and $[\\,\\cdot\\,]$ denotes plethysm. Let $e_\\lambda$ be the elementary symmetric functions.\n\nConjecture (Haglund–Kim–Oh–Yoo): for every partition $\\mu$ with $|\\mu|=n$ and every positive integer $k$, the symmetric function\n$$F_{\\mu,k}(x;q) := q^{k\\sum_{i\\ge1} i\\mu_i}\\,\\frac{J_\\mu(x;q,q^{-k})}{(q-1)^{n}}$$\nis $e$-positive. That is, when we write $F_{\\mu,k}=\\sum_{\\lambda\\vdash n} a_{\\mu,\\lambda}^{(k)}(q)\\,e_\\lambda$, every coefficient $a^{(k)}_{\\mu,\\lambda}(q)$ is a polynomial in $q$ with nonnegative integer coefficients.\n\nNote on ambiguity: the source only says \"$e$-positive\". By analogy with the Shareshian–Wachs conjecture cited there, we read this as coefficients in $\\mathbb{Z}_{\\ge0}[q]$. It is implicit that the division by $(q-1)^n$ and the power of $q$ give polynomials, not just rational functions or Laurent polynomials. This should be checked. The paper proves the conjecture when $\\mu$ is a hook or has at most two columns.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 318760 (open, 2026-12-19): arxiv-2610.34772.R1.H1",
+"lefttosolve2/open-math-agents PR 292850 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2512.17451, arxiv-2610.26409, arxiv-2610.27437, arxiv-2512.22413 (+12 more)",
+"lefttosolve2/open-math-agents PR 76286 (merged, 2026-11-29): arxiv-2610.34772",
+"lefttosolve2/open-math-agents PR 195014 (merged, 2026-12-05): [batch] 4 files: arxiv-2610.34772, arxiv-2305.00279 (R1 + R1.H1)"
+]
+},
+{
+"id": "2610.36179-01",
+"arxiv": "2610.36179",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "Mutation-acyclicity in rank four is decidable but not semialgebraic",
+"label": "conj:height",
+"posed_by": null,
+"statement": "A quiver on vertex set $\\{1,2,3,4\\}$ (no loops, no 2-cycles, arrows with multiplicities) is encoded by a skew-symmetric integer matrix $B=(b_{ij})_{1\\le i,j\\le 4}$, where $b_{ij}>0$ means there are $b_{ij}$ arrows $i\\to j$. The paper encodes it as the six-tuple $\\mathbf b(Q)=(b_{12},b_{13},b_{14},b_{23},b_{24},b_{34})$. (We assume this is the ordering. The excerpt does not define it, but the statement does not depend on it.) Mutation at vertex $k$ is Fomin–Zelevinsky matrix mutation: $b'_{ij}=-b_{ij}$ if $k\\in\\{i,j\\}$, and otherwise $b'_{ij}=b_{ij}+\\operatorname{sgn}(b_{ik})\\max(b_{ik}b_{kj},0)$. Equivalently, $b'_{ij}=b_{ij}+\\tfrac12(|b_{ik}|b_{kj}+b_{ik}|b_{kj}|)$. The height is $\\operatorname{ht}(Q)=\\max_{i<j}|b_{ij}|$, the largest arrow multiplicity. $Q$ is acyclic if it has no oriented cycle. $Q$ is mutation-acyclic if some finite sequence of mutations takes it to an acyclic quiver.\n\nConjecture: let $Q$ be a mutation-acyclic quiver on four vertices. Then there is a mutation sequence $Q=Q_0,Q_1,\\dots,Q_r$ with $Q_r$ acyclic and $\\operatorname{ht}(Q_t)\\le \\operatorname{ht}(Q)$ for every $t$.\n\nContext: the paper proves this with the bound $\\max\\{\\operatorname{ht}(Q),m(Q)\\}$, where $m(Q)$ is the Fomin–Neville Markov invariant on the totally proper wiggle class. It checks the conjecture for all connected quivers of height at most 3. For a disconnected quiver the question reduces to the rank 3 case or to smaller ranks.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 292533 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1906.05798, arxiv-2608.06625, arxiv-1907.01249, arxiv-2009.11077 (+14 more)",
+"lefttosolve2/open-math-agents PR 78814 (merged, 2026-11-29): arxiv-2610.36179",
+"lefttosolve2/open-math-agents PR 138884 (merged, 2026-11-30): arxiv-2610.36179.R1",
+"lefttosolve2/open-math-agents PR 185788 (merged, 2026-12-03): [batch] 7 files: arxiv-2610.36179.R1.H1, arxiv-2610.36179.R1.H2.R1, oeis-a225057.R1.H1, oeis-a273488.R1.H1.R1, oeis-a273488.R1.H2.R1, oeis-a293555.R1.H3.R1, oei",
+"lefttosolve2/open-math-agents PR 175412 (merged, 2026-12-01): [batch] 80 reductions (part 1/2)"
+]
+},
+{
+"id": "2610.30975-01",
+"arxiv": "2610.30975",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Two refined Wilf-equivalences for patterns of length 4 and a conjecture on Dumont permutations of the first kind",
+"label": "conj:destop",
+"posed_by": "Conjecture 11",
+"statement": "Let $\\mathcal S_n$ be the set of permutations of $[n]$, written $\\pi=\\pi_1\\cdots\\pi_n$. A permutation $\\sigma\\in\\mathcal S_n$ contains $\\tau\\in\\mathcal S_k$ if some subsequence $\\sigma_{i_1}\\cdots\\sigma_{i_k}$ ($i_1<\\dots<i_k$) is order-isomorphic to $\\tau$; otherwise it avoids $\\tau$. Let $\\mathcal S_n(\\tau)$ be the set of $\\tau$-avoiding permutations of $[n]$. The descent top set is $\\mathrm{Destop}(\\pi)=\\{\\pi_i : 1\\le i<n,\\ \\pi_i>\\pi_{i+1}\\}\\subseteq[n]$. Two patterns $\\sigma,\\tau$ are Destop-Wilf-equivalent if for every $n\\ge1$ and every $S\\subseteq[n]$,\n$$\\#\\{\\pi\\in\\mathcal S_n(\\sigma):\\mathrm{Destop}(\\pi)=S\\}=\\#\\{\\pi\\in\\mathcal S_n(\\tau):\\mathrm{Destop}(\\pi)=S\\}.$$\nThis is an equivalence relation on $\\mathcal S_4$.\n\nConjecture (Burstein, Conjecture 11): the equivalence classes of this relation on $\\mathcal S_4$ with more than one element are exactly\n$\\{1243,3412\\}$, $\\{2413,1423\\}$, $\\{2143,3421\\}$, $\\{2314,3124\\}$, $\\{2431,3142,3241,4132\\}$,\nand every other pattern of length 4 is alone in its class.\n\nStatus: the 'only these' part (non-equivalences) amounts to finitely many finite checks for small $n$. Zhou–Zang–Yan proved $\\{2413,1423\\}$ and $\\{3142,3241,4132\\}$ (refined versions), and Zhang–Zhao (this paper) prove $\\{1243,3412\\}$ and $\\{2143,3421\\}$. What stays open is therefore that $2314\\sim3124$ and that $2431$ is Destop-Wilf-equivalent to $3142$ (equivalently, to the class $\\{3142,3241,4132\\}$), each for all $n$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 148314 (merged, 2026-11-30): oeis-a308750",
+"lefttosolve2/open-math-agents issue 191372 (closed, 2026-12-04): Review: oeis-a308750 — oeis-a308750: the Burstein–Jones conjecture was proved by Zhang–Zhao (arXiv:2610.30975, Oct 2026) before the PR"
+]
+},
+{
+"id": "2610.31785-02",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": "conj:LW",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. Stanley's chromatic symmetric function is $X_G(\\mathbf{x})=\\sum_{\\kappa}\\prod_{v\\in V}x_{\\kappa(v)}$, where the sum runs over all proper colorings $\\kappa:V\\to\\mathbb{Z}_{>0}$, meaning $\\kappa(u)\\neq\\kappa(v)$ whenever $uv\\in E$. For a positive integer $n$ and a homogeneous symmetric function $f$, the $n$th principal specialization is $\\mathsf{ps}_n(f)=f(1,q,q^2,\\dots,q^{n-1},0,0,\\dots)$, a polynomial in $q$ (in $\\mathbb{Z}[q]$ when $f=X_G$). Equivalently, $\\mathsf{ps}_n(X_G)=\\sum_{\\kappa}q^{\\sum_{v}\\kappa(v)}$, where the sum runs over the proper colorings $\\kappa:V\\to\\{0,1,\\dots,n-1\\}$.\n\n**Conjecture (Loehr–Warrington 2024, Conj. 21).** For every integer $n\\ge 1$ and all (finite) trees $T,T'$ with at most $n$ vertices each, $T\\cong T'$ if and only if $\\mathsf{ps}_n(X_T)=\\mathsf{ps}_n(X_{T'})$.\n\nRemarks:\n- For $n\\ge 3$, evaluating at $q=1$ gives the chromatic polynomial value $\\chi_T(n)=n(n-1)^{m-1}$ for a tree on $m$ vertices. This is strictly increasing in $m$, so trees with different numbers of vertices are distinguished. For $n=1$ the only tree is $K_1$. For $n=2$, $\\mathsf{ps}_2(X_{K_1})=1+q\\neq 2q=\\mathsf{ps}_2(X_{K_2})$. So for every $n$ the conjecture reduces to pairs of trees with the same number $m\\le n$ of vertices, compared under $\\mathsf{ps}_n$.\n- The conjecture implies Stanley's tree isomorphism conjecture: $X_T$ distinguishes non-isomorphic trees.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+},
+{
+"id": "2610.31785-05",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": "conj:LW-for-ZG",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. A proper coloring is a map $\\kappa:V\\to\\mathbb{Z}_{>0}$ with $\\kappa(u)\\neq\\kappa(v)$ for every edge $uv$. The $t$-chromatic symmetric function is\n$$Z_G(\\mathbf{x};t)=\\sum_{\\kappa\\text{ proper}} t^{|\\kappa(V)|}\\prod_{v\\in V}x_{\\kappa(v)},$$\nso that $t$ records the number of distinct colors used. Equivalently, if $X_G(\\mathbf{x})=\\sum_\\lambda c_\\lambda m_\\lambda$ is Stanley's chromatic symmetric function in the monomial basis, then $Z_G=\\sum_\\lambda c_\\lambda t^{\\ell(\\lambda)}m_\\lambda$. For $n\\ge1$, the $n$-th principal specialization $\\mathsf{ps}_n$ sets $x_i=q^{i-1}$ for $1\\le i\\le n$ and $x_i=0$ for $i>n$. (This is the standard convention; the excerpt does not restate it.) So $\\mathsf{ps}_n(Z_G)\\in\\mathbb{Z}[q,t]$.\n\nConjecture: for every $n\\ge1$ and all trees $T_1,T_2$ with at most $n$ vertices, $\\mathsf{ps}_n(Z_{T_1}(\\mathbf{x};t))=\\mathsf{ps}_n(Z_{T_2}(\\mathbf{x};t))$ implies $T_1\\cong T_2$.\n\nKnown facts from the paper: $\\mathsf{ps}_n(Z_G)=\\mathsf{ps}_n(Z_H)$ implies $\\mathsf{ps}_n(X_G)=\\mathsf{ps}_n(X_H)$. Hence this conjecture is implied by (and is strictly weaker than) the Loehr–Warrington conjecture that $\\mathsf{ps}_n(X_G)$ distinguishes trees with at most $n$ vertices. That conjecture has been verified for $n\\le17$, so this one also holds for $n\\le17$. Conversely, this conjecture implies Stanley's tree isomorphism conjecture: $X_G$ distinguishes trees.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+},
+{
+"id": "2610.31785-06",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": "conj:ps_4Z",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. A proper coloring is a map $\\kappa:V\\to\\mathbb{Z}_{>0}$ with $\\kappa(u)\\neq\\kappa(v)$ whenever $uv\\in E$. The $t$-chromatic symmetric function is\n$$Z_G(\\mathbf{x};t)=\\sum_{\\kappa\\text{ proper}} t^{|\\kappa(V)|}\\prod_{v\\in V}x_{\\kappa(v)},$$\nso $t$ counts the number of distinct colors used. At $t=1$ it is Stanley's chromatic symmetric function $X_G(\\mathbf{x})$. (This definition is not stated in the quoted excerpt. It is consistent with the paper's computed example $\\mathsf{ps}_3(Z_{C_{(3,4,2,3)}})$ and with $Z_T(\\mathbf{x};1)=X_T$.) For $n\\ge1$, the $n$-th principal specialization $\\mathsf{ps}_n$ sets $x_i=q^{i-1}$ for $1\\le i\\le n$ and $x_i=0$ for $i>n$. The convention $x_i=q^i$ would only multiply the result by $q^{|V|}$, which does not change the statement. So $\\mathsf{ps}_4(Z_G(\\mathbf{x};t))\\in\\mathbb{Z}[q,t]$ is the sum, over proper colorings $\\kappa:V\\to\\{1,2,3,4\\}$, of $t^{|\\kappa(V)|}q^{\\sum_v(\\kappa(v)-1)}$.\n\nA caterpillar is a tree in which removing all leaves leaves a path, called the spine. In the paper, caterpillars are written $C_{(a_1,\\dots,a_k)}$. Judging from the paper's example, $a_i$ is the number of vertices in the star at the $i$-th spine vertex: that vertex together with its leaves. Hence $\\sum_i a_i=|V|$, and the notation is defined up to reversal.\n\nConjecture: if $T_1,T_2$ are caterpillars with $\\mathsf{ps}_4(Z_{T_1}(\\mathbf{x};t))=\\mathsf{ps}_4(Z_{T_2}(\\mathbf{x};t))$, then $T_1\\cong T_2$. The number of vertices can be read off from the polynomial (its value at $q=t=1$ is $4\\cdot 3^{|V|-1}$), so it makes no difference whether the caterpillars are required to have the same size.\n\nA companion conjecture (Conj. ps_4X) makes the stronger claim that the same holds at $t=1$, i.e. that $\\mathsf{ps}_4(X_T)$ already distinguishes caterpillars. The authors verified both conjectures on all caterpillars with at most 25 vertices, and on caterpillars with 5 internal vertices and 30, 35, 40, 45 and 50 vertices in total.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+},
+{
+"id": "2610.31785-07",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": "conj:ps_4X",
+"posed_by": null,
+"statement": "Let $T$ be a finite simple graph with vertex set $V$. Stanley's chromatic symmetric function is $X_T(\\mathbf{x})=\\sum_{\\kappa}\\prod_{v\\in V}x_{\\kappa(v)}$, where the sum runs over all proper colorings $\\kappa:V\\to\\{1,2,3,\\dots\\}$ (adjacent vertices get different colors). For $m\\ge1$, the $m$-th principal specialization is $\\mathrm{ps}_m(f)=f(1,q,q^2,\\dots,q^{m-1},0,0,\\dots)$. Hence $\\mathrm{ps}_4(X_T)=\\sum_{\\kappa:V\\to\\{0,1,2,3\\}\\text{ proper}} q^{\\sum_v \\kappa(v)}\\in\\mathbb{Z}[q]$. (Using the convention $x_i=q^i$ instead of $q^{i-1}$ only multiplies by $q^{|V|}$ and does not affect the statement.) A caterpillar is a tree such that deleting all its leaves leaves a path (the spine). Caterpillars are considered up to graph isomorphism.\n\nConjecture: if $T_1,T_2$ are caterpillars with $\\mathrm{ps}_4(X_{T_1})=\\mathrm{ps}_4(X_{T_2})$, then $T_1\\cong T_2$.\n\n(Equivalently, for a caterpillar with spine $v_1,\\dots,v_k$ where $v_i$ has $a_i$ attached leaves, $\\mathrm{ps}_4(X_T)=\\sum_{(c_1,\\dots,c_k)} \\prod_i q^{c_i}\\,([4]_q-q^{c_i})^{a_i}$, summed over $c_i\\in\\{0,1,2,3\\}$ with $c_i\\ne c_{i+1}$, where $[4]_q=1+q+q^2+q^3$; the conjecture says this polynomial determines the spine sequence of the caterpillar up to reversal, with the usual normalization of the spine choice.) The authors verified it for all caterpillars on at most 25 vertices and for caterpillars with 5 internal vertices on 30, 35, 40, 45, 50 vertices; the analogous statement for $\\mathrm{ps}_3$ is false (counterexample on 12 vertices).",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+},
+{
+"id": "2610.31785-08",
+"arxiv": "2610.31785",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Principal specializations of the $t$-chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. A proper coloring is a map $\\kappa:V\\to\\mathbb{Z}_{>0}$ with $\\kappa(u)\\neq\\kappa(v)$ for every edge $uv$. The $t$-chromatic symmetric function is\n$$Z_G(\\mathbf{x};t)=\\sum_{\\kappa\\text{ proper}} t^{|\\kappa(V)|}\\prod_{v\\in V}x_{\\kappa(v)},$$\nso $Z_G(\\mathbf{x};1)=X_G(\\mathbf{x})$ is Stanley's chromatic symmetric function. For $n\\ge 1$ the $n$-th principal specialization $\\mathsf{ps}_n$ sets $x_i=q^{i-1}$ for $1\\le i\\le n$ and $x_i=0$ for $i>n$ (standard convention; the source does not restate it here, and a shift of exponents does not affect the statement). Thus\n$$\\mathsf{ps}_n(Z_G(\\mathbf{x};t))=\\sum_{\\kappa:V\\to\\{1,\\dots,n\\}\\text{ proper}} t^{|\\kappa(V)|}\\,q^{\\sum_{v}(\\kappa(v)-1)}\\in\\mathbb{Z}[q,t].$$\n**Conjecture.** For every $n\\ge 2$, if $T_1,T_2$ are trees with at most $n$ vertices each and $\\mathsf{ps}_n(Z_{T_1}(\\mathbf{x};t))=\\mathsf{ps}_n(Z_{T_2}(\\mathbf{x};t))$, then $T_1\\cong T_2$.\n(This is weaker than the Loehr–Warrington conjecture, which asserts the same for $\\mathsf{ps}_n(X_T)$, the $t=1$ specialization. Since $Z_T$ is determined by $X_T$, it would imply Stanley's tree isomorphism conjecture.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22840 (open, 2026-10-27): Open problem (preregistration): Bingham et al. Conjecture 6.1 — ps₄ of the t-chromatic symmetric function distinguishes caterpillars",
+"the-omega-institute/trureturing issue 23727 (closed, 2026-10-29): Open problem (preregistration): prove Bingham–Celano–Commins–Orellana–Pan–Simone Remark 3.11, first question (arXiv:2610.31785): the all-j caterpillar ps2/ps3 f",
+"the-omega-institute/trureturing-visualize PR 48 (merged, 2026-10-30): Add CATER//PAIRS: caterpillars only the third specialization cannot tell apart",
+"the-omega-institute/trureturing issue 23949 (closed, 2026-10-29): Open problem (preregistration): Bingham Remark 3.11 second question — uniqueness of the ps2/ps3 caterpillar pairs"
+]
+}
+]

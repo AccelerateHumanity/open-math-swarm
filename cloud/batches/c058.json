@@ -1,0 +1,292 @@
+[
+{
+"id": "2606.00290-14",
+"arxiv": "2606.00290",
+"date": "2026-05-29",
+"subject": "math.CO",
+"paper": "The inducibility of 6-vertex graphs",
+"label": "conj:76",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For graphs $F$ (on $k$ vertices) and $G$ (on $n\\ge k$ vertices), let $p(F,G)$ be the fraction of $k$-subsets $S\\subseteq V(G)$ such that the induced subgraph $G[S]$ is isomorphic to $F$. The inducibility of $F$ is $\\lambda_F := \\lim_{n\\to\\infty} \\max_{|V(G)|=n} p(F,G)$ (the limit exists by an averaging argument); equivalently, it is the supremum of the induced density $t_{\\mathrm{ind}}(F,W)\\cdot k!/|\\mathrm{Aut}(F)|$ over graphons $W$.\n\nLet $F_{76}$ be the graph on vertex set $\\{0,1,2,3,4,5\\}$ with edge set $\\{01,03,04,05,13,14,35,45\\}$. (Note: vertex 2 is isolated and the remaining vertices span the complete tripartite graph $K_{1,2,2}$ with parts $\\{0\\},\\{1,5\\},\\{3,4\\}$; so $F_{76}\\cong K_{1,2,2}\\,\\dot\\cup\\,K_1$.)\n\nConjecture (Bodnár–Gao–León–Liu–Pikhurko–Sun):\n$$\\lambda_{F_{76}} = \\tfrac{200}{81}\\alpha^2 - \\tfrac{200}{81}\\alpha + \\tfrac{40}{81} \\approx 0.1491,$$\nwhere $\\alpha\\approx 0.16776573020222127904066$ is the root near this value of $\\alpha^4-2\\alpha^3+\\tfrac73\\alpha^2-\\tfrac43\\alpha+\\tfrac16=0$. The value is attained by the step graphon $W(P,E)$ with part measures $P=(\\alpha/3,\\alpha/3,\\alpha/3,(1-\\alpha)/3,(1-\\alpha)/3,(1-\\alpha)/3)$, where $W$ equals 1 between parts $i,j$ exactly when $\\{i,j\\}\\in\\{01,12,20,34,45,53\\}$, and 0 otherwise (including on the diagonal). In other words, the extremal object is the disjoint union of two balanced complete tripartite graphs with total vertex proportions $\\alpha$ and $1-\\alpha$. (The quadratic expression for $\\lambda$ is meant to be evaluated only at this specific algebraic $\\alpha$, after reducing modulo the quartic; it is not the density as a function of a free parameter $\\alpha$.)\n\nThe claim has two parts: (i) the lower bound, which the construction gives; (ii) the matching upper bound $\\lambda_{F_{76}}\\le$ that value, which is open. The paper reports only a numerical flag-algebra upper bound (N=8) very close to it.",
+"named_on_github": [
+"tomato414941/truth-mines PR 333 (merged, 2026-12-13): Prove improved lower bound on six-vertex graph inducibility lambda_{F_33}"
+]
+},
+{
+"id": "2605.23828-01",
+"arxiv": "2605.23828",
+"date": "2026-05-22",
+"subject": "math.CO",
+"paper": "Strong majority colorings of graphs",
+"label": "Maj'4",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. Two distinct edges are adjacent if they share an endpoint; for $e=uv$ the number of edges adjacent to $e$ is $d(e)=\\deg u+\\deg v-2$. A strong majority edge-coloring of $G$ is a map $c:E\\to C$ such that for every edge $e\\in E$ and every color $\\alpha\\in C$, at most $d(e)/2$ of the edges adjacent to $e$ have color $\\alpha$. Equivalently, it is a strong majority vertex-coloring of the line graph $L(G)$: for each vertex of $L(G)$, no color appears on more than half of its neighbours. The strong majority index $\\mathrm{Maj}'(G)$ is the minimum $|C|$ over all such colorings.\n\nSuch a coloring exists iff no edge has exactly one adjacent edge, i.e. iff $L(G)$ has no vertex of degree 1. Equivalently, $G$ has no edge $uv$ with $\\deg u=1$ and $\\deg v=2$; in particular $G$ has no $P_3$ component. Edges with $d(e)=0$ (isolated $K_2$ components) satisfy the condition vacuously. Graphs with this property are called **admissible**. The excerpt does not quote the paper's exact definition of \"admissible\", so this reading is reconstructed from the definitions. Whether isolated edges are allowed does not affect the bound.\n\n**Conjecture.** For every admissible graph $G$, $\\mathrm{Maj}'(G)\\le 4$.\n\nThe paper proves $\\mathrm{Maj}'(G)\\le 8$. The bound 4 is attained by subdivisions of snarks.",
+"named_on_github": [
+"DongYang26/awesome-radio-map-estimation PR 1 (merged, 2026-05-25): chore(papers): auto-propose new candidates (26401690353)"
+]
+},
+{
+"id": "2605.20831-01",
+"arxiv": "2605.20831",
+"date": "2026-05-20",
+"subject": "math.CO",
+"paper": "Pythagorean walks on $\\mathbb{Z}^2$",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\mathcal G$ be the infinite simple graph with vertex set $\\mathbb Z^2$, in which $(a,b)\\neq(c,d)$ are adjacent iff $a\\neq c$, $b\\neq d$ and $\\sqrt{(a-c)^2+(b-d)^2}\\in\\mathbb Z$. Equivalently, the edge vector $(a-c,b-d)$ is a \"Pythagorean vector\": both coordinates are nonzero and the sum of their squares is a perfect square. The paper proves that $\\mathcal G$ is connected with diameter $3$, and that $(\\pm1,0),(0,\\pm1),(\\pm2,0),(0,\\pm2),(\\pm2,\\pm1),(\\pm1,\\pm2)$ are at distance exactly $3$ from $O=(0,0)$.\n\nConjecture: these 12 points are the only vertices at graph distance $3$ from $O$. Equivalently, every $(g,h)\\in\\mathbb Z^2$ outside $\\{(0,0)\\}\\cup\\{(\\pm1,0),(0,\\pm1),(\\pm2,0),(0,\\pm2),(\\pm2,\\pm1),(\\pm1,\\pm2)\\}$ can be written as $(g,h)=v_1+v_2$ or $(g,h)=v_1$, where $v_1,v_2$ are Pythagorean vectors, i.e. $v_i=(a_i,b_i)$ with $a_ib_i\\neq0$ and $a_i^2+b_i^2$ a perfect square. By vertex transitivity (translations) and the symmetries $(x,y)\\mapsto(\\pm x,\\pm y),(y,x)$, this is equivalent to: the only pairs of vertices at distance $3$ are those whose difference is one of these 12 vectors. The author verified the claim computationally for $0\\le g,h<4000$, using triples with parameters $<600$.",
+"named_on_github": [
+"Javiops/open-lemma PR 24 (merged, 2026-12-06): A2605_20831_01: proved (2605.20831-01)",
+"jaredec/todayinai issue 44 (closed, 2026-12-06): Lead: Willemson's Pythagorean-walks conjecture proved by Claude Code in Lean (Closed Math)"
+]
+},
+{
+"id": "2605.19429-01",
+"arxiv": "2605.19429",
+"date": "2026-05-19",
+"subject": "math.CO",
+"paper": "Equidistribution of mesh patterns of short length",
+"label": null,
+"posed_by": null,
+"statement": "A mesh pattern of length 2 is a pair $p=(\\tau,R)$ with $\\tau\\in\\{12,21\\}$ and $R\\subseteq\\{0,1,2\\}^2$ a set of shaded boxes, where box $(i,j)$ is the unit square $[i,i+1]\\times[j,j+1]$ in the plot of $\\tau$ (points $(1,\\tau(1)),(2,\\tau(2))$). There are $2\\cdot 2^9=1024$ such patterns. An occurrence of $p$ in a permutation $\\pi\\in S_n$ is a pair of positions $a<b$ such that $\\pi(a)\\pi(b)$ is order-isomorphic to $\\tau$ and, for every shaded box $(i,j)\\in R$, the corresponding region of the plot of $\\pi$ (horizontally between the $i$-th and $(i+1)$-th chosen positions, using $0$ and $n+1$ as sentinels; vertically between the $j$-th and $(j+1)$-th smallest chosen values, using $0$ and $n+1$ as sentinels) contains no point of $\\pi$. Let $s_{n,k}(p)=\\#\\{\\pi\\in S_n : \\pi \\text{ has exactly } k \\text{ occurrences of } p\\}$. Two patterns $p,q$ are distribution-equivalent (equidistributed) if $s_{n,k}(p)=s_{n,k}(q)$ for all $n\\ge 0$ and all $k\\ge 0$. Conjecture: this equivalence relation has exactly $105$ classes on the set of the $1024$ mesh patterns of length 2. (The paper proves the number lies in $[105,108]$; the conjecture is equivalent to three remaining conjectural equivalences between already-established classes, listed in a table of the paper, one of which merges the two sets of four patterns with underlying pattern $12$ and shadings $\\{(0,2),(2,2),(1,1),(2,1),(0,0)\\}$, $\\{(0,2),(2,2),(1,1),(0,0),(1,0)\\}$, $\\{(1,2),(2,2),(1,1),(0,0),(2,0)\\}$, $\\{(2,2),(0,1),(1,1),(0,0),(2,0)\\}$ and $\\{(0,2),(2,2),(0,1),(1,1),(2,0)\\}$, $\\{(0,2),(1,2),(1,1),(0,0),(2,0)\\}$, $\\{(0,2),(1,1),(2,1),(0,0),(2,0)\\}$, $\\{(0,2),(2,2),(1,1),(1,0),(2,0)\\}$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 323204 (open, 2026-12-19): Review: oeis-a101900 — Baril's 2011 Problem 2 (permutations avoiding the dotted pattern 231) is stated faithfully; a May 2026 paper still lists the class as ope",
+"the-omega-institute/trureturing issue 39937 (open, 2026-12-04): Preregister the D004 occurrence-preserving involution on Av(132) (Galehenbek et al., §6 Question 2)"
+]
+},
+{
+"id": "2605.19429-02",
+"arxiv": "2605.19429",
+"date": "2026-05-19",
+"subject": "math.CO",
+"paper": "Equidistribution of mesh patterns of short length",
+"label": null,
+"posed_by": null,
+"statement": "**Definitions.** A mesh pattern of length 2 with underlying permutation $12$ is a pair $(12,R)$, where $R\\subseteq\\{0,1,2\\}^2$ is a set of shaded boxes. Box $(i,j)$ is the open unit square $(i,i+1)\\times(j,j+1)$ in the diagram of the points $(1,1),(2,2)$; $i$ indexes the column and $j$ the row, so $(0,0)$ is the bottom-left box. (This is the standard Brändén–Claesson/Kitaev convention for the macro \\pattern{..}{2}{1/1,2/2}{list of i/j}. It is assumed here and should be checked against the paper's figures.)\n\nLet $\\sigma\\in S_n$. An occurrence of $(12,R)$ in $\\sigma$ is a pair of positions $a<b$ with $\\sigma(a)<\\sigma(b)$ such that, for every $(i,j)\\in R$, no point $(k,\\sigma(k))$ of $\\sigma$ lies in the corresponding region. Columns: $i=0$ means $k<a$, $i=1$ means $a<k<b$, $i=2$ means $k>b$. Rows: $j=0$ means $\\sigma(k)<\\sigma(a)$, $j=1$ means $\\sigma(a)<\\sigma(k)<\\sigma(b)$, $j=2$ means $\\sigma(k)>\\sigma(b)$.\n\nTwo mesh patterns $p,q$ are *equivalent with respect to distribution* (equidistributed) if, for every $n\\ge 1$ and every $k\\ge 0$, the number of $\\sigma\\in S_n$ with exactly $k$ occurrences of $p$ equals the number with exactly $k$ occurrences of $q$.\n\n**Conjecture (Su–Kitaev–Zhang).** Consider the following eight patterns, each with underlying permutation $12$ and given by its shading set $R$:\n- Set A: $R_1=\\{(0,2),(2,2),(1,1),(2,1),(0,0)\\}$, $R_2=\\{(0,2),(2,2),(1,1),(0,0),(1,0)\\}$, $R_3=\\{(1,2),(2,2),(1,1),(0,0),(2,0)\\}$, $R_4=\\{(2,2),(0,1),(1,1),(0,0),(2,0)\\}$.\n- Set B: $R_5=\\{(0,2),(2,2),(0,1),(1,1),(2,0)\\}$, $R_6=\\{(0,2),(1,2),(1,1),(0,0),(2,0)\\}$, $R_7=\\{(0,2),(1,1),(2,1),(0,0),(2,0)\\}$, $R_8=\\{(0,2),(2,2),(1,1),(1,0),(2,0)\\}$.\n\nThen any two of these eight patterns are equidistributed on $S_n$ for all $n$.\n\nThe paper presumably proves equidistribution within each set, so the open content is that a pattern of set A is equidistributed with a pattern of set B. In particular this would imply that the two sets are Wilf-equivalent.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 323204 (open, 2026-12-19): Review: oeis-a101900 — Baril's 2011 Problem 2 (permutations avoiding the dotted pattern 231) is stated faithfully; a May 2026 paper still lists the class as ope",
+"the-omega-institute/trureturing issue 39937 (open, 2026-12-04): Preregister the D004 occurrence-preserving involution on Av(132) (Galehenbek et al., §6 Question 2)"
+]
+},
+{
+"id": "2605.12822-02",
+"arxiv": "2605.12822",
+"date": "2026-05-12",
+"subject": "math.CO",
+"paper": "Unimodality of $q$-Fibonomial coefficients for small cases",
+"label": "conj:unimodalitylemma",
+"posed_by": null,
+"statement": "For a positive integer $n$ let $[n]_q = 1+q+\\dots+q^{n-1}$, and $[n]_{q^r}=1+q^r+\\dots+q^{r(n-1)}$. A polynomial $\\sum_t c_t q^t$ with nonnegative coefficients is unimodal if there is an index $m$ such that $c_0\\le c_1\\le\\dots\\le c_m\\ge c_{m+1}\\ge\\dots\\ge c_D$, where $D$ is the degree. (The paper does not say how internal zeros are handled; with the standard convention, a sequence with internal zeros is not unimodal.)\n\nConjecture. Let $r\\ge 2$, $k\\ge 1$, and let $a_1,\\dots,a_k,b$ be positive integers. Consider $P=[a_1]_q\\cdots[a_k]_q\\,[b]_{q^r}$.\n(i) Sufficiency: if $r\\mid a_i$ for some $i$, or if $b\\le 1+\\sum_{i=1}^k\\lfloor a_i/r\\rfloor$, then $P$ is unimodal.\n(ii) Necessity: if $k\\le 3$ or $r\\le 3$, the condition in (i) is also necessary. That is, if $r\\nmid a_i$ for all $i$ and $b>1+\\sum_i\\lfloor a_i/r\\rfloor$, then $P$ is not unimodal.\n\nRemark: as written, with \"or\", part (ii) seems to fail. Take $r=3$, $k=6$, $a_i=2$, $b=2$. Then $r\\nmid 2$ and $b=2>1+0$, yet $(1+q)^6(1+q^3)$ has coefficients $1,6,15,21,21,21,21,15,6,1$, which are unimodal. A plausible intended reading is \"$k\\le 3$ and $r\\le 3$\", or a bound on $k$.",
+"named_on_github": [
+"the-omega-institute/trureturing PR 6857 (merged, 2026-09-10): tools: a prior-art probe to run before dispatching a seat, not after",
+"the-omega-institute/trureturing PR 6805 (merged, 2026-09-10): feat: refute Conjecture 5.4 necessity at r=3 and k=6"
+]
+},
+{
+"id": "2605.03965-02",
+"arxiv": "2605.03965",
+"date": "2026-05-05",
+"subject": "math.CO",
+"paper": "Tree-independence number of $P_5$-free graphs with no large bicliques",
+"label": "conj:alpha-degeneracy",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $H$, $\\alpha(H)$ denotes its independence number. A graph $G$ is $\\{P_t, K_{\\ell,\\ell}\\}$-free if it contains neither the path $P_t$ on $t$ vertices nor the complete bipartite graph $K_{\\ell,\\ell}$ as an induced subgraph. The $\\alpha$-degeneracy of $G$ is the smallest integer $k$ such that every non-null induced subgraph $H$ of $G$ has a vertex $v$ with $\\alpha(H[N_H[v]]) \\le k$, where $N_H[v]$ is the closed neighbourhood of $v$ in $H$. On graphs with at least one edge this agrees with the open-neighbourhood version.\n\nConjecture: For all positive integers $t$ and $\\ell$ there is a constant $c(t,\\ell)$ such that every $\\{P_t, K_{\\ell,\\ell}\\}$-free graph has $\\alpha$-degeneracy at most $c(t,\\ell)$.\n\nKnown cases: the claim is proved for $t \\le 5$ by the source paper, which shows tree-$\\alpha \\le 4\\ell-4$ for $t=5$. Since $\\alpha$-degeneracy is at most the tree-independence number, the conjecture is a weaker form of the conjecture of Dallard–Krnc–Kwon–Milanič–Munaro–Štorgel–Wiederrecht. When $K_{\\ell,\\ell}$ is replaced by $K_{1,\\ell}$ the analogue is known for every $t$. When it is replaced by $K_{2,\\ell}$ it is known for $t \\le 6$ and open for $t \\ge 7$.",
+"named_on_github": [
+"dginev/latexml-oxide PR 720 (merged, 2026-08-21): fix: resolve sandbox-arxiv-2605 conversion regressions"
+]
+},
+{
+"id": "2604.27868-03",
+"arxiv": "2604.27868",
+"date": "2026-04-30",
+"subject": "math.CO",
+"paper": "Irreducible Ferrers diagrams in the Etzion-Silberstein conjecture",
+"label": "conj:punct_ext_MRD",
+"posed_by": null,
+"statement": "Let $\\mathbb F=\\mathbb F_q$ be a finite field. For $a\\ge b$, an $[a\\times b,K,d]_{\\mathbb F}$ code is an $\\mathbb F$-linear subspace $\\mathcal C\\subseteq\\mathbb F^{a\\times b}$ of dimension $K$ whose nonzero elements all have rank $\\ge d$, and some nonzero element has rank exactly $d$. By the Singleton-like bound $K\\le a(b-d+1)$. The code is MRD if equality holds. Puncturing on one row means deleting a fixed row, say row $i$, from every matrix. This is the linear map $\\pi_i:\\mathbb F^{n\\times(n-1)}\\to\\mathbb F^{(n-1)\\times(n-1)}$.\n\nConjecture: let $n,d$ be integers with $1<d<n$ and let $\\mathbb F$ be any finite field. Then there exists an $[n\\times(n-1),\\,n(n-d),\\,d]_{\\mathbb F}$ MRD code $\\mathcal C$ and a row index $i$ with the following property: $\\pi_i(\\mathcal C)$ is contained in some $[(n-1)\\times(n-1),\\,(n-1)(n-d+1),\\,d-1]_{\\mathbb F}$ MRD code. Note that $\\pi_i(\\mathcal C)$ has dimension $n(n-d)$ and minimum distance exactly $d-1$, so we need to extend it by a $(d-1)$-dimensional subspace and keep minimum rank distance $d-1$.\n\nThe paper proves that this is equivalent to a special case of the Etzion–Silberstein conjecture. That case is the existence of MFD codes for the Ferrers diagram $\\mathcal E_{n-1,d,1}$ with distance $d$ and dimension $\\nu_{\\min}(\\mathcal E_{n-1,d,1},d)$. For $d=2$ the statement is trivial, because the target is the whole space $\\mathbb F^{(n-1)\\times(n-1)}$. The first nontrivial case is $n=4$, $d=3$.",
+"named_on_github": [
+"errorcorrectionzoo/eczoo_data PR 490 (merged, 2026-12-03): ferrers_diagram (arXiv:2608.08478)"
+]
+},
+{
+"id": "2604.26320-02",
+"arxiv": "2604.26320",
+"date": "2026-04-29",
+"subject": "math.CO",
+"paper": "On a group ring identity related to the Alon-Jaeger-Tarsi conjecture",
+"label": "41",
+"posed_by": null,
+"statement": "Let $p>3$ be a prime, $n\\ge 1$, and $G=\\mathbb{F}_p^n$ (additive group). For a commutative ring $R$, $R[G]$ is the group ring of formal sums $\\sum_{v\\in G} r_v g^v$ with $g^u g^v=g^{u+v}$. Let $e_1,\\dots,e_n$ be the standard basis of $G$ and let $M$ be a nonsingular $n\\times n$ matrix over $\\mathbb{F}_p$ with rows $a_1,\\dots,a_n\\in G$. Put\n$$P_M=\\prod_{i=1}^n (1-g^{e_i})\\cdot\\prod_{i=1}^n(1-g^{a_i}).$$\nConjecture: if $P_M=0$ in $\\mathbb{F}_p[G]$, then $P_M=0$ in $\\mathbb{Z}[G]$.\n\nRemarks (not part of the statement). Applying the characters $\\chi_y(g^v)=\\omega^{\\langle y,v\\rangle}$ ($\\omega=e^{2\\pi i/p}$) shows that $P_M=0$ in $\\mathbb{Z}[G]$ iff there is no $y\\in\\mathbb{F}_p^n$ with both $y$ and $My$ nowhere-zero, i.e. iff $M$ violates the Alon–Jaeger–Tarsi property. So the conjecture says: whenever $M$ has a vector $y$ with $y$ and $My$ nowhere-zero, the product is nonzero mod $p$. Since AJT is believed true, the conjecture effectively predicts that $P_M\\neq 0$ in $\\mathbb{F}_p[G]$ for every nonsingular $M$. Equivalently, in $\\mathbb{F}_p[u_1,\\dots,u_n]/(u_1^p,\\dots,u_n^p)$ (with $g^{e_j}=1-u_j$), $\\prod_i u_i\\cdot\\prod_i\\bigl(1-\\prod_j(1-u_j)^{a_{ij}}\\bigr)\\neq 0$, exponents $a_{ij}\\in\\{0,\\dots,p-1\\}$. Proved by the authors for $p>61$, $p\\neq 79$; open for $5\\le p\\le 61$ and $p=79$.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 303 (open, 2026-11-24): Alon–Jaeger–Tarsi conjecture",
+"the-omega-institute/trureturing issue 14273 (open, 2026-10-07): Preregister (research line, tier 3): Nagy–Pach group ring lifting conjecture (arXiv:2604.26320, Conjecture 2), which implies Alon–Jaeger–Tarsi over 𝔽_p — open f"
+]
+},
+{
+"id": "2604.21607-01",
+"arxiv": "2604.21607",
+"date": "2026-04-23",
+"subject": "math.CO",
+"paper": "On the hamiltonicity problem of bicirculants: a reduction to cyclic Haar graphs",
+"label": "conject",
+"posed_by": null,
+"statement": "**Definitions.** Let $m \\ge 1$ be an integer. Let $R, S, T \\subseteq \\mathbb{Z}_m$ satisfy $R=-R$, $T=-T$, $0 \\notin R \\cup T$ and $0 \\in S$. The last condition is a normalization and loses no generality. Define the simple graph $B(m;R,S,T)$ as follows.\n- Vertex set: $\\{u_0,\\dots,u_{m-1}, v_0,\\dots,v_{m-1}\\}$.\n- Edge set: $\\{u_iu_{i+j} : i\\in\\mathbb{Z}_m,\\ j\\in R\\} \\cup \\{v_iv_{i+j} : i\\in\\mathbb{Z}_m,\\ j\\in T\\} \\cup \\{u_iv_{i+j} : i\\in\\mathbb{Z}_m,\\ j\\in S\\}$.\n\nA *bicirculant* is a regular graph that has an automorphism with exactly two vertex orbits of equal size. Equivalently, it is a graph isomorphic to some $B(m;R,S,T)$ that is regular, which means $|R|=|T|$. Its valence is $|R|+|S|$.\n\nSpecial cases:\n- The generalized Petersen graph is $G(m,k)=B(m;\\{\\pm1\\},\\{0\\},\\{\\pm k\\})$.\n- The cyclic Haar graph is $H(m;S)=B(m;\\emptyset,S,\\emptyset)$.\n\n**Conjecture (Bonvicini–Pisanski–Žitnik).** Every connected bicirculant is hamiltonian, except for $K_2=B(1;\\emptyset,\\{0\\},\\emptyset)$ and the generalized Petersen graphs $G(m,2)$ with $m\\equiv 5 \\pmod 6$. The latter include the Petersen graph $G(5,2)$.\n\n**Known results (from this paper and earlier work).**\n- The conjecture holds when $|S|\\le 3$.\n- It holds when $|S|\\ge 4$ and $m/\\gcd(m,S)$ is even.\n- It holds when $|R|=|T|$ is odd.\n- It has been checked by computer for $|S|\\ge4$ with even $m<9240$ and with odd $m<3465$.\n- If every connected cyclic Haar graph of valence $\\ge4$ is hamiltonian, then every connected bicirculant of valence $\\ge4$ is hamiltonian.\n\n**Open case.** What remains is essentially $|S|\\ge 4$ with $m/\\gcd(m,S)$ odd and $m$ large. By the reduction above, it would be enough to prove that every connected cyclic Haar graph $H(m;S)$ with $|S|\\ge4$ is hamiltonian.",
+"named_on_github": [
+"remidebette/music-conjectures PR 209 (merged, 2026-12-24): Every connected bicirculant with two or more spokes is Hamiltonian"
+]
+},
+{
+"id": "2604.17424-03",
+"arxiv": "2604.17424",
+"date": "2026-04-19",
+"subject": "math.CO",
+"paper": "Elementary symmetric polynomials and a potentially injective family of maps on partitions",
+"label": "conj13new",
+"posed_by": null,
+"statement": "For an integer partition $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell)$ (positive integer parts) and an integer $k\\ge1$, define $pre_k(\\lambda)$ as the partition whose multiset of parts is $\\{\\lambda_{i_1}\\lambda_{i_2}\\cdots\\lambda_{i_k} : 1\\le i_1<\\dots<i_k\\le\\ell\\}$ (all $\\binom{\\ell}{k}$ products of $k$ parts at distinct positions, counted with multiplicity) if $\\ell\\ge k$, and $\\emptyset$ if $\\ell<k$. Let $\\mathcal P(n,j)$ be the set of partitions of $n$ with exactly $j$ parts.\n\nConjecture (modified version of Ballantine–Beck–Merca, Conj. 13): For every $k\\ge3$, every $j\\ge k+1$ and every $n\\ge1$, the map $pre_k$ is injective on $\\mathcal P(n,j)$, i.e. if $\\lambda,\\mu\\in\\mathcal P(n,j)$ and $pre_k(\\lambda)=pre_k(\\mu)$ as multisets, then $\\lambda=\\mu$.\n\nRemarks (not part of the conjecture): the case $j=k$ fails (e.g. $(8,3,3)$ and $(6,6,2)$, same sum 14 and same product 72, so $pre_3$ gives $(72)$ for both). The case $j=k+1$ is trivially true. By the paper's duality theorem ($pre_k$ injective on $\\mathcal P(n,j)$ implies $pre_{j-k}$ injective on $\\mathcal P(n,j)$), the case $j=k+2$ is equivalent to injectivity of $pre_2$ on $\\mathcal P(n,k+2)$. The paper proves this only for $5$ and $6$ parts, which settles $(k,j)=(3,5)$ and $(4,6)$. For $k\\ge5$, the case $j=k+2$ depends on the injectivity of $pre_2$ on partitions with at least $7$ parts (BBM24 Conj. 12), which is not established in the source. Among the cases not settled by the paper's results, the first with $k=3$ is $j=6$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 8751 (closed, 2026-09-18): 预登记(第一档):反驳 Ballantine–Beck–Merca–Sagan Conjecture 16(r_{d,2}(n)−r_{d,3}(n) 的四列表)——d=5 列在 n=4 给 1 而实值 2(n=2,8 亦错);d=3 于 n=14、d=4 于 n=16 亦失败(arXiv:2409.11268v3 §",
+"the-omega-institute/trureturing PR 8986 (merged, 2026-09-20): formalize: deposit BallantineRegularSymmetricImageRefutation (arXiv:2409.11268 Conjecture 16 fails at d = 5, n = 4)",
+"the-omega-institute/trureturing issue 21960 (closed, 2026-10-25): Open problem (preregistration): prove Hemmer–Straub–Westrem Conjecture 17 (arXiv:2509.02796v1, Conjecture 6.1): the weighted Ev character average and its binomi"
+]
+},
+{
+"id": "2604.14639-01",
+"arxiv": "2604.14639",
+"date": "2026-04-16",
+"subject": "math.CO",
+"paper": "Unimodality and log-concavity of generalized Glasby-Paseman sequences",
+"label": "Conjecture",
+"posed_by": null,
+"statement": "For positive integers $m,l$ and a real number $a>0$, define for $0\\le r\\le m$\n$$S_{m,l,a}(r)=\\frac{\\sum_{i=0}^{r}\\left(\\binom{m}{i}a^{i}\\right)^{l}}{\\sum_{i=0}^{r}\\left(\\binom{r}{i}a^{i}\\right)^{l}}.$$\nA sequence $(x_r)$ is unimodal if it is weakly increasing up to some index and then weakly decreasing. It is log-concave if $x_r^2\\ge x_{r-1}x_{r+1}$ for all interior $r$. Conjecture:\n(a) For all $m,l\\in\\mathbb{Z}^+$ and $a\\in\\mathbb{R}^+$, $(S_{m,l,a}(r))_{0\\le r\\le m}$ is unimodal.\n(b) For fixed $l\\in\\mathbb{Z}^+$ and $a\\in\\mathbb{R}^+$, the sequence is log-concave for all but finitely many $m$.\n(c) For $l,a\\in\\mathbb{Z}^+$ and integer $m\\ge 2$, the sequence has a unique maximum, and it is attained at an index $r\\in\\{R-1,R,R+1\\}$, where $R=\\lfloor (am+a+2)/(2a+1)\\rfloor$.\n(d) For fixed $l\\in\\mathbb{Z}^+$ and $a>0$, as $m\\to\\infty$,\n$$\\max_r S_{m,l,a}(r)\\sim \\frac{l^{1/2}}{\\sqrt{2\\pi m}}\\cdot\\frac{(1+2a)^{1/2}(1+a)a^{(l-2)/2}}{(1+a)^l-1}\\left(\\frac{1+2a}{1+a}\\right)^{(m+1/2)l}.$$\nKnown cases: $l=1,a=1$ (Glasby–Paseman), $l=1$ with $a\\in\\mathbb{Z}^+$ (Byun–Poznanović), and $l=2,a=1$ (this paper). Note: the source does not say whether \"unimodal\" allows plateaus; weak unimodality is assumed here.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 332275 (open, 2026-12-21): [batch] 12 files: Erdos827.erdos_827.variants.n_five_le.R1.H3.R1.H1.R1.H1, arxiv-2407.20217.R1.H2.R1, arxiv-2604.14639.R1.H3.R2.H2.R1.H2.R1.H3.R1.H2.R1, arxiv-2",
+"lefttosolve2/open-math-agents PR 323056 (open, 2026-12-19): [batch] 6 files: Erdos1083.erdos_1083.R3.H2.R1, arxiv-2604.14639.R1.H3.R2.H2.R1.H2.R1.H3.R1.H1.R1, mo-428490.R1.H2.R1, oeis-a033810.R1.H2.R1, oeis-a276136.R1.H3",
+"lefttosolve2/open-math-agents PR 58499 (open, 2026-11-29): arxiv-2604.14639.R1.H3.R2.H1",
+"lefttosolve2/open-math-agents PR 107399 (open, 2026-11-29): arxiv-2604.14639.R1.H3.R2.H2.R1.H2.R1",
+"lefttosolve2/open-math-agents PR 292750 (open, 2026-12-14): [batch] 12 verified Lean 4 files: arxiv-2604.14639, arxiv-2606.04014, arxiv-2402.02660, arxiv-2606.27606 (+8 more)",
+"lefttosolve2/open-math-agents PR 150975 (open, 2026-11-30): arxiv-2604.14639.R1.H3.R2.H2.R1.H3.R2"
+]
+},
+{
+"id": "2604.12557-01",
+"arxiv": "2604.12557",
+"date": "2026-04-14",
+"subject": "math.CO",
+"paper": "On the number of missing integers in partitions",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\lambda$ be an integer partition of $n\\ge1$ with largest part $\\ell(\\lambda)$. A \\emph{missing integer} of $\\lambda$ is a positive integer $j<\\ell(\\lambda)$ that does not occur as a part of $\\lambda$. Let $P(n,m)$ be the number of partitions of $n$ with exactly $m$ missing integers. Define\n$$\\mathcal M_e(n)=\\sum_{k\\ge0}P(n,2k),\\qquad \\mathcal M_o(n)=\\sum_{k\\ge1}P(n,2k-1),$$\nthe numbers of partitions of $n$ with an even, respectively odd, number of missing integers. The paper proves that\n$$\\sum_{n\\ge0}(\\mathcal M_e(n)-\\mathcal M_o(n))q^n=\\frac{(-2q;q)_\\infty}{(-q;q)_\\infty}=\\prod_{n\\ge1}\\frac{1+2q^n}{1+q^n}$$\n(OEIS A268498). \\textbf{Conjecture:} for every integer $n>34$, $\\mathcal M_e(n)>\\mathcal M_o(n)$. Equivalently, the coefficient of $q^n$ in $\\prod_{n\\ge1}(1+2q^n)/(1+q^n)$ is strictly positive for all $n>34$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9856 (open, 2026-12-09): Add bias conjectures for missing integers in partitions (arXiv 2604.12557)",
+"google-deepmind/formal-conjectures PR 9857 (closed, 2026-12-09): feat(Arxiv/2604.12557): bias conjectures for missing integers in partitions",
+"the-omega-institute/trureturing issue 21566 (closed, 2026-10-25): Preregister: Bhoria–Eyyunni–Santra Question 3, all-k overpartition threshold identity"
+]
+},
+{
+"id": "2604.12557-02",
+"arxiv": "2604.12557",
+"date": "2026-04-14",
+"subject": "math.CO",
+"paper": "On the number of missing integers in partitions",
+"label": null,
+"posed_by": null,
+"statement": "For a partition $\\lambda$ of $n$ with largest part $\\ell$, a \\emph{missing integer} of $\\lambda$ is a positive integer $m<\\ell$ that does not occur as a part of $\\lambda$. The empty partition of $0$ has no missing integers. Let $\\mathcal{M}_e(n)$ (resp. $\\mathcal{M}_o(n)$) be the number of partitions of $n$ with an even (resp. odd) number of missing integers. The paper proves that\n$$\\sum_{n\\ge0}(\\mathcal{M}_e(n)-\\mathcal{M}_o(n))q^n=\\frac{(-2q;q)_\\infty}{(-q;q)_\\infty}=\\prod_{k\\ge1}\\frac{1+2q^k}{1+q^k}.$$\nLet $q(n)$ be the number of partitions of $n$ into distinct parts, so $\\sum_n q(n)q^n=\\prod_{k\\ge1}(1+q^k)$.\nConjecture: for every integer $n>10$,\n$$\\mathcal{M}_e(n)-\\mathcal{M}_o(n)<q(n).$$\nEquivalently, for all $n>10$, the $n$-th coefficient of $\\prod_{k\\ge1}(1+2q^k)/(1+q^k)$ is strictly less than the $n$-th coefficient of $\\prod_{k\\ge1}(1+q^k)$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9856 (open, 2026-12-09): Add bias conjectures for missing integers in partitions (arXiv 2604.12557)",
+"google-deepmind/formal-conjectures PR 9857 (closed, 2026-12-09): feat(Arxiv/2604.12557): bias conjectures for missing integers in partitions",
+"the-omega-institute/trureturing issue 21566 (closed, 2026-10-25): Preregister: Bhoria–Eyyunni–Santra Question 3, all-k overpartition threshold identity"
+]
+},
+{
+"id": "2604.12557-03",
+"arxiv": "2604.12557",
+"date": "2026-04-14",
+"subject": "math.CO",
+"paper": "On the number of missing integers in partitions",
+"label": null,
+"posed_by": null,
+"statement": "An overpartition of $n$ is a partition of $n$ in which the first occurrence of each distinct part size may be overlined. For an overpartition $\\lambda$ with largest part $\\ell(\\lambda)$, a *missing integer* is a positive integer $j<\\ell(\\lambda)$ that does not occur as a part of $\\lambda$, either overlined or non-overlined. Let $\\overline{\\mathcal M}_e(n)$ and $\\overline{\\mathcal M}_o(n)$ be the numbers of overpartitions of $n$ with an even and an odd number of missing integers, respectively. The paper proves\n$$\\sum_{n\\ge0}\\big(\\overline{\\mathcal M}_e(n)-\\overline{\\mathcal M}_o(n)\\big)q^n=\\frac{(-3q;q)_\\infty}{(-q;q)_\\infty}=\\prod_{k\\ge1}\\frac{1+3q^k}{1+q^k},$$\nwhich is OEIS A268499. **Conjecture:** for every integer $n>27$, $\\overline{\\mathcal M}_e(n)>\\overline{\\mathcal M}_o(n)$. Equivalently, the $q^n$-coefficient of $\\prod_{k\\ge1}(1+3q^k)/(1+q^k)$ is strictly positive for all $n>27$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9856 (open, 2026-12-09): Add bias conjectures for missing integers in partitions (arXiv 2604.12557)",
+"google-deepmind/formal-conjectures PR 9857 (closed, 2026-12-09): feat(Arxiv/2604.12557): bias conjectures for missing integers in partitions",
+"the-omega-institute/trureturing issue 21566 (closed, 2026-10-25): Preregister: Bhoria–Eyyunni–Santra Question 3, all-k overpartition threshold identity"
+]
+},
+{
+"id": "2604.01143-02",
+"arxiv": "2604.01143",
+"date": "2026-04-01",
+"subject": "math.CO",
+"paper": "Inversion monotonicity in subclasses of the 1324-avoiders",
+"label": "conj:building bases",
+"posed_by": null,
+"statement": "For a finite set $B$ of permutations (patterns), let $\\mathrm{Av}_n(B)$ be the set of permutations of $[n]$ that contain no pattern from $B$ (classical containment: no subsequence order-isomorphic to some $p\\in B$). Let $\\mathrm{inv}(\\pi)=\\#\\{i<j:\\pi_i>\\pi_j\\}$ and $\\mathrm{av}_n^k(B)=\\#\\{\\pi\\in\\mathrm{Av}_n(B):\\mathrm{inv}(\\pi)=k\\}$. Call $B$ inversion monotone if $\\mathrm{av}_n^k(B)\\le \\mathrm{av}_{n+1}^k(B)$ for all $n\\ge 0$, $k\\ge 0$.\n\nFor $B\\subseteq S_m$, define $B^{\\ell}\\subseteq S_{m+1}$ as the set of all $q\\in S_{m+1}$ such that removing the first entry $q_1$ and standardizing yields a pattern in $B$ (e.g. $\\{213\\}^{\\ell}=\\{1324,2314,3214,4213\\}$). Let $B_0=\\{213\\}$ and $B_{i+1}=B_i^{\\ell}$; thus $B_i$ is the set of all $q\\in S_{3+i}$ whose last three entries form the pattern $213$ ($|B_i|=(3+i)!/6$).\n\nConjecture: for every $i\\ge 0$, the collection $\\{1324\\}\\cup B_i$ is inversion monotone. In particular (since $\\mathrm{Av}_n(\\{1324\\}\\cup B_i)=\\mathrm{Av}_n(1324)$ for $n<3+i$, so taking $i$ large gives each instance), $\\{1324\\}$ is inversion monotone, i.e. $\\mathrm{av}_n^k(1324)\\le\\mathrm{av}_{n+1}^k(1324)$ for all $n,k$ (a conjecture of Claesson–Jelínek–Steingrímsson).",
+"named_on_github": [
+"the-omega-institute/trureturing PR 12503 (merged, 2026-10-03): formalize(indecomposableinversion): Franklín's I_k(321,1342) conjecture — the printed k(k+1)/2+1 fails; |I_k(321,1342)| = k(k−1)/2+1 for every k"
+]
+},
+{
+"id": "2604.01061-01",
+"arxiv": "2604.01061",
+"date": "2026-04-01",
+"subject": "math.CO",
+"paper": "Edge-Isoperimetric Inequalities in Chamber Graphs of Hyperplane Arrangements",
+"label": "conj:1",
+"posed_by": null,
+"statement": "Let $\\mathcal H=\\{H_1,\\dots,H_n\\}$ be a finite arrangement of affine hyperplanes in $\\mathbb R^d$ in general position (every $j\\le d$ hyperplanes intersect in an affine subspace of dimension $d-j$, and no $d+1$ of them share a common point; ambiguity: the source does not spell out whether parallel hyperplanes are excluded—the standard convention, under which the arrangement has exactly $\\sum_{i=0}^d\\binom{n}{i}$ chambers, requires that any $d$ hyperplanes meet in exactly one point, so no two are parallel). The chambers are the connected components of $\\mathbb R^d\\setminus\\bigcup_i H_i$. The chamber graph $G(\\mathcal H)$ has the chambers as vertices; two chambers are adjacent iff they share a facet, i.e. they are separated by exactly one hyperplane. For a set $S$ of chambers, $\\partial S$ is the set of edges of $G(\\mathcal H)$ with exactly one endpoint in $S$.\n\nConjecture. Let $S$ be any set of chambers with $|S|\\le \\tfrac12\\,|V(G(\\mathcal H))|$, and suppose $|S|=\\sum_{i=0}^d\\binom{k}{i}$ for some integer $k\\ge d-1$. Then\n$$|\\partial S|\\ \\ge\\ \\sum_{i=0}^{d-1}\\binom{k}{i}.$$\n(The paper proves this when $S$ is convex, i.e. an intersection of halfspaces bounded by hyperplanes of $\\mathcal H$, and proves the conjecture for $d=2$. The bound is attained by the chambers on one side of a hyperplane, with $k=n-1$. The case $d\\ge 3$ is open. Only an asymptotic version, $|\\partial S|=\\Omega(|S|^{2/3})$, is known for $d=3$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 158067 (open, 2026-11-30): arxiv-2604.01061.R2",
+"lefttosolve2/open-math-agents PR 269352 (open, 2026-12-12): [batch] 3 files: arxiv-2111.07595.R1.H1, arxiv-2111.07595.R1.H2, arxiv-2604.01061.R1.H1",
+"lefttosolve2/open-math-agents PR 267279 (open, 2026-12-12): [batch] 7 files: arxiv-2604.01061, mo-215770, mo-451247, mo-510404",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 320443 (open, 2026-12-19): [batch] 38 files: aist-arithmetic-kakeya-conjecture.R1.H1, aist-loebl-komlos-sos-conjecture.R7.H1, Andrica.andrica_conjecture.ferreira_large_n.R2.H2, Arxiv.0805",
+"lefttosolve2/open-math-agents PR 311882 (merged, 2026-12-18): arxiv-2604.01061.R3.H1"
+]
+},
+{
+"id": "2603.28510-01",
+"arxiv": "2603.28510",
+"date": "2026-03-30",
+"subject": "math.CO",
+"paper": "Zeros in the character table of the symmetric group",
+"label": null,
+"posed_by": "Miller and Scheinerman",
+"statement": "Let $N\\ge 1$ and let $p(N)$ be the number of partitions of $N$. For partitions $\\lambda,\\mu\\vdash N$, let $\\chi^\\lambda_\\mu$ denote the value of the irreducible complex character of $S_N$ indexed by $\\lambda$ on the conjugacy class of permutations of cycle type $\\mu$. The character table of $S_N$ is the $p(N)\\times p(N)$ array $(\\chi^\\lambda_\\mu)_{\\lambda,\\mu\\vdash N}$. Let\n$$Z(N)=\\#\\{(\\lambda,\\mu):\\lambda,\\mu\\vdash N,\\ \\chi^\\lambda_\\mu=0\\}.$$\n**Conjecture (Miller–Scheinerman).**\n$$\\frac{Z(N)}{p(N)^2}\\sim\\frac{2}{\\log N}\\qquad (N\\to\\infty),$$\ni.e. $\\frac{Z(N)}{p(N)^2}\\cdot\\frac{\\log N}{2}\\to 1$.\n\nContext: a pair $(\\lambda,\\mu)$ is a *type I zero* if $\\lambda$ is a $\\mu_1$-core ($\\mu_1$ the largest part of $\\mu$; a $t$-core is a partition with no hook length divisible by $t$); by Murnaghan–Nakayama such pairs give $\\chi^\\lambda_\\mu=0$. It is known (Peluse–Soundararajan) that the proportion of type I zeros among all $p(N)^2$ entries is asymptotically $2/\\log N$. Hence the conjecture is equivalent to saying that zeros not of type I account for $o(p(N)^2/\\log N)$ entries. Every entry (zero or not) is counted with multiplicity one per pair $(\\lambda,\\mu)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 279053 (open, 2026-12-13): Review: mo-511288 — Turns an open-ended reference request into an ad hoc mix of sign twist, published Thm. 1, and external conjecture"
+]
+},
+{
+"id": "2612.00880-01",
+"arxiv": "2612.00880",
+"date": "2026-12-01",
+"subject": "cs.DM",
+"paper": "Pattern Recurrence Indices of Double Occurrence Words",
+"label": "conj:two",
+"posed_by": null,
+"statement": "A \\emph{double occurrence word} (DOW) of size $n$ is a word over an alphabet of $n$ symbols in which each symbol occurs exactly twice (so its length is $2n$). The \\emph{empty word} $\\varepsilon$ is the DOW of size $0$. A DOW is \\emph{leximin} (in ascending order) if, read left to right, the first occurrences of its symbols are $1,2,\\dots,n$ in that order. Every DOW is equivalent under relabeling to exactly one leximin DOW, and there are $(2n-1)!!$ leximin DOWs of size $n$.\n\nLet $\\alpha=a_1a_2\\cdots a_k$ ($k\\ge1$) be a word with pairwise distinct letters and let $\\alpha^R=a_k\\cdots a_1$ be its reverse. A DOW $w$ contains a \\emph{repeat pattern} $\\alpha\\alpha$ if $w=x\\,\\alpha\\,y\\,\\alpha\\,z$ for some (possibly empty) words $x,y,z$, i.e. $\\alpha$ occurs twice as a contiguous factor. It contains a \\emph{return pattern} $\\alpha\\alpha^R$ if $w=x\\,\\alpha\\,y\\,\\alpha^R\\,z$. A \\emph{repeat reduction} (resp. \\emph{return reduction}) deletes both occurrences of $\\alpha$ (resp. of $\\alpha$ and $\\alpha^R$), giving the DOW $xyz$ on the remaining symbols. The \\emph{pattern recurrence index} $\\operatorname{PI}(w)$ is the minimum number of repeat and return reductions needed to transform $w$ into $\\varepsilon$. (These are the conventions of the paper, following Burns–Jonoska–Saito et al.; the paper's excerpt does not restate them explicitly, so the precise convention, e.g. that factors must be contiguous and that $k=1$ is allowed, is taken from the standard literature. With these conventions there are, up to relabeling, at most two DOWs of each size with $\\operatorname{PI}=1$, namely $12\\cdots n\\,12\\cdots n$ and $12\\cdots n\\,n\\cdots 21$, which matches the paper.)\n\n\\textbf{Conjecture.} For every integer $n\\ge3$, the number of leximin DOWs $w$ of size $n$ with $\\operatorname{PI}(w)=2$ is\n$$a_{n,2}=\\tfrac73 n^3-6n^2-\\tfrac73 n+10.$$\n(Values $12,54,140,284,500,802,1204$ for $n=3,\\dots,9$; the authors report checking $n=3,\\dots,20$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 38312 (open, 2026-12-02): Preregister: count double-occurrence words of pattern recurrence index two (arXiv:2612.00880)",
+"lefttosolve2/open-math-agents PR 315442 (open, 2026-12-18): Problem proposal: How many double occurrence words of size n have pattern recurrence index two?",
+"AirKyzzZ/math-harness PR 24 (merged, 2026-12-24): docs: credit earlier proofs and add three gated results",
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)",
+"73is37backwards/loose-ends PR 8 (merged, 2026-12-02): DOWs: formula for index three, structure for every index",
+"73is37backwards/loose-ends PR 7 (merged, 2026-12-02): Prove the DOW conjecture of Cohen-Rider, Riehl and Wang Hu"
+]
+},
+{
+"id": "2611.40956-01",
+"arxiv": "2611.40956",
+"date": "2026-11-30",
+"subject": "math.CO",
+"paper": "Real-rootedness of dual Chow polynomials of paving matroids",
+"label": null,
+"posed_by": null,
+"statement": "Let $M$ be a finite matroid of rank $r$ with lattice of flats $\\mathcal L(M)$, graded by rank. Loops do not affect $\\mathcal L(M)$ up to isomorphism, so one may take $M$ loopless. For an interval $[F,G]$ of $\\mathcal L(M)$ with $\\rho=\\rk G-\\rk F$, define its characteristic polynomial $\\chi_{FG}(x)=\\sum_{F\\le W\\le G}\\mu(F,W)\\,x^{\\rk G-\\rk W}$. Following Caiolo–Ferroni–Hoster (CFH26), define the sign-twisted reverse (dual) kernel $\\chi^*_{FG}(x)=(-x)^{\\rho}\\,\\chi_{FG}(1/x)$. For $F<G$, this polynomial is divisible by $(x-1)$; set $\\overline{\\chi^*}_{FG}(x)=\\chi^*_{FG}(x)/(x-1)$. The dual Chow polynomial is the Chow function, in the Ferroni–Matherne–Vecchi sense, of this kernel, evaluated on $[\\hat0,\\hat1]$. Concretely,\n$$H^*_M(x)=\\sum_{\\hat0=F_0<F_1<\\cdots<F_k=\\hat1}\\ \\prod_{i=1}^{k}\\overline{\\chi^*}_{F_{i-1}F_i}(x),$$\nwith the sum running over all chains of flats from $\\cl(\\emptyset)$ to $E$, and with $H^*_M=1$ when $r=0$. Sanity checks: $H^*=1$ in rank 1; $H^*_{U_{2,n}}=(n-1)(1+x)$. The constant term is $|\\mu(\\hat0,\\hat1)|$, and the polynomial is $\\gamma$-positive with center of symmetry $(r-1)/2$. The same chain formula with the ordinary kernel $\\chi$ gives the usual Chow polynomial.\n\nConjecture (CFH26, Conj. 7.3): for every matroid $M$, $H^*_M(x)$ is real-rooted and all of its zeros are nonpositive.\n\nCompanion conjectures from the same source: the dual right augmented Chow polynomial $F^*_M(x)$ is real-rooted with nonpositive zeros, and $H^*_M$ interlaces $F^*_M$. Known cases: uniform matroids (CFH) and paving matroids (this paper).\n\nCaveat: the explicit chain formula above is a reconstruction of the CFH/FMV definition, checked against the stated properties. The sign and normalization conventions should be verified against CFH26 before any computation is trusted.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lizaixi01/paper-audit-desk issue 2336 (closed, 2026-12-11): claim 2611.40956"
+]
+}
+]

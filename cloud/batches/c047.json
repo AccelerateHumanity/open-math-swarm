@@ -1,0 +1,222 @@
+[
+{
+"id": "2605.26916-13",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:double",
+"posed_by": null,
+"statement": "Let $\\tau$ be a preorder on an $n$-element set. In the source (Chapoton–Athanasiadis, Section \"Minkowski\", Eq. (eq:def-Qrs)), one associates to $\\tau$ two $n$-dimensional lattice polytopes $A_\\tau, B_\\tau \\subset \\mathbb{R}^n$ and defines, for $r,s\\in\\mathbb{N}$, $\\mathcal{Q}_\\tau(r,s) = rA_\\tau + sB_\\tau$ (Minkowski sum), with $\\mathcal{Q}_\\tau=\\mathcal{Q}_\\tau(1,0)$ the preorder polytope. The paper states that $\\mathcal{Q}_\\tau(1,1)$ is a reflexive polytope (possibly up to translation by a lattice vector). By Bernstein–McMullen there is a polynomial $\\mathbb{E}_\\tau(u,v)\\in\\mathbb{Q}[u,v]$ of total degree $n$ with $\\mathbb{E}_\\tau(r,s)=\\#(\\mathcal{Q}_\\tau(r,s)\\cap\\mathbb{Z}^n)$ for all $r,s\\in\\mathbb{N}$. Explicitly, $\\mathbb{E}_\\tau(r,s)=\\sum_{(a_e)}\\binom{s+a_0}{a_0}\\prod_{e\\in E}\\binom{r+a_e-1}{a_e}$, summed over the $G_\\tau$-draconian sequences $(a_e)\\in\\mathbb{N}^{E\\sqcup\\{0\\}}$ (Lemma tau-drac of the source).\n\nConjecture: for every preorder $\\tau$ of size $n$,\n$$\\mathbb{E}_\\tau(-u,-v) = (-1)^n\\,\\mathbb{E}_\\tau(u-1,v-1)$$\nas polynomials in $u,v$.\n\n(Note: the excerpt does not give the precise definitions of $A_\\tau$, $B_\\tau$, the graph $G_\\tau$ or draconian sequences; these must be taken from the source. The diagonal case $u=v$ is known, from the reflexivity of $\\mathcal{Q}_\\tau(1,1)$. The case $v=0$ is equivalent to the paper's $h^*$-conjecture (Conj. h-ast). The conjecture has been checked by computer for $n\\le 5$.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.26916-14",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:lattice",
+"posed_by": null,
+"statement": "Setting (definitions partly NOT contained in the excerpt; see caveat). A preorder $\\tau$ on a finite set of size $n$ is a reflexive, transitive relation; it is drawn as a poset (Hasse diagram) whose vertices are the equivalence classes (\"blocks\") of $\\tau$, each with a cardinality, the cardinalities summing to $n$. Chapoton–Athanasiadis associate to $\\tau$ a lattice polytope $\\mathcal{Q}_\\tau$ (the preorder polytope, which generalizes the arbor polytopes of Chapoton), and a finite graded poset $P_\\tau$ whose elements are the lattice points of $\\mathcal{Q}_\\tau$ with a specific partial order defined in the paper. They also define a polynomial $h(\\tau,t)$ (the $h^*$-type polynomial attached to $\\tau$; for the chain preorder with $n$ singleton blocks it is the type-$A_n$ associahedron $h$-polynomial (Narayana), and for one block of size $n$ it is the type-$B_n$ one). $\\mathcal{Z}(P,t)$ is the zeta polynomial of $P$, i.e. $\\mathcal{Z}(P,m)$ is the number of multichains $x_1\\preceq x_2\\preceq\\cdots\\preceq x_{m-1}$ in $P$ (the paper's normalization).\nFor a finite graded poset $P$ with rank function $\\rho$ and Möbius function $\\mu_P$, its $M$-triangle is\n$$M_P(x,y)=\\sum_{a\\preceq b \\text{ in } P}\\mu_P(a,b)\\,x^{\\rho(a)}y^{\\rho(b)}.$$\nThe transmutation of $f\\in\\mathbb{Q}(x,y)$ is $\\overline{f}(x,y)=f\\!\\left(\\frac{1-y}{1-xy},\\,1-xy\\right)$; it is an involution and $\\overline{M}_P\\in\\mathbb{Z}[x,y]$ for every graded $P$.\nConjecture. For every preorder $\\tau$ of size $n$ there exists a finite graded lattice $L_\\tau$ of rank $n$ such that $\\mathcal{Z}(P_\\tau,t)=\\mathcal{Z}(L_\\tau,t)$ and $\\overline{M}_{P_\\tau}(x,y)=M_{L_\\tau}(x,y)$. (Consequence: the rank-generating polynomial of $L_\\tau$ equals $h(\\tau,t)$.) Known cases: chain preorders with $n$ singleton blocks (type-$A_n$ noncrossing partition lattice) and with one block of size $n$ (type-$B_n$ noncrossing partition lattice).\nCaveat: the excerpt does not define the preorder polytope $\\mathcal{Q}_\\tau$, the partial order on its lattice points forming $P_\\tau$, the exact normalization of $\\mathcal{Z}$, or $h(\\tau,t)$; these must be taken from the paper (and from Chapoton's arbor-polytope paper Cha25b) before working on it.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.26916-15",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:M-duality",
+"posed_by": null,
+"statement": "Setting (Chapoton–Athanasiadis, \"Polytopes and posets associated to preorders\"). A preorder $\\tau$ of size $n$ is a preorder on a finite set of $n$ elements (equivalently, a poset whose \"vertices\" are the equivalence classes, each with a cardinality, the cardinalities summing to $n$). The paper associates to $\\tau$ a lattice polytope $\\mathcal Q_\\tau\\subset\\mathbb R^n$ (the preorder polytope, generalizing Chapoton's arbor polytopes) and a finite graded poset $P_\\tau$ whose elements are the lattice points of $\\mathcal Q_\\tau$, ranked by coordinate sum. **The exact definitions of $\\mathcal Q_\\tau$ and of the order on $P_\\tau$ are not in the given excerpt; they must be taken from the paper (and from Chapoton, arXiv 2025, \"arbor polytopes\", Cha25b).**\n\nFor a finite graded poset $P$ with rank function $\\rho$, the $M$-triangle is\n$$M_P(x,y)=\\sum_{a\\preceq b\\in P}\\mu_P(a,b)\\,x^{\\rho(a)}y^{\\rho(b)},$$\nwhere $\\mu_P$ is the Möbius function. The transmutation of $f\\in\\mathbb Q(x,y)$ is $\\overline f(x,y)=f\\!\\left(\\frac{1-y}{1-xy},\\,1-xy\\right)$. It is an involution, and $\\overline M_P\\in\\mathbb Z[x,y]$.\n\n**Conjecture.** For every preorder $\\tau$ of size $n$,\n$$(xy)^n\\,\\overline M_{P_\\tau}(1/x,1/y)=\\overline M_{P_\\tau}(y,x).$$\nEquivalently, assuming the companion conjecture that there is a graded lattice $L_\\tau$ of rank $n$ with $\\overline M_{P_\\tau}=M_{L_\\tau}$: $M_{L_\\tau}=M_{L_\\tau^*}$. In the coefficient matrix of $\\overline M_{P_\\tau}$, this is a symmetry about the anti-diagonal.\n\nKnown cases: chains of $n$ singletons give type-$A_n$ noncrossing partitions, and a single class of size $n$ gives type $B_n$. In both, $M_{NC}=M_{NC^*}$ holds because $NC$ is self-dual.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.24695-01",
+"arxiv": "2605.24695",
+"date": "2026-05-23",
+"subject": "math.CO",
+"paper": "Explorations of Matroid Complexes",
+"label": "con:reg-homology",
+"posed_by": null,
+"statement": "Setup (following Bruce–Bucciarelli–Zacovic, \"Explorations of Matroid Complexes\"). Over $\\mathbb{Q}$, let $\\mathcal{M}_n$ be the vector space spanned by symbols $[M,\\eta]$, where $M$ is an isomorphism class of matroid on an $n$-element ground set $E$ and $\\eta$ is an orientation of $E$ (an ordering $e_1\\wedge\\cdots\\wedge e_n$ of $E$ up to even permutations). The relations are $[M,-\\eta]=-[M,\\eta]$ and $[M,\\eta]=[M',\\phi(\\eta)]$ for every isomorphism $\\phi:M\\to M'$. Consequently $[M,\\eta]=0$ whenever $M$ has an automorphism that acts as an odd permutation of $E$. The space is bigraded by $(n,r)=(|E|,\\operatorname{rk}M)$. The deletion differential is $\\partial_{\\mathrm{del}}[M,e_1\\wedge\\cdots\\wedge e_n]=\\sum_{i:\\,e_i\\text{ not a coloop}}(-1)^{i}\\,[M\\setminus e_i,\\ e_1\\wedge\\cdots\\widehat{e_i}\\cdots\\wedge e_n]$. It lowers $n$ by one and preserves the rank. (The exact sign convention is the paper's; any standard convention gives isomorphic homology. In the paper, deleting coloops does not contribute, e.g. $\\partial_{\\mathrm{del}}[U_{1,1}]=0$.)\n\nLet $\\mathcal{M}^{\\mathrm{reg},\\mathrm{simp}}_\\bullet$ be the subcomplex spanned by simple (in particular loopless) regular matroids. It is closed under deletion. Direct sum makes it a dg-algebra. Its indecomposable quotient is the connected quotient $\\mathcal{M}^{\\mathrm{reg},\\mathrm{simp},\\mathrm{cont}}_\\bullet$: the complex spanned by classes of connected simple regular matroids, with the terms in $\\partial_{\\mathrm{del}}$ that are disconnected matroids set to zero.\n\nConjecture. The homology $H_{\\bullet,\\bullet}(\\mathcal{M}^{\\mathrm{reg},\\mathrm{simp},\\mathrm{cont}},\\partial_{\\mathrm{del}})$ is spanned by the classes of $U_{1,1}$ (bidegree $(1,1)$) and of the graphic matroids $\\mathsf{M}(W_{2k+1})$, $k\\ge 1$ (bidegree $(4k+2,2k+1)$). Here $W_g$ is the wheel with $g$ spokes, so it has $2g$ edges. Equivalently: the homology is one-dimensional in bidegrees $(1,1)$ and $(4k+2,2k+1)$ and vanishes elsewhere.\n\nImplicit in the conjecture, and not proved in the paper, is that $[\\mathsf{M}(W_{2k+1})]$ is not a boundary. The paper's data supports the statement only for $n\\le 14$ (computations through $n=15$).\n\nAmbiguity: \"generated\" is taken here as \"spanned as a vector space, each class giving a one-dimensional group\". The precise sign convention of the differential should be checked against the paper.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.12865-01",
+"arxiv": "2605.12865",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Eventual sign coherence",
+"label": "conj: asymptotic sign coherence",
+"posed_by": null,
+"statement": "Setting. A quiver $Q$ on mutable vertices $\\{1,\\dots,n\\}$ has no loops and no oriented 2-cycles. It is encoded by a skew-symmetric integer exchange matrix $B=(b_{ij})$, where $b_{ij}>0$ means there are $b_{ij}$ arrows $i\\to j$. Frozen vertices may be added; arrows between frozen vertices are ignored. Mutation $\\mu_k$ at a mutable vertex $k$ acts by the usual rule: $b'_{ij}=-b_{ij}$ if $k\\in\\{i,j\\}$, and otherwise $b'_{ij}=b_{ij}+\\operatorname{sgn}(b_{ik})\\max(b_{ik}b_{kj},0)$. A mutation sequence $\\mathbf M=(k_1,k_2,\\dots)$ is an infinite sequence of mutable vertices. Write $Q^{(k)}_{\\mathbf M}=\\mu_{k_k}\\cdots\\mu_{k_1}(Q)$.\n\nGiven $\\vec a\\in\\mathbb Z^n$, let $\\widehat Q$ be $Q$ with one extra frozen vertex $u$ and $a_i$ arrows $i\\to u$ (a negative $a_i$ means $|a_i|$ arrows $u\\to i$). Define $\\sigma^{(k)}_{\\mathbf M}(\\vec a)=(\\operatorname{sign}\\widehat b_{1u},\\dots,\\operatorname{sign}\\widehat b_{nu})\\in\\{+,0,-\\}^n$, where $\\widehat B$ is the exchange matrix of $\\widehat Q^{(k)}_{\\mathbf M}$.\n\nConjecture (Gekhtman–Nakanishi 2019, Conj. 2.3, restricted to quivers). Let $Q$ be a connected quiver with no frozen vertices. Let $\\mathbf M$ be a mutation sequence that is \"monotone\" and \"(weakly) balanced\" for the principal framing of $Q$. Then for all $\\vec a,\\vec b\\in\\mathbb Z^n$ there is $T$ such that $\\sigma^{(k)}_{\\mathbf M}(\\vec a)=\\sigma^{(k)}_{\\mathbf M}(\\vec b)$ for all $k>T$. Equivalently, there is a sequence $\\sigma_{\\rm reg}^{(k)}$ such that for each $\\vec a$ the sign vector $\\sigma^{(k)}_{\\mathbf M}(\\vec a)$ eventually equals $\\sigma^{(k)}_{\\mathbf M}(\\vec a)=\\sigma_{\\rm reg}^{(k)}$.\n\nAMBIGUITY: the excerpt does not define \"monotone\" or \"(weakly) balanced\". These refer to genericity conditions in Gekhtman–Nakanishi / Burcroff–Neville, roughly: the mutation sequence eventually grows the $c$-/$g$-vectors monotonically along the principal framing, and every vertex is mutated with bounded relative frequency. The exact definitions must be taken from the source. The original conjecture is also stated for skew-symmetrizable matrices.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.12865-02",
+"arxiv": "2605.12865",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Eventual sign coherence",
+"label": "conj: eventual sign coherence",
+"posed_by": "Eventual sign coherence, equivalent to",
+"statement": "Setting. A quiver $Q$ is a finite directed multigraph with no loops and no oriented 2-cycles. Its vertex set is split into mutable vertices $[n]=\\{1,\\dots,n\\}$ and frozen vertices. It is encoded by a skew-symmetric integer matrix $B=(b_{ij})$, where $b_{ij}$ is the number of arrows $i\\to j$ minus the number of arrows $j\\to i$. Arrows between two frozen vertices are ignored. For a mutable vertex $k$, the mutation $\\mu_k$ is the Fomin–Zelevinsky mutation: $b'_{ij}=-b_{ij}$ if $k\\in\\{i,j\\}$, and $b'_{ij}=b_{ij}+\\operatorname{sgn}(b_{ik})\\max(b_{ik}b_{kj},0)$ otherwise. A mutation sequence $\\mathbf M=(k_1,k_2,\\dots)$ is an infinite sequence of mutable vertices. We write $Q^{(j)}_{\\mathbf M}=\\mu_{k_j}\\cdots\\mu_{k_1}(Q)$. A quiver is sign-coherent if, for every frozen vertex $u$, all arrows between $u$ and the mutable vertices point the same way: either all $b_{iu}\\ge 0$ for $i\\in[n]$, or all $b_{iu}\\le 0$.\n\nConjecture (Burcroff–Neville; they state it is equivalent to Gekhtman–Nakanishi, Conjecture 2.3, restricted to the skew-symmetric case). Let $Q$ be a connected quiver with at least one frozen vertex, and let $\\mathbf M$ be an infinite mutation sequence that is reduced, (weakly) balanced and monotone. Then there is a $T$ such that $Q^{(j)}_{\\mathbf M}$ is sign-coherent for all $j>T$. When there is exactly one frozen vertex $u$, this says that eventually every mutable vertex is adjacent to $u$.\n\nAmbiguity / missing definitions. The excerpt does not define \"reduced\", \"(weakly) balanced\" or \"monotone\". They come from Gekhtman–Nakanishi, *Asymptotic sign coherence conjecture*, and from Section 2 of the source paper. The intended meanings are probably:\n- reduced: no immediate repetition $k_{j+1}\\ne k_j$;\n- balanced: every mutable vertex is mutated infinitely often, with weakly balanced a relaxed version;\n- monotone: a growth condition on the mutable part, e.g. each mutation is at a vertex that is a sink or source with respect to the previously mutated vertices, or makes the exchange matrix grow.\n\nThese definitions must be checked against the original source before anyone works on the statement. A further point: in the proof of equivalence, monotonicity is a property of the mutable part $Q^{\\mathrm{mut}}$ and is preserved under framing.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.13304-02",
+"arxiv": "2605.13304",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Double shortcuts of standard hypercube decompositions",
+"label": "EMtrivial1",
+"posed_by": null,
+"statement": "Let $W=\\mathfrak S_n$ (Coxeter type $A_{n-1}$, generated by simple transpositions), ordered by Bruhat order, and let $[u,v]\\subseteq W$ be a Bruhat interval. Following Blundell–Buesing–Davies–Veličković–Williamson and the subsequent work [EM2] (cited in the source; the definitions are NOT given in the excerpt), one associates to $[u,v]$ a finite set $\\mathcal{H}(u,v)$ of so-called \"amazing hypercube decompositions\" $z$ (a special class of hypercube decompositions of the Bruhat graph of $[u,v]$, i.e. diamond-complete, order-compatible subsets/structures from which the interval decomposes into a hypercube-like part and the rest; standard hypercube decompositions, those coming from a coatom/descent construction, are a subclass). For two amazing hypercube decompositions $z,z'$ of the same interval, [EM2] defines the multiset $DS(z,z')$ of \"$(z,z')$-double shortcuts\" (a multiset of combinatorial data — essentially pairs/edges of the Bruhat graph obtained by composing shortcuts of $z$ with those of $z'$; again the precise definition is only in [EM2]).\n\nConjecture (Esposito–Marietti, [EM2]). For every $n$ and every Bruhat interval $[u,v]$ in $\\mathfrak S_n$, consider the equivalence relation on $\\mathcal H(u,v)$ generated by $z\\sim z'$ whenever $DS(z,z')=DS(z',z)$ (equality as multisets). Then this equivalence relation has exactly one class.\n\nKnown: the stronger statement $DS(z,z')=DS(z',z)$ for all pairs has been checked by computer up to $A_5$ ($\\mathfrak S_6$); Barkley–Gaetz proved the conjecture for co-elementary intervals; the present paper proves all standard hypercube decompositions of an interval lie in one class. The conjecture implies the Combinatorial Invariance Conjecture for Kazhdan–Lusztig polynomials in type $A$.\n\nAmbiguity / non-self-containedness: the excerpt does not define \"hypercube decomposition\", \"amazing\", \"shortcut\" or \"double shortcut\"; the statement can only be fixed precisely by consulting [EM2].",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.13304-03",
+"arxiv": "2605.13304",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Double shortcuts of standard hypercube decompositions",
+"label": "EMtrivial",
+"posed_by": null,
+"statement": "Let $W=S_n$ (Coxeter group of type $A_{n-1}$) with Bruhat order $\\le$, and fix $u\\le v$ in $W$. Write $d(x,y)=\\ell(y)-\\ell(x)$ for $x\\le y$.\n\n**Hypercube decompositions.** These are as defined by Blundell–Buesing–Davies–Veličković–Williamson (\"Towards combinatorial invariance for Kazhdan–Lusztig polynomials\"). An element $z\\in[u,v]$ is a hypercube decomposition of $[u,v]$ if it satisfies their conditions on the Bruhat graph of $[u,v]$: $[z,v]$ is diamond-complete, and the edges leaving $z$ toward $u$ induce a hypercube structure (\"hypercube cluster\") on $[u,v]$. For such a $z$, $W^z_{[u,v]}$ is the set of *$z$-shortcuts* of $[u,v]$, the elements that enter the BBDVW recursion for $\\widetilde R_{u,v}$. Throughout, $z^n$ and $z^1$ are the two standard hypercube decompositions. Their shortcuts are characterised explicitly in the source (Theorem `char`). For example, the shortcuts for $[u,v]$ with respect to $z^n$ are the elements $(\\alpha,a_1,\\dots,a_k)u$ with $\\alpha<a_1<\\dots<a_k\\le n$, $u^{-1}(\\alpha)<u^{-1}(a_1)<\\dots<u^{-1}(a_k)=n$ and $\\alpha=v(n)$.\n\n**Amazing decompositions** (Esposito–Marietti). A hypercube decomposition $z$ of $[u,v]$ is *amazing* if, for every $x\\in[u,v]$, the set $[z,v]\\cap[x,v]$ has a minimum $z\\vee x$, and $z\\vee x$ is a hypercube decomposition of $[x,v]$.\n\n**Double shortcuts.** For amazing $z,z'$ of $[u,v]$, define the multiset\n$$DS(z,z')=\\{\\!\\{(d(u,p)+d(p,b),\\,b): p\\in W^z_{[u,v]},\\ b\\in W^{z'\\vee p}_{[p,v]}\\}\\!\\}.$$\n\n**The relation.** Let $\\sim$ be the equivalence relation on the set of amazing hypercube decompositions of $[u,v]$ generated by $z\\sim z'$ whenever $DS(z,z')=DS(z',z)$, i.e. its transitive closure.\n\n**Conjecture** (Esposito–Marietti, Bull. LMS 57 (2025), Conj. 3.6). For every $n$ and every $u\\le v$ in $S_n$, $\\sim$ has exactly one equivalence class.\n\nThis conjecture implies the Combinatorial Invariance Conjecture for Kazhdan–Lusztig polynomials in type A.\n\nNote: the excerpt does not define \"hypercube decomposition\" or $W^z_{[u,v]}$ in general; they must be taken from BBDVW and EM2. Computations have checked the stronger identity $DS(z,z')=DS(z',z)$ for all pairs when $n\\le 6$. The present paper proves only that all *standard* hypercube decompositions lie in a single class.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.13304-04",
+"arxiv": "2605.13304",
+"date": "2026-05-13",
+"subject": "math.CO",
+"paper": "Double shortcuts of standard hypercube decompositions",
+"label": "EMoneeqclass",
+"posed_by": null,
+"statement": "Let $W=S_n$ (the Coxeter group of type $A_{n-1}$) with Bruhat order $\\le$, and let $u\\le v$ in $W$. Recall the notion of a *hypercube decomposition* $z$ of the Bruhat interval $[u,v]$ (Blundell–Buesing–Davies–Veličković–Williamson): an element $z\\in[u,v]$ satisfying certain diamond/hypercube conditions on the Bruhat graph. Attached to it is the set of *shortcuts* $W^z_{[u,v]}$, and $d(x,y)$ denotes the distance (number of edges) in the Bruhat graph. An *$R$-element* is a hypercube decomposition satisfying the extra condition used for the $R$-polynomial recursion (as in Burrull–Libedinsky–Plaza / Esposito–Marietti). These notions are NOT defined in the provided text; they must be taken from the cited sources.\n\nA hypercube decomposition $z$ of $[u,v]$ is *amazing* if for every $x\\in[u,v]$ the set $[z,v]\\cap[x,v]$ has a minimum $z\\vee x$, and $z\\vee x$ is a hypercube decomposition of $[x,v]$. It is an *amazing $R$-element* if moreover $z\\vee x$ is an $R$-element for $[x,v]$ for all $x\\in[u,v]$.\n\nFor amazing hypercube decompositions $z,z'$ of $[u,v]$, define the multiset\n$$DS(z,z')=\\{\\!\\{(d(u,p)+d(p,b),\\,b) : p\\in W^z_{[u,v]},\\ b\\in W^{z'\\vee p}_{[p,v]}\\}\\!\\}.$$\nDefine a relation on the set of amazing hypercube decompositions of $[u,v]$ by $z\\sim z'$ iff $DS(z,z')=DS(z',z)$, and take its transitive closure (an equivalence relation).\n\n**Conjecture (Esposito–Marietti, Conj. 3.7).** For every $n$ and every interval $[u,v]$ in $S_n$, every equivalence class of this relation contains an amazing $R$-element.\n\n(It is a weakening of the conjecture that the relation has a single class; both imply the Combinatorial Invariance Conjecture for Kazhdan–Lusztig polynomials in type A. Verified computationally for $n\\le 6$, where in fact $DS(z,z')=DS(z',z)$ for all pairs.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.10276-04",
+"arxiv": "2605.10276",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Principal specializations of Grothendieck polynomials",
+"label": "1-7",
+"posed_by": null,
+"statement": "**Setup.** For a permutation $w\\in S_n$, let $\\mathfrak G^{(\\beta)}_w(x_1,\\dots,x_n)$ be the $\\beta$-Grothendieck polynomial. It is defined by $\\mathfrak G^{(\\beta)}_{w_0}=x_1^{n-1}x_2^{n-2}\\cdots x_{n-1}$ and $\\mathfrak G^{(\\beta)}_{ws_i}=\\pi_i\\,\\mathfrak G^{(\\beta)}_w$ whenever $\\ell(ws_i)<\\ell(w)$. Here $\\pi_i f=\\partial_i\\big((1+\\beta x_{i+1})f\\big)$ and $\\partial_i f=(f-s_if)/(x_i-x_{i+1})$.\n\nEquivalently, in the pipe dream model, $\\mathfrak G^{(\\beta)}_w=\\sum_P \\beta^{|P|-\\ell(w)}x^{\\mathrm{wt}(P)}$. The sum runs over all pipe dreams $P$ (possibly non-reduced) whose Demazure product is $w$. Under this convention all coefficients are nonnegative and $\\beta=0$ gives the Schubert polynomial $\\mathfrak S_w$.\n\nThe principal specialization is $\\Upsilon_w(\\beta):=\\mathfrak G^{(\\beta)}_w(1,1,\\dots,1)\\in\\mathbb Z_{\\ge0}[\\beta]$. It does not depend on the embedding $S_n\\subset S_{n+1}$. For the empty permutation, $\\Upsilon_\\emptyset=1$.\n\n**Subwords.** Write $w=w_1w_2\\cdots w_n$ in one-line notation. A subword of $w$ is a subsequence $v=w_{i_1}\\cdots w_{i_k}$ with $i_1<\\dots<i_k$. Subwords are identified with their position sets $\\{i_1,\\dots,i_k\\}\\subseteq[n]$, and $|v|=k$ (so $|w|=n$). We write $u\\le v$ when $u$ is a subword of $v$, meaning the position set of $u$ is contained in that of $v$. $\\mathrm{perm}(v)\\in S_k$ is the standardization (flattening) of $v$.\n\n**Conjecture (Bai–Gu–Guo–Liu, Conj. 1.7).** For every $n$, every $w\\in S_n$ and every subword $u$ of $w$,\n$$\\sum_{u\\le v\\le w}(-1)^{|w|-|v|}\\,\\Upsilon_{\\mathrm{perm}(v)}(\\beta)\\in\\mathbb Z_{\\ge0}[\\beta].$$\nThe sum runs over all position sets $V$ with $U\\subseteq V\\subseteq[n]$.\n\n**Known cases and consequences.** The paper proves the conjecture for $w$ avoiding $1423$, and the remaining text suggests the case of $1342$-avoiders via $w\\mapsto w^{-1}$.\n- Setting $u=\\emptyset$ gives Dennin's conjecture: the coefficients $c_w(\\beta)$ in $\\Upsilon_w=\\sum_v c_v(\\beta)\\,p_v(w)$ are nonnegative, where $p_v(w)$ counts occurrences of the pattern $v$.\n- Setting $\\beta=0$ gives the Mészáros–Tanjaya conjecture.\n- Both of these imply Gao's conjecture (also observed by Gaetz).\n\n**Possible ambiguity.** The text read here does not explicitly fix the sign convention for $\\beta$ or whether subwords are taken as position sets. The reading above is the natural one and is consistent with the stated $\\mathbb Z_{\\ge0}[\\beta]$ positivity.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-01",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": null,
+"posed_by": null,
+"statement": "Setting (Nagano, \"Flip of lattices\", 2026). For a finite poset $P$ and a suitable pair $(A,B)$ of subsets of $P$, the paper defines a combinatorial operation called a *flip* $\\mu_{(A,B)}$, which produces a new poset $\\mu_{(A,B)}(P)$. **The precise definition of the flip, and of which pairs $(A,B)$ are allowed, is NOT included in the excerpt; it must be taken from the paper.** A flip is a *mutation* if both $L$ and $\\mu_{(A,B)}(L)$ are lattices. According to the paper, the mutations of a lattice $L$ can be labelled by atoms (resp. coatoms) of $L$; the mutation attached to an atom $a$ is written $\\mu_a$. A finite lattice $L$ is *locally mutable* if, for every atom $a$ (resp. every coatom), the corresponding mutation $\\mu_a(L)$ exists, i.e. it is defined and gives a lattice. $L$ is *mutable* if every lattice obtained from $L$ by a finite sequence of mutations is locally mutable. (The \"atoms (resp. coatoms)\" wording leaves unclear whether one or both conditions are required.)\n\nConjecture. Let $W$ be a finite Coxeter group and $\\overrightarrow{B}$ an orientation of its Coxeter diagram (a finite-type Coxeter quiver). Then the Cambrian lattice $\\Camb(\\overrightarrow{B})$ (Reading's quotient of the weak order on $W$) is mutable. Equivalently, every \"Ordovician lattice\" (a lattice obtained from a finite-type Cambrian lattice by finitely many mutations) is locally mutable.\n\nThe paper proves that finite-type Cambrian lattices are locally mutable, and confirms the conjecture for types $A_1, A_2, A_3, B_2, B_3$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-02",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": null,
+"posed_by": null,
+"statement": "Let $(Q,W)$ be a quiver with potential (in the sense of Derksen–Weyman–Zelevinsky) where $Q$ is a finite quiver with no loops and no oriented 2-cycles. Let $\\mathcal{P}(Q,W)$ be its (complete) Jacobian algebra, and assume that $\\dim_k \\mathcal{P}(Q,W)<\\infty$. Let $i$ be a vertex of $Q$, and let $\\mu_i(Q,W)$ be the DWZ mutation of $(Q,W)$ at $i$ (reduced part). For a finite-dimensional algebra $A$, let $\\Tors(A)$ be the complete lattice of torsion classes in $\\mathrm{mod}\\,A$ (finitely generated left modules), ordered by inclusion.\n\nConjecture (Nagano): there exists a *mutation* $\\mu$ (in the sense of the paper: a *flip*, i.e. a specific combinatorial operation on posets defined in the paper, that sends a lattice to a lattice) such that $\\mu(\\Tors(\\mathcal{P}(Q,W)))$ is isomorphic as a lattice to $\\Tors(\\mathcal{P}(\\mu_i(Q,W)))$.\n\nCaveats / ambiguities: (1) the definition of a flip (and thus of a mutation) is NOT given in the excerpt; it is the paper's new notion, apparently parametrized by an element of the lattice (in the Cambrian case the relevant flip is $\\mu_{a_i}$ at the atom $a_i$ corresponding to the vertex $i$, cf. the theorem with $\\mu_{\\eta((i,i+1))}$). It is not stated whether the flip must be the one at the atom corresponding to $i$ or whether any flip is allowed (the statement only says \"there exists a mutation\"). (2) If $\\mathcal{P}(Q,W)$ is not $\\tau$-tilting finite, $\\Tors$ is infinite and it is unclear whether flips are defined for infinite lattices. (3) It is implicitly assumed that $\\mu_i(Q,W)$ also has a finite-dimensional Jacobian algebra (true by DWZ/Keller–Yang for nondegenerate potentials, but not stated).",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-03",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": "conj:mutable implies N-regular",
+"posed_by": null,
+"statement": "Setting (Nagano, \"Flip of lattices\", 2026). For a finite poset $P$ the paper defines a combinatorial operation called a *flip* (taking $P$ to another poset). A *mutation* is a flip that maps a lattice to a lattice. A finite lattice $L$ is called *locally mutable* or *mutable* according to conditions stated in terms of flips. Presumably \"mutable\" requires every admissible flip of $L$ to be a mutation, and every lattice reached by iterated mutations to have the same property, but **the excerpt does not give the precise definitions of flip, locally mutable, or mutable**. They have to be taken from the paper. The paper proves that mutable lattices are semidistributive. Known examples of mutable lattices are polygons, Boolean lattices $\\{0,1\\}^n$, weak orders of finite Coxeter groups, and the $A_1,A_2,A_3,B_2,B_3$ Cambrian lattices. Locally mutable lattices need not be regular: a 7-element example with non-constant degrees is given.\n\n**Conjecture.** Let $L$ be a finite mutable lattice. Then the underlying undirected simple graph of the Hasse diagram of $L$ (vertices are the elements of $L$, edges are the cover relations) is regular. That is, there is a constant $N$ such that every element of $L$ is covered by or covers exactly $N$ elements in total. Presumably $N$ is the number of atoms (= number of coatoms), but the paper only says \"a constant $N$\". The converse is stated to be false.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-04",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": null,
+"posed_by": null,
+"statement": "Let $W$ be a finite Coxeter group with Coxeter diagram $\\Gamma$, and let $Q$ be a Coxeter quiver for $W$, i.e. an orientation of $\\Gamma$; equivalently, a Coxeter element $c$ of $W$. Let $\\mathrm{Camb}(Q)$ be the associated (Reading) Cambrian lattice. This is the sublattice and lattice quotient of the right weak order on $W$ formed by the $c$-sortable elements. Conjecture (Nagano, \"Flip of lattices\", 2026): $\\mathrm{Camb}(Q)$ is a mutable lattice.\n\nDefinitions needed but NOT contained in the excerpt:\n- A flip is a combinatorial operation on an arbitrary finite poset that the paper defines.\n- A mutation is a flip that sends a lattice to a lattice. The paper gives a necessary and sufficient condition for this.\n- A lattice is locally mutable or mutable according to definitions in the paper. From context, \"mutable\" presumably means that the required flips exist at every element/edge and that this property persists under all iterated mutations. The paper proves that mutable implies semidistributive.\n\nKnown cases stated in the paper: the conjecture holds for types $A_1, A_2, A_3, B_2, B_3$ (polygons and $\\{0,1\\}^n$ are mutable). The paper also proves that all type-A and type-B Cambrian lattices are locally mutable. Open cases include $A_n$ and $B_n$ for $n\\ge4$, $D_n$, $E_{6,7,8}$, $F_4$, $H_3$, $H_4$, and $I_2(m)$. ($I_2(m)$ is a polygon, so it should be covered by example (1).)\n\nAmbiguity: the precise meaning of flip, mutation and mutable cannot be recovered from the supplied text, so the statement cannot be fixed without the full paper.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-05",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": "conj:mutation and quiver with potential",
+"posed_by": null,
+"statement": "Setting (Nagano, \"Flip of lattices\", 2026). For a poset $P$, the paper defines a combinatorial operation called a *flip* (defined in the paper, apparently at an atom or element of the poset; the definition is NOT reproduced in the given excerpt). A *mutation* is a flip that maps a lattice to a lattice.\n\nConjecture. Let $(Q,W)$ be a quiver with potential in the sense of Derksen–Weyman–Zelevinsky, where $Q$ has no loops and no 2-cycles. Let $\\mathcal P(Q,W)$ be its (completed) Jacobian algebra and assume $\\dim_k \\mathcal P(Q,W)<\\infty$. Let $L=\\mathrm{Tors}(\\mathcal P(Q,W))$ be the lattice of torsion classes in the category of finitely generated left $\\mathcal P(Q,W)$-modules, ordered by inclusion. Let $i$ be a vertex of $Q$ and $\\mu_i(Q,W)$ the DWZ mutation at $i$ (taken up to right equivalence / reduced part). Then there is a mutation (a flip of $L$ whose result is a lattice) that maps $L$ to a lattice isomorphic to $L'=\\mathrm{Tors}(\\mathcal P(\\mu_i(Q,W)))$.\n\nAmbiguities: (a) the definition of flip is not given in the excerpt, so the statement is not self-contained; (b) it is unclear whether $i$ is arbitrary (the statement reads \"for every $i$ there is a mutation\", probably at the atom corresponding to the simple $S_i$) or whether a single $i$ is meant; (c) flips appear to be defined for finite posets, while $\\mathrm{Tors}(A)$ is infinite when $A$ is not $\\tau$-tilting finite; the conjecture presumably only makes sense, or is only intended, in the $\\tau$-tilting-finite case.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-06",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": "conj:structure of Ordovician lattice",
+"posed_by": null,
+"statement": "Setting (Nagano, \"Flip of lattices\", 2026). For a finite poset $P$ and an atom $a$ of $P$ the paper defines a combinatorial operation, the *flip* $\\mu_a(P)$, which produces another poset; a *mutation* is a flip that sends a lattice to a lattice. A finite lattice is *mutable* if every iterated sequence of flips at atoms stays within lattices (the paper's precise definition is needed). The *finite-type Ordovician orders* are the posets obtained from a Cambrian lattice $\\mathrm{Camb}(c)$ of a finite Coxeter group (equivalently $\\mathrm{Camb}(\\overrightarrow{B}(Q))$ for a weighted quiver $Q$ of Dynkin type, Figure: types A–G with vertex weights $1,2,3$) by a finite sequence of flips at atoms. When such an order is a lattice it is called an Ordovician lattice. A $(2,m)$-polygon is a lattice consisting of $\\hat0,\\hat1$ and two disjoint chains between them, one with 2 edges and one with $m$ edges. A lattice is *polygonal* if $[x,y\\vee z]$ is a polygon (two maximal chains meeting only at their ends) whenever $x\\prec y$ and $x\\prec z$, and dually $[x\\wedge y,z]$ is a polygon whenever $x,y\\prec z$.\n\nConjecture.\n(1) Every finite-type Ordovician order is a lattice; in particular every finite-type Cambrian lattice is mutable.\n(2) If $L$ is a finite-type Ordovician lattice and $a,b$ are atoms of $L$, then $[\\hat0,a\\vee b]$ is a $(2,m)$-polygon for some $m\\ge2$. Moreover $L$ is polygonal.\n(3) Let $L$ be a Dynkin-type Ordovician lattice corresponding to the quiver with labelled arrows $\\overrightarrow{B}$, let $i$ be an atom, and let $Q$ be a weighted quiver satisfying condition $(\\star)$ of the paper with $\\overrightarrow{B}(Q)=\\overrightarrow{B}$. Then $\\mu_i(L)$ corresponds, via the paper's construction (Thm. \"General type Cambrian lattice and ideal polygon\", which reads a labelled quiver off the intervals $[\\hat0,a\\vee b]$ over pairs of atoms), to a labelled quiver isomorphic to $\\overrightarrow{B}(\\mu_i(Q))$, where $\\mu_i(Q)$ is cluster-algebra (Fomin–Zelevinsky) mutation of the weighted quiver.\n\nAmbiguities: the excerpt does not define the flip, \"mutable\", condition $(\\star)$, or the map $Q\\mapsto\\overrightarrow{B}(Q)$. It is also not clear whether \"Ordovician order\" allows flips only at atoms, or how \"polygon\" fixes the chain lengths in (2). The paper is needed to fix these.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.09601-07",
+"arxiv": "2605.09601",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "Flip of lattices",
+"label": null,
+"posed_by": null,
+"statement": "Setting (Nagano, \"Flip of lattices\", 2026). A *flip* is a combinatorial operation on a finite poset defined in the paper; a *mutation* is a flip that sends a lattice to a lattice. A lattice is *mutable* (resp. *locally mutable*) under a condition defined in the paper in terms of flips. Type-A Cambrian lattices $\\Camb(\\vec Q)$ for an orientation $\\vec Q$ of the $A_n$ Dynkin diagram are realized on triangulations of a convex $(n+3)$-gon $Q(\\vec Q)$ (the vertices are placed on the upper/lower sides according to the orientation); cover relations correspond to diagonal flips. Type-B Cambrian lattices are realized on centrally symmetric triangulations of a $(2n+2)$-gon: a cover relation replaces one long diagonal by another long diagonal, or a pair of centrally symmetric short diagonals by another such pair. An *Ordovician lattice/order* of type A (resp. B) is any poset obtained from a type-A (resp. type-B) Cambrian lattice by iterated mutations (flips). Its elements keep the labels (triangulations) induced from the original Cambrian lattice.\n\nConjecture. Let $L$ be a type-A or type-B Ordovician order whose labelling (by triangulations / centrally symmetric triangulations) is induced from a type-A or type-B Cambrian lattice, and let $x\\in L$. Assume $L$ is mutable. Then $u(x)$ is the triangulation obtained from $x$ by rotating the polygon so that every vertex goes to the next vertex in the clockwise direction.\n\nAMBIGUITY / MISSING DATA: the map $u$ is defined in a part of the paper (\\cref{the map u}) that is not in the excerpt; it is presumably an automorphism-type map on $L$ built from the flip/mutation structure (e.g. a composition of mutations at all atoms, analogous to a Coxeter element or to the Auslander–Reiten translation $\\tau$), but its exact definition, as well as the precise definitions of flip, mutable, and the polygon labelling convention (where the vertices sit, which direction counts as \"clockwise\"), must be recovered from the source paper. Without them the statement is not pinned down.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.01747-02",
+"arxiv": "2605.01747",
+"date": "2026-05-03",
+"subject": "math.CO",
+"paper": "A bibasic double sum extension of a $q$-binomial theorem arising out of subspace enumeration",
+"label": "conj:2",
+"posed_by": "Prasad and Ram",
+"statement": "Let $q$ be a prime power, $m\\ge 0$, $n=3m$, and $T\\in M_{3m}(\\mathbb F_q)$. For a subspace $W\\subseteq\\mathbb F_q^{n}$, set $W_0=0$ and $W_i=W+TW+\\dots+T^{i-1}W$. Its dimension sequence is $(j_1,j_2,\\dots)$ with $j_i=\\dim W_i-\\dim W_{i-1}$. This is a weakly decreasing sequence. Let $\\sigma^T_{(m,m,m)}$ be the number of subspaces $W$ whose dimension sequence is $(m,m,m,0,\\dots)$, i.e. $\\dim W=m$ and $W\\oplus TW\\oplus T^2W=\\mathbb F_q^{3m}$. For $\\mathbf j=(j_1,j_2,j_3)\\in\\mathbb Z_{\\ge0}^3$ with $|\\mathbf j|=j_1+j_2+j_3=3m$, let\n$$Y^T_{\\mathbf j}=\\#\\{W_1\\subseteq W_2\\subseteq W_3\\ :\\ T(W_i)\\subseteq W_i,\\ \\dim(W_i/W_{i-1})=j_i\\}$$\nwith $W_0=0$. Since $|\\mathbf j|=3m$, necessarily $W_3=\\mathbb F_q^{3m}$. This count is invariant under permuting $\\mathbf j$.\n\nConjecture (Prasad–Ram, unpublished): for every $T\\in M_{3m}(\\mathbb F_q)$,\n$$\\sigma^T_{(m,m,m)}=q^{m^2-m}\\sum_{|\\mathbf j|=3m} q^{\\frac13\\left(\\sum_{i=1}^3\\binom{j_i}{2}-g(j_1,j_2,j_3)\\right)}\\,Y^T_{\\mathbf j}\\,\\omega^{j_2+2j_3},$$\nwhere the sum runs over all ordered triples of nonnegative integers summing to $3m$, and $\\omega$ is (presumably) a primitive cube root of unity.\n\nAMBIGUITY / MISSING DATA: the function $g(j_1,j_2,j_3)$ is defined in the paper's earlier Conjecture 1 (eq. conj1), which is not reproduced in the given excerpt. The exponent must be an integer, or the expression combined with $\\omega$ must make sense. The statement cannot be checked without that definition. The paper proves only the specialization to scalar $T$, where $Y^T_{\\mathbf j}=\\begin{bmatrix}3m\\\\ j_1,j_2,j_3\\end{bmatrix}_q$ and $\\sigma^T_{(m,m,m)}=\\delta_{m,0}$ (Conjecture 1). The general-$T$ statement remains open.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.01768-02",
+"arxiv": "2605.01768",
+"date": "2026-05-03",
+"subject": "math.CO",
+"paper": "Hypergraph extensions of the Alon--Frankl Theorem and rainbow Turán problems",
+"label": "conj: zhou and Ge",
+"posed_by": null,
+"statement": "Notation. For a graph $F$ and $r\\ge 2$, the $r$-expansion $F^{(r)+}$ is the $r$-uniform hypergraph obtained from $F$ by enlarging each edge with $r-2$ new vertices, distinct for each edge. $M^{(r)+}_{s+1}$ (written $M^{r+}_{s+1}$ in the source) is the $r$-uniform matching with $s+1$ edges. For a family $\\mathcal F$ of $r$-graphs, $\\mathrm{ex}_r(n,\\mathcal F)$ is the maximum number of edges in an $n$-vertex $r$-graph that contains no member of $\\mathcal F$.\n\nConjecture (Gerbner, Tompkins, Zhou, EJC 2025, as quoted). Let $G$ be a graph with $\\chi(G)=\\ell>r$. Suppose $G$ has an independent set $U$ such that $G_0:=G-U$ has chromatic number $\\ell-1$. Suppose also that $G_0$ has a proper $(\\ell-1)$-colouring with two colour classes spanning $m'(G)$ edges between them. Then for every sufficiently large $s$ (and $n\\to\\infty$),\n$$\\mathrm{ex}_r\\big(n,\\{G^{(r)+},M^{(r)+}_{s+1}\\}\\big)=(m(G')-1)\\binom{n}{r-1}+(s-m'(G)+1)\\binom{\\ell-2}{r-1}\\Big(\\frac{n}{\\ell-2}\\Big)^{r-1}+o(n^{r-1}).$$\n\nAMBIGUITIES. (1) The quantity $m(G')$ is not defined in the quoted text, and neither is the graph $G'$. It probably refers to a covering or decomposition parameter from the original GTZ paper, for example the minimum number of vertices whose removal reduces the chromatic number. (2) $m'(G)$ is not specified as a minimum or maximum over the choices of $U$, of the colouring, and of the pair of colour classes. Presumably it is the minimum. (3) The source contains typos (\"if chromatic number\"; $M^{r+}$ versus $M^{(r)+}$). The exact statement cannot be fixed without the original paper by Gerbner, Tompkins and Zhou.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.01768-05",
+"arxiv": "2605.01768",
+"date": "2026-05-03",
+"subject": "math.CO",
+"paper": "Hypergraph extensions of the Alon--Frankl Theorem and rainbow Turán problems",
+"label": null,
+"posed_by": null,
+"statement": "Definitions. An $r$-graph is an $r$-uniform hypergraph. For a graph $F$, its $r$-expansion $F^{(r)+}$ is the $r$-graph obtained from $F$ by adding $r-2$ new vertices to each edge, with the new vertices distinct for different edges. $M^{(r)+}_{s+1}$ is the expansion of a matching with $s+1$ edges, i.e. $s+1$ pairwise disjoint hyperedges ($r$-uniform matching of size $s+1$). For a family $\\mathcal F$, $\\mathrm{ex}_r(n,\\mathcal F)$ is the maximum number of hyperedges in an $n$-vertex $r$-graph containing no member of $\\mathcal F$ as a (not necessarily induced) subhypergraph. $t_m(n,p)$ is the number of hyperedges of the complete balanced $p$-partite $m$-graph on $n$ vertices (each hyperedge meets $m$ distinct parts).\n\nConjecture (Zhao–Wang–Zhou, 2026). For integers $\\ell\\ge r\\ge 3$ there is a constant $s_1=s_1(r,\\ell)\\ge \\ell^2/2$ such that for all sufficiently large $n$:\n(i) if $\\binom{\\ell}{2}\\le s<s_1$, then $\\mathrm{ex}_r(n,\\{K_{\\ell+1}^{(r)+},M_{s+1}^{(r)+}\\})=\\binom{\\ell}{2}\\binom{n-\\binom{\\ell}{2}}{r-1}$ (extremal example: fix a set $S$ of $\\binom{\\ell}{2}$ vertices and take all $r$-sets meeting $S$ in exactly one vertex);\n(ii) if $s\\ge s_1$, then $\\mathrm{ex}_r(n,\\{K_{\\ell+1}^{(r)+},M_{s+1}^{(r)+}\\})=s\\cdot t_r(n,\\ell-1)$ as written in the source.\n\nAmbiguity / probable typo: as written, (ii) uses $t_r(n,\\ell-1)=\\Theta(n^r)$, which is impossible since any $r$-graph with matching number $\\le s$ has $O(n^{r-1})$ edges. The intended quantity is almost surely an $(r-1)$-uniform Turán number (the paper's proofs use $s\\cdot t_{r-1}(n,\\ell-1)$, from $s$ vertices each with a link that is a complete $(\\ell-1)$-partite $(r-1)$-graph, though an index shift such as $t_{r-1}(n,\\ell)$ for $K_{\\ell+1}$ may be intended, and $n$ vs. $n-s$ is also unclear). The paper also mixes the thresholds $(\\ell^2-1)/2$ and $\\ell^2/2$ and the indices $K_\\ell$ vs. $K_{\\ell+1}$ between the rainbow and Turán versions. The exact intended statement cannot be fixed from the text alone.",
+"note": "may use notation of the paper"
+}
+]

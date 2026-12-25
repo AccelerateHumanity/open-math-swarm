@@ -1,0 +1,222 @@
+[
+{
+"id": "2605.01410-01",
+"arxiv": "2605.01410",
+"date": "2026-05-02",
+"subject": "math.CO",
+"paper": "Facial diagrams and cycle double cover",
+"label": "rnd-emb-conj",
+"posed_by": null,
+"statement": "Let $G$ be a bridgeless cubic graph with $m=|E(G)|$ edges; whether loops or multiple edges are allowed is not specified in the excerpt. A 2-cell embedding of $G$ on some closed surface, orientable or not, is encoded by a pair $(\\pi,\\lambda)$. Here $\\pi$ is a rotation system: for each vertex, one of its 2 cyclic orders of the incident half-edges. $\\lambda\\colon E(G)\\to\\{+1,-1\\}$ is an edge signature. The facial walks (faces) are obtained with the standard face-tracing procedure for signed rotation systems. A *random embedding* takes $\\pi$ uniform over all $2^{|V|}$ rotation systems and $\\lambda$ uniform over all $2^{m}$ signatures, chosen independently. Under this model, every pair $(\\pi,\\lambda)$ has probability $2^{-|V|-m}$, even though different pairs can give the same embedding up to switching equivalence.\n\nAn edge $e$ is *singular* if both sides of $e$ lie on the same face, so the same facial walk traverses $e$ twice. Otherwise $e$ is *regular*. Singular edges are split into *good* and *bad*: the good ones are those whose link gets sign $-$ in the paper's facial diagram, and the bad ones get sign $+$. Presumably the sign is set by the relative direction of the two traversals of $e$ by its face. The excerpt does not give this definition explicitly, so it must be taken from the paper.\n\n**Conjecture.** For every bridgeless cubic graph $G$, in a random embedding:\n(1) $\\mathbb{E}[\\#\\text{bad singular edges}]=m/3$;\n(2) $\\mathbb{E}[\\#\\text{good singular edges}]=m/3$;\n(3) $\\mathbb{E}[\\#\\text{regular edges}]=m/3$.\n\nThe three counts always add up to $m$, so any two of the claims imply the third.\n\nAmbiguity: the text says that experiments \"indicate\" these values. It does not say whether the equality is meant to be exact for every $G$ or only approximate or asymptotic. The literal reading is exact equality for every bridgeless cubic $G$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.28060-01",
+"arxiv": "2604.28060",
+"date": "2026-04-30",
+"subject": "math.CO",
+"paper": "Turán-Type Extremal Results for Distance-$k$ Graphs",
+"label": null,
+"posed_by": "Tyomkyn–Uzzell",
+"statement": "All graphs are finite and simple. For a graph $G$ and an integer $k\\ge 1$, the distance-$k$ graph $G_k$ has vertex set $V(G)$, and $uv\\in E(G_k)$ iff $\\mathrm{dist}_G(u,v)=k$, where distance is the shortest-path distance in $G$ (pairs in different components have infinite distance, so they are never adjacent in $G_k$). $G$ is not assumed connected. $\\omega(\\cdot)$ denotes the clique number.\n\nBrooms (for $n$ vertices in total):\n- Even $k\\ge 4$: a $t$-broom consists of a central vertex $c$ joined to one endpoint of each of $t$ vertex-disjoint paths $P_1,\\dots,P_t$, each on $(k-2)/2$ vertices, with an arbitrary number of pendant leaves attached to the other endpoint of each $P_i$. Every leaf is at distance $k/2$ from $c$.\n- Odd $k\\ge 3$: a $t$-broom consists of a clique $\\{c_1,\\dots,c_t\\}$ in which each $c_i$ is joined to one endpoint of a path $P_i$ on $(k-3)/2$ vertices, with pendant leaves attached to the other endpoint of $P_i$. For $k=3$ the paths are empty and the leaves are attached directly to $c_i$.\nIn both cases leaves in different branches are at distance exactly $k$. So $G_k$ contains a complete $t$-partite graph on the leaf classes, and $\\omega(G_k)=t$ as long as every branch has a leaf.\n\nConjecture (Tyomkyn–Uzzell 2013). Let $k\\ge 3$ and $t\\ge 2$. There is a function $h(k,t)$ such that for every $n\\ge h(k,t)$,\n$$\\max\\{|E(G_k)| : |V(G)|=n,\\ \\omega(G_k)\\le t\\}$$\nis attained by a graph $G$ for which $G_k$ is isomorphic to the distance-$k$ graph of a broom on $n$ vertices (with a suitable choice of the number of branches and of the leaf distribution).\n\nAmbiguity: the source says “$p$-broom” without defining $p$, while the surrounding text says “a $t$-broom for an appropriate choice of $t$”. The natural reading is that the broom has $p\\le t$ branches, presumably $p=t$, with the leaves distributed as evenly as possible. The leaf distribution is not specified. The conjecture also asserts only that the maximum is attained by a broom, not that brooms are the unique extremal graphs.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2605.00918-02",
+"arxiv": "2605.00918",
+"date": "2026-04-30",
+"subject": "math.CO",
+"paper": "Visibility cliques, cubic containers, and dense orchard cores",
+"label": "conj:ambient-container",
+"posed_by": "Ambient cubic-container problem",
+"statement": "Setup. Let $A\\subset\\mathbb{R}^2$ be a finite point set. Two points $p,q\\in A$ are *visible* (mutually visible) if the open segment $(p,q)$ contains no point of $A$. $V(A)$ is the visibility graph. A set is *mutually visible* if every pair in it is visible. A point $b\\in A$ *blocks* a pair $p,q$ if $b\\in(p,q)$. A *real cubic* is the real zero set $\\Gamma(\\mathbb{R})$ of a nonzero real polynomial of degree at most 3 (possibly reducible, e.g. a conic plus a line or three lines; the paper's exact convention is not restated here).\n\nConjecture (Ambient cubic-container problem). For all integers $k\\ge 2$ (presumably $k\\ge4$) and $\\ell\\ge 2$ there are constants $\\alpha=\\alpha(k,\\ell)>0$ and $\\beta=\\beta(k,\\ell)<1/(\\ell-1)$ such that: if $A\\subset\\mathbb{R}^2$ has $n$ points, no $k$ of them collinear, and no $\\ell$ mutually visible points, then there exist a real cubic $\\Gamma$ and a *visibility patch* $W\\subset\\Gamma(\\mathbb{R})$ with\n$$|A\\cap W|\\ge \\alpha n,$$\nsuch that the number of *ambient blockers*, i.e. points of $A\\setminus\\Gamma$ lying in an open segment $(p,q)$ for some $p,q\\in A\\cap W$, is at most $\\beta\\,|A\\cap W|$.\n\nAmbiguities: the excerpt does not define \"visibility patch\" (presumably a subset/arc of $\\Gamma(\\mathbb{R})$ on which points of $A\\cap\\Gamma$ do not block pairs from $A\\cap W$, so that only off-curve points can block, as used by the paper's blocker-colouring lemma), nor the exact notion of \"real cubic\" (whether the excluded three-line case is allowed), nor whether a threshold $n\\ge n_0$ is intended. Note that, by the paper's remark, the conclusion together with the patch property forces a visible set of size $\\ge m/(\\beta m+1)$ with $m=|A\\cap W|$, which is $\\ge \\ell$ for large $m$; hence for large $n$ the conjecture is equivalent to asserting that no such $A$ exists, i.e. it implies the Big-Line–Big-Clique Conjecture of Kára–Pór–Wood (every sufficiently large point set with no $k$ collinear points has $\\ell$ pairwise visible points).",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.25051-01",
+"arxiv": "2604.25051",
+"date": "2026-04-27",
+"subject": "math.CO",
+"paper": "Families of Eliahou semigroups linked to Farey intervals",
+"label": "conj1",
+"posed_by": null,
+"statement": "Let $S\\subseteq\\mathbb N$ be a numerical semigroup with multiplicity $m$ and conductor $c$ (so $c-1\\notin S$ and $[c,\\infty)\\subseteq S$). Write $c = qm-\\rho$ with $q=\\lceil c/m\\rceil$, $0\\le\\rho<m$. Let $L=S\\cap[0,c)$ (left elements, $k=|L|$, $0$ included), $P$ the set of minimal generators, $\\ell=|P\\cap L|$ (left generators, including $m$), $r=|P\\cap[c,c+m)|$ (right generators), and $D_q=(S\\cap[c,c+m))\\setminus P$. The Eliahou number is $E(S)=\\ell k - q|D_q| + \\rho = \\ell k - q(m-r)+\\rho$.\n\nNotation $\\langle m,\\Gamma\\rangle_c$: the semigroup $(\\langle m,\\Gamma\\rangle\\cap[0,c))\\cup[c,\\infty)$, where $\\Gamma=\\{\\gamma_1<\\dots<\\gamma_{\\ell-1}\\}$ are the left generators other than $m$ (so $m<\\gamma_1$, $\\gamma_{\\ell-1}<c$, and $c-1\\notin\\langle m,\\Gamma\\rangle$).\n\nConjecture. Let $S=\\langle m,\\Gamma\\rangle_c$ and $S'=\\langle m,\\Gamma,\\gamma_\\ell,\\dots,\\gamma_{\\ell'-1}\\rangle_c$ with $\\ell'>\\ell$, $\\gamma_{\\ell-1}<\\gamma_\\ell<\\dots<\\gamma_{\\ell'-1}<c$, where the same conductor $c$ is kept (so $c-1\\notin S'$) and the $\\gamma_i$ are minimal generators of $S'$. If $\\gamma_\\ell\\ge c+m-2\\gamma_1$ and $E(S)\\ge0$, then $E(S')\\ge0$.\n\n(Remark: the notation $k,\\ell,r$ and the Eliahou-number formula are reconstructed from the surrounding text and the standard definition (Eliahou 2018); the paper's exact conventions, e.g. whether $\\ell$ counts $m$, are not displayed in the excerpt. The paper notes that $E'\\ge E$ fails in general, e.g. $\\langle23,39,40,42\\rangle_{77}$ with $E=15$ and adding $54$ gives $E'=14$.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.25051-02",
+"arxiv": "2604.25051",
+"date": "2026-04-27",
+"subject": "math.CO",
+"paper": "Families of Eliahou semigroups linked to Farey intervals",
+"label": "conj2",
+"posed_by": null,
+"statement": "Let $S\\subseteq\\mathbb N$ be a numerical semigroup (a submonoid of $(\\mathbb N,+)$ with finite complement) with multiplicity $m=\\min(S\\setminus\\{0\\})$ and conductor $c$ (the least integer with $c+\\mathbb N\\subseteq S$). Write $q=\\lceil c/m\\rceil$ and $\\rho=qm-c$. Define:\n- $k=|S\\cap[0,c)|$, the number of \"left elements\" (including $0$);\n- $\\ell=|P\\cap[0,c)|$, the number of minimal generators (primitives) of $S$ smaller than $c$, including $m$. In the paper's notation $S=\\langle m,\\gamma_1,\\dots,\\gamma_{\\ell-1}\\rangle_c$, where $m<\\gamma_1<\\dots<\\gamma_{\\ell-1}<c$ are the left generators and the subscript $c$ means that $[c,\\infty)$ is adjoined;\n- $r=|P\\cap[c,c+m)|$, the number of minimal generators in $[c,c+m)$ (\"right generators\"). Equivalently $m-r=|D|$, where $D=\\{x\\in[c,c+m): x\\text{ is decomposable}\\}$.\n\nThe Eliahou number is $E(S)=\\ell k-q|D|+\\rho=\\ell k-c+qr$.\n\nConjecture (Bacher, Conj. 2): if $r<\\ell$, then $E(S)\\ge 0$.\n\nCaveat: the excerpt does not restate the definitions of $k,\\ell,r$. They are inferred from the update rules (adding a left generator gives $k\\to k+1$, $\\ell\\to\\ell+1$, $r\\to r-1$) and from Lemma \"if $(k+1)(\\ell+1)\\ge c$ then $E'\\ge0$\", which match $E=\\ell k-c+qr$ with $\\ell$ counting $m$. It is also assumed that $c$ is the true conductor of $S$, not an arbitrary upper bound.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.25051-03",
+"arxiv": "2604.25051",
+"date": "2026-04-27",
+"subject": "math.CO",
+"paper": "Families of Eliahou semigroups linked to Farey intervals",
+"label": "conj3",
+"posed_by": null,
+"statement": "Let $S\\subseteq\\mathbb N$ be a numerical semigroup with multiplicity $m=\\min(S\\setminus\\{0\\})$ and conductor $c$ (least integer with $[c,\\infty)\\subseteq S$). In the paper's notation $S=\\langle m,\\Gamma\\rangle_c$ means the smallest semigroup containing $m$, the set $\\Gamma$ and every integer $\\ge c$; the left generators (primitive elements $<c$) are $m<\\gamma_1<\\gamma_2<\\dots<\\gamma_{\\ell-1}$, so $\\gamma_1$ is the smallest minimal generator larger than $m$, and $\\ell$ is the number of left primitive elements, including $m$. Let $L=S\\cap[0,c)$ be the left elements, with $k=|L|$. Write $c=qm-\\rho$ with $0\\le\\rho<m$. Let $D_q$ be the set of decomposable elements of $S$ (sums of two nonzero elements) in $[c,c+m)$. The Eliahou number is\n$$E(S)=\\ell\\,k-q\\,|D_q|+\\rho.$$\nEquivalently, if $r$ is the number of primitive elements in $[c,c+m)$, then $|D_q|=m-r$.\n\n**Conjecture.** If $\\gamma_1\\le m+6$, then $E(S)\\ge 0$.\n\n(If $S$ has no left generator besides $m$, then $\\gamma_1$ is undefined; those cases are trivial. This statement uses the standard Eliahou definition. The excerpt does not restate the paper's exact formula, so its conventions for $k$, $\\ell$ and $r$ have to be checked against the paper.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.25051-04",
+"arxiv": "2604.25051",
+"date": "2026-04-27",
+"subject": "math.CO",
+"paper": "Families of Eliahou semigroups linked to Farey intervals",
+"label": "conj4",
+"posed_by": null,
+"statement": "Let $S\\subseteq\\mathbb N$ be a numerical semigroup (contains 0, closed under addition, finite complement). Let $m=\\min(S\\setminus\\{0\\})$ be its multiplicity and $c$ its conductor (least integer with $[c,\\infty)\\subseteq S$). Write $q=\\lceil c/m\\rceil$ and $\\rho=qm-c\\in[0,m)$. Let $L=S\\cap[0,c)$ be the set of left elements, with $k=|L|$. Let $P$ be the set of minimal generators (primitives) of $S$. Let $\\ell=|P\\cap L|$ be the number of left primitives (including $m$), and write them $m=\\gamma_0<\\gamma_1<\\dots<\\gamma_{\\ell-1}$, so that $S=\\langle m,\\gamma_1,\\dots,\\gamma_{\\ell-1}\\rangle\\cup[c,\\infty)$ (in the paper's notation, $S=\\langle m,\\Gamma\\rangle_c$). Let $r=|P\\cap[c,c+m)|$ be the number of right primitives (all elements of $P$ that are $\\ge c$ lie in $[c,c+m)$). Let $D_q=(S\\setminus P)\\cap[c,c+m)$ be the decomposable elements in $[c,c+m)$, so $|D_q|=m-r$. The Eliahou number is\n$$E(S)=\\ell\\,k-q\\,|D_q|+\\rho = \\ell k - q(m-r)+\\rho .$$\nConjecture: if $c\\le 4m-\\binom{\\ell}{3}$, then $E(S)\\ge 0$.\n\nNote: the excerpt does not define $k,\\ell,r,E$ explicitly. The definitions above are reconstructed from Eliahou's standard definition $E=|P\\cap L|\\,|L|-q|D_q|+\\rho$ and from how the paper's procedures and lemmas use these symbols (for example, the pruning lemma \"$(k+1)(\\ell+1)\\ge c\\Rightarrow E'\\ge0$\"). They should be checked against the paper's definitions.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.17911-01",
+"arxiv": "2604.17911",
+"date": "2026-04-20",
+"subject": "math.CO",
+"paper": "Dirac's theorem and the switch geometry of perfect matchings",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. Let $\\mathcal M_G$ be its set of perfect matchings. For an integer $k\\ge 2$, the $k$-switch graph $\\mathcal H_k(G)$ has vertex set $\\mathcal M_G$, with distinct $M_1,M_2$ adjacent iff $|M_1\\setminus M_2|\\le k$ (equivalently, $M_1\\triangle M_2$ is a union of $M_1/M_2$-alternating cycles with at most $2k$ edges in total).\n\nFor integers $n\\ge 1$, $k\\ge 2$, let $\\delta^{\\mathrm{connect}}_{k,\\mathrm{reg}}(n)$ denote the threshold for connectivity among regular balanced bipartite graphs: the least integer $\\delta$ such that for every $d\\ge \\delta$ and every $d$-regular bipartite graph $G$ with parts of size $n$ each ($2n$ vertices in total), $\\mathcal H_k(G)$ is connected. (Every such $G$ with $d\\ge1$ has a perfect matching, by Hall's theorem. The paper does not restate the exact definition in this excerpt; the natural reading is the one above, i.e. the smallest degree above which connectivity is guaranteed. Whether the condition is 'every $d\\ge\\delta$' or just 'degree $\\ge \\delta$' makes no difference here.)\n\nConjecture (Kang–Legrand-Duchesne). There exists an absolute constant $c\\ge 0$ such that for all $n$ and all $k\\ge 2$,\n$$\\frac{2n}{k+1}-c\\;\\le\\;\\delta^{\\mathrm{connect}}_{k,\\mathrm{reg}}(n)\\;\\le\\;\\frac{2n}{k+1}+c.$$\nEquivalently: (upper bound) every $d$-regular balanced bipartite graph on $2n$ vertices with $d\\ge 2n/(k+1)+c$ has a connected $\\mathcal H_k(G)$; and (lower bound) for some $d\\ge 2n/(k+1)-c$ there is a $d$-regular balanced bipartite graph on $2n$ vertices with a disconnected $\\mathcal H_k(G)$. The lower bound is witnessed by the balanced blow-up of $C_{2(k+1)}$ when $(k+1)\\mid n$. The upper bound is known for $k=2,3$ from the paper's general theorems.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.17911-02",
+"arxiv": "2604.17911",
+"date": "2026-04-20",
+"subject": "math.CO",
+"paper": "Dirac's theorem and the switch geometry of perfect matchings",
+"label": "conj:giant",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on an even number $n$ of vertices and let $\\mathcal M_G$ be its set of perfect matchings. The 2-switch graph $\\mathcal H_2(G)$ has vertex set $\\mathcal M_G$, with distinct $M_1,M_2$ adjacent iff $M_1$ can be obtained from $M_2$ by switching at most 2 edges, i.e. $|M_1\\triangle M_2|=4$, so $M_1\\triangle M_2$ is an alternating 4-cycle. Write $|\\mathcal H_2(G)|=|\\mathcal M_G|$.\n\nConjecture (Kang–Legrand-Duchesne, Conj. \"giant\"): for every $c\\ge 1$ there is $\\varepsilon\\ge 0$ such that for all $n$ and all $n$-vertex graphs $G$ with $\\delta(G)\\ge n/2+\\varepsilon$, $\\mathcal H_2(G)$ has a connected component with at least $|\\mathcal M_G|/c$ vertices. Variant: the same with $G$ ranging over balanced bipartite graphs on $2n$ vertices (parts of size $n$) and $\\delta(G)\\ge n/2+\\varepsilon$.\n\nAMBIGUITY: the source does not say whether $\\varepsilon$ is an additive constant (threshold $n/2+\\varepsilon$) or a fraction of $n$ (threshold $n/2+\\varepsilon n$). Under the literal constant-$\\varepsilon$ reading, the case $c=1$ asks for connectivity of $\\mathcal H_2(G)$ once $\\delta\\ge n/2+O(1)$. The same paper shows this is false: it builds graphs with $\\delta=\\lfloor(2n-2)/3\\rfloor$ whose $\\mathcal H_2(G)$ is disconnected. The intended reading is probably either $c>1$ fixed with $\\varepsilon=\\varepsilon(c)$ a constant, or $\\delta\\ge(1/2+\\varepsilon)n$. The paper also mentions a known lower bound of about $n/2-\\varepsilon n$ for the giant-component threshold, and the upper bound $\\lfloor(2n+3)/3\\rfloor$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.17911-03",
+"arxiv": "2604.17911",
+"date": "2026-04-20",
+"subject": "math.CO",
+"paper": "Dirac's theorem and the switch geometry of perfect matchings",
+"label": "conj:isolated",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on an even number $n$ of vertices and let $\\mathcal M_G$ be its set of perfect matchings. For an integer $k\\ge 2$, the $k$-switch graph $\\mathcal H_k(G)$ has vertex set $\\mathcal M_G$, and two distinct $M_1,M_2\\in\\mathcal M_G$ are adjacent if $|M_1\\setminus M_2|\\le k$, i.e. $M_1$ is obtained from $M_2$ by switching at most $k$ edges. Equivalently, $M$ is an isolated vertex of $\\mathcal H_k(G)$ iff $G$ has no $M$-alternating cycle containing at most $k$ edges of $M$ (length at most $2k$). Define $\\delta^{\\mathrm{no\\,iso}}_k(n)$ as the least integer $\\delta$ such that every $n$-vertex graph $G$ with $\\delta(G)\\ge\\delta$ has $\\mathcal H_k(G)$ with no isolated vertices (i.e. positive minimum degree; $\\mathcal M_G\\neq\\emptyset$ is automatic once $\\delta\\ge n/2$). The paper's definition is presumably this one, but its exact form is not given in the excerpt.\nConjecture: there is an absolute constant $c>0$ such that for all $k\\ge 2$ and all even $n$,\n$$\\frac nk - c\\;\\le\\;\\delta^{\\mathrm{no\\,iso}}_k(n)\\;\\le\\;\\frac nk + c.$$\n(Known: for $k=2$ the threshold is $n/2+1$. The bipartite analogue $\\delta^{\\mathrm{no\\,iso}}_{k,\\mathrm{bip}}$, for balanced bipartite graphs on $2n$ vertices, is equivalent to a semidegree version of the Caccetta–Häggkvist conjecture, which is open in general. The upper bound for general graphs would follow from the Caccetta–Häggkvist conjecture.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.15138-01",
+"arxiv": "2604.15138",
+"date": "2026-04-16",
+"subject": "math.CO",
+"paper": "The 1-2-3 conjecture for polygonal tilings",
+"label": "conj:123",
+"posed_by": null,
+"statement": "**Setting.** Let $\\mathcal T=\\{T_i\\}_{i\\in\\mathbb N}$ be a locally finite tiling of $\\mathbb R^2$ with finitely many polygonal prototiles. The paper does not say whether tiles are congruent or translation-equivalent to prototiles, so rotations may or may not be allowed. Its associated graph $G_{\\mathcal T}=(V,E)$ is defined as follows:\n- $V$ is the set of all vertices of the tiles.\n- $x,y\\in V$ are adjacent iff the segment $[x,y]$ lies in $\\bigcup_i\\partial T_i$ and contains no other vertex. The source literally writes $\\bigcap_i\\partial T_i$, which is evidently a typo for $\\bigcup_i\\partial T_i$.\n\n$G_{\\mathcal T}$ is a locally finite simple graph embedded in the plane.\n\n**The 1-2-3 problem.** A weighting $l:E\\to\\{1,2,3\\}$ solves it if $S_l(u)\\neq S_l(v)$ for every edge $uv$, where $S_l(v)=\\sum_{e\\ni v} l(e)$.\n\n**Conjecture.** There exist:\n- finitely many finite subgraphs $\\mathcal P_1,\\dots,\\mathcal P_N$ of the plane (not necessarily distinct),\n- sets of translation vectors $\\Lambda_1,\\dots,\\Lambda_N\\subset\\mathbb R^2$,\n- weightings $l_k:E(\\mathcal P_k)\\to\\{1,2,3\\}$,\n\nsuch that $G_{\\mathcal T}$ is the disjoint union $\\dot\\bigcup_{k}\\dot\\bigcup_{\\lambda\\in\\Lambda_k}(\\lambda+\\mathcal P_k)$, and the weighting defined by $l(\\lambda+e)=l_k(e)$ solves the 1-2-3 problem on $G_{\\mathcal T}$.\n\n**Ambiguities, stated explicitly:**\n1. **What is partitioned.** It is not said whether the partition is of the edges or of the vertices. If the pieces are vertex-disjoint, the edges between pieces would carry no weight.\n2. **No constraint on the $\\Lambda_k$.** Nothing is required of the sets $\\Lambda_k$ (for example Delone, locally derivable, or model sets). Then, if the tiling has finite local complexity (finitely many edge vectors up to translation), the statement is trivial. Take each $\\mathcal P_k$ to be a single edge type repeated three times with labels 1, 2, 3; any weighting is then realisable, and Keusch's theorem (2024) for locally finite graphs finishes the argument.\n3. **Without finite local complexity the literal statement fails.** For example, take rows of unit squares shifted by generic amounts. There are infinitely many horizontal edge lengths, so no partition into translates of finitely many finite subgraphs exists.\n4. **Rotations.** The Pinwheel tiling, which the paper treats, has infinitely many orientations. This suggests the authors' intended notion differs from pure translations.\n\nThe intended (non-trivial) content presumably requires some regularity or local derivability of the $\\Lambda_k$, but this is not specified.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.13554-01",
+"arxiv": "2604.13554",
+"date": "2026-04-15",
+"subject": "math.CO",
+"paper": "Quantum Query Complexity of the Hyperoctahedral Group",
+"label": "conj:bridge-detail",
+"posed_by": null,
+"statement": "Let $B_N=\\{\\pm1\\}^N\\rtimes S_N$ with irreducible representations $V_{(\\alpha,\\beta)}$ indexed by bipartitions $(\\alpha,\\beta)$, $|\\alpha|+|\\beta|=N$. Let $V=V_{((N-1),(1))}$ be the natural $N$-dimensional signed-permutation representation, and for $g\\in B_N$ let $U_g$ be the action of $g$ on $V$. Let $I(V)$ be the set of irreps occurring in $V$, and let $T(B_N,V)$ be the tensor product graph on $\\widehat{B_N}$ where $\\pi\\sim\\rho$ iff $\\rho$ occurs in $\\pi\\otimes V$. The paper proves that $\\mathrm{ecc}_{T(B_N,V)}(I(V)) = 2N-3$ (the farthest irrep being $\\operatorname{sgn}(\\sigma)=V_{((1^N),\\varnothing)}$) and that the Las Vegas query complexity of oracle identification is $Q_{LV}(B_N)=2(N-1)$.\nDefine the oracle difference matrix $\\Delta_V$ as the block matrix with $(g,h)$-block $I-U_g^\\dagger U_h$, and $\\widetilde\\Delta_V=\\Delta_V/|B_N|$.\n\nConjecture (part (iv)): a \"filtered $\\gamma_2$ adversary quantity\" $\\gamma_{\\mathrm{adv}}$ associated (in the framework of Lee–Mittal–Reichardt–Špalek–Szegedy) with the filter $\\widetilde\\Delta_V$ for oracle identification on $B_N$, normalised so that $Q_{LV}(B_N)\\ge \\gamma_{\\mathrm{adv}}+1$, satisfies $\\gamma_{\\mathrm{adv}}=\\gamma_{\\mathrm{graph}}=2N-3$ for all $N\\ge2$.\n\nAMBIGUITY: the paper explicitly does not define $\\gamma_{\\mathrm{adv}}$ (\"we leave the precise semidefinite-program formulation to future work\"), so the objective, constraints and normalisation of the SDP are unspecified. Parts (i)–(iii) are stated as proven in the paper.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.13554-02",
+"arxiv": "2604.13554",
+"date": "2026-04-15",
+"subject": "math.CO",
+"paper": "Quantum Query Complexity of the Hyperoctahedral Group",
+"label": "conj:bridge",
+"posed_by": null,
+"statement": "Let $B_N=\\{\\pm1\\}^N\\rtimes S_N$ ($N\\ge2$), the group of signed permutation matrices, and let $V=V_{((N-1),(1))}$ be its natural $N$-dimensional representation. Irreducible representations of $B_N$ are indexed by bipartitions $(\\alpha,\\beta)$ with $|\\alpha|+|\\beta|=N$. An irrep is $\\varepsilon$-even or $\\varepsilon$-odd according to how the sign subgroup $\\{\\pm1\\}^N$ acts (parity of $|\\beta|$). The tensor product graph $T(B_N,V)$ has the irreps of $B_N$ as vertices, with $\\rho\\sim\\rho'$ iff $\\rho'$ occurs in $\\rho\\otimes V$. $I(V)$ is the vertex of $V$ itself, $\\mathrm{ecc}$ is the graph eccentricity, and $Q_{LV}(B_N)$ is the Las Vegas quantum query complexity of oracle identification on $B_N$ with respect to $V$. The paper proves $Q_{LV}(B_N)=2(N-1)$ and $d_T(((N),\\varnothing),(\\alpha,\\beta))=2(N-\\alpha_1)-|\\beta|$.\n\nConjecture: (i) $T(B_N,V)$ is bipartite, with every edge joining an $\\varepsilon$-even irrep to an $\\varepsilon$-odd one. (ii) The irrep $V_{((1^N),\\varnothing)}=\\mathrm{sgn}(\\sigma)$ is a bottleneck: it is unique for $N\\ge3$ and one of four co-bottlenecks for $N=2$. Moreover, $\\gamma_{\\mathrm{graph}}:=\\mathrm{ecc}_{T(B_N,V)}(I(V))=2N-3$. (iii) Assuming the \"adversary tightness conjecture\", $\\gamma_{\\mathrm{adv}}=\\gamma_{\\mathrm{graph}}=Q_{LV}(B_N)-1=2N-3$.\n\nRemarks: the paper says (i) and (ii) follow from its results, so only (iii) is open. The given text does not define $\\gamma_{\\mathrm{adv}}$ (presumably a $\\gamma_2$-norm or adversary-type quantity attached to the character) or the \"adversary tightness conjecture\". Part (iii) is therefore not precisely stated and may even be close to tautological under that assumption.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.14042-01",
+"arxiv": "2604.14042",
+"date": "2026-04-15",
+"subject": "math.CO",
+"paper": "On the Scalability of Quasi-Complementary Sequence Sets: Quadratic and Cubic Laws",
+"label": "conj:cubic",
+"posed_by": "Cubic universality",
+"statement": "A quasi-complementary sequence set (QCSS) with parameters $(M,K,N,\\delta_{\\max})$ is a family $\\mathcal{C}=\\{C^{(1)},\\dots,C^{(M)}\\}$ of $M$ \"complementary sequence sets\", each $C^{(m)}=\\{c^{(m)}_1,\\dots,c^{(m)}_K\\}$ consisting of $K$ complex unimodular sequences of length $N$ ($K$ = flock size). For $m,m'$ and a shift $\\tau$ define the (aperiodic or periodic — the excerpt does not fix which) correlation sum $R_{m,m'}(\\tau)=\\sum_{k=1}^{K} R_{c^{(m)}_k,c^{(m')}_k}(\\tau)$; the maximum correlation magnitude $\\delta_{\\max}$ is the maximum of $|R_{m,m'}(\\tau)|$ over all $m\\ne m'$ and all $\\tau$, together with all $m=m'$, $\\tau\\neq 0$. Let $\\delta_{\\mathrm{opt}}(M,K,N)$ be the relevant known lower bound on $\\delta_{\\max}$ (Welch/Levenshtein-type bound for QCSS used in the paper; its exact form is not given in the excerpt), and the tightness factor $\\rho=\\lim \\delta_{\\max}/\\delta_{\\mathrm{opt}}$ along a family with growing parameters. A family is asymptotically optimal if $\\rho=1$ and asymptotically near-optimal if $1<\\rho\\le 2$ (presumably $\\rho$ a constant). Conjecture (cubic universality): every asymptotically near-optimal QCSS family with $\\rho\\le 2$ satisfies $M\\le (1+o(1))K^3N^2$ as the parameters grow. (The paper proves this for $\\rho<(1+\\sqrt5)/2$, via a reduction to unit-norm codebooks and a third-order threshold $U>V^3$.) Ambiguities: periodic vs aperiodic correlation, exact definition of $\\delta_{\\mathrm{opt}}$ and $\\rho$, and which parameter(s) tend to infinity are not fixed in the excerpt.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.10226-01",
+"arxiv": "2604.10226",
+"date": "2026-04-11",
+"subject": "math.CO",
+"paper": "The nonsymmetric compositional Delta theorem",
+"label": null,
+"posed_by": null,
+"statement": "Setting: $\\mathcal P(\\ell)$ is the space of Blasiak–Haiman–Morse–Pun–Seelinger (BHMPS): polynomials in $x_1,\\dots,x_\\ell$ tensored with symmetric functions in the remaining variables $x_{\\ell+1},x_{\\ell+2},\\dots$, with coefficients in $\\mathbb Q(q,t)$ (or $\\mathbb Z[q^{\\pm1},t^{\\pm1}]$). Demazure operators: $\\pi_i f = \\frac{x_i f - x_{i+1} s_i f}{x_i - x_{i+1}}$, and $\\hat\\pi_i = \\pi_i - 1$. For $\\alpha\\in\\mathbb Z^N$, let $\\alpha_+$ be its weakly decreasing rearrangement and $w$ the shortest permutation with $w(\\alpha_+)=\\alpha$. The Demazure atom is $\\mathcal A_\\alpha = \\hat\\pi_w(x^{\\alpha_+})$. For $(\\eta\\mid\\lambda)\\in\\mathbb N^\\ell\\times\\mathrm{Par}$ with $k=\\ell(\\lambda)$, the stable atom is\n$$\\mathcal A_{\\eta\\mid\\lambda}(X) = \\boldsymbol\\pi_{\\ell+1}\\cdots\\boldsymbol\\pi_{\\ell+k}\\,\\mathcal A_{(\\eta;\\lambda)}(x_1,\\dots,x_{\\ell+k}),$$\nwhere $\\boldsymbol\\pi_j$ is the BHMPS stable Weyl-symmetrization operator that symmetrizes the variables $x_j,x_{j+1},\\dots$. The stable atoms form a basis of $\\mathcal P(\\ell)$. An element $f\\in\\mathcal P(\\ell)$ is *stable atom positive* if, in this basis, its coefficients lie in $\\mathbb N[q,t]$ (or $\\mathbb N[q^{\\pm1},t^{\\pm1}]$). Since $\\boldsymbol\\pi_1\\cdots\\boldsymbol\\pi_\\ell\\,\\mathcal A_{\\eta\\mid\\lambda}$ is $s_{(\\eta;\\lambda)}$ when $(\\eta;\\lambda)$ is weakly decreasing and $0$ otherwise, stable atom positivity implies Schur positivity after full symmetrization.\n\nConjecture:\n(1) [BHMPS, Conjecture 8.5.3 of \"nonsymmetric shuffle\"] Flagged row LLT polynomials and flagged column LLT polynomials, as defined by Blasiak et al. (\"flagged LLT polynomials\"), are stable atom positive.\n(2) The element $\\mathsf\\Pi_\\ell\\,\\mathsf M^{\\mathsf Q}_{\\alpha,k}$ appearing in the paper's eq. (1), the unsigned nonsymmetric compositional Delta identity, is stable atom positive.\n(3) The element $(-1)^{n+k}\\big[\\underline{\\tau^*_{qtu,\\ell}}^{-1}\\,\\boldsymbol\\nabla^{-1}\\,\\underline{\\tau^*_{qtu,\\ell}}^{-1}\\big]_k\\,\\mathsf C_\\alpha$ appearing in the paper's eq. (2) is stable atom positive. Here $\\mathsf C_\\alpha$ is a nonsymmetric version of the compositional Hall–Littlewood operator $C_\\alpha$, $\\boldsymbol\\nabla$ is the BHMPS nonsymmetric nabla, $\\tau^*_{qtu,\\ell}$ is a nonsymmetric plethystic translation operator, and $[\\cdot]_k$ extracts the coefficient of $u^k$.\n\nThe authors state that (1) implies (2) and (3). Caveat: the excerpt does not define the objects in (2) and (3) ($\\mathsf\\Pi_\\ell$, $\\mathsf M^{\\mathsf Q}_{\\alpha,k}$, $\\mathsf C_\\alpha$, $\\underline{\\tau^*}$, $\\boldsymbol\\nabla$), nor the precise flag conventions of the flagged",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.09176-01",
+"arxiv": "2604.09176",
+"date": "2026-04-10",
+"subject": "math.CO",
+"paper": "Sharp threshold for reconstructing points on the line",
+"label": null,
+"posed_by": null,
+"statement": "Let $V\\subseteq\\mathbb{R}$ with $|V|=n$. Let $G(V,p)$ be the random graph on vertex set $V$ in which each of the $\\binom n2$ pairs is an edge independently with probability $p$. A subset $U\\subseteq V$ is called *reconstructible* (with respect to $G=G(V,p)$) if every injection $\\varphi:V\\to\\mathbb{R}$ with $|\\varphi(x)-\\varphi(y)|=|x-y|$ for every edge $xy$ of $G$ also satisfies $|\\varphi(x)-\\varphi(y)|=|x-y|$ for all $x,y\\in U$. Let $\\mathsf R$ be the size of a largest reconstructible subset. \"Whp\" means with probability $\\to1$ as $n\\to\\infty$.\n\nConjecture (Zakharov, 2026). Take $p=\\lambda/n$. There exists a constant $C>0$ such that for every $\\varepsilon>0$:\n(i) if $\\lambda=1+\\frac{C+\\varepsilon}{\\ln n}$, then whp there is a reconstructible subset of size $\\Omega_\\varepsilon(n/\\ln^2 n)$;\n(ii) if $\\lambda=1+\\frac{C-\\varepsilon}{\\ln n}$, then whp every reconstructible subset has size $o(n/\\ln^2 n)$.\n\n(Context: in this regime the largest component of the 2-core has order $\\Theta(n/\\ln^2 n)$, so the conjecture says that reconstructing a constant fraction of the core has a sharp threshold at $C$.)\n\nAmbiguity: the source does not say how $V$ is quantified (for all sequences $V=V_n$? for $V$ linearly independent over $\\mathbb{Q}$/generic? may $C$ depend on $V$?). Part (ii) is presumably meant for generic $V$ (e.g. $\\mathbb{Q}$-linearly independent), since special configurations can make reconstruction easier. Whether $C$ is meant to be universal or to depend on $V$ is also not specified.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.06615-02",
+"arxiv": "2604.06615",
+"date": "2026-04-08",
+"subject": "math.CO",
+"paper": "Newton polytopes of immanants of some combinatorial matrices",
+"label": "conj-2",
+"posed_by": null,
+"statement": "Setting. For a skew shape $\\lambda/\\mu$ with $\\ell=\\ell(\\lambda)$ rows, the Jacobi–Trudi matrix is $H(\\lambda,\\mu)=\\big(h_{\\lambda_i-\\mu_j-i+j}\\big)_{i,j=1}^{\\ell}$, where $h_k$ is the complete homogeneous symmetric function ($h_0=1$, $h_k=0$ for $k<0$). For a partition $\\nu\\vdash\\ell$, $\\mathrm{Imm}_\\nu H=\\sum_{w\\in S_\\ell}\\chi^\\nu(w)\\prod_i H_{i,w(i)}$. A border strip (ribbon) is a connected skew shape with no $2\\times2$ square.\n\nNormalization and Lorentzian polynomials. For $f=\\sum_\\alpha c_\\alpha x^\\alpha\\in\\mathbb R[x_1,\\dots,x_n]$, let $N(f)=\\sum_\\alpha c_\\alpha\\prod_i x_i^{\\alpha_i}/\\alpha_i!$. A homogeneous polynomial $f$ of degree $d$ with nonnegative coefficients is Lorentzian (Brändén–Huh) if (i) its support is M-convex, i.e. for all $\\alpha,\\beta\\in\\mathrm{supp}(f)$ and every $i$ with $\\alpha_i>\\beta_i$ there is $j$ with $\\alpha_j<\\beta_j$ such that $\\alpha-e_i+e_j\\in\\mathrm{supp}(f)$; and (ii) for all $i_1,\\dots,i_{d-2}\\in[n]$ the quadratic form $\\partial_{i_1}\\cdots\\partial_{i_{d-2}}f$ has at most one positive eigenvalue.\n\nConjecture (Zhang, Conj. conj-2). Let $\\lambda/\\mu$ be a border strip and $\\theta$ a partition with $|\\theta|=|\\lambda/\\mu|$. Then $N(E^{\\theta}_{\\lambda/\\mu})$ is Lorentzian.\n\nAMBIGUITY: the excerpt never defines the symmetric function $E^{\\theta}_{\\lambda/\\mu}$. It only says it is a polynomial \"associated to the Jacobi–Trudi matrix $H(\\lambda,\\mu)$\", presumably coming from an expansion of the immanants $\\mathrm{Imm}_\\nu H(\\lambda,\\mu)$, possibly through a lattice-path or character decomposition. Because $\\theta\\vdash|\\lambda/\\mu|$ and not $\\theta\\vdash\\ell(\\lambda)$, it cannot simply be the sum over permutations of cycle type $\\theta$. Two further points are also unspecified: the number of variables $n$ (presumably every $n$, or $n\\ge|\\lambda/\\mu|$), and whether $E^{\\theta}$ has nonnegative monomial coefficients. The exact definition has to be taken from the paper before anyone works on this.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.04550-06",
+"arxiv": "2604.04550",
+"date": "2026-04-06",
+"subject": "math.CO",
+"paper": "Matroid analogues of Gal's conjecture",
+"label": "conj:complete-implies-koszul",
+"posed_by": null,
+"statement": "Let $\\mathrm{M}$ be a (loopless) matroid with lattice of flats $\\mathcal{L}$, and let $\\mathcal{G}\\subseteq\\mathcal{L}\\setminus\\{\\hat 0\\}$ be a building set containing $\\hat 1$ (a \"built matroid\" $(\\mathrm{M},\\mathcal{G})$). Its Chow ring is the Feichtner–Yuzvinsky ring\n$$\\underline{\\mathrm{CH}}(\\mathrm{M},\\mathcal{G})=\\mathbb{Q}[x_G : G\\in\\mathcal{G}]\\big/\\big(I+J\\big),$$\nwhere $I$ is generated by the monomials $\\prod_{G\\in S}x_G$ for every non-nested subset $S\\subseteq\\mathcal{G}$, and $J$ by the elements $\\big(\\sum_{G\\supseteq F,\\,G\\in\\mathcal G} x_G\\big)^{d(F,S)}$, which are the relations attached to flats $F$ and nested sets $S$ in the standard Feichtner–Yuzvinsky presentation. It is a standard graded Artinian Gorenstein algebra.\n**Conjecture (Coron–Ferroni–Li).** If $(\\mathrm{M},\\mathcal{G})$ is a *complete built matroid*, then $\\underline{\\mathrm{CH}}(\\mathrm{M},\\mathcal{G})$ is a Koszul algebra: it is quadratic and $\\mathbb{Q}$ has a linear free resolution over it.\n**Ambiguity:** the excerpt does not give the definition of \"complete built matroid\". The paper only says that this class contains every matroid with the maximal building set $\\mathcal{G}_{\\max}$ and the braid matroids with the minimal building set, and is contained among the cases where $\\gamma$-positivity is proved. Without that definition the statement is not fully fixed. Known cases: $\\mathcal{G}_{\\max}$ (Mastroeni–McCullough), supersolvable built lattices (Coron), braid matroids with the minimal building set (Dotsenko).",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.04550-07",
+"arxiv": "2604.04550",
+"date": "2026-04-06",
+"subject": "math.CO",
+"paper": "Matroid analogues of Gal's conjecture",
+"label": "conj:flag-implies-koszul",
+"posed_by": null,
+"statement": "Let $\\mathrm{M}$ be a loopless matroid with lattice of flats $\\mathcal{L}$ (bottom $\\hat0$, top $\\hat1=E$). A building set $\\mathcal{G}\\subseteq\\mathcal{L}\\setminus\\{\\hat0\\}$ is a subset such that for every $F\\in\\mathcal{L}\\setminus\\{\\hat0\\}$, with $\\max\\mathcal{G}_{\\le F}=\\{G_1,\\dots,G_k\\}$, the join map $\\prod_{i}[\\hat0,G_i]\\to[\\hat0,F]$ is a lattice isomorphism; we assume $\\hat1\\in\\mathcal{G}$ (the pair $(\\mathrm{M},\\mathcal{G})$ is a \"built matroid\"). A subset $S\\subseteq\\mathcal{G}$ is nested if for every set of pairwise incomparable elements $G_1,\\dots,G_t\\in S$ with $t\\ge2$, the join $G_1\\vee\\dots\\vee G_t\\notin\\mathcal{G}$. The (Feichtner–Yuzvinsky) Chow ring over a field $\\Bbbk$ is\n$$\\underline{\\mathrm{CH}}(\\mathrm{M},\\mathcal{G})=\\Bbbk[x_G: G\\in\\mathcal{G}]\\,/\\,(I+J),$$\nwhere $I$ is generated by the monomials $\\prod_{G\\in S}x_G$ for $S\\subseteq\\mathcal{G}$ not nested, and $J$ by the linear forms $\\sum_{G\\ni a}x_G$ (or the standard equivalent presentation), one for each atom $a$ of $\\mathcal{L}$; it is a standard graded Artinian Gorenstein algebra. The built matroid $(\\mathrm{M},\\mathcal{G})$ is called flag if its nested set complex is a flag simplicial complex, i.e. every minimal non-nested subset of $\\mathcal{G}$ has exactly 2 elements (so $I$, and hence the Chow ring, is quadratic). [Ambiguity: the precise definition of \"flag built matroid\" is given earlier in the paper and is not in the excerpt; the above is the natural reading, possibly up to the convention of whether $\\hat1$ is included in the nested set complex. The field $\\Bbbk$ is not specified; presumably $\\mathbb{Q}$ or any field.]\n\nConjecture: If $(\\mathrm{M},\\mathcal{G})$ is a flag built matroid, then $\\underline{\\mathrm{CH}}(\\mathrm{M},\\mathcal{G})$ is a Koszul algebra, i.e. $\\operatorname{Tor}_i^{\\underline{\\mathrm{CH}}}(\\Bbbk,\\Bbbk)_j=0$ whenever $j\\ne i$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.02964-01",
+"arxiv": "2604.02964",
+"date": "2026-04-03",
+"subject": "math.CO",
+"paper": "The record statistic and forward stability of Schubert products",
+"label": "conj:fs-rdense",
+"posed_by": "Record-dense regime",
+"statement": "Notation. For $w\\in S_n$, a record (left-to-right maximum) is a position $i$ with $w(i)>w(j)$ for all $j<i$. For $u,v\\in S_n$, $\\mathrm{FS}(u,v)$ is the forward stability of the product of Schubert polynomials $\\mathfrak S_u\\mathfrak S_v$. Roughly, it is the least $m$ such that the Schubert expansion of $\\mathfrak S_{1^m\\times u}\\,\\mathfrak S_{1^m\\times v}$, or the equivalent shifted product, is stable in the sense of Hardt–Wallach. Hardt and Wallach give an explicit formula for $\\mathrm{FS}(u,v)$ in terms of the record sets of $u$ and $v$. **AMBIGUITY:** neither that formula nor the exact definition or normalization of FS (shift by $1^m$, the convention $\\mathrm{FS}\\in[n,2n]$) appears in the excerpt. They must be taken from Hardt–Wallach and from the paper. The excerpt only implies that $n\\lesssim \\mathbb E[\\mathrm{FS}]\\lesssim 2n$.\n\nClasses:\n- $\\mathcal B_n$: Boolean permutations, i.e. those avoiding $321$ and $3412$.\n- $\\mathrm{CoGr}_n$: coGrassmannian permutations. The excerpt does not define them. The standard reading is permutations whose inverse is Grassmannian (at most one descent), or permutations with at most one ascent; the paper's convention must be checked.\n- $\\mathrm{Av}_n(321)$: the $321$-avoiding permutations.\n\nConjecture. Let $u,v$ be independent and uniform in the class. As $n\\to\\infty$:\n(a) if the class is $\\mathcal B_n$, then $\\mathbb E[\\mathrm{FS}(u,v)] = n+3+o(1)$;\n(b) if the class is $\\mathrm{CoGr}_n$, then $\\mathbb E[\\mathrm{FS}(u,v)] = n+\\pi^{-1/2}\\sqrt n+O(1)$;\n(c) if the class is $\\mathrm{Av}_n(321)$, then there is a constant $c_{321}\\in[0.92,0.94]$ with $\\mathbb E[\\mathrm{FS}(u,v)] = n+c_{321}\\sqrt n+O(1)$.",
+"note": "may use notation of the paper"
+}
+]

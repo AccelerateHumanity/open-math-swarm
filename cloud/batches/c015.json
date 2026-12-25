@@ -1,0 +1,202 @@
+[
+{
+"id": "2607.13831-02",
+"arxiv": "2607.13831",
+"date": "2026-07-15",
+"subject": "math.CO",
+"paper": "The exact total degree threshold for the square of a Hamilton cycle in digraphs",
+"label": "conj2",
+"posed_by": null,
+"statement": "A digraph $D$ has a finite vertex set and no loops. For each ordered pair $(u,v)$ with $u\\ne v$ there is at most one arc $uv$, so both $uv$ and $vu$ may be present. The total degree of $v$ is $d(v)=d^+(v)+d^-(v)$, and $\\delta(D)=\\min_v d(v)$, so $\\delta(D)\\le 2(n-1)$. For $k\\in\\mathbb{N}$, the $k$th power of a Hamilton cycle in an $n$-vertex digraph $D$ is a cyclic ordering $v_1,\\dots,v_n$ of all vertices such that $v_iv_{i+j}\\in A(D)$ for all $i$ and all $1\\le j\\le k$, with indices taken mod $n$.\n\nConjecture (DeBiasio et al.). Let $k\\in\\mathbb{N}$. There is $n_0(k)$ such that the following holds for every $n\\ge n_0$. Write $n=(k+3)q+r$ with $q\\ge 0$ an integer and $0\\le r\\le k+2$. Every $n$-vertex digraph $D$ with\n$$\\delta(D)\\ \\ge\\ \\begin{cases}2\\lceil(1-\\tfrac{1}{k+3})n\\rceil-3,& r=k+2,\\\\ 2\\lceil(1-\\tfrac{1}{k+3})n\\rceil-2,& r\\in\\{k,k+1\\},\\\\ 2\\lceil(1-\\tfrac{1}{k+3})n\\rceil-1,&\\text{otherwise}\\end{cases}$$\ncontains the $k$th power of a Hamilton cycle.\n\nStatus: $k=1$ follows from Ghouila-Houri's theorem. $k=2$ is proved in the source paper (Wang–Wei–Yan, threshold $8n/5-c$). The conjecture is open for $k\\ge 3$. DeBiasio et al. state that the bound would be tight."
+},
+{
+"id": "2607.13895-04",
+"arxiv": "2607.13895",
+"date": "2026-07-15",
+"subject": "math.CO",
+"paper": "Feedback vertex sets in oriented graphs",
+"label": "conj:3g",
+"posed_by": null,
+"statement": "Let $G$ be a finite oriented graph (a digraph with no loops, no multiple arcs and no pair of opposite arcs, i.e. an orientation of a simple graph) whose underlying graph is planar. Let $n=|V(G)|$, $m=|A(G)|$, and let the digirth $g$ of $G$ be the length of a shortest directed cycle in $G$; assume $G$ has at least one directed cycle, so $g\\ge 3$ is finite. Let $\\mathrm{fvs}(G)$ be the minimum size of a set $S\\subseteq V(G)$ such that $G-S$ has no directed cycle.\n\nConjecture: $\\mathrm{fvs}(G)\\le \\dfrac{2n+m}{3g}$.\n\nRemarks: $G$ need not be connected. Since the right-hand side decreases in $g$, the statement for \"digirth exactly $g$\" is equivalent to the statement for \"digirth at least $g$\". The case $g=3$ is proved in the paper (Corollary: $\\mathrm{fvs}(G)\\le (2n+m)/9$ for planar oriented graphs). So the open content is $g\\ge 4$. Equality holds for the directed cycle $C_g$ and for the families of Knauer–Valicov–Wenger and Dreyer–Pinlou–Valicov."
+},
+{
+"id": "2607.11700-02",
+"arxiv": "2607.11700",
+"date": "2026-07-13",
+"subject": "math.CO",
+"paper": "From roots to paths: graphs simultaneously irregular with respect to rooted and ordinary paths",
+"label": "con2",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For graphs $F$ and $G$ and a vertex $v\\in V(G)$, the $F$-degree $F\\text{-}\\deg_G(v)$ is the number of subgraphs $H\\subseteq G$ (not necessarily induced; a subgraph is a pair $(V(H),E(H))$ with $V(H)\\subseteq V(G)$, $E(H)\\subseteq E(G)$) such that $H\\cong F$ and $v\\in V(H)$. A graph $G$ is $F$-irregular if $F\\text{-}\\deg_G(u)\\neq F\\text{-}\\deg_G(v)$ for all distinct $u,v\\in V(G)$.\n\n**Conjecture (Strong Conjecture, Dovzhenok–Filuta–Chuhai 2024).** For every connected graph $F$ with $|V(F)|\\ge 3$, there are infinitely many pairwise non-isomorphic $F$-irregular graphs.\n\nNotes and ambiguities: (i) The source does not say whether the $F$-irregular graphs $G$ must be connected. The original 1987 conjecture of Chartrand–Holbert–Oellermann–Swart asks only for one *nontrivial* $F$-irregular graph, i.e. one of order at least 2. The most natural reading of the strong version is \"infinitely many non-isomorphic graphs $G$\", with no connectivity requirement. A connected reading would be stronger. (ii) Known cases: stars and complete graphs (1987), $2$-connected $F$ with $\\delta(F)=2$ (2024), all $F$ of diameter 2, and all paths $P_n$ with $n\\ge 3$ (proved in this paper). The general conjecture remains open."
+},
+{
+"id": "2607.11700-03",
+"arxiv": "2607.11700",
+"date": "2026-07-13",
+"subject": "math.CO",
+"paper": "From roots to paths: graphs simultaneously irregular with respect to rooted and ordinary paths",
+"label": "con3",
+"posed_by": null,
+"statement": "All graphs are finite and simple. Let $F$ be a connected graph and $r\\in V(F)$ a fixed vertex (the root). For a graph $G$ and a vertex $v\\in V(G)$, the rooted $F$-degree $(F)_r\\text{-}\\deg_G(v)$ is the number of subgraphs $H\\subseteq G$ (not necessarily induced) such that $H\\cong F$ via some isomorphism $\\varphi:F\\to H$ with $\\varphi(r)=v$; that is, the number of copies of $F$ in $G$ in which $v$ can play the role of $r$. (Copies are counted as subgraphs, not as labelled embeddings; this is the natural reading of the source, which talks about \"subgraphs isomorphic to $F$\".) $G$ is called $(F)_r$-irregular if $(F)_r\\text{-}\\deg_G(u)\\neq (F)_r\\text{-}\\deg_G(v)$ for all distinct $u,v\\in V(G)$. A graph is nontrivial if it has at least 2 vertices.\n\nConjecture (Strong Conjecture for $(F)_r$-irregular graphs). For every connected graph $F$ with $|V(F)|\\ge 3$ and every $r\\in V(F)$, except when $F=K_{1,n-1}$ ($n\\ge 3$) and $r$ is its center, there are infinitely many (pairwise non-isomorphic) $(F)_r$-irregular graphs.\n\nNotes and ambiguities: (i) The source does not say whether $G$ must be connected. In the related literature on $F$-irregular graphs (Chartrand–Holbert–Oellermann–Swart 1987) $G$ is usually taken to be connected; allowing disconnected $G$ makes little difference, since at most one vertex can have rooted degree $0$. (ii) If $F$ is vertex-transitive (for example $K_n$ or $C_n$), the rooted $F$-degree equals the ordinary $F$-degree, i.e. the number of copies of $F$ containing $v$. So the conjecture contains the original Strong Conjecture on $F$-irregular graphs for every vertex-transitive $F$. (iii) The paper proves the conjecture for $F=P_n$ ($n\\ge 3$, every root), and it follows from earlier work for cycles $C_n$."
+},
+{
+"id": "2607.10056-01",
+"arxiv": "2607.10056",
+"date": "2026-07-11",
+"subject": "math.CO",
+"paper": "Distribution of Sandpile groups of random bipartite graphs",
+"label": "conj: p-Syl_conj",
+"posed_by": null,
+"statement": "Fix $0<u<1$ and $0<\\alpha\\le 1$. Let $G_\\alpha(n,u)=G(n,\\lceil\\alpha n\\rceil,u)$ be the Erdős–Rényi random bipartite graph: it is simple, with vertex classes $V_1$, $|V_1|=n$, and $V_2$, $|V_2|=\\lceil\\alpha n\\rceil$, and each of the $n\\lceil\\alpha n\\rceil$ possible edges between $V_1$ and $V_2$ is present independently with probability $u$. The graph need not be connected. The sandpile group $S_\\Gamma$ of a graph $\\Gamma$ is the torsion subgroup of $\\mathrm{coker}(L_\\Gamma)$, where $L_\\Gamma$ is the integer Laplacian acting on $\\mathbb{Z}^{V}$. For a connected graph this equals the cokernel of the reduced Laplacian. For a prime $p$, $(S_\\Gamma)_p$ denotes the Sylow $p$-subgroup. For a finite abelian $p$-group $G$, define\n$$P^{\\mathrm{Sym}}_{\\infty,p}(G)=\\frac{\\#\\{\\text{symmetric bilinear perfect pairings } G\\times G\\to\\mathbb{C}^\\times\\}}{|G|\\,|\\mathrm{Aut}(G)|}\\prod_{k\\ge0}(1-p^{-1-2k}).$$\nConjecture (Bhargava–de Pascale–Koenig for odd $p$; Fulman–Kaplan–Singhal–Warnaar for $p=2$): let $p$ be a prime with $1/p<\\alpha\\le1$, and let $G$ be any finite abelian $p$-group.\n(1) If $p$ is odd, then $\\lim_{n\\to\\infty}\\Pr[(S_{G_\\alpha(n,u)})_p\\cong G]=P^{\\mathrm{Sym}}_{\\infty,p}(G)$.\n(2) If $p=2$, so that $1/2<\\alpha\\le1$, then $\\lim_{n\\to\\infty}\\Pr[(S_{G_\\alpha(n,u)})_2\\cong G]=\\tfrac{|G/2G|}{2}P^{\\mathrm{Sym}}_{\\infty,2}(G)$.\nStatus: part (1) is proved in the source paper (Singhal, 2026). Only part (2), the case $p=2$, remains open. The paper shows that the surjection moments for $p=2$, after excluding a rare set of graphs, match those of the conjectured distribution. However, these moments do not determine the distribution uniquely."
+},
+{
+"id": "2607.06928-03",
+"arxiv": "2607.06928",
+"date": "2026-07-08",
+"subject": "math.CO",
+"paper": "Coloring digraphs with $Δ-b$ colors",
+"label": "conj:kpa",
+"posed_by": null,
+"statement": "Let $D$ be a finite digraph: loopless, no parallel arcs in the same direction, but digons are allowed (both $uv$ and $vu$ may be arcs). For $v\\in V(D)$, $d^+(v)$ and $d^-(v)$ are its out- and in-degree. Define\n- $\\tilde\\Delta(D)=\\max_{v\\in V(D)}\\sqrt{d^+(v)\\,d^-(v)}$, which need not be an integer;\n- a biclique is a set $S\\subseteq V(D)$ such that $uv\\in A(D)$ for all distinct $u,v\\in S$, and the biclique number $\\overleftrightarrow{\\omega}(D)$ is the size of a largest biclique (so it is $1$ for any nonempty oriented graph);\n- the dichromatic number $\\vec\\chi(D)$ is the least $k$ such that $V(D)$ can be partitioned into $V_1,\\dots,V_k$ with every $D[V_i]$ acyclic, i.e. containing no directed cycle; digons count as directed cycles of length 2.\n\nConjecture (Kawarabayashi–Picasarri-Arrieta, SODA 2025): every digraph $D$ satisfies\n$$\\vec\\chi(D)\\le \\Big\\lceil \\tfrac12\\big(\\tilde\\Delta(D)+1+\\overleftrightarrow{\\omega}(D)\\big)\\Big\\rceil.$$\nWhen $D$ is symmetric, this is exactly Reed's conjecture $\\chi(G)\\le\\lceil(\\Delta(G)+1+\\omega(G))/2\\rceil$ for the underlying graph $G$, so the conjecture implies Reed's conjecture. It also implies a conjecture of Harutyunyan and Mohar on oriented graphs."
+},
+{
+"id": "2607.05926-01",
+"arxiv": "2607.05926",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Erdős--Falconer distance conjecture from an analytic perspective",
+"label": "conj:kloosterman-L1",
+"posed_by": null,
+"statement": "Let $q$ be an odd prime power and let $\\chi$ be a fixed nontrivial additive character of $\\mathbb F_q$ (e.g. $\\chi(x)=e^{2\\pi i\\,\\mathrm{Tr}_{\\mathbb F_q/\\mathbb F_p}(x)/p}$). Define the Kloosterman sum\n$$K(a)=\\sum_{r\\in\\mathbb F_q^\\times}\\chi\\!\\left(r+\\tfrac{a}{r}\\right),\\qquad a\\in\\mathbb F_q.$$\n(The choice of $\\chi$ does not matter: replacing $\\chi$ by $x\\mapsto\\chi(bx)$ turns $K(a)$ into $K(b^2a)$, which only rescales $T$ below.) For nonempty $T\\subseteq\\mathbb F_q^\\times$ let $\\mathcal P(T)=\\{\\lambda=(\\lambda_t)_{t\\in T}:\\lambda_t\\ge 0,\\ \\sum_t\\lambda_t=1\\}$ and\n$$\\Phi_T(\\lambda)=\\frac1{q-1}\\sum_{s\\in\\mathbb F_q^\\times}\\Big|\\sum_{t\\in T}\\lambda_t K(st)\\Big|.$$\nConjecture: for every $0<\\alpha<\\tfrac12$ there is a constant $c_\\alpha>0$ such that for every odd prime power $q$, every nonempty $T\\subseteq\\mathbb F_q^\\times$ with $|T|\\le\\alpha(q-1)$ and every $\\lambda\\in\\mathcal P(T)$, one has $\\Phi_T(\\lambda)\\ge c_\\alpha$.\n\n(Known per the paper: unconditional lower bounds of order $q^{-1/2}$ for any density $\\alpha<1$ and $q^{-1/3}$ for $\\alpha<1/2$; the uniform constant bound fails for full support and for supports of density tending to 1.)"
+},
+{
+"id": "2607.03026-01",
+"arxiv": "2607.03026",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "Counterexamples to the Balogh-Linz-Patkós Conjecture",
+"label": "conj",
+"posed_by": "Frankl",
+"statement": "Let $n,t,k$ be positive integers with $n>t$ and $n+t$ even. A family $\\mathcal{F}\\subseteq 2^{[n]}$ is \\emph{$t$-intersecting} if $|A\\cap B|\\ge t$ for all $A,B\\in\\mathcal{F}$. Here $A=B$ is allowed, so every member has size $\\ge t$. The family is \\emph{$k$-Sperner} if it contains no chain $A_0\\subsetneq A_1\\subsetneq\\cdots\\subsetneq A_k$ of $k+1$ members. Conjecture (Frankl 2021): every $t$-intersecting $k$-Sperner family $\\mathcal{F}\\subseteq 2^{[n]}$ satisfies\n$$|\\mathcal{F}|\\le \\sum_{i=0}^{k-1}\\binom{n}{(n+t)/2+i}.$$\nBinomial coefficients with lower index $>n$ are $0$. Equality holds for the union of the layers $\\binom{[n]}{(n+t)/2+i}$, $0\\le i\\le k-1$. Known cases: $k=1$ is Milner's theorem and $t=1$ is Frankl's 1990 theorem. Frankl proved the case $t\\ge n-O(\\sqrt n)$. Balogh–Linz–Patkós proved it for each fixed $t,k$ and all sufficiently large $n$. The cited paper disproves only the analogous conjecture for $n+t$ odd. This even case remains open in general."
+},
+{
+"id": "2607.03243-02",
+"arxiv": "2607.03243",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "On Ramsey-type problems for paths and cycles with few colour changes",
+"label": "conj:spanning.good.path",
+"posed_by": null,
+"statement": "**Definitions.** For $q\\in\\mathbb{N}$, a $q$-edge-colouring of the complete graph $K_N$ is any map $c:E(K_N)\\to\\{1,\\dots,q\\}$; it is not required to be proper, and not every colour has to be used. Let $H\\subseteq K_N$ be a copy of a graph $G$. A vertex $v$ of $H$ is a *colour-change vertex* if $v$ is incident to two edges of $H$ that have different colours. $R_q^k(G)$ is the smallest $N$ such that every $q$-edge-colouring of $K_N$ contains a copy of $G$ with at most $k$ colour-change vertices. For the path $P_n$ on $n$ vertices, a colour-change vertex is an internal vertex whose two path edges have different colours. Trivially $R_q^k(P_n)\\ge n$.\n\n**Conjecture (Allen–Böttcher–Clemens–Hamann–Skokan–Taraz).** For all $k,n\\in\\mathbb{N}$, $R_k^{k-1}(P_n)=n$. Equivalently, every $k$-edge-colouring of $K_n$ contains a Hamilton path with at most $k-1$ colour-change vertices, i.e. a Hamilton path that is the concatenation of at most $k$ monochromatic subpaths, where consecutive subpaths share an endpoint.\n\n**Known cases.** $k=1$ is trivial. $k=2$ is the Gerencsér–Gyárfás observation. The conjecture implies Gyárfás' conjecture that the vertices of every $k$-edge-coloured $K_n$ can be partitioned into at most $k$ monochromatic paths. The case $k\\ge3$ is open; the paper proves only $R_3^1(P_n)=3n/2+O(1)$."
+},
+{
+"id": "2607.02226-01",
+"arxiv": "2607.02226",
+"date": "2026-07-02",
+"subject": "math.CO",
+"paper": "One-Weight Colorings, the Symmetric Class, and Lower Bounds for Hales--Jewett Numbers",
+"label": "conj:collapse",
+"posed_by": "Collapse",
+"statement": "Let $t,r\\ge 2$ and $[t]=\\{1,\\dots,t\\}$. A combinatorial line in $[t]^n$ is given by a root $\\tau\\in([t]\\cup\\{*\\})^n$ with nonempty active set $A(\\tau)=\\{i:\\tau_i=*\\}$; the line $L_\\tau$ consists of the $t$ words obtained by substituting the same letter $a\\in[t]$ in all active coordinates. For $K\\ge1$ let $L^{[K]}([t]^n)$ be the set of lines with $|A(\\tau)|\\le K$. Define $\\mathrm{HJ}^{[K]}(t,r)$ as the least $n$ such that every $r$-coloring of $[t]^n$ contains a monochromatic line in $L^{[K]}([t]^n)$, and $\\mathrm{HJ}^{[K]}(t,r)=\\infty$ if no such $n$ exists. Let $\\mathrm{HJ}(t,r)$ be the usual Hales–Jewett number (no restriction on active coordinates). Since every line of $[t]^{\\mathrm{HJ}(t,r)}$ has at most $\\mathrm{HJ}(t,r)$ active coordinates, $\\mathrm{HJ}^{[\\mathrm{HJ}(t,r)]}(t,r)=\\mathrm{HJ}(t,r)$; moreover, $\\mathrm{HJ}^{[K]}$ is nonincreasing in $K$. Let $\\kappa_{\\mathrm{all}}(t,r)$ be the largest $K$ with $\\mathrm{HJ}^{[K]}(t,r)=\\infty$.\n\nConjecture (Collapse): for all $t,r\\ge2$, $\\mathrm{HJ}^{[\\mathrm{HJ}(t,r)-1]}(t,r)=\\infty$, that is, for every $n$ there is an $r$-coloring of $[t]^n$ with no monochromatic line having at most $\\mathrm{HJ}(t,r)-1$ active coordinates. Equivalently, $\\kappa_{\\mathrm{all}}(t,r)=\\mathrm{HJ}(t,r)-1$.\n\n(Note: the definition of $\\kappa_{\\mathrm{all}}$ is not shown explicitly in the excerpt; it is reconstructed from the stated equivalence. The conjecture is known to hold for $(2,r)$ and $(3,2)$.)"
+},
+{
+"id": "2607.02226-02",
+"arxiv": "2607.02226",
+"date": "2026-07-02",
+"subject": "math.CO",
+"paper": "One-Weight Colorings, the Symmetric Class, and Lower Bounds for Hales--Jewett Numbers",
+"label": "conj:diag",
+"posed_by": "Diagonal-only",
+"statement": "Let $t,r\\ge 2$ and $[t]=\\{1,\\dots,t\\}$. For $n\\ge1$, a root (variable word) is $\\tau\\in([t]\\cup\\{*\\})^n\\setminus[t]^n$, i.e. a word with at least one occurrence of the wildcard $*$; its active set is $\\{i:\\tau_i=*\\}$. The combinatorial line $L_\\tau=\\{\\tau(a):a\\in[t]\\}\\subseteq[t]^n$, where $\\tau(a)$ replaces every $*$ by $a$. The diagonal is $L_{*\\cdots*}=\\{a a\\cdots a: a\\in[t]\\}$. An $r$-coloring $c:[t]^n\\to[r]$ makes $L_\\tau$ monochromatic if $c$ is constant on $L_\\tau$. $\\mathrm{HJ}(t,r)$ is the least $n$ such that every $r$-coloring of $[t]^n$ has a monochromatic combinatorial line (finite by the Hales–Jewett theorem).\n\nConjecture (Diagonal-only). For all $t,r\\ge2$ and every $1\\le n\\le \\mathrm{HJ}(t,r)$ there exists an $r$-coloring $c$ of $[t]^n$ such that the diagonal $L_{*\\cdots*}$ is monochromatic and no other combinatorial line $L_\\tau$ (with $\\tau\\ne *\\cdots*$) is monochromatic.\n\n(The coloring is not required to use all $r$ colors. The paper proves that no such coloring exists for $n>\\mathrm{HJ}(t,r)$, and reports that the conjecture holds for $(t,r)=(3,2)$, where $\\mathrm{HJ}=4$, and for every $(2,r)$. Since $\\mathrm{HJ}(t,r)$ is unknown in general (e.g. $\\mathrm{HJ}(3,3)\\ge22$, $\\mathrm{HJ}(4,2)\\ge14$), the range of $n$ is only implicitly defined.)"
+},
+{
+"id": "2607.02226-03",
+"arxiv": "2607.02226",
+"date": "2026-07-02",
+"subject": "math.CO",
+"paper": "One-Weight Colorings, the Symmetric Class, and Lower Bounds for Hales--Jewett Numbers",
+"label": "conj:sym",
+"posed_by": "Symmetric colorings are extremal",
+"statement": "Let $t,r\\ge 2$, $[t]=\\{1,\\dots,t\\}$. A combinatorial line in $[t]^n$ is given by a root $\\tau\\in([t]\\cup\\{*\\})^n$ with nonempty active set $S=\\{i:\\tau_i=*\\}$; the line $L_\\tau$ consists of the $t$ words obtained by replacing every $*$ by the same letter $a\\in[t]$. $\\mathrm{HJ}(t,r)$ is the least $n$ such that every $r$-coloring of $[t]^n$ contains a monochromatic combinatorial line (finite by the Hales–Jewett theorem). A coloring $c:[t]^n\\to[r]$ is symmetric if $c(w_{\\sigma(1)},\\dots,w_{\\sigma(n)})=c(w)$ for every permutation $\\sigma\\in S_n$, i.e. $c(w)$ depends only on the type of $w$ (the vector $(m_1,\\dots,m_t)$, $m_a=\\#\\{i:w_i=a\\}$). Define $\\mathrm{HJ}_{\\mathrm{sym}}(t,r)$ as the least $n$ such that every symmetric $r$-coloring of $[t]^n$ contains a monochromatic combinatorial line. Equivalently (on types), a symmetric line-free coloring of $[t]^n$ is a coloring of $\\{m\\in\\mathbb{Z}_{\\ge0}^t:\\sum m_a=n\\}$ with no monochromatic set $\\{\\mu+k e_a: a\\in[t]\\}$ with $k\\ge1$, $\\mu\\ge0$, $\\sum\\mu_a=n-k$. Trivially $\\mathrm{HJ}_{\\mathrm{sym}}(t,r)\\le\\mathrm{HJ}(t,r)$.\n\nConjecture: $\\mathrm{HJ}_{\\mathrm{sym}}(t,r)=\\mathrm{HJ}(t,r)$ for all $t,r\\ge2$, i.e. for every $n<\\mathrm{HJ}(t,r)$ there is a symmetric $r$-coloring of $[t]^n$ with no monochromatic combinatorial line."
+},
+{
+"id": "2607.00561-01",
+"arxiv": "2607.00561",
+"date": "2026-07-01",
+"subject": "math.CO",
+"paper": "A reduction principle for non-$r$-partite spectral extremal problems, with a complete multipartite classification",
+"label": "conj:FZ",
+"posed_by": "Fang and Lin",
+"statement": "All graphs are finite, simple and undirected; $\\rho(G)$ denotes the largest eigenvalue of the adjacency matrix of $G$. Let $r\\ge 2$. A graph $F$ is edge-color-critical if it has an edge $e$ with $\\chi(F-e)<\\chi(F)$. A graph $G$ is non-$r$-partite if $\\chi(G)>r$. For a graph $F$ define\n$\\mathrm{ex}_{r+1}(n,F)=\\max\\{|E(G)|: |V(G)|=n,\\ \\chi(G)>r,\\ G \\text{ is } F\\text{-free}\\}$ and $\\mathrm{ex}_{r+1,\\rho}(n,F)=\\max\\{\\rho(G): |V(G)|=n,\\ \\chi(G)>r,\\ G\\ F\\text{-free}\\}$, where $F$-free means no (not necessarily induced) subgraph isomorphic to $F$. Let $\\mathrm{EX}_{r+1}(n,F)$ and $\\mathrm{EX}_{r+1,\\rho}(n,F)$ be the families of $n$-vertex non-$r$-partite $F$-free graphs attaining these maxima.\n\nConjecture (Fang–Lin). Let $F$ be an edge-color-critical graph with $\\chi(F)=r+1\\ge 3$. Then there is $n_0=n_0(F)$ such that for all $n\\ge n_0$,\n$$\\mathrm{EX}_{r+1,\\rho}(n,F)\\subseteq \\mathrm{EX}_{r+1}(n,F),$$\ni.e. every non-$r$-partite $F$-free graph of order $n$ with maximum spectral radius also has the maximum number of edges in that class."
+},
+{
+"id": "2607.00940-02",
+"arxiv": "2607.00940",
+"date": "2026-07-01",
+"subject": "math.CO",
+"paper": "The Schur positivity of $\\nabla m_μ$",
+"label": "conjCpositive",
+"posed_by": null,
+"statement": "Work in the ring $\\Lambda_{\\mathbb{Q}(q)}$ of symmetric functions in $X=x_1+x_2+\\cdots$ over $\\mathbb{Q}(q)$, using plethystic notation. For an integer $a\\ge 1$, the Haglund–Morse–Zabrocki operator $C_a$ acts on $P[X]\\in\\Lambda$ by\n$$C_a P[X] = \\left(-\\tfrac{1}{q}\\right)^{a-1} P\\!\\left[X-\\tfrac{1-1/q}{z}\\right]\\sum_{m\\ge0} z^m h_m[X]\\;\\Big|_{z^a},$$\nwhere $h_m$ is the complete homogeneous symmetric function and $|_{z^a}$ means taking the coefficient of $z^a$. For a composition $\\alpha=(\\alpha_1,\\dots,\\alpha_k)\\vDash n$, set $C_\\alpha(1)=C_{\\alpha_1}C_{\\alpha_2}\\cdots C_{\\alpha_k}\\cdot 1$, which is a homogeneous symmetric function of degree $n$ with coefficients in $\\mathbb{Z}[q,q^{-1}]$. (These are the functions in the compositional shuffle theorem: $\\nabla C_\\alpha(1)$ is given by parking functions whose Dyck paths touch the diagonal according to $\\alpha$.)\n\nFor a partition $\\mu\\vdash n$, let $m_\\mu$ be the monomial symmetric function and $F_\\mu=(-1)^{|\\mu|-\\ell(\\mu)}m_\\mu$.\n\n**Conjecture (Qiu–Zhang).** For every partition $\\mu\\vdash n$ there exist polynomials $c_\\alpha(q)\\in\\mathbb{N}[q]$ (nonnegative integer coefficients), $\\alpha\\vDash n$, such that\n$$F_\\mu=\\sum_{\\alpha\\vDash n} c_\\alpha(q)\\,C_\\alpha(1).$$\n\nRemarks. The $C_\\alpha(1)$, $\\alpha\\vDash n$, are $2^{n-1}$ functions in a space of dimension $p(n)$, so they are not a basis and the expansion is not unique; the conjecture only asks for the existence of some expansion. The paper proves an expansion with coefficients in $\\mathbb{N}[q]$ for $\\widetilde F_\\mu=\\prod_i m_i(\\mu)!\\,F_\\mu$ (where $m_i(\\mu)$ is the multiplicity of $i$ in $\\mu$), and hence an expansion of $F_\\mu$ with coefficients in $\\mathbb{Q}_{\\ge0}[q]$. So the conjecture holds when $\\mu$ has distinct parts. The authors verified it by computer for $|\\mu|\\le 12$. Example: $m_{(2,2)}=C_{1111}(1)+(1+q+q^2+q^3)C_{112}(1)+(1+q)C_{13}(1)+(q^2+2q)C_{22}(1)+(1+q)C_{4}(1)$. The exact normalization of $C_a$ (the sign/power prefactor) must match the paper's convention, which follows Haglund–Morse–Zabrocki. It should be checked against this example."
+},
+{
+"id": "2606.31064-01",
+"arxiv": "2606.31064",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "Spectral extremal problems for fractional $ID$-$[a,b]$-factor-critical graphs",
+"label": "c1",
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected; they need not be connected. $\\lambda(G)$ is the largest eigenvalue of the adjacency matrix of $G$. Let $a\\le b$ be positive integers. A fractional $[a,b]$-factor of $H$ is a function $h:E(H)\\to[0,1]$ with $a\\le\\sum_{e\\ni v}h(e)\\le b$ for every $v\\in V(H)$. Fix an integer $r\\ge1$. A graph $G$ is fractional $ID$-$[a,b]$-factor-critical if, for every independent set $I\\subseteq V(G)$ with $|I|=r$, $G-I$ has a fractional $[a,b]$-factor. If $G$ has no independent set of size $r$, the condition holds vacuously. By Anstee's theorem, an equivalent condition is: for every such $I$ and every $S\\subseteq V(G)\\setminus I$, $b|S|-a|T|+\\sum_{v\\in T}d_{G-I-S}(v)\\ge0$, where $T=\\{v\\notin S\\cup I: d_{G-I-S}(v)\\le a-1\\}$.\n\nNotation: $I_r=\\overline{K_r}$, $\\vee$ denotes the join, $\\cup$ the disjoint union and $K_0$ the empty graph. Let $H^*_{n}=I_r\\vee\\bigl(K_{a-1}\\vee(K_{n-a-r}\\cup K_1)\\bigr)$.\n\nConjecture (Jia–Fan–Liu, LAA 732 (2026)). Let $a\\le b$ be positive integers, let $r\\ge1$, and let $G$ be a graph of order $n\\ge a+r+1$. If $\\lambda(G)\\ge\\lambda(H^*_n)$, then $G$ is fractional $ID$-$[a,b]$-factor-critical unless $G\\cong H^*_n$.\n\nNotes:\n- The statement places no lower bound on $n$ other than $n\\ge a+r+1$. It also has no minimum-degree or connectivity hypothesis.\n- Xu–Wang–Xi prove the conjecture for connected $G$ when $b\\ge 2r+2$. It is unclear from the excerpt whether they need $n$ to be large. So the cases $b\\le 2r+1$, and possibly small $n$, remain open."
+},
+{
+"id": "2606.31702-06",
+"arxiv": "2606.31702",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "List-Coloring and Chromatic-Choosability -- A Dynamic Survey",
+"label": null,
+"posed_by": "Noel from Open Problem Garden",
+"statement": "All graphs are finite and simple. For a graph $G$, $\\chi(G)$ is the chromatic number and $\\chi_\\ell(G)$ (the choice number) is the least $t$ such that for every assignment of lists $L(v)$ with $|L(v)|\\ge t$ there is a proper coloring $c$ with $c(v)\\in L(v)$ for all $v$. Notation: $K_{m*k}$ is the complete $k$-partite graph with $k$ parts, each of size $m$ (so it has $mk$ vertices and chromatic number $k$). Note: this differs from the order used in the survey's notation $K_{r*n}$ ($n$ parts of size $r$); here $K_{m*k}$ means $k$ parts of size $m$, as the comparison with $k$-chromatic graphs requires.\n\nConjecture (Noel, Open Problem Garden). Let $k\\ge 1$ and $m\\ge 1$ be integers. If $G$ is a graph with $\\chi(G)=k$ and $|V(G)|\\le mk$, then $\\chi_\\ell(G)\\le \\chi_\\ell(K_{m*k})$.\n\nEquivalent form: $\\chi_\\ell$ is monotone under taking subgraphs, and every $k$-chromatic graph on $n\\le mk$ vertices is a subgraph of a complete $k$-partite graph $K_{a_1,\\dots,a_k}$ with $\\sum a_i = n$. So the conjecture says: for every complete $k$-partite graph $K_{a_1,\\dots,a_k}$ with all $a_i\\ge 1$ and $\\sum a_i\\le mk$, we have $\\chi_\\ell(K_{a_1,\\dots,a_k})\\le\\chi_\\ell(K_{m*k})$. Known cases: $m=2$ follows from Ohba's conjecture (Noel–Reed–Wu), and $m=3$ follows from the bound of Noel–West–Wu–Zhu."
+},
+{
+"id": "2606.31702-16",
+"arxiv": "2606.31702",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "List-Coloring and Chromatic-Choosability -- A Dynamic Survey",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$, $\\chi_\\ell(G)$ denotes the list chromatic number (choice number): the least $k$ such that for every assignment of lists $L(v)$ with $|L(v)|\\ge k$ there is a proper coloring $c$ with $c(v)\\in L(v)$ for all $v$. The Cartesian product $G_1\\Box G_2$ has vertex set $V(G_1)\\times V(G_2)$, and $(u,v)\\sim(u',v')$ iff either ($u=u'$ and $vv'\\in E(G_2)$) or ($v=v'$ and $uu'\\in E(G_1)$). $\\Delta(G)$ denotes the maximum degree.\n\nConjecture (Borowiecki, Jendrol', Král', Miškuf, 2006): there is a function $g(\\Delta)=o(\\Delta)$ (as $\\Delta\\to\\infty$) such that for every $\\Delta$ and all graphs $G_1,G_2$ with $\\Delta(G_1)\\le\\Delta$ and $\\Delta(G_2)\\le\\Delta$,\n$$\\chi_\\ell(G_1\\Box G_2)\\le \\Delta+g(\\Delta).$$\n(Interpretation: the $o(\\Delta)$ term is uniform over all pairs $(G_1,G_2)$ and depends only on $\\Delta$. Note that $\\Delta(G_1\\Box G_2)$ can be $2\\Delta$, so the conjecture asserts roughly half of the trivial greedy bound $2\\Delta+1$.)"
+},
+{
+"id": "2606.31702-17",
+"arxiv": "2606.31702",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "List-Coloring and Chromatic-Choosability -- A Dynamic Survey",
+"label": null,
+"posed_by": null,
+"statement": "Let $C_k$ be the cycle on $k$ vertices. For graphs $G,H$, the Cartesian product $G\\Box H$ has vertex set $V(G)\\times V(H)$, with $(u,v)\\sim(u',v')$ iff ($u=u'$ and $vv'\\in E(H)$) or ($v=v'$ and $uu'\\in E(G)$). Thus $C_{2m+1}\\Box C_{2n+1}$ is the simple 4-regular toroidal grid on $(2m+1)(2n+1)$ vertices. A graph $G$ is $k$-choosable if for every assignment $L$ of lists with $|L(v)|\\ge k$ to the vertices (colors from an arbitrary set) there is a proper coloring $c$ with $c(v)\\in L(v)$ for all $v$. The list chromatic number $\\chi_\\ell(G)$ is the least such $k$.\n\nConjecture (Li et al., 2023): for all integers $m,n\\ge 1$, $\\chi_\\ell(C_{2m+1}\\Box C_{2n+1})=3$.\n\nRemarks: $\\chi(C_{2m+1}\\Box C_{2n+1})=3$, so $\\chi_\\ell\\ge 3$ and the content is that the graph is 3-choosable. The Alon–Tarsi number is known to be $4$, so the Alon–Tarsi method cannot prove it. The case $m=n=1$ ($K_3\\Box K_3=L(K_{3,3})$) follows from Galvin's theorem."
+},
+{
+"id": "2606.30612-01",
+"arxiv": "2606.30612",
+"date": "2026-06-29",
+"subject": "math.CO",
+"paper": "Nearly-uniform degree distributions in spanning subgraphs",
+"label": "conj:AWexact",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple $d$-regular graph on $n$ vertices (no connectivity assumption; $d\\ge 0$ arbitrary, presumably $d\\ge1$). A spanning subgraph $H$ of $G$ has $V(H)=V(G)$ and $E(H)\\subseteq E(G)$. For $0\\le k\\le d$ let $N_k(H)=\\#\\{v\\in V(G): d_H(v)=k\\}$. Conjecture (Alon–Wei): every such $G$ has a spanning subgraph $H$ with\n$$\\left|N_k(H)-\\frac{n}{d+1}\\right|\\le 2\\quad\\text{for all }0\\le k\\le d.$$\n(According to Pálvölgyi, the constant 2 cannot be lowered in general. The paper proves only the asymptotic version, $N_k=(1+o(1))n/(d+1)$ when $d=o(n)$. The exact version stays open.)"
+},
+{
+"id": "2606.24529-02",
+"arxiv": "2606.24529",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "An Erdős Matching Conjecture for Vector Spaces",
+"label": "conj:vsemc",
+"posed_by": "vector-space EMC",
+"statement": "Let $q$ be a prime power, $n,k,s$ positive integers, and $V=\\mathbb F_q^n$. Let $\\left[{V \\atop k}\\right]$ denote the set of all $k$-dimensional subspaces of $V$, and $\\left[{n \\atop k}\\right]_q$ its cardinality (the Gaussian binomial coefficient). For $\\mathcal F\\subseteq\\left[{V \\atop k}\\right]$, let $\\nu_q(\\mathcal F)$ be the largest $t$ such that there exist distinct $F_1,\\dots,F_t\\in\\mathcal F$ whose sum is direct, i.e. $\\dim(F_1+\\cdots+F_t)=tk$. Let $m_q(n,k,s)=\\max\\{|\\mathcal F|:\\mathcal F\\subseteq\\left[{V \\atop k}\\right],\\ \\nu_q(\\mathcal F)\\le s\\}$.\n\nConjecture: for all $n\\ge (s+1)k$,\n$$m_q(n,k,s)=\\max\\left\\{\\left[{(s+1)k-1 \\atop k}\\right]_q,\\ \\left[{n \\atop k}\\right]_q-q^{sk}\\left[{n-s \\atop k}\\right]_q\\right\\}.$$\nThe first value is attained by all $k$-subspaces of a fixed $((s+1)k-1)$-dimensional subspace. The second is attained by all $k$-subspaces meeting a fixed $s$-dimensional subspace nontrivially.\n\nStatus in the source paper: proved for $s=1$ (vector-space EKR), $k=1$, $k=2$ (all $n\\ge 2s+2$), $n=(s+1)k$, and $n$ sufficiently large. The open range is $k\\ge3$, $s\\ge2$, $(s+1)k<n<n_0(k,s,q)$."
+}
+]

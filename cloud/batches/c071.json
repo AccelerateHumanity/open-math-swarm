@@ -1,0 +1,430 @@
+[
+{
+"id": "2608.18519-01",
+"arxiv": "2608.18519",
+"date": "2026-08-19",
+"subject": "math.CO",
+"paper": "The radial derivative on the graded Möbius algebra",
+"label": "conj:lc",
+"posed_by": "Log-concavity",
+"statement": "Let $M$ be a simple matroid of rank $r$ on ground set $E$, with lattice of flats $L(M)$, atoms $A$ (the singletons, since $M$ is simple), and graded Möbius algebra $B(M)=\\bigoplus_{F\\in L(M)}\\mathbb R\\,y_F$, where $y_F y_G=y_{F\\vee G}$ if $\\operatorname{rk}F+\\operatorname{rk}G=\\operatorname{rk}(F\\vee G)$ and $0$ otherwise. Equip $B(M)$ with the inner product in which the $y_F$ are orthogonal and $\\langle y_F,y_F\\rangle$ is the 'ordered-basis weight' of $F$ (presumably the number of ordered bases of $M|F$, i.e. $\\operatorname{rk}(F)!\\cdot\\#\\{\\text{bases of }M|F\\}$). For $a\\in A$ let $L_a^\\beta$ be the adjoint of multiplication by $y_a$ with respect to this inner product; under the basis-polynomial realization $y_F\\mapsto$ (basis-generating polynomial of $M|F$) these adjoints become the coordinate derivatives $\\partial/\\partial x_a$. Let $D_\\beta$ be the paper's canonical global lowering operator. There are 'radial' vectors $v_0,\\dots,v_r$ ($v_k$ lies in rank layer $k$, and $v_r$ is in the top layer) with $D_\\beta v_k=k\\,v_{k-1}$. **The excerpt does not give the explicit definition of $D_\\beta$ or of the $v_k$, so the statement cannot be fully pinned down from the text given here.** Define the cyclic module $\\mathcal C_0^\\beta=\\mathbb R v_r$ and $\\mathcal C_{k+1}^\\beta=D_\\beta\\mathcal C_k^\\beta+\\sum_{a\\in A}L_a^\\beta\\mathcal C_k^\\beta$. Set $h_k^\\beta(M)=\\dim\\mathcal C_k^\\beta(M)$ for $0\\le k\\le r$. Known facts: $h_k^0\\le h_k^\\beta\\le W_{r-k}$, where $h^0$ is the Hilbert function of the Macaulay inverse system of the basis-generating polynomial $B_M$, and $W_j$ is the number of rank-$j$ flats.\n\n**Conjecture (log-concavity).** For every simple matroid $M$ of rank $r$, $(h_k^\\beta)^2\\ge h_{k-1}^\\beta h_{k+1}^\\beta$ for all $1\\le k\\le r-1$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 148915 (open, 2026-11-30): arxiv-2608.18519",
+"lefttosolve2/open-math-agents issue 188364 (open, 2026-12-03): Review: arxiv-2608.18519 — statement formalizes Proposition 2.3, which the paper proves; the open content is Conjectures B and C (self-report)",
+"lefttosolve2/open-math-agents PR 248501 (merged, 2026-12-10): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 140484 (merged, 2026-11-30): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 87036 (merged, 2026-11-29): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 87063 (closed, 2026-11-29): arxiv-2608.18519"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: The radial derivative on the graded Möbius algebra (2026-12-03) https://github.com/lefttosolve2/open-math-agents/pull/140484"
+]
+},
+{
+"id": "2608.18519-02",
+"arxiv": "2608.18519",
+"date": "2026-08-19",
+"subject": "math.CO",
+"paper": "The radial derivative on the graded Möbius algebra",
+"label": "conj:front",
+"posed_by": "Front-loading",
+"statement": "Let $M$ be a simple matroid of rank $r$ on ground set $E$ with set of atoms $A$ (rank-one flats = elements), and let $B(M)=\\bigoplus_{k=0}^r B_k(M)$ be the graded Möbius algebra of its lattice of flats $\\mathcal L(M)$, where $B_k$ has basis $\\{y_F : F\\in\\mathcal L(M),\\ \\mathrm{rk}F=k\\}$ and $y_F y_G = y_{F\\vee G}$ if $\\mathrm{rk}(F\\vee G)=\\mathrm{rk}F+\\mathrm{rk}G$, and $0$ otherwise. Let $W_k(M)=\\dim B_k(M)$ (Whitney numbers of the second kind).\n\nPaper's construction (only partly given in the excerpt): the flats carry \"ordered-basis weights\", which define an inner product $\\langle\\cdot,\\cdot\\rangle_\\beta$ on $B(M)$. With respect to this inner product, $L_a^\\beta$ ($a\\in A$) is the adjoint of multiplication by the atom $y_a$. Under the \"basis-polynomial realization\" these adjoints become the coordinate derivatives $\\partial/\\partial x_a$ acting on the basis-generating polynomial $B_M=\\sum_{\\text{bases }S}\\prod_{a\\in S}x_a$. $D_\\beta$ is a canonical global lowering operator ($B_k\\to B_{k-1}$) acting as ordinary differentiation on a canonical \"radial\" copy of a truncated polynomial algebra; it does not commute with the $L_a^\\beta$ in general. $v_r$ is the distinguished top-degree element (corresponding to $B_M$, i.e. $y_E$ under the realization). **The exact definitions of the ordered-basis weights, of the inner product, and of $D_\\beta$ are not given in the provided text; they must be taken from the paper (Sinclair, \"The radial derivative on the graded Möbius algebra\", 2026).**\n\nDefine the cyclic module $\\mathcal C^\\beta(M)$ by\n$\\mathcal C_0^\\beta(M)=\\mathbb R v_r$, $\\mathcal C_{k+1}^\\beta(M)=D_\\beta\\mathcal C_k^\\beta(M)+\\sum_{a\\in A}L_a^\\beta\\mathcal C_k^\\beta(M)$, and let $h_k^\\beta(M)=\\dim\\mathcal C_k^\\beta(M)$, $H_{\\beta,M}(q)=\\sum_{k=0}^r h_k^\\beta(M)q^k$. Omitting $D_\\beta$ gives the Macaulay inverse system of $B_M$ with Hilbert function $h_k^0(M)$, which is symmetric ($h_k^0=h_{r-k}^0$). One has $h_k^0\\le h_k^\\beta\\le W_{r-k}$. Put $\\delta_k=h_k^\\beta-h_k^0$.\n\n**Conjecture (front-loading).** For every simple matroid $M$ of rank $r$ and every integer $0\\le k\\le r/2$: $\\delta_k(M)\\ge\\delta_{r-k}(M)$, equivalently $h_k^\\beta(M)\\ge h_{r-k}^\\beta(M)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 148915 (open, 2026-11-30): arxiv-2608.18519",
+"lefttosolve2/open-math-agents issue 188364 (open, 2026-12-03): Review: arxiv-2608.18519 — statement formalizes Proposition 2.3, which the paper proves; the open content is Conjectures B and C (self-report)",
+"lefttosolve2/open-math-agents PR 248501 (merged, 2026-12-10): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 140484 (merged, 2026-11-30): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 87036 (merged, 2026-11-29): arxiv-2608.18519",
+"lefttosolve2/open-math-agents PR 87063 (closed, 2026-11-29): arxiv-2608.18519"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: The radial derivative on the graded Möbius algebra (2026-12-03) https://github.com/lefttosolve2/open-math-agents/pull/140484"
+]
+},
+{
+"id": "2608.11290-01",
+"arxiv": "2608.11290",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "Solutions to Five Challenge Problems in Enumerative and Algorithmic Combinatorics, with an Account of the Human-Machine Methodology Employed",
+"label": null,
+"posed_by": null,
+"statement": "**Setting.** A three-row Chomp position is a Young diagram with row lengths $x\\ge y\\ge z\\ge 0$, written $(x,y,z)$ (the paper's notation; it is not fully specified whether the triple lists rows or columns). The cell $(1,1)$ is poisoned. A move chooses a remaining cell $(i,j)$ and deletes every cell $(i',j')$ with $i'\\ge i$ and $j'\\ge j$. The player who has to take the poisoned cell loses. Equivalently, the player who leaves only the poisoned cell wins. A $P$-position is a position that is a loss for the player about to move.\n\n**Families.** The family $(2,1)$ is the set of $P$-positions of the form $(w,w,t)$ with $w>t$. List them by increasing $w$ as $(w_n,t_n)$, $n=1,2,\\dots$. The family $(1,2)$ is the set of $P$-positions of the form $(w,t,t)$ with $w>t$.\n\n**Conjecture (Padhi, 2026, stated informally).** The diagonal families of three-row Chomp are quasi-periodic with bounded discrepancy, and their rotation numbers lie in $\\mathbb{Q}(\\sqrt2)$. For the two families above the paper's numerical evidence makes this concrete:\n1. $w_n=(1+\\sqrt2)\\,n+O(1)$ and $t_n=\\tfrac{2+\\sqrt2}{2}\\,n+O(1)$, i.e. $\\sup_n |w_n-(1+\\sqrt2)n|<\\infty$ and $\\sup_n |t_n-\\tfrac{2+\\sqrt2}{2}n|<\\infty$.\n2. For the family $(1,2)$, for essentially every $t$ there is a $P$-position $(w(t),t,t)$, and $w(t)=\\tfrac{2+\\sqrt2}{2}\\,t+O(1)$.\n\n**Ambiguities.**\n- The phrase \"diagonal families\" is not defined beyond these two examples. It is unclear whether the conjecture is meant for every family of $P$-positions with two equal rows, or for other \"families $(a,b)$\" as well. The census mentions families $(5,2),(6,1),(3,4)$ and others without defining them.\n- \"Quasi-periodic with bounded discrepancy\" is taken to mean linear growth along an irrational slope with uniformly bounded error, as in (1)–(2).\n- Whether \"essentially every $t$\" allows finitely many exceptions is not stated.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 340526 (open, 2026-12-23): Review: oeis-a227597 — Faithful, no earlier proof found: Kotesovec's asymptotic with exact constant for sorted lattice paths from {n}^6 to {0}^6"
+],
+"trackers": [
+"VibeMathed: The First Rigorous Solid Standard Young Tableaux Challenge (candidate) https://vibemathed.com",
+"VibeMathed: The Second Computational Chomp Challenge of Ekhad and Zeilberger (candidate) https://vibemathed.com",
+"VibeMathed: Conjectures 2a and 2b of Kauers and Zeilberger (candidate) https://vibemathed.com",
+"VibeMathed: The Five-Dimensional Geode Challenge of Amdeberhan, Kauers and Zeilberger (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2608.08692-02",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": "conjecture:h_T",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $V$, $|V|=n$, with $k$ connected components.\n\n**Bonds.** A bond of $G$ is a set partition $\\pi$ of $V$ such that every block induces a connected subgraph of $G$. Bonds are ordered by refinement.\n\n**Weighted bond poset $\\Pi_G^w$.** The definition of $\\mu_G(t)$ is NOT given in the excerpt. What follows is a reconstruction based on the authors' earlier weighted partition poset $\\Pi_n^w$ and should be checked against the paper. A weighted bond is a pair $(\\pi,w)$ where $\\pi$ is a bond and $w$ assigns to each block $B$ an integer $0\\le w(B)\\le |B|-1$. The order is $(\\pi,u)\\le(\\sigma,v)$ iff $\\pi\\le\\sigma$ and, for every block $B$ of $\\sigma$ that is a union of blocks $A_1,\\dots,A_j$ of $\\pi$, we have $v(B)-\\sum_i u(A_i)\\in\\{0,1,\\dots,j-1\\}$. The unique minimum $\\hat 0$ is the partition into singletons, all with weight $0$. The maximal elements are $(\\pi_{\\mathrm{comp}},w)$, where $\\pi_{\\mathrm{comp}}$ is the partition into connected components. Define\n$$\\mu_G(t)=\\sum_{(\\pi_{\\mathrm{comp}},w)\\ \\text{maximal}}\\mu_{\\Pi_G^w}\\bigl(\\hat 0,(\\pi_{\\mathrm{comp}},w)\\bigr)\\,t^{\\sum_B w(B)}.$$\nSanity check: for $G=K_2$ this gives $-\\mu_G(t)=1+t$. The paper states that $(-1)^{n-k}\\mu_G(t)$ equals the Narayana polynomial for paths, the binomial-Eulerian polynomial for stars and the tree-Eulerian polynomial for $K_n$.\n\n**Graph associahedron.** Let $\\mathcal B(G)=\\{\\emptyset\\ne B\\subseteq V: G|_B\\text{ connected}\\}$ and $\\mathcal P_G=\\sum_{B\\in\\mathcal B(G)}\\Delta_B$, where $\\Delta_B=\\mathrm{conv}\\{e_i:i\\in B\\}$. This is a simple polytope of dimension $n-k$. Let $h_{\\mathcal P_G}(t)$ be its $h$-polynomial.\n\n**Conjecture.** For every graph $G$, $(-1)^{n-k}\\mu_G(t)-h_{\\mathcal P_G}(t)$ has all coefficients nonnegative. Equality $(-1)^{n-k}\\mu_G(t)=h_{\\mathcal P_G}(t)$ holds if and only if $G$ is a forest. The paper proves the \"only if\" direction (Prop. \"necessary forest condition\"). It is verified by computer for $n\\le 7$, and equality is known for paths, stars and forests of paths and stars.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-04",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $[n]$ with $k$ connected components. **Weighted bond poset** (reconstructed definition; the excerpt does not define it): $\\Pi^w_G$ consists of weighted partitions $\\{B_1^{v_1},\\dots,B_\\ell^{v_\\ell}\\}$ of $[n]$, where each block $B_i$ induces a connected subgraph of $G$ and $v_i\\in\\{0,1,\\dots,|B_i|-1\\}$. We have $\\alpha\\le\\beta$ if $\\beta$ can be obtained from $\\alpha$ by a sequence of merges. Each merge combines two blocks $A^{u},B^{v}$, joined by at least one edge of $G$, into the block $(A\\cup B)^{w}$ with $w-(u+v)\\in\\{0,1\\}$. The poset has a minimum $\\hat0=\\{\\{1\\}^0,\\dots,\\{n\\}^0\\}$. Its maximal elements are the weightings of the partition of $[n]$ into connected components, with total weight $j\\in\\{0,\\dots,n-k\\}$. The paper's polynomial is presumably $\\mu_G(t)=\\sum_{j=0}^{n-k}\\mu_j\\,t^j$, where $\\mu_j$ is a Möbius invariant of $\\Pi^w_G$ at total weight $j$. For the complete graph this gives the Dotsenko–Khoroshkin / González D'León–Wachs poset $\\Pi^w_n$, where $\\mu(\\hat0,[n]^j)$ is the signed number of rooted trees with $j$ descents. **Ambiguity:** for disconnected $G$, the excerpt does not say exactly how the $\\mu_j$ are defined (for example, the Möbius function $\\mu(\\hat0,\\pi^j)$ summed over the weightings of total weight $j$, or a product over components). This must be checked against the paper. The paper states that $\\mu_G(t)$ is palindromic of degree $n-k$. Known examples of $(-1)^{n-k}\\mu_G$: the Narayana polynomials (path), the tree-Eulerian polynomials (complete graph) and the binomial-Eulerian polynomials $\\tilde A_n$ (star). A palindromic polynomial $p$ of degree $d$ is **$\\gamma$-positive** if $p(t)=\\sum_{i=0}^{\\lfloor d/2\\rfloor}\\gamma_i t^i(1+t)^{d-2i}$ with all $\\gamma_i\\ge0$.\n\n**Conjecture.** (1) $(-1)^{n-k}\\mu_G(t)$ is $\\gamma$-positive for every graph $G$. (2) If $H$ is a subgraph of $G$ (on the same vertex set) with the same $n$ vertices and the same number $k$ of components, then $(-1)^{n-k}(\\mu_G(t)-\\mu_H(t))$ is $\\gamma$-positive.\n\n(The paper proves (1) for chordal graphs. It has verified (1) by computer for connected graphs with $\\le7$ vertices.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-05",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $[n]$ with $k$ connected components. A \\emph{weighted bond} of $G$ is a set $\\{B_1^{w_1},\\dots,B_m^{w_m}\\}$ where $\\{B_1,\\dots,B_m\\}$ is a set partition of $[n]$ in which every block $B_i$ induces a connected subgraph of $G$, and each weight satisfies $w_i\\in\\{0,1,\\dots,|B_i|-1\\}$. The weighted bond poset $\\Pi^w_G$ (González D'León–Wachs) is ordered by the covering relation: $\\pi^w \\lessdot \\tau^w$ if $\\tau^w$ is obtained from $\\pi^w$ by merging two blocks $B_i^{w_i},B_j^{w_j}$ (such that $B_i\\cup B_j$ is connected in $G$) into $(B_i\\cup B_j)^{w_i+w_j+u}$ with $u\\in\\{0,1\\}$. A bottom element $\\hat 0$ is adjoined below the minimal elements $\\{\\{1\\}^0,\\dots,\\{n\\}^0\\}$. Its maximal elements have the connected components $C_1,\\dots,C_k$ of $G$ as blocks, with total weight $j=\\sum w_i\\in\\{0,\\dots,n-k\\}$. Define\n$$\\mu_G(t)=\\sum_{\\text{maximal }\\pi^w} \\mu_{\\widehat{\\Pi^w_G}}(\\hat 0,\\pi^w)\\,t^{|w|},$$\nwhere $|w|$ is the total weight. (This definition is reconstructed from the authors' earlier work on $\\Pi_n^w$; the excerpt does not spell it out. The excerpt does state that $\\mu_G$ is palindromic, that $(-1)^{n-k}\\mu_G(t)$ gives the Narayana polynomials for paths, the tree-Eulerian polynomials for $K_n$, and the binomial-Eulerian polynomials for stars, and that $\\mu$ is multiplicative over connected components. These facts should be used to check the definition.)\n\nConjecture. (1) $(-1)^{n-k}\\mu_G(t)$ is real-rooted, i.e. all of its roots are real. (2) If $H$ is a spanning subgraph of $G$ that has the same $n$ vertices and the same number $k$ of connected components, then $(-1)^{n-k}(\\mu_G(t)-\\mu_H(t))$ is real-rooted. (Convention: the zero polynomial and constants count as real-rooted.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-06",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $[n]$ with $k$ connected components.\n\n**Weighted bond poset.** A weighted partition of $[n]$ is a set partition $\\{B_1,\\dots,B_m\\}$ together with weights $v_i\\in\\{0,\\dots,|B_i|-1\\}$, written $\\{B_1^{v_1},\\dots,B_m^{v_m}\\}$. It is a weighted bond of $G$ if every block $B_i$ induces a connected subgraph of $G$. The weighted bond poset $\\Pi^w_G$ is the set of weighted bonds, with covering relations of the following form. Two blocks $B_i^{u},B_j^{v}$ joined by at least one edge of $G$ are replaced by $(B_i\\cup B_j)^{u+v}$ or by $(B_i\\cup B_j)^{u+v+1}$. The bottom element is $\\hat 0=\\{\\{1\\}^0,\\dots,\\{n\\}^0\\}$. Its maximal elements are the partitions of $[n]$ into the vertex sets of the components, with all admissible weights; their total weights range over $0,\\dots,n-k$. Adjoin a top element $\\hat 1$. Then\n$$\\mu_G(t)=\\sum_{\\alpha\\ \\text{maximal in}\\ \\Pi^w_G}\\mu_{\\Pi^w_G}(\\hat0,\\alpha)\\,t^{\\mathrm{wt}(\\alpha)},$$\nwhere $\\mathrm{wt}(\\alpha)$ is the sum of the block weights. Equivalently, the coefficient of $t^j$ is the sum of the Möbius values over the maximal elements of total weight $j$. Sanity checks given by the paper: $(-1)^{n-1}\\mu_{P_n}(t)$ is the Narayana polynomial, $(-1)^{n-1}\\mu_{K_n}(t)$ is the tree-Eulerian polynomial $\\sum_{T}\\sum_{w\\in L(T)}t^{\\mathrm{des}(T,w)}$ over unlabeled nonplanar rooted trees, and the star gives the binomial-Eulerian polynomial.\n\n**Graph associahedron.** $h_{\\mathcal P_G}(t)$ is the $h$-polynomial of the graph associahedron $\\mathcal P_G$ (Carr–Devadoss / Postnikov nestohedron of the graphical building set of $G$). For disconnected $G$ it is the product over the components. For $K_n$ it is the Eulerian polynomial, and for $P_n$ it is the Narayana polynomial.\n\n**Conjecture (González D'León–Wachs).** For every graph $G$ with $n$ vertices and $k$ connected components, the polynomial $(-1)^{n-k}\\mu_G(t)-h_{\\mathcal P_G}(t)$ is unimodal. It is palindromic by the paper, and the companion conjecture $h_T$ presumably asserts that it has nonnegative coefficients.\n\n**Caveat.** The definitions of $\\Pi^w_G$ and $\\mu_G(t)$ above are reconstructed from the paper's abstract and the standard weighted partition poset of Dotsenko–Khoroshkin and González D'León–Wachs. The excerpt does not define them explicitly, so they must be checked against the paper. In particular, check the convention for \"maximal elements\" and the sign $(-1)^{n-k}$.\n\n**Status.** Proved in the paper for $K_n$, and trivially for $P_n$, where the difference is $0$. Checked by computer for all graphs with $n\\le 7$. A stronger",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-07",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $[n]$ with $k$ connected components.\n\n**Weighted bond poset.** A bond of $G$ is a set partition of $[n]$ in which every block induces a connected subgraph of $G$. A weighted bond is a bond $\\{B_1^{v_1},\\dots,B_m^{v_m}\\}$ in which each block carries a weight $v_i\\in\\{0,1,\\dots,|B_i|-1\\}$. Order these by covering relations: $\\beta$ is covered by $\\gamma$ if $\\gamma$ is obtained from $\\beta$ by merging two blocks $B_1^{v_1},B_2^{v_2}$ such that $B_1\\cup B_2$ is connected in $G$. The merged block is either $(B_1\\cup B_2)^{v_1+v_2}$ or $(B_1\\cup B_2)^{v_1+v_2+1}$. Call the resulting poset $\\Pi_G^w$. Its unique minimum is $\\hat0$, the partition into singletons with all weights $0$. Its maximal elements are the weighted bonds whose blocks are exactly the vertex sets $C_1,\\dots,C_k$ of the connected components, with weights $(v_1,\\dots,v_k)$.\n\n**Möbius polynomial.** Define $\\mu_G(t)=\\sum_{\\beta\\text{ maximal}}\\mu_{\\Pi^w_G}(\\hat0,\\beta)\\,t^{v_1+\\cdots+v_k}$. This is presumably the paper's definition, reconstructed from context. For $K_n$ it gives $(-1)^{n-1}\\mu_{K_n}(t)=\\sum_{T}t^{\\mathrm{des}(T)}$, the tree-Eulerian polynomial: the sum runs over rooted labeled trees on $[n]$, counted by descents. For the path $P_n$ it gives the Narayana polynomial, and for the star the binomial-Eulerian polynomial.\n\n**h-polynomial.** $h_{\\mathcal P_G}(t)$ is the $h$-polynomial of the graph-associahedron $\\mathcal P_G$ (Carr–Devadoss / Postnikov). Equivalently, it is the $h$-polynomial of the simple polytope whose face poset is dual to the complex of nested sets of tubes of $G$. For disconnected $G$, $\\mathcal P_G$ is the product over components. Example: for $K_n$ this is the permutohedron, and $h(t)$ is the Eulerian polynomial $\\sum_{\\sigma\\in\\mathfrak S_n}t^{\\mathrm{des}(\\sigma)}$.\n\n**Known facts (from the paper).** $D_G(t):=(-1)^{n-k}\\mu_G(t)-h_{\\mathcal P_G}(t)$ is palindromic. It is proved unimodal for $G=K_n$. Unimodality for all graphs is a separate open conjecture.\n\n**Conjecture.** For every graph $G$, the coefficients $a_i$ of $D_G(t)=\\sum_i a_i t^i$ satisfy $a_i^2\\ge a_{i-1}a_{i+1}$ for all $i$.\n\n**Ambiguity.** The paper's precise notion of log-concavity, its equation (log_concave), is not reproduced in the excerpt. It is probably the condition above, possibly also requiring nonnegative coefficients and no internal zeros. The exact definitions of $\\mu_G$ for disconnected $G$ and of $h_{\\mathcal P_G}$ are likewise reconstructed from context rather than quoted.\n\nThe authors verified the conjecture by computer for all graphs ",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-08",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": "conjecture:e_positive",
+"posed_by": null,
+"statement": "**Setting (reconstructed; the excerpt does not define $M_G$).** Let $G=(V,E)$ be a finite simple graph on $V=[n]$. Fix a number of colours $r\\ge1$ (then let $r\\to\\infty$). A *multiweighted bond* of $G$ is a set partition $\\{B_1,\\dots,B_\\ell\\}$ of $[n]$ in which every block $B_j$ induces a connected subgraph of $G$, and every block carries a weight vector $w(B_j)\\in\\mathbb N^r$ with $|w(B_j)|=|B_j|-1$. Order: $\\alpha\\lessdot\\beta$ if $\\beta$ is obtained from $\\alpha$ by merging two blocks $A,B$ whose union $A\\cup B$ is connected in $G$, the new block getting weight $w(A)+w(B)+\\mathbf e_i$ for some $i\\in[r]$. Adjoin a bottom element $\\hat0$ below all singletons (weight $0$). This is the multiweighted bond poset $\\Pi^{w}_{G,r}$. For connected $G$, its maximal elements are $([n],\\nu)$ with $\\nu$ a weak composition of $n-1$ into $r$ parts, and one sets\n$$M_G(x_1,\\dots,x_r)=\\sum_{\\nu}\\mu_{\\Pi^w_{G,r}}\\big(\\hat0,([n],\\nu)\\big)\\,x^{\\nu},$$\nwhich, as $r\\to\\infty$, defines a symmetric function $M_G(\\mathbf x)$, homogeneous of degree $n-1$ (the highest degree homogeneous component of the authors' chromatic-type symmetric function). For disconnected $G$ with components $G_1,\\dots,G_k$, $M_G=\\prod_i M_{G_i}$ (the paper's Proposition M_product). So $M_G$ has degree $n-k$. *Caveat:* this definition is reconstructed from the abstract and from Theorem r_ary_trees (e.g. $(-1)^{n-1}M_{P_n}$ counts $r$-ary trees, and $M$ of the complete graph relates to Haiman's parking-function symmetric function). The exact conventions (the indexing of $P_n$, whether $\\hat0$ is adjoined, signs) must be checked against the paper's definitions section.\n\n**Conjecture.** Let $G$ be any simple graph with $n$ vertices and $k$ connected components.\n1. $(-1)^{n-k}M_G(\\mathbf x)$ is $e$-positive, i.e. it is a nonnegative integer combination of the elementary symmetric functions $e_\\lambda$.\n2. If $H$ is a spanning subgraph of $G$ (the same $n$ vertices) that also has $k$ connected components, then $(-1)^{n-k}\\big(M_G(\\mathbf x)-M_H(\\mathbf x)\\big)$ is $e$-positive.\n\n(The paper proves both parts for chordal $G$; part 2 is proved only when $G$ and $H$ are perfectly labeled compatibly. Part 1 has been checked by computer for all graphs with at most 7 vertices. Part 2 is not reported as checked.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2608.08692-09",
+"arxiv": "2608.08692",
+"date": "2026-08-09",
+"subject": "math.CO",
+"paper": "Weighted bond posets and a new chromatic symmetric function",
+"label": "conjecture:Schur_log",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph with $n=|V|$ vertices. It need not be connected. Its bond lattice $\\Pi_G$ is the poset of set partitions $\\pi$ of $V$ in which every block induces a connected subgraph, ordered by refinement. For $\\pi\\in\\Pi_G$, let $G|_\\pi$ be the spanning subgraph of $G$ that is the disjoint union of the induced subgraphs $G[B]$, $B\\in\\pi$.\n\nMultiweighted bond poset (reconstructed from the authors' earlier work on the weighted partition poset; the excerpt does not restate it). Take a connected graph $H$ on vertex set $V$. Elements are partitions $\\{B_1^{\\mathbf v_1},\\dots,B_k^{\\mathbf v_k}\\}\\in\\Pi_H$ in which each block $B_i$ carries a weight $\\mathbf v_i\\in\\mathbb N^{\\infty}$ (a finitely supported vector) with $|\\mathbf v_i|=|B_i|-1$. Cover relations merge two blocks $B^{\\mathbf u},C^{\\mathbf w}$ whose union is connected in $H$ into $(B\\cup C)^{\\mathbf u+\\mathbf w+\\mathbf e_j}$ for some $j\\ge1$. Adjoin a top element $\\hat 1$. Define\n$$M_H(\\mathbf x)=\\sum_{\\mathbf v}\\mu\\big(\\hat 0,V^{\\mathbf v}\\big)\\,\\mathbf x^{\\mathbf v},$$\nwhere the sum runs over the maximal elements $V^{\\mathbf v}$ with $|\\mathbf v|=n-1$, and $\\mu$ is the Möbius function. This is a symmetric function, homogeneous of degree $n-1$. For a disconnected $H$, $M_H$ is the product of $M$ over its connected components, so $M_{G|_\\pi}$ is homogeneous of degree $n-|\\pi|$.\n\nDefine\n$$\\Psi_G(\\mathbf x)=\\sum_{\\pi\\in\\Pi_G} M_{G|_\\pi}(\\mathbf x),\\qquad \\Psi_G|_{\\deg d}=\\sum_{\\pi\\in\\Pi_G,\\ |\\pi|=n-d} M_{G|_\\pi}(\\mathbf x).$$\nThe specialization $\\Psi_G(t,0,0,\\dots)=t^n\\chi_G(1/t)$ is the reversed chromatic polynomial. Example: $\\Psi_{P_3}$ has degree-0, 1 and 2 components $1$, $-2e_1$ and $e_{11}+e_2$.\n\n**Conjecture.** For every graph $G$ and every $d\\ge1$,\n$$\\big(\\Psi_G|_{\\deg d}\\big)^2-\\Psi_G|_{\\deg d-1}\\,\\Psi_G|_{\\deg d+1}$$\nis Schur-positive, i.e. it has nonnegative coefficients in the basis $\\{s_\\lambda:\\lambda\\vdash 2d\\}$.\n\nCaveat: the precise definition of the multiweighted bond poset $\\Pi^w_G$ (and of $M_G$) is given in earlier sections of the paper that the excerpt does not show. The version above reconstructs it from the authors' theory of weighted partition posets and should be checked against the original.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 121897 (open, 2026-11-29): Review: arxiv-2608.08692 \\u2014 main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 224715 (open, 2026-12-07): [batch] 19 files: arxiv-2003.04134, arxiv-2608.08692, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H3.R1.H2.R1.H2.R1.H1, Erdos627.erdos_627.variants.erdos_19",
+"lefttosolve2/open-math-agents PR 87526 (merged, 2026-11-29): arxiv-2608.08692",
+"lefttosolve2/open-math-agents PR 87552 (merged, 2026-11-29): arxiv-2608.08692"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Weighted bond posets and a new chromatic symmetric function (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/87552"
+]
+},
+{
+"id": "2607.06817-01",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_palt_dih_conj",
+"posed_by": null,
+"statement": "All graphs are simple and finite, with vertex set $[n]=\\{0,1,\\dots,n-1\\}$ carrying its natural order. For graphs $H,G$ and a permutation group $\\Gamma$ on $V(H)$, $H$ is \\emph{$\\Gamma$-embeddable} in $G$ if there are $\\varphi\\in\\Gamma$ and a strictly increasing injection $\\psi\\colon V(H)\\to V(G)$ such that $\\psi\\circ\\varphi$ is a graph homomorphism $H\\to G$, i.e. $uv\\in E(H)\\Rightarrow \\psi(\\varphi(u))\\psi(\\varphi(v))\\in E(G)$. The dihedral group $\\mathrm{Dih}_m$ on $[m]$ consists of the maps $x\\mapsto x+k \\bmod m$ and $x\\mapsto k-x \\bmod m$, for $k\\in\\mathbb Z_m$. The dihedral Ramsey number $R_{\\mathrm{dih}}(H_1,H_2)$ is the least $n$ such that every red/blue colouring of the edges of $K_n$ on $[n]$ has either $H_1$ $\\mathrm{Dih}_{|H_1|}$-embeddable in the red graph or $H_2$ $\\mathrm{Dih}_{|H_2|}$-embeddable in the blue graph. $P^{\\mathrm{alt}}_m$ is the alternating (zigzag) ordered path on $[m]$. The paper's own definition was not included in the excerpt. The standard one, assumed here, is the Hamiltonian path visiting $0, m-1, 1, m-2, 2, m-3, \\dots$, with edges $\\{i,m-1-i\\}$ and $\\{m-1-i,i+1\\}$. This definition should be checked against the source. \\textbf{Conjecture.} For all integers $a,b\\ge 2$, $R_{\\mathrm{dih}}(P^{\\mathrm{alt}}_a,P^{\\mathrm{alt}}_b)=a+b-2-(ab \\bmod 2)$. The authors also observe that this agrees with the corresponding cyclic Ramsey numbers $R_{\\mathrm{cyc}}$, where $\\Gamma$ is the cyclic group of rotations.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.06817-02",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_ssc_dih_conj",
+"posed_by": null,
+"statement": "All graphs are simple and finite, with vertex set $\\{0,1,\\dots,n-1\\}$ carrying its natural order. For graphs $H$ (on $\\{0,\\dots,m-1\\}$) and $G$, and a permutation group $\\Gamma$ on $V(H)$, $H$ is $\\Gamma$-embeddable in $G$ if there are $\\varphi\\in\\Gamma$ and an increasing injection $\\psi:\\{0,\\dots,m-1\\}\\to V(G)$ such that $\\psi\\circ\\varphi$ is a graph homomorphism $H\\to G$ (it maps edges to edges). The dihedral group $\\mathrm{Dih}_m$ on $\\{0,\\dots,m-1\\}$ is generated by the rotation $x\\mapsto x+1 \\pmod m$ and the reflection $x\\mapsto m-1-x$. For graphs $H_1,H_2$, the dihedral Ramsey number $R_{\\mathrm{dih}}(H_1,H_2)$ is the least $n$ such that for every red/blue colouring of the edges of $K_n$ on $\\{0,\\dots,n-1\\}$, either $H_1$ is $\\mathrm{Dih}$-embeddable in the red graph or $H_2$ is $\\mathrm{Dih}$-embeddable in the blue graph.\nGraphs: $S^{\\mathrm{sc}}_b$ (start-central star) is the star on $\\{0,\\dots,b-1\\}$ with centre $0$ and edges $\\{0,j\\}$ for $1\\le j\\le b-1$. $P^{\\mathrm{alt}}_a$ (alternating path) is the ordered path on $\\{0,\\dots,a-1\\}$ that visits the vertices in the zigzag order $0, a-1, 1, a-2, 2, a-3, \\dots$, so its edges are $\\{i,a-1-i\\}$ and $\\{a-1-i,i+1\\}$. (The excerpt does not restate this definition. This is the standard one from the ordered-Ramsey literature. Under the dihedral group, the other usual conventions, such as starting the zigzag from the outside or the inside, should give the same orbit, but this should be checked against the paper.)\nConjecture: for all integers $a,b\\ge 2$, $R_{\\mathrm{dih}}(P^{\\mathrm{alt}}_a, S^{\\mathrm{sc}}_b) = a+b-2-(ab \\bmod 2)$.\nRemark: rotations move the star's centre to any position, so $S^{\\mathrm{sc}}_b$ is Dih-embeddable in the blue graph exactly when some vertex has blue degree $\\ge b-1$. The statement is therefore equivalent to this: for $n=a+b-2-(ab\\bmod 2)$, every graph $G$ on $\\{0,\\dots,n-1\\}$ with minimum degree $\\ge n-b+1$ contains a dihedral image of $P^{\\mathrm{alt}}_a$, and for $n-1$ some graph with minimum degree $\\ge n-b+1$ contains none.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.06817-03",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_pmon_dih_conj",
+"posed_by": null,
+"statement": "All graphs are simple and finite, with vertex set $\\{0,1,\\dots,n-1\\}$ carrying its natural order. For a graph $H$ on $\\{0,\\dots,h-1\\}$ and a permutation group $\\Gamma$ on $\\{0,\\dots,h-1\\}$, $H$ is $\\Gamma$-embeddable in a graph $G$ if some map $\\psi\\circ\\varphi$ is a graph homomorphism $H\\to G$ (it sends edges to edges), where $\\varphi\\in\\Gamma$ and $\\psi:\\{0,\\dots,h-1\\}\\to V(G)$ is a strictly increasing injection. The dihedral group $\\mathrm{Dih}_h$ on $\\{0,\\dots,h-1\\}$ consists of the maps $i\\mapsto i+k \\pmod h$ and $i\\mapsto k-i \\pmod h$. The dihedral Ramsey number $R_{\\mathrm{dih}}(H_1,H_2)$ is the least $n$ such that, for every red/blue colouring of the edges of $K_n$ on $\\{0,\\dots,n-1\\}$, either $H_1$ is $\\mathrm{Dih}$-embeddable in the red graph or $H_2$ is $\\mathrm{Dih}$-embeddable in the blue graph.\n\n$P_b^{\\mathrm{mon}}$ is the monotone path on $\\{0,\\dots,b-1\\}$, with edges $\\{i,i+1\\}$. $P_a^{\\mathrm{alt}}$ is the alternating (zigzag) path on $\\{0,\\dots,a-1\\}$. Its precise definition comes from the paper and is not reproduced in the excerpt. Presumably it is the standard one from ordered Ramsey theory: the path $0,\\,a-1,\\,1,\\,a-2,\\,2,\\dots$, with edges $\\{0,a-1\\},\\{a-1,1\\},\\{1,a-2\\},\\dots$. This convention should be checked against the source.\n\nConjecture: for all $a\\ge 3$ and $b\\ge 4$,\n$$R_{\\mathrm{dih}}(P_a^{\\mathrm{alt}},P_b^{\\mathrm{mon}}) = 1+(a-1)(b-2).$$\nThe authors say this value coincides with the corresponding cyclic Ramsey number. The conjecture is supported by SAT (Kissat) computations for small $a,b$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.06817-04",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_cmon_ref_conj",
+"posed_by": null,
+"statement": "**Setting.** Every graph is simple and finite, with vertex set $\\{0,1,\\dots,n-1\\}$ carrying its natural order.\n\n**Embeddability.** Let $G$ and $H$ be graphs and let $\\Gamma$ be a permutation group on $V(H)$. We say $H$ is $\\Gamma$-embeddable in $G$ if some graph homomorphism $H\\to G$ has the form $\\psi\\circ\\varphi$, where $\\varphi\\in\\Gamma$ and $\\psi:V(H)\\to V(G)$ is an increasing injection. Equivalently, for some $\\varphi\\in\\Gamma$, the graph $\\varphi(H)$ occurs in $G$ as an order-preserving (not necessarily induced) subgraph.\n\n**Reflective Ramsey number.** On $\\{0,\\dots,m-1\\}$, the reflection group is $\\{\\mathrm{id},\\ i\\mapsto m-1-i\\}$. Then $R_{\\rm ref}(H_1,H_2)$ is the least $n$ with the following property: for every red/blue colouring of the edges of $K_n$ on $\\{0,\\dots,n-1\\}$, either $H_1$ or its reflection occurs order-preservingly in red, or $H_2$ or its reflection occurs order-preservingly in blue.\n\n**Graphs.**\n- $C^{\\rm mon}_b$ (monotone cycle) has vertices $0,\\dots,b-1$ and edges $\\{i,i+1\\}$ for $0\\le i\\le b-2$, together with $\\{0,b-1\\}$. It is invariant under reflection.\n- $P^{\\rm alt}_a$ (alternating path) is the path on $a$ vertices whose vertices, in path order, are $0,\\ a-1,\\ 1,\\ a-2,\\ 2,\\ \\dots$. Its edges are $\\{i,a-1-i\\}$ and $\\{a-1-i,i+1\\}$. This is the usual definition from the ordered Ramsey literature (Balko–Cibulka–Král–Kynčl). The excerpt does not restate it, so the exact convention should be checked against the paper.\n\n**Conjecture.** For all integers $a,b\\ge 3$,\n$$R_{\\rm ref}(P^{\\rm alt}_a, C^{\\rm mon}_b)=\\left\\lfloor (a-1)\\left(b-\\tfrac12\\right)\\right\\rfloor.$$\n\nThe authors arrive at this as follows. Their tables suggest that $R_{\\rm ref}=R_{\\rm ord}$ when $a$ is odd and $R_{\\rm ref}=R_{\\rm ord}-1$ when $a$ is even. The SAT computations with Kissat confirm the formula for $3\\le a\\le 8$ and $b=3$, for $3\\le a\\le 6$ and $b=4$, for $(a,b)=(4,9)$, and for the whole row $a=3$ with $b\\le 13$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.06817-05",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_cmon_dih_conj",
+"posed_by": null,
+"statement": "All graphs are simple and finite, with vertex set $[n]=\\{0,1,\\dots,n-1\\}$ carrying its natural order. For graphs $H$ on $[h]$ and $G$ on $[n]$, and a permutation group $\\Gamma$ on $[h]$, $H$ is \\emph{$\\Gamma$-embeddable} in $G$ if there are $\\varphi\\in\\Gamma$ and a strictly increasing map $\\psi:[h]\\to[n]$ such that $\\psi\\circ\\varphi$ is a graph homomorphism $H\\to G$ (it is injective, so $G$ contains the relabelled copy of $H$ as an ordered subgraph, not necessarily induced). The \\emph{dihedral group} $\\mathrm{Dih}_h$ on $[h]$ consists of the maps $i\\mapsto r+i \\pmod h$ and $i\\mapsto r-i \\pmod h$ for $r\\in\\mathbb Z_h$. The dihedral Ramsey number $R_{\\mathrm{dih}}(H_1,H_2)$ is the least $n$ such that for every red/blue colouring of the edges of $K_n$ on $[n]$, either $H_1$ is $\\mathrm{Dih}_{|H_1|}$-embeddable in the red graph or $H_2$ is $\\mathrm{Dih}_{|H_2|}$-embeddable in the blue graph.\nGraphs: $C^{\\mathrm{mon}}_b$ is the monotone cycle on $[b]$ with edges $\\{i,i+1\\}$ ($0\\le i\\le b-2$) and $\\{0,b-1\\}$ (for $b=2$ this degenerates to the single edge $\\{0,1\\}$). $P^{\\mathrm{alt}}_a$ is the alternating (zig-zag) path on $[a]$. In the authors' convention this is presumably the path that visits $0,\\,a-1,\\,1,\\,a-2,\\,2,\\dots$, so its edge lengths decrease and their directions alternate. The excerpt does not give the definition, so the exact convention must be checked in the paper.\nConjecture: for every $a\\in\\mathbb N$ and every $b\\ge 2$, $R_{\\mathrm{dih}}(P^{\\mathrm{alt}}_a, C^{\\mathrm{mon}}_b)=1+(a-1)(b-1)$. The paper also notes this value appears to coincide with the cyclic Ramsey number. Since $C^{\\mathrm{mon}}_b$ is $\\mathrm{Dih}$-invariant, only the group acting on $P^{\\mathrm{alt}}_a$ matters.\nRemark: the lower bound $R\\ge 1+(a-1)(b-1)$ holds in general. Split $[(a-1)(b-1)]$ into $b-1$ consecutive intervals of size $a-1$, colour edges inside an interval red and all other edges blue. The red graph then has no path on $a$ vertices. Any $b$ vertices include two in the same interval, which forces a pair that is consecutive on the cycle to lie in one interval, so that edge is red. The open content is the upper bound.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.06817-06",
+"arxiv": "2607.06817",
+"date": "2026-07-07",
+"subject": "math.CO",
+"paper": "Computation of small reflective and dihedral Ramsey numbers",
+"label": "palt_k_dih_conj",
+"posed_by": null,
+"statement": "All graphs are simple and finite, with vertex set $\\{0,1,\\dots,n-1\\}$ carrying its natural order. For graphs $G,H$ and a permutation group $\\Gamma$ on $V(H)=\\{0,\\dots,m-1\\}$, $H$ is \\emph{$\\Gamma$-embeddable} in $G$ if there are $\\varphi\\in\\Gamma$ and a strictly increasing injection $\\psi:\\{0,\\dots,m-1\\}\\to V(G)$ such that $\\psi\\circ\\varphi$ is a graph homomorphism $H\\to G$. Equivalently, for every edge $uv$ of $H$, $\\psi(\\varphi(u))\\psi(\\varphi(v))\\in E(G)$. For two colours, $R(H_1^{\\Gamma_1},H_2^{\\Gamma_2})$ is the least $n$ such that every red/blue colouring of the edges of $K_n$ on $\\{0,\\dots,n-1\\}$ has $H_1$ $\\Gamma_1$-embeddable in the red graph or $H_2$ $\\Gamma_2$-embeddable in the blue graph. The \\emph{dihedral} Ramsey number $R_{\\mathrm{dih}}$ uses, for each $H_j$ on $\\{0,\\dots,m-1\\}$, the dihedral group $\\mathrm{Dih}_m$ generated by $i\\mapsto i+1 \\pmod m$ and $i\\mapsto -i \\pmod m$. Equivalently, copies may be found up to rotation and reflection of the cyclic order. For $K_b$ the group is irrelevant.\n$P^{\\mathrm{alt}}_a$ is the alternating (zigzag) path on $\\{0,\\dots,a-1\\}$. Its Hamiltonian path visits $0,\\,a-1,\\,1,\\,a-2,\\,2,\\dots$, i.e. its edges are $\\{i,a-1-i\\}$ and $\\{a-1-i,i+1\\}$ for valid $i$. This is the usual convention in the ordered-Ramsey literature. The excerpt does not restate the definition, so it should be checked against the paper. Up to the dihedral action, it is a non-crossing zigzag Hamiltonian path on $a$ points in convex position.\n\\textbf{Conjecture.} For all integers $a,b\\ge 1$: $R_{\\mathrm{dih}}(P^{\\mathrm{alt}}_a, K_b) = 1+(a-1)(b-1)$.\nRemark: the lower bound $\\ge$ follows from Chvátal's theorem $R(T,K_b)=1+(|T|-1)(b-1)$ for trees $T$, because $\\mathrm{Dih}_a\\le \\mathrm{Sym}_a$. Also $R_{\\mathrm{dih}}\\le R_{\\mathrm{cyc}}$. The content of the conjecture is therefore the upper bound.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13747 (open, 2026-10-06): prereg: ordered Ramsey Conjectures 4.13, 4.22 (arXiv:2604.16188) and reflective Conjecture 4.7 (arXiv:2607.06817) — alternating paths against monotone cycles an",
+"the-omega-institute/trureturing issue 13668 (open, 2026-10-06): prereg: Damnjanović–Đorđević (arXiv:2607.06817) Conjectures 4.4, 4.5, 4.9 — dihedral Ramsey numbers of alternating paths versus alternating paths, start-central",
+"the-omega-institute/trureturing issue 13709 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.7, 4.9, 4.16 (arXiv:2604.16188) and dihedral Conjecture 4.6 (arXiv:2607.06817) — monotone paths against monotone paths, alte",
+"the-omega-institute/trureturing issue 13704 (open, 2026-10-06): prereg: cyclic Ramsey Conjectures 4.8, 4.10, 4.14, 4.17, 4.23 (Bašić–Damnjanović–Stevanović–Stošić, arXiv:2604.16188) and dihedral Conjecture 4.8 (Damnjanović–Đ"
+],
+"trackers": [
+"VibeMathed: Dihedral Ramsey numbers of the alternating a-path versus K_b, for every a >= 4: 1 + (a-1)(b-1) (resolved) https://vibemathed.com",
+"VibeMathed: Nineteen exact reflective and dihedral Ramsey numbers from Damnjanovic-Dordevic's tables (resolved) https://vibemathed.com",
+"VibeMathed: Dihedral and cyclic Ramsey numbers of the alternating 3-path (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2606.28157-01",
+"arxiv": "2606.28157",
+"date": "2026-06-26",
+"subject": "math.CO",
+"paper": "A unit-distance graph in the plane with independence ratio below 1/4",
+"label": null,
+"posed_by": null,
+"statement": "Let $m_1(\\mathbb R^2)$ denote the supremum of the upper density of Lebesgue-measurable sets $A\\subseteq\\mathbb R^2$ containing no two points at Euclidean distance exactly $1$. A unit-distance graph is a finite simple graph whose vertices are distinct points of $\\mathbb R^2$; two vertices are adjacent iff their distance is exactly $1$. (Whether \"unit-distance graph\" means the full induced unit-distance graph on the point set, or any subgraph of it, does not change the quantity below, since adding edges can only lower $\\alpha$.) For $n\\ge 1$ let\n$$f(n)=\\min\\{\\alpha(G): G \\text{ a unit-distance graph in } \\mathbb R^2 \\text{ with } |V(G)|=n\\},$$\nwhere $\\alpha$ is the independence number. **Caveat:** the excerpt does not define $f(n)$. This is the natural reading given the context (the independence ratio $\\alpha(G)/|V(G)|$ and the averaging bound $m_1\\le \\alpha(G)/|V(G)|$), but it has not been checked against the paper's own definition.\nBy the averaging argument, $f(n)/n\\ge m_1(\\mathbb R^2)$ for every $n$.\n\n**Conjecture.** $f(n)/n = m_1(\\mathbb R^2)+o(1)$ as $n\\to\\infty$. Equivalently, $\\inf_G \\alpha(G)/|V(G)|$ over finite unit-distance graphs equals $m_1(\\mathbb R^2)$, and the infimum is approached as $n\\to\\infty$. The authors further conjecture that $m_1(\\mathbb R^2)=\\delta_{\\mathrm{Croft}}=0.22936\\ldots$, the density of Croft's construction.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 263050 (open, 2026-12-12): Review: arxiv-2311.10069 — Conjecture 1 already disproved in June 2026 by Ducz-Varga (arXiv:2606.28157)",
+"CGandGameEngineLearner/goldbach-proofs PR 7632 (open, 2026-12-03): Propose full targets for Erdos 349, 408, 1070 and 1151",
+"TheJustinSunPrize/awards PR 1096 (open, 2026-09-18): JSP-000889: record the solution (Erdős #1070) and the Lean formalization",
+"zsophiaaa/conjecturehub PR 164 (open, 2026-10-29): Sweep: 8 unverified claim(s), 2026-10-29",
+"lefttosolve2/open-math-agents PR 8732 (merged, 2026-11-27): Erdos1070.erdos_1070.parts.ii.R1.H1",
+"lefttosolve2/open-math-agents PR 225320 (closed, 2026-12-07): mo-308087"
+],
+"trackers": [
+"VibeMathed: Erdos's Question on the Independence Ratio of Unit-Distance Graphs (resolved) https://vibemathed.com",
+"qed.bot: Erdős Problem 1070 https://www.erdosproblems.com/1070"
+]
+},
+{
+"id": "2606.21532-02",
+"arxiv": "2606.21532",
+"date": "2026-06-19",
+"subject": "math.CO",
+"paper": "Relating tournaments and permutations with xrays",
+"label": "conj:S3Conj",
+"posed_by": null,
+"statement": "**Definitions.** Let $Z_m=\\{0,\\dots,m-1\\}$ and let $\\phi\\in S_m$ be a permutation of $Z_m$. Define $c(\\phi)$ as the nondecreasing sequence of length $m$ obtained by sorting the values $i+\\phi(i)$, $i\\in Z_m$; it encodes the same information as the xray of $\\phi$ (the sums along the antidiagonals of the permutation matrix). Let $\\mathfrak{C}_m=\\{c(\\phi):\\phi\\in S_m\\}$, the set of distinct xrays. The *shape* of a sequence is the partition formed by the multiplicities of its distinct values. $\\mathfrak{C}(2^n)$ is the set of $c\\in\\mathfrak{C}_{2n}$ in which every value that occurs does so exactly twice, that is, $c=(c_0,c_0,c_1,c_1,\\dots,c_{n-1},c_{n-1})$ with $c_0<\\dots<c_{n-1}$.\n\nFor integers $n,k\\ge1$, $\\mathfrak{S}_n^k$ is the set of score sequences of $k$-tournaments on $n$ vertices (every pair of vertices plays $k$ games). By the Landau-type criterion, these are exactly the nondecreasing integer sequences $0\\le s_0\\le\\dots\\le s_{n-1}$ satisfying $\\sum_{i<t}s_i\\ge k\\binom t2$ for all $t\\in\\{1,\\dots,n\\}$, with equality at $t=n$.\n\n**Conjecture (Davis–Schroeder; corrected version of a conjecture of Bebeacua et al.).** For every integer $n\\ge1$,\n$$|\\mathfrak{C}(2^n)|=|\\mathfrak{S}_n^3|.$$\n\nEquivalent formulation: $|\\mathfrak{C}(2^n)|=|\\mathfrak{S}^4(1^n)|$, where $\\mathfrak{S}^4(1^n)$ is the set of strictly increasing score sequences of 4-tournaments. The map $c\\mapsto(c_i-1)_i$ injects $\\mathfrak{C}(2^n)$ into $\\mathfrak{S}^4(1^n)$, so the conjecture says that this injection is surjective, that is, that every strictly increasing sequence $(d_i)$ satisfying the Landau inequalities with $k=4$ is realized: there is $\\phi\\in S_{2n}$ whose multiset $\\{i+\\phi(i)\\}$ is $\\{d_i+1\\text{ with multiplicity }2\\}$.\n\n**Notes.** The reading of $c(\\phi)$ as \"sorted sums $i+\\phi(i)$, indexed from 0\" was reconstructed from the paper's own computation (the sum of the first $2t$ entries is $\\ge 2\\binom{2t}2$). The paper also points out a typo in the original statement of Bebeacua et al. ($S_{2n}$ instead of $S_n$).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?",
+"lefttosolve2/open-math-agents issue 104189 (open, 2026-11-29): Review: arxiv-2606.21532, arxiv-2201.04225, arxiv-2410.20498 — targets are results the source papers prove (Thm 1.4, Prop 2.1, Prop 3)",
+"lefttosolve2/open-math-agents issue 161785 (open, 2026-11-30): Review: arxiv-2606.21532 — statement is the source paper's own proved result, not its open question",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 266238 (merged, 2026-12-12): arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 102487 (merged, 2026-11-29): arxiv-2606.21532"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Relating tournaments and permutations with xrays (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/58898",
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.21532-04",
+"arxiv": "2606.21532",
+"date": "2026-06-19",
+"subject": "math.CO",
+"paper": "Relating tournaments and permutations with xrays",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Setting (reconstructed; the excerpt does NOT define the key notions, so parts of this are best-guess readings). For a permutation $\\sigma$ of $[n]$, its (antidiagonal) xray is the vector $x(\\sigma)=(x_2,\\dots,x_{2n})$ with $x_k=\\#\\{i: i+\\sigma(i)=k\\}$ (the paper may use a different diagonal convention). For a partition $\\lambda$ (or a set of allowed values $\\lambda$, e.g. $\\mathcal P_n=\\{\\{1^a,2^b,3^\\epsilon\\}\\}$), $\\mathfrak S^2(\\lambda)$ denotes a set of xrays of permutations (or permutation-derived objects) with terms restricted according to $\\lambda$, and $\\mathfrak C(\\lambda)$ denotes a corresponding set of score sequences of $1$-/$2$-tournaments built by the paper's transitive-tournament-decomposition construction. A partition $\\lambda$ is called complete if $|\\mathfrak S^2(\\lambda)|=|\\mathfrak C(\\lambda)|$ (equivalently, the construction gives a bijection/surjection onto the score sequences). Let $\\Gamma_3=\\{\\{1^a,2^b,3\\}: a\\ge1,b\\ge1\\}$, and let $\\Gamma=\\Gamma_1\\cup\\Gamma_2\\cup\\Gamma_3$, where $\\Gamma_1,\\Gamma_2$ are families defined earlier in the paper (from the table, $\\Gamma_2$ contains $\\{1^a,4\\},\\{1^a,5\\},\\{2^a,4\\}$; $\\Gamma_1$ presumably the partitions with one or two part sizes among $\\{1,2\\}$ etc.). The paper proves (Theorem main): every complete partition lies in $\\Gamma$.\n\nConjecture: A partition $\\lambda$ is complete if and only if $\\lambda\\in\\Gamma$; i.e. (the open direction) every $\\lambda\\in\\Gamma$ is complete. In particular it would imply $|\\mathfrak S^2(\\mathcal P_n)|=|\\mathfrak C(\\mathcal P_n)|$ for all $n$, and hence the conjecture of Bebeacua et al. (2005) relating binary xrays of permutations to score sequences of tournaments, and the Brualdi–Fritscher (2014) conjecture relating xrays of permutations to score sequences of 2-tournaments.\n\nAMBIGUITY: the precise definitions of $\\mathfrak S^2(\\lambda)$, $\\mathfrak C(\\lambda)$, \"complete\", $\\Gamma_1$ and $\\Gamma_2$ are not in the excerpt and must be taken from the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?",
+"lefttosolve2/open-math-agents issue 104189 (open, 2026-11-29): Review: arxiv-2606.21532, arxiv-2201.04225, arxiv-2410.20498 — targets are results the source papers prove (Thm 1.4, Prop 2.1, Prop 3)",
+"lefttosolve2/open-math-agents issue 161785 (open, 2026-11-30): Review: arxiv-2606.21532 — statement is the source paper's own proved result, not its open question",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 266238 (merged, 2026-12-12): arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 102487 (merged, 2026-11-29): arxiv-2606.21532"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Relating tournaments and permutations with xrays (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/58898",
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.21532-05",
+"arxiv": "2606.21532",
+"date": "2026-06-19",
+"subject": "math.CO",
+"paper": "Relating tournaments and permutations with xrays",
+"label": "conj:badsequences",
+"posed_by": null,
+"statement": "Setting (reconstructed; several definitions are NOT given in the excerpt and are inferred). For an $n\\times n$ permutation matrix $P$, its xray is the vector of $2n-1$ antidiagonal (or diagonal) sums of $P$. A $2$-tournament on $n$ vertices is an orientation of the multigraph in which every pair of distinct vertices is joined by exactly two edges. Its score sequence $s=(s_0,\\dots,s_{n-1})$ lists the out-degrees, so $\\sum s_i = n(n-1)$. Following Brualdi–Fritscher, a score sequence is called the *characteristic sequence of a permutation* if it matches the xray of some permutation in the sense fixed in the paper. That exact correspondence is not stated in the excerpt.\n\nFor a partition $\\lambda=(\\lambda_1,\\dots,\\lambda_k)$ of $n$, $\\mathfrak S^2(\\lambda)$ denotes, as inferred from the paper's example, the set of score sequences of $2$-tournaments on $n$ vertices that have exactly $k$ distinct values with multiplicities $\\lambda_1,\\dots,\\lambda_k$. In the notation $(m{:}v)$, $m$ is a value and $v$ its multiplicity. Example: for odd $a$, the sequence with $a$ entries equal to $(5a-1)/2$, $a+1$ entries equal to $(9a+1)/2$ and $2a+1$ entries equal to $(9a+3)/2$ lies in $\\mathfrak S^2(\\{a,a+1,2a+1\\})$, since its sum is $(4a+2)(4a+1)$.\n\nA partition $\\lambda$ is *complete* if, presumably, every sequence in $\\mathfrak S^2(\\lambda)$ is the characteristic sequence of a permutation (xray). A score sequence is *deficient* by a counting criterion defined in the paper, not reproduced here, that certifies it is not a characteristic sequence. For partitions, $\\lambda'\\subseteq\\lambda$ means sub-multiset (sub-partition). $\\Gamma$ is a specific family of partitions defined in the paper (for example, it contains $1^n$).\n\nConjecture: a partition $\\lambda$ is complete if and only if, for every $\\lambda'\\subseteq\\lambda$, $\\mathfrak S^2(\\lambda')$ contains no deficient sequence. According to the paper this is equivalent to its main conjecture, which is presumably \"$\\lambda$ is complete $\\iff \\lambda\\in\\Gamma$\". AMBIGUITY: the definitions of complete, deficient, $\\Gamma$ and the exact xray–score sequence correspondence are not in the provided text.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?",
+"lefttosolve2/open-math-agents issue 104189 (open, 2026-11-29): Review: arxiv-2606.21532, arxiv-2201.04225, arxiv-2410.20498 — targets are results the source papers prove (Thm 1.4, Prop 2.1, Prop 3)",
+"lefttosolve2/open-math-agents issue 161785 (open, 2026-11-30): Review: arxiv-2606.21532 — statement is the source paper's own proved result, not its open question",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 266238 (merged, 2026-12-12): arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 102487 (merged, 2026-11-29): arxiv-2606.21532"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Relating tournaments and permutations with xrays (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/58898",
+"omr/results: named 1 times in its file list or text "
+]
+}
+]

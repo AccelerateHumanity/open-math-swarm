@@ -36,6 +36,7 @@ if ! lean --version >/dev/null 2>&1; then
   elan toolchain link "$(cat lean-toolchain)" "$LAB/lean-${V#v}-linux"
 fi
 say "Lean: $(lean --version)"
+command -v pdftotext >/dev/null || (apt-get update -qq && apt-get install -y -qq poppler-utils) >/dev/null 2>&1 || true
 say "downloading Mathlib's prebuilt files"
 # The cache tool keeps trying thousands of files when its host is blocked, so ask the host first.
 if curl -sS -o /dev/null -m 15 https://cache.mathlib.org/ 2>/dev/null; then

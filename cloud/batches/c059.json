@@ -1,0 +1,327 @@
+[
+{
+"id": "2611.38934-01",
+"arxiv": "2611.38934",
+"date": "2026-11-28",
+"subject": "math.CO",
+"paper": "Inequalities and Parity Biases involving Partitions with Parts Separated by Parity",
+"label": "conj:parity",
+"posed_by": null,
+"statement": "**Partitions with parts separated by parity (Andrews).** For $y,w\\in\\{o,e\\}$ with $\\{y,w\\}=\\{o,e\\}$ (o = odd, e = even) and $x,z\\in\\{u,d\\}$ (u = unrestricted, d = distinct), $P_{yx}^{wz}(n)$ is the set of partitions of $n$ in which every part of parity $w$ is larger than every part of parity $y$. Parts of parity $y$ (the lower block) satisfy condition $x$ and parts of parity $w$ (the upper block) satisfy condition $z$. Here d means the parts in that block are pairwise distinct, and u means repetitions are allowed. $Q_{yx}^{wz}(n)\\subseteq P_{yx}^{wz}(n)$ is the subset of partitions with no part equal to $1$. We write $q_{yx}^{wz}(n)=|Q_{yx}^{wz}(n)|$.\n\n**Conventions for partitions whose parts all have the same parity.** This is reconstructed from the paper's identity $B_A(n)=B_{BW}(n)+E(n)-(p_o(n)-p_o(n-1))$ and the surrounding text; the source definitions are not in the excerpt.\n- In Convention (BW) (Ballantine–Welch), a partition whose parts all have one parity is counted if those parts satisfy the condition attached to that parity. So $Q_{od}^{eu}(n)$ contains every partition of $n$ into even parts and every partition of $n$ into distinct odd parts $>1$. Likewise, $Q_{ed}^{ou}(n)$ contains every partition into distinct even parts and every partition into odd parts $>1$.\n- In Convention (A) (Andrews), single-parity partitions are counted only when their parity is the lower (subscript) parity. So $Q_{od}^{eu}$ loses the all-even partitions, and $Q_{ed}^{ou}$ loses the all-odd partitions.\n\n**Conjecture.**\n(i) In Convention (BW), $q_{od}^{eu}(n)>q_{ed}^{ou}(n)$ for every even $n>6$.\n(ii) In Convention (A), $q_{ed}^{ou}(n)>q_{od}^{eu}(n)$ for every odd $n>15$. This is the inequality the paper proves in Convention (BW) for odd $n>7$.\n\nThe paper reports both parts verified for $n\\le 400$. Part (i) fails at $n=6$, and part (ii) fails at $n=9,11,15$. Ambiguity: the exact wording of the two conventions is inferred, not quoted.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 295474 (open, 2026-12-14): Problem proposal: Even-n parity bias between non-unitary partitions with parts separated by parity",
+"the-omega-institute/trureturing issue 37991 (open, 2026-12-01): Preregister: Alanazi et al. Conjecture 10.1, even Convention BW clause (arXiv:2611.38934)",
+"lefttosolve2/open-math-agents PR 346010 (merged, 2026-12-23): parity-bias-non-unitary-partitions-separated-by-parity",
+"lean4human/L4H-20261209-123515-EE74-AlanaziOddConventionAPartitionParity PR 2 (merged, 2026-12-09): feat(proof): prove Alanazi et al. Conjecture 10.1 for odd weights in Convention (A)"
+]
+},
+{
+"id": "2611.38934-02",
+"arxiv": "2611.38934",
+"date": "2026-11-28",
+"subject": "math.CO",
+"paper": "Inequalities and Parity Biases involving Partitions with Parts Separated by Parity",
+"label": "conj:ratios",
+"posed_by": null,
+"statement": "**Setting (Andrews' partitions separated by parity).** Fix parities $w,y\\in\\{e,o\\}$ with $w\\ne y$ (even/odd) and conditions $z,x\\in\\{u,d\\}$ (unrestricted/distinct). Then $p_{yx}^{wz}(n)$ counts partitions of $n$ in which:\n- every part of parity $w$ is larger than every part of parity $y$;\n- the parts of parity $w$ satisfy condition $z$ (all distinct if $z=d$);\n- the parts of parity $y$ satisfy condition $x$.\n\nThe non-unitary analogue $q_{yx}^{wz}(n)$ counts the same partitions with the extra rule that no part equals $1$.\n\n**Conventions.** Two conventions are used for partitions all of whose parts have the same parity.\n- Convention (BW), after Ballantine–Welch: these partitions are allowed in every family whenever they satisfy the conditions.\n- Convention (A): judging from the paper's remark, a partition is counted only if it has at least one part of the lower (\"subscript\") parity $y$. For example, partitions into even parts are excluded from $Q_{od}^{eu}$, and partitions into odd parts are excluded from $Q_{ed}^{ou}$.\n\nThe paper does not define (A) in the excerpt. The reading above is inferred from the identity $B_A(n)=B_{BW}(n)+E(n)-(p_o(n)-p_o(n-1))$, so it should be checked against the paper.\n\n**Conjecture.**\n1. In Convention (A), $q_{eu}^{od}(n) > 5\\,q_{od}^{eu}(n)$ for every even $n\\ge 2$. Here $q_{od}^{eu}(n)$ counts partitions of $n$ with no part $1$, whose odd parts are distinct and at least one odd part occurs, and whose even parts (unrestricted) are all larger than every odd part. $q_{eu}^{od}(n)$ counts partitions of $n$ with no part $1$, whose even parts are unrestricted and at least one even part occurs, and whose distinct odd parts are all larger than every even part.\n2. In Convention (BW), inequality (q-ratio) holds for $n=23$ and for all $n\\ge 25$. (q-ratio) is the Convention (BW) analogue of the paper's Theorem \"ratio2\". Its exact form, presumably $p_{ou}^{ed}(n) > 2\\,p_{ed}^{ou}(n)$ or a $q$-version of it, does **not** appear in the excerpt, so part 2 is not fully determined by the given text.\n\nBoth inequalities hold for all sufficiently large $n$ (Prop. limits: the ratios tend to $\\infty$). The content of the conjecture is the explicit range.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 295474 (open, 2026-12-14): Problem proposal: Even-n parity bias between non-unitary partitions with parts separated by parity",
+"the-omega-institute/trureturing issue 37991 (open, 2026-12-01): Preregister: Alanazi et al. Conjecture 10.1, even Convention BW clause (arXiv:2611.38934)",
+"lefttosolve2/open-math-agents PR 346010 (merged, 2026-12-23): parity-bias-non-unitary-partitions-separated-by-parity",
+"lean4human/L4H-20261209-123515-EE74-AlanaziOddConventionAPartitionParity PR 2 (merged, 2026-12-09): feat(proof): prove Alanazi et al. Conjecture 10.1 for odd weights in Convention (A)"
+]
+},
+{
+"id": "2611.35499-06",
+"arxiv": "2611.35499",
+"date": "2026-11-26",
+"subject": "math.CO",
+"paper": "On Support Enumerators of Polymatroids",
+"label": "conj:log-concavity-of-gamma-polynomials",
+"posed_by": null,
+"statement": "Let $\\tau$ be a preorder (reflexive, transitive relation $\\preceq_\\tau$) on $[n]$. Let $G_\\tau$ be the bipartite graph associated with $\\tau$, which I read as follows: the left copy $[n]$ and the right copy $[n]$ are joined by an edge $(u,v)$ iff $u\\preceq_\\tau v$. For disjoint $S,T\\subseteq[n]$, $G_\\tau[S,T]$ is the induced bipartite graph with $S$ on the left and $T$ on the right. The paper's Theorems 2 and 6, which are not reproduced in the supplied text, define $\\gamma_k(\\tau)$. From the proof of Lemma `support-enumerator-gamma-polynomial` it appears that\n$$\\gamma_k(\\tau)=\\#\\{(S,T): S,T\\subseteq[n]\\text{ disjoint},\\ |S|=|T|=k,\\ G_\\tau[S,T]\\text{ has a perfect matching}\\},$$\nand $\\gamma_\\tau(t)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\gamma_k(\\tau)t^k$. This is the $\\gamma$-polynomial of the preorder polytope, with $F_\\tau(t)=(1+t)^n\\gamma_\\tau(t/(1+t)^2)$. AMBIGUITY: the definition of $\\gamma_k$ and the exact edge convention of $G_\\tau$ are reconstructed from the lemma, not quoted from the source. Check them against the paper's Theorems 2 and 6 before computing.\n\nConjecture. Put $q=\\lfloor n/2\\rfloor$. For every preorder $\\tau$ on $[n]$ and every $1\\le k\\le q-1$,\n$$\\left(\\frac{\\gamma_k(\\tau)}{\\binom{q}{k}}\\right)^2\\ \\ge\\ \\frac{\\gamma_{k-1}(\\tau)}{\\binom{q}{k-1}}\\cdot\\frac{\\gamma_{k+1}(\\tau)}{\\binom{q}{k+1}}.$$\nThat is, $(\\gamma_k(\\tau))_{k=0}^{q}$ is ultra-log-concave of order $q$. The paper says only that \"extensive computational evidence\" supports it. It is posed as a conjecture.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 159743 (closed, 2026-11-30): arxiv-2611.35499",
+"the-omega-institute/trureturing issue 39310 (open, 2026-12-03): Athanasiadis–Chapoton Conjecture 4.2: matrix Ehrhart–zeta duality for finite preorders",
+"the-omega-institute/trureturing PR 39342 (merged, 2026-12-03): Stage B — Freeze Athanasiadis–Chapoton matrix Ehrhart–zeta duality"
+]
+},
+{
+"id": "2612.00029-01",
+"arxiv": "2612.00029",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Graphs with a given number of cut vertices and the fewest connected induced subgraphs",
+"label": null,
+"posed_by": null,
+"statement": "{DO21}}]\nFind a constructive characterisation of those graphs with order $n$ and $c>0$ cut vertices that have the smallest number of connected induced subgraphs.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 299140 (open, 2026-12-15): Problem proposal: chains minimise connected induced subgraphs given c cut vertices",
+"the-omega-institute/trureturing issue 38222 (open, 2026-12-02): Preregister Alghafri–Dossou-Olory Conjecture 51 on marked connected sets (arXiv:2612.00029)",
+"FlareZ123/sniper issue 2192 (closed, 2026-12-02): P0: Cut-count connected induced subgraphs — independent B of unrestricted and unicyclic classifications"
+]
+},
+{
+"id": "2612.00029-02",
+"arxiv": "2612.00029",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Graphs with a given number of cut vertices and the fewest connected induced subgraphs",
+"label": "s:1.1",
+"posed_by": null,
+"statement": "For $n\\ge3$ and $1\\le c\\le n-2$, $\\min_{G\\in\\mathcal H(n,c)}N(G)=M(n,c)$, and the minimisers are exactly the chains $\\mathrm{Ch}(a,c,b)$ with $N(\\mathrm{Ch}(a,c,b))=M(n,c)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 299140 (open, 2026-12-15): Problem proposal: chains minimise connected induced subgraphs given c cut vertices",
+"the-omega-institute/trureturing issue 38222 (open, 2026-12-02): Preregister Alghafri–Dossou-Olory Conjecture 51 on marked connected sets (arXiv:2612.00029)",
+"FlareZ123/sniper issue 2192 (closed, 2026-12-02): P0: Cut-count connected induced subgraphs — independent B of unrestricted and unicyclic classifications"
+]
+},
+{
+"id": "2612.00029-03",
+"arxiv": "2612.00029",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Graphs with a given number of cut vertices and the fewest connected induced subgraphs",
+"label": "s:8.1",
+"posed_by": null,
+"statement": "If $B$ is 2-connected of order $k$ and $S\\subseteq V(B)$ with $|S|=\\ell\\ge1$, then $N(B)_S\\ge1+\\mu_\\ell(k-\\ell)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 299140 (open, 2026-12-15): Problem proposal: chains minimise connected induced subgraphs given c cut vertices",
+"the-omega-institute/trureturing issue 38222 (open, 2026-12-02): Preregister Alghafri–Dossou-Olory Conjecture 51 on marked connected sets (arXiv:2612.00029)",
+"FlareZ123/sniper issue 2192 (closed, 2026-12-02): P0: Cut-count connected induced subgraphs — independent B of unrestricted and unicyclic classifications"
+]
+},
+{
+"id": "2611.28952-01",
+"arxiv": "2611.28952",
+"date": "2026-11-21",
+"subject": "math.CO",
+"paper": "Nilpotent tridiagonal matrices with entries in {-1,0,1}",
+"label": "conj:deg3",
+"posed_by": null,
+"statement": "Let $m\\ge 2$ and $s=(s_1,\\dots,s_{m-1})\\in\\{-1,1\\}^{m-1}$. Consider the path $P_m$ with vertices $1,\\dots,m$ and edges $e_k=\\{k,k+1\\}$, where edge $e_k$ has weight $s_k$. Define the (signed) matching polynomial\n$$D_s(x)=\\sum_{M}\\prod_{e_k\\in M}(s_k\\,x),$$\nwhere the sum runs over all matchings $M$ of $P_m$, including the empty one. (Equivalently, up to the convention $x\\mapsto -x$, which does not affect degrees and only corresponds to replacing $s$ by $-s$: if $T$ is the $m\\times m$ tridiagonal matrix with zero diagonal whose opposite off-diagonal entries have products $T_{k,k+1}T_{k+1,k}=s_k$, then $\\det(\\lambda I-T)=\\lambda^m D_s(\\pm\\lambda^{-2})$. Since $D_s(0)=1$, the eigenvalue $0$ of $T$ has algebraic multiplicity exactly $m-2\\deg D_s$.) In the source, $T_m(u)$ denotes Corless's skew-symmetric tridiagonal family attached to such sign sequences; its precise definition is not reproduced in the excerpt, but the paper states that the zero eigenvalue of $T_m(u)$ has multiplicity $m-2\\deg D_s$.\n\nConjecture. Let $m=2^K-1$ with $K\\ge 4$. Then there are exactly $3\\cdot 2^{K-1}$ sequences $s\\in\\{-1,1\\}^{m-1}$ with $\\deg D_s=2$, and no sequence with $\\deg D_s=3$. In particular, the eigenvalue $0$ of $T_m(u)$ never has multiplicity $m-6$.\n\n(Known: verified by computation for $K=4,5,6$, i.e. $m=15,31,63$. The paper proves that there are $2^{K-1}$ sequences with $\\deg D_s=0$ and $2^{K-1}$ with $\\deg D_s=1$, the latter being $D_s=1\\pm 2x$. Ambiguity: the exact sign convention for $D_s$ and the exact definition of $T_m(u)$ are reconstructed from context, but the statement about degrees does not depend on them.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 110147 (closed, 2026-11-29): arxiv-2611.28952",
+"the-omega-institute/trureturing issue 43713 (closed, 2026-12-12): Preregister Blattner Conjecture 5.3 on quadratic and cubic continuants"
+]
+},
+{
+"id": "2611.27685-01",
+"arxiv": "2611.27685",
+"date": "2026-11-20",
+"subject": "math.CO",
+"paper": "Proximity and Remoteness in Trees with given Segment Sequence",
+"label": null,
+"posed_by": null,
+"statement": "Let $T$ be a finite tree with $n\\ge 2$ vertices. For $v\\in V(T)$, let $\\sigma(v,T)=\\sum_{u\\in V(T)} d(u,v)$ and $\\bar\\sigma(v)=\\sigma(v,T)/(n-1)$. The remoteness is $\\rho(T)=\\max_v \\bar\\sigma(v)$. A vertex is branching if its degree is $\\ge 3$ and pendant if its degree is $1$. A segment of $T$ is a path subgraph whose two end vertices are each branching or pendant and whose internal vertices all have degree $2$ in $T$. Its length is its number of edges. The segment sequence of $T$ is the non-increasing sequence $(\\ell_1\\ge\\ell_2\\ge\\dots\\ge\\ell_k)$ of segment lengths. Equivalently, $T$ arises from a homeomorphically irreducible tree $S$ (a tree with no degree-2 vertices) with $k$ edges by subdividing its edges so that they get lengths $\\ell_1,\\dots,\\ell_k$ in some assignment. For a fixed $D=(\\ell_1,\\dots,\\ell_k)$, a $D$-tree is any tree with segment sequence $D$. All $D$-trees have the same order $n=1+\\sum_i\\ell_i$, so minimizing $\\rho$ is the same as minimizing $\\max_v\\sigma(v,T)$. A tree is starlike if it has at most one branching vertex. A $(\\Delta,2)$-$D$-tree is (presumably) a $D$-tree with exactly two branching vertices.\n\nConjecture: for every segment sequence $D$, a $D$-tree of minimum remoteness is starlike or a $(\\Delta,2)$-$D$-tree, i.e., it has at most two branching vertices.\n\nAmbiguities: (i) The exact definition of a \"$(\\Delta,j)$-tree\" is not in the excerpt. The most natural reading is \"exactly $j$ branching vertices\". It might also impose a condition involving the maximum degree $\\Delta$. (ii) \"The $D$-tree with minimum remoteness\" presumes uniqueness. The weak reading is \"some minimizer has at most 2 branching vertices\". The strong reading is \"every minimizer has at most 2 branching vertices\". A counterexample to the weak reading is a $D$ for which every minimizer has at least 3 branching vertices.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Kaistarrr/arxiv-conjecture-checks PR 1 (closed, 2026-11-28): Computer checks of three recent arXiv conjectures"
+]
+},
+{
+"id": "2611.20820-02",
+"arxiv": "2611.20820",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "Collapsibility of Vietoris--Rips complexes of hypercube graphs in codimension two",
+"label": "conj:theta",
+"posed_by": null,
+"statement": "Notation. For n ≥ 1, let I_n be the n-dimensional hypercube graph with vertex set F_2^n (F_2 = Z/2), and let d_H be the Hamming distance. For an integer r ≥ 1, VR(I_n; r) is the Vietoris–Rips simplicial complex on vertex set F_2^n whose simplices are the nonempty subsets of F_2^n of Hamming diameter at most r (every two points at Hamming distance ≤ r). Equivalently, VR(I_n; r) is the independence complex of the graph H_{n,r} on F_2^n, where two points are adjacent iff d_H > r.\n\nθ-number: the invariant θ(K) of a simplicial complex K is the one of Bıyıkoğlu and Civan. It is defined in the paper and satisfies: C(K) ≤ θ(K), where C is the collapsibility number; Leray number ≤ C; monotonicity under induced subcomplexes (F:mono); θ of a simplex = 0; θ(Ind(G)) ≤ the co-chordal cover number of G. The paper's text does not reproduce the precise definition (it is the recursive/inductive definition of Bıyıkoğlu–Civan, based on links and deletions of vertices). It must be taken from that reference.\n\nConjecture: For all integers n and r with n ≥ r+1 ≥ 2, θ(VR(I_n; r)) = 2^r.\n\nKnown: the lower bound θ ≥ C ≥ 2^r holds (Theorem VR-matching in the paper, via the induced matching number of H_{n,r} equal to 2^r). Upper bound θ ≤ 2^r is proved for n = r+1 (cross-polytope) and n = r+2 (cover of H_{r+2,r} by 2^r co-chordal subgraphs). The conjecture is open for n ≥ r+3. It implies Shukla's conjecture (C(VR(I_n;r)) = 2^r).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"tangle-network/agent-eval PR 1392 (merged, 2026-11-29): benchmarks(claim-screen): readout records the verified (7,4) case"
+]
+},
+{
+"id": "2611.12104-01",
+"arxiv": "2611.12104",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Permutons",
+"label": "conj:mean_conv",
+"posed_by": null,
+"statement": "{bgs-meander}}]Let $\\sigma_n$ be a uniform meandric permutation of size $2n$ fixing 1, equivalently the permutation associated with a uniform meander of size $n$. Then, with respect to the permuton topology,\n\t\\[\n\t\\bm{\\mu}_{\\sigma_n}\\xrightarrow{d} \\bm{\\pi}_{m},\n\t\\]\n\twhere $\\bm{\\pi}_{m}$ is the meandric permuton introduced in \\Cref{item:mean_perm}.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"tomato414941/truth-mines PR 1409 (merged, 2026-12-24): Resolve Simkin Remark 2.7 on the space of queenons (Queenons = SubUniformPermutons)"
+]
+},
+{
+"id": "2611.12065-01",
+"arxiv": "2611.12065",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Good colorings of doubled triangles and a conjecture of Schwartz",
+"label": "conj:phi",
+"posed_by": null,
+"statement": "Let $\\alpha=(1+i\\sqrt3)/2$ and $\\mathbb Z[\\alpha]=\\{a+b\\alpha: a,b\\in\\mathbb Z\\}$ (Eisenstein integers). Let $\\mathcal H$ be the regular triangulation of $\\mathbb C$ with vertex set $\\mathbb Z[\\alpha]$ and unit equilateral triangles as faces. For nonzero $\\beta\\in\\mathbb Z[\\alpha]$, let $\\mathcal T(\\beta)$ be the sphere triangulation obtained by doubling the equilateral triangle with vertices $0,\\beta,\\alpha\\beta$ along its boundary, equivalently the quotient $\\mathbb C/\\Gamma_\\beta$, where $\\Gamma_\\beta$ is the group generated by the rotations by $2\\pi/3$ about $0$ and about $\\beta$, with the triangulation induced by $\\mathcal H$. (Following Schwartz/Thurston, these are exactly the sphere triangulations with degree sequence $6,\\dots,6,2,2,2$: three vertices of degree 2, all others of degree 6. The case with no degree-6 vertex is allowed.) $\\mathcal T(\\beta)$ has $F=2|\\beta|^2$ faces. It is called primitive if $\\beta=a+b\\alpha$ with $\\gcd(a,b)=1$.\nA good coloring $\\mathcal C$ is a black/white coloring of the faces such that at every vertex the numbers of incident black and white faces are congruent mod 3. Equivalently, it comes from a proper vertex 4-coloring via orientation relative to a tetrahedron. The fold count $\\mathrm f(\\mathcal C)$ is the number of edges separating a black face from a white face, and $\\eta(\\mathcal C)=\\mathrm f(\\mathcal C)^2/F$.\nConjecture (Schwartz, Conj. 1.3): If $\\{\\mathcal G_m\\}$ is an infinite sequence of pairwise distinct good colorings of primitive triangulations $\\mathcal T(\\beta_m)$, then $\\liminf_{m\\to\\infty}\\eta(\\mathcal G_m)\\ge\\phi^6=9+4\\sqrt5\\approx17.944$, where $\\phi=(1+\\sqrt5)/2$.\nNotes: each triangulation has only finitely many colorings, so necessarily $|\\beta_m|\\to\\infty$. The statement is asymptotic. The known lower bound is $\\eta\\ge3$, and the paper shows that $\\min\\eta=9/2$ on the non-primitive family $\\mathcal T(n)$. The exact geometric model of $\\mathcal T(\\beta)$ is reconstructed here from Schwartz/Thurston, since the source does not define it explicitly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 2472 (open, 2026-12-20): [Formalization] For all n ≥ 1 and good colorings C of T(n), f(C) ≡ n modulo 2. | DOI:10.48550/arxiv.2611.12065 | §1.1, pp. 1–2 and Definition 2.1, p. 4, parity ",
+"the-omega-institute/trureturing-requests issue 2482 (open, 2026-12-20): [Formalization] For n ≥ 2 the least two distinct values of f²/(2n²) among good colorings of T(n) are 9/2 and (3n+2)²/(2n²), attained respectively by the two opp",
+"the-omega-institute/trureturing-requests issue 2481 (open, 2026-12-20): [Formalization] For n ≥ 1 let S_n be the good colorings of T(n) with two changes on some boundary ring. The sum over S_n of t^((f−3n)/2) equals 2 + 6(∏_{j=1}^{n",
+"the-omega-institute/trureturing-requests issue 2479 (open, 2026-12-20): [Formalization] For every n ≥ 2, among good colorings of T(n) other than the two opposite uniform sheets, the minimum fold count is 3n+2 and the minimizers are ",
+"the-omega-institute/trureturing-requests issue 2473 (open, 2026-12-20): [Formalization] For n ≥ 2 the minimum fold count over all good colorings of T(n) with more than two changes on each of the three boundary rings is 3n+4, attaine",
+"the-omega-institute/trureturing-requests issue 2480 (open, 2026-12-20): [Formalization] For n ≥ 1 and a fixed coordinate, the good colorings with two changes on its outer ring are exactly all binary strip words with o… | DOI:10.4855"
+]
+},
+{
+"id": "2611.12829-01",
+"arxiv": "2611.12829",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences",
+"label": "conj:canonical-grids",
+"posed_by": "Shifted grids",
+"statement": "**Definitions.** Let $\\pi=\\pi_1\\cdots\\pi_K\\in S_K$ and let $1\\le m<K$. The $m$-prefix of $\\pi$ is $\\pi_1\\cdots\\pi_m$ and the $m$-suffix is $\\pi_{K-m+1}\\cdots\\pi_K$. The overlap $m$ is *admissible* if the $m$-prefix and the $m$-suffix are order-isomorphic (have the same standardization). Thus two consecutive occurrences of $\\pi$ can share exactly $m$ letters.\n\nFor $r\\ge1$, let $n_r=K+(r-1)(K-m)$. Define $N_\\pi^m(r)$ as the number of permutations $\\sigma\\in S_{n_r}$ such that, for each $i=0,1,\\dots,r-1$, the consecutive factor $\\sigma_{1+i(K-m)}\\,\\sigma_{2+i(K-m)}\\cdots\\sigma_{K+i(K-m)}$ is order-isomorphic to $\\pi$. That is, $\\sigma$ is a regular packing of $r$ occurrences of $\\pi$ that overlap in $m$ positions and cover $\\sigma$. Equivalently, $N_\\pi^m(r)$ is the number of linear extensions of the associated packing poset. This reformulation is taken from Part I (arXiv:2610.29846). The constraints imposed by the windows are order relations between positions.\n\nA real sequence $(a_r)_{r\\ge0}$ is a *Stieltjes moment sequence* if there is a positive Borel measure $\\mu$ on $[0,\\infty)$ with $a_r=\\int x^r\\,d\\mu(x)$ for all $r\\ge0$. Equivalently, all Hankel matrices $(a_{i+j})_{0\\le i,j\\le n}$ and $(a_{i+j+1})_{0\\le i,j\\le n}$ are positive semidefinite.\n\n**Conjecture.** Let $\\pi\\in S_K$ with an admissible overlap $m$ such that $2\\le m\\le K/2$. Let $p_1<\\cdots<p_m$ be the sorted values of the $m$-prefix and $s_1<\\cdots<s_m$ those of the $m$-suffix. If\n$$1=p_1<s_1<p_2<s_2<\\cdots<p_m<s_m=K,$$\nthen $(N_\\pi^m(r+1))_{r\\ge0}$ is a Stieltjes moment sequence. This condition defines the $m$-level \"shifted grid\" families of Part I.\n\nRemarks:\n- The paper proves the case $m=2$ (two-level grids) and the case $\\pi=135246$, $m=3$.\n- The sequence starts at one occurrence ($r+1=1$). It is assumed that $N(1)=1$, the number of permutations of length $K$ that are occurrences of $\\pi$.\n- The exact definition of $N_\\pi^m$ is reconstructed from the abstract and the context, not from the literal text of Part I.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 161 (open, 2026-11-21): Blitvić–Kammoun–Steingrímsson's conjecture",
+"the-omega-institute/trureturing-requests issue 2981 (open, 2026-12-24): [Formalization] For integers u,v,t≥0 put d=u+v+t+3. Take any length d+3 pattern with prefix (1,u+2,u+v+4) and suffix (u+v+3,u+v+5,u+v+6). Let a_j count permutat",
+"FlareZ123/sniper issue 758 (closed, 2026-12-01): P1: Regular packing Conjecture 10.5 — higher shifted grids via transfer positivity",
+"FlareZ123/sniper issue 814 (closed, 2026-12-01): P0: Five-letter packing positivity — independent review A of the spherical diagonal law",
+"FlareZ123/sniper issue 759 (closed, 2026-12-01): P1: Regular packing Conjecture 10.6 — nonrooted overlap-one endpoint gap",
+"FlareZ123/sniper issue 1546 (closed, 2026-12-02): P0: Regular packing Stieltjes Conjecture 10.5 — independent disproof review A"
+]
+},
+{
+"id": "2611.12829-02",
+"arxiv": "2611.12829",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences",
+"label": "conj:overlap-one",
+"posed_by": "Overlap one",
+"statement": "Let $K\\ge 2$ and $\\pi\\in S_K$. For $j\\ge1$ let $n_j = K + (j-1)(K-1)$. Define $N_\\pi^1(j)$ as the number of permutations $\\sigma\\in S_{n_j}$ such that for every $i=0,1,\\dots,j-1$ the consecutive window $\\sigma_{i(K-1)+1}\\sigma_{i(K-1)+2}\\cdots\\sigma_{i(K-1)+K}$ is order-isomorphic to $\\pi$ (so $j$ prescribed consecutive occurrences of $\\pi$, successive ones sharing exactly one position, together covering $\\sigma$). Equivalently, $N_\\pi^1(j)$ is the number of linear extensions of the poset on $n_j$ positions generated by the order relations imposed by $\\pi$ on each window. In particular $N_\\pi^1(1)=1$.\n\nConjecture: for every $K\\ge2$ and every $\\pi\\in S_K$, the sequence $(a_r)_{r\\ge0}=(N_\\pi^1(r+1))_{r\\ge0}$ is a Stieltjes moment sequence, i.e. there exists a positive Borel measure $\\mu$ on $[0,\\infty)$ with $a_r=\\int x^r\\,d\\mu(x)$ for all $r\\ge0$; equivalently, all Hankel matrices $(a_{i+j})_{0\\le i,j\\le n}$ and $(a_{i+j+1})_{0\\le i,j\\le n}$ are positive semidefinite for all $n$.\n\nRemarks on ambiguity: the definition of $N_\\pi^m(j)$ is reconstructed from the paper's description (\"a packing prescribes occurrences of a consecutive pattern at equally spaced positions, with successive occurrences overlapping and together covering the permutation\"); we assume additional occurrences of $\\pi$ at other positions are allowed (the count is of linear extensions of the packing poset), and that the index $j$ counts occurrences. The paper proves the conjecture when $|\\pi_1-\\pi_K|\\in\\{1,2\\}$ and for all $K\\le4$, and for all but one distinct sequence with $K=5$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 161 (open, 2026-11-21): Blitvić–Kammoun–Steingrímsson's conjecture",
+"the-omega-institute/trureturing-requests issue 2981 (open, 2026-12-24): [Formalization] For integers u,v,t≥0 put d=u+v+t+3. Take any length d+3 pattern with prefix (1,u+2,u+v+4) and suffix (u+v+3,u+v+5,u+v+6). Let a_j count permutat",
+"FlareZ123/sniper issue 758 (closed, 2026-12-01): P1: Regular packing Conjecture 10.5 — higher shifted grids via transfer positivity",
+"FlareZ123/sniper issue 814 (closed, 2026-12-01): P0: Five-letter packing positivity — independent review A of the spherical diagonal law",
+"FlareZ123/sniper issue 759 (closed, 2026-12-01): P1: Regular packing Conjecture 10.6 — nonrooted overlap-one endpoint gap",
+"FlareZ123/sniper issue 1546 (closed, 2026-12-02): P0: Regular packing Stieltjes Conjecture 10.5 — independent disproof review A"
+]
+},
+{
+"id": "2611.10654-02",
+"arxiv": "2611.10654",
+"date": "2026-11-07",
+"subject": "math.CO",
+"paper": "A Lie-theoretic approach to the type $C_n^{(1)}$ partitions of Capparelli, Meurman, Primc and Primc",
+"label": "conj:type-A",
+"posed_by": null,
+"statement": "Fix $n\\ge1$ and $\\boldsymbol k=(k_0,k_1,\\dots,k_n)\\in\\mathbb Z_{\\ge0}^{n+1}$, and put $k=\\sum_{i=0}^n k_i$. (This reading of $k$ comes from the stated level $2k$ of $\\Lambda^A$; the excerpt cuts off the definition of $k$, so this is an inference.) A coloured partition $\\pi$ uses colours $1,\\dots,n$, and parts may be any positive integer. Write $f_p^{(c)}\\ge0$ for the multiplicity of the part $p\\ge1$ in colour $c$. Arrange the frequencies in an array with rows $s=1,\\dots,2n$. Row $s$ has colour $c=\\lceil s/2\\rceil$ and holds the entries $f_j^{(c)}$ for column indices $j\\ge-1$ with $j+s\\equiv1\\pmod 2$. So colour $i$ occupies row $2i-1$ (even $j$) and row $2i$ (odd $j$). The boundary entries are fixed as follows, as read from the paper's figure for $n=2$; the definition itself comes before the excerpt:\n$f_{-1}^{(i)}=k_i$ in row $2i$ for $1\\le i\\le n$; $f_0^{(1)}=k_0$ in row $1$; $f_0^{(i)}=0$ in row $2i-1$ for $2\\le i\\le n$.\nA full path is a sequence of column indices $j_1,\\dots,j_{2n}$ with $j_s\\ge-1$, $j_s+s\\equiv1\\pmod2$ and $|j_{s+1}-j_s|=1$. The admissible set $\\mathscr A_{\\boldsymbol k}$ consists of all finitely supported coloured partitions $\\pi$ such that\n$$\\sum_{s=1}^{2n} f_{j_s}^{(\\lceil s/2\\rceil)}\\le k\\quad\\text{for every full path}.$$\nBoundary entries count in these path sums but are not parts of $\\pi$, and $|\\pi|=\\sum_{c}\\sum_{p\\ge1}p\\,f_p^{(c)}$.\nLet $\\alpha_i^A,\\Lambda_i^A$ ($0\\le i\\le n$) be the simple roots and fundamental weights of the twisted affine algebra $A_{2n}^{(2)}$, labelled as in Kanade–Russell–Tsuchioka–Warnaar (KRTW). Let $\\Lambda^A=2k_0\\Lambda_0^A+\\sum_{i=1}^n k_i\\Lambda_i^A$, which has level $2k$, and $\\chi_{\\Lambda^A}=e^{-\\Lambda^A}\\operatorname{ch}L(\\Lambda^A)$, a power series in $e^{-\\alpha_i^A}$. Let $\\varphi_A$ be the specialization $e^{-\\alpha_0^A}\\mapsto-1$ and $e^{-\\alpha_i^A}\\mapsto q$ for $1\\le i\\le n$.\nConjecture (CMPP Conj. 4.1; KRTW Conj. 1.3): $\\displaystyle\\sum_{\\pi\\in\\mathscr A_{\\boldsymbol k}}q^{|\\pi|}=\\varphi_A(\\chi_{\\Lambda^A})$, which equals an explicit product (KRTW Prop. A.1).\nPossible ambiguity: the boundary data and the labelling of the nodes of $A_{2n}^{(2)}$ are reconstructed from the figure and the conventions of KRTW, because the excerpt does not define them explicitly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335466 (open, 2026-12-22): Review: arxiv-2106.06262 — Already settled: Olivia Yao, \"Proofs of eight conjectures of CMPP and KRTW on coloured partitions\"",
+"lefttosolve2/open-math-agents issue 331983 (open, 2026-12-21): Review: arxiv-2106.06262 — CMPP Conjectures 3.3 and 4.1 already proved (Ding, arXiv:2611.10654, 7 Nov 2026; Yao, arXiv:2612.01028, 1 Dec 2026)"
+]
+},
+{
+"id": "2611.10654-03",
+"arxiv": "2611.10654",
+"date": "2026-11-07",
+"subject": "math.CO",
+"paper": "A Lie-theoretic approach to the type $C_n^{(1)}$ partitions of Capparelli, Meurman, Primc and Primc",
+"label": "conj:type-D",
+"posed_by": null,
+"statement": "Setting (type $D$ analogue of the Capparelli–Meurman–Primc–Primc (CMPP) array partitions; Primc's conjecture as formulated by KRTW, Conjecture 4.3).\n\nFix $n\\ge 1$ (the figure in the source shows $n=2$) and nonnegative integers $\\boldsymbol k=(k_0,k_1,\\dots,k_n)$ with level $k=k_0+k_1+\\dots+k_n$ (the exact normalization of $k$ in terms of $\\boldsymbol k$ is not restated in the excerpt). A coloured partition is a finitely supported array of frequencies $f^{(c)}_p\\in\\mathbb Z_{\\ge0}$, with colour $c\\in\\{1,\\dots,m\\}$ (for $n=2$, $m=3$; in general $m$ is determined by $n$ in the source, presumably $m=n+1$), and column index $p\\ge1$, used only at positions where $p+c$ is odd (checkerboard pattern). Its size is $|\\pi|=\\sum_{c,p} p\\,f^{(c)}_p$ (presumably; the exact weight of a part of colour $c$ in column $p$ is fixed in the source). The *augmented array* adds boundary entries at columns $p\\in\\{-1,0\\}$, set to the values $k_0,k_1,k_2,\\dots$ according to a fixed pattern (for $n=2$: row 0 has $k_2$ at $p=0$; the other rows have $k_0$ at $p=0$ and $k_1$ at $p=-1$, at the admissible checkerboard positions). Boundary entries count in path sums but not in $|\\pi|$.\n\nA *full path* is a sequence of column indices $p_1,\\dots,p_m$ with $p_c\\ge-1$, $p_c+c\\equiv1\\pmod 2$ and $|p_{c+1}-p_c|=1$. Let $\\mathscr D_{\\boldsymbol k}$ be the set of coloured partitions whose augmented arrays satisfy $\\sum_{c=1}^m f^{(c)}_{p_c}\\le k$ for every full path.\n\nLet $\\alpha_i^D,\\Lambda_i^D$ ($0\\le i\\le n$) be the simple roots and fundamental weights of the twisted affine algebra $D_{n+1}^{(2)}$ (labelling as in KRTW §2.1), and let $\\Lambda^D=2k_0\\Lambda_0^D+\\sum_{i=1}^{n-1}k_i\\Lambda_i^D+2k_n\\Lambda_n^D$ (level $2k$). Let $\\chi_{\\Lambda^D}=e^{-\\Lambda^D}\\operatorname{ch}L(\\Lambda^D)$ be the normalized character of the irreducible integrable highest-weight module, and let $\\varphi_D$ be the specialization $e^{-\\alpha_i^D}\\mapsto -1$ for $i\\in\\{0,n\\}$ and $e^{-\\alpha_i^D}\\mapsto q$ for $1\\le i\\le n-1$.\n\nConjecture: $\\displaystyle\\sum_{\\pi\\in\\mathscr D_{\\boldsymbol k}} q^{|\\pi|}=\\varphi_D(\\chi_{\\Lambda^D})$, which has a product form by KRTW Prop. A.2.\n\nAmbiguity note: the excerpt does not fully specify the type-$D$ array for general $n$ (number of colours, exact placement of boundary entries $k_i$ for $n\\ne2$, the precise weight of each part). These must be taken from KRTW / CMPP.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335466 (open, 2026-12-22): Review: arxiv-2106.06262 — Already settled: Olivia Yao, \"Proofs of eight conjectures of CMPP and KRTW on coloured partitions\"",
+"lefttosolve2/open-math-agents issue 331983 (open, 2026-12-21): Review: arxiv-2106.06262 — CMPP Conjectures 3.3 and 4.1 already proved (Ding, arXiv:2611.10654, 7 Nov 2026; Yao, arXiv:2612.01028, 1 Dec 2026)"
+]
+},
+{
+"id": "2611.07118-01",
+"arxiv": "2611.07118",
+"date": "2026-11-04",
+"subject": "math.CO",
+"paper": "Perfect Partitions of Regular Bipartite Graphs",
+"label": "ques:BCL",
+"posed_by": null,
+"statement": "Does $L_{n,1}$ have a perfect partition for every $n \\ge 2$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 315984 (open, 2026-12-18): Problem proposal: Brualdi–Chiang–Li: can the derangements of [n] be partitioned into the non-identity rows of reduced Latin squares for every n?",
+"lefttosolve2/open-math-agents PR 359378 (merged, 2026-12-25): perfect-partition-derangements-reduced-latin-squares-every-n.R1",
+"lefttosolve2/open-math-agents PR 347245 (merged, 2026-12-24): perfect-partition-derangements-reduced-latin-squares-every-n",
+"the-omega-institute/trureturing issue 27761 (open, 2026-11-07): Research unit: Ferreri–Parameswaran–Yu Conjecture 5.1, complete two-clause event (arXiv:2611.07118v1)",
+"the-omega-institute/trureturing issue 27800 (open, 2026-11-07): Successor preregistration: Ferreri–Parameswaran–Yu Conjecture 5.1, full two-clause event (arXiv:2611.07118v1)"
+]
+},
+{
+"id": "2611.07118-02",
+"arxiv": "2611.07118",
+"date": "2026-11-04",
+"subject": "math.CO",
+"paper": "Perfect Partitions of Regular Bipartite Graphs",
+"label": null,
+"posed_by": null,
+"statement": "For all $n \\geq 2$, there exists a perfect partition of $L_{n,1}$, and for all $n \\geq 5$, there exist multiple perfect partitions of $L_{n,1}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 315984 (open, 2026-12-18): Problem proposal: Brualdi–Chiang–Li: can the derangements of [n] be partitioned into the non-identity rows of reduced Latin squares for every n?",
+"lefttosolve2/open-math-agents PR 359378 (merged, 2026-12-25): perfect-partition-derangements-reduced-latin-squares-every-n.R1",
+"lefttosolve2/open-math-agents PR 347245 (merged, 2026-12-24): perfect-partition-derangements-reduced-latin-squares-every-n",
+"the-omega-institute/trureturing issue 27761 (open, 2026-11-07): Research unit: Ferreri–Parameswaran–Yu Conjecture 5.1, complete two-clause event (arXiv:2611.07118v1)",
+"the-omega-institute/trureturing issue 27800 (open, 2026-11-07): Successor preregistration: Ferreri–Parameswaran–Yu Conjecture 5.1, full two-clause event (arXiv:2611.07118v1)"
+]
+},
+{
+"id": "2611.03879-01",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": "conj:R",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite, simple, undirected, connected graph with $n\\ge 2$ vertices and $m$ edges, and let $d_v$ be the degree of $v$. The Randić index is $R(G)=\\sum_{uv\\in E} \\frac{1}{\\sqrt{d_u d_v}}$. Let $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_n$ be the eigenvalues of the adjacency matrix $A(G)$. Conjecture (#643 of the Duhamel–Cazenave corpus): $R(G)\\ge \\lambda_2(G)+1$.\n\nNotes: (i) The excerpt does not define $R$ or $\\lambda_2$ explicitly. From context (the Yang–Lu Randić/diameter argument that uses $\\sum 1/\\sqrt{d_xd_y}$, and the statement $\\lambda_1=\\lambda_2=\\sqrt k$ for adjacency-type spectra), $R$ is the Randić index and $\\lambda_i$ are the adjacency eigenvalues in nonincreasing order. These readings should be confirmed against the paper's notation section. (ii) The paper proves the statement for all connected bipartite graphs (in particular trees), so it is open only for non-bipartite connected graphs. (iii) The paper reports that it is asymptotically tight for two copies of $K_k$ joined by one edge ($R-\\lambda_2-1\\approx0.012$ at $k=80$), and that it has been checked on all connected graphs with $n\\le10$. Proposed stronger statements: $2m\\ge\\lambda_1^2+(\\lambda_2+1)^2 \\Rightarrow m\\ge\\lambda_1(\\lambda_2+1)\\Rightarrow R\\ge\\lambda_2+1$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+},
+{
+"id": "2611.02210-01",
+"arxiv": "2611.02210",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "A Quasisymmetric Analogue of the Bruhat Order",
+"label": null,
+"posed_by": "Shellability; Conjecture",
+"statement": "**Objects.** An *indexed tree* with support $[a,b]$ is a full binary tree whose leaves sit at the number-line positions $a,a+1,\\dots,b+1$ (positive integers). An *indexed forest* $F$ is a disjoint union of indexed trees with pairwise disjoint leaf sets. All other positions are trivial leaves. For an internal vertex $v$, let $\\rho(v)$ be the leftmost leaf label in the subtree rooted at $v$. The *code* of $F$ is $\\mathbf c(F)=(c_1,c_2,\\dots)$ with $c_i=\\#\\{\\text{internal } v:\\rho(v)=i\\}$. Following Nadeau–Tewari, $F\\mapsto\\mathbf c(F)$ is a bijection from indexed forests to finitely supported sequences in $\\mathbb N^{\\infty}$. $\\varnothing$ is the forest with no internal vertices. Each forest $F$ has a forest polynomial $P_F\\in\\mathbb Z[x_1,x_2,\\dots]$ (Nadeau–Tewari), homogeneous of degree equal to the number of internal vertices of $F$. For the one-node forest whose node has $\\rho=k$, $P=x_1+\\dots+x_k$.\n\n**Order.** The forest Monk rule says that $P_F\\cdot(x_1+\\cdots+x_k)$ is a multiplicity-free sum $\\sum_G P_G$. Declare $F\\lessdot G$ (a cover) if $P_G$ appears in $P_F\\cdot(x_1+\\cdots+x_k)$ for some $k\\ge1$. The *quasisymmetric Bruhat order* is the transitive closure of these covers. It is graded by the number of internal vertices, with minimum $\\varnothing$. (The source paper's exact cover definition is not included in the excerpt. This reconstruction from \"the multiplicity-free Monk rule\" should be checked against the paper.)\n\n**Zigzag forests.** A forest $Z$ is *zigzag* if its code has the form $(c_1,\\dots,c_m,0,0,\\dots)$ with every $c_i\\ge1$, i.e., there are no zero gaps and it is normalized to start at position 1.\n\n**Conjecture.** For every zigzag forest $Z$, the principal lower interval $[\\varnothing,Z]$ is shellable. Consequently, for every indexed forest $F$, $[\\varnothing,F]$ is shellable. The paper claims that every $F$ lies below some zigzag $Z$ via code-raising covers and that shellability passes to subintervals.\n\n**Ambiguity.** \"Shellable\" for a bounded graded poset presumably means that the order complex $\\Delta((\\varnothing,Z))$ of the open interval, equivalently of the whole interval, is a shellable simplicial complex. The paper does not specify whether it means CL-shellability or EL-shellability. The inheritance to subintervals holds for CL- and EL-shellability but not for plain shellability of the order complex. The paper's remark therefore suggests the lexicographic (CL/EL) notion, or the recursive-coatom-ordering notion used for hooks, which is equivalent to CL. This should be confirmed in the source.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30789 (open, 2026-11-15): Open problem (preregistration): refute Ryan Bansal Conjecture 6.11 / Conjecture C (arXiv:2611.02210): zigzag lower intervals need not be shellable"
+]
+},
+{
+"id": "2611.02210-02",
+"arxiv": "2611.02210",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "A Quasisymmetric Analogue of the Bruhat Order",
+"label": "conj:zigzag-shellable",
+"posed_by": "Shellability",
+"statement": "Setting (following Nadeau–Tewari and Nadeau–Spink–Tewari). An indexed binary forest $F$ is a finite set of binary trees whose leaves are identified with positive integers (all but finitely many leaves are trivial). Indexed forests are in bijection with their codes $\\mathbf{c}(F)=(c_1,c_2,\\dots)$, sequences of nonnegative integers with finite support. $\\varnothing$ is the empty forest (code $0$). To each $F$ one attaches the forest polynomial $P_F\\in\\mathbb{Z}[x_1,x_2,\\dots]$; these form a basis of the quasisymmetric-divided-difference theory of Nadeau–Tewari. Forest polynomials satisfy a multiplicity-free Monk rule: for every $i$, the product of $P_F$ with the degree-one forest polynomial $P_{\\{i\\}}=x_1+\\dots+x_i$ is a $0/1$ combination of forest polynomials $P_G$ with $|G|=|F|+1$. **Quasisymmetric Bruhat order:** declare $F\\lessdot G$ (a Monk cover) if $P_G$ appears in $P_F\\cdot P_{\\{i\\}}$ for some $i$, and let $\\le$ be the transitive-reflexive closure. This is a graded poset ranked by the number of internal vertices (= $\\sum_j c_j$). A forest $Z$ is a zigzag forest if, after deleting trailing zeros, its code is $(a_1,\\dots,a_k)$ with all $a_j>0$ (or $Z=\\varnothing$). A finite bounded poset interval $[\\hat0,\\hat1]$ is called shellable if its order complex (simplicial complex of chains; equivalently, of the open interval $(\\hat0,\\hat1)$) is shellable.\n\n**Conjecture.** For every zigzag forest $Z$, the principal lower interval $[\\varnothing,Z]$ is shellable. Consequently (via the paper's reduction: every $F$ lies below a zigzag $Z(F)$, and intervals of shellable intervals are shellable), for every indexed forest $F$ the interval $[\\varnothing,F]$ is shellable.\n\nNote: the exact form of the Monk rule (which multipliers $P_{\\{i\\}}$, and the combinatorial description of the covers) is taken from the paper/its references and is not reproduced in the provided excerpt; the \"shellable\" notion is presumably shellability of the order complex (the paper checks orderings of maximal chains), not necessarily EL/CL-shellability.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30789 (open, 2026-11-15): Open problem (preregistration): refute Ryan Bansal Conjecture 6.11 / Conjecture C (arXiv:2611.02210): zigzag lower intervals need not be shellable"
+]
+}
+]

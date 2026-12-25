@@ -1,0 +1,389 @@
+[
+{
+"id": "2608.01442-01",
+"arxiv": "2608.01442",
+"date": "2026-08-02",
+"subject": "math.CO",
+"paper": "Binary X-rays of doubly stochastic matrices",
+"label": "conj:binary",
+"posed_by": "Conjecture 4.2",
+"statement": "Let $n\\ge 1$ and $S_n$ the symmetric group on $[n]=\\{1,\\dots,n\\}$. For $\\sigma\\in S_n$, its S-vector is $s(\\sigma)=(\\sigma(1)-1,\\sigma(2)-2,\\dots,\\sigma(n)-n)$ (the sign convention $i-\\sigma(i)$ gives an equivalent statement, by passing to $\\sigma^{-1}$). Its X-ray is $x(\\sigma)=(x_d)_{d=-n+1}^{n-1}\\in\\mathbb{N}^{2n-1}$ with $x_d=\\#\\{i\\in[n]: \\sigma(i)-i=d\\}$; equivalently, $x_d$ is the sum of the entries of the permutation matrix $A_\\sigma$ on the diagonal $\\{(i,j): i-j=d\\}$ (up to the orientation convention). So $x(\\sigma)$ is the frequency vector of $s(\\sigma)$.\nA score vector is a vector $s=(s_1,\\dots,s_n)\\in\\mathbb{Z}^n$ with $\\sum_{i=1}^n s_i=0$ and $\\left|\\sum_{i\\in I}s_i\\right|\\le |I|(n-|I|)$ for every $I\\subseteq[n]$ (the permutohedral constraints). These are exactly the score vectors (wins minus losses) of round-robin tournaments on $n$ players where draws are allowed. The frequency vector of $s$ is $f(s)=(f_d)_{d=-n+1}^{n-1}$ with $f_d=\\#\\{i: s_i=d\\}$.\nConjecture: if a score vector $s$ has pairwise distinct entries, so that $f(s)\\in\\{0,1\\}^{2n-1}$, then there is a permutation $\\sigma\\in S_n$ with $x(\\sigma)=f(s)$. Equivalently, there is a $\\sigma$ whose displacement multiset $\\{\\sigma(i)-i\\}$ equals the set $\\{s_1,\\dots,s_n\\}$.\n(The paper under triage proves the relaxation in which $\\sigma$ is replaced by a doubly stochastic matrix. The general, non-binary version is false, e.g. $(-2,-2,-2,2,2,2)$, and deciding it is NP-complete.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2608.01442-02",
+"arxiv": "2608.01442",
+"date": "2026-08-02",
+"subject": "math.CO",
+"paper": "Binary X-rays of doubly stochastic matrices",
+"label": "conj:ds-to-perm",
+"posed_by": "Conjecture 17",
+"statement": "For an $n\\times n$ real matrix $A=(a_{i,j})_{1\\le i,j\\le n}$ define its X-ray as the vector $x=(x_{-n+1},\\dots,x_{n-1})\\in\\mathbb{R}^{2n-1}$ with $x_d=\\sum_{j-i=d} a_{i,j}$ (sums along the $2n-1$ diagonals; using anti-diagonals $i+j$ instead gives an equivalent statement, since reversing the column order preserves both permutation matrices and doubly stochastic matrices). A matrix is doubly stochastic if it has nonnegative real entries and every row and column sums to $1$. A vector is binary if every entry is in $\\{0,1\\}$.\n\nConjecture (Nordh 2017, Conj. 17): Let $n\\ge 1$ and let $x\\in\\{0,1\\}^{2n-1}$. If $x$ is the X-ray of some $n\\times n$ doubly stochastic matrix, then $x$ is the X-ray of some $n\\times n$ permutation matrix.\n\n(Context: by the paper's main theorem, binary $x$ with $\\sum_d x_d=n$ satisfying the known necessary linear conditions $D_k,U_k$, $1\\le k\\le n-1$, are exactly the X-rays of doubly stochastic matrices; hence this conjecture is equivalent to the conjecture of Bebeacua–Mansour–Postnikov–Severini that these necessary conditions are sufficient for a binary sequence to be the X-ray of a permutation.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2608.00323-01",
+"arxiv": "2608.00323",
+"date": "2026-07-31",
+"subject": "math.CO",
+"paper": "On a conjecture of Han and Xiong for fractional Gaussian binomial coefficients",
+"label": "conj:HX",
+"posed_by": "Han–Xiong",
+"statement": "Let $(x;q)_k=\\prod_{i=0}^{k-1}(1-xq^i)$. For a positive rational $r=a/b$ in lowest terms and an integer $k\\ge 0$, define\n$$G_{r,k}(q)=\\frac{(q^{r+1};q)_k}{(q;q)_k},$$\na formal power series in $q^{1/b}$ with integer coefficients. Its integer trace $\\mathcal T_{r,k}(q)=\\operatorname{Tr}_{\\mathbb Z}(G_{r,k})\\in\\mathbb Z[[q]]$ is obtained by deleting every monomial whose exponent is not an integer. Equivalently, by the $q$-binomial theorem $(z;q)_k=\\sum_{s=0}^k(-1)^s q^{\\binom s2}\\begin{bmatrix}k\\\\s\\end{bmatrix}_q z^s$ with $z=q^{r+1}$, the trace is\n$$\\mathcal T_{r,k}(q)=\\frac{1}{(q;q)_k}\\sum_{\\substack{0\\le s\\le k\\\\ b\\mid s}}(-1)^s q^{\\binom s2+s(r+1)}\\begin{bmatrix}k\\\\s\\end{bmatrix}_q .$$\nFor $F,G\\in\\mathbb Q[[q]]$, write $F\\succeq_q G$ when $[q^n](F-G)\\ge 0$ for every $n\\ge 0$.\n\nConjecture (Han–Xiong, Conj. 2.2): for every positive rational $r$ and every integer $k\\ge 1$, $\\mathcal T_{1/2,k}(q)\\succeq_q \\mathcal T_{r,k}(q)$.\n\nStatus (Ono, 2026): proved for all $r\\ge 1/2$. In general the conjecture reduces to $r=1/(2m)$ with $m\\ge 2$, and for each fixed $k$ only finitely many of these cases are nontrivial. It has been verified by computer for every $r$ and every $k\\le 200$. What remains open is the case $r=1/(2m)$ for $k>200$.",
+"named_on_github": [
+"jsboige/CoursIA issue 29846 (closed, 2026-12-01): [Epic #29842 - Pli 1] la carte : 77 dépôts AxiomMath et 10 dépôts lab-sigma"
+],
+"trackers": [
+"VibeMathed: The Han-Xiong Integer Trace Conjecture (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2607.27452-02",
+"arxiv": "2607.27452",
+"date": "2026-07-29",
+"subject": "math.CO",
+"paper": "Counterexamples, Spectral Obstructions, and Deletion Stability for WOW-284",
+"label": "conj:edge-deletion",
+"posed_by": "conjectured",
+"statement": "All graphs are finite and simple. For a connected graph $G$, let $D=D(G)$ be its distance matrix and $\\lambda_{\\min}(D)$ its least eigenvalue. For a vertex $x$, the dual degree is $d^*(x)=\\frac{1}{\\deg x}\\sum_{y\\sim x}\\deg y$ (the average degree of the neighbours of $x$), and $\\delta^*(G)=\\min_x d^*(x)$. Set $\\Phi(G)=\\delta^*(G)+\\lambda_{\\min}(D(G))$. A *strict counterexample* (to the Graffiti conjecture WOW-284) is a connected graph of order $\\ge 3$ and girth $\\ge 5$ with $\\Phi(G)>0$.\n\nConjecture. Let $G$ be a connected $6$-regular graph of girth exactly $5$ and diameter $3$ with $\\Phi(G)>0$. Then for every pair of distinct vertices $u,v$ of $G$, the induced subgraph $G-\\{u,v\\}$ is a strict counterexample if and only if $u\\sim v$.\n\n(Implicit convention: if $G-\\{u,v\\}$ is disconnected it is not a strict counterexample. It has girth $\\ge5$ automatically. The paper shows that such $G$ have at most 50 vertices. The only known examples are a 40-vertex graph $R$ and a 42-vertex graph $X_{42}$, both induced subgraphs of the Hoffman–Singleton graph, and for both of them the statement was verified by computer.)",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 4557 (open, 2026-07-22): Formalise WOW-284 as a solved conjecture",
+"SamPetkov/wow284 PR 49 (merged, 2026-11-14): Publish the revised WOW-284 manuscript and arXiv package",
+"SamPetkov/wow284 PR 48 (closed, 2026-07-31): Add arXiv links to the WOW-284 website"
+],
+"trackers": [
+"VibeMathed: Written on the Wall II, Conjecture 284 (resolved) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2607.26271-01",
+"arxiv": "2607.26271",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Sharp bounds for the fractional chromatic number of high-girth $d$-degenerate graphs",
+"label": "conj:MS",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph $G$ is $d$-degenerate if every subgraph of $G$ has a vertex of degree at most $d$. The fractional chromatic number is $\\chi_f(G)=\\min\\{\\sum_{I\\in\\mathcal I(G)} x_I : x\\ge 0,\\ \\sum_{I\\ni v} x_I\\ge 1\\ \\forall v\\in V(G)\\}$, where $\\mathcal I(G)$ is the family of independent sets of $G$. Logarithms are natural.\n\nConjecture (Martinsson–Steiner, Conjecture 5.2):\n(i) (Upper bound) There is a function $\\varepsilon(d)\\to 0$ as $d\\to\\infty$ such that every triangle-free $d$-degenerate graph $G$ satisfies $\\chi_f(G)\\le (1+\\varepsilon(d))\\,\\frac{d}{\\log d}$.\n(ii) (Lower bound) For every sufficiently large $d$ there is a triangle-free $d$-degenerate graph $G$ with $\\chi_f(G)\\ge (1-\\varepsilon(d))\\,\\frac{d}{\\log d}$, where $\\varepsilon(d)\\to 0$.\n\nStatus in the source paper (Allen–Dhawan–Noel, 2026): part (ii) is proved, even in the stronger form with girth $\\ge g$ for any fixed $g\\ge 4$. Part (i) is proved only under the extra hypothesis girth $\\ge 5$ (no $C_3$ and no $C_4$). What remains open is part (i) for triangle-free graphs that may contain 4-cycles. Previously known: $\\chi_f(G)\\le (4+o(1))\\,d/\\log d$ (Martinsson–Steiner).",
+"named_on_github": [
+"tomato414941/truth-mines PR 513 (merged, 2026-12-16): Color degenerate graphs of large fixed girth up to superexponential order"
+],
+"trackers": [
+"VibeMathed: Martinsson-Steiner Conjecture on Fractional Chromatic Number (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2607.17547-01",
+"arxiv": "2607.17547",
+"date": "2026-07-20",
+"subject": "math.CO",
+"paper": "Latin Squares whose transversals intersect in unusual ways",
+"label": "cj:main",
+"posed_by": null,
+"statement": "A latin square $L$ of order $n$ over a symbol set $S$ with $|S|=n$ is an $n\\times n$ array in which each symbol occurs exactly once in each row and each column. An entry of $L$ is a triple $(r,c,s)$ such that $s$ is the symbol in cell $(r,c)$. A transversal of $L$ is a set of $n$ entries containing exactly one entry from each row, one from each column, and one with each symbol. Two transversals are disjoint if they share no entry. An entry is pinned if $L$ has at least one transversal and the entry lies in every transversal of $L$.\n\nConjecture (Ghafari–Wanless). For every even integer $n\\ge 28$ there exists a latin square $L$ of order $n$ such that (i) $L$ has at least one transversal, and no two transversals of $L$ are disjoint (every pair of transversals shares at least one entry); and (ii) $L$ has no pinned entry, i.e. for every entry $e$ of $L$ there is a transversal that avoids $e$.\n\nStatus according to the paper: proved for $n=28$ and for all even $n$ with $32\\le n\\le 10\\,000$. The authors' construction does not work for $n=30$. For even $n>10\\,000$ they prove that their squares have no two disjoint transversals, but they cannot show that no entry is pinned. So the open cases are $n=30$ and every even $n>10\\,000$. The abstract also states a stronger, construction-specific version: in the authors' own squares (for even $n\\ge 28$, $n\\ne 30$) no entry is common to all transversals. Even orders below 28 are not part of the conjecture.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 142107 (merged, 2026-11-30): arxiv-2607.17547",
+"lefttosolve2/open-math-agents PR 53903 (merged, 2026-11-29): arxiv-2607.17547",
+"lefttosolve2/open-math-agents PR 50148 (merged, 2026-11-29): arxiv-2607.17547",
+"lefttosolve2/open-math-agents issue 114919 (closed, 2026-11-29): Review: arxiv-2607.17547 \\u2014 main is a result already proved in the source/literature (split from #111377)",
+"lefttosolve2/open-math-agents issue 111377 (closed, 2026-11-29): Review: 80 arXiv rows whose main is the paper's own announced result (batch 5 of #111111)",
+"the-omega-institute/trureturing PR 13771 (merged, 2026-10-06): Prove Latinness of the literal H family for every integer K ≥ 9"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Latin Squares whose transversals intersect in unusual ways (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/53903"
+]
+},
+{
+"id": "2607.12597-01",
+"arxiv": "2607.12597",
+"date": "2026-07-14",
+"subject": "math.CO",
+"paper": "Alternating Extremes in Graceful Labelings of Full Binary Trees and Spider Trees",
+"label": "conj:pinned-spine",
+"posed_by": "Pinned-spine conjecture for FBTs",
+"statement": "A full binary tree (FBT) is a finite rooted tree in which every vertex has either 0 or exactly 2 children; hence $n=|V(T)|$ is odd. (Rooted trees are taken up to rooted isomorphism; the left/right order of children is irrelevant.) A graceful labeling of a tree $T$ on $n$ vertices is a bijection $f:V(T)\\to\\{0,1,\\dots,n-1\\}$ such that the edge differences $|f(u)-f(v)|$, $uv\\in E(T)$, are exactly $\\{1,\\dots,n-1\\}$.\n\nLet $v_0v_1\\cdots v_\\ell$ be a root-to-leaf path of maximum length $\\ell$ (i.e. $\\ell$ is the depth of $T$), with $v_0$ the root. Its alternating extreme spine assignment is $s(v_i)=i/2$ for even $i$ and $s(v_i)=n-1-(i-1)/2$ for odd $i$, so the labels along the path are $0,n-1,1,n-2,2,\\dots$, truncated after $\\ell+1$ terms.\n\nConjecture: Every FBT $T$ on $n$ vertices has a graceful labeling $f$ together with some longest root-to-leaf path $v_0\\cdots v_\\ell$ ($v_0$ the root) such that $f(v_i)=s(v_i)$ for all $0\\le i\\le \\ell$.\n\n(Consequence: the spine uses the differences $\\{n-\\ell,\\dots,n-1\\}$, and the off-spine vertices must take the middle labels $\\{\\lceil(\\ell+1)/2\\rceil,\\dots,n-1-\\lfloor(\\ell+1)/2\\rfloor\\}$ and realize the differences $\\{1,\\dots,n-\\ell-1\\}$.) The authors prove it for comb FBTs and verify it computationally for all FBTs with $n\\le 23$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 114914 (open, 2026-11-29): Review: arxiv-2607.12597 \\u2014 main is a result already proved in the source/literature (split from #111377)",
+"lefttosolve2/open-math-agents PR 266205 (merged, 2026-12-12): arxiv-2607.12597",
+"lefttosolve2/open-math-agents PR 209233 (merged, 2026-12-06): arxiv-2607.12597",
+"lefttosolve2/open-math-agents PR 165217 (closed, 2026-12-01): arxiv-2607.12597",
+"lefttosolve2/open-math-agents PR 105043 (merged, 2026-11-29): arxiv-2607.12597",
+"lefttosolve2/open-math-agents PR 54639 (merged, 2026-11-29): arxiv-2607.12597"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Alternating Extremes in Graceful Labelings of Full Binary Trees and Spider Trees (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/55966"
+]
+},
+{
+"id": "2607.19412-01",
+"arxiv": "2607.19412",
+"date": "2026-07-13",
+"subject": "math.CO",
+"paper": "A correction to the Zero Forcing Number of the Generalized Petersen Graphs $P(n,3)$",
+"label": "conj:main",
+"posed_by": null,
+"statement": "For $n \\ge 7$, the generalized Petersen graph $P(n,3)$ is the simple 3-regular graph with vertex set $\\{u_0,\\dots,u_{n-1}, v_0,\\dots,v_{n-1}\\}$ (indices mod $n$) and edges $u_iu_{i+1}$ (outer cycle), $u_iv_i$ (spokes) and $v_iv_{i+3}$ (inner edges), for all $i \\in \\mathbb{Z}_n$. Zero forcing: start with a set $S$ of black vertices, all others white. Color-change rule: if a black vertex has exactly one white neighbor, that neighbor turns black. $S$ is a zero forcing set if repeatedly applying the rule eventually makes every vertex black. The zero forcing number $Z(G)$ is the minimum size of a zero forcing set.\n\nConjecture: $Z(P(n,3)) = 8$ for every integer $n \\ge 13$.\n\nKnown (from the paper): $Z(P(n,3)) \\le 8$ for all $n \\ge 9$, via an explicit forcing set. Exhaustive search gives $Z(P(n,3))=8$ for $13\\le n\\le 20$ (and $Z=7$ for $n=11,12$). So the open part is the lower bound: for every $n \\ge 21$, no 7-vertex set is a zero forcing set of $P(n,3)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 299148 (open, 2026-12-15): [batch] 24 files: AlspachConjecture.alspach_conjecture.variants.even.R2.H1, arxiv-2607.19412, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R3.H2.R1.",
+"lefttosolve2/open-math-agents PR 52566 (merged, 2026-11-29): arxiv-2607.19412",
+"lefttosolve2/open-math-agents PR 55621 (merged, 2026-11-29): arxiv-2607.19412",
+"the-omega-institute/trureturing PR 18894 (merged, 2026-10-18): Formalize buffered deletion and compression to 108 columns in P(n,4)",
+"the-omega-institute/trureturing issue 16918 (open, 2026-10-14): Prospective content: full k=4 Petersen zero forcing and buffered compression"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: A correction to the Zero Forcing Number of the Generalized Petersen Graphs $P(n,3)$ (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/55621",
+"Left to Solve, settled elsewhere: Proved: Z(P(n,3)) = 8 for all n >= 13 (Krishnan's Conjecture 5). https://arxiv.org/abs/2610.24059"
+]
+},
+{
+"id": "2607.08366-01",
+"arxiv": "2607.08366",
+"date": "2026-07-09",
+"subject": "math.CO",
+"paper": "Minimum modulus for the unique multiset-sum problem",
+"label": "conj:global",
+"posed_by": null,
+"statement": "Fix $n\\ge 2$ and $N\\ge 1$. A set $A=\\{a_0,\\dots,a_{n-1}\\}\\subseteq \\mathbb{Z}_N$ of $n$ distinct residues is called \\emph{valid mod $N$} if, with $p:=\\sum_{i=0}^{n-1} a_i \\pmod N$, the only multiset of size exactly $n$ with elements from $A$ (i.e. the only vector $(c_0,\\dots,c_{n-1})\\in\\mathbb{Z}_{\\ge 0}^n$ with $\\sum_i c_i=n$) satisfying $\\sum_i c_i a_i\\equiv p \\pmod N$ is $c=(1,1,\\dots,1)$. It is known (main theorem of the paper) that the set $\\{2^k-1:0\\le k\\le n-1\\}$ is valid mod $N$ iff... more precisely its least valid modulus is $2^n-2^{\\lfloor\\log_2 n\\rfloor}$. \\textbf{Conjecture:} for every $n\\ge 2$ and every $N<2^n-2^{\\lfloor \\log_2 n\\rfloor}$, no $n$-element subset of $\\mathbb{Z}_N$ is valid mod $N$. (Equivalently, the minimum over all $n$-sets $A$ of the least modulus at which $A$ is valid equals $2^n-2^{\\lfloor\\log_2 n\\rfloor}$.) Remark: whether validity is monotone in $N$ is irrelevant here, since the claim is for all $N$ below the bound. Elementary observations: validity is invariant under translation $A\\mapsto A+t$ and dilation by units of $\\mathbb{Z}_N$; with $a_0=0$, validity requires the $2^{n-1}$ subset sums of $\\{a_1,\\dots,a_{n-1}\\}$ to be distinct mod $N$, so $N\\ge 2^{n-1}$ always.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 285856 (open, 2026-12-13): Arxiv.2607.08366.min_modulus.R2.H2.R3.H1",
+"lefttosolve2/open-math-agents PR 190900 (open, 2026-12-04): Proof of Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.R1.H1",
+"lefttosolve2/open-math-agents PR 191412 (open, 2026-12-04): proof: Arxiv.2607.08366.min_modulus.R2.H2.R1.H3.R1.H2",
+"lefttosolve2/open-math-agents PR 289948 (open, 2026-12-14): [batch] 7 files: Arxiv.2607.08366.min_modulus.R2.H2.R1.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H1.R2.H2.R1.H1.R1.H2.R1.H2.R2.H3.R1",
+"lefttosolve2/open-math-agents PR 289671 (open, 2026-12-14): [batch] 4 files: Arxiv.2607.08366.min_modulus.R1.H1.R2.H1.R3, Erdos470.erdos_470.variants.odd_weird_10_pow_21.R1.H1.R2.H3.R1.H4.R2.H3.R2.H3.R1.H2.R1.H2.R1.H1.R1",
+"ndesmo/leaning issue 23 (open, 2026-11-25): P3: Minimum modulus for valid residue sets (Fonollosa)"
+],
+"trackers": [
+"qed.bot: Minimum modulus for the unique multiset-sum problem https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2607.08366/MinModulus.lean"
+]
+},
+{
+"id": "2607.00934-01",
+"arxiv": "2607.00934",
+"date": "2026-07-01",
+"subject": "math.CO",
+"paper": "On the Extended 1-2-3 Conjecture of Pilz",
+"label": "pilz_conj",
+"posed_by": null,
+"statement": "Let $\\mathbb N=\\{1,2,3,\\dots\\}$. For a finite set $A\\subseteq\\mathbb N$ and $k\\in\\mathbb N$ let $k\\cdot A=\\{ka : a\\in A\\}$, and let $\\Delta$ denote symmetric difference. Equivalently, $A\\ast[n]:=A\\,\\Delta\\,(2\\cdot A)\\,\\Delta\\cdots\\Delta\\,(n\\cdot A)$ is the set of $x\\in\\mathbb N$ for which the number of pairs $(a,k)\\in A\\times\\{1,\\dots,n\\}$ with $ak=x$ is odd.\n\nConjecture (Pilz; Huang–Ke–Pilz, \"Extended 1-2-3 Conjecture\"): for every finite **nonempty** $A\\subseteq\\mathbb N$ and every $n\\in\\mathbb N$,\n$$|A\\,\\Delta\\,(2\\cdot A)\\,\\Delta\\cdots\\Delta\\,(n\\cdot A)|\\ge n.$$\n(The source writes \"A finite\" without saying nonempty; for $A=\\emptyset$ the left side is 0, so nonemptiness must be assumed, as in the paper's Theorem.)\n\nEquivalent algebraic form: in the polynomial ring $\\mathbb F_2[x_p : p \\text{ prime}]$ identify $m=\\prod p^{e_p}$ with the monomial $\\prod x_p^{e_p}$. With $g_n=\\sum_{k=1}^n x^{(k)}$, the conjecture says every nonzero multiple $f\\cdot g_n$ has at least $n$ monomials (wlog only variables for primes $\\le n$ matter).\n\nKnown status: true for $n\\le 6$ (Pilz 1992), true for $A=[k]$ (Huang–Ke–Pilz; Pach–Szabó), and true for all $n\\ge N=2(3^{80}-321)\\approx 3\\cdot10^{38}$ (Holdridge–Pach, this paper). Open for $7\\le n< N$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 7911 (open, 2026-11-11): Add Pilz's Extended 1-2-3 Conjecture (solved, Lean 4 proof) and the 4/3 density bound (arXiv:2607.00934)",
+"google-deepmind/formal-conjectures PR 7912 (closed, 2026-11-11): feat(Arxiv/2607.00934): Pilz's Extended 1-2-3 Conjecture and the 4/3 density bound",
+"bguanmath/ArXiv_MathNT issue 332 (open, 2026-07-02): Latest Papers - July 03, 2026"
+],
+"trackers": [
+"VibeMathed: Pilz's Extended 1-2-3 Conjecture (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2607.00212-01",
+"arxiv": "2607.00212",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "Strong Majority Edge-Coloring",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. It need not be connected; isolated vertices are irrelevant. For an edge $e=uv$, let $N_E(e)=\\{f\\in E(G): |f\\cap\\{u,v\\}|=1\\}$ be the set of edges adjacent to $e$, so $|N_E(e)|=d(u)+d(v)-2$. An edge-coloring $c:E(G)\\to C$ is a *strong majority edge-coloring* if for every edge $e=uv$ and every color $i\\in C$,\n$$|\\{f\\in N_E(e): c(f)=i\\}|\\le \\tfrac{d(u)+d(v)}{2}-1,$$\ni.e., at most half of the edges adjacent to $e$ receive color $i$. Let $\\mathrm{Maj}'(G)$ be the least $|C|$ for which such a coloring exists. $G$ is *admissible* if it has no path $xyz$ with $d(x)=1$ and $d(y)=2$; equivalently, it has no pendant path of length two. This is exactly the condition for $\\mathrm{Maj}'(G)$ to be finite.\n\nThe statement does not say how to treat a component that is a single edge $K_2$. For such an edge $N_E(e)=\\emptyset$ and the bound is $0$, so the condition holds vacuously. This does not affect the conjecture.\n\n**Conjecture (Kalinowski–Kamyczura–Pilśniak–Woźniak).** Every admissible graph $G$ satisfies $\\mathrm{Maj}'(G)\\le 4$.\n\nKnown results: $\\mathrm{Maj}'(G)\\le 8$ (KKPW). This paper proves $\\mathrm{Maj}'(G)\\le 5$ for every admissible graph, and $\\mathrm{Maj}'(G)\\le 4$ when $G$ has no vertices of degree 2 or 4, in particular when $\\delta(G)\\ge5$. The bound 4 is tight, e.g. for $K_{1,4}$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26537 (open, 2026-11-04): Research unit: Kalinowski–Kamyczura–Pilśniak–Woźniak Conjecture 14, all admissible graphs / four colours"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2607.00212-02",
+"arxiv": "2607.00212",
+"date": "2026-06-30",
+"subject": "math.CO",
+"paper": "Strong Majority Edge-Coloring",
+"label": "conj:eulerian",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. Two distinct edges are \\emph{adjacent} if they share an endpoint; for an edge $e=uv$ let $N_E(e)$ be the set of edges adjacent to $e$, so $|N_E(e)| = d(u)+d(v)-2$. An edge-coloring $c:E(G)\\to[k]$ (not necessarily proper) is a \\emph{strong majority edge-coloring} if for every edge $e$ and every color $i\\in[k]$,\n$$|\\{f\\in N_E(e): c(f)=i\\}| \\le \\tfrac12 |N_E(e)|.$$\nLet $\\mathrm{Maj}'(G)$ be the least $k$ for which such a coloring exists (it exists iff $G$ has no pendant path of length two). A graph is \\emph{Eulerian} if it is connected and every vertex has even degree (the conjecture is invariant under taking disjoint unions of components, so connectivity is immaterial; the paper works with simple graphs, and the multigraph case is not addressed).\n\n\\textbf{Conjecture.} Every Eulerian graph $G$ satisfies $\\mathrm{Maj}'(G)\\le 3$.\n\nKnown: tight for odd cycles ($\\mathrm{Maj}'(C_{2k+1})=3$); true whenever $3\\mid |E(G)|$ (color an Euler tour periodically $1,2,3,1,2,3,\\dots$). For general admissible graphs the authors prove $\\mathrm{Maj}'\\le 5$ and there are graphs (e.g. subdivided snarks, not Eulerian) needing 4 colors.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26537 (open, 2026-11-04): Research unit: Kalinowski–Kamyczura–Pilśniak–Woźniak Conjecture 14, all admissible graphs / four colours"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.24685-02",
+"arxiv": "2606.24685",
+"date": "2026-06-23",
+"subject": "math.CO",
+"paper": "Reconfiguration of Nowhere-zero Flows",
+"label": "conjA",
+"posed_by": null,
+"statement": "Let $G$ be a finite graph (the source does not say explicitly whether parallel edges or loops are allowed; flow papers usually allow multigraphs, and the answer may depend on this, so it is an ambiguity). Fix a reference orientation $D$ of $G$. For an abelian group $A$, an $A$-flow is a map $f:E(G)\\to A\\setminus\\{0\\}$ satisfying Kirchhoff's law at every vertex with respect to $D$ (nowhere-zero). For an integer $k\\ge 1$, a (nowhere-zero) $k$-flow is an integer flow $f:E(G)\\to\\mathbb Z$ with $0<|f(e)|<k$ for every $e$. Two flows $f',f''$ of the same kind are adjacent if there is a cycle $C$ of $G$ with $f'(e)=f''(e)$ for every $e\\notin E(C)$. Equivalently, $f'-f''$ is a (possibly zero) flow supported on a single cycle, i.e. a constant multiple of the signed characteristic vector of $C$. $\\mathcal F(G,A)$ (resp. $\\mathcal F(G,k)$) is the graph whose vertices are the $A$-flows (resp. $k$-flows) of $G$, with edges given by this adjacency. By convention, the empty graph counts as connected.\n\nConjecture (Esperet et al.): for every graph $G$ and every positive integer $k$, $\\mathcal F(G,k)$ is connected if and only if $\\mathcal F(G,\\mathbb Z_k)$ is connected.\n\n(The direction \"$\\mathcal F(G,k)$ connected $\\Rightarrow$ $\\mathcal F(G,\\mathbb Z_k)$ connected\" is easy: reduction mod $k$ sends walks to walks, and by Tutte every $\\mathbb Z_k$-flow lifts to a $k$-flow. The open direction is the converse.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 182770 (open, 2026-12-02): Review: arxiv-2606.24685 — states only the even case (k even, |A| even), which the paper proves itself (Theorems 4.2, 4.3); the paper's Conjecture 4.1 is k ≥ 4 ",
+"lefttosolve2/open-math-agents PR 227490 (open, 2026-12-08): [batch] 30 files: AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1.R1.H2, arxiv-2511.20805, arxiv-2606.24685, Arxiv.2607.05739.tan_arctan_sum_not_",
+"lefttosolve2/open-math-agents PR 130917 (merged, 2026-11-30): arxiv-2606.24685",
+"lefttosolve2/open-math-agents PR 205249 (merged, 2026-12-06): [batch] 8 files: shorter proofs for Erdos494, Erdos642, TotalColoringConjecture, arxiv-2606, mo-155224 and 3 more",
+"lefttosolve2/open-math-agents PR 225235 (closed, 2026-12-07): [batch] 17 files: ComplexityTheory.NP_ne_coNP.R1.H1.R1.H2, Erdos101.erdos_101.R3.H2.R1.H2.R2.H2.R1.H3.R1.H2.R1.H2, Erdos19.erdos_19.R1.H1.R1.H2.R1.H1.R1.H4.R1.H",
+"lefttosolve2/open-math-agents PR 198068 (merged, 2026-12-05): [batch] 56 files: AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H3.R1.H2, AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H4"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Reconfiguration of Nowhere-zero Flows (2026-12-02) https://github.com/lefttosolve2/open-math-agents/pull/130917"
+]
+},
+{
+"id": "2606.21532-01",
+"arxiv": "2606.21532",
+"date": "2026-06-19",
+"subject": "math.CO",
+"paper": "Relating tournaments and permutations with xrays",
+"label": "conj:bebeacua",
+"posed_by": null,
+"statement": "Let $n\\ge 1$ and $Z_n=\\{0,1,\\dots,n-1\\}$. For a permutation $\\phi$ of $Z_n$, its characteristic multiset is $C(\\phi)=\\{\\,i+\\phi(i): i\\in Z_n\\,\\}$, a multiset of $n$ values in $\\{0,\\dots,2n-2\\}$. The xray of $\\phi$ is the vector of antidiagonal sums of its permutation matrix, i.e. $(x_0,\\dots,x_{2n-2})$ with $x_k=\\#\\{i: i+\\phi(i)=k\\}$. The xray is binary when all $x_k\\in\\{0,1\\}$, i.e. when the $n$ values $i+\\phi(i)$ are pairwise distinct. Let $\\overline{\\mathfrak{C}}_n$ be the set of $n$-element subsets $A\\subseteq\\{0,\\dots,2n-2\\}$ such that $A=\\{i+\\phi(i)\\}$ for some permutation $\\phi$ of $Z_n$ with pairwise distinct sums $i+\\phi(i)$. Equivalently, it is the set of distinct binary xrays of permutations of $Z_n$. A tournament on $Z_n$ is an orientation of the complete graph $K_n$. Its score sequence is the nondecreasing sequence of out-degrees. Let $\\mathfrak{S}_n$ be the set of score sequences of tournaments on $n$ vertices; by Landau's theorem these are the nondecreasing integer sequences $s_1\\le\\dots\\le s_n$ with $\\sum_{i\\le k}s_i\\ge\\binom{k}{2}$ for all $k$ and equality at $k=n$ (OEIS A000571: $1,1,2,4,9,22,59,167,490,\\dots$). Conjecture (Bebeacua, Mansour, Postnikov, Severini, 2005): for every positive integer $n$, $|\\overline{\\mathfrak{C}}_n|=|\\mathfrak{S}_n|$. The inequality $|\\overline{\\mathfrak{C}}_n|\\le|\\mathfrak{S}_n|$ is known, and equality has been checked numerically at least up to $n=12$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?",
+"lefttosolve2/open-math-agents issue 104189 (open, 2026-11-29): Review: arxiv-2606.21532, arxiv-2201.04225, arxiv-2410.20498 — targets are results the source papers prove (Thm 1.4, Prop 2.1, Prop 3)",
+"lefttosolve2/open-math-agents issue 161785 (open, 2026-11-30): Review: arxiv-2606.21532 — statement is the source paper's own proved result, not its open question",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 266238 (merged, 2026-12-12): arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 102487 (merged, 2026-11-29): arxiv-2606.21532"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Relating tournaments and permutations with xrays (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/58898",
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.21532-03",
+"arxiv": "2606.21532",
+"date": "2026-06-19",
+"subject": "math.CO",
+"paper": "Relating tournaments and permutations with xrays",
+"label": "conj:D4Conj",
+"posed_by": null,
+"statement": "**Xrays.** Let $m\\ge1$ and let $\\phi\\in S_m$ be a permutation of $Z_m=\\{0,\\dots,m-1\\}$ (indexed from 0). The xray of $\\phi$ is the vector $x(\\phi)=(x_0,\\dots,x_{2m-2})$, where $x_d=\\#\\{i\\in Z_m : i+\\phi(i)=d\\}$. That is, $x_d$ is the sum of the $d$-th antidiagonal of the permutation matrix. Equivalently, it is encoded as the multiset $c(\\phi)=\\{\\,i+\\phi(i): i\\in Z_m\\,\\}$, written as a nondecreasing sequence. The notation $(a:r)$ means that the value $a$ is repeated $r$ times. Let $\\mathfrak C_m$ be the set of **distinct** xrays realized by permutations in $S_m$: xrays are counted, not permutations. The *shape* of an xray is the partition of $m$ formed by the multiplicities of its distinct values. Let $\\mathfrak C(2^n)$ be the set of xrays of permutations in $S_{2n}$ in which every antidiagonal has sum $0$ or $2$, that is, $c(\\phi)=(c_0:2)(c_1:2)\\cdots(c_{n-1}:2)$ with $c_0<c_1<\\dots<c_{n-1}$.\n\n**Score sequences of $k$-tournaments.** Let $\\mathfrak S^k_n$ be the set of nondecreasing integer sequences $s=(s_0,\\dots,s_{n-1})$ with $s_0\\ge0$ satisfying the Landau-type conditions $\\sum_{i=0}^{t-1}s_i\\ge k\\binom t2$ for $t=1,\\dots,n$, with equality at $t=n$. Let $\\mathfrak S^k(1^n)$ be the subset of strictly increasing sequences.\n\n**Conjecture** (Bebeacua–Mansour–Postnikov–Severini 2005, in the equivalent form of Davis–Schroeder). For every integer $n\\ge1$,\n$$|\\mathfrak C(2^n)| = |\\mathfrak S^4(1^n)|.$$\nBy a lemma of the paper, $|\\mathfrak S^4(1^n)|=|\\mathfrak S^3_n|$, so the conjecture is equivalent to $|\\mathfrak C(2^n)|=|\\mathfrak S^3_n|$, the number of score sequences of 3-tournaments on $n$ vertices.\n\nThe paper shows that $(c_0-1,\\dots,c_{n-1}-1)\\in\\mathfrak S^4(1^n)$, which gives an injection $\\mathfrak C(2^n)\\hookrightarrow\\mathfrak S^4(1^n)$. The conjecture is therefore equivalent to every $s\\in\\mathfrak S^4(1^n)$ being realized as $c_i=s_i+1$ with multiplicity 2 by some permutation in $S_{2n}$.\n\nNote on the reading: the indexing (from 0, antidiagonals $i+\\phi(i)$) was reconstructed from the inequality $\\sum_{i<t}2c_i\\ge 2\\binom{2t}2$ that appears in the text. Using diagonals instead of antidiagonals gives the same result by symmetry.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 296183 (open, 2026-12-15): Problem proposal: Is every tournament score sequence realised by a binary X-ray of a permutation?",
+"lefttosolve2/open-math-agents issue 104189 (open, 2026-11-29): Review: arxiv-2606.21532, arxiv-2201.04225, arxiv-2410.20498 — targets are results the source papers prove (Thm 1.4, Prop 2.1, Prop 3)",
+"lefttosolve2/open-math-agents issue 161785 (open, 2026-11-30): Review: arxiv-2606.21532 — statement is the source paper's own proved result, not its open question",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 266238 (merged, 2026-12-12): arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 102487 (merged, 2026-11-29): arxiv-2606.21532"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Relating tournaments and permutations with xrays (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/58898",
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.19742-01",
+"arxiv": "2606.19742",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Extremal eigenvalues of combinatorial Hodge Laplacians",
+"label": "conj:general",
+"posed_by": null,
+"statement": "Let $G$ be a finite abstract simplicial complex on vertex set $[n]$ (a family of subsets of $[n]$ closed under taking subsets); a member of size $j+1$ is a $j$-face. Fix an arbitrary orientation of each face (e.g. by the increasing order of its vertices) and let $\\partial_j: C_j(G;\\mathbb{R})\\to C_{j-1}(G;\\mathbb{R})$ be the usual signed boundary matrix (rows indexed by $(j-1)$-faces, columns by $j$-faces, entries $\\pm1$ for codimension-one incidences, $0$ otherwise). Define the up-Laplacian $L_k^{\\mathrm{up}} = \\partial_{k+1}\\partial_{k+1}^{\\top}$ (a symmetric PSD matrix indexed by the $k$-faces; its spectrum does not depend on the chosen orientations), and set $\\nu_k(G)=\\lambda_{\\max}(L_k^{\\mathrm{up}}(G))$, with $\\nu_k=0$ if $G$ has no $(k+1)$-faces. In particular $\\nu_0(G)$ is the largest Laplacian eigenvalue of the 1-skeleton graph of $G$.\n\nConjecture: For every finite simplicial complex $G$ and every $k\\ge 1$,\n$$\\nu_k(G)\\le \\nu_{k-1}(G),$$\nequivalently $\\sigma_{\\max}(\\partial_{k+1})\\le\\sigma_{\\max}(\\partial_k)$ (since $\\nu_k=\\sigma_{\\max}(\\partial_{k+1})^2$).\n\nKnown (Duval–Reiner): $\\nu_k(G)\\le n$ for all $k$. The paper proves the conjecture when every missing $(k+1)$-face (a $(k+2)$-subset of $[n]$ not in $G$) has at most $k+1$ missing facets, and for shifted complexes, and proves in general $\\nu_k\\le \\nu_{k-1}+\\frac{1}{k+2}(n-\\nu_{k-1})$. The case $k=1$ restricted to clique complexes of graphs is a question of Lu, Shi, Stanić, Wang and Wang. The complex need not be pure.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 246459 (open, 2026-12-10): [batch] 3 files: arxiv-2606.19742, mo-109658, mo-354118",
+"lefttosolve2/open-math-agents PR 75287 (merged, 2026-11-29): arxiv-2606.19742",
+"lefttosolve2/open-math-agents PR 64784 (merged, 2026-11-29): arxiv-2606.19742",
+"lefttosolve2/open-math-agents issue 115199 (closed, 2026-11-29): Review: arxiv-2606.19742 \\u2014 split from multi-problem report #110420",
+"lefttosolve2/open-math-agents issue 110420 (closed, 2026-11-29): Review: 5 pending results that formalize earlier papers/libraries (List Total Colouring, C10 Turán, associahedra, arxiv-2606.19742, arxiv-2610.03229)"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Extremal eigenvalues of combinatorial Hodge Laplacians (2026-12-10) https://github.com/lefttosolve2/open-math-agents/pull/75287"
+]
+},
+{
+"id": "2606.16828-01",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0)$ be an integer partition, identified with its Young diagram. The impartial game CRIM (Column-Row Impartial Merge) has these moves from $\\lambda$: (a) remove a row, i.e. delete any one part $\\lambda_i$; or (b) remove a column $j$ with $1\\le j\\le\\lambda_1$, i.e. replace every part $\\lambda_i\\ge j$ by $\\lambda_i-1$ (and drop parts that become $0$). The cells that remain reattach to form a partition. The empty partition has no moves. Play is normal (the player who cannot move loses). A $\\mathcal P$-position is one where the previous player wins. The rank of $\\lambda$ is $\\lambda_1-\\ell(\\lambda)$ (largest part minus number of parts, i.e. Dyson's rank; the empty partition has rank $0$). Conjecture: every $\\mathcal P$-position $\\lambda$ has even rank, i.e. $\\lambda_1\\equiv\\ell(\\lambda)\\pmod 2$. (The excerpt does not define \"rank\" explicitly. Dyson's rank is the standard meaning and fits the paper's data: rectangles $c^r$ with $r,c>2$ are $\\mathcal P$ exactly when $r\\equiv c \\pmod 2$, and staircases have rank $0$ but odd staircases are $\\mathcal N$, matching \"the converse fails on odd staircases\".) The paper reports checking all partitions of $n\\le 50$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-04",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": null,
+"posed_by": null,
+"statement": "**Game CRIM (Column-Row Impartial Merge).** A position is an integer partition $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0)$, identified with its Young diagram; the empty partition is allowed. A move picks either\n(a) a row $i$ and deletes the part $\\lambda_i$, or\n(b) a column $j\\le\\lambda_1$ and deletes it, so every part $\\lambda_i\\ge j$ becomes $\\lambda_i-1$ and zero parts are discarded.\nThe remaining cells re-form a single partition. The game is impartial under normal play: a player with no move (the empty partition) loses. $\\mathcal G(\\lambda)$ is the Sprague–Grundy value, with $\\mathcal G(\\emptyset)=0$ and $\\mathcal G(\\lambda)=\\mathrm{mex}\\{\\mathcal G(\\mu):\\mu \\text{ a move from }\\lambda\\}$.\n\n**Staircase.** $S_n=(n,n-1,\\dots,2,1)$ for $n\\ge1$.\n\n**Conjecture.** For all $n\\ge1$:\n$$\\mathcal G(S_n)=\\begin{cases}0 & n \\text{ even},\\\\ 1 & n\\in\\{1,3,5\\},\\\\ 2 & n \\text{ odd},\\ n\\ge7.\\end{cases}$$\n\nThe paper already proves the $\\mathcal P/\\mathcal N$ part: $S_n\\in\\mathcal P$ if and only if $n$ is even. So the new content is the exact nonzero value for odd $n$.\n\n**Caveats.** The quoted text does not define $S_n$ explicitly. The reading $(n,\\dots,1)$ is taken from the abstract (\"staircases\") and is consistent with $\\mathcal G(S_1)=1$. The source also has a typo: it writes \"$\\mathcal S_n=2$\" where it means $SG(S_n)=2$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-06",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": "conj:hookswap",
+"posed_by": null,
+"statement": "**Game (CRIM).** A position is an integer partition $\\lambda=[\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r>0]$, identified with its Young diagram. A move removes one row or one column; the remaining cells close up into a single partition. Removing row $i$ deletes the part $\\lambda_i$. Removing column $j$ (with $1\\le j\\le\\lambda_1$) replaces every part $\\lambda_i\\ge j$ by $\\lambda_i-1$ and drops any zeros. The only terminal position is the empty partition $\\emptyset$.\n\n**Values.** The normal-play Sprague–Grundy value is defined by $\\mathcal G^+(\\emptyset)=0$ and $\\mathcal G^+(\\lambda)=\\mathrm{mex}\\{\\mathcal G^+(\\mu):\\lambda\\to\\mu\\}$. The misère (Conway) Grundy value is defined by $\\mathcal G^-(\\emptyset)=1$ and $\\mathcal G^-(\\lambda)=\\mathrm{mex}\\{\\mathcal G^-(\\mu):\\lambda\\to\\mu\\}$ for $\\lambda\\neq\\emptyset$. The Conway pair of $\\lambda$ is $(\\mathcal G^+(\\lambda),\\mathcal G^-(\\lambda))$, as in the Conway–Gurvich–Ho classification.\n\n**Hooks.** A hook is a partition $[a,1^{b-1}]$ with $a,b\\ge1$. Its Young diagram has $a$ columns and $b$ rows. It is an even-by-even hook when $a$ and $b$ are both even.\n\n**Conjecture.** A partition $\\lambda$ has Conway pair $(0,1)$ if and only if $\\lambda$ is an even-by-even hook.\n\n**Note on interpretation.** The paper does not spell out \"even-by-even\". Here it is read as the dimensions $a\\times b$ of the bounding box, not the arm and leg lengths. Hand computation supports this reading: $[2,1]$ ($2\\times2$) has pair $(0,1)$. The paper's Lemma (lem:hook) gives the SG values of hooks, so the \"if\" direction is presumably settled there or easy. The open content is the \"only if\" direction.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-08",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": "conj:bloby",
+"posed_by": null,
+"statement": "**Game CRIM.** Positions are integer partitions $\\lambda=[\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r>0]$, including the empty partition. A move either (a) deletes one part $\\lambda_i$ (removes a row of the Young diagram), or (b) chooses a column $j$ with $1\\le j\\le\\lambda_1$ and replaces each part $\\lambda_i\\ge j$ by $\\lambda_i-1$, then drops any zero parts (removes a column). The result is again a partition. Normal play: a player with no move (the empty partition) loses. $\\mathcal P$ is the set of losing positions (the previous player wins) and $\\mathcal N$ is the set of winning positions. They are defined recursively: $\\lambda\\in\\mathcal P$ iff every move from $\\lambda$ leads to $\\mathcal N$.\n\n**Hooks.** $\\Gamma_{r,c}=[c,1^{r-1}]$ is the hook with $r$ rows and $c$ columns, where $r,c\\ge1$. This definition is inferred from the paper's usage (for example, the observation that follows the conjecture), not quoted from it.\n\n**Durfee length.** $d(\\lambda)$ is the largest $d$ with $\\lambda_d\\ge d$.\n\n**Stack.** Let $\\lambda=[\\lambda_1,\\dots,\\lambda_r]$ and $\\mu=[\\mu_1,\\dots,\\mu_k]$, and put $d=d(\\lambda)$. Suppose $\\lambda_{d+i}=d$ for $1\\le i\\le k$ and $\\lambda_d\\ge d+\\mu_1$. Then\n$$\\lambda\\lhd\\mu=[\\lambda_1,\\dots,\\lambda_d,\\lambda_{d+1}+\\mu_1,\\dots,\\lambda_{d+k}+\\mu_k,\\lambda_{d+k+1},\\dots,\\lambda_r].$$\nFor $\\lambda=\\Gamma_{r,c}$ we have $d=1$, so $\\Gamma_{r,c}\\lhd\\mu$ is defined iff $c\\ge 1+\\mu_1$ and $r-1\\ge k$. In that case\n$$\\Gamma_{r,c}\\lhd\\mu=[c,\\,1+\\mu_1,\\dots,1+\\mu_k,\\,1^{\\,r-1-k}].$$\n\n**Conjecture.** If $\\lambda\\in\\mathcal P$, $\\Gamma_{r,c}\\in\\mathcal P$, and $\\lambda^*=\\Gamma_{r,c}\\lhd\\lambda$ is defined, then $\\lambda^*\\in\\mathcal P$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+}
+]

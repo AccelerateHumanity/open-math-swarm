@@ -1,0 +1,211 @@
+[
+{
+"id": "2604.09449-03",
+"arxiv": "2604.09449",
+"date": "2026-04-10",
+"subject": "math.CO",
+"paper": "Colour-balanced subgraphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $k,t\\ge 1$ be integers and let $K_{2kt}$ be the complete (simple) graph on $2kt$ vertices. A $k$-edge-colouring $c:E(K_{2kt})\\to\\{1,\\dots,k\\}$ (not necessarily proper) is \\emph{colour-balanced} if every colour class has exactly $\\binom{2kt}{2}/k = t(2kt-1)$ edges. A perfect matching $M$ of $K_{2kt}$ has $kt$ edges; let $m_i(M)=|\\{e\\in M: c(e)=i\\}|$. Define $f_c(M)$ as the minimum number of edges of $M$ that must be recoloured so that $M$ becomes colour-balanced (each colour used exactly $t$ times), i.e. $f_c(M)=\\sum_{i=1}^k \\max(0, m_i(M)-t)=\\tfrac12\\sum_{i=1}^k |m_i(M)-t|$. (This formula for $f_c$ is our reading of the paper's recolouring-error definition, which is not reproduced in the excerpt.)\n\\textbf{Conjecture.} There is an absolute constant $C$ such that for all $k,t\\ge1$ and every colour-balanced $k$-edge-colouring $c$ of $K_{2kt}$, there is a perfect matching $M$ with $f_c(M)<C$.\nContext: the paper proves an $O(k^2)$ upper bound and a constant lower bound (there are colourings, e.g. for $k=3,4$, with no exactly balanced perfect matching, so $C\\ge 2$). For the bipartite analogue $K_{kt,kt}$ they show a lower bound of $\\sqrt{k/2}$."
+},
+{
+"id": "2604.06615-01",
+"arxiv": "2604.06615",
+"date": "2026-04-08",
+"subject": "math.CO",
+"paper": "Newton polytopes of immanants of some combinatorial matrices",
+"label": "conj-1",
+"posed_by": null,
+"statement": "Fix integers $m\\ge 1$ (number of variables) and $n\\ge1$. Let $h_k=h_k(x_1,\\dots,x_m)$ be the complete homogeneous symmetric polynomial of degree $k$, with $h_0=1$ and $h_k=0$ for $k<0$. Let $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_n)$ and $\\mu=(\\mu_1\\ge\\dots\\ge\\mu_n\\ge0)$ be partitions with $\\mu\\subseteq\\lambda$ (so $\\lambda/\\mu$ is a skew partition; \"length $n$\" means $\\lambda$ has $n$ rows, with $\\mu$ padded by zeros). The Jacobi–Trudi matrix is $H(\\lambda,\\mu)=\\big(h_{\\lambda_i-\\mu_j-i+j}\\big)_{i,j=1}^n$. For $\\nu\\vdash n$ with irreducible character $\\chi^\\nu$ of $\\mathfrak S_n$, the immanant is $\\operatorname{Imm}_\\nu A=\\sum_{\\sigma\\in\\mathfrak S_n}\\chi^\\nu(\\sigma)\\prod_{i=1}^n a_{i,\\sigma(i)}$. A polynomial $f=\\sum_\\alpha c_\\alpha x^\\alpha$ has saturated Newton polytope (SNP) if every lattice point of $\\mathrm{Newton}(f)=\\mathrm{conv}\\{\\alpha: c_\\alpha\\ne0\\}$ is in the support $\\{\\alpha:c_\\alpha\\neq0\\}$.\n\nConjecture: for every $m$, every skew shape $\\lambda/\\mu$ with $n$ rows and every $\\nu\\vdash n$, the polynomial $\\operatorname{Imm}_\\nu H(\\lambda,\\mu)\\in\\mathbb Z[x_1,\\dots,x_m]$ is SNP (the zero polynomial being trivially SNP).\n\nRemarks: $\\nu=(1^n)$ gives the skew Schur polynomial $s_{\\lambda/\\mu}$ (known SNP); the paper proves $\\nu=(n)$ and $\\nu=(n-1,1)$ under a border-strip condition. The phrase \"in finitely many variables\" is read as \"for every finite number $m$ of variables\"."
+},
+{
+"id": "2604.06615-03",
+"arxiv": "2604.06615",
+"date": "2026-04-08",
+"subject": "math.CO",
+"paper": "Newton polytopes of immanants of some combinatorial matrices",
+"label": "conj-3",
+"posed_by": null,
+"statement": "**Partitions and Frobenius notation.** Let $\\lambda$ be an integer partition of rank $k$, i.e. its Durfee square has side $k$. Write it in Frobenius notation as $\\lambda=(\\alpha_1,\\dots,\\alpha_k\\mid\\beta_1,\\dots,\\beta_k)$, where $\\alpha_i=\\lambda_i-i$ and $\\beta_i=\\lambda'_i-i$. For integers $a,b\\ge 0$, $(a\\mid b)$ denotes the hook partition $(a+1,1^b)$.\n\n**Giambelli matrix.** It is the $k\\times k$ matrix $G_\\lambda=\\big(s_{(\\alpha_i\\mid\\beta_j)}\\big)_{i,j=1}^k$ of hook Schur functions. Giambelli's identity says $\\det G_\\lambda=s_\\lambda$.\n\n**Immanants.** For a partition $\\nu\\vdash k$ with irreducible $S_k$-character $\\chi^\\nu$, set $\\mathrm{Imm}_\\nu(A)=\\sum_{\\sigma\\in S_k}\\chi^\\nu(\\sigma)\\prod_{i=1}^k a_{i,\\sigma(i)}$. Then $\\mathrm{Imm}_\\nu G_\\lambda$ is a homogeneous symmetric function of degree $|\\lambda|$. It is known to be $m$-positive. We regard it as a polynomial $f(x_1,\\dots,x_n)$ by setting $x_{n+1}=x_{n+2}=\\dots=0$.\n\n**Normalization.** For $f=\\sum_\\alpha c_\\alpha x^\\alpha$, define $N(f)=\\sum_{\\alpha\\in\\mathrm{supp}(f)} c_\\alpha \\prod_i x_i^{\\alpha_i}/\\alpha_i!$.\n\n**Lorentzian polynomials (Brändén–Huh).** A homogeneous polynomial $f$ of degree $d$ with nonnegative coefficients is Lorentzian iff both of the following hold:\n1. $\\mathrm{supp}(f)\\subset\\mathbb Z_{\\ge0}^n$ is M-convex.\n2. For every choice of indices $i_1,\\dots,i_{d-2}\\in[n]$ (repetitions allowed), the quadratic form $\\partial_{i_1}\\cdots\\partial_{i_{d-2}}f$ has at most one positive eigenvalue.\n\n**Conjecture.** Let $k\\ge1$, let $\\lambda$ be any partition of rank $k$, and let $\\nu\\vdash k$. Then $N(\\mathrm{Imm}_\\nu G_\\lambda)(x_1,\\dots,x_n)$ is Lorentzian.\n\n**Ambiguity.** The paper does not state the number of variables $n$. The natural reading is \"for every $n\\ge1$\". Lorentzianity is preserved under setting variables to $0$, so it suffices to take $n=|\\lambda|$, or $n=$ the length of the largest monomial in the support. The authors report checking all $\\lambda$ with $|\\lambda|\\le 9$ in SageMath."
+},
+{
+"id": "2604.05288-03",
+"arxiv": "2604.05288",
+"date": "2026-04-07",
+"subject": "math.CO",
+"paper": "Induced rational exponents near two",
+"label": "conj:DGLL",
+"posed_by": "Induced Rational Exponents Conjecture, Conjecture 1.1",
+"statement": "All graphs are finite and simple. For a graph $G$ and a graph $H$, an induced copy of $H$ in $G$ is a vertex subset $S\\subseteq V(G)$ with $G[S]\\cong H$. For positive integers $n,s$ and a graph $H$, let $\\mathrm{ex}^*(n,H,s)$ be the maximum number of edges of an $n$-vertex graph $G$ that contains no (not necessarily induced) subgraph isomorphic to $K_{s,s}$ and no induced copy of $H$. Let $\\mathrm{ex}(n,H)$ be the usual Turán number.\n\n**Conjecture (Dong, Gao, Li, Liu; Induced Rational Exponents Conjecture).** For every rational number $r\\in(1,2)$ there exist a bipartite graph $H$ and a constant $s_0=s_0(H)$ such that for every fixed integer $s\\ge s_0$,\n$$\\mathrm{ex}^*(n,H,s)=\\Theta_s(n^r)\\quad (n\\to\\infty),$$\ni.e. there are constants $0<c_s\\le C_s$ (depending on $H$ and $s$) with $c_s n^r\\le \\mathrm{ex}^*(n,H,s)\\le C_s n^r$ for all sufficiently large $n$.\n\nRemarks: the condition $s\\ge s_0$ is not explicit in the original DGLL statement but, according to Jiang–Longbrake, it is implicit. $H$ is not required to be connected in the statement. Jiang–Longbrake prove the conjecture for all $r=2-a/b$ with $a,b\\in\\mathbb N$ and $b\\ge\\max\\{a,(a-1)^2\\}$ (the paper's statement of its main theorem has the typo \"$b\\ge\\{a,(a-1)^2\\}$\", which should be read as a max). DGLL proved the analogous statement for finite families $\\mathcal H$ (with $|\\mathcal H|\\le 2^a$) instead of a single graph $H$. The conjecture remains open for the other rationals."
+},
+{
+"id": "2604.04550-02",
+"arxiv": "2604.04550",
+"date": "2026-04-06",
+"subject": "math.CO",
+"paper": "Matroid analogues of Gal's conjecture",
+"label": "conj:chow-rr-braid-min",
+"posed_by": null,
+"statement": "For $n\\ge 2$ let $\\overline{\\mathcal M}_{0,n+1}$ be the Deligne–Mumford–Knudsen moduli space of stable genus-0 curves with $n+1$ marked points, a smooth projective variety of dimension $n-2$ whose cohomology is concentrated in even degrees. Its Poincaré polynomial is $P_{\\overline{\\mathcal M}_{0,n+1}}(t)=\\sum_{i=0}^{n-2}\\dim H^{2i}(\\overline{\\mathcal M}_{0,n+1};\\mathbb Q)\\,t^i$. Equivalently, $P_{\\overline{\\mathcal M}_{0,n+1}}(t)=\\underline{\\mathrm H}(\\mathsf{Br}_n,\\mathcal G_{\\min})(t)$. Here $\\mathsf{Br}_n$ is the braid matroid, i.e. the graphic matroid of the complete graph $K_n$, whose flats correspond to set partitions of $[n]$. $\\mathcal G_{\\min}$ is its minimal building set, namely the connected flats, which correspond to subsets $S\\subseteq[n]$ with $|S|\\ge 2$. $\\underline{\\mathrm H}(\\mathsf M,\\mathcal G)$ is the Hilbert–Poincaré series of the Feichtner–Yuzvinsky Chow ring $\\underline{\\mathrm{CH}}(\\mathsf M,\\mathcal G)$. Concretely, the coefficients can be computed exactly, e.g. by Keel's presentation or Manin's generating-function recursion. Conjecture (Aluffi–Chen–Marcolli, Conjecture 1): for every $n\\ge 2$, all roots of $P_{\\overline{\\mathcal M}_{0,n+1}}(t)$ are real. These roots are then necessarily negative, since the polynomial has positive coefficients and is palindromic."
+},
+{
+"id": "2604.02964-04",
+"arxiv": "2604.02964",
+"date": "2026-04-03",
+"subject": "math.CO",
+"paper": "The record statistic and forward stability of Schubert products",
+"label": "conj:record-equivalence-recursive",
+"posed_by": "Recursive criterion for record-equivalence",
+"statement": "**Definitions.** For a permutation $w\\in S_n$, written in one-line notation, a position $j\\in[n]$ is a *record* (left-to-right maximum) if $w(j)>w(i)$ for all $i<j$; in particular position 1 is always a record. Write $\\mathrm{Rec}(w)\\subseteq[n]$ for the set of record positions. $\\mathrm{Av}_n(\\pi)$ denotes the set of $w\\in S_n$ that avoid the classical pattern $\\pi$. For a word $a$ with distinct entries, $\\mathrm{std}(a)$ is the permutation with the same relative order.\n\nLet $\\pi,\\sigma\\in S_k$. We say they are *record-equivalent* if for all $n\\ge k$ and all $R\\subseteq[n]$\n$$|\\{w\\in\\mathrm{Av}_n(\\pi):\\mathrm{Rec}(w)=R\\}|=|\\{w\\in\\mathrm{Av}_n(\\sigma):\\mathrm{Rec}(w)=R\\}|.$$\n\nFor $i\\in[k]$ define $\\pi^{(i)}=\\mathrm{std}(\\text{word obtained by deleting the entry of }\\pi\\text{ at position }i)\\in S_{k-1}$, and let $m_\\pi=\\pi^{-1}(k)$ be the position of the maximum entry.\n\n**Conjecture.** For fixed $k\\ge 2$, let $\\pi,\\sigma\\in S_k$. Then $\\pi$ and $\\sigma$ are record-equivalent if and only if all of the following conditions hold:\n1. $\\mathrm{Rec}(\\pi)=\\mathrm{Rec}(\\sigma)$.\n2. $|\\mathrm{Av}_n(\\pi)|=|\\mathrm{Av}_n(\\sigma)|$ for all $n\\ge k$ (Wilf equivalence).\n3. If $m_\\pi=m_\\sigma$, then for all $i\\in[k]$ with $i\\ne m_\\pi$, the permutations $\\pi^{(i)}$ and $\\sigma^{(i)}$ are record-equivalent in $S_{k-1}$.\n4. If $k\\ge4$, $\\mathrm{Rec}(\\pi)=\\mathrm{Rec}(\\sigma)=[k-1]$ and $m_\\pi=m_\\sigma=k-1$, then $\\pi(k)=\\sigma(k)$.\n\n**Ambiguities.**\n- In condition (3), as written, if $m_\\pi\\ne m_\\sigma$ no condition is imposed on the deletion minors. It is not clear whether this is intended or whether conditions (1) and (2) are assumed to force $m_\\pi=m_\\sigma$ already.\n- Conditions (1) and (2) are trivially necessary: (1) follows by taking $n=k$, and (2) by summing over $R$.\n- The authors checked it exhaustively for $k\\le 8$ and $n\\le 15$."
+},
+{
+"id": "2604.01999-02",
+"arxiv": "2604.01999",
+"date": "2026-04-02",
+"subject": "math.CO",
+"paper": "Tree-independence number and forbidden induced subgraphs: excluding a $6$-vertex path and a $(2,t)$-biclique",
+"label": "conj:PrK2t",
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected; they need not be connected. A graph $G$ is $\\mathcal{F}$-free if no induced subgraph of $G$ is isomorphic to a member of $\\mathcal{F}$. $P_r$ is the path on $r$ vertices, and $K_{2,t}$ is the complete bipartite graph with parts of sizes $2$ and $t$. A tree decomposition of $G$ is a pair $(T,\\{X_x\\}_{x\\in V(T)})$ in which $T$ is a tree and the bags $X_x\\subseteq V(G)$ satisfy three conditions: every vertex lies in some bag, every edge has both ends in some bag, and for each $v$ the set $\\{x : v\\in X_x\\}$ induces a subtree of $T$. The independence number of a decomposition is $\\max_x \\alpha(G[X_x])$. The tree-independence number $\\mathrm{tree}\\text{-}\\alpha(G)$ is the minimum of this quantity over all tree decompositions of $G$.\n\n**Conjecture (Dallard, Krnc, Kwon, Milanič, Munaro, Štorgel, Wiederrecht).** For all positive integers $r$ and $t$ there exists $s=s(r,t)$ such that every $\\{P_r,K_{2,t}\\}$-free graph $G$ satisfies $\\mathrm{tree}\\text{-}\\alpha(G)\\le s$.\n\nKnown results: the case $r\\le 4$ is due to Dallard et al. The case $r\\le 6$ with arbitrary $t$ is proved in this paper. A polylogarithmic bound $\\mathrm{tree}\\text{-}\\alpha(G)=O(\\mathrm{polylog}\\,|V(G)|)$ is also known. The conjecture is a special case of the open conjecture that $\\{P_r,K_{t,t}\\}$-free graphs have bounded tree-independence number. The first open case is $r=7$."
+},
+{
+"id": "2604.00512-01",
+"arxiv": "2604.00512",
+"date": "2026-04-01",
+"subject": "math.CO",
+"paper": "Maximum spectral sum of graphs",
+"label": "conj:spectral_sum_extremal_graphs",
+"posed_by": null,
+"statement": "Let $\\mathcal{G}(n)$ denote the set of all simple undirected graphs (loopless, no multiple edges, not necessarily connected) on $n$ vertices. For $G\\in\\mathcal{G}(n)$ let $\\lambda_1(G)\\ge\\lambda_2(G)\\ge\\dots\\ge\\lambda_n(G)$ be the eigenvalues of its adjacency matrix $A(G)$. For integers $n\\ge p\\ge q\\ge 0$ let $K(n,p,q)$ be the complement of $K_{p,q}\\cup \\overline{K_{n-p-q}}$; equivalently, $K(n,p,q)$ is the join $K_{n-p-q}\\vee (K_p\\cup K_q)$.\n\nConjecture (Aouchiche–Hansen 2010, restated by Kumar–Liu–Monterde–Pragada–Tait 2026). Let $n\\ge 5$ and write $n=7k+r$ with $0\\le r\\le 6$. Define\n$(p,q)=(2k,2k)$ if $r\\in\\{0,1\\}$; $(2k+1,2k)$ if $r=2$; $(2k+1,2k+1)$ if $r\\in\\{3,4\\}$; $(2k+2,2k+1)$ if $r=5$; $(2k+2,2k+2)$ if $r=6$.\nThen for every $G\\in\\mathcal{G}(n)$,\n$$\\lambda_1(G)+\\lambda_2(G)\\le \\lambda_1(K(n,p,q))+\\lambda_2(K(n,p,q)),$$\nwith equality if and only if $G\\cong K(n,p,q)$.\n\n(Remark: the paper proves $\\lambda_1(G)+\\lambda_2(G)\\le \\tfrac87 n$ for all $G$, the Ebrahimi–Mohar–Nikiforov–Ahmady conjecture, but not this exact extremal characterization. For $p,q\\ge1$, $\\lambda_1,\\lambda_2$ of $K(n,p,q)$ are the two largest eigenvalues of the $3\\times 3$ quotient matrix $\\begin{pmatrix} s-1&p&q\\\\ s&p-1&0\\\\ s&0&q-1\\end{pmatrix}$ with $s=n-p-q$; the other eigenvalues are $-1$.)"
+},
+{
+"id": "2604.00512-02",
+"arxiv": "2604.00512",
+"date": "2026-04-01",
+"subject": "math.CO",
+"paper": "Maximum spectral sum of graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple (undirected, loopless, no multiple edges) graph on $n$ vertices and let $\\lambda_1(G)\\ge\\lambda_2(G)\\ge\\dots\\ge\\lambda_n(G)$ be the eigenvalues of its adjacency matrix. Define the spectral sum $s(G)=\\lambda_1(G)+\\lambda_2(G)$. Let $P_n$ be the path on $n$ vertices, so $s(P_n)=2\\cos\\frac{\\pi}{n+1}+2\\cos\\frac{2\\pi}{n+1}$.\n\nConjecture (Kumar–Liu–Monterde–Pragada–Tait 2026): there exists $n_0$ such that for every $n\\ge n_0$ and every connected graph $G$ on $n$ vertices with $G\\not\\cong P_n$, we have $s(G)>s(P_n)$. In other words, for large $n$ the path is the unique minimizer of $s$ among connected graphs of order $n$.\n\n(The value of $n_0$ is not specified. Connectedness is essential: without it, e.g. the empty graph has $s=0$.)"
+},
+{
+"id": "2603.29626-04",
+"arxiv": "2603.29626",
+"date": "2026-03-31",
+"subject": "math.CO",
+"paper": "Seymour-tight orientations",
+"label": "conjecture cayley",
+"posed_by": null,
+"statement": "**Definitions.** An *orientation* is a finite digraph $D$ with no loops, multiple arcs or 2-cycles (digons). For $v\\in V(D)$, $N^+(v)$ is the out-neighbourhood and $N^{++}(v)$ is the set of vertices at directed distance exactly 2 from $v$ (that is, $N^{++}(v)=N^+(N^+(v))\\setminus(N^+(v)\\cup\\{v\\})$). $D$ is a *Seymour (Seymour-tight) orientation* if $|N^{++}(v)|=|N^+(v)|$ for all $v\\in V(D)$.\n\nA *Cayley orientation* is a Cayley digraph $\\Gamma(G,S)$, where $G$ is a finite group (not necessarily abelian), $S\\subseteq G\\setminus\\{1\\}$ satisfies $S\\cap S^{-1}=\\emptyset$, and $g\\to gs$ for all $g\\in G$, $s\\in S$. With $A=S\\cup\\{1\\}$, $\\Gamma(G,S)$ is a Seymour orientation if and only if $|A A|=2|A|-1$ (equivalently $|S\\cup S^2\\setminus\\{1\\}|=2|S|$).\n\n*Lexicographic product* $D_1[D_2]$: vertices $V(D_1)\\times V(D_2)$, with $(u,x)\\to(v,y)$ if $u\\to v$ in $D_1$, or $u=v$ and $x\\to y$ in $D_2$.\n\nBasic blocks: (i) empty graphs $\\overline{K_m}$, $m\\ge1$ (no arcs); (ii) the $k$-th power of the directed cycle $\\vec C_n^{\\,k}$ on $\\mathbb Z_n$ with arcs $i\\to i+1,\\dots,i+k$, with $n\\ge 2k+1$; (iii) regular tournaments (of odd order, every vertex of out-degree $(n-1)/2$).\n\n**Conjecture (Guo–Kang–Zwaneveld).** Every Seymour Cayley orientation is isomorphic to a digraph obtained from the blocks (i)–(iii) by (possibly repeated) lexicographic products. (Disjoint unions are covered as $\\overline{K_m}[D]$.)\n\nThe authors prove this for abelian groups using Kemperman's theorem; the conjecture is the case of arbitrary (non-abelian) finite groups. Minor ambiguity: if left multiplication ($g\\to sg$) is used in the Cayley definition the digraph is isomorphic, so it makes no difference."
+},
+{
+"id": "2603.29626-06",
+"arxiv": "2603.29626",
+"date": "2026-03-31",
+"subject": "math.CO",
+"paper": "Seymour-tight orientations",
+"label": null,
+"posed_by": null,
+"statement": "An \\emph{orientation} $O$ is a finite digraph obtained by orienting each edge of a finite simple graph: there are no loops, no parallel arcs and no 2-cycles (digons). For a vertex $v$, let $N^+_1(v)=\\{u: vu\\in A(O)\\}$ and $N^-_1(v)=\\{u: uv\\in A(O)\\}$. Let $N^+_2(v)$ be the second out-neighbourhood, i.e. the set of vertices $w$ whose directed distance from $v$ is exactly $2$ ($w\\notin N^+_1(v)\\cup\\{v\\}$ and there is $u$ with $vu,uw\\in A(O)$). Define $N^-_2(v)$ in the same way in the converse digraph: the vertices $w$ with directed distance from $w$ to $v$ exactly $2$. $O$ is called \\emph{Seymour-tight} if $|N^+_1(v)|=|N^+_2(v)|$ for every $v$.\n\n\\textbf{Conjecture (Guo–Kang–Zwaneveld).} Let $k\\ge 1$ and let $O$ be an orientation such that $|N^-_1(v)|=|N^+_1(v)|=|N^+_2(v)|=k$ for every vertex $v$ (so $O$ is $k$-diregular and Seymour-tight). Then $|N^-_2(v)|=k$ for every $v$, i.e. the converse of $O$ is also Seymour-tight.\n\nRemarks: the paper does not require connectivity. The conjecture is known for $k=1,2$, and it holds when $O$ is vertex-transitive. A double count shows $\\sum_v|N^-_2(v)|=\\sum_v|N^+_2(v)|=nk$, so a counterexample must have vertices with $|N^-_2(v)|>k$ and vertices with $|N^-_2(v)|<k$."
+},
+{
+"id": "2612.01878-01",
+"arxiv": "2612.01878",
+"date": "2026-12-01",
+"subject": "math.CO",
+"paper": "Triple quantum $K$-theoretic Schubert calculus",
+"label": "conj:quantum-triple-positive",
+"posed_by": null,
+"statement": "Notation (following Samuel, \"Triple quantum K-theoretic Schubert calculus\"). Let $\\beta$ be a formal parameter, $x=(x_1,x_2,\\dots)$, $y=(y_1,y_2,\\dots)$, $z=(z_1,z_2,\\dots)$ independent alphabets and $q=(q_1,q_2,\\dots)$ quantum parameters. For $w\\in S_\\infty$ let $\\mathfrak G_w(x;y)$ be the $\\beta$-double Grothendieck polynomial and $\\mathfrak G^q_w(x;y)$ its quantization (the quantum double Grothendieck polynomial in the Lenart–Maeno sense, obtained via the quantization map $\\mathcal Q$ of the paper, with conventions such that $\\mathbf G^q_w=\\beta^{\\ell(w)}\\mathfrak G^q_w$ and $\\tilde q_i=\\beta^2 q_i$). Put $a\\oplus b=a+b+\\beta ab$ and $\\overline{b}=-b/(1+\\beta b)$, so that\n$$R_{ja}:=z_j\\oplus\\overline{y_a}=\\frac{z_j-y_a}{1+\\beta y_a}.$$\nLet $\\mathcal S_\\beta(y,z)$ denote the set of all polynomials with nonnegative integer coefficients in $\\beta$ and the $R_{ja}$ ($j,a\\ge1$), i.e. elements admitting at least one subtraction-free expression in these quantities.\n\nDefine the stabilized triple quantum Grothendieck coefficients by\n$$\\mathfrak G^q_u(x;y)\\,\\mathfrak G^q_v(x;z)=\\sum_{w,\\eta} q^\\eta\\, C^{w,\\eta}_{u,v}(y,z;\\beta)\\,\\mathfrak G^q_w(x;y),$$\nwhere $\\eta$ ranges over finitely supported vectors of nonnegative integers and $q^\\eta=\\prod q_i^{\\eta_i}$ (the expansion is finite).\n\nConjecture: for all $u,v,w\\in S_\\infty$ and all $\\eta$, $C^{w,\\eta}_{u,v}(y,z;\\beta)\\in\\mathcal S_\\beta(y,z)$. Equivalently, the full coefficient of each $\\mathfrak G^q_w(x;y)$ is a polynomial with nonnegative integer coefficients in $\\beta$, the $q_i$ and the $R_{ja}$.\n\nKnown cases: $q=0$ is the Gao–Xiong triple Grothendieck positivity conjecture (open); $\\beta=0$ is quantum triple Schubert positivity (proved by Xiao–Yue, up to $(y,z)\\mapsto(-y,-z)$); $v=c[p,k]$ (Pieri case) is proved in the paper. Caveat: the exact normalization of $\\mathfrak G^q_w$ (sign of $\\beta$, convention for quantum parameters) is fixed in the paper and not fully reproduced here; the statement also requires the existence of some positive expression, since the $R_{ja}$ are not algebraically independent.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.38822-01",
+"arxiv": "2611.38822",
+"date": "2026-11-28",
+"subject": "math.CO",
+"paper": "Promise Graph Coloring is NP-Hard",
+"label": null,
+"posed_by": null,
+"statement": "Setting (as written in the source, with its inconsistencies flagged). Let $V$ be a finite set, $n\\ge 1$ an integer, and $E\\subseteq V^n$ (an $n$-ary relation on $V$). For an integer $m\\ge1$, call $I\\subseteq V^m$ *independent* if there is no $n\\times m$ matrix whose $m$ columns all lie in $I$... [source literally says: \"no matrix with columns in $I$ and rows in $E$\", i.e. no $m\\times n$ matrix $M$ with every column in $I\\subseteq V^m$ and every row in $E\\subseteq V^n$].\n\nHypothesis (junta-type stability): there is a probability measure $\\mu$ on $V$ (presumably extended to the product measure $\\mu^{\\otimes m}$ on $V^m$) and a function $j:(0,1)\\to\\mathbb N$ such that for every $\\varepsilon\\in(0,1)$, every $m$, and every independent $I\\subseteq V^m$ there exists $J\\subseteq V^m$ depending on at most $j(\\varepsilon)$ coordinates with $\\mu(I\\setminus J)\\le\\varepsilon$ and such that the number of distinct matrices with columns in $J$ and rows in $E$ is at most $\\varepsilon\\cdot|E|$ (normalization unclear; presumably $\\varepsilon|E|^m$ or a fraction of all such matrices).\n\nConjectured conclusion: the following promise problem is NP-complete (NP-hard). Input: a finite set $K$ and a relation $L\\subseteq K^{n}$ (source writes $K^m$). YES: there is a map $K\\to V$ sending every tuple of $L$ into $E$. NO: there is no \"independent set\" in $K$ of size $|K|\\cdot$(something)/$k$ (source writes \"size $V(G)/k$\", copied from a preceding theorem where $k$ is an \"integer in $(0,1)$\"; neither $G$ nor $k$ is defined in this statement, nor is independence in $(K,L)$).\n\nAMBIGUITY: the statement is not well-defined as written: $m$ vs $n$ arity confusion, undefined $G$ and $k$, undefined notion of independent set in $(K,L)$ (presumably a set $S\\subseteq K$ containing no tuple of $L$, with NO case \"no independent set of relative size $\\ge 1/k$\", or measure $\\ge\\delta$), and unclear normalization of the \"$\\varepsilon|E|$\" count. The intended meaning appears to be: a junta/dictatorship-type stability theorem for independent sets in the product structure $(V,E)^m$ implies NP-hardness of distinguishing $(K,L)\\to(V,E)$ from \"every independent set of $(K,L)$ is small\", by reduction from gap (multi-)label cover as in the graph case.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.32201-01",
+"arxiv": "2611.32201",
+"date": "2026-11-24",
+"subject": "math.CO",
+"paper": "The backtrackless circuits of $D(k,q)$ obtained by lifting",
+"label": "conmain",
+"posed_by": null,
+"statement": "Let $q$ be a prime power and $k\\ge 2$ an integer. Let $D(k,q)$ be the Lazebnik–Ustimenko bipartite graph over $\\mathbb{F}_q$: the vertex set is $P\\cup L$ with $P=L=\\mathbb{F}_q^k$ (points $(p_1,\\dots,p_k)$ and lines $[l_1,\\dots,l_k]$), and a point $(p)$ is adjacent to a line $[l]$ iff $l_2+p_2=l_1p_1$, $l_3+p_3=l_1p_2$, $l_i+p_i=l_1p_{i-1}$ for $i=4,5,\\dots$ with the usual alternating modifications: $l_{i}+p_{i}=l_1p_{i-1}$ for $i\\equiv 0,1 \\pmod 4$, and $l_i+p_i=p_1 l_{i-1}$ for $i\\equiv 2,3\\pmod 4$ (standard definition from Lazebnik–Ustimenko 1993; the paper does not restate the equations in the visible text, so the exact indexing convention is taken from the literature). The graph is simple, $q$-regular, bipartite, edge-transitive, and has girth at least $g_k$, where $g_k=k+4$ if $k$ is even and $g_k=k+5$ if $k$ is odd. Girth means the length of the shortest backtrackless circuit (cycle). Conjecture: for all $k\\ge 2$ and all prime powers $q\\ge 4$, the girth of $D(k,q)$ equals exactly $g_k$.\nKnown: true when $g_k/2$ divides $q-1$, when $g_k/2$ is a power of $p$, or is a product of a divisor of $q-1$ and a power of $p$ (Füredi–Naor–Verstraëte 1995; Xu et al.); for odd $p$ when $g_k$ is a product of a divisor of $4(q-1)$ and a power of $p$ (Sun 2017; Xu–Cheng–Tang 2023). Also lifting results from D(n,q) to D(k,q).",
+"note": "may use notation of the paper"
+},
+{
+"id": "2612.00031-01",
+"arxiv": "2612.00031",
+"date": "2026-11-24",
+"subject": "math.CO",
+"paper": "On strong edge-coloring of graphs with maximum degree 6",
+"label": "conj:EN",
+"posed_by": null,
+"statement": "For any graph $G$ with maximum degree $\\Delta(G)$,\n\\[\n\\cs(G)\\le\n\\begin{cases}\n\\frac54\\Delta(G)^2,&\\text{if $\\Delta(G)$ is even},\\\\[2pt]\n\\frac54\\Delta(G)^2-\\frac12\\Delta(G)+\\frac14,&\\text{if $\\Delta(G)$ is odd}.\n\\end{cases}\n\\]",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.30684-02",
+"arxiv": "2611.30684",
+"date": "2026-11-23",
+"subject": "math.CO",
+"paper": "Positivity and multivariate extensions of two-parameter Askey-Wilson moments",
+"label": null,
+"posed_by": null,
+"statement": "Setting (as far as it can be reconstructed from the excerpt; several definitions are NOT given in the provided text). Fix $n\\ge1$ and let $\\mathrm{Par}_n$ be the set of integer partitions $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_n\\ge0)$ with at most $n$ parts. Let $\\mathbf{x}_n=(x_1,\\dots,x_n)$. In the paper, $p^\\nu_\\lambda(\\mathbf{x}_n)$ denotes the multivariate (symmetric, $BC_n$-type) orthogonal polynomial indexed by $\\lambda$ attached to the two-parameter specialization of the Askey–Wilson weight studied by Kim and Stanton (parameters $A, C$ and base $q$; the superscript $\\nu$ is a parameter/specialization label whose exact meaning, e.g. a Koornwinder-type or determinantal (Schur-like) construction from the univariate polynomials $p_k$, is not given in the excerpt). Expand\n$$p^\\nu_\\lambda(\\mathbf{x}_n)=\\sum_{\\mu\\in\\mathrm{Par}_n} c_{\\lambda\\mu}\\, s_\\mu(\\mathbf{x}_n),$$\nwhere $s_\\mu$ are Schur polynomials and $c_{\\lambda\\mu}$ are rational functions in $A, C, q$. Write $c_{\\lambda\\emptyset}=N_\\lambda/D_\\lambda$ in lowest terms with $N_\\lambda, D_\\lambda\\in\\mathbb{Z}[A,C,q]$ (the \"minimal numerator\" $N_\\lambda$, determined up to sign/unit).\n\nConjecture. For every $n$ and every $\\lambda\\in\\mathrm{Par}_n$, the minimal numerator $N_\\lambda$ of $c_{\\lambda\\emptyset}$ (the coefficient of $s_\\emptyset=1$) is, up to an overall sign $\\pm1$, a polynomial in $A,C,q$ with nonnegative integer coefficients.\n\nAmbiguities: the precise definition of $p^\\nu_\\lambda$ (role of $\\nu$, normalization, which variables), the exact two-parameter specialization of the Askey–Wilson parameters, and in which ring the numerator is taken (polynomials in $A,C,q$ presumably) are not contained in the excerpt and must be taken from the paper (arXiv, Y. Cho, 2026). The author reports verification for $n\\le6$, $\\lambda_1\\le6$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.26110-01",
+"arxiv": "2611.26110",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Hilbert functions over the exterior algebra and f-vectors in higher rank III: Lattice points of the Kozlov polytope",
+"label": "conj-nv-monotone",
+"posed_by": null,
+"statement": "Let n ≥ 2 and let Koz(n) be the Kozlov simplex (convex hull of the Hilbert functions of quotients E/M, M a proper monomial ideal of the exterior algebra E on n generators, as in Part I of Snellman's series; Koz(n) ⊂ R^{n+1}, of dimension n-1). For a degree vector d=(d_1,...,d_r), Koz(n;d) is the Minkowski sum of the shifted copies of Koz(n) (shift by d_i in the degree coordinates), i.e. the convex hull of the Hilbert functions of F/M for F=⊕ E g_i with deg g_i=d_i, and M a proper monomial submodule. For rank two, Koz(n;0,d) has dimension D=n-1+d for 0≤d≤n-1 (for d≥n-1 it is unimodularly equivalent to Koz(n)^2, so the dimension is 2(n-1)). Let NV denote the normalised volume (D! times the Euclidean volume, taken in the lattice of its affine hull, with D the dimension of the polytope). Conjecture: for every fixed n≥2, the sequence d ↦ NV(Koz(n;0,d)), d=0,1,2,..., is weakly increasing; it is constant for d≥n-1 by the product regime proposition. It is verified for n≤7 and 0≤d≤n-1. Example values: n=4: 192, 1248, 6720, 11520, 11520; n=5: 8000, 102500, 1287500, 9625000, 17500000. Ambiguity: the exact lattice for the normalised volume and the precise definition of Koz(n) are taken from the earlier parts of the series (not fully given in the text); the dimension of Koz(n;0,d) for d>n-1 is presumably 2(n-1), not n-1+d.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.26439-03",
+"arxiv": "2611.26439",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "An operator $b$-positivity conjecture for Jack characters",
+"label": "conj:operator",
+"posed_by": null,
+"statement": "Setup. Let \\Lambda be the ring of symmetric functions in the power sums p_1,p_2,\\dots, and let D_r = r\\,\\partial/\\partial p_r, so that [D_r,p_s]=r\\delta_{rs} and [p_r,p_s]=[D_r,D_s]=0. For partitions I, J put p_I=\\prod_a p_{i_a} and D_J=\\prod_b D_{j_b}. An operator is in normal order if all multiplications p_r stand to the left of all derivatives D_s; the products p_I D_J form a basis of the Weyl (Heisenberg) algebra.\n\nFor a partition \\mu and a parameter \\alpha, \\Delta_\\mu(\\alpha) is the differential operator on \\Lambda that realizes multiplication by the (stable) Jack character indexed by \\mu (Lassalle/Dołęga–Féray/Śniady). It is defined in the paper's earlier sections and in the reference [ThibonStableJack]. Equivalently, it is the operator that represents the structure constants d_{\\mu\\nu}^{\\lambda}(\\alpha) of the Jack characters. It is computed recursively from the Nazarov–Sklyanin operators A^{(k)} by Newton formulas. The excerpt does not give the exact normalization, so the statement is not fully pinned down by the text alone.\n\nConjecture (operator b-positivity). Put \\alpha=1+b. For every partition \\mu, write\n\\Delta_\\mu(1+b)=\\sum_{I,J} c^{\\mu}_{I,J}(b)\\, p_I D_J\nin normal order. Then c^{\\mu}_{I,J}(b)\\in\\mathbb N[b] for all partitions I, J and \\mu. That is, every coefficient is a polynomial in b with nonnegative integer coefficients.\n\nContext. The conjecture implies the Goulden–Jackson Matching-Jack conjecture (a_{\\mu\\nu}^{\\lambda}(1+b)\\in\\mathbb N[b]) and Śniady's conjecture (d_{\\mu\\nu}^{\\lambda}(1+b)\\in\\mathbb N[b]). Both are open.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.26539-02",
+"arxiv": "2611.26539",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Large $k$-cross-free families",
+"label": "conj:local-width",
+"posed_by": null,
+"statement": "Conventions (the definition of \"locally wide\" is NOT included in the excerpt, so this is a reconstruction and should be checked against the paper). The width of a family of sets is the maximum size of an antichain under inclusion, i.e. the largest number of members that are pairwise incomparable under $\\subseteq$. A family $\\mathcal F\\subseteq 2^X$ is locally $w$-wide if, for every $x\\in X$, the subfamily $\\{A\\in\\mathcal F: x\\in A\\}$ has width at most $w$. This reading is consistent with Example 1 of the paper, where each point lies in exactly two incomparable members and the family is called locally 2-wide. Under the other natural reading, \"each point lies in at most $w$ members\", the statement is trivial, so that reading is probably wrong.\n\nConjecture: there is an absolute constant $C>0$ such that for all integers $k\\ge 2$ and $n\\ge 1$, every locally $(k-1)$-wide family $\\mathcal F$ of subsets of an $n$-element set $X$ satisfies $|\\mathcal F|\\le C\\,k\\,n\\log k$.\n\nContext: the paper constructs $k$-cross-free families of size $(1/3+o(1))kn\\log k$, which refutes the $O(kn)$ bound. This conjecture would be the matching upper bound, and the paper says it implies the $O(kn\\log k)$ bound for general $k$-cross-free families.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.23333-01",
+"arxiv": "2611.23333",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "Classification of Forbidden 0-1 Patterns by Their Extremal Function",
+"label": "conj:PT",
+"posed_by": "Pettie and Tardos",
+"statement": "Setting: a 0-1 matrix A contains a pattern P (a 0-1 matrix) if some submatrix of A (choose rows and columns, keeping their order) has a 1 wherever P has a 1 (0s in P are wildcards); otherwise A avoids P. ex(n,P) is the maximum number of 1s in an n x n 0-1 matrix avoiding P. P is linear if ex(n,P)=O(n). P is light if every column of P has weight exactly 1. P ≺ P' denotes containment.\n\nConjecture (Pettie–Tardos, Conjecture 4.2 in PettieT25). Let Q be the set of patterns containing Q_3 or Q_3' or any of their reflections (rotations/reflections of the matrices). Here Q_3 and Q_3' are specific light patterns defined in Pettie–Tardos [PettieT25]; they are NOT defined in the text provided, so the statement is not fully pinned down here. The wording 'set of patterns containing Q_3, Q_3' and their reflections' is ambiguous; the intended meaning is that Q is the set {Q_3, Q_3'} closed under reflection, and 'P is Q-free for all Q in Q' means P does not contain any such Q. Claim: for every light pattern P, ex(n,P)=O(n) if and only if P contains none of Q_3, Q_3' or their reflections. Equivalently, the minimally nonlinear light patterns form a finite list (Q_3, Q_3' and their reflections).",
+"note": "may use notation of the paper"
+}
+]

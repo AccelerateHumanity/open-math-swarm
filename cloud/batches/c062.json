@@ -1,0 +1,364 @@
+[
+{
+"id": "2609.06717-01",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:cat",
+"posed_by": null,
+"statement": "Let $\\mathrm{Av}_n(1324)$ be the set of permutations of length $n$ avoiding the pattern $1324$, and $\\operatorname{inv}$ the number of inversions. For a $1324$-avoider $\\pi$ of length $n$ define its defect $\\delta(\\pi)=\\operatorname{inv}(\\pi)-2n+7$. A residual of defect $\\delta$ and length $n$ is a $1324$-avoider $\\pi$ of length $n$ with $\\delta(\\pi)=\\delta$ that is indecomposable (not a direct sum $\\alpha\\oplus\\beta$ of two nonempty permutations) and not almost-decomposable. The latter notion comes from the paper and from Linusson–Verkama, and is not defined in the excerpt. Write $\\mathcal R_{\\delta,n}$ for the set of such residuals. The skeleton $\\mathrm{sk}(\\pi)$ is the reduced permutation obtained by contracting each maximal increasing consecutive run of $\\pi$ to a single point, i.e. each maximal factor of entries $i,i+1,\\dots,i+j$ in consecutive positions (presumed reading). Let $\\Sigma^{(N)}_\\delta=\\{\\mathrm{sk}(\\pi):\\pi\\in\\mathcal R_{\\delta,n},\\ 6\\le n\\le N\\}$, and let $\\Sigma_\\delta$ be the union over all $N$ of the $\\Sigma^{(N)}_\\delta$, together with the finitely many skeletons of residuals of length $\\le5$. These are the decreasing permutations $321$ and $4321$ at $\\delta=5$, $4321$ at $\\delta=6$ and $54321$ at $\\delta=7$, which the paper adjoins. The paper proves that $\\Sigma_\\delta$ is finite, with all members of length $\\le 8\\delta+25$. Computation gives $|\\Sigma^{(22)}_\\delta|=2,21,113,422,1234,2941,6295,12495,22978,40269$ for $\\delta=1,\\dots,10$, with maximal skeleton lengths $5,7,9,11,13,13,14,15,15,16$.\n\nConjecture: for every $1\\le\\delta\\le10$, $\\Sigma_\\delta=\\Sigma^{(22)}_\\delta$ (with the decreasing skeletons adjoined at $\\delta=5,6,7$). Equivalently, no residual of any length $n>22$ has a skeleton that is not already the skeleton of a residual of length $\\le22$.\n\nAmbiguity note: the precise definitions of \"almost-decomposable\", of the skeleton contraction, and of the paper's membership criterion for a reduced permutation to lie in $\\Sigma_\\delta$ are not given in the excerpt. The statement is only fully pinned down with the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.06717-02",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:skel",
+"posed_by": null,
+"statement": "Let $\\mathrm{Av}_n(1324)$ be the set of permutations of $[n]$ avoiding the pattern $1324$, and $\\mathrm{inv}(\\pi)$ the number of inversions. For $\\pi\\in\\mathrm{Av}_n(1324)$ with $k=\\mathrm{inv}(\\pi)$, define its defect $\\delta(\\pi)=k-2n+7$. A permutation is decomposable if it is a nontrivial direct sum $\\alpha\\oplus\\beta$, and indecomposable otherwise. \"Almost decomposable\" is used in the sense of Claesson–Jelínek–Steingrímsson / Linusson–Verkama. Roughly, it means the permutation becomes decomposable after removing a single entry, but the precise definition is NOT given in the excerpt. A residual of defect $\\delta$ and length $n$ is a 1324-avoider $\\pi\\in\\mathrm{Av}_n(1324)$ with $\\delta(\\pi)=\\delta$ that is indecomposable and not almost decomposable. The set of these is $\\mathcal R_{\\delta,n}$. The skeleton $\\mathrm{sk}(\\pi)$ is obtained by contracting each maximal increasing consecutive run to a single point and standardizing. Presumably a run is a maximal factor $\\pi(i),\\pi(i+1),\\dots,\\pi(j)$ with $\\pi(t+1)=\\pi(t)+1$; the exact convention is not given in the excerpt. Let $\\Sigma_\\delta$ be the set of skeletons of residuals of defect $\\delta$, over all lengths $n$.\n\nConjecture: every $\\sigma\\in\\Sigma_\\delta$ has length at most $2\\delta+3$. Equivalently, every residual $\\pi$ satisfies $\\delta(\\pi)\\ge\\lceil(|\\mathrm{sk}(\\pi)|-3)/2\\rceil$.\n\nKnown results: the paper proves $|\\sigma|\\le 8\\delta+25$ for every $\\sigma\\in\\Sigma_\\delta$. Enumeration of all residuals of length $\\le 22$ confirms the conjectured bound for $\\delta\\le10$. It is tight for skeleton lengths $s=5,\\dots,13$. For $s=14,15,16$ the observed minimal defect is $7,8,10$, strictly above the bound.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.06717-03",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:del",
+"posed_by": null,
+"statement": "Let $\\Av_n(1324)$ be the set of permutations of $[n]$ avoiding the pattern $1324$, and for $\\pi\\in\\Av_n(1324)$ let $\\inv(\\pi)$ be its number of inversions. The defect of $\\pi$ is $\\delta(\\pi)=\\inv(\\pi)-2n+7$. A permutation is decomposable if it is a direct sum $\\alpha\\oplus\\beta$ of two nonempty permutations, and indecomposable otherwise. A residual of length $n$ at defect $\\delta$ is a $1324$-avoiding permutation of length $n$ with defect $\\delta$ that is indecomposable and not almost-decomposable. \"Almost-decomposable\" follows Linusson–Verkama (LV) and the paper; its exact definition is not reproduced in the excerpt. The set of residuals is $\\mathcal R_{\\delta,n}$. The skeleton $\\sk(\\pi)$ is obtained by contracting every maximal increasing consecutive run of $\\pi$ to a single entry and standardizing. A run here is a maximal factor of adjacent positions whose values are consecutive and increasing, $\\pi_i,\\pi_i+1,\\dots$. Then $\\pi=\\sigma[b]$ is the inflation of the skeleton $\\sigma$ by identity blocks of sizes $b_j$. For an entry $x$ of $\\pi$, let $D(x)$ be the number of entries of $\\pi$ that form an inversion with $x$, and let $\\pi\\setminus x$ be the standardized permutation obtained by deleting $x$. The deletion of $x$ is called admissible if $\\pi\\setminus x$ is again a residual and\n$$2D(x)\\ \\ge\\ 4+\\big(|\\sk(\\pi)|-|\\sk(\\pi\\setminus x)|\\big).$$\nConjecture: every residual $\\pi$ of length $n\\ge 10$, at any defect, has an entry $x$ whose deletion is admissible.\n(Ambiguity: the precise definitions of \"almost-decomposable\" and of the skeleton (run contraction) come from the paper and from LV and are not fully contained in the excerpt. The statement is not determined without them.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.06717-05",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:K",
+"posed_by": "base inequality",
+"statement": "Let $\\Av_n(1324)$ be the set of permutations of length $n$ that avoid the pattern 1324, and let $\\inv(\\pi)$ be the number of inversions. For a 1324-avoider $\\pi$ of length $n$, define its defect $\\delta(\\pi)=\\inv(\\pi)-2n+7$. A *residual* is a 1324-avoider $\\pi$ that is indecomposable (not a direct sum $\\alpha\\oplus\\beta$ with both parts nonempty) and not \"almost-decomposable\" (a notion from the Linusson–Verkama framework that the excerpt does not define). $\\mathcal R_{\\delta,n}$ is the set of residuals of length $n$ and defect $\\delta$. Contract every maximal run of consecutive increasing values to get a *skeleton* $\\sigma$. A *base residual* $\\rho=\\sigma[\\ell]$ is a particular residual obtained from a skeleton $\\sigma$ by a choice of run lengths $\\ell$. The excerpt does not define this exactly; it seems to be the minimal or base inflation of the skeleton that is still residual.\n\n**Conjecture.** Every base residual $\\rho$ satisfies $|\\rho|\\le\\delta(\\rho)+8$. Equivalently, $\\inv(\\rho)\\ge 3|\\rho|-15$.\n\nKnown: it was checked for every base residual with $|\\rho|\\le20$ and $\\delta\\le12$, and with $|\\rho|\\le22$ and $\\delta\\le10$. The bound is sharp: equality holds exactly for 4358129111067 and 56213101147998 ($\\delta=3$, length 11), and for 4357281011113129 6 and 8521313461271191110 ($\\delta=5$, length 13). Ambiguity: the precise definitions of \"almost-decomposable\" and \"base residual\" ($\\sigma[\\ell]$) are in earlier parts of the paper and are not reproduced here.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.06717-06",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:Kdel",
+"posed_by": null,
+"statement": "Setting. For a permutation $\\rho$ of length $n=|\\rho|$ let $\\operatorname{inv}(\\rho)$ be its number of inversions. $\\rho$ avoids $1324$ if it has no subsequence order-isomorphic to $1324$. A $1324$-avoider $\\rho$ of length $n$ with $k$ inversions has defect $\\delta(\\rho)=k-2n+7$. A residual is a $1324$-avoider that is (direct-sum) indecomposable and not \"almost-decomposable\" (Meng, following Linusson–Verkama). A base residual is a residual that is not obtained from a smaller skeleton by inflating maximal increasing consecutive runs (the canonical irreducible representatives of the run-contraction/skeleton reduction). The inversion degree $D(x)$ of an entry $x$ is the number of inversions of $\\rho$ that involve $x$. $\\rho\\setminus x$ is the permutation obtained by deleting $x$ and standardizing.\n\nConjecture. Every base residual $\\rho$ with $|\\rho|\\ge 14$ and $\\delta(\\rho)\\le |\\rho|-9$ has an entry $x$ with $D(x)\\ge 3$ such that $\\rho\\setminus x$ is again a base residual.\n\nRemarks. (i) By the paper's Proposition, this conjecture implies the base inequality: $|\\rho|\\le\\delta(\\rho)+8$ for every base residual, i.e. $\\operatorname{inv}(\\rho)\\ge 3|\\rho|-15$. (ii) Conversely, if the base inequality holds, the hypothesis $\\delta(\\rho)\\le|\\rho|-9$ never holds, so this conjecture becomes vacuously true; the two are therefore essentially equivalent. (iii) AMBIGUITY: the precise definitions of \"almost-decomposable\" and \"base residual\" appear only earlier in the paper and are not reproduced in the excerpt; the statement above relies on the paper's definitions.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.02585-01",
+"arxiv": "2609.02585",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Extremal Asymmetric Depth of Planar Graphs and Hidden Near-Mirror Symmetries of IPR Fullerenes",
+"label": "conj:mirror",
+"posed_by": null,
+"statement": "**Objects.** A *fullerene* $F$ is a finite simple 3-connected cubic planar graph whose faces, in its essentially unique embedding in the sphere, are all pentagons or hexagons. There are then exactly 12 pentagons. $F$ is *IPR* (isolated pentagon rule) if no two pentagonal faces share an edge. Let $n=|V(F)|$.\n\n**Partial automorphisms.** A *partial automorphism* of a graph $G$ is a bijection $\\varphi: D\\to R$ with $D,R\\subseteq V(G)$ that is an isomorphism of induced subgraphs $G[D]\\cong G[R]$. Its *rank* is $|D|$ and its *deficiency* is $k=n-|D|$. It is *nontrivial* if it is not the identity on $D$.\n\n**Asymmetric depth.** $d(F)$ is the minimum deficiency of a nontrivial partial automorphism of $F$, i.e. $n$ minus the maximum rank of a nontrivial partial automorphism. So $d(F)=0$ iff $\\mathrm{Aut}(F)\\neq 1$. The source defines this only as \"in terms of the maximum rank of a nontrivial partial automorphism\". This reading agrees with \"symmetric $\\Rightarrow d=0$\" and with \"deficiency $k$\", but the exact definition is not in the excerpt. In particular, the precise meaning of \"nontrivial\" should be checked against the paper.\n\n**Asymmetric.** $F$ is *asymmetric* if $\\mathrm{Aut}(F)$ is trivial.\n\n**Near-mirror.** Fix the rotation system of the spherical embedding of $F$ (unique up to global reversal). For a partial automorphism $\\varphi$ with domain $D$, a vertex $x\\in D$ is *interior* if $N(x)\\subseteq D$. Then $\\varphi$ maps $N(x)$ bijectively onto $N(\\varphi(x))$, and this map of 3-element sets either preserves or reverses the cyclic orders given by the rotation system. $\\varphi$ is a *near-mirror* if both of the following hold:\n- (i) it is self-inverse: $\\varphi(\\varphi(x))=x$ whenever $x,\\varphi(x)\\in D$;\n- (ii) at every interior vertex it reverses the cyclic order.\n\n**Conjecture.** Let $F$ be an asymmetric IPR fullerene with $d(F)\\in\\{2,3\\}$. Then there is a nontrivial near-mirror partial automorphism of $F$ with deficiency exactly $d(F)$.\n\nThe authors report it verified for all 727 such fullerenes with $n\\le 118$ (147 of depth 2 and 580 of depth 3).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 29145 (open, 2026-11-11): Open problem (preregistration): prove Pastorek Question 2 (arXiv:2609.02585): exact genus bound is never attained, while square-root genus growth occurs infinit",
+"the-omega-institute/trureturing issue 40214 (open, 2026-12-05): Preregister: Jajcayová–Pastorek Open Question 2 (2612.05515), exact sparse-bound equality for Paulus (26,10)",
+"the-omega-institute/trureturing issue 40895 (open, 2026-12-06): Preregister: Jajcayová–Pastorek Open Question 1 (2612.05515), conference deletions at orders 24 and 28",
+"tomato414941/truth-mines PR 460 (merged, 2026-12-14): Reconstruct arbitrary graphs after linear random perturbations below the asymmetry threshold",
+"tomato414941/truth-mines PR 452 (merged, 2026-12-14): Prove quadratic adversarial edit resilience for vertex reconstruction and allow free edits on a random set of almost all pairs"
+]
+},
+{
+"id": "2609.03081-01",
+"arxiv": "2609.03081",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Non-attacking rook placements on crossword grids",
+"label": null,
+"posed_by": null,
+"statement": "A crossword grid $G$ of size $n\\times n$ is a colouring of the cells of the $n\\times n$ board black/white. An across word is a maximal horizontal run of consecutive white cells in a row; a down word is a maximal vertical run of consecutive white cells in a column (runs have length $\\ge 1$). A complete non-attacking rook placement is a set $S$ of white cells such that every across word and every down word contains exactly one cell of $S$. Let $\\RP(G)$ be the set of such placements; equivalently $|\\RP(G)|=\\operatorname{perm}(B_G)$, where $B_G$ is the across-word × down-word biadjacency matrix (word $b$ and word $d$ are adjacent iff they share a cell), and it is $0$ when the numbers of across and down words differ.\n\nConjecture (Lewis–Won). Let $G$ be an $n\\times n$ crossword grid with $k$ black squares. If $k=k(n)=o(n)$, then\n$$|\\RP(G)|\\le \\frac{n^{4k}}{2^{4k}}\\,(n-3k)!,$$\nand the bound is achieved asymptotically for some family of grids $G$ (i.e. there are grids whose ratio $|\\RP(G)|\\big/\\big(\\tfrac{n^{4k}}{2^{4k}}(n-3k)!\\big)\\to 1$).\n\nAmbiguity: the source does not say whether the inequality must hold exactly for every sufficiently large $n$, or only up to a factor $1+o(1)$ (or $e^{o(\\cdot)}$). It also does not say whether \"achieved asymptotically\" means a ratio tending to 1 or agreement at the logarithmic scale. For small $n$ the right-hand side is not even defined (when $n<3k$), so the statement only makes sense asymptotically. Heuristic for the conjectured extremal grids: $k$ isolated black squares in the centre of distinct rows and columns give exactly $\\prod_i (c_i-1)(n-c_i)(r_i-1)(n-r_i)\\cdot(n-3k)!\\approx (n/2)^{4k}(n-3k)!$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 1972 (open, 2026-12-11): [Formalization] For all integers r>=1 and m>=0, every nonnegative integer filling of W_r with all across- and down-word … | DOI:10.48550/arxiv.2609.03081 | Lewi",
+"the-omega-institute/trureturing-requests issue 1970 (open, 2026-12-11): [Formalization] For every integer r>=1, W_r in equation (1) is edge-connected, has exactly 6r-5 white cells, and has exactly r complete placemen… | DOI:10.48550",
+"the-omega-institute/trureturing-requests issue 1971 (open, 2026-12-11): [Formalization] For every integer r>=1, restricting a fractional placement on W_r to x_j at (2j,2), 0<=j<r, is an affine bijection to {x… | DOI:10.48550/arxiv.2",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing-visualize PR 64 (merged, 2026-10-31): Add CROSSWORD//ROOKS: every natural number counts the rook placements of a crossword grid",
+"the-omega-institute/trureturing issue 12533 (closed, 2026-10-03): Preregistration: Lewis–Won Conjecture 3.9 (arXiv:2609.03081v1) — a permutation grid has one or two rook placements iff the permutation is skew-merged"
+]
+},
+{
+"id": "2609.03081-03",
+"arxiv": "2609.03081",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Non-attacking rook placements on crossword grids",
+"label": "conj:rookcounts",
+"posed_by": null,
+"statement": "**Crossword grids.** A crossword grid is a finite rectangular array of cells, each white or black. An *across word* is a maximal horizontal run of consecutive white cells in a row. A *down word* is a maximal vertical run of consecutive white cells in a column. A *(complete non-attacking) rook placement* is a set $R$ of white cells that meets every across word in exactly one cell and every down word in exactly one cell. Equivalently, it is a perfect matching of the bipartite graph whose two vertex classes are the across words and the down words, where an across word and a down word are adjacent when they share a cell. $\\mathrm{RP}(G)$ denotes the set of rook placements of a grid $G$.\n\n**Permutation grids.** For $w\\in S_n$, $\\mathrm{Grid}(w)$ is the $n\\times n$ grid whose black cells are exactly the cells $(i,w(i))$ for $1\\le i\\le n$; all other cells are white. Every row and every column contains exactly one black cell, and no two black cells share an edge.\n\n**Assumed conventions.** The excerpt does not give these definitions explicitly; they are reconstructed from the paper's context. In particular:\n- The orientation, i.e. whether cell $(i,w(i))$ means (row, column), is irrelevant up to symmetry.\n- It is assumed that words of length 1 also count as words. This is consistent with the definition \"a subset of white squares which intersects every across and every down word exactly once\".\n\n**Conjecture (Lewis–Won).** A positive integer $r$ equals $|\\mathrm{RP}(\\mathrm{Grid}(w))|$ for some $n\\ge1$ and some $w\\in S_n$ if and only if $r\\ne4$, $r\\ne12$, and $r\\not\\equiv 3\\pmod 4$.\n\n**Evidence given by the authors.** Exhaustive search for $n\\le 8$ realizes every $r\\le108$ allowed by the conjecture, and none of the excluded values. The paper also proves that every permutation grid admits at least one placement.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 1972 (open, 2026-12-11): [Formalization] For all integers r>=1 and m>=0, every nonnegative integer filling of W_r with all across- and down-word … | DOI:10.48550/arxiv.2609.03081 | Lewi",
+"the-omega-institute/trureturing-requests issue 1970 (open, 2026-12-11): [Formalization] For every integer r>=1, W_r in equation (1) is edge-connected, has exactly 6r-5 white cells, and has exactly r complete placemen… | DOI:10.48550",
+"the-omega-institute/trureturing-requests issue 1971 (open, 2026-12-11): [Formalization] For every integer r>=1, restricting a fractional placement on W_r to x_j at (2j,2), 0<=j<r, is an affine bijection to {x… | DOI:10.48550/arxiv.2",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing-visualize PR 64 (merged, 2026-10-31): Add CROSSWORD//ROOKS: every natural number counts the rook placements of a crossword grid",
+"the-omega-institute/trureturing issue 12533 (closed, 2026-10-03): Preregistration: Lewis–Won Conjecture 3.9 (arXiv:2609.03081v1) — a permutation grid has one or two rook placements iff the permutation is skew-merged"
+]
+},
+{
+"id": "2609.03081-04",
+"arxiv": "2609.03081",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Non-attacking rook placements on crossword grids",
+"label": "conj:maxlayered",
+"posed_by": null,
+"statement": "**Crossword grids.** A crossword grid is a rectangular grid whose cells are white or black. A *horizontal word* is a maximal horizontal run of consecutive white cells within a row; a *vertical word* is a maximal vertical run of consecutive white cells within a column. A *complete non-attacking rook placement* is a set $R$ of white cells such that every horizontal word and every vertical word contains exactly one cell of $R$. Let $\\mathrm{RP}(G)$ be the set of such placements in the grid $G$. Equivalently, $|\\mathrm{RP}(G)|$ is the number of perfect matchings of the bipartite graph with one vertex for each horizontal word, one vertex for each vertical word and one edge for each white cell (joining its horizontal word to its vertical word).\n\n**Permutation grids.** For $w \\in S_n$, $\\mathrm{Grid}(w)$ is the $n\\times n$ grid whose black cells are exactly $(i, w(i))$, $1\\le i\\le n$, and whose other cells are white. This convention does not appear in the excerpt and was reconstructed. It is consistent with the paper's data: for example, $\\mathrm{Grid}(123)$ has exactly one placement, in line with $r(3)=1$.\n\n**Layered permutations.** A layered permutation of shape $(c_1,\\dots,c_k)$, with $\\sum_j c_j=n$, is the block-diagonal permutation whose blocks have sizes $c_1,\\dots,c_k$. Each block is an antidiagonal (decreasing within the block) and the blocks appear in increasing order. For example, the shape $(2,1,2)$ gives $2\\,1\\,3\\,5\\,4$.\n\nLet $r(n)=\\max_{w\\in S_n}|\\mathrm{RP}(\\mathrm{Grid}(w))|$. According to the paper, the computed values are $1,1,1,5,17,73,469,3493$ for $n=1,\\dots,8$.\n\n**Conjecture (Lewis–Won).** For every $n$, the maximum $r(n)$ is attained at $\\mathrm{Grid}(w)$, where $w\\in S_n$ is a layered permutation of shape $(m,1,1,\\dots,1,m)$ for some $m\\ge 1$ with $2m\\le n$. There are $n-2m$ central ones; with $m=1$, $w$ is the identity. For $m>1$ the paper proves that $|\\mathrm{RP}| = \\sum_{k=1}^m \\big[S(m,k)\\,k^{\\,n-2m}\\,k!\\big]^2$, where $S$ denotes the Stirling numbers of the second kind. Thus the conjecture is equivalent to\n$$r(n)=\\max_{m}\\ \\sum_{k=1}^m \\big[S(m,k)\\,k^{\\,n-2m}\\,k!\\big]^2.$$\n\n**Ambiguities.**\n1. The paper says \"the\" grid. It is not clear whether the conjecture claims that some maximizer has this shape or that all maximizers do (up to the evident symmetries of the grid).\n2. The boundary cases ($n$ odd, $m=1$) are read as above.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 1972 (open, 2026-12-11): [Formalization] For all integers r>=1 and m>=0, every nonnegative integer filling of W_r with all across- and down-word … | DOI:10.48550/arxiv.2609.03081 | Lewi",
+"the-omega-institute/trureturing-requests issue 1970 (open, 2026-12-11): [Formalization] For every integer r>=1, W_r in equation (1) is edge-connected, has exactly 6r-5 white cells, and has exactly r complete placemen… | DOI:10.48550",
+"the-omega-institute/trureturing-requests issue 1971 (open, 2026-12-11): [Formalization] For every integer r>=1, restricting a fractional placement on W_r to x_j at (2j,2), 0<=j<r, is an affine bijection to {x… | DOI:10.48550/arxiv.2",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing-visualize PR 64 (merged, 2026-10-31): Add CROSSWORD//ROOKS: every natural number counts the rook placements of a crossword grid",
+"the-omega-institute/trureturing issue 12533 (closed, 2026-10-03): Preregistration: Lewis–Won Conjecture 3.9 (arXiv:2609.03081v1) — a permutation grid has one or two rook placements iff the permutation is skew-merged"
+]
+},
+{
+"id": "2609.03081-05",
+"arxiv": "2609.03081",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Non-attacking rook placements on crossword grids",
+"label": null,
+"posed_by": null,
+"statement": "Let $S(m,k)$ denote Stirling numbers of the second kind. For a positive integer $n$ (presumably $n\\ge 3$) and an integer $m$ with $1\\le m\\le \\lfloor n/2\\rfloor$ (the admissible range of $m$ is not restated in the excerpt; it is the range of the symmetric layered construction in the source, and the condition $n-2m\\ge 0$ is needed for the exponents to be nonnegative), define\n$$T_n(m)=\\sum_{k=1}^{m}\\Bigl(S(m,k)\\,k^{\\,n-2m}\\,k!\\Bigr)^2 .$$\n(In the paper this is the number of rook placements on a certain symmetric permutation grid, which gives a lower bound on $r(n)=\\max_{w\\in S_n}|\\mathrm{RP}(\\mathrm{Grid}(w))|$.) Let $m_*>0$ be the unique real number with\n$$n=\\frac{\\ln(m_*+1)}{\\ln(1+1/m_*)}+2m_* .$$\n**Conjecture (Lewis–Won).** For every $n$, every maximiser $m$ of $T_n(m)$ over the admissible range satisfies $m_*<m<m_*+2$.\n(Ambiguities: the exact range of $m$, the meaning when there are ties, and the minimum $n$ are not pinned down in the excerpt. The paper proves that the maximiser lies in $(m_*,m^*]$, where $m^*$ is defined by $n=\\frac{\\ln((3m^*+1)(m^*-1)/4)}{2\\ln(1+1/m^*)}+2m^*+1$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 1972 (open, 2026-12-11): [Formalization] For all integers r>=1 and m>=0, every nonnegative integer filling of W_r with all across- and down-word … | DOI:10.48550/arxiv.2609.03081 | Lewi",
+"the-omega-institute/trureturing-requests issue 1970 (open, 2026-12-11): [Formalization] For every integer r>=1, W_r in equation (1) is edge-connected, has exactly 6r-5 white cells, and has exactly r complete placemen… | DOI:10.48550",
+"the-omega-institute/trureturing-requests issue 1971 (open, 2026-12-11): [Formalization] For every integer r>=1, restricting a fractional placement on W_r to x_j at (2j,2), 0<=j<r, is an affine bijection to {x… | DOI:10.48550/arxiv.2",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing-visualize PR 64 (merged, 2026-10-31): Add CROSSWORD//ROOKS: every natural number counts the rook placements of a crossword grid",
+"the-omega-institute/trureturing issue 12533 (closed, 2026-10-03): Preregistration: Lewis–Won Conjecture 3.9 (arXiv:2609.03081v1) — a permutation grid has one or two rook placements iff the permutation is skew-merged"
+]
+},
+{
+"id": "2609.01086-02",
+"arxiv": "2609.01086",
+"date": "2026-09-01",
+"subject": "math.CO",
+"paper": "The real-rootedness of the toric $g$-contribution polynomials",
+"label": "EHR2",
+"posed_by": null,
+"statement": "**Toric $g$-polynomial (Stanley).** For a convex polytope $P$ with face lattice $L(P)$ (the empty face $\\emptyset$ has dimension $-1$), define recursively for every face $F$: $g(\\emptyset,x)=h(\\emptyset,x)=1$, and for $\\dim F=d\\ge 0$\n$$h(F,x)=\\sum_{G\\subsetneq F\\ \\text{face (incl. }\\emptyset)} g(G,x)\\,(x-1)^{d-1-\\dim G},\\qquad g(F,x)=h_0+\\sum_{i=1}^{\\lfloor d/2\\rfloor}(h_i-h_{i-1})x^i,$$\nwhere $h(F,x)=\\sum_i h_i x^i$. The polynomial $g(P,x)$ is the toric $g$-polynomial of $P$. (Assumed convention: the polynomial is computed on the face lattice of the simple polytope $P$ itself, not on its simplicial polar. In the polar case it would be the ordinary $g$-polynomial, so the nontrivial reading is the one used here. The excerpt does not restate this explicitly.)\n\n**Polytopes.** (i) $\\mathcal C_n$ is the $n$-dimensional cyclohedron (Bott–Taubes polytope), a simple polytope. (ii) A building set $\\mathcal B$ on $[n+1]$ is *chordal* (Postnikov–Reiner–Williams) if for every $I=\\{i_1<\\dots<i_r\\}\\in\\mathcal B$ and every $s$, the set $\\{i_s,\\dots,i_r\\}$ lies in $\\mathcal B$. The nestohedron $P_{\\mathcal B}$ of a connected chordal building set is an $n$-dimensional simple polytope.\n\n**Known structure (Ehrenborg–Hetyei–Readdy).** For every $n$-dimensional simple polytope, $g(P,x)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\gamma_j(P)\\,g_{n,j}(x)$, where $\\gamma(P)$ is the $\\gamma$-vector and the $g_{n,j}$ are universal \"$g$-contribution polynomials\", given explicitly through Catalan numbers. For example, $g_{n,j}(x)=f_{n,j}(x-1)$, and $f_{n,j}$ is the coefficient of $t^n$ in a generating function $F_j(x,t)$ involving the Catalan series $C(u)$. Xiao proved that each $g_{n,j}$ is real-rooted. For $\\mathcal C_n$ one has $\\gamma_j=\\binom{n}{2j}\\binom{2j}{j}$. For chordal $P_{\\mathcal B}$, $\\gamma_j\\ge 0$ counts the right-adjusted Foata–Strehl trees representing a $\\mathcal B$-permutation and having $j$ forks.\n\n**Conjecture (EHR, Conj. 11.2).** For every $n\\ge 1$, the toric $g$-polynomial $g(\\mathcal C_n,x)$ has only real roots. Likewise, $g(P_{\\mathcal B},x)$ has only real roots for every $n$-dimensional chordal nestohedron $P_{\\mathcal B}$.\n\n(The paper reports that $(g_{n,0},\\dots,g_{n,\\lfloor n/2\\rfloor})$ is an interlacing sequence for $n\\le120$. Since all $\\gamma_j\\ge0$, this implies the conjecture for $n\\le120$. The stronger interlacing conjecture would imply it for all $n$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"PerAlexandersson/RealRooted PR 442 (merged, 2026-09-02): Refactor reusable proof layers and prove toric row interlacing"
+]
+},
+{
+"id": "2609.01086-03",
+"arxiv": "2609.01086",
+"date": "2026-09-01",
+"subject": "math.CO",
+"paper": "The real-rootedness of the toric $g$-contribution polynomials",
+"label": "Conjg",
+"posed_by": null,
+"statement": "Setting (Ehrenborg–Hetyei–Readdy, EHR25). For every simple $n$-dimensional polytope $P$ with $\\gamma$-vector $(\\gamma_0,\\dots,\\gamma_{\\lfloor n/2\\rfloor})$ (so that $h(P,x)=\\sum_j \\gamma_j x^j(1+x)^{n-2j}$), the toric $g$-polynomial of $P$ can be written as $g(P,x)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\gamma_j\\, g_{n,j}(x)$, where the $g_{n,j}(x)\\in\\mathbb{Z}[x]$ are universal polynomials, the \"toric $g$-contribution polynomials\", depending only on $n$ and $j$. The explicit formula for $g_{n,j}$ comes from EHR25 and is NOT reproduced in the excerpt. It involves Catalan numbers $C_m$ and terms $(-1)^k\\binom{n-k}{k}$; for example $g_{n,j}(0)$-type evaluations give $\\sum_k(-1)^k\\binom{n-k}{k}C_{n-k-j}$, and $x=0$ is a root of $g_{n,j}$ for $j\\ge1$, $n\\ge2j$. Xiao proves that each $g_{n,j}(x)$ is real-rooted.\nInterlacing: for real-rooted $f,g$ with positive leading coefficients, $f\\preceq g$ (\"$f$ interlaces $g$\") means, in the standard Brändén / Borcea–Brändén convention, that $\\deg g\\in\\{\\deg f,\\deg f+1\\}$ and the roots $\\ldots\\le s_2\\le s_1$ of $f$ and $\\ldots\\le r_2\\le r_1$ of $g$ satisfy $\\cdots\\le s_2\\le r_2\\le s_1\\le r_1$. A sequence $(f_0,\\dots,f_m)$ is interlacing if $f_i\\preceq f_j$ for all $0\\le i<j\\le m$.\nConjecture (Xiao, suggested by Athanasiadis): for every $n\\ge0$, the sequence $(g_{n,0}(x),g_{n,1}(x),\\dots,g_{n,\\lfloor n/2\\rfloor}(x))$ is interlacing. It has been verified for $n\\le120$. Consequence: the toric $g$-polynomial of every simple polytope with nonnegative $\\gamma$-vector is real-rooted, which would imply EHR Conjecture 11.2 for cyclohedra and chordal nestohedra.\nCaveat: the exact definition of $g_{n,j}$, and possible sign or normalization conventions such as leading coefficient signs, must be taken from EHR25 or from Xiao's paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"PerAlexandersson/RealRooted PR 442 (merged, 2026-09-02): Refactor reusable proof layers and prove toric row interlacing"
+]
+},
+{
+"id": "2608.30002-01",
+"arxiv": "2608.30002",
+"date": "2026-08-30",
+"subject": "math.CO",
+"paper": "Avoiding patterns with three distinct letters in Canon permutations",
+"label": "conj:B-real-rooted",
+"posed_by": null,
+"statement": "Context (Shankar, \"Avoiding patterns with three distinct letters in Canon permutations\", 2026). Canon permutations are words in which each letter of [n] appears k times and the subword of the first copies of the letters has the same relative order as the subword of the second copies, and so on. Pattern avoidance in canon permutations with patterns of length 3 with three distinct letters is reduced to pattern avoidance in lattice (Yamanouchi/ballot) words. One of the resulting enumeration sequences is called $(B_k)_{k\\ge 0}$, and $\\mathsf{B}_k(x)$ is its descent refinement: $\\mathsf{B}_k(x)=\\sum_w x^{\\operatorname{des}(w)}$, where the sum runs over the lattice words in the corresponding pattern-avoiding class of size parameter $k$, and $\\operatorname{des}$ is the number of descents. **Ambiguity:** the excerpt does not give the exact definition of $\\mathsf{B}_k(x)$: which pattern class, which size parameter, and which descent convention. You must recover it from Sections 3–5 of the paper.\n\nConjecture. For every $k\\ge 1$, the polynomial $\\mathsf{B}_k(x)\\in\\mathbb{Z}_{\\ge0}[x]$ has only real roots.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 45684 (closed, 2026-12-19): Preregister canonical proof of Shankar Question 9.4 via three compatible Dyck paths",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.30002-02",
+"arxiv": "2608.30002",
+"date": "2026-08-30",
+"subject": "math.CO",
+"paper": "Avoiding patterns with three distinct letters in Canon permutations",
+"label": "conj:Q-nonalgebraic",
+"posed_by": null,
+"statement": "Context (Shankar, \"Avoiding patterns with three distinct letters in Canon permutations\"): canon permutations are reduced to lattice words, and for one of the length-3 patterns with three distinct letters the avoiding lattice words are counted by a sequence $(Q_k)_{k\\ge0}$, with descent refinement $\\mathsf{Q}_k(x)$. The paper gives a multisum formula for it (Theorem \"Q-multisum\", with parameters $(b,c,r)$). Let $Q(z)=\\sum_{k\\ge0} Q_k z^k$. The paper says $Q(z)$ is D-finite, meaning it satisfies a linear ODE with polynomial coefficients.\n\nConjecture: $Q(z)$ is transcendental over $\\mathbb{Q}(z)$, i.e., there is no nonzero polynomial $P(z,y)\\in\\mathbb{Q}[z,y]$ with $P(z,Q(z))=0$.\n\nAMBIGUITY: the excerpt does not define $Q_k$. It does not say which pattern, the exact lattice-word convention (the alphabet, how many times each letter appears, the role of $k$), or the multisum formula. The statement cannot be fixed without the full paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 45684 (closed, 2026-12-19): Preregister canonical proof of Shankar Question 9.4 via three compatible Dyck paths",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.30002-03",
+"arxiv": "2608.30002",
+"date": "2026-08-30",
+"subject": "math.CO",
+"paper": "Avoiding patterns with three distinct letters in Canon permutations",
+"label": "conj:Q-logconcave",
+"posed_by": null,
+"statement": "Context (Shankar, \"Avoiding patterns with three distinct letters in Canon permutations\"): pattern avoidance of length-3 patterns with three distinct letters in canon permutations is reduced to pattern avoidance in lattice words (Yamanouchi-type words in which, for each prefix, letter i occurs at least as often as letter i+1, each letter appearing a fixed number of times). Among the resulting classes, one yields an integer sequence $(Q_k)_{k\\ge0}$, which has a D-finite generating function $Q(z)=\\sum_k Q_k z^k$ and an explicit multisum formula in parameters $(b,c,r)$ (the paper's Theorem \"Q-multisum\"). $\\mathsf{Q}_k(x)$ is the descent refinement: $\\mathsf{Q}_k(x)=\\sum_{w} x^{\\operatorname{des}(w)}$, summed over the words $w$ of size $k$ in that class, so $\\mathsf{Q}_k(1)=Q_k$.\n\nConjecture: for every $k\\ge1$, the coefficient sequence of $\\mathsf{Q}_k(x)$ is log-concave, i.e. $q_{k,i}^2\\ge q_{k,i-1}q_{k,i+1}$ for all $i$, and therefore unimodal (it has no internal zeros).\n\nAMBIGUITY / MISSING DEFINITIONS: the excerpt does not say which lattice-word class (which pattern, which alphabet size or multiplicity, and how the index $k$ is defined) defines $Q_k$. It also does not give the exact definition of descent used for $\\mathsf{Q}_k(x)$ or the multisum formula. These must be taken from earlier sections of the paper before the statement is fully pinned down.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 45684 (closed, 2026-12-19): Preregister canonical proof of Shankar Question 9.4 via three compatible Dyck paths",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.30002-04",
+"arxiv": "2608.30002",
+"date": "2026-08-30",
+"subject": "math.CO",
+"paper": "Avoiding patterns with three distinct letters in Canon permutations",
+"label": "conj:moment-property",
+"posed_by": null,
+"statement": "Context (from Shankar, \"Avoiding patterns with three distinct letters in Canon permutations\"): the paper classifies the avoidance classes of patterns of length 3 with three distinct letters in Canon permutations, reducing the problem to pattern avoidance in lattice words. Two of the resulting enumerating sequences are denoted $(B_k)_{k\\ge0}$ and $(Q_k)_{k\\ge0}$. Their descent refinements are $\\mathsf{B}_k(x)$ and $\\mathsf{Q}_k(x)$. $Q(z)=\\sum_k Q_k z^k$ is D-finite and has a multisum formula (Theorem thm:Q-multisum). **The exact combinatorial definitions of $B_k$ and $Q_k$, meaning which forbidden pattern set, which alphabet size and what the index $k$ counts, are NOT given in the excerpt. They must be taken from the body of the paper.** Ambiguity: it is not stated whether $k$ is the number of copies of each letter or the alphabet size.\n\nConjecture. Each of the sequences $(B_k)_{k\\ge0}$ and $(Q_k)_{k\\ge0}$ is a Stieltjes moment sequence. That is, for each sequence $(a_k)$ there is a positive Borel measure $\\mu$ on $[0,\\infty)$ with $a_k=\\int x^k\\,d\\mu(x)$ for all $k\\ge0$. Equivalently, the infinite Hankel matrix $(a_{i+j})_{i,j\\ge0}$ is totally nonnegative: every minor is $\\ge 0$. Another equivalent form: the ordinary generating function $\\sum_k a_k z^k$ has an S-fraction $\\cfrac{a_0}{1-\\cfrac{\\alpha_1 z}{1-\\cfrac{\\alpha_2 z}{1-\\cdots}}}$ with all $\\alpha_i\\ge0$. The paper verifies that all 3431 minors of the leading $7\\times7$ Hankel matrix are positive for both sequences.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 45684 (closed, 2026-12-19): Preregister canonical proof of Shankar Question 9.4 via three compatible Dyck paths",
+"the-omega-institute/trureturing PR 11687 (merged, 2026-10-01): Prove the Elizalde–Luo conjectures for nonnesting permutations avoiding {1132, 2213} and {1233, 1322}",
+"the-omega-institute/trureturing PR 11639 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture that nonnesting permutations avoiding 1322 are counted by A007297",
+"the-omega-institute/trureturing PR 11395 (merged, 2026-09-30): Prove the Elizalde–Luo conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+"the-omega-institute/trureturing issue 11304 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1233,1322} are counted by A006319",
+"the-omega-institute/trureturing issue 11303 (closed, 2026-09-29): Preregistration: Elizalde–Luo Table 4 — nonnesting permutations avoiding {1132,2213} are counted by A006319"
+]
+},
+{
+"id": "2608.18818-02",
+"arxiv": "2608.18818",
+"date": "2026-08-19",
+"subject": "math.CO",
+"paper": "Lonely Runners over Function Fields: Quantized Phase--Riesz product",
+"label": "conj:asymptotic-CR",
+"posed_by": null,
+"statement": "Setting (reconstructed from the abstract and the surrounding text; the paper's formal definition is not in the excerpt). Let $q$ be a prime power and $k\\ge1$. For an integer $D\\ge0$, identify $V_{D+k}=\\mathbb F_q^{D+k}$ with the truncated Laurent tails $\\alpha=\\sum_{i=1}^{D+k}a_iT^{-i}$. For a nonzero polynomial $f\\in\\mathbb F_q[T]$ with $\\deg f\\le D$, let $K_f\\subseteq V_{D+k}$ be the kernel of the linear map $\\alpha\\mapsto$ (coefficients of $T^{-1},\\dots,T^{-k}$ in $f\\alpha$). This is the \"codimension-$k$ partial-circulant (Toeplitz) kernel\": its $k\\times(D+k)$ matrix has rows that are shifts of the coefficient vector of $f$, it has rank $k$, and so $|K_f|=q^{D}$. This is the function-field Lonely Runner condition $\\|f\\alpha\\|<q^{-k}$. A finite family $\\mathcal F$ of nonzero polynomials, with $D\\ge\\max_{f\\in\\mathcal F}\\deg f$, is a covering family if $\\bigcup_{f\\in\\mathcal F}K_f=V_{D+k}$. Define $C_k(q)$ as the least $|\\mathcal F|$ over all covering families, with $D$ also allowed to vary. Set $Q_k(q)=1+q+\\cdots+q^k$.\n\nConjecture. For every fixed $k\\ge1$ there is a $q_0(k)$ such that $C_k(q)=Q_k(q)$ for every prime power $q\\ge q_0(k)$.\n\nContext and caveats: the original unrestricted conjecture of Chow–Rimanić ($C_k(q)=Q_k(q)$ for all $q$) is false, since $C_3(2)\\le13<15$. The paper proves $C_k(q)\\ge q^k+c_kq^{2/3}$ for $k\\ge2$ and $q$ large, and for $k=2$ it proves $\\liminf_q (C_2(q)-q^2)/q\\ge0.5829\\ldots$. The exact convention for $D$ (fixed versus minimized over, and whether the degree is $\\le D$ or $<D$) is inferred from the example \"13 polynomials, $k=3$, covering $\\mathbb F_2^7$\" and from $|V_{D_q+k}|=q^{D_q+k}$. It should be checked against the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"kyleglsn22-spec/open-problems-lab PR 59 (merged, 2026-11-28): LR-1: Lean disproof of the Chow–Rimanić lonely runner conjecture over function fields",
+"bguanmath/ArXiv_MathNT issue 376 (open, 2026-08-24): Latest Papers - August 25, 2026"
+]
+},
+{
+"id": "2608.18302-01",
+"arxiv": "2608.18302",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Schur polynomials twisted by roots of unity and reciprocal pairs: torsion filters, fusion quotients, and total unimodularity at odd order",
+"label": "conj:tie",
+"posed_by": "the tie cancels",
+"statement": "Setting (from the source; several ingredients are only defined in the paper). Fix odd $t\\ge3$ and $r\\ge1$. For a partition $\\lambda$ with $\\beta=\\lambda+\\delta$, consider $\\Phi_{t,r}(\\beta)=s_\\lambda(\\mu_t,z_1^{\\pm1},\\dots,z_r^{\\pm1})$, where $\\mu_t$ is the full set of $t$-th roots of unity and $z_1^{\\pm1},\\dots,z_r^{\\pm1}$ are $r$ free reciprocal pairs. For odd $t$ the paper factors this evaluation as a branching $SO_{2R'+1}\\downarrow SO_{2m'+1}\\times SO_{2r}$ followed by a 'torsion filter'. This gives an expansion $\\Phi_{t,r}(\\beta)=\\sum_\\Lambda a^B_\\Lambda\\,(\\cdots)$ over highest weights $\\Lambda$ with integer coefficients $a^B_\\Lambda$. For each such $\\Lambda$ the paper has a numerator $c(\\Lambda,\\cdot)$, a function on weights $\\mu$ of the rank-$r$ factor with values in $\\{0,\\pm1\\}$. It is a signed transversal count coming from the equal-rank character formula. By Proposition 'transversal'(v) of the paper, $c(\\Lambda,\\cdot)$ has a unique top weight $T(\\Lambda)$, read off from $V=2(\\Lambda+\\rho)$ by folding residues and taking the largest label in each class. The value there is $c_{\\mathrm{top}}(\\Lambda)=c(\\Lambda,T(\\Lambda))\\in\\{\\pm1\\}$. Define $M(\\beta)=\\max\\{T(\\Lambda): a^B_\\Lambda\\neq0\\}$. The maximum is taken in the total order the paper uses in its equation (eq:mumax), defining $\\mu^+_{\\max}(\\beta)$; this order is not reproduced in the excerpt.\n\nConjecture. If $M(\\beta)$ is attained by more than one $\\Lambda$ with $a^B_\\Lambda\\neq0$, then $\\sum_{\\Lambda:\\,T(\\Lambda)=M(\\beta)} a^B_\\Lambda\\,c_{\\mathrm{top}}(\\Lambda)=0$.\n\nEquivalently, given the paper's data: the highest surviving weight $\\mu^+_{\\max}(\\beta)$ lies strictly below $M(\\beta)$ whenever the top is tied.\n\nAmbiguities: the excerpt does not define $a^B_\\Lambda$, $c(\\Lambda,\\cdot)$, $\\rho$, the exact order in (eq:mumax), the parameters $R',m'$, or the range of $\\beta$ (all strict partitions? only those with $\\Phi\\ne0$?). Note also that it is only verified for odd $t$: the $132$ shapes at $(t,r)\\in\\{(3,2),(5,2),(3,3)\\}$ where the tie occurs in $27$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 3142 (open, 2026-12-25): [Formalization] For odd t≥3 in Marín’s equation (16), if the greatest individual top among nonzero summands is attained by only Λ*, then its … | DOI:10.48550/ar",
+"the-omega-institute/trureturing-requests issue 3141 (open, 2026-12-25): [Formalization] For t,r≥1 and normalized β meeting each residue class, if the rth largest adjacent sum exceeds the next, every generic strictly dominant directi",
+"the-omega-institute/trureturing-requests issue 3139 (open, 2026-12-25): [Formalization] For t=3, r=2, b=(10,9,5,4,2,1,0), and each positive integer s not divisible by 3, the specialization at sb is nonzero and its Newton polytope… |",
+"the-omega-institute/trureturing-requests issue 3140 (open, 2026-12-25): [Formalization] For r=2 and normalized strictly decreasing β with every residue modulo t present and distinct adjacent sums C_i=H_i+L_i within descending residu",
+"the-omega-institute/trureturing issue 26737 (closed, 2026-11-05): Open problem (preregistration): refute Marín Conjecture 8.1 (arXiv:2608.18302): twisted Schur Newton polytopes need not be single signed-permutation orbit polyt"
+]
+},
+{
+"id": "2608.18302-02",
+"arxiv": "2608.18302",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Schur polynomials twisted by roots of unity and reciprocal pairs: torsion filters, fusion quotients, and total unimodularity at odd order",
+"label": "conj:L3",
+"posed_by": "extremal multiplicity one",
+"statement": "Setting (from the paper; several definitions are only partially recoverable from the excerpt). Let $t$ be odd, $r\\ge1$, $\\mu_t$ the multiset of $t$-th roots of unity and $z^{\\pm1}=(z_1^{\\pm1},\\dots,z_r^{\\pm1})$ free reciprocal pairs. For a partition $\\lambda$ with $t+2r$ parts write $\\beta=\\lambda+\\delta$ and $\\Phi_{t,r}(\\beta)=s_\\lambda(\\mu_t,z^{\\pm1})$. For odd $t$ the paper factors this evaluation as a classical restriction $SO_{2R'+1}\\downarrow SO_{2m'+1}\\times SO_{2r}$ (Littlewood restriction $GL\\downarrow O$ followed by this branching), followed by a \"torsion filter\". Write $\\Phi_{t,r}(\\beta)=\\sum_\\Lambda a^B_\\Lambda\\,(\\text{filter}_\\Lambda)\\cdot(\\text{character in }z)$, where the $a^B_\\Lambda\\in\\mathbb{Z}_{\\ge0}$ are the Littlewood restriction coefficients (multiplicity of the $O/SO$ irreducible with highest weight $\\Lambda$ in the restriction of the $GL$ irreducible $\\lambda$, possibly outside the stable range), indexed by the $\\Lambda$ that survive the filter. For each such $\\Lambda$, the equal-rank character formula expresses the relevant numerator as a signed count $c(\\Lambda,\\mu)\\in\\{0,\\pm1\\}$ indexed by weights $\\mu$ (of the $SO_{2r}$/$z$ factor). Let $T(\\Lambda)$ be the top weight of $\\mu\\mapsto c(\\Lambda,\\mu)$ given by Proposition \"transversal\"(v) of the paper, $c_{\\mathrm{top}}(\\Lambda)=c(\\Lambda,T(\\Lambda))\\in\\{\\pm1\\}$, and\n$$M(\\beta)=\\max\\{T(\\Lambda): a^B_\\Lambda\\neq0\\},$$\nthe maximum taken in the total order the paper uses in its equation (mumax), whose precise definition is not given in the excerpt.\n\nConjecture (extremal multiplicity one). If $M(\\beta)$ is attained by a unique $\\Lambda^*$ (i.e. $T(\\Lambda)=M(\\beta)$ with $a^B_\\Lambda\\ne0$ only for $\\Lambda=\\Lambda^*$), then $a^B_{\\Lambda^*}=1$.\n\nAmbiguities: the exact indexing of $\\Lambda$ (which group, which convention for $R',m'$ in terms of $t,r,\\lambda$), the definition of $T(\\Lambda)$ from Prop. (v), and the order used in (mumax) are not given in the excerpt; the statement presumably refers to odd $t$ (checked for $t=3,5$, $r=2$, $\\beta_i\\le12$).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 3142 (open, 2026-12-25): [Formalization] For odd t≥3 in Marín’s equation (16), if the greatest individual top among nonzero summands is attained by only Λ*, then its … | DOI:10.48550/ar",
+"the-omega-institute/trureturing-requests issue 3141 (open, 2026-12-25): [Formalization] For t,r≥1 and normalized β meeting each residue class, if the rth largest adjacent sum exceeds the next, every generic strictly dominant directi",
+"the-omega-institute/trureturing-requests issue 3139 (open, 2026-12-25): [Formalization] For t=3, r=2, b=(10,9,5,4,2,1,0), and each positive integer s not divisible by 3, the specialization at sb is nonzero and its Newton polytope… |",
+"the-omega-institute/trureturing-requests issue 3140 (open, 2026-12-25): [Formalization] For r=2 and normalized strictly decreasing β with every residue modulo t present and distinct adjacent sums C_i=H_i+L_i within descending residu",
+"the-omega-institute/trureturing issue 26737 (closed, 2026-11-05): Open problem (preregistration): refute Marín Conjecture 8.1 (arXiv:2608.18302): twisted Schur Newton polytopes need not be single signed-permutation orbit polyt"
+]
+},
+{
+"id": "2608.18302-04",
+"arxiv": "2608.18302",
+"date": "2026-08-18",
+"subject": "math.CO",
+"paper": "Schur polynomials twisted by roots of unity and reciprocal pairs: torsion filters, fusion quotients, and total unimodularity at odd order",
+"label": "conj:H",
+"posed_by": "extremal primitivity",
+"statement": "Fix integers $t\\ge 1$, $r\\ge 1$, and a partition $\\lambda$ with at most $t+2r$ parts (write $\\beta=\\lambda+\\delta$). Let $\\mu_t=\\{1,\\omega,\\dots,\\omega^{t-1}\\}$, $\\omega=e^{2\\pi i/t}$, and define the Laurent polynomial\n$$\\Phi_{t,r}(\\beta)=s_\\lambda(1,\\omega,\\dots,\\omega^{t-1},z_1,z_1^{-1},\\dots,z_r,z_r^{-1})\\in\\mathbb{Z}[z_1^{\\pm1},\\dots,z_r^{\\pm1}]^{W(C_r)}.$$\nExpand $\\Phi_{t,r}$ in a basis of $W(C_r)$-invariant characters indexed by $W(C_r)$-dominant weights $\\mu$: for even $t$, in symplectic characters $\\mathrm{sp}_{2r}(\\mu)$ (coefficients $A_\\mu$); for odd $t$, in even-orthogonal ($D_r$) characters with the two chiralities $\\mu,\\mu^*$ folded (coefficients $A^D_\\mu=A^D_{\\mu^*}$). (Exact normalisations of these bases are those of the source paper.)\n\nConjecture A (hypothesis, assumed): if $\\Phi_{t,r}\\ne0$, the set $\\{\\mu: A_\\mu\\ne0\\}$ has a unique maximal element $\\mu_{\\max}$ for Weyl majorisation $\\mu\\preceq\\mu'\\iff\\mu\\in\\mathrm{conv}(W(C_r)\\mu')$.\n\nConjecture H (extremal primitivity): the class $M_{\\mu_{\\max}}$ (virtual for even $t$, a genuine multiplicity space for odd $t$) maps to $\\pm$ the generator of the rank-one minimal-level fusion quotient $q_t$, i.e.\n$$\\sum_\\eta B_{\\eta,\\mu_{\\max}}\\,\\tau^C_t(\\eta)=\\pm1\\ (t\\text{ even}),\\qquad \\sum_{\\Lambda,\\eta} a^B_\\Lambda\\,B^{\\mathrm{odd}}_{\\Lambda;\\eta,\\mu^+_{\\max}}\\,\\tau^B_t(\\eta)=\\pm1\\ (t\\text{ odd}),$$\nwith either sign allowed. Here $B$ are classical branching coefficients ($SO_{2R'+1}\\downarrow SO_{2m'+1}\\times SO_{2r}$ for odd $t$, a twining/virtual expansion for even $t$), $\\tau_t\\in\\{0,\\pm1\\}$ is the 'torsion filter' (a character value at a principal/regular torsion element, nonzero iff the shifted weight is regular), and $a^B_\\Lambda$ are the coefficients of the $B$-type expansion; these objects are defined only in the source paper. AMBIGUITY: the text does not define $B$, $\\tau_t$, $a^B_\\Lambda$, $q_t$ or $\\mu^+_{\\max}$; the most plausible testable reading is that the left-hand sums equal the folded coefficient $A_{\\mu_{\\max}}$ itself, so the conjecture would say $A_{\\mu_{\\max}}\\in\\{\\pm1\\}$, but this identification is not confirmed by the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 3142 (open, 2026-12-25): [Formalization] For odd t≥3 in Marín’s equation (16), if the greatest individual top among nonzero summands is attained by only Λ*, then its … | DOI:10.48550/ar",
+"the-omega-institute/trureturing-requests issue 3141 (open, 2026-12-25): [Formalization] For t,r≥1 and normalized β meeting each residue class, if the rth largest adjacent sum exceeds the next, every generic strictly dominant directi",
+"the-omega-institute/trureturing-requests issue 3139 (open, 2026-12-25): [Formalization] For t=3, r=2, b=(10,9,5,4,2,1,0), and each positive integer s not divisible by 3, the specialization at sb is nonzero and its Newton polytope… |",
+"the-omega-institute/trureturing-requests issue 3140 (open, 2026-12-25): [Formalization] For r=2 and normalized strictly decreasing β with every residue modulo t present and distinct adjacent sums C_i=H_i+L_i within descending residu",
+"the-omega-institute/trureturing issue 26737 (closed, 2026-11-05): Open problem (preregistration): refute Marín Conjecture 8.1 (arXiv:2608.18302): twisted Schur Newton polytopes need not be single signed-permutation orbit polyt"
+]
+}
+]

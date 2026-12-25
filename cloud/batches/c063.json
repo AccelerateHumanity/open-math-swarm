@@ -1,0 +1,298 @@
+[
+{
+"id": "2607.24217-01",
+"arxiv": "2607.24217",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "$\\mathfrak{sl}(2)$-weight system does not extend to a graph 4-invariant",
+"label": "conj:del-vert-2d",
+"posed_by": null,
+"statement": "Setting (partially reconstructed; the excerpt does not fix all definitions). Chord diagrams D have intersection graphs. The $\\mathfrak{sl}(2)$ weight system $w_{\\mathfrak{sl}(2)}(D)$ is a polynomial in the Casimir parameter $c$. Specializing it to the 2-dimensional (standard) representation corresponds to $c = 3/8$ in the paper's normalization (Casimir eigenvalue $(n^2-1)/8$ for $n=2$). The paper considers $\\phi$, an extension of this specialized weight system to (framed) graphs: a function on graphs, invariant under isomorphism and probably satisfying the graph 4-term relation, such that $\\phi(\\Gamma(D)) = w_{\\mathfrak{sl}(2)}(D)|_{c=3/8}$ for every chord diagram $D$. Graphs appear to be simple graphs whose vertices carry a framing in $\\mathbb{F}_2$. In the preceding proof they are encoded by a symmetric $\\mathbb{F}_2$ adjacency matrix with the framings on the diagonal.\n\nConjecture. Let $G$ be such a graph and let $x$ be a vertex with exactly $k\\ge 1$ neighbours $a_1,\\dots,a_k$. Then\n$$\\phi(G) = \\Big(\\tfrac38-1\\Big)\\phi(G_x) + \\tfrac{(-1)^{k+1}}{2}\\phi(\\bar G_x) + \\tfrac{(-1)^k}{4}\\cdot\\tfrac38\\,\\phi(\\bar G_x^{a_1}) + \\tfrac14\\cdot\\tfrac38\\,\\phi(G_x^{a_1}).$$\nNotation:\n- $G_x = G\\setminus\\{x\\}$.\n- $\\bar G_x$: by analogy with the previous proposition, presumably $G_x$ with the framings of the neighbours $a_1,\\dots,a_k$ reversed. This is not defined in the excerpt.\n- $G_x^{a_1}$: the graph on $V\\setminus\\{x,a_1\\}$ whose $\\mathbb{F}_2$ matrix has entry $a_1+e_{1,i}+e_{1,j}+e_{i,j}$ in place of $e_{i,j}$ for neighbours $a_i,a_j$ ($i,j>1$, including the diagonal), taken in the case $a_1 = 0$ (framing of $a_1$ equal to 0). All other entries are unchanged. This is a pivot/local-complement-type operation.\n- $\\bar G_x^{a_1}$: the analogous graph for $a_1 = 1$, with entries complemented and the framings of $a_2,\\dots,a_k$ reversed.\n\nAmbiguities, stated explicitly:\n1. The precise definition of $\\phi$ is not in the excerpt. It is not clear whether it is a proven, unique extension or only a conjectural one; the abstract mentions a \"last remaining specialization which conjecturally admits an extension\".\n2. The exact meaning of $\\bar G_x$ and $\\bar G_x^{a_1}$ is not given.\n3. The role of framings, and whether the formula is meant for every framing of $x$, is not specified.\n\nThe paper reports a numerical check for all graphs with $\\le 9$ vertices and a proof for $k=2$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"anaxia-research/automatic-memory PR 1 (merged, 2026-10-12): The sl(2) weight system at c = -3/32 extends to a graph 4-invariant"
+]
+},
+{
+"id": "2607.24217-02",
+"arxiv": "2607.24217",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "$\\mathfrak{sl}(2)$-weight system does not extend to a graph 4-invariant",
+"label": null,
+"posed_by": null,
+"statement": "**Setting.** A chord diagram of order $n$ is a set of $n$ chords with pairwise distinct endpoints on an oriented circle, considered up to orientation-preserving homeomorphism. Its intersection graph $\\gamma(D)$ is the simple graph with one vertex per chord, where two vertices are adjacent iff the chords cross.\n\nThe $\\mathfrak{sl}(2)$-weight system $w_{\\mathfrak{sl}(2)}$ assigns to each chord diagram $D$ a polynomial in the Casimir element $c$, in the standard normalization used in the paper (Chmutov–Varchenko / Chmutov–Lando conventions). It satisfies the 4-term relation on chord diagrams. Its specialization $w_{-3/32}(D)\\in\\mathbb Q$ is this polynomial evaluated at $c=-3/32$. The value $-3/32$ is the eigenvalue of $C=\\tfrac14(EF+FE+\\tfrac12 H^2)$ on the oscillator (Segal–Shale–Weil) representation with $n=1$.\n\n**4-invariants.** A graph invariant $f$ is a function from isomorphism classes of finite simple graphs to $\\mathbb Q$. It is a 4-invariant if, for every graph $G$ and every ordered pair of adjacent vertices $a,b$,\n$$f(G)-f(G'_{ab}) = f(\\tilde G_{ab}) - f(\\tilde G'_{ab}).$$\nHere $G'_{ab}$ is $G$ with the edge $ab$ deleted. $\\tilde G_{ab}$ is obtained from $G$ by toggling the adjacency between $b$ and every vertex $v\\neq b$ adjacent to $a$. $\\tilde G'_{ab}$ is $\\tilde G_{ab}$ with the edge $ab$ deleted.\n\n**Conjecture (Fomichev–Karev–Pavutnitskiy–Usanov).** There exists a 4-invariant of graphs $\\xi$ such that $\\xi(\\gamma(D)) = w_{-3/32}(D)$ for every chord diagram $D$.\n\n**Remarks.**\n- Equivalently: for every $n$, the linear system is consistent. Its unknowns are $\\xi(G)$ for all graphs $G$ on $n$ vertices, with values on intersection graphs prescribed by $w_{-3/32}$, and its equations are the 4-term relations.\n- The paper shows that the general $\\mathfrak{sl}(2)$-weight system, with $c$ kept formal, does not extend.\n- The authors report that the extension exists, and is unique, for all graphs with $\\le 10$ vertices.\n- Possible ambiguity: the exact normalization of $w_{\\mathfrak{sl}(2)}$ (for example the choice of invariant form, which rescales $c$) has to match the paper's conventions for $c=-3/32$ to be the right specialization.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"anaxia-research/automatic-memory PR 1 (merged, 2026-10-12): The sl(2) weight system at c = -3/32 extends to a graph 4-invariant"
+]
+},
+{
+"id": "2607.24217-03",
+"arxiv": "2607.24217",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "$\\mathfrak{sl}(2)$-weight system does not extend to a graph 4-invariant",
+"label": null,
+"posed_by": null,
+"statement": "**Setting.** Graphs are finite, simple, undirected and not necessarily connected. A *chord diagram* with $n$ chords has an *intersection graph* $\\Gamma(D)$: one vertex per chord, with two vertices adjacent iff the chords cross.\n\n**4-invariant (Lando).** For a graph $G$ and vertices $a\\neq b$, let $G'_{ab}$ be $G$ with the adjacency of $a,b$ toggled. Let $\\tilde G_{ab}$ be $G$ with the adjacency between $a$ and $c$ toggled for every vertex $c\\neq a$ adjacent to $b$ (the \"2T transform\"/second Vassiliev move). A function $f$ from graphs to a ring is a *4-invariant* if\n$$f(G)-f(G'_{ab})=f(\\tilde G_{ab})-f(\\tilde G'_{ab})$$\nfor all $G$ and all $a,b$.\n\n**sl(2)-weight system.** $w_{\\mathfrak{sl}(2)}$ is the weight system on chord diagrams coming from $\\mathfrak{sl}(2)$ with the Casimir normalized as $C=\\tfrac14(EF+FE+\\tfrac12 H^2)$. It takes values in $\\mathbb{Q}[c]$, is a polynomial of degree $n$ on $n$-chord diagrams with leading coefficient $1$, takes the value $c$ on a single chord, and satisfies $[c^{n-1}]=-|E|/2$. It is known (Chmutov–Varchenko) to depend only on the intersection graph. A *specialization at $c_0$ extends to a 4-invariant* if there is a 4-invariant $\\xi$ of graphs such that $\\xi(\\Gamma(D))=w_{\\mathfrak{sl}(2)}(D)|_{c=c_0}$ for every chord diagram $D$.\n\n**Conjecture (recurrence).** Suppose $\\xi$ is a 4-invariant of graphs extending $w_{\\mathfrak{sl}(2)}|_{c=-3/32}$. (The existence of such a $\\xi$ is itself a separate open conjecture in the paper; it has been constructed, and shown unique, only for graphs with $\\le 10$ vertices.) Let $G$ be any graph, $x$ a vertex of degree $2$, and $a_1,a_2$ its neighbours. Then\n$$\\xi(G)=\\Big(-\\tfrac{3}{32}-1\\Big)\\xi(G_x)-\\tfrac12\\,\\xi(\\bar G_x)+\\tfrac12\\cdot\\Big(-\\tfrac{3}{32}\\Big)\\xi(G_x^{a_1}),$$\nwhere:\n- $G_x=G-x$;\n- $\\bar G_x$ is $G-x$ with the adjacency of $a_1a_2$ toggled;\n- $G_x^{a_1}$ is obtained from $G_x$ by applying the 2T transform to the pair $(a_1,a_2)$ and then deleting $a_1$.\n\n**Ambiguity.** The paper does not say which orientation of the 2T transform is meant: whether $a_1$'s adjacencies are toggled with the neighbours of $a_2$, or the other way round. Since $a_1$ is deleted afterwards, the orientation matters. The roles of $a_1$ and $a_2$ are also not symmetrized in the formula. The authors report checking the identity for all graphs with $\\le 10$ vertices.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"anaxia-research/automatic-memory PR 1 (merged, 2026-10-12): The sl(2) weight system at c = -3/32 extends to a graph 4-invariant"
+]
+},
+{
+"id": "2607.16382-01",
+"arxiv": "2607.16382",
+"date": "2026-07-17",
+"subject": "math.CO",
+"paper": "The Zombie Damage Number of a Graph",
+"label": "conj:cograph",
+"posed_by": "Theo-Conjecture",
+"statement": "Graphs are finite, simple, undirected and connected. **Zombie damage game** on G (following Davila, by analogy with the damage variant of Cops and Robber): one pursuer (the zombie) first chooses a start vertex, then the survivor chooses one. The players then alternate turns. On each of its turns the zombie MUST move to a neighbour that lies on a shortest path to the survivor's current vertex; it may not pass, but it may choose among geodesics. The survivor may move to a neighbour or pass. A vertex v is *damaged* if the survivor occupies v at the end of one of its turns and the zombie does not capture it on the next zombie move. (Damage is counted as in the standard damage number dmg(G) of Cox–Sanaei; the exact conventions are in the source.) The zombie minimises and the survivor maximises the number of distinct damaged vertices. zdmg(G) is the value of this game under optimal play.\n\n**Cograph:** a $P_4$-free graph. Equivalently, every connected cograph with at least 2 vertices is the join $H_1 \\vee \\cdots \\vee H_k$ ($k \\ge 2$) of its co-components $H_i$, which are the subgraphs induced by the connected components of $\\overline{G}$.\n\n**Conjecture:** If G is a connected cograph with no universal vertex, then $\\operatorname{zdmg}(G) = q(H_{(1)}) + q(H_{(2)})$, where $H_{(1)}, H_{(2)}$ and the function $q$ are as defined in the paper's Proposition \"cocomponent-upper\".\n\n**AMBIGUITY:** that definition is not reproduced in the supplied text. From the theorem for complete multipartite graphs, $\\operatorname{zdmg}(K_{n_1,\\ldots,n_k}) = n_1+n_2-2$ when all $n_i \\ge 2$. This suggests that for an independent co-component, $q(H) = |V(H)| - 1$, and that $H_{(1)}, H_{(2)}$ are the two co-components minimising $q$ (presumably the two smallest parts). The value of $q(H)$ for a co-component with internal edges cannot be determined from the text.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing PR 44891 (merged, 2026-12-16): feat(chordal): refute Davila’s Conjecture 21"
+]
+},
+{
+"id": "2607.16382-02",
+"arxiv": "2607.16382",
+"date": "2026-07-17",
+"subject": "math.CO",
+"paper": "The Zombie Damage Number of a Graph",
+"label": "conj:chordal",
+"posed_by": "Theo-Conjecture",
+"statement": "All graphs are finite and simple. A graph is chordal if it has no induced cycle of length $\\ge 4$. $\\gamma_c(G)$ is the connected domination number: the minimum size of a set $S\\subseteq V(G)$ such that $G[S]$ is connected and every vertex lies in $S$ or has a neighbour in $S$. This only makes sense for connected $G$, so $G$ is presumably assumed connected; the source does not say so explicitly, and the convention for $K_1$ is not given.\n\n**Damage game (one cop, one robber).** The cop picks a start vertex, then the robber picks a start vertex. After that the players alternate, cop first. On a turn a player either moves to an adjacent vertex or stays put. A vertex $v$ is *damaged* if the robber is on $v$ at the end of one of the robber's turns (including the initial placement) and the cop does not capture the robber, i.e. move onto $v$, on the cop's next turn. Capture ends the game. The robber tries to maximise the number of distinct damaged vertices and the cop tries to minimise it. $\\mathrm{dmg}(G)$ is the value of this game under optimal play.\n\n**Zombie damage game.** The rules are the same, except that the pursuer (zombie) must move on every turn to a neighbour that lies on a shortest path to the survivor's current position, so that its distance to the survivor drops by 1. When there are several such neighbours, the zombie may choose among them. The zombie still chooses its start vertex. $\\mathrm{zdmg}(G)$ is the resulting optimal damage value. The paper proves $\\mathrm{dmg}(G)\\le\\mathrm{zdmg}(G)$ in general.\n\n**Conjecture (Davila, Theo-Conjecture).** For every (connected) chordal graph $G$:\n$$\\mathrm{dmg}(G)=\\mathrm{zdmg}(G)\\le\\left\\lfloor \\tfrac{\\gamma_c(G)}{2}\\right\\rfloor,$$\nand the bound is sharp; for example, paths $P_n$ with $n\\ge 3$ attain it. The conjecture combines two claims: (a) $\\mathrm{dmg}=\\mathrm{zdmg}$ on chordal graphs, and (b) $\\mathrm{zdmg}(G)\\le\\lfloor\\gamma_c(G)/2\\rfloor$.\n\nPossible ambiguities:\n- The exact damage convention, taken from the Cox–Sanaei damage game, should be checked against the source.\n- It is unclear whether the zombie may stay put when it is already adjacent to the survivor; it captures in that case, so this is likely irrelevant.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing PR 44891 (merged, 2026-12-16): feat(chordal): refute Davila’s Conjecture 21"
+]
+},
+{
+"id": "2607.16382-03",
+"arxiv": "2607.16382",
+"date": "2026-07-17",
+"subject": "math.CO",
+"paper": "The Zombie Damage Number of a Graph",
+"label": "conj:clawfree-factor",
+"posed_by": "Theo-Conjecture",
+"statement": "All graphs are finite and simple; $G$ is presumably assumed connected (the paper's constant $c_r$ is defined over connected graphs; the conjecture itself does not say \"connected\", so this is an ambiguity).\n\nDamage game (Cox–Sanaei): one cop and one robber move on $V(G)$. The cop picks a start vertex, then the robber picks one; afterwards they alternate, cop first, and each move goes to a vertex in the closed neighborhood. A vertex $v$ is damaged if the robber occupies $v$ at the end of one of the robber's turns (initial placement included) and the cop does not capture the robber (move onto the robber's vertex) on the cop's next turn. The cop minimizes and the robber maximizes the number of distinct damaged vertices. $\\mathrm{dmg}(G)$ is the value of this game under optimal play.\n\nZombie damage game: the same game, except that on every turn the pursuer (the \"zombie\") must move to a neighbor that lies on a shortest path from its current vertex to the survivor's current vertex, so its distance to the survivor strictly decreases. The zombie may not stay still while the survivor is at positive distance. When several geodesic moves exist, the zombie chooses among them. The zombie still freely chooses its initial vertex. $\\mathrm{zdmg}(G)$ is the value of this game. The paper proves $\\mathrm{dmg}(G)\\le \\mathrm{zdmg}(G)$. The exact turn and damage conventions should be checked against the original article.\n\nA graph is claw-free if it has no induced $K_{1,3}$.\n\nConjecture: every (connected) claw-free graph $G$ satisfies $\\mathrm{zdmg}(G)\\le 4\\,\\mathrm{dmg}(G)$. In particular, $\\mathrm{dmg}(G)=0$ should force $\\mathrm{zdmg}(G)=0$. Equivalently, $c_3\\le 4$, where $c_3=\\sup\\{\\mathrm{zdmg}(G)/\\mathrm{dmg}(G)\\}$ over connected claw-free graphs $G$ with $\\mathrm{dmg}(G)>0$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing PR 44891 (merged, 2026-12-16): feat(chordal): refute Davila’s Conjecture 21"
+]
+},
+{
+"id": "2607.16382-04",
+"arxiv": "2607.16382",
+"date": "2026-07-17",
+"subject": "math.CO",
+"paper": "The Zombie Damage Number of a Graph",
+"label": "conj:cubic",
+"posed_by": "Theo-Conjecture",
+"statement": "All graphs are finite, simple, connected. **Damage game (one cop).** The cop chooses a start vertex, then the robber does. After that the two players alternate, cop first. On each move a player either moves to an adjacent vertex or stays put. A vertex $v$ becomes *damaged* if the robber is on $v$ at the end of a robber turn and the cop does not capture the robber (move onto $v$) on the cop's next turn. $\\operatorname{dmg}(G)$ is the number of distinct damaged vertices under optimal play: the cop minimizes the count and the robber maximizes it.\n\n**Zombie damage game.** This is the same game except that the pursuer (the zombie) is restricted. On every turn it must move to a neighbour that lies on a shortest path from its current position to the survivor's current position. Among such neighbours it may choose freely, and it may not stay put. The zombie still chooses its start vertex and still plays to minimize damage. $\\operatorname{zdmg}(G)$ is the resulting number of damaged vertices under optimal play. (The excerpt does not give the exact conventions: whether the zombie may pass when it is already adjacent or co-located, and the precise capture and damage timing. These should be checked against the paper's definition section. We assume they match the standard damage game except for the geodesic-move restriction.)\n\n**Conjecture.** If $G$ is a bridgeless cubic (3-regular) graph with $n(G)\\ge 10$ vertices, then $\\operatorname{zdmg}(G)=n(G)$, i.e. the survivor can damage every vertex against any zombie strategy.\n\n(The paper proves this when the girth is at least $5$. It notes that $K_4$, $K_{3,3}$, the triangular prism and $Q_3$ (all with $n\\le 8$) do not have full zombie damage, so the open case is graphs containing triangles or 4-cycles.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing PR 44891 (merged, 2026-12-16): feat(chordal): refute Davila’s Conjecture 21"
+]
+},
+{
+"id": "2607.15510-02",
+"arxiv": "2607.15510",
+"date": "2026-07-16",
+"subject": "cs.DM",
+"paper": "Conjectural Decidability of the Skolem Problem",
+"label": "conj:good",
+"posed_by": null,
+"statement": "Let $\\mathcal{P}_{\\mathrm{good}} = \\{g_1 < g_2 < \\cdots\\}$ be the set of \"good\" primes defined earlier in the paper (Luca–Ouaknine–Worrell, \"Conjectural Decidability of the Skolem Problem\"), listed in increasing order. The excerpt does not give the definition. It only says that $\\mathcal{P}_{\\mathrm{good}}$ is an infinite set of primes of relative density one among all primes, i.e. $\\#(\\mathcal{P}_{\\mathrm{good}}\\cap[0,X])/\\#(\\mathcal{P}\\cap[0,X])\\to 1$, and that it is chosen for its relation to zeros of non-degenerate integer linear recurrence sequences. Conjecture: there exists $\\eta>1$ such that\n$$\\limsup_{j\\to\\infty}\\frac{g_{j+1}-g_j}{(\\log g_j)^2}=\\eta.$$\nFor the paper's application (Theorem: no large zeros of LRS of sufficiently large height, hence the Skolem Problem is decidable) only the weaker upper bound is used: there exist $\\eta$ and $n_0$ such that every interval $[n-\\eta(\\log n)^2,n]$ with $n\\ge n_0$ contains a good prime. This is a strengthening of the Cramér–Granville conjecture $\\limsup (p_{j+1}-p_j)/(\\log p_j)^2=\\kappa>1$ for ordinary primes. Ambiguity: the statement cannot be pinned down without the paper's definition of \"good\" prime, which does not appear in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"sivo4kin/nightly-research issue 147 (open, 2026-07-20): [Spec] Conjectural Decidability of the Skolem Problem",
+"TORNADOG69/skolem-2520 PR 13 (open, 2026-12-12): Map where the new hard preset stands and why local methods stop"
+]
+},
+{
+"id": "2607.15213-02",
+"arxiv": "2607.15213",
+"date": "2026-07-16",
+"subject": "math.CO",
+"paper": "Asymptotic Brill-Noether Existence at the Half-Canonical Degree: Energy Pairing, Cheeger Inequality and Covering Radii",
+"label": "crc_conj",
+"posed_by": null,
+"statement": "Let $G$ be a finite connected graph (the excerpt does not say whether multigraphs are allowed) on vertex set $\\{v_1,\\dots,v_n\\}$ with $m$ edges and genus $g=m-n+1\\ge 1$. Let $Q_G$ be its Laplacian matrix and $L_G=Q_G\\mathbb{Z}^n\\subset H_0=\\{x\\in\\mathbb{R}^n:\\sum_i x_i=0\\}$ its Laplacian lattice. Let $\\mathcal N_G$ be the set of non-special divisors of $G$, i.e. divisors $D\\in\\mathbb{Z}^n$ of degree $g-1$ with Baker–Norine rank $r(D)=-1$. Let $\\pi_0(p)=p-\\frac{\\sum_i p_i}{n}(1,\\dots,1)$. By Amini–Manjunath (Thm 6.9(ii)), $\\mathrm{Crit}_\\triangle(L_G)=-\\pi_0(\\mathcal N_G)$. This is the set of local maxima (\"holes\") of the simplicial distance function to $L_G$, and it is an $L_G$-periodic discrete subset of $H_0$. If $G$ is regular, it equals $\\pi_0(\\mathcal N_G)$.\nFor a distance function $d_{\\mathfrak C}$ on $H_0$ with unit ball $\\mathfrak C$ and a discrete $L_G$-periodic set $T$, define $h_{\\mathfrak C,T}(p)=\\min_{r\\in T}d_{\\mathfrak C}(p,r)$. The covering radius is $\\mathrm{Cov}_{\\mathfrak C}(T)=\\max_{p\\in H_0}h_{\\mathfrak C,T}(p)$.\nConjecture (CRC): for all positive reals $\\alpha,\\bar\\alpha$ with $\\alpha/\\bar\\alpha\\in[1/g,g]$,\n$$\\mathrm{Cov}_{P_{\\alpha,\\bar\\alpha}}\\big(\\mathrm{Crit}_\\triangle(L_G)\\big)\\ \\ge\\ \\frac{\\sqrt g}{n\\sqrt{\\alpha\\bar\\alpha}}.$$\nAMBIGUITY: the excerpt never defines the distance function/convex body $P_{\\alpha,\\bar\\alpha}$. It is presumably a polyhedral gauge built from the standard simplex $\\triangle$ and its reflection $\\bar\\triangle=-\\triangle$, scaled by $\\alpha$ and $\\bar\\alpha$ (for example the gauge of $\\alpha\\triangle\\cap\\bar\\alpha\\bar\\triangle$ or of their Minkowski sum), but this cannot be checked from the text. The excerpt also does not pin down whether $G$ may have multiple edges. The paper says CRC is equivalent to the $\\mathbb{R}$-divisor version of Brill–Noether existence on $G$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 349 (open, 2026-07-19): Latest Papers - July 20, 2026",
+"bguanmath/ArXiv_MathNT issue 348 (open, 2026-07-18): Latest Papers - July 19, 2026",
+"bguanmath/ArXiv_MathNT issue 347 (open, 2026-07-17): Latest Papers - July 18, 2026"
+]
+},
+{
+"id": "2607.03116-02",
+"arxiv": "2607.03116",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "A Lam--Postnikov--Pylyavskyy inequality for hybrid Grothendieck polynomials",
+"label": "con-1jefi-equi",
+"posed_by": "vexillary equivariant Schubert LPP inequality",
+"statement": "**Notation.** For $w\\in S_n$, the Lehmer code is $c(w)=(c_1,\\dots,c_n)$, with $c_i=\\#\\{j>i: w(j)<w(i)\\}$. A permutation is determined by its code. For $u,v\\in S_n$ define $u\\vee v$ and $u\\wedge v$ as the permutations whose codes are, respectively, the componentwise maximum and minimum of $c(u)$ and $c(v)$. This was checked against the paper's example: $c(5713462)=(4,5,0,1,1,1,0)$ and $c(3512476)=(2,3,0,0,0,1,0)$. Both vectors are always valid codes, because any vector with $c_i\\le n-i$ is one.\n\n$w$ is *vexillary* if it avoids the pattern $2143$. The *Wachs flag* $\\phi(w)$ of a vexillary $w$ is obtained as follows: for each $i$ with $c_i>0$ take $e_i=\\max\\{j\\ge i: c_j\\ge c_i\\}$, and list the entries $e_i$ in weakly increasing order, paired with the partition $\\lambda(w)$, which is the code sorted in decreasing order. This reproduces the paper's example: $\\phi(5712364)=(2,2,6)$ and $\\phi(3514672)=(2,2,6,6,6)$. The order $\\phi(u)\\preceq\\phi(v)$ **is not defined in the excerpt**. The plausible reading is: $\\ell(\\phi(u))\\le\\ell(\\phi(v))$ and $\\phi(u)_i\\le\\phi(v)_i$ for $i\\le\\ell(\\phi(u))$. If both permutations are $k$-Grassmannian, both flags are constant equal to $k$ and the condition should reduce to the classical LPP inequality. This definition has to be confirmed in the paper.\n\n**Double Schubert polynomials.** $\\mathfrak S_{w_0}(\\mathbf x;\\mathbf y)=\\prod_{i+j\\le n}(x_i-y_j)$. If $w(i)<w(i+1)$, then $\\mathfrak S_w=\\partial_i\\mathfrak S_{ws_i}$, where $\\partial_i$ is the divided difference in the variables $\\mathbf x$. Let $\\alpha_i=y_{i+1}-y_i$. Write $f\\le^{\\mathrm{equiv}}_{\\mathfrak S} g$ if $g-f\\in\\sum_w\\mathbb R_{\\ge0}[\\alpha_1,\\alpha_2,\\dots]\\,\\mathfrak S_w(\\mathbf x;\\mathbf y)$. That is, when $g-f$ is expanded in the double Schubert basis (over $\\mathbb Z[\\mathbf y]$, with $w\\in S_\\infty$), each coefficient is a polynomial in the $\\alpha_i$ with nonnegative coefficients.\n\n**Conjecture.** Let $u,v\\in S_n$ be vexillary with $\\phi(u)\\preceq\\phi(v)$. Then\n$$\\mathfrak S_u(\\mathbf x;\\mathbf y)\\,\\mathfrak S_v(\\mathbf x;\\mathbf y)\\le^{\\mathrm{equiv}}_{\\mathfrak S}\\mathfrak S_{u\\vee v}(\\mathbf x;\\mathbf y)\\,\\mathfrak S_{u\\wedge v}(\\mathbf x;\\mathbf y).$$\nSetting $\\mathbf y=0$ recovers the non-equivariant version, verified in the paper for $n\\le 8$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 194 (open, 2026-11-21): Guo–Kang–Liu's conjecture"
+]
+},
+{
+"id": "2607.03116-04",
+"arxiv": "2607.03116",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "A Lam--Postnikov--Pylyavskyy inequality for hybrid Grothendieck polynomials",
+"label": "con-1jefi-G",
+"posed_by": "vexillary Grothendieck LPP inequality",
+"statement": "Setting. For $w\\in S_n$, define the $\\beta$-Grothendieck polynomial $\\mathfrak G^{(\\beta)}_w(\\mathbf x)\\in\\mathbb Z[\\beta][x_1,\\dots,x_n]$ (Fomin–Kirillov) by $\\mathfrak G^{(\\beta)}_{w_0}=x_1^{n-1}x_2^{n-2}\\cdots x_{n-1}$ and $\\mathfrak G^{(\\beta)}_{ws_i}=\\pi^{(\\beta)}_i\\mathfrak G^{(\\beta)}_w$ whenever $\\ell(ws_i)<\\ell(w)$. Here $\\pi^{(\\beta)}_i(f)=\\partial_i\\big((1+\\beta x_{i+1})f\\big)$ and $\\partial_i f=(f-s_if)/(x_i-x_{i+1})$. At $\\beta=0$ this gives the Schubert polynomials $\\mathfrak S_w$; at $\\beta=-1$ it gives the Lascoux–Schützenberger Grothendieck polynomials. For polynomials $f,g$, write $f\\le_{\\mathfrak G^{(\\beta)}} g$ if $g-f\\in\\sum_{w}\\mathbb R_{\\ge0}[\\beta]\\,\\mathfrak G^{(\\beta)}_w$, where $w$ runs over permutations in $S_\\infty$.\n\nA permutation is vexillary if it is $2143$-avoiding. A vexillary permutation $w$ is determined by its shape $\\lambda(w)$ (the partition obtained by sorting its Lehmer code) and its Wachs flag $\\phi(w)$, a weakly increasing sequence of flag bounds, one per row of $\\lambda(w)$.\n\nConjecture (Guo–Kang–Liu, 2026). Let $u,v\\in S_n$ be vexillary with $\\phi(u)\\preceq\\phi(v)$. Then\n$$\\mathfrak G^{(\\beta)}_u\\,\\mathfrak G^{(\\beta)}_v\\le_{\\mathfrak G^{(\\beta)}}\\mathfrak G^{(\\beta)}_{u\\vee v}\\,\\mathfrak G^{(\\beta)}_{u\\wedge v}.$$\n\nAmbiguity / missing definitions. The excerpt does not define the following:\n- the precise convention for the Wachs flag $\\phi(w)$;\n- the partial order $\\preceq$ on flags;\n- the vexillary permutations $u\\vee v$ and $u\\wedge v$.\n\nPresumably $u\\vee v$ and $u\\wedge v$ are the vexillary permutations with shapes $\\lambda(u)\\vee\\lambda(v)$ and $\\lambda(u)\\wedge\\lambda(v)$ (componentwise max and min of the parts, i.e. union and intersection of diagrams) and with suitably combined flags. These definitions must be taken from the earlier part of the paper (the Schubert version, Conjecture con-1jefi).\n\nSpecial cases. At $\\beta=0$ this is the paper's vexillary Schubert LPP conjecture. For $k$-Grassmannian $u,v$ (with $\\beta=1$) it reduces to Thomas–Yong's Conjecture 9.2: $\\widetilde G_\\lambda\\widetilde G_\\mu\\le_{\\widetilde G}\\widetilde G_{\\lambda\\vee\\mu}\\widetilde G_{\\lambda\\wedge\\mu}$ for stable Grothendieck polynomials.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 194 (open, 2026-11-21): Guo–Kang–Liu's conjecture"
+]
+},
+{
+"id": "2607.01572-01",
+"arxiv": "2607.01572",
+"date": "2026-07-02",
+"subject": "math.CO",
+"paper": "The Narayana transformation",
+"label": null,
+"posed_by": null,
+"statement": "For an infinite lower-triangular matrix $M=[M(n,k)]_{n,k\\ge0}$, its $n$-th row generating function (RGF) is $M_n(x)=\\sum_{k=0}^n M(n,k)x^k$.\n\n(a) Delannoy part. Let $D(n,k)$ be the number of lattice paths from $(0,0)$ to $(n-k,k)$ using steps $(1,0),(0,1),(1,1)$, and let $D=[D(n,k)]_{n,k\\ge0}$ (rows $1;\\ 1,1;\\ 1,3,1;\\ 1,5,5,1;\\dots$). Equivalently, $D$ is the Riordan array $\\left(\\frac1{1-t},\\frac{t(1+t)}{1-t}\\right)$. Let $G=D^2$. Then $\\sum_{n\\ge0}G_n(x)t^n=\\frac{1-t}{1-(x+3)t+(1-x)t^2+(1-x)t^3-xt^4}$, i.e. $G_n=(x+3)G_{n-1}+(x-1)G_{n-2}+(x-1)G_{n-3}+xG_{n-4}$ for $n\\ge4$, with $G_0=1$, $G_1=x+2$, $G_2=x^2+6x+5$, $G_3=x^3+10x^2+25x+12$. Conjecture: for every $n\\ge0$, all roots of $G_n(x)$ are real and $\\le 0$.\n\n(b) Eulerian part. Let $A=[A(n,k)]_{n,k\\ge0}$ be the Eulerian triangle, where $A(n,k)$ is the Eulerian number (the number of permutations of $[n]$ with $k$ descents). This is the indexing the paper presumably uses; the excerpt does not define $A$, so the exact indexing (for example rows starting at $n=0$ or $n=1$, or a shift $k\\mapsto k+1$) is ambiguous. Conjecture: for every $n$, the RGF $\\sum_k (A^2)(n,k)x^k$ of the matrix product $A^2=A\\cdot A$ has only real, nonpositive roots. The authors checked the first 30 rows.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 83 (open, 2026-11-20): Mao–Wang's conjecture",
+"the-omega-institute/trureturing issue 25307 (open, 2026-11-01): Open problem (preregistration): refute Jiang Zeng’s Section 13(4) strong q-log-convexity preservation question for the kernel (1.3) in arXiv:2610.28691v1"
+]
+},
+{
+"id": "2606.30977-02",
+"arxiv": "2606.30977",
+"date": "2026-06-29",
+"subject": "math.CO",
+"paper": "Superspace coinvariants for wreath products",
+"label": "conj:face-conjecture",
+"posed_by": null,
+"statement": "Let $n\\ge 1$, $r\\ge 2$, and let $\\Omega=\\mathbb{C}[x_1,\\dots,x_n]\\otimes\\wedge(\\theta_1,\\dots,\\theta_n)$ be the superspace ring (commuting $x_i$, anticommuting $\\theta_i$), bigraded by $x$-degree and $\\theta$-degree. Let $G=\\mathbb{Z}_r\\wr\\mathfrak S_n=G(r,1,n)$ be the group of $n\\times n$ monomial matrices whose nonzero entries are $r$-th roots of unity. $G$ acts on $V=\\mathbb{C}^n$; let it act on the $x_i$ as coordinates and on the $\\theta_i$ so that the $\\theta_i$ span a copy of $V$ (NOT $V^*$). Concretely, if the diagonal matrix with entry $\\zeta$ at position $i$ sends $x_i\\mapsto\\zeta x_i$, it sends $\\theta_i\\mapsto\\zeta^{-1}\\theta_i$ (the \"modified\" action $\\Omega'=\\mathbb{C}[V]\\otimes\\wedge V$ of the paper). Permutations act by permuting indices simultaneously. Under this action the elements below are invariant. Let $SI'_{n,r}\\subseteq\\Omega$ be the two-sided ideal generated by\n (a) $p_{ir}=x_1^{ir}+\\cdots+x_n^{ir}$ for $i=1,\\dots,n$, and\n (b) $x_1^{(i-1)r+1}\\theta_1+\\cdots+x_n^{(i-1)r+1}\\theta_n$ for $i=1,\\dots,n$.\n(The paper says this ideal equals the ideal generated by all $G$-invariants of $\\Omega'$ with zero constant term.)\n\n$G(r,1,n)$-faces (Chan–Rhoades): a face is a pair $\\sigma=(Z,\\mathcal B)$ where $Z\\subseteq[n]$ is a (possibly empty) \"zero block\" and $\\mathcal B=(B_1\\mid\\cdots\\mid B_k)$ is an ordered set partition of $[n]\\setminus Z$ into nonempty blocks, with each element of $[n]\\setminus Z$ assigned a color in $\\mathbb Z_r$ and the elements of $Z$ all carrying color 0. Let $\\mathcal F_{n,r}$ be the set of faces; so $|\\mathcal F_{n,r}|=\\sum_{z=0}^{n}\\binom nz r^{\\,n-z}\\,\\mathrm{Fub}(n-z)$, with $\\mathrm{Fub}$ the ordered Bell numbers. $G$ acts on $\\mathbb C[\\mathcal F_{n,r}]$ by the monomial action: permutations relabel letters, and multiplying letter $i$ by $\\zeta^{c}$ adds $c$ to the color of $i$ if $i\\notin Z$ and acts trivially (color stays 0) if $i\\in Z$. (The precise definition of $\\widetilde{\\mathcal{OP}}_{n,r}$ and the scalars in the monomial action are not given in the excerpt; this is the natural reading following Chan–Rhoades.)\n\nConjecture: for all $n\\ge1$, $r\\ge2$, there is an isomorphism of ungraded $G$-modules\n$$\\Omega/SI'_{n,r}\\;\\cong_G\\;\\mathbb C[\\mathcal F_{n,r}]\\otimes\\det .$$\nIn particular $\\dim_{\\mathbb C}\\Omega/SI'_{n,r}=|\\mathcal F_{n,r}|$. The case $r=2$ is proved in the paper; the case $r\\ge3$ is open.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 300963 (open, 2026-12-16): Review: arxiv-2406.19715 — Lentfer’s type B dimension conjecture 9.8 for the (1,2) ring",
+"the-omega-institute/trureturing issue 21443 (closed, 2026-10-25): Open problem (preregistration): prove Sagan–Swanson Conjecture 7.6 (arXiv:2205.14078): bottom heaviness of all four q-Stirling coefficient families"
+]
+},
+{
+"id": "2606.27131-01",
+"arxiv": "2606.27131",
+"date": "2026-06-25",
+"subject": "math.CO",
+"paper": "A characterization of edge-chromatic 3-critical graphs",
+"label": "conj:snark-cases",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ with maximum degree $\\Delta$, $G$ is \\emph{$\\Delta$-critical} if it is connected, $\\chi'(G)=\\Delta+1$ (class 2), and $\\chi'(G-e)=\\Delta$ for every edge $e$. A $\\Delta$-critical graph is \\emph{nontrivial} if no subgraph $H$ satisfies $|E(H)|>\\Delta\\lfloor |V(H)|/2\\rfloor$. A \\emph{snark} is a cubic (3-regular) graph with chromatic index 4 (the paper's exact snark convention, e.g. whether girth $\\ge 5$ / cyclic 4-edge-connectivity is required, is not given in the excerpt).\n\nThe paper (Chen–Shan 2026) defines three operations that build 3-critical graphs from smaller 3-critical graphs: (i) \\emph{vertex-blowup} (replace a degree-3 vertex by a triangle); (ii) \\emph{Hajós-join} of two 3-critical graphs; (iii) \\emph{Meredith-type extension} (replace a vertex by a suitable class-1 graph $H$, generalizing Meredith's replacement by $K_{2,3}$). The precise definitions of (ii) and (iii) — in particular which class-1 graphs $H$ and which attachments are allowed — are NOT given in the excerpt and must be taken from the paper. Their characterization theorem says every nontrivial 3-critical graph either arises from smaller 3-critical graphs by (i)–(iii) or is obtained from a snark by deleting at most one vertex and a set of independent edges.\n\n\\textbf{Conjecture.} Let $G$ be a nontrivial 3-critical graph that is not obtained from smaller 3-critical graphs by a vertex-blowup, a Hajós-join, or a Meredith-type extension. If $|V(G)|$ is odd, then $G$ is obtained from a snark by deleting exactly one vertex (and no edges); if $|V(G)|$ is even, then $G$ is obtained from a snark by deleting exactly two independent edges. Equivalently (by the characterization theorem), $G$ has exactly three vertices of degree 2 if $|V(G)|$ is odd and exactly four if $|V(G)|$ is even.\n\nKnown: verified exhaustively for all orders $\\le 24$ (the even-order evidence consists of only two graphs, of orders 22 and 24). A counterexample would thus have order $\\ge 25$, e.g. a snark minus one vertex and $\\ge1$ further independent edges (odd order, $\\ge5$ degree-2 vertices) or a snark minus $\\ge3$ independent edges (even order, $\\ge6$ degree-2 vertices) that is 3-critical, nontrivial, and not decomposable by (i)–(iii).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"leofan90/Awesome-World-Models issue 52 (closed, 2026-06-28): Review recent arXiv world-title candidates",
+"leofan90/Awesome-World-Models issue 50 (closed, 2026-06-26): Review recent arXiv world-title candidates"
+]
+},
+{
+"id": "2606.16983-01",
+"arxiv": "2606.16983",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "Grassmannian quantum cohomology in the infinite limit and total positivity",
+"label": "con:Fin",
+"posed_by": null,
+"statement": "Setup. For $n\\ge 1$ let $\\mathrm{Toep}_n$ be the group of $n\\times n$ lower-triangular unipotent Toeplitz matrices $u$, determined by $(u_1,\\dots,u_{n-1})$ with $u_{ij}=u_{i-j}$ ($u_0=1$, $u_m=0$ for $m<0$). Let $\\mathrm{Toep}_\\infty(\\mathbb R_{\\ge0})$ be the infinite lower-triangular unipotent Toeplitz matrices that are totally nonnegative (all minors $\\ge0$). For such a $u^\\infty$, $p_{u^\\infty}(x)=\\sum_{m\\ge0}u_m x^m$. Convergence $u^{(n)}\\to u^\\infty$ means entrywise convergence: $u^{(n)}_m\\to u^\\infty_m$ for each fixed $m$.\n\nFor a parabolic $P\\supseteq B$ of $SL_n$, $X_P\\subset \\mathrm{Toep}_n$ is Peterson's stratum. This is the piece of the Peterson variety $Y=\\bigsqcup_P Y_P$ whose coordinate ring (Peterson, Rietsch) is $qH^*(SL_n/P)$ localized at the quantum parameters. Concretely, $u\\in X_P$ iff $u\\in B_+\\dot w_P\\dot w_0B_+$ (equivalently, a specific set of Toeplitz minors vanishes and the complementary ones do not). $X_P(\\mathbb R_{>0})$ is its totally positive part: the points where all Schubert classes $\\sigma^w_P$, $w\\in W^P$, and all quantum parameters $q_i$ take positive values under Peterson's isomorphism. Equivalently, $X_P(\\mathbb R_{>0})$ is the intersection of $X_P$ with the totally nonnegative Toeplitz matrices. The source defines these objects earlier in the paper; they are not reproduced in the excerpt.\n\nFor a strictly increasing sequence of positive integers $\\mathbf n=(n_1<\\dots<n_k)$ and $n>n_k$, let $P^{(n)}_{\\mathbf n}$ be the parabolic with $SL_n/P^{(n)}_{\\mathbf n}=\\mathrm{Fl}_{n_1,\\dots,n_k}(\\mathbb C^n)$. Set $n_0=0$.\n\nConjecture. Let $\\alpha_1\\ge\\alpha_2\\ge\\dots\\ge\\alpha_{n_k}\\ge0$ be real numbers with $\\alpha_{n_i}>\\alpha_{n_i+1}$ for each $i$, and $\\alpha_j=\\alpha_{j+1}$ for every other $j$. Here we use the convention $\\alpha_{n_k+1}:=0$, so that $\\alpha_{n_k}>0$; the source leaves this convention implicit. So the $\\alpha$'s are constant on each block $(n_{i-1},n_i]$ and strictly drop between blocks. Let $u^\\infty\\in\\mathrm{Toep}_\\infty(\\mathbb R_{\\ge0})$ have generating function\n$$p_{u^\\infty}(x)=\\prod_{j=1}^{n_k}\\frac1{1-\\alpha_jx}=\\prod_{i=1}^k\\frac1{(1-\\alpha_{n_i}x)^{n_i-n_{i-1}}}.$$\nThen there exists a sequence $u^{(n)}\\in X_{P^{(n)}_{\\mathbf n}}(\\mathbb R_{>0})$ ($n>n_k$) converging to $u^\\infty$. Conversely, every limit of such a sequence $u^{(n)}\\in X_{P^{(n)}_{\\mathbf n}}(\\mathbb R_{>0})$ (when it converges) has generating function of the above form.\n\nAmbiguity. The literal sentence reads \"every Toeplitz matrix $u^\\infty$ with $p$ as in (e:con1) arises as such a limit\", which only restates the existence part. ",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 316 (open, 2026-06-16): Latest Papers - June 17, 2026"
+]
+},
+{
+"id": "2606.16983-02",
+"arxiv": "2606.16983",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "Grassmannian quantum cohomology in the infinite limit and total positivity",
+"label": "c:pflagconjectures-alt",
+"posed_by": null,
+"statement": "Setting. For $n\\ge1$ let $\\mathrm{Toep}_n$ be the set of $n\\times n$ lower-triangular unipotent Toeplitz matrices $u=(a_{i-j})$ with $a_0=1$, $a_r=0$ for $r<0$; identify $u$ with the truncated generating function $p_u(x)=\\sum_{r=0}^{n-1}a_r x^r$. An infinite Toeplitz matrix $u^\\infty\\in\\mathrm{Toep}_\\infty(\\mathbb R_{\\ge0})$ is identified with a power series $p_{u^\\infty}(x)=\\sum_{r\\ge0}a_rx^r$, $a_0=1$, all of whose minors are $\\ge0$ (Edrei: exactly $p(x)=e^{\\gamma x}\\prod(1+\\beta_ix)/\\prod(1-\\alpha_ix)$ with $\\alpha_i,\\beta_i,\\gamma\\ge0$, $\\sum\\alpha_i+\\sum\\beta_i<\\infty$). A sequence $u^{(n)}\\in\\mathrm{Toep}_n$ converges to $u^\\infty$ if for each fixed $r$ the coefficient $a_r(u^{(n)})\\to a_r(u^\\infty)$.\n\nFor a parabolic $P\\supseteq B_+$ of $SL_n$ (corresponding to a partial flag variety $\\mathrm{Fl}_{d_1,\\dots,d_s}(\\mathbb C^n)$), $X_P\\subset\\mathrm{Toep}_n$ denotes the stratum of Peterson's variety (in the Lie-theoretic presentation of $qH^*(SL_n/P)$, Peterson/Rietsch) attached to $P$, and $X_P(\\mathbb R_{>0})$ its totally positive part (the Toeplitz matrices in $X_P$ which are totally nonnegative, with exactly those minors nonzero that are forced by the stratum). By Rietsch's theorem, $X_P(\\mathbb R_{>0})\\cong\\mathbb R_{>0}^{s}$ via the quantum parameters. [These notions are defined in the paper/precursor and are not fully restated in the excerpt.]\n\nFlag data. Let $\\mathcal S$ be the set of pairs $(\\mathbf n,\\mathbf m)$ of strictly increasing sequences of positive integers, each finite or infinite. For $n$ large, define $\\mathrm{Fl}_{(\\mathbf n,\\mathbf m)}(\\mathbb C^n)$:\n(1) both finite (lengths $k,\\ell$): $\\mathrm{Fl}_{n_1,\\dots,n_k,n-m_\\ell,\\dots,n-m_1}$;\n(2) only $\\mathbf n$ finite: $\\mathrm{Fl}_{n_1,\\dots,n_k,n-m_r,\\dots,n-m_1}$ with $r$ maximal such that $n-m_r>n_k$;\n(3) only $\\mathbf m$ finite: $\\mathrm{Fl}_{n_1,\\dots,n_r,n-m_\\ell,\\dots,n-m_1}$ with $r$ maximal such that $n_r<n-m_\\ell$;\n(4) both infinite: $\\mathrm{Fl}_{n_1,\\dots,n_r,n-m_r,\\dots,n-m_1}$ with $r$ maximal such that $n_r<n-m_r$.\nLet $P^{(n)}_{(\\mathbf n,\\mathbf m)}\\subset SL_n$ be the corresponding parabolic.\n\nConjecture. Let $(\\mathbf n,\\mathbf m)\\in\\mathcal S$ and let $(\\alpha_i)_{i\\in\\mathbb N},(\\beta_i)_{i\\in\\mathbb N}$ be sequences in $\\mathbb R_{\\ge0}$ with: (i) $\\alpha_{n_i}>\\alpha_{n_i+1}$ and $\\beta_{m_i}>\\beta_{m_i+1}$ for all $i$; (ii) $\\alpha_j=\\alpha_{j+1}$ for $j\\notin\\{n_1,n_2,\\dots\\}$ and $\\beta_j=\\beta_{j+1}$ for $j\\notin\\{m_1,m_2,\\dots\\}$; (iii) $\\sum\\alpha_i<\\infty$, $\\sum\\beta_i<\\infty$; (iv) if $\\mathbf n$ (resp. $\\mathbf m$) is finite of length $k$ (resp. $\\",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 316 (open, 2026-06-16): Latest Papers - June 17, 2026"
+]
+},
+{
+"id": "2606.16983-03",
+"arxiv": "2606.16983",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "Grassmannian quantum cohomology in the infinite limit and total positivity",
+"label": "c:pflag-schub-lim",
+"posed_by": null,
+"statement": "Setting (following Chung-Halpern–Rietsch, building on Peterson's presentation of $qH^*(G/P)$). Let $(\\mathbf n,\\mathbf m)$ be a pair of increasing sequences of positive integers as in the paper's Definition \"infiniteflagseqs\" (not reproduced in the excerpt). For each $n$, $P^{(n)}_{(\\mathbf n,\\mathbf m)}\\subset SL_n$ is the parabolic subgroup determined by the positions $\\{n_i\\le n\\}\\cup\\{n-m_j\\}$, and $X_{P^{(n)}}(\\mathbb R_{>0})$ is the totally positive part of the corresponding Peterson-type stratum of lower-triangular unipotent Toeplitz $n\\times n$ matrices. Through Peterson's isomorphism, the coordinate ring of $X_{P^{(n)}}$ is identified with (a localisation of) $qH^*(SL_n/P^{(n)})$, so each Schubert class $\\sigma_v$, $v\\in W^{P^{(n)}}$, gives a function $\\mathfrak S^v_{(n)}$ on $X_{P^{(n)}}$, positive on $X_{P^{(n)}}(\\mathbb R_{>0})$.\n\nLet $W^{P_{\\mathbf n}}\\subset S_\\infty=\\bigcup_n S_n$ be the set of $w$ all of whose reduced words end in some $s_{n_i}$, $n_i\\in\\mathbf n$; similarly $W^{P_{\\mathbf m}}$. For $w\\in S_n$ put $\\hat w_n=w_0^{(n)}w(w_0^{(n)})^{-1}$; if $w\\in W^{P_{\\mathbf m}}$ then $\\hat w_n\\in W^{P^{(n)}_{n-\\mathbf m}}$. $S_w$ denotes the Schubert polynomial of $w$.\n\nConjecture. Let $\\boldsymbol\\alpha_{\\mathbf n}=(\\alpha_1,\\alpha_2,\\dots)$, $\\boldsymbol\\beta_{\\mathbf m}=(\\beta_1,\\beta_2,\\dots)$ be sequences in $\\mathbb R_{>0}$ satisfying conditions (1)–(3) of the paper's Conjecture \"pflagconjectures-alt\" (these conditions, which presumably tie the multiplicity/equality pattern of the $\\alpha_j$ to $\\mathbf n$ and of the $\\beta_j$ to $\\mathbf m$, together with $\\sum\\alpha_j+\\sum\\beta_j<\\infty$, are NOT given in the excerpt). Let $u^{(n)}\\in X_{P^{(n)}_{(\\mathbf n,\\mathbf m)}}(\\mathbb R_{>0})$ converge uniformly to the infinite totally positive Toeplitz matrix $u^\\infty$ with generating function\n$$p_{u^\\infty}(x)=\\frac{\\prod_{j\\ge1}(1+\\beta_j x)}{\\prod_{i\\ge1}(1-\\alpha_i x)}$$\n(Edrei–Schoenberg parameters $\\boldsymbol\\alpha,\\boldsymbol\\beta$, $\\gamma=0$). Then\n(a) for $w\\in W^{P_{\\mathbf m}}$: $\\lim_{n\\to\\infty}\\big(\\mathfrak S^{\\hat w_n}_{(n)}(u^{(n)})\\big)_n = S_w(1/\\beta_1,1/\\beta_2,\\dots)$;\n(b) for $w\\in W^{P_{\\mathbf n}}$: $\\lim_{n\\to\\infty}\\big(\\mathfrak S^{w}_{(n)}(u^{(n)})\\big)_n = S_w(1/\\alpha_1,1/\\alpha_2,\\dots)$.\n\nAmbiguities: the notation $(\\cdot)_n$ inside the limit is unexplained (possibly an $n$-th root / normalisation, by analogy with the full-flag theorem where limits of $\\sqrt[n]{\\cdot}$ appear for quantum parameters); conditions (1)–(3), the precise definition of $(\\mathbf n,\\mathbf m)$, of $X_{P}$ and of \"uniform con",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 316 (open, 2026-06-16): Latest Papers - June 17, 2026"
+]
+},
+{
+"id": "2606.16983-04",
+"arxiv": "2606.16983",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "Grassmannian quantum cohomology in the infinite limit and total positivity",
+"label": "c:pflag-q-lim",
+"posed_by": null,
+"statement": "Setting (reconstructed; several needed definitions are only referenced in the source). For each $n$, Peterson's presentation identifies $qH^*(SL_n/P)$ with the coordinate ring of a stratum $X_P$ of the Peterson variety. The totally positive part $X_P(\\mathbb R_{>0})$ consists of lower-triangular unipotent Toeplitz $n\\times n$ matrices $u$ with positivity properties. On this part, the quantum parameters $q^{(n)}_j$ of $qH^*(SL_n/P)$ take positive values. A pair $(\\mathbf n,\\mathbf m)$ as in the paper's Definition \"infiniteflagseqs\" gives strictly increasing sequences of positive integers $\\mathbf n=(n_1<n_2<\\dots)$ and $\\mathbf m=(m_1<m_2<\\dots)$. Each may be finite or infinite. For large $n$ they determine a parabolic $P^{(n)}_{(\\mathbf n,\\mathbf m)}\\subset SL_n$, namely the partial flag variety with steps $n_1,n_2,\\dots$ counted from the top and $n-m_1,n-m_2,\\dots$ counted from the bottom.\n\nLet $u^{(n)}\\in X_{P^{(n)}_{(\\mathbf n,\\mathbf m)}}(\\mathbb R_{>0})$ be a sequence converging entrywise to an infinite totally positive unipotent Toeplitz matrix $u^\\infty$. Assume the additional convergence condition on the minors $\\Delta_{n_i}$ and $\\Delta_{n-m_j}$ that is required in the paper's Proposition \"pflag-q-lim-inf\". Assume also that the Edrei–Schoenberg parameters of $u^\\infty$ are given by sequences $\\boldsymbol\\alpha_{\\mathbf n}=(\\alpha_{n_i})$ and $\\boldsymbol\\beta_{\\mathbf m}=(\\beta_{m_i})$ of the type specified in the paper's Conjecture \"pflagconjectures-alt\". These are positive parameters with multiplicities determined by $\\mathbf n,\\mathbf m$, and that conjecture fixes their precise constraints, which are not reproduced in the excerpt.\n\nConjecture.\n(a) If $\\mathbf n$ is finite of length $k$, then $\\lim_{n\\to\\infty}\\sqrt[n]{q^{(n)}_{n_i}(u^{(n)})}=\\alpha_{n_{i+1}}/\\alpha_{n_i}$ for $i\\le k-1$, and $=1/\\alpha_{n_k}$ for $i=k$.\n(b) If $\\mathbf m$ is finite of length $\\ell$, then $\\lim_{n\\to\\infty}\\sqrt[n]{q^{(n)}_{n-m_i}(u^{(n)})}=\\beta_{m_{i+1}}/\\beta_{m_i}$ for $i\\le\\ell-1$, and $=1/\\beta_{m_\\ell}$ for $i=\\ell$.\n\nThe case where both sequences are infinite is proved in the paper. So is the Grassmannian case, $\\mathbf n=\\{k\\},\\mathbf m=\\emptyset$ or $\\mathbf n=\\emptyset,\\mathbf m=(m)$.\n\nAmbiguity: the precise hypotheses on $\\boldsymbol\\alpha_{\\mathbf n},\\boldsymbol\\beta_{\\mathbf m}$ and the exact convergence condition are defined elsewhere in the paper and are not given here.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 316 (open, 2026-06-16): Latest Papers - June 17, 2026"
+]
+},
+{
+"id": "2606.12880-02",
+"arxiv": "2606.12880",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "Monochromatic $k$ in a row",
+"label": "conj:D(k,Z/kZ)",
+"posed_by": null,
+"statement": "**Inferred setting.** The excerpt does not quote the paper's definition. It is reconstructed from the upper bound $1-2/k$, the values $D(3,(\\mathbb Z/3\\mathbb Z)^2)=1/9$ and $D(3,\\mathbb Z^2)=1/5$, and the restatement in terms of sets $A$ meeting every line in exactly 2 points.\n\n**Lines.** Fix an integer $k\\ge 2$. A *$k$-line* in $\\mathbb Z^2$ is a set $\\{x+i\\vec d: 0\\le i\\le k-1\\}$ with $x\\in\\mathbb Z^2$ and $\\vec d\\in\\{(1,0),(0,1),(1,1),(1,-1)\\}$. A *line* in the torus $(\\mathbb Z/k\\mathbb Z)^2$ is a set $\\{x+i\\vec d \\bmod k: 0\\le i\\le k-1\\}$ with the same four directions. These are the axis-parallel and diagonal lines, with wrap-around, and each has $k$ points.\n\n**Admissible configurations.** A configuration $S\\subseteq B$ (with $B=\\mathbb Z^2$ or $(\\mathbb Z/k\\mathbb Z)^2$) is *near-$k$-in-a-row avoiding* if $|L\\cap S|\\le k-2$ for every $k$-line $L$ of $B$. In other words, $S$ never contains $k-1$ of the $k$ points of a line.\n\n**Densities.**\n- $D(k,(\\mathbb Z/k\\mathbb Z)^2)=\\max |S|/k^2$, taken over admissible $S$ in the torus.\n- $D(k,\\mathbb Z^2)=\\sup_S \\limsup_{n\\to\\infty} |S\\cap[-n,n]^2|/(2n+1)^2$, taken over admissible $S\\subseteq\\mathbb Z^2$. The paper's exact density convention (limsup vs. lim, or the choice of boxes) is not given in the excerpt.\n\n**Known facts.**\n- Lifting a torus configuration $k$-periodically gives $D(k,(\\mathbb Z/k\\mathbb Z)^2)\\le D(k,\\mathbb Z^2)\\le 1-2/k$.\n- If $3\\nmid k$, equality $D=1-2/k$ holds in both.\n- For $k=3$: $1/9<1/5$.\n- For $k=6$, the paper reports that exhaustive search gives $D(6,(\\mathbb Z/6\\mathbb Z)^2)<2/3$.\n- If $3\\mid k$, then $D(k,\\mathbb Z^2)\\ge 1-2/(k-1)$.\n\n**Conjecture.** For every $k\\in 3\\mathbb N$ (i.e. $k=3,6,9,\\dots$),\n$$D(k,(\\mathbb Z/k\\mathbb Z)^2)<D(k,\\mathbb Z^2).$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Javiops/open-lemma PR 23 (merged, 2026-12-05): A2606_12880_03: proved (2606.12880-03); A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma PR 9 (merged, 2026-12-03): A2606_12880_02: partial (2606.12880-02)",
+"Javiops/open-lemma PR 4 (closed, 2026-12-03): A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma issue 11 (closed, 2026-12-03): Prior refutation of Ku Conjecture 5.6 (2606.12880-05)",
+"Javiops/open-lemma issue 6 (closed, 2026-12-03): Prior result for 2606.12880-03 (Ku, Conjecture 5.3)",
+"the-omega-institute/trureturing-visualize PR 41 (merged, 2026-10-30): Add KU//LINES: Ku's near-line conjecture fails on 3×3×3"
+]
+},
+{
+"id": "2606.12880-05",
+"arxiv": "2606.12880",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "Monochromatic $k$ in a row",
+"label": "conj:[k]^d",
+"posed_by": null,
+"statement": "Let $k\\ge 2$, $d\\ge 1$ and $[k]=\\{1,\\dots,k\\}$. A \\emph{line} in $[k]^d$ is a set of $k$ points $\\{(f_1(t),\\dots,f_d(t)) : t\\in[k]\\}$, where each $f_i$ is either constant, $f_i(t)=t$, or $f_i(t)=k+1-t$, and not all $f_i$ are constant. These are the winning lines of $k^d$ tic-tac-toe; there are $((k+2)^d-k^d)/2$ of them, including axis-parallel lines, face diagonals and space diagonals. A set $S\\subseteq[k]^d$ is a \\emph{configuration} (it avoids a near $k$-in-a-row) if $|L\\cap S|\\le k-2$ for every line $L$. Equivalently, the complement $A=[k]^d\\setminus S$ meets every line in at least $2$ points. Define $D(k,[k]^d)=\\max\\{|S|/k^d : S \\text{ a configuration}\\}$. The axis-parallel lines in one direction partition the board, so $D(k,[k]^d)\\le 1-2/k$ trivially.\n\\textbf{Conjecture.} For every $k\\ge 2$ and every $d\\ge 1$, $D(k,[k]^d)=1-\\frac{2}{k}$. Equivalently, there is a set $S$ with $|S|=(k-2)k^{d-1}$ that meets every line in at most $k-2$ points. Such an $S$ must meet every axis-parallel line in exactly $k-2$ points.\nAmbiguity: the excerpt does not quote the paper's definition of lines in $[k]^d$. We assume the standard tic-tac-toe (geometric/combinatorial) lines described above. The paper proves the case $d=2$ and the case where $k/2\\in\\mathbb N$ is coprime to $d!$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Javiops/open-lemma PR 23 (merged, 2026-12-05): A2606_12880_03: proved (2606.12880-03); A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma PR 9 (merged, 2026-12-03): A2606_12880_02: partial (2606.12880-02)",
+"Javiops/open-lemma PR 4 (closed, 2026-12-03): A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma issue 11 (closed, 2026-12-03): Prior refutation of Ku Conjecture 5.6 (2606.12880-05)",
+"Javiops/open-lemma issue 6 (closed, 2026-12-03): Prior result for 2606.12880-03 (Ku, Conjecture 5.3)",
+"the-omega-institute/trureturing-visualize PR 41 (merged, 2026-10-30): Add KU//LINES: Ku's near-line conjecture fails on 3×3×3"
+]
+}
+]

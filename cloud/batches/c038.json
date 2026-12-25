@@ -1,0 +1,298 @@
+[
+{
+"id": "2611.21447-01",
+"arxiv": "2611.21447",
+"date": "2026-11-16",
+"subject": "math.NT",
+"paper": "On elliptic curves with prescribed analytic rank at least $2$",
+"label": "q1",
+"posed_by": null,
+"statement": "For which $r>1$ do there exist infinitely many elliptic curves of (analytic) rank $r$?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"RiskAverseTech/assuming-rh PR 70 (merged, 2026-11-22): Sweep 51: full-abstract screen, second half, batch 8 of 8"
+]
+},
+{
+"id": "2611.17706-01",
+"arxiv": "2611.17706",
+"date": "2026-11-13",
+"subject": "math.NT",
+"paper": "Refined random matrix conjectures for zeros of $p$-adic $L$-functions",
+"label": "conj:distinguished_polynomial_intro",
+"posed_by": null,
+"statement": "Fix an odd prime $p$ (the source treats $p$ as fixed; whether $p=2$ is allowed is not stated in the excerpt). Let $\\omega$ be the Teichmüller character mod $p$. For an even Dirichlet character $\\chi$, let $L_p(s,\\chi)$ be the Kubota–Leopoldt $p$-adic $L$-function and $F_\\chi\\in\\mathbb{Z}_p[[T]]$ (or $\\mathcal{O}[[T]]$) its Iwasawa power series, normalized so that $L_p(s,\\chi)=F_\\chi(u^{s}-1)$ for a fixed topological generator $u$ of $1+p\\mathbb{Z}_p$ (the exact normalization is fixed in Section 2 of the paper and is not reproduced in the excerpt). $F_\\chi$ has finitely many zeros in the open unit disk $B_1(0)\\subset\\mathbb{C}_p$; let $P_\\chi(T)\\in\\mathbb{Z}_p[T]$ be the monic polynomial with exactly these zeros (counted with multiplicity), i.e. the distinguished polynomial from the Weierstrass preparation of $F_\\chi$.\n\nFor $d\\ge 0$ let $\\mathscr{P}_d=\\{x^d+a_{d-1}x^{d-1}+\\dots+a_0 : a_j\\in p\\mathbb{Z}_p\\}$ ($\\mathscr{P}_0=\\{1\\}$), topologized as $(p\\mathbb{Z}_p)^d$, and $\\mathscr{P}=\\bigsqcup_{d\\ge0}\\mathscr{P}_d$ with the disjoint-union topology.\n\nRandom matrix side: let $A_n\\in\\mathrm{Mat}_n(\\mathbb{Z}_p)$ have i.i.d. additive-Haar entries, and $P_{A_n}$ the distinguished part of its characteristic polynomial (the monic factor whose roots lie in the open unit disk). Then $P_{A_n}$ converges in distribution in $\\mathscr{P}$ to a random element $P_{A_\\infty}$.\n\n$L$-function side: for a twist $i\\in\\{0,1,\\dots,p-2\\}$, let $X_i$ be the set of Dirichlet characters $\\chi=\\theta\\omega^i$ such that (1) $\\theta$ is a nontrivial quadratic character with primitive conductor coprime to $p$; (2) $\\chi$ is even; and, if $i=1$, additionally $\\theta(p)\\ne1$. Let $X_i(D)$ be the subset with conductor of $\\theta$ at most $D$.\n\nConjecture: for each fixed $i$, if $\\chi_D$ is uniform on $X_i(D)$, then $P_{\\chi_D}\\to P_{A_\\infty}$ weakly as $D\\to\\infty$, i.e. for every bounded continuous $\\Phi:\\mathscr{P}\\to\\mathbb{R}$,\n$$\\lim_{D\\to\\infty}\\frac{1}{|X_i(D)|}\\sum_{\\chi\\in X_i(D)}\\Phi(P_\\chi)=\\mathbb{E}[\\Phi(P_{A_\\infty})].$$\n(This contains the Ellenberg–Jain–Venkatesh conjecture on the number of zeros $\\deg P_\\chi=\\lambda$-invariant as the special case $\\Phi=\\mathbf{1}_{\\deg=d}$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291920 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2611.34528, arxiv-2601.12451, arxiv-2312.13224, wp-are-there-infinitely-many-woodall-primes (+14 more)",
+"lefttosolve2/open-math-agents PR 47549 (merged, 2026-11-28): arxiv-2611.17706"
+]
+},
+{
+"id": "2611.17706-02",
+"arxiv": "2611.17706",
+"date": "2026-11-13",
+"subject": "math.NT",
+"paper": "Refined random matrix conjectures for zeros of $p$-adic $L$-functions",
+"label": "conj:bad_sets_don't_effect_averages_intro",
+"posed_by": null,
+"statement": "Fix an odd prime $p$ and a twist index $i\\in\\{0,\\dots,p-2\\}$. Let $X_i$ be the family of Dirichlet characters $\\chi=\\theta\\,\\omega^{i}$, where $\\theta$ runs over quadratic Dirichlet characters and $\\omega$ is the Teichmüller character. The precise admissibility conditions (parity of $\\theta\\omega^i$, whether $p\\nmid$ conductor, fundamental discriminants, sign) are fixed in the source paper and are not fully reproduced in the excerpt. $X_i$ is ordered by the conductor of $\\theta$, and $X_i(D)$ denotes the finite set of $\\chi\\in X_i$ whose $\\theta$ has conductor $\\le D$ (the exact meaning of $X_i(D)$, e.g. $\\le D$ versus a dyadic window, is also taken from the source). For each $\\chi$, let $F_\\chi\\in\\mathbb{Z}_p[[T]]$ (or $\\mathcal{O}[[T]]$) be the Iwasawa power series of the associated Kubota–Leopoldt $p$-adic $L$-function. By the Ferrero–Washington theorem ($\\mu=0$) and Weierstrass preparation, $F_\\chi=P_\\chi\\cdot u_\\chi$ with $u_\\chi$ a unit and $P_\\chi$ a distinguished polynomial, so $\\deg P_\\chi$ is the Iwasawa $\\lambda$-invariant, i.e. the number of zeros of $F_\\chi$ in the open unit disk.\n\nConjecture: let $B\\subset X_i$ be any subset with $\\lim_{D\\to\\infty}|B\\cap X_i(D)|/|X_i(D)|=0$. Then for every fixed $k\\ge 0$,\n$$\\lim_{D\\to\\infty}\\frac{1}{|X_i(D)|}\\sum_{\\chi\\in X_i(D)\\cap B}\\deg(P_\\chi)^k=0.$$\nThis is equivalent to uniform integrability of every moment of $\\deg(P_{\\chi_D})$ for $\\chi_D$ uniform in $X_i(D)$. Together with the main distributional conjecture, it is equivalent to $\\lim_D\\mathbb{E}[\\deg(P_{\\chi_D})^k]=\\mathbb{E}[\\deg(P_{A_\\infty})^k]$, where the right-hand side is the moment for the $p$-adic random matrix model.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291920 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2611.34528, arxiv-2601.12451, arxiv-2312.13224, wp-are-there-infinitely-many-woodall-primes (+14 more)",
+"lefttosolve2/open-math-agents PR 47549 (merged, 2026-11-28): arxiv-2611.17706"
+]
+},
+{
+"id": "2611.12724-01",
+"arxiv": "2611.12724",
+"date": "2026-11-09",
+"subject": "math.NT",
+"paper": "A relative trace formula for the orthogonal Gan-Gross-Prasad model and the proof of its fundamental lemma",
+"label": "conj:transfer",
+"posed_by": "Smooth transfer",
+"statement": "Let $F$ be a non-archimedean local field (in the paper, characteristic zero, odd residual characteristic), $\\psi$ a nontrivial additive character, $n\\ge1$. Fix $\\delta\\in F^\\times/F^{\\times2}$. Let $X^{\\rm reg}(F)$ be the set of regular triples $z=(A,v,r)$ with $A\\in \\mathrm{Mat}_n(F)$, $v\\in F^n$, $r\\in F^{1\\times n}$ (regularity as defined in the paper), put $B=A+vr-I_n$, and let $X^{\\rm reg}_\\delta(F)=\\{z:\\det A\\det B\\in\\delta F^{\\times2}\\}$. Let $\\Omega$ be the (Weil-type) representation of the paper on the space of $\\xi^+\\otimes\\xi^-$, with central character decomposition, and $\\Omega_\\delta$ its $\\eta_\\delta$-isotypic part, $\\eta_\\delta=(\\cdot,\\delta)$ the Hilbert symbol. For a finite sum $t$ of triples $(f,\\omega,\\Phi)$ with $f\\in C_c^\\infty(\\mathrm{GL}_{2n}(F))$, $\\omega\\in\\Omega_\\delta$, $\\Phi\\in\\mathcal S(F^{1\\times 2n})$, let $J_z(t)$ be the linear-side regular relative orbital integral defined in the paper; for $f_W\\in C_c^\\infty(\\mathrm{SO}(W\\oplus Fe))$, $W$ a $2n$-dimensional quadratic space of discriminant $\\delta$, let $I_z(f_W)$ be the orthogonal-side regular orbital integral (attached to the element $g_z\\in \\mathrm{SO}(V_z)$ matched to $z$). Conjecture (smooth transfer): for every such $t$ there exists a family $(f_W)_W$, $W$ running over the quadratic spaces of dimension $2n$ and discriminant $\\delta$, such that $J_z(t)=I_z(f)$ for all $z\\in X^{\\rm reg}_\\delta(F)$ (where $I_z(f)$ means $I_z(f_{W_z})$ for the unique $W_z$ in which $z$ is realized, and $0$ if none); and conversely every such family $(f_W)$ is matched by some $t$. NOTE: the precise definitions of $J_z$, $I_z$, $\\Omega$, the transfer factors and the matching of orbits are given only in earlier sections of the paper and are not reproduced in the excerpt; the statement is therefore not fully self-contained.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 448 (open, 2026-11-10): Latest Papers - November 11, 2026"
+]
+},
+{
+"id": "2611.12152-01",
+"arxiv": "2611.12152",
+"date": "2026-11-09",
+"subject": "math.NT",
+"paper": "Super-positivity via Dirichlet theta functions",
+"label": "conj",
+"posed_by": null,
+"statement": "Let $\\chi$ be a primitive quadratic Dirichlet character of conductor $q$, with parity $a\\in\\{0,1\\}$ defined by $\\chi(-1)=(-1)^a$. Let $L(s,\\chi)=\\sum_{n\\ge1}\\chi(n)n^{-s}$ and let the completed $L$-function be $\\Lambda(s,\\chi)=(q/\\pi)^{(s+a)/2}\\Gamma\\big(\\tfrac{s+a}{2}\\big)L(s,\\chi)$. This normalization is the standard one; the paper's exact constant factor is not shown in the excerpt, but a positive constant does not affect the claims. Then $\\Lambda(s,\\chi)=\\Lambda(1-s,\\chi)$, so the odd derivatives at $s=1/2$ vanish. Let $\\theta(t,\\chi)=\\sum_{n\\in\\mathbb Z}\\chi(n)n^a e^{-\\pi n^2 t/q}$ be the Dirichlet theta function. Define the real sequence $a_m:=\\Lambda^{(2m)}(1/2,\\chi)$ for $m\\ge0$.\nConjecture: for every such $\\chi$,\n(1) $(a_m)_{m\\ge0}$ is eventually increasing, i.e. there is $M$ with $a_{m+1}>a_m$ (or $\\ge$; strictness is not specified) for all $m\\ge M$;\n(2) $(a_m)_{m\\ge0}$ has at most one turning point. The source does not define this term. The natural reading is that the sign of $a_{m+1}-a_m$ changes at most once as $m$ runs over $m\\ge0$. Together with (1), this means the sequence is either increasing throughout, or first decreasing and then increasing.\nKnown (from the paper): both claims hold whenever $\\theta(t,\\chi)>0$ for all $t\\ge1$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 292836 (open, 2026-12-14): [batch] 17 verified Lean 4 files: arxiv-2506.22564, arxiv-2508.08459, arxiv-2611.12152, arxiv-2509.13432 (+13 more)",
+"lefttosolve2/open-math-agents PR 353993 (merged, 2026-12-24): arxiv-2611.12152.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 218309 (merged, 2026-12-07): [batch] 1 files: arxiv-2611.12152.R1.H2.R1",
+"lefttosolve2/open-math-agents PR 47594 (merged, 2026-11-28): arxiv-2611.12152",
+"lefttosolve2/open-math-agents PR 147703 (merged, 2026-11-30): arxiv-2611.12152.R1",
+"lefttosolve2/open-math-agents PR 192926 (closed, 2026-12-04): [batch] 42 files: AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2.H1, AlmostPerfectNumbers.exists_almost_perfect_not_power_of_two.R1.H1.R2."
+]
+},
+{
+"id": "2611.11389-02",
+"arxiv": "2611.11389",
+"date": "2026-11-08",
+"subject": "math.NT",
+"paper": "Smooth approximations to character sums and zeta sums",
+"label": "conj:zeta",
+"posed_by": "Yang, Conjecture 1",
+"statement": "For real $t$ and $x\\ge1$, let $S(x,t)=\\sum_{n\\le x} n^{-it}$ and $\\Psi(x,y;t)=\\sum_{n\\le x,\\ P^+(n)\\le y} n^{-it}$, where $P^+(n)$ is the largest prime factor of $n$ (with $P^+(1)=1$). Let $\\Psi(x,y)=\\#\\{n\\le x: P^+(n)\\le y\\}$ be the number of $y$-smooth integers up to $x$. For $A>0$, define the cutoff $Y_A(x,T)$. The excerpt does not give its definition; by analogy with the Granville–Soundararajan conjecture and the paper's choice $Y_C$, it is presumably $Y_A(x,T)=(\\log T+(\\log x)^2)(\\log\\log T)^A$. This reading is an assumption and must be checked against the paper.\n\nConjecture (Yang, Conjecture 1): there is a constant $A>0$ such that, uniformly for $1\\le x\\le T$ and $2T\\le t\\le 5T$,\n$$S(x,t)=\\Psi\\bigl(x,Y_A(x,T);t\\bigr)+o\\bigl(\\Psi(x,Y_A(x,T))\\bigr)\\qquad (T\\to\\infty).$$\n\nThe paper shows that this conjecture implies the Lindelöf hypothesis. It also proves the conjecture under RH, but only in the range $T^a\\le x\\le T$ for fixed $a>0$ and with exponent $C>6$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"RiskAverseTech/assuming-rh PR 64 (merged, 2026-11-22): Sweep 45: full-abstract screen, second half, batch 2 of 8"
+]
+},
+{
+"id": "2611.11574-02",
+"arxiv": "2611.11574",
+"date": "2026-11-08",
+"subject": "math.NT",
+"paper": "On the $Δ$-primitive squares conjecture",
+"label": "conj:unique",
+"posed_by": null,
+"statement": "**Definitions.** For a positive integer $n$ and a divisor $d\\mid n$, put $\\delta_n(d)=n/d-d$. A *$\\Delta$-triple for $n$* is a triple $(x,y,z)$ of positive divisors of $n$ with $1<x<y\\le z<\\sqrt n$ and\n$$\\frac{n}{x}-x=\\Bigl(\\frac{n}{y}-y\\Bigr)+\\Bigl(\\frac{n}{z}-z\\Bigr).$$\n(Reconstruction: the source's equation (eq:tool-delta) is not quoted. This reading follows from the proof of Prop. common-factor, which uses $1<qx'<qy'\\le qz'<N$ for $n=N^2$, and from the abstract: a difference of complementary divisors equals the sum of two such differences. The condition $x>1$ is automatic anyway.)\n\n**The sequences.** For $k\\ge1$ write $u_k+v_k\\sqrt3=(2+\\sqrt3)^k$. For odd $k$, write $\\rho_k+\\sigma_k\\sqrt3=(1+\\sqrt3)(2+\\sqrt3)^{(k-1)/2}$, so that $\\rho_k^2-3\\sigma_k^2=-2$, $\\rho_k\\sigma_k=v_k$ and $\\rho_k^2+3\\sigma_k^2=2u_k$. Put $t_k=u_k/2$, so that $\\rho_k^2+3\\sigma_k^2=4t_k$. Put $N_k=3t_kv_k=3t_k\\rho_k\\sigma_k$. Example: $k=3$ gives $\\rho=5$, $\\sigma=3$, $t=13$, $N_3=585$, and the triple $(13,25,27)$. A direct computation using $4t_k^2-3v_k^2=1$ shows that $(t_k,\\rho_k^2,3\\sigma_k^2)$ is always a $\\Delta$-triple for $N_k^2$. (Reconstruction: the source defines $N_k$ and $t_k$ before the quoted excerpt. The formulas above are inferred from the identities $2t_k-\\rho_k^2=1$, $3\\sigma_k^2-2t_k=1$ and $\\rho_k\\sigma_k=v_k$, and they reproduce the stated triple.)\n\n**Conjecture.** For every odd prime $p$, the only $\\Delta$-triple for $N_p^2$ is $(t_p,\\rho_p^2,3\\sigma_p^2)$.\n\n(The authors report that this holds for every odd prime $p\\le 71$ and for $p\\in\\{79,89,97,101,103,107,109,137,139\\}$. It fails for some composite indices, e.g. $k=9$ and $k=15$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 34232 (open, 2026-11-25): Research unit: Golfieri–Schvöllner Conjecture 3.18 on Pell Δ-triples"
+]
+},
+{
+"id": "2611.10478-01",
+"arxiv": "2611.10478",
+"date": "2026-11-07",
+"subject": "math.NT",
+"paper": "Motivic generating functions and $L$-derivatives of cohomological automorphic representations",
+"label": null,
+"posed_by": "Modularity of motivic generating function, Conjecture",
+"statement": "Setting (Liu, 'Motivic generating functions and L-derivatives...', 2026). Let $F$ be a totally real number field and $E/F$ a CM extension. Let $V$ be a hermitian space over $E$ of dimension $m$ of the type defining a (system of) unitary Shimura varieties $\\{X_L\\}_L$ over a reflex field, indexed by open compact subgroups $L$ of $\\mathrm{U}(V)(\\mathbb{A}_F^\\infty)$ (as in Kudla's program / Liu 2011, Li–Liu 2021: signature $(m-1,1)$ at one real place and $(m,0)$ at the others, with $V^\\infty$ the associated adelic hermitian space). For a hermitian $E$-weight $\\lambda$ (paper's Definition de:weight) with field of definition $\\mathbb{E}^\\lambda\\subset\\mathbb{C}$, let $\\mathrm{M}_{L,\\lambda}$ be the automorphic relative motive over $X_L$ of weight $\\lambda$ constructed in the paper (its $\\ell$-adic and Hodge realizations are the local systems of weight $\\lambda$), and $\\mathrm{H}^{2r}(X_L,\\mathrm{M}_{L,\\lambda}(r))$ its motivic cohomology. Let $r\\ge1$ be such that $\\lambda$ is $r$-balanced (paper's definition), and let $\\lambda^+$ be the associated weight; $\\mathrm{S}_{\\lambda^+}(\\mathbb{Q}^r)$ is the algebraic representation of $\\mathrm{GL}_r^{\\mathrm{Hom}(E,\\mathbb{C})}$ of weight $\\lambda^+$. For $x\\in (V^\\infty)^r$ with moment matrix $T(x)\\in\\mathrm{Herm}_r(F)^+$ (totally positive definite hermitian matrices) the paper constructs motivic special classes $z^\\lambda(x)_L\\in \\mathrm{S}_{\\lambda^+}(\\mathbb{Q}^r)^\\vee\\otimes \\mathrm{H}^{2r}(X_L,\\mathrm{M}_{L,\\lambda}(r))$, and for $\\phi^\\infty\\in\\mathcal{S}((V^\\infty)^r)^L$ the formal motivic generating function $Z^\\lambda(\\phi^\\infty)_L=\\sum_{T\\in\\mathrm{Herm}_r(F)^+} Z^\\lambda_T(\\phi^\\infty)_L$, a function on $G_r(\\mathbb{A}_F)$ (or its metaplectic double cover if $m$ odd), where $G_r$ is the quasi-split unitary group of rank $2r$ over $E/F$, valued in $\\mathrm{S}_{\\lambda^+}(\\mathbb{C}^r)^\\vee\\otimes_{\\mathbb{E}^\\lambda}\\mathrm{H}^{2r}(X_L,\\mathrm{M}_{L,\\lambda}(r))$ (precise definition: paper's Definition de:generating_function, involving the Weil representation and archimedean weight-$\\lambda^+$ Whittaker-type factors).\n\nConjecture (Modularity). For every level $L$ and every $\\phi^\\infty\\in\\mathcal{S}((V^\\infty)^r)^L$, $Z^\\lambda(\\phi^\\infty)_L$ is (absolutely convergent after any linear functional, and equal to) a holomorphic vector-valued hermitian Siegel modular form of genus $r$ for $E/F$, for the representation $\\mathrm{S}_{\\lambda^+}(\\mathbb{C}^r)^\\vee\\otimes\\delta^{-m/2}$ ($\\delta$ as in the paper's Notation no:hermitian_siegel(4)), with coefficients in $\\mathrm{H}^{2r}(X_L,\\mathrm{M}_{L,\\lambda}(r)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD"
+]
+},
+{
+"id": "2611.10478-02",
+"arxiv": "2611.10478",
+"date": "2026-11-07",
+"subject": "math.NT",
+"paper": "Motivic generating functions and $L$-derivatives of cohomological automorphic representations",
+"label": null,
+"posed_by": "Motivic arithmetic inner product formula, Conjecture",
+"statement": "Setting (Liu, 'Motivic generating functions and L-derivatives of cohomological automorphic representations'). Let $E/F$ be a CM extension of a totally real number field $F$. Let $V$ be a hermitian space over $E$ of dimension $m$ that is incoherent/totally positive definite at all but one archimedean place in the usual way, so that $\\{X_L\\}_L$ is the associated system of unitary Shimura varieties (of dimension $m-1$) indexed by open compact levels $L$. Let $\\lambda$ be a hermitian $E$-weight, with associated relative Chow motive $\\mathrm{M}_{L,\\lambda}$ over $X_L$ with coefficients in a number field $\\mathbb{E}^\\lambda$; $\\lambda^+$ denotes the associated weight for $G_r$ and $\\mathrm{S}_{\\lambda^+}(\\mathbb{C}^r)$ the corresponding Schur functor. Let $G_r$ be the quasi-split unitary group of a $2r$-dimensional skew-hermitian space over $E$. The motivic generating function $Z^\\lambda(\\phi^\\infty)_L$ is the formal series of motivic special cycles $z^\\lambda(x)_L\\in \\mathrm{H}^{2r}(X_L,\\mathrm{M}_{L,\\lambda}(r))$ weighted by $\\phi^\\infty(x)$ and Whittaker-type functions; assuming its modularity (a separate conjecture), for a holomorphic cusp form $\\varphi\\in \\mathcal{A}^{m/2}_{\\lambda^+}(G_r)^{\\mathrm{hol}}_{\\mathrm{cusp}}$ one defines the motivic arithmetic theta lift $\\Theta^\\lambda_{\\phi^\\infty}(\\varphi)_L=\\int_{G_r(F)\\backslash G_r(\\mathbb{A}_F)}\\mathrm{tr}_\\lambda(Z^\\lambda(\\phi^\\infty)_L(g)\\otimes\\overline{\\varphi(g)})\\,dg$.\n\nConjecture (motivic arithmetic inner product formula). Suppose $m=2r$, $\\lambda$ is $r$-balanced, and $\\{X_L\\}$ is proper. Let $\\pi$ be a holomorphic tempered cuspidal automorphic representation of $G_r(\\mathbb{A}_F)$ of weight $\\lambda$. Then for every pair $\\varphi_1,\\varphi_2\\in (\\mathrm{S}_{\\lambda^+}(\\mathbb{C}^r)^\\vee\\otimes\\mathcal{A}_\\pi)\\cap\\mathcal{A}^r_{\\lambda^+}(G_r)^{\\mathrm{hol}}_{\\mathrm{cusp}}$ and every pair $\\phi_1^\\infty,\\phi_2^\\infty\\in\\mathscr{S}((V^\\infty)^r)$,\n$$\\langle\\!\\langle\\Theta^\\lambda_{\\phi_1^\\infty}(\\varphi_1),\\Theta^\\lambda_{\\phi_2^\\infty}(\\varphi_2)\\rangle\\!\\rangle_\\lambda=\\frac{L'(\\tfrac12,\\pi)}{b_{2r}(0)}\\cdot C(\\lambda)\\cdot\\mathfrak{Z}^\\natural_{\\mathrm{fin}}(\\underline\\varphi,\\phi_1^\\infty\\otimes\\overline{\\phi_2^\\infty}),$$\nwhere $\\langle\\!\\langle\\cdot,\\cdot\\rangle\\!\\rangle_\\lambda$ is the level-independent Beilinson-type height pairing on (a subspace of) motivic cohomology constructed in the paper, $b_{2r}(s)$ is the standard product of normalizing Dirichlet $L$-factors, $C(\\lambda)\\in\\mathbb{R}^\\times$ is an explicit constant of sign $(-1)^{r[F:\\mathbb{Q}]}$, and $\\mathfrak{Z}^\\natural_{\\m",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD"
+]
+},
+{
+"id": "2611.10478-05",
+"arxiv": "2611.10478",
+"date": "2026-11-07",
+"subject": "math.NT",
+"paper": "Motivic generating functions and $L$-derivatives of cohomological automorphic representations",
+"label": "co:maipf",
+"posed_by": "Motivic arithmetic inner product formula",
+"statement": "Setting (Liu, 'Motivic generating functions and L-derivatives of cohomological automorphic representations', 2026). Let E/F be a CM extension of a totally real number field F, and let G_r be the quasi-split unitary group of rank 2r (signature (r,r) skew-hermitian) over F attached to E/F. Let \\lambda be a hermitian E-weight of rank 2r that is balanced (paper's definition), and let (\\pi,\\mathcal A_\\pi) be a holomorphic tempered cuspidal automorphic representation of G_r(\\mathbb A_F) of weight \\lambda (Definition de:hermitian_representation), with global root number \\epsilon(\\pi) and doubling L-function L(s,\\pi). Let V be a totally positive definite incoherent hermitian space over \\mathbb A_E/\\mathbb A_F of rank 2r, with associated tower of unitary Shimura varieties (of dimension 2r-1) and automorphic local systems/motives of weight determined by \\lambda. For \\varphi_1,\\varphi_2 \\in (\\mathrm S_{\\lambda^+}(\\mathbb C^r)^\\vee\\otimes\\mathcal A_\\pi)\\cap\\mathcal A_{\\lambda^+}(G_r)^{hol}_{cusp} and Schwartz functions \\phi_1^\\infty,\\phi_2^\\infty \\in \\mathcal S((V^\\infty)^r), let \\Theta^\\lambda_{\\phi_i^\\infty}(\\varphi_i) be the arithmetic (motivic) theta lift, i.e. a class in a suitable Chow group of Kudla special cycles with coefficients in the motive of weight \\lambda, and let \\langle\\langle\\cdot,\\cdot\\rangle\\rangle^\\ell_\\lambda be the normalized \\ell-adic (Beilinson–Bloch type) height pairing defined in the paper (independent of auxiliary choices by a lemma). Conjecture: for every rational prime \\ell that is \\underline\\phi^\\infty-good,\n\\[ \\langle\\langle\\Theta^\\lambda_{\\phi_1^\\infty}(\\varphi_1),\\Theta^\\lambda_{\\phi_2^\\infty}(\\varphi_2)\\rangle\\rangle^\\ell_\\lambda = \\frac{L'(1/2,\\pi)}{b_{2r}(0)}\\cdot C(\\lambda)\\cdot \\mathfrak Z^\\natural_{fin}(\\underline\\varphi,\\phi_1^\\infty\\otimes\\overline{\\phi_2^\\infty}),\\]\nwhere b_{2r}(s) is the product of normalizing Hecke L-factors of the doubling method, C(\\lambda) is an explicit real constant (Proposition pr:ripf), and \\mathfrak Z^\\natural_{fin} is the normalized finite part of the doubling zeta integral (Definition de:doubling_zeta). In particular the left side lies in \\mathbb C and is independent of \\ell. Many objects (balanced weight, motivic theta lift, \\ell-good primes, normalizations) are only defined in the paper; the statement is not self-contained here.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD"
+]
+},
+{
+"id": "2611.09192-01",
+"arxiv": "2611.09192",
+"date": "2026-11-06",
+"subject": "math.NT",
+"paper": "Elliptic units, derived Heegner classes and the p-adic Birch and Swinnerton-Dyer quotient of CM elliptic curves of rank two",
+"label": "conj:AC",
+"posed_by": "Agboola–Castella, analytic form",
+"statement": "Setting. Let $E=E_D\\colon y^2=x^3-Dx$ be an elliptic curve over $\\mathbf{Q}$ (CM by $\\mathbf{Z}[i]$) with $\\operatorname{rank}E(\\mathbf{Q})=2$. Let $f$ be the associated weight-2 newform, and $p\\equiv 1\\pmod 4$ a prime of good (ordinary) reduction with $a_p=a_p(E)$. Let $F$ be an auxiliary imaginary quadratic field satisfying the hypotheses of the paper's §\"Heegner\" (Heegner-type hypotheses relative to the conductor of $E$, $p$ split in $F$, $u_F=\\#\\mathcal{O}_F^\\times/2=1$, and such that the quadratic twist $E^\\chi$ by the character $\\chi$ of $F$ has rank one, so that $E(F)$ has complex-conjugation eigenspace ranks $(r^+,r^-)=(2,1)$). Let $\\Lambda^a=\\mathbf{Z}_p[[\\Gamma^a]]$ be the Iwasawa algebra of the anticyclotomic $\\mathbf{Z}_p$-extension of $F$, $I$ its augmentation ideal, $\\iota$ the involution induced by $\\gamma\\mapsto\\gamma^{-1}$ (so $\\iota=-1$ on $I/I^2$). Let $L_p^{\\mathrm{BDP}}(f)\\in\\Lambda^a$ (after extending scalars as needed) be the Bertolini–Darmon–Prasanna anticyclotomic $p$-adic $L$-function, normalised as in Agboola–Castella [AC21, (1.1)], so that $L_p^{\\mathrm{BDP}}(f)(\\mathbf 1)=c_E^{-2}\\bigl(\\tfrac{1-a_p+p}{p}\\bigr)^2\\log_E(z_F)^2$ with $z_F$ the Heegner point (torsion here, so $L_p^{\\mathrm{BDP}}(f)\\in I$).\n\nRegulator. Let $P_1,P_2,P_3\\in E(F)$ be linearly independent, $t=[E(F):\\mathbf{Z}P_1+\\mathbf{Z}P_2+\\mathbf{Z}P_3]$ (index in $E(F)$ including torsion). Let $h^F_a$ be the anticyclotomic $p$-adic height pairing with values in $I/I^2$ (via $\\sigma_a-1\\mapsto \\ell_a(\\sigma_a)$). With $R_{ik}$ the $(i,k)$-minor of the $3\\times3$ matrix $(h^F_a(P_i,P_k))$, where products of two elements $x,y\\in I/I^2$ are taken sesquilinearly as $x\\,y^\\iota\\in I^2/I^3$ (so $=-xy$), set\n$\\operatorname{Reg}^\\iota=t^{-2}\\sum_{i,k}(-1)^{i+k}P_i\\otimes P_k\\,R_{ik}\\in (E(F)\\otimes E(F))\\otimes I^2/I^3$.\nLet $\\log_E$ be the formal logarithm of $E$ at $p$, $c_\\ell(E)$ the Tamagawa numbers of $E/\\mathbf{Q}$, and $\\Sha_{\\mathrm{an}}(E/F)$ the analytic order of Sha of $E/F$ predicted by the complex BSD formula (defined in the paper's Theorem bsdF, involving $L''(E,1)L'(E^\\chi,1)$, periods, regulators, Tamagawa factors and $\\#E(F)_{\\mathrm{tors}}^{-2}$).\n\nConjecture. $\\Sha_{\\mathrm{an}}(E/F)\\in\\mathbf{Q}$, $L_p^{\\mathrm{BDP}}(f)\\in I^2$, and its image $\\bar L_p^{\\mathrm{BDP}}\\in I^2/I^3$ satisfies\n$$\\bar L_p^{\\mathrm{BDP}}=\\Bigl(\\frac{1-a_p+p}{p}\\Bigr)^2(\\log_E\\otimes\\log_E)(\\operatorname{Reg}^\\iota)\\,\\Sha_{\\mathrm{an}}(E/F)\\prod_\\ell c_\\ell(E)^2.$$\n\nNotes/ambiguities: this is the square of [AC21, Conj. 4.3] with $\\#\\Sha$ replaced by its analytic value; the pa",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD",
+"jgeschwendt/maths PR 27 (merged, 2026-12-13): darmon: Darmon's refined conjecture at two primes — 24 registered cases mod p"
+]
+},
+{
+"id": "2611.09192-02",
+"arxiv": "2611.09192",
+"date": "2026-11-06",
+"subject": "math.NT",
+"paper": "Elliptic units, derived Heegner classes and the p-adic Birch and Swinnerton-Dyer quotient of CM elliptic curves of rank two",
+"label": null,
+"posed_by": null,
+"statement": "Let $D$ be a fourth-power-free integer such that $E=E_D\\colon y^2=x^3-Dx$ has Mordell–Weil rank $2$ over $\\mathbf{Q}$ ($E$ has CM by $\\mathbf{Z}[i]$). Let $p\\equiv 1\\pmod 4$ be a prime of good reduction (so $E$ is ordinary at $p$), and let $\\alpha\\in\\mathbf{Z}_p^\\times$ be the unit root of $X^2-a_pX+p$. Define\n$$q_\\infty=\\frac{L''(E,1)}{2\\,\\Omega_E\\,\\mathrm{Reg}_\\infty}\\in\\mathbf{R},$$\nwhere $\\Omega_E$ is the real Néron period and $\\mathrm{Reg}_\\infty$ the Néron–Tate regulator of $E(\\mathbf{Q})$, and\n$$q_p=\\frac{c_2(p)}{(1-\\alpha^{-1})^2\\,\\mathrm{Reg}_\\gamma}\\in\\mathbf{Q}_p,$$\nwhere $c_2(p)$ is the coefficient of $T^2$ of the cyclotomic Mazur–Tate–Teitelbaum $p$-adic $L$-function of $E$ (in the variable $T=\\gamma-1$ for a fixed topological generator $\\gamma$ of $1+p\\mathbf{Z}_p$) and $\\mathrm{Reg}_\\gamma$ is the cyclotomic $p$-adic (Schneider/Mazur–Tate) regulator of $E(\\mathbf{Q})$, both normalised compatibly as in §(Katz) of the paper (normalisations of $\\log_p$, of $\\gamma$ and of the height are fixed there and not fully reproduced in the excerpt).\n\nConjecture: $q_\\infty\\in\\mathbf{Q}$, and $q_p=q_\\infty$ in $\\mathbf{Q}_p$.\n\n(Both are predicted by BSD and the $p$-adic BSD conjecture of Mazur–Tate–Teitelbaum to equal $\\#\\text{Ш}(E/\\mathbf{Q})\\prod_v c_v/\\#E(\\mathbf{Q})_{\\rm tors}^2$; the statement avoids Ш.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD",
+"jgeschwendt/maths PR 27 (merged, 2026-12-13): darmon: Darmon's refined conjecture at two primes — 24 registered cases mod p"
+]
+},
+{
+"id": "2611.09192-03",
+"arxiv": "2611.09192",
+"date": "2026-11-06",
+"subject": "math.NT",
+"paper": "Elliptic units, derived Heegner classes and the p-adic Birch and Swinnerton-Dyer quotient of CM elliptic curves of rank two",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $D\\in\\mathbf{Z}\\setminus\\{0\\}$ and let $E=E_D\\colon y^2=x^3-Dx$. This curve has complex multiplication by $K=\\mathbf{Q}(i)$. Assume $E(\\mathbf{Q})$ has rank $2$, with generators of the free part $P_1,P_2$. Let $p\\equiv 1\\pmod 4$ be a prime of good reduction for $E$. Then $p$ splits in $K$, so $E$ has ordinary reduction at $p$; write $p=\\mathfrak p\\bar{\\mathfrak p}$ and let $\\alpha$ be the unit root of Frobenius at $p$.\n\nDefinitions:\n- $\\mathrm{Reg}_\\infty=\\det(\\langle P_i,P_j\\rangle_\\infty)$ is the Néron–Tate regulator.\n- $\\Omega_E$ is the real period.\n- $q_\\infty = \\dfrac{L''(E,1)}{2\\,\\Omega_E\\,\\mathrm{Reg}_\\infty}\\in\\mathbf{R}$.\n- $H=(\\langle P_i,P_j\\rangle_p)$ is the $2\\times2$ matrix of cyclotomic $p$-adic heights (Mazur–Tate–Teitelbaum / Perrin-Riou normalisation) of $P_1,P_2$, and $\\mathrm{Reg}_p=\\det H$.\n- $q_p\\in\\mathbf{Q}_p$ is the $p$-adic BSD quotient: the leading coefficient (at order $2$) of the cyclotomic $p$-adic $L$-function $L_p(E,s)$ of Mazur–Tate–Teitelbaum, normalised by the Néron period, divided by the Euler factor $(1-\\alpha^{-1})^2$ and by $\\mathrm{Reg}_p$. In the paper this equals the constant of the quadratic term of the two-variable Katz measure.\n\nConjecture: if $\\det H\\neq 0$, then $q_\\infty\\in\\mathbf{Q}$ and $q_p=q_\\infty$ in $\\mathbf{Q}_p$.\n\nCaveat: the exact normalisations of the $p$-adic height, of $L_p$ (the factor $\\log_p(\\kappa(\\gamma))$ for the variable $s$, any factor $2$ from the order of vanishing) and of the Euler factor are fixed in the paper outside the given excerpt. The statement is only unambiguous with those conventions, which make it equivalent to the MTT formula $q_p=A_E$ with $\\#\\text{Ш}$ replaced by $\\text{Ш}_{\\mathrm{an}}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"katearline-beep/birchswinnertondyer PR 90 (open, 2026-11-21): Session48: recent Greenberg/Massey/Hida/motivic literature applicability gates for BSD",
+"jgeschwendt/maths PR 27 (merged, 2026-12-13): darmon: Darmon's refined conjecture at two primes — 24 registered cases mod p"
+]
+},
+{
+"id": "2611.05000-01",
+"arxiv": "2611.05000",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Almost primes in short intervals and averages of long Dirichlet polynomial approximations to $(ζ'/ζ)^{k}$",
+"label": "eq:main-conj",
+"posed_by": null,
+"statement": "Let $\\zeta$ be the Riemann zeta function. Fix $k\\in\\mathbb N$ and a fixed $0<\\xi<1$; for $k=1,2$ additionally fix $c$ with $0<\\xi<c\\le 1$. Put $\\theta_{k,c}:=k-1$ for $k\\ge 3$ and $\\theta_{k,c}:=1+c$ for $k=1,2$. Let $Y=Y(T)\\ge 1$ be a parameter (its allowed growth in $T$ is not specified in the source; this is an ambiguity). Let $z_1,z_2\\in\\mathbb C$ with $\\Re z_1>0$, set $z=z_1-z_2$, and assume $|\\Im z|,|\\Im z_2|\\le Y$ and $0<-\\Re z_2\\le 3/\\log T$, $0<\\Re z\\le 3/\\log T$. Conjecture: as $T\\to\\infty$ (for $T>1$),\n$$\\frac1T\\int_0^T\\Big(\\frac{\\zeta'}{\\zeta}(\\tfrac12+it+z_1)\\Big)^k\\Big(\\frac{\\zeta'}{\\zeta}(\\tfrac12-it-z_2)\\Big)^k\\,dt = \\frac{1}{(k!)^2(2\\pi i)^{2k}}\\oint_{\\mathcal C_u^k}\\oint_{\\mathcal C_v^k} T^{\\frac12(\\sum_j u_j-\\sum_\\ell v_\\ell)}\\prod_{j,\\ell=1}^k(v_\\ell-u_j-z)\\prod_{i<j}(u_i-u_j)^2\\prod_{i<j}(v_i-v_j)^2$$\n$$\\times\\Big(\\sum_{j=1}^k\\frac1{u_j}+\\sum_{\\ell=1}^k\\frac1{v_\\ell-z}-\\frac{\\log T}{2}\\Big)^k\\Big(\\sum_{j=1}^k\\frac1{u_j+z}+\\sum_{\\ell=1}^k\\frac1{v_\\ell}+\\frac{\\log T}{2}\\Big)^k z^{-k^2}\\prod_{j=1}^k u_j^{-k}\\,du_j\\prod_{\\ell=1}^k v_\\ell^{-k}\\,dv_\\ell$$\n$$+\\,O_{k,c,\\xi}\\Big((\\log T)^{2k-1+\\xi}\\,(1+\\min(|z|,1)\\log T)^{-\\theta_{k,c}}\\Big),$$\nwhere $\\mathcal C_u=\\mathcal C_u(z)$ is a positively oriented piecewise smooth contour encircling once $0$ and $-z$, and $\\mathcal C_v=\\mathcal C_v(z)$ one encircling once $0$ and $z$, both avoiding the poles of the integrand. (Ambiguities: the factor $z^{-k^2}$ and the integrand's poles at $u_j=-z$, $v_\\ell=z$ are as written in the source; the dependence of $Y$ on $T$ is not fixed.) The authors note that the CFZ ratios conjecture suggests even an error $O_{k,\\varepsilon}(T^{-1/2+\\varepsilon}(\\log T)^{2k})$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31339 (open, 2026-11-17): Open problem (preregistration): refute Baluyot–Conrey–Irfan–Snaith Conjecture 1 (arXiv:2611.05000v1), already for k=1 in every common-shift range T^gamma with g",
+"bguanmath/ArXiv_MathNT issue 442 (open, 2026-11-04): Latest Papers - November 05, 2026"
+]
+},
+{
+"id": "2611.05000-02",
+"arxiv": "2611.05000",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Almost primes in short intervals and averages of long Dirichlet polynomial approximations to $(ζ'/ζ)^{k}$",
+"label": "eq:ratios-arithmetic-corrected",
+"posed_by": null,
+"statement": "Let $q$ be prime, $k\\in\\mathbb N$, and $Y=Y(q)\\ge 1$ a parameter. For a Dirichlet character $\\chi \\bmod q$ let $L(s,\\chi)=\\sum_{n\\ge1}\\chi(n)n^{-s}$ (meromorphically continued). Fix $0<\\xi<1$. Let $z_1,z_2\\in\\mathbb C$ with $\\Re z_1>0$, set $z=z_1-z_2$, and assume $|\\Im z|,|\\Im z_2|\\le Y$ and $0<-\\Re z_2\\le 3/\\log q$, $0<\\Re z\\le 3/\\log q$. Conjecture: as $q\\to\\infty$ through primes,\n$$\\frac{1}{\\varphi(q)}\\sum_{\\chi \\bmod q}\\Big(\\frac{L'}{L}(\\tfrac12+z_1,\\chi)\\Big)^k\\Big(\\frac{L'}{L}(\\tfrac12-z_2,\\overline\\chi)\\Big)^k = \\frac{1}{k!^2(2\\pi i)^{2k}}\\int_{\\mathcal C_u^k}\\int_{\\mathcal C_v^k} q^{\\frac12(\\sum_j u_j-\\sum_\\ell v_\\ell)}\\prod_{i<j}(u_i-u_j)^2\\prod_{i<j}(v_i-v_j)^2$$\n$$\\times\\Big(\\sum_j\\frac1{u_j}+\\sum_\\ell\\frac1{v_\\ell-z}-\\frac{\\log q}{2}\\Big)^k\\Big(\\sum_j\\frac1{u_j+z}+\\sum_\\ell\\frac1{v_\\ell}+\\frac{\\log q}{2}\\Big)^k\\prod_{j,\\ell=1}^k(v_\\ell-u_j-z)\\; z^{-k^2}\\prod_j u_j^{-k}du_j\\prod_\\ell v_\\ell^{-k}dv_\\ell$$\n$$+\\;O_{k,\\xi}\\Big((\\log q)^{2k-1+\\xi}\\,(1+\\min(|z|,1)\\log q)^{-\\theta_{k,c}}\\Big),$$\nwhere $\\mathcal C_u=\\mathcal C_u(z)$ is a positively oriented piecewise smooth contour encircling $0$ and $-z$ once, $\\mathcal C_v$ one encircling $0$ and $z$ once, both avoiding the poles of the integrand. AMBIGUITIES: the error exponent $\\theta_{k,c}$ is defined only in an earlier conjecture of the paper (Conjecture \"main-conj\", the $t$-aspect analogue) not reproduced here, and the parameter $c$ is not defined in this excerpt; the role of $Y(q)$ (growth allowed) is unspecified; the main term depends on $z_1,z_2$ only through $z$ and $q$, which is a modelling choice of the paper (the label says \"corrected\", suggesting an earlier version differed). The conjecture is used, together with GRH, as a hypothesis to derive the leading coefficient $\\mathcal Q_k(\\alpha)$ of the variance of $\\Lambda^{*k}$ in arithmetic progressions.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31339 (open, 2026-11-17): Open problem (preregistration): refute Baluyot–Conrey–Irfan–Snaith Conjecture 1 (arXiv:2611.05000v1), already for k=1 in every common-shift range T^gamma with g",
+"bguanmath/ArXiv_MathNT issue 442 (open, 2026-11-04): Latest Papers - November 05, 2026"
+]
+},
+{
+"id": "2610.37356-01",
+"arxiv": "2610.37356",
+"date": "2026-10-27",
+"subject": "math.NT",
+"paper": "On $p$-Adic Valuation Trees Arising from Laplace Transform of Fibonacci Polynomials",
+"label": "prob:GM",
+"posed_by": null,
+"statement": "Let $p$ be an odd prime and let $a\\in\\{1,\\ldots,p-1\\}$ satisfy\n$p\\mid e_{2a}$. Must the internal branch $T_p(2a)$ be simple?",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 436 (open, 2026-10-29): Latest Papers - October 30, 2026",
+"bguanmath/ArXiv_MathNT issue 435 (open, 2026-10-28): Latest Papers - October 29, 2026"
+]
+},
+{
+"id": "2610.35559-01",
+"arxiv": "2610.35559",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "On Hecke algebras at exceptional Eisenstein primes",
+"label": "conj:intro_main",
+"posed_by": "Conjectures and",
+"statement": "Setting (as far as it can be reconstructed from the excerpt; several definitions live only in the body of the paper). Let $p$ be a prime, $\\mathcal O$ the ring of integers of a finite extension of $\\mathbb Q_p$, $K$ a number field (in the paper a quadratic field in which $p$ splits; the exact hypotheses are not given in the excerpt), and $\\chi$ a finite-order character attached to $K$. Let $f\\in S_1^{p\\text{-ord}}(N,\\mathcal O)$ be a weight-one $p$-ordinary cuspidal eigenform whose residual representation is Eisenstein and not $p$-distinguished (the \"exceptional\" case), built from $\\chi$ (e.g. $\\rho_f\\simeq\\mathrm{Ind}\\,\\chi$ or the like). Let $\\mathbf T$ be the ordinary ($\\Lambda$-adic) Hecke algebra localized at the maximal ideal $\\mathfrak m_f$, and $\\mathbf T_1$ its weight-one specialization, i.e. the Hecke algebra acting on $S_1^{p\\text{-ord}}(N,\\mathcal O)$ localized at $\\mathfrak m_f$. Let $A_K$ be the $p$-part of the class group of $K$, $A'_K$ its quotient by the subgroup generated by classes of primes above $p$, and $A'_K[\\chi^{\\pm1}]$ the $\\chi^{\\pm1}$-isotypic components of $A'_K\\otimes_{\\mathbb Z_p}\\mathcal O$. Let $c_f\\in\\mathcal O$ be the element of the paper's Theorem \"intro_rank1\" (essentially $(\\mathcal L_\\chi+\\mathcal L_{\\chi^{-1}})\\cdot L(\\chi,0)L(\\chi^{-1},0)$, with $\\mathcal L$ some $\\mathcal L$-invariants/$p$-adic logarithms $\\lambda(u_{\\chi^{\\pm1}})$ of $\\chi^{\\pm1}$-units; the exact definition is not in the excerpt). Let $c_f^0\\in\\mathcal O$ be the congruence number of $f$ (Definitions \"def:C\", \"def:congruence_number_of_f\"), defined up to a unit, which is a unit iff $\\mathbf T_1=\\mathcal O$.\n\nConjecture. (1) If $A'_K[\\chi]=A'_K[\\chi^{-1}]=0$, then $\\mathbf T_1\\simeq\\mathcal O[[x,y]]/(g_1,g_2)$ with $g_i(0,0)=0$, so it is a local complete intersection, and in particular Gorenstein. (2) Conversely, if $\\mathbf T_1$ is Gorenstein, then $A'_K[\\chi]=A'_K[\\chi^{-1}]=0$. (3) $c_f=c_f^0$ up to a unit of $\\mathcal O$.\n\nStatus in the paper: all of this is proved when $\\chi^2=1$. For $\\chi^2\\ne1$, (1) is proved if $\\lambda(u_\\chi)$ or $\\lambda(u_{\\chi^{-1}})$ is a unit; (2) follows from the McCallum–Sharifi conjecture; and (3) implies (1). Ambiguity: the precise definitions of $K,\\chi,f,c_f,c_f^0$ and the standing hypotheses are not in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 434 (open, 2026-10-27): Latest Papers - October 28, 2026"
+]
+},
+{
+"id": "2610.35559-02",
+"arxiv": "2610.35559",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "On Hecke algebras at exceptional Eisenstein primes",
+"label": "conj:length_C0",
+"posed_by": null,
+"statement": "Setting (reconstructed from context; several ingredients are only defined in earlier sections of the paper). Let $p$ be an odd prime and $\\chi$ a nontrivial odd primitive Dirichlet character of conductor $N$ prime to $p$, with values in the ring of integers $\\mathcal O$ of a finite extension $E/\\mathbb Q_p$. We are in the \"exceptional, non-$p$-distinguished Eisenstein\" case: $\\chi(p)=1$. Let $\\Lambda=\\mathcal O[[X]]$ and let $\\mathbf T$ be the (localized at the Eisenstein maximal ideal $\\mathfrak m$ with $\\operatorname{tr}\\equiv 1+\\chi$) Hida Hecke algebra acting on the $\\Lambda$-adic ordinary cusp forms $\\mathbf S$ (and $\\mathbf M$ on the modular forms), with tame level $N$ and nebentypus $\\chi$. Set $\\mathbf T_1=\\mathbf T/X\\mathbf T$, the weight-one specialization acting on $\\mathbf S_1=\\mathbf S/X\\mathbf S$. By Theorem congruence_bound of the paper there is an $\\mathcal O$-algebra homomorphism $\\pi_1:\\mathbf T_1\\to\\mathcal O$ giving the Hecke eigenvalues of the weight-one form $f$ (the $p$-stabilized weight-1 Eisenstein series $E_1(1,\\chi)$, with $a_\\ell(f)=1+\\chi(\\ell)$, $a_p(f)=1$). Let $C^0(\\pi_1)$ be the congruence module of $\\pi_1$ in the sense of the paper: $C^0(\\pi_1)=\\mathcal O/\\pi_1(\\operatorname{Ann}_{\\mathbf T_1}(\\ker\\pi_1))$ (equivalently, the cokernel of $\\mathbf T_1\\to\\mathcal O\\times\\mathbf T_1/\\operatorname{Ann}(\\ker \\pi_1)$-type definition as in the paper's Lemma congruence_module_facts). Let $\\mathcal L_\\chi,\\mathcal L_{\\chi^{-1}}\\in E$ be the Gross/Ferrero–Greenberg $p$-adic $\\mathcal L$-invariants attached to $\\chi$ and $\\chi^{-1}$ (defined via $p$-adic logarithms of $p$-units in the $\\chi^{\\pm1}$-eigenspaces), and $L(\\chi^{\\pm1},0)$ the special values of Dirichlet $L$-functions (algebraic, here viewed in $E$).\n\nConjecture. $\\operatorname{length}_{\\mathcal O} C^0(\\pi_1)=\\operatorname{length}_{\\mathcal O}\\mathcal O/\\big((\\mathcal L_\\chi+\\mathcal L_{\\chi^{-1}})\\cdot L(\\chi,0)\\cdot L(\\chi^{-1},0)\\big)$.\n\nNotes: the paper proves this when $\\chi$ is quadratic. The precise definitions of $C^0$, the normalization of the $\\mathcal L$-invariants and the exact hypotheses (e.g. on $A'_K[\\chi^{\\pm1}]$, level, $\\chi\\neq\\omega$-twists) come from earlier sections not provided here, so this restatement is not fully self-contained.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 434 (open, 2026-10-27): Latest Papers - October 28, 2026"
+]
+},
+{
+"id": "2610.35559-03",
+"arxiv": "2610.35559",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "On Hecke algebras at exceptional Eisenstein primes",
+"label": "conj:converse_gorenstein",
+"posed_by": null,
+"statement": "Setting (reconstructed from context; the excerpt does not give all definitions). Fix a prime $p$ and an even/odd Dirichlet character $\\chi$ (of finite order, with values in the ring of integers $\\mathcal{O}$ of a finite extension of $\\mathbb{Q}_p$) such that we are in the Eisenstein, non-$p$-distinguished (\"exceptional\") case: the residual representation $\\bar\\rho = 1\\oplus\\chi$ (up to twist) and $\\chi(p)=1$, so the Eisenstein family is exceptional at $p$. Let $K$ be the abelian number field cut out by $\\chi$, and let $A'_K$ denote the $p$-part of the $p$-class group of $K$ (class group of $\\mathcal{O}_K[1/p]$), with $A'_K[\\chi]$, $A'_K[\\chi^{-1}]$ its $\\chi$- and $\\chi^{-1}$-isotypic components (for $\\mathrm{Gal}(K/\\mathbb{Q})$ acting). Let $\\mathbf{T}$ be the ordinary cuspidal Hida Hecke algebra (over $\\Lambda=\\mathcal{O}[[1+p\\mathbb{Z}_p]]$ or the weight-space Iwasawa algebra) localized at the Eisenstein maximal ideal attached to $\\chi$; $\\mathbf{T}$ is a local Noetherian ring.\n\nConjecture. If $\\mathbf{T}$ is a Gorenstein ring, then $A'_K[\\chi]=A'_K[\\chi^{-1}]=0$.\n\n(This is the converse of the paper's Theorem \"modularity\", which shows that under these vanishing hypotheses (plus others) $R^{\\mathrm{ord}}=\\mathbf{T}$ and $\\mathbf{T}$ is Gorenstein/complete intersection.) Ambiguity: the precise definitions of $K$, $A'_K$, the level, the normalization of $\\chi$ and of $\\mathbf{T}$, and the standing hypotheses of the section are not contained in the excerpt and must be taken from the paper. The paper proves the conjecture when $\\chi$ is quadratic.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 434 (open, 2026-10-27): Latest Papers - October 28, 2026"
+]
+},
+{
+"id": "2610.34300-01",
+"arxiv": "2610.34300",
+"date": "2026-10-25",
+"subject": "math.NT",
+"paper": "Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess",
+"label": null,
+"posed_by": null,
+"statement": "$N_C(2^j-1)=2^{N_C(j)}-1$ for $j\\ge 2$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree PR 2 (merged, 2026-12-09): feat(proof): disprove universal attainment in Finch's Remark 20",
+"the-omega-institute/trureturing issue 23615 (closed, 2026-10-29): Open problem (preregistration): refute Steven Finch’s Conjecture 23 capture/pre-period offset (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 23013 (closed, 2026-10-28): Open problem (preregistration): refute Steven Finch’s Remark 20 universal maximal zero-run attainment (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 25419 (open, 2026-11-01): Open problem (preregistration): prove Steven Finch’s Section 4 third primitive determinant question for every k ≥ 3 (arXiv:2607.07688v4)"
+]
+}
+]

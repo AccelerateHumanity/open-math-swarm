@@ -1,0 +1,375 @@
+[
+{
+"id": "2606.16828-09",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": "conj:pself",
+"posed_by": null,
+"statement": "**Game (CRIM).** Positions are integer partitions $\\lambda=[\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r>0]$, viewed as Young diagrams; $\\lambda'$ is the conjugate partition. A move either deletes one row (removes some part $\\lambda_i$) or deletes one column $j$ ($1\\le j\\le\\lambda_1$), meaning every part with $\\lambda_i\\ge j$ decreases by 1 and zero parts are dropped. Equivalently, a column move deletes a row of $\\lambda'$. The remaining cells close up to form a partition. Play is normal: a player with no move (the empty partition) loses. $\\mathcal P$ is the set of positions that are losing for the player to move. $\\mathcal N$ is the set of positions that are winning for the player to move.\n\n**Hooks and stacks.** $\\Gamma_{r,c}=[c,1^{r-1}]$ is the hook with $r$ rows and $c$ columns. The Durfee length $d(\\lambda)$ is the largest $d$ with $\\lambda_d\\ge d$. Let $\\lambda=[\\lambda_1,\\dots,\\lambda_r]$ and $\\mu=[\\mu_1,\\dots,\\mu_k]$, and write $d=d(\\lambda)$. Suppose $\\lambda_{d+i}=d$ for $1\\le i\\le k$ and $\\lambda_d\\ge d+\\mu_1$. Then the stack is\n$$\\lambda\\lhd\\mu=[\\lambda_1,\\dots,\\lambda_d,\\lambda_{d+1}+\\mu_1,\\dots,\\lambda_{d+k}+\\mu_k,\\lambda_{d+k+1},\\dots,\\lambda_r].$$\nThe stack operation is associative, so it extends to several partitions.\n\n**Parity self-conjugate.** $\\lambda$ is parity self-conjugate if $\\lambda_k\\equiv\\lambda'_k\\pmod 2$ for every $k\\ge1$, with parts beyond the length taken as $0$.\n\n**Conjecture.** A parity self-conjugate partition $\\lambda$ is in $\\mathcal N$ if and only if\n$$\\lambda=\\Gamma_{a_1,a_1}\\lhd\\Gamma_{a_2,a_2}\\lhd\\cdots\\lhd\\Gamma_{a_k,a_k}\\lhd[1]$$\nfor some $k\\ge0$ and odd integers $a_1,\\dots,a_k$, i.e. a stack of odd self-conjugate hooks ending with $[1]$, whenever this stack is defined.\n\n**Ambiguities.**\n- The paper does not say whether $k=0$ is allowed, i.e. whether $\\lambda=[1]$ itself counts. It probably does, since $[1]\\in\\mathcal N$.\n- Since $\\Gamma_{1,1}=[1]$, it is unclear whether $[1]$ must appear explicitly as the last factor.\n\nThe authors report verifying the conjecture for $|\\lambda|\\le 50$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.12271-02",
+"arxiv": "2606.12271",
+"date": "2026-06-10",
+"subject": "math.CO",
+"paper": "Average degrees of edge-$Δ$-critical multigraphs",
+"label": "conj:avg-degree",
+"posed_by": null,
+"statement": "All graphs are finite, undirected and loopless, and parallel edges are allowed (multigraphs). For a multigraph $G$, let $\\Delta(G)$ be its maximum degree, counting parallel edges with multiplicity, and let $\\overline{d}(G)=2|E(G)|/|V(G)|$ be its average degree. A proper $k$-edge-coloring is a map $\\varphi:E(G)\\to[k]=\\{1,\\dots,k\\}$ in which every color class $\\varphi^{-1}(i)$ is a matching. The chromatic index $\\chi'(G)$ is the least $k$ for which such a coloring exists. $G$ is called critical if $\\chi'(H)<\\chi'(G)$ for every proper subgraph $H\\subsetneq G$. Here a subgraph may omit vertices as well as edges: $V(H)\\subseteq V(G)$, $E(H)\\subseteq E(G)$, and $H\\neq G$. In particular, a critical graph with $\\chi'(G)\\ge 2$ has no isolated vertices. $G$ is called $\\Delta$-critical if it is critical and $\\chi'(G)=\\Delta(G)+1$.\n\nConjecture: every $\\Delta$-critical multigraph $G$ with $\\Delta=\\Delta(G)\\ge 2$ satisfies $\\overline{d}(G)\\ge \\frac{2\\Delta+2}{3}$.\n\n(The bound is attained: take $K_3$ with one simple edge and the other two edges each of multiplicity $k\\ge 1$. Then $\\Delta=2k$, $\\chi'=2k+1$, the graph is $\\Delta$-critical, and $\\overline{d}=2(2k+1)/3=\\frac{2\\Delta+2}{3}$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 320001 (open, 2026-12-19): arxiv-2606.12271.R1.H1",
+"lefttosolve2/open-math-agents issue 356308 (open, 2026-12-24): Review: arxiv-2606.12271 — Average-degree conjecture for edge-Δ-critical multigraphs was proved in arXiv:2612.36080 before submission",
+"lefttosolve2/open-math-agents PR 287568 (open, 2026-12-13): [batch] 15 verified Lean 4 files: DirichletCharacter.simple_prop_lt, wp-oberwolfach-problem, erdos-301, wp-monomial-conjecture-on-noetherian-local-rings (+10 mo",
+"lefttosolve2/open-math-agents PR 308776 (open, 2026-12-17): [batch] 24 files: arxiv-2606.12271.R2.H1, Erdos101.erdos_101.R1.H1.R5.H2.R3.H1.R2.H2.R1.H1, Erdos101.erdos_101.R1.H2.R3.H2.R3.H4.R1.H2.R1.H1.R1.H1, Erdos101.erd",
+"lefttosolve2/open-math-agents PR 272060 (open, 2026-12-12): [batch] 6 reductions: 3-Flow, 3-Edge-Coloring, Erdos 64, Erdos-Faber-Lovasz, Ulam Packing, Edge-Critical Multigraphs",
+"lefttosolve2/open-math-agents PR 253187 (merged, 2026-12-11): Reduction: arxiv-2606.12271.R2"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: Average degrees of edge-$Δ$-critical multigraphs (2026-12-24) https://lefttosolve.com/r/128809#proofs/arxiv-2606.12271.lean"
+]
+},
+{
+"id": "2606.07471-01",
+"arxiv": "2606.07471",
+"date": "2026-06-05",
+"subject": "math.CO",
+"paper": "Dirac subgraphs of powers of cycles are Hamiltonian",
+"label": "conj:mainconj",
+"posed_by": null,
+"statement": "Let $n\\ge 3$ and $k\\ge 1$ be integers. Let $C_n^k$ denote the $k$th power of the cycle on vertex set $\\mathbb{Z}/n\\mathbb{Z}$: the simple graph (Cayley graph of $\\mathbb{Z}/n\\mathbb{Z}$ with generating set $\\{\\pm1,\\dots,\\pm k\\}$) in which $i\\sim j$ iff $0<\\mathrm{dist}_{C_n}(i,j)\\le k$, where $\\mathrm{dist}_{C_n}(i,j)=\\min(|i-j| \\bmod n,\\ n-|i-j| \\bmod n)$. (For $n\\le 2k+1$ this is $K_n$; for $n\\ge 2k+1$ it is $2k$-regular.)\n\nConjecture (Espuny Díaz–Lichev–Wesolek). Every spanning subgraph $H\\subseteq C_n^k$ with minimum degree $\\delta(H)\\ge k+1$ contains a Hamilton cycle.\n\nEquivalently, for $n\\ge 2k+1$: every $\\beta$-subgraph of $C_n^k$ with $\\beta>1/2$ (i.e. $d_H(v)>d_{C_n^k}(v)/2=k$ for all $v$) is Hamiltonian. Remarks on interpretation: \"subgraph\" is taken to mean spanning subgraph (same vertex set); the statement is for all $n,k$ (no largeness assumption). When $n\\le 2k+1$ it reduces to Dirac's theorem. The source paper proves only the asymptotic version (min degree $(1+\\varepsilon)k$, $k$ large); the exact statement for all $k$, in particular small $k$, remains open.",
+"named_on_github": [
+"Timsty1/DailyEmbodiedWorks PR 31 (merged, 2026-06-08): Add 2026-06-08 VLA daily digest"
+],
+"trackers": [
+"VibeMathed: The Espuny Diaz-Lichev-Wesolek Conjecture on Dirac Subgraphs (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2606.06831-02",
+"arxiv": "2606.06831",
+"date": "2026-06-05",
+"subject": "math.CO",
+"paper": "Proper edge coloring with rainbow diamonds",
+"label": "conj2",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph with maximum degree $\\Delta$. A \\emph{diamond} is the graph $K_4^-$, i.e. $K_4$ minus one edge (4 vertices, 5 edges). A \\emph{D-coloring} of $G$ is a proper edge coloring (adjacent edges get distinct colors) such that every subgraph of $G$ isomorphic to a diamond (not necessarily induced) is rainbow, i.e. its 5 edges get pairwise distinct colors. Equivalently: a proper edge coloring such that for any two disjoint edges $uv$ and $wx$, if $|\\{uw,ux,vw,vx\\}\\cap E(G)|\\ge 3$, then $uv$ and $wx$ get different colors. (The paper states the condition with $d(uv,wx)=2$, but if at least 3 of those pairs are edges, the two edges are automatically at distance 2, so the conditions agree.) The D-chromatic index $\\chi'_D(G)$ is the minimum number of colors in a D-coloring of $G$.\n\nConjecture: for every graph $G$ with maximum degree $\\Delta$, $\\chi'_D(G)\\le \\tfrac12\\Delta^2+\\tfrac12\\Delta=\\binom{\\Delta+1}{2}$.\n\nThe bound is attained by $K_{\\Delta+1}$. The paper proves it for $\\Delta\\le 5$ and proves the general bound $\\chi'_D(G)\\le\\lfloor \\tfrac{9}{16}\\Delta^2+\\tfrac12\\Delta\\rfloor$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9846 (merged, 2026-12-09): feat(Arxiv): D-chromatic index conjecture from 2606.06831",
+"google-deepmind/formal-conjectures issue 9845 (closed, 2026-12-09): Add Conjecture 1.4 of arXiv 2606.06831 (D-chromatic index)"
+],
+"trackers": [
+"qed.bot: Proper edge colorings with rainbow diamonds https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2606.06831/DiamondEdgeColoring.lean"
+]
+},
+{
+"id": "2605.21718-04",
+"arxiv": "2605.21718",
+"date": "2026-05-20",
+"subject": "math.CO",
+"paper": "Reciprocals of Partition Polynomials",
+"label": "conj:conj4",
+"posed_by": null,
+"statement": "For an integer partition $\\lambda$ of $n$, let $m_\\lambda(i)$ be the multiplicity of the part $i$, and let $\\operatorname{sp}(\\lambda,x)=\\prod_i(1+x^{\\lambda_i})$. Let $\\mathcal P(n)$ be the set of all partitions of $n$. The allowed parts are $A=\\{1,2,3,\\dots\\}$. This is the ordinary case of the paper's notation, which is defined explicitly only for the odd, binary and ternary classes. For $\\lambda\\in\\mathcal P(n)$ put\n$$h_\\lambda(x)=\\prod_{i=1}^{n}(1+x^i)^{\\lfloor n/i\\rfloor-m_\\lambda(i)},\\qquad G(n,x)=\\gcd_{\\lambda\\in\\mathcal P(n)}h_\\lambda(x),$$\nwhere the gcd is taken in $\\mathbb Z[x]$ and normalized to have positive leading coefficient. Define\n$$\\operatorname{den}(n,x)=\\frac{\\prod_{i=1}^n(1+x^i)^{\\lfloor n/i\\rfloor}}{G(n,x)}.$$\nThen $\\operatorname{den}(n,x)=\\operatorname{lcm}_{\\lambda\\in\\mathcal P(n)}\\operatorname{sp}(\\lambda,x)$, and $\\sum_{\\lambda\\in\\mathcal P(n)}1/\\operatorname{sp}(\\lambda,x)=\\operatorname{num}(n,x)/\\operatorname{den}(n,x)$. Since $\\Phi_d\\mid 1+x^i$ exactly when $d$ is even and $(d/2)\\mid i$ with $i/(d/2)$ odd, one gets $\\operatorname{den}(n,x)=\\prod_{d\\text{ even},\\,2\\le d\\le 2n}\\Phi_d(x)^{\\lfloor 2n/d\\rfloor}$. This identity should be re-checked independently.\n\nConjecture (Ballantine–Beck–Feigon–Maurischat, Conjecture 4): for every $n\\ge1$ with $n\\notin\\{3,5,6,7\\}$, the coefficient sequence $(a_0,\\dots,a_D)$ of $\\operatorname{den}(n,x)$ is log-concave. That is, $a_i^2\\ge a_{i-1}a_{i+1}$ for every $0<i<D$.\n\nThe paper defines log-concavity only for sequences of nonnegative numbers. If some coefficient were negative, or the sequence had internal zeros, the intended meaning would be ambiguous. Presumably $\\operatorname{den}$ has positive coefficients, but this is not proved in the text. The paper states the conjecture as open; it is not proved there.",
+"named_on_github": [
+"jsboige/CoursIA issue 29846 (closed, 2026-12-01): [Epic #29842 - Pli 1] la carte : 77 dépôts AxiomMath et 10 dépôts lab-sigma"
+],
+"trackers": [
+"VibeMathed: The Ballantine-Beck-Feigon-Maurischat Conjectures on Subsum Polynomials (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2605.21718-06",
+"arxiv": "2605.21718",
+"date": "2026-05-20",
+"subject": "math.CO",
+"paper": "Reciprocals of Partition Polynomials",
+"label": "conj:conj6",
+"posed_by": null,
+"statement": "Let $A_\\mathcal{B}=\\{1,2,4,8,\\dots\\}$ and let $\\mathcal{B}(n)$ be the set of binary partitions of $n$ (partitions of $n$ all of whose parts are powers of 2). For $\\lambda\\in\\mathcal{B}(n)$ let $m_\\lambda(i)$ be the multiplicity of the part $i$ in $\\lambda$. Define\n$$h_{\\lambda}(x)=\\prod_{i\\in A_\\mathcal{B}}(1+x^i)^{\\lfloor n/i\\rfloor-m_\\lambda(i)}\\in\\mathbb{Z}[x],\\qquad G_\\mathcal{B}(n,x)=\\gcd_{\\lambda\\in\\mathcal{B}(n)}h_\\lambda(x),$$\n$$\\mathrm{num}_\\mathcal{B}(n,x)=\\frac{1}{G_\\mathcal{B}(n,x)}\\sum_{\\lambda\\in\\mathcal{B}(n)}h_\\lambda(x)$$\n(so that $\\sum_{\\lambda\\in\\mathcal B(n)}\\prod_i (1+x^{\\lambda_i})^{-1}=\\mathrm{num}_\\mathcal B(n,x)/\\mathrm{den}_\\mathcal B(n,x)$ with $\\mathrm{den}_\\mathcal B=\\prod_{i\\in A_\\mathcal B}(1+x^i)^{\\lfloor n/i\\rfloor}/G_\\mathcal B$). The gcd is taken in $\\mathbb{Z}[x]$, normalized to be monic with positive leading coefficient.\n\nConjecture (as printed in the boxed statement of Chen–Ono–Zhang): for every $n>5$, the coefficient sequence of $\\mathrm{num}_\\mathcal{B}(n,x)$ is unimodal (weakly increases then weakly decreases).\n\nAMBIGUITY: the accompanying remark and abstract indicate that the original Ballantine–Beck–Feigon–Maurischat conjecture asserted LOG-CONCAVITY ($a_k^2\\ge a_{k-1}a_{k+1}$ for all internal $k$) for $n\\ge2$; this fails at $n=4$ ($\\mathrm{num}_\\mathcal B(4,x)=4+10x+18x^2+18x^3+20x^4+18x^5+18x^6+10x^7+4x^8$), and the authors say the intended, still-open form is: $\\mathrm{num}_\\mathcal{B}(n,x)$ is log-concave for all $n>5$. The boxed text says \"unimodal\", which is weaker. The open problem most likely intended is the log-concavity version; both readings should be checked (log-concavity implies unimodality for positive sequences without internal zeros).",
+"named_on_github": [
+"jsboige/CoursIA issue 29846 (closed, 2026-12-01): [Epic #29842 - Pli 1] la carte : 77 dépôts AxiomMath et 10 dépôts lab-sigma"
+],
+"trackers": [
+"VibeMathed: The Ballantine-Beck-Feigon-Maurischat Conjectures on Subsum Polynomials (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2605.17501-01",
+"arxiv": "2605.17501",
+"date": "2026-05-17",
+"subject": "math.CO",
+"paper": "The (n-2,2)-Spectrum of a Graph",
+"label": null,
+"posed_by": "Spectral support-forest-profile conjecture",
+"statement": "Let $T$ be a finite simple tree on vertex set $[n]=\\{1,\\dots,n\\}$ with $m=n-1$ edges. Define $X_T=\\sum_{\\{i,j\\}\\in E(T)} (i\\,j)\\in\\mathbb C[S_n]$ (sum of the transpositions given by the edges). For an irreducible representation $\\rho_\\lambda$ of $S_n$, $\\mathrm{Spec}_\\lambda(T)$ is the multiset of eigenvalues of $\\rho_\\lambda(X_T)$ (well-defined up to relabelling of vertices since $X_T$ changes by conjugation). For $\\lambda=(n-1,1)$ one has $\\rho_{(n-1,1)}(X_T)\\cong mI-L_T$ restricted to $\\mathbf 1^\\perp$, so $\\mathrm{Spec}_{(n-1,1)}$ is equivalent to the Laplacian spectrum of $T$. Equivalently, the permutation module on $2$-subsets decomposes as $M^{(n-2,2)}=S^{(n)}\\oplus S^{(n-1,1)}\\oplus S^{(n-2,2)}$, and $X_T$ acts on it as $mI-L(F_2(T))$, where $F_2(T)$ is the 2-token graph (vertices: 2-subsets of $[n]$; $\\{a,b\\}\\sim\\{a,c\\}$ iff $bc\\in E(T)$); hence, given the Laplacian spectrum, knowing $\\mathrm{Spec}_{(n-2,2)}(T)$ is equivalent to knowing the Laplacian spectrum of $F_2(T)$.\n\nConjecture (Shapiro): if $T_1,T_2$ are trees on $n$ vertices with $\\mathrm{Spec}_{(n-1,1)}(T_1)=\\mathrm{Spec}_{(n-1,1)}(T_2)$ and $\\mathrm{Spec}_{(n-2,2)}(T_1)=\\mathrm{Spec}_{(n-2,2)}(T_2)$, then $T_1\\cong T_2$. (The paper phrases this also via the 'support-forest profile', i.e. the moments $\\mathrm{tr}\\,\\rho_{(n-2,2)}(X_T)^r$ for $1\\le r\\le n(n-3)/2$, which are equivalent to the $(n-2,2)$-spectrum; we take the spectral formulation as the precise statement.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 14353 (closed, 2026-10-08): Preregister: answer Shapiro's Outlook item 1 (arXiv:2605.17501) — the unweighted fourth moment cannot be inverted modulo Laplacian and cubic data (cospectral tr"
+],
+"trackers": [
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2605.17501-02",
+"arxiv": "2605.17501",
+"date": "2026-05-17",
+"subject": "math.CO",
+"paper": "The (n-2,2)-Spectrum of a Graph",
+"label": null,
+"posed_by": "Subtree separation form",
+"statement": "Let $n\\ge 4$ and let $T$ be a tree (finite, simple, connected, acyclic) on vertex set $[n]$ with $m=n-1$ edges. Let $X_T=\\sum_{ij\\in E(T)}(i\\,j)\\in\\mathbb{C}[S_n]$. For $\\lambda\\vdash n$, let $\\mathrm{Spec}_\\lambda(T)$ be the multiset of eigenvalues of $X_T$ acting on the Specht module $S^\\lambda$; it depends only on the isomorphism class of $T$. Then $\\mathrm{Spec}_{(n-1,1)}(T)=\\{m-\\mu_k: k=2,\\dots,n\\}$, where $0=\\mu_1\\le\\mu_2\\le\\dots\\le\\mu_n$ is the Laplacian spectrum of $T$. Let $W_n\\cong S^{(n-2,2)}$, of dimension $n(n-3)/2$, and $M_r^{(2)}(T)=\\operatorname{tr}\\big((X_T|_{W_n})^r\\big)$. For trees, each $M_r^{(2)}(T)$ equals a universal linear combination of counts of embedded support forests of $T$ with at most $r$ edges. The values of these combinations, for $1\\le r\\le \\dim W_n$, form the $(n-2,2)$ support-forest profile, which carries the same information as $\\mathrm{Spec}_{(n-2,2)}(T)$.\n\nConjecture (subtree-separation form). The values $M_r^{(2)}(T)$ ($r\\ge1$), together with the Laplacian spectrum of $T$, determine, for every forest $F$, the number of subgraphs of $T$ isomorphic to $F$ (the embedded forest counts of $T$). In particular, if $T_1,T_2$ are trees on $n$ vertices with the same Laplacian spectrum and the same $(n-2,2)$-spectrum, then $T_1\\cong T_2$.\n\nNote on interpretation. If \"determine\" means only that these data are a function of the stated invariants on trees with $n$ vertices, the first sentence is equivalent to the \"in particular\" sentence, because the forest counts include the count of copies of $T$ itself. The source, however, calls this form \"still stronger\". It may intend that the forest counts are recovered from the moments and the Laplacian data by universal (e.g. degree-by-degree linear) inversion formulas, and under that reading the statement is genuinely stronger.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 14353 (closed, 2026-10-08): Preregister: answer Shapiro's Outlook item 1 (arXiv:2605.17501) — the unweighted fourth moment cannot be inverted modulo Laplacian and cubic data (cospectral tr"
+],
+"trackers": [
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2604.27107-01",
+"arxiv": "2604.27107",
+"date": "2026-04-29",
+"subject": "math.CO",
+"paper": "Stretched Schubert coefficients are eventually quasi-polynomial",
+"label": "conj:evpoly",
+"posed_by": null,
+"statement": "For a permutation $u\\in S_n$ let $\\mathrm{code}(u)=(c_1,\\dots,c_n)$ be its Lehmer code, $c_i=\\#\\{j>i: u(j)<u(i)\\}$. For an integer $N\\ge 1$, define $N*u\\in S_{Nn}$ (viewed in $S_\\infty$) as the unique permutation whose Lehmer code is $N\\cdot\\mathrm{code}(u)=(Nc_1,\\dots,Nc_n,0,0,\\dots)$. Let $\\mathfrak S_w(x)$ be the Schubert polynomial of $w\\in S_\\infty$, and define the Schubert structure constants $c_{u,v}^{w}\\in\\mathbb Z_{\\ge0}$ by $\\mathfrak S_u\\,\\mathfrak S_v=\\sum_{w\\in S_\\infty} c_{u,v}^{w}\\,\\mathfrak S_w$. For $u,v,w\\in S_n$ define the stretched Schubert coefficients $f_{u,v,w}(N):=c_{N*u,\\,N*v}^{\\,N*w}$. Pak–Slonim proved that $f_{u,v,w}(N)$ is eventually a quasi-polynomial in $N$ (equivalently, $P_{u,v,w}(t)=\\sum_{N\\ge1} f_{u,v,w}(N)t^N$ is rational with poles only at roots of unity).\n\nConjecture (Kirillov 2004, Conj. 6.28; Pak–Slonim): For all $n$ and all $u,v,w\\in S_n$, $f_{u,v,w}(N)$ is eventually polynomial in $N$, i.e. there exist $M$ and a polynomial $p\\in\\mathbb Q[N]$ with $f_{u,v,w}(N)=p(N)$ for all $N\\ge M$ (equivalently, $P_{u,v,w}(t)$ has poles only at $t=1$). (The authors further suggest, from exhaustive experiments for $n\\le7$, that $M=2n-5$ suffices.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31712 (open, 2026-11-19): Open problem (preregistration): refute Akbari–Chuharski–Sharan–Slonim Conjecture 5.7, noninvolution clause (arXiv:2309.09104v3)"
+],
+"trackers": [
+"VibeMathed: Pak-Slonim Conjecture on Stretched Schubert Structure Constants (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2604.23188-01",
+"arxiv": "2604.23188",
+"date": "2026-04-25",
+"subject": "math.CO",
+"paper": "Binary Words Containing Few Abelian Squares",
+"label": "FSconj",
+"posed_by": null,
+"statement": "Let $w=w[1..n]$ be a word over the alphabet $\\{a,b\\}$. For a word $u$, its Parikh vector is $\\mathcal P(u)=[|u|_a,|u|_b]$. A factor $x=w[i+1..i+2p]$ ($p\\ge1$) is an \\emph{abelian square} if $\\mathcal P(w[i+1..i+p])=\\mathcal P(w[i+p+1..i+2p])$. Let $\\theta(w)$ be the number of abelian squares contained in $w$, counted as distinct factors, i.e. the number of distinct words $x$ that occur as factors of $w$ and are abelian squares. (Ambiguity: the source does not explicitly say \"distinct\" in the stated conjecture. However, its examples list abelian squares as distinct words, and the original Fici–Saarela conjecture counts distinct ones. Counting occurrences would make the statement nearly trivial: for example, $a^n$ has $\\sim n^2/4$ occurrences but only $\\lfloor n/2\\rfloor$ distinct abelian squares.)\n\nConjecture (Fici–Saarela). For every $n\\ge1$ and every binary word $w$ of length $n$, $\\theta(w)\\ge\\lfloor n/4\\rfloor$.\n\n(The paper also states a slightly stronger extension whose second clause is cut off in the excerpt. It also conjectures that certain explicit words are minimizers for each Parikh vector. Only the inequality above is stated here.)",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9855 (open, 2026-12-09): feat(Arxiv/2604.23188): Fici-Saarela conjecture on abelian squares in binary words",
+"google-deepmind/formal-conjectures issue 9854 (open, 2026-12-09): Add Fici-Saarela conjecture on abelian squares in binary words (arXiv 2604.23188)",
+"lefttosolve2/open-math-agents issue 162669 (open, 2026-11-30): Review: arxiv-2604.23188 — main is the paper's Theorems 2–9 (small cases), not the conjectured optimality for all Parikh vectors",
+"lefttosolve2/open-math-agents PR 301546 (open, 2026-12-16): [batch] 20 files: arxiv-1903.09619.R1.H1, arxiv-2604.23188, arxiv-2607.23004.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R1.H4.R",
+"lefttosolve2/open-math-agents PR 146694 (merged, 2026-11-30): arxiv-2604.23188",
+"lefttosolve2/open-math-agents PR 53410 (merged, 2026-11-29): arxiv-2604.23188"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Binary Words Containing Few Abelian Squares (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/53410"
+]
+},
+{
+"id": "2604.22135-02",
+"arxiv": "2604.22135",
+"date": "2026-04-24",
+"subject": "math.CO",
+"paper": "On 132-Avoiding Permutations with an Adjacency Constraint",
+"label": "conj:monotonic-growth",
+"posed_by": "Monotonic growth constants",
+"statement": "For integers $m\\ge 1$ and $n\\ge 1$ let $A_n^{(m)}$ denote the number of permutations $\\pi=\\pi_1\\cdots\\pi_n\\in S_n$ such that (i) $\\pi$ avoids the pattern $132$ (there are no indices $i<j<k$ with $\\pi_i<\\pi_k<\\pi_j$), and (ii) $|\\pi_{i+1}-\\pi_i|\\le m$ for all $1\\le i\\le n-1$. Conjecture: (a) for each fixed $m\\ge1$ the limit $\\alpha_m=\\lim_{n\\to\\infty}(A_n^{(m)})^{1/n}$ exists; (b) $1=\\alpha_1<\\alpha_2<\\alpha_3<\\cdots<4$, i.e. the sequence is strictly increasing and every $\\alpha_m$ is strictly less than $4$; (c) $\\lim_{m\\to\\infty}\\alpha_m=4$. (Known from the paper: $A_n^{(1)}=2$ for $n\\ge2$, so $\\alpha_1=1$; $\\alpha_2\\approx1.46557$ is the real root of $x^3=x^2+1$. The value $4$ is the growth rate of the Catalan numbers $|\\mathrm{Av}_n(132)|$.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 25710 (open, 2026-11-02): Nadler 132-avoidance: bounded-prefix finite structural states (2604.22135)",
+"lefttosolve2/open-math-agents issue 114898 (open, 2026-11-29): Review: arxiv-2604.22135 \\u2014 main is a result already proved in the source/literature (split from #111377)",
+"lefttosolve2/open-math-agents PR 172937 (closed, 2026-12-01): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 170498 (merged, 2026-12-01): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 53113 (merged, 2026-11-29): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 55648 (closed, 2026-11-29): arxiv-2604.22135"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: On 132-Avoiding Permutations with an Adjacency Constraint (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/53268"
+]
+},
+{
+"id": "2604.10914-01",
+"arxiv": "2604.10914",
+"date": "2026-04-13",
+"subject": "math.CO",
+"paper": "Cusp Form Dimensions, Lattice Uniqueness, and LP Sharpness for Sphere Packing in Dimensions 8 and 24",
+"label": "conj:primal",
+"posed_by": null,
+"statement": "**Cohn–Elkies LP bound.** For $d\\ge1$, let $f:\\mathbb{R}^d\\to\\mathbb{R}$ be a Schwartz function (or, more generally, an admissible function) with $f(0)=\\hat f(0)>0$ and Fourier transform $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i\\langle x,\\xi\\rangle}dx$. Suppose also that $f(x)\\le 0$ for $|x|\\ge r$ and $\\hat f\\ge 0$ everywhere. Then every sphere packing in $\\mathbb{R}^d$ has density at most $\\mathrm{vol}(B^d_{r/2})$. The *LP bound* $\\Delta_{LP}(d)$ is the infimum of $\\mathrm{vol}(B^d_{r/2})$ over all such pairs $(f,r)$. The bound is called *sharp in dimension $d$* if $\\Delta_{LP}(d)$ equals the optimal sphere packing density $\\Delta(d)$ in $\\mathbb{R}^d$. This is known to hold for $d=1,2,8,24$.\n\n**Modular forms.** Let $S_k(\\mathrm{SL}_2(\\mathbb{Z}))$ be the space of holomorphic cusp forms of weight $k$ for the full modular group. For even $k\\ge 4$, $\\dim S_k=\\lfloor k/12\\rfloor-1$ if $k\\equiv 2\\pmod{12}$, and $\\lfloor k/12\\rfloor$ otherwise.\n\n**Conjecture (Zhou, 2026).** Let $d\\equiv 0\\pmod 8$. If the Cohn–Elkies LP bound is sharp in dimension $d$, then $\\dim S_{d/2}(\\mathrm{SL}_2(\\mathbb{Z}))\\le 1$.\n\n**Equivalent form.** $\\dim S_{d/2}\\le 1$ for $d\\equiv0 \\pmod 8$ holds exactly when $d\\in\\{8,16,24,32,40\\}$ (at $d=48$ we have $\\dim S_{24}=2$, and the dimension is non-decreasing from there on, staying $\\ge 2$ for every larger $d\\equiv 0\\pmod 8$). The conjecture is therefore equivalent to: for every $d\\equiv 0\\pmod 8$ with $d\\ge 48$, $\\Delta_{LP}(d)>\\Delta(d)$.\n\n**Ambiguity.** The paper does not say whether \"sharp\" means equality with the true optimal density $\\Delta(d)$, which is unknown for $d\\ge48$, or equality with the density of some known packing. The surrounding text uses both readings interchangeably.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 125089 (open, 2026-11-29): arxiv-2604.10914",
+"lefttosolve2/open-math-agents issue 198375 (open, 2026-12-05): Review: arxiv-2604.10914 — Lean states the classical cusp form dimension count, not the three-condition equivalence conjecture",
+"lefttosolve2/open-math-agents PR 224195 (merged, 2026-12-07): arxiv-2604.10914",
+"lefttosolve2/open-math-agents PR 125061 (merged, 2026-11-29): arxiv-2604.10914",
+"lefttosolve2/open-math-agents PR 190143 (closed, 2026-12-04): [batch] 4 proofs",
+"ror-community/ror-updates issue 33693 (closed, 2026-04-27): Add a new organization to ROR: \n \nJZ Institute of Science"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Cusp Form Dimensions, Lattice Uniqueness, and LP Sharpness for Sphere Packing in Dimensions 8 and 24 (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2604.10914.lean"
+]
+},
+{
+"id": "2604.09491-01",
+"arxiv": "2604.09491",
+"date": "2026-04-10",
+"subject": "math.CO",
+"paper": "Graph Energy Maximisation for Integral Circulant Graphs of Order $n = p^2q^3$",
+"label": "conj:universal",
+"posed_by": "Universality",
+"statement": "Let $n\\ge 2$ and let $\\mathcal{D}$ be a nonempty set of divisors of $n$ with $n\\notin\\mathcal{D}$. The integral circulant graph $\\mathrm{ICG}(n,\\mathcal{D})$ is the simple undirected graph with vertex set $\\mathbb{Z}_n$ in which $x\\neq y$ are adjacent iff $\\gcd(x-y,n)\\in\\mathcal{D}$. Its adjacency eigenvalues are $\\lambda_j=\\sum_{d\\in\\mathcal{D}} c(j,n/d)$ for $j=0,\\dots,n-1$, where $c(j,m)=\\sum_{1\\le a\\le m,\\ \\gcd(a,m)=1}e^{2\\pi i a j/m}=\\mu\\!\\big(m/\\gcd(j,m)\\big)\\,\\varphi(m)/\\varphi\\!\\big(m/\\gcd(j,m)\\big)$ is the Ramanujan sum (so $\\lambda_j$ depends only on $\\gcd(j,n)$, and each value $\\gcd(j,n)=g$ occurs for $\\varphi(n/g)$ indices $j$). The energy is $E(n,\\mathcal{D})=\\sum_{j=0}^{n-1}|\\lambda_j|$.\n\nConjecture. For every pair of distinct odd primes $p,q$ (ordered: $p$ is the prime with exponent 2, $q$ the prime with exponent 3; both $p<q$ and $p>q$ are allowed), with $n=p^2q^3$ and $\\mathcal{D}^*=\\{1,p^2,pq,q^2,p^2q^2,pq^3\\}$, we have $E(n,\\mathcal{D}^*)>E(n,\\mathcal{D})$ for every nonempty $\\mathcal{D}\\subseteq\\mathrm{div}(n)\\setminus\\{n\\}$ with $\\mathcal{D}\\neq\\mathcal{D}^*$ (there are $2^{11}-1=2047$ such sets). By the paper (Theorem, claimed unconditional), $E(n,\\mathcal{D}^*)=(5p^2-8p+4)(q-1)(3q^2-2q+1)+(p-1)(2p-1)(q^3-2q^2+2q-2)+(p^2-2p+2)(q-1)(q^2+1)+(p-1)q^3$. The paper reports verification for all 437 pairs with $p^2q^3\\le 10^8$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 19144 (closed, 2026-10-19): Open problem (preregistration): prove Roldan Conjecture 1.3 (arXiv:2604.09491) that D* = {1, p^2, pq, q^2, p^2q^2, pq^3} uniquely maximises the integral circula",
+"the-omega-institute/trureturing PR 19390 (merged, 2026-10-20): Prove Roldán Conjecture 1.3 for integral circulant energy at order p²q³"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2604.03718-01",
+"arxiv": "2604.03718",
+"date": "2026-04-04",
+"subject": "math.CO",
+"paper": "Magnitude homology of real hyperplane arrangements",
+"label": "conjectures",
+"posed_by": null,
+"statement": "Let $\\mathcal A$ be a finite arrangement of $n=\\#\\mathcal A$ distinct hyperplanes in $\\mathbb R^m$, of rank $r$ (the codimension of the intersection of all hyperplanes). Presumably the arrangement is central (all hyperplanes linear), which is the usual setting for tope graphs; the excerpt does not restate this, so it is an ambiguity. The chambers $\\mathrm{Ch}(\\mathcal A)$ are the connected components of $\\mathbb R^m\\setminus\\bigcup\\mathcal A$. The tope graph $\\mathcal T(\\mathcal A)$ has vertex set $\\mathrm{Ch}(\\mathcal A)$, with two chambers adjacent when they are separated by exactly one hyperplane. Its graph metric $d(C,D)$ is the number of hyperplanes separating $C$ and $D$. The magnitude is $\\mathrm{Mag}(\\mathcal A,q)=\\sum_{C,D}(Z^{-1})_{C,D}\\in\\mathbb Q(q)$, where $Z=(q^{d(C,D)})_{C,D}$ is invertible over $\\mathbb Q(q)$. Write $\\mathrm{Mag}(\\mathcal A,q)=P(q)/Q(q)$ with $P,Q\\in\\mathbb Z[q]$ coprime (reduced form). $\\Phi_k$ denotes the $k$-th cyclotomic polynomial. Expanding as a power series, $\\mathrm{Mag}(\\mathcal A,q)=\\sum_{\\ell\\ge0}\\chi_\\ell(\\mathcal A)q^\\ell$, where $\\chi_\\ell(\\mathcal A)=\\sum_k(-1)^k\\operatorname{rank}MH_{k,\\ell}(\\mathcal A)$ is the Euler characteristic of the magnitude homology of the graph $\\mathcal T(\\mathcal A)$ in length $\\ell$.\n\nConjecture (Koizumi–Liu; parts 1–3 remain open; parts 4–6 about magnitude homology were proved by Koizumi 2026):\n(1) If $r\\ge3$ is odd, then $\\mathcal T(\\mathcal A)$ is not vertex-transitive if and only if $\\Phi_{2n}(q)\\mid Q(q)$.\n(2) If $r\\ge4$ is even, then $\\mathcal T(\\mathcal A)$ is not vertex-transitive if and only if $\\Phi_n(q)\\mid Q(q)$.\n(3) $(-1)^\\ell\\chi_\\ell(\\mathcal A)\\ge0$ for all sufficiently large $\\ell$.\n(4)–(6) Already resolved: $MH_{k,\\ell}$ is determined by $L(\\mathcal A)$ and is torsion-free, and $MH^\\circ_{k,\\ell}\\cong MH_{k-r,\\ell-n}$ for $k\\ge r$ and $\\ell\\ge n$ (zero otherwise).",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 126623 (open, 2026-11-30): Review: arxiv-2604.03718 — main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 89746 (merged, 2026-11-29): arxiv-2604.03718",
+"lefttosolve2/open-math-agents PR 89698 (merged, 2026-11-29): arxiv-2604.03718"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Magnitude homology of real hyperplane arrangements (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/89746"
+]
+},
+{
+"id": "2611.38718-02",
+"arxiv": "2611.38718",
+"date": "2026-11-28",
+"subject": "math.CO",
+"paper": "Finite $k$-existentially complete triangle-free graphs for all $k$",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. Fix an integer $t\\ge 3$ and a positive integer $k$. A graph $G$ is \\emph{$(k,t)$-existentially complete $K_t$-free} ($(k,t)$-ECCF) if (i) $G$ contains no $K_t$, and (ii) for every pair of disjoint sets $A,B\\subseteq V(G)$ with $|A|+|B|\\le k$ and $G[A]$ $K_{t-1}$-free, there is a vertex $v\\in V(G)\\setminus(A\\cup B)$ adjacent to every vertex of $A$ and to no vertex of $B$. For $t=3$ this is the notion of a $k$-ECTF ($k$-existentially complete triangle-free) graph, where condition (ii) applies to stable sets $A$. Carter (2026) shows that finite $(k,t)$-ECCF graphs exist for all $k,t$. Let $f_t(k)$ be the minimum number of vertices of a $(k,t)$-ECCF graph.\n\\textbf{Conjecture.} $f_t(k)=\\exp\\big(k^{\\Theta(t)}\\big)$, i.e. there are constants $0<c\\le C$ such that $\\exp(k^{ct})\\le f_t(k)\\le \\exp(k^{Ct})$ (for $k$ large).\n\\textbf{Ambiguity:} the source does not say whether the constants hidden in $\\Theta(t)$ are absolute (uniform in $t$ and $k$) or whether $t$ is fixed and $k\\to\\infty$; nor the exact range of $k$ (for small $k$ relative to $t$ the condition degenerates). The most natural reading is: absolute constants $c,C>0$ with the bounds valid for all $t\\ge 3$ and all $k\\ge k_0(t)$. Known results for $t=3$: $\\exp(\\Omega(k\\log k))\\le f_3(k)$ (Letzter–Sahasrabudhe), and the paper's upper bound is of power-tower type. The paper also conjectures $f_3(k)=\\exp(k^{\\Theta(1)})$ separately.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 287851 (open, 2026-12-13): Review: wp-do-the-henson-graphs-have-the-finite-model-property — already settled by Carter (arXiv:2611.38718, Nov–Dec 2026)"
+],
+"trackers": [
+"VibeMathed: Maddux's flexible atom conjecture: does every finite integral relation algebra with a flexible atom have a finite representation? (candidate) https://vibemathed.com",
+"qed.bot: Cherlin's question: are there finite k-existentially complete triangle-free graphs for every k? https://arxiv.org/abs/1708.08817",
+"qed.bot: Claims finite k-existentially complete triangle-free graphs for every k, answering Cherlin's question against the conjecture that none exist for large k, and extends the construction to K_t-free graph "
+]
+},
+{
+"id": "2611.37903-02",
+"arxiv": "2611.37903",
+"date": "2026-11-27",
+"subject": "math.CO",
+"paper": "A counterexample to the conjecture on single-chain Newton polytopes of Postnikov-Stanley polynomials",
+"label": "conj:eight",
+"posed_by": null,
+"statement": "Let $S_n$ be the symmetric group with the (strong) Bruhat order $\\le$ and length function $\\ell$. A cover $v \\lessdot v t_{ab}$ ($a<b$, $t_{ab}$ the transposition of positions $a,b$, $\\ell(vt_{ab})=\\ell(v)+1$) gets the label $m(v\\lessdot vt_{ab}) = x_a + x_{a+1} + \\dots + x_{b-1}$. For $u\\le w$, let $C=(u=v_0\\lessdot v_1\\lessdot\\dots\\lessdot v_\\ell=w)$ be a saturated chain, with weight $m_C=\\prod_{i=1}^{\\ell} m(v_{i-1}\\lessdot v_i)$. The Postnikov–Stanley polynomial is\n$$\\mathfrak D_u^w = \\frac{1}{\\ell!}\\sum_{C} m_C ,\\qquad \\ell=\\ell(w)-\\ell(u),$$\nsummed over all saturated chains from $u$ to $w$. (Convention for the labels taken from the paper's description, where labels are blocks of consecutive variables; the normalising constant does not matter here.) Since all coefficients are nonnegative, $\\operatorname{supp}(\\mathfrak D_u^w)=\\bigcup_C \\operatorname{supp}(m_C)$. $\\mathfrak D_u^w$ has a single-chain Newton polytope (SCNP) if some chain $C$ satisfies $\\operatorname{Newton}(m_C)=\\operatorname{Newton}(\\mathfrak D_u^w)$. The paper describes this as “one chain yields all its monomials”, i.e. $\\operatorname{supp}(m_C)=\\operatorname{supp}(\\mathfrak D_u^w)$. These two readings agree if both supports are saturated. Each $m_C$ is saturated, being a product of $0/1$ linear forms, i.e. a Minkowski sum of simplices. The text does not make explicit whether $\\mathfrak D_u^w$ is always saturated, so it is a possible ambiguity. A permutation $w\\in S_n$ is *bad* if there is some $u\\le w$ such that $\\mathfrak D_u^w$ does not have SCNP. Pattern containment is the usual one.\n\n**Conjecture.** A permutation $w$ (of any size $n$) is bad if and only if $w$ contains at least one of the eight patterns\n$4231,\\ 541632,\\ 5276143,\\ 5472163,\\ 54821\\,10\\,9376,\\ 5482\\,10\\,19376,\\ 64821\\,10\\,9375,\\ 6482\\,10\\,19375$\n(here $10$ denotes the single letter $10$).\n\nThe paper verifies it by computer for $n\\le 10$, and for $n=11$ for every $w$ avoiding $4231$. Equivalently: there is no minimal bad permutation of size $\\ge 12$, and badness is inherited by pattern containment.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-125439-EEB4-ShahBruhatSlide PR 2 (merged, 2026-12-13): feat(proof): disprove"
+],
+"trackers": [
+"qed.bot: An–Tung–Zhang conjecture: a Postnikov–Stanley polynomial D_u^w without a single-chain Newton polytope exists for given w ∈ S_n if and only if w contains 4231 (and for given u if and only if u contains https://arxiv.org/abs/2411.16654",
+"qed.bot: A counterexample to the An–Tung–Zhang conjecture on single-chain Newton polytopes: for u = 214365 and w = 541632 in S_6 the Postnikov–Stanley polynomial D_u^w does not have SCNP, yet w avoids 4231. Th "
+]
+},
+{
+"id": "2611.37903-03",
+"arxiv": "2611.37903",
+"date": "2026-11-27",
+"subject": "math.CO",
+"paper": "A counterexample to the conjecture on single-chain Newton polytopes of Postnikov-Stanley polynomials",
+"label": "conj:both",
+"posed_by": null,
+"statement": "Let $S_n$ be the symmetric group with the (strong) Bruhat order. For $1\\le a<b\\le n$ let $t_{ab}$ be the transposition swapping $a$ and $b$. A cover $v\\lessdot v'$ in Bruhat order has the form $v'=v\\,t_{ab}$ with $\\ell(v')=\\ell(v)+1$ (right multiplication, i.e. swapping the entries in positions $a,b$; this is the Postnikov–Stanley convention for the labels, which the source paper takes from An–Tung–Zhang; the source excerpt does not restate it). The cover gets the label $x_a+x_{a+1}+\\dots+x_{b-1}\\in\\mathbb{Z}[x_1,\\dots,x_{n-1}]$ (the paper's example confirms this: $t_{26}$ and $t_{15}$ have labels that are the same block of four consecutive variables, shifted by one). For $u\\le w$ with $\\ell=\\ell(w)-\\ell(u)$, a saturated chain $C: u=v_0\\lessdot v_1\\lessdot\\dots\\lessdot v_\\ell=w$ has weight $m_C=\\prod_{i}(\\text{label of }v_{i-1}\\lessdot v_i)$, and the Postnikov–Stanley polynomial is $\\mathfrak{D}_u^w=\\frac{1}{\\ell!}\\sum_C m_C$ (the positive normalisation does not change the support). All coefficients are nonnegative, so $\\operatorname{supp}(\\mathfrak D_u^w)=\\bigcup_C \\operatorname{supp}(m_C)$. We say $\\mathfrak D_u^w$ has a single-chain Newton polytope (SCNP) if some saturated chain $C$ from $u$ to $w$ satisfies $\\operatorname{supp}(m_C)=\\operatorname{supp}(\\mathfrak D_u^w)$ (then the two Newton polytopes are equal).\n\nConjecture: for all $n$ and all $u\\le w$ in $S_n$, if $u$ avoids the pattern $1324$ and $w$ avoids the pattern $4231$, then $\\mathfrak D_u^w$ has SCNP.\n\n(Caveat: the paper's text defines SCNP as \"one chain already yields all of its monomials\". This reading is fixed above by equality of supports. If the paper instead uses equality of Newton polytopes, the conditions may not be equivalent, because Newton polytopes are convex hulls of supports.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-125439-EEB4-ShahBruhatSlide PR 2 (merged, 2026-12-13): feat(proof): disprove"
+],
+"trackers": [
+"qed.bot: An–Tung–Zhang conjecture: a Postnikov–Stanley polynomial D_u^w without a single-chain Newton polytope exists for given w ∈ S_n if and only if w contains 4231 (and for given u if and only if u contains https://arxiv.org/abs/2411.16654",
+"qed.bot: A counterexample to the An–Tung–Zhang conjecture on single-chain Newton polytopes: for u = 214365 and w = 541632 in S_6 the Postnikov–Stanley polynomial D_u^w does not have SCNP, yet w avoids 4231. Th "
+]
+},
+{
+"id": "2611.29782-01",
+"arxiv": "2611.29782",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Commutative bishuffle algebras and Pattern Avoidance",
+"label": "introconj:noeth",
+"posed_by": null,
+"statement": "Setting (from Khoroshkin, \"Commutative bishuffle algebras and pattern avoidance\"; the full axioms of a commutative bishuffle algebra are not given in the excerpt and must be taken from the paper). Let $\\Bbbk$ be a field (presumably of characteristic 0, as Schur–Weyl and super Schur–Weyl duality are used). The free commutative bishuffle algebra on one generator is $\\mathcal S=\\bigoplus_{n\\ge0}\\Bbbk\\mathbb S_n$. It has a basis of all permutations, and its $n$-th component is the group algebra $\\Bbbk\\mathbb S_n$, which has commuting left and right $\\mathbb S_n$-actions (on values and on positions). Its bishuffle product of $\\sigma\\in\\mathbb S_m$ and $\\tau\\in\\mathbb S_n$ is built from all ways of shuffling the positions and the values of $\\sigma$ and $\\tau$ together. Monomials are permutations, and a monomial $\\sigma$ divides $\\pi$ iff $\\pi$ contains $\\sigma$ as a classical pattern. An ideal $\\mathcal I=\\bigoplus_n \\mathcal I_n\\subseteq\\mathcal S$ is an ideal for the bishuffle operations. It is called $\\mathbb S$-symmetric if every component $\\mathcal I_n$ is a two-sided ideal of $\\Bbbk\\mathbb S_n$, i.e. a sum of isotypic components indexed by a set of partitions of $n$. By Prop. symideals of the paper, $\\mathbb S$-symmetric ideals correspond to upper sets of Young's lattice. A commutative bishuffle algebra is Noetherian if every ideal of it is finitely generated.\n\nConjecture: if $\\mathcal I\\neq 0$ is an $\\mathbb S$-symmetric ideal of $\\mathcal S$, then $\\mathcal S/\\mathcal I$ is Noetherian.\n\nEquivalent form stated in the paper: every such quotient is a quotient of some $\\mathcal A_{k,l}$, which is the quotient of $\\mathcal S$ by the $\\mathbb S$-symmetric ideal of all isotypic components whose Young diagrams do not fit in the $(k,l)$-hook. By super Schur–Weyl duality, $\\mathcal A_{k,l}$ is the algebra of $\\mathfrak{gl}(k|l)$-invariants in $\\mathcal B_V=\\bigoplus_n\\operatorname{End}(V^{\\otimes n})$ with $V=\\Bbbk^{k|l}$. The conjecture is therefore equivalent to: $\\mathcal A_{k,l}$ is Noetherian for all $k,l\\ge0$. The paper proves the case $l=0$, i.e. that $\\mathcal S/(e_k)$ is Noetherian, where $e_k=\\sum_{\\sigma\\in\\mathbb S_k}\\operatorname{sgn}(\\sigma)\\sigma$. The first open case is $\\mathcal A_{1,1}$.\n\nAmbiguity: the precise bishuffle axioms and the exact definition of the hook ideal are only paraphrased here.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 126626 (open, 2026-11-30): Review: arxiv-2611.29782 — main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 239440 (merged, 2026-12-09): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 119450 (closed, 2026-11-29): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 89376 (merged, 2026-11-29): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 89394 (merged, 2026-11-29): arxiv-2611.29782"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Commutative bishuffle algebras and Pattern Avoidance (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/89394"
+]
+},
+{
+"id": "2611.29782-02",
+"arxiv": "2611.29782",
+"date": "2026-11-22",
+"subject": "math.CO",
+"paper": "Commutative bishuffle algebras and Pattern Avoidance",
+"label": "conj:noeth-hooks",
+"posed_by": null,
+"statement": "Setting (as in Khoroshkin, \"Commutative bishuffle algebras and Pattern Avoidance\"). Let $\\Bbbk$ be a field of characteristic 0. Let $\\mathcal S=\\bigoplus_{n\\ge0}\\mathcal S(n)$, with $\\mathcal S(n)=\\Bbbk[S_n]$ (basis: permutations of $[n]$), be the free commutative bishuffle algebra on one generator. Its product of $\\sigma\\in S_m$ and $\\tau\\in S_n$ is (as far as can be reconstructed from the abstract) the sum of all permutations $\\pi\\in S_{m+n}$ obtained by choosing an $m$-subset $I$ of positions and an $m$-subset $J$ of values, placing a copy of $\\sigma$ on $I\\times J$ and a copy of $\\tau$ on the complementary positions and values. Under this product, divisibility of monomials is pattern containment. An ideal is a graded subspace closed under multiplication by $\\mathcal S$. Each component $\\mathcal S(n)=\\Bbbk[S_n]$ carries an $S_n\\times S_n$-action (permuting positions and permuting values). By Wedderburn it decomposes as $\\bigoplus_{\\lambda\\vdash n}\\mathrm{End}(V_\\lambda)$. An ideal is called symmetric if it is stable under all these actions. Symmetric ideals correspond exactly to upper sets $\\Lambda$ of Young's lattice: $\\mathcal J_\\Lambda=\\bigoplus_{\\lambda\\in\\Lambda}\\mathrm{End}(V_\\lambda)$. For $k,l\\ge0$ let $\\mathcal J_{k,l}$ be the symmetric ideal of the upper set of partitions containing the rectangle $\\rho_{k,l}=((l+1)^{k+1})$. Then $\\mathcal A_{k,l}=\\mathcal S/\\mathcal J_{k,l}$ has components $\\bigoplus\\mathrm{End}(V_\\lambda)$ over the partitions $\\lambda$ lying in the $(k,l)$-hook, i.e. those with $\\lambda_{k+1}\\le l$.\n\nConjecture. For all $k,l\\ge0$ the commutative bishuffle algebra $\\mathcal A_{k,l}$ is Noetherian: every ideal (not necessarily symmetric) is finitely generated, equivalently every ascending chain of ideals stabilizes. Equivalently, $\\mathcal S/\\mathcal J$ is Noetherian for every nonzero symmetric ideal $\\mathcal J$.\n\nKnown: the cases $l=0$ ($\\mathcal J_{k,0}=(e_{k+1})$, the antisymmetrizer) and $k=0$ ($\\mathcal J_{0,l}=(s_{l+1})$) are proved in the paper. The first open case is $\\mathcal A_{1,1}$. Caveat: the precise definition of the bishuffle product and of the ideal notion are only reconstructed here. The source text does not include them explicitly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 126626 (open, 2026-11-30): Review: arxiv-2611.29782 — main is a result the source paper itself proves",
+"lefttosolve2/open-math-agents PR 334699 (open, 2026-12-22): [batch] 60 files: arxiv-1804.03686, arxiv-1807.07929, arxiv-1903.03869, arxiv-2002.01884, arxiv-2003.13632, arxiv-2109.02397, arxiv-2507.21505, arxiv-2606.21532",
+"lefttosolve2/open-math-agents PR 239440 (merged, 2026-12-09): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 119450 (closed, 2026-11-29): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 89376 (merged, 2026-11-29): arxiv-2611.29782",
+"lefttosolve2/open-math-agents PR 89394 (merged, 2026-11-29): arxiv-2611.29782"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Commutative bishuffle algebras and Pattern Avoidance (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/89394"
+]
+},
+{
+"id": "2611.25447-01",
+"arxiv": "2611.25447",
+"date": "2026-11-19",
+"subject": "math.CO",
+"paper": "Note on the random triadic process II",
+"label": null,
+"posed_by": null,
+"statement": "Fix an integer r >= 4. Let B_{r-2} be the triangular book graph: r-2 triangles sharing a common edge (the spine); it has r vertices and 2(r-2)+1 edges. The random r-generalized triadic process on vertex set [n] starts from G_0 = K_{1^{r-2}, n-r+2}, the complete (r-1)-partite graph with r-2 singleton parts (vertices v_1,...,v_{r-2}) and one part of size n-r+2 (it is a minimum weakly K_r-saturated graph). At each step, a non-edge e of the current graph is added, with probability p (independent trials/rounds), provided there is a copy of B_{r-2} in K_n with spine e whose other 2(r-2) edges are all already present in the current graph (so e is the only missing edge of the book). (The exact time/randomness convention—each admissible edge is 'open' and accepted independently with probability p, as in Korandi et al. for r=3—should be taken from the paper; it is not fully specified in the excerpt.) The process 'propagates' if the final graph is K_n. Let p~_r = p~_r(n) be the sharp threshold for propagation: for p > (1+eps) p~_r propagation occurs w.h.p. and for p < (1-eps) p~_r it fails w.h.p. (as n -> infinity). Known (paper): (1/2) n^{-1/2} < p~_r <= c n^{-1/2} log^{1/2} n. Conjecture: the sharp threshold exists and p~_r = c_r n^{-1/2}(1+o(1)), where c_r = (1/2) ((r-2)!)^{1/(2r-4)} ((2r-5)/(r-2))^{(2r-5)/(2r-4)}.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 186673 (open, 2026-12-03): Review: arxiv-2611.25447 — statement faithful to Conjecture 4.1; disproof (r = 2·512⁴+2, p = 128 n^{-1/2}) refutes the conjectured constant c_r",
+"lefttosolve2/open-math-agents PR 131396 (merged, 2026-11-30): arxiv-2611.25447",
+"lefttosolve2/open-math-agents PR 84193 (merged, 2026-11-29): arxiv-2611.25447"
+],
+"trackers": [
+"Left to Solve: disproof, outcome open: Note on the random triadic process II (2026-12-02) https://github.com/lefttosolve2/open-math-agents/pull/131396"
+]
+}
+]

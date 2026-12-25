@@ -9,6 +9,8 @@ To start one, open a cloud session on this repository and say, with the slice yo
 > Read cloud/README.md and work through slice q01, start to finish, without asking questions. Use the
 > Workflow tool with as many parallel agents as it allows.
 
+To hunt conjectures from recent papers instead, see [below](#conjectures-from-papers).
+
 ## Steps for the session
 
 1. **Set up** (5 to 10 minutes, safe to repeat): run `bash cloud/setup.sh` in the background at once and
@@ -32,6 +34,21 @@ To start one, open a cloud session on this repository and say, with the slice yo
 6. **Finish** when every problem file of the slice has a result: `bash cloud/sync.sh NAME once`, then
    a short report: accepted proofs, problems found to be already solved (with references), formalization
    flaws, files not completed and why.
+
+## Conjectures from papers
+
+`cloud/batches/` holds open conjectures from recent arXiv papers, and `cloud/run/papers.json` deals the batches out to
+sessions `p01`, `p02`, ... The steps are the same, with these differences:
+
+- Start the workflow right after starting `cloud/setup.sh`: choosing problems and working on them does not need Lean.
+  The checker says LEAN NOT READY until setup has finished (about five minutes with the prebuilt files).
+- `scriptPath` = the absolute path of `cloud/papers.js`, `args` = `{"root": "...", "lab": "...", "name": "p01", "catalog": [the
+  session's list from cloud/run/papers.json]}`.
+- The default network setting does not reach arxiv.org. `cloud/paper.py` reads papers from arXiv's public bulk copy on
+  Google Cloud Storage, which the default setting allows.
+- Results are in `work/NAME/<conjecture>/` (`result.json`, `writeup.md`, `solution.lean`), chosen problems in
+  `work/NAME/scout/`. The two literature searches of the final review are done later, on a machine that reaches all sources.
+- Finished when every batch has a scout result and every chosen conjecture a `result.json`.
 
 What ends up where:
 

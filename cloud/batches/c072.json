@@ -1,0 +1,367 @@
+[
+{
+"id": "2606.16828-02",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": null,
+"posed_by": null,
+"statement": "**Game (CRIM, normal play).** Positions are integer partitions $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0)$, identified with their Young diagrams. A move deletes one whole row or one whole column of the Young diagram. The cells that remain are pushed together into a single partition: after deleting row $i$, the result is $(\\lambda_1,\\dots,\\widehat{\\lambda_i},\\dots,\\lambda_\\ell)$; after deleting column $j$, the result is the partition whose parts are $\\lambda_i-[\\lambda_i\\ge j]$ with zeros dropped. The empty partition has no moves. $\\mathcal G(\\lambda)$ is the Sprague–Grundy value: $\\mathcal G(\\lambda)=\\operatorname{mex}\\{\\mathcal G(\\mu):\\mu\\text{ an option of }\\lambda\\}$.\n\n**Rectairs (definition reconstructed; not in the excerpt).** For $0\\le k<r$, $R^k_{r,r}$ is assumed to be the $r\\times r$ square with a staircase of side $k$ removed from its bottom-right corner. Equivalently, $R^k_{r,r}=(\\underbrace{r,\\dots,r}_{r-k},\\,r-1,\\,r-2,\\dots,r-k)$. So $R^0_{r,r}$ is the square $r^r$, and $R^{r-1}_{r,r}=(r,r-1,\\dots,1)=S_r$ is the staircase. This reading agrees with the paper's statements that $S_n\\in\\mathcal P$ iff $n$ is even, and with its companion conjecture on $\\mathcal G(S_n)$. The exact definition should still be checked against the paper.\n\n**Conjecture.** For integers $0\\le k<r$:\n$$\\mathcal G(R^k_{r,r})=\\begin{cases}0 & r\\text{ even or }k<r-1,\\\\ 1 & r\\in\\{3,5\\},\\ k=r-1,\\\\ 2 & \\text{otherwise (i.e. } r\\text{ odd},\\ k=r-1,\\ r\\notin\\{3,5\\}).\\end{cases}$$\n\n**Observed issue.** For $r=1,k=0$ the position is $(1)$. Its only option is the empty partition, so $\\mathcal G=1$. The formula gives $2$, and this also contradicts the paper's companion conjecture $\\mathcal G(S_1)=1$. Presumably the intended range is $r\\ge 2$, or $r=1$ should be grouped with $\\{3,5\\}$. The statement as written is therefore false at $r=1$, and the non-trivial content is the case $r\\ge 2$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-03",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": null,
+"posed_by": null,
+"statement": "CRIM (Column-Row Impartial Merge) is an impartial game under normal play (the player who cannot move loses). Positions are integer partitions $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0)$, viewed as Young diagrams. A move removes one entire row $i$ (deletes the part $\\lambda_i$) or one entire column $j$ (replaces every part $\\lambda_i\\ge j$ by $\\lambda_i-1$ and drops zero parts); the remaining cells form a partition again. The empty partition is terminal. $\\mathcal G(\\lambda)$ denotes the Sprague–Grundy value (mex recursion over options).\n\nRectairs $R^k_{r,s}$ are a two-parameter family of partitions (with an extra parameter $k$) defined in the paper as a common generalization of rectangles and staircases; the excerpt given here does NOT contain their definition (for example, which $k$ gives a rectangle or a staircase, and the admissible range of $k$, presumably $0\\le k<r$ as in the companion conjecture on $R^k_{r,r}$). The precise definition must be taken from the paper.\n\nConjecture. For $r\\ge 7$ (and every admissible $k$):\n$$\\mathcal G(R^k_{r,r-1})=\\begin{cases}3 & k=r-2 \\text{ and } r \\text{ odd},\\\\ 1 & \\text{otherwise}.\\end{cases}$$\nIn addition, $\\mathcal G(R^1_{3,2})=\\mathcal G(R^3_{5,4})=3$, $\\mathcal G(R^2_{4,3})=2$, $\\mathcal G(R^4_{6,5})=5$, and all other rectairs $R^k_{r,r-1}$ (with $r\\le 6$) have Sprague–Grundy value $1$. (Ambiguity: \"All other rectairs\" most likely means all other rectairs of the form $R^k_{r,r-1}$, not all rectairs in general, since the companion conjecture gives value $0$ or $2$ to some $R^k_{r,r}$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-05",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": null,
+"posed_by": null,
+"statement": "Game CRIM (Column-Row Impartial Merge). Positions are integer partitions $\\lambda=[\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0]$, identified with Young diagrams. A move deletes one entire row or one entire column of the Young diagram, and the remaining cells are reassembled into a partition. Deleting row $i$ removes the part $\\lambda_i$. Deleting column $j$ replaces each part $\\lambda_t\\ge j$ by $\\lambda_t-1$ and drops zero parts; equivalently, it deletes a part of the conjugate partition $\\lambda'$. The empty partition has no moves. Normal play: the player who cannot move loses. $\\mathcal G(\\lambda)$ denotes the Sprague–Grundy value, defined recursively as the mex of the values of the options.\n\nThe paper defines a family $\\mathrm{PS}_n$ of partitions. It is a special family of \"rectairs\", a common generalisation of rectangles and staircases $S_n=[n,n-1,\\dots,1]$ written $R^k_{r,s}$. The paper proves $\\mathrm{PS}_n\\in\\mathcal N$ for all $n$. **Ambiguity:** the excerpt gives neither the exact definition of $\\mathrm{PS}_n$ nor that of $R^k_{r,s}$. The name suggests a \"pseudo-staircase\" or \"padded staircase\", for example $[n,n,n-1,\\dots,1]$, but this is not confirmed. The definition must be taken from the source paper (Bašić–Gottlieb–Krnc, \"CRIM: A Natural Game on Integer Partitions\", 2026).\n\nConjecture: $\\mathcal G(\\mathrm{PS}_n)=2$ for $n\\in\\{1,3\\}$; $\\mathcal G(\\mathrm{PS}_5)=5$; $\\mathcal G(\\mathrm{PS}_n)=1$ for even $n\\ge 6$; and $\\mathcal G(\\mathrm{PS}_n)=3$ in all other cases, i.e. for $n\\in\\{2,4\\}$ and for odd $n\\ge7$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.16828-07",
+"arxiv": "2606.16828",
+"date": "2026-06-15",
+"subject": "math.CO",
+"paper": "CRIM: A Natural Game on Integer Partitions",
+"label": null,
+"posed_by": null,
+"statement": "**Game (CRIM).** Positions are integer partitions $\\lambda=[\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_r>0]$, identified with their Young diagrams. A move does one of two things. It can delete one row: remove one part $\\lambda_i$. Or it can delete one column $j$ (with $1\\le j\\le\\lambda_1$): every part $\\lambda_i\\ge j$ is replaced by $\\lambda_i-1$, and parts that become $0$ are dropped. The remaining cells then reattach to form a single partition. Play is normal: the player who cannot move (empty partition) loses. A position is in $\\mathcal P$ (losing) if the player to move loses under optimal play, and in $\\mathcal N$ otherwise.\n\n**Conjecture (Bašić–Gottlieb–Krnc).** If $\\lambda$ and $\\mu$ are thick hooks with $\\lambda,\\mu\\in\\mathcal P$, then their meld is in $\\mathcal P$. (Presumably this extends by iteration to any finite family of losing thick hooks.)\n\n**Ambiguity / missing definitions.** The excerpt does not define the two key notions:\n1. **Thick hook.** This is presumably a partition of the form $[a^b, c^d]$ with $a>c$, i.e. the diagram of a hook with arms and legs of some thickness. The exact convention (which parameters, whether rectangles count, how parity enters) has to be taken from the body of the paper.\n2. **Meld of two partitions.** This is defined in the paper's section on rectairs. Theorems thm:rectairs and thm:ltrl show that the meld of losing rectairs and of certain other losing positions is losing.\n\nWithout these two definitions the statement cannot be pinned down exactly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 9843 (open, 2026-12-09): Add Conjecture 1 of arXiv 2606.16828 (Column-Row Impartial Merge)",
+"lefttosolve2/open-math-agents issue 338256 (open, 2026-12-23): Review: arxiv-2606.16828 — the even-rank conjecture was already proved for all partitions by Zijian Zeng (preprint pushed to GitHub on 16 September 2026)",
+"umaia1234/agentic-conjectures PR 73 (open, 2026-10-25): Add crim-hook-stacks: Lean proofs of CRIM conj:bloby and conj:main",
+"lefttosolve2/open-math-agents PR 17107 (merged, 2026-11-28): arxiv-2606.16828",
+"lefttosolve2/open-math-agents PR 11145 (merged, 2026-11-27): arxiv-2606.16828",
+"umaia1234/agentic-conjectures PR 76 (open, 2026-10-25): Add crim-pself-meld: Lean proofs of the CRIM meld and pself conjectures"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: CRIM: A Natural Game on Integer Partitions (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/17107"
+]
+},
+{
+"id": "2606.13162-01",
+"arxiv": "2606.13162",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "Permanental Inequalities and Unit Interval Orders",
+"label": "conj:general",
+"posed_by": null,
+"statement": "Notation: $\\mathfrak S_n$ is the symmetric group on $[n]$, ordered by the (strong) Bruhat order $\\le$; $\\mathrm{inv}(w)$ is the number of inversions of $w$. Following the paper (Pan–Skandera–Wang, \"Permanental Inequalities and Unit Interval Orders\", 2026): $\\mathfrak A_n \\subseteq \\mathfrak S_n$ is a certain Young subgroup. It is presumably the one for the \"balanced\" case of the permanental inequality, i.e. $\\mathfrak S_{\\lceil n/2\\rceil}\\times\\mathfrak S_{\\lfloor n/2\\rfloor}$ acting on consecutive blocks, but the excerpt does not say this. $\\mathfrak B_n \\subseteq \\mathfrak S_n$ is a set of \"parity alternating\" permutations, which the excerpt does not define precisely either. $f_n:\\mathfrak A_n\\to\\mathfrak B_n$ is the bijection built recursively by the paper's Algorithm (keyalg). It goes through the intermediate sets $\\tilde{\\mathfrak A}_n$ and uses insertion maps (\"ins p\", \"ins q\") and the composite $U\\circ R$ as $n$ increases.\n\nConjecture: for all $n$ and all $w\\in\\mathfrak A_n$, $w\\le f_n(w)$ in Bruhat order.\n\nKnown results from the paper: $\\mathrm{inv}(w)<\\mathrm{inv}(f_n(w))$ for $w\\neq e$, and the conjecture has been checked by computer for $n\\le 13$. If true, it would extend the main permanental inequality (balanced case) to all totally nonnegative matrices.\n\nAMBIGUITY: the excerpt does not define $\\mathfrak A_n$, $\\mathfrak B_n$, $\\tilde{\\mathfrak A}_n$, $R$, $U$, the insertions, or Algorithm keyalg. You need the full paper to pin down the statement.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 104032 (open, 2026-11-29): Review: arxiv-2606.13162 — proof adapted from the-omega-institute/trureturing",
+"lefttosolve2/open-math-agents PR 70332 (merged, 2026-11-29): arxiv-2606.13162",
+"lefttosolve2/open-math-agents PR 55994 (merged, 2026-11-29): arxiv-2606.13162",
+"the-omega-institute/trureturing issue 13069 (closed, 2026-10-04): Preregister: prove Pan–Skandera–Wang's all-h permanental inequality for totally nonnegative matrices (arXiv:2606.13162), from frozen Conjecture 7.8 by identity "
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Permanental Inequalities and Unit Interval Orders (2026-11-30) https://github.com/lefttosolve2/open-math-agents/pull/70332"
+]
+},
+{
+"id": "2606.12129-01",
+"arxiv": "2606.12129",
+"date": "2026-06-10",
+"subject": "math.CO",
+"paper": "Middle orders: all distributive lattices between weak and Bruhat",
+"label": "cnj:distrisort",
+"posed_by": null,
+"statement": "Let $(W,S)$ be a finite Coxeter group with longest element $w_0$ and length function $\\ell$. For $J\\subseteq S$, let $W_J$ be the standard parabolic subgroup, with longest element $w_0(J)$, and let ${}^JW=\\{w\\in W:\\ell(sw)>\\ell(w)\\ \\forall s\\in J\\}$ be the set of minimal-length representatives of the cosets $W_J w$. Every $w\\in W$ factors uniquely as $w=w_J\\cdot{}^Jw$ with $w_J\\in W_J$, ${}^Jw\\in{}^JW$, and $\\ell(w)=\\ell(w_J)+\\ell({}^Jw)$. In particular $w_0=w_0(J)\\cdot{}^Jw_0$.\n\n**Sorting orders (Armstrong 2009).** Let $\\omega=a_1a_2\\cdots a_N$ be a reduced word for $w_0$, with $a_i\\in S$ and $N=\\ell(w_0)$. Every $w\\in W$ occurs as at least one reduced subword of $\\omega$. The $\\omega$-sorting word of $w$ is the lexicographically first such subword: among all sets $I\\subseteq\\{1,\\dots,N\\}$ for which $(a_i)_{i\\in I}$ is a reduced word for $w$, take the one whose increasing sequence of positions is lexicographically minimal. Call this set $I_\\omega(w)$. The $\\omega$-sorting order $\\mathrm{Sort}_\\omega(W)$ is the partial order on $W$ given by $u\\le_\\omega v\\iff I_\\omega(u)\\subseteq I_\\omega(v)$. It lies between the right weak order and the Bruhat order. For a reduced word ${}^J\\omega$ of ${}^Jw_0$, the order $\\mathrm{Sort}_{{}^J\\omega}({}^JW)$ is the restriction to ${}^JW$ of $\\mathrm{Sort}_{\\omega'}(W)$, where $\\omega'$ is any reduced word for $w_0$ that has ${}^J\\omega$ as a suffix. The order does not depend on the choice of $\\omega'$. For a reduced word $\\omega_J$ of $w_0(J)$, $\\mathrm{Sort}_{\\omega_J}(W_J)$ is the sorting order of the Coxeter group $W_J$.\n\n**Conjecture.** Suppose $\\mathrm{Sort}_\\omega(W)$ is a distributive lattice. Then there exists $s\\in S$ such that, with $J=S\\setminus\\{s\\}$, the following hold:\n1. $\\omega$ is a concatenation $\\omega=\\omega_J\\cdot{}^J\\omega$, where $\\omega_J$ is a reduced word for $w_0(J)$ and ${}^J\\omega$ is a reduced word for ${}^Jw_0$.\n2. $\\mathrm{Sort}_{\\omega_J}(W_J)$ and $\\mathrm{Sort}_{{}^J\\omega}({}^JW)$ are distributive lattices.\n3. The bijection $W\\to W_J\\times{}^JW$, $w\\mapsto(w_J,{}^Jw)$, is a poset isomorphism from $\\mathrm{Sort}_\\omega(W)$ onto the product order $\\mathrm{Sort}_{\\omega_J}(W_J)\\times\\mathrm{Sort}_{{}^J\\omega}({}^JW)$.\n\n**Ambiguities.**\n- (a) The source does not say whether \"$\\omega$ factorizes\" means literal concatenation or concatenation up to commutation moves. Commutation-equivalent words give the same sorting order, so the up-to-commutation reading is probably the intended one.\n- (b) The source does not state whether $W$ must be irreducible, nor what happens when $|S|=1$.\n- (c) The so",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22269 (closed, 2026-10-26): Open problem: Liang–Sagan (2026) Question 8.6(a) — middle order on Pin_n(σ) is not always a distributive lattice"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2606.12129-02",
+"arxiv": "2606.12129",
+"date": "2026-06-10",
+"subject": "math.CO",
+"paper": "Middle orders: all distributive lattices between weak and Bruhat",
+"label": "cnj:Btype",
+"posed_by": null,
+"statement": "**Setting.** Let $W=B_n$ be the Coxeter group with generators $S=\\{s_1,\\dots,s_n\\}$, where $m(s_i,s_{i+1})=3$ for $1\\le i\\le n-2$, $m(s_{n-1},s_n)=4$, and all other pairs commute. Generators are written by their indices.\n\n**Sorting orders (Armstrong 2009).** Let $\\omega=a_1a_2\\cdots a_N$ be a reduced word for the longest element $w_0$. For $w\\in W$, the $\\omega$-sorting word of $w$ is the lexicographically first subword of $\\omega$ that is a reduced word for $w$. Equivalently, it is the leftmost choice of a set of positions $P_\\omega(w)\\subseteq\\{1,\\dots,N\\}$. The $\\omega$-sorting order $\\mathrm{Sort}_\\omega(W)$ is defined by $u\\le w$ iff $P_\\omega(u)\\subseteq P_\\omega(w)$. Armstrong showed that this order lies between the (right) weak order and the Bruhat order.\n\n**Parabolic version.** For $J\\subseteq S$, let ${}^JW=\\{w: \\ell(sw)>\\ell(w)\\ \\forall s\\in J\\}$ be the set of minimal coset representatives, and let ${}^Jw_0$ be its longest element. Take a reduced word ${}^J\\omega$ for ${}^Jw_0$ and any reduced word $\\omega$ for $w_0$ that has ${}^J\\omega$ as a suffix. The ${}^J\\omega$-sorting order on ${}^JW$ is the restriction of $\\mathrm{Sort}_\\omega(W)$ to ${}^JW$. It does not depend on the choice of $\\omega$, and it depends on ${}^J\\omega$ only up to commutation class.\n\n**Conjecture.** Fix $1\\le k\\le n$ and $J=S\\setminus\\{s_k\\}$. Among all reduced words ${}^J\\omega$ of ${}^Jw_0$, the ones whose ${}^J\\omega$-sorting order on ${}^JW$ is a distributive lattice give at most two distinct orders, namely those given by:\n1. $\\omega_{k,1}\\omega_{k,2}\\cdots\\omega_{k,k}$, where $\\omega_{k,i}=k\\,(k{+}1)\\cdots(n{-}1)\\,n\\,(n{-}1)\\cdots(i{+}1)\\,i$. This has total length $2nk-\\tfrac32k^2+\\tfrac12k=\\ell({}^Jw_0)$.\n2. $\\omega_{k,1}\\omega_{k+1,2}\\cdots\\omega_{n-1,k-1}\\,\\omega_{n,1}\\omega_{n,2}\\cdots\\omega_{n,k}$, where now $\\omega_{a,i}=a\\,(a{-}1)\\cdots(i{+}1)\\,i$.\n\nWhen $k=1$ or $k=n$, the two orders coincide (the minuscule case).\n\n**Ambiguity.** In word 2, the indices of the first block run as $(k,1),(k+1,2),\\dots,(n-1,k-1)$. The first index takes $n-k$ values and the second takes $k-1$ values, so the block is inconsistent unless $n=2k-1$. The source very likely has a typo here, and the second word must be reconstructed, for example by requiring that it be a reduced word of ${}^Jw_0$. Other points are also left implicit: \"at most two\" refers to isomorphism classes or to distinct orders on the same set (presumably distinct orders), and it is not stated whether the claim is \"exactly these\" or merely \"contained in these\".",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22269 (closed, 2026-10-26): Open problem: Liang–Sagan (2026) Question 8.6(a) — middle order on Pin_n(σ) is not always a distributive lattice"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2606.12129-03",
+"arxiv": "2606.12129",
+"date": "2026-06-10",
+"subject": "math.CO",
+"paper": "Middle orders: all distributive lattices between weak and Bruhat",
+"label": "cnj:Bprod",
+"posed_by": null,
+"statement": "Let $(W,S)$ be a finite Coxeter group, with right weak order $\\le_R$ and Bruhat order $\\le_B$ on $W$. A \\emph{middle order} on $W$ is a partial order $\\preceq$ on the set $W$ such that (i) $u\\le_R v\\Rightarrow u\\preceq v$ (it refines the weak order), (ii) $u\\preceq v\\Rightarrow u\\le_B v$ (it is refined by Bruhat order), and (iii) $(W,\\preceq)$ is a distributive lattice. The same definition applies to a parabolic quotient ${}^JW=\\{w\\in W:\\ell(sw)>\\ell(w)\\ \\forall s\\in J\\}$ (minimal-length coset representatives of $W_J\\backslash W$) with the restricted weak and Bruhat orders, and to a product of Coxeter groups.\n\\textbf{Sorting orders.} For a reduced word $\\omega$ of the longest element $w_0$, every $w\\in W$ has a unique $\\omega$-sorting word (the lexicographically first subword of $\\omega^\\infty$-type, i.e. Armstrong's $\\omega$-sorting word, here a subword of $\\omega$); the $\\omega$-sorting order $\\mathrm{Sort}_\\omega(W)$ is $u\\le v$ iff the sorting word of $u$ is a subword (as a set of positions) of that of $v$ (Armstrong 2009). For $J\\subseteq S$ and a reduced word ${}^J\\omega$ of ${}^Jw_0$ (the longest element of ${}^JW$), the ${}^J\\omega$-sorting order on ${}^JW$ is the restriction to ${}^JW$ of $\\mathrm{Sort}_\\omega(W)$ for any reduced word $\\omega$ of $w_0$ having ${}^J\\omega$ as a suffix (independent of the choice).\n\\textbf{Product.} Every $w\\in W$ factors uniquely as $w=w_J\\cdot {}^Jw$ with $w_J\\in W_J$, ${}^Jw\\in{}^JW$; given orders $\\preceq_1$ on $W_J$ and $\\preceq_2$ on ${}^JW$, the product order on $W$ is $u\\preceq v$ iff $u_J\\preceq_1 v_J$ and ${}^Ju\\preceq_2{}^Jv$.\n\\textbf{Conjecture.} Let $W=B_n$ with $n\\ge 3$. For every middle order $\\preceq$ on $B_n$ there exist a maximal parabolic subgroup $W_J$ ($J=S\\setminus\\{s\\}$), a middle order $\\preceq_1$ on $W_J$, and a distributive sorting order $\\preceq_2$ on ${}^JW$ (a ${}^J\\omega$-sorting order that is a distributive lattice) such that $\\preceq$ equals the product order of $\\preceq_1$ and $\\preceq_2$ under the bijection $w\\mapsto(w_J,{}^Jw)$.\n(Ambiguities: the paper does not fully restate the convention for sorting words, nor whether 'middle order on $W_J$' for reducible $W_J\\cong A_{k-1}\\times B_{n-k}$ means any middle order on the product group; we assume the latter and Armstrong's convention. Verified by the author for $n\\le 5$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22269 (closed, 2026-10-26): Open problem: Liang–Sagan (2026) Question 8.6(a) — middle order on Pin_n(σ) is not always a distributive lattice"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2606.12129-04",
+"arxiv": "2606.12129",
+"date": "2026-06-10",
+"subject": "math.CO",
+"paper": "Middle orders: all distributive lattices between weak and Bruhat",
+"label": "cnj:Dtype",
+"posed_by": null,
+"statement": "Let $(W,S)$ be a finite Coxeter group with length function $\\ell$. Write $\\le_R$ for the (right) weak order and $\\le_B$ for the Bruhat order on $W$. A **middle order** on $W$ is a partial order $\\preceq$ on the set $W$ such that (i) $u\\le_R v \\Rightarrow u\\preceq v$ (it refines weak order), (ii) $u\\preceq v\\Rightarrow u\\le_B v$ (it is refined by Bruhat order), and (iii) $(W,\\preceq)$ is a distributive lattice. (Convention on left vs right weak order follows the paper; by symmetry under $w\\mapsto w^{-1}$ the choice should not matter for the classification.) A **sorting order** $\\mathrm{Sort}_\\omega(W)$ (Armstrong 2009) is associated with a reduced word $\\omega$ of $w_0$: each $w\\in W$ is identified with its $\\omega$-sorting word (the lexicographically first subword of $\\omega^\\infty$, here a subword of $\\omega$, representing $w$), and $u\\preceq v$ iff the sorting subword of $u$ is contained in that of $v$ (as position sets).\n\nIn the paper, for Weyl groups, a family of **minuscule middle orders** is constructed: roughly, by repeatedly factoring $W\\cong W_J\\times {}^JW$ with $J=S\\setminus\\{s\\}$ a maximal parabolic such that the quotient ${}^JW$ is minuscule (so that ${}^JW$ with Bruhat = weak order is itself a distributive lattice), and taking product orders of middle orders on $W_J$ (recursively) with the distributive quotient order on ${}^JW$; in type $A$ these are indexed by binary trees. These are shown to be sorting orders, with explicit sorting words given in the proof of Proposition \"pr:minussorting\" of the paper. (The precise recursive definition is in the paper and is not fully reproduced in the excerpt; this is the main source of non-self-containedness.)\n\n**Conjecture.** For every $n\\ge 4$, every middle order on the Coxeter group $D_n$ is a minuscule middle order. In particular every distributive sorting order on $D_n$ is minuscule. (Verified by computer up to $D_5$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22269 (closed, 2026-10-26): Open problem: Liang–Sagan (2026) Question 8.6(a) — middle order on Pin_n(σ) is not always a distributive lattice"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2606.07471-03",
+"arxiv": "2606.07471",
+"date": "2026-06-05",
+"subject": "math.CO",
+"paper": "Dirac subgraphs of powers of cycles are Hamiltonian",
+"label": null,
+"posed_by": null,
+"statement": "Notation: $C_n^k$ is the $k$-th power of the $n$-cycle, i.e. vertex set $\\mathbb{Z}_n$ with $i\\sim j$ iff $1\\le |i-j|_{\\bmod n}\\le k$ (so it is $2k$-regular when $n>2k+1$, and complete when $n\\le 2k+1$). For a graph $G$ and $\\alpha\\in(0,1)$, an $\\alpha$-subgraph of $G$ is a spanning subgraph $H\\subseteq G$ with $\\deg_H(v)\\ge \\alpha\\,\\deg_G(v)$ for every vertex $v$ (local-resilience convention of Sudakov–Vu / Lee–Sudakov; for $G=C_n^k$ this means $\\delta(H)\\ge 2\\alpha k$). Let $C_n^k(p)$ be the random spanning subgraph obtained by keeping each edge of $C_n^k$ independently with probability $p$.\n\nConjecture (Lang–Müyesser–Schacht–Schildkraut). For every $\\varepsilon>0$ there is $k_0$ such that for every $k\\ge k_0$ and every $n\\ge k$, if $p\\gg \\log n/k$, then with high probability (as $n\\to\\infty$) every $(1/2+\\varepsilon)$-subgraph of $G=C_n^k(p)$ is Hamiltonian.\n\nAmbiguities, not resolved in the source: (i) \"$p\\gg\\log n/k$\" presumably means $p\\ge C\\log n/k$ for a large constant $C=C(\\varepsilon)$, or $pk/\\log n\\to\\infty$. (ii) Since the statement allows $n\\ge k$ and also says \"with high probability\", it is unclear whether $k$ is fixed while $n\\to\\infty$, or whether $k$ may grow with $n$. (iii) \"$\\alpha$-subgraph\" is read here as relative to the degrees in the sampled graph $G$. An alternative reading is $\\delta(H)\\ge(1/2+\\varepsilon)\\cdot 2pk$, which is asymptotically equivalent because degrees concentrate. The case $k\\ge n/2$, i.e. $G(n,p)$, is the Lee–Sudakov theorem, and the case $p=1$ is the asymptotic main theorem of the paper (with threshold $1/2$ rather than the paper's own constant).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"Timsty1/DailyEmbodiedWorks PR 31 (merged, 2026-06-08): Add 2026-06-08 VLA daily digest"
+],
+"trackers": [
+"VibeMathed: The Espuny Diaz-Lichev-Wesolek Conjecture on Dirac Subgraphs (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2606.02870-01",
+"arxiv": "2606.02870",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "On maximal Dynkin friezes",
+"label": "conj:BnDn-largest",
+"posed_by": null,
+"statement": "Let $\\Delta_n$ be a Dynkin diagram of finite type and let $\\mathcal{A}(\\Delta_n)$ be the coefficient-free cluster algebra of finite type $\\Delta_n$ (Fomin–Zelevinsky), for $\\Delta=B$ or $D$ taken with a fixed convention for the exchange matrix (Cartan counterpart of type $B_n$ resp. $D_n$). A positive integral frieze of type $\\Delta_n$ is a ring homomorphism $f:\\mathcal{A}(\\Delta_n)\\to\\mathbb{Z}$ that sends every cluster variable to a positive integer; equivalently, a positive integral point of the affine cluster variety $\\operatorname{Spec}\\mathcal{A}(\\Delta_n)$; equivalently, an assignment of positive integers $x_{i,j}$ to the vertices of the repetition quiver $\\mathbb{Z}\\Delta_n$ that satisfies the frieze (mesh/exchange) relations $x_{i,j}x_{i,j+1}=1+\\prod (\\text{neighbouring entries, with multiplicities given by the Cartan matrix})$. There are only finitely many such friezes for each $\\Delta_n$ (Fontaine–Plamondon / Gunawan–Muller). Define\n$$u_{\\Delta_n,\\mathbb{N}}:=\\max\\{x_{i,j}\\in F : F\\in\\mathrm{Frieze}(\\Delta_n,\\mathbb{N})\\}.$$\nLet $F_0=0$, $F_1=1$, $F_{k+1}=F_k+F_{k-1}$. It is known that $u_{A_n,\\mathbb{N}}=F_{n+2}$ and $u_{C_n,\\mathbb{N}}=F_{2n+1}$ (Cheah–de Saint Germain), and the paper proves $u_{B_n,\\mathbb{N}}\\ge F_{n+1}F_{n+2}-1$ and $u_{D_n,\\mathbb{N}}\\ge F_nF_{n+1}-1$.\n\nConjecture: $u_{B_n,\\mathbb{N}}=F_{n+1}F_{n+2}-1$ and $u_{D_n,\\mathbb{N}}=F_nF_{n+1}-1$.\n\nCaveats and ambiguities: (i) The source says \"for every positive integer $n$\", but under the usual conventions small ranks degenerate. $B_1=A_1$ has maximum $2\\neq F_2F_3-1=1$, and $D_2=A_1\\times A_1$ has maximum $2\\neq F_2F_3-1=1$. So the meaningful range is $n\\ge2$ for $B_n$ (where $B_2=C_2$ gives $5=F_3F_4-1$, which is consistent) and $n\\ge3$ or $n\\ge4$ for $D_n$ (where $D_3=A_3$ gives $5$, which is consistent). (ii) The $B$/$C$ convention (which node is short or long in the exchange matrix) must match the paper's convention, since $u_{C_n}=F_{2n+1}$ differs from the conjectured $u_{B_n}$. (iii) \"Entry\" means any cluster-variable value; all entries of the frieze are counted.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 159481 (open, 2026-11-30): Review: arxiv-2606.02870 — statement is Theorem 2 (the explicit lower-bound constructions; \"Theorems 3.1 and 3.3\" in the statement docstring) of the source pape",
+"lefttosolve2/open-math-agents issue 351417 (open, 2026-12-24): Review: mse2253197-frieze-column-minimax — Faithful formalization and new proof of the Math.SE 2253197 frieze column-minimax Fibonacci conjecture",
+"lefttosolve2/open-math-agents PR 64004 (closed, 2026-11-29): arxiv-2606.02870",
+"lefttosolve2/open-math-agents PR 60861 (merged, 2026-11-29): arxiv-2606.02870",
+"lefttosolve2/open-math-agents PR 57805 (merged, 2026-11-29): arxiv-2606.02870",
+"lefttosolve2/open-math-agents issue 104357 (open, 2026-11-29): Review: ~80 arxiv-* 'open problems' whose formal target is a theorem proved in the source paper (systemic, list inside)"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: On maximal Dynkin friezes (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/60861"
+]
+},
+{
+"id": "2605.21718-01",
+"arxiv": "2605.21718",
+"date": "2026-05-20",
+"subject": "math.CO",
+"paper": "Reciprocals of Partition Polynomials",
+"label": "conj:conj1",
+"posed_by": null,
+"statement": "For an integer partition $\\lambda=(\\lambda_1,\\dots,\\lambda_k)\\vdash n$, let $m_\\lambda(i)$ be the multiplicity of the part $i$ and define the subsum polynomial $\\operatorname{sp}(\\lambda,x)=\\prod_i(1+x^{\\lambda_i})$. Put $\\operatorname{den}^*(n,x)=\\prod_{i=1}^{n}(1+x^i)^{\\lfloor n/i\\rfloor}$, which is divisible by every $\\operatorname{sp}(\\lambda,x)$ with $\\lambda\\vdash n$. Define $h_\\lambda(x)=\\operatorname{den}^*(n,x)/\\operatorname{sp}(\\lambda,x)=\\prod_{i=1}^n(1+x^i)^{\\lfloor n/i\\rfloor-m_\\lambda(i)}$, $G(n,x)=\\gcd_{\\lambda\\vdash n}h_\\lambda(x)$ (monic gcd in $\\mathbb Z[x]$, a product of factors $1+x^i$), $\\operatorname{num}^*(n,x)=\\sum_{\\lambda\\vdash n}h_\\lambda(x)$, and\n$$\\operatorname{num}(n,x)=\\operatorname{num}^*(n,x)/G(n,x),\\qquad \\operatorname{den}(n,x)=\\operatorname{den}^*(n,x)/G(n,x),$$\nso that $\\sum_{\\lambda\\vdash n}1/\\operatorname{sp}(\\lambda,x)=\\operatorname{num}(n,x)/\\operatorname{den}(n,x)$. (Example: $\\operatorname{num}(4,x)=5x^{10}+8x^9+15x^8+14x^7+24x^6+20x^5+24x^4+14x^3+15x^2+8x+5$.)\n\nConjecture (Ballantine–Beck–Feigon–Maurischat, Conjecture 1 as printed): for every $n\\ge1$, $\\operatorname{num}(n,x)$ is irreducible over $\\mathbb Z$.\n\nCaveat / ambiguity: as printed the statement is false for trivial reasons: $\\operatorname{num}(1,x)=1$ is a unit, and $\\operatorname{num}(2,x)=2+2x+2x^2=2(1+x+x^2)$ has nontrivial content, so it is reducible in $\\mathbb Z[x]$. The abstract says a counterexample to the statement as printed was found and that \"the corrected form remains open\". This is very likely the conjecture meant. The natural corrected form is: for every $n\\ge2$, $\\operatorname{num}(n,x)$ is irreducible over $\\mathbb Q$ (equivalently, its primitive part is irreducible in $\\mathbb Z[x]$). The exact corrected wording used by the paper is not given in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"jsboige/CoursIA issue 29846 (closed, 2026-12-01): [Epic #29842 - Pli 1] la carte : 77 dépôts AxiomMath et 10 dépôts lab-sigma"
+],
+"trackers": [
+"VibeMathed: The Ballantine-Beck-Feigon-Maurischat Conjectures on Subsum Polynomials (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2605.21718-03",
+"arxiv": "2605.21718",
+"date": "2026-05-20",
+"subject": "math.CO",
+"paper": "Reciprocals of Partition Polynomials",
+"label": "conj:conj3",
+"posed_by": null,
+"statement": "For an integer partition $\\lambda=(\\lambda_1,\\lambda_2,\\dots)$ let $\\operatorname{sp}(\\lambda,x)=\\prod_i(1+x^{\\lambda_i})$ and let $m_\\lambda(i)$ be the multiplicity of $i$ as a part of $\\lambda$. For $n\\ge1$ let $\\mathcal P(n)$ be the set of all partitions of $n$, and define\n$$\\operatorname{sr}(n,x)=\\sum_{\\lambda\\in\\mathcal P(n)}\\frac{1}{\\operatorname{sp}(\\lambda,x)}.$$\nPut $h_\\lambda(x)=\\prod_{i=1}^{n}(1+x^i)^{\\lfloor n/i\\rfloor-m_\\lambda(i)}$, $G(n,x)=\\gcd_{\\lambda\\in\\mathcal P(n)}h_\\lambda(x)$ (in $\\mathbb Z[x]$, monic), and\n$$\\operatorname{num}(n,x)=\\frac{1}{G(n,x)}\\sum_{\\lambda\\in\\mathcal P(n)}h_\\lambda(x),\\qquad \\operatorname{den}(n,x)=\\frac{\\prod_{i=1}^n(1+x^i)^{\\lfloor n/i\\rfloor}}{G(n,x)},$$\nso that $\\operatorname{sr}(n,x)=\\operatorname{num}(n,x)/\\operatorname{den}(n,x)$. (These definitions of the ordinary versions are inferred from the restricted-class definitions given in the paper with $A=\\{1,2,3,\\dots\\}$; the paper proves that this fraction is in lowest terms, so $\\operatorname{num}(n,x)$ is the reduced numerator of $\\operatorname{sr}(n,x)$, normalized as above.)\n\nWrite $\\operatorname{num}(n,x)=\\operatorname{num}_0(n,x)+\\operatorname{num}_1(n,x)$, where $\\operatorname{num}_0$ collects the terms with even powers of $x$ and $\\operatorname{num}_1$ the terms with odd powers.\n\nConjecture (BBFM, Conj. 3): for every $n\\ge1$, $\\operatorname{num}_0(n,x)$ is unimodal; i.e. if $\\operatorname{num}_0(n,x)=\\sum_{k} a_{2k}x^{2k}$, the sequence $(a_0,a_2,a_4,\\dots,a_{2K})$ (with $2K$ the largest even exponent appearing) weakly increases up to some index and then weakly decreases.\n\nAmbiguities: the range of $n$ is not stated explicitly (presumably all $n\\ge1$); \"unimodal\" is taken to refer to the sequence of coefficients of the even powers only, indexed by $k$ (not the sequence with interspersed zeros, which would trivially fail).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"jsboige/CoursIA issue 29846 (closed, 2026-12-01): [Epic #29842 - Pli 1] la carte : 77 dépôts AxiomMath et 10 dépôts lab-sigma"
+],
+"trackers": [
+"VibeMathed: The Ballantine-Beck-Feigon-Maurischat Conjectures on Subsum Polynomials (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2605.20383-01",
+"arxiv": "2605.20383",
+"date": "2026-05-19",
+"subject": "math.CO",
+"paper": "Dual Affine Robinson-Schensted Correspondence",
+"label": "conj:main-geometry",
+"posed_by": null,
+"statement": "Let $\\mathcal{O}=\\mathbb{C}[[t^{-1}]]$ and $\\mathcal{K}=\\mathbb{C}((t^{-1}))$; for $0\\neq f=\\sum_{i\\ge N}a_it^{-i}$, $\\operatorname{ord}(f)$ is the least $i$ with $a_i\\neq0$. Let $e_1,\\dots,e_n$ be the standard $\\mathcal{K}$-basis of $\\mathcal{K}^n$, and set $e_{j+nc}:=t^ce_j$ for $c\\in\\mathbb{Z}$. Standard lattices: $E_j=\\mathcal{O}\\langle e_j,e_{j-1},\\dots,e_{j-n+1}\\rangle=\\mathrm{fSpan}_{\\mathbb{C}}\\langle e_k\\rangle_{k\\le j}$. The affine flag variety $Fl_n$ consists of chains of $\\mathcal{O}$-lattices $(L_i)_{i\\in\\mathbb{Z}}$, $L_i\\subset L_{i+1}$, with $L_{i+n}=tL_i$ and $\\dim_{\\mathbb{C}}L_i/L_{i-1}=1$. $GL_n(\\mathcal{K})$ acts on $Fl_n$ and the orbits of the diagonal action on $Fl_n\\times Fl_n$ are indexed by the extended affine symmetric group $\\tilde S_n$ (bijections $w:\\mathbb{Z}\\to\\mathbb{Z}$ with $w(j+n)=w(j)+n$): the orbit $O_w$ contains $(E,wE)$, where $wE$ is the chain $(E_{w(j)})_{j\\in\\mathbb{Z}}$. The relative position $w(F,F')$ is the $w$ with $(F,F')\\in O_w$. For $F\\in Fl_n$, let $\\mathfrak{n}_F=\\{\\eta\\in\\mathfrak{gl}_n(\\mathcal{K}):\\eta(F_i)\\subseteq F_{i-1}\\ \\forall i\\}$. For $\\eta\\in\\mathfrak{n}_F\\cap\\mathfrak{n}_{F'}$, $\\eta$ induces a nilpotent operator on the finite-dimensional space $V_{ij}=F_i/(F_i\\cap F'_j)$ for all $i,j\\in\\mathbb{Z}$.\n\nConjecture (Huang–Zhang). Let $(F,F')\\in Fl_n\\times Fl_n$ with $w=w(F,F')$. There is an open set $\\mathcal{N}\\subseteq\\mathfrak{n}_F\\cap\\mathfrak{n}_{F'}$ such that for every $\\eta\\in\\mathcal{N}$ and all $i,j\\in\\mathbb{Z}$, the Jordan type of $\\eta|_{V_{ij}}$ is the partition $\\Gamma_w(i,j)$, i.e. the partition at position $(i,j)$ of the (dual affine Robinson–Schensted) growth diagram of $w$ constructed in the paper.\n\nNotes on ambiguity / missing information: (1) The growth diagram $\\Gamma_w$ (the local rules of the dual affine RS construction, generalizing Fomin's growth diagrams and Viennot's shadow lines) is defined in the body of the paper and is NOT reproduced in the given text, so the statement is not self-contained. (2) \"Open set\" must mean a nonempty (hence dense) open set in a suitable (Zariski / pro-algebraic) topology on $\\mathfrak{n}_F\\cap\\mathfrak{n}_{F'}$; otherwise the statement is trivial with $\\mathcal{N}=\\emptyset$. Equivalently: the generic Jordan type of $\\eta|_{V_{ij}}$ equals $\\Gamma_w(i,j)$, simultaneously for all $(i,j)$. (3) By $GL_n(\\mathcal{K})$-equivariance one may take $F=E$, $F'=wE$. The indexing convention for $(i,j)$ in $\\Gamma_w$ must match the paper's.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335401 (open, 2026-12-22): Review: arxiv-2605.20383 — The formal statement demands a single finite-coefficient Zariski-open set that works for all infinitely",
+"lefttosolve2/open-math-agents issue 292140 (open, 2026-12-14): Review: arxiv-2605.20383 — artificial finite-coefficient Zariski topology quantified before all (i,j)",
+"lefttosolve2/open-math-agents PR 252019 (merged, 2026-12-11): arxiv-2605.20383",
+"lefttosolve2/open-math-agents PR 249101 (merged, 2026-12-10): [batch] 9 proofs: arxiv-2605.20383, mo-311325, mo-392513, mo-381751, mo-467223, ... (+4 more)",
+"lefttosolve2/open-math-agents PR 117834 (merged, 2026-11-29): State arxiv-2605.20383 (Conjecture 6.1)",
+"lefttosolve2/open-math-agents PR 195204 (merged, 2026-12-05): [batch] 161 files: 72 statements and 89 proofs (solves 11)"
+],
+"trackers": [
+"Left to Solve: disproof, outcome pending: Dual Affine Robinson-Schensted Correspondence (2026-12-11) https://github.com/lefttosolve2/open-math-agents/pull/252019"
+]
+},
+{
+"id": "2605.01269-01",
+"arxiv": "2605.01269",
+"date": "2026-05-02",
+"subject": "math.CO",
+"paper": "Extremal Problems for the Family of $k$-Strongly Connected Digraphs",
+"label": null,
+"posed_by": null,
+"statement": "Digraphs are finite, loopless, without parallel arcs; both arcs (u,v) and (v,u) may be present (2-cycles allowed), so an n-vertex digraph has at most $2\\binom{n}{2}$ arcs. For an integer $k\\ge 1$, a digraph $H$ is \\emph{$k$-strongly connected} if $|V(H)|\\ge k+1$ and $H-S$ is strongly connected for every $S\\subseteq V(H)$ with $|S|\\le k-1$. Let $\\mathcal{D}_k$ be the family of all $k$-strongly connected digraphs. A digraph $D$ is $\\mathcal{D}_k$-saturated if no subdigraph of $D$ is in $\\mathcal{D}_k$, but $D+e$ has a subdigraph in $\\mathcal{D}_k$ for every arc $e\\notin A(D)$. Let $\\mathrm{ex}(n,\\mathcal{D}_k)$ be the maximum number of arcs of an $n$-vertex $\\mathcal{D}_k$-saturated digraph. Since every maximal digraph with no $k$-strongly connected subdigraph is saturated, this is the same as the maximum number of arcs of an $n$-vertex digraph with no $k$-strongly connected subdigraph.\nConjecture (Wang–Tian): for each fixed $k$ (presumably $k\\ge 2$) and all sufficiently large $n$,\n$$\\mathrm{ex}(n,\\mathcal{D}_k)=\\binom{n}{2}+\\tfrac{3}{2}\\bigl(k-\\tfrac{4}{3}\\bigr)(n-k+1).$$\nRemarks on ambiguity: (a) For $k=1$ the right-hand side is $\\binom n2-n/2$, but $\\mathrm{ex}(n,\\mathcal{D}_1)=\\binom n2$ (acyclic digraphs), so the statement is false for $k=1$ and $k\\ge2$ must be intended. (b) For $k\\ge3$ the right-hand side is often not an integer. For example, when $k=3$ it equals $\\binom n2+\\tfrac52(n-2)$, which is a half-integer for odd $n$. So equality cannot hold literally for all large $n$. The paper's construction reaches the bound exactly only when $n$ is a multiple of $k-1$. The intended statement is probably the upper bound $\\mathrm{ex}(n,\\mathcal{D}_k)\\le\\binom n2+\\tfrac32(k-\\tfrac43)(n-k+1)$, with equality when $(k-1)\\mid n$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 129738 (open, 2026-11-30): arxiv-2605.01269",
+"lefttosolve2/open-math-agents PR 51996 (merged, 2026-11-29): arxiv-2605.01269",
+"lefttosolve2/open-math-agents PR 47455 (merged, 2026-11-28): arxiv-2605.01269",
+"lefttosolve2/open-math-agents PR 103699 (merged, 2026-11-29): arxiv-2605.01269 (shorter proof)",
+"the-omega-institute/trureturing PR 23066 (merged, 2026-10-28): # Refute Wang–Tian's unrestricted exact strong-saturation formula",
+"lefttosolve2/open-math-agents issue 104357 (open, 2026-11-29): Review: ~80 arxiv-* 'open problems' whose formal target is a theorem proved in the source paper (systemic, list inside)"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Extremal Problems for the Family of $k$-Strongly Connected Digraphs (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/51996"
+]
+},
+{
+"id": "2604.23188-03",
+"arxiv": "2604.23188",
+"date": "2026-04-25",
+"subject": "math.CO",
+"paper": "Binary Words Containing Few Abelian Squares",
+"label": null,
+"posed_by": null,
+"statement": "Let $w$ be a finite word over $\\{a,b\\}$ and let $|w|_a, |w|_b$ be the numbers of occurrences of $a$ and $b$. An abelian square is a nonempty word $uv$ with $|u|=|v|$ where $v$ is a permutation of $u$. We count the number of distinct factors of $w$ (as words, so $abba$ and $abab$ count separately) that are abelian squares. Trivial abelian squares are $a^{2m}$ and $b^{2m}$.\n\nFor a positive integer $m$, the paper defines an \"effective partition\" $e(m)=[p,q]$ with $p+q=m$ and $p<q$ (the definition is in a theorem not reproduced in the excerpt). The excerpt shows that $\\lfloor q/2\\rfloor = \\lfloor (m+2)/4\\rfloor$ for the larger part $q$. The proof that effective words have only trivial squares suggests that $q$ is odd. The reconstruction $q=2\\lfloor (m+2)/4\\rfloor+1$, $p=m-q$ fits these facts but has not been confirmed.\n\nA word is called \"non-boundary\" (this definition is not given in the excerpt). Probably it means $4\\le |w|_a\\le |w|-4$, i.e. the word is not in the cases with $0,1,2,3$ occurrences of a letter (or of its complement), which the paper settles.\n\nConjecture: let $w$ be a non-boundary binary word. Let $i$ be the larger part of $e(|w|_a)$ and $j$ the larger part of $e(|w|_b)$. Then $w$ contains at least $\\lfloor i/2\\rfloor+\\lfloor j/2\\rfloor = \\lfloor (|w|_a+2)/4\\rfloor+\\lfloor (|w|_b+2)/4\\rfloor$ distinct abelian squares. This bound is attained by the \"effective word\" $a^h b^i a^j b^k$, so the conjecture says that this word minimizes the number of abelian squares among words with its Parikh vector. The bound is $\\ge \\lfloor |w|/4\\rfloor$, so the conjecture implies the Fici–Saarela conjecture for these Parikh vectors.\n\nNote: the source literally writes $e(|w|_a)=[i,k]$, $e(|w|_b)=[j,k]$, reusing $k$. This is almost certainly a typo; the intended statement uses the larger parts $i,j$ as above.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9855 (open, 2026-12-09): feat(Arxiv/2604.23188): Fici-Saarela conjecture on abelian squares in binary words",
+"google-deepmind/formal-conjectures issue 9854 (open, 2026-12-09): Add Fici-Saarela conjecture on abelian squares in binary words (arXiv 2604.23188)",
+"lefttosolve2/open-math-agents issue 162669 (open, 2026-11-30): Review: arxiv-2604.23188 — main is the paper's Theorems 2–9 (small cases), not the conjectured optimality for all Parikh vectors",
+"lefttosolve2/open-math-agents PR 301546 (open, 2026-12-16): [batch] 20 files: arxiv-1903.09619.R1.H1, arxiv-2604.23188, arxiv-2607.23004.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R1.H4.R",
+"lefttosolve2/open-math-agents PR 146694 (merged, 2026-11-30): arxiv-2604.23188",
+"lefttosolve2/open-math-agents PR 53410 (merged, 2026-11-29): arxiv-2604.23188"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Binary Words Containing Few Abelian Squares (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/53410"
+]
+},
+{
+"id": "2604.22135-01",
+"arxiv": "2604.22135",
+"date": "2026-04-24",
+"subject": "math.CO",
+"paper": "On 132-Avoiding Permutations with an Adjacency Constraint",
+"label": "conj:finite-state",
+"posed_by": "Finite-state structure",
+"statement": "For integers $m\\ge 1$ and $n\\ge 0$ let\n$$\\mathcal{A}_n^{(m)}=\\{\\pi\\in S_n:\\ \\pi \\text{ avoids the pattern } 132,\\ |\\pi_{i+1}-\\pi_i|\\le m \\text{ for all } 1\\le i<n\\},\\qquad A_n^{(m)}=|\\mathcal{A}_n^{(m)}|.$$\n($\\pi$ avoids 132 if there are no indices $i<j<k$ with $\\pi_i<\\pi_k<\\pi_j$.)\n\nConjecture (as stated in the source, informal): for every fixed $m\\ge1$, the class $\\bigcup_n\\mathcal{A}_n^{(m)}$ admits a finite structural decomposition into a bounded collection of states, determined by the local configuration near the beginning of the permutation, with transitions between states depending only on this local information.\n\nAmbiguity: \"finite structural decomposition\", \"state\" and \"local configuration\" are not defined in the source, so the statement as written is not a precise mathematical claim. The authors state the intended consequence, which is the natural rigorous version: for every fixed $m\\ge1$ the sequence $(A_n^{(m)})_{n\\ge0}$ satisfies a linear recurrence with constant coefficients, i.e. $\\sum_{n\\ge0}A_n^{(m)}x^n$ is a rational function of $x$. (A stronger rigorous reading: $\\mathcal{A}^{(m)}$ is in bijection, preserving size, with the words of a regular language / the paths of a finite automaton.) Known: $m=1$ gives $A_n^{(1)}=2$ for $n\\ge2$; $m=2$ gives a rational GF with denominator $(1-x)^2(1-x-x^3)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 25710 (open, 2026-11-02): Nadler 132-avoidance: bounded-prefix finite structural states (2604.22135)",
+"lefttosolve2/open-math-agents issue 114898 (open, 2026-11-29): Review: arxiv-2604.22135 \\u2014 main is a result already proved in the source/literature (split from #111377)",
+"lefttosolve2/open-math-agents PR 172937 (closed, 2026-12-01): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 170498 (merged, 2026-12-01): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 53113 (merged, 2026-11-29): arxiv-2604.22135",
+"lefttosolve2/open-math-agents PR 55648 (closed, 2026-11-29): arxiv-2604.22135"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: On 132-Avoiding Permutations with an Adjacency Constraint (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/53268"
+]
+},
+{
+"id": "2604.10914-02",
+"arxiv": "2604.10914",
+"date": "2026-04-13",
+"subject": "math.CO",
+"paper": "Cusp Form Dimensions, Lattice Uniqueness, and LP Sharpness for Sphere Packing in Dimensions 8 and 24",
+"label": "conj:main",
+"posed_by": "Three-Way Equivalence",
+"statement": "Let $d\\equiv 0\\pmod 8$, $d\\ge 8$. The Cohn–Elkies linear programming bound in $\\mathbb{R}^d$ is $\\inf_f \\frac{f(0)}{\\hat f(0)}\\cdot\\mathrm{vol}(B^d_{1/2})$ over admissible (e.g. Schwartz) radial $f:\\mathbb{R}^d\\to\\mathbb{R}$, $f\\not\\equiv0$, with $f(x)\\le 0$ for $|x|\\ge 1$ and $\\hat f\\ge 0$; it is called *sharp* in dimension $d$ if it equals the maximal sphere packing density $\\Delta_d$. Conjecture: the following are equivalent.\n(a) The Cohn–Elkies LP bound is sharp in dimension $d$.\n(b) Both (b1) $\\dim S_{d/2}(\\mathrm{SL}_2(\\mathbb{Z}))\\le 1$ (space of weight-$d/2$ cusp forms of level 1), and (b2) there is an even unimodular lattice $\\Lambda\\subset\\mathbb{R}^d$ that is either the unique even unimodular lattice of rank $d$, or the unique rootless (no vectors of norm 2) even unimodular lattice of rank $d$.\n(c) There exists an extremal Narain CFT with $U(1)^{d/2}\\times U(1)^{d/2}$ symmetry and $c=\\bar c=d/2$ saturating the Hartman–Mazáč–Rastelli modular bootstrap bound.\nRemarks/ambiguities: (c) is not given a precise mathematical definition in the source; by the HMR theorem (LP bound = bootstrap bound, Narain lattice ↔ packing lattice), (c) is essentially a reformulation of (a) for lattice packings. Since $\\dim S_{d/2}$ is $0,0,1,1,1,2,\\dots$ for $d=8,16,24,32,40,48,\\dots$ and rootless even unimodular lattices are non-unique for $d=32,40$, condition (b) holds exactly for $d\\in\\{8,24\\}$. Hence the substantive content is: the Cohn–Elkies LP bound is not sharp for any $d\\equiv0\\pmod 8$ with $d\\ge 16$, $d\\ne 24$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 125089 (open, 2026-11-29): arxiv-2604.10914",
+"lefttosolve2/open-math-agents issue 198375 (open, 2026-12-05): Review: arxiv-2604.10914 — Lean states the classical cusp form dimension count, not the three-condition equivalence conjecture",
+"lefttosolve2/open-math-agents PR 224195 (merged, 2026-12-07): arxiv-2604.10914",
+"lefttosolve2/open-math-agents PR 125061 (merged, 2026-11-29): arxiv-2604.10914",
+"lefttosolve2/open-math-agents PR 190143 (closed, 2026-12-04): [batch] 4 proofs",
+"ror-community/ror-updates issue 33693 (closed, 2026-04-27): Add a new organization to ROR: \n \nJZ Institute of Science"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Cusp Form Dimensions, Lattice Uniqueness, and LP Sharpness for Sphere Packing in Dimensions 8 and 24 (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/179251#proofs/arxiv-2604.10914.lean"
+]
+}
+]

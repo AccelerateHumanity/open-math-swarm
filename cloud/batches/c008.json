@@ -1,0 +1,202 @@
+[
+{
+"id": "2607.29579-02",
+"arxiv": "2607.29579",
+"date": "2026-07-31",
+"subject": "math.CO",
+"paper": "Bipartite Extremal Numbers of Trees",
+"label": "conj:order",
+"posed_by": "Order form",
+"statement": "All graphs are finite and simple. For a graph $H$, $\\mathrm{ex}_{\\mathrm{bip}}(N;H)$ denotes the maximum number of edges in a bipartite graph $G$ on $N$ vertices that contains no subgraph isomorphic to $H$ (not necessarily induced). Every tree $T$ is bipartite, and its bipartition $\\{A,B\\}$ is unique up to swapping the parts. Write $T=T_{a,b}=(A,B)$ with $|A|=a\\ge b=|B|$, so $T$ has $a+b$ vertices.\n\nConjecture (order form). For every tree $T_{a,b}$ and every $N\\ge 1$:\n$$\\mathrm{ex}_{\\mathrm{bip}}(N;T_{a,b})\\le \\begin{cases}\\tfrac12(a-1)N & \\text{if } a\\ge 2b-1,\\\\ (b-1)N & \\text{if } a\\le 2b-1.\\end{cases}$$\n(The two expressions agree when $a=2b-1$.) The inequality is non-strict and exact, with no additive constant, and is claimed for all $N$.\n\nRemarks (context only, not part of the conjecture): Disjoint copies of $K_{a-1,a-1}$ are $T_{a,b}$-free and give exactly $\\tfrac12(a-1)N$ edges when $2(a-1)\\mid N$. Copies of $K_{b-1,M}$ are $T_{a,b}$-free and give asymptotically $(b-1)N$ edges as $M\\to\\infty$. The conjecture would follow from the paper's fixed-part conjecture, $\\mathrm{ex}_{\\mathrm{bip}}(m,n;T_{a,b})\\le (b-1)n+(a-b)m$ if $a\\ge 2b-1$ and $\\le (b-1)n+(b-1)m$ if $a\\le 2b-1$, for all $n\\ge m$, by maximizing over $m+n=N$. The paper proves the fixed-part form for trees with $\\sigma(T_{a,b})\\ge\\min\\{a-b,b-1\\}$, where $\\sigma(T_{a,b})=\\max_{x\\in B}|\\mathcal S_T(x)|$ and $\\mathcal S_T(x)=\\{y\\in N_T(x): N_T(y)\\setminus\\{x\\}\\text{ consists entirely of leaves}\\}$."
+},
+{
+"id": "2607.29579-03",
+"arxiv": "2607.29579",
+"date": "2026-07-31",
+"subject": "math.CO",
+"paper": "Bipartite Extremal Numbers of Trees",
+"label": "conj:fixed-parts",
+"posed_by": "Fixed-part form",
+"statement": "All graphs are finite and simple. Let $T$ be a tree. Being a tree, $T$ is bipartite with a unique bipartition $(A,B)$. Write $T=T_{a,b}$ with $|A|=a\\ge b=|B|$, so $T$ has $a+b$ vertices. For integers $m,n\\ge 1$, let $\\operatorname{ex}_{\\mathrm{bip}}(m,n;T)$ be the maximum number of edges of a bipartite graph $G$ with a fixed bipartition $(X,Y)$, $|X|=m$, $|Y|=n$, such that $G$ contains no subgraph isomorphic to $T$. Here 'contains' means containment as a not-necessarily-induced subgraph. Either part of $T$ may embed into either side of $G$.\n\nConjecture (Waite–Aydin, fixed-part form). For every tree $T_{a,b}$ and all integers $n\\ge m\\ge 1$,\n$$\\operatorname{ex}_{\\mathrm{bip}}(m,n;T_{a,b})\\le (b-1)n+\\begin{cases}(a-b)m & \\text{if } a\\ge 2b-1,\\\\ (b-1)m & \\text{if } a\\le 2b-1.\\end{cases}$$\nThe two cases agree when $a=2b-1$.\n\nThe paper proves this conjecture whenever $\\sigma(T)\\ge\\min\\{a-b,b-1\\}$. Here $\\sigma(T)=\\max_{x\\in B}|\\{y\\in N_T(x): N_T(y)\\setminus\\{x\\}\\text{ consists only of leaves}\\}|$. Covered cases include stars, paths, double stars, brooms, trees with $a\\le b+1$, $a\\ge b(b-1)+1$ or $b\\le 2$, and all trees on at most 7 vertices. It remains open in general."
+},
+{
+"id": "2607.29628-01",
+"arxiv": "2607.29628",
+"date": "2026-07-31",
+"subject": "math.CO",
+"paper": "A minimum-degree threshold for colour-biased Hamilton cycles in hypergraphs",
+"label": "conj:new",
+"posed_by": null,
+"statement": "A $k$-graph $H$ is a pair $(V,E)$ with $E\\subseteq\\binom{V}{k}$. For $v\\in V$, $\\deg(v)$ is the number of edges containing $v$, and $\\delta_1(H)=\\min_v \\deg(v)$. A tight Hamilton cycle in $H$ is a cyclic ordering $v_1,\\dots,v_n$ of $V$ such that $\\{v_i,\\dots,v_{i+k-1}\\}\\in E$ for every $i$ (indices mod $n$); it has exactly $n$ edges. A red/blue colouring of $H$ is an arbitrary map $E\\to\\{\\text{red},\\text{blue}\\}$.\n\nDefine\n$$d_k:=1-\\frac{(k-1)\\left(1-\\frac{1}{2k}\\right)^{k-2}}{2k},\\qquad z_k:=1-\\binom{k-1}{\\lfloor (k-1)/2\\rfloor}\\frac{\\lceil (k-1)/2\\rceil^{\\lceil (k-1)/2\\rceil}(\\lfloor (k-1)/2\\rfloor+1)^{\\lfloor (k-1)/2\\rfloor}}{k^{k-1}}.$$\n\n**Conjecture.** For every $\\alpha>0$ and every integer $k\\ge 4$ there exist $\\delta>0$ and $n_0$ such that: if $H$ is a red/blue-coloured $k$-graph on $n\\ge n_0$ vertices with $\\delta_1(H)\\ge(\\max\\{d_k,z_k\\}+\\alpha)\\binom{n}{k-1}$, then $H$ contains a tight Hamilton cycle with at least $(\\tfrac12+\\delta)n$ edges of the same colour.\n\nContext: $z_k$ is the Han–Zhao lower bound for the vertex-degree threshold forcing a tight Hamilton cycle at all; $d_k$ comes from a construction (with $k\\mid n$) in which every tight Hamilton cycle is colour-balanced. $z_k<d_k$ for $k=4,5,6$ and $z_k>d_k$ for $k\\ge7$. The case $k=3$ (threshold $3/4$) is proved in the paper; the case $k=4$ was conjectured earlier by Hàn, Lang, Marciano, Pavez-Signé, Sanhueza-Matamala, Treglown and Zárate-Guerén. Note: the conjecture implies in particular that $\\delta_1(H)\\ge(\\max\\{d_k,z_k\\}+\\alpha)\\binom{n}{k-1}$ forces a tight Hamilton cycle, which for $k\\ge 7$ would mean the tight-Hamiltonicity vertex-degree threshold is exactly $z_k$ asymptotically (itself open)."
+},
+{
+"id": "2607.29628-02",
+"arxiv": "2607.29628",
+"date": "2026-07-31",
+"subject": "math.CO",
+"paper": "A minimum-degree threshold for colour-biased Hamilton cycles in hypergraphs",
+"label": "conj:final",
+"posed_by": null,
+"statement": "A $3$-graph $H$ is a hypergraph whose edges are $3$-element subsets of its vertex set $V(H)$, $|V(H)|=n$. Its minimum vertex degree is $\\delta_1(H)=\\min_{v\\in V(H)} |\\{e\\in E(H): v\\in e\\}|$. A red/blue colouring of $H$ is any map $c:E(H)\\to\\{\\text{red},\\text{blue}\\}$. When $n$ is even, a loose Hamilton cycle in $H$ is a cyclic ordering $v_1,\\dots,v_n$ of $V(H)$ (indices mod $n$) such that $\\{v_i,v_{i+1},v_{i+2}\\}\\in E(H)$ for every odd $i$. Such a cycle therefore has exactly $n/2$ edges, and consecutive edges share exactly one vertex.\n\nConjecture. For every $\\alpha>0$ there exist $\\delta>0$ and $n_0$ such that the following holds. Let $H$ be a red/blue coloured $3$-graph on $n\\ge n_0$ vertices with $\\delta_1(H)\\ge(\\tfrac{7}{16}+\\alpha)\\binom{n}{2}$. Then $H$ contains a loose Hamilton cycle with at least $(\\tfrac14+\\delta)n$ edges of the same colour. Equivalently, some colour class covers at least a $(\\tfrac12+2\\delta)$ fraction of the cycle's $n/2$ edges.\n\nImplicit convention: a loose Hamilton cycle can only exist when $n$ is even (divisible by $k-1=2$), so the statement should be read for even $n$. The source does not say this explicitly.\n\nContext: Buß, Hàn and Schacht proved that $\\delta_1(H)\\ge(7/16+o(1))\\binom n2$ forces a loose Hamilton cycle. The paper gives a construction with $\\delta_1=\\tfrac7{16}\\binom n2-\\tfrac n{32}$ in which every loose Hamilton cycle is exactly colour-balanced. The conjecture claims that the existence threshold also forces colour bias."
+},
+{
+"id": "2607.25188-01",
+"arxiv": "2607.25188",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Nordhaus-Gaddum Inequalities for Dominating-Set Counts in Bipartite Graphs",
+"label": "con:main",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple (undirected, loopless, no multiple edges) graph on $n\\ge 1$ vertices, and let $\\bar G$ be its complement on the same vertex set. A set $S\\subseteq V(G)$ is \\emph{dominating} in $G$ if every vertex of $G$ lies in $S$ or is adjacent to some vertex of $S$; the whole vertex set always counts, while the empty set counts only when $V(G)=\\emptyset$. Let $\\partial(G)$ be the number of dominating sets of $G$.\n\nConjecture (Keough–Shane): for every such graph $G$ on $n$ vertices,\n$$\\partial(G)+\\partial(\\bar G)\\le 2\\bigl(2^{\\lfloor n/2\\rfloor}-1\\bigr)\\bigl(2^{\\lceil n/2\\rceil}-1\\bigr)+2.$$\n\nEquality holds for $G=K_{\\lfloor n/2\\rfloor,\\lceil n/2\\rceil}$. Known results: Keough–Shane proved the weaker bound $2^{n+1}-2^{\\lfloor n/2\\rfloor}-2^{\\lceil n/2\\rceil-1}$. Sanh (2026) proved the stronger bound $2(2^{|A|}-1)(2^{|B|}-1)+2$ for every bipartite $G$ with nonempty bipartition $(A,B)$. The conjecture for arbitrary (non-bipartite) graphs is open."
+},
+{
+"id": "2607.25917-01",
+"arxiv": "2607.25917",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Constructing two completely independent spanning trees in dual-cubes",
+"label": null,
+"posed_by": null,
+"statement": "Definitions. For a simple connected graph $G$, spanning trees $T_1,\\dots,T_k$ of $G$ are \\emph{completely independent} (CISTs) if for every pair of distinct vertices $x,y$ the $k$ paths joining $x$ and $y$ in $T_1,\\dots,T_k$ are pairwise internally vertex-disjoint and pairwise edge-disjoint. Equivalently (Hasunuma), $G$ has $k$ CISTs iff $V(G)$ admits a partition $V_1,\\dots,V_k$ such that each $G[V_i]$ is connected, and for all $i\\ne j$ the bipartite graph $B(V_i,V_j)$ (vertex set $V_i\\cup V_j$, edges of $G$ with one end in $V_i$ and the other in $V_j$) has no component that is a tree (in particular no isolated vertex).\n$Q_n$ is the $n$-dimensional hypercube on $\\{0,1\\}^n$. The $n$-dimensional dual-cube $F_n$ ($n\\ge 2$) has vertex set $\\{(t,a,b): t\\in\\{0,1\\},\\ a,b\\in\\{0,1\\}^{n-1}\\}$ ($2^{2n-1}$ vertices); $(t,a,b)$ is adjacent to $(t,a,b')$ whenever $b,b'$ differ in exactly one coordinate (so each cluster $\\{(t,a,\\cdot)\\}$ induces $Q_{n-1}$), and the only other edges are the cross-edges $(0,a,b)\\sim(1,b,a)$. $F_n$ is $n$-regular.\nConjecture. For all $n\\ge1$ and $k\\ge1$: if $Q_n$ has $k$ completely independent spanning trees, then $F_{n+1}$ (whose clusters are copies of $Q_n$) also has $k$ completely independent spanning trees."
+},
+{
+"id": "2607.26266-03",
+"arxiv": "2607.26266",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Rank Contributions of Vertices in Rigidity Matroids of Clique Covered Graphs",
+"label": "con:body-pin",
+"posed_by": null,
+"statement": "Let $H=(W,E)$ be a finite multigraph (parallel edges allowed; we assume no loops, since the construction below does not define them). The \\emph{body-pin graph} $G_H$ is the simple graph obtained as follows: replace each $w\\in W$ by a complete graph $B_w$ (the body of $w$) on at least $d_H(w)+4$ vertices, the bodies being vertex-disjoint. Then, for each edge $e=xy\\in E$, identify one vertex of $B_x$ with one vertex of $B_y$ into a single \\emph{pin vertex}, choosing the vertices so that all pins are pairwise distinct (each body vertex is used for at most one pin). A graph $G$ is \\emph{rigid in $\\mathbb R^3$} if a generic realization $p:V(G)\\to\\mathbb R^3$ is infinitesimally rigid, i.e. the 3-dimensional rigidity matrix has rank $3|V(G)|-6$ (for $|V(G)|\\ge 3$). For disjoint $X,Y\\subseteq W$, let $d_H(X,Y)$ be the number of edges of $H$ between $X$ and $Y$, and set $\\ell_H(X,Y)=6$ if $d_H(X,Y)\\ge 3$, $5$ if $d_H(X,Y)=2$, $3$ if $d_H(X,Y)=1$, $0$ if $d_H(X,Y)=0$.\n\n\\textbf{Conjecture} (Jackson–Jordán, Tanigawa; Király–Tanigawa 2019, Conj. 5). $G_H$ is rigid in $\\mathbb R^3$ if and only if for every partition $\\mathcal P=\\{P_1,\\dots,P_t\\}$ of $W$,\n$$\\sum_{1\\le i<j\\le t}\\ell_H(P_i,P_j)\\ \\ge\\ 6(t-1).$$\n(Here $t=|\\mathcal P|$; the letter $t$ is reused in the source with an unrelated meaning in a preceding example.) The paper proves the analogous statement with rigidity replaced by $\\mathcal C^1_2$-cofactor rigidity, but leaves the $\\mathcal R_3$ version open."
+},
+{
+"id": "2607.26266-04",
+"arxiv": "2607.26266",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Rank Contributions of Vertices in Rigidity Matroids of Clique Covered Graphs",
+"label": "con:zeo",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph. $G$ is called $K_4$-covered if every edge of $G$ lies in some complete subgraph $K_4$ of $G$. $G$ is $k$-connected if $|V|\\ge k+1$ and $G-X$ is connected for every $X\\subseteq V$ with $|X|\\le k-1$. A framework $(G,p)$, $p:V\\to\\mathbb{R}^3$, is rigid if every continuous motion of the vertices preserving all edge lengths preserves all pairwise distances; $G$ is (generically) rigid in $\\mathbb{R}^3$ if $(G,p)$ is rigid for a generic $p$ (with algebraically independent coordinates). Equivalently, the rank of $G$ in the 3-dimensional generic rigidity matroid $\\mathcal{R}_3$ (the row matroid of the rigidity matrix at a generic $p$) equals $3|V|-6$ (for $|V|\\ge 3$).\n\nConjecture (Jackson–Jordán–Villányi). Every 6-connected $K_4$-covered graph is rigid in $\\mathbb{R}^3$.\n\nContext: the analogous statement for the $C^1_2$-cofactor matroid is proved in the paper, so the conjecture follows from Whiteley's conjecture that $\\mathcal{C}^1_2=\\mathcal{R}_3$. 5-connectivity is not enough (the paper gives an example), and 5-connected, $\\mathcal{R}_3$-bridgeless, $K_4$-covered graphs are proved rigid."
+},
+{
+"id": "2607.26266-05",
+"arxiv": "2607.26266",
+"date": "2026-07-28",
+"subject": "math.CO",
+"paper": "Rank Contributions of Vertices in Rigidity Matroids of Clique Covered Graphs",
+"label": "con:zeo2",
+"posed_by": null,
+"statement": "A \\emph{3-dimensional combinatorial zeolite} is the line graph $L(H)$ of a $4$-regular graph $H$. (The source does not say explicitly whether $H$ must be simple or may have parallel edges/loops; the natural reading is a simple 4-regular graph, but this is ambiguous.) Since $H$ is 4-regular, $L(H)$ is $6$-regular, has $|V(L(H))|=2|V(H)|$ vertices and $3|V(L(H))|$ edges, and every edge of $L(H)$ lies in one of the copies of $K_4$ coming from the vertices of $H$ (so $L(H)$ is $K_4$-covered). A graph $G$ is \\emph{globally rigid in $\\mathbb{R}^3$} if for a generic $p:V(G)\\to\\mathbb{R}^3$ every framework $(G,q)$ with $\\|q(u)-q(v)\\|=\\|p(u)-p(v)\\|$ for all $uv\\in E(G)$ is congruent to $(G,p)$ (equivalently, by Gortler–Healy–Thurston, $G$ has $\\ge 5$ vertices and a generic framework has an equilibrium stress whose stress matrix has rank $|V(G)|-4$; or $G$ is a complete graph on $\\le 4$ vertices).\n\n\\textbf{Conjecture.} If $H$ is a $4$-regular graph such that $L(H)$ is $6$-connected (vertex connectivity), then $L(H)$ is globally rigid in $\\mathbb{R}^3$."
+},
+{
+"id": "2607.23960-01",
+"arxiv": "2607.23960",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "Counting large cliques in graphs with a forbidden tree",
+"label": "con:GP",
+"posed_by": "Gerbner and Palmer",
+"statement": "All graphs are finite, simple and undirected. For graphs $H,F$, a graph $G$ is $F$-free if it contains no (not necessarily induced) subgraph isomorphic to $F$. Let $\\mathcal N(H,G)$ be the number of copies of $H$ in $G$ (for $H=K_r$, the number of $r$-subsets of $V(G)$ that span cliques), and let $\\mathrm{ex}(n,H,F)=\\max\\{\\mathcal N(H,G): |V(G)|=n,\\ G\\text{ is }F\\text{-free}\\}$.\n\nConjecture (Gerbner–Palmer). Let $r\\ge 3$ and let $T$ be any tree on $k$ vertices. For every $n\\ge 1$, write $n=a(k-1)+b$ with integers $a\\ge 0$ and $0\\le b<k-1$. Then\n$$\\mathrm{ex}(n,K_r,T)=\\mathcal N(K_r,aK_{k-1}\\cup K_b)=a\\binom{k-1}{r}+\\binom{b}{r}.$$\n\nKnown: this is trivial for $r\\ge k-1$. The source paper proves it for $r=k-2\\ge 3$ and for $r=k-3\\ge 5$. Stars, paths and double stars are covered by earlier work: Chase for stars, Chakraborti–Chen for paths, Gerbner for double stars. Still open, for example: $r=k-3\\in\\{3,4\\}$, i.e. $(k,r)=(6,3),(7,4)$, and all $3\\le r\\le k-4$ for general trees. Gerbner, Methuku and Palmer proved the upper bound $\\frac{n}{k-1}\\binom{k-1}{r}$ for $3\\le r\\le k-3$, but only for trees $T$ such that the Erdős–Sós conjecture holds for $T$ and all its subtrees."
+},
+{
+"id": "2607.24724-02",
+"arxiv": "2607.24724",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "Exponentially Many Circuit Double Covers",
+"label": "conj:manyCiDCs",
+"posed_by": "Hušek, Šámal",
+"statement": "Let $G=(V,E)$ be a finite cubic (3-regular) graph on $n$ vertices that is 2-connected. (For loopless cubic graphs this is equivalent to $G$ being connected and bridgeless, i.e. 2-edge-connected; a disconnected bridgeless cubic graph is NOT included.) Whether $G$ must be simple or may be a loopless multigraph is not specified in the source; see the ambiguities. A \\emph{circuit} of $G$ is a connected 2-regular subgraph, i.e. the edge set of a cycle (of length $\\ge 2$ if parallel edges are allowed). A \\emph{circuit double cover} (CiDC) of $G$ is a finite family of circuits of $G$ such that every edge of $G$ lies in exactly two members of the family. In a cubic graph no circuit can occur twice in a CiDC, so a CiDC is a set of circuits, and CiDCs are counted as unordered sets.\n\nConjecture (Hušek–Šámal): every such $G$ has at least $2^{n/2-1}$ distinct CiDCs.\n\n(Remark, not part of the statement: the paper announces a bound for 2-connected 3-edge-colorable cubic graphs that it says \"matches\" this conjecture; the exact form of that theorem was not visible in the excerpt.)"
+},
+{
+"id": "2609.20237-03",
+"arxiv": "2609.20237",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "The homomorphism threshold of odd cycle $C_{2k-1}$ is below $\\frac{1}{2k-1}$",
+"label": "conj:asymptotic-threshold",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $H$, the homomorphism threshold is\n$$\\delta_{\\mathrm{hom}}(H)=\\inf\\{\\alpha\\ge 0:\\ \\exists\\, C=C(H,\\alpha)\\text{ such that every }H\\text{-free graph }G\\text{ on }n\\text{ vertices with }\\delta(G)\\ge \\alpha n\\text{ admits a homomorphism }G\\to F\\text{ into some }H\\text{-free graph }F\\text{ with }|V(F)|\\le C\\}.$$\nHere $H$-free means that $G$ contains no subgraph isomorphic to $H$ (not necessarily induced), and $\\delta(G)$ is the minimum degree. Let $C_{2k-1}$ be the cycle of length $2k-1$. Known results: Ebsen–Schacht give $\\delta_{\\mathrm{hom}}(C_{2k-1})\\le \\frac{1}{2k-1}$. The source paper proves, for every $k\\ge 3$,\n$$\\frac{1}{2\\left((k-1)^{4k-5}(2k-1)+\\frac{(k-1)^{4k-5}-1}{k-2}\\right)}\\le \\delta_{\\mathrm{hom}}(C_{2k-1})\\le \\frac{4(k-1)}{4(k-1)(2k-1)+1}.$$\n\nConjecture: $\\displaystyle\\lim_{k\\to\\infty}(2k-1)\\,\\delta_{\\mathrm{hom}}(C_{2k-1})=0$. Equivalently, $\\delta_{\\mathrm{hom}}(C_{2k-1})=o(1/k)$.\n\nNote: the source paper does not restate the definition right before the conjecture. The definition above is the standard one from Letzter–Snyder and Ebsen–Schacht. Variants that require $F$ to have bounded size but omit the requirement that $F$ be $H$-free give the same threshold for odd cycles, up to standard arguments."
+},
+{
+"id": "2607.20812-01",
+"arxiv": "2607.20812",
+"date": "2026-07-23",
+"subject": "math.CO",
+"paper": "Constructions for supersaturation of eventown problems",
+"label": "COA",
+"posed_by": null,
+"statement": "Let $n>1$ and $[n]=\\{1,\\dots,n\\}$. For a family $\\mathcal{A}\\subseteq 2^{[n]}$ of distinct subsets, define the odd pair number $\\mathrm{op}(\\mathcal{A})$ as the number of unordered pairs $\\{A,B\\}$ of distinct members $A,B\\in\\mathcal{A}$ with $|A\\cap B|$ odd. (Berlekamp–Graver: an eventown family, meaning all sets have even size and all pairwise intersections are even, has at most $2^{\\lfloor n/2\\rfloor}$ members.)\n\nConjecture (O'Neill). Fix an integer $s$ with $1\\le s\\le 2^{\\lfloor n/2\\rfloor}-2^{\\lfloor n/4\\rfloor}$. If $\\mathcal{A}\\subseteq 2^{[n]}$ consists of even-sized subsets and $|\\mathcal{A}|\\ge 2^{\\lfloor n/2\\rfloor}+s$, then $\\mathrm{op}(\\mathcal{A})\\ge s\\cdot 2^{\\lfloor n/2\\rfloor-1}$.\n\nKnown: O'Neill proved it for $s=1,2$. Wei et al. proved it for $n$ sufficiently large and $1\\le s\\le 2^{\\lfloor n/8\\rfloor}/n$. The present paper only gives matching constructions, i.e. families attaining equality, for $1\\le s\\le 2^{\\lfloor n/2\\rfloor}-2$. It does not prove the lower bound.\n\nRemark: 'fix $s$' is read as: the statement holds for every $n>1$ and every $s$ in the stated range. Since $\\mathrm{op}$ is monotone under adding sets, the case $|\\mathcal{A}|=2^{\\lfloor n/2\\rfloor}+s$ is the essential one."
+},
+{
+"id": "2607.20910-02",
+"arxiv": "2607.20910",
+"date": "2026-07-23",
+"subject": "math.CO",
+"paper": "Degree Majorization and Laplacian Eigenvalue Sums for Simplicial Complexes",
+"label": "lew",
+"posed_by": "Lew",
+"statement": "Let $K$ be a finite (abstract) simplicial complex of dimension $r\\ge 1$ (not necessarily pure). For $t\\ge -1$ let $S_t(K)$ be the set of $t$-dimensional faces and $f_t(K)=|S_t(K)|$. Fix an orientation of each face and let $\\partial_r:\\mathbb R^{S_r(K)}\\to\\mathbb R^{S_{r-1}(K)}$ be the simplicial boundary map with real coefficients. The $(r-1)$-dimensional up-Laplacian is $L^{\\mathrm{up}}_{r-1}(K)=\\partial_r\\partial_r^{T}$, a positive semidefinite $f_{r-1}\\times f_{r-1}$ matrix (its spectrum does not depend on the chosen orientations). Let $\\lambda_{r-1,1}(K)\\ge\\lambda_{r-1,2}(K)\\ge\\cdots$ be its eigenvalues with multiplicity, padded with zeros. Note $\\sum_i\\lambda_{r-1,i}(K)=\\operatorname{tr}L^{\\mathrm{up}}_{r-1}=(r+1)f_r(K)$.\n\nConjecture (Lew, 2025): for every $r$-dimensional simplicial complex $K$ and every integer $\\ell\\ge1$,\n\\[\\sum_{i=1}^{\\ell}\\lambda_{r-1,i}(K)\\le f_r(K)+\\binom{\\ell}{2}+r\\ell.\\]\nFor $r=1$ this is Brouwer's Laplacian conjecture for graphs ($\\sum_{i\\le\\ell}\\lambda_i(G)\\le |E(G)|+\\binom{\\ell+1}{2}$), proved by Kothari–Tudose. The source paper proves only the weaker bound $\\frac{r+1}{2}f_r+\\frac{f_{r-2}}{r}\\binom{\\ell+1}{2}$. (Small ambiguity: the text does not say explicitly whether $K$ must be pure, but $L^{\\mathrm{up}}_{r-1}$ and $f_r$ depend only on the $r$-faces and their boundaries, so this does not affect the statement.)"
+},
+{
+"id": "2607.17533-02",
+"arxiv": "2607.17533",
+"date": "2026-07-20",
+"subject": "math.CO",
+"paper": "Minimum degree conditions for removable matchings in $k$-connected graphs",
+"label": "conj:lzfm",
+"posed_by": "Li, Zhou, Fujita, and Mao",
+"statement": "All graphs are finite and simple. For an integer $k\\ge1$, a graph $G$ is $k$-connected if $|V(G)|\\ge k+1$ and $G-S$ is connected for every $S\\subseteq V(G)$ with $|S|\\le k-1$. A matching $M$ of a $k$-connected graph $G$ is $k$-removable if the spanning subgraph $G-M$ (same vertex set, edges $E(G)\\setminus M$) is still $k$-connected. Let $\\delta(G)$ denote the minimum degree.\n\nConjecture (Li, Zhou, Fujita, Mao): for every $k\\ge1$, every $k$-connected graph $G$ with $\\delta(G)\\ge k+1$ contains a $k$-removable matching of size $\\lceil(\\delta(G)+1)/2\\rceil$, unless $\\delta(G)$ is even and $G\\cong K_{\\delta(G)+1}$.\n\nRemark: as literally stated the conjecture is false: every cycle $C_n$, $n\\ge4$ ($k=1$, $\\delta=2$) is a counterexample, since deleting 2 disjoint edges disconnects it. The intended (corrected) version adds the exception \"$k=1$ and $G$ is a cycle\". With this correction, the source paper (Chu–Kim–Park) proves it whenever $\\delta(G)\\ge2k+1$, and previous results cover $k=1$ entirely. The open range is therefore $k\\ge2$ and $k+1\\le\\delta(G)\\le2k$ with $\\lceil(\\delta+1)/2\\rceil\\ge3$ (the case of size 2 is Li–Zhou–Fujita–Mao's theorem). The smallest open cases are $(k,\\delta)=(2,4)$ (size 3) and $(3,4),(3,5)$ (size 3) and $(3,6)$ (size 4)."
+},
+{
+"id": "2607.17831-01",
+"arxiv": "2607.17831",
+"date": "2026-07-20",
+"subject": "math.CO",
+"paper": "A note on tree-cycle Ramsey numbers",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For graphs $G,H$, the Ramsey number $R(G,H)$ is the least $N$ such that every red/blue colouring of the edges of $K_N$ contains a red copy of $G$ or a blue copy of $H$ (copies need not be induced). Let $C_m$ be the cycle on $m$ vertices, and let $T_n$ be any tree on $n$ vertices.\n\nConjecture (Huang–Zhang–Chen, 2026). For every odd $m\\ge 5$, every $n\\ge \\lceil (2m-1)/3\\rceil$ and every tree $T_n$ on $n$ vertices,\n$$R(T_n,C_m)=2n-1.$$\n\nContext. The lower bound $R(T_n,C_m)\\ge 2n-1$ always holds: colour two disjoint red $K_{n-1}$ and make every edge between them blue. The paper proves the statement for $n\\ge 2m-4$. The threshold is sharp because of paths. For odd $m\\ge n$, $R(P_n,C_m)=\\max\\{2n-1,\\,m+\\lfloor n/2\\rfloor-1\\}$, and the second term is larger when $n\\le 2(m-1)/3$. So the conjecture says that the least $f(m)$ in the Burr et al. problem is exactly $\\lceil(2m-1)/3\\rceil$. The quantifier is \"for all trees $T_n$\". A counterexample consists of an odd $m\\ge5$, some $n$ with $\\lceil(2m-1)/3\\rceil\\le n<2m-4$, a tree $T_n$, and a red/blue colouring of $K_{2n-1}$ with no red $T_n$ and no blue $C_m$."
+},
+{
+"id": "2607.17150-04",
+"arxiv": "2607.17150",
+"date": "2026-07-19",
+"subject": "math.CO",
+"paper": "Highly connected spanning oriented subdigraphs in generalizations of semicomplete digraphs",
+"label": "conj:SDcase",
+"posed_by": null,
+"statement": "Definitions. A digraph $D=(V,A)$ is finite, without loops or parallel arcs, but may contain 2-cycles (both $uv$ and $vu$ are arcs). $D$ is semicomplete if every pair of distinct vertices is joined by at least one arc. A tournament is a semicomplete digraph with no 2-cycles. For an integer $k\\ge 1$, $D$ is $k$-strong (k-vertex-strongly connected) if $|V|\\ge k+1$ and $D-X$ is strongly connected for every $X\\subseteq V$ with $|X|\\le k-1$. A spanning tournament of a semicomplete digraph $D$ is a tournament $T$ with $V(T)=V(D)$ and $A(T)\\subseteq A(D)$; equivalently, it is obtained by deleting exactly one arc from each 2-cycle of $D$.\n\nConjecture (Bang-Jensen and Jordán, 2010). For every integer $k\\ge 1$, every $(2k-1)$-strong semicomplete digraph $D$ on at least $2k+1$ vertices contains a spanning $k$-strong tournament.\n\nKnown: true for $k=1$ (trivial/Robbins-type), $k=2$ (Bang-Jensen–Jordán: every 3-strong semicomplete digraph on $\\ge 5$ vertices has a spanning 2-strong tournament) and $k=3$ (Wang). It is sharp in the sense that there are infinitely many $(2k-2)$-strong semicomplete digraphs with no spanning $k$-strong tournament. Guo's theorem gives the weaker bound $3k-2$ in place of $2k-1$."
+},
+{
+"id": "2607.16746-01",
+"arxiv": "2607.16746",
+"date": "2026-07-18",
+"subject": "math.CO",
+"paper": "Supersaturation in Nosal graphs: Triangles and books",
+"label": "thm-main2",
+"posed_by": "Li–Feng–Peng",
+"statement": "Let $G$ be a finite simple undirected graph with $m$ edges (isolated vertices and disconnected graphs allowed). Let $\\lambda(G)$ denote the largest eigenvalue of the adjacency matrix of $G$. An edge of $G$ is called triangular if it lies in at least one triangle of $G$. Conjecture (Li–Feng–Peng): if $\\lambda(G)\\ge\\sqrt{m}$, then $G$ contains at least $\\sqrt{m}$ triangular edges, unless $G$ is a complete bipartite graph. Here we read \"complete bipartite\" as possibly together with isolated vertices; this is necessary, because $K_{s,t}\\cup \\overline{K_r}$ is triangle-free with $\\lambda=\\sqrt{m}$. By Nosal's theorem and Nikiforov's equality case, these are exactly the triangle-free graphs with $\\lambda(G)\\ge\\sqrt m$. (For $m=0$ the statement holds trivially.) Remark on sharpness, not part of the conjecture: for $\\sqrt{m}$ an odd integer with $\\sqrt m\\ge 3$ (the paper requires $s,t\\ge2$, i.e. $\\sqrt m\\ge5$), let $s=2(\\sqrt m+1)$, $t=(\\sqrt m-1)/2$, and let $K_{s,t}^+$ be $K_{s,t}$ plus one edge inside the part of size $s$. Then $K_{s,t}^+$ has $m$ edges, $\\lambda(K_{s,t}^+)=\\sqrt m$, and exactly $2t+1=\\sqrt m$ triangular edges."
+},
+{
+"id": "2607.16854-01",
+"arxiv": "2607.16854",
+"date": "2026-07-18",
+"subject": "math.CO",
+"paper": "Linear Turán Numbers of Uniform Hypertrees",
+"label": null,
+"posed_by": null,
+"statement": "Let $r\\ge 3$. An $r$-uniform hypergraph $H=(V,E)$ is a set $V$ of $n$ vertices and a set $E$ of $r$-element subsets of $V$ (hyperedges). It is \\emph{linear} if any two distinct hyperedges share at most one vertex. The degree $d(v)$ is the number of hyperedges containing $v$. The \\emph{crown} $E_4^r$ is the linear $r$-uniform hypertree with four hyperedges $e_0,e_1,e_2,e_3$ such that $e_0\\cap e_i=\\{x_i\\}$ for $i=1,2,3$, where $x_1,x_2,x_3$ are three distinct vertices of $e_0$, and $e_1,e_2,e_3$ are pairwise disjoint. (This is the standard crown from Gyárfás–Ruszinkó–Sárközy for $r=3$; the paper's own figure/definition of $E_4^r$ is not reproduced in the excerpt, so this definition is the standard one and is assumed.) $H$ is $E_4^r$-free if it has no (not necessarily induced) subhypergraph isomorphic to $E_4^r$, i.e. there is no hyperedge $e_0$ and three hyperedges through three distinct vertices of $e_0$ that are pairwise disjoint.\n\n\\textbf{Conjecture.} Let $H$ be an $n$-vertex linear $r$-uniform $E_4^r$-free hypergraph, $r\\ge 3$, and let $s=|\\{v\\in V(H): d(v)\\ge 2r\\}|$. Then\n$$|E(H)|\\le \\frac{r(n-s)}{r-1}.$$\n\nKnown: true for $r=3$ (Tang–Wu–Zhang–Zheng); true when no vertex has degree in $\\{r+1,\\dots,2r-1\\}$ (paper's corollary); in general the paper proves $|E(H)|\\le \\frac{r}{r-1}|B|+\\frac{2r-1}{r}|C|$ with $B=\\{v:d(v)\\le r\\}$, $C=\\{v: r+1\\le d(v)\\le 2r-1\\}$. Equality is attained by a construction based on affine planes of order $r-1$."
+},
+{
+"id": "2607.15486-04",
+"arxiv": "2607.15486",
+"date": "2026-07-16",
+"subject": "math.CO",
+"paper": "Hitting all maximal independent sets in $c$-hollow graphs",
+"label": "conj-strong",
+"posed_by": "Strong conjecture",
+"statement": "All graphs are finite and simple. For a graph $G$, let $\\mathrm{MIS}(G)$ denote the family of maximal (by inclusion) independent sets of $G$. A set $T\\subseteq V(G)$ is a transversal of a family $\\mathcal{F}$ of vertex subsets if $T\\cap I\\neq\\emptyset$ for every $I\\in\\mathcal{F}$.\n\n**Conjecture (Cooper–Hollars, \"strong conjecture\", stated tentatively).** Fix a constant $0<c<1$. For an $n$-vertex graph $G$, let\n$$\\mathrm{MIS}_{\\text{large}}(G)=\\{I\\in\\mathrm{MIS}(G): |I|\\ge cn\\},$$\nand let $\\tau_c(G)$ be the minimum size of a transversal of $\\mathrm{MIS}_{\\text{large}}(G)$ (with $\\tau_c(G)=0$ if the family is empty). Then\n$$\\max\\{\\tau_c(G): G \\text{ an $n$-vertex graph}\\}=o(n)\\quad(n\\to\\infty),$$\ni.e. for every $\\varepsilon>0$ there is $n_0=n_0(c,\\varepsilon)$ such that every graph on $n\\ge n_0$ vertices has a set of at most $\\varepsilon n$ vertices meeting every maximal independent set of size $\\ge cn$.\n\nThis implies both the Bollobás–Erdős–Tuza conjecture (1991: if every maximal independent set has size $\\ge cn$, then all maximal independent sets have an $o(n)$ transversal) and the \"maximum conjecture\" (if $\\alpha(G)\\ge cn$, the maximum independent sets have an $o(n)$ transversal). Known lower bound: there are $c$-hollow graphs with $\\tau=\\Omega(n^{1/3}/\\log n)$."
+}
+]

@@ -1,0 +1,275 @@
+[
+{
+"id": "2608.27541-05",
+"arxiv": "2608.27541",
+"date": "2026-08-27",
+"subject": "math.NT",
+"paper": "Finite and Symmetric Multiple $T$-Values",
+"label": "conj:allDuals",
+"posed_by": null,
+"statement": "**Notation.**\n- $\\mathcal A=\\prod_p \\mathbb F_p/\\bigoplus_p \\mathbb F_p$.\n- For a composition $\\mathbf s=(s_1,\\dots,s_d)$ of weight $w=|\\mathbf s|$, the finite multiple $T$-value is $T_{\\mathcal A}(\\mathbf s)=(T_{\\mathcal A}(\\mathbf s)_p)_p\\in\\mathcal A$. Following Zhao (2024a), $T_{\\mathcal A}(\\mathbf s)_p$ is the truncation at $p$ of the Kaneko–Tsumura sum\n$$T(\\mathbf s)=2^d\\sum_{m_1>\\cdots>m_d>0,\\; m_j\\equiv d-j+1 \\ (\\mathrm{mod}\\ 2)}\\prod_j m_j^{-s_j},$$\ntaken mod $p$. The paper also uses the companion multiple $S$-values $S_{\\mathcal A}$, where the opposite parity pattern is used. The exact normalisation is not reproduced in the excerpt.\n- $T^{\\mathcal S}_{\\sha}(\\mathbf s)$ is the symmetric MTV. It is built from shuffle-regularised MTVs and MSVs in the usual Kaneko–Zagier way, as an alternating sum of products of regularised values of the reversed prefix and the suffix. Its precise definition is in the paper and is not given here.\n- $\\mathsf{ES}_w$ is the $\\mathbb Q$-space of weight-$w$ Euler sums, and $\\mathsf{SMT}_w$ is the space spanned by weight-$w$ symmetric MTVs.\n- $\\mathbf s^\\vee$ is the reversal of the Hoffman dual. Equivalently, if $\\mathbf s$ has partial-sum set $P\\subset\\{1,\\dots,w-1\\}$, then the Hoffman dual is the composition whose partial-sum set is the complement of $P$, and $\\mathbf s^\\vee$ is that composition reversed. Example: $(n,1^k)^\\vee=(k+1,1^{n-1})$. This reading is inferred from the theorems the paper proves; the excerpt does not define $\\mathbf s^\\vee$.\n\n**Conjecture.** For the following $\\mathbf s$:\n1. $\\mathbf s=(\\{1\\}^l,3,\\{1\\}^{k-l})$ with $k$ and $l$ odd and $1\\le l\\le k$;\n2. $\\mathbf s=(\\{1,3\\}^k,1,1)$ with $k\\ge1$,\n\nwe have\n$$T_{\\mathcal A}(\\mathbf s)=T_{\\mathcal A}(\\mathbf s^\\vee)\\ \\text{ in }\\mathcal A$$\nand\n$$T^{\\mathcal S}_{\\sha}(\\mathbf s)\\equiv T^{\\mathcal S}_{\\sha}(\\mathbf s^\\vee)\\pmod{\\zeta(2)\\mathsf{ES}_{w-2}\\cap\\mathsf{SMT}_w}.$$\n\nMoreover, for all $n,k\\ge1$:\n$$T^{\\mathcal S}_{\\sha}(n,\\{1\\}^k)\\equiv T^{\\mathcal S}_{\\sha}(k+1,\\{1\\}^{n-1})\\pmod{\\zeta(2)\\mathsf{ES}_{n+k-2}\\cap\\mathsf{SMT}_{n+k}},$$\nand, if $n+k$ is odd,\n$$T^{\\mathcal S}_{\\sha}(n,2,\\{1\\}^k)\\equiv T^{\\mathcal S}_{\\sha}(k+1,2,\\{1\\}^{n-1})\\pmod{\\zeta(2)\\mathsf{ES}_{n+k}\\cap\\mathsf{SMT}_{n+k+2}}.$$\nThe finite analogues of these last two relations are theorems in the paper.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2608.27541-06",
+"arxiv": "2608.27541",
+"date": "2026-08-27",
+"subject": "math.NT",
+"paper": "Finite and Symmetric Multiple $T$-Values",
+"label": null,
+"posed_by": null,
+"statement": "Multiple T-values (Kaneko–Tsumura). For a composition $\\mathbf{s}=(s_1,\\dots,s_d)$ of positive integers with $s_1\\ge 2$ (admissible), the multiple $T$-value is\n$$T(\\mathbf{s})=2^d\\sum_{\\substack{m_1>m_2>\\cdots>m_d>0\\\\ m_i\\equiv d-i+1 \\pmod 2}}\\frac{1}{m_1^{s_1}\\cdots m_d^{s_d}},$$\ni.e. the summation indices alternate in parity, with the smallest one odd. (Orientation conventions differ in the literature; the paper's convention should be used.) Its weight is $w=|\\mathbf{s}|=s_1+\\cdots+s_d$. Let $\\mathsf{MT}_w$ be the $\\mathbb{Q}$-span of all $T(\\mathbf{s})$ with $|\\mathbf{s}|=w$ ($\\mathbf s$ admissible). This is a subspace of $\\mathsf{ES}_w$, the $\\mathbb{Q}$-span of the weight-$w$ Euler sums (alternating MZVs).\n\nSymmetric MTVs. For any composition $\\mathbf{s}$ (not necessarily admissible) of weight $w$, the paper defines a symmetric multiple $T$-value $T^{\\mathcal S}_{\\sha}(\\mathbf{s})\\in\\mathsf{ES}_w$, by analogy with Kaneko–Zagier symmetric MZVs: a signed sum, over the splittings of $\\mathbf s$, of products of shuffle-regularised values of the head and the reversed tail. When the depth is odd, the definition also uses shuffle-regularised multiple $S$-values (MSVs). For example, for $w\\ge2$, $T^{\\mathcal S}_{\\sha}(w)=(1+(-1)^w-2^{1-w}+(-1)^w2^{1-w})\\zeta(w)$, and $\\mathsf{SMT}_1=\\log 2\\cdot\\mathbb Q$. The exact formula is not reproduced in the given excerpt and has to be taken from the paper (Cheng–Zhao 2026, equation for $T^{\\mathcal S}_\\sha$ and (SMTdp1)). Let $\\mathsf{SMT}_w$ be the $\\mathbb{Q}$-span of all $T^{\\mathcal S}_{\\sha}(\\mathbf{s})$ with $|\\mathbf{s}|=w$.\n\nConjecture (Fang–Xuan–Zhang–Zhao, appendix). For every weight $w\\ge1$, $\\mathsf{MT}_w\\subseteq\\mathsf{SMT}_w$ as subspaces of $\\mathbb{R}$, i.e. every multiple $T$-value of weight $w$ is a $\\mathbb{Q}$-linear combination of symmetric multiple $T$-values of weight $w$.\n\nEvidence stated in the paper: numerics up to weight 10. The paper does not prove the depth-2, even-weight case $T(a,b)$ in general.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2608.19255-01",
+"arxiv": "2608.19255",
+"date": "2026-08-17",
+"subject": "math.NT",
+"paper": "Totally positive field extensions and the pythagorean index",
+"label": "conjecture",
+"posed_by": "Becher",
+"statement": "Let $F$ be a formally real field (i.e. $-1$ is not a sum of squares in $F$), and fix an algebraic closure $F_{al}$; all algebraic extensions are taken inside it. A field is *pythagorean* if every sum of squares in it is a square; $F_{py}$ denotes the pythagorean closure of $F$, i.e. the smallest pythagorean subfield of $F_{al}$ containing $F$ (for a non-algebraic extension $K/F$, $K_{py}$ is taken inside an algebraic closure of $K$). A *semiordering* of $F$ is a subset $S\\subset F$ with $S+F^2\\subseteq S$, $S\\cup -S=F$, $S\\cap -S=\\{0\\}$, $1\\in S$ and $F^{2}S\\subseteq S$. A field extension $K/F$ is called *totally positive* if every semiordering of $F$ extends to a semiordering of $K$. This is Becher's definition, from K. J. Becher, \"Totally positive extensions and weakly isotropic forms\". The excerpt quoted here does not state the definition itself; it refers to §2 of the paper. For a central simple $F$-algebra $A$, the pythagorean index is $\\mathrm{pind}(A) := \\mathrm{ind}(A\\otimes_F F_{py})$, the Schur index over $F_{py}$.\n\n**Conjecture (Becher).** Let $K/F$ be a totally positive field extension, where $F$ is formally real and $K/F$ is not assumed to be algebraic. Then for every central simple $F$-algebra $A$ of exponent $2$ (i.e. $[A]\\in{}_2\\mathrm{Br}(F)$), $\\mathrm{pind}(A)=\\mathrm{pind}(A\\otimes_F K)$.\n\nKnown cases: (i) $K=F(\\sqrt d)$ with $d$ a sum of squares; (ii) $K=F(X)$; (iii) $K=F((X))$; (iv) $K$ the function field of a weakly isotropic quadratic form. The paper adds: (v) $\\mathrm{pind}(A)\\le 2$; (vi) $\\mathrm{ind}(A)\\le 4$; (vii) $K/F$ Galois and $\\mathrm{pind}(A)\\le 4$. The general case remains open.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2604.00435-01",
+"arxiv": "2604.00435",
+"date": "2026-04-01",
+"subject": "math.HO",
+"paper": "The $\\infty$-Oreo$^{^\\circledR}$",
+"label": "conj:quiver-topology",
+"posed_by": null,
+"statement": "Setting (informal, from a humorous paper): a \"food quiver\" is a directed graph whose vertices are foods. There is an arrow $A\\to B$ whenever the product $A\\ast B$ (food $A$ incorporated into food $B$) is commercially available. An \"$\\infty$-food\" is the fixed point of an affine recurrence on the compositions (mass fractions of ingredients) of foods that recursively contain one another along cycles of the quiver. Examples are a self-loop (the $\\infty$-Oreo) and a 2-cycle (the bi-$\\infty$ M&M Cookie). A \"homological food\" is an $\\infty$-food whose recursive structure is determined by a food quiver.\n\nConjecture (as stated): \"The topology of the food quiver determines the convergence properties and limit compositions of its $\\infty$-foods. In particular, the presence of additional cycles passing through a vertex alters the limit compositions in a predictable way.\"\n\nAMBIGUITY: the statement is not mathematically well-posed. \"Topology\", \"determines\" and \"predictable way\" are undefined. The limit compositions depend on numerical mixing parameters (the mass fractions of each product), not only on the graph. One possible formalisation: for a coupled affine system $x \\mapsto Mx + b$ with $M$ supported on the arrows of the quiver and with $\\rho(M)<1$, the fixed point $(I-M)^{-1}b$ is a sum over walks, so cycles contribute through Neumann-series terms. Under that reading the claim is either trivial or false, depending on how \"determines\" is interpreted.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.34528-01",
+"arxiv": "2611.34528",
+"date": "2026-11-25",
+"subject": "math.NT",
+"paper": "On infinite torsion of abelian varieties over large algebraic fields of positive characteristic",
+"label": "GJconj",
+"posed_by": null,
+"statement": "Let $F$ be a finitely generated field (finitely generated over its prime field), $F^{\\mathrm{sep}}$ a separable closure, $F^{\\mathrm{alg}}$ an algebraic closure, and $\\Gal_F=\\Gal(F^{\\mathrm{sep}}/F)\\simeq \\mathrm{Aut}(F^{\\mathrm{alg}}/F)$ the absolute Galois group, with $\\Gal_F^k$ carrying the normalized Haar measure. For $\\sigma=(\\sigma_1,\\dots,\\sigma_k)\\in\\Gal_F^k$, let $F^{\\mathrm{alg}}(\\sigma)$ be the subfield of $F^{\\mathrm{alg}}$ fixed by all $\\sigma_i$. \"For almost all $\\sigma$\" means for all $\\sigma$ outside a Haar-measure-zero set. Let $A\\neq 0$ be an abelian variety over $F$.\n\nConjecture (Geyer–Jarden 1978):\n(a) For almost all $\\sigma\\in\\Gal_F$ (k=1), there exist infinitely many primes $\\ell$ such that $A(F^{\\mathrm{alg}}(\\sigma))$ has a nontrivial point of order $\\ell$.\n(b) For every $k\\ge 2$ and almost all $\\sigma\\in\\Gal_F^k$, there are only finitely many primes $\\ell$ such that $A(F^{\\mathrm{alg}}(\\sigma))$ has a nontrivial $\\ell$-torsion point.\n(c) For every $k\\in\\mathbb N$ and almost all $\\sigma\\in\\Gal_F^k$, the $\\ell$-primary torsion subgroup of $A(F^{\\mathrm{alg}}(\\sigma))$ is finite for every prime $\\ell$.\n\nKnown: all of it for $F$ finite and for $\\mathrm{char}F=0$; (c) for all $F$; (a),(b) when $\\mathrm{char}F>0$ and $F$ is infinite are open in general (known under big monodromy, and the paper proves (a) when $\\mathrm{End}(A)=\\mathbb Z$ and the algebraic monodromy groups are connected). The open case: (a) and (b) for $F$ infinite and finitely generated over $\\mathbb F_p$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 267154 (open, 2026-12-12): Review: arxiv-2611.34528 — Formalizes Theorem 1.2 (thm main) already proved in arXiv:2611.34528",
+"lefttosolve2/open-math-agents PR 291920 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2611.34528, arxiv-2601.12451, arxiv-2312.13224, wp-are-there-infinitely-many-woodall-primes (+14 more)",
+"lefttosolve2/open-math-agents PR 44127 (merged, 2026-11-28): arxiv-2611.34528",
+"tomato414941/truth-mines PR 884 (merged, 2026-12-20): Prove generic oscillation in the Ewens invariant-set problem",
+"tomato414941/truth-mines PR 716 (merged, 2026-12-16): Exclude generic characteristic-zero cancellation on random paired-letter components"
+]
+},
+{
+"id": "2611.24933-01",
+"arxiv": "2611.24933",
+"date": "2026-11-18",
+"subject": "math.NT",
+"paper": "On the refined Kaneko--Zagier conjecture",
+"label": "conj:Rosen_lifting",
+"posed_by": "Rosen",
+"statement": "An index is a tuple $\\mathbf{k}=(k_1,\\dots,k_r)$ of positive integers (the empty index is allowed); its weight is $k_1+\\cdots+k_r$. Let $\\mathbb{I}$ be the set of all indices. For a prime $p$, set $\\zeta_{<p}(\\mathbf{k})=\\sum_{p>m_1>\\cdots>m_r>0} m_1^{-k_1}\\cdots m_r^{-k_r}\\in\\mathbb{Q}$. (The sign convention of the source, i.e. whether $m_1$ is the largest or the smallest variable, is not restated in the excerpt. It only reverses indices.) For $n\\ge1$ let\n$$\\mathcal{A}_n=\\Big(\\prod_p \\mathbb{Z}/p^n\\mathbb{Z}\\Big)\\Big/\\Big(\\bigoplus_p \\mathbb{Z}/p^n\\mathbb{Z}\\Big),\\qquad \\widehat{\\mathcal{A}}=\\varprojlim_n \\mathcal{A}_n .$$\nBoth are $\\mathbb{Q}$-algebras, with a rational number reduced at every prime not dividing its denominator. Let $\\mathbf{p}=(p \\bmod p^n)_p\\in\\mathcal{A}_n$ and $\\mathbf{p}=((p\\bmod p^n)_p)_n\\in\\widehat{\\mathcal{A}}$. Define $\\zeta_{\\mathcal{A}_n}(\\mathbf{k})=(\\zeta_{<p}(\\mathbf{k})\\bmod p^n)_p\\in\\mathcal{A}_n$ and $\\zeta_{\\widehat{\\mathcal{A}}}(\\mathbf{k})=(\\zeta_{\\mathcal{A}_n}(\\mathbf{k}))_n$. Give $\\widehat{\\mathcal{A}}$ the topology whose neighbourhood basis of $0$ is $\\mathbf{p}^n\\widehat{\\mathcal{A}}$, the kernels of the projections to $\\mathcal{A}_n$. Let $\\mathcal{Z}_{\\mathcal{A}_n}$ be the $\\mathbb{Q}$-subalgebra of $\\mathcal{A}_n$ generated by $\\mathbf{p}$ and all $\\zeta_{\\mathcal{A}_n}(\\mathbf{k})$. Let $\\mathcal{Z}_{\\widehat{\\mathcal{A}}}$ be the set of convergent sums $\\sum_{j\\ge0}\\mathbf{p}^j\\sum_{\\mathbf{k}\\in\\mathbb{I}} a_{j,\\mathbf{k}}\\zeta_{\\widehat{\\mathcal{A}}}(\\mathbf{k})$ with $a_{j,\\mathbf{k}}\\in\\mathbb{Q}$, where for each $j$ only finitely many $a_{j,\\mathbf{k}}$ are nonzero. Assign weight $-1$ to $\\mathbf{p}$, so $\\mathbf{p}^j\\zeta(\\mathbf{k})$ has weight $\\mathrm{wt}(\\mathbf{k})-j$.\n\n**Conjecture (Rosen, Conjecture A).** Let $n\\ge1$. Every homogeneous $\\mathbb{Q}$-linear relation in $\\mathcal{Z}_{\\mathcal{A}_n}$ lifts to a $\\mathbf{p}$-adic relation of the same weight in $\\mathcal{Z}_{\\widehat{\\mathcal{A}}}$. Concretely: suppose $\\sum_{j<n}\\sum_{\\mathbf{k}} a_{j,\\mathbf{k}}\\mathbf{p}^j\\zeta_{\\mathcal{A}_n}(\\mathbf{k})=0$ in $\\mathcal{A}_n$, with $\\mathrm{wt}(\\mathbf{k})-j=w$ for all terms. Then there are rationals $a_{j,\\mathbf{k}}$ for $j\\ge n$, again with $\\mathrm{wt}(\\mathbf{k})-j=w$, such that $\\sum_{j\\ge0}\\sum_{\\mathbf{k}} a_{j,\\mathbf{k}}\\mathbf{p}^j\\zeta_{\\widehat{\\mathcal{A}}}(\\mathbf{k})=0$ in $\\widehat{\\mathcal{A}}$. (The excerpt does not spell out the precise meaning of \"lift\". The reading above, which keeps the coefficients for $j<n$ and adds higher-order terms, is the standard one in Rosen's pap",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 333221 (open, 2026-12-21): Review: oeis-a399714 — I-K-Z derivation-relation dimension conjecture faithfully stated (definitions match Murahara exactly); finrank recomputed = formula = ent"
+]
+},
+{
+"id": "2611.25270-01",
+"arxiv": "2611.25270",
+"date": "2026-11-18",
+"subject": "math.NT",
+"paper": "On the non-extendibility of triangular $D(n)$-pairs $\\{n,2n\\}$ with $n = 2k^2 \\pm k$",
+"label": "conjecture",
+"posed_by": null,
+"statement": "A triangular number is an integer of the form $T_m = m(m+1)/2$ with $m \\ge 0$ an integer; equivalently, $t$ is triangular iff $8t+1$ is a perfect square. For a nonzero integer $n$, a set $\\{a_1,\\dots,a_m\\}$ of distinct positive integers is a triangular $D(n)$-$m$-tuple if $a_ia_j + n$ is a triangular number for all $i \\ne j$.\n\nConjecture. Let $k$ be an odd positive integer and $\\varepsilon \\in \\{-1,1\\}$ such that $4k+\\varepsilon$ is prime. Set $n = 2k^2 + \\varepsilon k$. Then there are no positive integers $c, d$ such that $\\{n, 2n, c, d\\}$ is a triangular $D(n)$-quadruple. In other words, there are no $c,d$ such that $n,2n,c,d$ are pairwise distinct and all six numbers $8(n\\cdot 2n + n)+1$, $8(nc+n)+1$, $8(2nc+n)+1$, $8(nd+n)+1$, $8(2nd+n)+1$, $8(cd+n)+1$ are perfect squares.\n\n(Remarks: $\\{n,2n\\}$ is always a triangular $D(n)$-pair for this $n$. The case $k=1$ was handled earlier in the literature. The paper proves the statement only for $(k,\\varepsilon) \\in \\{(3,-1),(3,1),(5,-1),(7,1),(9,1),(11,-1),(13,1),(27,1)\\}$. The general statement remains open. Distinctness of the elements is the usual convention for tuples and is assumed here.)",
+"named_on_github": [
+"1337isnot1337/solved-conjectures PR 2147 (merged, 2026-12-14): Filipin–Fujita–Jurasić: composite inert supplement and two-line PROOF.md correction",
+"1337isnot1337/solved-conjectures PR 1303 (merged, 2026-12-08): Prove Filipin–Fujita–Jurasić’s triangular D(n)-quadruple conjecture (Conjecture 1.3)",
+"1337isnot1337/solved-conjectures issue 1301 (closed, 2026-12-08): Filipin–Fujita–Jurasić Conjecture 1.3: Non-extendibility of triangular D(n)-pairs {n, 2n}",
+"keenableai/needle PR 110 (merged, 2026-11-26): Stop scholar queries from emitting minus terms"
+]
+},
+{
+"id": "2611.05623-01",
+"arxiv": "2611.05623",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Partitions with designated summands: $k$-tuples and their congruences",
+"label": "conj:A2adic",
+"posed_by": null,
+"statement": "Let $f_j=\\prod_{m\\ge1}(1-q^{jm})$. A partition with designated summands (Andrews–Lewis–Lovejoy) is a partition in which, for each distinct part size, exactly one of the copies of that part is marked. Their number $\\mathrm{PD}(n)$ has generating function $\\sum_{n\\ge0}\\mathrm{PD}(n)q^n=F(q):=\\frac{f_6}{f_1f_2f_3}$. For $k\\ge1$, let $A_k(n)$ be the number of ordered $k$-tuples of such partitions with total size $n$, i.e.\n$$\\sum_{n\\ge0}A_k(n)q^n=\\Big(\\frac{f_6}{f_1f_2f_3}\\Big)^k .$$\nOne has $A_k(3)=k(k+1)(k+14)/6$. Define $g_k=\\gcd\\{A_k(4n+3):n\\ge0\\}$ (a positive integer, since $A_k(3)>0$).\n\n**Conjecture.** For every integer $k\\ge1$:\n- if $k\\not\\equiv 2\\pmod{16}$, then $v_2(g_k)=v_2(A_k(3))=v_2\\big(k(k+1)(k+14)/6\\big)$;\n- if $k\\equiv 2\\pmod{16}$, then $v_2(g_k)=3$, even though $v_2(A_k(3))\\ge4$ here.\n\nEquivalently: $2^{v_2(A_k(3))}$ (resp. $2^3$) divides $A_k(4n+3)$ for all $n\\ge0$, and no higher power of 2 does. The authors report checking $k\\le96$ and the first few hundred $n$; the paper proves only lower bounds for some residue classes of $k$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26878 (open, 2026-11-05): Open problem (preregistration): Yaqubi–Mirzavaziri Conjecture 6.3, designated six-tuples modulo 3^5 (arXiv:2611.05623v1)",
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)",
+"the-omega-institute/trureturing PR 33580 (merged, 2026-11-23): Prove Yaqubi–Mirzavaziri Conjecture 6.1 for designated summands"
+]
+},
+{
+"id": "2611.05623-02",
+"arxiv": "2611.05623",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Partitions with designated summands: $k$-tuples and their congruences",
+"label": "conj:B2adic",
+"posed_by": null,
+"statement": "Notation: $f_m=\\prod_{j\\ge1}(1-q^{mj})$. A partition with designated summands is a partition in which, for each distinct part size, exactly one occurrence of that part is marked. Let $\\mathrm{PDO}(n)$ be the number of such partitions of $n$ with all parts odd. Its generating function is\n$$F(q)=\\sum_{n\\ge0}\\mathrm{PDO}(n)q^n=\\frac{f_4f_6^2}{f_1f_3f_{12}}.$$\nFor $k\\ge1$, define $B_k(n)$ by $\\sum_{n\\ge0}B_k(n)q^n=F(q)^k$, i.e. $B_k(n)$ counts ordered $k$-tuples of such partitions with total size $n$. Then $B_k(3)=k(k+2)(k+7)/6$. Let $g_k=\\gcd\\{B_k(4n+3):n\\ge0\\}$.\n\nConjecture: for every $k\\ge1$,\n- if $k\\equiv1\\pmod 8$, then $v_2(g_k)=2$;\n- if $k\\equiv6\\pmod 8$, then $v_2(g_k)=3$ (the paper states this case is already proved, Theorem thm:pdo4exact);\n- otherwise $v_2(g_k)=v_2(B_k(3))$.\n\n(Since $B_k(3)$ is one of the terms in the gcd, we always have $v_2(g_k)\\le v_2(B_k(3))$. The content of the conjecture is therefore the lower bound in the generic case, plus the exact drops in the exceptional classes.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26878 (open, 2026-11-05): Open problem (preregistration): Yaqubi–Mirzavaziri Conjecture 6.3, designated six-tuples modulo 3^5 (arXiv:2611.05623v1)",
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)",
+"the-omega-institute/trureturing PR 33580 (merged, 2026-11-23): Prove Yaqubi–Mirzavaziri Conjecture 6.1 for designated summands"
+]
+},
+{
+"id": "2611.05623-03",
+"arxiv": "2611.05623",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Partitions with designated summands: $k$-tuples and their congruences",
+"label": "conj:A6",
+"posed_by": null,
+"statement": "Notation: $f_m := \\prod_{j\\ge1}(1-q^{mj})$. A partition with designated summands (Andrews–Lewis–Lovejoy) is a partition in which, for each distinct part size that occurs, exactly one occurrence of that part is marked. Let $\\mathrm{PD}(n)$ be the number of such partitions of $n$. It is known that $\\sum_{n\\ge0}\\mathrm{PD}(n)q^n = \\dfrac{f_6}{f_1f_2f_3}$. For $k\\ge1$, let $A_k(n)$ be the number of ordered $k$-tuples of partitions with designated summands whose total size is $n$. Equivalently,\n$$\\sum_{n\\ge0}A_k(n)q^n=\\left(\\frac{f_6}{f_1f_2f_3}\\right)^k .$$\nConjecture: for every $n\\ge0$, $A_6(12n+10)\\equiv 0 \\pmod{3^5}$. Moreover $3^5$ is the exact power: $\\min_{n\\ge0} v_3(A_6(12n+10)) = 5$, meaning there is some $n$ with $3^6\\nmid A_6(12n+10)$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26878 (open, 2026-11-05): Open problem (preregistration): Yaqubi–Mirzavaziri Conjecture 6.3, designated six-tuples modulo 3^5 (arXiv:2611.05623v1)",
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)",
+"the-omega-institute/trureturing PR 33580 (merged, 2026-11-23): Prove Yaqubi–Mirzavaziri Conjecture 6.1 for designated summands"
+]
+},
+{
+"id": "2611.05623-04",
+"arxiv": "2611.05623",
+"date": "2026-11-03",
+"subject": "math.NT",
+"paper": "Partitions with designated summands: $k$-tuples and their congruences",
+"label": "conj:deep",
+"posed_by": null,
+"statement": "Let $f_m=\\prod_{j\\ge1}(1-q^{mj})$. A partition with designated summands (Andrews–Lewis–Lovejoy) is a partition in which, for each distinct part size, exactly one of the copies of that part is designated. Their number $\\mathrm{PD}(n)$ has generating function $\\sum_{n\\ge0}\\mathrm{PD}(n)q^n = \\frac{f_6}{f_1f_2f_3}$. For $k\\ge1$, $A_k(n)$ is the number of ordered $k$-tuples of such partitions with total size $n$, so\n$$\\sum_{n\\ge0}A_k(n)q^n=\\left(\\frac{f_6}{f_1f_2f_3}\\right)^k.$$\nConjecture: for all $n\\ge0$,\n(a) $A_3(12n+7)\\equiv A_3(12n+11)\\equiv 0 \\pmod{3^4}$;\n(b) $A_4(6n+5)\\equiv 0\\pmod{3^3}$ and $A_7(12n+11)\\equiv0\\pmod{3^3}$;\n(c) $A_8(18n+15)\\equiv 0\\pmod{3^5}$.\n(The conjecture claims only these divisibilities, not that the powers are exact.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26878 (open, 2026-11-05): Open problem (preregistration): Yaqubi–Mirzavaziri Conjecture 6.3, designated six-tuples modulo 3^5 (arXiv:2611.05623v1)",
+"Javiops/open-lemma issue 7 (closed, 2026-12-03): Prior work on three catalogue entries (double occurrence words, designated summands and long paths)",
+"the-omega-institute/trureturing PR 33580 (merged, 2026-11-23): Prove Yaqubi–Mirzavaziri Conjecture 6.1 for designated summands"
+]
+},
+{
+"id": "2611.02280-01",
+"arxiv": "2611.02280",
+"date": "2026-11-01",
+"subject": "math.NT",
+"paper": "Deterministic Polynomial-Time Primality Testing with a Single Binomial Congruence",
+"label": "conj:fixed",
+"posed_by": "Fixed-base test",
+"statement": "Let $n>3$ be an odd integer and let $r=r(n)$ be the least positive integer that does not divide $n(n-1)$. (Since $n$ is odd, $r\\ge 3$, and $r$ is necessarily a prime power.) Suppose that\n(1) $2^{n-1}\\equiv 1 \\pmod n$ (that is, $n$ passes the base-2 Fermat test), and\n(2) $(1+X)^n = 1+X^n$ holds in the ring $(\\mathbb{Z}/n\\mathbb{Z})[X]/(X^r-2)$, i.e. $(1+X)^n\\equiv 1+X^n \\pmod{n,\\,X^r-2}$.\nConjecture: then $n$ is prime.\nEquivalently: there is no odd composite base-2 Fermat pseudoprime $n$ satisfying (2) with $r$ the least non-divisor of $n(n-1)$. Every prime satisfies (1) and (2) (Fermat's little theorem and Frobenius), so the content is that the test rejects every composite $n$. Here $X^n$ means its reduction modulo $X^r-2$, so $X^n = 2^{\\lfloor n/r\\rfloor}X^{n \\bmod r}$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 32147 (open, 2026-11-20): Preregister Shunia arXiv:2611.02280 Conjecture 7.1 fixed-base test",
+"Kaistarrr/arxiv-conjecture-checks PR 1 (closed, 2026-11-28): Computer checks of three recent arXiv conjectures"
+]
+},
+{
+"id": "2610.40267-01",
+"arxiv": "2610.40267",
+"date": "2026-10-29",
+"subject": "math.NT",
+"paper": "Extreme values of Artin $L$-functions at $s=1$",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a fixed non-trivial finite group and let $\\mathcal S\\subseteq \\mathrm{Char}(G)$ be a set of characters of $G$ (characters of finite-dimensional complex representations, not necessarily irreducible). For a finite Galois extension $K/\\mathbb{Q}$ with an identification $\\mathrm{Gal}(K/\\mathbb{Q})\\simeq G$, and $\\chi\\in\\mathrm{Char}(G)$, let $L(s,\\chi)$ be the associated Artin $L$-function. Then $(s-1)^{\\langle\\chi,\\mathbf 1_G\\rangle}L(s,\\chi)$ is holomorphic and non-vanishing at $s=1$, where $\\langle\\cdot,\\cdot\\rangle$ is the normalized inner product on class functions of $G$; set\n$$\\kappa(\\chi)=\\lim_{s\\to1}(s-1)^{\\langle\\chi,\\mathbf 1_G\\rangle}L(s,\\chi).$$\nLet $q(\\chi)$ be the analytic conductor of $L(s,\\chi)$ (Artin conductor times the archimedean factor).\n\nConjecture (Zaman–Zhao). For every $g\\in G$ there exist infinitely many normal extensions $K/\\mathbb{Q}$ with $\\mathrm{Gal}(K/\\mathbb{Q})\\simeq G$ such that, for every $\\chi\\in\\mathcal S$,\n$$|\\kappa(\\chi)|\\asymp_{|G|,\\chi(1)} (\\log\\log 3q(\\chi))^{\\operatorname{Re}\\chi(g)-\\langle\\chi,\\mathbf 1_G\\rangle},$$\nwhere the implied constants depend only on $|G|$ and $\\chi(1)$ and not on $K$.\n\nContext: under GRH for $\\zeta_K$, Cho–Lemke Oliver–Zaman showed (for $k=\\mathbb{Q}$) $(\\log\\log 3q(\\chi))^{\\mu(\\chi)-\\langle\\chi,1\\rangle}\\ll|\\kappa(\\chi)|\\ll(\\log\\log 3q(\\chi))^{\\chi(1)-\\langle\\chi,1\\rangle}$ with $\\mu(\\chi)=\\min_g\\operatorname{Re}\\chi(g)$, so the conjecture says these bounds, and every intermediate exponent $\\operatorname{Re}\\chi(g)$, are attained simultaneously for all $\\chi\\in\\mathcal S$ along an infinite family. Ambiguities: the identification of $\\mathrm{Gal}(K/\\mathbb{Q})$ with $G$ is implicitly chosen so that $\\chi$ and $g$ make sense for each $K$; it is not stated whether $\\mathcal S$ may be infinite (it is effectively finite because $G$ is finite). The case $G=\\mathbb Z/2$, $\\mathcal S=\\{\\mathrm{sgn}\\}$ is the Montgomery–Weinberger theorem. The paper proves the conjecture when $G$ is a regular Galois group over $\\mathbb{Q}$ and the characters are irreducible and faithful, and for all characters when $G$ is abelian, $A_n$, $S_n$ or sporadic; the general case (which in particular implies the inverse Galois problem for $G$) remains open.",
+"named_on_github": [
+"RiskAverseTech/assuming-rh PR 27 (merged, 2026-11-21): Sweep 16: values and moments of L-functions",
+"bguanmath/ArXiv_MathNT issue 439 (open, 2026-11-01): Latest Papers - November 02, 2026",
+"bguanmath/ArXiv_MathNT issue 438 (open, 2026-10-31): Latest Papers - November 01, 2026",
+"bguanmath/ArXiv_MathNT issue 437 (open, 2026-10-30): Latest Papers - October 31, 2026"
+]
+},
+{
+"id": "2610.36132-01",
+"arxiv": "2610.36132",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "Hankel determinants for the $(n+2)$-shifted $q$-metallic numbers",
+"label": "mainconj",
+"posed_by": null,
+"statement": "Let $n\\ge1$ and $[n]_q=1+q+\\dots+q^{n-1}$. The $q$-metallic number $\\Phi_n(q)$ (Morier-Genoud–Ovsienko $q$-deformation of $\\varphi_n=(n+\\sqrt{n^2+4})/2=[n;n,n,\\dots]$) is the formal power series in $\\mathbb Z[[q]]$ defined by the periodic $q$-continued fraction $\\Phi=[n]_q+\\dfrac{q^n}{[n]_{q^{-1}}+\\dfrac{q^{-n}}{\\Phi}}$; equivalently it is the power-series root of\n$$q[n]_q\\,\\Phi^2+\\bigl(1-q[n]_q^2-q^{2n}\\bigr)\\Phi-[n]_q=0$$\n(for $n=1$: $q\\Phi^2-(q^2+q-1)\\Phi-1=0$, $\\Phi_1=1+q^2-q^3+2q^4-\\dots$). Write $\\Phi_n(q)=\\sum_{k\\ge0}c_kq^k$. For a shift $\\ell\\ge0$, the $\\ell$-shifted series is $\\Phi_n^{(\\ell)}(q)=\\sum_{k\\ge0}c_{k+\\ell}q^k$, and its Hankel determinants are $\\Delta^{(\\ell)}_j=\\det\\bigl(c_{\\ell+i+k}\\bigr)_{0\\le i,k\\le j-1}$ for $j\\ge1$, with $\\Delta^{(\\ell)}_0=1$ (standard convention of Han; the exact indexing convention should be checked against Han–Pedon's earlier paper [HP]).\n\nSet $\\rho_n=2n(n+1)$ if $n$ is even and $\\rho_n=4n(n+1)$ if $n$ is odd.\n\nConjecture (Han–Pedon). For every $n\\ge1$ and every $\\ell\\ge n+3$, the sequence $(\\Delta^{(\\ell)}_j)_{j\\ge0}$ is a quasi-polynomial of period $\\rho_n$: there exist polynomials $Q_{\\ell,r}\\in\\mathbb Q[X]$, $0\\le r\\le\\rho_n-1$, integer-valued on $\\mathbb Z$, such that $\\Delta^{(\\ell)}_{r+m\\rho_n}=Q_{\\ell,r}(m)$ for all $0\\le r\\le\\rho_n-1$ and all $m\\ge0$.\n\n(Context, proved: for $0\\le\\ell\\le n+2$ the sequences $\\Delta^{(\\ell)}$ are $\\rho_n$-periodic/ antiperiodic with values in $\\{-2,\\dots,2\\}$; the conjecture asserts at most polynomial growth in each residue class for higher shifts. The degrees of the $Q_{\\ell,r}$ are not specified.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 23253 (closed, 2026-10-28): Open problem (preregistration): prove Han–Pedon Conjecture C (arXiv:2610.36132v1): all higher-shift q-metallic Hankel determinants are quasipolynomials of the s"
+]
+},
+{
+"id": "2610.36377-01",
+"arxiv": "2610.36377",
+"date": "2026-10-26",
+"subject": "math.NT",
+"paper": "Gross--Prasad conjecture in geometric Langlands",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $C$ be a connected smooth projective curve over $\\mathbb{C}$ of genus $g$. Let $n\\ge 4$, $H=\\mathrm{SO}_{n-1}$, $H'=\\mathrm{SO}_n$, $G=H'\\times H$, with $H$ embedded diagonally (via $\\mathrm{SO}_{n-1}\\hookrightarrow \\mathrm{SO}_n$ and the identity), and $X=G/H$, a spherical $G$-variety. Let $\\mathrm{Bun}_G=\\mathrm{Map}(C,\\mathbb{B}G)$, $\\mathrm{Bun}_G^X:=\\mathrm{Map}(C,[X/G])=\\mathrm{Bun}_H$, and $\\pi_X:\\mathrm{Bun}_H\\to\\mathrm{Bun}_G$ the induced map. The (unnormalized) period sheaf is $\\mathcal{P}_X:=(\\pi_{X,\\mathrm{dR}})_!\\,\\mathbb{C}_{\\mathrm{Bun}_H}\\in \\mathrm{Dmod}(\\mathrm{Bun}_G)$ (de Rham pushforward of the constant D-module), as in Ben-Zvi–Sakellaridis–Venkatesh (BZSV) §10.3.\n\nSpectral side: $\\check G=\\check H'\\times\\check H$ is the Langlands dual group; $\\check M\\in\\mathrm{Rep}(\\check G)$ is the tensor product of the standard representations of $\\check H$ and $\\check H'$ (one of them orthogonal, the other symplectic, so $\\check M$ is symplectic self-dual), $\\check M^*\\cong\\check M$. $\\mathrm{Loc}_{\\check G}=\\mathrm{Map}(C_{\\mathrm{dR}},\\mathbb{B}\\check G)$ is the stack of de Rham $\\check G$-local systems. Let $\\check M^*_{\\mathrm{univ}}\\in\\mathrm{QCoh}(\\mathrm{Loc}_{\\check G})\\otimes\\mathrm{Dmod}(C)$ be the universal local system associated with $\\check M^*$, normalized to lie in cohomological degree $-2$; then $\\Gamma_{\\mathrm{dR}}(C,\\check M^*_{\\mathrm{univ}})\\in\\mathrm{QCoh}(\\mathrm{Loc}_{\\check G})$ is a derived vector bundle of virtual rank $-(2g-2)\\dim\\check M$, and $\\Gamma_{\\mathrm{dR}}(C,\\check M^*_{\\mathrm{univ}})[-1]$ carries a symmetric bilinear form. Let $\\mathrm{Loc}^\\circ_{\\check G}\\subset\\mathrm{Loc}_{\\check G}$ be the open substack where $\\Gamma_{\\mathrm{dR}}(C,\\check M^*_{\\mathrm{univ}})[-1]$ is concentrated in degree $0$, and $\\mathbb{O}^\\circ_{\\check M}:=\\mathrm{Cl}(\\Gamma_{\\mathrm{dR}}(C,\\check M^*_{\\mathrm{univ}})[-1])\\in\\mathrm{Alg}(\\mathrm{QCoh}(\\mathrm{Loc}^\\circ_{\\check G}))$ the associated Clifford algebra (BZSV §12.8).\n\nLet $\\mathbb{L}_G:\\mathrm{Dmod}(\\mathrm{Bun}_G)\\xrightarrow{\\sim}\\mathrm{IndCoh}_{\\mathrm{Nilp}}(\\mathrm{Loc}_{\\check G})$ be the geometric Langlands equivalence (Gaitsgory–Raskin et al.). (Note: the source writes it as $\\mathbb{L}_G$ in one place and $\\mathbb{BL}_G$ in another; presumably the same functor.)\n\nConjecture (BZSV Conj. 12.8.1 specialized): $\\mathbb{L}_G(\\mathcal{P}_X)|_{\\mathrm{Loc}^\\circ_{\\check G}}$ is an irreducible $\\mathbb{O}^\\circ_{\\check M}$-module in $\\mathrm{IndCoh}_{\\mathrm{Nilp}}(\\mathrm{Loc}^\\circ_{\\check G})$, i.e. there is a canonical isomorphism of algebras $\\mathbb{O}^\\",
+"named_on_github": [
+"Charlie-Wang-03/ai4math-radar PR 115 (merged, 2026-10-29): content: Oct 28 AI4Math Radar daily and Oct 25–27 evidence backfill"
+]
+},
+{
+"id": "2610.30025-01",
+"arxiv": "2610.30025",
+"date": "2026-10-21",
+"subject": "math.NT",
+"paper": "Zeros of $E_2$, quasi-periods, and Schwarz maps",
+"label": "conj:PQ",
+"posed_by": null,
+"statement": "Let $\\Lambda=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2\\subset\\mathbb C$ be a lattice with $\\tau=\\omega_2/\\omega_1\\in\\mathfrak H$ (upper half-plane). Let $\\zeta_\\Lambda$ be the Weierstrass zeta function of $\\Lambda$ and let $\\eta_1,\\eta_2$ be its quasi-periods, defined by $\\zeta_\\Lambda(z+\\omega_k)=\\zeta_\\Lambda(z)+\\eta_k$. With the normalization used in the source, for $\\Lambda_\\tau=\\mathbb Z+\\mathbb Z\\tau$ one has $\\eta_1=\\frac{\\pi^2}{3}E_2(\\tau)$, where $E_2(\\tau)=1-24\\sum_{n\\ge1}\\sigma_1(n)e^{2\\pi i n\\tau}$. In general, $\\eta_1=\\frac{\\pi^2}{3\\omega_1}E_2(\\tau)$ and $\\eta_2=\\frac{1}{\\omega_1}\\bigl(\\frac{\\pi^2}{3}\\tau E_2(\\tau)-2\\pi i\\bigr)$. (Some normalizations use a factor 2 for the quasi-periods, but this does not affect the statement.)\n\n**Conjecture.** If $[\\eta_1:\\eta_2]\\in\\mathbb P^1(\\mathbb Q)$, i.e. $\\eta_1$ and $\\eta_2$ are linearly dependent over $\\mathbb Q$, then $\\omega_2/\\omega_1\\notin\\overline{\\mathbb Q}$.\n\n**Equivalent form (proved in the source).** Every zero $\\rho\\in\\mathfrak H$ of the quasimodular Eisenstein series $E_2$ is a transcendental number.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 429 (open, 2026-10-22): Latest Papers - October 23, 2026"
+]
+},
+{
+"id": "2610.30025-03",
+"arxiv": "2610.30025",
+"date": "2026-10-21",
+"subject": "math.NT",
+"paper": "Zeros of $E_2$, quasi-periods, and Schwarz maps",
+"label": "conj:APQ",
+"posed_by": null,
+"statement": "Let $\\mathfrak H$ be the upper half-plane, and let $\\tau\\in\\mathfrak H$. Consider the lattice $\\Lambda_\\tau=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2$ with $\\omega_1=1$ and $\\omega_2=\\tau$. Let $\\zeta$ be its Weierstrass zeta function, and define the quasi-periods $\\eta_k$ by $\\zeta(z+\\omega_k)=\\zeta(z)+\\eta_k$. The projective point $[\\eta_1:\\eta_2]\\in\\mathbb P^1(\\mathbb C)$ does not change under homotheties of the lattice. Legendre's relation is $\\eta_1\\omega_2-\\eta_2\\omega_1=2\\pi i$. One also has $\\eta_1=\\tfrac{\\pi^2}{3}E_2(\\tau)$ (with $\\omega_1=1$), where $E_2(\\tau)=1-24\\sum_{n\\ge1}\\sigma_1(n)q^n$ and $q=e^{2\\pi i\\tau}$. Hence, when $E_2(\\tau)\\neq0$, $\\eta_2/\\eta_1=\\tau+\\frac{6}{\\pi i E_2(\\tau)}$. Call $\\tau$ CM if it is imaginary quadratic.\n\n**Conjecture.** If $\\tau\\in\\overline{\\mathbb Q}\\cap\\mathfrak H$ is not imaginary quadratic, then $[\\eta_1:\\eta_2]\\notin\\mathbb P^1(\\overline{\\mathbb Q})$.\n\nEquivalently, by the paper's Proposition, for every algebraic non-CM $\\tau\\in\\mathfrak H$ the number $\\pi E_2(\\tau)$ is transcendental. In particular, this includes $E_2(\\tau)\\neq 0$: if $E_2(\\tau)=0$, then $\\eta_1=0$ and the point $[0:1]$ would be algebraic.\n\nTogether with Masser's theorem for the CM case, the conjecture gives the global statement: for algebraic $\\tau\\in\\mathfrak H$, $\\pi E_2(\\tau)\\in\\overline{\\mathbb Q}$ if and only if $j(\\tau)\\in\\{0,1728\\}$.\n\nNote on conventions: the sign and ordering conventions for $\\omega_k,\\eta_k$ affect only signs and do not change the algebraicity statement.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 429 (open, 2026-10-22): Latest Papers - October 23, 2026"
+]
+},
+{
+"id": "2610.30025-04",
+"arxiv": "2610.30025",
+"date": "2026-10-21",
+"subject": "math.NT",
+"paper": "Zeros of $E_2$, quasi-periods, and Schwarz maps",
+"label": "conj:corrected-analytic-lattice",
+"posed_by": null,
+"statement": "Let $\\mathfrak H$ be the upper half-plane. A point $\\tau\\in\\mathfrak H$ is CM if $[\\mathbb Q(\\tau):\\mathbb Q]=2$, i.e. the elliptic curve $\\mathbb C/(\\mathbb Z+\\mathbb Z\\tau)$ has complex multiplication. Let $\\Lambda=\\mathbb Z\\omega_1+\\mathbb Z\\omega_2\\subset\\mathbb C$ be any lattice with $\\omega_2/\\omega_1=\\tau$. Let $\\zeta_\\Lambda$ be the Weierstrass zeta function of $\\Lambda$, and define the quasi-periods $\\eta_i$ by $\\zeta_\\Lambda(z+\\omega_i)=\\zeta_\\Lambda(z)+\\eta_i$, $i=1,2$. These satisfy the Legendre relation $\\omega_1\\eta_2-\\omega_2\\eta_1=2\\pi i$ under the paper's sign/orientation convention. Let $j$ be the Klein modular invariant. Conjecture: for every non-CM $\\tau\\in\\mathfrak H$ and every such lattice $\\Lambda$ (any scaling $\\omega_1\\in\\mathbb C^\\times$),\n$$\\operatorname{trdeg}_{\\mathbb Q}\\,\\mathbb Q\\bigl(\\tau,\\,e^{2\\pi i\\tau},\\,j(\\tau),\\,\\omega_1,\\,\\omega_2,\\,\\eta_1,\\,\\eta_2\\bigr)\\ \\ge\\ 4.$$\n(The paper proposes this as a weakening of the bound $5$ in Diaz's analytic-lattice formulation, which fails for the normalization $\\mathbb Z+\\mathbb Z\\rho$ at a zero $\\rho$ of $E_2$. A consequence: every zero of $E_2$ in $\\mathfrak H$ is transcendental.)",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 429 (open, 2026-10-22): Latest Papers - October 23, 2026"
+]
+},
+{
+"id": "2610.27591-02",
+"arxiv": "2610.27591",
+"date": "2026-10-20",
+"subject": "math.NT",
+"paper": "Small values of the Riemann zeta-function near the critical line",
+"label": "min_conj",
+"posed_by": null,
+"statement": "Let $T\\to\\infty$, and let $\\alpha=\\alpha(T)>0$ satisfy $\\alpha=o(1)$ and $\\alpha\\log T\\gg 1$. For $\\gamma\\ge 0$ and $t\\in[T,2T]$ define\n$$M_{\\alpha,\\gamma}(t):=\\min_{|h|\\le(\\log T)^{\\gamma}}\\Big|\\zeta\\big(\\tfrac12+\\alpha+i(t+h)\\big)\\Big|,\\qquad k_\\gamma:=\\sqrt{1+\\frac{\\gamma\\log\\log T}{\\log(1/\\alpha)}}.$$\nLet $\\mathbb P$ denote the probability for $t$ drawn uniformly from $[T,2T]$ (implicit in the source; the conjecture is stated without explicitly assuming RH, although the surrounding results assume RH). Fix $\\gamma\\ge0$; if $\\gamma>0$ assume additionally $\\alpha\\le(\\log T)^{-c}$ for some fixed $0<c<1$.\nConjecture: for every $\\varepsilon>0$ there is $C>0$ such that for all sufficiently large $T$:\n(1) if $\\gamma=0$: $\\mathbb P\\big(\\big|\\log M_{\\alpha,0}(t)+\\log\\frac1\\alpha-\\frac34\\log\\log\\frac1\\alpha\\big|\\le C\\big)\\ge1-\\varepsilon$;\n(2) if $\\gamma>0$: $\\mathbb P\\big(\\big|\\log M_{\\alpha,\\gamma}(t)+k_\\gamma\\log\\frac1\\alpha-\\frac1{4k_\\gamma}\\log\\log\\frac1\\alpha\\big|\\le C\\big)\\ge1-\\varepsilon$.\nThat is, $M_{\\alpha,0}(t)=\\alpha(\\log 1/\\alpha)^{3/4}e^{O(1)}$ and $M_{\\alpha,\\gamma}(t)=\\alpha^{k_\\gamma}(\\log1/\\alpha)^{1/(4k_\\gamma)}e^{O(1)}$ with probability $\\ge1-\\varepsilon$ (tightness of the recentred log-minimum). Note: the hypothesis range ($\\alpha\\log T\\gg1$) is wider than the range where the paper proves the leading order ($\\alpha\\log T/\\log\\log T\\to\\infty$); the statement is as given in the source.",
+"named_on_github": [
+"goldbach-proofs-resources/goldbach-grh-circle-toolkit PR 333 (merged, 2026-12-06): docs(literature): add 11 audited red/yellow/black shards (2 quarantine + 9 negative-moments/Ratios/Kloosterman)",
+"RiskAverseTech/assuming-rh PR 64 (merged, 2026-11-22): Sweep 45: full-abstract screen, second half, batch 2 of 8"
+]
+},
+{
+"id": "2610.13168-02",
+"arxiv": "2610.13168",
+"date": "2026-10-09",
+"subject": "math.NT",
+"paper": "Real Fiducial Vectors Only Exist in Dimensions $d\\equiv 3 \\pmod{4}$",
+"label": "conj:real_fid_vec_in_4m2+3",
+"posed_by": null,
+"statement": "Let $d\\ge 2$, $\\omega=e^{2\\pi i/d}$, and let $X,Z$ be the $d\\times d$ shift and clock matrices on $\\mathbb{C}^d$ (indices mod $d$): $X e_j=e_{j+1}$, $Z e_j=\\omega^j e_j$. For $(a,b)\\in\\mathbb{Z}_d^2$ set $D_{a,b}=(-e^{\\pi i/d})^{ab}X^aZ^b$ (the Weyl–Heisenberg displacement operators; the phase is irrelevant to what follows). A unit vector $v\\in\\mathbb{C}^d$ is a Weyl–Heisenberg (WH) fiducial vector (it generates a WH-covariant SIC-POVM) if\n$$|\\langle v, D_{a,b} v\\rangle|^2=\\frac{1}{d+1}\\quad\\text{for all }(a,b)\\neq(0,0)\\text{ in }\\mathbb{Z}_d^2.$$\nA real fiducial vector is a WH fiducial vector with $v\\in\\mathbb{R}^d$ (real coordinates in the standard basis in which $X,Z$ are as above).\n\nConjecture (Scott; restated by Van Loo–Oggier): if a real WH fiducial vector exists in $\\mathbb{R}^d$, then $d=4m^2+3$ for some integer $m\\ge 0$ (i.e. $d\\in\\{3,7,19,39,67,\\dots\\}$).\n\nKnown context: the paper proves that $d\\equiv 3\\pmod 4$ is necessary, and $d=4m^2-1$ if the coordinate field is totally real; real fiducials are known (exactly or numerically) for $d=3,7,19,39,\\dots$. Note: the trivial case $d=1$ (no condition) is implicitly excluded. The conjecture is a pure non-existence statement for every $d\\equiv 3\\pmod 4$ not of the form $4m^2+3$ (e.g. $d=11,15,23,27,31,35,43,\\dots$).",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30316 (closed, 2026-11-14): Open problem (preregistration): prove Bengtsson–Grassl 2025 almost flat SIC conjecture (X-overlap equation, all odd d)",
+"the-omega-institute/trureturing PR 30377 (merged, 2026-11-14): math: prove the Bengtsson-Grassl almost flat SIC conjecture in every odd dimension"
+]
+}
+]

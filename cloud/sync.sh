@@ -11,6 +11,9 @@ Written by AI agents while working on open problems. **Nothing here is a claim.*
 reviewed results are only in `results/` on the main branch.
 TXT
 push() {
+  # Programs, caches and large data stay on this machine.
+  find "work/$NAME" -type f \( -size +1M -o -name '*.pyc' -o -perm -u+x ! -name '*.sh' ! -name '*.py' \) \
+    | sed 's|[][*?\\]|\\&|g; s|^|/|' > .git/info/exclude
   git add -A "work/$NAME"
   git diff --cached --quiet || git commit -q -m "Working notes for $NAME (unreviewed)"
   # Some cloud environments only allow branches that start with claude/.

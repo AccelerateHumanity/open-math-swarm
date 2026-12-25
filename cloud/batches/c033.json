@@ -1,0 +1,362 @@
+[
+{
+"id": "2603.29973-05",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-14",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$, i.e. $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^{j}$. Let $\\left(\\frac{\\cdot}{p}\\right)$ denote the Legendre symbol.\n\nConjecture (Z.-W. Sun, 2026-03-14). For every odd prime $p\\neq 5$,\n$$S_p:=\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}\\,T_k(3,-4)\\,T_{2k}(1,-1)}{(-100)^k}$$\n(an element of $\\mathbb{Z}_{(p)}$, since $p\\nmid 100$) satisfies\n$$S_p\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1,9 \\pmod{20} \\text{ and } p=x^2+5y^2,\\\\ 2p-2x^2 \\pmod{p^2} & \\text{if } p\\equiv 3,7 \\pmod{20} \\text{ and } 2p=x^2+5y^2,\\\\ 0 \\pmod{p^2} & \\text{if } \\left(\\frac{-5}{p}\\right)=-1,\\end{cases}$$\nwhere $x,y\\in\\mathbb{Z}$. (The three cases cover all odd primes $p\\ne5$: $(\\frac{-5}{p})=1$ iff $p\\equiv1,3,7,9\\pmod{20}$. The right-hand sides do not depend on the choice of representation, since $x^2$ is determined up to sign of $x$. There is no Legendre-symbol prefactor here, unlike neighbouring conjectures in the paper; $p=3$ is included, with $2\\cdot3=1^2+5\\cdot1^2$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-07",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-15",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (the generalized central trinomial coefficient). Equivalently, $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$. Let $(\\frac{\\cdot}{p})$ denote the Legendre symbol. Let $p>3$ be a prime, and set\n$$S_p=\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(10,9)\\,T_{2k}(2,9)}{1024^k},$$\nviewed in $\\mathbb{Z}_{(p)}$ (this is valid because $1024=2^{10}$ is invertible mod $p$).\n\nClaim (1):\n$$\\Big(\\frac{-1}{p}\\Big)S_p\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1,7 \\pmod{24} \\text{ and } p=x^2+6y^2\\ (x,y\\in\\mathbb{Z}),\\\\ 8x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 5,11 \\pmod{24} \\text{ and } p=2x^2+3y^2\\ (x,y\\in\\mathbb{Z}),\\\\ 0 \\pmod{p^2} & \\text{if } (\\frac{-6}{p})=-1.\\end{cases}$$\n\nClaim (2): if $(\\frac{-6}{p})=1$, then\n$$\\sum_{k=0}^{p-1}\\frac{(144k+43)\\binom{2k}{k}T_k(10,9)T_{2k}(2,9)}{1024^k}\\equiv 6p\\Big(\\frac{-1}{p}\\Big)\\pmod{p^2}.$$\n\n(Conjecture by Z.-W. Sun, dated 2026-03-15. Note that $(\\frac{-6}{p})=1$ exactly when $p\\equiv1,5,7,11\\pmod{24}$, so the cases in Claim (1) cover every prime $p>3$. The values $x^2$ in each case are uniquely determined by $p$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-08",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-19",
+"statement": "For integers $b,c$ and $n\\ge 0$ let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$, i.e. $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$. Let $(\\frac{\\cdot}{p})$ denote the Legendre symbol.\n\nConjecture (Z.-W. Sun, 2026-03-19). For every odd prime $p\\ne 5,13$,\n$$\\Big(\\frac{p}{13}\\Big)\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(17,16)\\,T_{2k}(9,4)}{130^{2k}}\\equiv\\begin{cases}4x^2-2p\\pmod{p^2}&\\text{if }(\\frac{-2}{p})=(\\frac{5}{p})=1\\text{ and }p=x^2+10y^2,\\\\ 2p-8x^2\\pmod{p^2}&\\text{if }(\\frac{-2}{p})=(\\frac{5}{p})=-1\\text{ and }p=2x^2+5y^2,\\\\ 0\\pmod{p^2}&\\text{if }(\\frac{-10}{p})=-1,\\end{cases}$$\nwhere $x,y\\in\\mathbb Z$. The sum is read in $\\mathbb Z_{(p)}$ (i.e. $130^{-2k}$ is the inverse modulo $p^2$, valid since $p\\nmid 130$). Note: since the class group of discriminant $-40$ has the two forms $x^2+10y^2$ and $2x^2+5y^2$, for $(\\frac{-10}{p})=1$ exactly one of the first two cases applies, and $x^2$ is determined uniquely, so the statement is unambiguous.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-09",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-17",
+"statement": "For integers $b,c$ and $n\\ge 0$ let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient). For an odd prime $p\\neq 37$ define\n$$S_p=\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(13,12)\\,T_{2k}(7,3)}{74^{2k}},$$\nviewed as an element of $\\mathbb{Z}_{(p)}$ (i.e., modulo $p^2$, $74$ is invertible). Let $\\left(\\frac{p}{37}\\right)$ be the Legendre symbol.\n\nConjecture (Z.-W. Sun, 2026-03-17). For every odd prime $p\\neq 37$:\n$$\\left(\\frac{p}{37}\\right)S_p\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb Z,\\ 3\\nmid x,\\\\ 4xy \\pmod{p^2} & \\text{if } p\\equiv 5\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb Z,\\ 3\\mid x-y,\\\\ 0\\pmod{p^2} & \\text{if } p\\equiv 3\\pmod 4.\\end{cases}$$\n(For $p\\equiv1\\pmod{12}$ exactly one of $x,y$ is divisible by $3$, and $x$ denotes the other one, so $x^2$ is well defined; for $p\\equiv5\\pmod{12}$ the condition $3\\mid x-y$ fixes $xy$ uniquely.) Moreover, for every prime $p\\equiv 3\\pmod 4$ (including $p=3$),\n$$\\sum_{k=0}^{p-1}\\frac{k\\binom{2k}{k}T_k(13,12)\\,T_{2k}(7,3)}{74^{2k}}\\equiv 0\\pmod p.$$",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-10",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-27",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient). Let $(\\frac{\\cdot}{p})$ denote the Legendre symbol. For a prime $p$, define\n$$S_p=\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(25,24)\\,T_{2k}(14,-3)}{104^{2k}},\\qquad S'_p=\\sum_{k=0}^{p-1}\\frac{k\\binom{2k}{k}T_k(25,24)\\,T_{2k}(14,-3)}{104^{2k}},$$\nviewed as elements of $\\mathbb{Z}_{(p)}$ (since $p\\nmid 104$ for odd $p\\ne 13$).\n\nConjecture (Z.-W. Sun, 2026-03-27). (1) For every odd prime $p\\neq 13$:\n$$\\Big(\\frac{p}{13}\\Big)S_p\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv 1\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb{Z},\\ 3\\nmid x,\\\\ 4xy \\pmod{p^2} & \\text{if } p\\equiv 5\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb{Z},\\ 3\\mid x-y,\\\\ 0\\pmod{p^2} & \\text{if } p\\equiv 3\\pmod 4.\\end{cases}$$\n(In the case $p\\equiv5\\pmod{12}$, the sign of $xy$ is fixed by the condition $3\\mid x-y$; the choice of representation $(x,y)$ satisfying it is left implicit in the source, and $4xy$ is then claimed to be well defined mod $p^2$ under that condition.)\n(2) For every prime $p>3$ with $p\\equiv 3\\pmod 4$ and $p\\neq 19$: $S'_p\\equiv 0\\pmod p$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-11",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-01",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient); equivalently $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$. Let $\\left(\\frac{\\cdot}{p}\\right)$ denote the Legendre symbol.\n\n(i) For every integer $n>1$, the number\n$$\\frac{1}{3n\\binom{2n-1}{n-1}}\\sum_{k=0}^{n-1}(76k+35)\\,2700^{\\,n-1-k}\\binom{2k}{k}T_k(31,-32)\\,T_{2k}(7,1)$$\nis an odd integer. (For $n=1$ the value is $35/3$, hence the restriction $n>1$.)\n\n(ii) For every prime $p>5$,\n$$\\left(\\frac{p}{5}\\right)\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(31,-32)T_{2k}(7,1)}{2700^k}\\equiv\\begin{cases}4x^2-2p \\pmod{p^2} & \\text{if } p\\equiv1\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb Z,\\ 3\\nmid x,\\\\ 4xy\\pmod{p^2} & \\text{if } p\\equiv5\\pmod{12},\\ p=x^2+y^2,\\ x,y\\in\\mathbb Z,\\ 3\\mid x-y,\\\\ 0\\pmod{p^2} & \\text{if } p\\equiv 3\\pmod 4.\\end{cases}$$\nHere $1/2700^k$ is interpreted in $\\mathbb Z_{(p)}$ (invertible since $p>5$). In the case $p\\equiv5\\pmod{12}$, the condition $3\\mid x-y$ makes $xy$ well defined (the sign ambiguity disappears); in the case $p\\equiv1\\pmod{12}$ exactly one of $x,y$ is divisible by 3 and $x$ is the other one.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-12",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-29",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ be the coefficient of $x^n$ in $(x^2+bx+c)^n$; equivalently, $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$. Let $\\left(\\frac{\\cdot}{p}\\right)$ denote the Legendre symbol.\n\n(i) For every positive integer $n$, the number\n$$a_n=\\frac{1}{n\\binom{2n-1}{n-1}}\\sum_{k=0}^{n-1}(96k+25)\\,22^{2(n-1-k)}\\binom{2k}{k}T_k(37,36)\\,T_{2k}(5,9)$$\nis an odd integer. (For $n=1$ it equals $25$.)\n\n(ii) Let $p$ be an odd prime with $p\\ne 11$. Then, working in $\\mathbb{Z}_{(p)}$ (so $22^{-2k}$ is a $p$-adic unit),\n$$\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(37,36)T_{2k}(5,9)}{22^{2k}}\\equiv\\begin{cases}\\left(\\frac{33}{p}\\right)(4x^2-2p)\\pmod{p^2}&\\text{if }\\left(\\frac{-2}{p}\\right)=1\\text{ and }p=x^2+2y^2\\ (x,y\\in\\mathbb{Z}),\\\\ 0\\pmod{p^2}&\\text{if }\\left(\\frac{-2}{p}\\right)=-1,\\ \\text{i.e. } p\\equiv5,7\\pmod 8.\\end{cases}$$\n(Note: $4x^2-2p$ is well defined since $x$ is determined up to sign. For $p=3$, $\\left(\\frac{33}{3}\\right)=0$ and $3=1^2+2\\cdot1^2$, so the claim then says the sum is $\\equiv0\\pmod 9$; the source does not exclude $p=3$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-13",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-29",
+"statement": "For integers $b,c$ and $n\\ge 0$, let $T_n(b,c)$ denote the coefficient of $x^n$ in $(x^2+bx+c)^n$ (generalized central trinomial coefficient; equivalently $T_n(b,c)=\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom{n}{2j}\\binom{2j}{j}b^{n-2j}c^j$). Conjecture (Z.-W. Sun, 2026-03-29): for every prime $p>3$ with $p\\equiv 3\\pmod 4$,\n$$\\sum_{k=0}^{p-1}\\frac{k\\binom{2k}{k}T_k(3,2)\\,T_{2k}(4,-2)}{(-288)^k}\\equiv\\sum_{k=0}^{p-1}\\frac{\\binom{2k}{k}T_k(3,2)\\,T_{2k}(4,-2)}{(-288)^k}\\equiv 0\\pmod p,$$\nwhere the sums are rational numbers whose denominators (powers of 2 and 3) are invertible mod $p$, and the congruence is understood in $\\mathbb{Z}_{(p)}$. That is, both sums are $\\equiv 0 \\pmod p$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-14",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-25",
+"statement": "For $n\\ge 0$ let $H_n=\\sum_{j=1}^n 1/j$ denote the $n$-th harmonic number, with $H_0=0$. Let $a_k=\\binom{2k}{k}^2\\binom{3k}{k}(-192)^{-k}$. Since $\\binom{2k}{k}^2\\binom{3k}{k}\\sim C\\,108^k/k^{3/2}$ and $108/192<1$, both series below converge absolutely. Conjecture (Z.-W. Sun, dated 2026-01-25):\n$$\\sum_{k=0}^\\infty a_k\\Big((5k+1)(H_{2k}-H_k)+\\frac{3k+1}{2k+1}\\Big)=\\frac{4\\log 3}{\\sqrt3\\,\\pi},$$\n$$\\sum_{k=0}^\\infty a_k\\Big((5k+1)(H_{3k}-H_k)+\\frac{4k+3}{6k+3}\\Big)=\\frac{4}{3\\sqrt3\\,\\pi}\\log\\frac{64}{3}.$$\nThe motivation is the known Ramanujan-type series $\\sum_{k\\ge0}(5k+1)a_k=\\frac{4}{\\sqrt3\\,\\pi}$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-15",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-25",
+"statement": "For $n\\ge 0$ let $H_n=\\sum_{j=1}^n \\frac1j$ be the $n$-th harmonic number ($H_0=0$). Let $a_k=\\binom{2k}{k}^2\\binom{3k}{k}/(-12)^{3k}=\\binom{2k}{k}^2\\binom{3k}{k}/(-1728)^k$ (the series converges geometrically, since $|a_{k+1}/a_k|\\to 108/1728=1/16$). Conjecture:\n$$\\sum_{k=0}^\\infty a_k\\Big((51k+7)(H_{2k}+H_k)-\\frac{3(13k+7)}{2k+1}\\Big)=-36\\sqrt3\\,\\frac{\\log 3}{\\pi},$$\n$$\\sum_{k=0}^\\infty a_k\\Big((51k+7)(3H_{3k}-7H_k)-\\frac{180k+93}{2k+1}\\Big)=36\\sqrt3\\,\\frac{\\log 108}{\\pi}.$$\n(Motivated by the known Ramanujan-type series $\\sum_{k\\ge0}(51k+7)a_k=12\\sqrt3/\\pi$.) Here log is the natural logarithm.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-16",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-25",
+"statement": "Let $H_n=\\sum_{j=1}^n 1/j$ denote the $n$-th harmonic number ($H_0=0$). Let $a_k=\\binom{2k}{k}^2\\binom{3k}{k}/(-8640)^k$ for $k\\ge 0$. Conjecture (Z.-W. Sun, 2026-01-25): both of the following hold.\n$$\\text{(1)}\\quad \\sum_{k=0}^\\infty a_k\\Big((9k+1)(H_{2k}-2H_k)-\\frac{27k+13}{6k+3}\\Big)=\\frac{48\\log 3}{\\sqrt{15}\\,\\pi},$$\n$$\\text{(2)}\\quad \\sum_{k=0}^\\infty a_k\\Big((9k+1)(3H_{3k}-H_k)+\\frac{1}{6k+3}\\Big)=\\frac{12}{\\sqrt{15}\\,\\pi}\\log\\frac{320}{243}.$$\n(Both series converge absolutely, since $|a_k|$ behaves like $C\\,(108/8640)^k k^{-3/2}=C\\,80^{-k}k^{-3/2}$.) The motivation is the known Ramanujan-type series $\\sum_{k\\ge0}(9k+1)a_k=\\frac{4\\sqrt{15}}{5\\pi}$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-17",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-26",
+"statement": "Let $H_n=\\sum_{j=1}^n 1/j$ (with $H_0=0$) be the harmonic numbers. Then the following two identities hold (both series converge absolutely, since the term ratio tends to $256/(-12288)=-1/48$):\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}{k}^2\\binom{4k}{2k}}{(-12288)^k}\\Big((28k+3)(H_{2k}-H_k)+\\frac{20k+9}{4k+2}\\Big)=\\frac{4\\log 432}{\\sqrt3\\,\\pi},$$\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}{k}^2\\binom{4k}{2k}}{(-12288)^k}\\Big((28k+3)(H_{4k}-H_{2k})+\\frac{8k+5}{4k+2}\\Big)=\\frac{8}{\\sqrt3\\,\\pi}\\log\\frac{16}{3}.$$\nEquivalently, $\\binom{2k}{k}^2\\binom{4k}{2k}/(-12288)^k=\\frac{(1/2)_k(1/4)_k(3/4)_k}{k!^3}(-1/48)^k$. They are motivated by the known Ramanujan-type series $\\sum_{k\\ge0}(28k+3)\\binom{2k}{k}^2\\binom{4k}{2k}/(-12288)^k=16/(\\sqrt3\\,\\pi)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-18",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-26",
+"statement": "For integers $m\\ge 0$ let $H_m^{(2)}=\\sum_{j=1}^m 1/j^2$ (with $H_0^{(2)}=0$) denote the second-order harmonic numbers. Conjecture (Z.-W. Sun, 2026-01-26):\n$$\\sum_{k=0}^\\infty \\frac{\\binom{2k}{k}^2\\binom{4k}{2k}}{(-12288)^k}\\left((28k+3)\\left(36H_{4k}^{(2)}-9H_{2k}^{(2)}-H_k^{(2)}\\right)+\\frac{12}{4k+1}\\right)=\\frac{16\\pi}{3\\sqrt3}.$$\nThe series converges absolutely and geometrically: the ratio of consecutive terms tends to $-256/12288=-1/48$. It is motivated by the known Ramanujan-type series $\\sum_{k\\ge0}(28k+3)\\binom{2k}{k}^2\\binom{4k}{2k}/(-12288)^k=16/(\\sqrt3\\,\\pi)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-19",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-26",
+"statement": "For $n\\ge 0$ let $H_n=\\sum_{j=1}^n 1/j$ (with $H_0=0$). Conjecture (Z.-W. Sun, 2026-01-26):\n$$\\sum_{k=0}^\\infty\\frac{\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}}{(-15)^{3k}}\\left((63k+8)\\,(3H_{2k}-5H_k)+\\frac{198k+83}{4k+2}\\right)=30\\sqrt{15}\\,\\frac{\\log 3}{\\pi}.$$\nHere $(-15)^{3k}=(-3375)^k$. The series converges absolutely (geometrically), since $\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}$ grows like $1728^k$ up to polynomial factors and $1728/3375<1$. The conjecture is motivated by the known Ramanujan-type series $\\sum_{k\\ge0}(63k+8)\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}/(-15)^{3k}=5\\sqrt{15}/\\pi$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-20",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-25",
+"statement": "For integers $n\\ge 0$ let $H_n=\\sum_{j=1}^n 1/j$ (so $H_0=0$) be the harmonic numbers. Conjecture (Z.-W. Sun, 2026-01-25):\n$$\\sum_{k=0}^{\\infty}\\frac{\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}}{(-96)^{3k}}\\left((342k+25)\\bigl(3H_{2k}-7H_k\\bigr)+\\frac{1122k+571}{2k+1}\\right)=\\frac{64\\sqrt6\\,\\log(2^7 3^6)}{\\pi}.$$\nThe series converges absolutely and geometrically: $\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}\\sim C\\cdot 1728^k/k^{3/2}$ and $96^3=884736$, so the ratio is $-1728/884736=-1/512$. Here $\\log$ is the natural logarithm, and $\\log(2^7 3^6)=7\\log2+6\\log3$. Context: this is a harmonic-number companion of the known Ramanujan-type series $\\sum_{k\\ge0}(342k+25)\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}/(-96)^{3k}=32\\sqrt6/\\pi$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-21",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-24",
+"statement": "For integers $n\\ge 0$ let $H_n=\\sum_{j=1}^n 1/j$ (with $H_0=0$) be the harmonic numbers, and let $\\zeta$ be the Riemann zeta function. Conjecture (Z.-W. Sun, 2026-01-24):\n$$\\sum_{k=1}^\\infty \\frac{(21k-8)\\,\\bigl(2H_{3k-1}-H_{k-1}\\bigr)-\\dfrac{4(27k-11)}{3(3k-1)}}{k^3\\binom{2k}{k}^3}=3\\zeta(3).$$\nThe series converges absolutely and geometrically (the terms are $O(k^{-1/2}\\log k\\cdot 64^{-k})$). It is a harmonic-number refinement of Zeilberger's identity $\\sum_{k\\ge1}\\frac{21k-8}{k^3\\binom{2k}{k}^3}=\\frac{\\pi^2}{6}$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-22",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-01-26",
+"statement": "For integers $n\\ge 0$ let $H_n^{(2)}=\\sum_{j=1}^n 1/j^2$ (so $H_0^{(2)}=0$). Let $L_{-3}(s)=\\sum_{n=1}^\\infty \\left(\\frac{n}{3}\\right) n^{-s}$ be the Dirichlet $L$-function of the nontrivial character mod 3 ($\\left(\\frac{n}{3}\\right)$ the Legendre symbol, equal to $1,-1,0$ for $n\\equiv1,2,0 \\pmod 3$). Conjecture (Z.-W. Sun, 2026-01-26):\n$$\\sum_{k=1}^\\infty \\frac{(-27)^{k-1}\\Big((15k-4)\\big(9H_{3k-1}^{(2)}-5H_{k-1}^{(2)}\\big)-\\frac{18}{3k-1}\\Big)}{k^3\\binom{2k}{k}^2\\binom{3k}{k}} = 9\\,L_{-3}(4).$$\nThe series converges geometrically: $\\binom{2k}{k}^2\\binom{3k}{k}$ grows like $108^k$ up to polynomial factors, so the terms decay like $(-1/4)^k$. It is motivated by the known identity $\\sum_{k\\ge1}\\frac{(15k-4)(-27)^{k-1}}{k^3\\binom{2k}{k}^2\\binom{3k}{k}}=L_{-3}(2)$ (Sun's conjecture, proved by Guillera and Rogers).",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-23",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-09",
+"statement": "For integers $n\\ge0$ and $m\\ge1$ let $H_n^{(m)}=\\sum_{j=1}^n j^{-m}$ (empty sum $=0$), and $H_n=H_n^{(1)}$. Conjecture (Z.-W. Sun, 2026-03-09):\n$$\\sum_{k=1}^\\infty \\frac{H_{k-1}^{(2)}}{k^2\\binom{2k}{k}}\\Big(H_{2k}+26H_k-\\frac{8}{k}\\Big)=\\frac{34\\pi^2\\zeta(3)-287\\zeta(5)}{54}.$$\nNote on the source: the LaTeX has a typo. It reads \"$\\sum\\ldots\\,-\\,\\frac{34\\pi^2\\zeta(3)-287\\zeta(5)}{54}$\" with no equals sign. Reading the minus sign as \"=\" is confirmed numerically: both sides are $\\approx1.9587$ (the $k=1$ term vanishes, and the terms decay like $4^{-k}$). The motivating known identity is $\\sum_{k\\ge1}H_{k-1}^{(2)}/(k^2\\binom{2k}{k})=\\pi^4/1944$, which comes from $\\arcsin^4(x/2)=\\tfrac32\\sum_{k\\ge1}H_{k-1}^{(2)}x^{2k}/(k^2\\binom{2k}{k})$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-24",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "21",
+"posed_by": "2026-04-12",
+"statement": "For integers $m\\ge 0$ let $H_m=\\sum_{j=1}^m 1/j$ (with $H_0=0$). Conjecture (Z.-W. Sun, 2026-04-12):\n$$\\sum_{k=1}^\\infty \\frac{256^k\\Big(14\\,(21k^3-22k^2+8k-1)\\,(H_{2k-1}-H_{k-1})-63k^2+44k-8\\Big)}{k^7\\binom{2k}{k}^7}=\\frac{93}{2}\\zeta(5)+\\pi^4\\log 2 .$$\nThe series converges geometrically: the ratio of consecutive terms tends to $256/4^7=1/64$. Motivation: Guillera's identity $\\sum_{k\\ge1}(21k^3-22k^2+8k-1)256^k/(k^7\\binom{2k}{k}^7)=\\pi^4/8$, conjectured in 2003 and proved by K. C. Au in 2025. The paper says the conjecture is equivalent to $\\sum_{k\\ge1} f'(k)=-\\tfrac{93}{2}\\zeta(5)$, where $f(x)=2(21x^3-22x^2+8x-1)256^{x-1}\\Gamma(x)^{14}/\\Gamma(2x)^7$. The source text writes $\\Gamma(2x)$ without the exponent 7. That is apparently a typo, because $1/(k\\binom{2k}{k})=\\Gamma(k)^2/(2\\Gamma(2k))$. The main identity itself is unambiguous.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-25",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-05",
+"statement": "For real $x>0$ let $f_1(x)=\\dfrac{\\Gamma(x)^2}{2\\Gamma(2x)}=\\tfrac12 B(x,x)$, so that $f_1(k)=\\dfrac{1}{k\\binom{2k}{k}}$ for $k\\in\\mathbb Z^+$. Let $L_{-3}(s)=\\sum_{n\\ge1}\\left(\\frac{n}{3}\\right)n^{-s}$ be the Dirichlet $L$-function of the nontrivial character mod 3 (given by the Legendre symbol $(n/3)$). Conjecture (Z.-W. Sun, 2026-03-05): with derivatives taken with respect to $x$,\n$$\\sum_{k=1}^\\infty f_1'(k)=-\\tfrac32 L_{-3}(2),\\qquad \\sum_{k=1}^\\infty f_1''(k)=3L_{-3}(3)=\\frac{4\\pi^3}{27\\sqrt3},$$\n$$\\sum_{k=1}^\\infty f_1'''(k)=\\tfrac34\\bigl(2\\pi^2L_{-3}(2)-27L_{-3}(4)\\bigr).$$\n(Known: $\\sum_{k\\ge1}f_1(k)=\\pi/(3\\sqrt3)=L_{-3}(1)$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+}
+]

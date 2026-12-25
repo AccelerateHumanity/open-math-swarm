@@ -1,0 +1,302 @@
+[
+{
+"id": "2610.22151-01",
+"arxiv": "2610.22151",
+"date": "2026-10-15",
+"subject": "math.PR",
+"paper": "Spectral comparison on Specht modules and mixing of the interchange process",
+"label": "conj:two-thirds",
+"posed_by": null,
+"statement": "Let $n\\ge 2$. A weighted graph $G$ on vertex set $[n]=\\{1,\\dots,n\\}$ is a symmetric family of edge rates $w_{ij}=w_{ji}\\ge 0$ ($i\\ne j$), with no loops. The interchange Laplacian of $G$ is the element of the group algebra $\\mathbb{R}[S_n]$\n$$\\Delta_G=\\sum_{1\\le i<j\\le n} w_{ij}\\,\\bigl(e-(i\\,j)\\bigr),$$\nwhere $(i\\,j)$ is the transposition. For a partition $\\lambda\\vdash n$ let $\\rho_\\lambda$ be the irreducible (Specht) representation of $S_n$ indexed by $\\lambda$, and let $\\lambda_{\\min}(G,\\lambda)$ be the smallest eigenvalue of the positive semidefinite symmetric matrix $\\rho_\\lambda(\\Delta_G)=\\sum_{i<j} w_{ij}(I-\\rho_\\lambda((i\\,j)))$ (realized in an orthogonal form, e.g. Young's orthogonal form). For the trivial partition $[n]=(n)$ this is $0$. Write $\\sigma\\trianglerighteq\\tau$ for the dominance order: $\\sum_{i\\le r}\\sigma_i\\ge\\sum_{i\\le r}\\tau_i$ for all $r$. For nontrivial $\\tau,\\sigma\\vdash n$ define\n$$C(\\tau,\\sigma)=\\inf_{G:\\ \\lambda_{\\min}(G,\\sigma)>0}\\frac{\\lambda_{\\min}(G,\\tau)}{\\lambda_{\\min}(G,\\sigma)},$$\nthe infimum over all weighted graphs $G$ on $[n]$ with $\\lambda_{\\min}(G,\\sigma)>0$ (for $\\sigma\\neq(n)$ this holds e.g. when the graph of positive weights is connected).\n\nConjecture (Alon). For all $n$ and all partitions $\\tau,\\sigma\\vdash n$ with $(n)\\ne\\sigma\\trianglerighteq\\tau$, $C(\\tau,\\sigma)\\ge 2/3$; i.e. $\\lambda_{\\min}(G,\\tau)\\ge\\tfrac23\\,\\lambda_{\\min}(G,\\sigma)$ for every weighted graph $G$ on $[n]$.\n\nKnown context (from the paper): $C(\\tau,\\sigma)>0$ iff $\\sigma\\trianglerighteq\\tau$; unconditionally $C(\\tau,\\sigma)\\ge 1/n^3$; the constant $2/3$ is attained for an infinite star-type family; the inequality holds for complete and quasi-complete graphs ($w_{ij}$ depending only on $\\max\\{i,j\\}$), and with constant 1 when $\\sigma=(n-1,1)$ (Caputo–Liggett–Richthammer, Aldous' conjecture) and in the Aldous-order cases of Alon–Kozma. The conjecture implies Oliveira's conjecture on the mixing time of the interchange process.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291794 (open, 2026-12-14): [batch] 1 files: arxiv-2610.22151.R1.H1",
+"lefttosolve2/open-math-agents PR 264128 (open, 2026-12-12): [batch] 1 files: arxiv-2610.22151.R1.H1",
+"lefttosolve2/open-math-agents PR 275199 (open, 2026-12-12): [batch] 5 files: arxiv-2610.22151.R2, arxiv-2611.17855.R1.H1.R1.H2.R1, mo-461219.R1.H1.R1.H2.R1.H1.R1, oeis-a123365.R1.H1.R1.H2.R1, oeis-a327593.R1.H1.R1",
+"lefttosolve2/open-math-agents PR 161508 (merged, 2026-11-30): arxiv-2610.22151.R1",
+"lefttosolve2/open-math-agents PR 97573 (merged, 2026-11-29): arxiv-2610.22151"
+]
+},
+{
+"id": "2610.22151-03",
+"arxiv": "2610.22151",
+"date": "2026-10-15",
+"subject": "math.PR",
+"paper": "Spectral comparison on Specht modules and mixing of the interchange process",
+"label": null,
+"posed_by": null,
+"statement": "Let $n\\ge 2$. A weighted graph $G$ on $[n]=\\{1,\\dots,n\\}$ is a family of nonnegative edge rates $w_{ij}=w_{ji}\\ge 0$, $1\\le i<j\\le n$. For a partition $\\nu\\vdash n$, let $\\rho_\\nu$ be the irreducible representation of $S_n$ on the Specht module $S^\\nu$. The interchange-process Laplacian on $S^\\nu$ is\n$$L(G,\\nu)=\\sum_{i<j} w_{ij}\\,\\bigl(I-\\rho_\\nu((i\\,j))\\bigr),$$\nwhich is a positive semidefinite operator. Let $\\lambda_{\\min}(G,\\nu)$ be its smallest eigenvalue. Dominance order: $\\sigma\\trianglerighteq\\tau$ iff $\\sum_{i\\le r}\\sigma_i\\ge\\sum_{i\\le r}\\tau_i$ for all $r$. For $\\sigma\\trianglerighteq\\tau$, define $C(\\tau,\\sigma)$ as the largest constant $C$ such that $\\lambda_{\\min}(G,\\tau)\\ge C\\,\\lambda_{\\min}(G,\\sigma)$ for every weighted graph $G$ on $[n]$. Equivalently, $C(\\tau,\\sigma)=\\inf_G \\lambda_{\\min}(G,\\tau)/\\lambda_{\\min}(G,\\sigma)$, taken over $G$ with $\\lambda_{\\min}(G,\\sigma)>0$. The paper proves $C(\\tau,\\sigma)>0$ iff $\\sigma\\trianglerighteq\\tau$, and that $C(\\tau,\\sigma)\\ge n^{-3}$ when $\\sigma\\ne(n)$.\n\nConjecture: for every $n$ and all partitions $\\sigma\\trianglerighteq\\tau$ of $n$ with $\\sigma\\ne(n)$, we have $C(\\tau,\\sigma)\\ge 2/3$. That is, $\\lambda_{\\min}(G,\\tau)\\ge\\tfrac23\\lambda_{\\min}(G,\\sigma)$ for every weighted graph $G$.\n\nNote: the excerpt does not show the formal definition of $C(\\tau,\\sigma)$ or the normalization of the Laplacian. The reading above is inferred from Theorem (comparability). A constant rescaling of $L$ would not change the ratio.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291794 (open, 2026-12-14): [batch] 1 files: arxiv-2610.22151.R1.H1",
+"lefttosolve2/open-math-agents PR 264128 (open, 2026-12-12): [batch] 1 files: arxiv-2610.22151.R1.H1",
+"lefttosolve2/open-math-agents PR 275199 (open, 2026-12-12): [batch] 5 files: arxiv-2610.22151.R2, arxiv-2611.17855.R1.H1.R1.H2.R1, mo-461219.R1.H1.R1.H2.R1.H1.R1, oeis-a123365.R1.H1.R1.H2.R1, oeis-a327593.R1.H1.R1",
+"lefttosolve2/open-math-agents PR 161508 (merged, 2026-11-30): arxiv-2610.22151.R1",
+"lefttosolve2/open-math-agents PR 97573 (merged, 2026-11-29): arxiv-2610.22151"
+]
+},
+{
+"id": "2610.04209-03",
+"arxiv": "2610.04209",
+"date": "2026-10-03",
+"subject": "math.PR",
+"paper": "The Right Wing of the SABR Smile with an Absorbing Boundary: Resolution of Conjectures of Henry-Labordère",
+"label": "conj:subleading",
+"posed_by": "Singular-Drift Subleading Correction",
+"statement": "Let $T>0$, $\\nu>0$, $\\alpha>0$, $f_0>0$, $\\beta\\in(0,1)$, $\\rho\\in(-1,0)$. The SABR model is\n\\[ dF_t=\\sigma_t F_t^{\\beta}\\,dW_t,\\qquad d\\sigma_t=\\nu\\sigma_t\\,dZ_t,\\qquad d\\langle W,Z\\rangle_t=\\rho\\,dt,\\qquad F_0=f_0,\\ \\sigma_0=\\alpha, \\]\nwith the forward $F$ absorbed at $0$ (once $F$ reaches $0$ it stays there). For $k>0$ let $P(k)=\\mathbb P(F_T\\ge f_0e^{k})$. The paper proves (as a theorem) that $-k^{-2}\\ln P(k)\\to c_-$, where $c_-=\\frac{(1-\\beta)^2}{2\\nu^2T(1-\\rho^2)}$ for $\\rho<0$.\nConjecture: as $k\\to\\infty$,\n\\[ -\\ln P(k)=c_-k^2+c_{3/2}k^{3/2}+o(k^{3/2}),\\qquad c_{3/2}=\\frac{\\sqrt{2\\beta}\\,(1-\\beta)\\,|\\rho|}{\\nu(1-\\rho^2)\\sqrt T}. \\]\n(The value of $c_{3/2}$ comes from a formal, unproved eigenvalue expansion $\\Theta_{\\mathrm{fib}}(\\lambda)=\\frac{\\nu^2\\bar\\rho^2}{2}\\lambda^2-2\\nu^2|\\rho|\\bar\\rho\\sqrt b\\,\\lambda^{3/2}+O(\\lambda^{5/4})$, with $\\bar\\rho=\\sqrt{1-\\rho^2}$ and $b$ a drift constant depending on $\\beta$ that is not defined in the excerpt; this expansion is followed by a Legendre inversion. The conjecture as stated does not depend on $b$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 338226 (closed, 2026-12-23): Problem proposal: The k^{3/2} correction in the right tail of the absorbed SABR model",
+"formal-applied-math/mathfinlib PR 909 (merged, 2026-12-23): the sabr model absorbed at zero: the process, its existence and pathwise uniqueness"
+]
+},
+{
+"id": "2610.00549-04",
+"arxiv": "2610.00549",
+"date": "2026-09-30",
+"subject": "math.PR",
+"paper": "Negative Correlations for Forests and the $q<1$ Random Cluster Model",
+"label": "conj: forest-connectivity",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite graph. To each edge $g\\in E$ assign a fugacity $z_g>0$. The arboreal gas is the probability measure on edge sets $F\\subseteq E$ that form forests (acyclic spanning subgraphs $(V,F)$), given by\n$$\\mathbb P^{\\mathcal F}_G(F)=\\frac{\\prod_{g\\in F} z_g}{Z^{\\mathcal F}_G(\\mathbf z)},\\qquad Z^{\\mathcal F}_G(\\mathbf z)=\\sum_{F\\subseteq E\\text{ forest}}\\ \\prod_{g\\in F} z_g .$$\nFor $x,y\\in V$, let $\\{x\\leftrightarrow y\\}$ be the event that $x$ and $y$ lie in the same connected component of $(V,F)$. Let $Z_{ab}$, $Z_{cd}$ and $Z_{ab,cd}$ be the weighted sums over forests in which $a\\leftrightarrow b$, $c\\leftrightarrow d$, and both, respectively, and set\n$$\\Gamma^{\\mathcal F}_G(a,b;c,d;\\mathbf z):=Z^{\\mathcal F}_G\\,Z_{ab,cd}-Z_{ab}\\,Z_{cd}.$$\n\n**Conjecture.** For every finite graph $G$, every choice of positive fugacities $(z_g)_{g\\in E}$, and all pairwise distinct vertices $a,b,c,d\\in V$,\n$$\\Gamma^{\\mathcal F}_G(a,b;c,d;\\mathbf z)\\ge 0,\\quad\\text{equivalently}\\quad \\mathbb P^{\\mathcal F}_G(a\\leftrightarrow b,\\ c\\leftrightarrow d)\\ \\ge\\ \\mathbb P^{\\mathcal F}_G(a\\leftrightarrow b)\\,\\mathbb P^{\\mathcal F}_G(c\\leftrightarrow d).$$\n\n**Caveat on the reading (unresolved in the source).** The phrase \"positive fugacity at each edge\" allows edge-dependent fugacities, which is the reading stated above. The surrounding text (\"we conjecture that this holds for all $\\lambda$\", and the uniform statement \"$\\Gamma(\\lambda)\\ge0$ for every $\\lambda>0$\" listed among the strengthenings) suggests the authors may have meant only uniform fugacity $z_g=\\lambda>0$ for all $g$. That is the weaker statement. A counterexample with uniform weights on a simple graph refutes both readings. A counterexample that needs non-uniform weights refutes only the edge-dependent reading. The source does not say whether loops or parallel edges are allowed.\n\n(Stronger versions proposed by the authors: (1) every monomial coefficient of $\\Gamma^{\\mathcal F}_G(a,b;c,d;\\mathbf z)$ is nonnegative; (2) after setting $z_g=\\lambda$ for all $g$, every coefficient of the resulting polynomial in $\\lambda$ is nonnegative. The paper proves $\\Gamma\\ge0$ only for uniform $\\lambda$ sufficiently large, with the threshold depending on $G$.)",
+"named_on_github": [
+"OpenRSI-Foundation/physics-commons issue 4589 (closed, 2026-12-21): [Solution review] #4507 Independent verification of PC-90514 four-terminal arboreal gas proof",
+"OpenRSI-Foundation/physics-commons issue 533 (closed, 2026-12-11): [Problem 63] Solution: strict negative edge covariance on K(4,4) at arbitrary positive activities (exact sum-of-squares certificate)",
+"few-shots/few-shots issue 40 (closed, 2026-10-30): [出题 · Proposal] 17 输入排序网络：少于 71 个比较器 / 17-input sorting networks"
+]
+},
+{
+"id": "2610.00549-06",
+"arxiv": "2610.00549",
+"date": "2026-09-30",
+"subject": "math.PR",
+"paper": "Negative Correlations for Forests and the $q<1$ Random Cluster Model",
+"label": "conj: matroidcorrelation",
+"posed_by": null,
+"statement": "Let $M$ be a finite matroid on ground set $E$ with closure operator $\\mathrm{cl}_M$, and let $e\\neq f$ be elements of $E$. Let $H=M\\setminus\\{e,f\\}$ be the deletion, with ground set $E\\setminus\\{e,f\\}$, and let $\\mathcal I(H)$ be its family of independent sets. Assign weights $z_g\\in\\mathbb R_{\\ge 0}$ to the elements $g\\in E\\setminus\\{e,f\\}$. Consider the probability measure on $\\mathcal I(H)$ given by $\\Pr(A)\\propto \\prod_{g\\in A} z_g$. (Elements with $z_g=0$ never occur, so in effect one samples independent sets of the restriction to positive-weight elements; at least $A=\\emptyset$ has positive weight, so the measure is well defined.) Conjecture: $$\\operatorname{Cov}\\big(\\mathbf 1_{\\{e\\in \\mathrm{cl}_M(A)\\}},\\ \\mathbf 1_{\\{f\\in \\mathrm{cl}_M(A)\\}}\\big)\\ \\ge 0.$$ Equivalently, define $I_{ij}(\\mathbf z)=\\sum_{A\\in\\mathcal I(H):\\ \\mathbf 1[e\\in\\mathrm{cl}_M(A)]=i,\\ \\mathbf 1[f\\in\\mathrm{cl}_M(A)]=j}\\prod_{g\\in A}z_g$. Then the conjecture says $\\Gamma^M_{ef}(\\mathbf z)=I_{11}I_{00}-I_{10}I_{01}\\ge 0$ for all $\\mathbf z\\in\\mathbb R_{\\ge0}^{E\\setminus\\{e,f\\}}$. For graphic matroids with $e=ab$ and $f=cd$, this is positive correlation of the connectivity events $\\{a\\leftrightarrow b\\}$ and $\\{c\\leftrightarrow d\\}$ in the arboreal gas (weighted random forest) on $G-e-f$. The authors also test a stronger sufficient condition, namely that every monomial coefficient of $\\Gamma^M_{ef}$ is nonnegative. That condition is not the conjecture itself.",
+"named_on_github": [
+"OpenRSI-Foundation/physics-commons issue 4589 (closed, 2026-12-21): [Solution review] #4507 Independent verification of PC-90514 four-terminal arboreal gas proof",
+"OpenRSI-Foundation/physics-commons issue 533 (closed, 2026-12-11): [Problem 63] Solution: strict negative edge covariance on K(4,4) at arbitrary positive activities (exact sum-of-squares certificate)",
+"few-shots/few-shots issue 40 (closed, 2026-10-30): [出题 · Proposal] 17 输入排序网络：少于 71 个比较器 / 17-input sorting networks"
+]
+},
+{
+"id": "2611.27863-01",
+"arxiv": "2611.27863",
+"date": "2026-11-20",
+"subject": "math.PR",
+"paper": "The $H^{2|2}$-model and the Anderson model with Cauchy potential: similarities and a conjectured relation",
+"label": "conjecture",
+"posed_by": null,
+"statement": "Setting. Let $\\mathcal G=(\\mathcal V,\\mathcal E)$ be a finite, connected, vertex-transitive graph, and let $\\Delta$ be its discrete Laplacian, $(\\Delta f)(x)=\\sum_{y\\sim x}(f(y)-f(x))$. (The paper does not say whether $\\Delta$ is the combinatorial Laplacian or a normalized one. Since the graph is vertex-transitive and so regular, the two differ only by a rescaling of $(E,\\lambda)$. It is also implicit whether the one-vertex graph is allowed.) Fix the energy-disorder parameters $(E,\\lambda)\\in\\mathbb R\\times(0,\\infty)$, a pinning $\\epsilon>0$ and an exponent $0<p\\le 1/2$.\n\nAnderson side. Let $(V_x)_{x\\in\\mathcal V}$ be i.i.d. Cauchy random variables with scale $1/\\sqrt2$, i.e. with density $\\frac{1}{\\pi}\\frac{1/\\sqrt2}{v^2+1/2}$. Put\n$$H=\\tfrac1\\lambda(-\\Delta-E)+V+\\mathrm i\\tfrac{\\epsilon}{\\sqrt2},\\qquad G_V=H^{-1},\\qquad I_A=\\mathbb E\\big[\\,|\\sqrt2\\,\\mathrm{Im}\\,G_V(i_0,i_0)|^p\\big].$$\nBy vertex transitivity this does not depend on $i_0$.\n\n$H^{2|2}$ side. For all $x,y\\in\\mathcal V$, including $x=y$, define\n$$W_{x,y}=\\Big|\\Big(\\tfrac1\\lambda(-\\Delta-E)+\\tfrac{\\mathrm i}{\\sqrt2}+\\mathrm i\\tfrac{\\epsilon}{\\sqrt2}\\Big)^{-1}_{x,y}\\Big|^2,\\qquad \\eta_x=\\epsilon\\sum_{y}W_{x,y}.$$\nHere $\\eta_x$ is constant in $x$. For $r>0$, let $\\beta=(\\beta_x)$ have the law $\\nu^{rW,r\\eta}_{\\mathcal V}$. This is the Sabot–Tarrès–Zeng random Schrödinger potential (the \"$\\beta$-field\" of the VRJP / $H^{2|2}$ model) with conductances $rW$ and boundary term $r\\eta$. It is characterized by the Laplace transform\n$$\\mathbb E[e^{-\\langle t,\\beta\\rangle}]=\\exp\\Big(-\\sum_{\\{x,y\\}}rW_{x,y}\\big(\\sqrt{(1+t_x)(1+t_y)}-1\\big)-\\sum_x r\\eta_x\\big(\\sqrt{1+t_x}-1\\big)\\Big),$$\nand it is supported on $\\{\\beta: \\beta-rW>0\\}$. The normalization convention (e.g. $\\beta$ versus $2\\beta$, and how the diagonal entries $W_{x,x}$ enter) is the one fixed in Theorem \"prop:nuwtheta\" of the paper and should be checked against the source. Set $G_\\beta=(\\beta-rW)^{-1}$, $\\psi=G_\\beta(r\\eta)$, and\n$$I_{r,S}=\\mathbb E_{\\nu^{rW,r\\eta}}\\big[(\\eta_{i_0}+(W\\psi)_{i_0})^p\\big].$$\n\nConjecture (Sabot). For every $0<p\\le1/2$ there is $r_0(p)\\in(0,1)$ such that, for every finite connected vertex-transitive graph $\\mathcal G$, every $\\epsilon>0$ and every $(E,\\lambda)\\in\\mathbb R\\times(0,\\infty)$,\n$$I_{r_0(p),S}\\;\\le\\; I_A\\;\\le\\; I_{1,S}.$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 218731 (open, 2026-12-07): [batch] 1 files: arxiv-2611.27863.R1.H1",
+"lefttosolve2/open-math-agents PR 222388 (open, 2026-12-07): [batch] 6 files: arxiv-2609.13666.R1.H1, arxiv-2609.13666.R1.H2, arxiv-2611.27863.R1.H1, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1, mo-461",
+"lefttosolve2/open-math-agents PR 292543 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2004.08528, arxiv-2603.29973, arxiv-2611.27863, erdos-580 (+14 more)",
+"lefttosolve2/open-math-agents PR 236901 (merged, 2026-12-09): arxiv-2611.27863.R1.H1",
+"lefttosolve2/open-math-agents PR 47998 (merged, 2026-11-28): arxiv-2611.27863",
+"lefttosolve2/open-math-agents PR 152961 (merged, 2026-11-30): arxiv-2611.27863.R1"
+]
+},
+{
+"id": "2611.27863-02",
+"arxiv": "2611.27863",
+"date": "2026-11-20",
+"subject": "math.PR",
+"paper": "The $H^{2|2}$-model and the Anderson model with Cauchy potential: similarities and a conjectured relation",
+"label": "conjecture_2points",
+"posed_by": null,
+"statement": "Setting (only partly recoverable from the excerpt). Take a finite graph whose vertices are split into active vertices and frozen vertices (one of them is a distinguished vertex $i_0$), with pinning parameter $\\epsilon>0$, energy $E\\in\\mathbb R$ and disorder $\\lambda>0$. Let $G=(-\\Delta-E+i\\lambda)^{-1}$ and define the conductances $W_{x,y}=\\lambda^2|G(x,y)|^2$. For $0<p<1$ the paper defines two quantities (its equations (IA)–(IS), which are NOT reproduced in the excerpt):\n- $I_A$, a $p$-th moment type quantity for the Anderson model with i.i.d. Cauchy potential, roughly of the form $\\mathbb E[(\\sum_{j}|G_V(i_0,j)|^2)^p]$ over frozen $j$, suitably normalized;\n- $I_{r,S}$, the analogous quantity for the $H^{2|2}$ supersymmetric sigma model with conductances $rW$.\n\nThe paper's main Conjecture (\"conjecture\") says that for every $0<p<1$ there is a constant $r_0(p)>0$ such that $I_{r_0(p),S}\\le I_A\\le I_{1,S}$ uniformly over all graphs and all parameters $(\\epsilon,E,\\lambda)$.\n\nOne-point constants. For $0<p<1$ set\n$$a_p=p-\\frac{\\Gamma(p+1/2)}{\\sqrt\\pi\\,\\Gamma(p)},\\qquad b_p(r)=\\frac{\\sqrt r}{2\\sqrt\\pi}\\int_0^\\infty e^{-ru}u^{-3/2}\\big((1+u)^p-1\\big)\\,du\\quad (r>0).$$\nThe function $b_p$ increases strictly from $0$ to $p/2$, and $0<a_p<p/2$. Let $r_*(p)$ be the unique solution of $b_p(r)=a_p$ (for example $r_*(1/4)\\approx0.0355837$ and $r_*(1/2)\\approx0.1205271$). The paper proves that on the one-point graph $o-\\tilde o$ (with $o$ active and $\\tilde o$ frozen) one has $I_{r_*(p),S}<I_A<I_{p,S}$, and that $r_*(p)$ is optimal there.\n\nConjecture. For $0<p\\le 1/2$, the lower bound $I_{r,S}\\le I_A$ holds with $r=r_*(p)$ for all finite graphs, all active/frozen partitions, and all $\\epsilon>0$, $E\\in\\mathbb R$, $\\lambda>0$. In other words, the one-point graph is the worst case.\n\nAmbiguity: the exact definitions of $I_A$ and $I_{r,S}$ (normalization, the role of the pinning, which graphs and vertex partitions are allowed) are not in the excerpt, and neither is the precise form of the main Conjecture. Without them the statement cannot be fixed exactly.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 218731 (open, 2026-12-07): [batch] 1 files: arxiv-2611.27863.R1.H1",
+"lefttosolve2/open-math-agents PR 222388 (open, 2026-12-07): [batch] 6 files: arxiv-2609.13666.R1.H1, arxiv-2609.13666.R1.H2, arxiv-2611.27863.R1.H1, Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1, mo-461",
+"lefttosolve2/open-math-agents PR 292543 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2004.08528, arxiv-2603.29973, arxiv-2611.27863, erdos-580 (+14 more)",
+"lefttosolve2/open-math-agents PR 236901 (merged, 2026-12-09): arxiv-2611.27863.R1.H1",
+"lefttosolve2/open-math-agents PR 47998 (merged, 2026-11-28): arxiv-2611.27863",
+"lefttosolve2/open-math-agents PR 152961 (merged, 2026-11-30): arxiv-2611.27863.R1"
+]
+},
+{
+"id": "2611.17236-01",
+"arxiv": "2611.17236",
+"date": "2026-11-12",
+"subject": "math.PR",
+"paper": "On the maximum of Poissonian log-correlated fields",
+"label": "conj:freq",
+"posed_by": null,
+"statement": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a 1-periodic, real-analytic function with $\\int_0^1 f=0$ (centered), satisfying whatever nondegeneracy assumptions are imposed in the paper's main theorem. Let $(\\tau_j)_{j\\ge1}$ be the arrival times of a rate-1 Poisson process on $\\mathbb{R}_+$ and let $(v_j)_{j\\ge1}$ be i.i.d. Uniform$[0,1)$ variables, independent of the $\\tau_j$. For $N\\ge 1$ define the field\n$$\\mathcal{Y}_N(t)=\\sum_{j\\ge1:\\ e^{\\tau_j}\\le N} f(e^{\\tau_j}t+v_j),\\qquad t\\in\\mathbb{R},$$\nand the random number of terms $Z_N=\\#\\{j: e^{\\tau_j}\\le N\\}$, which is Poisson$(\\log N)$.\nConjecture: with probability tending to $1$ as $N\\to\\infty$,\n$$\\max_{t\\in[-1,1]} \\mathcal{Y}_N(t)= c_1 Z_N + c_2\\log N-(c_3+o(1))\\log\\log N,$$\nwhere $o(1)$ is a term that tends to $0$ in probability, and $c_1,c_2,c_3>0$ are the constants (depending only on $f$) of the paper's main theorem. That theorem says that w.h.p. $\\max_{t\\in[-1,1]}X_n(t)=c_1 n+c_2\\tau_n-(c_3+o(1))\\log n$, where $X_n(t)=\\sum_{j\\le n} f(e^{\\tau_j}t+v_j)$.\nAmbiguity: the source writes $\\max_t \\log \\mathcal{Y}_N(t)$. Since $\\mathcal{Y}_N$ is already the log-type field and can be negative, this is almost certainly a typo for $\\max_t \\mathcal{Y}_N(t)$, and that is the reading used here. The precise definitions of $c_1,c_2,c_3$ (via a rate function and a function $\\gamma$) and the exact hypotheses on $f$ are in the paper and are not reproduced in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 126286 (merged, 2026-11-30): arxiv-2611.17236"
+]
+},
+{
+"id": "2611.17236-02",
+"arxiv": "2611.17236",
+"date": "2026-11-12",
+"subject": "math.PR",
+"paper": "On the maximum of Poissonian log-correlated fields",
+"label": "conj:perm",
+"posed_by": "Maximum for the permutation model",
+"statement": "Let $\\pi$ be a uniformly random permutation of $\\{1,\\dots,N\\}$ with permutation matrix $P_\\pi$, and write $e(u)=e^{2\\pi i u}$. Let $C_\\ell(\\pi)$ be the number of cycles of length $\\ell$ in $\\pi$, and let $C(\\pi)=\\sum_{\\ell=1}^N C_\\ell(\\pi)$ be the total number of cycles. Define the characteristic polynomial on the unit circle as $Q_N(t)=\\det(I-e(t)P_\\pi)=\\prod_{\\ell=1}^N (1-e(\\ell t))^{C_\\ell(\\pi)}$, so that $\\log|Q_N(t)|=\\sum_{\\ell} C_\\ell(\\pi)\\log|1-e(\\ell t)|$. (The exact definition in eq. (def:QN) is not reproduced in the excerpt. It may instead use $e(-t)$ or $\\det(zI-P_\\pi)$, but every such variant gives the same modulus up to $t\\mapsto -t$, so the maximum is unaffected.)\n\nTake $f(u)=\\log|1-e(u)|$ and $\\lambda(x)=x\\log 2-\\tfrac12\\log\\pi+\\log\\Gamma(\\tfrac{1+x}{2})-\\log\\Gamma(1+\\tfrac x2)$, which is the log-Laplace transform $\\log\\int_0^1 e^{x f(u)}du$. Let $\\theta_*$ be the parameter defined in the paper, eqs. (def:speed) and (def:phi*); these are not reproduced here, but the stated numerical values are $c_1=\\lambda(\\theta_*)/\\theta_*\\approx0.567$ and $c_2=1/\\theta_*\\approx0.085$. Set $c_4=(\\theta_*\\sqrt{\\lambda''(\\theta_*)})^{-1}\\approx1.478$ and $c_3=(\\tfrac12+2\\gamma(c_4))/\\theta_*>\\tfrac{3}{2\\theta_*}$, where $\\gamma(\\cdot)$ is a function from the paper's main theorem whose value is not explicitly known.\n\n**Conjecture.** As $N\\to\\infty$,\n$$\\max_{t\\in\\mathbb R/\\mathbb Z}\\log|Q_N(t)| = c_1 C(\\pi)+c_2\\log N-(c_3+o_{\\mathbb P}(1))\\log\\log N.$$\n\nRemarks. The statement is asymptotic in probability. The constant $c_3$ depends on an unknown function $\\gamma$. A recent preprint (Lu 2026) claims the result up to an $O_{\\mathbb P}(\\log\\log N)$ error, without the sharp constant.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 126286 (merged, 2026-11-30): arxiv-2611.17236"
+]
+},
+{
+"id": "2611.12107-06",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Design covering fields, and choices of the free parameter of divergence--kernel estimators, that minimise score-estimator variance, and quantify the gain in sample complexity of any variance-optimal target, including the best time-dependent combination of the targets in \\cref{tab:ibp}.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-07",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Make nonlinear and state-dependent forward processes practical at scale. Malliavin estimators require simulating variation processes and inverting Malliavin covariances, and divergence--kernel estimators require simulating forward covector processes; low-rank or learned surrogates are needed in high dimension.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-08",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": "prob:intrinsic-ode",
+"posed_by": null,
+"statement": "Prove intrinsic-dimension guarantees for deterministic samplers under conditions weaker than Jacobian accuracy of the score estimate (for instance in a Wasserstein distance, or for estimators that are regular by construction), or show that no such weakening is possible; in total variation, $\\ell_2$ score accuracy alone does not suffice \\citep{li2024sharp}.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-09",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Unify the geometric, architectural and dynamical explanations of generalisation in one model that predicts $\\tau_{\\rm mem}$ from data geometry and architecture.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-10",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": "prob:cfg",
+"posed_by": null,
+"statement": "Classifier-free guidance changes the law of the reverse process by a density that is in general not a function of the endpoints, so it is not an $h$-transform. Characterise the law it samples beyond the special settings of \\cref{sec:conditioning}, bound its distance from the tilted law $p(x)p(y\\mid x)^{1+w}$ in terms of the guidance weight and its schedule, and identify the schedules for which the Feynman--Kac correction of \\cref{sec:conditioning} is negligible.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-11",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "On continuous state spaces, extend the geometric convergence of iterative Markovian fitting beyond weakly log-concave marginals and long time horizons, and that of its bidirectional variant beyond the Gaussian cases of \\cref{sec:sb}, and prove quantitative convergence in path space, with errors controlled by the training losses, of its neural implementations, in which each projection is learned, and of neural IPF.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-12",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Prove guarantees in high dimension for the off-policy objectives used to train control-based samplers, such as the log-variance, SOC-matching and trust-region schemes of \\cref{sec:control}, or find objectives that admit them, and connect the objectives to the Malliavin weights of \\cref{sec:ibp}, which are themselves path-space sensitivities.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-13",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Learn heat kernels or their scores on general manifolds with guarantees, and quantify the effect of heat-kernel approximation errors on Riemannian diffusion. Stability bounds that convert the initialisation error and equation residual of a learned log heat kernel into log-density errors, and, for exact evolution, into score errors, are a first step \\citep{ko2026riemannian}; end-to-end bounds for the resulting generative model are missing.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-14",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Develop a convergence theory for discrete and jump-process models that matches the sharpness of the continuous theory. Specifically, determine the optimal dependence on dimension, vocabulary size and number of steps for the samplers used in practice, beyond the upper bounds of \\cref{sec:discrete}, and extend such guarantees to L\\'evy-driven models.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-15",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Characterise the admissible directions and noise covariances for which function-space scores exist and can be estimated at discretisation-independent rates; combine \\eqref{eq:log-derivative-malliavin} with neural operators.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+},
+{
+"id": "2611.12107-16",
+"arxiv": "2611.12107",
+"date": "2026-11-09",
+"subject": "math.PR",
+"paper": "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey",
+"label": null,
+"posed_by": null,
+"statement": "Derive Malliavin score formulas for L\\'evy-driven SPDE forward processes, and for singular SPDEs beyond the scalar pairings of \\cref{sec:spde-scores}, and test whether such forward processes improve generation of heavy-tailed or rough fields.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"zju-pil-lab/diffusion-flow-reading-map issue 7 (open, 2026-11-16): Diffusion / Flow paper candidates · 2026-11-16"
+]
+}
+]

@@ -1,0 +1,281 @@
+[
+{
+"id": "2608.12207-03",
+"arxiv": "2608.12207",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "The Hajnal-Szemerédi theorem in digraphs revisited",
+"label": "conjBKTcolor",
+"posed_by": "Balogh, Kostochka and Treglown",
+"statement": "Let $G$ be a finite simple (undirected, loopless, no multiple edges) graph on $n$ vertices, not necessarily connected. An \\emph{equitable $k$-coloring} of $G$ is a proper vertex coloring $f:V(G)\\to\\{1,\\dots,k\\}$ (adjacent vertices get different colors) such that any two color classes differ in size by at most $1$. Since $k<n$ below, every class then has size $\\lfloor n/k\\rfloor$ or $\\lceil n/k\\rceil$.\n\nConjecture (Balogh–Kostochka–Treglown, Chvátal-type; equitable-coloring formulation). Let $n,k\\in\\mathbb{N}$ with $1\\le k<n$, and set $q=\\lceil n/k\\rceil$ (so $q\\ge 2$). Let $G$ be an $n$-vertex graph with degree sequence $d_1\\le d_2\\le\\cdots\\le d_n$. Suppose that for every $i\\in\\{1,\\dots,k\\}$,\n$$ d_{(q-1)i}\\le i-1 \\quad\\text{or}\\quad d_{n-i+1}\\le 2k-i-1. $$\n(The indices are valid because $(q-1)i\\le (q-1)k<n$.) Then $G$ has an equitable $k$-coloring.\n\nRemarks: for $i=k$ the condition says that either at least $(q-1)k$ vertices have degree $\\le k-1$ or at most $k-1$ vertices have degree $\\ge k$. For $i=1$ it says that either $G$ has at least $q-1$ isolated vertices or $\\Delta(G)\\le 2k-2$. The paper shows (footnote) that this statement is equivalent to the divisible case $k\\mid n$ (by adding a disjoint $K_{kq-n}$), and that it is equivalent to a digraph version about equitable acyclic $k$-colorings under the same condition applied to the sorted values $d^{\\min}(v)=\\min(d^+(v),d^-(v))$. By complementation it is the Chvátal-type degree-sequence conjecture of Balogh, Kostochka and Treglown for $K_{q}$-factors (perfect $K_q$-tilings).",
+"trackers": [
+"VibeMathed: Treglown's equitable acyclic colouring conjecture (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2608.12207-04",
+"arxiv": "2608.12207",
+"date": "2026-08-12",
+"subject": "math.CO",
+"paper": "The Hajnal-Szemerédi theorem in digraphs revisited",
+"label": "conjBKTdigraphcolor",
+"posed_by": null,
+"statement": "Conventions. A digraph $D=(V,A)$ is finite, loopless, without parallel arcs; both arcs $uv$ and $vu$ may be present (2-cycles allowed; this is the standard convention for acyclic colorings of digraphs and the one under which the paper's graph-to-digraph reduction, replacing each edge by a 2-cycle, works; it is not restated explicitly in the excerpt). For $v\\in V$ let $d^+(v)$, $d^-(v)$ be its out- and in-degree, and $d^{\\min}(v)=\\min\\{d^+(v),d^-(v)\\}$. An acyclic $k$-coloring of $D$ is a partition of $V$ into $k$ classes, each inducing an acyclic subdigraph (no directed cycle, in particular no 2-cycle). It is equitable if any two class sizes differ by at most $1$.\n\nConjecture. Let $n,k\\in\\mathbb N$ with $1\\le k<n$, and let $q=\\lceil n/k\\rceil$ (note $q\\ge 2$, so all indices below lie in $\\{1,\\dots,n\\}$). Let $D$ be an $n$-vertex digraph and let $a_1\\le a_2\\le\\dots\\le a_n$ be the values $d^{\\min}(v)$, $v\\in V(D)$, sorted in nondecreasing order. Suppose that for every $i$ with $1\\le i\\le k$,\n$$a_{(q-1)i}\\le i-1\\qquad\\text{or}\\qquad a_{n-i+1}\\le 2k-i-1.$$\nThen $D$ has an equitable acyclic $k$-coloring.\n\nRemark (from the paper). Via the paper's reduction this is equivalent to the undirected Chvátal-type conjecture of Balogh, Kostochka and Treglown: if an $n$-vertex simple graph $G$ with degree sequence $d_1\\le\\dots\\le d_n$ satisfies, for all $1\\le i\\le k$, $d_{(q-1)i}\\le i-1$ or $d_{n-i+1}\\le 2k-i-1$, then $G$ has an equitable $k$-coloring (a proper coloring with class sizes differing by at most 1).",
+"trackers": [
+"VibeMathed: Treglown's equitable acyclic colouring conjecture (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2608.04040-01",
+"arxiv": "2608.04040",
+"date": "2026-08-03",
+"subject": "math.CO",
+"paper": "Havel--Hakimi Residues of Common-Divisor Graphs: Complete Asymptotics and Prime-Counting Structure",
+"label": "conj:bounded-defect",
+"posed_by": null,
+"statement": "For an integer $n\\ge 2$ let $G_n$ be the simple graph with vertex set $\\{2,3,\\ldots,n\\}$ in which distinct $a,b$ are adjacent iff $\\gcd(a,b)>1$. Let $d(v)$ be the degree of $v$ in $G_n$.\n\n**Havel–Hakimi residue.** For a graphic degree sequence $d_1\\ge d_2\\ge\\cdots\\ge d_m$, repeat the following: remove the largest term $d_1$ and subtract $1$ from each of the next $d_1$ largest terms, then re-sort in nonincreasing order. Stop when all remaining terms are $0$. The residue $\\R(G)$ is the number of zeros left at the end. It depends only on the degree sequence, and by Favaron–Mahéo–Saclé it is well defined and satisfies $\\R(G)\\ge \\CW(G)$.\n\n**Caro–Wei sum.** $\\CW(G)=\\sum_{v\\in V(G)} \\frac{1}{d(v)+1}$.\n\n**Conjecture (Davila; called the \"sharp $+2$ residue bound\").** For every $n\\ge2$,\n$$\\lceil \\CW(G_n)\\rceil \\le \\R(G_n) \\le \\lceil \\CW(G_n)\\rceil + 2.$$\nThe lower inequality is known from Favaron et al. (because $\\R$ is an integer and $\\R\\ge\\CW$). The open part is the upper inequality, i.e. $\\R(G_n)-\\lceil\\CW(G_n)\\rceil\\le 2$ for every $n$. The paper reports a computational check for all $n\\le 10^4$ and for selected $n$ up to $10^6$, and shows that the bound follows from a stronger conjecture: $B_n\\le 3/2$ for the defect contributed before the first unit-band step.",
+"trackers": [
+"VibeMathed: Graffiti's Residue Problem for Common-Divisor Graphs (resolved) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2607.21420-01",
+"arxiv": "2607.21420",
+"date": "2026-07-23",
+"subject": "math.CO",
+"paper": "Homotopy types of intervals in corank-three higher Bruhat orders",
+"label": "conj:reiner",
+"posed_by": "Reiner",
+"statement": "Let $1\\le d<n$. For $K\\in\\binom{[n]}{d+2}$, the packet $P(K)$ is the set of the $d+2$ subsets of $K$ of size $d+1$, ordered lexicographically. A set $I\\subseteq\\binom{[n]}{d+1}$ is consistent if, for every $K\\in\\binom{[n]}{d+2}$, $I\\cap P(K)$ is a beginning or an ending segment of $P(K)$. The higher Bruhat order $B(n,d)$ (Manin–Schechtman) is the set of consistent subsets, ordered by the transitive closure of the single-step inclusions $I\\lessdot I\\cup\\{A\\}$ in which both sets are consistent. (In general this is not the same as plain inclusion.) By Ziegler's theorem, $B(n,d)$ is isomorphic to the poset of uniform single-element extensions of the cyclic arrangement $X_c^{n,n-d-1}$ by an oriented pseudohyperplane. The inversion set of an extension is the set of labels of the vertices on its negative side, where each vertex $H_{j_1}\\cap\\dots\\cap H_{j_m}$ is labelled by $[n]\\setminus\\{j_1,\\dots,j_m\\}$. An interval $[I,J]$ is facial if it consists exactly of all uniform extensions that refine some fixed, possibly non-uniform, extension (Reiner 1999, §6). Let $\\Delta(I,J)$ be the order complex of the open interval $(I,J)$, with the empty complex regarded as $S^{-1}$. **Conjecture (Reiner 1999, Conj. 6.9):** for all $n,d$ and all $I<J$ in $B(n,d)$, if $[I,J]$ is facial then $\\Delta(I,J)$ is homotopy equivalent to a sphere, and if $[I,J]$ is not facial then $\\Delta(I,J)$ is contractible. (The facial part is known. The open part is contractibility of the non-facial intervals. The paper proves the case $d=n-3$. The case $d=1$, the weak order on $S_n$, is classical.)",
+"trackers": [
+"VibeMathed: Reiner's Conjecture on Higher Bruhat Orders in Corank 3 (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2607.18746-01",
+"arxiv": "2607.18746",
+"date": "2026-07-21",
+"subject": "math.CO",
+"paper": "Polynomiality of Stretched Schubert Structure Constants and Key Coefficients",
+"label": "conj:kostkaColumnMonotonicity",
+"posed_by": "Column-monotonicity",
+"statement": "Fix an integer $h\\ge 1$. For a partition $\\lambda=(\\lambda_1\\ge\\dots\\ge\\lambda_h\\ge0)$ with at most $h$ parts and a weak composition $\\nu\\in\\mathbb N^h$ with $|\\nu|=|\\lambda|$, let $K_{\\lambda,\\nu}$ be the number of semistandard Young tableaux of shape $\\lambda$ and content $\\nu$ (entries in $\\{1,\\dots,h\\}$, $\\nu_i$ entries equal to $i$). It is known that $E_{\\lambda,\\nu}(N):=K_{N\\lambda,N\\nu}$ ($N\\in\\mathbb Z_{\\ge0}$) agrees with a polynomial in $N$ with rational coefficients (the stretched Kostka polynomial). For $1\\le r\\le h$ put $\\omega_r=(1^r,0^{h-r})$, and for $J\\subseteq\\{1,\\dots,h\\}$ let $\\mathbf 1_J\\in\\{0,1\\}^h$ be its indicator vector.\n\nConjecture (column-monotonicity). If $K_{\\lambda,\\nu}>0$, then for every $r\\in\\{1,\\dots,h\\}$ and every subset $J\\subseteq\\{1,\\dots,h\\}$ with $|J|=r$, the polynomial\n$$E_{\\lambda+\\omega_r,\\;\\nu+\\mathbf 1_J}(N)-E_{\\lambda,\\nu}(N)$$\nhas all coefficients nonnegative when written in the monomial basis $1,N,N^2,\\dots$ (i.e. it lies in $\\mathbb Q_{\\ge0}[N]$).\n\nRemarks: positivity of the difference at each integer $N\\ge1$ is known (injection by adding $N$ times the Gelfand–Tsetlin pattern of a column with entries $J$); the conjecture is about coefficients. The paper shows it implies the Kostka case of the King–Tollu–Toumazet conjecture (stretched Kostka polynomials have nonnegative coefficients) and that it suffices to treat the case $\\lambda_1=\\dots=\\lambda_r$.",
+"trackers": [
+"VibeMathed: Pak-Slonim Conjecture on Stretched Schubert Structure Constants (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.18746-03",
+"arxiv": "2607.18746",
+"date": "2026-07-21",
+"subject": "math.CO",
+"paper": "Polynomiality of Stretched Schubert Structure Constants and Key Coefficients",
+"label": "conj:keyColumnMonotonicity",
+"posed_by": "Key column-monotonicity",
+"statement": "Notation. $\\mathbb N=\\{0,1,2,\\dots\\}$. For a weak composition $\\alpha\\in\\mathbb N^h$, the key polynomial (type-A Demazure character) $\\kappa_\\alpha\\in\\mathbb Z[x_1,\\dots,x_h]$ is defined by: $\\kappa_\\alpha=x^\\alpha$ if $\\alpha_1\\ge\\alpha_2\\ge\\dots\\ge\\alpha_h$; otherwise, if $\\alpha_i<\\alpha_{i+1}$, then $\\kappa_\\alpha=\\pi_i\\,\\kappa_{s_i\\alpha}$, where $s_i$ swaps entries $i,i+1$ and $\\pi_i f=\\dfrac{x_i f-x_{i+1}\\,s_i f}{x_i-x_{i+1}}$ is the Demazure operator. For $\\nu\\in\\mathbb N^h$, $[x^\\nu]\\kappa_\\alpha$ is the coefficient of the monomial $x^\\nu=\\prod x_j^{\\nu_j}$ in $\\kappa_\\alpha$ (a nonnegative integer).\n\nColumns. For $1\\le c\\le\\max_j\\alpha_j$, the column of $\\alpha$ at position $c$ is the row set $C=\\{j:\\alpha_j\\ge c\\}$. For $C=\\{c_1<\\dots<c_r\\}$ and $J=\\{j_1<\\dots<j_r\\}\\subseteq\\{1,\\dots,h\\}$ with $|J|=|C|$, write $J\\le C$ if $j_i\\le c_i$ for all $i$. Let $\\mathbf 1_S\\in\\{0,1\\}^h$ denote the indicator vector of $S$.\n\nConjecture (Alexandersson, key column-monotonicity). Let $\\alpha,\\nu\\in\\mathbb N^h$ with $[x^\\nu]\\kappa_\\alpha>0$, let $C$ be a (nonempty) column of $\\alpha$, and let $J\\le C$. Then the function\n$$N\\longmapsto [x^{N(\\nu+\\mathbf 1_J)}]\\,\\kappa_{N(\\alpha+\\mathbf 1_C)}\\;-\\;[x^{N\\nu}]\\,\\kappa_{N\\alpha}$$\nis given by a polynomial in $N$ with nonnegative rational coefficients, i.e. lies in $\\mathbb Q_{\\ge0}[N]$.\n\nAmbiguity: the paper proves only that each stretched coefficient $N\\mapsto[x^{N\\nu}]\\kappa_{N\\alpha}$ is eventually polynomial. The statement does not specify whether the identity with a polynomial must hold for all $N\\ge1$ (or $N\\ge0$), or only for all sufficiently large $N$. The literal reading as an element of $\\mathbb Q_{\\ge0}[N]$ suggests equality for all $N\\ge1$. That reading implicitly asserts that the difference is a genuine polynomial, not a quasi-polynomial. The conjecture generalizes an analogous column-monotonicity conjecture for stretched Kostka numbers stated earlier in the same paper.",
+"trackers": [
+"VibeMathed: Pak-Slonim Conjecture on Stretched Schubert Structure Constants (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2606.30588-02",
+"arxiv": "2606.30588",
+"date": "2026-06-29",
+"subject": "math.CO",
+"paper": "Locating a Seymour vertex in oriented graphs having minimum outdegree at most 7",
+"label": "conj: strong",
+"posed_by": null,
+"statement": "Let $D=(V,A)$ be a finite oriented graph, i.e. a finite digraph with no loops, no parallel arcs and no directed 2-cycles (for every pair $u\\neq w$ at most one of $uw, wu$ is an arc). For $u\\in V$ let $N^+(u)=\\{w : uw\\in A\\}$, $d^+(u)=|N^+(u)|$, and let $N^{++}(u)$ be the set of vertices at directed distance exactly $2$ from $u$ (vertices $w\\notin N^+(u)\\cup\\{u\\}$ such that $xw\\in A$ for some $x\\in N^+(u)$). A vertex $u$ is a *Seymour vertex* if $|N^+(u)|\\le |N^{++}(u)|$. Let $\\delta^+(D)=\\min_{u\\in V} d^+(u)$, and let $d^+(v,w)$ be the directed distance from $v$ to $w$ (length of a shortest directed $v\\to w$ path; $d^+(v,v)=0$; $+\\infty$ if $w$ is unreachable).\n\n**Conjecture (Sadhukhan–Sen, Conj. 1.4).** For every (nonempty) oriented graph $D$ there exist a vertex $v$ with $d^+(v)=\\delta^+(D)$ and a Seymour vertex $v^*$ with $d^+(v,v^*)\\le \\lfloor \\delta^+(D)/3\\rfloor$.\n\nNotes: The conjecture implies Seymour's Second Neighbourhood Conjecture. The paper proves it when $\\delta^+(D)\\le 7$ (Kaneko–Locke implicitly for $\\le 6$), so a counterexample must have $\\delta^+(D)\\ge 8$; the bound $\\lfloor\\delta^+/3\\rfloor$ is shown tight by a family $D_{q,r}$. A stronger version (Conj. 1.5) asks the same for every minimum out-degree vertex $v$.",
+"trackers": [
+"VibeMathed: Seymour's Second Neighborhood Conjecture (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2606.30588-03",
+"arxiv": "2606.30588",
+"date": "2026-06-29",
+"subject": "math.CO",
+"paper": "Locating a Seymour vertex in oriented graphs having minimum outdegree at most 7",
+"label": "conj: strong 2",
+"posed_by": null,
+"statement": "Let $D$ be a finite oriented graph: a loopless digraph with no multiple arcs and no 2-cycles, so for distinct $u,v$ at most one of $(u,v),(v,u)$ is an arc. For a vertex $v$, let $N^+(v)$ be its out-neighbourhood, $d^+(v)=|N^+(v)|$ and $\\delta^+(D)=\\min_v d^+(v)$. The second out-neighbourhood $N^{++}(v)$ is the set of vertices at directed distance exactly $2$ from $v$. A vertex $v$ is a Seymour vertex if $|N^+(v)|\\le |N^{++}(v)|$. Let $d^+(u,w)$ denote the directed distance (length of a shortest directed path) from $u$ to $w$; $d^+(u,u)=0$, and the distance is $\\infty$ if no such path exists.\n\nConjecture (Sadhukhan–Sen, Conj. 1.5): For every oriented graph $D$ and every vertex $v$ with $d^+(v)=\\delta^+(D)$, there exists a Seymour vertex $v^*$ with $d^+(v,v^*)\\le \\lfloor \\delta^+(D)/3\\rfloor$.\n\nRemarks. (i) This strengthens the paper's Conjecture 1.4, which only asks for some minimum-outdegree vertex. The paper proves Conjecture 1.4 for $\\delta^+\\le 7$ but does not prove the \"for all\" version. (ii) The statement implies Seymour's Second Neighbourhood Conjecture. (iii) For $\\delta^+\\le 2$ it says every minimum-outdegree vertex is itself a Seymour vertex, which is easy to check. The first nontrivial cases are $\\delta^+\\in\\{3,4,5\\}$, where one needs a Seymour vertex in $\\{v\\}\\cup N^+(v)$.",
+"trackers": [
+"VibeMathed: Seymour's Second Neighborhood Conjecture (partial) https://vibemathed.com"
+]
+},
+{
+"id": "2606.01919-01",
+"arxiv": "2606.01919",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "The 1/2-Conjecture for $q$-Binomial Coefficients with Fractional Index",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $(x;q)_k=\\prod_{i=0}^{k-1}(1-xq^i)$. For an integer $k\\ge 1$ and a positive rational $r\\in\\mathbb{Q}^+$, define\n$$\\begin{bmatrix} r+k\\\\ k\\end{bmatrix}_q=\\frac{(q^{r+1};q)_k}{(q;q)_k}.$$\nBy the finite $q$-binomial theorem, $(q^{r+1};q)_k=\\sum_{s=0}^k(-1)^s q^{E(s,r)}\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q$ with $E(s,r)=s(s+1)/2+rs$, where $\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q$ is the ordinary Gaussian binomial coefficient. If $r=a/b$ with $\\gcd(a,b)=1$, then the expression lies in $\\mathbb{Q}[[q^{1/b}]]$, after expanding $1/(q;q)_k=\\sum_n p_k(n)q^n$, where $p_k(n)$ is the number of partitions of $n$ into at most $k$ parts. The integer trace $\\mathrm{Tr}_{\\mathbb Z}$ of a series $\\sum_{e\\in\\frac1b\\mathbb{Z}_{\\ge0}} c_e q^e$ is $\\sum_{d\\in\\mathbb{Z}_{\\ge0}} c_d q^d$, so all terms with non-integer exponents are dropped. Write $\\mathrm{Tr}_{\\mathbb Z}\\begin{bmatrix} r+k\\\\ k\\end{bmatrix}_q=\\sum_{d\\ge0}c_r(d)q^d$. Equivalently,\n$$c_r(d)=\\sum_{s\\in S_r}(-1)^s\\sum_{n\\ge0}\\beta_{k,s}(n)\\,p_k(d-n-E(s,r)),$$\nwhere $S_r=\\{0\\le s\\le k: E(s,r)\\in\\mathbb{Z}\\}$ (for $r=a/b$ with $b\\ge2$ this is $\\{s\\le k: b\\mid s\\}$) and $\\beta_{k,s}(n)=[q^n]\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q$. The order $F\\ge_q G$ means that $\\mathrm{Tr}_{\\mathbb Z}(F)-\\mathrm{Tr}_{\\mathbb Z}(G)$ has all coefficients nonnegative.\n\nConjecture (the 1/2-Conjecture): for every $r\\in\\mathbb{Q}^+$, every integer $k\\ge1$ and every integer $d\\ge0$, $c_{1/2}(d)\\ge c_r(d)$.\n\nSpecial case singled out in the paper: $r=1/4$.\n\nNote: $\\mathbb{Q}^+$ includes integer $r$. In that case the trace is the whole polynomial $\\begin{bmatrix} r+k\\\\ k\\end{bmatrix}_q$, and the inequality is easy because it counts partitions inside a $k\\times r$ box.",
+"trackers": [
+"VibeMathed: The Han-Xiong Integer Trace Conjecture (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.01919-02",
+"arxiv": "2606.01919",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "The 1/2-Conjecture for $q$-Binomial Coefficients with Fractional Index",
+"label": "conj:1/4",
+"posed_by": null,
+"statement": "For $r\\in\\mathbb{Q}^+$ and an integer $k\\ge 1$, define\n$$\\begin{bmatrix} r+k\\\\ k\\end{bmatrix}_q=\\frac{(q^{r+1};q)_k}{(q;q)_k}=\\frac{\\prod_{j=1}^{k}(1-q^{r+j})}{\\prod_{j=1}^{k}(1-q^{j})}.$$\nWhen $r=a/b$ in lowest terms, this is a power series in $q^{1/b}$ (a Puiseux series with nonnegative exponents). By the finite $q$-binomial theorem,\n$$(q^{r+1};q)_k=\\sum_{s=0}^{k}(-1)^s q^{rs+s(s+1)/2}\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q .$$\nThe **integer trace** $\\operatorname{Tr}_{\\mathbb Z}F$ of a Puiseux series $F=\\sum_{e} c(e)q^e$ is $\\sum_{d\\in\\mathbb Z_{\\ge0}} c(d)q^d$: keep only the terms whose exponent is an integer. We write $F\\ge_q G$ when $\\operatorname{Tr}_{\\mathbb Z}(F-G)$ has all coefficients $\\ge 0$. Since $1/(q;q)_k$ has integer exponents, the integer trace of the numerator can be taken first. So\n$$\\operatorname{Tr}_{\\mathbb Z}\\begin{bmatrix} r+k\\\\ k\\end{bmatrix}_q=\\frac{1}{(q;q)_k}\\sum_{s\\in[0,k],\\ rs\\in\\mathbb Z}(-1)^s q^{rs+s(s+1)/2}\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q .$$\n**Conjecture (special case $r=1/4$ of the 1/2-conjecture).** For every integer $k\\ge1$, all coefficients of the power series\n$$\\frac{1}{(q;q)_k}\\left(\\sum_{\\substack{0\\le s\\le k\\\\ s\\equiv 0\\ (2)}} q^{s/2+s(s+1)/2}\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q-\\sum_{\\substack{0\\le s\\le k\\\\ s\\equiv 0\\ (4)}} q^{s/4+s(s+1)/2}\\begin{bmatrix} k\\\\ s\\end{bmatrix}_q\\right)$$\nare nonnegative, i.e. $\\begin{bmatrix} 1/2+k\\\\ k\\end{bmatrix}_q\\ge_q\\begin{bmatrix} 1/4+k\\\\ k\\end{bmatrix}_q$. This is a condition on infinitely many coefficients for each $k$.",
+"trackers": [
+"VibeMathed: The Han-Xiong Integer Trace Conjecture (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2606.01919-04",
+"arxiv": "2606.01919",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "The 1/2-Conjecture for $q$-Binomial Coefficients with Fractional Index",
+"label": "conj:1/3:nu",
+"posed_by": null,
+"statement": "For an integer $k\\ge 0$ let $\\left[{k\\atop j}\\right]_q=\\frac{(q;q)_k}{(q;q)_j(q;q)_{k-j}}$ be the usual Gaussian binomial coefficient, where $(q;q)_m=(1-q)(1-q^2)\\cdots(1-q^m)$; it is a polynomial in $q$ with nonnegative integer coefficients. Define the polynomial\n$$U_k(q)=\\sum_{\\ell=1}^{\\lfloor k/2\\rfloor} q^{2\\ell(\\ell+1)}\\left[{k\\atop 2\\ell}\\right]_q-\\sum_{\\ell=1}^{\\lfloor k/3\\rfloor}(-1)^{\\ell}\\,q^{\\ell(9\\ell+5)/2}\\left[{k\\atop 3\\ell}\\right]_q\\in\\mathbb Z[q].$$\n(E.g. $U_1=0$, $U_2=q^4$, $U_3=q^4+q^5+q^6+q^7$, $U_4=q^4+q^5+2q^6+2q^7+2q^8+q^9+q^{10}+q^{12}$.) Context: $U_k(q)/(q;q)_k$ is the integer trace (the subseries of integer-exponent terms) of $\\left[{1/2+k\\atop k}\\right]_q-\\left[{1/3+k\\atop k}\\right]_q$, where $\\left[{r+k\\atop k}\\right]_q=(q^{r+1};q)_k/(q;q)_k$ expanded in $\\mathbb Q[[q^{1/6}]]$.\n\nConjecture: for every integer $k\\ge 19$, all coefficients of $U_k(q)$ are nonnegative ($U_k(q)\\ge_q 0$).\n\nKnown (from the paper): $U_k$ has a negative coefficient exactly for $k\\in\\{6,8,10,12,18\\}$ among $k\\le 18$; $U_k\\ge_q0$ was verified for $19\\le k\\le150$; all prefix sums of coefficients of $U_k$ are nonnegative for $k\\le150$.",
+"trackers": [
+"VibeMathed: The Han-Xiong Integer Trace Conjecture (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2609.17744-03",
+"arxiv": "2609.17744",
+"date": "2026-09-15",
+"subject": "math.CO",
+"paper": "The Theta Conjecture",
+"label": "conj:theta-touch",
+"posed_by": "Theta conjecture, touching refinement",
+"statement": "Notation. Work in the ring $\\Lambda$ of symmetric functions over $\\mathbb{Q}(q,t)$ in variables $x=(x_1,x_2,\\dots)$. $\\widetilde H_\\mu$ are the modified Macdonald polynomials, $B_\\mu=\\sum_{c\\in\\mu}q^{a'(c)}t^{l'(c)}$, $T_\\mu=\\prod_{c\\in\\mu}q^{a'(c)}t^{l'(c)}$. $\\nabla \\widetilde H_\\mu=T_\\mu\\widetilde H_\\mu$, $\\Delta_f\\widetilde H_\\mu=f[B_\\mu]\\widetilde H_\\mu$, $\\Delta'_f\\widetilde H_\\mu=f[B_\\mu-1]\\widetilde H_\\mu$. The Theta operator of D'Adderio–Iraci–Vanden Wyngaerd is $\\Theta_f=\\Pi\\, f^{\\ast}\\,\\Pi^{-1}$, where $\\Pi\\widetilde H_\\mu=\\prod_{c\\in\\mu,\\,c\\neq(0,0)}(1-q^{a'(c)}t^{l'(c)})\\,\\widetilde H_\\mu$ and $f^{\\ast}$ is multiplication by $f[X/((1-q)(1-t))]$ (extended suitably, as in the source). The symmetric functions $E_{m,r}$ are defined by $e_m\\big[X\\tfrac{1-z}{1-q}\\big]=\\sum_{r=1}^{m}\\frac{(z;q)_r}{(q;q)_r}E_{m,r}$, so $e_m=\\sum_r E_{m,r}$.\n\nCombinatorial side. $\\mathrm{LD}(n)^{\\ast k,\\bullet l}$ is the set of labeled Dyck paths of size $n$ (labels positive integers, strictly increasing up each column) with $k$ decorated rises ($\\ast$) and $l$ decorated contractible valleys ($\\bullet$), with weight $x^\\pi=\\prod x_{\\text{label}}$, area statistic $\\mathrm{area}(\\pi)$ (area not counting rows of decorated rises, as in the Delta conjecture) and a NEW diagonal-inversion statistic $\\mathrm{dinv}(\\pi)$ defined in the paper (Interdonato–Iraci, \"The Theta Conjecture\", 2026) for paths carrying both kinds of decorations; for $l=0$ resp. $k=0$ it reduces to the rise resp. valley dinv of Haglund–Remmel–Wilson. The precise definition of this dinv (including how decorated valleys and rises interact) is NOT reproduced in the excerpt, so the statement is not fully determined by the given text. $\\mathrm{touch}(\\pi)$ is the number of non-decorated vertical steps touching the main diagonal; $\\mathrm{LD}(n,r)^{\\ast k,\\bullet l}$ is the subset with touch number $r$ (note $1\\le r\\le n-k-l$).\n\nConjecture (touching Theta conjecture). For all $n,k,l,r\\ge0$,\n$$\\Theta_{e_l}\\Theta_{e_k}\\nabla E_{n-k-l,r}=\\sum_{\\pi\\in\\mathrm{LD}(n,r)^{\\ast k,\\bullet l}}q^{\\mathrm{dinv}(\\pi)}t^{\\mathrm{area}(\\pi)}x^\\pi.$$\nSumming over $r$ gives the (bivariate) Theta conjecture; $k=0$ (summed over $r$) contains the still-open valley version of the Delta conjecture; the $q=1$ specialisation is a theorem (D'Adderio–Iraci–Interdonato–Pagaria 2026).",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: The Theta conjecture of Interdonato and Iraci (with the valley Delta conjecture as a special case) (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2609.17744-04",
+"arxiv": "2609.17744",
+"date": "2026-09-15",
+"subject": "math.CO",
+"paper": "The Theta Conjecture",
+"label": "conj:theta-standard",
+"posed_by": "Theta conjecture, standard version",
+"statement": "Setting: symmetric functions over $\\mathbb{Q}(q,t)$. $\\nabla$ is the Bergeron–Garsia operator, diagonal in the modified Macdonald basis $\\widetilde H_\\mu$ with eigenvalue $T_\\mu=\\prod_{c\\in\\mu} q^{a'(c)}t^{l'(c)}$. For a symmetric function $f$, $\\Theta_f$ is the D'Adderio–Iraci–Vanden Wyngaerd Theta operator, $\\Theta_f = \\Pi\\, f^{\\ast}\\, \\Pi^{-1}$, where $f^\\ast[X]=f[X/((1-q)(1-t))]$ acts by multiplication and $\\Pi$ is diagonal on $\\widetilde H_\\mu$ with eigenvalue $\\prod_{c\\in\\mu,\\,c\\neq(0,0)}(1-q^{a'(c)}t^{l'(c)})$.\n\nCombinatorial side: $\\LD(n)^{\\ast k,\\bullet l}_{\\mathrm{std}}$ is the set of labeled Dyck paths of size $n$ with labels exactly $[n]$, strictly increasing up columns, carrying $k$ decorated rises ($\\ast$) and $l$ decorated contractible valleys ($\\bullet$), with the contractibility conditions of the paper. $\\area(\\pi)$ counts whole cells between the path and the diagonal, excluding rows of decorated rises. $\\dinv(\\pi)$ is the new bivariate diagonal-inversion statistic of the paper. It has four types of diagonal inversion, each with a label condition $w_u<w_v$, $u\\prec v$, plus star-valley status and correction terms. The reading order $\\prec$ is $i\\prec j \\iff (a_i,\\delta_{i\\in \\dv},i)<_{\\mathrm{lex}}(a_j,\\delta_{j\\in\\dv},j)$, where $a_i$ is the diagonal (area) of row $i$. Within a diagonal, decorated-valley rows are read after the other rows. $\\sigma(\\pi)$ is the word obtained by reading the labels in reverse $\\prec$-order, $\\mathsf{ides}(\\sigma)=\\{i : \\mathrm{pos}(i)<\\mathrm{pos}(i+1)\\}$, and $F_S$ is Gessel's fundamental quasisymmetric function.\n\nConjecture: for all $n,k,l\\ge 0$,\n$$\\Theta_{e_l}\\Theta_{e_k}\\nabla e_{n-k-l}=\\sum_{\\pi\\in \\LD(n)^{\\ast k,\\bullet l}_{\\mathrm{std}}} q^{\\dinv(\\pi)}t^{\\area(\\pi)}F_{\\mathsf{ides}(\\sigma(\\pi))}.$$\n\nWarning: the exact definitions of decorated contractible valleys, of the four types of diagonal inversion and of the dinv correction terms are given in the article and NOT in the provided excerpt. Without them the statement is not fully determined. Also, the exact convention for $\\Theta$ (e.g. whether $f^\\ast$ is the plethystic substitution above, and possible sign or $\\omega$ conventions) must be checked against the paper. According to the paper, this conjecture is equivalent to the main Theta conjecture (unstandardized version). Specializations: setting $q=1$ gives the univariate version, which has been proved. Setting $k=0$ or $l=0$ gives the valley or rise versions of the Delta conjecture.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: The Theta conjecture of Interdonato and Iraci (with the valley Delta conjecture as a special case) (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2609.13361-01",
+"arxiv": "2609.13361",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Matroids with cycle systems are regular",
+"label": null,
+"posed_by": null,
+"statement": "Let $M$ be a finite matroid on ground set $E$ with nullity (corank) $g = |E| - \\operatorname{rk}(M)$. A *cycle* of $M$ is a union of circuits. For a family of subsets $C_1,\\dots,C_g\\subseteq E$ and $S\\subseteq[g]$, the *unique union* $*\\{C_i : i\\in S\\}$ is the set of elements of $E$ that lie in exactly one $C_i$ with $i\\in S$.\n\nA *cycle system* for $M$ (Corry–Dochtermann–McClain–Perkinson–Yi) is a collection $\\mathcal C=\\{C_1,\\dots,C_g\\}$ of $g$ cycles of $M$ satisfying a dependence condition on unique unions. As far as can be reconstructed, the condition is: for every nonempty $S\\subseteq[g]$, the unique union $*\\{C_i : i\\in S\\}$ is dependent in $M$. This is meant to be the matroid analogue of the vertex cut sets of a graph. **Caveat:** the exact definition is not given in the excerpt and must be checked against the original Corry et al. paper. It might for example require each unique union to be a cycle rather than merely dependent, or impose extra conditions.\n\nKnown (this paper): every matroid with a cycle system is regular. If $M$ is connected, $\\mathcal C$ is a basis of the $\\mathbb F_2$ circuit space. So every circuit $D$ is the symmetric difference of a unique $S_0\\subseteq[g]$, and in fact $D = *\\{C_i : i\\in S_0\\}$.\n\n**Conjecture.** Let $M$ be a matroid with cycle system $\\mathcal C=\\{C_1,\\dots,C_g\\}$ and let $D$ be a circuit of $M$. Then there is a unique $S\\subseteq[g]$ with $D = *\\{C_i : i\\in S\\}$. That is, no $S\\neq S_0$ has unique union equal to $D$.\n\nNotes: (i) The source text writes \"circuit system\", which is evidently a typo for \"cycle system\". (ii) The text does not say whether $M$ must be connected; the existence part was proved under connectivity. (iii) The paper shows the conjecture follows from: if $*\\{C_i: i\\in[g]\\}$ is a circuit, then the set of elements lying in at least 3 of the $C_i$ is independent.",
+"note": "may use notation of the paper",
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2609.13361-02",
+"arxiv": "2609.13361",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Matroids with cycle systems are regular",
+"label": null,
+"posed_by": null,
+"statement": "Let $M$ be a matroid on a finite ground set $E$ with rank $r$ and corank $g=|E|-r$. A *cycle* is a union of circuits (a dependent set that is a union of circuits; we take nonempty). For a family of sets $C_1,\\dots,C_g\\subseteq E$ and $S\\subseteq[g]$, the *unique union* $\\mathcal{C}_S = *\\{C_i : i\\in S\\}$ is the set of elements of $E$ lying in exactly one $C_i$ with $i\\in S$.\n\nA *cycle system* for $M$ (Corry–Dochtermann–McClain–Perkinson–Yi) is a collection $\\mathcal{C}=\\{C_1,\\dots,C_g\\}$ of $g$ cycles of $M$ whose unique unions behave like the vertex cuts of a graph. The precise axioms are **not** reproduced in the supplied excerpt. Our reconstruction, which must be checked against the source, is: for every nonempty $S\\subseteq[g]$, the unique union $\\mathcal{C}_S$ is a nonempty cycle (in particular dependent), possibly together with a covering condition such as $\\bigcup_i C_i=E$. The paper proves that every matroid with a cycle system is regular, and that if $M$ is connected then $\\mathcal{C}$ is a basis of the $\\mathbb{F}_2$ circuit space.\n\nLet $\\mathcal{C}_{\\ge 3}\\subseteq E$ be the set of elements that belong to at least 3 distinct members of $\\mathcal{C}$.\n\n**Conjecture.** If $M$ has a cycle system $\\mathcal{C}$ such that $\\mathcal{C}_{[g]}$ (the elements in exactly one $C_i$) is a circuit of $M$, then $\\mathcal{C}_{\\ge 3}$ is an independent set of $M$.\n\n(The statement in the source says \"circuit system\"; this appears to be a typo for \"cycle system\". The paper proves that this conjecture implies the following one: for every circuit $D$ of $M$ there is a unique $S\\subseteq[g]$ with $D=\\mathcal{C}_S$.)",
+"note": "may use notation of the paper",
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2609.13361-04",
+"arxiv": "2609.13361",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Matroids with cycle systems are regular",
+"label": "conj:unique",
+"posed_by": null,
+"statement": "Let $M$ be a matroid on a finite ground set $E$, of genus (corank) $g=|E|-\\mathrm{rk}(M)$. A *cycle* is a union of circuits (the empty set is not a circuit). For a family $\\mathcal C=\\{C_1,\\dots,C_g\\}$ of subsets of $E$ and $S\\subseteq[g]$, define the *unique union*\n$$\\mathcal C_S=\\{e\\in E:\\ e\\text{ lies in exactly one } C_i \\text{ with } i\\in S\\}.$$\nFollowing Corry–Dochtermann–McClain–Perkinson–Yi, a *cycle system* for $M$ is a family $\\mathcal C=\\{C_1,\\dots,C_g\\}$ of cycles of $M$ such that (i) for every nonempty $S\\subseteq[g]$, $\\mathcal C_S$ is a nonempty cycle of $M$, and (ii) every circuit $D$ of $M$ satisfies $D=\\mathcal C_S$ for some $S\\subseteq[g]$. (Caveat: these axioms are reconstructed from the cited source, which is not quoted in the given excerpt; the exact definition should be checked against Corry et al. Note in particular that elements are allowed to lie in three or more of the $C_i$, since otherwise $\\mathcal C_S$ would equal the symmetric difference $\\triangle_{i\\in S}C_i$ and the statement would be trivial.) A *circuit system* is a cycle system in which every $C_i$ is a circuit. By the paper's main theorem, such an $M$ is regular, and (for connected $M$) the $C_i$ form a basis of the binary circuit space, so the map $S\\mapsto\\triangle_{i\\in S}C_i$ is injective.\n\n**Conjecture.** If $M$ has a circuit system $\\mathcal C$ and $D$ is a circuit of $M$, then there is a *unique* $S\\subseteq[g]$ with $D=\\mathcal C_S$. (Existence is part of the definition; the content is uniqueness, i.e. $|\\{S: \\mathcal C_S=D\\}|=1$.)\n\nRelated stronger conjecture (from the paper, which implies this one): if $\\mathcal C$ is a circuit system and $\\mathcal C_{[g]}$ is a circuit, then $\\mathcal C_{\\ge3}=\\{e: e \\text{ lies in at least three } C_i\\}$ is independent in $M$.",
+"note": "may use notation of the paper",
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2609.13361-05",
+"arxiv": "2609.13361",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Matroids with cycle systems are regular",
+"label": "conj:C>=3 ind",
+"posed_by": null,
+"statement": "Let $M$ be a matroid on a finite ground set $E$ with nullity (corank) $g=|E|-\\mathrm{rk}(M)$. A *cycle* is a union of circuits (the empty set is allowed). For a family $\\mathcal C=\\{C_1,\\dots,C_g\\}$ of cycles and $S\\subseteq[g]$, write $\\mathcal C_S$ for the *unique union* $\\overset{*}{\\bigcup}_{i\\in S} C_i$, i.e. the set of elements of $E$ that lie in exactly one $C_i$ with $i\\in S$. Write $\\mathcal C_{\\ge 3}$ for the set of elements of $E$ that lie in at least three of the $C_i$ (our reading of the notation).\n\nA *cycle system* (Corry–Dochtermann–McClain–Perkinson–Yi) is such a family satisfying axioms modelled on vertex cuts of a graph. Our best reconstruction: for every nonempty $S\\subseteq[g]$, $\\mathcal C_S$ is a nonempty cycle of $M$, and every circuit $D$ of $M$ equals $\\mathcal C_S$ for some $S$. The exact axioms are **not** stated in the excerpt and have to be taken from the original papers. A *circuit system* is a cycle system in which every $C_i$ is a circuit. By the paper's main theorem such an $M$ is regular, and if $M$ is connected the $C_i$ form a basis of the circuit space.\n\n**Conjecture.** Let $M$ be a matroid with a circuit system $\\mathcal C=\\{C_1,\\dots,C_g\\}$ such that $\\mathcal C_{[g]}$ is a circuit of $M$. Then $\\mathcal C_{\\ge 3}$ is an independent set of $M$.\n\n(The paper shows this implies the conjecture that every circuit $D$ has a unique $S$ with $D=\\mathcal C_S$.)\n\n**Ambiguities:** (i) the precise cycle-system axioms; (ii) the meaning of $\\mathcal C_{\\ge 3}$, read here as the elements covered by $\\ge 3$ of the $C_i$.",
+"note": "may use notation of the paper",
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2608.11183-03",
+"arxiv": "2608.11183",
+"date": "2026-08-11",
+"subject": "math.CO",
+"paper": "A reformulation of the discrete Convexity Conjecture via $k$-thresholds",
+"label": "conj:DCC_k_str",
+"posed_by": null,
+"statement": "Setting: $n$ is a positive integer and $K_n$ is the complete graph on $[n]$. $G(n,p)$ is the binomial random graph, where each edge of $K_n$ is present independently with probability $p$. For a graph $J$ on at most $n$ vertices, the containment property $\\mathcal{F}_J$ is the increasing family of subgraphs of $K_n$ that contain a (not necessarily induced) copy of $J$.\n- $p_c(J)$ is the threshold of $\\mathcal{F}_J$: the unique $p$ with $\\Pr[G(n,p)\\supseteq J]=1/2$. If $J$ is edgeless, $p_c(J)=0$.\n- $q(H)$ is the expectation threshold of $\\mathcal{F}_H$ in the sense of Kahn–Kalai/Talagrand. It is the largest $p$ for which there is a family $\\mathcal{G}$ of edge sets such that every member of $\\mathcal{F}_H$ contains some $S\\in\\mathcal{G}$, and $\\sum_{S\\in\\mathcal{G}}p^{|S|}\\le 1/2$.\n- A $k$-decomposition of $H$ is a $k$-tuple $(H_1,\\dots,H_k)$ of spanning subgraphs of $H$ whose edge sets partition $E(H)$.\n\nAmbiguities: these definitions are inferred and the paper's excerpt does not state them. First, $q(H)$ might instead mean the fractional expectation threshold. In the proof shown, the paper also uses a graph-specific quantity $\\tilde p_{\\mathbb E}(H)=\\max_{I\\subseteq H}(\\mathrm{aut}(I)/n^{v_I})^{1/e_I}$, which is of the same order up to constants. Second, it is not confirmed that the pieces must partition the edges, rather than merely cover them.\n\nConjecture: there exist an integer $k\\ge 2$ and a constant $L\\ge 1$ such that, for every $n$ and every graph $H$ on at most $n$ vertices, $H$ has a $k$-decomposition $(H_1,\\dots,H_k)$ with $p_c(H_i)\\le L\\,q(H)$ for every $i\\in[k]$.\n\nBy the paper's Theorem (k-thr), this would imply the $k$-threshold version of Talagrand's discrete convexity conjecture for every graph containment property.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: The Ascoli-He-Park-Talagrand graph-decomposition conjecture at the expectation threshold (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2608.02115-02",
+"arxiv": "2608.02115",
+"date": "2026-08-03",
+"subject": "math.CO",
+"paper": "A finite forbidden family with superlinear surplus and non-join extremal graphs",
+"label": "conj:weak-product",
+"posed_by": "Weak Product Conjecture",
+"statement": "All graphs are finite and simple; containment means (not necessarily induced) subgraph containment. For a nonempty finite family $\\mathcal F$ of graphs, $\\operatorname{ex}(n,\\mathcal F)$ is the maximum number of edges of an $n$-vertex graph containing no member of $\\mathcal F$, and $\\operatorname{EX}(n,\\mathcal F)$ is the set of $n$-vertex $\\mathcal F$-free graphs attaining it. Let $p=p(\\mathcal F)=\\min_{F\\in\\mathcal F}\\chi(F)-1$, $T_{n,p}$ the balanced complete $p$-partite graph on $n$ vertices, and $G_1\\otimes\\cdots\\otimes G_p$ the complete join of vertex-disjoint graphs.\n\nSetting (from the Simonovits Product Conjecture, Füredi–Simonovits 2013, Conj. 2.8): assume $p(\\mathcal F)>1$ and that there are constants $c>0$, $\\varepsilon\\in(0,1)$ with $\\operatorname{ex}(n,\\mathcal F)>e(T_{n,p})+cn^{1+\\varepsilon}$ for all large $n$.\n\nWeak Product Conjecture (Füredi–Simonovits, Remarks 2.9(c), deliberately informal): for arbitrarily large $n$ there may be several extremal graphs, and for each $n>n_{\\mathcal F}$ SOME of them (maybe not all) have product form $S_n=G_1\\otimes\\cdots\\otimes G_p$, where each $G_i$ is extremal for some forbidden family $\\mathcal M_i$ with $p(\\mathcal M_i)=1$ and $\\max_{M\\in\\mathcal M_i}v(M)\\le\\max_{F\\in\\mathcal F}v(F)$; the families $\\mathcal M_i$ may 'depend on $n$ a little'.\n\nAMBIGUITY: the source explicitly keeps the non-formal wording. 'May depend on $n$ a little' is not defined (e.g., finitely many families? a bounded set of families? arbitrary families subject only to the size bound?). One possible weakest formal reading: for every $n>n_{\\mathcal F}$ there exists $S_n\\in\\operatorname{EX}(n,\\mathcal F)$ and a partition $V(S_n)=V_1\\sqcup\\dots\\sqcup V_p$ into nonempty parts with all edges between distinct parts present (i.e., $S_n$ is a $p$-fold join); stronger readings add that each $S_n[V_i]$ is extremal for a family $\\mathcal M_i^{(n)}$ satisfying the profile condition above.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: The Simonovits Product Conjecture (resolved) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2608.04040-02",
+"arxiv": "2608.04040",
+"date": "2026-08-03",
+"subject": "math.CO",
+"paper": "Havel--Hakimi Residues of Common-Divisor Graphs: Complete Asymptotics and Prime-Counting Structure",
+"label": "conj:prefix-charge",
+"posed_by": null,
+"statement": "Let $G_n$ be the simple graph on vertex set $\\{2,\\dots,n\\}$ in which $a\\neq b$ are adjacent iff $\\gcd(a,b)>1$. Let $\\mathrm{CW}(G_n)=\\sum_v 1/(\\deg v+1)$ be the Caro–Wei sum and $\\mathrm{R}(G_n)$ the Havel–Hakimi residue (the number of zeros left when the Havel–Hakimi process is applied to the degree sequence: repeatedly delete a largest term $D$ and subtract $1$ from the next $D$ largest terms, until all terms are zero). The Havel–Hakimi process on $G_n$ runs through steps $j=0,1,\\dots$ with pivot degrees $D_j$; the paper attaches to each step a local defect $\\delta_j$ (from an exact \"local-defect identity\" with $\\mathrm{R}(G_n)-\\mathrm{CW}(G_n)=\\sum_j\\delta_j$) and defines $\\tau_n$ as the index of the first \"unit-band\" step. Define $B_n=\\sum_{j<\\tau_n}\\delta_j$ (equivalently $B_n=\\sum_{k\\ge1}C_k(n)$ with $C_k(n)=\\sum_{j<\\tau_n,\\ n/(k+1)\\le D_j<n/k}\\delta_j$).\nConjecture: for every $n\\ge 15$, $B_n\\le 3/2$.\nAMBIGUITY: the precise definitions of $\\delta_j$, of a \"unit-band step\", of $\\tau_n$, and the tie-breaking rule in Havel–Hakimi (if relevant to $\\delta_j$) are given earlier in the paper and are not in the excerpt; the statement cannot be fixed exactly without them.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: Graffiti's Residue Problem for Common-Divisor Graphs (resolved) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+}
+]

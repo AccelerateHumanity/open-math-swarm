@@ -1,0 +1,290 @@
+[
+{
+"id": "2609.23710-02",
+"arxiv": "2609.23710",
+"date": "2026-09-20",
+"subject": "math.CO",
+"paper": "Sylvester simplices: Triangulations and Ehrhart-theoretic aspects",
+"label": "conj:hstar",
+"posed_by": null,
+"statement": "**Sylvester sequence.** $s_1=2$ and $s_{j+1}=s_j^2-s_j+1$, so $s=2,3,7,43,1807,\\dots$. Then $\\prod_{j<d}s_j=s_d-1$.\n\n**Sylvester simplex.** For $d\\ge1$ and $k\\ge1$,\n$$\\mathsf{Sylv}_d^k=\\operatorname{conv}\\bigl(\\mathbf 0,\\ s_1\\mathbf e_1,\\dots,s_{d-1}\\mathbf e_{d-1},\\ (k+1)(s_d-1)\\,\\mathbf e_d\\bigr)\\subset\\mathbb R^d.$$\nThis is the definition reconstructed from the source. For $d=2$ it gives the paper's triangle $\\operatorname{conv}\\{(0,0),(2,0),(0,2(k+1))\\}$, and it matches the stated volume $\\frac{1}{d!}(k+1)(s_d-1)^2$. Its interior lattice points are exactly $(1,\\dots,1,i)$ for $i=1,\\dots,k$.\n\n**$h^*$-vector.** Let $P$ be a $d$-dimensional lattice polytope in $\\mathbb R^d$ with $L_P(t)=\\#(tP\\cap\\mathbb Z^d)$. Then $h^*(P)=(h^*_0,\\dots,h^*_d)$ is defined by\n$$\\sum_{t\\ge0}L_P(t)z^t=\\frac{\\sum_{i=0}^d h^*_i z^i}{(1-z)^{d+1}}.$$\nStandard facts: $h^*_1=|P\\cap\\mathbb Z^d|-d-1$, $h^*_d=|\\operatorname{int}(P)\\cap\\mathbb Z^d|$, and $\\sum_i h^*_i=d!\\,\\mathrm{Vol}(P)$.\n\n**$\\mathscr P_d(k)$.** The set of $d$-dimensional lattice polytopes in $\\mathbb R^d$ with exactly $k$ interior lattice points, considered up to unimodular equivalence (affine maps $x\\mapsto Ux+b$ with $U\\in GL_d(\\mathbb Z)$ and $b\\in\\mathbb Z^d$).\n\n**Conjecture.** Let $d\\ge3$ and $k\\ge1$. Then for every $P\\in\\mathscr P_d(k)$,\n$$h^*_i(P)\\le h^*_i(\\mathsf{Sylv}_d^k)\\quad\\text{for all } i=1,\\dots,d.$$\nMoreover, unless $(d,k)=(3,1)$, $\\mathsf{Sylv}_d^k$ is the only polytope, up to unimodular equivalence, that attains all these bounds simultaneously.\n\nRemarks:\n- The case $i=d$ is trivial because both sides equal $k$.\n- The conjecture implies the Balletti–Kasprzyk volume conjecture, $\\mathrm{Vol}(P)\\le\\mathrm{Vol}(\\mathsf{Sylv}_d^k)$.\n- The case $d=2$ is deliberately excluded: there the maximizer is not unique, and for $k=1$ the triangle $\\operatorname{conv}\\{(0,0),(3,0),(0,3)\\}$ gives the larger value $h^*_1=7$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30652 (open, 2026-11-15): Research line: full Sylvester h*-real-rootedness, Conjecture 6.7 (arXiv:2609.23710v1)",
+"the-omega-institute/trureturing issue 25135 (open, 2026-11-01): Open problem (preregistration): prove Konoike’s Question 5.5 (arXiv:2504.21395): the minimal-matroid magic index is n−k for every 1≤k≤floor(n/2)"
+]
+},
+{
+"id": "2609.25100-01",
+"arxiv": "2609.25100",
+"date": "2026-09-19",
+"subject": "math.CO",
+"paper": "Latin Eulerian Numbers",
+"label": "conj:interior",
+"posed_by": null,
+"statement": "A Latin square of order $n$ is an $n\\times n$ array $L=(L(r,c))$ with entries in $\\{1,\\dots,n\\}$ in which every symbol occurs exactly once in each row and in each column. For column $i$, let $k_i(L)=\\#\\{r\\in\\{1,\\dots,n-1\\}: L(r,i)<L(r+1,i)\\}$ be the number of ascents of column $i$, read from top to bottom (assumed convention: the paper says \"column ascents\"; the orientation and the symbol order $1<\\dots<n$ are inferred). Let $\\Sigma(L)=\\sum_{i=1}^n k_i(L)$ and $T_n(m)=\\#\\{L \\text{ Latin of order } n: \\Sigma(L)=m\\}$. The paper proves $n-1\\le\\Sigma(L)\\le(n-1)^2$ and that $\\Sigma(L)\\notin\\{n,(n-1)^2-1\\}$.\nConjecture: for every $n\\ge3$ (for $n=3$ the range is empty) and every integer $m$ with $n+1\\le m\\le (n-1)^2-2$:\n(a) $T_n(m)>0$;\n(b) the sequence $(T_n(m))_{m=n+1}^{(n-1)^2-2}$ is unimodal.\nThe paper already proves (a) for every $m$ that is not a multiple of $n$ (via row reorderings $L_\\pi$ of the cyclic square) and checks (a) for $n\\le 11$. So what is open is (a) for multiples of $n$ when $n\\ge12$, and (b) in general. The paper has data for (b) only for $n\\le5$. The final sentence of the conjecture (attainment by $\\tau(L_\\pi)$, with $\\tau$ a symbol transposition or the identity and $L_\\pi$ the row-reordering of the cyclic square $L(r,c)=r+c \\bmod n$ by $\\pi$) is a stronger form of (a), and its exact definitions depend on the paper.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 10060 (closed, 2026-09-25): Preregistration: refute the full-symmetry observation of Mirzavaziri–Yaqubi (Cyclic Latin Eulerian Numbers, Remark 3.9)"
+]
+},
+{
+"id": "2609.28507-01",
+"arxiv": "2609.28507",
+"date": "2026-09-19",
+"subject": "math.CO",
+"paper": "A proof of the Athanasiadis-Chapoton ordinal-sum conjecture",
+"label": "dualconjecture",
+"posed_by": null,
+"statement": "Let $E$ be a nonempty finite set, $d=|E|$, and let $\\tau$ be a preorder on $E$, i.e. a reflexive and transitive relation $\\le_\\tau$ (not necessarily antisymmetric). An order ideal of $\\tau$ is a subset $I\\subseteq E$ such that $j\\in I$ and $i\\le_\\tau j$ imply $i\\in I$. For $S\\subseteq E$ let $\\mathbf 1_S\\in\\mathbb R^E$ be its indicator vector, and let $e_i$ be the standard basis vectors. Define the polar preorder polytope\n$$\\mathcal R_\\tau^{\\vee}=\\operatorname{conv}\\bigl(\\{-e_i: i\\in E\\}\\cup\\{\\mathbf 1_I : I \\text{ a nonempty order ideal of } \\tau\\}\\bigr)\\subset\\mathbb R^E.$$\nIt is a full-dimensional lattice polytope with the origin in its interior (reflexive). Its Ehrhart series is $\\sum_{m\\ge0}|m\\mathcal R_\\tau^{\\vee}\\cap\\mathbb Z^E|\\,t^m = h^*_\\tau(t)/(1-t)^{d+1}$, which defines the $h^*$-polynomial $h^*_\\tau(t)$. Let $\\tau^{\\mathrm{op}}$ be the opposite preorder: $i\\le_{\\tau^{\\mathrm{op}}} j$ iff $j\\le_\\tau i$ (so the order ideals of $\\tau^{\\mathrm{op}}$ are the order filters of $\\tau$).\n\nConjecture (Athanasiadis–Chapoton, Conj. 6.2): for every finite preorder $\\tau$, $h^*_\\tau(t)=h^*_{\\tau^{\\mathrm{op}}}(t)$; equivalently, $\\mathcal R_\\tau^{\\vee}$ and $\\mathcal R_{\\tau^{\\mathrm{op}}}^{\\vee}$ have the same Ehrhart polynomial.\n\nKnown: by the proven ordinal-sum product formula $h^*_{\\tau_1\\oplus\\tau_2}=h^*_{\\tau_1}h^*_{\\tau_2}$, it suffices to treat preorders that are not ordinal sums of two nonempty preorders; it holds when the quotient poset is a chain, and trivially when $\\tau\\cong\\tau^{\\mathrm{op}}$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 39310 (open, 2026-12-03): Athanasiadis–Chapoton Conjecture 4.2: matrix Ehrhart–zeta duality for finite preorders",
+"the-omega-institute/trureturing PR 39342 (merged, 2026-12-03): Stage B — Freeze Athanasiadis–Chapoton matrix Ehrhart–zeta duality",
+"the-omega-institute/trureturing issue 25275 (open, 2026-11-01): Open problem (preregistration): prove Congyi Luo Problem 10.3 (arXiv:2609.11418v2): positive midpoint entropy curvature for every 4/7 < q ≤ 2−√2"
+]
+},
+{
+"id": "2609.23106-01",
+"arxiv": "2609.23106",
+"date": "2026-09-19",
+"subject": "math.CO",
+"paper": "Improved upper bound on the number of distinct k-decks for any k and alphabet size by counting the independent parameters",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $\\Sigma$ be an alphabet of size $q\\ge 2$. For words $u$ (length $k$) and $x$ (length $n$) over $\\Sigma$, let $\\binom{x}{u}$ denote the number of occurrences of $u$ as a (not necessarily contiguous) subsequence of $x$, i.e. the number of index tuples $i_1<\\dots<i_k$ with $x_{i_1}\\cdots x_{i_k}=u$. The $k$-deck of $x$ is the vector $\\big(\\binom{x}{u}\\big)_{u\\in\\Sigma^k}$. Let $D_{q,k}(n)$ be the number of distinct $k$-decks among all $q^n$ words of length $n$. Let $L_q(j)=\\frac1j\\sum_{d\\mid j}\\mu(d)q^{j/d}$ be the number of Lyndon words of length $j$ over $\\Sigma$, and set $E_q(k)=\\sum_{j=1}^{k} j\\,L_q(j)-1$. The paper proves $D_{q,k}(n)=O(n^{E_q(k)})$ as $n\\to\\infty$ (with $q,k$ fixed).\n\nConjecture: for every fixed $q\\ge 2$ and $k\\ge 1$, $D_{q,k}(n)=\\Theta(n^{E_q(k)})$ as $n\\to\\infty$; equivalently (given the upper bound), $D_{q,k}(n)=\\Omega(n^{E_q(k)})$.\n\nKnown cases (per the paper): $k=1$ (where $D_{q,1}(n)=\\binom{n+q-1}{q-1}$), $k=2$ for all $q$ ($\\Theta(n^{q^2-1})$), and $(q,k)=(2,3)$ ($\\Theta(n^9)$). Open beyond these, e.g. $(q,k)=(3,3)$ or $(2,4)$ (where $E_2(4)=2+2+6+12-1=21$).",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9830 (open, 2026-12-09): feat(Arxiv/2609.23106): growth of the number of distinct k-decks",
+"google-deepmind/formal-conjectures issue 9829 (open, 2026-12-09): Formalise the growth conjecture for the number of distinct k-decks (arXiv:2609.23106)",
+"the-omega-institute/trureturing PR 9917 (merged, 2026-09-25): math: deliver full k-deck Conjecture 8.1 at canonical capacity",
+"the-omega-institute/trureturing issue 9512 (closed, 2026-09-23): research: source-veto and full k-deck growth Conjecture 8.1"
+]
+},
+{
+"id": "2609.21895-02",
+"arxiv": "2609.21895",
+"date": "2026-09-18",
+"subject": "math.CO",
+"paper": "Digraphs of Large Girth and Dichromatic Number in Tournaments with Large Dichromatic Number",
+"label": "conj:EHT",
+"posed_by": null,
+"statement": "Definitions. A digraph has no loops and no parallel arcs. A tournament is a digraph with exactly one arc between every pair of distinct vertices. The dichromatic number $\\vec\\chi(D)$ of a digraph $D$ is the least integer $k\\ge 0$ such that $V(D)$ can be partitioned into $k$ sets, each inducing an acyclic subdigraph (no directed cycle). The girth $\\mathrm{girth}(D)$ of a digraph is the girth of its underlying undirected graph, i.e. the length of a shortest cycle ignoring orientations ($+\\infty$ if the underlying graph is a forest). A subdigraph $H\\subseteq T$ is any digraph with $V(H)\\subseteq V(T)$ and $A(H)\\subseteq A(T)$; it need not be induced.\n\nConjecture (Charbit–Coulomb). For all integers $k\\ge 0$ and $\\ell\\ge 3$ there exists an integer $f(k,\\ell)\\ge 0$ such that every tournament $T$ with $\\vec\\chi(T)\\ge f(k,\\ell)$ contains a subdigraph $H\\subseteq T$ with $\\vec\\chi(H)>k$ and $\\mathrm{girth}(H)>\\ell$.\n\nContext. The paper proves the weaker version in which $\\mathrm{girth}(H)$ is replaced by the digirth (length of a shortest directed cycle). It also proves that this conjecture implies the Erdős–Hajnal conjecture: every graph with sufficiently large chromatic number contains a subgraph of chromatic number $>k$ and girth $>\\ell$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31744 (open, 2026-11-19): Open problem (preregistration): refute Aboulker–Aubian–Charbit–Lopes Question 3.5 (arXiv:2310.04265): simultaneous clique-optimal and dichromatic-optimal tourna"
+]
+},
+{
+"id": "2609.18476-01",
+"arxiv": "2609.18476",
+"date": "2026-09-16",
+"subject": "math.CO",
+"paper": "Finite and infinite barrycades",
+"label": "Guyc",
+"posed_by": null,
+"statement": "For a permutation $\\pi=(\\pi(1),\\dots,\\pi(n))$ of $[n]=\\{1,\\dots,n\\}$, let $S_\\pi=\\{\\pi(1),\\ \\pi(1)+\\pi(2),\\ \\dots,\\ \\pi(1)+\\cdots+\\pi(n-1)\\}$ be its set of proper prefix sums. It has exactly $n-1$ elements, all in $[N]$, where $N=\\frac{n(n+1)}{2}-1=\\frac{(n-1)(n+2)}{2}$. An $n$-barrycade of height $h$ is a tuple $(\\pi_1,\\dots,\\pi_h)$ of permutations of $[n]$ whose sets $S_{\\pi_1},\\dots,S_{\\pi_h}$ are pairwise disjoint. It is break-free if $\\bigcup_{i=1}^h S_{\\pi_i}=[N]$. This forces $h(n-1)=N$, so $h=\\frac{n+2}{2}$ and $n$ is even (or $n=1$). Equivalently, a rectangle of length $n(n+1)/2$ and height $(n+2)/2$ can be tiled by rows, each row a sequence of logs of lengths $1,\\dots,n$ in some order, so that no two rows have an interior break at the same position and every position $1,\\dots,N$ is a break in some row.\n\nConjecture (Guy, 2020): for every even $n\\ge 2$ there exists a break-free $n$-barrycade.\n\n(The conjecture is known to hold computationally for all even $n\\le 98$.)",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate",
+"the-omega-institute/trureturing PR 8953 (merged, 2026-09-20): formalize: deposit DebskiBarrycadeOmittedElementRefutation (arXiv:2609.18476 Conjecture 2 (2) fails at i = 3)",
+"the-omega-institute/trureturing issue 8675 (closed, 2026-09-18): 预登记(第一档):反驳 Dębski–Grytczuk–Naroski–Pawlik–Przybyło–Śleszyńska-Nowak Conjecture 2 (2) 于印刷边界 i=3——ϱ₃=(4,3,1,5,6,…) 遗漏 2,A2(3)=4≠A1(3)+1=3(arXiv:2609.18476v1 §3.1"
+]
+},
+{
+"id": "2609.19372-02",
+"arxiv": "2609.19372",
+"date": "2026-09-16",
+"subject": "math.CO",
+"paper": "The phylogenetic rank of a graph",
+"label": "conj:phylogeneticDensity",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph on vertex set $V(G)$, $|V(G)|=n$, with shortest-path metric $d_G$ (all edges have length 1). Connectedness is implicitly required for $d_G$ to be a finite metric; this is not stated explicitly in the excerpt. A metric tree is a tree with positive real edge lengths, viewed as a geodesic metric space. A product $\\Gamma_1\\times\\cdots\\times\\Gamma_k$ of metric trees carries the supremum metric $d((x_i),(y_i))=\\max_i d_{\\Gamma_i}(x_i,y_i)$. The (Pachter–Sturmfels) phylogenetic rank $r_T(G)$ is the least $k$ such that there is an isometric embedding $(V(G),d_G)\\hookrightarrow \\Gamma_1\\times\\cdots\\times\\Gamma_k$. Equivalently, it is the least $k$ such that $d_G=\\max(\\delta_1,\\dots,\\delta_k)$ pointwise, where each $\\delta_i$ is a tree (pseudo)metric on $V(G)$. The phylogenetic density is $\\rho_T(G)=r_T(G)/n$. The paper proves $r_T(G)\\le n-1$, so $0\\le\\rho_T<1$. Conjecture: $\\lim_{n\\to\\infty}\\max_{|V(G)|=n}\\rho_T(G)=1$, i.e. for every $\\varepsilon>0$ and every sufficiently large $n$ there is an $n$-vertex (connected) graph with $r_T(G)\\ge(1-\\varepsilon)n$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 13327 (open, 2026-10-05): prereg: Ashworth–Clarke–Giansiracusa–Jones–Quijas-Aceves–Ren (arXiv:2609.19372) Conjecture 7.1 — maximal phylogenetic density of n-vertex graphs tends to 1",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing issue 21853 (open, 2026-10-25): Open problem (preregistration): answer Morgan Jones Section 13(1), Theorem 4.6 attainment (arXiv:2610.16270v2) negatively at every positive ARN distance"
+]
+},
+{
+"id": "2609.11358-01",
+"arxiv": "2609.11358",
+"date": "2026-09-10",
+"subject": "math.CO",
+"paper": "On union-closed families with prescribed number of $k$-sets",
+"label": null,
+"posed_by": "Leck–Roberts–Simpson",
+"statement": "Let $\\mathbb N=\\{1,2,3,\\dots\\}$. For a finite family $\\mathcal A$ of finite sets, its union-closure is $\\langle\\mathcal A\\rangle=\\{\\bigcup\\mathcal B:\\ \\varnothing\\ne\\mathcal B\\subseteq\\mathcal A\\}$ (the empty union is not included; in particular $\\langle\\varnothing\\rangle=\\varnothing$).\n\nMax-lex order on $k$-subsets of $\\mathbb N$ ($k\\ge1$): for distinct $k$-sets $A,B\\subseteq\\mathbb N$, $A$ precedes $B$ if $\\max A<\\max B$, or if $\\max A=\\max B$ and the smallest integer belonging to exactly one of $A$ and $B$ belongs to $A$. (Example: $\\{1,4,5\\}$ precedes $\\{2,3,5\\}$.) For positive integers $N,k$, let $\\mathcal F_k(N)$ be the family of the first $N$ $k$-subsets of $\\mathbb N$ in this order.\n\nFor real weights $0\\le w_0\\le w_1\\le w_2\\le\\cdots$ (nonnegative and nondecreasing), define, for every finite family $\\mathcal F$ of finite sets, $w(\\mathcal F)=\\sum_{A\\in\\mathcal F} w_{|A|}$.\n\n**Conjecture (Leck–Roberts–Simpson 2012, Conj. 6).** Let $N,k\\ge1$ be integers. For every family $\\mathcal A$ of $N$ distinct $k$-sets (without loss of generality $k$-subsets of $\\mathbb N$) and every nonnegative nondecreasing weight sequence $(w_j)_{j\\ge0}$,\n$$ w(\\langle\\mathcal A\\rangle)\\ \\ge\\ w(\\langle\\mathcal F_k(N)\\rangle).$$\n\nRemark (equivalent form). Write $\\mathcal F_{\\ge n}=\\{A\\in\\mathcal F:|A|\\ge n\\}$. Every nonnegative nondecreasing weight sequence is a nonnegative combination of the threshold weights $w_j=\\mathbf 1[j\\ge n]$, $n\\ge0$. Hence the conjecture is equivalent to: for all $N,k\\ge1$, every such $\\mathcal A$ and every integer $n\\ge0$, $|\\langle\\mathcal A\\rangle_{\\ge n}|\\ge|\\langle\\mathcal F_k(N)\\rangle_{\\ge n}|$. For $n\\le k$ this is Roberts's size conjecture $|\\langle\\mathcal A\\rangle|\\ge|\\langle\\mathcal F_k(N)\\rangle|$. Context from the source: Roberts's size conjecture was proved for $k=2$ by Leck, Roberts and Simpson. Ranđelović proved the size conjecture when $N=\\binom mk$, for each fixed $k$ and all sufficiently large $m$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 347179 (open, 2026-12-24): Review: mo-75585 — The statement keeps both halves of the question for all 1 <= k <= n: the lower bound for C(n,k) distinct k-sets and the equality…"
+]
+},
+{
+"id": "2609.11719-01",
+"arxiv": "2609.11719",
+"date": "2026-09-10",
+"subject": "math.CO",
+"paper": "Conditions for traceability under a bound on the size of even-distance sets",
+"label": "the conjecture",
+"posed_by": null,
+"statement": "All graphs are finite, simple, undirected, with at least 2 vertices. Let $G=(V,E)$ be a connected graph on $n$ vertices with degree sequence $d_1\\le d_2\\le\\dots\\le d_n$, so $d_2$ is the second smallest degree, counted with multiplicity: if two vertices have minimum degree, then $d_2=d_1$. For $v\\in V$ let $\\mathrm{Even}(v)=\\{w\\in V: \\mathrm{dist}(v,w)\\text{ is even}\\}$. This set includes $v$ itself, since $\\mathrm{dist}(v,v)=0$. Let $\\mathrm{dist}_{\\mathrm{even}}(v)=|\\mathrm{Even}(v)|$.\n\n**Conjecture (Graffiti, WOWII #189).** If $\\max_{v\\in V}\\mathrm{dist}_{\\mathrm{even}}(v)\\le d_2+1$, then $G$ is traceable, i.e., $G$ has a Hamiltonian path.\n\n**Known (Easwar–Johari 2026).** The conjecture holds if any of the following is true:\n- $\\mathrm{diam}(G)\\le 2$;\n- $n\\le 2d_2+2$;\n- $n=2d_2+3$ and $G$ is 2-connected;\n- $G$ is not 2-connected.\n\nThe remaining open case is therefore: $G$ is 2-connected, $\\mathrm{diam}(G)\\ge 3$ and $n\\ge 2d_2+4$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 287973 (open, 2026-12-13): Review: WrittenOnTheWallII.GraphConjecture189.conjecture189 — statement faithful, result new (confirmation)",
+"umaia1234/agentic-conjectures PR 70 (open, 2026-10-25): Add WOWII Conjecture 189 partial results: Lean bounds and searches, sigma(G) <= 4"
+]
+},
+{
+"id": "2609.12005-02",
+"arxiv": "2609.12005",
+"date": "2026-09-10",
+"subject": "math.CO",
+"paper": "Fixed-Perimeter Franklin Statistics and an Eventual Inequality",
+"label": "conj:cross",
+"posed_by": "Linear-density single-crossover conjecture",
+"statement": "Let $\\pi$ be an integer partition with largest part $\\ell(\\pi)$ and number of parts $m(\\pi)$. Its perimeter is $\\Gamma(\\pi)=\\ell(\\pi)+m(\\pi)-1$ (the number of cells in the hook of the (1,1) cell of the Ferrers diagram); there are $2^{n-1}$ partitions of perimeter $n\\ge1$. For integers $j\\ge0$, $k\\ge2$, $n\\ge1$ define\n- $\\mathrm{FD}_{j,k}(n)$ = the number of partitions of perimeter $n$ having exactly $j$ distinct part sizes that occur with multiplicity $\\ge k$;\n- $\\mathrm{FO}_{j,k}(n)$ = the number of partitions of perimeter $n$ having exactly $j$ distinct part sizes that occur (multiplicity $\\ge1$) and are divisible by $k$.\n\nFor $k\\ge3$ put $a_k=2^{-k-1}$ and $b_k=1/(4k)$, so $a_k<b_k$. (The paper shows that $a_k n$ and $b_k n$ are the asymptotic means of the two statistics under the uniform distribution on partitions of perimeter $n$.)\n\nConjecture. For every fixed integer $k\\ge3$ there is a unique $c_k\\in(a_k,b_k)$ such that for every fixed real $x\\in(a_k,b_k)\\setminus\\{c_k\\}$ there is $N=N(k,x)$ with, for all $n\\ge N$:\n$\\mathrm{FD}_{\\lfloor xn\\rfloor,k}(n)>\\mathrm{FO}_{\\lfloor xn\\rfloor,k}(n)$ if $a_k<x<c_k$, and $\\mathrm{FD}_{\\lfloor xn\\rfloor,k}(n)<\\mathrm{FO}_{\\lfloor xn\\rfloor,k}(n)$ if $c_k<x<b_k$.\nNothing is claimed at $x=c_k$ or outside $(a_k,b_k)$.\n\nContext: with $z$ marking the statistic and $q$ the perimeter, the paper states that the dominant singularities of the bivariate generating functions are the smallest positive roots $\\rho_D(z)$ of $1-2q+(1-z)q^{k+1}$ and $\\rho_O(z)$ of $(1-q)^k-q^k(1-(1-z)q)$. The heuristic rate functions are $\\varphi_D(x)=\\min_{t\\in\\mathbb R}[-\\log\\rho_D(e^t)-xt]$, and likewise $\\varphi_O(x)$. The natural candidate is $c_k$ = the root of $\\varphi_D=\\varphi_O$.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures PR 2764 (merged, 2026-12-22): Prove McCrea’s single-crossover conjecture in Lean",
+"1337isnot1337/solved-conjectures issue 168 (closed, 2026-11-21): McCrea's conjecture"
+]
+},
+{
+"id": "2609.10795-01",
+"arxiv": "2609.10795",
+"date": "2026-09-09",
+"subject": "math.CO",
+"paper": "Settling the total domination-annihilation conjecture for graphs with minimum degree two",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, undirected, connected graph with $n=n(G)\\ge 2$ vertices and $m=m(G)$ edges. A set $D\\subseteq V(G)$ is a total dominating set if every vertex of $G$ (including those in $D$) has a neighbor in $D$; $\\gamma_t(G)$ is the minimum size of such a set (it exists because $G$ is connected and has no isolated vertices). Let $d_1\\le d_2\\le\\cdots\\le d_n$ be the degree sequence of $G$ in nondecreasing order. The annihilation number is $a(G)=\\max\\{k\\in\\{0,\\dots,n\\} : \\sum_{i=1}^k d_i\\le m\\}$. Conjecture (Graffiti.pc; Desormeaux–Haynes–Henning 2013): for every connected graph $G$ with $n\\ge 2$, $$\\gamma_t(G)\\le a(G)+1.$$ Status: the case $\\delta(G)\\ge 3$ follows from $\\gamma_t\\le\\lfloor n/2\\rfloor\\le a(G)$. The source paper proves the case $\\delta(G)=2$. The conjecture is also known for trees, cactus graphs, block graphs and several other tree-like classes. The general conjecture remains open only for connected graphs with $\\delta(G)=1$ (graphs with at least one leaf) outside those classes. Equality holds, for example, for $K_2$, where $\\gamma_t=2$ and $a=1$.",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 9789 (merged, 2026-12-08): feat(WrittenOnTheWallII): add conjectures 137, 190, 298 (open) and 208 (solved)"
+]
+},
+{
+"id": "2609.07118-01",
+"arxiv": "2609.07118",
+"date": "2026-09-07",
+"subject": "math.CO",
+"paper": "A note on near alternating sign matrices with prescribed row and column weights",
+"label": "conj:main",
+"posed_by": null,
+"statement": "**Definitions.** Let $\\Psi(m,n)$ be the set of $m\\times n$ arrays with entries in $\\{0,1,-1\\}$. The *weight* of a row or column is its number of nonzero entries. A *near alternating sign matrix* $\\mathrm{NASM}(m,n;\\mathbf h,\\mathbf k)$ is an array $A\\in\\Psi(m,n)$ such that:\n- the nonzero entries alternate in sign along every row and every column (reading left to right and top to bottom, skipping zeros), with no condition on the first or last nonzero entry or on the row and column sums;\n- row $i$ has weight $h_i$ and column $j$ has weight $k_j$, where $\\mathbf h=(h_1,\\dots,h_m)$ and $\\mathbf k=(k_1,\\dots,k_n)$.\n\n$\\mathrm{NASM}(m,n;[\\mathbf h],[\\mathbf k])$ means a NASM whose row-weight sequence is some permutation of $\\mathbf h$ and whose column-weight sequence is some permutation of $\\mathbf k$.\n\n**Equivalent form (Theorem in the paper).** Let $\\Phi(m,n;\\mathbf h,\\mathbf k)$ be the set of $0/1$ arrays with row sums $\\mathbf h$ and column sums $\\mathbf k$. For such an array $A$, let $\\Gamma(A)$ be the graph whose vertices are the cells containing a 1. Two cells are adjacent when they lie in the same row or the same column and no other 1 lies between them. A $\\mathrm{NASM}(m,n;\\mathbf h,\\mathbf k)$ exists if and only if some $A\\in\\Phi(m,n;\\mathbf h,\\mathbf k)$ has $\\Gamma(A)$ bipartite.\n\n**Necessary conditions (Lemma \"nec\", by Gale–Ryser).** Let $h_i,k_j$ be positive integers with\n- $1\\le h_i\\le n$ and $1\\le k_j\\le m$;\n- $\\sum_i h_i=\\sum_j k_j$;\n- the dominance condition $\\sum_{i=1}^{t} h^{\\downarrow}_i\\le\\sum_{j=1}^{n}\\min(k_j,t)$ for all $t$, where $h^{\\downarrow}$ is $\\mathbf h$ sorted in nonincreasing order.\n\nEquivalently, $\\Phi(m,n;\\mathbf h,\\mathbf k)\\neq\\emptyset$. The exact wording of Lemma nec is not given in the excerpt. It is presumably exactly the Gale–Ryser conditions; this is an ambiguity to confirm.\n\n**Conjecture.** If $\\mathbf h,\\mathbf k$ satisfy these conditions, then a $\\mathrm{NASM}(m,n;[\\mathbf h],[\\mathbf k])$ exists. Equivalently, for suitable permutations $\\sigma,\\tau$ there is a 0/1 array with row sums $\\mathbf h^\\sigma$ and column sums $\\mathbf k^\\tau$ whose graph $\\Gamma$ is bipartite.\n\nThe paper notes this fails without permuting (for example, $\\mathbf h=\\mathbf k=(3,2,3)$), but holds for $(3,3,2)$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22433 (open, 2026-10-26): Research unit (provisional Tier 1): Traetta NASM weight-multiset Conjecture 2.5 — arXiv:2609.07118v1, entire family"
+]
+},
+{
+"id": "2609.07481-02",
+"arxiv": "2609.07481",
+"date": "2026-09-07",
+"subject": "math.CO",
+"paper": "Clique Number of Tournaments II",
+"label": "conj:GS2",
+"posed_by": null,
+"statement": "Let $T$ be a tournament on vertex set $V$. For a linear ordering $\\sigma=(v_1,\\dots,v_n)$ of $V$, the \\emph{backedge graph} $B_\\sigma(T)$ is the undirected simple graph on $V$ whose edges are the pairs $\\{v_i,v_j\\}$ with $i<j$ and $v_j\\to v_i$ an arc of $T$ (arcs pointing backward). The \\emph{directed clique number} is $\\vec\\omega(T)=\\min_\\sigma \\omega(B_\\sigma(T))$. The \\emph{dichromatic number} $\\vec\\chi(T)$ is the least $k$ such that $V$ can be partitioned into $k$ sets each inducing an acyclic (transitive) subtournament. For a tournament $H$, let $\\mathrm{Forb}(H)$ be the class of tournaments with no subtournament isomorphic to $H$. $H$ is \\emph{$\\vec\\chi$-bounding} if there is a function $f$ with $\\vec\\chi(S)\\le f(\\vec\\omega(S))$ for all $S\\in\\mathrm{Forb}(H)$. A graph $G$ is \\emph{$\\chi$-bounding} if the class of graphs with no induced subgraph isomorphic to $G$ is $\\chi$-bounded, i.e. $\\chi(X)\\le g(\\omega(X))$ for some function $g$ (by Erdős, such $G$ must be a forest; the Gyárfás–Sumner conjecture asserts every forest is $\\chi$-bounding).\n\nConjecture: A tournament $H$ is $\\vec\\chi$-bounding if and only if there is an ordering $\\sigma$ of $V(H)$ such that $B_\\sigma(H)$ is $\\chi$-bounding.\n\n(The 'if' direction is proved in the paper; the 'only if' direction is the open content. Note the statement's meaning depends on which forests are $\\chi$-bounding, itself open in general — Gyárfás–Sumner.)",
+"named_on_github": [
+"graph-theory-AI/Graph-Theory-LLM-Proofs issue 18 (open, 2026-11-30): Priority check: later work that overlaps our results without citing them",
+"the-omega-institute/trureturing issue 31744 (open, 2026-11-19): Open problem (preregistration): refute Aboulker–Aubian–Charbit–Lopes Question 3.5 (arXiv:2310.04265): simultaneous clique-optimal and dichromatic-optimal tourna"
+]
+},
+{
+"id": "2609.07728-02",
+"arxiv": "2609.07728",
+"date": "2026-09-07",
+"subject": "math.CO",
+"paper": "The Loopy Polynomial: from Tutte's Universal $V$-Function to Bizonotopal Geometry",
+"label": "conj:root-injectivity",
+"posed_by": "Root injectivity",
+"statement": "Let $(H,\\rho)$ be a finite rooted tree (a tree $H$ with a distinguished vertex $\\rho$), and let $n_H=|V(H)|$. For $J\\subseteq E(H)$, let $c(J)$ be the set of connected components of the spanning subgraph $(V(H),J)$; isolated vertices count as components. Let $R_J\\in c(J)$ be the component containing $\\rho$. For an integer $g\\ge 1$, define the polynomial in the commuting variables $z_1,z_2,\\dots$\n$$\\Psi_{H,g}(\\mathbf z)=\\sum_{J\\subseteq E(H)} z_{\\,g-1+|V(R_J)|}\\prod_{D\\in c(J),\\,D\\neq R_J} z_{|V(D)|}\\in\\mathbb Z[z_1,z_2,\\dots].$$\nEquivalently, $\\Psi_{H,g}$ is the image of the rooted $U$-polynomial $\\Omega_H(w;\\mathbf z)=\\sum_{J} w^{|V(R_J)|}\\prod_{D\\ne R_J} z_{|V(D)|}$ (Aliste-Prieto–de Mier–Zamora) under the $\\mathbb Z[\\mathbf z]$-linear map $w^a\\mapsto z_{g-1+a}$. This map is not a ring homomorphism, so the factor coming from the root component cannot in general be told apart from a factor coming from a non-root component of size $g-1+a$.\n\n**Conjecture (root injectivity).** For every integer $g\\ge 3$ and every $n\\ge 1$: if $(H,\\rho)$ and $(H',\\rho')$ are rooted trees with $|V(H)|=|V(H')|=n$ and $\\Psi_{H,g}=\\Psi_{H',g}$, then $(H,\\rho)\\cong(H',\\rho')$ as rooted trees.\n\nRemarks: (i) When $g-1+1>n-1$, i.e. $g\\ge n-1$, the root index can never coincide with the size of a non-root component. In that range $\\Psi_{H,g}$ recovers $\\Omega_H$, which determines the rooted tree [ADZ, Thm 9]. So for each $n$ only finitely many $g$ (namely $3\\le g\\le n-2$) are nontrivial. (ii) The paper states that the analogous claim fails for $g=2$. (iii) The conjecture implies that the loopy polynomial $\\mathcal L_G$ and the $U$-polynomial $U_G$ have the same distinguishing power on simple connected unicyclic graphs.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 236877 (open, 2026-12-09): Review: arxiv-2609.07728 — Conjecture 8.1 already disproved in Lean 4 on Nov 28, 2026 before PR #54344",
+"lefttosolve2/open-math-agents PR 226319 (closed, 2026-12-08): Disprove arxiv-2609.07728",
+"lefttosolve2/open-math-agents PR 54344 (merged, 2026-11-29): arxiv-2609.07728",
+"lefttosolve2/open-math-agents PR 140835 (merged, 2026-11-30): arxiv-2609.07728.R1",
+"the-omega-institute/trureturing PR 9094 (merged, 2026-09-20): screen(openproblem): record why Erdős #272's next case is not taken",
+"the-omega-institute/trureturing PR 8604 (merged, 2026-09-18): formalize: deposit LoopyGeneralizedDegree (arXiv:2609.07728v1 Problem 11.3 is answered no)"
+]
+},
+{
+"id": "2609.06717-04",
+"arxiv": "2609.06717",
+"date": "2026-09-06",
+"subject": "math.CO",
+"paper": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+"label": "conj:hubs",
+"posed_by": null,
+"statement": "Let $\\tau\\in S_m$ ($m\\ge 2$) be a permutation avoiding the pattern $1324$ (no indices $i<j<k<l$ with $\\tau_i<\\tau_k<\\tau_j<\\tau_l$). Assume $\\tau$ is sum-indecomposable, i.e. there is no $1\\le r<m$ with $\\{\\tau_1,\\dots,\\tau_r\\}=\\{1,\\dots,r\\}$ (equivalently, its inversion graph is connected). The inversion graph $G(\\tau)$ has vertex set $\\{1,\\dots,m\\}$ (positions) and an edge $\\{i,j\\}$, $i<j$, whenever $\\tau_i>\\tau_j$. Write $\\operatorname{inv}(\\tau)=m-1+\\gamma$, so $\\gamma\\ge 0$ is the cyclomatic number of the connected graph $G(\\tau)$. An entry (vertex) meets an inversion (edge) if it is one of its endpoints.\n\nConjecture. (a) There exist three positions $i_1,i_2,i_3$ such that at most $\\gamma$ inversions of $\\tau$ avoid all of $i_1,i_2,i_3$ (i.e. $|E(G(\\tau)-\\{i_1,i_2,i_3\\})|\\le\\gamma$). (b) $G(\\tau)$ has a vertex cover of size at most $\\gamma+2$.\n\n(Interpretation note: \"indecomposable\" is read as sum-indecomposable, consistent with the paper's $\\gamma=0$ theorem; for $m\\le 3$ part (a) is trivial. The case $\\gamma=0$ is proved in the paper.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275939 (open, 2026-12-12): [batch] 1 files: arxiv-2609.06717.R1.H1",
+"lefttosolve2/open-math-agents PR 296172 (open, 2026-12-15): [batch] arxiv-2606.30287.R2.H1.R1.H1, arxiv-2609.06717.R1.H1.R1.H2.R1.H2, oeis-a273458.R1.H2.R1.H2",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 292517 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2608.24930, arxiv-2606.03627, wp-zilber-pink-conjecture, arxiv-1808.09719 (+14 more)",
+"lefttosolve2/open-math-agents PR 321113 (open, 2026-12-19): [batch] 28 files: arxiv-1911.09172, arxiv-2503.08406.R2.H1, arxiv-2609.06717.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2, Erdos297.erd",
+"lefttosolve2/open-math-agents PR 325999 (merged, 2026-12-20): arxiv-2609.06717.R1.H1"
+]
+},
+{
+"id": "2609.06096-01",
+"arxiv": "2609.06096",
+"date": "2026-09-05",
+"subject": "math.CO",
+"paper": "On the real-rootedness of Ehrhart $h^*$-polynomials of $(132,213)$-avoiding permutahedra",
+"label": "conj:uniform",
+"posed_by": null,
+"statement": "For $d\\ge1$ let $\\mathrm{Av}_d(132,213)$ be the set of permutations $\\sigma=\\sigma_1\\cdots\\sigma_d$ of $\\{1,\\dots,d\\}$ containing no occurrence of the pattern $132$ and none of the pattern $213$ (there are $2^{d-1}$ of them). View each $\\sigma$ as the point $(\\sigma_1,\\dots,\\sigma_d)\\in\\mathbb Z^d$ and let $P_d=\\operatorname{conv}\\{\\sigma:\\sigma\\in\\mathrm{Av}_d(132,213)\\}$. This is a lattice polytope of dimension $d-1$ (it lies in the hyperplane $\\sum x_i=d(d+1)/2$; for $d\\ge 3$ the paper treats it as full-dimensional in that hyperplane with respect to the induced lattice). Let $L_{P_d}(n)=\\#(nP_d\\cap\\mathbb Z^d)$ be its Ehrhart polynomial, and define the Ehrhart $h^*$-polynomial $H_d(t)$ by\n$$\\sum_{n\\ge0}L_{P_d}(n)\\,t^n=\\frac{H_d(t)}{(1-t)^{d}}.$$\nConjecture: for every $d\\ge3$, all zeros of $H_d(t)$ are real and negative.\n\nStatus per the source: proved for $3\\le d\\le1000$ (exact certificate) and for all $d\\ge2^{62}$ (analytic estimates); the range $1001\\le d<2^{62}$ is open. (For $d\\le2$, $H_d$ is constant.) The paper identifies $P_d$, up to lattice equivalence, with twice a chain-poset permutahedron $2R_d$, whose lattice points correspond to tournament score sequences; the leading coefficient $[t^{d-1}]H_d$ counts strong tournament score sequences.",
+"named_on_github": [
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT"
+]
+},
+{
+"id": "2609.05058-02",
+"arxiv": "2609.05058",
+"date": "2026-09-04",
+"subject": "math.CO",
+"paper": "Rigidity of complements of bounded-degree graphs",
+"label": "con:KLM",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A $d$-dimensional framework $(G,p)$ is a graph $G=(V,E)$ with a map $p:V\\to\\mathbb{R}^d$; it is generic if the $d|V|$ coordinates of the points $p(v)$ are algebraically independent over $\\mathbb{Q}$. $(G,p)$ is rigid if every continuous motion of the points preserving all edge lengths $\\|p(u)-p(v)\\|$, $uv\\in E$, preserves all pairwise distances. Generic rigidity depends only on $G$ and $d$ (Asimow–Roth); equivalently, for an $n$-vertex graph with $n\\ge d+1$, $G$ is generically $d$-rigid iff the rigidity matrix $R(G,p)$ (rows indexed by edges $uv$, with entry $p(u)-p(v)$ in the $d$ columns of $u$ and $p(v)-p(u)$ in those of $v$) has rank $dn-\\binom{d+1}{2}$ for generic $p$. $\\delta(G)$ denotes the minimum degree.\n\nConjecture (Krivelevich–Lew–Michaeli). Let $n>d\\ge 1$ be integers and let $G$ be an $n$-vertex graph with\n\\[\\delta(G)\\ge \\max\\Big\\{\\tfrac{n+d}{2}-1,\\; 2d-\\tfrac{d(d+1)}{n}\\Big\\}.\\]\nThen $G$ is generically $d$-rigid.\n\n(Known: true for $d\\le(\\sqrt{8n-15}-1)/4$ and for $d\\le n/29$ (Jordán–Liu–Villányi); the regular case $k=n-2$ (complement a perfect matching, Lew's conjecture) and more generally complements of graphs of max degree $\\le 2$ without $C_3$/$C_4$ components are settled in the source paper. The general statement remains open.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31538 (open, 2026-11-18): Open problem (preregistration): refute Dewar–Frankl–Mansfield–Nixon–Passant–Warren Conjecture 6.6 (arXiv:2505.06590) on graphical Erdős distances"
+]
+},
+{
+"id": "2609.05058-03",
+"arxiv": "2609.05058",
+"date": "2026-09-04",
+"subject": "math.CO",
+"paper": "Rigidity of complements of bounded-degree graphs",
+"label": "con:KLM-regular",
+"posed_by": null,
+"statement": "All graphs are finite and simple. Let $G=(V,E)$ have $n$ vertices. A framework $(G,p)$ in $\\mathbb{R}^d$ with $p:V\\to\\mathbb{R}^d$ generic (coordinates algebraically independent over $\\mathbb{Q}$) is rigid if every continuous motion preserving edge lengths is induced by an isometry of $\\mathbb{R}^d$. Equivalently, for $n\\ge d+1$: the $|E|\\times dn$ rigidity matrix at a generic $p$ has rank $dn-\\binom{d+1}{2}$. $G$ is generically $d$-rigid if this holds; every graph counts as generically $0$-rigid. Define the rigidity dimension $\\mathrm{rig}(G)$ as the largest integer $0\\le d\\le n-1$ such that $G$ is generically $d$-rigid. Define the Maxwell dimension $\\mathsf{M}(G)$ as the largest integer $0\\le d\\le n-1$ with $dn-\\binom{d+1}{2}\\le |E(G)|$. Maxwell's count always gives $\\mathrm{rig}(G)\\le \\mathsf{M}(G)$. $G$ is Maxwell-sharp if $\\mathrm{rig}(G)=\\mathsf{M}(G)$.\n\nConjecture (regular dense case of Krivelevich–Lew–Michaeli): every $k$-regular graph $G$ on $n$ vertices with $k\\ge (3n-6)/4$ is Maxwell-sharp.\n\nKnown: the case $k=n-1$ is trivial. The case $k=n-2$ (complete graph minus a perfect matching, Lew's conjecture) and the case $k=n-3$ are proved in the source paper, except when the complement $\\overline G$ has a connected component isomorphic to $C_3$ or $C_4$. For a $k$-regular graph, the Maxwell condition in dimension $d$ is $k\\ge 2d-d(d+1)/n$. The source's Theorem covers only $\\delta(G)\\ge n-3$ without $C_3$ or $C_4$ components in $\\overline G$. So the open content is (a) $k=n-3$ when $\\overline G$ has $C_3$ or $C_4$ components, and (b) $(3n-6)/4\\le k\\le n-4$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31538 (open, 2026-11-18): Open problem (preregistration): refute Dewar–Frankl–Mansfield–Nixon–Passant–Warren Conjecture 6.6 (arXiv:2505.06590) on graphical Erdős distances"
+]
+},
+{
+"id": "2609.05058-04",
+"arxiv": "2609.05058",
+"date": "2026-09-04",
+"subject": "math.CO",
+"paper": "Rigidity of complements of bounded-degree graphs",
+"label": "con:bounded-complement-degree",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph $G=(V,E)$ is \\emph{generically rigid in $\\mathbb{R}^d$} if for a generic map $p:V\\to\\mathbb{R}^d$, every continuous motion of the framework $(G,p)$ that preserves all edge lengths $\\|p(u)-p(v)\\|$, $uv\\in E$, is induced by an isometry of $\\mathbb{R}^d$. Equivalently, the rigidity matrix has rank $d|V|-\\binom{d+1}{2}$ when $|V|\\ge d+1$; complete graphs count as rigid in every dimension. Let $\\operatorname{rig}(G)$ be the largest $d$ such that $G$ is generically rigid in $\\mathbb{R}^d$. The paper takes this as known notation, and the convention for $K_n$ in dimensions $\\ge n$ is irrelevant asymptotically. Note that $\\operatorname{rig}(G)\\le n$ up to $O(1)$ for non-complete $G$ on $n$ vertices. Write $\\overline F$ for the complement of $F$ and $\\Delta(F)$ for its maximum degree.\n\nConjecture (Haslegrave–Michaeli–Nixon). Let $D=D(n)$ satisfy $D(n)=o(n)$. Then, uniformly over all $n$-vertex graphs $F$ with $\\Delta(F)\\le D(n)$,\n$$\\operatorname{rig}(\\overline F)=(1-o(1))\\,n.$$\nThat is, for every $\\varepsilon>0$ there is an $n_0$ such that for all $n\\ge n_0$ and every $n$-vertex graph $F$ with $\\Delta(F)\\le D(n)$, $\\overline F$ is generically rigid in $\\mathbb{R}^d$ for all $d\\le(1-\\varepsilon)n$.\n\nContext: the paper proves this only in weaker forms. For $\\Delta=o(\\sqrt n)$ it shows $\\operatorname{rig}(\\overline F)\\ge n/2+n/(\\Delta+1)-O(\\sqrt n+\\Delta^2)$. For $\\Delta\\le 2$ it gives $\\operatorname{rig}\\ge \\mathsf M-\\lceil\\sigma/2\\rceil$, where $\\mathsf M$ is the Maxwell bound. The paper presents the conjecture as an asymptotic consequence of a conjecture of Krivelevich–Lew–Michaeli (con:KLM).",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31538 (open, 2026-11-18): Open problem (preregistration): refute Dewar–Frankl–Mansfield–Nixon–Passant–Warren Conjecture 6.6 (arXiv:2505.06590) on graphical Erdős distances"
+]
+},
+{
+"id": "2609.03081-02",
+"arxiv": "2609.03081",
+"date": "2026-09-02",
+"subject": "math.CO",
+"paper": "Non-attacking rook placements on crossword grids",
+"label": "conj:skewmerged",
+"posed_by": null,
+"statement": "**Crossword grids.** A crossword grid is a finite rectangular array of cells. Each cell is either white or black. An *across word* is a maximal horizontal run of consecutive white cells in a row, of length at least 1. A *down word* is a maximal vertical run of consecutive white cells in a column, of length at least 1. A *complete non-attacking rook placement* is a set $R$ of white cells such that every across word contains exactly one cell of $R$ and every down word contains exactly one cell of $R$. Write $\\mathrm{RP}(G)$ for the set of such placements on a grid $G$.\n\nEquivalently, let $B$ be the bipartite graph whose two sides are the across words and the down words, with one edge for each white cell joining the across word and the down word that contain it. Then $\\mathrm{RP}(G)$ is in bijection with the perfect matchings of $B$.\n\n**Permutation grids.** For $w\\in S_n$, $\\mathrm{Grid}(w)$ is the $n\\times n$ grid whose black cells are exactly $(i,w(i))$ for $i=1,\\dots,n$; every other cell is white. The paper proves that $|\\mathrm{RP}(\\mathrm{Grid}(w))|\\ge 1$ for every $w$.\n\n**Skew-merged permutations.** A permutation is *skew-merged* if it is the union of an increasing subsequence and a decreasing subsequence. Equivalently (Stankova), it avoids the patterns $3412$ and $2143$.\n\n**Conjecture (Lewis–Won).** For $w\\in S_n$, $w$ is skew-merged if and only if $|\\mathrm{RP}(\\mathrm{Grid}(w))|\\in\\{1,2\\}$.\n\nThe paper already proves the forward direction (Proposition \"skewmerged\"), so the open part is the converse: if $w$ contains $3412$ or $2143$, then $|\\mathrm{RP}(\\mathrm{Grid}(w))|\\ge 3$.\n\n**Consequence.** The number of $w\\in S_n$ with exactly two placements would be $\\binom{2n}{n}-\\binom{2n-2}{n-1}-\\sum_{m=0}^{n-1}2^{n-m-1}\\binom{2m}{m}$.\n\n**Points to check against the source.** Convention: as above, a word is any maximal white run of length at least 1, and a black cell on the border creates no empty word. This should be checked against the paper's formal definition.",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 1972 (open, 2026-12-11): [Formalization] For all integers r>=1 and m>=0, every nonnegative integer filling of W_r with all across- and down-word … | DOI:10.48550/arxiv.2609.03081 | Lewi",
+"the-omega-institute/trureturing-requests issue 1970 (open, 2026-12-11): [Formalization] For every integer r>=1, W_r in equation (1) is edge-connected, has exactly 6r-5 white cells, and has exactly r complete placemen… | DOI:10.48550",
+"the-omega-institute/trureturing-requests issue 1971 (open, 2026-12-11): [Formalization] For every integer r>=1, restricting a fractional placement on W_r to x_j at (2j,2), 0<=j<r, is an affine bijection to {x… | DOI:10.48550/arxiv.2",
+"the-omega-institute/trureturing PR 8676 (merged, 2026-09-18): governance: record the codex search seat C2 (arXiv math.CO/cs.DM 2026-06..09, math.NT 2025-09..2026-05) in SCREENED-OUT",
+"the-omega-institute/trureturing-visualize PR 64 (merged, 2026-10-31): Add CROSSWORD//ROOKS: every natural number counts the rook placements of a crossword grid",
+"the-omega-institute/trureturing issue 12533 (closed, 2026-10-03): Preregistration: Lewis–Won Conjecture 3.9 (arXiv:2609.03081v1) — a permutation grid has one or two rook placements iff the permutation is skew-merged"
+]
+}
+]

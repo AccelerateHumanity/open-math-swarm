@@ -1,0 +1,296 @@
+[
+{
+"id": "2610.25863-01",
+"arxiv": "2610.25863",
+"date": "2026-10-19",
+"subject": "math.CO",
+"paper": "On Multi-label radio Labelings of Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a simple connected graph with graph distance $d(x,y)$. For integers $k\\ge 1$, $m\\ge 1$, an $(m,k)$-radio labeling of $G$ is a map $f$ assigning to each vertex $x$ a set $f(x)\\subseteq \\mathbb{Z}_{\\ge 0}$ with $|f(x)|=m$ such that (i) any two distinct labels $a,b\\in f(x)$ satisfy $|a-b|\\ge k+1$; (ii) for distinct vertices $x\\neq y$ and all $a\\in f(x)$, $b\\in f(y)$: $|a-b|\\ge k+1-d(x,y)$ (vacuous when $d(x,y)\\ge k+1$). The span of $f$ is $\\max\\bigcup_x f(x)$ (labels start at $0$), and $\\lambda_k^m(G)$ is the minimum span over all $(m,k)$-radio labelings of $G$. Let $P_n$ be the path on $n$ vertices.\n\nConjecture: for all $k,m\\ge 1$ there exists $n_0=n_0(k,m)$ such that for all $n\\ge n_0$,\n$$\\lambda_k^m(P_n)=\\left\\lceil \\frac{(k+1)^2}{2}\\right\\rceil m-1.$$\n\nNotes: the paper proves it for $k=1,2$ and proves the upper bound $8m-1$ for $k=3$. The case $m=1$ is the 2007 conjecture of Kchikech, Khennoufa and Togni, which is still open. Since $\\lambda_k^m(P_n)$ is nondecreasing in $n$ (subpaths are isometric), the conjecture is equivalent to this: the minimum span of an $(m,k)$-radio labeling of the two-way infinite path equals the stated value.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20178 (open, 2026-10-22): NEW: Togni Conjecture 2 — eventual multi-label radio bound on cycles (arXiv:2610.25863)",
+"the-omega-institute/trureturing issue 20194 (open, 2026-10-22): NEW: Togni Conjecture 1 — eventual exact multi-label radio number of paths (arXiv:2610.25863)"
+]
+},
+{
+"id": "2610.25863-02",
+"arxiv": "2610.25863",
+"date": "2026-10-19",
+"subject": "math.CO",
+"paper": "On Multi-label radio Labelings of Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite simple connected graph with shortest-path distance $d(x,y)$, and let $k,m\\ge 1$ be integers. An $(m,k)$-radio labeling of $G$ assigns to each vertex $v$ a set $f(v)$ of exactly $m$ nonnegative integers such that:\n(i) any two distinct labels $a,a'\\in f(v)$ satisfy $|a-a'|\\ge k+1$;\n(ii) for distinct vertices $x\\ne y$ and every $a\\in f(x)$, $b\\in f(y)$: $|a-b|\\ge k+1-d(x,y)$. This is vacuous when $d(x,y)\\ge k+1$. When $d(x,y)\\le k$ it forces the labels to be distinct and separated.\nThe span of $f$ is $\\max\\bigcup_v f(v)$, with labels starting from $0$ (convention used in the paper; for example a span of $8m-1$ uses labels $\\{0,\\dots,8m-1\\}$). $\\lambda_k^m(G)$ is the minimum span over all $(m,k)$-radio labelings of $G$.\nLet $C_n$ be the cycle on $n$ vertices.\n\nConjecture: for all integers $k,m\\ge 1$ there is $n_0=n_0(k,m)$ such that for every $n\\ge n_0$,\n$$\\lambda_k^m(C_n)\\le \\left\\lceil \\tfrac{(k+1)^2}{2}\\right\\rceil m.$$\nThis is one more than the value $\\lceil (k+1)^2/2\\rceil m-1$ conjectured for paths $P_n$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20178 (open, 2026-10-22): NEW: Togni Conjecture 2 — eventual multi-label radio bound on cycles (arXiv:2610.25863)",
+"the-omega-institute/trureturing issue 20194 (open, 2026-10-22): NEW: Togni Conjecture 1 — eventual exact multi-label radio number of paths (arXiv:2610.25863)"
+]
+},
+{
+"id": "2610.24148-01",
+"arxiv": "2610.24148",
+"date": "2026-10-16",
+"subject": "math.CO",
+"paper": "Strong $\\mathfrak{sl}_2$ Actions and Symmetric Chain Decompositions",
+"label": "theconjecture",
+"posed_by": null,
+"statement": "Let $P$ be a finite ranked poset: there is a function $\\mathrm{rk}: P \\to \\mathbb{Z}_{\\ge 0}$ such that $y \\gtrdot x$ implies $\\mathrm{rk}(y)=\\mathrm{rk}(x)+1$, normalized so that $\\min_P \\mathrm{rk} = 0$. Let $n=\\max_P \\mathrm{rk}$. Minimal elements need not have rank $0$ and maximal elements need not have rank $n$; the rank function is part of the data. Define the renormalized rank $\\omega(x)=2\\,\\mathrm{rk}(x)-n$. Let $\\mathbb{C}P$ be the complex vector space with basis $P$.\n\nA strong $\\mathfrak{sl}_2$-action on $P$ consists of linear operators $E,F,H$ on $\\mathbb{C}P$ such that:\n(1) $Hx=\\omega(x)\\,x$ for all $x\\in P$;\n(2) $Ex=\\sum_{y\\gtrdot x} e_{x,y}\\,y$ for some $e_{x,y}\\in\\mathbb{C}$;\n(3) $Fx=\\sum_{y\\lessdot x} f_{x,y}\\,y$ for some $f_{x,y}\\in\\mathbb{C}$;\n(4) $EF-FE=H$, $HE-EH=2E$, $HF-FH=-2F$.\n\nA symmetric chain decomposition (SCD) of $P$ is a partition of $P$ into saturated chains $x_i\\lessdot x_{i+1}\\lessdot\\cdots\\lessdot x_{n-i}$ with $\\mathrm{rk}(x_j)=j$, i.e. each chain starts at rank $i$ and ends at the opposite rank $n-i$.\n\nConjecture. A (finite) ranked poset $P$ admits a strong $\\mathfrak{sl}_2$-action if and only if it admits a symmetric chain decomposition.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 20069 (open, 2026-10-21): [NEW][Tier3] Positive sl2 actions imply fractional SCDs — arXiv:2610.24148v1 §4.5"
+]
+},
+{
+"id": "2610.21381-01",
+"arxiv": "2610.21381",
+"date": "2026-10-15",
+"subject": "math.CO",
+"paper": "Optimally large cuts in both directions",
+"label": null,
+"posed_by": null,
+"statement": "Let $d\\ge 2$ be an integer and let $G$ be a finite digraph with $m$ edges in which every vertex has outdegree at least $d$. For a partition $V(G)=A\\sqcup B$ let $e_G(A,B)$ be the number of edges $(u,v)$ with $u\\in A$, $v\\in B$. Conjecture: for every such $G$ (for every $m$, not only for large $m$) there is a partition $V(G)=A\\sqcup B$ with\n$$e_G(A,B)\\ge \\left\\lceil \\tfrac{d-1}{2(2d-1)}\\,m\\right\\rceil \\quad\\text{and}\\quad e_G(B,A)\\ge \\left\\lceil \\tfrac{d-1}{2(2d-1)}\\,m\\right\\rceil.$$\nConvention, implicit in the source: digraphs have no loops and no parallel edges with the same orientation, but opposite edges (2-cycles) are allowed (the paper uses a bidirected triangle). It is not stated explicitly whether multi-digraphs are allowed; we assume they are not. Known: the statement holds for $d=2$ and all $m$ (bound $\\lceil m/6\\rceil$), and for every $d$ when $m$ is sufficiently large (in fact with the stronger bound $\\lceil ((d-1)m+d^2)/(2(2d-1))\\rceil$, valid for $m\\ge (10d)^{50}$). So the open part is $d\\ge 3$ with $m$ below that threshold.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 266856 (open, 2026-12-12): Review: arxiv-1805.05506 — Settled before PR by Folz and Tyomkyn (arXiv:2610.21381, Oct 2026)"
+]
+},
+{
+"id": "2610.17988-03",
+"arxiv": "2610.17988",
+"date": "2026-10-13",
+"subject": "math.CO",
+"paper": "The equivariant Ehrhart theory of polytopes with order-two symmetries: Part II",
+"label": "conj:dilate",
+"posed_by": "Effectiveness of dilates",
+"statement": "Setting (Stapledon's equivariant Ehrhart theory, specialised to groups of order two). Let $M\\cong\\mathbb Z^d$ be a lattice and $P\\subset M_{\\mathbb R}$ a $d$-dimensional lattice polytope. Let $G=\\{1,\\sigma\\}$ act on $M$ by affine lattice automorphisms preserving $P$. Write $\\rho:G\\to GL(M)$ for the induced linear representation (the linear part, acting on the translates of $M$ parallel to $\\operatorname{aff}(P)$), and let $p,q$ be the multiplicities of the eigenvalues $+1,-1$ of $\\rho(\\sigma)$, so that $\\det(I-t\\rho(\\sigma))=(1-t)^p(1+t)^q$. For $m\\ge 0$ let $\\chi_{mP}$ be the permutation character of $G$ on the finite set $mP\\cap M$: $\\chi_{mP}(1)=|mP\\cap M|$ and $\\chi_{mP}(\\sigma)=\\#\\{x\\in mP\\cap M:\\sigma x=x\\}$. The equivariant $H^*$-series $\\varphi_P[t]=\\sum_{i\\ge0}\\varphi_i t^i$, with $\\varphi_i$ in the representation ring $R(G)$, is defined by\n$$\\sum_{m\\ge0}\\chi_{mP}\\,t^m=\\frac{\\varphi_P[t]}{(1-t)\\det(I-t\\rho)}$$\n(evaluated at each $g\\in G$). $\\varphi_P[t]$ is effective if every coefficient $\\varphi_i$ is the character of a genuine representation, i.e. $\\varphi_i=a_i\\cdot\\mathbf 1+b_i\\cdot\\varepsilon$ with integers $a_i,b_i\\ge0$ ($\\mathbf 1$ trivial, $\\varepsilon$ sign character); equivalently $\\varphi_i(1)\\ge|\\varphi_i(\\sigma)|$ for all $i$. (Stapledon showed effectiveness implies $\\varphi_P[t]$ is a polynomial.)\n\nConjecture (Clarke). If $\\varphi_P[t]$ is effective, then $\\varphi_{mP}[t]$ is effective for every positive integer $m$ (with $G$ acting on $mP$ via the same linear action, the translation part scaled by $m$).\n\nKnown: for even $m$, $\\varphi_{mP}$ is always effective (Stapledon 2011, Cor. 7.14), so the content is odd $m\\ge3$; the paper also shows the conjecture holds when $P$ has no 'obstructing face' (a notion defined in the paper, not reproduced here). Ambiguity note: the source states the conjecture in the context of order-two symmetries; it is unclear whether the author intends it for general finite groups too; here it is stated for $|G|=2$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26354 (open, 2026-11-04): Open problem (preregistration): prove Clarke Conjecture 8.5 on the fixed-polytope coefficient bound (arXiv:2610.17988v1)",
+"the-omega-institute/trureturing issue 26306 (open, 2026-11-04): Open problem (preregistration): prove Clarke Conjecture 8.7 on effectiveness of every positive integral dilation (arXiv:2610.17988v1)"
+]
+},
+{
+"id": "2610.17884-01",
+"arxiv": "2610.17884",
+"date": "2026-10-13",
+"subject": "math.CO",
+"paper": "The chromatic number of $G$-stable Kneser graphs",
+"label": "conj:main",
+"posed_by": null,
+"statement": "All graphs are finite and simple. Let $k\\ge 2$ and let $G$ be a graph on $n\\ge 2k$ vertices. The $G$-stable Kneser graph $\\mathrm{KG}(G,k)$ has as vertices the $k$-element independent sets of $G$, and two of them are adjacent iff they are disjoint. By Lovász's theorem, $\\chi(\\mathrm{KG}(G,k))\\le n-2k+2$ for every such $G$. Call $G$ \\emph{$k$-tight} if $\\chi(\\mathrm{KG}(G,k)) = n-2k+2$.\n\nConjecture. For every $k\\ge 2$ and every graph $G$ on $n\\ge 2k+1$ vertices, $G$ is $k$-tight if and only if either (a) $G$ is a cycle $C_n$, or (b) every connected component of $G$ is a path (an isolated vertex $K_1$ counts as a path) or a cycle of length at least $4k-3$.\n\nKnown facts: the case $k=2$ is a theorem (Daneshpajouh et al.). The \"only if\" direction is proved in the paper: a graph on $\\ge 2k+1$ vertices with a vertex of degree $\\ge 3$, or that properly contains a cycle of length $\\le 4k-4$, is not $k$-tight. Spanning subgraphs of $C_n$ are $k$-tight by Schrijver's theorem. So what remains open is the \"if\" direction for $k\\ge 3$: every disjoint union of paths and cycles of length $\\ge 4k-3$ that is not a spanning subgraph of a single cycle, for example $C_{n-1}\\sqcup K_1$ with $n-1\\ge 4k-3$ or $C_a\\sqcup C_b$ with $a,b\\ge 4k-3$, satisfies $\\chi(\\mathrm{KG}(G,k))=n-2k+2$. Even the case $C_{n-1}\\sqcup K_1$ is open, except for $n\\ge n(k)$ sufficiently large.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 182967 (open, 2026-12-02): proof: arxiv-2610.17884.R1.H1",
+"lefttosolve2/open-math-agents PR 292715 (open, 2026-12-14): [batch] 15 verified Lean 4 files: CramerConjecture.cramer_conjecture.variants.strict_bound, arxiv-2609.09972, arxiv-2306.02959, ArtinPrimitiveRootsConjecture.ar",
+"lefttosolve2/open-math-agents PR 272455 (open, 2026-12-12): [batch] arxiv-2610.17884.R1.H2.R1 and H1 — a quadratic bound on minimal stable Kneser obstructions",
+"the-omega-institute/trureturing issue 20308 (open, 2026-10-22): Preregister: Arana–Haxell–Kaiser–Stehlík Conjecture 1.3 on G-stable Kneser graphs (arXiv:2610.17884)",
+"lefttosolve2/open-math-agents PR 70542 (merged, 2026-11-29): arxiv-2610.17884",
+"lefttosolve2/open-math-agents PR 221719 (merged, 2026-12-07): arxiv-2610.17884.R1.H1"
+]
+},
+{
+"id": "2610.16245-03",
+"arxiv": "2610.16245",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Tournaments with many Hamilton cycles",
+"label": null,
+"posed_by": null,
+"statement": "An $n$-tournament is an orientation of the complete graph $K_n$: between each pair of distinct vertices there is exactly one arc. For a tournament $T$, let $H(T)$ be the number of (directed) Hamilton cycles of $T$, i.e. directed cycles through all $n$ vertices, counted as cyclic sequences (so each cycle is counted once, not $n$ times). Let $h(n)=\\max\\{H(T): T \\text{ an } n\\text{-tournament}\\}$. For odd $n$, the cyclic (rotational) tournament $R_n$ has vertex set $\\mathbb{Z}_n$ and an arc $i\\to j$ iff $j-i\\in\\{1,2,\\dots,(n-1)/2\\} \\pmod n$.\n\nConjecture (Wormald; following a suggestion of Alon): there is $n_0$ such that for every odd $n\\ge n_0$, $H(R_n)=h(n)$; that is, no $n$-tournament has more Hamilton cycles than $R_n$.\n\nRemarks: the statement only concerns odd $n$ (for even $n$ $R_n$ is not defined) and is explicitly asymptotic (\"for $n$ sufficiently large\"). Counterexamples at small $n$ are therefore compatible with it, and no finite computation can refute it. It is a much stronger statement than $h(n)=\\Theta(g(n))$, where $g(n)=(n-1)!/2^n$ is the expected number of Hamilton cycles in a uniformly random $n$-tournament.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21941 (open, 2026-10-25): Open problem: Wormald (Tournaments with many Hamilton cycles) Conjecture 6 — d/𝓗 is a rational square, with closed form",
+"lefttosolve2/open-math-agents issue 355598 (open, 2026-12-24): Review: mo-415359 — Asymptotic sub-optimality of Paley tournament Hamilton paths follows from Divoux-Wang (Oct 2026) Proposition 8.2 and Theorem 1.4",
+"the-omega-institute/trureturing-experiments PR 151 (merged, 2026-10-25): Add exact Hessian computation for Wormald Conjecture 6",
+"anaxia-research/Breakthrough-problems-1 PR 1 (merged, 2026-10-14): Prove Wormald's Conjectures 2 and 6 on Hamilton cycles in tournaments"
+]
+},
+{
+"id": "2610.16605-02",
+"arxiv": "2610.16605",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "$2$-Large Sets and Nil-Bohr Recurrence: A Disproof of the $2$-Large Is Large Conjecture",
+"label": "conj:EveryLargeSetContainsEveryCounterexample",
+"posed_by": null,
+"statement": "Let $\\mathbb{N}=\\{1,2,3,\\dots\\}$. For $r\\ge 1$, a set $S\\subseteq\\mathbb{N}$ is called \\emph{$r$-large} if for every coloring $\\chi:\\mathbb{N}\\to\\{1,\\dots,r\\}$ and every $\\ell\\ge 1$ there exist $a\\in\\mathbb{N}$ and $d\\in S$ such that $a, a+d, \\dots, a+(\\ell-1)d$ all receive the same color (i.e. every $r$-coloring of $\\mathbb{N}$ contains arbitrarily long monochromatic arithmetic progressions whose common difference lies in $S$). A set $S$ is called \\emph{large} if it is $r$-large for every $r\\ge 1$.\n\nConjecture. Let $S\\subseteq\\mathbb{N}$ be large. Then for every integer $k\\ge 2$ there exists a subset $S_k\\subseteq S$ which is $k$-large but not $(k+1)$-large.\n\n(Context: Alweiss–Farhangi construct a $2$-large set that is not $3$-large, disproving the Brown–Graham–Landman '2-large is large' conjecture, and show that a piecewise syndetic set is $2$-large iff it is a set of nil-Bohr recurrence. The conjecture asks that such separating examples, at every level $k$, can be found inside every large set, e.g. inside $\\mathbb{N}$ itself in particular, which already includes the unreviewed AI-claimed statement that $k$-large does not imply $(k+1)$-large for every $k$.)",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 10629 (open, 2026-12-15): feat(Other/LargeSetsConjecture): add the large sets conjecture",
+"lefttosolve2/open-math-agents issue 267455 (open, 2026-12-12): Review: opg-the-large-sets-conjecture — Brown-Graham-Landman large sets conjecture disproved in arXiv:2610.16605",
+"tomato414941/truth-mines PR 1327 (merged, 2026-12-23): Foundation: Gallagher’s weighted hybrid large sieve for Dirichlet L-series",
+"tomato414941/truth-mines PR 598 (merged, 2026-12-16): Solve arbitrary-process two-set agreement with a finite deterministic object of consensus number one",
+"tomato414941/truth-mines PR 554 (merged, 2026-12-16): Determine the additive large-alphabet deletion capacity asymptote and sharp correction order",
+"tomato414941/truth-mines PR 523 (merged, 2026-12-16): Prove a square-root space lower bound for k-set agreement on readable swaps"
+]
+},
+{
+"id": "2610.14241-01",
+"arxiv": "2610.14241",
+"date": "2026-10-09",
+"subject": "math.CO",
+"paper": "Restricting Odd Antiholes in Critical Graphs via List Coloring",
+"label": "conj:main",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A hole is an induced cycle of length $\\ge 4$; an antihole is an induced subgraph isomorphic to $\\overline{C_t}$ (complement of the cycle $C_t$) for some $t\\ge 4$, and $t$ is its length; holes/antiholes are odd if $t$ is odd (note $\\overline{C_5}=C_5$ counts as both an odd hole and an odd antihole). A graph $G$ is $k$-critical if $\\chi(G)=k$ and $\\chi(G-v)<k$ for every $v\\in V(G)$. A graph is odd-hole-free if it has no odd hole (in particular no induced $C_5$).\n\nKnown (Fiujlaali–McDonald): if $G$ is $k$-critical with maximum degree $\\Delta$, every odd antihole in $G$ has length at most $2(\\Delta-k)+7$.\n\nConjecture. Let $G$ be an odd-hole-free $k$-critical graph with maximum degree $\\Delta$. If $G$ contains an odd antihole of length $2(\\Delta-k)+7$ (i.e. an induced $\\overline{C_{2(\\Delta-k)+7}}$), then $G\\cong\\overline{C_{2(\\Delta-k)+7}}$.\n\nRemarks: the paper proves this when $\\Delta\\le k$ and when $\\Delta\\ge 2k-5$. If $G\\neq A$ for the extremal antihole $A$, criticality forces $k\\ge \\chi(A)+1=\\Delta-k+5$, i.e. $\\Delta\\le 2k-5$. So the open range is $k+1\\le\\Delta\\le 2k-6$, which requires $k\\ge 7$; the smallest open case is $k=7$, $\\Delta=8$, antihole $\\overline{C_9}$. The paper also shows the conjecture follows from the conjecture that every $\\overline{C_{2\\ell-1}}$ is strongly $\\ell$-chromatic-choosable.",
+"named_on_github": [
+"anaxia-research/odd-antihole PR 1 (merged, 2026-10-15): Prove that every odd antihole is strongly chromatic-choosable (Fiujlaali–McDonald Conjecture 9)"
+]
+},
+{
+"id": "2610.13852-02",
+"arxiv": "2610.13852",
+"date": "2026-10-09",
+"subject": "math.CO",
+"paper": "Clique and chromatic numbers of graph powers: spectral bounds and anticodes",
+"label": "conj:spectraL_Wegner",
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected; they need not be connected. For a graph $G$ and an integer $k\\ge 1$, the $k$-th power $G^k$ has vertex set $V(G)$, and two distinct vertices are adjacent in $G^k$ iff their distance in $G$ is at most $k$. Let $\\omega_k(G):=\\omega(G^k)$ (clique number) and $\\chi_k(G):=\\chi(G^k)$ (chromatic number). Let $\\lambda_1(G)$ be the largest eigenvalue (spectral radius) of the adjacency matrix of $G$. For an integer $k\\ge 1$ and a real number $r\\ge 1$, define\n$$\\omega_\\lambda(k,r):=\\max\\{\\omega_k(G): \\lambda_1(G)\\le r\\},\\qquad \\chi_\\lambda(k,r):=\\max\\{\\chi_k(G): \\lambda_1(G)\\le r\\}.$$\nBoth are finite because $\\Delta(G)\\le\\lambda_1(G)^2\\le r^2$ (the maximum is over all finite graphs, of any order). Trivially $\\omega_\\lambda(k,r)\\le\\chi_\\lambda(k,r)$.\n\n**Conjecture.** For every integer $k\\ge1$ and every real $r\\ge1$, $\\omega_\\lambda(k,r)=\\chi_\\lambda(k,r)$.\n\n(The paper proves it for $k=1$, where both equal $1+\\lfloor r\\rfloor$; for $k=2$, where both equal $1+\\lfloor r^2\\rfloor$; and for all $k$ when $r$ is sufficiently small. Note that the extremal graphs for $\\chi_\\lambda$ and for $\\omega_\\lambda$ need not be the same graph.)",
+"named_on_github": [
+"jaredec/todayinai issue 100 (closed, 2026-12-10): Lead: Hermes Agent proves the Spectral Wegner Conjecture (Abiad et al. Conj. 6.2) for spectral radius up to 3/√2",
+"the-omega-institute/trureturing issue 26026 (closed, 2026-11-03): Open problem (preregistration): prove Assumpção–Coutinho–Godsil Section 9 unnumbered question (arXiv:2605.08508v2): a 2-conformally rigid graph that is not 1-co"
+]
+},
+{
+"id": "2610.06419-01",
+"arxiv": "2610.06419",
+"date": "2026-10-05",
+"subject": "math.CO",
+"paper": "Magic positivity for polar duals of pseudo-symmetric smooth Fano polytopes",
+"label": "conj:smooth-gorenstein",
+"posed_by": null,
+"statement": "Let $P\\subset\\mathbb R^d$ be a $d$-dimensional lattice polytope (vertices in $\\mathbb Z^d$). $P$ is \\emph{smooth} if it is simple and at every vertex $v$ the primitive edge directions emanating from $v$ form a basis of $\\mathbb Z^d$. $P$ is \\emph{Gorenstein} (of index $c$) if there is a positive integer $c$ and a lattice point $u$ such that $cP-u$ is reflexive, i.e. $cP-u=\\{x:\\langle a_j,x\\rangle\\le 1\\}$ with all $a_j\\in\\mathbb Z^d$ (equivalently, $h^*(P;t)$ is palindromic). Define the $h^*$-polynomial by $1+\\sum_{k\\ge1}|kP\\cap\\mathbb Z^d|\\,t^k = h^*(P;t)/(1-t)^{d+1}$. If $P$ is Gorenstein, $h^*(P;t)$ is palindromic of degree $s=d+1-c$, so it has a unique expansion $h^*(P;t)=\\sum_{i=0}^{\\lfloor s/2\\rfloor}\\gamma_i t^i(1+t)^{s-2i}$. Conjecture: for every smooth Gorenstein lattice polytope $P$, $\\gamma_i\\ge 0$ for all $i$. (Special case: smooth reflexive polytopes, i.e. polar duals of smooth Fano polytopes.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 25135 (open, 2026-11-01): Open problem (preregistration): prove Konoike’s Question 5.5 (arXiv:2504.21395): the minimal-matroid magic index is n−k for every 1≤k≤floor(n/2)"
+]
+},
+{
+"id": "2610.05776-04",
+"arxiv": "2610.05776",
+"date": "2026-10-05",
+"subject": "math.CO",
+"paper": "On three conjectures of Kimberling concerning the array $\\lfloor k\\varphi^n\\rfloor$",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\varphi=(1+\\sqrt5)/2$ and, for each integer $m\\ge1$, let $R_m=\\{\\lfloor k\\varphi^m\\rfloor : k\\ge1\\}$ (the $m$-th row of OEIS A128440; row index starts at $m=1$, so the trivial row $m=0$, which would be all of $\\mathbb{N}$, is NOT counted). For a positive integer $N$ let $a(N)=\\#\\{m\\ge1 : N\\in R_m\\}$ (OEIS A358359); this is finite since $N\\in R_m$ requires $\\varphi^m< N+1$. Let $L_n$ be the Lucas numbers ($L_0=2, L_1=1, L_{n+1}=L_n+L_{n-1}$). It is known (proved in the paper) that $a(L_{4v-5})=v$ for every $v\\ge2$. Conjecture: for every $v\\ge2$, $L_{4v-5}$ is the least positive integer $N$ with $a(N)=v$; equivalently, $a(N)<v$ for all $1\\le N<L_{4v-5}$ (equivalently, $a(N)\\le v$ whenever $N<L_{4v-1}$). Examples: $v=2$: $L_3=4$; $v=3$: $L_7=29$; $v=4$: $L_{11}=199$. Verified by the author for $v\\le10$ (computations up to $10^8$).",
+"named_on_github": [
+"the-omega-institute/trureturing issue 14817 (open, 2026-10-09): Escape-information audit incomplete for Kimberling Conjecture 15 modules (#14808)",
+"lefttosolve2/open-math-agents issue 121479 (closed, 2026-11-29): Review: oeis-a128440 \\u2014 already proved in arXiv 2610.05776 (2026-10-05)",
+"lefttosolve2/open-math-agents issue 120829 (closed, 2026-11-29): Review: oeis-a128440 — settled before the PR in arXiv:2610.05776",
+"lefttosolve2/open-math-agents issue 180466 (closed, 2026-12-02): Review: oeis-a358359 — proved by Ashburn, arXiv:2610.05776 (Oct 2026, linked in the entry), before the PR",
+"the-omega-institute/trureturing issue 14781 (closed, 2026-10-09): Preregister: prove Conjecture 15 of arXiv:2610.05776 (Kimberling array ⌊kφ^n⌋): the least N with a(N) = v is L_{4v−5}",
+"the-omega-institute/trureturing PR 14808 (merged, 2026-10-09): Prove Conjecture 15 of arXiv:2610.05776: in Kimberling’s array ⌊kφ^n⌋ the least N with a(N) = v is L_{4v−5}"
+]
+},
+{
+"id": "2610.06289-01",
+"arxiv": "2610.06289",
+"date": "2026-10-05",
+"subject": "math.CO",
+"paper": "A Conjecture on Circular Permutations over Finite Fields",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $q=p^f$ be a prime power with $q>7$, and let $\\mathbb{F}_q^*$ denote the multiplicative group of $\\mathbb{F}_q$. An element is primitive if it generates the cyclic group $\\mathbb{F}_q^*$ (in particular $0$ is never primitive). Conjecture (Z.-W. Sun, 2013, Conj. 3.8): for every $a_0\\in\\mathbb{F}_q$ (including $a_0=0$) there is an ordering $(a_1,\\dots,a_{q-1})$ of all $q-1$ elements of $\\mathbb{F}_q^*$, each used exactly once, such that $a_0+a_ia_{i+1}$ is primitive for every $1\\le i\\le q-1$, with indices read cyclically ($a_q=a_1$). Equivalently, the simple graph $G_{q,a_0}$ on vertex set $\\mathbb{F}_q^*$, where $x\\neq y$ are adjacent iff $a_0+xy$ is primitive, has a Hamilton cycle. Status in the source paper: proved for every $a_0$ when $q>18\\,888\\,871$, and for $a_0=0$ when $q>4$. The part that remains open is $a_0\\neq0$ with $7<q\\le 18\\,888\\,871$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 340532 (open, 2026-12-23): Review: oeis-a229141 — Circular permutations with all i_k^2 + i_(k+1) quadratic residues mod p (A229141) stated faithfully; no earlier proof found",
+"lefttosolve2/open-math-agents PR 4972 (merged, 2026-11-27): OeisA229232.conjecture_5",
+"lefttosolve2/open-math-agents PR 4607 (merged, 2026-11-27): OeisA229232.conjecture_4",
+"the-omega-institute/trureturing PR 14581 (merged, 2026-10-08): Refute Sun Conjecture 3.8: no primitive circular permutation over F_11 with offset 2",
+"the-omega-institute/trureturing issue 14536 (closed, 2026-10-08): Preregister Sun Conjecture 3.8 (arXiv:1309.1679): refute at F_11, a_0 = 2",
+"the-omega-institute/trureturing issue 24763 (closed, 2026-10-31): Open problem (preregistration): prove Donovan Sneider González May’s OEIS A397683 odd-modulus zero conjecture (finite-field input arXiv:1410.6210)"
+]
+},
+{
+"id": "2610.02913-01",
+"arxiv": "2610.02913",
+"date": "2026-10-02",
+"subject": "math.CO",
+"paper": "A finite threshold for the double-comet conjecture",
+"label": "conj:double-comet",
+"posed_by": null,
+"statement": "Let $T$ be a tree (finite, simple, connected, acyclic) on $n\\ge 2$ vertices, and let $\\lambda_1(T)>\\lambda_2(T)\\ge\\cdots\\ge\\lambda_n(T)$ be the eigenvalues of its (0/1, symmetric) adjacency matrix. Define the adjacency spectral gap $g(T)=\\lambda_1(T)-\\lambda_2(T)$ and $g_n=\\min\\{g(T): T \\text{ a tree of order } n\\}$. For integers $k\\ge 0$ and $\\ell\\ge 2$, the balanced double comet $C(k,\\ell)$ is the tree obtained from the path $P_\\ell$ by attaching $k$ new pendant leaves to each of the two endpoints of the path; it has order $2k+\\ell$, and $C(0,n)=P_n$.\n\nConjecture (Jovović–Koledin–Stanić 2018). For every $n\\ge 2$ there is a balanced double comet $C(k,n-2k)$ with $0\\le k\\le\\lfloor (n-2)/2\\rfloor$ such that $g(C(k,n-2k))=g_n$; equivalently, $g_n=\\min_{0\\le k\\le\\lfloor (n-2)/2\\rfloor} g(C(k,n-2k))$.\n\nStatus: computer verification was reported for $n\\le 20$ (JKS 2018), and Cai–Chen–Zhang (2026) prove it for all $n\\ge 200$ (together with the stronger statement that every minimizer is a balanced double comet). The open part is therefore exactly the finite range $21\\le n\\le 199$. Note: \"attained by\" means that at least one minimizer is a balanced double comet; the stronger reading \"every minimizer is a balanced double comet\" is a separate claim (proved only for $n\\ge 200$).",
+"named_on_github": [
+"wrq06/ee-open-problems-2026-12 PR 2 (open, 2026-12-07): Add the double-comet spectral-gap census for n=21–23"
+]
+},
+{
+"id": "2609.34616-01",
+"arxiv": "2609.34616",
+"date": "2026-09-28",
+"subject": "math.CO",
+"paper": "A Turán-type extremal problem for the number of spanning trees in $C_4$-free graphs",
+"label": "conj:London",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$, $\\tau(G)$ denotes its number of spanning trees ($\\tau(G)=0$ if $G$ is disconnected; equivalently $\\tau(G)=\\frac1n\\prod_{i=2}^n\\mu_i$, where $\\mu_i$ are the nonzero Laplacian eigenvalues). Define $\\mathrm{st}(n,C_4)=\\max\\{\\tau(G): G \\text{ a } C_4\\text{-free graph on } n \\text{ vertices}\\}$, where $C_4$-free means no (not necessarily induced) subgraph isomorphic to the 4-cycle.\nA polarity of a projective plane $(\\mathcal P,\\mathcal L)$ of order $q$ is an incidence-preserving involutive bijection $\\varphi$ sending points to lines and lines to points; a point $x$ is absolute if $x\\in\\varphi(x)$. The polarity graph $G(\\varphi)$ has vertex set $\\mathcal P$ and, for distinct $x,y$, $xy\\in E \\iff x\\in\\varphi(y)$ (no loops). $\\varphi$ is orthogonal if it has exactly $q+1$ absolute points; then $G(\\varphi)$ is an orthogonal polarity graph (e.g. the Erdős–Rényi graph $ER_q$ on $\\mathrm{PG}(2,q)$, with $x\\sim y \\iff x_0y_0+x_1y_1+x_2y_2=0$).\n\nConjecture (London). Let $q$ be a prime power and $n=q^2+q+1$. Then $\\mathrm{st}(n,C_4)=n^{(n-3)/2}$, and the $C_4$-free graphs on $n$ vertices attaining it are exactly the orthogonal polarity graphs.\n\nStatus note: the lower bound follows from $\\tau(ER_q)=n^{(n-3)/2}$. The source paper proves $\\tau(G)\\le n^{(n-3)/2}$ for every $C_4$-free $G$ on $n$ vertices with $e(G)\\le\\frac12 q(q+1)^2$, and combined with Füredi's bound $\\mathrm{ex}(n,C_4)\\le\\frac12 q(q+1)^2$ (as cited, valid for $q\\notin\\{1,7,9,11,13\\}$) this settles the conjecture for every prime power $q\\notin\\{7,9,11,13\\}$. So what remains open is $q\\in\\{7,9,11,13\\}$ ($n=57,91,133,183$), and only for $C_4$-free graphs with more than $\\frac12 q(q+1)^2$ edges, if any exist.",
+"named_on_github": [
+"FlareZ123/sniper issue 1766 (closed, 2026-12-02): P0: Erdős C4 exceptional orders — final source gate and c=1 equality extension"
+]
+},
+{
+"id": "2609.31331-01",
+"arxiv": "2609.31331",
+"date": "2026-09-25",
+"subject": "math.CO",
+"paper": "The number of touching pairs of congruent sphere packings in Euclidean 3-space",
+"label": "Conj: FCC is the best",
+"posed_by": null,
+"statement": "A packing of $n$ unit-diameter balls in $\\mathbb{R}^3$ is a family of $n$ closed balls of diameter $1$ with pairwise disjoint interiors; equivalently a set of $n$ centers with pairwise distances $\\ge 1$. Its contact number is the number of unordered pairs of balls that touch, i.e. pairs of centers at distance exactly $1$. Let $c(n)$ be the maximum contact number over all packings of $n$ unit-diameter balls in $\\mathbb{R}^3$. Let $A_3$ be the face-centered cubic lattice scaled so that its minimal nonzero vectors have length $1$ (e.g. $A_3=\\{x\\in\\tfrac{1}{\\sqrt2}\\mathbb{Z}^3: \\sqrt2(x_1+x_2+x_3)\\in 2\\mathbb{Z}\\}$). Let $c_A(n)$ be the maximum contact number over packings of $n$ unit-diameter balls whose centers all lie in $A_3$. Trivially $c_A(n)\\le c(n)$. Conjecture: there is $N$ such that $c_A(n)=c(n)$ for all $n\\ge N$. (Known context: $c_A(n)=6n-(1+o(1))6\\sqrt[3]{2}\\,n^{2/3}$; the conjecture is stated without specifying $N$, so no finite computation can refute it.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 356309 (open, 2026-12-24): Review: ten-equal-spheres-at-most-25-contacts — Upper bound c(10) ≤ 25 for ten equal spheres was proved by Moreno and verified by van den Berg before submission",
+"OpenRSI-Foundation/physics-commons issue 1396 (closed, 2026-12-16): [PC-90112] Verifier: Exact free-cluster contact counts and exhaustive small FCC comparisons"
+]
+},
+{
+"id": "2609.31331-02",
+"arxiv": "2609.31331",
+"date": "2026-09-25",
+"subject": "math.CO",
+"paper": "The number of touching pairs of congruent sphere packings in Euclidean 3-space",
+"label": null,
+"posed_by": null,
+"statement": "A packing of $n$ congruent balls in $\\mathbb{R}^3$ is a family of $n$ closed Euclidean balls of the same radius (WLOG unit diameter) with pairwise disjoint interiors. Its contact number is the number of unordered pairs of balls that touch, i.e. whose centers are at distance exactly $1$. Let $c(n)$ be the maximum contact number over all packings of $n$ congruent balls in $\\mathbb{R}^3$, with no lattice restriction.\n\nThe paper proves (Theorem \"Lower Bound\") that for $n = 16k^3-33k^2+24k-6$, $k\\in\\mathbb{N}$, we have $c(n) \\ge c_A(n) \\ge 6n-6(8k^2-11k+4) > 6n-6\\sqrt[3]{2}\\,n^{2/3}$. Here $c_A$ is the maximum contact number when centers are restricted to the face-centered cubic lattice $A_3$, and the construction is a truncated-octahedral cluster of FCC points.\n\nConjecture: there is an $N$ such that for every $k\\in\\mathbb{N}$ with $n = 16k^3-33k^2+24k-6 \\ge N$,\n\\[ c(n) = 6n - 6(8k^2-11k+4). \\]\nEquivalently, the truncated-octahedron FCC construction is optimal among all congruent-ball packings for all sufficiently large $n$ of this form. Examples: $k=2$ gives $n=38$ and value $144$; $k=3$ gives $n=129$ and value $570$.\n\nRemark: because of the qualifier \"for $n$ sufficiently large\", a single packing that beats the bound at one $n$ does not disprove the statement. A disproof needs infinitely many such $n$, for example a better construction for an infinite subfamily.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 356309 (open, 2026-12-24): Review: ten-equal-spheres-at-most-25-contacts — Upper bound c(10) ≤ 25 for ten equal spheres was proved by Moreno and verified by van den Berg before submission",
+"OpenRSI-Foundation/physics-commons issue 1396 (closed, 2026-12-16): [PC-90112] Verifier: Exact free-cluster contact counts and exhaustive small FCC comparisons"
+]
+},
+{
+"id": "2609.28594-02",
+"arxiv": "2609.28594",
+"date": "2026-09-23",
+"subject": "math.CO",
+"paper": "Towards a more structured search for Erdős-Gyárfás counter-examples",
+"label": "conj:edge-colors",
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph and $\\mathrm{col}: E \\to \\mathbb{N}$ an edge-coloring (not necessarily proper). Assume:\n(i) every vertex $v\\in V$ is incident to edges of at least three distinct colors;\n(ii) for every color $c$ in the image of $\\mathrm{col}$, the edge set $\\mathrm{col}^{-1}(c)$ is exactly the edge set of a complete graph $K_m$ on some vertex set of size $m\\ge 3$ (so the color classes are edge-disjoint cliques of size $\\ge 3$ that partition $E$).\nA rainbow cycle is a cycle of $G$ whose edges have pairwise distinct colors.\nConjecture: $G$ contains a rainbow cycle of length $2^k$ for some integer $k\\ge 2$ (since $G$ is simple, cycles have length $\\ge 3$, so the relevant lengths are $4, 8, 16, \\dots$).\nInterpretive notes: \"the edges of any color induce a clique of size at least three\" is read as: the subgraph formed by the edges of that color is a complete graph on $\\ge 3$ vertices (not merely that its vertex set induces a clique in $G$). The paper proves this conjecture is equivalent to the Erdős–Gyárfás conjecture restricted to bipartite graphs (via the vertex–color incidence bipartite graph, where a rainbow cycle of length $L$ corresponds to a cycle of length $2L$).",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 11028 (open, 2026-12-21): feat(ErdosProblems/64): add bipartite minimal-counterexample and two-attachment gadget variants",
+"1337isnot1337/solved-conjectures issue 296 (open, 2026-11-24): Erdős–Gyárfás conjecture",
+"lefttosolve2/open-math-agents PR 336763 (merged, 2026-12-22): Erdos64.erdos_64.R3.H1.R1.H1.R3",
+"1337isnot1337/solved-conjectures PR 2057 (merged, 2026-12-13): Erdős–Gyárfás: four-destination exterior exchange",
+"lefttosolve2/open-math-agents PR 33848 (merged, 2026-11-28): Erdos64.erdos_64.R3.H1.R2",
+"kyleglsn22-spec/open-problems-lab PR 4185 (merged, 2026-12-02): Erdős #64: coverage review before n = 66 (holes at 56/60/62/64), coverage checker, literature fix"
+]
+},
+{
+"id": "2609.24373-01",
+"arxiv": "2609.24373",
+"date": "2026-09-21",
+"subject": "math.CO",
+"paper": "How to Construct High Barrycades",
+"label": "cnj:corral",
+"posed_by": null,
+"statement": "Fix positive integers $h$ (height) and $n$ (order), and let $w = n(n+1)/2$ (width). Let $\\rho_1,\\dots,\\rho_h$ be permutations of $\\{1,2,\\dots,n\\}$ (written as sequences $\\rho_i(1),\\dots,\\rho_i(n)$) and let $\\tau_1,\\dots,\\tau_h \\in \\mathbb{Z}$ be shifts. For $1\\le i\\le h$, $1\\le j\\le n$ define the cyclic partial sum\n$$\\sigma_{i,j} = \\Big(\\tau_i + \\sum_{k=1}^{j} \\rho_i(k)\\Big) \\bmod w \\in \\mathbb{Z}_w .$$\nThe data $(\\rho_i,\\tau_i)_{i=1}^h$ form a *breakfree corral* of height $h$, order $n$ and width $w$ if the $hn$ residues $\\sigma_{i,j}$ ($1\\le i\\le h$, $1\\le j\\le n$) are pairwise distinct. (Equivalently: each row $i$ is a cyclic arrangement of bricks of lengths $1,\\dots,n$ around a circle of circumference $w$, and no two rows share a brick boundary.) Counting gives the necessary condition $hn\\le w$, i.e. $n\\ge 2h-1$.\n\n**Conjecture.** For all positive integers $h$ and all $n \\ge 2h-1$ there exists a breakfree corral of height $h$ and order $n$.\n\n(Remarks: since deleting rows preserves the property, the conjecture is equivalent to existence for every $n\\ge1$ with the maximal height $h=\\lfloor (n+1)/2\\rfloor$. The paper proves existence for $n=2h$ for all $h$, and finds by computer corrals with $n=2h-1$, i.e. tight case $hn = w - \\,$… precisely $w = hn$ when $n=2h-1$, so every residue mod $w$ is used, for $1\\le h\\le 50$. The remaining open cases are essentially the odd orders $n=2h-1$, $h\\ge 51$.)",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate"
+]
+},
+{
+"id": "2609.24373-02",
+"arxiv": "2609.24373",
+"date": "2026-09-21",
+"subject": "math.CO",
+"paper": "How to Construct High Barrycades",
+"label": "cnj:barrycade",
+"posed_by": null,
+"statement": "Fix positive integers $h$ (height) and $n$ (order). Let $\\pi_1,\\dots,\\pi_h$ be permutations of $\\{1,2,\\dots,n\\}$ (viewed as sequences $(\\pi_i(1),\\dots,\\pi_i(n))$). For $1\\le i\\le h$ and $1\\le j\\le n-1$ define the proper partial sum $s_{i,j}=\\sum_{k=1}^{j}\\pi_i(k)$; these lie in $\\{1,\\dots,w-1\\}$, where $w=n(n+1)/2$. The $h$ permutations form a breakfree barrycade of height $h$ and order $n$ if the $h(n-1)$ proper partial sums $s_{i,j}$ ($1\\le i\\le h$, $1\\le j\\le n-1$) are pairwise distinct. (Geometrically, each row of the wall is $n$ bricks of lengths $1,\\dots,n$, and no two rows have a brick joint at the same interior position.) Counting gives $h(n-1)\\le w-1$, i.e. $n\\ge 2h-2$.\n\nConjecture: for every integer $h\\ge 2$ and every integer $n\\ge 2h-2$, there exists a breakfree barrycade of height $h$ and order $n$.\n\n(Context from the paper: constructions are given for $n=2h+3$ for every $h$, and computer search finds the case $n=2h-2$ for $2\\le h\\le 50$. The conjecture covers every $n\\ge 2h-2$ and every $h$, so it is an infinite statement. The paper also notes that the case $h=3$, $n=3$ has no solution, which is consistent because $3<2\\cdot 3-2$.)",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate"
+]
+}
+]

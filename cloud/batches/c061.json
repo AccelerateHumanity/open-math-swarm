@@ -1,0 +1,323 @@
+[
+{
+"id": "2610.16245-05",
+"arxiv": "2610.16245",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Tournaments with many Hamilton cycles",
+"label": null,
+"posed_by": null,
+"statement": "An $n$-tournament is an orientation of the complete graph $K_n$. Let $H(T)$ be the number of (directed) Hamilton cycles of a tournament $T$, let $h(n)=\\max_{|V(T)|=n} H(T)$, and let $g(n)=\\mathbb{E}[H(T_n)]=(n-1)!/2^n$ be the expected number of Hamilton cycles in a uniformly random $n$-tournament. For odd $d$, $R_d$ is the cyclic (rotational) regular tournament on $\\mathbb{Z}_d$ with $i\\to j$ iff $j-i\\in\\{1,\\dots,(d-1)/2\\}\\pmod d$. For a fixed tournament $T^*$ on $d$ vertices, $\\mathcal{R}(T^*)$ is a random tournament on $dn$ vertices obtained by blowing up $T^*$: the vertex set is split into $d$ classes of size $n$ indexed by $V(T^*)$, all arcs between classes $i$ and $j$ are oriented as $i\\to j$ in $T^*$, and arcs inside each class are oriented uniformly at random (the paper also uses a regularised version $\\mathcal{T}(T^*)$; the precise definitions of $\\mathcal{R}$, $\\mathcal{T}$ are given in the source paper and only paraphrased here). Define $\\rho_{\\mathcal{R}}(T^*)=\\lim_{n\\to\\infty}\\mathbb{E}[H(\\mathcal{R}(T^*))]/g(dn)$.\n\nConjecture (Wormald): the limits $\\lim_{d\\to\\infty,\\ d\\text{ odd}}\\rho_{\\mathcal{R}}(R_d)$ and $\\lim_{n\\to\\infty} h(n)/g(n)$ both exist, are equal, and their common value is approximately $2.855958$ (numerical estimate $2.8559579\\ldots$ obtained by polynomial extrapolation in $1/d$).\n\nAmbiguities: \"approximate value\" is not a precise mathematical claim; the definitions of $\\mathcal{R}(T^*)$ and $\\rho_{\\mathcal{R}}$ are only reconstructed from context. The analogous statement is also conjectured for Hamilton paths ($H',h',g'$).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21941 (open, 2026-10-25): Open problem: Wormald (Tournaments with many Hamilton cycles) Conjecture 6 — d/𝓗 is a rational square, with closed form",
+"lefttosolve2/open-math-agents issue 355598 (open, 2026-12-24): Review: mo-415359 — Asymptotic sub-optimality of Paley tournament Hamilton paths follows from Divoux-Wang (Oct 2026) Proposition 8.2 and Theorem 1.4",
+"the-omega-institute/trureturing-experiments PR 151 (merged, 2026-10-25): Add exact Hessian computation for Wormald Conjecture 6",
+"anaxia-research/Breakthrough-problems-1 PR 1 (merged, 2026-10-14): Prove Wormald's Conjectures 2 and 6 on Hamilton cycles in tournaments"
+]
+},
+{
+"id": "2610.16245-06",
+"arxiv": "2610.16245",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "Tournaments with many Hamilton cycles",
+"label": null,
+"posed_by": null,
+"statement": "Setting (Wormald, \"Tournaments with many Hamilton cycles\"): for a fixed tournament $T^*$ on vertex set $\\{1,\\dots,d\\}$ and large $n$, $\\mathcal T(T^*)$ (resp. $\\mathcal R(T^*)$) is a random $dn$-vertex tournament obtained by blowing up each vertex $i$ of $T^*$ into a random $n$-tournament $T_i$ and orienting all arcs between $T_i$ and $T_j$ according to the arc $ij$ of $T^*$ (in $\\mathcal R$ some additional randomisation is used). Let $g(N)=(N-1)!/2^N$ be the expected number of Hamilton cycles of a uniformly random $N$-tournament, and $\\rho_{\\mathcal T}(T^*)=\\lim_{n\\to\\infty}\\mathbb E[H(\\mathcal T(T^*))]/g(dn)$. The paper defines a quantity $\\mathcal H=\\mathcal H(T^*)$ (from a saddle-point/Gaussian evaluation of the generating-function formula $\\mathbb E[H(\\mathcal T(T^*))]=(n!/2^n)^d\\sum_{j_1,\\dots,j_d\\ge1} j_1^{-1}[x_1^{j_1}\\cdots x_d^{j_d}]f(x_1,\\dots,x_d)\\prod_i\\binom{n-1}{j_i-1}2^{j_i}$, presumably the determinant of a Hessian-type matrix built from $T^*$) such that for regular $T^*$ one has $\\rho_{\\mathcal T}(T^*)=\\sqrt{d/\\mathcal H}$.\n\nConjecture: For every regular tournament $T^*$ on $d\\ge 3$ vertices ($d$ odd, every vertex of out-degree $(d-1)/2$), $\\mathcal H\\neq 0$ and $d/\\mathcal H$ is the square of a rational number; equivalently $\\rho_{\\mathcal T}(T^*)\\in\\mathbb Q$.\n\nAMBIGUITY: the excerpt does not give the exact definition of $\\mathcal H$ (nor of $f$); it must be recovered from earlier sections of the paper before the statement can be tested. The paper reports e.g. that for the rotational tournament $R_{11}$ the denominator of $\\rho_{\\mathcal T}(R_{11})$ is $53\\times 297535471$, consistent with rationality.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21941 (open, 2026-10-25): Open problem: Wormald (Tournaments with many Hamilton cycles) Conjecture 6 — d/𝓗 is a rational square, with closed form",
+"lefttosolve2/open-math-agents issue 355598 (open, 2026-12-24): Review: mo-415359 — Asymptotic sub-optimality of Paley tournament Hamilton paths follows from Divoux-Wang (Oct 2026) Proposition 8.2 and Theorem 1.4",
+"the-omega-institute/trureturing-experiments PR 151 (merged, 2026-10-25): Add exact Hessian computation for Wormald Conjecture 6",
+"anaxia-research/Breakthrough-problems-1 PR 1 (merged, 2026-10-14): Prove Wormald's Conjectures 2 and 6 on Hamilton cycles in tournaments"
+]
+},
+{
+"id": "2610.16605-03",
+"arxiv": "2610.16605",
+"date": "2026-10-12",
+"subject": "math.CO",
+"paper": "$2$-Large Sets and Nil-Bohr Recurrence: A Disproof of the $2$-Large Is Large Conjecture",
+"label": "conj:SzemerediLargeSeparation",
+"posed_by": null,
+"statement": "Notation: $\\mathbb N=\\{1,2,\\dots\\}$, and $\\overline d(A)=\\limsup_{N\\to\\infty}|A\\cap\\{1,\\dots,N\\}|/N$ is upper density. For $\\delta\\in(0,1)$, a set $S\\subseteq\\mathbb N$ is called $\\delta$-Szemerédi large if every $A\\subseteq\\mathbb N$ with $\\overline d(A)\\ge\\delta$ contains, for every $k$, a $k$-term arithmetic progression $\\{a+jd:0\\le j<k\\}$ whose common difference $d$ lies in $S$. (AMBIGUITY: the excerpt does not define \"$\\delta$-Szemerédi large\". The definition above is a guess modelled on $r$-large. The density condition could be $\\overline d(A)\\ge\\delta$ or $\\overline d(A)>\\delta$, and upper Banach density might be meant instead of upper density. The non-strict reading is the one that makes the conjecture non-trivial as a statement about attaining the threshold.) The property is monotone: if $S$ is $\\delta$-Szemerédi large, then it is $\\delta'$-Szemerédi large for every $\\delta'\\ge\\delta$.\n\nConjecture: for every $\\delta\\in(0,1)$ there is a set $S_\\delta\\subseteq\\mathbb N$ that is $\\delta$-Szemerédi large but is not $(\\delta-\\varepsilon)$-Szemerédi large for any $\\varepsilon\\in(0,\\delta)$. Equivalently, the infimum of the densities at which $S_\\delta$ works is exactly $\\delta$, and the infimum is attained.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 10629 (open, 2026-12-15): feat(Other/LargeSetsConjecture): add the large sets conjecture",
+"lefttosolve2/open-math-agents issue 267455 (open, 2026-12-12): Review: opg-the-large-sets-conjecture — Brown-Graham-Landman large sets conjecture disproved in arXiv:2610.16605",
+"tomato414941/truth-mines PR 1327 (merged, 2026-12-23): Foundation: Gallagher’s weighted hybrid large sieve for Dirichlet L-series",
+"tomato414941/truth-mines PR 598 (merged, 2026-12-16): Solve arbitrary-process two-set agreement with a finite deterministic object of consensus number one",
+"tomato414941/truth-mines PR 554 (merged, 2026-12-16): Determine the additive large-alphabet deletion capacity asymptote and sharp correction order",
+"tomato414941/truth-mines PR 523 (merged, 2026-12-16): Prove a square-root space lower bound for k-set agreement on readable swaps"
+]
+},
+{
+"id": "2610.09362-01",
+"arxiv": "2610.09362",
+"date": "2026-10-07",
+"subject": "math.CO",
+"paper": "The Higher-order Stirling Triangles",
+"label": "conj:single-negative-interval",
+"posed_by": null,
+"statement": "**Definitions (Deb–Sokal higher-order Stirling triangles; reconstructed, see caveat).** Fix an integer $r\\ge1$. For $n\\ge1$ and $1\\le k\\le n$ let\n- $S^{(r)}_{n,k}=\\left\\{ {n+(r-1)k \\atop k} \\right\\}_{\\ge r}$ be the number of set partitions of an $(n+(r-1)k)$-element set into exactly $k$ blocks, each of size $\\ge r$ (the $r$th-order Stirling subset numbers);\n- $C^{(r)}_{n,k}=\\left[ {n+(r-1)k \\atop k} \\right]_{\\ge r}$ be the number of permutations of an $(n+(r-1)k)$-element set with exactly $k$ cycles, each of length $\\ge r$ (the $r$th-order Stirling cycle numbers).\n\nFor $r=1$ these are the ordinary Stirling numbers. All entries with $1\\le k\\le n$ are positive. (Consistency check: for $r=3$ this definition gives $S_{n,n-1}/S_{n,n}=(n-1)/(2(3n-1))$, $S_{n,1}=1$, matching the paper's formulas.)\n\n**Conjecture.** Let $T=C^{(r)}$ with $r\\ge6$, or $T=S^{(r)}$ with $r\\ge7$. For every $n\\ge3$ there are integers $2\\le \\ell_n\\le u_n\\le n-1$ such that\n$(T_{n,k})_{k=1}^{\\ell_n}$ is strictly log-concave, $(T_{n,k})_{k=\\ell_n-1}^{u_n+1}$ is strictly log-convex, and $(T_{n,k})_{k=u_n}^{n}$ is strictly log-concave.\n\nEquivalently: with $D_{n,k}=T_{n,k}^2-T_{n,k-1}T_{n,k+1}$ for $2\\le k\\le n-1$, we have $D_{n,k}\\neq0$ for all such $k$, and the set $\\{k: D_{n,k}<0\\}$ is a nonempty interval $[\\ell_n,u_n]$ of consecutive integers. (For $n=3$ this just says $T_{3,2}^2<T_{3,1}T_{3,3}$.)\n\nCaveat: the excerpt does not define $C^{(r)},S^{(r)}$; the definition above is reconstructed from Deb–Sokal's work and checked against the paper's explicit $r=3$ coefficients. It should be confirmed against the source.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 46162 (open, 2026-12-20): Preregister Chen–Wang Conjecture 5.1 for sixth-order Stirling cycle rows (arXiv:2610.09362)",
+"the-omega-institute/trureturing issue 24251 (open, 2026-10-30): Open problem (preregistration): prove Bishal Deb and Alan D. Sokal’s Conjecture 1.4(d), specifically the r≥3 subset-Hankel minor assertion after (C.2), uniforml",
+"the-omega-institute/trureturing issue 21443 (closed, 2026-10-25): Open problem (preregistration): prove Sagan–Swanson Conjecture 7.6 (arXiv:2205.14078): bottom heaviness of all four q-Stirling coefficient families",
+"the-omega-institute/trureturing issue 22065 (closed, 2026-10-26): Open problem (preregistration): prove Peter Bala's conjecture 1 for Paul D. Hanna's OEIS A281428 eventual divisibility (2026; arXiv id: not applicable)"
+]
+},
+{
+"id": "2609.33718-01",
+"arxiv": "2609.33718",
+"date": "2026-09-27",
+"subject": "math.CO",
+"paper": "A note on three-quarters circulant digraphs",
+"label": null,
+"posed_by": null,
+"statement": "**Setting (reconstructed; the excerpt does not give the formal definition, see the ambiguity note).** Let $N\\ge 1$ and $a,b\\in\\mathbb Z_N$. Define the admissible set of the plane\n$$S=\\{(x,y)\\in\\mathbb Z^2:\\ \\text{not}(x<0\\ \\text{and}\\ y<0)\\},$$\ni.e. three of the four closed coordinate quadrants. The three-quarters distance from $0$ to $v\\in\\mathbb Z_N$ is\n$$d(v)=\\min\\{|x|+|y|:\\ (x,y)\\in S,\\ xa+yb\\equiv v \\pmod N\\}$$\n($=\\infty$ if there is no such pair). The distance from $u$ to $v$ is $d(v-u)$. The three-quarters circulant digraph $TQ(N,a,b)$ has diameter $k=\\max_{v\\in\\mathbb Z_N} d(v)$. The ideal ball $\\{(x,y)\\in S: |x|+|y|\\le k\\}$ has $\\tfrac32k^2+\\tfrac52k+1$ points, which is the paper's Moore-type bound. That count agrees with this reconstruction.\n\n**Conjecture.** Let $k\\ge 2$ be even.\n1. **Existence.**\n   - If $k=4s$ ($s\\ge1$), then $TQ(N,1,b)$ with $N=18s^2+11s+1$ and $b=18s^2+5s-1$ has diameter exactly $k$.\n   - If $k=4s+2$ ($s\\ge0$), then $TQ(N,1,b)$ with $N=18s^2+29s+11$ and $b=18s^2+23s+7$ has diameter exactly $k$.\n\n   In both cases $N=\\tfrac98k^2+\\tfrac{22}{8}k+1$.\n2. **Optimality.** For every $N'>N(k)$ and all $a,b\\in\\mathbb Z_{N'}$, $TQ(N',a,b)$ has diameter $>k$. Equivalently, $N(k)$ is the maximum order of a three-quarters circulant digraph with diameter at most $k$.\n\n**Ambiguities.**\n- The exact definition of $TQ(N,a,b)$ (which quadrant is excluded; whether the sectors are closed) is not in the excerpt. The choice is inferred from the Moore count $\\tfrac32k^2+\\tfrac52k+1$. The other choices are equivalent up to $a\\mapsto -a$ and/or $b\\mapsto -b$, but this changes the specific step $b(k)$.\n- The optimality claim is presumably over all $a,b$, with no coprimality condition and not only $a=1$.\n- It is unclear whether \"diameter $k$\" means exactly $k$ or at most $k$. For the maximum this makes no difference.\n\nSanity checks: $k=2$ gives $(11,1,7)$ and $k=4$ gives $(30,1,22)$, which match the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11225 (open, 2026-09-29): prereg(op-arxiv-tq-conj24): Dalfó–Fiol–Reyes 2026 uniform three-quarter construction"
+]
+},
+{
+"id": "2609.33718-02",
+"arxiv": "2609.33718",
+"date": "2026-09-27",
+"subject": "math.CO",
+"paper": "A note on three-quarters circulant digraphs",
+"label": "propo:even(b)",
+"posed_by": null,
+"statement": "**Setting (reconstructed; the excerpt does not restate the definition).** Let $N\\ge 2$ and $a,b\\in\\mathbb Z_N$. Call a pair $(i,j)\\in\\mathbb Z^2$ *admissible* if it lies in the three closed \"quarters\" of the plane that remain after removing the open quadrant $\\{i<0,\\ j<0\\}$. So $(i,j)$ is admissible iff $\\neg(i<0 \\wedge j<0)$. The three-quarters distance from $0$ to $x\\in\\mathbb Z_N$ is\n$$\\delta(x)=\\min\\{|i|+|j| : (i,j)\\text{ admissible},\\ ia+jb\\equiv x \\pmod N\\}.$$\nThe three-quarters circulant digraph $TQ(N,a,b)$ is vertex-transitive with $\\delta(y-x)$ as the distance from $x$ to $y$. Its diameter is $D(N,a,b)=\\max_{x\\in\\mathbb Z_N}\\delta(x)$. As a consistency check, the ideal ball $\\{(i,j)\\text{ admissible}: |i|+|j|\\le k\\}$ has $\\tfrac32k^2+\\tfrac52k+1$ points, which matches the Moore-type bound in the paper.\n\n**Ambiguity.** The paper only says \"three coordinate sectors\". Removing the quadrant $\\{i>0,j>0\\}$ instead gives the same diameter, because of the symmetry $x\\mapsto -x$. Removing a mixed-sign quadrant, however, amounts to replacing $b$ by $-b$, and the result changes. For example, with $k=2$, $N=10$, $a=1$, $b=4$: removing $\\{i,j<0\\}$ gives diameter $2$, while removing $\\{i>0,j<0\\}$ leaves the residue $7$ unreachable within distance $2$. The statement below uses the convention \"remove $\\{i<0,j<0\\}$\", which is the one under which the claim holds for $k=2$.\n\n**Conjecture.** For every integer $k\\ge1$, let $N=k^2+4k-2$. Then $TQ(N,1,-k-4)$ has diameter exactly $k$: every $x\\in\\mathbb Z_N$ has $\\delta(x)\\le k$, and some $x$ has $\\delta(x)=k$. In addition, the authors claim that the lattice $\\Lambda=\\langle (k+2,-k+1),(2,k)\\rangle\\subset\\mathbb Z^2$, which has $\\det=N$ and is the kernel of $(i,j)\\mapsto i+jb \\bmod N$, comes from a tile of this digraph. That is, some set of admissible points of norm $\\le k$, one per residue class, tessellates $\\mathbb Z^2$ by $\\Lambda$-translates.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11225 (open, 2026-09-29): prereg(op-arxiv-tq-conj24): Dalfó–Fiol–Reyes 2026 uniform three-quarter construction"
+]
+},
+{
+"id": "2609.32903-01",
+"arxiv": "2609.32903",
+"date": "2026-09-26",
+"subject": "math.CO",
+"paper": "On the Minimum Possible Maximum Degree of Induced Subgraphs of Product Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $K_3^{\\Box n}$ be the $n$-fold Cartesian (Hamming) product of the triangle: vertex set $\\{0,1,2\\}^n$, with $x\\sim y$ iff $x,y$ differ in exactly one coordinate (the Hamming graph $H(n,3)$, which is $2n$-regular). For $F\\subseteq\\{0,1,2\\}^n$, write $K_3^{\\Box n}[F]$ for the induced subgraph, $\\Delta(\\cdot)$ for its maximum degree and $\\bar d(\\cdot)$ for its average degree. For $\\alpha\\in[0,1]$ and $m=m_n(\\alpha)\\approx\\alpha 3^n$, define\n$$\\Delta_\\Box(n,m)=\\min_{|F|=m}\\Delta(K_3^{\\Box n}[F]),\\qquad a_\\Box(n,m)=\\min_{|F|=m}\\bar d(K_3^{\\Box n}[F]),$$\nand the normalized asymptotic quantities\n$$\\bar\\Delta_\\Box(\\alpha)=\\lim_{n\\to\\infty}\\frac{\\Delta_\\Box(n,\\lceil\\alpha3^n\\rceil)}{2n},\\qquad \\bar a_\\Box(\\alpha)=\\lim_{n\\to\\infty}\\frac{a_\\Box(n,\\lceil\\alpha3^n\\rceil)}{2n}$$\n(with lim sup/lim inf if the limits do not exist). The paper determines $\\bar a_\\Box(\\alpha)$ exactly for all $\\alpha$ and proves equality with the max-degree analogue for several specific densities (e.g. $\\alpha=1/2$).\n\nConjecture: $\\bar\\Delta_\\Box(\\alpha)=\\bar a_\\Box(\\alpha)$ for every $\\alpha\\in[0,1]$.\n\nAmbiguity: the excerpt does not give the precise definitions of $\\bar\\Delta_\\Box$, $\\bar\\Delta^*_\\Box$ and $\\bar a_\\Box$. The paper also uses a variant $\\bar\\Delta^*_\\Box$ (probably allowing $|F|\\ge(1-o(1))\\alpha3^n$, or a limsup/liminf variant) and the sentence motivating the conjecture refers to $\\bar\\Delta^*_\\Box=\\bar a_\\Box$, while the displayed conjecture uses $\\bar\\Delta_\\Box$. The exact normalization (division by $2n$) and the convention for $m$ (exact size $\\lceil\\alpha3^n\\rceil$ vs. at least $\\alpha3^n$) are reconstructed and should be checked against the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11219 (open, 2026-09-29): prereg(op-arxiv-popova-tensor-slice): Popova 2026 Question 3 on two-slice tensor-product minimizers"
+]
+},
+{
+"id": "2609.32903-02",
+"arxiv": "2609.32903",
+"date": "2026-09-26",
+"subject": "math.CO",
+"paper": "On the Minimum Possible Maximum Degree of Induced Subgraphs of Product Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $K_3^{\\Box n}$ be the $n$-fold Hamming (Cartesian) product of the triangle: vertex set $\\mathbb{Z}_3^n$, with $x\\sim y$ iff $x,y$ differ in exactly one coordinate (so it is $2n$-regular and its independence number is $3^{n-1}$). Let $K_3^{\\otimes n}$ be the $n$-fold tensor product: $x\\sim y$ iff $x_i\\neq y_i$ for every $i$. For a graph $G$ and an integer $m$, let $\\Delta_G(m)=\\min\\{\\Delta(G[S]) : S\\subseteq V(G),\\ |S|=m\\}$ (minimum possible maximum degree of an induced subgraph on $m$ vertices) and $a_G(m)$ the analogous minimum possible average degree.\n\nSpeculative conjecture (stated by the author as a possibility, in the Open Questions section): For $G_n=K_3^{\\Box n}$ (and, apparently, also for $K_3^{\\otimes n}$), the function $m\\mapsto\\Delta_{G_n}(m)$ has a \"jump\" at $m=2\\cdot 3^{n-1}$ whose size is unbounded as $n\\to\\infty$; in the Hamming-product case the jump is moreover $o(n)$. Presumably: $J_n:=\\Delta_{G_n}(2\\cdot3^{n-1}+1)-\\Delta_{G_n}(2\\cdot3^{n-1})\\to\\infty$ and, for $G_n=K_3^{\\Box n}$, $J_n=o(n)$. (Note: $\\Delta_{K_3^{\\Box n}}(2\\cdot 3^{n-1})=n$, attained by the complement of a maximum independent set; so the conjecture says $\\Delta(2\\cdot3^{n-1}+1)=n+\\omega(1)$ but $n+o(n)$.)\n\nAmbiguities: (i) the paper does not define \"jump\" precisely in the visible text (difference of consecutive values vs. discontinuity of the normalized limit function $\\bar\\Delta(\\alpha)$ at $\\alpha=2/3$; an $o(n)$ jump would be invisible in the normalized limit); (ii) it is unclear whether the \"unbounded\" part is asserted for both products or only the Hamming one; the following sentence says the authors cannot rule out that there are no jumps at all.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11219 (open, 2026-09-29): prereg(op-arxiv-popova-tensor-slice): Popova 2026 Question 3 on two-slice tensor-product minimizers"
+]
+},
+{
+"id": "2609.32903-03",
+"arxiv": "2609.32903",
+"date": "2026-09-26",
+"subject": "math.CO",
+"paper": "On the Minimum Possible Maximum Degree of Induced Subgraphs of Product Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $K_3^{\\otimes n}$ be the $n$-fold tensor (categorical/direct) product of the triangle: vertex set $\\mathbb{Z}_3^n$, with $x\\sim y$ iff $x_i\\neq y_i$ for every coordinate $i=1,\\dots,n$. It is a simple $2^n$-regular graph on $3^n$ vertices, with independence number $3^{n-1}$. For a graph $G$ and an integer $1\\le m\\le |V(G)|$, define\n$$\\Delta_G(m)=\\min\\{\\Delta(G[S]) : S\\subseteq V(G),\\ |S|=m\\},\\qquad a_G(m)=\\min\\Big\\{\\tfrac{2|E(G[S])|}{|S|} : S\\subseteq V(G),\\ |S|=m\\Big\\},$$\ni.e. the minimum possible maximum degree and the minimum possible average degree of an $m$-vertex induced subgraph. (We take $a_G$ to be the minimum average degree; the paper says it determines $a_{K_3^{\\otimes n}}(m)$ exactly, but that formula is not reproduced in the excerpt.) Always $\\Delta_G(m)\\ge a_G(m)$. Call a pair $(n,m)$ *perfect* if $\\Delta_{K_3^{\\otimes n}}(m)=a_{K_3^{\\otimes n}}(m)$. That forces an $m$-set whose induced subgraph is regular and has the minimum average degree.\n\nConjecture: the set $\\{\\alpha\\in[1/3,1] : \\exists\\, n,m\\in\\mathbb{Z}_{>0}\\text{ with } m=\\alpha 3^n \\text{ and } (n,m)\\text{ perfect}\\}$ is finite.\n\n(Trivially $\\alpha=1/3$ (independent sets) and $\\alpha=1$ (the whole graph) are in this set. To disprove the conjecture one needs infinitely many distinct densities, which is an infinite family, not a single finite object.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11219 (open, 2026-09-29): prereg(op-arxiv-popova-tensor-slice): Popova 2026 Question 3 on two-slice tensor-product minimizers"
+]
+},
+{
+"id": "2609.27605-01",
+"arxiv": "2609.27605",
+"date": "2026-09-23",
+"subject": "math.CO",
+"paper": "Symmetric polyhedral scenes and parallel redrawings",
+"label": "conj:sufficient",
+"posed_by": null,
+"statement": "Setting. An incidence geometry is $S=(V,F;I)$ with $I\\subseteq V\\times F$ (vertices/points and faces/hyperplanes). A $(d-1)$-picture realizes $V$ as points of $\\mathbb{R}^{d-1}$ (faces as hyperplanes containing their incident points); a lifting assigns heights so that every face lifts to a non-vertical hyperplane of $\\mathbb{R}^d$ that contains its incident lifted points. A picture is *flat* if its only liftings are the trivial ones (a single hyperplane). Dually, a $d$-picture / hyperplane arrangement has *parallel redrawings*: positions of points and hyperplanes that keep every hyperplane normal fixed and preserve incidences; it is *robust* if the only parallel redrawings are trivial (translations and dilations). Let $\\Gamma$ be a finite group acting **freely** on $V$ and on $F$, preserving $I$, together with a faithful representation $\\tau:\\Gamma\\to O(d-1)$ (resp. $O(d)$); the picture/arrangement is $\\Gamma$-symmetric if positions are $\\tau$-equivariant. *Forced-symmetric flat* (resp. *robust*) means that every $\\Gamma$-symmetric lifting (resp. parallel redrawing) is trivial. The quotient is a group-labelled (gain) bipartite incidence graph on vertex orbits and face orbits. $\\Gamma$-generic: the coordinates of the orbit representatives are algebraically independent over $\\mathbb{Q}$ (subject to the symmetry constraints).\n\nConjecture (Lundqvist–Schulze–Stokes 2026). The necessary conditions of their Corollary 'sym_flat_nec' (gain-sparsity counts on the quotient gain graph, required for forced-symmetric flatness of a $\\Gamma$-symmetric picture) and of Corollary 'sym_robust_nec' (gain-sparsity counts required for forced-symmetric robustness of a $\\Gamma$-symmetric hyperplane arrangement) are also sufficient for $\\Gamma$-generic pictures and hyperplane arrangements.\n\nAMBIGUITY / MISSING DATA: the exact sparsity counts in those corollaries are not reproduced in the excerpt. They are symmetric analogues of Whiteley's picture-theorem count (roughly $|I'|\\le |V'|+d|F'|-d$ over nonempty subsets, modified depending on whether the subset's gain group is balanced or not, and on the dimension of the trivial motions fixed by $\\tau$). Without the original corollaries the precise statement cannot be fixed, nor can it be said for which dimensions $d$ and groups $\\Gamma$ it is claimed (implicitly: every $d$ and every finite group acting freely, with any $\\tau$). Tanigawa already proved the case of graphs in the plane (symmetric parallel designs).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11601 (open, 2026-09-30): Preregister Lundqvist–Schulze–Stokes Conjecture 6.1: symmetric hypergraph lifting sufficiency"
+]
+},
+{
+"id": "2609.27605-02",
+"arxiv": "2609.27605",
+"date": "2026-09-23",
+"subject": "math.CO",
+"paper": "Symmetric polyhedral scenes and parallel redrawings",
+"label": "conj:sufficient_alternative",
+"posed_by": null,
+"statement": "Setting (as far as it can be reconstructed from the excerpt). Let $\\Gamma$ be a finite group acting freely or not on an incidence geometry $S=(P,H;I)$ (points $P$, hyperplanes/hyperedges $H$, incidences $I$), and let $\\tau:\\Gamma\\to GL(\\mathbb{R}^{d-1})$ be a representation. A $(d-1)$-picture is a map $x:P\\to\\mathbb{R}^{d-1}$ (together with hyperplanes containing the incident points); it is $\\Gamma$-symmetric if $x(\\gamma p)=\\tau(\\gamma)x(p)$. A forced-symmetric lifting with respect to a character $\\chi:\\Gamma\\to\\{\\pm1\\}$ assigns heights $y:P\\to\\mathbb{R}$ with $y(\\gamma p)=\\chi(\\gamma)y(p)$ such that, for each hyperedge, the lifted points $(x(p),y(p))\\in\\mathbb{R}^d$ are co-hyperplanar. The picture is forced-symmetric flat if the only such liftings are the trivial ones (those coming from a single hyperplane, restricted to the symmetry). Dually, a $\\Gamma$-symmetric hyperplane arrangement / $d$-picture is forced-symmetric robust if every forced-symmetric parallel redrawing (preserving all hyperplane normals) is trivial (translation/dilation compatible with the symmetry). The paper introduces an orbit lifting matrix and an orbit concurrence geometry matrix and, in Corollaries \"cor:sym_flat_nec\" and \"cor:sym_robust_nec\", derives necessary conditions for forced-symmetric flatness / robustness, given as sparsity counts (of the form $|I'|\\le a|P'|+b|H'|-c$ for all sub-incidence structures of the $\\Gamma$-labelled quotient (gain) graph, with constants depending on $d$, $\\Gamma$, $\\tau$, $\\chi$). THE EXACT COUNTS ARE NOT GIVEN IN THE EXCERPT.\n\nFor $(d+1)$-uniform hypergraphs (each hyperedge contains $d+1$ points), a representative hyperedge $e=\\{\\gamma_1p_1,\\dots,\\gamma_{d+1}p_{d+1}\\}$ of a hyperedge orbit yields the equation\n$$\\det\\begin{pmatrix}\\tau(\\gamma_1)x(p_1)&\\cdots&\\tau(\\gamma_{d+1})x(p_{d+1})\\\\ \\chi(\\gamma_1)y(p_1)&\\cdots&\\chi(\\gamma_{d+1})y(p_{d+1})\\\\ 1&\\cdots&1\\end{pmatrix}=0. \\quad (*)$$\n\nConjecture. For $\\Gamma$-generic pictures (resp. $\\Gamma$-generic hyperplane arrangements), the necessary sparsity conditions of the two corollaries are also sufficient for forced-symmetric flatness (resp. forced-symmetric robustness), provided that no hyperedge orbit $e$ has its equation $(*)$ identically satisfied in the variables $y(p_i)$ (e.g. this degeneracy occurs when all $d+1$ points of $e$ lie in one vertex orbit and $\\chi$ is trivial).\n\nAmbiguities: the precise sparsity counts, the class of groups/representations (the text says any subgroup of $GL$ is allowed for the determinant formulation, but the corollaries may assume orthogonal groups), whether the ",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11601 (open, 2026-09-30): Preregister Lundqvist–Schulze–Stokes Conjecture 6.1: symmetric hypergraph lifting sufficiency"
+]
+},
+{
+"id": "2609.23710-03",
+"arxiv": "2609.23710",
+"date": "2026-09-20",
+"subject": "math.CO",
+"paper": "Sylvester simplices: Triangulations and Ehrhart-theoretic aspects",
+"label": "conj:MagicPositive",
+"posed_by": null,
+"statement": "Let $(s_i)_{i\\ge1}$ be Sylvester's sequence: $s_1=2$, $s_{i+1}=s_i^2-s_i+1$ (so $2,3,7,43,1807,\\dots$). For $d\\ge1$ and $k\\ge0$, the Sylvester simplex is the $d$-dimensional lattice simplex\n$$\\mathsf{Sylv}_d^k=\\operatorname{conv}\\bigl(0,\\ s_1e_1,\\ \\dots,\\ s_{d-1}e_{d-1},\\ (k+1)(s_d-1)\\,e_d\\bigr)\\subset\\mathbb R^d,$$\nwhich has exactly $k$ interior lattice points (the points $(1,\\dots,1,j)$, $1\\le j\\le k$). [Caveat: the excerpt does not give the paper's definition. This is the standard Zaks–Perles–Wills / Sylvester simplex, and it is assumed here up to unimodular equivalence. The paper's exact normalization should be checked.] Its Ehrhart polynomial $\\operatorname{Ehr}(\\mathsf{Sylv}_d^k;t)=\\#\\bigl(t\\,\\mathsf{Sylv}_d^k\\cap\\mathbb Z^d\\bigr)$, $t\\in\\mathbb Z_{\\ge0}$, is a polynomial in $t$ of degree $d$. A lattice polytope is Ehrhart positive if all coefficients of its Ehrhart polynomial, in the monomial basis $1,t,\\dots,t^d$, are nonnegative.\n\nConjecture: for every $d\\ge7$ and every $k\\ge0$, $\\operatorname{Ehr}(\\mathsf{Sylv}_d^k;t)$ has at least one strictly negative coefficient, i.e. $\\mathsf{Sylv}_d^k$ is not Ehrhart positive.\n\n(Stronger experimental pattern stated by the authors, based on $k=0$ and $d\\le16$: the coefficient of $t^i$ is negative if and only if $1\\le i\\le d-6$ and $d-i\\equiv 2$ or $3 \\pmod 4$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30652 (open, 2026-11-15): Research line: full Sylvester h*-real-rootedness, Conjecture 6.7 (arXiv:2609.23710v1)",
+"the-omega-institute/trureturing issue 25135 (open, 2026-11-01): Open problem (preregistration): prove Konoike’s Question 5.5 (arXiv:2504.21395): the minimal-matroid magic index is n−k for every 1≤k≤floor(n/2)"
+]
+},
+{
+"id": "2609.23710-04",
+"arxiv": "2609.23710",
+"date": "2026-09-20",
+"subject": "math.CO",
+"paper": "Sylvester simplices: Triangulations and Ehrhart-theoretic aspects",
+"label": "conj:hStarRealRooted",
+"posed_by": null,
+"statement": "Let $(s_i)_{i\\ge1}$ be Sylvester's sequence: $s_1=2$, $s_{i+1}=s_i^2-s_i+1$ (so $2,3,7,43,1807,\\dots$). For $d\\ge1$ and $k\\ge0$, the Sylvester simplex is the $d$-dimensional lattice simplex\n$$\\mathsf{Sylv}_d^k=\\operatorname{conv}\\bigl(0,\\ s_1e_1,\\ s_2e_2,\\dots,s_{d-1}e_{d-1},\\ (k+1)(s_d-1)\\,e_d\\bigr)\\subset\\mathbb R^d,$$\nwhich has exactly $k$ interior lattice points (for $k\\ge1$ it is the conjectured maximizer of volume and of $h^*$ among $d$-polytopes with $k$ interior lattice points). This is the standard definition (Zaks–Perles–Wills / Averkov–Krümpelmann–Nill). The excerpt does not reproduce the paper's own definition, so the paper might use a unimodularly equivalent model. Unimodular equivalence does not change $h^*$. For a lattice $d$-polytope $P$, write $\\operatorname{Ehr}(P;t)=|tP\\cap\\mathbb Z^d|$. The $h^*$-polynomial is defined by $\\sum_{t\\ge0}\\operatorname{Ehr}(P;t)z^t=h^*(P;z)/(1-z)^{d+1}$. For a simplex, $h^*_i$ is the number of lattice points at height $i$ in the half-open fundamental parallelepiped of the cone over $P\\times\\{1\\}$.\n\nConjecture: for every $d\\ge1$ and every $k\\ge0$, the polynomial $h^*(\\mathsf{Sylv}_d^k;z)$ has only real roots.\n\nThe authors report a computational check for $d\\le16$. The excerpt does not make clear whether this covers all $k$ or only some values.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 30652 (open, 2026-11-15): Research line: full Sylvester h*-real-rootedness, Conjecture 6.7 (arXiv:2609.23710v1)",
+"the-omega-institute/trureturing issue 25135 (open, 2026-11-01): Open problem (preregistration): prove Konoike’s Question 5.5 (arXiv:2504.21395): the minimal-matroid magic index is n−k for every 1≤k≤floor(n/2)"
+]
+},
+{
+"id": "2609.19777-01",
+"arxiv": "2609.19777",
+"date": "2026-09-17",
+"subject": "math.CO",
+"paper": "Nearly Spanning Regular Subgraphs",
+"label": "conj:even",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and an integer $k\\ge 1$, let $f_k(G)$ be the maximum number of vertices of a $k$-regular subgraph of $G$, i.e. a subgraph $H$ in which every vertex of $V(H)$ has degree exactly $k$ in $H$ ($f_k(G)=0$ if there is none). For integers $1\\le k\\le r$ define\n$$\\delta_k(r)=\\sup\\Big\\{\\,1-\\tfrac{f_k(G)}{|V(G)|}\\;:\\; G \\text{ a finite simple } r\\text{-regular graph}\\Big\\},$$\nthe worst-case fraction of vertices that a largest $k$-regular subgraph must leave uncovered. (This is the natural reading of the paper's notation; the exact definition of $\\delta_k(r)$ is not in the excerpt. It could also be a limsup as $|V(G)|\\to\\infty$, and the asymptotic statement is unlikely to depend on which is meant.) Known: if $r$ is even and $k$ is even, Petersen's 2-factor theorem gives $\\delta_k(r)=0$. The paper shows $\\delta_2(r)=1/(r^2-3)$ for odd $r$, and $\\delta_k(r)\\ge 1/(r^2-3)$ for every even $k$ and odd $r$, using a tree of degree-$r$ vertices with gadgets $L_r$ (an $(r+2)$-vertex graph) attached at the leaves. Its general upper bound is $\\delta_k(r)=O(k/\\sqrt r)$, and for fixed even $k$ it claims $O_k(\\log r/r)$.\n\nConjecture: for every fixed even integer $k\\ge4$, $\\delta_k(r)=\\Theta_k(r^{-2})$ as $r\\to\\infty$ through odd integers. Since the lower bound is already known, this amounts to the upper bound: there is $C_k$ such that every $r$-regular graph with $r$ odd and large has a $k$-regular subgraph covering at least $(1-C_k r^{-2})|V(G)|$ vertices.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 216051 (open, 2026-12-06): Review: opg-nearly-spanning-regular-subgraphs — already proved in arXiv:2609.19777 (Thm 2.1, Sept 2026)",
+"tomato414941/truth-mines PR 750 (merged, 2026-12-17): Prove reversible-automaton capacity equals Shannon capacity for all finite simple graphs",
+"tomato414941/truth-mines PR 771 (merged, 2026-12-17): Prove harmonic and logarithmic reset bounds for regular automata",
+"tomato414941/truth-mines PR 979 (merged, 2026-12-21): Refute Dawar–Pago–Seppelt Conjecture 11 / 7.7 on logical vertex cover and subgraph polynomials",
+"tomato414941/truth-mines PR 695 (merged, 2026-12-16): Determine the sharp mean-based reconstruction exponent for ordered graphs",
+"tomato414941/truth-mines PR 570 (merged, 2026-12-16): Disprove an additive bound for ample completions of partial cubes"
+]
+},
+{
+"id": "2609.19777-02",
+"arxiv": "2609.19777",
+"date": "2026-09-17",
+"subject": "math.CO",
+"paper": "Nearly Spanning Regular Subgraphs",
+"label": "conj:odd",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and an integer $k\\ge 1$, let $f_k(G)$ be the maximum number of vertices of a $k$-regular subgraph of $G$ (0 if there is none). For integers $1\\le k\\le r$, define\n$$\\delta_k(r)=\\sup\\Big\\{1-\\frac{f_k(G)}{|V(G)|}\\;:\\; G \\text{ an } r\\text{-regular graph}\\Big\\},$$\ni.e. the worst-case fraction of vertices that a largest $k$-regular subgraph of an $r$-regular graph must miss. (The excerpt does not restate the definition of $\\delta_k(r)$; this reading as a supremum over all $r$-regular graphs of every order is the one consistent with the lower bound the paper derives from a single fixed graph $G_1$. A $\\limsup_{n\\to\\infty}$ variant would be a different quantity; this is flagged as an ambiguity.)\n\nConjecture. For every fixed odd integer $k\\ge 3$ there are constants $c_k,C_k>0$ such that $c_k/r\\le\\delta_k(r)\\le C_k/r$ for all sufficiently large $r$ (both parities of $r$).\n\nKnown context: the lower bound $\\delta_k(r)=\\Omega_k(1/r)$ is essentially known. For odd $r$ the paper's construction gives $\\delta_k(r)\\ge (r-k)/(r+1)^2$. For even $r$, $K_{r+1}$ has an odd number of vertices, so it cannot have a spanning odd-regular subgraph, which gives $\\delta_k(r)\\ge 1/(r+1)$. The open part is the upper bound $\\delta_k(r)=O_k(1/r)$. The paper proves only $O(k/\\sqrt r)$ and sketches $O(\\sqrt{k/r})$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 216051 (open, 2026-12-06): Review: opg-nearly-spanning-regular-subgraphs — already proved in arXiv:2609.19777 (Thm 2.1, Sept 2026)",
+"tomato414941/truth-mines PR 750 (merged, 2026-12-17): Prove reversible-automaton capacity equals Shannon capacity for all finite simple graphs",
+"tomato414941/truth-mines PR 771 (merged, 2026-12-17): Prove harmonic and logarithmic reset bounds for regular automata",
+"tomato414941/truth-mines PR 979 (merged, 2026-12-21): Refute Dawar–Pago–Seppelt Conjecture 11 / 7.7 on logical vertex cover and subgraph polynomials",
+"tomato414941/truth-mines PR 695 (merged, 2026-12-16): Determine the sharp mean-based reconstruction exponent for ordered graphs",
+"tomato414941/truth-mines PR 570 (merged, 2026-12-16): Disprove an additive bound for ample completions of partial cubes"
+]
+},
+{
+"id": "2609.18476-02",
+"arxiv": "2609.18476",
+"date": "2026-09-16",
+"subject": "math.CO",
+"paper": "Finite and infinite barrycades",
+"label": null,
+"posed_by": null,
+"statement": "**Construction (greedy $\\mathbb{N}$-quasi-barrycade $B_\\varrho$).** Rows $\\varrho_1,\\varrho_2,\\dots$ are infinite sequences of distinct positive integers. They are built one after another, and each row is built term by term. Let $S_{<r}$ be the set of all prefix sums $\\varrho_j(1)+\\dots+\\varrho_j(k)$, for $j<r$ and $k\\ge1$. Suppose a prefix $\\varrho_r(1),\\dots,\\varrho_r(k-1)$ has been built, with sum $s$. Then $\\varrho_r(k)$ is the smallest positive integer $x$ that does not already appear in the prefix and satisfies $s+x\\notin S_{<r}$. (This rule is reconstructed from the data in the paper. The defining proof of the earlier theorem is not in the excerpt. The rule reproduces the listed rows exactly: $\\varrho_1=(1,2,3,\\dots)$, $\\varrho_2=(2,3,4,\\dots)$, $\\varrho_3=(4,3,1,5,6,\\dots)$, $\\varrho_4=(11,1,4,2,5,6,3,7,8,9,12,\\dots)$.) Such an $x$ always exists, because $S_{<r}\\cap[1,M]$ is finite for every $M$. The prefix sums of different rows are therefore pairwise distinct. Note that $\\varrho_r(1)=\\min(\\mathbb{N}\\setminus S_{<r})$.\n\n**Conjecture.**\n(1) For every $r\\ge2$ there is a unique positive integer $N_r$ with $\\mathbb{N}\\setminus\\{\\varrho_r(k):k\\ge1\\}=\\{N_r\\}$. That is, every row except the first omits exactly one positive integer.\n(2) Define A399907$(i)=N_i$ (the omitted number of row $i$; the data give $N_2=1$, $N_3=2$, $N_4=10$, $N_5=16,\\dots$) and A399908$(i)=\\varrho_i(1)$ (values $1,2,4,11,17,30,\\dots$). Then A399908$(i)=$A399907$(i)+1$, i.e. $N_i=\\varrho_i(1)-1$.\n\n**Range ambiguity.** The paper's statement says \"for every $i\\ge3$\". But at $i=3$ we have $\\varrho_3(1)=4$ and $N_3=2$, so the identity fails. The surrounding text says the relation was observed \"for every $i\\ge4$\", so the intended range is presumably $i\\ge4$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate",
+"the-omega-institute/trureturing PR 8953 (merged, 2026-09-20): formalize: deposit DebskiBarrycadeOmittedElementRefutation (arXiv:2609.18476 Conjecture 2 (2) fails at i = 3)",
+"the-omega-institute/trureturing issue 8675 (closed, 2026-09-18): 预登记(第一档):反驳 Dębski–Grytczuk–Naroski–Pawlik–Przybyło–Śleszyńska-Nowak Conjecture 2 (2) 于印刷边界 i=3——ϱ₃=(4,3,1,5,6,…) 遗漏 2,A2(3)=4≠A1(3)+1=3(arXiv:2609.18476v1 §3.1"
+]
+},
+{
+"id": "2609.18476-03",
+"arxiv": "2609.18476",
+"date": "2026-09-16",
+"subject": "math.CO",
+"paper": "Finite and infinite barrycades",
+"label": null,
+"posed_by": null,
+"statement": "**Definitions.** An $\\mathbb N$-barrycade is a family of permutations of $\\mathbb N=\\{1,2,3,\\dots\\}$, called rows, such that no positive integer is a prefix (partial) sum of two different rows.\n\nThe *grasshopper* $\\mathbb N$-barrycade $B_\\psi=\\{\\psi_1,\\psi_2,\\dots\\}$ is built one row at a time. The rule below is reconstructed from the paper's proof sketch and from the listed data; the paper's Algorithm \\ref{alpsi} itself is not reproduced in the excerpt. Let $S_{<i}$ be the set of all partial sums of $\\psi_1,\\dots,\\psi_{i-1}$.\n\n- **Start of row $\\psi_i$.** The first term $K'$ is the least positive integer $K'\\ne 1$ with $K'\\notin S_{<i}$ and $K'+1\\notin S_{<i}$. The row begins $(K',1)$.\n- **Extension step.** Let $P$ be the current prefix, with sum $s_P$. Let $K$ be the least positive integer not yet used in $P$. Let $K'$ be the least unused integer with $K'\\ne K$ such that $s_P+K'\\notin S_{<i}$ and $s_P+K'+K\\notin S_{<i}$. Append $K',K$ in that order.\n\nThe paper shows that such a $K'$ always exists, so each row is a permutation of $\\mathbb N$ and the rows have pairwise disjoint sets of partial sums. This reconstruction reproduces the published rows:\n- $\\psi_1=(2,1,4,3,6,5,\\dots)$\n- $\\psi_2=(4,1,6,2,7,3,9,5,\\dots)$\n- $\\psi_3=(8,1,3,2,10,\\dots)$\n- $\\psi_4=(17,1,7,2,\\dots)$\n\nThe first terms are $a_i=\\psi_i(1)$ (OEIS A399897): $2,4,8,17,30,44,75,\\dots$. This sequence is strictly increasing.\n\nLet A399898 be the set of positive integers that are not a partial sum of any row of $B_\\psi$. It begins $1,6,15,19,22,26,33,41,54,\\dots$. Since $a_i$ is increasing, an integer $x$ is missed exactly when the rows $\\psi_1,\\dots,\\psi_j$ with $a_j\\le x<a_{j+1}$ do not cover it.\n\n**Conjecture.** The set A399898 is infinite. That is, infinitely many positive integers are not partial sums of any row $\\psi_i$ of $B_\\psi$.\n\n(Ambiguity note: the exact tie-breaking rules of the paper's algorithm for $B_\\psi$ are not shown in the excerpt. The rule above is the natural reading of the proof and matches all printed data.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate",
+"the-omega-institute/trureturing PR 8953 (merged, 2026-09-20): formalize: deposit DebskiBarrycadeOmittedElementRefutation (arXiv:2609.18476 Conjecture 2 (2) fails at i = 3)",
+"the-omega-institute/trureturing issue 8675 (closed, 2026-09-18): 预登记(第一档):反驳 Dębski–Grytczuk–Naroski–Pawlik–Przybyło–Śleszyńska-Nowak Conjecture 2 (2) 于印刷边界 i=3——ϱ₃=(4,3,1,5,6,…) 遗漏 2,A2(3)=4≠A1(3)+1=3(arXiv:2609.18476v1 §3.1"
+]
+},
+{
+"id": "2609.18476-04",
+"arxiv": "2609.18476",
+"date": "2026-09-16",
+"subject": "math.CO",
+"paper": "Finite and infinite barrycades",
+"label": null,
+"posed_by": null,
+"statement": "An $\\mathbb{N}$-barrycade is a (possibly infinite) family of permutations $\\psi_1,\\psi_2,\\dots$ of $\\mathbb{N}=\\{1,2,\\dots\\}$ such that all prefix sums $\\psi_i(1)+\\dots+\\psi_i(k)$ ($i\\ge1$, $k\\ge1$) are pairwise distinct, both within a row and across rows. Let $P_{r}$ be the set of all prefix sums of rows $\\psi_1,\\dots,\\psi_r$. The greedy grasshopper $\\mathbb{N}$-barrycade $G_\\psi=\\{\\psi_1,\\psi_2,\\dots\\}$ is built row by row by a deterministic algorithm (Algorithm \"alGpsi\" in the paper): each row starts with a first term determined by the \"first available free position\" rule relative to $P_{r-1}$, and is then continued greedily, appending the smallest unused number when admissible and otherwise doing a \"grasshopper jump\" (appending some $K'\\ne K$ followed by the smallest unused $K$), so that every row is a permutation of $\\mathbb{N}$. The first rows are $\\psi_1=(1,2,3,4,\\dots)$, $\\psi_2=(4,1,2,6,3,8,5,10,7,12,9,\\dots)$, $\\psi_3=(8,1,2,3,4,5,9,6,11,7,13,10,\\dots)$, $\\psi_4=(19,1,2,3,5,4,6,7,10,8,9,11,\\dots)$; the first terms of the rows form OEIS A399902: $1,4,8,19,26,42,51,72,102,\\dots$. Let A399903 be the increasing sequence of positive integers that are never a prefix sum of any row of $G_\\psi$; it begins $2,12,17,35,37,62,77,84,90,93,100,113,118,129,151,\\dots$.\nConjecture: A399903 is infinite, i.e. infinitely many positive integers are never covered as prefix sums by $G_\\psi$.\nNote on ambiguity: the precise rules of the algorithm (in particular the exact choice of the first term of each row, since e.g. 2 is the smallest uncovered number after row 1 yet row 2 starts with 4, and the exact grasshopper-jump rule) are given in the paper's Algorithm alGpsi, which is not included in the excerpt; the statement is only pinned down by reference to that algorithm and the listed initial data.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"thatnealpatel/proofs issue 96 (open, 2026-10-13): A399907: review prior art for the infinite fifth-row certificate",
+"the-omega-institute/trureturing PR 8953 (merged, 2026-09-20): formalize: deposit DebskiBarrycadeOmittedElementRefutation (arXiv:2609.18476 Conjecture 2 (2) fails at i = 3)",
+"the-omega-institute/trureturing issue 8675 (closed, 2026-09-18): 预登记(第一档):反驳 Dębski–Grytczuk–Naroski–Pawlik–Przybyło–Śleszyńska-Nowak Conjecture 2 (2) 于印刷边界 i=3——ϱ₃=(4,3,1,5,6,…) 遗漏 2,A2(3)=4≠A1(3)+1=3(arXiv:2609.18476v1 §3.1"
+]
+},
+{
+"id": "2609.15946-02",
+"arxiv": "2609.15946",
+"date": "2026-09-14",
+"subject": "math.CO",
+"paper": "Augmented singular cohomology, uniform matroids, and real-rootedness",
+"label": null,
+"posed_by": null,
+"statement": "Let $M$ be a loopless matroid of rank $r$ on $[n]$ with lattice of flats $\\mathcal L(M)$. Let $\\underline{\\Sigma}_M$ be the (fine-subdivision) Bergman fan of $M$ in $\\mathbb R^n/\\mathbb R\\mathbf 1$. Its rays are $e_F$ for the nonempty proper flats $F$, and its cones correspond to chains of such flats. Let $\\mathbb Q[\\underline{\\Sigma}_M]$ be its Stanley–Reisner (face) ring. This is $\\mathbb Q[x_F : \\emptyset\\neq F\\subsetneq [n] \\text{ flat}]$ modulo the ideal generated by $x_Fx_G$ for incomparable $F,G$. Grade it with $\\deg x_F=1$; this is half the cohomological degree. Let $\\theta_1,\\dots,\\theta_{n-1}$ be the linear forms coming from the linear functions on $\\mathbb R^n/\\mathbb R\\mathbf 1$, for example $\\theta_k=\\sum_{F\\ni k}x_F-\\sum_{F\\ni n}x_F$. Let $K=K(\\mathbb Q[\\underline{\\Sigma}_M])$ be the Koszul complex of $\\mathbb Q[\\underline{\\Sigma}_M]$ with respect to $\\theta_1,\\dots,\\theta_{n-1}$, with the Koszul generators in homological degree 1 and internal degree 1. Its homology $H_i(K)_j$ is bigraded, and $H_0(K)$ is the Chow ring $\\underline{A}(M)$. One has $\\mathrm{Gr}^W_{2j}H^{2j-i}(X_{\\underline{\\Sigma}_M})\\cong H_i(K)_j$. Define the refined Hodge–Poincaré polynomials\n$$\\underline{\\mathsf H}^i_M(x)=\\sum_j \\dim_{\\mathbb Q} H_i(K)_j\\, x^{j-i},\\qquad 0\\le i\\le n-r.$$\nFor $i=0$ this is the Chow polynomial of $M$.\n\n**Conjecture (Binder–Vecchi).** For every loopless matroid $M$ of rank $r$ on $[n]$ and every $0\\le i\\le n-r$, the polynomial $\\underline{\\mathsf H}^i_M(x)$ has only real zeros.\n\nNotes. The paper proves the case $M=U_{r,n}$. The case $i=0$ is the open Ferroni–Schröter conjecture that Chow polynomials of matroids are real-rooted. The precise choice of linear forms and grading normalisation should be checked against Binder's earlier paper \"Singular cohomology of uniform matroids\". Any basis of the linear forms gives the same Koszul homology.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26298 (open, 2026-11-04): Research unit180: augmented Chow real-rootedness — incomplete qualification",
+"the-omega-institute/trureturing issue 26299 (open, 2026-11-04): Preregister research unit181: augmented Chow clause and direct TN-poset coverage",
+"PerAlexandersson/RealRooted issue 1395 (closed, 2026-10-10): [open problem] Refined Hodge–Poincaré polynomials of loopless matroids",
+"PerAlexandersson/RealRooted issue 1263 (closed, 2026-10-09): [theory][P2] Athanasiadis's Eulerian transformation on the magic cone, and the weighted deco transform",
+"the-omega-institute/trureturing issue 14658 (closed, 2026-10-09): Preregister: refute Hoster–Stump Conjecture 1.5 (arXiv:2508.15538) — two tetrahedra sharing a vertex have a non-real-rooted Chow polynomial (family q ≥ 2)"
+]
+},
+{
+"id": "2609.07728-01",
+"arxiv": "2609.07728",
+"date": "2026-09-07",
+"subject": "math.CO",
+"paper": "The Loopy Polynomial: from Tutte's Universal $V$-Function to Bizonotopal Geometry",
+"label": "conj:L-XB-equivalence",
+"posed_by": "Equivalence conjecture",
+"statement": "All graphs are finite. A graph $G=(V,E)$ with $n=|V|$, $m=|E|$; *simple* means no loops and no multiple edges.\n\n**Loopy polynomial.** Fix a total order on $E$. For a spanning forest $F\\subseteq E$ of a loopless graph $G$ and a tree component $T$ of $F$ (single vertices count as components), let $\\mathrm{ext}_F(T)$ be the number of edges $e\\in E\\setminus F$ with both ends in $V(T)$ that are externally active, i.e. $e$ is the smallest edge of the unique cycle in $F\\cup\\{e\\}$. Then (reconstructed from the paper's forest expansion and the specialization $u_{s,r}\\mapsto t^{-(s-1+r)}x_{s-1+r}$)\n$$\\widehat{\\mathcal L}_G(\\mathbf u)=\\sum_{F}\\ \\prod_{T\\in\\mathrm{comp}(F)} u_{|V(T)|,\\ \\mathrm{ext}_F(T)},\\qquad \\mathcal L_G(t,\\mathbf x)=t^{m}\\,\\widehat{\\mathcal L}_G\\big|_{u_{s,r}=t^{-(s-1+r)}x_{s-1+r}},$$\nwith the sum over all spanning forests $F$ of $G$. Equivalently, $\\mathcal L_G$ is defined by deletion–\"loopy contraction\": for a non-loop edge $e$, $\\mathcal L_G=t\\,\\mathcal L_{G\\setminus e}+\\mathcal L_{G/\\!\\!/e}$, where $G/\\!\\!/e$ contracts $e$ but keeps it as a loop at the merged vertex; a graph whose edges are all loops, with $\\ell(v)$ loops at $v$, gets $\\prod_v x_{\\ell(v)}$. The result is independent of the edge order. (Ambiguity: the exact normalization, e.g. whether $x_0$ is a separate variable or is set to 1, and the exact role of $t$, are reconstructed; they do not affect which graphs share the invariant once $n,m$ are fixed.)\n\n**U-polynomial** (Noble–Welsh): $U_G(\\mathbf z,y)=\\sum_{A\\subseteq E}(y-1)^{|A|-n+k(A)}\\prod_{i=1}^{k(A)} z_{n_i(A)}$, where $k(A)$ is the number of components of $(V,A)$ and $n_i(A)$ are their sizes. **$\\eta_G$** is Sarmiento's polychromate and **$\\mathsf{XB}_G$** is Stanley's Tutte symmetric function (Stanley's chromatic symmetric function generalization $\\mathsf{XB}_G(q;\\mathbf w)=\\sum_{\\kappa:V\\to\\mathbb P}(1+q)^{\\#\\text{monochromatic edges}}\\prod_v w_{\\kappa(v)}$). It is classically known that $U_G=U_H \\iff \\eta_G=\\eta_H\\iff \\mathsf{XB}_G=\\mathsf{XB}_H$.\n\n**Conjecture (Kirillov–Nenashev–Shapiro–Vaintrob).** For all simple graphs $G,H$: $\\ \\mathcal L_G=\\mathcal L_H \\iff U_G=U_H$ (and hence $\\iff\\eta_G=\\eta_H\\iff\\mathsf{XB}_G=\\mathsf{XB}_H$).\n\nThe authors verified it for all simple graphs with at most 11 vertices. It fails for graphs with loops and for loopless multigraphs (5-vertex examples).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 236877 (open, 2026-12-09): Review: arxiv-2609.07728 — Conjecture 8.1 already disproved in Lean 4 on Nov 28, 2026 before PR #54344",
+"lefttosolve2/open-math-agents PR 226319 (closed, 2026-12-08): Disprove arxiv-2609.07728",
+"lefttosolve2/open-math-agents PR 54344 (merged, 2026-11-29): arxiv-2609.07728",
+"lefttosolve2/open-math-agents PR 140835 (merged, 2026-11-30): arxiv-2609.07728.R1",
+"the-omega-institute/trureturing PR 9094 (merged, 2026-09-20): screen(openproblem): record why Erdős #272's next case is not taken",
+"the-omega-institute/trureturing PR 8604 (merged, 2026-09-18): formalize: deposit LoopyGeneralizedDegree (arXiv:2609.07728v1 Problem 11.3 is answered no)"
+]
+}
+]

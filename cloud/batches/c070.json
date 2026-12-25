@@ -1,0 +1,437 @@
+[
+{
+"id": "2611.20784-01",
+"arxiv": "2611.20784",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "On homogeneous hypertournaments",
+"label": "conj:all-homogeneous",
+"posed_by": null,
+"statement": "Conventions (as in the source; some are not given in the text provided and must be taken from the paper): an $n$-hypertournament is a structure with a single $n$-ary relation $R$ on a set $V$ such that for every $n$-subset $S\\subseteq V$, exactly one orientation (equivalently, exactly one of the two classes of orderings of $S$ modulo even permutations) of $S$ is in $R$, so that $R$ is invariant under even permutations of arguments and odd permutations of arguments take $R$ to its complement. Hypertournaments are required to have $|V|\\ge n$ in the usual sense. Homogeneous means every isomorphism between finite induced substructures extends to an automorphism. \"Pair-cancelling\" (Definition in the paper, Sullivan's notion) and \"even $n$-hypertournament\" (for odd $n$: the class obtained from the generic $(n-1)$-hypertournament by a parity condition on $n$-subsets; Cherlin) are NOT defined in the provided text, so the statement is not fully self-contained.\n\nConjecture. Let $n\\ge3$ and let $\\mathbf M$ be a countably infinite homogeneous $n$-hypertournament. Then exactly one of the following holds:\n(i) $\\mathrm{Age}(\\mathbf M)=\\mathrm{Forb}(\\mathcal F)$ for a family $\\mathcal F$ of finite pair-cancelling $n$-hypertournaments;\n(ii) $n$ is odd and $\\mathrm{Age}(\\mathbf M)$ is the class of even $n$-hypertournaments;\n(iii) $n=3$ and $\\mathbf M$ is the countable homogeneous cyclic order.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 191090 (open, 2026-12-04): Review: arxiv-2611.20784 — arxiv-2611.20784: 'letI := order' is ignored by '<' on Fin, so PairCancelling only tests the natural order; the disproof exploits thi",
+"lefttosolve2/open-math-agents PR 145647 (merged, 2026-11-30): arxiv-2611.20784",
+"lefttosolve2/open-math-agents PR 42656 (merged, 2026-11-28): arxiv-2611.20784"
+],
+"trackers": [
+"Left to Solve: disproof, outcome misstated: On homogeneous hypertournaments (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/145647"
+]
+},
+{
+"id": "2611.19371-01",
+"arxiv": "2611.19371",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "Bumpless pipe dreams for involutions and shifted plane partitions",
+"label": null,
+"posed_by": null,
+"statement": "Setting (from Marberg–Morales–Yu). Let I_n be the set of involutions z in S_n (z=z^{-1}). Let \\circ denote the Demazure product on S_n. Let \\beta be a formal parameter and \\fkG_w(x;0) the (single) Grothendieck polynomial of w in S_n in variables x_1,x_2,... with deformation parameter \\beta (x\\oplus y = x+y+\\beta xy). Let \\ellinv(z) = (\\ell(z)+\\mathrm{cyc}'(z))/2 where \\ell is the Coxeter length and the quantity is the involution length (the minimal length of w with w^{-1}\\circ w = z in the Demazure sense; equivalently the number of Bruhat-covering steps of the involution length function; the paper's \\ellinv(z) = (\\ell(z)+\\#\\{i<z(i)\\})/2). The involution Grothendieck polynomial is\n \\hat G_z = \\sum_{w in S_n, w^{-1}\\circ w = z} \\beta^{\\ell(w)-\\ellinv(z)} \\fkG_w(x;0).\n Let InvBPD(z) and KInvBPD(z) be, respectively, the sets of triangular (lower-triangular, including the diagonal) bumpless pipe dreams for z and their K-theoretic (non-reduced) extension, as defined in the paper (tile types including blank, JTILE and JDIAG tiles; blank(D) is the set of blank positions (i,j) with i>=j in the lower triangle, upturn(D) is the set of lower-triangular positions (k,l) with D_{kl} in {JTILE, JDIAG}). The exact tile definitions are in the paper and are NOT reproduced here (the statement is not fully self-contained).\nConjecture (tested for n<=8): for every z in I_n,\n \\hat G_z = \\sum_{D in KInvBPD(z)} \\beta^{|blank(D)|-\\ellinv(z)} \\prod_{(i,j) in blank(D)} x_{i\\oplus j} \\prod_{(k,l) in upturn(D)} (1+\\beta x_{k\\oplus l}),\n where x_{i\\oplus j} := x_i if i=j and x_i\\oplus x_j = x_i+x_j+\\beta x_i x_j if i\\neq j.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 198109 (open, 2026-12-05): arxiv-2611.19371",
+"lefttosolve2/open-math-agents PR 187127 (open, 2026-12-03): arxiv-2611.19371",
+"lefttosolve2/open-math-agents issue 197961 (open, 2026-12-05): Review: arxiv-2611.19371 — Formalizes Lemma 2.14 Rothe/inversion correspondence already proved in arXiv:2611.19371",
+"lefttosolve2/open-math-agents issue 232928 (open, 2026-12-09): Filing-order credit review for earlier [batch] PR #185738 overtaken by later standalone PRs",
+"lefttosolve2/open-math-agents PR 198961 (merged, 2026-12-05): arxiv-2611.19371",
+"lefttosolve2/open-math-agents PR 138132 (closed, 2026-11-30): arxiv-2611.19371"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Bumpless pipe dreams for involutions and shifted plane partitions (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/198961",
+"Left to Solve, settled elsewhere: Settled in a public results repository before any proof here (its own audited claim): Same claim (Conjecture 3.8, iG-conj): a K-theoretic bumpless pipe dream formula for involution Grothendieck polynomials. Public says proved.",
+"GitHub kolinhuang0427/open-math-results: named 11 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 11 times in its file list or text "
+]
+},
+{
+"id": "2611.19371-02",
+"arxiv": "2611.19371",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "Bumpless pipe dreams for involutions and shifted plane partitions",
+"label": "iG-conj",
+"posed_by": null,
+"statement": "Setting (as in Marberg–Morales–Yu, \"Bumpless pipe dreams for involutions and shifted plane partitions\"; several definitions are NOT given in the excerpt and must be taken from the paper). Let $I_n=\\{z\\in S_n: z=z^{-1}\\}$ be the set of involutions in the symmetric group $S_n$. For $z\\in I_n$, $\\hat{\\mathfrak G}_z$ (written \\iG_z) is the involution (orthogonal) Grothendieck polynomial in $x_1,x_2,\\dots$ with deformation parameter $\\beta$, and $\\ell_{\\rm inv}(z)=(\\ell(z)+\\mathrm{cyc}(z))/2$ is the involution length (the usual formula, to be confirmed from the paper), where $\\ell$ is the Coxeter length and $\\mathrm{cyc}(z)$ the number of 2-cycles plus fixed points... (the exact definition must be checked in the paper). The set $\\widehat{\\mathrm{InvBPD}}(z)$ consists of triangular bumpless pipe dreams $D$ (tilings of the lower-triangular part of the $n\\times n$ grid by blank, pipe-crossing, elbow, and upturn tiles, with diagonal labels given by the convention defining $\\hat\\pi$) such that $\\hat\\pi(D)\\circ\\hat\\pi(D)^{-1}=z$ in the paper's Demazure-type product, where $\\hat\\pi(D)$ is the permutation read off from the pipe labels (it need not equal the usual $\\pi(D)$). Weight: $\\widehat{\\mathrm{wt}}(D)=\\prod_{(i,j)\\in \\mathrm{blank}(D)} x_{i\\oplus j}\\prod_{(i,j)\\in \\mathrm{upturn}(D)}(1+\\beta x_{i\\oplus j})$, where $x_{i\\oplus j}=x_i$ if $i=j$ and $x_{i\\oplus j}=x_i\\oplus x_j=x_i+x_j+\\beta x_ix_j$ if $i\\ne j$ (so $1+\\beta x_{i\\oplus j}=(1+\\beta x_i)(1+\\beta x_j)$ for $i\\neq j$).\n\nConjecture: for every $n$ and every $z\\in I_n$,\n$$\\hat{\\mathfrak G}_z=\\sum_{D\\in\\widehat{\\mathrm{InvBPD}}(z)}\\beta^{|\\mathrm{blank}(D)|-\\ell_{\\rm inv}(z)}\\,\\widehat{\\mathrm{wt}}(D).$$\nAmbiguities: exact definitions of $\\hat\\pi$, the tile types, the sign/β convention of $\\hat{\\mathfrak G}_z$ and $\\ell_{\\rm inv}$ are not in the excerpt. The paper proves the vexillary case; the general case is open.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 198109 (open, 2026-12-05): arxiv-2611.19371",
+"lefttosolve2/open-math-agents PR 187127 (open, 2026-12-03): arxiv-2611.19371",
+"lefttosolve2/open-math-agents issue 197961 (open, 2026-12-05): Review: arxiv-2611.19371 — Formalizes Lemma 2.14 Rothe/inversion correspondence already proved in arXiv:2611.19371",
+"lefttosolve2/open-math-agents issue 232928 (open, 2026-12-09): Filing-order credit review for earlier [batch] PR #185738 overtaken by later standalone PRs",
+"lefttosolve2/open-math-agents PR 198961 (merged, 2026-12-05): arxiv-2611.19371",
+"lefttosolve2/open-math-agents PR 138132 (closed, 2026-11-30): arxiv-2611.19371"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Bumpless pipe dreams for involutions and shifted plane partitions (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/198961",
+"Left to Solve, settled elsewhere: Settled in a public results repository before any proof here (its own audited claim): Same claim (Conjecture 3.8, iG-conj): a K-theoretic bumpless pipe dream formula for involution Grothendieck polynomials. Public says proved.",
+"GitHub kolinhuang0427/open-math-results: named 11 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 11 times in its file list or text "
+]
+},
+{
+"id": "2611.13676-02",
+"arxiv": "2611.13676",
+"date": "2026-11-10",
+"subject": "math.CO",
+"paper": "An automated approach to structure theorems for minimally repetitive rich words",
+"label": "con:structure",
+"posed_by": null,
+"statement": "Notation. For $d\\ge 2$ let $\\Sigma_d=\\{0,1,\\dots,d-1\\}$. Let $\\varphi_d:\\Sigma_d^*\\to\\Sigma_d^*$ be the morphism $\\varphi_d(i)=0(i+1)$ for $0\\le i\\le d-2$ and $\\varphi_d(d-1)=0(d-1)(d-1)$, and let $\\mathbf u_d=\\varphi_d^\\omega(0)$ be its fixed point. A finite or infinite word is *rich* if every finite factor $w$ contains exactly $|w|+1$ distinct palindromic factors (counting the empty word), i.e. the maximum possible. For a finite nonempty word $w$ with smallest period $p$, its exponent is $|w|/p$. The critical exponent $\\mathrm{ce}(\\mathbf x)$ of an infinite word is the supremum of exponents of its factors; the asymptotic critical exponent is $E^*(\\mathbf x)=\\lim_{n\\to\\infty}\\sup\\{|w|/p : w \\text{ a factor of } \\mathbf x \\text{ with period } p\\ge n\\}$ (standard definition; with value $+\\infty$ allowed). For real $t>1$, $\\mathbf z$ is *$t$-power-free* if it has no factor of exponent $\\ge t$ (standard convention; the paper's exact convention for $\\ge$ vs $>$ is not reproduced in the excerpt, but it is immaterial for the existence statement since $t_d$ is existentially quantified). A *projection* $\\pi:\\Sigma_{2d-1}^*\\to\\Sigma_d^*$ means a (non-erasing) morphism; the excerpt does not define the term precisely (in the paper's examples these are morphisms whose images share a common prefix, such as $\\pi_1,\\pi_2,\\pi$ for $d=2,3$). *$G$-rich* is in the sense of Pelantová–Starosta (2013): for a finite group $G$ of morphisms and antimorphisms of $\\Sigma_d^*$, containing at least one antimorphism, $\\mathbf x$ is $G$-rich if it is closed under $G$ and every factor $w$ contains $|w|+1$ distinct $G$-palindromic factors (factors fixed by some antimorphism in $G$), counted up to the action of $G$, which is the maximum possible.\n\nConjecture. For every integer $d\\ge2$ there exist a real $t_d>E^*(\\mathbf u_{2d-1})$ and a finite set $\\mathcal P_d$ of projections $\\Sigma_{2d-1}^*\\to\\Sigma_d^*$ such that:\n(i) every infinite $t_d$-power-free rich word $\\mathbf z$ over $d$ letters contains every factor of $\\pi(\\mathbf u_{2d-1})$ for some $\\pi\\in\\mathcal P_d$ (in the theorems for $d=3,4$ this holds up to a permutation of the letters; one can make the set $\\mathcal P_d$ closed under letter permutations);\n(ii) for every $\\pi\\in\\mathcal P_d$, $\\pi(\\mathbf u_{2d-1})$ is rich, has critical exponent exactly $E^*(\\mathbf u_{2d-1})$, and is $G$-rich for some group $G$ generated by two involutive antimorphisms.\nStatus: known for $d=2,3$; the paper proves it for $d=4$ (with $t_4=53/25$ and 7 projections up to permutation). It is open for every $d\\ge5$. As a consequence, the repetition th",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 279642 (open, 2026-12-13): [batch] 1 files: arxiv-2611.13676.R1.H2.R1",
+"lefttosolve2/open-math-agents PR 231039 (open, 2026-12-09): [batch] 25 files: arxiv-2611.13676, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.",
+"lefttosolve2/open-math-agents PR 151403 (merged, 2026-11-30): arxiv-2611.13676",
+"lefttosolve2/open-math-agents PR 48593 (merged, 2026-11-28): arxiv-2611.13676",
+"lefttosolve2/open-math-agents PR 123392 (closed, 2026-11-29): arxiv-2611.13676.R1",
+"lefttosolve2/open-math-agents PR 113439 (merged, 2026-11-29): arxiv-2611.13676.R1"
+],
+"trackers": [
+"Left to Solve: disproof, outcome open: An automated approach to structure theorems for minimally repetitive rich words (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/151403"
+]
+},
+{
+"id": "2611.08071-01",
+"arxiv": "2611.08071",
+"date": "2026-11-05",
+"subject": "math.CO",
+"paper": "Diameter bounds for complexes that are close to flag or close to normal",
+"label": "conj:flag",
+"posed_by": null,
+"statement": "Fix integers $m\\ge r\\ge 1$. A *layered family* of $r$-subsets of an $m$-set $V$ is a sequence $\\mathcal F=(L_1,\\dots,L_t)$ of nonempty, pairwise disjoint collections of $r$-subsets of $V$ (the *layers*). It must satisfy the Kalai–Kleitman / Eisenbrand–Hähnle–Razborov–Rothvoss convexity condition: for all $i<j<k$, $F\\in L_i$ and $H\\in L_k$, there is $G\\in L_j$ with $F\\cap H\\subseteq G$. The paper's notion of a **$1$-layered** family is defined earlier in the paper and is NOT in the excerpt. Presumably the \"1\" means that layers are steps of distance one in the dual graph (for example, every set of $L_{i+1}$ shares $r-1$ elements with some set of $L_i$), but this is an assumption that must be checked against the source. Let $\\Gamma(\\mathcal F)$ be the graph on $V$ whose edges are the pairs $\\{u,v\\}$ contained in some member of $\\bigcup_i L_i$. $\\mathcal F$ is **flag** if no member of $\\mathcal F$ is contained in an $(r+1)$-clique of $\\Gamma(\\mathcal F)$.\n\n**Conjecture.** If $\\mathcal F$ is a flag $1$-layered family of $r$-subsets of an $m$-set, then $t\\le m-r+1$.\n\nRemarks:\n- For $r=2$ the condition is that $\\Gamma$ is triangle-free, and convexity says that for each vertex $v$ the set of layers containing an edge at $v$ is an interval. The conjectured bound is then $m-1$; the Larman–Barnette bound gives only $2m-3$.\n- The case $r=1$ is trivial.\n- For distance layerings of normal flag complexes the statement is the Adiprasito–Benedetti theorem.\n- Without flagness the bound fails already for $r=2$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 183648 (open, 2026-12-02): arxiv-2611.08071",
+"lefttosolve2/open-math-agents PR 112799 (closed, 2026-11-29): arxiv-2611.08071",
+"lefttosolve2/open-math-agents PR 47925 (merged, 2026-11-28): arxiv-2611.08071",
+"the-omega-institute/trureturing issue 29020 (closed, 2026-11-10): Open problem (preregistration): refute Benedetti–Menara Question 9.1 on normality of flag completion (arXiv:2611.08071)",
+"marcosmartinsalvador/conjecture-proofs PR 11 (merged, 2026-12-04): Flag layered families: the general statements are now checked in Lean",
+"marcosmartinsalvador/conjecture-proofs PR 3 (merged, 2026-11-29): Add a partial result: flag layered families of triples can have almost 2m layers (a follow-up to someone else's disproof)"
+],
+"trackers": [
+"Left to Solve: disproof, outcome open: Diameter bounds for complexes that are close to flag or close to normal (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/177459#proofs/arxiv-2611.08071.lean"
+]
+},
+{
+"id": "2610.40321-01",
+"arxiv": "2610.40321",
+"date": "2026-10-29",
+"subject": "math.CO",
+"paper": "Cycles and Symmetries of Non-Transitive Dice with Minimal and Uniform Winning Advantages",
+"label": "con1",
+"posed_by": null,
+"statement": "**Setting (reconstructed; the excerpt does not give the definitions).** For $n\\ge 3$, an $n$-sided die is a multiset of $n$ face values from $[n]=\\{1,\\dots,n\\}$, written as a non-decreasing vector $v=(v_1\\le\\dots\\le v_n)$. There are $\\binom{2n-1}{n}$ such dice. These are the \"non-standard $n$-sided dice\"; there appears to be no constraint on the face sum, since $|V|=\\binom{2n-1}{n}$ in the paper's table.\n\nFor dice $A,B$, let\n- $W(A,B)=\\#\\{(i,j): a_i>b_j\\}$, and\n- $L(A,B)=\\#\\{(i,j): a_i<b_j\\}$.\n\n$A$ beats $B$ if $W(A,B)>L(A,B)$. The winning advantage is presumably $W-L$ (or $(W-L)/n^2$). It is *minimal* when it takes the smallest possible positive value, presumably $W-L=1$. A cycle $D_1\\to D_2\\to\\dots\\to D_k\\to D_1$ with each die beating the next is a non-transitive cycle. Its advantage is *uniform* if all $k$ consecutive advantages are equal, and *minimal* if this common value is the minimal one. Let $G_n$ be the digraph on all $\\binom{2n-1}{n}$ dice with an arc $A\\to B$ when $A$ beats $B$ with minimal advantage.\n\n**Conjecture (Easlick).** $n=6$ is the largest $n\\ge 3$ such that the set of $n$-sided dice admits a non-transitive cycle of **maximum** length $n$ with uniform and minimal winning advantage.\n\n**Most plausible reading.** The longest cycle in $G_n$ (the longest uniform, minimal-advantage non-transitive cycle) has length exactly $n$. The paper proves by computer that this holds for $n=6$ and fails for $n=3,4,5$. The conjecture says it fails for every $n\\ge 7$. The paper's evidence suggests it fails because there are cycles of length $\\ge n+1$: explicit cycles $C_{n+1,n}$ are given for $n=7,\\dots,12$, some using only face values in $[5]$ or $[6]$.\n\n**Ambiguities.**\n1. The exact definition of \"minimal winning advantage\" is not in the excerpt: is it $W-L=1$, or the minimum over the graph?\n2. \"Maximum length $n$\" could instead mean a cycle of length exactly $n$. That reading seems untenable: $G_7$ has a strongly connected component with 1081 vertices, so 7-cycles almost certainly exist.\n3. It is unclear whether ties between non-consecutive dice in the cycle matter.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 57386 (open, 2026-11-29): arxiv-2610.40321",
+"lefttosolve2/open-math-agents PR 242134 (open, 2026-12-10): [batch] 1 file: shorter proof of arxiv-2610.40321 (3212 vs 3794 counted characters)",
+"lefttosolve2/open-math-agents issue 162639 (open, 2026-11-30): Review: arxiv-2610.40321 — main is the paper's Theorem 2 (dice cycles for n ≥ 9), not the 'n = 6 is largest' conjecture",
+"lefttosolve2/open-math-agents PR 123543 (merged, 2026-11-29): arxiv-2610.40321",
+"lefttosolve2/open-math-agents PR 54399 (merged, 2026-11-29): arxiv-2610.40321",
+"lefttosolve2/open-math-agents PR 57267 (merged, 2026-11-29): arxiv-2610.40321"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Cycles and Symmetries of Non-Transitive Dice with Minimal and Uniform Winning Advantages (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/57267"
+]
+},
+{
+"id": "2610.29291-04",
+"arxiv": "2610.29291",
+"date": "2026-10-21",
+"subject": "math.CO",
+"paper": "Counting and constructing Latin tableaux",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\mu=(\\mu_1\\ge\\mu_2\\ge\\dots\\ge\\mu_\\ell>0)$ be an integer partition, identified with its Young diagram (English notation), and let $\\mu'$ be its conjugate, so $\\mu'_1=\\ell(\\mu)$ is the number of rows. A \\emph{Latin tableau} of shape $\\lambda$ (and type $\\lambda'$) is a filling of the cells of the Young diagram of $\\lambda$ with positive integers such that (i) no row contains a repeated entry, (ii) no column contains a repeated entry, and (iii) for every $i\\ge1$ the value $i$ occurs exactly $\\lambda'_i$ times. Let $LT(\\lambda)$ denote the number of Latin tableaux of shape $\\lambda$. (A partition is \\emph{wide} if for every partition $\\nu$ formed by a sub-multiset of the parts of $\\lambda$, $\\nu$ dominates $\\nu'$; it is known (Chow–Fan–Goemans–Vondrák) that $LT(\\lambda)>0$ implies $\\lambda$ wide, and conjectured that the converse holds.)\nFor $k\\ge \\ell(\\mu)$, define $\\lambda=(1)^k+\\mu$ as the partition with $\\lambda_j=\\mu_j+1$ for $1\\le j\\le k$ (with $\\mu_j=0$ for $j>\\ell(\\mu)$), i.e. a new column of length $k$ is added on the left of the diagram of $\\mu$.\nConjecture: if $\\mu'_1\\le k\\le \\mu'_1+1$ (i.e. $k=\\ell(\\mu)$ or $k=\\ell(\\mu)+1$), then $LT(\\lambda)\\ge LT(\\mu)$.\nRemarks: the source does not explicitly say whether $\\mu$ (or $\\lambda$) is assumed wide; if $\\mu$ is not wide then $LT(\\mu)=0$ and the inequality is trivial, so this is harmless. The definition of Latin tableau above (type $\\lambda'$) is the standard one of Chow et al. and matches the paper's example; it is not restated in the excerpt. Verified by the authors for $|\\lambda|\\le 22$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 11680 (open, 2026-12-24): feat(Paper/WidePartitionConjecture): formalize the wide partition conjecture",
+"lefttosolve2/open-math-agents PR 157778 (open, 2026-11-30): opg-wide-partition-conjecture.R2",
+"the-omega-institute/trureturing issue 20269 (open, 2026-10-22): Open problem (preregistration): settle Latin tableaux count Conjecture 6.3 (arXiv:2610.29291v1)"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 15 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 6 times in its file list or text "
+]
+},
+{
+"id": "2610.09650-01",
+"arxiv": "2610.09650",
+"date": "2026-10-07",
+"subject": "math.CO",
+"paper": "The Almost Stacked Hypothesis: A Conjectural Analogue of Sjöstrand's Cover Pebbling Theorem",
+"label": "conj:tree-equality",
+"posed_by": null,
+"statement": "Setting: graph pebbling on a finite connected simple graph $G$. A configuration is a function $c:V(G)\\to\\mathbb{Z}_{\\ge0}$ with size $\\|c\\|=\\sum_v c(v)$. A pebbling move along an edge $uv$ with $c(u)\\ge 2$ removes two pebbles from $u$ and adds one to $v$. A configuration is *stackable* if a sequence of pebbling moves turns it into a configuration supported on a single vertex. (This reading is inferred; the excerpt does not define it, and stackability may instead be required at a prescribed vertex $r$.) The stacking number $\\operatorname{stack}(G)$ is the least $t$ such that every configuration of size $t$ (or, possibly, of size $\\ge t$) is stackable. A configuration is *almost stacked* (at $r$) if at most one vertex, $r$, carries more than one pebble.\n\nFor a finite tree $T$ and a vertex $r$, the paper defines $\\operatorname{leaf}_T(r)$, which apparently counts the leaves of $T$ other than $r$ (or the leaves as seen from $r$), and a weighted quantity $\\rho_T(r)$ built from terms $2^{\\operatorname{dist}_T(r,u)}$. It then sets $\\operatorname{estim}(T)$, apparently equal to $\\max_{r\\in V(T)}\\big(\\rho_T(r)+\\operatorname{leaf}_T(r)+1\\big)$. The exact definition of $\\rho_T(r)$ is NOT in the excerpt. From the proof it changes as follows: attaching a leaf to $r$ raises $\\rho+\\operatorname{leaf}$ by 2; attaching a leaf to a leaf $u\\ne r$ adds $2\\cdot2^{\\operatorname{dist}(r,u)}$ to $\\rho$; attaching a leaf to an internal vertex $u$ adds $2^{\\operatorname{dist}(r,u)}$ to $\\rho$.\n\nThe paper proves unconditionally that $\\operatorname{stack}(T)\\ge\\operatorname{estim}(T)$. It also proves that every almost stacked configuration of size $\\operatorname{estim}(T)$ is stackable, so the Almost Stacked Hypothesis (stack is determined by almost stacked configurations) implies equality.\n\nConjecture: for every finite tree $T$, $\\operatorname{stack}(T)=\\operatorname{estim}(T)$. Equivalently, every configuration on $T$ of size $\\operatorname{estim}(T)$ is stackable.\n\nAmbiguities: the excerpt does not give the precise definitions of $\\rho_T(r)$, $\\operatorname{estim}(T)$, \"stackable\" (whether the target vertex is arbitrary or fixed) or whether $\\operatorname{stack}$ uses \"size exactly $t$\" or \"size $\\ge t$\".",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22998 (open, 2026-10-28): Open problem (preregistration): refute Csernák–Soukup Hypothesis 3.2(1), the Almost Stacked least-exact-size threshold (arXiv:2610.09650)",
+"jfairfaxball-348/TreeStack-Structural-Certificates-for-Stacking-on-Trees PR 28 (open, 2026-10-09): Paper v2: lead with the conjecture, stackability corollary, AI statement",
+"lefttosolve2/open-math-agents PR 222054 (merged, 2026-12-07): arxiv-2610.09650",
+"lefttosolve2/open-math-agents PR 25110 (merged, 2026-11-28): arxiv-2610.09650",
+"lefttosolve2/open-math-agents PR 19118 (merged, 2026-11-28): arxiv-2610.09650",
+"lefttosolve2/open-math-agents PR 194581 (merged, 2026-12-05): [batch] 24 files: AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H1, AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3, AlspachConjecture."
+],
+"trackers": [
+"Left to Solve: proof, outcome known: The Almost Stacked Hypothesis: A Conjectural Analogue of Sjöstrand's Cover Pebbling Theorem (2026-11-28) https://github.com/lefttosolve2/open-math-agents/pull/25110"
+]
+},
+{
+"id": "2610.09474-01",
+"arxiv": "2610.09474",
+"date": "2026-10-07",
+"subject": "math.CO",
+"paper": "Coloring Monomial Cayley Graphs: The One-Parameter Case",
+"label": "conj:noninteger-three-color",
+"posed_by": null,
+"statement": "Let $\\alpha\\in\\mathbb{C}\\setminus\\{0\\}$ be a \"direction parameter\" (in the paper's geometric motivation, $|\\alpha|=1$, so that the steps $\\alpha^n$ are unit vectors in the plane $\\mathbb{C}\\cong\\mathbb{R}^2$). The monomial Cayley graph $\\Gamma_\\alpha$ is the Cayley graph of the additive group $G_\\alpha\\subseteq\\mathbb{C}$ generated by the powers of $\\alpha$, with connection set $\\{\\pm\\alpha^n\\}$: the vertices are the elements of $G_\\alpha$, and $z\\sim w$ iff $z-w=\\pm\\alpha^n$ for some admissible $n$. AMBIGUITY: the excerpt does not say whether $n$ ranges over $\\mathbb{Z}_{\\ge0}$ (so $G_\\alpha=\\mathbb{Z}[\\alpha]$) or over $\\mathbb{Z}$ (so $G_\\alpha=\\mathbb{Z}[\\alpha,\\alpha^{-1}]$). The proof of the cited theorem builds characters $\\psi(\\alpha^n)$ forward from $n=0$ (\"Shift Criterion\"), which points to $n\\ge0$, but this has to be checked against the definition in the paper. Call $\\alpha$ algebraic noninteger if it is algebraic over $\\mathbb{Q}$ but not an algebraic integer. Equivalently, its primitive integer minimal polynomial $f(x)=a_dx^d+\\dots+a_0\\in\\mathbb{Z}[x]$ (irreducible, content $1$, $a_d>0$) has $a_d\\ge2$.\n\nConjecture: for every algebraic noninteger direction parameter $\\alpha$, $\\chi(\\Gamma_\\alpha)\\le3$.\n\nKnown (Garc\\'ia-Marco–Knauer–Menara, as cited in the paper): $\\chi_c(\\Gamma_\\alpha)\\le 2a_d/(a_d-1)$. Hence $\\chi\\le3$ when $a_d\\ge3$, and in that case $\\chi=2$ iff $f(1)$ is even. When $a_d=2$ and $f(1)$ is even, the graph is bipartite. The only open case is therefore $a_d=2$ with $f(1)$ odd, where the known bound is $\\chi\\le4$. A counterexample would be such an $\\alpha$ together with a finite subgraph of $\\Gamma_\\alpha$ that is not 3-colorable.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 224620 (open, 2026-12-07): [batch] 22 files: arxiv-1806.05271, arxiv-1807.11899, arxiv-1809.03462, arxiv-1912.05319, arxiv-1912.13328, arxiv-2201.10878, arxiv-2202.10607, arxiv-2202.11288",
+"lefttosolve2/open-math-agents issue 144632 (open, 2026-11-30): Review: arxiv-2610.09474 — this is Theorem 3.1 of the source, proved there; the paper's open conjecture (4.3) concerns algebraic parameters",
+"lefttosolve2/open-math-agents PR 249644 (open, 2026-12-10): [batch] 100 files: arxiv-1804.05479, arxiv-1807.11899, arxiv-1809.03462, arxiv-1911.07193, arxiv-1912.05319, arxiv-1912.08783, arxiv-1912.13328, arxiv-2005.0883",
+"lefttosolve2/open-math-agents PR 126110 (merged, 2026-11-29): arxiv-2610.09474",
+"lefttosolve2/open-math-agents PR 55269 (merged, 2026-11-29): arxiv-2610.09474",
+"lefttosolve2/open-math-agents PR 57239 (merged, 2026-11-29): arxiv-2610.09474"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Coloring Monomial Cayley Graphs: The One-Parameter Case (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/57239",
+"qed.bot: Coloring monomial Cayley graphs https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2610.09474/MonomialCayleyGraphs.lean"
+]
+},
+{
+"id": "2610.07442-01",
+"arxiv": "2610.07442",
+"date": "2026-10-05",
+"subject": "math.CO",
+"paper": "Pattern avoidance in alternating sign rectangles I: Extended avoidance",
+"label": "conj:312-formula",
+"posed_by": null,
+"statement": "**Definitions (reconstructed; see the ambiguity notes below).**\n\n- An *alternating sign matrix* (ASM) of size $n$ is an $n\\times n$ matrix with entries in $\\{0,1,-1\\}$. In every row and every column the nonzero entries alternate in sign, the first and last nonzero entries are $1$, and every row and column sums to $1$.\n- An *alternating sign rectangle* (ASR) of size $r\\times k$ is an $r\\times k$ matrix with entries in $\\{0,1,-1\\}$ whose partial row sums (taken from the left) and partial column sums (taken from the top) all lie in $\\{0,1\\}$. Equivalently, it is the upper-left $r\\times k$ corner of some ASM.\n- A row of an ASR is *nonempty* if its row sum is $1$. (The total sum of the matrix is then $d$, and $d$ also equals the number of columns with sum $1$, so $d\\le r$ and $d\\le k$.)\n- An ASM $A$ *contains* a permutation pattern $\\pi\\in S_3$ if there are row indices $i_1<i_2<i_3$ and column indices $j_1,j_2,j_3$ with $A_{i_t, j_t}=1$ for each $t$, where the relative order of $j_1,j_2,j_3$ is $\\pi$. In other words, the $1$-entries (ignoring the $-1$-entries) contain the permutation matrix of $\\pi$. Otherwise $A$ *avoids* $\\pi$.\n- An $r\\times k$ ASR $R$ *extendably avoids* $\\pi$ if there is an ASM of some size $n\\ge \\max(r,k)$ that avoids $\\pi$ and whose upper-left $r\\times k$ corner is $R$.\n- $S^{312}_{r,k,d}$ is the number of $r\\times k$ ASRs that extendably avoid $312$ and have exactly $d$ nonempty rows.\n\n**Conjecture.** For all integers $0\\le d\\le r$ and $d\\le k$,\n$$S^{312}_{r,k,d}=\\sum_{i=1}^{d}2^{i-1}\\binom{k}{i}\\Big(\\binom{r-2}{d-i}-2\\binom{r-2}{d-i-2}\\Big)+\\binom{r}{d}+\\sum_{i\\ge 0}C_{2i}\\binom{r-1+2i}{d-1-2i}+2\\sum_{i=1}^{d}(-1)^i\\binom{r}{d-i},$$\nwhere $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ is the $n$-th Catalan number and $\\binom{a}{b}=0$ when $b<0$.\n\nThe paper checks the following boundary values: $F(0,k,0)=F(r,0,0)=1$, $F(1,k,1)=k$, $F(r,1,1)=r$, and $F(n,n,n)=\\mathrm{Sch}_{n-1}$ (the little Schröder number).\n\n**Ambiguity notes.**\n1. The exact definitions of ASR and of \"nonempty row\" are not quoted in the excerpt. They are reconstructed above from the abstract and from the proofs.\n2. When $r<2$, the convention for $\\binom{r-2}{\\cdot}$ with a negative upper index is not stated. One must choose between $0$ and the polynomial extension, and the choice has to be checked against the stated small values.\n3. Containment is assumed to be the standard notion that uses only the $1$-entries (Johansson–Linusson).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 182718 (open, 2026-12-02): Review: arxiv-2610.07442 — statement faithful to Conjecture 4.5; but a public kernel-checked Lean proof of the same closed form (the-omega-institute/trureturing",
+"lefttosolve2/open-math-agents PR 312757 (merged, 2026-12-18): arxiv-2610.07442",
+"the-omega-institute/trureturing issue 14736 (open, 2026-10-09): Preregister (research line): prove Höngesberg–Konvalinka–Linusson Conjecture 4.5 (arXiv:2610.07442) — closed form for extendably 312-avoiding alternating sign r",
+"lefttosolve2/open-math-agents PR 110488 (closed, 2026-11-29): arxiv-2610.07442",
+"lefttosolve2/open-math-agents PR 82382 (merged, 2026-11-29): arxiv-2610.07442"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Pattern avoidance in alternating sign rectangles I: Extended avoidance (2026-12-02) https://github.com/lefttosolve2/open-math-agents/pull/172165#proofs/arxiv-2610.07442.lean"
+]
+},
+{
+"id": "2610.00500-01",
+"arxiv": "2610.00500",
+"date": "2026-09-30",
+"subject": "math.CO",
+"paper": "The Algebraic Connectivity and Laplacian Spectral Radius of Token Graphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $G=(V,E)$ be a finite simple graph of order $n\\ge 4$. For $1\\le k\\le \\lfloor n/2\\rfloor$, the $k$-token graph $F_k(G)$ has as vertices the $\\binom{n}{k}$ $k$-subsets of $V$; two $k$-subsets $A,B$ are adjacent iff $A\\triangle B=\\{u,v\\}$ with $uv\\in E$. For a graph $H$, let $\\rho(H)$ be the Laplacian spectral radius, i.e. the largest eigenvalue of $L(H)=D(H)-A(H)$. It is known that $\\rho(F_k(G))\\ge \\rho(G)$ for every $k$.\n\nConjecture (Song–Dalfó–Fiol–Zhang): $\\rho(F_k(G))=\\rho(G)$ holds for all $k$ with $2\\le k\\le\\lfloor n/2\\rfloor$ if and only if $G\\cong S_n=K_{1,n-1}$ (the star).\n\nAmbiguity / caveat: the source does not say explicitly that $G$ is connected. Without connectivity the statement is trivially false. For example, $G=K_2\\cup (n-2)K_1$ has $\\rho(G)=2$, and $F_k(G)$ is a disjoint union of edges and isolated vertices, so $\\rho(F_k(G))=2$. The empty graph and a star plus isolated vertices behave the same way. The intended reading is almost certainly that $G$ is connected, which is the natural setting of the paper (trees, regular graphs, bipartite graphs). Under that reading, the conjecture says: for every connected $G\\not\\cong S_n$ with $n\\ge4$, there is some $k\\in[2,\\lfloor n/2\\rfloor]$ with $\\rho(F_k(G))>\\rho(G)$. Note also that the condition says \"for all $k$\", which is weaker than requiring a strict inequality already at $k=2$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"google-deepmind/formal-conjectures issue 8699 (closed, 2026-11-29): Disproof of Written on the Wall II Conjecture 427 (corrected form)",
+"the-omega-institute/trureturing issue 23401 (open, 2026-10-28): Preregister: whole Reyes–Dalfó–Fiol Conjecture 3.3 refutation (arXiv:2310.16929v1; residual Laplacian maxima)",
+"the-omega-institute/trureturing PR 23461 (merged, 2026-10-29): Refute Reyes–Dalfó–Fiol Conjecture 3.3 on new Laplacian layers",
+"the-omega-institute/trureturing issue 12457 (closed, 2026-10-03): Preregister: refute Song–Dalfó–Fiol–Zhang Conjecture 1.1 (arXiv:2610.00500): K₂ ⊔ 2K₁ has ρ(F₂(G)) = ρ(G) but is not a star",
+"the-omega-institute/trureturing issue 15417 (closed, 2026-10-11): Preregister: refute Apte–Parekh–Sud Conjecture 7 (arXiv:2506.03441, appendix): the cut bound λ_min(A(F_k(G))) ≥ −(C+M_k)/2 fails for C₅ blow-ups with s ≥ 40"
+],
+"trackers": [
+"omr/results: named 1 times in its file list or text "
+]
+},
+{
+"id": "2609.30257-01",
+"arxiv": "2609.30257",
+"date": "2026-09-24",
+"subject": "math.CO",
+"paper": "A quasisymmetric analog of Grassmannian Schubert varieties",
+"label": null,
+"posed_by": null,
+"statement": "Setup (from Gonzales–Le–Lowen). A Richardson variety $X^u_w=X_w\\cap X^u$ in a complex Grassmannian $\\mathrm{Gr}(k,n)$ is called toric if it is a toric variety for (a quotient of) the maximal torus $T\\subset GL_n$, i.e. it has complex dimension equal to the dimension of a generic $T$-orbit in it. The paper shows that the integral cohomology ring of each toric Richardson variety is a finite truncation of $\\mathrm{QSym}$, the ring of quasisymmetric functions. It then takes a suitable direct limit of all toric Richardson varieties (along inclusions specified in the paper, which this excerpt does not give) to get an ind-variety $Q_\\infty$. The paper equips $Q_\\infty$ with a weak $H$-group structure, again constructed in the paper and not reproduced here. With this structure, $H^*(Q_\\infty;\\mathbb Z)\\cong \\mathrm{QSym}$ as Hopf algebras.\n\nLet $\\Omega\\Sigma\\mathbb{CP}^\\infty$ be the loop space of the (reduced) suspension of infinite complex projective space. Loop composition makes it an $H$-group. Baker–Richter showed that $H^*(\\Omega\\Sigma\\mathbb{CP}^\\infty;\\mathbb Z)\\cong\\mathrm{QSym}$ as Hopf algebras. It is homotopy equivalent to the James construction $J\\mathbb{CP}^\\infty$.\n\nConjecture. $Q_\\infty$ is isomorphic to $\\Omega\\Sigma\\mathbb{CP}^\\infty$ as a weak $H$-group.\n\nAmbiguity: \"isomorphic\" is most plausibly meant in the homotopy category. On that reading, the conjecture asks for a homotopy equivalence $Q_\\infty\\simeq\\Omega\\Sigma\\mathbb{CP}^\\infty$ (with $Q_\\infty$ carrying the colimit/CW topology) that is compatible up to homotopy with the multiplications and inverses. The precise notion of \"weak $H$-group\" and the direct-limit system are defined only in the paper, so the statement cannot be fully pinned down from this excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 168777 (open, 2026-12-01): arxiv-2609.30257",
+"lefttosolve2/open-math-agents issue 197914 (open, 2026-12-05): Review: arxiv-2609.30257 — Formalizes Proposition 2.4.1 (prior art [Saf22]) in arXiv:2609.30257",
+"PerAlexandersson/RealRooted issue 1407 (open, 2026-10-11): [open problem] f-vectors of matroid base polytopes: unimodality and log-concavity",
+"lefttosolve2/open-math-agents PR 209708 (merged, 2026-12-06): arxiv-2609.30257",
+"lefttosolve2/open-math-agents PR 208739 (closed, 2026-12-06): arxiv-2609.30257",
+"lefttosolve2/open-math-agents PR 144460 (merged, 2026-11-30): arxiv-2609.30257"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: A quasisymmetric analog of Grassmannian Schubert varieties (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/209708"
+]
+},
+{
+"id": "2609.30257-02",
+"arxiv": "2609.30257",
+"date": "2026-09-24",
+"subject": "math.CO",
+"paper": "A quasisymmetric analog of Grassmannian Schubert varieties",
+"label": "cj:homotopic2james",
+"posed_by": null,
+"statement": "Setting (from the paper): toric Richardson varieties in Grassmannians (indexed by \"snake dens\"; products such as $(\\mathbb{P}^n_{\\mathbb{C}})^m$ arise as special cases) have cohomology rings that are finite truncations of $\\mathrm{QSym}$. They come with affine pavings, and they are connected by \"slither\" embeddings. The direct limit of all of them is an ind-variety $Q_\\infty$. It carries a multiplication $\\mu$ that makes it a group object (an $H$-group) in the weak homotopy category, with $H^\\bullet(Q_\\infty;\\mathbb{Z})\\cong \\mathrm{QSym}$ and $H_\\bullet(Q_\\infty;\\mathbb{Z})\\cong \\mathrm{NSym}$ as Hopf algebras. The paper's Theorem \"unique\" says this structure is well defined up to isomorphism. Baker–Richter showed that $\\Omega\\Sigma\\mathbb{C}\\mathbb{P}^\\infty$ (the loop space of the suspension of $\\mathbb{C}\\mathbb{P}^\\infty$, which is homotopy equivalent to the James construction $J\\mathbb{C}\\mathbb{P}^\\infty$) is an $H$-group with $H^\\bullet\\cong\\mathrm{QSym}$ and $H_\\bullet\\cong\\mathrm{NSym}$ as Hopf algebras.\n\nConjecture: $Q_\\infty$ is isomorphic to $\\Omega\\Sigma\\mathbb{C}\\mathbb{P}^\\infty$ as a group object in the weak homotopy category. In particular they are homotopy equivalent as spaces, since both have the homotopy type of CW complexes and Whitehead's theorem applies.\n\nThe precise definitions of snake varieties, slither morphisms and the multiplication on $Q_\\infty$ are given in the paper and are not reproduced in the excerpt.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 168777 (open, 2026-12-01): arxiv-2609.30257",
+"lefttosolve2/open-math-agents issue 197914 (open, 2026-12-05): Review: arxiv-2609.30257 — Formalizes Proposition 2.4.1 (prior art [Saf22]) in arXiv:2609.30257",
+"PerAlexandersson/RealRooted issue 1407 (open, 2026-10-11): [open problem] f-vectors of matroid base polytopes: unimodality and log-concavity",
+"lefttosolve2/open-math-agents PR 209708 (merged, 2026-12-06): arxiv-2609.30257",
+"lefttosolve2/open-math-agents PR 208739 (closed, 2026-12-06): arxiv-2609.30257",
+"lefttosolve2/open-math-agents PR 144460 (merged, 2026-11-30): arxiv-2609.30257"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: A quasisymmetric analog of Grassmannian Schubert varieties (2026-12-06) https://github.com/lefttosolve2/open-math-agents/pull/209708"
+]
+},
+{
+"id": "2609.17468-03",
+"arxiv": "2609.17468",
+"date": "2026-09-15",
+"subject": "math.CO",
+"paper": "On Counting Independent Sets in Regular Hypergraphs",
+"label": "conj:coef",
+"posed_by": null,
+"statement": "Let $r\\ge 2$ and $d\\ge 1$. An $r$-uniform hypergraph $G=(V,E)$ is a finite set $V$ together with a set $E$ of distinct $r$-element subsets of $V$; there are no repeated edges, so $G$ is simple. $G$ is $d$-regular if every vertex lies in exactly $d$ edges. A (weak) independent set is a set $I\\subseteq V$ that contains no edge entirely. Let $i_r^{(k)}(G)$ be the number of independent sets of size exactly $k$.\n\n**Extremal construction $H_{r,d}$.** This is the quasi-bipartite hypergraph of Balogh–Bollobás–Narayanan. The source text does not define it explicitly; the following is reconstructed from the BBN paper and is consistent with the paper's bound $Z_{H_{r,d}}(\\lambda)\\ge P_r(\\lambda)^d$, where $P_r(\\lambda)=(1+\\lambda)((1+\\lambda)^{r-1}-\\lambda^{r-1})$, and with its remark that twins have codegree $d$. The vertex set is $A\\cup B_1\\cup\\dots\\cup B_d$, with $|A|=d$, $|B_j|=r-1$, and all these sets pairwise disjoint, giving $rd$ vertices in total. The edges are all sets $\\{a\\}\\cup B_j$ with $a\\in A$ and $1\\le j\\le d$. So $H_{r,d}$ is $r$-uniform and $d$-regular, with $d^2$ edges. For $r=2$ it is $K_{d,d}$.\n\n**Conjecture.** Let $G$ be an $r$-uniform, $d$-regular hypergraph on $n$ vertices with $rd\\mid n$, and let $H^n_{r,d}$ be the disjoint union of $n/(rd)$ copies of $H_{r,d}$. Then for every $k\\ge 0$,\n$$i_r^{(k)}(G)\\le i_r^{(k)}(H^n_{r,d}).$$\n\nRemarks.\n- For $k\\le r$ the two sides are always equal, because the number of edges is $nd/r$.\n- For $r=2$ this is Kahn's coefficient-wise conjecture, which is proved only for sufficiently large graphs.\n- It is unclear whether $G$ must be connected. As stated, $G$ is arbitrary, and the condition $rd\\mid n$ is imposed only so that the comparison graph exists.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"OpenRSI-Foundation/physics-commons issue 5610 (closed, 2026-12-23): [PC-90606] Solution: The regular hypergraph pressure conjecture at small fugacity uniformly in the number of sites"
+],
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2609.13764-02",
+"arxiv": "2609.13764",
+"date": "2026-09-12",
+"subject": "math.CO",
+"paper": "Coincidences and Growth of Boxed Mesh Patterns",
+"label": "conj:2143-factorial",
+"posed_by": null,
+"statement": "Let $p=p_1\\cdots p_k\\in\\mathfrak S_k$. The boxed mesh pattern $\\mathrm{Box}(p)$ is the mesh pattern $(p,R)$ with $R=\\{1,\\dots,k-1\\}\\times\\{1,\\dots,k-1\\}$, i.e. all interior cells are shaded. A permutation $\\sigma\\in\\mathfrak S_n$ contains $\\mathrm{Box}(p)$ if there are positions $i_1<\\dots<i_k$ such that $\\sigma_{i_1}\\cdots\\sigma_{i_k}$ is order-isomorphic to $p$ and no other entry $\\sigma_j$ lies in the open rectangle $(i_1,i_k)\\times(\\min_t\\sigma_{i_t},\\max_t\\sigma_{i_t})$. In other words, no non-selected point lies strictly inside the axis-parallel bounding box of the occurrence. Otherwise $\\sigma$ avoids $\\mathrm{Box}(p)$. Let $a_n=|\\mathrm{Av}_n(\\mathrm{Box}(2143))|$ be the number of permutations of length $n$ that avoid $\\mathrm{Box}(2143)$.\n\nConjecture (Kitaev–Qiu–Xu): the sequence $(a_n)$ has factorial growth. In particular $\\mathrm{Box}(2143)$ does not have the Stanley–Wilf property, meaning there is no constant $C$ with $a_n\\le C^n$ for all $n$.\n\nAmbiguity: the excerpt does not define \"factorial growth\" precisely. It may mean $a_n\\ge c^n n!$, or $a_n\\ge (n/c)!$, or $\\log a_n=\\Theta(n\\log n)$, which is the notion in Avgustinovich–Kitaev–Valyuzhenich 2013. The minimal consequence, failure of Stanley–Wilf (i.e. $a_n^{1/n}\\to\\infty$), is the clearly intended core. By symmetry the same holds for $\\mathrm{Box}(3412)$.\n\nThe paper proposes a stronger route. For $\\pi\\in\\mathfrak S_m$ and $\\rho\\in\\mathfrak S_{m-1}$, let $J_\\rho(\\pi)=(2\\pi_1-1,2\\rho_1,2\\pi_2-1,\\dots,2\\rho_{m-1},2\\pi_m-1)$. The stronger conjecture states that for every $\\pi$ there is a $\\rho$ such that $J_\\rho(\\pi)$ avoids $\\mathrm{Box}(2143)$. It has been verified for $m\\le 8$. Together with a \"dilation\" proposition in the paper, this would give the desired lower bound.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 182804 (open, 2026-12-02): Review: arxiv-2609.13764 — statement faithful to Conjecture 7.5 (log|Avₙ(Box(2143))| = Θ(n log n)); kernel-checked switching-network construction gives 2^{m·7^m",
+"lefttosolve2/open-math-agents PR 129593 (merged, 2026-11-30): arxiv-2609.13764",
+"lefttosolve2/open-math-agents PR 59128 (merged, 2026-11-29): arxiv-2609.13764",
+"lefttosolve2/open-math-agents PR 175401 (merged, 2026-12-01): [batch] 27 proofs and shorter proofs, with two step reductions"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Coincidences and Growth of Boxed Mesh Patterns (2026-12-02) https://github.com/lefttosolve2/open-math-agents/pull/129593"
+]
+},
+{
+"id": "2609.12983-01",
+"arxiv": "2609.12983",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Invariance of rowmotion for variants of the Tamari lattice",
+"label": "conj:homomesy",
+"posed_by": null,
+"statement": "Fix coprime integers $1\\le a<b$. Let $\\nu=\\nu(a,b)$ be the lowest $(a,b)$-rational Dyck path, i.e. the lattice path with unit North/East steps from $(0,0)$ to $(b,a)$ that stays weakly above the segment from $(0,0)$ to $(b,a)$ and is lowest with this property. The $(a,b)$-rational Dyck paths are the N/E paths from $(0,0)$ to $(b,a)$ that stay weakly above $\\nu$. Write $\\nu=N E^{\\nu_1} N E^{\\nu_2}\\cdots N E^{\\nu_a}$.\n\n**Alt $\\nu$-Tamari lattices** (Ceballos–Chenevière): for every increment vector $\\delta=(\\delta_1,\\dots,\\delta_a)$ with $0\\le\\delta_i\\le\\nu_i$ there is a lattice $\\operatorname{Tam}_\\delta(\\nu)$ on the set of $\\nu$-paths. It is generated by $\\delta$-rotations: at a valley $EN$ of $\\mu$, the East step is moved past the \"$\\delta$-excursion\" of $\\mu$ that starts at that North step, where the excursion is the shortest subpath that comes back to the same $\\delta$-altitude. The $\\delta$-altitude of a point is measured with respect to $\\nu$ and is shifted by the increments $\\delta_i$. When $\\delta=(\\nu_1,\\dots,\\nu_a)$ this gives the rational $\\nu$-Tamari lattice. When $\\delta=0$ it gives the distributive lattice of $\\nu$-paths ordered by nesting. An $(a,b)$-rational alt Tamari lattice means any $\\operatorname{Tam}_\\delta(\\nu(a,b))$. The exact definition of the $\\delta$-rotation is taken from Ceballos–Chenevière; the paper does not repeat it.\n\n**Rowmotion.** Each such lattice $L$ is finite and semidistributive. For $x\\in L$, let $\\Gamma(x)$ be its canonical join representation, and let $\\kappa(j)$ be the unique meet-irreducible element that is the largest element $\\ge j_*$ but not $\\ge j$, where $j_*$ is the unique lower cover of the join-irreducible element $j$. Rowmotion is defined by $\\operatorname{Row}(x)=\\bigwedge_{j\\in\\Gamma(x)}\\kappa(j)$; this is Barnard's definition, and it agrees with Cameron–Fon-Der-Flaass rowmotion when $L$ is distributive. The down-degree $\\operatorname{ddeg}(x)$ is the number of elements covered by $x$ in $L$.\n\n**Conjecture.** For all coprime $a<b$ and every $\\delta$, the statistic $\\operatorname{ddeg}$ is homomesic for the action of $\\operatorname{Row}$ on $\\operatorname{Tam}_\\delta(\\nu(a,b))$. That is, on every $\\operatorname{Row}$-orbit $O$ we have $\\frac1{|O|}\\sum_{x\\in O}\\operatorname{ddeg}(x)=\\frac{(a-1)(b-1)}{a+b-1}$.\n\nContext: the paper's main theorem says rowmotion behaves the same on all alt $\\nu$-Tamari lattices for fixed $\\nu$. The paper uses this to deduce the $m$-Tamari case (b = am+1) from any single $\\delta$. So, presumably, the conjecture reduces to a single lattice, for example the distributive one: or",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 234390 (open, 2026-12-09): Review: arxiv-2609.12983 — arxiv-2609.12983 formalizes Theorem 1.1, already proved in Section 4 of the cited paper",
+"lefttosolve2/open-math-agents PR 222710 (merged, 2026-12-07): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 109965 (closed, 2026-11-29): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 76635 (merged, 2026-11-29): arxiv-2609.12983",
+"the-omega-institute/trureturing issue 22789 (open, 2026-10-27): Tier 3 research-line draft: whole all-δ rational Tamari homomesy (2609.12983v1 C5.3)",
+"lefttosolve2/open-math-agents PR 187698 (merged, 2026-12-03): [batch] 28 files: 3 full solves (arxiv-2609.12983, arxiv-2112.01385, arxiv-2305.11749) + 20 reductions/proofs"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Invariance of rowmotion for variants of the Tamari lattice (2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/222710"
+]
+},
+{
+"id": "2609.12983-02",
+"arxiv": "2609.12983",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Invariance of rowmotion for variants of the Tamari lattice",
+"label": "conj:cross_tamari",
+"posed_by": null,
+"statement": "**Moon polyominoes.** A polyomino $M$ is a finite set of unit cells in $\\mathbb Z^2$. It is *convex* if every row and every column of $M$ is a contiguous interval of cells. It is *intersection-free* if for any two columns, the set of row indices of one is contained in that of the other (equivalently, the same holds for rows). A *moon polyomino* is a convex, intersection-free polyomino. Two moon polyominoes $M_1, M_2$ are *related by row and column permutations* if $M_2$ can be obtained from $M_1$ by a finite sequence of operations, each permuting the rows (resp. columns) of the current shape (moving whole rows/columns with their cells), such that every intermediate shape is again a moon polyomino. For example, the Young diagram $(3,1,1)$ and all moon polyominoes obtained from it this way.\n\n**Cross Tamari lattices.** To each moon polyomino $M$ there is an associated finite lattice $\\mathrm{CT}(M)$, the *cross Tamari lattice*. Its elements are certain maximal combinatorial objects on $M$ (equivalently, certain maximal $0$-$1$ fillings of $M$ avoiding a fixed chain pattern, or the \"cross trees\" of [von Bell et al., *Framing lattices*, 2025, Section 2.4]), ordered by flips/rotations. When $M$ is a stack polyomino, $\\mathrm{CT}(M)$ is an alt $\\nu$-Tamari lattice; when $M$ is a Ferrers shape bounded by a lattice path $\\nu$, it gives $\\nu$-Tamari lattices. *The source does not reproduce the definition; it only refers to [vonBell2025framing, §2.4]. That reference must be used to fix the precise definition, including which chain pattern (NE vs. SE) and orientation conventions.* All $\\mathrm{CT}(M)$ are known to be semidistributive (and extremal). The dual of $\\mathrm{CT}(M)$ is $\\mathrm{CT}$ of the $180^\\circ$ rotation of $M$.\n\n**Rowmotion.** In a finite semidistributive lattice $L$, each cover relation $y \\lessdot x$ is labeled by a join-irreducible element $j_{y\\lessdot x}$, the unique minimal $j$ with $j \\le x$ and $j \\not\\le y$. Let $D(x)$ be the set of labels of the down-covers of $x$, and $U(x)$ the set of labels of the up-covers of $x$. Rowmotion $\\mathrm{Row}\\colon L\\to L$ is the bijection defined by $U(\\mathrm{Row}(x)) = D(x)$ (Barnard; Thomas–Williams). Equivalently, $\\mathrm{Row}(x)$ is the unique $y$ with $\\{\\text{labels of } y\\text{'s down-covers}\\}$ ... that is, $\\mathrm{Row}(x) = \\bigwedge \\{\\kappa(j) : j\\in D(x)\\}$, where $\\kappa$ is the canonical map from join-irreducibles to meet-irreducibles. $\\mathrm{ddeg}(x)$ is the number of elements covered by $x$.\n\n**Conjecture.** Let $M_1, M_2$ be moon polyominoes related by row and column permutations, a",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 234390 (open, 2026-12-09): Review: arxiv-2609.12983 — arxiv-2609.12983 formalizes Theorem 1.1, already proved in Section 4 of the cited paper",
+"lefttosolve2/open-math-agents PR 222710 (merged, 2026-12-07): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 109965 (closed, 2026-11-29): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 76635 (merged, 2026-11-29): arxiv-2609.12983",
+"the-omega-institute/trureturing issue 22789 (open, 2026-10-27): Tier 3 research-line draft: whole all-δ rational Tamari homomesy (2609.12983v1 C5.3)",
+"lefttosolve2/open-math-agents PR 187698 (merged, 2026-12-03): [batch] 28 files: 3 full solves (arxiv-2609.12983, arxiv-2112.01385, arxiv-2305.11749) + 20 reductions/proofs"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Invariance of rowmotion for variants of the Tamari lattice (2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/222710"
+]
+},
+{
+"id": "2609.12983-03",
+"arxiv": "2609.12983",
+"date": "2026-09-11",
+"subject": "math.CO",
+"paper": "Invariance of rowmotion for variants of the Tamari lattice",
+"label": "conj:pl",
+"posed_by": null,
+"statement": "**Lattice paths and alt $\\nu$-Tamari lattices (Ceballos–Chenevière).** Let $\\nu$ be a lattice path made of unit north ($N$) and east ($E$) steps, with $\\ell$ north steps. Write it as $\\nu = E^{\\nu_0} N E^{\\nu_1} N \\cdots N E^{\\nu_\\ell}$ with $\\nu_i \\ge 0$. A *$\\nu$-path* is a lattice path with the same endpoints as $\\nu$ that stays weakly above $\\nu$. Choose an increment vector $\\delta=(\\delta_1,\\dots,\\delta_\\ell)\\in\\mathbb{Z}_{\\ge0}^{\\ell}$ with $0\\le\\delta_i\\le\\nu_i$. For a lattice point $p=(x,y)$ on a $\\nu$-path $\\mu$, define its $\\delta$-altitude as $\\mathrm{alt}_\\delta(p)=\\sum_{k=1}^{y}\\delta_k - x$. So a north step taken from height $y-1$ raises the altitude by $\\delta_y$, and an east step lowers it by $1$. Index conventions follow Ceballos–Chenevière; the source paper does not restate them in the excerpt, so the exact indexing should be checked against that paper.\n\nA *$\\delta$-rotation* works as follows. Take a valley $p$ of $\\mu$, i.e. a point preceded by an $E$ step and followed by an $N$ step. Let $p'$ be the first lattice point after $p$ on $\\mu$ with $\\mathrm{alt}_\\delta(p')=\\mathrm{alt}_\\delta(p)$. Then move the $E$ step that precedes $p$ so that it comes right after the subpath $[p,p']$.\n\nThe transitive closure of these rotations is a lattice $\\mathrm{Tam}_\\delta(\\nu)$ on the set of $\\nu$-paths, called the *alt $\\nu$-Tamari lattice*. Two special cases:\n- $\\delta=\\nu$ gives the $\\nu$-Tamari lattice of Préville-Ratelle–Viennot.\n- $\\delta=0$ gives the distributive $\\nu$-Dyck (Stanley-type) lattice.\n\nAll alt $\\nu$-Tamari lattices are semidistributive and extremal.\n\n**Galois graph and PL rowmotion.** For a finite semidistributive extremal lattice $L$, let $\\mathcal{J}_L$ be its set of join-irreducibles. The Galois graph $G_L$ is the simple undirected graph on $\\mathcal{J}_L$ obtained as the complement of the 1-skeleton of the canonical join complex of $L$: two join-irreducibles are adjacent iff they do not appear together in a canonical join representation.\n\nFor a graph $G=(V,E)$, let $\\mathcal{P}_G\\subset\\mathbb{R}^V$ be the clique-constraint stable set polytope, defined by $x_v\\ge0$ for all $v$ and $\\sum_{v\\in C}x_v\\le1$ for every maximal clique $C$. The PL toggle $\\tau_v$ leaves $x_u$ unchanged for $u\\ne v$ and replaces $x_v$ by $1-\\max_{C\\ni v}\\sum_{u\\in C}x_u$, where the max runs over maximal cliques containing $v$.\n\nPL rowmotion $\\mathrm{Row}:\\mathcal{P}_{G_L}\\to\\mathcal{P}_{G_L}$ is the composition of all toggles $\\tau_j$, $j\\in\\mathcal{J}_L$, taken in the order in which the join-irreducibles are labelled along any maximal-length chain of",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 234390 (open, 2026-12-09): Review: arxiv-2609.12983 — arxiv-2609.12983 formalizes Theorem 1.1, already proved in Section 4 of the cited paper",
+"lefttosolve2/open-math-agents PR 222710 (merged, 2026-12-07): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 109965 (closed, 2026-11-29): arxiv-2609.12983",
+"lefttosolve2/open-math-agents PR 76635 (merged, 2026-11-29): arxiv-2609.12983",
+"the-omega-institute/trureturing issue 22789 (open, 2026-10-27): Tier 3 research-line draft: whole all-δ rational Tamari homomesy (2609.12983v1 C5.3)",
+"lefttosolve2/open-math-agents PR 187698 (merged, 2026-12-03): [batch] 28 files: 3 full solves (arxiv-2609.12983, arxiv-2112.01385, arxiv-2305.11749) + 20 reductions/proofs"
+],
+"trackers": [
+"Left to Solve: proof, outcome misstated: Invariance of rowmotion for variants of the Tamari lattice (2026-12-07) https://github.com/lefttosolve2/open-math-agents/pull/222710"
+]
+},
+{
+"id": "2609.05358-01",
+"arxiv": "2609.05358",
+"date": "2026-09-04",
+"subject": "math.CO",
+"paper": "Purely Periodic Three-move Subtraction Games",
+"label": "conj:necessity",
+"posed_by": null,
+"statement": "Let $S=\\{a,b,c\\}$ with $0<a<b<c$ integers and $\\gcd(a,b,c)=1$. The subtraction game on $S$: from a heap of $n\\ge0$ tokens a move removes $s\\in S$ tokens with $s\\le n$. Its Sprague–Grundy sequence is $\\mathcal G_S(n)=\\operatorname{mex}\\{\\mathcal G_S(n-s): s\\in S,\\ s\\le n\\}$. The sequence is *purely periodic* if there is $p\\ge1$ with $\\mathcal G_S(n+p)=\\mathcal G_S(n)$ for all $n\\ge0$ (pre-period $0$); $p$ is then the least such period. Put $\\rho=c\\bmod(a+b)$ (the \"angle\").\n\nFor each candidate period $P\\in\\{a+b,\\,c+a,\\,c+b\\}$ the paper defines a set $\\Theta_P\\subseteq\\{0,\\dots,a+b-1\\}$ of *admissible angles*, depending only on $a,b$ (and on $P$) and computed from the losing positions (P-positions) of the two-move game $\\{a,b\\}$; Theorem (main) of the paper proves that $\\rho\\in\\Theta_P$ implies $\\mathcal G_S$ is purely periodic with period $P$, and that the least period is the least admissible $P$. **The precise definitions of $\\Theta_{a+b},\\Theta_{c+a},\\Theta_{c+b}$ are not reproduced in the excerpt** (partial description given: for $b\\le 2a$ the uncovered angles are $0<\\rho<\\delta$, presumably $\\delta=b-a$; for $b>2a$, $a\\nmid b$, they are the complement of $\\{a,b,b-2a\\}\\cup C_{a,b}$ with $C_{a,b}$ undefined here; for $b=ka$, $k\\ge3$ odd, every primitive angle is covered; for even $k\\ge4$ none is).\n\n**Conjecture.** Let $a\\ge2$, $\\gcd(a,b,c)=1$, $c\\ne a+b$. Then $\\mathcal G_S$ is purely periodic iff $\\rho\\in\\Theta_{a+b}\\cup\\Theta_{c+a}\\cup\\Theta_{c+b}$, and in that case the least period is $\\min\\{P\\in\\{a+b,c+a,c+b\\}:\\rho\\in\\Theta_P\\}$. Since sufficiency and the period formula are proved in the paper, the open part is necessity: every purely periodic such game has an admissible angle. (Checked by the author for $2\\le a\\le8$, $b\\le40$, $c\\le100$; necessity is proved when $c\\ge2(a+b)$ and the least period is $\\le a+b$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 117570 (open, 2026-11-29): arxiv-2609.05358.R1.H2.R1.H1",
+"lefttosolve2/open-math-agents PR 147490 (open, 2026-11-30): arxiv-2609.05358.R1.H2.R1.H2.R1",
+"lefttosolve2/open-math-agents issue 337922 (open, 2026-12-23): Review: arxiv-2609.05358 — new: the open necessity half of Manabe's Conjecture 52, credited in version 3 of the paper",
+"lefttosolve2/open-math-agents PR 303432 (open, 2026-12-16): [batch] 24 files: arxiv-1803.00324, arxiv-1912.06034, arxiv-2609.05358.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R",
+"lefttosolve2/open-math-agents PR 300436 (merged, 2026-12-16): arxiv-2609.05358.R2.H2",
+"lefttosolve2/open-math-agents PR 156164 (merged, 2026-11-30): arxiv-2609.05358"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Purely Periodic Three-move Subtraction Games (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/156164",
+"aim/rj: named 2 times in its file list or text "
+]
+},
+{
+"id": "2609.05358-03",
+"arxiv": "2609.05358",
+"date": "2026-09-04",
+"subject": "math.CO",
+"paper": "Purely Periodic Three-move Subtraction Games",
+"label": "conj:residue",
+"posed_by": "admissible angle",
+"statement": "Let $S=\\{a,b,c\\}$ with integers $0<a<b<c$ and $\\gcd(a,b,c)=1$. The subtraction game $S$ is played on a heap of $n\\ge0$ tokens: a move removes $s\\in S$ tokens with $s\\le n$. Its Sprague–Grundy sequence is $\\mathcal G_S(n)=\\operatorname{mex}\\{\\mathcal G_S(n-s): s\\in S,\\ s\\le n\\}$. $\\mathcal G_S$ is purely periodic with period $p$ if $\\mathcal G_S(n+p)=\\mathcal G_S(n)$ for all $n\\ge0$ (pre-period $0$). $S$ is called additive if $c=a+b$, and non-additive otherwise. The angle is $\\rho = c \\bmod (a+b)$, with $0\\le\\rho<a+b$.\n\nThe paper defines, for fixed $a,b$, sets of residues $\\Theta_{c+a},\\Theta_{c+b}\\subseteq\\{0,\\dots,a+b-1\\}$, the \"admissible angles\". They come from explicit sufficient tests for pure periodicity with candidate period $c+a$ (resp. $c+b$). The tests are computed from the losing positions (P-positions) of the two-move game $\\{a,b\\}$ and depend only on $c\\bmod(a+b)$. **The exact definitions of $\\Theta_{c+a}$ and $\\Theta_{c+b}$ are not reproduced in the excerpt and must be taken from the paper (Manabe, \"Purely Periodic Three-move Subtraction Games\", 2026).**\n\nConjecture. Let $S$ be non-additive with $a\\ge2$ and $\\gcd(a,b,c)=1$, and suppose $\\mathcal G_S$ is purely periodic with least period $p$. If $p=c+a$ then $\\rho\\in\\Theta_{c+a}$, and if $p=c+b$ then $\\rho\\in\\Theta_{c+b}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 117570 (open, 2026-11-29): arxiv-2609.05358.R1.H2.R1.H1",
+"lefttosolve2/open-math-agents PR 147490 (open, 2026-11-30): arxiv-2609.05358.R1.H2.R1.H2.R1",
+"lefttosolve2/open-math-agents issue 337922 (open, 2026-12-23): Review: arxiv-2609.05358 — new: the open necessity half of Manabe's Conjecture 52, credited in version 3 of the paper",
+"lefttosolve2/open-math-agents PR 303432 (open, 2026-12-16): [batch] 24 files: arxiv-1803.00324, arxiv-1912.06034, arxiv-2609.05358.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R",
+"lefttosolve2/open-math-agents PR 300436 (merged, 2026-12-16): arxiv-2609.05358.R2.H2",
+"lefttosolve2/open-math-agents PR 156164 (merged, 2026-11-30): arxiv-2609.05358"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Purely Periodic Three-move Subtraction Games (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/156164",
+"aim/rj: named 2 times in its file list or text "
+]
+}
+]

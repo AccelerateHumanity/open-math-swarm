@@ -1,0 +1,23 @@
+[
+{
+"id": "2604.11922-05",
+"arxiv": "2604.11922",
+"date": "2026-04-13",
+"subject": "math.PR",
+"paper": "Spectral Structure in Finite Free Information Inequalities and $p$-Stam Phase Transitions",
+"label": "conj:strict",
+"posed_by": null,
+"statement": "Setting. For monic real-rooted polynomials $f,g$ of degree $n$, let $f\\boxplus_n g$ be the finite free additive convolution of Marcus–Spielman–Srivastava: if $f(x)=\\sum_{k}(-1)^k a_k x^{n-k}$ and $g(x)=\\sum_k(-1)^k b_k x^{n-k}$, then $f\\boxplus_n g(x)=\\sum_k (-1)^k x^{n-k}\\sum_{i+j=k}\\frac{(n-i)!(n-j)!}{n!(n-k)!}a_ib_j$. This polynomial is again real-rooted. For a polynomial $h$ with simple real roots $\\lambda_1,\\dots,\\lambda_n$, define the finite free score $V_i(h)=\\sum_{j\\ne i}\\frac{1}{\\lambda_i-\\lambda_j}$. The finite free Fisher information is $\\Phi_n(h)=\\sum_i V_i(h)^2$. Its $\\ell^p$ version is $\\Phi_{n,p}(h)=\\sum_i |V_i(h)|^p$, possibly with a normalization that the excerpt does not show. The $p$-Stam inequality (eq. (pstam) in the paper) says that a deficit $g_p(f,g)$ is nonnegative. This deficit generalizes the finite free Stam deficit at $p=2$, namely $\\frac{1}{\\Phi_n(f\\boxplus_n g)}-\\frac{1}{\\Phi_n(f)}-\\frac{1}{\\Phi_n(g)}\\ge 0$, whose equality case is the Hermite pair $(\\mathrm{He}_n,\\mathrm{He}_n)$ up to scaling and translation. The text suggests that $g_p$ is built from powers $\\Phi_{n,p}(\\cdot)^{-1/(p-1)}$ of (normalized) $\\ell^p$ Fisher informations.\n\nConjecture (strictness). For every $p\\in(1,2)$, every $n\\ge 3$, and every pair of monic real-rooted polynomials $f,g$ of degree $n$ (necessarily with simple roots, so that $\\Phi$ is finite), $g_p(f,g)>0$. In particular, the $p$-Stam inequality has no equality case for $p\\in(1,2)$.\n\nAMBIGUITY: the excerpt does not give the exact definition of $g_p$ (eq. (pstam)). It is unclear which exponent is used ($-1/(p-1)$ or $-2/p$), what normalization is applied (for example by variance or by $n$), and whether $g_p$ is a difference or a ratio. With an exponent that is not compatible with scaling, the sign of $g_p$ is not invariant under dilations $f(x)\\mapsto t^{-n}f(tx)$. The statement then only makes sense under some normalization, which has to be taken from the original paper. The roots must be simple for $\\Phi$ to be finite.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 225212 (open, 2026-12-07): [batch] 24 files: arxiv-2203.14815, arxiv-2604.11922, arxiv-2608.18054, Erdos101.erdos_101.R9.H2.R3.H2.R1.H3, Erdos17.erdos_17.variants.upper_BES.R1.H1, Erdos19",
+"lefttosolve2/open-math-agents PR 50675 (merged, 2026-11-29): arxiv-2604.11922",
+"lefttosolve2/open-math-agents PR 46233 (merged, 2026-11-28): arxiv-2604.11922",
+"lefttosolve2/open-math-agents issue 182830 (closed, 2026-12-02): Review: arxiv-2604.11922 — statement is faithful, but Conjecture 4.1 and Remark 4.2 (E_n symmetric, singular values 2^{-k/2} on 1^⊥) were proved in Theorem A.1 "
+],
+"trackers": [
+"Left to Solve: proof, outcome known: Spectral Structure in Finite Free Information Inequalities and $p$-Stam Phase Transitions (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/50675",
+"Left to Solve, settled elsewhere: Community review (issue 182830): **Finding, in detail.** Proved in a preprint by the conjecture's author and a coauthor, posted 2026-09-09, eleven weeks before the proof PR; the statement is faithful. **Pull request.** #50675 "
+]
+}
+]

@@ -1,0 +1,222 @@
+[
+{
+"id": "2611.20086-02",
+"arxiv": "2611.20086",
+"date": "2026-11-15",
+"subject": "math.CO",
+"paper": "Structure of gaps and generalized Wilf's conjecture",
+"label": "ExtWilf",
+"posed_by": "Extended Wilf's conjecture",
+"statement": "Let $d\\ge 1$ and let $S\\subseteq \\mathbb{N}^d$ be a generalized numerical semigroup, i.e. a submonoid of $(\\mathbb{N}^d,+)$ with finite complement $\\mathcal{H}(S)=\\mathbb{N}^d\\setminus S$ (the gaps). Write $g(S)=|\\mathcal{H}(S)|$ and $e(S)$ for the embedding dimension (the cardinality of the minimal generating set of $S$). Let $\\prec$ be a monomial order on $\\mathbb{N}^d$ (a total order compatible with addition, with $\\mathbf 0$ minimal) such that every element is preceded by only finitely many elements. Let $Fb(S)=\\max_{\\prec}\\mathcal{H}(S)$, with the convention $Fb(\\mathbb{N}^d)=(-1,\\dots,-1)$. Let $n_\\prec(S)=|\\{\\mathbf a\\in S\\mid \\mathbf a\\prec Fb(S)\\}|$ and $\\mathcal{N}(Fb(S))=n_\\prec(S)+g(S)$. Extended Wilf conjecture (García-Sánchez, Garcia 2018, Conj. 14): for every such $S$, and (presumably) every admissible order $\\prec$, $$n_\\prec(S)\\,e(S)\\ \\ge\\ \\mathcal{N}(Fb(S))+1 .$$ Ambiguity: the source does not say whether the inequality is meant for every monomial order or for a fixed one. The statement above is read as holding for every admissible order. For $d=1$ it reduces to Wilf's conjecture, which is open. The paper notes that the generalized Wilf conjecture of Cisto et al. (e(S)n(S) ≥ d·c(S)) implies this one.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.15358-01",
+"arxiv": "2611.15358",
+"date": "2026-11-11",
+"subject": "math.CO",
+"paper": "The minimum size of the 3-dimensional torus",
+"label": "conj:minimal-T^d",
+"posed_by": null,
+"statement": "Let $d\\ge 2$ be an integer. Let $K$ be a finite abstract simplicial complex (no further assumption: not necessarily a manifold, not necessarily of dimension $d$) whose (simplicial/singular) cohomology ring $H^*(K;R)$ is isomorphic, as a graded ring, to the cohomology ring $H^*(T^d;R)$ of the $d$-dimensional torus, i.e. an exterior algebra on $d$ generators of degree 1. The coefficient ring $R$ is not specified in the source (ambiguity; presumably $\\mathbb Z$, or a field such as $\\mathbb Q$). Conjecture: $K$ has at least $2^{d+1}-1$ vertices. (Known: $d=3$ gives 15 by Lee–Lim–Nevo for triangulated 3-tori; the Kühnel–Lassmann triangulation $K(T^d)$ has $2^{d+1}-1$ vertices and complete 1-skeleton. Lutz conjectured vertex-minimality of $K(T^d)$ for triangulations of $T^d$; the conjecture above is a stronger, cohomology-ring version proposed as an approach.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.14384-03",
+"arxiv": "2611.14384",
+"date": "2026-11-10",
+"subject": "math.CO",
+"paper": "Tolerance complexes of chordal graphs and squarefree symbolic powers",
+"label": "conj:reg",
+"posed_by": "Algebraic form of Conjecture",
+"statement": "Let $\\Bbbk$ be a field and $S=\\Bbbk[x_w : w\\in W]$ a polynomial ring over a finite vertex set $W$. For a squarefree monomial ideal $I\\subsetneq S$ and an integer $k\\ge1$, let $I^{\\{k\\}}$ denote the $k$-th squarefree symbolic power, i.e. the squarefree part of the ordinary symbolic power: $I^{\\{k\\}}=\\bigcap_{P} P^k\\cap(\\text{squarefree monomials})$ (equivalently, if $I=I_K$ is the Stanley–Reisner ideal of a simplicial complex $K$ on $W$, then $I_K^{\\{t+1\\}}=I_{\\mathcal T_t(K)}$, where the $t$-tolerance complex is $\\mathcal T_t(K)=\\{\\sigma\\subseteq W : \\sigma\\setminus f\\in K\\text{ for some }f\\subseteq\\sigma\\text{ with }|\\sigma\\setminus f|\\le t\\}$; equivalently $x^\\sigma\\in I^{\\{k\\}}$ iff $\\tau(\\mathcal H[\\sigma])\\ge k$, where $\\mathcal H$ is the hypergraph of minimal nonfaces and $\\tau$ is the transversal number). Let $\\eta(k,t)$ be the Erdős–Gallai number used by Kim and Lew (the precise definition is NOT given in the supplied text; it must be taken from the paper / Kim–Lew, 'Leray numbers of tolerance complexes').\n\nConjecture: Let $I\\subsetneq S$ be a squarefree monomial ideal and $d\\ge0$ an integer. If $\\operatorname{reg}(S/I)\\le d$, then for every integer $t\\ge0$,\n$$\\operatorname{reg}\\big(S/I^{\\{t+1\\}}\\big)\\le \\eta(d+1,t+1)-1.$$\n(Convention: if $I^{\\{t+1\\}}=0$ then $\\mathcal T_t(K)=2^W$ and the statement is trivial; regularity is presumably over an arbitrary field, equivalently the Leray number $L_\\Bbbk(\\mathcal T_t(K))\\le\\eta(d+1,t+1)-1$ whenever $L_\\Bbbk(K)\\le d$.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.12302-01",
+"arxiv": "2611.12302",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Upper bounds on all-terminal reliability polynomials in terms of cycle basis lengths",
+"label": "conj:reconstruction",
+"posed_by": null,
+"statement": "\\rmfamily\\normalfont\\cite{Colbourn1993}For all-terminal reliability, is it true that if $G$ has a cycle basis containing cycles of lengths $c_1,\\ldots,\\allowbreak c_{m-n+1}$, then\r\n\\[\r\nH_i \\le\r\n\\sum_{\\substack{I\\subseteq\\{1,\\ldots,m-n+1\\},|I|=i}}\r\n\\prod_{j\\in I}(c_j-1)?\r\n\\]",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.08230-01",
+"arxiv": "2611.08230",
+"date": "2026-11-05",
+"subject": "math.CO",
+"paper": "The probabilistic bound for perfect hashing is sharp only for binary alphabets",
+"label": null,
+"posed_by": "Xing–Yuan",
+"statement": "Let $q\\ge 2$ be an integer. A code $C\\subseteq[q]^N$ is a perfect $q$-hash code if for every $q$ distinct codewords $c_1,\\dots,c_q\\in C$ there is a coordinate $i$ such that $c_1(i),\\dots,c_q(i)$ are pairwise distinct. Let $M(N,q)$ be the maximum size of such a code, and let $R_q=\\limsup_{N\\to\\infty}\\frac{1}{N}\\log_2 M(N,q)$ be the optimal asymptotic rate. (The source does not say here whether this is a limsup or a liminf; the standard convention in this literature is limsup.) Put $p_q=q!/q^q$, and let $B_q=-\\frac{1}{q-1}\\log_2(1-p_q)$ be the classical probabilistic (deletion-method) lower bound, so that $R_q\\ge B_q$.\n\nConjecture (Xing–Yuan, Combinatorica 43 (2023), Conj. 1.2).\n(i) For every integer $q\\ge3$ there are families of perfect $q$-hash codes with asymptotic rate strictly larger than $B_q$, i.e. $R_q>B_q$.\n(ii) Moreover, this strict improvement can be obtained from the concatenation constructions of Theorems 4.7, 4.8 and 5.2 of [XY2023]: MDS-type inner codes over finite abelian groups, combined with an outer code adapted to the family of separated $q$-subsets of the inner code, in the range of $q$ that each theorem covers. The lower bounds these theorems give are expressed through counts of additive tuples of bijections. Asymptotically they read $R_q\\ge-\\frac{1}{4(q-1)}\\log_2\\big((1-p_q)^4-(3q/\\sqrt e+o(q))p_q^3\\big)$ for $q\\not\\equiv2\\pmod 4$ and $R_q\\ge-\\frac{1}{3(q-1)}\\log_2\\big((1-p_q)^3-(q/(2\\sqrt e)+o(q))p_q^3\\big)$ for $q\\equiv2\\pmod4$. Assertion (ii) says that, for every $q\\ge3$, the exact (non-asymptotic) bound from the applicable theorem is strictly greater than $B_q$.\n\nStatus: the paper (Li–Shi, 2026) proves (i) for every $q\\ge3$ via $R_q\\ge-\\frac{1}{(2q+1)(q-1)}\\log_2\\big((1-p_q)^{2q+1}-p_q^{2q+1}\\big)>B_q$. Assertion (ii) is not addressed and stays open. [XY2023] already proved it for $4\\le q\\le 15$, for odd $17\\le q\\le 25$, and for all sufficiently large $q$. Ambiguity: the precise form of Theorems 4.7, 4.8 and 5.2 of [XY2023], and their ranges of $q$, are not reproduced in this text. So (ii) cannot be pinned down without that paper.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2611.05216-02",
+"arxiv": "2611.05216",
+"date": "2026-11-03",
+"subject": "math.CO",
+"paper": "Two examples in amplituhedron tilings",
+"label": null,
+"posed_by": null,
+"statement": "Setting. Fix integers $k\\ge 1$, $m\\ge 2$ even, and $n\\ge k+m$. Let $\\mathrm{Gr}_{\\ge 0}(k,n)$ be the totally nonnegative Grassmannian with its positroid cell decomposition $\\{\\Pi_{g,>0}\\}$. A matrix $Z\\in\\mathrm{Mat}_{n\\times(k+m)}(\\mathbb R)$ is *positive* if all its maximal minors are $>0$; it induces the map $\\tilde Z:\\mathrm{Gr}_{\\ge0}(k,n)\\to\\mathrm{Gr}(k,k+m)$, $C\\mapsto CZ$, and the amplituhedron is $\\mathcal A_{n,k,m}(Z)=\\tilde Z(\\mathrm{Gr}_{\\ge0}(k,n))$, of dimension $km$. For a positroid cell $\\Pi_{f,>0}$ of dimension $km$, $f$ is *injective* if $\\tilde Z$ is injective on $\\Pi_{f,>0}$ for every positive $Z$; $f$ has *degree 0* if $\\tilde Z(\\Pi_{f,>0})$ has dimension $<km$. Each such cell carries a nonnegative integer $\\deg(f)$ (the paper's notion of degree of a cell; for injective cells of BCFW type $\\deg=1$, degree-0 cells have $\\deg=0$, and the paper exhibits an injective cell of degree $2$). **Caveat: the precise definition of $\\deg(f)$ is not contained in the excerpt; it is presumably defined earlier in the paper (likely an algebraic/combinatorial degree, e.g. of the canonical form or of the map on the positroid variety), and must be taken from the source.**\n\nA positroid cell $\\Pi_{g,>0}$ of dimension $km+1$ is *boundary injective* if each of its facets (codimension-1 boundary cells) $f$ either has degree 0 or is injective. The facets with $\\deg(f)\\neq 0$ split into two *orientation classes* $\\mathcal T_1,\\mathcal T_2$ according to the sign with which $\\tilde Z_*[\\Pi_{f,>0}]$ appears in $\\partial[\\Pi_{g,>0}]$ (well defined via a positive $Z$ and a regular point). $g$ is a *bistellar flip* if it is boundary injective and both $\\{\\tilde Z(\\Pi_{f,>0}):f\\in\\mathcal T_1\\}$ and $\\{\\tilde Z(\\Pi_{f,>0}):f\\in\\mathcal T_2\\}$ are tilings of $\\tilde Z(\\Pi_{g,\\ge0})$ for every positive $Z$.\n\nConjecture. If $m$ is even and $\\Pi_{g,>0}$ is a positroid cell of dimension $km+1$ which is a bistellar flip, then\n$$\\sum_{f\\in\\mathcal T_1}\\deg(f)=\\sum_{f\\in\\mathcal T_2}\\deg(f).$$\n(For $k=1$ this says a bistellar flip of triangulations of a cyclic polytope with even $m$ preserves the number of simplices.)",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.41631-01",
+"arxiv": "2610.41631",
+"date": "2026-10-30",
+"subject": "math.CO",
+"paper": "Numerical Kawamata--Viehweg vanishing for rank-three matroids",
+"label": "conj:KV",
+"posed_by": "Numerical matroid Kawamata–Viehweg",
+"statement": "Let $M$ be a loopless matroid of rank $r$ on ground set $E$, with lattice of flats $\\mathcal L(M)$. Let $A^*(M)$ be its Chow ring (Feichtner–Yuzvinsky presentation, as in Adiprasito–Huh–Katz): generated by variables $x_F$ for nonempty proper flats $F$, modulo $x_Fx_G$ for incomparable $F,G$ and the linear relations $\\sum_{F\\ni i}x_F-\\sum_{F\\ni j}x_F$ for $i,j\\in E$. Set $d=r-1$ and let $\\deg_M:A^d(M)\\to\\mathbb Z$ be the degree map (normalized so that $\\deg_M(x_{F_1}\\cdots x_{F_d})=1$ for a complete flag $F_1\\subsetneq\\cdots\\subsetneq F_d$).\n\nA class $D\\in A^1(M)_\\mathbb R$ is combinatorially nef if for every flag $\\mathcal F$ of nonempty proper flats (including the empty flag) one can write $D=\\sum_G c_Gx_G$ with $c_F=0$ for all $F\\in\\mathcal F$ and $c_G\\ge0$ whenever $G\\notin\\mathcal F$ and $\\mathcal F\\cup\\{G\\}$ is a flag. It is combinatorially big and nef if moreover $\\deg_M(D^d)>0$.\n\nLet $K(M)$ be the matroid $K$-ring of Larson–Li–Payne–Proudfoot with Euler characteristic $\\chi_M:K(M)\\to\\mathbb Z$ (for a realization $L$ of $M$ over $\\mathbb C$, $K(M)\\cong K^0(W_L)$ where $W_L$ is the wonderful compactification, and $\\chi_M$ is the sheaf Euler characteristic). An integral $D\\in A^1(M)$ gives a line bundle class $[\\mathcal L_D]\\in K(M)$; equivalently $\\chi_M(\\xi)=\\deg_M(\\mathrm{ch}(\\xi)\\,\\mathrm{td}(T_M))$ with $T_M$ Cheng's tangent class.\n\nConjecture (Cheng, Conj. 5.16): for every matroid $M$ of rank $r$ and every integral combinatorially big and nef $D\\in A^1(M)$,\n$$(-1)^{r-1}\\chi_M([\\mathcal L_D^{-1}])\\ge 0.$$\n\nKnown: true for $\\mathbb C$-realizable $M$ (classical Kawamata–Viehweg) and, by the present paper, for all rank-3 matroids, where writing $D=a\\alpha-\\sum_{H}b_Hx_H$ ($H$ rank-2 flats) it reduces to $\\sum_H b_H(b_H-1)\\le (a-1)(a-2)$. Open for non-realizable matroids of rank $\\ge4$. Note: the full definitions of $K(M)$, $\\chi_M$ and $T_M$ are only cited (LLPP, Cheng), not reproduced in the text.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.42033-01",
+"arxiv": "2610.42033",
+"date": "2026-10-30",
+"subject": "cs.DM",
+"paper": "Treedepth is NP-Hard on Planar Graphs of Maximum Degree 3",
+"label": null,
+"posed_by": null,
+"statement": "Is there an algorithm which for any $k$ computes the treedepth of the wall $\\wall_k$ in time polynomial in $k$?",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.42033-02",
+"arxiv": "2610.42033",
+"date": "2026-10-30",
+"subject": "cs.DM",
+"paper": "Treedepth is NP-Hard on Planar Graphs of Maximum Degree 3",
+"label": null,
+"posed_by": null,
+"statement": "Is there an algorithm which constructs for each $k$ in time polynomial in $k$, some planar graph (ideally of maximum degree 3) whose size is polynomial in $k$ and whose treedepth is exactly $k$?",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.42033-03",
+"arxiv": "2610.42033",
+"date": "2026-10-30",
+"subject": "cs.DM",
+"paper": "Treedepth is NP-Hard on Planar Graphs of Maximum Degree 3",
+"label": null,
+"posed_by": null,
+"statement": "Does there exist a polynomial-time algorithm which decides the treewidth of a planar graph?\n    Is the problem \\NP-hard instead?",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.39085-01",
+"arxiv": "2610.39085",
+"date": "2026-10-29",
+"subject": "math.CO",
+"paper": "Weighted Turán densities for hypergraphs",
+"label": null,
+"posed_by": null,
+"statement": "For every integer $k \\geq 0$,\n\\[\n\\pi_{\\mathbb{N}}(K_4^3,4k+1) = \\pi_{\\mathbb{N}}(K_4^3,4k+2) = k,\n\\]\n\\[\n\\pi_{\\mathbb{N}}(K_4^3,4k+3) = k + \\pi(K_4^{3-}) \\quad\\text{ and } \\quad \n\\pi_{\\mathbb{N}}(K_4^3,4k+4) = k + \\pi(K_4^3).\n\\]",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.39298-01",
+"arxiv": "2610.39298",
+"date": "2026-10-29",
+"subject": "math.CO",
+"paper": "On two problems concerning the geodesic transversal number of graphs",
+"label": "ques-1",
+"posed_by": null,
+"statement": "{\\rm (\\cite[Problem 5.1]{Hua})}Does $\\gt(G) \\le \\mdi(G)$ hold for every connected graph $G$?",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.39298-02",
+"arxiv": "2610.39298",
+"date": "2026-10-29",
+"subject": "math.CO",
+"paper": "On two problems concerning the geodesic transversal number of graphs",
+"label": "ques-2",
+"posed_by": null,
+"statement": "{\\rm \\cite[Problem 2.5]{Mang}}Is there an absolute constant $C$ such that\r\n$\\frac{\\gt(G)}{\\gpack(G)}\\le C$, for all graphs $G$?",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.36547-01",
+"arxiv": "2610.36547",
+"date": "2026-10-27",
+"subject": "math.CO",
+"paper": "On an exponent-preserving duality for Coxeter multiarrangements of type $B_2$",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\mathbb{K}$ be a field of characteristic $p=0$ (e.g. $\\mathbb{Q}$), $S=\\mathbb{K}[x,y]$ with standard grading, and let $\\mathcal{A}=\\mathcal{A}(B_2)$ be the Coxeter arrangement of type $B_2$ in $\\mathbb{K}^2$, with hyperplanes $H_x,H_y,H_{x-y},H_{x+y}$ defined by $\\alpha_H\\in\\{x,\\,y,\\,x-y,\\,x+y\\}$. A multiplicity is a map $m:\\mathcal{A}\\to\\mathbb{Z}_{\\ge0}$, written $m=(a,b,c,d)=(m(H_x),m(H_y),m(H_{x-y}),m(H_{x+y}))$, with $|m|=a+b+c+d$. The logarithmic derivation module is\n$$D(\\mathcal{A},m)=\\{\\theta=f\\partial_x+g\\partial_y:\\ \\theta(\\alpha_H)\\in \\alpha_H^{m(H)}S\\ \\ \\forall H\\in\\mathcal{A}\\}.$$\nSince the rank is 2, $D(\\mathcal{A},m)$ is free with homogeneous basis of degrees $\\exp(\\mathcal{A},m)=(d_1,d_2)$, $d_1\\le d_2$, $d_1+d_2=|m|$. Put $\\Delta(m)=d_2-d_1\\ge 0$. The multiplicity $m$ is called balanced if $m(H)\\le |m|/2$ for all $H$.\n\nPeak point (Abe–Numata, \"Exponents of 2-multiarrangements and multiplicity lattices\"): $m$ is a peak point when $\\Delta$ attains a strict local maximum at $m$ in the multiplicity lattice $\\mathbb{Z}_{\\ge0}^{\\mathcal{A}}$, i.e. $\\Delta(m\\pm e_H)=\\Delta(m)-1$ for every neighbour $m\\pm e_H\\in\\mathbb{Z}_{\\ge0}^{\\mathcal A}$. (Caveat: the source does not restate the definition and only cites Abe–Numata. This reading is my recollection and must be checked against that paper before any claim is made.)\n\nConjecture (Maehara, posed for $p=0$ from computer evidence): let $m=(a,b,c,d)$ satisfy\n(i) $m$ is balanced and $|m|$ is even;\n(ii) $3\\le m(H)\\le |m|/2-3$ for all $H\\in\\mathcal{A}$;\n(iii) $\\min\\{|a-b|,\\ |c-d|\\}\\ge 4$.\nThen $m$ is not a peak point.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.36127-02",
+"arxiv": "2610.36127",
+"date": "2026-10-26",
+"subject": "math.CO",
+"paper": "Trace-minimal graphs maximizing the number of spanning trees",
+"label": "conjecture:Saegusa",
+"posed_by": "Saegusa",
+"statement": "All graphs are finite and simple. $\\mathcal{R}_d(N)$ is the set of $d$-regular graphs on $N$ vertices, and $A_G$ is the adjacency matrix. **Trace-minimality** (after Ábrego, Fernández-Merchant, Neubauer and Watkins, LAA 412 (2006)): $G\\in\\mathcal{R}_d(N)$ is trace-minimal if for every $H\\in\\mathcal{R}_d(N)$ the sequence $(\\operatorname{tr}A_G^k)_{k\\ge 1}$ is lexicographically $\\le (\\operatorname{tr}A_H^k)_{k\\ge1}$. For $k=1,2$ the traces are fixed (0 and $Nd$), so the first comparison is the number of triangles, then closed 4-walks, and so on. Equivalently, the first $k$ where the traces differ has $\\operatorname{tr}A_G^k<\\operatorname{tr}A_H^k$. $E_m$ is the edgeless graph on $m$ vertices and $G\\wedge H$ is the join (disjoint union plus all edges between the two parts). $S(m,r)$ is an $r$-regular graph on $m$ vertices, so $E_{n-k}\\wedge S(n+k,2k)$ is $(n+k)$-regular on $2n$ vertices.\n\n**Conjecture (Saegusa).** For integers $n$ and $k\\in\\{2,\\dots,n-1\\}$ with $\\mathcal{R}_{n+k}(2n)\\neq\\emptyset$, the graph $E_{n-k}\\wedge S(n+k,2k)$ is trace-minimal in $\\mathcal{R}_{n+k}(2n)$. The case $k=1$ is Saegusa's theorem: $E_{n-1}\\wedge C_{n+1}$ is the unique trace-minimal graph in $\\mathcal{R}_{n+1}(2n)$.\n\n**Ambiguity:** the excerpt does not define the family $S(m,r)$. It only shows $S(11,4)$, $S(12,4)$ and $S(13,6)$ as the trace-minimal graphs of $\\mathcal{R}_4(11)$, $\\mathcal{R}_4(12)$ and $\\mathcal{R}_6(13)$, and $C_{n+1}$ plays the role of $S(n+1,2)$. The natural reading is that $S(m,r)$ denotes a (specific, or any) trace-minimal graph of $\\mathcal{R}_r(m)$, but the exact definition in the paper (possibly an explicit construction) must be checked. The definition of trace-minimality is also taken from Ábrego et al., not from the excerpt.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.31795-02",
+"arxiv": "2610.31795",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Affine Higher Bruhat Orders",
+"label": "conjecture:main",
+"posed_by": null,
+"statement": "Setting (Billey–Chau–Liu, \"Affine Higher Bruhat Orders\"). For $w$ in the affine symmetric group $\\widetilde{\\mathfrak S}_n$ and $k\\ge 1$, the paper defines: a set $\\mathrm{Inv}_k(w)$ of \"$k$-inversions\" of $w$ (for $k=1$ these are the usual affine inversions); a \"permanent poset\" $\\mathcal P_w(n,k)$ on $\\mathrm{Inv}_k(w)$; the set $\\mathcal A_w(n,k)$ of admissible total orders of $\\mathrm{Inv}_k(w)$ (orders compatible with $\\mathcal P_w(n,k)$ and with packet conditions coming from $\\mathrm{Inv}_{k+1}(w)$); an equivalence relation $\\sim_w$ on $\\mathcal A_w(n,k)$ (commutations of adjacent elements that do not lie in a common $(k+1)$-packet); the reversal set $\\mathrm{rev}(\\rho)\\subseteq \\mathrm{Inv}_{k+1}(w)$ of an admissible order $\\rho$; the higher Bruhat order $\\mathcal B_w(n,k)=\\mathcal A_w(n,k)/\\!\\sim_w$ ordered by single-step reversal inclusion; and the set $\\mathcal C_w(n,k+1)$ of consistent subsets of $\\mathrm{Inv}_{k+1}(w)$. When $w=w_0\\in\\mathfrak S_n$ these recover the Manin–Schechtman/Ziegler higher Bruhat orders $B(n,k)$.\n\nConjecture. For all positive integers $k,n$ and all $w\\in\\widetilde{\\mathfrak S}_n$, the statements of the paper's Theorem \"thm:nonlongest\" (proved there only for $w\\in\\mathfrak S_n$) hold. The excerpt does not reproduce that theorem. From the surrounding text, it presumably includes these claims: (i) $\\mathcal B_w(n,k)$ is a ranked poset with a unique minimum (class with reversal set $\\emptyset$) and a unique maximum (reversal set $\\mathrm{Inv}_{k+1}(w)$); (ii) $[\\rho]\\mapsto \\mathrm{rev}(\\rho)$ is a well-defined bijection $\\mathcal B_w(n,k)\\to\\mathcal C_w(n,k+1)$, so each reversal set determines a unique $\\sim_w$-class, which equals the set of linear extensions of the transitive closure of the graph $G_R$ on $\\mathrm{Inv}_k(w)$; (iii) $\\mathcal B_w(n,k)\\cong\\mathcal C_w(n,k+1)$, with the latter ordered by single-step inclusion; (iv) $\\mathcal B_w(n,k+1)$ can be built recursively from equivalence classes of maximal chains of $\\mathcal B_w(n,k)$. AMBIGUITY: the exact list of items, and whether e.g. single-step inclusion is claimed to equal plain inclusion, cannot be fixed without the full statement of thm:nonlongest and the precise definitions of $\\mathrm{Inv}_k(w)$, $\\mathcal P_w(n,k)$, admissibility and consistency for affine $w$. Known: true for $k\\le2$ (mostly), for $k\\ge n$, and for $n\\le3$. It has been verified by computer for $n\\le 8$ up to the lengths 30, 30, 24, 18, 15 for $n=4,\\dots,8$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.31795-03",
+"arxiv": "2610.31795",
+"date": "2026-10-22",
+"subject": "math.CO",
+"paper": "Affine Higher Bruhat Orders",
+"label": "conj:affineG_R.advanced",
+"posed_by": null,
+"statement": "**Setting (reconstructed; the excerpt does not contain the definitions, so the conventions below are a best reconstruction from the paper's example and must be checked against the source).**\n\nLet $\\widetilde{\\mathfrak S}_n$ be the affine symmetric group: the bijections $w:\\mathbb Z\\to\\mathbb Z$ with $w(i+n)=w(i)+n$ and $\\sum_{i=1}^n w(i)=\\binom{n+1}{2}$, written in window notation $[w(1),\\dots,w(n)]$. Write $v=w^{-1}$.\n\nFor $k\\ge1$, $\\mathrm{Inv}_k(w)$ is the set of integer $k$-tuples $X=[x_1<\\dots<x_k]$ such that:\n- $x_1\\in[n]$ (each translation class $X+mn$ is counted once), and\n- every pair $x_i<x_j$ is an inversion of $v$, i.e. $v(x_i)>v(x_j)$.\n\nCheck against the paper's example $w=(2,-2,6)$, $n=3$: this gives $\\mathrm{Inv}_2(w)=\\{[1,2],[1,3],[1,5],[1,6],[2,3]\\}$, as in the paper. For $\\mathrm{Inv}_1(w)$ the exact convention (for example all of $[n]$ versus only the support) is not fixed by the excerpt.\n\nFor $X\\in\\mathrm{Inv}_{k+1}(w)$, the **packet** $P(X)$ consists of the $k+1$ sub-$k$-tuples $X\\setminus x_i$, each normalised by translation so that its first entry lies in $[n]$. The packet is ordered lexicographically: $X\\setminus x_{k+1},\\dots,X\\setminus x_1$.\n\nThe following notions are then defined:\n- **Admissible order.** $\\mathcal A_w(n,k)$ is the set of total orders $\\rho$ of $\\mathrm{Inv}_k(w)$ such that, for every $X\\in\\mathrm{Inv}_{k+1}(w)$, the elements of $P(X)$ appear in $\\rho$ either in lex order or in reverse lex order.\n- **Reversal set.** $\\mathrm{Rev}(\\rho)=\\mathrm{Rev}_{n,k,w}(\\rho)$ is the set of $X\\in\\mathrm{Inv}_{k+1}(w)$ whose packet appears in reverse lex order.\n- **Consistent sets.** $\\mathcal C_w(n,k+1)$ is the set of $R\\subseteq\\mathrm{Inv}_{k+1}(w)$ such that, for every $Y\\in\\mathrm{Inv}_{k+2}(w)$, the set $P(Y)\\cap R$ is a prefix or a suffix of $P(Y)$ in lex order.\n- **The graph $G_R$.** For $R\\subseteq\\mathrm{Inv}_{k+1}(w)$, $G_R$ is the directed graph on $\\mathrm{Inv}_k(w)$ whose edges join consecutive elements of each packet $P(X)$. These edges are oriented in lex direction if $X\\notin R$ and in reverse lex direction if $X\\in R$.\n- **The preorder $\\le_R$.** This is the reflexive–transitive closure of $G_R$, and $\\mathscr L(\\cdot)$ denotes its set of linear extensions.\n- **$\\mathcal B_w(n,k)$.** This is the set of equivalence classes of $\\mathcal A_w(n,k)$ under elementary equivalence, i.e. swapping adjacent elements that do not lie in a common packet.\n\n**Conjecture (Billey–Chau–Liu).** For $w\\in\\widetilde{\\mathfrak S}_n$, $k\\ge1$ and $R\\subseteq\\mathrm{Inv}_{k+1}(w)$, the following are equivalent:\n\n(a) $R=\\mathrm{Rev}(\\",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.24758-02",
+"arxiv": "2610.24758",
+"date": "2026-10-17",
+"subject": "math.CO",
+"paper": "Optimal single-track Gray codes from Gray-ordered necklaces",
+"label": "conj:D",
+"posed_by": null,
+"statement": "Let $Q_n$ be the $n$-dimensional hypercube: vertices are $\\{0,1\\}^n$ and two words are adjacent iff they differ in exactly one bit. The Boolean lattice $B_n$ is ordered by inclusion of supports, and the weight of a word is its number of ones. A *symmetric chain* is a sequence $x_k, x_{k+1}, \\dots, x_{n-k}$ with $x_i$ of weight $i$ and $x_i < x_{i+1}$, so consecutive elements are adjacent in $Q_n$. For prime $n$, Griggs, Killian and Savage (2004) built an explicit symmetric chain decomposition of $B_n \\setminus \\{0^n, 1^n\\}$. It is invariant under the cyclic shift of coordinates: the cyclic shift sends chains to chains. The two fixed points $0^n$ and $1^n$ must be excluded, because a rotation-invariant symmetric chain decomposition of all of $B_n$ is impossible for $n>1$. Each GKS chain is therefore a path in $Q_n$ whose vertices are symmetric about the middle levels, and these paths partition $\\{0,1\\}^n \\setminus \\{0^n, 1^n\\}$.\n\n**Conjecture (Dzoba 2026, Conj. D).** For every prime $n$ there is a Hamilton cycle of $Q_n$ that contains every edge of every GKS chain, with $0^n$ and $1^n$ treated as trivial chains.\n\nNotes and ambiguities:\n(i) The exact GKS construction, which uses necklace representatives and parenthesis matching, is not reproduced in the source text and has to be taken from [GKS04].\n(ii) \"Extend to a Hamilton cycle of $Q_n$\" is read as above: a Hamilton cycle of the whole $Q_n$, so it must also pass through $0^n$ and $1^n$, and it contains all chain edges. An alternative reading, a Hamilton cycle of $Q_n - \\{0^n, 1^n\\}$, is not excluded by the text.\n(iii) The conjecture is a special case, for this particular decomposition, of the Gregor–Mička–Mütze conjecture that every symmetric chain decomposition extends to a Hamilton cycle.\n(iv) The author reports such cycles for every prime $7 \\le n \\le 23$. The cases $n = 2, 3, 5$ are not addressed.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.22808-01",
+"arxiv": "2610.22808",
+"date": "2026-10-16",
+"subject": "math.CO",
+"paper": "Complete characterization of disconnected one-point unions of cycles with local antimagic chromatic number 2",
+"label": null,
+"posed_by": null,
+"statement": "Characterize graphs $G$ with $\\chi_{la}(G)=2$.",
+"note": "may use notation of the paper"
+},
+{
+"id": "2610.22808-02",
+"arxiv": "2610.22808",
+"date": "2026-10-16",
+"subject": "math.CO",
+"paper": "Complete characterization of disconnected one-point unions of cycles with local antimagic chromatic number 2",
+"label": "prob-Bd",
+"posed_by": null,
+"statement": "For each $d\\ge 2$, give a complete characterization of $G\\in \\widetilde{\\mathcal B}_d$.",
+"note": "may use notation of the paper"
+}
+]

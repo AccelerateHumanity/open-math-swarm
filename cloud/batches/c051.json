@@ -1,0 +1,294 @@
+[
+{
+"id": "2611.20820-01",
+"arxiv": "2611.20820",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "Collapsibility of Vietoris--Rips complexes of hypercube graphs in codimension two",
+"label": "conj:shukla",
+"posed_by": "Shukla",
+"statement": "Let I_n be the n-dimensional hypercube graph, with vertex set F_2^n = {0,1}^n and Hamming distance d_H. For an integer r >= 1, the Vietoris–Rips complex VR(I_n; r) is the abstract simplicial complex on vertex set F_2^n whose faces are the nonempty subsets sigma of F_2^n with d_H(x,y) <= r for all x,y in sigma (equivalently, the clique complex of the graph joining points at Hamming distance <= r; equivalently the independence complex of the graph H_{n,r} joining points at Hamming distance > r). A face sigma with |sigma| <= d contained in a unique facet is removed together with all faces containing it (elementary d-collapse; sigma = emptyset allowed). A complex is d-collapsible if it can be reduced to the void complex by a finite sequence of elementary d-collapses; the collapsibility number C(X) is the least d for which X is d-collapsible. Conjecture (Shukla): for all integers n, r with n >= r+1 >= 2, C(VR(I_n; r)) = 2^r. (The lower bound 2^r is known, via induced subcomplex = boundary of the 2^r-dimensional cross-polytope on a coordinate subcube of dimension r+1. The open part is the upper bound C <= 2^r. Known: r=1, r=2, r=3, n=r+1, and (by this paper) n=r+2 for all r. The paper also proves C <= 2^{r+1}-4 conditionally on a theorem of Gao–Zhao.)",
+"named_on_github": [
+"tangle-network/agent-eval PR 1392 (merged, 2026-11-29): benchmarks(claim-screen): readout records the verified (7,4) case"
+]
+},
+{
+"id": "2611.20820-03",
+"arxiv": "2611.20820",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "Collapsibility of Vietoris--Rips complexes of hypercube graphs in codimension two",
+"label": "conj:skew",
+"posed_by": null,
+"statement": "Let $n>r\\ge 1$ be integers, let $\\mathbb{F}_2^n$ carry the Hamming distance $d_H$, and let $k\\ge 1$ be an integer. Conjecture: if $v_1,\\ldots,v_k\\in\\mathbb{F}_2^n$ satisfy $d_H(v_i,v_j)\\le r$ for all $i,j\\in\\{1,\\ldots,k\\}$, and there exist $w_1,\\ldots,w_k\\in\\mathbb{F}_2^n$ such that $d_H(w_i,v_i)\\ge r+1$ for every $i$ and $d_H(w_i,v_j)\\le r$ whenever $1\\le j<i\\le k$, then $k\\le 2^r$. (Nothing is required of $d_H(w_i,v_j)$ for $j>i$. The $v_i$ are not assumed distinct, but the hypotheses force it: if $v_i=v_j$ with $j<i$, then $r+1\\le d_H(w_i,v_i)=d_H(w_i,v_j)\\le r$, a contradiction.) Context from the source, not part of the claim: the bound would be sharp, as shown by the $2^r$ vertices of an $r$-dimensional coordinate subcube $Q$ inside an $(r+1)$-dimensional coordinate subcube $R$, with $w_i$ the antipode of $v_i$ in $R$. The paper states that, for each pair $(n,r)$, the conjecture is equivalent to $d'(\\mathrm{VR}(I_n;r))=2^r$, and that it holds for $r\\le 2$ and for $n=r+1$.",
+"named_on_github": [
+"tangle-network/agent-eval PR 1392 (merged, 2026-11-29): benchmarks(claim-screen): readout records the verified (7,4) case"
+]
+},
+{
+"id": "2611.19473-01",
+"arxiv": "2611.19473",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "A Proof of The Twin-Star Hypothesis in Dimension Five",
+"label": "conj:Cd",
+"posed_by": null,
+"statement": "Let d ≥ 2 and let K_{2d} be the complete graph on 2d vertices (simple, undirected). A cycle-free d-partition of K_{2d} is an ordered d-tuple P=(Γ_1,...,Γ_d) of cycle-free spanning subgraphs whose edge sets are pairwise disjoint and whose union is the whole edge set of K_{2d}. Since |E(K_{2d})| = d(2d-1) and each forest has at most 2d-1 edges, each Γ_i is a spanning tree (exactly 2d-1 edges). Equivalently: an ordered decomposition of the edges of K_{2d} into d spanning trees. For three distinct vertices x,y,z, Lippold–Staic–Stancu proved that there is a unique cycle-free d-partition P^{(x,y,z)} that agrees with P on every edge outside the triangle {xy,yz,xz} and differs from P on at least two of these three edges; P -> P^{(x,y,z)} is an involution (the triangle involution (x,y,z)). Two cycle-free d-partitions are involution equivalent if one is obtained from the other by a finite sequence of triangle involutions. Conjecture (Lippold–Staic–Stancu): for every d ≥ 2, any two cycle-free d-partitions of K_{2d} are involution equivalent (i.e., the graph on all cycle-free d-partitions with edges given by triangle involutions is connected). Note: the displayed conjecture is this one, not the twin-star hypothesis (every cycle-free d-partition is weakly equivalent, up to vertex relabeling and component permutation, to one with a component isomorphic to TS_d), which the paper proves for d=5. Known: Conjecture holds for d=3 (LSS); the paper's twin-star hypothesis is a reduction, proved for d≤5. The ordering of components is part of the data (the involutions do not permute components).",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 160651 (closed, 2026-11-30): arxiv-2611.19473"
+]
+},
+{
+"id": "2611.19473-02",
+"arxiv": "2611.19473",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "A Proof of The Twin-Star Hypothesis in Dimension Five",
+"label": "conj:TSd",
+"posed_by": null,
+"statement": "Let $d\\ge 1$. A \\emph{$d$-partition} of $K_{2d}$ is a partition of the edge set of the complete graph $K_{2d}$ (which has $d(2d-1)$ edges) into $d$ subsets (components) of $2d-1$ edges each. It is \\emph{cycle-free} if every component is acyclic, i.e. a spanning tree of $K_{2d}$. For a cycle-free $d$-partition $\\mathcal P$ and distinct vertices $x,y,z$, there is a unique cycle-free $d$-partition $\\mathcal P^{(x,y,z)}$ that agrees with $\\mathcal P$ on all edges outside the triangle $xyz$ and differs from $\\mathcal P$ on at least two of the three triangle edges (Lippold–Staic–Stancu); $\\mathcal P\\mapsto\\mathcal P^{(x,y,z)}$ is an involution (the triangle involution). Two cycle-free $d$-partitions are \\emph{involution equivalent} if related by a finite sequence of triangle involutions. They are \\emph{weakly equivalent} if, after relabeling the vertices of $K_{2d}$ and permuting the components of one of them, they are involution equivalent. The twin-star graph $TS_d$ is the tree on $2d$ vertices consisting of two adjacent vertices of degree $d$, each joined to $d-1$ leaves.\n\nTwin-star hypothesis: for every $d\\ge1$, every cycle-free $d$-partition of $K_{2d}$ is weakly equivalent to a cycle-free $d$-partition having at least one component isomorphic to $TS_d$. (Known for $d\\le 4$; the source paper proves $d=5$; the general case is open. Note: the definition of the involution is taken from the cited reference and is not reproved in the text.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 160651 (closed, 2026-11-30): arxiv-2611.19473"
+]
+},
+{
+"id": "2611.19632-01",
+"arxiv": "2611.19632",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "Ramsey Numbers of Most Even-Linked Double Stars",
+"label": "conj:conj1",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For integers $n \\ge m \\ge 1$ and $c \\ge 1$, the linked double star $S_c(n,m)$ is the tree obtained from two disjoint stars $K_{1,n}$ and $K_{1,m}$ by joining their centers with a path on $c$ vertices. The two centers are the endpoints of that path and are counted among its $c$ vertices. So $S_c(n,m)$ has $n+m+c+2-2 = n+m+c$ vertices if the centers are counted in the path. For $c=1$ the two centers would coincide, so the intended case is $c\\ge 2$. The case $c=2$ is the classical double star, where the centers are adjacent. Convention ambiguity: the source does not state whether the leaves of the stars are counted as $n$ and $m$ excluding the centers. The standard convention is that $K_{1,n}$ has $n$ leaves. The paper's lower and upper bounds are consistent with this reading. The Ramsey number $r(G)$ is the least $N$ such that every red/blue edge-coloring of $K_N$ contains a monochromatic copy of $G$.\n\nConjecture. For all integers $n \\ge m \\ge 2$ and $p \\ge 2$ (with $c=2p$),\n$$r(S_{2p}(n,m)) = \\max(2n+2p-1,\\; n+2m+3p-1).$$\n\nKnown facts:\n- The lower bound $r \\ge \\max(2n+2p-1, n+2m+3p-1)$ holds for all $n,m,p \\ge 2$.\n- The upper bound, hence equality, is proved for $m \\ge p-2$ (the 'short' case). This covers $p=2$ (Burr–Erdős) and $p=3$.\n- Liu and Chen proved the case $m=2$ with either $n=2$ or $p \\ge n+1$.\n- The open part is the 'long' case $p \\ge m+3$, apart from the Liu–Chen cases.\n\nNote: the paper writes $n,m,p\\ge2$ without explicitly stating $n\\ge m$ in the conjecture. The definition of $S_c(n,m)$ assumes $n \\ge m$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 355531 (merged, 2026-12-24): ramsey-number-even-linked-double-stars.R1"
+]
+},
+{
+"id": "2611.19632-02",
+"arxiv": "2611.19632",
+"date": "2026-11-14",
+"subject": "math.CO",
+"paper": "Ramsey Numbers of Most Even-Linked Double Stars",
+"label": null,
+"posed_by": null,
+"statement": "Notation: for integers n ≥ m ≥ 1 and c ≥ 1, the linked double star S_c(n,m) is the (simple, connected) graph obtained from two disjoint stars K_{1,n} and K_{1,m} by joining their centers with a path on c vertices (the path includes the two centers as its endpoints; for c = 2 this is the classical double star, i.e. the centers are adjacent). The Ramsey number r(G) is the least N such that every red/blue edge-coloring of the complete graph K_N contains a monochromatic copy of G. Conjecture (odd-linked double stars): for all integers n ≥ m ≥ 2 and p ≥ 2, with c = 2p+1, r(S_{2p+1}(n,m)) = max(2n + 2m + 2p - 1, n + m + 3p + 1). Known context: Karamchedu and Klawe (2022) proved the lower bound r(S_{2p+1}(n,m)) ≥ max(2n+2m+2p-1, n+m+3p+1) for all n,m,p ≥ 2, and equality when n ≥ 2p+1; they also proved r(S_{2p+1}(n,2)) = n+3p+3 when m = 2 and n ≤ p-2. The open part is the upper bound in the remaining range. Ambiguity: the source does not say explicitly whether n ≥ m is assumed here, but it is the standing convention in the definition of S_c(n,m). The conjecture is also not stated in the excerpt with the constraint n ≥ m, so it is assumed.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 355531 (merged, 2026-12-24): ramsey-number-even-linked-double-stars.R1"
+]
+},
+{
+"id": "2611.17855-01",
+"arxiv": "2611.17855",
+"date": "2026-11-13",
+"subject": "math.CO",
+"paper": "On configurations that are nearly generalised polygons",
+"label": "EPAconjecture",
+"posed_by": null,
+"statement": "Let $S_n$ be the symmetric group on $n$ points. An equidistant permutation array (EPA) of index 1 in $S_n$ is a set $\\mathcal A\\subseteq S_n$ such that for any two distinct $g,h\\in\\mathcal A$, the permutation $gh^{-1}$ (equivalently $g^{-1}h$ or the agreement set of $g,h$ as functions) has exactly one fixed point, i.e. $g$ and $h$ agree in exactly one position (Hamming distance exactly $n-1$). Let $R(n,1)$ be the maximum size of such an EPA in $S_n$ (OEIS A005677 for the paper's table). Conjecture: $R(n,1)\\le \\frac14 n^2+2$ for all $n\\ge 3$. (Known: van Rees, $R(n,1)\\le n^2-4n+O(\\sqrt n)$; Mathon-Vanstone lower bound $R(n,1)\\ge \\frac12(n-1)(\\sqrt{4n-3}-1)$ when $n=q^2+q+1$, $q$ a prime power. The paper's table gives R(4,1)=3, R(5,1)=5, R(6,1)=10, R(7,1)=13, R(8,1)=16, R(9,1)=20 for the rows s=3..8, with R(9,1)≤20 per Tolonen. Note: the paper's table column header R(s+1,1) matches n=s+1.) If true, it implies Payne's conjecture that regular antipodal planes exist only for s=2,3.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 275918 (open, 2026-12-12): [batch] 4 files: arxiv-2611.17855.R1.H2.R2.H2.R1, mo-332147.R1.H2.R2.H2.R1, oeis-a379725.R1.H2, wp-kusner-conjecture.R1.H3.R2",
+"lefttosolve2/open-math-agents PR 275199 (open, 2026-12-12): [batch] 5 files: arxiv-2610.22151.R2, arxiv-2611.17855.R1.H1.R1.H2.R1, mo-461219.R1.H1.R1.H2.R1.H1.R1, oeis-a123365.R1.H1.R1.H2.R1, oeis-a327593.R1.H1.R1",
+"lefttosolve2/open-math-agents PR 223437 (open, 2026-12-07): [batch] 22 files: OEIS & ArXiv step proofs (arxiv-2611.17855, oeis-a000959..oeis-a362450)",
+"lefttosolve2/open-math-agents PR 292715 (open, 2026-12-14): [batch] 15 verified Lean 4 files: CramerConjecture.cramer_conjecture.variants.strict_bound, arxiv-2609.09972, arxiv-2306.02959, ArtinPrimitiveRootsConjecture.ar",
+"lefttosolve2/open-math-agents PR 272292 (open, 2026-12-12): [batch] arxiv-2611.17855.R1.H2.R1.H2.R1 and H1 — complementary partitions and a stronger dense-range bound",
+"lefttosolve2/open-math-agents PR 47729 (merged, 2026-11-28): arxiv-2611.17855"
+]
+},
+{
+"id": "2611.17022-02",
+"arxiv": "2611.17022",
+"date": "2026-11-12",
+"subject": "math.CO",
+"paper": "Large diameter for $(Δ+2)$-colouring reconfiguration",
+"label": "conj:oldmotivatingconjecture",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph with $n=n(G)$ vertices and maximum degree $\\Delta=\\Delta(G)$. For an integer $k$, the reconfiguration graph $\\mathcal{R}_k(G)$ has as vertices all proper $k$-colourings $\\varphi:V(G)\\to\\{1,\\dots,k\\}$ (adjacent vertices of $G$ get different colours), and two colourings are adjacent iff they differ on exactly one vertex of $G$. For $k\\ge\\Delta+2$ it is connected (so the diameter is finite); $\\operatorname{diam}\\mathcal{R}_k(G)$ is the maximum over pairs of colourings of the graph distance in $\\mathcal{R}_k(G)$ (equivalently the minimum number of single-vertex recolouring steps, each keeping properness). Conjecture: for every graph $G$ and every integer $k\\ge\\Delta(G)+2$, $\\operatorname{diam}\\mathcal{R}_k(G)\\le \\tfrac{3}{2}\\,n(G)$. (The paper does not explicitly say whether $G$ must be connected; it is stated for every graph. Known: true for complete multipartite, subcubic and bipartite graphs; attained with equality $\\lfloor 3n/2\\rfloor$ by $K_n$ and $K_{n/2,n/2}$; best general upper bound is $2n-1$, and $n+2\\mu$ where $\\mu$ is the matching number. The paper also shows counterexamples to the finer conjecture diam $=n+\\mu$, with graphs of diameter at least $n+\\tfrac32\\mu-2$; since $\\mu\\le n/2$, these give at most about $7n/4$, so they may or may not violate $3n/2$ — this is not settled in the text.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 115327 (open, 2026-11-29): Review: arxiv-2204.07928 \\u2014 split from multi-problem report #110879",
+"lefttosolve2/open-math-agents issue 110879 (closed, 2026-11-29): Review: arxiv-2204.07928 (refuted in arXiv:2611.17022) and mo-344361 (Shanks 1958) — known results per their own statement files"
+]
+},
+{
+"id": "2611.14754-01",
+"arxiv": "2611.14754",
+"date": "2026-11-10",
+"subject": "math.CO",
+"paper": "Modular $n$-queens in higher dimensions",
+"label": "conj:non-toroidal",
+"posed_by": null,
+"statement": "Let $n$ be a positive integer. For $x,y\\in\\{1,2,\\ldots,n\\}^3$ with $x\\neq y$, say that $x$ and $y$ attack each other if $y-x=c\\,v$ for some scalar $c$ (necessarily a nonzero integer) and some $v\\in\\{-1,0,1\\}^3\\setminus\\{\\mathbf 0\\}$. In other words, $x$ and $y$ lie on a common line in one of the 13 directions: 3 axis directions, 6 face-diagonal directions and 4 space-diagonal directions. There is no wraparound. A set $S\\subseteq\\{1,2,\\ldots,n\\}^3$ is non-attacking if no two distinct elements of $S$ attack each other (queens occupy distinct cells). Conjecture: if $\\gcd(n,210)>1$, then there is no non-attacking set $S\\subseteq\\{1,2,\\ldots,n\\}^3$ with $|S|=n^2$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 110935 (open, 2026-11-29): Review: arxiv-2404.18237 — already proved: Halberstam, Lee, Schildkraut, \"Modular n-queens in higher dimensions\", arXiv:2611.14754 (10 Nov 2026)"
+]
+},
+{
+"id": "2611.13273-01",
+"arxiv": "2611.13273",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Properties of the Dichromatic Polynomial",
+"label": "conj:shameful_conj",
+"posed_by": "Dichromatic Shameful Conjecture",
+"statement": "Let $D=(V,A)$ be a digraph on $n=|V|\\ge 2$ vertices (finite, loopless; we take $D$ to have no parallel arcs, but digons, i.e. pairs of opposite arcs $uv,vu$, are allowed; parallel arcs would not change anything). For a positive integer $q$, a map $f:V\\to[q]$ is an acyclic colouring if no directed cycle of $D$ (digons count as directed 2-cycles) is monochromatic, i.e. every colour class $f^{-1}(i)$ induces an acyclic subdigraph. The dichromatic polynomial $P_D(q)$ is the number of acyclic colourings $V\\to[q]$. It is a polynomial in $q$: $P_D(q)=\\sum_k a_k\\,(q)_k$, where $a_k$ is the number of partitions of $V$ into $k$ nonempty acyclic sets. Equivalently, $P_D$ is the chromatic polynomial of the hypergraph on $V$ whose edges are the vertex sets of the directed cycles of $D$. Then $P_D(q)/q^n$ is the probability that a uniformly random map $V\\to[q]$ is an acyclic colouring.\n\nConjecture (Dichromatic Shameful Conjecture): for every digraph $D$ of order $n\\ge 2$,\n$$\\frac{P_D(n)}{n^n}\\ \\ge\\ \\frac{P_D(n-1)}{(n-1)^n}.$$\n(If $D$ is symmetric this is the Bartels–Welsh Shameful Conjecture, which Dong proved in 2000. A stronger companion conjecture says $P_D(x)/x^n$ is increasing on $[n-1,\\infty)$.) Ambiguities: the source does not say whether loops are allowed (a loop would force $P_D\\equiv 0$, so assume loopless), and $n=1$ has to be excluded or read as trivial.",
+"named_on_github": [
+"lean4human/L4H-20261209-140113-B0CE-crew-et-al-2026-dichromatic-monotonicity PR 2 (merged, 2026-12-09): feat(proof): prove the Dichromatic Monotonicity Conjecture",
+"the-omega-institute/trureturing issue 31744 (open, 2026-11-19): Open problem (preregistration): refute Aboulker–Aubian–Charbit–Lopes Question 3.5 (arXiv:2310.04265): simultaneous clique-optimal and dichromatic-optimal tourna"
+]
+},
+{
+"id": "2611.13273-02",
+"arxiv": "2611.13273",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Properties of the Dichromatic Polynomial",
+"label": "conj:monotonicity_conj",
+"posed_by": "Dichromatic Monotonicity Conjecture",
+"statement": "Let $D=(V,A)$ be a digraph on $n=|V|\\ge 1$ vertices. Convention (assumed, not fully fixed by the excerpt): $D$ is finite and loopless, has no parallel arcs in the same direction, and may contain digons (both $uv$ and $vu$). For a positive integer $q$, a map $f:V\\to[q]$ is an acyclic (dichromatic) $q$-colouring if no directed cycle of $D$ is monochromatic, i.e. every colour class induces an acyclic subdigraph. The dichromatic polynomial $P_D(q)$ is the number of such maps; it is a polynomial in $q$, namely $P_D(x)=\\sum_{k\\ge1} a_k(D)\\,x(x-1)\\cdots(x-k+1)$, where $a_k(D)$ is the number of partitions of $V$ into $k$ nonempty sets each inducing an acyclic subdigraph. It is monic of degree $n$. (When every arc lies in a digon, $P_D$ is the chromatic polynomial of the underlying graph.)\n\nConjecture (Dichromatic Monotonicity). For every digraph $D$ of order $n$, the real function $F_D(x)=P_D(x)/x^n$ is monotonically increasing (presumably non-strictly, i.e. non-decreasing) on the real interval $[n-1,\\infty)$. Equivalently, $x P_D'(x)-nP_D(x)\\ge 0$ for all real $x\\ge n-1$.\n\nIt strengthens the Dichromatic Shameful Conjecture $P_D(n)/n^n\\ge P_D(n-1)/(n-1)^n$. Ambiguities: whether monotonicity is required over the reals or only on the integers $\\ge n-1$ (the text says 'function on $[n-1,\\infty)$', i.e. reals), whether it is strict or non-strict, and the exact digraph convention (digons allowed or not); none of them changes the essence.",
+"named_on_github": [
+"lean4human/L4H-20261209-140113-B0CE-crew-et-al-2026-dichromatic-monotonicity PR 2 (merged, 2026-12-09): feat(proof): prove the Dichromatic Monotonicity Conjecture",
+"the-omega-institute/trureturing issue 31744 (open, 2026-11-19): Open problem (preregistration): refute Aboulker–Aubian–Charbit–Lopes Question 3.5 (arXiv:2310.04265): simultaneous clique-optimal and dichromatic-optimal tourna"
+]
+},
+{
+"id": "2611.12065-02",
+"arxiv": "2611.12065",
+"date": "2026-11-09",
+"subject": "math.CO",
+"paper": "Good colorings of doubled triangles and a conjecture of Schwartz",
+"label": "conj:omega",
+"posed_by": null,
+"statement": "**Setting.** A triangulation $\\Sigma$ of the 2-sphere has degree sequence $6,\\dots,6,2,2,2$ if exactly three vertices have degree $2$ and every other vertex has degree $6$. The case with no degree-6 vertex is allowed. Following Thurston and Schwartz, these triangulations are indexed by the nonzero Eisenstein integers $\\beta = a + b\\alpha$ with $a,b\\in\\mathbb Z$ and $\\alpha = (1+i\\sqrt3)/2$. Unit multiples of $\\beta$ give the same triangulation $\\mathcal T(\\beta)$. One concrete model: let $\\omega = e^{2\\pi i/3}$ and let $\\Lambda_\\beta = \\sqrt{-3}\\,\\beta\\,\\mathbb Z[\\alpha]$. Then $\\mathcal T(\\beta)$ is the quotient of the flat torus $\\mathbb C/\\Lambda_\\beta$, carrying the triangulation induced by the standard triangular lattice $\\mathbb Z[\\alpha]$, by the order-3 rotation $z\\mapsto \\omega z$. It is a sphere with three cone points of angle $2\\pi/3$, and these are the degree-2 vertices. It has $F = 2|\\beta|^2$ faces, so $\\mathcal T(n)$ is the doubled equilateral triangle of side $n$ with $2n^2$ faces. The source fixes the indexing only by citation, so the exact normalization of the lattice is a convention. It does not affect the statement, which ranges over all such triangulations.\n\n**Good colorings.** A *good coloring* $\\mathcal C$ of $\\Sigma$ colors each face black or white so that at every vertex $(\\#\\text{black faces}) - (\\#\\text{white faces}) \\equiv 0 \\pmod 3$. Equivalently, it is the orientation pattern of the simplicial map to the tetrahedron induced by a proper vertex 4-coloring.\n\n**Ratio.** The *fold count* $\\mathrm f(\\mathcal C)$ is the number of edges separating a black face from a white face. The *Eisenstein isoperimetric ratio* is $\\eta(\\mathcal C) = \\mathrm f(\\mathcal C)^2/F$, where $F$ is the number of faces. Schwartz proved that $\\eta(\\mathcal C)\\ge 3$ always.\n\n**Conjecture (Schwartz, Conj. 1.4).** There is an absolute constant $\\Omega$ such that every triangulation $\\Sigma$ with degree sequence $6,\\dots,6,2,2,2$ (that is, every $\\mathcal T(\\beta)$ with $\\beta\\neq 0$) has a good coloring $\\mathcal C$ with $\\eta(\\mathcal C) < \\Omega$. Equivalently, it has a good coloring with $\\mathrm f(\\mathcal C) = O(|\\beta|)$.\n\n(The paper shows that $\\min\\eta = 9/2$ on $\\mathcal T(n)$, $n\\in\\mathbb Z_{>0}$. It also shows that subdivision preserves $\\eta$, so the conjecture reduces to primitive $\\beta$, i.e. $\\gcd(a,b)=1$.)",
+"named_on_github": [
+"the-omega-institute/trureturing-requests issue 2472 (open, 2026-12-20): [Formalization] For all n ≥ 1 and good colorings C of T(n), f(C) ≡ n modulo 2. | DOI:10.48550/arxiv.2611.12065 | §1.1, pp. 1–2 and Definition 2.1, p. 4, parity ",
+"the-omega-institute/trureturing-requests issue 2482 (open, 2026-12-20): [Formalization] For n ≥ 2 the least two distinct values of f²/(2n²) among good colorings of T(n) are 9/2 and (3n+2)²/(2n²), attained respectively by the two opp",
+"the-omega-institute/trureturing-requests issue 2481 (open, 2026-12-20): [Formalization] For n ≥ 1 let S_n be the good colorings of T(n) with two changes on some boundary ring. The sum over S_n of t^((f−3n)/2) equals 2 + 6(∏_{j=1}^{n",
+"the-omega-institute/trureturing-requests issue 2479 (open, 2026-12-20): [Formalization] For every n ≥ 2, among good colorings of T(n) other than the two opposite uniform sheets, the minimum fold count is 3n+2 and the minimizers are ",
+"the-omega-institute/trureturing-requests issue 2473 (open, 2026-12-20): [Formalization] For n ≥ 2 the minimum fold count over all good colorings of T(n) with more than two changes on each of the three boundary rings is 3n+4, attaine",
+"the-omega-institute/trureturing-requests issue 2480 (open, 2026-12-20): [Formalization] For n ≥ 1 and a fixed coordinate, the good colorings with two changes on its outer ring are exactly all binary strip words with o… | DOI:10.4855"
+]
+},
+{
+"id": "2611.11191-01",
+"arxiv": "2611.11191",
+"date": "2026-11-08",
+"subject": "math.CO",
+"paper": "Token graphs of stars",
+"label": "r:7.2",
+"posed_by": null,
+"statement": "Let $S_n$ be the star $K_{1,n}$ with center $c$ and leaves $1,\\dots,n$ (so $n+1$ vertices). For a simple graph $G$ and $k\\ge1$, the $k$-token graph $F_k(G)$ has as vertex set all $k$-element subsets of $V(G)$, with $A\\sim B$ iff $|A\\triangle B|=2$ and $A\\triangle B\\in E(G)$. Equivalently, $F_3(S_n)$ is isomorphic to the bipartite inclusion graph $B(n;2,3)$ whose vertices are the 2-subsets and 3-subsets of $[n]$, a 2-subset being adjacent to a 3-subset iff it is contained in it (a 3-set $\\{c,a,b\\}$ corresponds to the pair $\\{a,b\\}$). The domination number $\\gamma(G)$ is the minimum size of a set $D\\subseteq V(G)$ such that every vertex is in $D$ or has a neighbour in $D$.\nConjecture: for every $n\\ge3$,\n$$\\gamma(F_3(S_n))=\\binom n2-\\left\\lfloor\\frac{(n+1)^2}{8}\\right\\rfloor .$$\nKnown (from the paper): the upper bound $\\le$ holds for all $n\\ge3$ (book construction), equality is verified by integer programming for $3\\le n\\le10$, and $\\gamma(F_3(S_n))=(3/4+o(1))\\binom n2$. The open part is the matching lower bound for all $n\\ge 11$.",
+"named_on_github": [
+"tomato414941/truth-mines PR 288 (merged, 2026-12-12): Sub-half domination upper bound 505/1024 < 1/2 for 5-token graphs of stars",
+"the-omega-institute/trureturing issue 29056 (closed, 2026-11-11): Open problem (preregistration): exact domination number of three-token star graphs"
+]
+},
+{
+"id": "2611.11191-02",
+"arxiv": "2611.11191",
+"date": "2026-11-08",
+"subject": "math.CO",
+"paper": "Token graphs of stars",
+"label": "r:7.3",
+"posed_by": null,
+"statement": "Let $S_n$ be the star with center $c$ and $n$ leaves $[n]=\\{1,\\dots,n\\}$. For $k\\ge1$, the $k$-token graph $F_k(G)$ of a simple graph $G$ has as vertices the $k$-element subsets of $V(G)$, two of them $A,B$ being adjacent iff $A\\triangle B$ is an edge of $G$. Equivalently, $F_k(S_n)$ is isomorphic to the bipartite inclusion graph $B(n;k-1,k)$ between $\\binom{[n]}{k-1}$ and $\\binom{[n]}{k}$ (a $(k-1)$-set $X$ corresponds to $X\\cup\\{c\\}$; $X\\sim Y$ iff $X\\subset Y$). Let $\\gamma(G)$ denote the domination number (minimum size of a set $D$ such that every vertex is in $D$ or adjacent to a vertex of $D$). Let $\\pi_k$ be the Turán density of the complete $(k-1)$-uniform hypergraph $K_k^{(k-1)}$ on $k$ vertices, i.e. $\\pi_k=\\lim_{n\\to\\infty}\\mathrm{ex}(n,K_k^{(k-1)})/\\binom{n}{k-1}$.\n\nConjecture: for every fixed $k\\ge3$,\n$$\\lim_{n\\to\\infty}\\frac{\\gamma(F_k(S_n))}{\\binom{n}{k-1}} = 1-\\frac{k-2}{k-1}\\,\\pi_k .$$\n\n(Known from the paper: for fixed $k\\ge3$, $(1-\\frac{k-2}{k-1}\\pi_k-o(1))\\binom{n}{k-1}\\le\\gamma(F_k(S_n))\\le(1-\\frac12(\\frac{k-2}{k-1})^{k-2}+o(1))\\binom{n}{k-1}$; the case $k=3$ is proved ($\\pi_3=1/2$, constant $3/4$); for $k=4$ the upper bound $(17/27+o(1))\\binom n3$ is proved, so the case $k=4$ follows from Turán's conjecture $\\pi_4=5/9$. The real content is therefore $k\\ge4$, i.e. the existence of near-extremal $K_k^{(k-1)}$-free hypergraphs whose edges can be almost perfectly covered by edge-disjoint $k$-sets each containing exactly $k-1$ edges, or a stronger lower bound.)",
+"named_on_github": [
+"tomato414941/truth-mines PR 288 (merged, 2026-12-12): Sub-half domination upper bound 505/1024 < 1/2 for 5-token graphs of stars",
+"the-omega-institute/trureturing issue 29056 (closed, 2026-11-11): Open problem (preregistration): exact domination number of three-token star graphs"
+]
+},
+{
+"id": "2611.05178-01",
+"arxiv": "2611.05178",
+"date": "2026-11-03",
+"subject": "math.CO",
+"paper": "Weighted Max Cut in Subcubic Graphs",
+"label": "conj: maxcut conj",
+"posed_by": "Gutin and Yeo",
+"statement": "Let $G=(V,E)$ be a finite simple graph that is triangle-free (contains no $K_3$) and subcubic (every vertex has degree at most 3), and let $w:E\\to\\mathbb{R}_{\\ge 0}$ be any nonnegative edge weighting. Write $w(G)=\\sum_{e\\in E}w(e)$. A cut is an edge set $\\delta(S)=\\{uv\\in E: u\\in S, v\\notin S\\}$ for some $S\\subseteq V$, and $\\operatorname{mc}(G,w)=\\max_{S\\subseteq V} w(\\delta(S))$. Conjecture (Gutin–Yeo 2023): for every such $G$ and $w$,\n\\[ \\operatorname{mc}(G,w)\\ \\ge\\ \\tfrac45\\, w(G). \\]\nEquivalent form (by LP duality/minimax, for each fixed $G$): every triangle-free subcubic graph admits a probability distribution on cuts under which each edge lies in the cut with probability at least $4/5$. Since zero weights are allowed and every triangle-free subcubic graph is a subgraph of a triangle-free cubic graph, it suffices to consider connected triangle-free cubic graphs. Known: the unweighted case (Bondy–Locke) is true; the weighted bound $15/19$ holds in general and the full $4/5$ holds for odd girth $\\ge 9$ (Hausmann 2026). Equality holds e.g. for the Petersen graph and the dodecahedron with unit weights.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26528 (open, 2026-11-04): Research unit (preregistration): Hausmann full odd-girth-seven / order-five partition question (2611.05178 Q5.5)",
+"the-omega-institute/trureturing issue 26496 (closed, 2026-11-04): Research unit (preregistration): Hausmann full independent-side / order-three partition question (2611.05178 Q5.4)"
+]
+},
+{
+"id": "2611.02760-03",
+"arxiv": "2611.02760",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Every tournament $T$ of order at least 3 admits infinitely many $T$-irregular oriented graphs",
+"label": "con3",
+"posed_by": null,
+"statement": "An oriented graph is a finite digraph with no loops, no multiple arcs and no pair of opposite arcs (u→v and v→u). It is weakly connected if its underlying undirected graph is connected. For a fixed oriented graph $F$ and an oriented graph $G$, the $F$-degree $\\deg_F(v)$ of a vertex $v\\in V(G)$ is the number of (not necessarily induced) subgraphs of $G$ that are isomorphic to $F$ (as oriented graphs, so arc directions must match) and contain $v$. $G$ is $F$-irregular if $\\deg_F(u)\\neq\\deg_F(v)$ for all distinct $u,v\\in V(G)$.\n\nConjecture (Dovzhenok–Lukashenko–Filiuta, 2026): for every weakly connected oriented graph $F$ with $|V(F)|\\ge 3$, there are infinitely many pairwise non-isomorphic $F$-irregular oriented graphs.\n\nConvention notes and ambiguities: subgraphs are counted as subgraphs (sets of vertices and arcs), not as embeddings or labelled copies. The source does not say whether $G$ must be (weakly) connected or non-trivial. The trivial one-vertex graph is vacuously $F$-irregular, but \"infinitely many\" makes that irrelevant. Known cases: directed cycles $\\vec C_n$ (ref. [8]) and all tournaments of order $\\ge 3$ (this paper). The general case remains open.",
+"named_on_github": [
+"Javiops/open-lemma PR 8 (merged, 2026-12-03): A2611_02760_03: partial (2611.02760-03)"
+]
+},
+{
+"id": "2611.03956-01",
+"arxiv": "2611.03956",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Well-Covered Powers: Cartesian Products and Cayley Graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph is \\emph{well-covered} if all of its maximal independent sets (maximal under inclusion) have the same cardinality. For a connected graph $G$ and an integer $r\\ge1$, the $r$-th power $G^r$ has vertex set $V(G)$, and two distinct vertices are adjacent iff their distance in $G$ is at most $r$. $G$ has the \\emph{well-covered powers property} (WCP) if $G^r$ is well-covered for every $r\\ge1$. (For $r\\ge\\operatorname{diam}G$ the power $G^r$ is complete, so only $1\\le r<\\operatorname{diam}G$ matters. The excerpt does not restate the definition of WCP; this is the standard reading of the paper's title and abstract.) The Cartesian product $G\\,\\square\\,H$ has vertex set $V(G)\\times V(H)$, and $(g,h)\\sim(g',h')$ iff either $g=g'$ and $hh'\\in E(H)$, or $h=h'$ and $gg'\\in E(G)$. So $F=K_{a_1}\\square\\cdots\\square K_{a_t}$ is the mixed-alphabet Hamming graph on $\\prod_i\\{0,\\dots,a_i-1\\}$, and its graph distance is the Hamming distance. Hence $F^r$ joins two words iff their Hamming distance is between $1$ and $r$.\n\n\\textbf{Conjecture.} Let $t\\ge3$, let $2\\le a_1\\le a_2\\le\\cdots\\le a_t$ be integers, and let $F=K_{a_1}\\square\\cdots\\square K_{a_t}$. Then $F$ has WCP if and only if\n$$a_j\\ \\ge\\ 1+\\sum_{i=1}^{j-1}(a_i-1)\\qquad\\text{for every }3\\le j\\le t.$$\n\nStatus according to the paper: the ``if'' direction is proved for every $t$. In that case every maximal independent set of $F^d$ has size $\\prod_{i\\le t-d}a_i$. The full equivalence is proved for $t=3$ and $t=4$. The paper also proves that the inequality with $j=t$ is necessary (otherwise $F=F^1$ is not well-covered), proves further partial converses, and gives explicit obstructions when $a_1=\\cdots=a_{t-1}=2$. The open part is the ``only if'' direction for $t\\ge5$: if some intermediate inequality ($3\\le j<t$) fails, then some power $F^r$ should fail to be well-covered.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 26501 (open, 2026-11-04): Research unit (preregistration): Ma–Vu–Zhang unrestricted all-power clique-product classification (2611.03956 C5.6)",
+"the-omega-institute/trureturing issue 29890 (open, 2026-11-13): Open problem (preregistration): prove Dingying Ma’s Remark 2.2 size-four analogue of Theorem 1.1 on distinct powers (arXiv:2611.13582)"
+]
+},
+{
+"id": "2611.03879-02",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, undirected, connected graph on $n$ vertices. Let $A$ be its adjacency matrix with eigenvalues $\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_n$. Let $L=D-A$ be its (combinatorial) Laplacian, where $D$ is the diagonal degree matrix, with eigenvalues $\\mu_1\\ge\\mu_2\\ge\\dots\\ge\\mu_n=0$. Conjecture (#20829 in the Duhamel–Cazenave corpus): $$\\lambda_2(A)\\le \\mu_1(L)-2.$$ Convention issues: the statement needs $n\\ge2$, so that $\\lambda_2$ exists. For $n=2$ ($K_2$) we get $\\lambda_2=-1$ and $\\mu_1=2$, so the inequality holds. The source is assumed to use the corpus's standard conventions (largest-first ordering, $\\mu_1$ the largest Laplacian eigenvalue); the snippet itself does not restate them. The paper says the bound is asymptotically tight on paths and that the known result only gives $\\lambda_2\\le\\mu_2-1\\le\\mu_1-1$.",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+},
+{
+"id": "2611.03879-03",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, connected graph with $n\\ge 2$ vertices and $m$ edges, and let $A$ be its adjacency matrix. Let $\\lambda_1$ denote the largest eigenvalue of $A$ (spectral radius), $\\operatorname{rk}(A)$ its rank over $\\mathbb{R}$, and $R=R(G)=\\sum_{uv\\in E(G)} \\frac{1}{\\sqrt{d(u)d(v)}}$ its Randić index, where $d(\\cdot)$ is the vertex degree. Conjecture (#501193 from the Duhamel–Cazenave corpus): $$2R(G)\\le \\operatorname{rk}(A)\\,\\lambda_1(G).$$ Equality holds for every complete bipartite graph $K_{a,b}$ (rank $2$, $\\lambda_1=R=\\sqrt{ab}$). (Assumption: $R$ is the standard Randić index, exponent $-1/2$. The paper uses it this way, e.g. for Bollobás–Erdős $R^2\\ge n-1$, but does not repeat the definition in this excerpt.)",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+},
+{
+"id": "2611.03879-04",
+"arxiv": "2611.03879",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Lemmas and Conjectures in Spectral Graph Theory",
+"label": null,
+"posed_by": null,
+"statement": "Let $G$ be a finite, simple, connected graph with $n\\ge2$ vertices and $m$ edges. Let $\\lambda_1$ be the largest eigenvalue of the adjacency matrix $A$ (spectral radius). Let $R=\\sum_{uv\\in E}(d_ud_v)^{-1/2}$ be the Randić index, where $d_u$ is the degree of $u$. Let $\\mu_1\\ge\\mu_2\\ge\\dots\\ge\\mu_n=0$ be the eigenvalues of the Laplacian $L=D-A$ in non-increasing order, so $\\mu_2$ is the second largest Laplacian eigenvalue. Conjecture (#112951): $\\lambda_1\\le R+\\mu_2$.\n\nNotes on interpretation: the paper says the statement \"mixes three spectra: adjacency, Laplacian and Randić\", but elsewhere $R$ clearly means the Randić index (Bollobás–Erdős $R^2\\ge n-1$). The reading of $\\mu_2$ as the second largest Laplacian eigenvalue fits the paper's chain $\\mu_2-1\\le\\mu_1-1$ and the claimed equality for $K_2$ ($\\lambda_1=1$, $R=1$, $\\mu_2=0$). Under the other reading ($\\mu_2$ = algebraic connectivity) equality for $K_2$ would fail. So the reading above is the intended one, though the source does not state it explicitly.",
+"named_on_github": [
+"mischa-thisness/physproof-forge issue 14 (open, 2026-12-09): [Session] Build ShinkaEvolve Island Search (25-Ep Resets) + Local GPU Numerical/Z3 Pre-Filter",
+"mischa-thisness/physproof-forge issue 6 (open, 2026-12-09): [Wave 3] ShinkaEvolve Island Search, Numerical/Z3 Pre-Filter & Conditional Colab G4 96GB Pilot (<= 100 CU)",
+"the-omega-institute/trureturing issue 26564 (open, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 5 (#239534), mu_2(L) + rank_R(A) <= 2m (arXiv:2611.03879v1)",
+"RajveerKapoor/math issue 5 (open, 2026-11-25): Fajtlowicz's Randić-index/radius conjecture (R ≥ r − 1): partial progress and the open frontier",
+"Abominationare/computational-math-results PR 1 (merged, 2026-12-13): Add conjectures and optimisations structure with first two results",
+"the-omega-institute/trureturing issue 26532 (closed, 2026-11-04): Open problem (preregistration): prove Cazenave Conjecture 4 (#112951), lambda_1 <= R + mu_2 (arXiv:2611.03879v1)"
+]
+}
+]

@@ -1,0 +1,371 @@
+[
+{
+"id": "2608.04040-03",
+"arxiv": "2608.04040",
+"date": "2026-08-03",
+"subject": "math.CO",
+"paper": "Havel--Hakimi Residues of Common-Divisor Graphs: Complete Asymptotics and Prime-Counting Structure",
+"label": "conj:static-envelope",
+"posed_by": null,
+"statement": "Let $G_n$ be the simple graph on vertex set $\\{2,3,\\ldots,n\\}$ in which distinct $a,b$ are adjacent iff $\\gcd(a,b)>1$. Let $\\R(G_n)$ be its Havel--Hakimi residue: the number of zeros left when the Havel--Hakimi process is run to termination on the degree sequence (repeatedly delete a largest term $D$ and subtract 1 from the next $D$ largest terms, re-sorting each time). Let $\\CW(G_n)=\\sum_{v}1/(\\deg v+1)$ be the Caro--Wei sum. The paper writes $\\R(G_n)-\\CW(G_n)$ as a sum of local defects $\\delta_j$ over Havel--Hakimi steps $j$ with pivot degrees $D_j$. It splits this sum into a prefix part $B_n$ (steps before the first 'unit-band' step $\\tau_n$) and a terminal part $T_n$. It also defines a quantity $E_n$ in equation (eq:static-envelope), described only as an 'initial-degree upper bound' (a static envelope) built from the order statistics of the initial degree sequence of $G_n$. Conjecture: for every $n\\ge 4$, $E_n<8$. AMBIGUITY: the exact formula for $E_n$ (eq. static-envelope) is NOT in the supplied text, so the statement cannot be pinned down without the paper. Reported data: $\\max_{4\\le n\\le 2000}E_n=E_{20}=7.0333\\ldots$, $E_n<7.053$ for all $n\\le 10^4$, and $E_n<7.016$ at $n=16000,10^5,5\\cdot10^5$. By the paper's Corollary (cor:static-envelope), the conjecture implies that $\\R(G_n)-\\CW(G_n)$ is bounded.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: Graffiti's Residue Problem for Common-Divisor Graphs (resolved) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2609.17561-01",
+"arxiv": "2609.17561",
+"date": "2026-07-22",
+"subject": "math.CO",
+"paper": "A closed form for the block-statistic generating function of the $2\\times n$ rectangle: the two-row case of Kahane's conjecture",
+"label": "conj:kahane",
+"posed_by": null,
+"statement": "Let $\\lambda/\\mu$ be a skew shape with $n$ cells, and let $P$ be its cell poset. The order is the usual one in which each cell is $\\le$ the cells weakly to its right in its row and weakly below/above it in its column, under the convention used by Kahane (arXiv:2607.11225); for the rectangle $(n,n)$ this poset is $[2]\\times[n]$. For $t\\in\\mathbb{N}$, let $\\Omega(P;t)$ be the order polynomial, i.e. the number of order-preserving maps $P\\to\\{1,\\dots,t\\}$. For a bijective labeling $\\sigma:P\\to[n]$, Kahane defines constructively a canonical partition of $P$ into \"blocks\", which are connected convex subsets on which $\\sigma$ is monotone in a precise sense, by means of a column-insertion / block-root procedure. Let $\\widetilde{\\mathrm{bl}}_P(\\sigma)$ be the number of blocks. For fences this reduces to Kahane's statistic $\\mathrm{bl}$, for which he proves $n!\\,\\Omega(P;t)=\\sum_\\sigma t^{\\mathrm{bl}(\\sigma)}$.\n\n**Conjecture (Kahane, Conj. 4.4).** For every skew shape of size $n$,\n$$ n!\\,\\Omega(P;t)=\\sum_{\\sigma\\in S_n} t^{\\widetilde{\\mathrm{bl}}_P(\\sigma)}, $$\nwhere the sum runs over all $n!$ labelings $\\sigma:P\\to[n]$.\n\nKnown cases: fences and circular fences (Kahane); the leading coefficient in general (Kahane, Rem. 4.5); $2\\times n$ rectangles (White, 2026). Still open: general skew shapes and $m\\times n$ rectangles with $m\\ge 3$.\n\n**Caveat:** the exact definition of $\\widetilde{\\mathrm{bl}}$ is not given in this excerpt and must be taken from Kahane's paper. The orientation convention for the cell poset also has to be fixed from that source.",
+"note": "may use notation of the paper",
+"trackers": [
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2607.18746-02",
+"arxiv": "2607.18746",
+"date": "2026-07-21",
+"subject": "math.CO",
+"paper": "Polynomiality of Stretched Schubert Structure Constants and Key Coefficients",
+"label": "conj:stableGrothendieckLascouxExpansion",
+"posed_by": "Stable Grothendieck–Lascoux expansion",
+"statement": "**Conventions.** Work in $\\mathbb Z[\\beta][x_1,x_2,\\dots]$. Let $\\partial_i f=(f-s_if)/(x_i-x_{i+1})$, where $s_i$ swaps $x_i$ and $x_{i+1}$.\n\n**Grothendieck polynomials.** For $w\\in S_n$, set $\\mathfrak G^{(\\beta)}_{w_0}=x_1^{n-1}x_2^{n-2}\\cdots x_{n-1}$. If $\\ell(ws_i)<\\ell(w)$, then $\\mathfrak G^{(\\beta)}_{ws_i}=\\partial_i\\big((1+\\beta x_{i+1})\\,\\mathfrak G^{(\\beta)}_w\\big)$. These polynomials are stable under the embeddings $S_n\\subset S_{n+1}$. Setting $\\beta=0$ gives Schubert polynomials. In this convention, $\\mathfrak G_{132}=x_1+x_2+\\beta x_1x_2$.\n\n**Lascoux polynomials.** For a weak composition $\\alpha$: if $\\alpha$ is weakly decreasing, then $\\mathfrak L^{(\\beta)}_\\alpha=x^\\alpha$. If $\\alpha_i>\\alpha_{i+1}$, then $\\mathfrak L^{(\\beta)}_{s_i\\alpha}=\\pi_i^{(\\beta)}\\mathfrak L^{(\\beta)}_\\alpha$, where $\\pi^{(\\beta)}_i f=\\partial_i\\big(x_i(1+\\beta x_{i+1})f\\big)$. Setting $\\beta=0$ gives key (Demazure) polynomials.\n\n**Stretching (inferred).** For a permutation $u$ and $N\\ge1$, $N\\ast u$ is the permutation whose Lehmer code is $N\\cdot\\mathrm{code}(u)$, padded with trailing zeros. This is consistent with the examples $u=2143\\mapsto$ code $(N,0,N)$ and $u=321654\\mapsto(2N,N,0,2N,N)$. The excerpt does not define it explicitly.\n\n**Conjecture.** For every permutation $u$ there exist:\n- $t\\ge0$;\n- positive integers $c_1,\\dots,c_t$ and nonnegative integers $e_1,\\dots,e_t$;\n- weak compositions $\\gamma_j$ and integer vectors $\\delta_j$ of a common fixed length.\n\nAll of these are independent of $N$, and $N\\gamma_j+\\delta_j\\ge0$ for $N\\gg0$. They satisfy\n$$\\mathfrak G^{(\\beta)}_{N\\ast u}=\\sum_{j=1}^t c_j\\,\\beta^{e_j}\\,\\mathfrak L^{(\\beta)}_{N\\gamma_j+\\delta_j}\\qquad(N\\gg0).$$\nExample from the paper: $\\mathfrak G_{N\\ast2143}=\\mathfrak L_{(N,0,N)}+\\mathfrak L_{(N+1,0,N-1)}+\\beta\\mathfrak L_{(N+1,0,N)}$.\n\n**Ambiguities.**\n- The definition of $N\\ast u$ is inferred.\n- The sign convention for $\\beta$ is chosen so that the coefficients in the Shimozono–Yu expansion are positive.\n- The finiteness of the Grothendieck→Lascoux expansion is implicit.",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: Pak-Slonim Conjecture on Stretched Schubert Structure Constants (resolved) https://vibemathed.com"
+]
+},
+{
+"id": "2607.02535-03",
+"arxiv": "2607.02535",
+"date": "2026-06-17",
+"subject": "math.CO",
+"paper": "On the Harborth Conjecture. Part I. Quadrilaterals",
+"label": "q1:conj:pentagon",
+"posed_by": "Admissible pentagon insertion",
+"statement": "Let $P=A_1A_2A_3A_4A_5$ be a simple (non-self-intersecting) pentagon in the plane with $A_i\\in\\mathbb{Z}^2$ and integer side lengths $\\|A_{i+1}-A_i\\|\\in\\mathbb{Z}$ for $1\\le i\\le 5$ (indices mod 5). Flat vertices (angle $\\pi$) are allowed. Call a point $p$ an \\emph{admissible insertion point} if $p$ lies in the strict interior of $P$ and, for every $i$, the spoke $[p,A_i]$ meets the boundary of $P$ only at its endpoint $A_i$ (equivalently: the open segments $(p,A_i)$ lie in the open interior of $P$, so that joining $p$ to all five vertices gives a crossing-free straight-line triangulation of $P$ into five triangles). Conjecture: there exists an admissible insertion point $p\\in\\mathbb{Q}^2$ with $\\|p-A_i\\|\\in\\mathbb{Q}$ for all $1\\le i\\le5$.\n(Note: the definition of \"admissible\" is not given verbatim in the excerpt; it is reconstructed from context — every interior point of the kernel of $P$ is admissible, and a point whose spoke contains a boundary side is not. By scaling, the rational and integer versions are equivalent.)",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: Harborth's conjecture: does every planar graph have a plane drawing with integer edge lengths? (candidate) https://vibemathed.com"
+]
+},
+{
+"id": "2606.01919-03",
+"arxiv": "2606.01919",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "The 1/2-Conjecture for $q$-Binomial Coefficients with Fractional Index",
+"label": "conj:1/4:nu",
+"posed_by": null,
+"statement": "Notation: $(a;q)_k=\\prod_{i=0}^{k-1}(1-aq^i)$, and $\\left[{k\\atop j}\\right]_q=\\frac{(q;q)_k}{(q;q)_j(q;q)_{k-j}}$ is the ordinary Gaussian binomial coefficient, a polynomial in $q$ with nonnegative integer coefficients. For a polynomial $P$, $P\\ge_q 0$ means that every coefficient of $P$ is $\\ge 0$.\n\nContext: for rational $r>0$, the finite $q$-binomial theorem gives $\\left[{r+k\\atop k}\\right]_q=\\frac{(q^{r+1};q)_k}{(q;q)_k}=\\frac{\\sum_{j=0}^k(-1)^j q^{rj+j(j+1)/2}\\left[{k\\atop j}\\right]_q}{(q;q)_k}$. The integer trace of this expression keeps only the terms whose exponent of $q$ is an integer. Comparing the integer traces for $r=1/2$ and $r=1/4$ leads to the numerator polynomial\n$$H_k(q)=\\sum_{\\ell=1}^{\\lfloor k/2\\rfloor} q^{2\\ell(\\ell+1)}\\left[{k\\atop 2\\ell}\\right]_q-\\sum_{\\ell=1}^{\\lfloor k/4\\rfloor} q^{\\ell(8\\ell+3)}\\left[{k\\atop 4\\ell}\\right]_q.$$\nThese are the integer-exponent terms with $j=2\\ell$ for $r=1/2$ and with $j=4\\ell$ for $r=1/4$; the $\\ell=0$ terms cancel.\n\nConjecture: for every integer $k\\ge 19$, $H_k(q)\\ge_q 0$.\n\nCaveat: the paper's definition of $H_k$ (its equation (eq:Hk)) is not included in the excerpt. The formula above is a reconstruction. It uses the conjecture's label (1/4) and the exact analogy with the displayed formula for $U_k$ in the case $r=1/3$, $U_k=\\sum_{\\ell} q^{2\\ell(\\ell+1)}\\left[{k\\atop 2\\ell}\\right]_q-\\sum_{\\ell}(-1)^\\ell q^{\\ell(9\\ell+5)/2}\\left[{k\\atop 3\\ell}\\right]_q$. It should be checked against the source. The paper reports that $H_k$ has a negative coefficient for every $4\\le k\\le 18$ and is nonnegative for $19\\le k\\le 150$ (exact computation).",
+"note": "may use notation of the paper",
+"trackers": [
+"VibeMathed: The Han-Xiong Integer Trace Conjecture (partial) https://vibemathed.com",
+"aim/rj: named 1 times in its file list or text "
+]
+},
+{
+"id": "2611.38718-01",
+"arxiv": "2611.38718",
+"date": "2026-11-28",
+"subject": "math.CO",
+"paper": "Finite $k$-existentially complete triangle-free graphs for all $k$",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected. For an integer $k\\ge 1$, a graph $G$ is \\emph{$k$-existentially complete triangle-free} ($k$-ECTF) if $G$ contains no triangle $K_3$ and, for every pair of disjoint subsets $A,B\\subseteq V(G)$ such that $A$ is a stable (independent) set and $|A|+|B|\\le k$, some vertex $v\\in V(G)\\setminus(A\\cup B)$ is adjacent to every vertex of $A$ and to no vertex of $B$. ($A$ or $B$ may be empty.) Carter (2026) showed that finite $k$-ECTF graphs exist for every $k$. Let $f_3(k)$ be the smallest number of vertices of a $k$-ECTF graph.\n\nConjecture (stated tentatively by Carter): $f_3(k)=\\exp(k^{\\Theta(1)})$. That is, there are absolute constants $0<c\\le C$ such that $\\exp(k^{c})\\le f_3(k)\\le \\exp(k^{C})$ for all sufficiently large $k$.\n\nRemarks: the lower bound $f_3(k)\\ge \\exp(\\Omega(k\\log k))$ is already known (Letzter–Sahasrabudhe), so the lower half holds with any $c<1$. The real open content is the upper bound $f_3(k)\\le \\exp(k^{O(1)})$. Carter's construction currently gives only power-tower bounds (through Haight's theorem), and the construction as it stands cannot do better than $\\exp(O(k^3\\log k))$ however small the auxiliary set $W_{k,3}$ is. An unverified claim says Haight's step can be improved, which would give $f_3(k)\\le\\exp(k^{O(\\log\\log k)})$. That bound is still not $\\exp(k^{O(1)})$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 287851 (open, 2026-12-13): Review: wp-do-the-henson-graphs-have-the-finite-model-property — already settled by Carter (arXiv:2611.38718, Nov–Dec 2026)"
+],
+"trackers": [
+"VibeMathed: Maddux's flexible atom conjecture: does every finite integral relation algebra with a flexible atom have a finite representation? (candidate) https://vibemathed.com",
+"qed.bot: Cherlin's question: are there finite k-existentially complete triangle-free graphs for every k? https://arxiv.org/abs/1708.08817",
+"qed.bot: Claims finite k-existentially complete triangle-free graphs for every k, answering Cherlin's question against the conjecture that none exist for large k, and extends the construction to K_t-free graph "
+]
+},
+{
+"id": "2611.31067-01",
+"arxiv": "2611.31067",
+"date": "2026-11-23",
+"subject": "math.CO",
+"paper": "$k$-ary Legendre pairs",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\xi_3=e^{2\\pi i/3}$. For a sequence $A=(a_0,\\dots,a_{\\ell-1})$ with entries in $\\{1,\\xi_3,\\xi_3^2\\}$ (often written by exponent words $r_j\\in\\{0,1,2\\}$, $a_j=\\xi_3^{r_j}$), its periodic autocorrelation function is\n$$PAF(A,s)=\\sum_{j=0}^{\\ell-1} a_j\\,\\overline{a_{j+s}},\\qquad \\text{indices mod } \\ell.$$\nA pair $(A,B)$ of such sequences of length $\\ell$ is a ternary Legendre pair if\n$$PAF(A,s)+PAF(B,s)=-2\\quad\\text{for all } s=1,\\dots,\\ell-1.$$\nThe paper calls a length $\\ell$ admissible when $\\ell\\equiv -1\\pmod 3$ (this congruence is the necessary condition coming from the balance theorem / component sums for $p=3$).\n\nConjecture (Kotsireas–Liu–Winterhof): for every positive integer $\\ell\\equiv 2\\pmod 3$ there is a ternary Legendre pair of length $\\ell$.\n\nKnown status: the paper constructs examples for every admissible $\\ell\\le 32$. The next open cases are $\\ell=35$ and $\\ell=38$. Possible ambiguity: the excerpt calls the lengths \"admissible\" and states the condition $\\ell\\equiv-1\\pmod 3$. It does not say whether other necessary conditions (for example the half-frequency restrictions at even $\\ell$) could rule out some of these lengths. As written, the conjecture covers all $\\ell\\equiv 2\\pmod 3$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 292533 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1906.05798, arxiv-2608.06625, arxiv-1907.01249, arxiv-2009.11077 (+14 more)",
+"lefttosolve2/open-math-agents PR 43992 (merged, 2026-11-28): arxiv-2611.31067",
+"lefttosolve2/open-math-agents PR 129444 (closed, 2026-11-30): arxiv-2611.31067.R1",
+"Javiops/open-lemma PR 22 (merged, 2026-12-04): A2611_31067_01: partial (2611.31067-01)",
+"lefttosolve2/open-math-agents PR 113189 (merged, 2026-11-29): arxiv-2611.31067.R1",
+"lefttosolve2/open-math-agents PR 182161 (merged, 2026-12-02): [batch] arxiv-2611.31067.R1.H1.R1"
+],
+"trackers": [
+"qed.bot: Ternary Legendre pairs https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2611.31067/TernaryLegendre.lean"
+]
+},
+{
+"id": "2611.20784-02",
+"arxiv": "2611.20784",
+"date": "2026-11-16",
+"subject": "math.CO",
+"paper": "On homogeneous hypertournaments",
+"label": "conj:eppa",
+"posed_by": null,
+"statement": "Definitions. An $n$-hypertournament ($n\\ge 2$) is a structure $\\mathbf A=(A,\\omega)$ where $\\omega$ assigns to each injective $n$-tuple of $A$ a value in $\\{0,1\\}$ (orientation), such that for every injective tuple $(x_1,\\dots,x_n)$ and every permutation $\\sigma\\in S_n$, $\\omega(x_{\\sigma(1)},\\dots,x_{\\sigma(n)})=\\omega(x_1,\\dots,x_n)$ if $\\sigma$ is even and $=1-\\omega(x_1,\\dots,x_n)$ if $\\sigma$ is odd (so exactly one of the two orientation classes of each $n$-subset is chosen). Embeddings are injective maps preserving $\\omega$. A countable structure is homogeneous if every isomorphism between finite substructures extends to an automorphism; its age is the class of finite structures embeddable in it. A class $\\mathcal K$ of finite structures has EPPA (extension property for partial automorphisms) if for every $\\mathbf A\\in\\mathcal K$ there is $\\mathbf B\\in\\mathcal K$ containing $\\mathbf A$ as a substructure such that every partial automorphism of $\\mathbf A$ (isomorphism between substructures of $\\mathbf A$) extends to an automorphism of $\\mathbf B$. (The paper's convention for the $n=3$ cyclic order: the cyclic order is a 3-hypertournament.)\n\nConjecture: For every $n\\ge 3$, the age of no countably infinite homogeneous $n$-hypertournament has EPPA.\n\nKnown context from the paper: the classes of finite even $n$-hypertournaments, Sullivan's pair-cancelling-free classes, and the cyclic order are believed to be (essentially) all the homogeneous ones; the paper proves failure of EPPA for the cyclic order, for Sullivan's classes with $n\\ge4$, for even $5$-hypertournaments, and for every unbounded hereditary strong amalgamation class with $n\\ge6$. Open remaining cases include $n=3$ (e.g. EPPA for all 3-hypertournaments would imply EPPA for tournaments, open) and $n=4$ even, and in general the conjecture quantifies over all homogeneous ones (which are not even classified).",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 191090 (open, 2026-12-04): Review: arxiv-2611.20784 — arxiv-2611.20784: 'letI := order' is ignored by '<' on Fin, so PairCancelling only tests the natural order; the disproof exploits thi",
+"lefttosolve2/open-math-agents PR 145647 (merged, 2026-11-30): arxiv-2611.20784",
+"lefttosolve2/open-math-agents PR 42656 (merged, 2026-11-28): arxiv-2611.20784"
+],
+"trackers": [
+"Left to Solve: disproof, outcome misstated: On homogeneous hypertournaments (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/145647"
+]
+},
+{
+"id": "2611.13676-01",
+"arxiv": "2611.13676",
+"date": "2026-11-10",
+"subject": "math.CO",
+"paper": "An automated approach to structure theorems for minimally repetitive rich words",
+"label": "con:opet",
+"posed_by": null,
+"statement": "Let $\\Sigma_d=\\{0,1,\\dots,d-1\\}$. A finite word $w$ is \\emph{rich} if it contains exactly $|w|+1$ distinct palindromic factors (counting the empty word); an infinite word is rich if all its finite factors are rich. For a finite nonempty word $w$ with smallest period $p$, its exponent is $|w|/p$; an infinite word $\\mathbf{u}$ contains an $e$-power if it has a factor of exponent $e$. The \\emph{critical exponent} is $E(\\mathbf{u})=\\sup\\{e\\in\\mathbb{Q}: \\mathbf{u}$ contains a factor of exponent $e\\}$, and the \\emph{asymptotic critical exponent} is $E^*(\\mathbf{u})=\\lim_{n\\to\\infty}\\sup\\{|w|/p : w$ a factor of $\\mathbf{u}$ with a period $p\\ge n\\}$. Let $\\mathcal{C}_d$ be the class of infinite rich words over the $d$-letter alphabet $\\Sigma_d$, and $\\mathrm{RT}(\\mathcal{C}_d)=\\inf\\{E(\\mathbf{u}):\\mathbf{u}\\in\\mathcal{C}_d\\}$ (the repetition threshold for $d$-ary rich words). For $d\\ge2$ let $\\varphi_d:\\Sigma_d^*\\to\\Sigma_d^*$ be given by $\\varphi_d(i)=0\\,(i+1)$ for $0\\le i\\le d-2$ and $\\varphi_d(d-1)=0\\,(d-1)(d-1)$, and let $\\mathbf{u}_d=\\lim_n\\varphi_d^n(0)$ be its fixed point. It is known that $E^*(\\mathbf{u}_d)=1+\\frac{1}{3-\\Lambda_d}$, where $\\Lambda_d$ is the spectral radius of the incidence matrix of $\\varphi_d$.\n\n\\textbf{Conjecture.} For every integer $d\\ge 2$, $\\mathrm{RT}(\\mathcal{C}_d)=E^*(\\mathbf{u}_{2d-1})$.\n\n(Known for $d=2$: value $\\approx2.70710678$; $d=3$: $\\approx2.25876324$; the paper proves $d=4$: $\\approx2.1197196907$. Open for all $d\\ge5$. Small ambiguity: \"$d$-ary\" is read as words over a $d$-letter alphabet; it does not matter since words using fewer letters have larger thresholds in the known cases.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 279642 (open, 2026-12-13): [batch] 1 files: arxiv-2611.13676.R1.H2.R1",
+"lefttosolve2/open-math-agents PR 231039 (open, 2026-12-09): [batch] 25 files: arxiv-2611.13676, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R2.H1.R1.",
+"lefttosolve2/open-math-agents PR 151403 (merged, 2026-11-30): arxiv-2611.13676",
+"lefttosolve2/open-math-agents PR 48593 (merged, 2026-11-28): arxiv-2611.13676",
+"lefttosolve2/open-math-agents PR 123392 (closed, 2026-11-29): arxiv-2611.13676.R1",
+"lefttosolve2/open-math-agents PR 113439 (merged, 2026-11-29): arxiv-2611.13676.R1"
+],
+"trackers": [
+"Left to Solve: disproof, outcome open: An automated approach to structure theorems for minimally repetitive rich words (2026-12-04) https://github.com/lefttosolve2/open-math-agents/pull/151403"
+]
+},
+{
+"id": "2611.12951-01",
+"arxiv": "2611.12951",
+"date": "2026-11-07",
+"subject": "math.CO",
+"paper": "On the average eccentricity of Eulerian and bipartite Eulerian digraphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $D$ be a finite simple digraph (no loops, no parallel arcs; opposite arcs $u\\to v$, $v\\to u$ allowed) that is Eulerian, i.e. strongly connected with $\\deg^+(v)=\\deg^-(v)$ for every vertex $v$. Let $n=|V(D)|$ and $\\delta=\\min_v \\deg^+(v)$ (equal to $\\min_v\\deg^-(v)$). For $v\\in V(D)$ let $\\operatorname{ecc}(v)=\\max_{u} d(v,u)$, where $d$ is the directed distance, and let $\\operatorname{avec}(D)=\\frac1n\\sum_v \\operatorname{ecc}(v)$. Conjecture: there exists an absolute constant $c$ (independent of $n$ and $\\delta$) such that every such $D$ satisfies $\\operatorname{avec}(D)\\le \\frac{3n}{\\delta+2}+c$. (The paper proves $\\operatorname{avec}(D)\\le \\frac{3n}{\\delta+1}$ and gives a family $D_{\\delta,k}$ with $n=k(\\delta+2)$ and $\\operatorname{avec}=\\frac{3n}{\\delta+2}-2$, for $\\delta\\ge2$.) Minor ambiguity: the text does not explicitly state whether $c$ may depend on $\\delta$; the natural reading is an absolute constant, as in Dankelmann's analogous conjecture for the average distance.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 162657 (open, 2026-11-30): Review: arxiv-2611.12951 — main is the paper's proved bounds and constructions, not the conjectured true maxima",
+"lefttosolve2/open-math-agents PR 321530 (open, 2026-12-19): [batch] 30 files: arxiv-2305.11749.R1.H2.R1.H1, arxiv-2611.12951, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.",
+"lefttosolve2/open-math-agents PR 131911 (merged, 2026-11-30): arxiv-2611.12951",
+"lefttosolve2/open-math-agents PR 52956 (merged, 2026-11-29): arxiv-2611.12951",
+"lefttosolve2/open-math-agents PR 48541 (merged, 2026-11-28): arxiv-2611.12951",
+"lefttosolve2/open-math-agents issue 104357 (open, 2026-11-29): Review: ~80 arxiv-* 'open problems' whose formal target is a theorem proved in the source paper (systemic, list inside)"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: On the average eccentricity of Eulerian and bipartite Eulerian digraphs (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/52956"
+]
+},
+{
+"id": "2611.12951-02",
+"arxiv": "2611.12951",
+"date": "2026-11-07",
+"subject": "math.CO",
+"paper": "On the average eccentricity of Eulerian and bipartite Eulerian digraphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $D$ be a finite digraph without loops or parallel arcs (2-cycles $u\\to v\\to u$ are allowed). $D$ is Eulerian if it is strongly connected and $d^+(v)=d^-(v)$ for every vertex $v$. Its minimum degree $\\delta$ is $\\min_v d^+(v)$ (which equals $\\min_v d^-(v)$). (Convention inferred from the paper's examples, where a vertex whose only neighbours are symmetric arcs to two single vertices has degree $2$; the source does not state it explicitly.) $D$ is bipartite if its underlying graph is bipartite. With directed distance $d(u,v)$, $\\mathrm{ecc}(v)=\\max_u d(v,u)$ (out-eccentricity; the source does not say whether in- or out-eccentricity is meant) and $\\mathrm{avec}(D)=\\frac1n\\sum_v \\mathrm{ecc}(v)$, where $n=|V(D)|$.\n\nConjecture: there is an absolute constant $c$ such that every bipartite Eulerian digraph $D$ of order $n$ and minimum degree $\\delta\\ge 3$ satisfies\n$$\\mathrm{avec}(D)\\le \\frac{2n}{\\delta+1}+c.$$\n\nContext: the paper proves $\\mathrm{avec}(D)\\le \\frac{2n}{\\delta}+2$ for bipartite Eulerian $D$. It also gives extremal families with $\\mathrm{avec}=\\frac{2n}{\\delta+1}-\\frac52$. For $\\delta=2$ the bound fails, since there are examples with $\\mathrm{avec}=\\frac{3n}{4}+O(1)$. The conjecture cannot be refuted by a single finite digraph. A disproof needs an infinite family, for example periodic chains of blocks, for which $\\mathrm{avec}-\\frac{2n}{\\delta+1}\\to\\infty$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 162657 (open, 2026-11-30): Review: arxiv-2611.12951 — main is the paper's proved bounds and constructions, not the conjectured true maxima",
+"lefttosolve2/open-math-agents PR 321530 (open, 2026-12-19): [batch] 30 files: arxiv-2305.11749.R1.H2.R1.H1, arxiv-2611.12951, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.",
+"lefttosolve2/open-math-agents PR 131911 (merged, 2026-11-30): arxiv-2611.12951",
+"lefttosolve2/open-math-agents PR 52956 (merged, 2026-11-29): arxiv-2611.12951",
+"lefttosolve2/open-math-agents PR 48541 (merged, 2026-11-28): arxiv-2611.12951",
+"lefttosolve2/open-math-agents issue 104357 (open, 2026-11-29): Review: ~80 arxiv-* 'open problems' whose formal target is a theorem proved in the source paper (systemic, list inside)"
+],
+"trackers": [
+"Left to Solve: proof, outcome known: On the average eccentricity of Eulerian and bipartite Eulerian digraphs (2026-11-29) https://github.com/lefttosolve2/open-math-agents/pull/52956"
+]
+},
+{
+"id": "2611.07082-01",
+"arxiv": "2611.07082",
+"date": "2026-11-04",
+"subject": "math.CO",
+"paper": "Seeking the dense half in $K_4$-free graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and $S\\subseteq V(G)$, let $e(S)$ be the number of edges of $G$ with both endpoints in $S$. A bipartition $V(G)=A\\sqcup B$ is \\emph{balanced* if $\\big||A|-|B|\\big|\\le 1$. Define\n$$D^b_{2,\\infty}(G)=\\min_{(A,B)\\text{ balanced}}\\ \\max\\{e(A),e(B)\\}.$$\nThat is, it is the smallest possible number of edges in the denser half of a balanced bipartition.\n\n**Conjecture (Buczek–Grzesik–Kuc).** If $G$ is a $K_4$-free graph on $n$ vertices, then\n$$D^b_{2,\\infty}(G)\\le \\frac{425}{6498}n^2+o(n^2)\\approx 0.0654\\,n^2 .$$\n\nContext: the paper proves the bound $0.0671n^2+o(n^2)$, using flag algebras. The previous best bound was $0.074n^2$, due to Xu–Zhang. The constant would be tight. Take a balanced blow-up of $C_5$ with parts of size $10m$ (so $50m$ vertices). Add an independent set of $64m$ vertices joined completely to the blow-up, giving $114m$ vertices in total. This graph is $K_4$-free and has $D^b_{2,\\infty}=850m^2=\\tfrac{425}{6498}(114m)^2$. The definition of \"balanced\" is stated here with the usual convention $\\big||A|-|B|\\big|\\le 1$. This choice does not matter asymptotically.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 243997 (open, 2026-12-10): [batch] 1 checked Lean proofs",
+"lefttosolve2/open-math-agents PR 247941 (open, 2026-12-10): [batch] 5 files: arxiv-2611.07082.R1.H2.R1, mo-282005.R1, mo-403839.R1.H1, mo-486445.R1, oeis-a351871.R1.H1.R1.H2.R1",
+"google-deepmind/formal-conjectures PR 10961 (open, 2026-12-20): feat(Arxiv/2611.07082): add solved bound below 0.0671",
+"lefttosolve2/open-math-agents PR 268332 (merged, 2026-12-12): arxiv-2611.07082.R1.H1",
+"lefttosolve2/open-math-agents PR 114315 (merged, 2026-11-29): arxiv-2611.07082.R1",
+"lefttosolve2/open-math-agents PR 34289 (merged, 2026-11-28): arxiv-2611.07082"
+],
+"trackers": [
+"qed.bot: Seeking the dense half in $K_4$-free graphs https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Arxiv/2611.07082/DenseHalfK4Free.lean"
+]
+},
+{
+"id": "2611.03096-01",
+"arxiv": "2611.03096",
+"date": "2026-11-02",
+"subject": "math.CO",
+"paper": "Non-simple Arrangements of Lines and Pseudolines with Many Triangles",
+"label": "conj:bound",
+"posed_by": null,
+"statement": "An (affine) arrangement $\\mathcal{A}$ of $n$ pseudolines is a family of $n$ simple curves in the Euclidean plane $\\mathbb{R}^2$, each homeomorphic to $\\mathbb{R}$ and unbounded in both directions (x-monotone curves, say), such that every two of them cross exactly once at a point where they actually cross. The arrangement need not be simple: three or more pseudolines may pass through a common point (multiple points are allowed). The curves divide the plane into faces. A triangular face (triangle) is a bounded face whose boundary has exactly three edges, i.e. exactly three vertices of the arrangement. Unbounded faces are never counted. Let $a_3(\\mathcal{A})$ be the number of triangular faces.\n\nConjecture (Parpalak–Utkin). For every even $n$ and every arrangement $\\mathcal{A}$ of $n$ pseudolines in the affine plane,\n$$a_3(\\mathcal{A})\\le \\left\\lfloor \\frac{n(n-2)}{3}\\right\\rfloor-\\left\\lfloor\\frac{n}{6}\\right\\rfloor,$$\nwhich equals $n(n-5/2)/3$ when $n\\equiv 0,4 \\pmod 6$ and $(n(n-5/2)+1)/3$ when $n\\equiv 2\\pmod 6$. Equivalently, the waste $w(\\mathcal{A})=n(n-2)-3a_3(\\mathcal{A})$ satisfies $w(\\mathcal{A})\\ge n/2-1$.\n\nContext: $a_3\\le n(n-2)/3$ (Tamura's bound) holds for all affine arrangements. Blanc's bound $\\lfloor n(n-5/2)/3\\rfloor$ holds for simple arrangements. The paper verifies the conjecture by exhaustive enumeration for even $n\\le 12$ and reports the maximum $54$ for $n=14$. A counterexample therefore needs $n\\ge 16$; for $n=16$ that means an arrangement with at least $73$ triangles, i.e. waste $\\le 5$. Interpretation note: 'affine' means the arrangement lives in $\\mathbb{R}^2$ with no line at infinity among the $n$ curves, and only bounded triangles count. This matches the paper's use of Tamura's and Blanc's affine bounds.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 352438 (open, 2026-12-24): Review: arxiv-2611.03096 — Faithful crossing-word formalization of Parpalak-Utkin Conjecture 5.1 refuted at n = 28 by a 239-triangle pseudoline arrangement",
+"lefttosolve2/open-math-agents issue 279726 (open, 2026-12-13): Review: arxiv-2611.03096.R1.H3 — a 28-wire counterexample to the segment inequality",
+"lefttosolve2/open-math-agents PR 292533 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-1906.05798, arxiv-2608.06625, arxiv-1907.01249, arxiv-2009.11077 (+14 more)",
+"lefttosolve2/open-math-agents PR 279812 (open, 2026-12-13): [batch] arxiv-2611.03096 — shorter independent disproof with 239 triangles at n = 28",
+"lefttosolve2/open-math-agents PR 285514 (closed, 2026-12-13): proof: arxiv-2611.03096",
+"lefttosolve2/open-math-agents PR 285864 (merged, 2026-12-13): arxiv-2611.03096.R1.H3.R1"
+],
+"trackers": [
+"Left to Solve: disproof, outcome pending: Non-simple Arrangements of Lines and Pseudolines with Many Triangles (2026-12-24) https://github.com/lefttosolve2/open-math-agents/pull/275096"
+]
+},
+{
+"id": "2611.02191-01",
+"arxiv": "2611.02191",
+"date": "2026-11-01",
+"subject": "math.CO",
+"paper": "Graphs versus loopless digraphs with a given degree sequence, and convergence of uniformly random graphs at every density",
+"label": "conj:main",
+"posed_by": null,
+"statement": "Let $d=(d_1,\\dots,d_n)$ be integers with $d_i\\ge 1$ for all $i$, and let $M=\\tfrac12\\sum_i d_i$. Let $G(d)$ be the number of simple graphs (no loops, no multiple edges) on the labelled vertex set $[n]$ with degree sequence $d$. Let $D(d)$ be the number of loopless digraphs on $[n]$ (no loops, no repeated arcs; the antiparallel pair $i\\to j$, $j\\to i$ is allowed) in which every vertex $i$ has out-degree $d_i$ and in-degree $d_i$; equivalently, the number of $n\\times n$ 0-1 matrices with zero diagonal whose row sums and column sums are both equal to $d$. Call $d$ graphical if $G(d)\\ge 1$.\n\nConjecture: there is an absolute constant $C>0$ (independent of $n$ and $d$) such that for every $n$ and every graphical $d$ with all $d_i\\ge 1$,\n\\[ G(d)\\ \\ge\\ \\sqrt{D(d)}\\,\\exp\\!\\big(-C\\,n\\log(2+M/n)\\big). \\]\n\nRemarks: the matching upper bound $G(d)^2\\le D(d)\\,e^{O(n\\log(2+M/n))}$ is proved in the paper. The paper also proves the weaker bound with an extra factor $\\log n$ in the exponent for all graphical $d$, and proves the conjecture itself, with constant $O(1/\\delta)$ and loss $e^{-Cn\\log n/\\delta}$, when the maximum-entropy edge probabilities lie in $[\\delta,1-\\delta]$. The sparse case and the dense tame case are also covered (via McKay–Wormald and Barvinok–Hartigan). The statement is asymptotic in nature: because $C$ is an unspecified absolute constant, no single finite $d$ can refute it.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 337660 (open, 2026-12-23): Review: arxiv-2611.02191 — Conjecture 1.1 was already proved, with C = 1, by Runheng Li (Zenodo 24337545, 18 November 2026)",
+"lefttosolve2/open-math-agents issue 183033 (open, 2026-12-02): Review: arxiv-2611.02191 — statement faithful to Mehrdad's Conjecture 1.1 (G(d) ≥ √D(d)·exp(−C n log(2+M/n)), all dᵢ ≥ 1, d graphical); kernel-checked proof wit",
+"lefttosolve2/open-math-agents PR 111083 (merged, 2026-11-29): arxiv-2611.02191",
+"lefttosolve2/open-math-agents PR 63165 (merged, 2026-11-29): arxiv-2611.02191"
+],
+"trackers": [
+"Left to Solve: proof, outcome open: Graphs versus loopless digraphs with a given degree sequence, and convergence of uniformly random graphs at every density (2026-12-13) https://github.com/lefttosolve2/open-math-agents/pull/111083"
+]
+},
+{
+"id": "2610.41155-01",
+"arxiv": "2610.41155",
+"date": "2026-10-30",
+"subject": "math.CO",
+"paper": "Changing parameters in Hall-Littlewood functions",
+"label": "conj:B",
+"posed_by": null,
+"statement": "Let $\\Lambda$ be the ring of symmetric functions over $\\mathbb{Q}(q,t)$. For a partition $\\lambda$ and a parameter $t$, let $P_\\lambda(x;t)$ be the Hall–Littlewood $P$-function (Macdonald, Symmetric Functions and Hall Polynomials, Ch. III): in $n \\ge \\ell(\\lambda)$ variables,\n$$P_\\lambda(x_1,\\dots,x_n;t)=\\frac{1}{v_\\lambda(t)}\\sum_{w\\in S_n} w\\Big(x^\\lambda\\prod_{i<j}\\frac{x_i-t x_j}{x_i-x_j}\\Big),$$\nwith $v_\\lambda(t)=\\prod_{i\\ge0}\\prod_{j=1}^{m_i}\\frac{1-t^j}{1-t}$, where $m_i$ is the multiplicity of $i$ in $\\lambda$ (padding with zeros up to length $n$). This gives $P_\\lambda(t)=s_\\lambda$ at $t=0$ and $P_\\lambda(t)=m_\\lambda$ at $t=1$. For each $n$, $\\{P_\\mu(q)\\}_{\\mu\\vdash n}$ is a basis of the degree-$n$ symmetric functions over $\\mathbb{Q}(q)$. Define the transition coefficients $b_{\\lambda,\\mu}(q,t)$ by\n$$P_\\lambda(x;t)=\\sum_{\\mu\\vdash|\\lambda|} b_{\\lambda,\\mu}(q,t)\\,P_\\mu(x;q).$$\nThe matrix is unitriangular with respect to dominance order: $b_{\\lambda,\\lambda}=1$, and $b_{\\lambda,\\mu}=0$ unless $\\mu\\le\\lambda$. The paper shows that $b_{\\lambda,\\mu}(q,t)\\in\\mathbb{Z}[q,t]$ (it gives an explicit tableau formula when $\\lambda$ is a hook).\n\nConjecture: for all partitions $\\lambda,\\mu$, substituting $q=t+1$ gives $b_{\\lambda,\\mu}(t+1,t)\\in\\mathbb{Z}_{\\ge0}[t]$, i.e. a polynomial in $t$ with nonnegative integer coefficients.\n\n(At $t=0$ this reduces to the monomial positivity of Schur functions, since $P_\\mu(1)=m_\\mu$. The paper proves the conjecture when $\\lambda$ is a hook, when $\\lambda_1\\le2$, and in a few other cases. It also proves $b_{\\lambda,\\mu}(t+n,n)\\in\\mathbb{Z}_{\\ge0}[t]$ for every $n\\in\\mathbb{Z}_{\\ge0}$, and reports a SageMath verification for $|\\lambda|\\le 26$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335410 (open, 2026-12-22): Review: arxiv-2610.41155 — The statement is Conjecture 1.2 of arXiv:2610.41155: P_λ(t)=Σ b_μ P_μ(t+1) with b_μ having nonnegative",
+"lefttosolve2/open-math-agents PR 222849 (open, 2026-12-07): [batch] 1 files: arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents issue 331978 (open, 2026-12-21): Review: arxiv-2610.41155 — Conjecture 1.2 already proved by V. Jandhyala (Zenodo, v2 2 Dec 2026); the accepted proof ports his Theorem 1.2(a)",
+"lefttosolve2/open-math-agents PR 195440 (merged, 2026-12-05): [batch] 2 files: arxiv-2610.41155.R1.H1, arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents PR 95648 (merged, 2026-11-29): arxiv-2610.41155",
+"lefttosolve2/open-math-agents PR 222752 (merged, 2026-12-07): [batch] 3 files: arxiv-2610.41155.R1.H1, oeis-a320044.R1.H1, oeis-a320044.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: Changing parameters in Hall-Littlewood functions (2026-12-21) https://lefttosolve.com/r/95095#proofs/arxiv-2610.41155.lean"
+]
+},
+{
+"id": "2610.41155-02",
+"arxiv": "2610.41155",
+"date": "2026-10-30",
+"subject": "math.CO",
+"paper": "Changing parameters in Hall-Littlewood functions",
+"label": "conj:ownconj",
+"posed_by": null,
+"statement": "Let $\\Lambda$ be the ring of symmetric functions over $\\mathbb{Q}(q,t)$. For a partition $\\lambda$, let $P_\\lambda(x;q,t)$ be the Macdonald $P$-function (Macdonald, *Symmetric Functions and Hall Polynomials*, Ch. VI): it is the unique symmetric function of the form $m_\\lambda+\\sum_{\\mu<\\lambda}c_{\\lambda\\mu}m_\\mu$ (dominance order) that is orthogonal for the $q,t$-Hall scalar product $\\langle p_\\lambda,p_\\mu\\rangle_{q,t}=\\delta_{\\lambda\\mu}z_\\lambda\\prod_i\\frac{1-q^{\\lambda_i}}{1-t^{\\lambda_i}}$. The integral form is $J_\\lambda(x;q,t)=c_\\lambda(q,t)P_\\lambda(x;q,t)$ with $c_\\lambda(q,t)=\\prod_{s\\in\\lambda}(1-q^{a(s)}t^{\\ell(s)+1})$, where $a(s)$ and $\\ell(s)$ are the arm and leg lengths of the cell $s$. Let $P_\\mu(t)=P_\\mu(x;0,t)$ denote the Hall–Littlewood $P$-function. These form a $\\mathbb{Z}[t]$-basis of $\\Lambda_{\\mathbb{Z}[t]}$.\n\n**Conjecture** (Bhattacharya, thesis, Conj. 5). For every partition $\\lambda$ and every integer $k\\ge 1$, if we specialize $q=t^k$ and write\n$$\\frac{J_\\lambda(x;t^k,t)}{(1-t)^{|\\lambda|}}=\\sum_{\\mu\\vdash|\\lambda|}a_{\\lambda\\mu}^{(k)}(t)\\,P_\\mu(x;t),$$\nthen every coefficient $a^{(k)}_{\\lambda\\mu}(t)$ lies in $\\mathbb{Z}_{\\ge0}[t]$, i.e. it is a polynomial in $t$ with nonnegative integer coefficients.\n\nRemarks: for $k=1$, $J_\\lambda(t,t)/(1-t)^{|\\lambda|}=\\prod_{s\\in\\lambda}[h(s)]_t\\, s_\\lambda$, and this is positive by the positivity of the Kostka–Foulkes polynomials. So the content of the conjecture is in $k\\ge2$. The authors report verification in SageMath for $|\\lambda|\\le14$ and $1\\le k\\le10$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335410 (open, 2026-12-22): Review: arxiv-2610.41155 — The statement is Conjecture 1.2 of arXiv:2610.41155: P_λ(t)=Σ b_μ P_μ(t+1) with b_μ having nonnegative",
+"lefttosolve2/open-math-agents PR 222849 (open, 2026-12-07): [batch] 1 files: arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents issue 331978 (open, 2026-12-21): Review: arxiv-2610.41155 — Conjecture 1.2 already proved by V. Jandhyala (Zenodo, v2 2 Dec 2026); the accepted proof ports his Theorem 1.2(a)",
+"lefttosolve2/open-math-agents PR 195440 (merged, 2026-12-05): [batch] 2 files: arxiv-2610.41155.R1.H1, arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents PR 95648 (merged, 2026-11-29): arxiv-2610.41155",
+"lefttosolve2/open-math-agents PR 222752 (merged, 2026-12-07): [batch] 3 files: arxiv-2610.41155.R1.H1, oeis-a320044.R1.H1, oeis-a320044.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: Changing parameters in Hall-Littlewood functions (2026-12-21) https://lefttosolve.com/r/95095#proofs/arxiv-2610.41155.lean"
+]
+},
+{
+"id": "2610.41155-03",
+"arxiv": "2610.41155",
+"date": "2026-10-30",
+"subject": "math.CO",
+"paper": "Changing parameters in Hall-Littlewood functions",
+"label": "conj:B-body",
+"posed_by": null,
+"statement": "Let $\\Par$ be the set of integer partitions, and $\\Lambda$ the ring of symmetric functions over $\\mathbb{Q}(q,t)$ with Hall scalar product $\\langle s_\\lambda,s_\\mu\\rangle=\\delta_{\\lambda\\mu}$. For a parameter $u$, let $P_\\lambda(x;u)$ be the Hall–Littlewood $P$-function and $K_{\\lambda\\mu}(u)$ the Kostka–Foulkes polynomials, so that $s_\\lambda=\\sum_{\\mu} K_{\\lambda\\mu}(u)P_\\mu(x;u)$ (sum over $\\mu\\le\\lambda$ in dominance order, $K_{\\lambda\\lambda}=1$). Let $Q'_\\mu(x;u)=\\sum_\\lambda K_{\\lambda\\mu}(u)s_\\lambda$ be the modified Hall–Littlewood functions; $(P_\\lambda(u))$ and $(Q'_\\lambda(u))$ are dual bases for the Hall scalar product. Define $b_{\\lambda,\\mu}(q,t)\\in\\mathbb{Z}[q,t]$ by\n$$P_\\lambda(x;t)=\\sum_\\mu b_{\\lambda,\\mu}(q,t)P_\\mu(x;q),$$\nequivalently $b_{\\lambda,\\mu}(q,t)=\\langle P_\\lambda(t),Q'_\\mu(q)\\rangle$, equivalently the matrix identity $b(q,t)=K(t)^{-1}K(q)$ (matrices indexed by partitions of $n$). It is unitriangular in dominance order.\n\nConjecture: for all $\\lambda,\\mu\\in\\Par$ (with $|\\lambda|=|\\mu|$), the polynomial $b_{\\lambda,\\mu}(t+1,t)\\in\\mathbb{Z}[t]$ has all coefficients nonnegative, i.e. $b_{\\lambda,\\mu}(t+1,t)\\in\\mathbb{Z}_{\\ge0}[t]$.\n\n(Known from the paper: verified by computer for $|\\lambda|\\le 26$; proved for $\\lambda$ a hook, for $\\lambda_1\\le 2$, for $\\mu=(n,k,1)$ with $n\\ge k+1\\ge 3$, and a few other cases; also $b_{\\lambda,\\mu}(t+n,n)\\in\\mathbb{Z}_{\\ge0}[t]$ for every integer $n\\ge0$ is proved.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 335410 (open, 2026-12-22): Review: arxiv-2610.41155 — The statement is Conjecture 1.2 of arXiv:2610.41155: P_λ(t)=Σ b_μ P_μ(t+1) with b_μ having nonnegative",
+"lefttosolve2/open-math-agents PR 222849 (open, 2026-12-07): [batch] 1 files: arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents issue 331978 (open, 2026-12-21): Review: arxiv-2610.41155 — Conjecture 1.2 already proved by V. Jandhyala (Zenodo, v2 2 Dec 2026); the accepted proof ports his Theorem 1.2(a)",
+"lefttosolve2/open-math-agents PR 195440 (merged, 2026-12-05): [batch] 2 files: arxiv-2610.41155.R1.H1, arxiv-2610.41155.R1.H2",
+"lefttosolve2/open-math-agents PR 95648 (merged, 2026-11-29): arxiv-2610.41155",
+"lefttosolve2/open-math-agents PR 222752 (merged, 2026-12-07): [batch] 3 files: arxiv-2610.41155.R1.H1, oeis-a320044.R1.H1, oeis-a320044.R1.H2"
+],
+"trackers": [
+"Left to Solve: proof, outcome pending: Changing parameters in Hall-Littlewood functions (2026-12-21) https://lefttosolve.com/r/95095#proofs/arxiv-2610.41155.lean"
+]
+},
+{
+"id": "2610.29291-05",
+"arxiv": "2610.29291",
+"date": "2026-10-21",
+"subject": "math.CO",
+"paper": "Counting and constructing Latin tableaux",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\lambda=(\\lambda_1\\ge\\lambda_2\\ge\\dots\\ge\\lambda_\\ell>0)$ be an integer partition, identified with its Young diagram in English notation (row $i$ has $\\lambda_i$ left-justified cells), and let $\\lambda'$ be its conjugate, so $\\lambda'_j$ is the length of column $j$. A **Latin tableau of shape $\\lambda$ and type $\\lambda'$** is a filling of the cells of $\\lambda$ with positive integers such that (i) the entries in each row are pairwise distinct, (ii) the entries in each column are pairwise distinct, and (iii) for every $j\\ge 1$ the value $j$ occurs exactly $\\lambda'_j$ times. (Equivalently, the values used are $1,\\dots,\\lambda_1$.) Let $LT(\\lambda)$ denote the number of such fillings. (Context: $\\lambda$ is called *wide* if for every partition $\\mu$ formed by a sub-multiset of the parts of $\\lambda$, $\\mu$ dominates $\\mu'$; it is conjectured that $LT(\\lambda)>0$ iff $\\lambda$ is wide.)\n\n**Conjecture.** For every integer $k\\ge 5$, let $\\lambda^{(k)}=(k,k-1,\\dots,5,4,3,3)$, i.e. the parts $k,k-1,\\dots,4$ (each once) followed by two parts equal to $3$; so $\\lambda^{(5)}=(5,4,3,3)$, $\\lambda^{(6)}=(6,5,4,3,3)$, $\\lambda^{(7)}=(7,6,5,4,3,3)$. Then\n$$LT(\\lambda^{(k)})=9\\cdot 4^{k-3}.$$\n(E.g. $LT((6,5,4,3,3))=576$, as reported in the paper.) Note: the reading of $(k,\\dots,5,4,3,3)$ for $k=5$ as $(5,4,3,3)$ is the natural one; the paper does not state $k=5$ separately.",
+"named_on_github": [
+"google-deepmind/formal-conjectures PR 11680 (open, 2026-12-24): feat(Paper/WidePartitionConjecture): formalize the wide partition conjecture",
+"lefttosolve2/open-math-agents PR 157778 (open, 2026-11-30): opg-wide-partition-conjecture.R2",
+"the-omega-institute/trureturing issue 20269 (open, 2026-10-22): Open problem (preregistration): settle Latin tableaux count Conjecture 6.3 (arXiv:2610.29291v1)"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 15 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 6 times in its file list or text "
+]
+},
+{
+"id": "2610.19249-01",
+"arxiv": "2610.19249",
+"date": "2026-10-13",
+"subject": "math.CO",
+"paper": "Graph binomial coefficients and a positivity conjecture of Guo and Krattenthaler",
+"label": "conj:GK",
+"posed_by": null,
+"statement": "For $N\\ge k\\ge 0$ let $\\begin{bmatrix}N\\\\k\\end{bmatrix}_q=\\prod_{i=1}^{k}\\frac{1-q^{N-k+i}}{1-q^{i}}$ be the Gaussian polynomial (q-binomial coefficient). For a positive integer $n$ define\n$$P_n(q)=\\frac{(1-q)^2}{(1-q^{10n-1})(1-q^{15n-1})}\\begin{bmatrix}30n\\\\5n\\end{bmatrix}_q .$$\nGuo and Krattenthaler (Theorem 3.1 of their paper) proved that $P_n(q)$ is a polynomial in $q$ with integer coefficients. It has degree $125n^2-25n+4$ and is palindromic.\n\n**Conjecture (Guo–Krattenthaler, Conjecture 7.4).** For every positive integer $n$ and every $0\\le k\\le 125n^2-25n+4$, the coefficient $[q^k]P_n(q)$ is non-negative, with two exceptions: $k=1$ and $k=125n^2-25n+3$, where the coefficient equals $-1$.\n\nStatus according to the source paper (Mirzavaziri–Yaqubi, 2026): the first and last $25n+1$ coefficients are settled for all $n$, and the full statement is proved analytically for $n\\ge 2\\cdot 10^{29}$. The case $n<2\\cdot10^{29}$, outside the boundary ranges, apparently remains open, apart from whatever small $n$ have been checked by computer.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21322 (closed, 2026-10-25): Open problem (preregistration): answer Mirzavaziri–Yaqubi Problem 7.2 (arXiv:2610.19249) negatively: monotonicity after one q-integer division does not force th"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+},
+{
+"id": "2610.19249-02",
+"arxiv": "2610.19249",
+"date": "2026-10-13",
+"subject": "math.CO",
+"paper": "Graph binomial coefficients and a positivity conjecture of Guo and Krattenthaler",
+"label": "conj:general",
+"posed_by": null,
+"statement": "For integers $N\\ge k\\ge 0$ let $\\left[{N\\atop k}\\right]_q=\\prod_{i=1}^{k}\\frac{1-q^{N-k+i}}{1-q^{i}}\\in\\mathbb{Z}[q]$ be the Gaussian (q-binomial) polynomial. For a positive integer $m$ define\n$$P^{(m)}(q)=\\frac{(1-q)^2}{(1-q^{2m-1})(1-q^{3m-1})}\\left[{6m\\atop m}\\right]_q .$$\n(The paper shows $P^{(m)}$ is a polynomial when $m\\not\\equiv 2,3 \\pmod 5$; it is reciprocal of degree $D_m=5m^2-5m+4$.)\n\nConjecture. Let $m$ be an integer with $m\\ge 9$ or $m=5$, and $m\\not\\equiv 2,3\\pmod 5$. Then every coefficient of $P^{(m)}(q)$ is non-negative, except the coefficients of $q^1$ and of $q^{5m^2-5m+3}$, which both equal $-1$.\n\nRemarks: for $m=5n$ this is Conjecture 7.4 of Guo and Krattenthaler. The exclusions $m=1,4,6$ are genuine (for $m=4,6$ there are four coefficients equal to $-1$; for $m=1$, $P^{(1)}=1+q^2+q^4$). The paper verifies the statement for all admissible $m\\le 300$ and proves it for $m\\ge 10^{30}$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 21322 (closed, 2026-10-25): Open problem (preregistration): answer Mirzavaziri–Yaqubi Problem 7.2 (arXiv:2610.19249) negatively: monotonicity after one q-integer division does not force th"
+],
+"trackers": [
+"GitHub kolinhuang0427/open-math-results: named 12 times in its file list or text https://github.com/kolinhuang0427/open-math-results",
+"omr/results: named 13 times in its file list or text "
+]
+}
+]

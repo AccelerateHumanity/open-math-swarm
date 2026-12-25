@@ -1,0 +1,296 @@
+[
+{
+"id": "2608.03281-01",
+"arxiv": "2608.03281",
+"date": "2026-08-04",
+"subject": "math.CO",
+"paper": "On the largest Littlewood--Richardson coefficient",
+"label": "conj:main",
+"posed_by": null,
+"statement": "For partitions $\\lambda\\vdash n$, $\\mu\\vdash k$, $\\nu\\vdash n-k$, let $c^\\lambda_{\\mu\\nu}$ be the Littlewood–Richardson coefficient, i.e. $s_\\mu s_\\nu=\\sum_\\lambda c^\\lambda_{\\mu\\nu}s_\\lambda$ for Schur functions. Define\n$$\\mathrm{C}(n)=\\max_{\\lambda\\vdash n}\\ \\max_{0\\le k\\le n/2}\\ \\max_{\\mu\\vdash k}\\ \\max_{\\nu\\vdash n-k} c^\\lambda_{\\mu\\nu}$$\n(OEIS A387851). Note the convention $|\\mu|\\le|\\nu|$. Write $\\lambda'$ for the conjugate (transpose) partition.\n\nConjecture (Pak–Soskin).\n(a) For every $n\\ge 16$ and every triple $(\\lambda,\\mu,\\nu)$ with $|\\mu|\\le|\\nu|$, $|\\lambda|=|\\mu|+|\\nu|=n$ and $c^\\lambda_{\\mu\\nu}=\\mathrm{C}(n)$, we have $\\mu\\subseteq\\nu\\subseteq\\lambda$ (containment of Young diagrams), and the skew shape $\\nu/\\mu$ is a disjoint union of squares. Here \"disjoint union of squares\" means that its connected components (edge-connectivity of cells) are square $a\\times a$ blocks. Equivalently, $\\mu$ is obtained from $\\nu$ by removing square blocks at some of its corners.\n(b) For every $n\\ge 28$, the maximizing triple is unique up to the symmetries $c^\\lambda_{\\mu\\nu}=c^\\lambda_{\\nu\\mu}=c^{\\lambda'}_{\\mu'\\nu'}=c^{\\lambda'}_{\\nu'\\mu'}$. The swap $\\mu\\leftrightarrow\\nu$ is only relevant when $|\\mu|=|\\nu|=n/2$. So there are at most 4 maximizing triples, related by these symmetries.\n\nKnown: the paper proves that at least one maximizer satisfies (a) for every $n\\ge1$. Both (a) and (b) were verified numerically for $16\\le n\\le 45$ and $28\\le n\\le45$ respectively. (a) fails for some $n<16$, e.g. $n=11$, $\\lambda=(5,3,2,1)$, $\\mu=(4,1)$, $\\nu=(3,2,1)$ gives $c=3=\\mathrm{C}(11)$. Minor ambiguity: the condition is presumably not required in (a) when $\\mu=\\nu$ trivially; empty $\\nu/\\mu$ counts as a union of zero squares.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 267681 (open, 2026-12-12): [batch] 3 files: arxiv-2608.03281.R1.H2.R1, oeis-a312926.R1.H1.R1, oeis-a389525.R1.H1.R1",
+"lefttosolve2/open-math-agents PR 292524 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2610.01216, arxiv-2607.10971, arxiv-1909.08373, wp-are-there-infinitely-many-lehmer-pairs (+14 more)",
+"lefttosolve2/open-math-agents PR 55684 (merged, 2026-11-29): arxiv-2608.03281",
+"lefttosolve2/open-math-agents PR 115556 (merged, 2026-11-29): arxiv-2608.03281.R1",
+"lefttosolve2/open-math-agents PR 170888 (merged, 2026-12-01): reduction: arxiv-2608.03281.R1.H1.R1"
+]
+},
+{
+"id": "2608.02566-01",
+"arxiv": "2608.02566",
+"date": "2026-08-03",
+"subject": "math.CO",
+"paper": "On (1,1,2,3)- and (1,1,3,3,3)-Packing Colorings of Claw-Free Subcubic Graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph is subcubic if its maximum degree is at most 3. It is claw-free if it has no induced subgraph isomorphic to $K_{1,3}$. For a non-decreasing sequence $S=(a_1,\\dots,a_r)$ of positive integers, an $S$-packing coloring of $G$ is a partition of $V(G)$ into sets $A_1,\\dots,A_r$ (some possibly empty) such that for each $i$, any two distinct vertices of $A_i$ are at distance $>a_i$ in $G$. Here $\\mathrm{dist}$ is the shortest-path distance in $G$, and vertices in different components are at infinite distance.\n\n**Conjecture.** Every claw-free subcubic graph $G$ is $(1,2,2,2,2)$-packing colorable. Equivalently, $V(G)$ can be partitioned into one independent set $A_1$ and four sets $A_2,\\dots,A_5$, each of which has pairwise distances $\\ge 3$ (i.e. each is a 2-packing: closed neighbourhoods of its vertices are pairwise disjoint).\n\n(No connectivity is assumed. Since the property holds for a graph if and only if it holds for each component, it suffices to consider connected graphs.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 45845 (open, 2026-12-19): Integrate El Zein–Mortada Problem 1(iii): one packing coloring for all fifth thresholds",
+"the-omega-institute/trureturing issue 8799 (closed, 2026-09-19): 预登记(第一档):反驳 El Zein–Mortada Conjecture 3(印刷版:每个 2-saturated 次立方图皆 (1,1,2)-packing 可染)——7 顶点图 FhcYG(含 3-顶点三角形)不可染;≤7 顶点唯一反例;g₃≥4 的意图陈述不断言(arXiv:2603.25113v1)",
+"the-omega-institute/trureturing PR 9006 (merged, 2026-09-20): formalize: deposit ElZeinMortadaSaturatedPackingRefutation (arXiv:2603.25113 Conjecture 3 as printed fails at a 7-vertex graph)"
+]
+},
+{
+"id": "2607.24370-02",
+"arxiv": "2607.24370",
+"date": "2026-07-27",
+"subject": "math.CO",
+"paper": "Multiplicative irreducibility of shifted multiplicative subgroups in the extremal case",
+"label": "conj:MS2",
+"posed_by": null,
+"statement": "Notation: for a prime power $q$, $\\mathbb F_q^*=\\mathbb F_q\\setminus\\{0\\}$. For $A,B\\subseteq\\mathbb F_q$, $AB=\\{ab: a\\in A,\\ b\\in B\\}$. A set $S\\subseteq\\mathbb F_q$ has a *nontrivial multiplicative decomposition* if there exist $A,B\\subseteq\\mathbb F_q$ with $|A|,|B|\\ge 2$ and $AB=S$.\n\n**Conjecture (Kim–Yip–Yoo, Conj. 1.9 in KYY).** Fix an integer $d\\ge 2$. There is $q_0(d)$ such that for every prime power $q\\equiv 1\\pmod d$ with $q\\ge q_0(d)$ the following holds. Let $G$ be the unique multiplicative subgroup of $\\mathbb F_q^*$ of index $d$, i.e. $|G|=(q-1)/d$. Then for every $\\lambda\\in\\mathbb F_q^*$, the set $(G-\\lambda)\\setminus\\{0\\}$ has no nontrivial multiplicative decomposition: there are no $A,B\\subseteq\\mathbb F_q$ with $|A|,|B|\\ge 2$ and $AB=(G-\\lambda)\\setminus\\{0\\}$.\n\nRemarks. The case $d=2$, $q=p$ prime is Sárközy's multiplicative conjecture (the set $\\mathcal R_p$ of nonzero squares). Known: for $q=p$ prime and $\\lambda\\in G$, there is no decomposition with $A,B\\subseteq\\mathbb F_p^*$, for any proper subgroup $G$ (KYY26, Thm. 1.10). The present paper treats only the case $\\lambda\\notin G$ when equality holds in the Stepanov bound $|A||B|\\le |G|+|B\\cap(-\\lambda A^{-1})|+|A|-1$. The conjecture is asymptotic (\"sufficiently large $q$\"), and the bound $q_0(d)$ is not specified. Since $0\\notin (G-\\lambda)\\setminus\\{0\\}$, any decomposition must have $A,B\\subseteq\\mathbb F_q^*$.",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 355 (open, 2026-07-28): Latest Papers - July 29, 2026"
+]
+},
+{
+"id": "2607.23117-01",
+"arxiv": "2607.23117",
+"date": "2026-07-25",
+"subject": "math.CO",
+"paper": "Oddtown and eventown theorems for lattice paths",
+"label": "conj:catalan",
+"posed_by": null,
+"statement": "A North-East lattice path from $(0,0)$ to $(n,n)$ is a word $w=w_1\\cdots w_{2n}\\in\\{E,N\\}^{2n}$ with exactly $n$ letters $E$ and $n$ letters $N$; identify it with the set of $2n$ unit edges of $\\mathbb Z^2$ it traverses (step $E$ = $(x,y)\\to(x+1,y)$, step $N$ = $(x,y)\\to(x,y+1)$). For two paths $w,w'$ let $|w\\cap w'|$ be the number of unit edges they share. A family $\\mathcal F$ of such paths is *even-intersecting* if $|w\\cap w'|$ is even for all distinct $w,w'\\in\\mathcal F$. The paper proves $|\\mathcal F|\\le 2^n$ for every even-intersecting family, with equality attained.\nConstruction: for a noncrossing perfect matching $M$ of $[2n]$, let $\\mathcal F_M=\\{w\\in\\{E,N\\}^{2n}: \\{w_i,w_j\\}=\\{E,N\\}\\text{ for all }\\{i,j\\}\\in M\\}$. Each $\\mathcal F_M$ is even-intersecting with $|\\mathcal F_M|=2^n$, and distinct $M$ give distinct families, so there are at least $C_n=\\frac{1}{n+1}\\binom{2n}{n}$ such extremal families.\nConjecture: for every $n\\ge1$, the number of even-intersecting families of size exactly $2^n$ of lattice paths from $(0,0)$ to $(n,n)$ is exactly $C_n$; equivalently, every extremal even-intersecting family equals $\\mathcal F_M$ for some noncrossing perfect matching $M$ of $[2n]$. (Families are sets of distinct paths; the paper reports verification for $n\\le5$.)",
+"named_on_github": [
+"anaxia-research/eConjecturePrimitiveTrinomial PR 1 (merged, 2026-10-10): Prove Shankar's conjecture on even-intersecting lattice paths"
+]
+},
+{
+"id": "2607.23004-01",
+"arxiv": "2607.23004",
+"date": "2026-07-25",
+"subject": "math.CO",
+"paper": "Exact values and exact upper bounds for families of integers with arithmetic progression intersections (Erdős Problem #272)",
+"label": "conj:main",
+"posed_by": "Sharpening of Szabó's conjecture",
+"statement": "For a positive integer $N$ let $[N]=\\{1,\\dots,N\\}$. A set $S\\subseteq\\mathbb{Z}$ is an arithmetic progression (AP) if $S=\\{a,a+d,a+2d,\\dots,a+(k-1)d\\}$ for some integers $a$, $d\\ge 1$, $k\\ge 1$. In particular every nonempty set with at most 2 elements is an AP. Let $t(N)$ be the largest $t$ for which there exist pairwise distinct sets $A_1,\\dots,A_t\\subseteq[N]$ such that $A_i\\cap A_j$ is a nonempty AP for all $i\\neq j$. Equivalently, $t(N)$ is the clique number of the graph whose vertices are the nonempty subsets of $[N]$, with $A\\sim B$ iff $A\\cap B$ is a nonempty AP. Szabó's construction gives $t(N)\\ge\\binom N2+1+\\lfloor (N-1)/4\\rfloor$ for all $N\\ge1$.\n\n**Conjecture.** For every $N\\ge 1$,\n$$t(N)=\\binom{N}{2}+1+\\Big\\lfloor\\frac{N-1}{4}\\Big\\rfloor.$$\n\nKnown: equality holds for $3\\le N\\le 12$ (computer-assisted). Equality also holds if the maximum is taken only over starred families, i.e. families whose members all share a common element. So the conjecture is equivalent to the statement that some extremal family is starred (Szabó's kernel question), or at least that no non-starred family exceeds the bound.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 216508 (open, 2026-12-06): [batch] 3 files: Erdos64.erdos_64.R1.H1.R1.H1.R1.H2.R3.H1.R2.H1.R1.H1, arxiv-2607.23004.R1.H2.R1, opg-strong-edge-colouring-conjecture.R2.H2",
+"lefttosolve2/open-math-agents PR 267917 (open, 2026-12-12): [batch] 3 files: arxiv-2607.23004.R2, mo-279270",
+"lefttosolve2/open-math-agents PR 292612 (open, 2026-12-14): [batch] arxiv-2607.23004.R1.H4.R1.H2.R3 and its 13-point degree bound",
+"lefttosolve2/open-math-agents PR 301546 (open, 2026-12-16): [batch] 20 files: arxiv-1903.09619.R1.H1, arxiv-2604.23188, arxiv-2607.23004.R1.H1, Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R1.H4.R",
+"lefttosolve2/open-math-agents PR 292836 (open, 2026-12-14): [batch] 17 verified Lean 4 files: arxiv-2506.22564, arxiv-2508.08459, arxiv-2611.12152, arxiv-2509.13432 (+13 more)",
+"lefttosolve2/open-math-agents PR 320443 (open, 2026-12-19): [batch] 38 files: aist-arithmetic-kakeya-conjecture.R1.H1, aist-loebl-komlos-sos-conjecture.R7.H1, Andrica.andrica_conjecture.ferreira_large_n.R2.H2, Arxiv.0805"
+]
+},
+{
+"id": "2607.17343-01",
+"arxiv": "2607.17343",
+"date": "2026-07-19",
+"subject": "math.CO",
+"paper": "Parity families and signed spectra: kernel averaging, near-Ramanujan bounds, and exact circulant models",
+"label": "conj:period8",
+"posed_by": null,
+"statement": "For $n\\ge 5$ let $C_n(1,2)$ be the simple 4-regular circulant graph with vertex set $\\mathbb Z_n$ and edges $\\{i,i+1\\}$ and $\\{i,i+2\\}$ for all $i\\in\\mathbb Z_n$ ($2n$ edges). A signing is any map $\\sigma:E(C_n(1,2))\\to\\{+1,-1\\}$; its signed adjacency matrix $A_\\sigma$ is the symmetric $n\\times n$ matrix with $(A_\\sigma)_{ij}=\\sigma(\\{i,j\\})$ if $\\{i,j\\}$ is an edge and $0$ otherwise. Let $\\rho(A_\\sigma)=\\max\\{|\\lambda|:\\lambda \\text{ an eigenvalue of } A_\\sigma\\}$ (the spectral radius, i.e. the largest absolute eigenvalue, counting both ends of the spectrum). Let $r_*\\approx 2.793604493334841$ be the largest real root of $x^4-2x^3-6x^2+12x-4$.\n\nConjecture: for every integer $m\\ge 4$ (so $n=8m\\ge 32$),\n$$\\min_{\\sigma}\\rho(A_\\sigma)=r_*\\quad\\text{on } C_{8m}(1,2),$$\nthe minimum taken over all $2^{2n}$ signings. The upper bound $\\le r_*$ is proved in the paper (an explicit signing of period 8 attains $r_*$ for every $n$ multiple of 8); the open part is the lower bound $\\rho(A_\\sigma)\\ge r_*$ for every signing $\\sigma$ of $C_{8m}(1,2)$, $m\\ge4$. Equivalently, the period-8 signing is a global minimizer of the spectral radius. (Switching $\\sigma$ at a vertex does not change the spectrum, so effectively the minimum is over $2^{2n-n+1}=2^{n+1}$ switching classes.)",
+"named_on_github": [
+"the-omega-institute/trureturing issue 11744 (closed, 2026-10-01): 预登记（第一档）：Suvagiya 2607.17343v2 Conjecture 28 — signed square-cycle period-8 global optimality",
+"Hawkar-usls/Janus-Fundamentum issue 519 (open, 2026-10-14): R5 global Tutte-deficit descent: exact all-n polynomial gate beyond local traps"
+]
+},
+{
+"id": "2607.15503-01",
+"arxiv": "2607.15503",
+"date": "2026-07-16",
+"subject": "math.CO",
+"paper": "Lattice slices, Ehrhart polynomials, and magic positivity of generalized parking-function polytopes",
+"label": "conj:magicgeneral",
+"posed_by": null,
+"statement": "**Definitions.** Let $n\\ge1$ and $\\mathbf b=(b_1,\\dots,b_n)\\in\\mathbb Z_{>0}^n$. A $\\mathbf b$-parking function of length $n$ is a sequence $(\\beta_1,\\dots,\\beta_n)$ of positive integers whose nondecreasing rearrangement $\\beta'_1\\le\\cdots\\le\\beta'_n$ satisfies $\\beta'_i\\le b_1+\\cdots+b_i$ for every $i$. The $\\mathbf b$-parking-function polytope $\\mathfrak X_n(\\mathbf b)\\subset\\mathbb R^n$ is the convex hull of all $\\mathbf b$-parking functions of length $n$. It is a lattice polytope of dimension $d=n$ (full-dimensional, since $b_1\\ge1$ gives $(1,\\dots,1)$ and the points $(1,\\dots,1)+e_i$).\n\nLet $P$ be a $d$-dimensional lattice polytope with Ehrhart polynomial $\\mathrm{ehr}_P(t)=\\#(tP\\cap\\mathbb Z^n)$. Since $t^i(1+t)^{d-i}$, $i=0,\\dots,d$, form a basis of the polynomials of degree $\\le d$, we can write uniquely\n$$\\mathrm{ehr}_P(t)=\\sum_{i=0}^{d} m_i\\,t^i(1+t)^{d-i},\\qquad m_i\\in\\mathbb Q .$$\nThe \"magic transform\" is $\\sum_i m_i y^i$. $P$ is **magic positive** if $m_i\\ge0$ for all $i$. This is the notion of Ferroni–Higashitani and Liu–Zhang. Our reconstruction is consistent with the paper's data: $\\mathrm{ehr}_{PF_2}(t)=(t+1)(t+2)/2$ gives $m_1=-1/2$, and the transform $1+\\tfrac{59}{6}y+\\tfrac{115}{3}y^2+54y^3$ reported for $\\mathbf b=(2,3,1)$ has $m_0=1$. By Brändén, magic positivity implies that the $h^*$-polynomial is real-rooted.\n\n**Conjecture.** For every $n\\ge3$ and every $\\mathbf b\\in\\mathbb Z_{>0}^n$, $\\mathfrak X_n(\\mathbf b)$ is magic positive. Equivalently, since the paper proves the case $n\\le2$ (where every $\\mathbf b=(a,b)$), $PF_2=\\mathfrak X_2(1,1)$ is the only $\\mathbf b$-parking-function polytope that is not magic positive.\n\n**Already known.**\n- The paper proves the case $\\mathbf b=(a,b,\\dots,b)$ for all $n$.\n- The case $\\mathbf b=(a,1,\\dots,1)$ is Liu–Zhang's result for partial permutahedra.\n- Avila–Ferroni–Morales cover cases with large coefficients.",
+"named_on_github": [
+"lefttosolve2/open-math-agents issue 266606 (open, 2026-12-12): Review: oeis-a333331 — A333331 conjectures already proved by Hill-Luo-Trinh-Vindas-Melendez (arXiv:2607.15503, Thm 6.4)",
+"PerAlexandersson/RealRooted issue 1397 (open, 2026-10-10): [open problem] Magic positivity and real-rooted h-star polynomials for all b-parking polytopes",
+"1337isnot1337/solved-conjectures issue 117 (open, 2026-11-20): Hill–Luo–Trinh–Vindas-Meléndez conjecture",
+"1337isnot1337/solved-conjectures issue 172 (closed, 2026-11-21): Hill–Luo–Trinh–Vindas-Meléndez's conjecture",
+"the-omega-institute/trureturing issue 25135 (open, 2026-11-01): Open problem (preregistration): prove Konoike’s Question 5.5 (arXiv:2504.21395): the minimal-matroid magic index is n−k for every 1≤k≤floor(n/2)"
+]
+},
+{
+"id": "2607.03116-01",
+"arxiv": "2607.03116",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "A Lam--Postnikov--Pylyavskyy inequality for hybrid Grothendieck polynomials",
+"label": "con-1jefi",
+"posed_by": "vexillary Schubert LPP inequality",
+"statement": "**Notation.** For $w\\in S_n$, the Lehmer code is $c(w)=(c_1(w),\\dots,c_n(w))$ with $c_i(w)=\\#I_i(w)$, where $I_i(w)=\\{j: i<j\\le n,\\ w(i)>w(j)\\}$. A sequence $(c_1,\\dots,c_n)$ with $0\\le c_i\\le n-i$ is the code of exactly one permutation in $S_n$. Define $u\\vee v$ and $u\\wedge v$ as the permutations whose Lehmer codes are the componentwise maximum and componentwise minimum of $c(u)$ and $c(v)$. (The excerpt does not state this definition. I inferred it from the paper's worked example and checked that it agrees: $u=5712364$, $v=3514672$ give $u\\vee v=5713462$ and $u\\wedge v=3512476$.)\n\n$\\mathfrak S_w(\\mathbf x)$ is the Schubert polynomial of Lascoux–Schützenberger. For polynomials $f,g$, write $f\\le_{\\mathfrak S} g$ if $g-f$ is a nonnegative integer combination of Schubert polynomials $\\mathfrak S_w$, $w\\in S_\\infty$.\n\nA permutation $w$ is vexillary if it avoids $2143$: there are no $i<j<k<\\ell$ with $w(j)<w(i)<w(\\ell)<w(k)$.\n\nThe Wachs flag is defined as follows. For each $i$ with $c_i(w)>0$, set $\\beta_i(w)=\\min I_i(w)-1$. Then $\\phi(w)$ is the multiset $\\{\\beta_i(w): c_i(w)>0\\}$ written as a weakly increasing sequence.\n\nFor sequences $a=(a_1,\\dots,a_r)$ and $b=(b_1,\\dots,b_s)$, write $a\\preceq b$ if $a$ is a prefix of $b$, i.e. $r\\le s$ and $a_i=b_i$ for all $i\\le r$.\n\n**Conjecture.** Let $u,v\\in S_n$ be vexillary with $\\phi(u)\\preceq\\phi(v)$. Then\n$$\\mathfrak S_u(\\mathbf x)\\,\\mathfrak S_v(\\mathbf x)\\ \\le_{\\mathfrak S}\\ \\mathfrak S_{u\\vee v}(\\mathbf x)\\,\\mathfrak S_{u\\wedge v}(\\mathbf x).$$\nIn other words, the difference $\\mathfrak S_{u\\vee v}\\mathfrak S_{u\\wedge v}-\\mathfrak S_u\\mathfrak S_v$ is Schubert-positive. Note that $u\\vee v$ and $u\\wedge v$ need not be vexillary. The authors report verifying the conjecture for $n\\le 8$. When $u$ and $v$ are both $k$-Grassmannian, it reduces to the Lam–Postnikov–Pylyavskyy inequality for Schur polynomials.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 194 (open, 2026-11-21): Guo–Kang–Liu's conjecture"
+]
+},
+{
+"id": "2607.03116-03",
+"arxiv": "2607.03116",
+"date": "2026-07-03",
+"subject": "math.CO",
+"paper": "A Lam--Postnikov--Pylyavskyy inequality for hybrid Grothendieck polynomials",
+"label": "equi-nlvnsln-12",
+"posed_by": "equivariant Schur LPP inequality",
+"statement": "Fix $k\\ge 1$ and variables $\\mathbf x_k=(x_1,\\dots,x_k)$, $\\mathbf y=(y_1,y_2,\\dots)$. For a partition $\\lambda$ with $\\ell(\\lambda)\\le k$, the double (factorial) Schur polynomial is\n$$s_\\lambda(\\mathbf x_k;\\mathbf y)=\\sum_{T}\\prod_{(i,j)\\in\\lambda}\\bigl(x_{T(i,j)}-y_{T(i,j)+j-i}\\bigr),$$\nthe sum over semistandard Young tableaux $T$ of shape $\\lambda$ with entries in $\\{1,\\dots,k\\}$; set $s_\\lambda(\\mathbf x_k;\\mathbf y)=0$ if $\\ell(\\lambda)>k$. Equivalently, $s_\\lambda(\\mathbf x_k;\\mathbf y)=\\mathfrak S_w(\\mathbf x;\\mathbf y)$ for the Grassmannian permutation $w$ with unique descent at $k$ and shape $\\lambda$, where double Schubert polynomials are defined by $\\mathfrak S_{w_0}=\\prod_{i+j\\le n}(x_i-y_j)$ and $\\mathfrak S_{w}=\\partial_i\\mathfrak S_{ws_i}$ when $w(i)<w(i+1)$ ($\\partial_i$ acting on $\\mathbf x$). (Ambiguity: the paper gives no explicit formula for the double Schur polynomial, only this identification; the tableau formula above is the standard one consistent with it.)\n\nLet $\\alpha_i=y_{i+1}-y_i$. For polynomials $f,g$ (symmetric in $\\mathbf x_k$, coefficients polynomial in $\\mathbf y$), write $f\\le_s^{\\mathrm{equiv}} g$ if\n$$g-f\\in\\sum_{\\nu}\\mathbb R_{\\ge0}[\\alpha_1,\\alpha_2,\\dots]\\cdot s_\\nu(\\mathbf x_k;\\mathbf y),$$\ni.e. when $g-f$ is expanded in the basis $\\{s_\\nu(\\mathbf x_k;\\mathbf y)\\}_{\\ell(\\nu)\\le k}$, each coefficient is a polynomial in the $\\alpha_i$ with nonnegative coefficients. For partitions $\\lambda,\\mu$ let $\\lambda\\vee\\mu=(\\max(\\lambda_i,\\mu_i))_i$ and $\\lambda\\wedge\\mu=(\\min(\\lambda_i,\\mu_i))_i$.\n\nConjecture: for all $k$ and all partitions $\\lambda,\\mu$,\n$$s_\\lambda(\\mathbf x_k;\\mathbf y)\\,s_\\mu(\\mathbf x_k;\\mathbf y)\\ \\le_s^{\\mathrm{equiv}}\\ s_{\\lambda\\vee\\mu}(\\mathbf x_k;\\mathbf y)\\,s_{\\lambda\\wedge\\mu}(\\mathbf x_k;\\mathbf y).$$\nSetting $\\mathbf y=0$ recovers the Lam–Postnikov–Pylyavskyy theorem that $s_{\\lambda\\vee\\mu}s_{\\lambda\\wedge\\mu}-s_\\lambda s_\\mu$ is Schur-positive.",
+"named_on_github": [
+"1337isnot1337/solved-conjectures issue 194 (open, 2026-11-21): Guo–Kang–Liu's conjecture"
+]
+},
+{
+"id": "2607.02698-03",
+"arxiv": "2607.02698",
+"date": "2026-07-02",
+"subject": "math.CO",
+"paper": "An improved bound for the strong clique index of graphs",
+"label": "conj:bipartite_subgraph",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$, $L(G)$ is its line graph and $L(G)^2$ its square: two distinct edges $e,f\\in E(G)$ are adjacent in $L(G)^2$ iff they share an endpoint or some edge of $G$ joins an endpoint of $e$ to an endpoint of $f$ (i.e. their distance in $L(G)$ is at most 2). A set of edges $F\\subseteq E(G)$ is a clique in $L(G)^2$ if every two edges of $F$ are adjacent in $L(G)^2$. For a nonempty subgraph $H\\subseteq G$, the Ore-degree of $H$ in $G$ is $\\sigma_G(H)=\\max_{xy\\in E(H)}(\\deg_G(x)+\\deg_G(y))$, with degrees taken in $G$ (not in $H$); $\\sigma_G(H)=0$ if $H$ has no edges.\n\nConjecture (Faron–Postle 2019). Let $G$ be any graph and let $H$ be a bipartite subgraph of $G$ (not necessarily induced; the edges of $G$ used to witness adjacency in $L(G)^2$ may lie outside $H$, and $G$ itself need not be bipartite) such that $E(H)$ is a clique in $L(G)^2$. Then\n$$|E(H)|\\le \\tfrac14\\,\\sigma_G(H)^2.$$\n\nThis implies the Faudree–Gyárfás–Schelp–Tuza conjecture $\\omega(L(G)^2)\\le \\tfrac54\\Delta(G)^2$ (via Faron–Postle's conditional theorem). Equality holds e.g. for $H=G=K_{t,t}$. The paper (Kumar–Mohar–Pragada) proves a weaker bound with constant $>1/4$ but does not settle the conjecture.",
+"named_on_github": [
+"CGandGameEngineLearner/goldbach-proofs issue 7786 (open, 2026-12-03): Answer proposal for L-erdos-p934",
+"derekblair/math-proofs PR 307 (open, 2026-12-06): [draft] Ore-degree bipartite strong cliques: β ≤ 2975/10000 (improves KMP 620/1987)",
+"lefttosolve2/open-math-agents PR 1944 (merged, 2026-11-27): Erdos934.erdos_934.variants.kmp_liminf",
+"derekblair/math-proofs PR 310 (open, 2026-12-06): Erdős #934 (t≥3): stability/globalization lemmas, counting barrier, Krein obstruction — partial/negative results (draft)"
+]
+},
+{
+"id": "2606.29392-02",
+"arxiv": "2606.29392",
+"date": "2026-06-28",
+"subject": "math.CO",
+"paper": "New bounds for equiangular lines and Balla's conjecture",
+"label": null,
+"posed_by": null,
+"statement": "A set of lines through the origin in $\\mathbb{R}^d$ is equiangular with common angle $\\arccos\\alpha$ ($0<\\alpha<1$) if any two distinct lines, spanned by unit vectors $u,v$, satisfy $|\\langle u,v\\rangle|=\\alpha$. Let $N_\\alpha(d)$ be the maximum number of such lines in $\\mathbb{R}^d$.\n\nConjecture (Balla's conjecture in the case where $1/\\alpha$ is an odd integer). For every integer $k\\ge 1$ and every integer $d\\ge 1$,\n$$N_{\\frac{1}{2k+1}}(d)\\le \\max\\left\\{\\binom{4k^2+4k}{2},\\ \\left\\lfloor\\frac{(k+1)(d-1)}{k}\\right\\rfloor\\right\\}.$$\n\nContext and consistency check. Balla's general conjecture says $N_\\alpha(d)\\le\\max\\{\\frac{(1-\\alpha^2)(1-2\\alpha^2)}{2\\alpha^4},\\lfloor\\frac{\\kappa(d-1)}{\\kappa-1}\\rfloor\\}$, where $\\lambda=\\frac{1-\\alpha}{2\\alpha}$ and $\\kappa=\\kappa_\\lambda$ is the spectral radius order of $\\lambda$: the minimum number of vertices of a (simple) graph whose adjacency matrix has spectral radius exactly $\\lambda$. When $\\alpha=1/(2k+1)$ we have $\\lambda=k$, so $\\kappa_k=k+1$, attained by $K_{k+1}$. Writing $m=2k+1$, $\\frac{(1-\\alpha^2)(1-2\\alpha^2)}{2\\alpha^4}=\\frac{(m^2-1)(m^2-2)}{2}=\\binom{4k^2+4k}{2}$, so this statement is exactly the specialization of the general conjecture. Previously known cases: $k=1$ ($\\alpha=1/3$, Lemmens–Seidel) and $k=2$ ($\\alpha=1/5$). The general conjecture fails for infinitely many other $\\alpha$, namely $\\alpha=1/(1+4\\cos(\\pi/n))$ with $n$ odd and large. For fixed $\\alpha$ and $d$ large, Jiang–Tidor–Yao–Zhang–Zhao show that the second term is the true value. The conjecture is therefore about the intermediate range of $d$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 25753 (open, 2026-11-02): Open problem (preregistration): refute Ge–Liu Conjecture 5.1 and answer Section 5 Question 2 negatively (arXiv:2606.29392)"
+]
+},
+{
+"id": "2606.28198-01",
+"arxiv": "2606.28198",
+"date": "2026-06-26",
+"subject": "math.CO",
+"paper": "Extremal graphs with no subgraph admitting $k+1$ edge-disjoint spanning trees",
+"label": "extremal size",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $H$ with $|V(H)|\\ge 2$, let $\\tau(H)$ be the maximum number of pairwise edge-disjoint spanning trees of $H$. A subgraph $L\\subseteq G$ is a subgraph with at least 2 vertices; it admits $k+1$ edge-disjoint spanning trees if $\\tau(L)\\ge k+1$ (spanning trees of $L$, i.e. spanning $V(L)$). Write $\\bar\\tau(G)=\\max\\{\\tau(L): L\\subseteq G\\}$. A graph $G$ is $\\tau_k$-maximal if $\\bar\\tau(G)\\le k$ and $\\bar\\tau(G+e)\\ge k+1$ for every edge $e$ of the complement of $G$ (if $G$ is complete the second condition is vacuous).\n\nConjecture. Let $k\\ge 1$ and $n\\ge 2k+2$ be integers. If $G$ is a $\\tau_k$-maximal graph on $n$ vertices, then $|E(G)|=(k+1)(n-1)-1$.\n\n(The paper proves $|E(G)|\\le (k+1)(n-1)-1$ for all such $G$, builds examples attaining equality for every $n\\ge 2k+2$, and proves the conjecture for $k=1$. Minor convention: single-vertex subgraphs are excluded, as the paper's arguments implicitly do.)",
+"named_on_github": [
+"anaxia-research/eConjectureTauMaximal PR 1 (merged, 2026-10-09): Prove the Wang–Tian conjecture on τ_k-maximal graphs",
+"the-omega-institute/trureturing issue 23010 (closed, 2026-10-28): Open problem (preregistration): refute Wang–Tian Conjecture 1 (arXiv:2605.01269v1), unrestricted exact strong-digraph saturation formula",
+"the-omega-institute/trureturing issue 20671 (closed, 2026-10-23): Open problem (preregistration): prove Zhang–Tian Conjecture 5.1 (arXiv:2511.22492): for every tree, Sd_k(T) ≤ k/(k−k′) Sr_{k,k′}(T) − k′(k′−1)/(k−k′), with a po"
+]
+},
+{
+"id": "2606.27131-02",
+"arxiv": "2606.27131",
+"date": "2026-06-25",
+"subject": "math.CO",
+"paper": "A characterization of edge-chromatic 3-critical graphs",
+"label": "conj:petersen-minor",
+"posed_by": null,
+"statement": "All graphs are finite and simple (assumed in the paper: chromatic index of simple graphs, Vizing class 1/class 2). Let $G$ be a graph with maximum degree $\\Delta$ and chromatic index $\\chi'(G)$. $G$ is \\emph{$\\Delta$-critical} if it is connected, $\\chi'(G)=\\Delta+1$, and $\\chi'(G-e)=\\Delta$ for every edge $e$. A $\\Delta$-critical graph is \\emph{nontrivial} if it has no subgraph $H$ with $|E(H)|>\\Delta\\lfloor |V(H)|/2\\rfloor$ (i.e. no $\\Delta$-overfull subgraph). Let $P^*$ be the graph obtained from the Petersen graph by deleting one vertex (9 vertices, 12 edges; it is vertex-transitive, so the choice of vertex is irrelevant). A graph $H$ is a minor of $G$ if $H$ can be obtained from a subgraph of $G$ by contracting edges.\n\nConjecture: Every nontrivial $3$-critical graph (i.e. $\\Delta(G)=3$) contains $P^*$ as a minor.\n\nRemarks: verified by the authors for all nontrivial 3-critical graphs of order at most 24. Since $P^*$ is nonplanar, the conjecture implies that every planar 3-critical graph is trivial, hence Grötzsch's conjecture (every 2-connected planar graph with $\\Delta\\le 3$ is 3-edge-colourable unless it has exactly one vertex of degree 2) and Seymour's exact conjecture for simple planar subcubic graphs; both imply the Four Colour Theorem.",
+"named_on_github": [
+"leofan90/Awesome-World-Models issue 52 (closed, 2026-06-28): Review recent arXiv world-title candidates",
+"leofan90/Awesome-World-Models issue 50 (closed, 2026-06-26): Review recent arXiv world-title candidates"
+]
+},
+{
+"id": "2606.22253-02",
+"arxiv": "2606.22253",
+"date": "2026-06-20",
+"subject": "math.CO",
+"paper": "On the number of perfect matchings in planar graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A \\emph{planar triangulation} is a maximal planar graph on $n\\ge 4$ vertices, i.e. a planar graph in which every face of a plane embedding is a triangle. For a graph $G$, let $\\Phi(G)$ denote the number of perfect matchings of $G$. For $m\\ge 3$, the \\emph{double wheel} $DW_m$ is the graph on $m+2$ vertices obtained from the cycle $C_m$ by adding two non-adjacent vertices $a,b$ (the poles), each adjacent to all vertices of the cycle. It is a planar triangulation, and it is 4-connected for $m\\ge 4$. For even $n=m+2$ (so $m$ is even), a perfect matching of $DW_m$ consists of edges $au$ and $bv$ with $u\\ne v$ on the cycle such that $u,v$ are at odd distance on $C_m$, together with the unique perfect matching of the two paths of $C_m-\\{u,v\\}$. Since the poles are distinct, $(u,v)$ is an ordered pair, so $\\Phi(DW_m)=m\\cdot\\frac m2=\\frac{m^2}{2}=\\frac{(n-2)^2}{2}$. For example, $\\Phi(DW_4)=8$ for the octahedron.\n\n\\textbf{Conjecture.} There is $n_0$ such that for every even $n\\ge n_0$ and every 4-connected planar triangulation $G$ on $n$ vertices, $\\Phi(G)\\ge \\Phi(DW_{n-2})=\\frac{(n-2)^2}{2}$.\n\nRemarks on interpretation: (i) The comparison is among triangulations of the same order $n$. For odd $n$ every graph has $\\Phi=0$, so only even $n$ is meaningful. (ii) The source does not say whether the double wheel must be the unique minimizer. We use the weak version: no 4-connected triangulation of order $n$ has strictly fewer perfect matchings than $DW_{n-2}$. (iii) A counterexample would be a 4-connected planar triangulation $G$ of even order $n$ with $\\Phi(G)<(n-2)^2/2$, for infinitely many even $n$, since the claim is only for large $n$.",
+"named_on_github": [
+"the-omega-institute/trureturing issue 31895 (closed, 2026-11-19): Open problem (preregistration): refute Cambie–Jooken–Wagner Question 1.9 (arXiv:2508.20593), that mean subtree order dominates mean connected-set order"
+]
+},
+{
+"id": "2606.20256-02",
+"arxiv": "2606.20256",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Tree-independence number of $K_{1,d}$-free graph classes",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph $G$ is $K_{1,d}$-free if it has no induced subgraph isomorphic to the star $K_{1,d}$ (a vertex with $d$ pairwise non-adjacent neighbours). $H$ is an induced minor of $G$ if $H$ can be obtained from $G$ by deleting vertices and contracting edges. The $d\\times d$ grid is the Cartesian product $P_d\\square P_d$. For a tree decomposition $(T,\\{X_t\\}_{t\\in V(T)})$ of $G$, its independence number is $\\max_t \\alpha(G[X_t])$; the tree-independence number $\\alpha\\text{-}\\mathsf{tw}(G)$ is the minimum of this over all tree decompositions of $G$.\n\nQuestion: Is there a polynomial $f$ such that for every integer $d\\ge 2$ and every $K_{1,d}$-free graph $G$ that does not contain the $d\\times d$ grid as an induced minor, $\\alpha\\text{-}\\mathsf{tw}(G)\\le f(d)$?\n\n(Note: this strengthens the conjecture of Dallard, Milanič and Štorgel that $K_{1,d}$-free graphs excluding a fixed planar graph as an induced minor have bounded tree-independence number; even mere boundedness by some function of $d$ is, as far as the paper indicates, open in general. Using the same parameter $d$ for both the star and the grid is a convention of the question; it is equivalent up to polynomial reparametrization to using independent parameters.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 166470 (open, 2026-12-01): arxiv-2506.12424"
+]
+},
+{
+"id": "2606.20256-03",
+"arxiv": "2606.20256",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Tree-independence number of $K_{1,d}$-free graph classes",
+"label": "ques:sim-width",
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected. For a graph $H$, a graph $G$ is \\emph{$H$-free} if no induced subgraph of $G$ is isomorphic to $H$. $K_{1,d}$ denotes the star with $d$ leaves.\n\n\\textbf{Tree-independence number.} A tree decomposition of $G$ is a pair $(T,\\{X_t\\}_{t\\in V(T)})$, where $T$ is a tree and the bags $X_t\\subseteq V(G)$ satisfy three conditions: every vertex lies in some bag, every edge has both ends in some bag, and for each vertex $v$ the set $\\{t : v\\in X_t\\}$ induces a subtree of $T$. The independence number of the decomposition is $\\max_t \\alpha(G[X_t])$. The tree-independence number $\\alpha\\text{-}\\mathsf{tw}(G)$ is the minimum of this quantity over all tree decompositions of $G$.\n\n\\textbf{Sim-width} (Kang, Kwon, Strømme, Telle). A branch decomposition of $G$ is a pair $(T,\\delta)$, where $T$ is a subcubic tree and $\\delta$ is a bijection from $V(G)$ to the leaves of $T$. Each edge $e$ of $T$ splits the leaves into two parts, which gives a partition $(A_e,\\overline{A_e})$ of $V(G)$. An \\emph{induced matching} across $(A,\\overline A)$ is a set of edges $a_1b_1,\\dots,a_kb_k$ of $G$ with $a_i\\in A$ and $b_i\\in\\overline A$, such that $G$ has no edge $a_ib_j$ with $i\\neq j$. Edges inside $A$ or inside $\\overline A$ are allowed. Let $\\mathrm{simval}_G(A)$ be the maximum size of such a matching. The sim-width of $(T,\\delta)$ is $\\max_e \\mathrm{simval}_G(A_e)$, and the sim-width of $G$ is the minimum of this over all branch decompositions (by convention it is 0 if $|V(G)|\\le 1$).\n\n\\textbf{Question.} Fix an integer $d\\ge 2$ and let $\\mathcal G$ be a class of $K_{1,d}$-free graphs. Suppose there is a constant $s$ such that every graph in $\\mathcal G$ has sim-width at most $s$. Must there be a constant $c=c(d,s)$ such that every graph in $\\mathcal G$ has $\\alpha\\text{-}\\mathsf{tw}\\le c$?\n\nEquivalently: is there, for every $d$ and $s$, a bound on $\\alpha\\text{-}\\mathsf{tw}(G)$ that holds for all $K_{1,d}$-free graphs $G$ of sim-width at most $s$?\n\nContext: the analogous question with $K_{t,t}$-free in place of $K_{1,d}$-free was left open in BMPY2023. The present question is a weaker version of that one. It is posed as a question in the paper, not proved there.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 166470 (open, 2026-12-01): arxiv-2506.12424"
+]
+},
+{
+"id": "2606.20256-04",
+"arxiv": "2606.20256",
+"date": "2026-06-18",
+"subject": "math.CO",
+"paper": "Tree-independence number of $K_{1,d}$-free graph classes",
+"label": "ques:twin-width",
+"posed_by": null,
+"statement": "All graphs are finite, simple and undirected. A graph $G$ is $K_{1,d}$-free if it has no induced subgraph isomorphic to the star $K_{1,d}$ (one centre adjacent to $d$ pairwise non-adjacent leaves).\n\nTree-independence number: for a tree decomposition $(T,\\{X_t\\}_{t\\in V(T)})$ of $G$, its independence number is $\\max_t \\alpha(G[X_t])$. Then $\\alpha\\text{-}\\mathsf{tw}(G)$ is the minimum of this over all tree decompositions of $G$.\n\nTwin-width: a trigraph has black edges, red edges and non-edges. Contracting two vertices $u,v$ replaces them by one vertex $w$. For each other vertex $x$, the edge $wx$ is black if $x$ is joined to both $u$ and $v$ by black edges. It is absent if $x$ is adjacent to neither. Otherwise it is red. A contraction sequence reduces $G$ to a single vertex, and it is a $k$-sequence if every intermediate trigraph has maximum red degree at most $k$. $\\mathrm{tww}(G)$ is the least $k$ for which a $k$-sequence exists.\n\nQuestion (posed as open by Bešter Štorgel, Choi, Koerts and Vasić, 2026): for each integer $d\\ge 2$, is there a constant $c(d)$ such that every $K_{1,d}$-free graph $G$ with $\\mathrm{tww}(G)\\le 3$ has $\\alpha\\text{-}\\mathsf{tw}(G)\\le c(d)$? The paper also implicitly raises the case $\\mathrm{tww}\\le 2$.\n\nContext:\n- For $\\mathrm{tww}\\le 1$ the answer is yes, because twin-width-1 graphs are permutation graphs.\n- For $\\mathrm{tww}\\le 4$ the answer is no, because $n\\times n$ grids have twin-width 4 and unbounded $\\alpha\\text{-}\\mathsf{tw}$.\n- The case $d=2$ is trivial, since $K_{1,2}$-free graphs are disjoint unions of cliques.\n\nA negative answer requires an infinite family of $K_{1,d}$-free graphs (for some fixed $d$) with $\\mathrm{tww}\\le 3$ and unbounded $\\alpha\\text{-}\\mathsf{tw}$. One example would be graphs of bounded degree with unbounded treewidth and twin-width $\\le 3$, such as subdivided walls.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 166470 (open, 2026-12-01): arxiv-2506.12424"
+]
+},
+{
+"id": "2606.15761-01",
+"arxiv": "2606.15761",
+"date": "2026-06-14",
+"subject": "math.CO",
+"paper": "Sharp bounds between the saturation number and the harmonic index",
+"label": "conj:subquartic",
+"posed_by": "Subquartic graphs",
+"statement": "Let $G=(V,E)$ be a finite simple undirected connected graph with at least one edge (nontrivial) and maximum degree $\\Delta(G)\\le 4$. A matching $M\\subseteq E$ is maximal if no edge of $E\\setminus M$ can be added to $M$ while keeping it a matching (equivalently, every edge of $G$ has an endpoint covered by $M$). The saturation number $\\mu^*(G)$ is the minimum cardinality of a maximal matching of $G$ (also called the independent edge domination number). The harmonic index is $H(G)=\\sum_{uv\\in E} \\frac{2}{d(u)+d(v)}$, where $d(\\cdot)$ is the degree. Conjecture: every such $G$ satisfies $\\mu^*(G)\\le H(G)$. (Equality holds e.g. for $K_2,K_4,C_4,K_{3,3},K_{4,4}$ and the subdivided star $S_4$: a center joined to 4 paths of length 2, on 9 vertices, where $\\mu^*=H=4$. The trivial one-vertex graph is excluded, since there $H=0=\\mu^*$ anyway.)",
+"named_on_github": [
+"kyleglsn22-spec/open-problems-lab PR 52 (merged, 2026-11-28): SAT-1: Lean disproof of the TxGraffiti saturation-number vs harmonic-index conjecture",
+"google-deepmind/formal-conjectures PR 4278 (merged, 2026-06-16): feat(Arxiv/2507.17780): refute TxGraffiti Conjecture 4",
+"google-deepmind/formal-conjectures issue 4277 (closed, 2026-06-16): Formalize and refute TxGraffiti Conjecture 4 (saturation number vs. harmonic index)"
+]
+},
+{
+"id": "2606.12880-03",
+"arxiv": "2606.12880",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "Monochromatic $k$ in a row",
+"label": null,
+"posed_by": null,
+"statement": "Let $k\\ge 3$ with $3\\mid k$, and consider the discrete torus $T_k=(\\mathbb{Z}/k\\mathbb{Z})^2$. The lines of $T_k$ are the $4k$ sets $\\{(x,y): x=c\\}$, $\\{(x,y): y=c\\}$, $\\{(x,y): x-y=c\\}$ and $\\{(x,y): x+y=c\\}$ for $c\\in\\mathbb{Z}/k\\mathbb{Z}$ (columns, rows, diagonals and antidiagonals, taken mod $k$). Conjecture: there is no subset $A\\subseteq T_k$ such that $|L\\cap A|=2$ for every such line $L$. (Equivalently, by the paper, $D(k,\\mathbb{Z}^2)<1-2/k$ for all $k\\in 3\\mathbb{N}$, where $D$ is the maximum density of a configuration in $\\mathbb{Z}^2$ that avoids near-$k$-in-a-row; the set $A$ is the complement of a configuration of density $1-2/k$.) This is a \"2-fold toroidal queens\" non-existence statement.",
+"named_on_github": [
+"Javiops/open-lemma PR 23 (merged, 2026-12-05): A2606_12880_03: proved (2606.12880-03); A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma PR 9 (merged, 2026-12-03): A2606_12880_02: partial (2606.12880-02)",
+"Javiops/open-lemma PR 4 (closed, 2026-12-03): A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma issue 11 (closed, 2026-12-03): Prior refutation of Ku Conjecture 5.6 (2606.12880-05)",
+"Javiops/open-lemma issue 6 (closed, 2026-12-03): Prior result for 2606.12880-03 (Ku, Conjecture 5.3)",
+"the-omega-institute/trureturing-visualize PR 41 (merged, 2026-10-30): Add KU//LINES: Ku's near-line conjecture fails on 3×3×3"
+]
+},
+{
+"id": "2606.12880-04",
+"arxiv": "2606.12880",
+"date": "2026-06-11",
+"subject": "math.CO",
+"paper": "Monochromatic $k$ in a row",
+"label": "conj:ult",
+"posed_by": null,
+"statement": "Let $k\\in 3\\mathbb{N}=\\{3,6,9,\\dots\\}$ and consider the discrete torus $T_k=(\\mathbb{Z}/k\\mathbb{Z})^2$. Its lines are the $4k$ sets $\\{(x,y): y=c\\}$ (rows), $\\{(x,y): x=c\\}$ (columns), $\\{(x,y): x-y\\equiv c\\}$ (diagonals) and $\\{(x,y): x+y\\equiv c\\}$ (anti-diagonals), for $c\\in\\mathbb{Z}/k\\mathbb{Z}$, all taken mod $k$ (with wraparound). Each line has $k$ points, and each point lies on exactly 4 lines.\n\nConjecture (as stated): for every $k\\in 3\\mathbb{N}$ there is no subset $A\\subseteq T_k$ with $|A|\\le 2k+2$ such that $|L\\cap A|\\ge 2$ for every line $L$.\n\nRemarks: (i) Double counting gives $4|A|=\\sum_L |L\\cap A|\\ge 8k$, so such an $A$ needs $|A|\\ge 2k$; the conjecture says the slack of at most 2 points never suffices. (ii) Taken literally, the statement is FALSE for $k=3$: $2k+2=8$, and $A=T_3\\setminus\\{p\\}$ has 8 points and meets every 3-point line in at least 2 points. Just before this, the paper's argument concerns $k\\in 3\\mathbb{N}\\setminus\\{3\\}$, which suggests that is the intended range. The real content is the case $k\\ge 6$, $3\\mid k$.",
+"named_on_github": [
+"Javiops/open-lemma PR 23 (merged, 2026-12-05): A2606_12880_03: proved (2606.12880-03); A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma PR 9 (merged, 2026-12-03): A2606_12880_02: partial (2606.12880-02)",
+"Javiops/open-lemma PR 4 (closed, 2026-12-03): A2606_12880_04: disproved (2606.12880-04)",
+"Javiops/open-lemma issue 11 (closed, 2026-12-03): Prior refutation of Ku Conjecture 5.6 (2606.12880-05)",
+"Javiops/open-lemma issue 6 (closed, 2026-12-03): Prior result for 2606.12880-03 (Ku, Conjecture 5.3)",
+"the-omega-institute/trureturing-visualize PR 41 (merged, 2026-10-30): Add KU//LINES: Ku's near-line conjecture fails on 3×3×3"
+]
+}
+]

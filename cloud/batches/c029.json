@@ -1,0 +1,202 @@
+[
+{
+"id": "2605.06389-01",
+"arxiv": "2605.06389",
+"date": "2026-05-07",
+"subject": "math.CO",
+"paper": "A solution to Frankl and Kupavskii's conjecture concerning Erdős-Kleitman matching problem",
+"label": null,
+"posed_by": "Frankl and Kupavskii",
+"statement": "For a family $\\mathcal F\\subseteq 2^{[n]}$ let $\\nu(\\mathcal F)$ be the maximum number of pairwise disjoint members of $\\mathcal F$. For integers $n\\ge s\\ge 2$ define $e(n,s)=\\max\\{|\\mathcal F|:\\mathcal F\\subseteq 2^{[n]},\\ \\nu(\\mathcal F)<s\\}$. Write $n=(m+1)s-\\ell$ and, for $L\\in\\binom{[n]}{\\ell-1}$, let $P(m,s,\\ell;L)=\\{A\\subseteq[n]: |A|+|A\\cap L|\\ge m+1\\}$. Its size does not depend on $L$; call it $|P(m,s,\\ell)|$. This family has no $s$ pairwise disjoint members.\n\nConjecture (Frankl–Kupavskii): for all integers $s\\ge 2$, $m\\ge 1$ and $1\\le \\ell\\le \\lceil s/2\\rceil$, with $n=(m+1)s-\\ell$, we have $e(n,s)=|P(m,s,\\ell)|$.\n\nKnown cases: $m=1$; $m=2$ (Kupavskii–Sokolov); $\\ell=2$ with $s\\ge5$, and $\\ell=2$, $s=4$ with $m$ even; $s\\ge \\ell m+3\\ell+3$; every $m$ with $s$ large and $\\ell\\le(1/2-o(1))s$ (Kupavskii–Sokolov); and, from this paper, every fixed $m\\ge3$ with $s\\ge s_0(m)$ and $\\ell\\le(\\frac{m+1}{2m+1}-o(1))s$. What remains open is the cases with $m\\ge3$ and small $s$ relative to $m$ (non-explicit thresholds). Examples are $s=3,4$ with $\\ell=2$ and $m$ odd, or $\\ell$ close to $\\lceil s/2\\rceil$ when $s$ is moderate."
+},
+{
+"id": "2605.03786-03",
+"arxiv": "2605.03786",
+"date": "2026-05-05",
+"subject": "math.CO",
+"paper": "A note on cycles in cyclically $4$-edge-connected cubic planar graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph $G$ is 4-connected if $|V(G)|\\ge 5$ and $G-S$ is connected for every $S\\subseteq V(G)$ with $|S|\\le 3$. An $l$-cycle is a cycle with exactly $l$ edges (equivalently, $l$ vertices).\n\nConjecture (Lo, 2026). Let $G$ be a 4-connected planar graph on $n$ vertices. Then for every vertex $v\\in V(G)$ and every $l\\in\\{3\\}\\cup\\{5,6,\\dots,n-1\\}$, the graph $G-v$ contains an $l$-cycle.\n\nRemarks: the value $l=4$ is excluded because there are 4-connected planar graphs with no 4-cycle at all (Malkevitch: line graphs of cyclically 4-edge-connected cubic planar graphs of girth 5). Since $G$ has an $n$-cycle (Tutte), and since $G$ has a 4-cycle whenever $G-v$ does for some $v$, the conjecture would imply Bondy's conjecture (every 4-connected planar graph is almost pancyclic, i.e. has cycles of all lengths $3,\\dots,n$ except possibly one even length) and Malkevitch's conjecture (every 4-connected planar graph containing a 4-cycle is pancyclic). The paper proves it for line graphs of cyclically 4-edge-connected cubic planar graphs and notes it holds for 4-connected planar triangulations; the general case is open."
+},
+{
+"id": "2605.02652-01",
+"arxiv": "2605.02652",
+"date": "2026-05-04",
+"subject": "math.CO",
+"paper": "Books versus Triangles near the n/6 Threshold",
+"label": "MainConj",
+"posed_by": "Conlon, Fox, and Sudakov, see Conjecture 1.1",
+"statement": "All graphs are finite and simple. For a graph $G$, a book of size $k$ is a set of $k$ triangles sharing a common edge. The book number $b(G)$ is the maximum $k$ such that $G$ contains a book of size $k$, i.e. $b(G)=\\max_{uv\\in E(G)}|N(u)\\cap N(v)|$. $t(G)$ denotes the number of triangles of $G$.\n\nFor integers $n$ and $b$ with $n/6\\le b\\le n/4$, let $S_{b,n}$ be the graph on the disjoint vertex set $U_1\\cup U_2\\cup U_3\\cup V_1\\cup V_2\\cup V_3$ with $|U_1|=|U_2|=|V_1|=|V_2|=b$, $|U_3|=\\lfloor (n-4b)/2\\rfloor$, $|V_3|=\\lceil (n-4b)/2\\rceil$. Every pair $U_i,U_j$ ($i\\ne j$) is complete, every pair $V_i,V_j$ ($i\\ne j$) is complete, every pair $U_i,V_i$ is complete, and there are no other edges. (This is a blow-up of the triangular prism. It has $n$ vertices, $\\lfloor n^2/4\\rfloor$ edges, $b(S_{b,n})=b$ and $t(S_{b,n})=b^2(n-4b)$.)\n\nConjecture (Conlon–Fox–Sudakov). Let $n$ be a positive integer and $b$ a number with $n/6\\le b<n/4$. Let $G$ be any graph on $n$ vertices with $e(G)\\ge\\lfloor n^2/4\\rfloor$ and $b(G)\\le b$, and suppose $G$ is not (isomorphic to) the balanced complete bipartite graph $K_{\\lfloor n/2\\rfloor,\\lceil n/2\\rceil}$. Then $t(G)\\ge b^2(n-4b)$, with equality if and only if $G\\cong S_{b,n}$.\n\nRemarks on ambiguity. The source does not say whether $b$ must be an integer. The equality case $S_{b,n}$ only makes sense for integer $b$. Because $b^2(n-4b)$ is decreasing in $b$ for $b\\ge n/6$, a non-integer $b$ gives a weaker inequality than $\\lfloor b\\rfloor$. So the natural reading takes $b$ to be an integer. The source also does not say whether the statement is meant for every $n$ or only for $n$ sufficiently large. The proven results (CFS at $b=n/6$ and near $n/4$; Chen–Ma–Wang for $n/6\\le b\\le(1/6+\\varepsilon)n$) are presumably for large $n$."
+},
+{
+"id": "2605.01760-02",
+"arxiv": "2605.01760",
+"date": "2026-05-03",
+"subject": "math.CO",
+"paper": "Two-place Laplacian matching root integral variations are impossible",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ on $n$ vertices with degrees $d(v)$, the Laplacian matching polynomial (Mohammadian) is\n$$\\mathscr{LM}(G,x)=\\sum_{M}(-1)^{|M|}\\prod_{v\\notin V(M)}(x-d(v)),$$\nwhere the sum runs over all matchings $M$ of $G$ (including the empty one) and $V(M)$ is the set of vertices covered by $M$. This polynomial is monic of degree $n$. All its roots are real and nonnegative; they are the Laplacian matching roots $\\lambda_1(G),\\dots,\\lambda_n(G)$, counted with multiplicity, and they sum to $2|E(G)|$.\n\nLet $G$ be connected. Let $F\\subseteq E(\\overline G)$ be a nonempty set of non-edges, and let $H=G+F$ be the graph on the same vertex set with edge set $E(G)\\cup F$. We say that multi-edge Laplacian matching root integral variation occurs for $G$ (with respect to $F$) if there are integers $t_1,\\dots,t_n\\ge 0$ with $t_1+\\cdots+t_n=2|F|$ such that, as multisets,\n$$\\{\\lambda_1(H),\\dots,\\lambda_n(H)\\}=\\{\\lambda_1(G)+t_1,\\dots,\\lambda_n(G)+t_n\\}.$$\nIn this condition the roots of $G$ may be matched to the roots of $H$ in any order.\n\nConjecture: for every connected graph $G$ and every nonempty $F\\subseteq E(\\overline G)$, multi-edge Laplacian matching root integral variation does not occur.\n\nThe case $|F|=1$ (patterns $(2,0)$ and $(1,1)$) is proved in the paper. The authors report a computer verification for $n\\le 9$."
+},
+{
+"id": "2605.01768-04",
+"arxiv": "2605.01768",
+"date": "2026-05-03",
+"subject": "math.CO",
+"paper": "Hypergraph extensions of the Alon--Frankl Theorem and rainbow Turán problems",
+"label": null,
+"posed_by": null,
+"statement": "**Definitions.** Let $r\\ge 2$. An $r$-graph is a simple $r$-uniform hypergraph, that is, a set of subsets of size $r$ of a vertex set. Given a graph $F$, its **$r$-expansion** $F^{(r)+}$ is the $r$-graph obtained by enlarging each edge $\\{u,v\\}$ of $F$ to a hyperedge $\\{u,v\\}\\cup S_{uv}$, where the sets $S_{uv}$ have size $r-2$, are pairwise disjoint and are disjoint from $V(F)$. In particular, $K_\\ell^{(r)+}$ has $\\binom{\\ell}{2}$ hyperedges.\n\nLet $\\mathcal H_1,\\dots,\\mathcal H_k$ be $r$-graphs on the same vertex set $[n]$. A **rainbow copy** of an $r$-graph $\\mathcal F$ with edges $e_1,\\dots,e_m$ is a copy of $\\mathcal F$ in $[n]$ together with an injective map $\\phi:[m]\\to[k]$ such that $e_j\\in\\mathcal H_{\\phi(j)}$ for all $j$; that is, distinct edges come from distinct hypergraphs. The **(sum) rainbow Turán number** is\n$$\\mathrm{ex}^{\\sum}_r(n,k,\\mathcal F)=\\max\\Big\\{\\textstyle\\sum_{i=1}^k e(\\mathcal H_i)\\;:\\;\\mathcal H_1,\\dots,\\mathcal H_k \\text{ on } [n] \\text{ with no rainbow copy of } \\mathcal F\\Big\\}.$$\nThe $\\mathcal H_i$ are allowed to coincide or to be empty. $t_r(n,\\ell-1)$ denotes the number of hyperedges of the balanced complete $(\\ell-1)$-partite $r$-graph on $n$ vertices: the $r$-subsets of $[n]$ that meet each part, of nearly equal sizes, in at most one vertex.\n\n**Conjecture (Zhao–Wang–Zhou, 2026).** For integers $\\ell\\ge r\\ge 3$ there is a constant $k_1=k_1(r,\\ell)\\ge\\frac{\\ell^2-1}{2}$ such that, for $n$ sufficiently large:\n- if $k<k_1$, then $\\mathrm{ex}^{\\sum}_r(n,k,K_\\ell^{(r)+})=\\min\\{k,\\binom{\\ell}{2}-1\\}\\binom{n}{r}$;\n- if $k\\ge k_1$, then $\\mathrm{ex}^{\\sum}_r(n,k,K_\\ell^{(r)+})=k\\cdot t_r(n,\\ell-1)$.\n\n**Remarks.** The lower bounds come from two constructions: take $\\min\\{k,\\binom{\\ell}{2}-1\\}$ complete copies and leave the others empty, or take all $\\mathcal H_i$ equal to the $(\\ell-1)$-partite Turán $r$-graph. The conjecture therefore claims that the optimum is the maximum of these two constructions. Since $t_r(n,\\ell-1)\\sim\\frac{(\\ell-1)_r}{(\\ell-1)^r}\\binom{n}{r}$, the threshold $k_1$ is essentially forced by the crossing point. According to the paper, the value is already known for $k<\\frac{\\ell^2-1}{2}$ and for $k\\ge k_0(r,\\ell)$ sufficiently large; what is open is the intermediate range $[\\frac{\\ell^2-1}{2},k_0)$. Minor ambiguity: the text does not explicitly fix whether \"$n$ sufficiently large\" depends on $k$; the natural reading is that it does."
+},
+{
+"id": "2605.00996-01",
+"arxiv": "2605.00996",
+"date": "2026-05-01",
+"subject": "math.CO",
+"paper": "Families without $s$-matchings: the other end",
+"label": null,
+"posed_by": null,
+"statement": "For integers $n\\ge 1$, $s\\ge 1$, let $e(n,s)$ be the maximum of $|\\mathcal F|$ over families $\\mathcal F\\subseteq 2^{[n]}$ that contain no $s$ pairwise disjoint members. (Members are distinct sets, and $\\emptyset$ may be one of them.) Following the paper, write $n=ms+c$ with integers $m\\ge 0$ and $1\\le c\\le s$, and put $\\ell:=s-c$. Use $[k]=\\{1,\\dots,k\\}$, with $[k]=\\emptyset$ for $k\\le 0$. Define\n\\begin{align*}\n\\mathcal P(m,s,\\ell) &= \\{P\\subseteq[n]: |P|+|P\\cap[\\ell-1]|\\ge m+1\\},\\\\\n\\mathcal P'(m,s,\\ell) &= \\bigcup_{i=m+1}^{n}\\binom{[n]}{i}\\ \\cup\\ \\binom{[m\\ell-1]}{m},\\\\\n\\mathcal Q(m,s,\\ell) &= \\{P\\subseteq[n]: |P|+|P\\cap[ms-c-1]|\\ge 2m\\},\\\\\n\\mathcal W(m,s,\\ell) &= \\{P\\subseteq[n]: |P\\cap[ms-1]|\\ge m\\}.\n\\end{align*}\nConjecture (as stated in the source: ``for all $n,s$''):\n$$e(n,s)=\\max\\{|\\mathcal P(m,s,\\ell)|,\\ |\\mathcal P'(m,s,\\ell)|,\\ |\\mathcal Q(m,s,\\ell)|,\\ |\\mathcal W(m,s,\\ell)|\\}.$$\n\nCaveat (not part of the source): taken literally, this statement is false in two regimes.\n(i) When $c=s$ (so $\\ell=0$ and $n=(m+1)s$), $\\mathcal P=\\mathcal P'=\\{P:|P|\\ge m+1\\}$ contains an $s$-matching, and its size exceeds $e(n,s)$. For example, $s=2$, $n=4$ gives $11>8$.\n(ii) When $m=0$ and $n=s-1$, $|\\mathcal W|=2^n>e(n,s)$.\nThe intended range is presumably $m\\ge 1$ and $n\\not\\equiv 0\\pmod s$, i.e. $1\\le c\\le s-1$ and $1\\le \\ell\\le s-1$. That range is the one compatible with Frankl–Kupavskii's convention $n=s(m+1)-\\ell$, $1\\le\\ell\\le s$. The case $n\\equiv0\\pmod s$ (Kleitman, attained by $\\mathcal W$) would then use the reparametrization $c=0$, $\\ell=s$. Downstream work should target the restricted range $m\\ge1$, $1\\le c\\le s-1$ explicitly, and treat $n\\equiv 0\\pmod s$ separately, until the authors' intended convention is confirmed."
+},
+{
+"id": "2604.27535-01",
+"arxiv": "2604.27535",
+"date": "2026-04-30",
+"subject": "math.CO",
+"paper": "Pancyclicity in Graph Families with the Ore-Type Condition",
+"label": "Conj-Ore",
+"posed_by": null,
+"statement": "Let $n\\ge 3$ and let $V$ be a fixed set of $n$ vertices. Let $\\mathcal{G}=\\{G_1,\\dots,G_n\\}$ be a family (multiset; repetitions allowed) of simple graphs, each with vertex set $V$. For a simple graph $G$ on $V$ define the Ore parameter\n$$\\sigma(G)=\\min\\{d_G(u)+d_G(v): u\\neq v,\\ uv\\notin E(G)\\}$$\n(with $\\sigma(G)=\\infty$ if $G$ is complete). A subgraph $H$ on $V$ with $|E(H)|\\le n$ is *rainbow* in $\\mathcal{G}$ if there is an injection $\\varphi:E(H)\\to[n]$ with $e\\in E(G_{\\varphi(e)})$ for each $e\\in E(H)$.\n\n**Conjecture (Bradshaw; Li–Li–Li).** If $\\sigma(G_i)\\ge n$ for every $i\\in[n]$, then $\\mathcal{G}$ contains a rainbow Hamiltonian cycle, i.e. a Hamiltonian cycle $C$ on $V$ whose $n$ edges can be assigned to $n$ distinct graphs $G_i$, each edge lying in its assigned graph.\n\n(Remark: this is the per-graph Ore condition. The paper only cites a proof under the stronger \"family\" condition $\\sigma(\\mathcal{G})=\\min\\{d_p(u)+d_q(v): uv\\notin E(G_i)\\text{ for some }i,\\ p,q\\in[n]\\}\\ge n$ (Liu–Chen–Ma); the per-graph version is stated as unsolved.)"
+},
+{
+"id": "2604.25250-02",
+"arxiv": "2604.25250",
+"date": "2026-04-28",
+"subject": "math.CO",
+"paper": "Triangle packings in randomly perturbed graphs",
+"label": "conj:d>1/2",
+"posed_by": null,
+"statement": "Let $1/2 < d < 1$ be fixed. Let $p\\in[0,1]$ be fixed with $p > \\frac{3-4d}{4-4d}$. For each $n$ (with $dn$ an integer and $dn\\cdot n$ even), let $G_d$ be an arbitrary (simple) $dn$-regular graph on vertex set $[n]$, and let $G(n,p)$ be the Erdős–Rényi random graph on the same vertex set $[n]$, independent of $G_d$. Conjecture: for every $\\varepsilon>0$ there is $n_0$ such that for all $n\\ge n_0$ and every such $G_d$, with probability $1-o(1)$ (as $n\\to\\infty$) the graph $G = G_d\\cup G(n,p)$ contains a triangle packing (a collection of pairwise edge-disjoint triangles) covering all but at most $\\varepsilon n^2$ edges of $G$. Equivalently, writing $p_d$ for the infimum of such $p$, the conjecture says $p_d = \\max\\{0,(3-4d)/(4-4d)\\}$ for $d>1/2$ (the lower bound $p_d\\ge (3-4d)/(4-4d)$ for $1/2<d\\le 3/4$ is proved in the paper via a complete bipartite graph plus a $(d-1/2)n$-regular graph inside each side). Remarks: (i) uniformity over $G_d$ (whether $n_0$ and the $o(1)$ may depend on $G_d$) is not specified in the source; the natural reading is that the statement holds for every sequence $G_d=G_d(n)$. (ii) For $d>3/4$ the threshold is negative, so $p=0$ is allowed and the statement asserts that every $dn$-regular graph with $d>3/4$ has a triangle packing covering all but $o(n^2)$ edges — by Haxell–Rödl this is equivalent to a fractional-decomposition statement at minimum degree $3n/4+\\Omega(n)$ for regular graphs, i.e. essentially the (open) fractional Nash-Williams conjecture restricted to regular graphs."
+},
+{
+"id": "2604.23131-01",
+"arxiv": "2604.23131",
+"date": "2026-04-25",
+"subject": "math.CO",
+"paper": "Towards a conjecture on degree conditions for Ramsey goodness of paths",
+"label": "coj-1",
+"posed_by": "Aragão, Marciano and Mendonça",
+"statement": "All graphs are finite and simple. For graphs $G, H_1, H_2$, write $G \\rightarrow (H_1, H_2)$ if every red/blue colouring of the edges of $G$ contains a red copy of $H_1$ or a blue copy of $H_2$ (not necessarily induced). $K_r$ is the complete graph on $r$ vertices. $P_t$ is the path on $t$ vertices; this is the standard convention, consistent with Chvátal's $r(K_r,P_t)=(r-1)(t-1)+1$, but the excerpt does not state it explicitly. $\\delta(G)$ is the minimum degree.\n\n**Conjecture (Aragão–Marciano–Mendonça, 2025).** Let $r,t\\in\\mathbb N$ with $r\\ge 2$, and let $k\\in\\mathbb N$. Let $G$ be a graph on $n$ vertices with $(r-1)(t-1)k < n \\le (r-1)(t-1)(k+1)$. If\n$$\\delta(G)\\ \\ge\\ n-\\left\\lceil \\frac{k}{k+1}\\left\\lceil \\frac{n}{r-1}\\right\\rceil\\right\\rceil,$$\nthen $G\\rightarrow (K_r,P_t)$.\n\nFor $k=0$ the condition is $\\delta(G)\\ge n$, which is impossible, so the statement is vacuous. Implicitly $k\\ge1$ and $t\\ge 2$.\n\n**Status.** You (2026) proves the conjecture for all $k\\ge t-3$. Luo–Peng had earlier proved a narrower case. The open part is therefore $1\\le k\\le t-4$, which forces $t\\ge 5$."
+},
+{
+"id": "2604.22219-02",
+"arxiv": "2604.22219",
+"date": "2026-04-24",
+"subject": "math.CO",
+"paper": "Jaeger-type orientations of random regular graphs",
+"label": "c:jaeger-aas",
+"posed_by": null,
+"statement": "Let $p\\ge 1$ be a fixed integer and $d=4p+1$. For a (simple) $d$-regular graph $G$, a \\emph{Jaeger orientation} (equivalently, a $p$-orientation with $d=4p+1$) is an orientation of all edges of $G$ such that every vertex has in-degree exactly $p$ or exactly $3p+1$ (i.e. in-degree $p$ or out-degree $p$). Let $\\mathcal{G}_{n,d}$ be the uniform distribution on simple $d$-regular graphs on vertex set $[n]$. Since a graph with a $p$-orientation must have an even number of vertices, $n\\to\\infty$ along even integers (for $d$ odd, $n$ is necessarily even anyway).\n\nConjecture: for every fixed $p\\ge 1$, $\\lim_{n\\to\\infty}\\Pr\\big[G\\in\\mathcal{G}_{n,4p+1}\\text{ has a Jaeger orientation}\\big]=1$.\n\nKnown status: true for $p=1$ (Prałat–Wormald), $p=2$ (Delcourt–Huq–Prałat), $p=3,4$ (this paper, via small subgraph conditioning; their sufficient condition $(d^2-4dp+4p^2-d)^2<d^2(d-1)$ reduces for $d=4p+1$ to $4p^3<(4p+1)^2$, i.e. $p\\le 4$), and $p\\ge p_0$ for some unspecified large $p_0$ (Alon–Prałat). The open range is $5\\le p<p_0$. Note that the deterministic Jaeger conjecture is false for every $p\\ge 3$ (Han et al.), so the statement is purely probabilistic/asymptotic."
+},
+{
+"id": "2604.22219-03",
+"arxiv": "2604.22219",
+"date": "2026-04-24",
+"subject": "math.CO",
+"paper": "Jaeger-type orientations of random regular graphs",
+"label": "our-conjecture",
+"posed_by": null,
+"statement": "Let $\\mathcal{G}_{n,d}$ denote the uniformly random (simple) $d$-regular graph on $n$ vertices ($n\\to\\infty$, with $nd$ even). For an integer $p\\ge 1$, a \\emph{$p$-orientation} of a $d$-regular graph is an orientation of its edges such that every vertex has in-degree exactly $p$ or out-degree exactly $p$. (Jaeger's conjecture concerns the case $d=4p+1$.) A \\emph{bisection} is a partition $V=A\\cup B$ with $|A|=|B|$ (or $\\lfloor n/2\\rfloor,\\lceil n/2\\rceil$); its size is the number of edges between $A$ and $B$. \"A.a.s.\" means with probability $\\to 1$ as $n\\to\\infty$.\nDefine\n$$p^*(d)=\\min\\{p\\in\\{1,\\dots,\\lfloor d/2\\rfloor\\} : \\mathcal{G}_{n,d}\\text{ a.a.s. has a }p\\text{-orientation}\\},$$\n$$p_{\\mathrm{bis}}(d)=\\min\\{p : 1\\le p<d/2 \\text{ and } \\mathcal{G}_{n,d}\\text{ a.a.s. has a bisection of size}\\ge (d-2p)n/2\\}.$$\nConjecture (Greenhill–Isaev–Lewis): for all $d\\ge 3$, $p^*(d)\\in\\{p_{\\mathrm{bis}}(d),\\,p_{\\mathrm{bis}}(d)+1\\}$.\nRemarks: the paper notes that a $p$-orientation with $p<d/2$ yields a bisection of size $\\ge nd/2-pn$, so the content is essentially $p^*(d)\\le p_{\\mathrm{bis}}(d)+1$ (given the minima are attained on the same range). Implicitly the definitions assume these a.a.s. properties behave monotonically/with thresholds; that the minima are well defined (e.g. that some $p$ in range works a.a.s.) is assumed but not stated explicitly. There is also a mismatch in ranges ($p\\le\\lfloor d/2\\rfloor$ vs $p<d/2$) for even $d$."
+},
+{
+"id": "2604.19094-02",
+"arxiv": "2604.19094",
+"date": "2026-04-21",
+"subject": "math.CO",
+"paper": "Independent Sets and Continued Fractions",
+"label": "conj:tre",
+"posed_by": "Density Linek's Problem",
+"statement": "For a finite simple graph $G$, let $i(G)$ denote the number of independent sets of $G$ (subsets of $V(G)$ with no two vertices adjacent), counting the empty set. A tree is a finite connected acyclic simple graph; trees of every order $n\\ge 1$ count (the single vertex has $i=2$). Let\n$$\\mathcal I_{\\mathrm{tree}}=\\{\\, i(T) : T \\text{ a tree}\\,\\}\\subseteq \\mathbb N=\\{1,2,3,\\dots\\}.$$\nConjecture (Density Linek's Problem): $\\mathcal I_{\\mathrm{tree}}$ has positive lower asymptotic density, i.e.\n$$\\liminf_{N\\to\\infty}\\frac{|\\mathcal I_{\\mathrm{tree}}\\cap\\{1,\\dots,N\\}|}{N}>0.$$\n(Context: the paper only proves a lower growth exponent of at least $\\log_{1+\\sqrt2}2/4\\approx0.1966$, and notes that the conjecture would follow from Hensley's conjecture on continued fractions with bounded partial quotients. Linek's 1989 problem asks whether $\\mathbb N\\setminus\\mathcal I_{\\mathrm{tree}}$ is infinite.)"
+},
+{
+"id": "2604.19094-03",
+"arxiv": "2604.19094",
+"date": "2026-04-21",
+"subject": "math.CO",
+"paper": "Independent Sets and Continued Fractions",
+"label": "conj:pla",
+"posed_by": "Planar Linek's Problem",
+"statement": "For a finite simple graph $G=(V,E)$, let $i(G)$ denote the number of independent sets of $G$ (subsets $S\\subseteq V$ with no edge of $G$ inside $S$), counting the empty set; so $i(\\emptyset\\text{-graph})=1$, $i(K_1)=2$. Let $\\mathcal I_{\\mathrm{pla}}=\\{\\,i(P) : P \\text{ a connected planar simple graph}\\,\\}$, where by convention the empty graph (no vertices) is regarded as a connected planar graph. Conjecture (Planar Linek's Problem): $\\mathcal I_{\\mathrm{pla}}=\\mathbb N=\\{1,2,3,\\dots\\}$, i.e. for every positive integer $n$ there is a connected planar graph $P$ with $i(P)=n$. (The paper proves $\\mathcal I_{\\mathrm{pla}}$ has natural density 1, and reports computationally that all 823 values below Law's bound not realized by trees are realized by connected planar graphs.)"
+},
+{
+"id": "2604.19094-04",
+"arxiv": "2604.19094",
+"date": "2026-04-21",
+"subject": "math.CO",
+"paper": "Independent Sets and Continued Fractions",
+"label": "conj:phase",
+"posed_by": null,
+"statement": "All graphs are finite and simple, and they need not be connected. For a graph $G$, $i(G)$ denotes the number of independent sets of $G$, including the empty set. So $i(\\text{empty graph})=1$ and $i(G_1\\sqcup G_2)=i(G_1)\\,i(G_2)$. For a nonempty graph $G=(V,E)$, the average degree is $d(G)=2|E|/|V|$, and by convention $d(\\text{empty graph})=0$. For $d>0$, let $\\mathcal I_d=\\{\\, i(G) : G \\text{ a graph with } d(G)\\le d\\,\\}\\subseteq\\mathbb N=\\{1,2,3,\\dots\\}$.\n\n**Conjecture (Chan–Heilman–Panova).** If $d\\ge 2$, then $\\mathbb N\\setminus \\mathcal I_d$ is finite.\n\nRemarks:\n- Since $\\mathcal I_2\\subseteq\\mathcal I_d$ for $d\\ge2$, the conjecture is equivalent to the case $d=2$, which says that graphs with $|E|\\le|V|$ realize all but finitely many positive integers.\n- The authors' computations suggest that $\\mathbb N\\setminus\\mathcal I_2=\\{71,191\\}$.\n- The paper proves that the statement holds for some large constant $D$ in place of $2$ (using Shkredov's result on Zaremba's conjecture). It also proves that $\\mathcal I_d$ has density zero for $d<2$."
+},
+{
+"id": "2604.19733-01",
+"arxiv": "2604.19733",
+"date": "2026-04-21",
+"subject": "math.CO",
+"paper": "Greedy Routing in a Sequentially Grown One-Dimensional Random Graph",
+"label": "conj:continuous-knn",
+"posed_by": null,
+"statement": "Let $x_1,\\dots,x_n$ be i.i.d. uniform points on the circle $\\mathbb{S}^1=\\mathbb{R}/\\mathbb{Z}$ with geodesic distance $d(x,y)=\\min(|x-y|,1-|x-y|)$. (The source also allows \"$[0,1]$ with periodic boundary conditions\", which is the same space.) The points are inserted in the order $x_1,x_2,\\dots,x_n$; since the points are i.i.d., this order is a uniform random order. When $x_i$ is inserted, it gets an undirected edge to each of its $K$ nearest points (in $d$) among $\\{x_1,\\dots,x_{i-1}\\}$, or to all of them if $i-1<K$. Ties have probability zero. Call the resulting simple undirected graph $G_{n,K}$.\n\nGreedy walk from $s$ to $t$: start at $v_0=s$. If $v_j=t$, stop with success. Otherwise let $v_{j+1}$ be the neighbor of $v_j$ minimizing $d(\\cdot,t)$. If $d(v_{j+1},t)\\ge d(v_j,t)$, the walk is stuck at a local minimum and fails. The source does not give this definition explicitly; we take it from the 1D model in the paper.\n\nConjecture: for every $\\varepsilon>0$ there are constants $K_0(\\varepsilon)$ and $C(\\varepsilon)$ such that for every $K\\ge K_0$ and all sufficiently large $n$ (the threshold may depend on $K$ and $\\varepsilon$), if $s,t$ are chosen uniformly at random among the $n$ points, then with probability at least $1-\\varepsilon$ (over the points, the order and $s,t$): (i) the greedy walk from $s$ reaches $t$, and (ii) it does so in at most $C(\\varepsilon)\\log n$ steps.\n\nAmbiguities:\n- Whether $s=t$ is allowed. This is irrelevant asymptotically.\n- Whether $C$ may depend on $K$. As written it depends only on $\\varepsilon$.\n- The exact definition of the greedy walk and its stopping rule, which is assumed above."
+},
+{
+"id": "2604.14763-01",
+"arxiv": "2604.14763",
+"date": "2026-04-16",
+"subject": "math.CO",
+"paper": "Tight spectral conditions for the Hamiltonicity of $K_{1,r}$-free split graphs",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. A graph $G$ is a split graph if $V(G)$ can be partitioned as $K \\cup I$ with $K$ a clique and $I$ an independent set (either may be empty). For an integer $r\\ge 3$, $G$ is $K_{1,r}$-free if it has no induced subgraph isomorphic to the star $K_{1,r}$, i.e. no vertex has $r$ pairwise nonadjacent neighbours. $G$ is $k$-connected if $|V(G)|>k$ and $G-S$ is connected for every $S\\subseteq V(G)$ with $|S|<k$. $G$ is Hamiltonian if it has a cycle through all of its vertices.\n\nConjecture (Dai, Zhang, Broersma, Zhang, Discrete Math. 345 (2022) 112826). For every integer $r\\ge 3$, every $(r-1)$-connected $K_{1,r}$-free split graph is Hamiltonian.\n\nKnown: the case $r=3$ (Renjith–Sadagopan: a claw-free split graph is Hamiltonian iff it is 2-connected) and the case $r=4$ (Dai et al.) are proved. The conjecture is open for $r\\ge 5$. (The source does not say whether $(r-1)$-connected includes the requirement $|V(G)|\\ge r$; the standard convention above is assumed.)"
+},
+{
+"id": "2604.13606-04",
+"arxiv": "2604.13606",
+"date": "2026-04-15",
+"subject": "math.CO",
+"paper": "Equitable tree colouring of graphs",
+"label": "conj:EDC",
+"posed_by": "Zhang and Zhang",
+"statement": "All graphs are finite and simple. For an integer $k\\ge 1$, a $k$-colouring of a graph $G$ is a map $\\varphi:V(G)\\to\\{1,\\dots,k\\}$; it is equitable if $\\big||\\varphi^{-1}(i)|-|\\varphi^{-1}(j)|\\big|\\le 1$ for all $i,j$ (empty classes are allowed, e.g. when $|V(G)|<k$). For an integer $d\\ge 0$, a graph is $d$-degenerate if every nonempty subgraph has a vertex of degree at most $d$. A $d$-degenerate $k$-colouring is a $k$-colouring in which every colour class induces a $d$-degenerate subgraph. For $d=0$ this is a proper colouring; for $d=1$ it is a tree colouring (each class induces a forest).\n\nConjecture (Zhang and Zhang, 2021). Let $\\Delta, d, k$ be integers with $\\Delta\\ge 0$, $d\\ge 0$, $k\\ge 1$ and $k\\ge (\\Delta+1)/(d+1)$. Then every graph with maximum degree at most $\\Delta$ has an equitable $d$-degenerate $k$-colouring.\n\nRemarks. The case $d=0$ is the Hajnal–Szemerédi theorem. The case $d=1$ is the still-open conjecture of Wu, Zhang and Li (2013). Disjoint unions of copies of $K_{\\Delta+1}$ show the bound is tight. The paper proves the statement only under the stronger hypothesis $k\\ge \\Delta/d+1$ (for $d\\ge1$), and, for $d=1$, under $k\\ge(\\Delta+2)/2$ when $n\\ge 3\\Delta^4$. The source writes $\\Delta,d,k\\in\\mathbb{Z}$; the lower bounds $\\Delta\\ge 0$ and $k\\ge1$ are the implicit natural reading."
+},
+{
+"id": "2604.11030-02",
+"arxiv": "2604.11030",
+"date": "2026-04-13",
+"subject": "math.CO",
+"paper": "On two conjectures for generalized off-diagonal Schur numbers",
+"label": "conjecture-2",
+"posed_by": null,
+"statement": "For an integer $t\\ge 3$ let $\\mathcal L(t)$ be the equation $x_1+x_2+\\cdots+x_{t-1}=x_t$ in positive integers. The variables need not be distinct (repetitions allowed, as is standard for Schur numbers). For $k\\ge1$ and $t_0,\\dots,t_{k-1}\\ge 3$, the generalized Schur number $S(k;t_0,\\dots,t_{k-1})$ is the least positive integer $N$ such that for every coloring $\\chi:[1,N]\\to\\{0,\\dots,k-1\\}$ there exist $i$ and a solution of $\\mathcal L(t_i)$ with all variables in $[1,N]$ colored $i$.\n\nConjecture (Ahmed–Schaal 2016): for all integers $4\\le s\\le t\\le u$,\n$$S(3;s,t,u)=stu-tu-u-1,$$\nwhere color 0 goes with $s$, color 1 with $t$ and color 2 with $u$.\n\nThe lower bound $S(3;s,t,u)\\ge stu-tu-u-1$ is already known (Ahmed–Schaal, Theorem 2.11). So the conjecture is equivalent to the upper bound: every 3-coloring of $[1,\\,stu-tu-u-1]$ contains a monochromatic solution of $\\mathcal L(s)$ in color 0, of $\\mathcal L(t)$ in color 1, or of $\\mathcal L(u)$ in color 2.\n\nKnown cases: the diagonal case $s=t=u$ is proved (Boza et al. 2019). The values computed by Ahmed–Schaal for $(4,4,4)$, $(4,4,5)$, $(4,4,6)$, $(4,4,7)$, $(4,5,5)$, $(4,5,6)$, $(4,5,7)$, $(4,6,6)$, $(5,5,5)$, $(5,5,6)$ and $(6,6,6)$ all agree with the formula."
+},
+{
+"id": "2604.11664-01",
+"arxiv": "2604.11664",
+"date": "2026-04-13",
+"subject": "math.CO",
+"paper": "Paths of length five with equal-degree endpoints",
+"label": "Conj-Odd",
+"posed_by": "Chen and Ma",
+"statement": "All graphs are finite, simple (no loops, no multiple edges) and undirected; they need not be connected. A path of length $\\ell$ joining $u$ and $v$ is a sequence of $\\ell+1$ distinct vertices $u=x_0,x_1,\\dots,x_\\ell=v$ with $x_{i-1}x_i\\in E(G)$ for all $i$. (The source says only \"path\"; we take the standard meaning of a simple path, so a walk with repeated vertices does not count.) For positive integers $\\ell,N$ let $p_\\ell(N)$ be the maximum number of edges in an $N$-vertex graph $G$ with no two vertices $u\\neq v$ such that $d_G(u)=d_G(v)$ and $u,v$ are joined by a path of length $\\ell$ in $G$.\n\nConjecture (Chen–Ma). For every odd integer $\\ell\\ge 3$ there is an $n_0(\\ell)$ such that for all $n\\ge n_0(\\ell)$,\n$$p_\\ell(2n+1)=n^2+n.$$\n\nThe lower bound comes from $K_{n,n+1}$. Every odd path in it joins the two sides, and the vertices on the two sides have degrees $n+1$ and $n$. Known cases: $\\ell=3$ (Chen–Ma for $n\\ge 600$; Liu–Zeng for all $n\\ge 2$, which settles Erdős Problem #816) and $\\ell=5$ (Liu–Zeng for $n\\ge 11$, including uniqueness of the extremal graph $K_{n,n+1}$). The cases $\\ell\\ge 7$ are open."
+},
+{
+"id": "2604.09449-02",
+"arxiv": "2604.09449",
+"date": "2026-04-10",
+"subject": "math.CO",
+"paper": "Colour-balanced subgraphs",
+"label": null,
+"posed_by": null,
+"statement": "Let $k,t\\ge 1$ be integers and let $c: E(K_{kt,kt})\\to[k]$ be an edge-colouring of the complete bipartite graph $K_{kt,kt}$ (simple graph, $(kt)^2$ edges). The colouring is \\emph{colour-balanced} if each colour $i\\in[k]$ is used on exactly $kt^2$ edges. For a perfect matching $M$ (which has $kt$ edges), let $m_i(M)=|\\{e\\in M: c(e)=i\\}|$; $M$ is colour-balanced if $m_i(M)=t$ for all $i$. Define the error $f_c(M)$ as the minimum number of edges of $M$ whose colours must be changed to make $M$ colour-balanced, i.e. $f_c(M)=\\sum_{i=1}^k \\max(0,m_i(M)-t)=\\tfrac12\\sum_{i=1}^k |m_i(M)-t|$.\n\nConjecture (Hogan–Scott–Tsarev): there is an absolute constant $C$ such that for all positive integers $k,t$ and every colour-balanced $k$-edge-colouring $c$ of $K_{kt,kt}$, there exists a perfect matching $M$ with $f_c(M)\\le C\\sqrt{k}$.\n\nContext: the paper proves an $O(k^2)$ upper bound (in a more general vector-label setting) and constructs colourings where every perfect matching has $f_c(M)\\ge\\sqrt{k/2}$, so the conjecture asserts that this lower bound is tight up to a constant factor."
+}
+]

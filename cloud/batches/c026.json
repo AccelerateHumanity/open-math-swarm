@@ -1,0 +1,202 @@
+[
+{
+"id": "2606.08709-02",
+"arxiv": "2606.08709",
+"date": "2026-06-07",
+"subject": "math.CO",
+"paper": "Large point-degrees in intersecting families of finite vector spaces",
+"label": "conj:q-large-i-corrected",
+"posed_by": null,
+"statement": "Let $q$ be a prime power and $V=\\mathbb F_q^n$. For $0\\le k\\le n$ let $\\mathrm{Gr}_k(V)$ be the set of $k$-dimensional subspaces of $V$, and let $\\left[{m\\atop j}\\right]_q$ denote the Gaussian binomial coefficient (number of $j$-subspaces of an $m$-dimensional space), with $\\left[{m\\atop 1}\\right]_q=(q^m-1)/(q-1)$. A family $\\mathcal F\\subseteq \\mathrm{Gr}_k(V)$ is intersecting if $\\dim(F\\cap F')\\ge 1$ for all $F,F'\\in\\mathcal F$. A point is a 1-dimensional subspace $P\\le V$; its degree is $d_P(\\mathcal F)=|\\{F\\in\\mathcal F: P\\le F\\}|$. Order the degrees of all $\\left[{n\\atop 1}\\right]_q$ points non-increasingly as $d_1(\\mathcal F)\\ge d_2(\\mathcal F)\\ge\\cdots$.\n\nConjecture (Ma–Li). Fix $q$ and $\\varepsilon>0$. There is a constant $C_{\\varepsilon,q}$ such that for all sufficiently large $k$ (threshold allowed to depend on $q,\\varepsilon$), all integers $i$ with $\\varepsilon k\\le i\\le k$, all $n>C_{\\varepsilon,q}k$, and every intersecting family $\\mathcal F\\subseteq\\mathrm{Gr}_k(V)$,\n$$ d_{\\left[{i+1\\atop 1}\\right]_q}(\\mathcal F)\\;\\le\\;\\left[{n-2\\atop k-2}\\right]_q+q^{k-1}\\left[{n-i-1\\atop k-i}\\right]_q. $$\nSharpness: for a point $X$ and an $i$-space $Y_i$ with $X\\cap Y_i=0$, the family $\\mathcal G_i=\\{F: X\\le F,\\ \\dim(F\\cap Y_i)\\ge1\\}\\cup\\{G: Y_i\\le G+X,\\ G\\cap X=0\\}$ is intersecting and every point $P\\le X+Y_i$, $P\\ne X$, has degree exactly the right-hand side, so the bound would be attained. (The statement is asymptotic in $k$ and $n$; the dependence of the thresholds on $q,\\varepsilon$ is unspecified.)"
+},
+{
+"id": "2606.07310-01",
+"arxiv": "2606.07310",
+"date": "2026-06-05",
+"subject": "math.CO",
+"paper": "On growth rates of infinite and finite sumsets",
+"label": "finite-growth-rate-conj",
+"posed_by": null,
+"statement": "Let $[N]=\\{1,\\dots,N\\}$. For $\\delta\\in(0,1)$ and $N\\in\\mathbb N$, let $\\phi_\\delta(N)$ be the largest integer $m$ such that every $A\\subseteq[N]$ with $|A|\\ge\\delta N$ contains a sumset $B+C=\\{b+c: b\\in B, c\\in C\\}\\subseteq A$ for some $B,C\\subseteq[N]$ with $\\min\\{|B|,|C|\\}\\ge m$.\n\nConjecture (Kra–Moreira–Richter–Robertson, Conjecture 4.10). For every $\\delta\\in(0,1)$:\n(i) $\\liminf_{N\\to\\infty}\\phi_\\delta(N)/\\log N>0$, and\n(ii) $\\limsup_{N\\to\\infty}\\phi_\\delta(N)/\\log N<\\infty$.\n\nStatus in the source: part (i) is proved in this paper (Hernández–Hetzel). Part (ii) remains open; the authors call it \"out of reach\". The best known upper bound they mention follows from Konyagin [Theorem 2]: for $\\delta\\in[0,1/2]$ and every $\\epsilon>0$, $\\phi_\\delta(N)=o(\\log N(\\log\\log N)^{10+\\epsilon})$. So the open content is (ii): $\\phi_\\delta(N)=O_\\delta(\\log N)$."
+},
+{
+"id": "2606.06216-01",
+"arxiv": "2606.06216",
+"date": "2026-06-04",
+"subject": "math.CO",
+"paper": "Tighter Bounds on the Degree-Truncated Choice Number of Planar Graphs",
+"label": "conj-1",
+"posed_by": null,
+"statement": "All graphs are finite and simple. For a graph $G$ and $f:V(G)\\to\\mathbb{N}$, $G$ is \\emph{$f$-choosable} if for every list assignment $L$ with $|L(v)|\\ge f(v)$ for all $v$ there is a proper colouring $c$ with $c(v)\\in L(v)$ for all $v$. For a positive integer $k$, $G$ is \\emph{degree-truncated $k$-choosable} if it is $f$-choosable for $f(v)=\\min\\{k,d_G(v)\\}$. Let $\\operatorname{ch}^{d}(G)$ be the least such $k$, and let $\\mathcal{P}$ be the family of 3-connected non-complete planar graphs, with $\\operatorname{ch}^{d}(\\mathcal{P})=\\max_{G\\in\\mathcal{P}}\\operatorname{ch}^{d}(G)$. It is known that $10\\le \\operatorname{ch}^{d}(\\mathcal{P})\\le 11$; the lower bound comes from an explicit graph in $\\mathcal{P}$ that is not degree-truncated 9-choosable.\n\\textbf{Conjecture.} Every 3-connected non-complete planar graph is degree-truncated 10-choosable. Equivalently, $\\operatorname{ch}^{d}(\\mathcal{P})=10$.\n(The paper proves the conjecture when $G[X]$ is 4-choosable, where $X=\\{v: d_G(v)\\ge 11\\}$.)"
+},
+{
+"id": "2606.02356-01",
+"arxiv": "2606.02356",
+"date": "2026-06-01",
+"subject": "math.CO",
+"paper": "On 2-connected graphs without cycles of length 1 modulo 3",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite and simple. For integers $m\\ge 2$ and $r$, let $\\mathcal{C}_{r \\bmod m}$ denote the family of all cycles whose length $L$ satisfies $L\\equiv r \\pmod m$. For a family $\\mathcal F$ of graphs, $ex_2(n,\\mathcal F)$ is the maximum number of edges of a 2-connected graph on $n$ vertices that contains no member of $\\mathcal F$ as a subgraph. So $ex_2(n,\\mathcal{C}_{2\\bmod 2k})$ is the maximum number of edges in a 2-connected $n$-vertex graph with no cycle of length $\\equiv 2 \\pmod{2k}$, that is, no cycle of length $2k+2, 4k+2, 6k+2,\\dots$.\n\nConjecture (Bai–Chu–Li–Park–Ryu). For every integer $k\\ge 3$ there exists $n_0(k)$ such that for all $n\\ge n_0(k)$,\n$$ex_2(n,\\mathcal{C}_{2\\bmod 2k})=\\binom{k}{2}+k(n-k)+1,$$\nand the extremal graph is $K_k\\vee (K_2\\cup (n-k-2)K_1)$, i.e. a clique $K_k$ completely joined to a set of $n-k$ vertices that spans exactly one edge. (Its longest cycle has length $2k+1$, so it has no cycle of length $\\equiv 2 \\pmod{2k}$.) The source says \"The extremal graph is ...\". This is most naturally read as asserting uniqueness of the extremal graph for large $n$, but the text does not say so explicitly. For $k=2$ (cycles of length $2 \\bmod 4$) the paper proves a different answer."
+},
+{
+"id": "2605.27943-02",
+"arxiv": "2605.27943",
+"date": "2026-05-27",
+"subject": "math.CO",
+"paper": "Graphs with girth 8 and without longer even holes are 3-colorable",
+"label": "wxx",
+"posed_by": null,
+"statement": "All graphs are finite and simple. A \\emph{hole} is an induced cycle of length at least 4, and an \\emph{even hole} is a hole of even length. The girth $g(G)$ is the length of a shortest cycle in $G$. For an integer $\\ell\\ge 2$, let $\\mathcal H_\\ell$ be the class of graphs $G$ with $g(G)=2\\ell$ (exactly) that have no even hole of length at least $2\\ell+2$.\n\\textbf{Conjecture (Wu--Xu--Xu).} Every graph in $\\bigcup_{\\ell\\ge 2}\\mathcal H_\\ell$ is 3-colorable, i.e. $\\chi(G)\\le 3$.\nStatus: Chen proved it for every $\\ell\\ge 5$, and this paper (Wang--Wu) proves it for $\\ell=4$. So the remaining open cases are $\\ell=2$ (triangle-free graphs containing a $C_4$, with no induced even cycle of length $\\ge 6$) and $\\ell=3$ (graphs of girth exactly 6, with no induced even cycle of length $\\ge 8$). Remark: since 3-colorability is preserved under disjoint union, the condition ``girth exactly $2\\ell$'' can be replaced by ``girth at least $2\\ell$''. One can add a disjoint $C_{2\\ell}$, and when the girth is larger than $2\\ell$ the long-even-hole condition is inherited. For example, the $\\ell=2$ case implies that triangle-free graphs with no even hole of length $\\ge 6$ are 3-colorable."
+},
+{
+"id": "2605.26916-01",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:arbor-h",
+"posed_by": null,
+"statement": "Let $E$ be a finite set with $|E|=n\\ge 1$. An \\emph{arbor} on $E$ is a rooted tree $\\sigma$ whose vertex set is the set of blocks of a set partition of $E$ (blocks are nonempty, pairwise disjoint, with union $E$). For a vertex $v$ of $\\sigma$, let $\\mathscr{D}(v)\\subseteq E$ be the union of all vertices (blocks) that are descendants of $v$ in $\\sigma$, including $v$ itself. The \\emph{arbor polytope} is\n$$\\mathcal{Q}_\\sigma=\\Big\\{x\\in\\mathbb{R}^E:\\ x_e\\ge 0\\ \\ (e\\in E),\\ \\ \\sum_{e\\in\\mathscr{D}(v)}x_e\\le|\\mathscr{D}(v)|\\ \\text{ for every vertex } v \\text{ of } \\sigma\\Big\\}.$$\nFor $0\\le i\\le n$ let $h_i(\\sigma)$ be the number of lattice points $x\\in\\mathcal{Q}_\\sigma\\cap\\mathbb{Z}^E$ having exactly $i$ nonzero coordinates, and set $h(\\sigma,t)=\\sum_{i=0}^n h_i(\\sigma)t^i$.\n\n\\textbf{Conjecture} (Chapoton, Conjecture 1.1 of Cha25b; restated as open in Chapoton--Athanasiadis). For every arbor $\\sigma$ on an $n$-element set, $(h_0(\\sigma),\\dots,h_n(\\sigma))$ is the $h$-vector of some $n$-dimensional simplicial polytope. By the $g$-theorem (Stanley; Billera--Lee) this is equivalent to: $h_i=h_{n-i}$ for all $i$, and the vector $(g_0,g_1,\\dots,g_{\\lfloor n/2\\rfloor})$ with $g_0=h_0$, $g_i=h_i-h_{i-1}$, is an $M$-sequence (Macaulay sequence; note $h_0=1$ since only the origin has no nonzero coordinate). In particular $h(\\sigma,t)$ would be palindromic and unimodal."
+},
+{
+"id": "2605.26916-02",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:arbor-roots",
+"posed_by": null,
+"statement": "Let $E$ be a finite set with $|E|=n\\ge 1$. An \\emph{arbor} on $E$ is a rooted tree $\\sigma$ whose vertices are the blocks of a set partition of $E$. For a vertex $v$ of $\\sigma$, let $\\mathscr{D}(v)\\subseteq E$ be the union of all vertices (blocks) that are descendants of $v$ in $\\sigma$, including $v$ itself. The \\emph{arbor polytope} $\\mathcal{Q}_\\sigma\\subset\\mathbb{R}^E$ is defined by\n$$x_e\\ge 0\\ (e\\in E),\\qquad \\sum_{e\\in\\mathscr{D}(v)} x_e\\le |\\mathscr{D}(v)|\\ \\text{ for every vertex } v \\text{ of } \\sigma.$$\nIt is a lattice polytope of dimension $n$. Its Ehrhart polynomial is $\\mathrm{Ehr}(\\mathcal{Q}_\\sigma,t)=\\#\\big(t\\mathcal{Q}_\\sigma\\cap\\mathbb{Z}^E\\big)$ for integers $t\\ge 0$, extended to a polynomial in $t$ of degree $n$.\n\nConjecture (Chapoton, Conj. 3.2 of Cha25b): for every arbor $\\sigma$ on every finite set $E$, all complex roots of $\\mathrm{Ehr}(\\mathcal{Q}_\\sigma,t)$ are real and lie in the closed interval $[-1,0]$. As a consequence, the $h^*$-polynomial of $\\mathcal{Q}_\\sigma$ has only real roots."
+},
+{
+"id": "2605.26916-05",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:magic",
+"posed_by": null,
+"statement": "Let $E$ be a finite ground set with $|E| = n$, and let $\\tau$ be a preorder on $E$, i.e. a reflexive and transitive relation $\\le_\\tau$. An order filter of $\\tau$ is a subset $\\mathcal J \\subseteq E$ such that $e \\in \\mathcal J$ and $e \\le_\\tau f$ imply $f \\in \\mathcal J$. In particular, a filter contains every element equivalent to one of its members. Define\n$$P_{\\tau^*} = \\Big\\{ \\mathbf a = (a_e) \\in \\mathbb N^E : \\textstyle\\sum_{e \\in \\mathcal J} a_e \\le |\\mathcal J| \\text{ for every order filter } \\mathcal J \\text{ of } \\tau \\Big\\}.$$\nThe paper defines the preorder polytope $\\mathcal Q_\\tau$, an $n$-dimensional lattice polytope. Its definition is not reproduced in the excerpt. By Theorem (main-b)(a) of the paper, its Ehrhart polynomial is determined by\n$$\\mathrm{Ehr}(\\mathcal Q_\\tau, m+1) = \\sum_{\\mathbf a \\in P_{\\tau^*}} \\prod_{e \\in E} \\binom{m + a_e}{a_e}, \\qquad m \\ge 0.$$\nI take this formula as the operational definition of $\\mathrm{Ehr}(\\mathcal Q_\\tau, t) \\in \\mathbb Q[t]$. It is consistent with the paper's example: for the poset with a minimum and two incomparable elements above it, it gives $1 + 23t/6 + 5t^2 + 13t^3/6$. Equivalently, the paper gives\n$$h^*(\\mathcal Q_\\tau, t) = (1-t)^n + \\sum_{w \\in \\widehat{\\mathcal W}_\\tau \\setminus \\{\\varnothing\\}} (1-t)^{n-\\ell(w)} t^{\\mathrm{des}(w)},$$\nwhere $E$ is totally ordered and $\\widehat{\\mathcal W}_\\tau$ is the set of words over $E$ in which, for every filter $\\mathcal J$, the letters from $\\mathcal J$ occur at most $|\\mathcal J|$ times in total.\n\n**Conjecture.** For every preorder $\\tau$ on an $n$-element set, $\\mathrm{Ehr}(\\mathcal Q_\\tau, t)$ is magic positive. This means that in the expansion $\\mathrm{Ehr}(\\mathcal Q_\\tau, t) = \\sum_{i=0}^{n} c_i\\, t^i (1+t)^{n-i}$ every coefficient satisfies $c_i \\ge 0$. As a consequence (a known implication), $h^*(\\mathcal Q_\\tau, t)$ is real-rooted.\n\nRemark: the exact definition of $\\mathcal Q_\\tau$, given earlier in the paper, is not in the excerpt. The Ehrhart formula above, checked against the paper's example, pins the statement down."
+},
+{
+"id": "2605.26916-12",
+"arxiv": "2605.26916",
+"date": "2026-05-26",
+"subject": "math.CO",
+"paper": "Polytopes and posets associated to preorders",
+"label": "conj:Rtau-b",
+"posed_by": null,
+"statement": "Let $E$ be a finite set with $|E|=n$. A \\emph{preorder} $\\tau$ on $E$ is a reflexive and transitive binary relation $\\preceq$ on $E$; antisymmetry is not required. An \\emph{order ideal} of $\\tau$ is a subset $\\mathcal I\\subseteq E$ such that $f\\in\\mathcal I$ and $e\\preceq f$ imply $e\\in\\mathcal I$. Define the finite set\n$$V_\\tau=\\{-\\mathbf e_e : e\\in E\\}\\ \\cup\\ \\Big\\{\\textstyle\\sum_{e\\in\\mathcal I}\\mathbf e_e : \\mathcal I \\text{ a nonempty order ideal of }\\tau\\Big\\}\\subset\\mathbb R^E,$$\nand let $\\mathcal R^\\vee_\\tau=\\operatorname{conv}(V_\\tau)$. It is an $n$-dimensional reflexive lattice polytope with $\\mathbf 0$ as its only interior lattice point. It is the polar dual of $\\mathcal R_\\tau=\\{x: x_e\\ge -1\\ \\forall e,\\ \\sum_{e\\in\\mathcal I}x_e\\le 1\\ \\forall \\text{ order ideals } \\mathcal I\\}$. Let $h^*(\\mathcal R^\\vee_\\tau,t)$ be its $h^*$-polynomial, defined by $\\sum_{k\\ge0}\\#(k\\mathcal R^\\vee_\\tau\\cap\\mathbb Z^E)\\,z^k = h^*(\\mathcal R^\\vee_\\tau,z)/(1-z)^{n}{}^{+1}$.\n\nLet $\\tau_1$ be a preorder on $E_1$ and $\\tau_2$ a preorder on $E_2$, with $E_1\\cap E_2=\\emptyset$. Their \\emph{ordinal sum} $\\tau=\\tau_1\\oplus\\tau_2$ is the preorder on $E=E_1\\sqcup E_2$ that restricts to $\\tau_i$ on $E_i$ and has $e\\prec f$ for all $e\\in E_1$, $f\\in E_2$. With this convention, the order ideals of $\\tau$ are the order ideals of $\\tau_1$ together with the sets $E_1\\cup\\mathcal J$ for $\\mathcal J$ an order ideal of $\\tau_2$.\n\n\\textbf{Conjecture.} For all preorders $\\tau_1,\\tau_2$,\n$$h^*(\\mathcal R^\\vee_{\\tau_1\\oplus\\tau_2},t)=h^*(\\mathcal R^\\vee_{\\tau_1},t)\\,h^*(\\mathcal R^\\vee_{\\tau_2},t).$$\n\n(Note: the source does not spell out which summand is placed below. Because the right-hand side is commutative, the two conventions give equivalent statements only together with the companion conjecture $h^*(\\mathcal R^\\vee_\\tau)=h^*(\\mathcal R^\\vee_{\\tau^*})$, where $\\tau^*$ is the reversed preorder. Taken alone, the conjecture should be read for both orders.)"
+},
+{
+"id": "2605.24855-02",
+"arxiv": "2605.24855",
+"date": "2026-05-24",
+"subject": "math.CO",
+"paper": "On a conjecture of DeLaViña and Waller",
+"label": null,
+"posed_by": null,
+"statement": "Let $T$ be a finite tree (simple, connected, acyclic) with distance function $d(u,v)$ (the number of edges on the unique $u$–$v$ path). The Wiener index is $W(T)=\\sum_{\\{u,v\\}\\subseteq V(T)} d(u,v)$. For integers $n\\ge 2$ and $1\\le d\\le n-1$, let $\\mathfrak{T}_n(d)$ be the set of trees on $n$ vertices with diameter $d$. The eccentricity is $e(v)=\\max_{u} d(v,u)$, and the center is $C(T)=\\{v: e(v)=\\min_w e(w)\\}$; it has 1 or 2 adjacent vertices. The median is $M(T)=\\{v: D(v)=\\min_w D(w)\\}$, where $D(v)=\\sum_u d(v,u)$ is the transmission. This is the standard definition; the excerpt does not restate it. The median also has 1 or 2 adjacent vertices. For $S_1,S_2\\subseteq V(T)$ put $d(S_1,S_2)=\\min\\{d(x,y):x\\in S_1,y\\in S_2\\}$.\n\nConjecture (Pandey–Ravi): if $T_0\\in\\mathfrak{T}_n(d)$ satisfies $W(T_0)=\\max\\{W(T):T\\in\\mathfrak{T}_n(d)\\}$, then $d(C(T_0),M(T_0))=0$, i.e. $C(T_0)\\cap M(T_0)\\neq\\emptyset$.\n\nAmbiguity: the source does not say whether this must hold for every maximiser or only for some maximiser when the maximiser is not unique. The natural reading is \"every maximiser\"; a counterexample to the weaker \"some maximiser\" reading would require all maximisers to fail. Note also that this is not the DeLaViña–Waller conjecture named in the paper's title. It is an auxiliary conjecture proposed by the authors."
+},
+{
+"id": "2605.25274-01",
+"arxiv": "2605.25274",
+"date": "2026-05-24",
+"subject": "math.CO",
+"paper": "Pal's permanent conjecture: proof for block uniform matrices",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\mathcal C:[0,1]^2\\to\\mathbb R$ be twice continuously differentiable up to the boundary, symmetric ($\\mathcal C(x,y)=\\mathcal C(y,x)$), zero on the diagonal ($\\mathcal C(x,x)=0$), and satisfying $\\mathcal C(1-x,1-y)=\\mathcal C(x,y)$. For $n\\in\\mathbb N$ let $A^{(n)}=(a^{(n)}_{ij})_{i,j\\in[n]}$ with $a^{(n)}_{ij}=\\exp(-\\mathcal C(i/n,j/n))$.\n\nSchrödinger potentials: let $\\alpha,\\beta:[0,1]\\to\\mathbb R$ be such that $\\rho(x,y):=\\exp(-\\mathcal C(x,y)-\\alpha(x)-\\beta(y))$ has uniform marginals: $\\int_0^1\\rho(x,y)\\,dy=1$ for all $x$ and $\\int_0^1\\rho(x,y)\\,dx=1$ for all $y$. The sum $\\alpha(x)+\\beta(y)$ is uniquely determined (the pair is unique up to $\\alpha\\mapsto\\alpha+c$, $\\beta\\mapsto\\beta-c$). Define $\\Lambda[\\mathcal C]=\\int_0^1\\int_0^1(\\alpha(x)+\\beta(y))\\,dx\\,dy$.\n\nOperators on $L^2([0,1])$: $I$ is the identity, $Jf(x)=\\int_0^1 f(y)\\,dy$ (rank one), and $Tf(x)=\\int_0^1\\rho(x,y)f(y)\\,dy$ (trace class). Let $\\mathcal D[\\mathcal C]=\\det_F(I+J-T^2)$ be the Fredholm determinant. In general (non-symmetric) form this is $\\det_F(I+J-T^*T)$; the two agree here because $\\rho$ is symmetric when $\\mathcal C$ is symmetric.\n\nConjecture (S. Pal): as $n\\to\\infty$,\n$$\\frac{\\operatorname{perm}(A^{(n)})}{n!}\\sim\\frac{\\exp(n\\Lambda[\\mathcal C])}{\\sqrt{\\mathcal D[\\mathcal C]}},$$\nthat is, the ratio of the two sides tends to $1$.\n\nNotes on the statement:\n(i) The abstract lists only symmetry, $C^2$ regularity and the reflection symmetry. The conjecture as stated in the body also requires $\\mathcal C=0$ on the diagonal.\n(ii) Mukherjee's large-deviation result, which fixes $\\Lambda$, is stated under the normalization $\\int_0^1\\mathcal C(x,y)\\,dy=\\int_0^1\\mathcal C(x,y)\\,dx=0$. Pal's conjecture does not impose this normalization. Adding $f(x)+g(y)$ to $\\mathcal C$ multiplies the permanent by an exactly computable factor and shifts $\\alpha+\\beta$ accordingly, but the Riemann-sum discretization introduces $O(1)$ corrections that are not explicitly controlled.\n(iii) The paper only proves the case where $\\mathcal C$ is piecewise constant on a fixed $m\\times m$ grid of equal blocks, without symmetry. That case is outside the $C^2$ hypothesis. The smooth case remains open."
+},
+{
+"id": "2605.25274-02",
+"arxiv": "2605.25274",
+"date": "2026-05-24",
+"subject": "math.CO",
+"paper": "Pal's permanent conjecture: proof for block uniform matrices",
+"label": "conj:1",
+"posed_by": null,
+"statement": "Let $m\\ge1$ and let $B=(b_{r,s})_{r,s\\in[m]}$ be an $m\\times m$ matrix with complex entries (the paper's main example has complex entries, so $B$ is allowed to be complex). For $n\\ge1$ let $A^{(m,n)}=B\\otimes J_n$ be the $mn\\times mn$ block matrix whose $(r,s)$ block is the $n\\times n$ matrix with all entries equal to $b_{r,s}$. Equivalently, $\\operatorname{perm}(A^{(m,n)})=(n!)^{2m}\\sum_{K}\\prod_{r,s}\\frac{b_{r,s}^{k_{r,s}}}{k_{r,s}!}$, where the sum runs over nonnegative integer $m\\times m$ matrices $K$ with all row and column sums equal to $n$. This is the same as $(n!)^{2m}[x_1^n\\cdots x_m^n y_1^n\\cdots y_m^n]\\exp(x^TBy)$.\n\nDefinitions. (a) $\\mathcal M_1$ is the set of complex rank-one matrices $Z=(z_{r,s})$, $z_{r,s}=v_rw_s$ with $v,w\\in\\mathbb C^m$, such that $T(Z)=(t_{r,s})$, $t_{r,s}=b_{r,s}z_{r,s}$, has every row sum and every column sum equal to $1$. (b) The weight of $Z$ is $\\mathcal W(Z)=1/(z_{1,1}\\cdots z_{m,m})=1/\\prod_r v_rw_r$. (c) $Z\\in\\mathcal M_1$ has dominant weight if $|\\mathcal W(Z)|=W_*:=\\max_{Z'\\in\\mathcal M_1}|\\mathcal W(Z')|$ (implicitly the maximum is assumed to exist). Let $\\mathcal M_2$ be the set of dominant $Z$. (d) $B$ is of simple type if for every $Z\\in\\mathcal M_2$ the $2m\\times 2m$ matrix\n$$R(Z)=\\begin{bmatrix} I_m+\\tfrac12J_m & T(Z)-\\tfrac12J_m\\\\ T(Z)^T-\\tfrac12J_m & I_m+\\tfrac12J_m\\end{bmatrix}$$\n($J_m$ is the all-ones matrix) is strictly accretive, meaning its numerical range lies in $\\{\\operatorname{Re}>0\\}$.\n\nConjecture. If $B$ is of simple type, then as $n\\to\\infty$\n$$\\frac{\\operatorname{perm}(A^{(m,n)})}{(mn)!}=\\sum_{Z\\in\\mathcal M_2}\\frac{\\sqrt2\\,m^{-mn}\\,\\mathcal W(Z)^n}{\\prod_{k=1}^{2m}\\sqrt{\\lambda_k(Z)}}+o\\!\\left(m^{-mn}W_*^n\\right),$$\nwhere $\\lambda_k(Z)$ are the eigenvalues of $R(Z)$ (all in the open right half-plane) and the square roots are principal. Note that $\\det R(Z)=2\\det(I+J-TT^T)$.\n\nAmbiguities, stated explicitly:\n- The text does not say whether $B$ must have nonzero entries.\n- It is not said that $\\mathcal M_1$ and $\\mathcal M_2$ are finite, or that the maximum $W_*$ is attained.\n- The text does not specify which choice of principal square roots is meant when several eigenvalues give a product whose branch matters, beyond taking each root principal.\n- The conjecture implicitly assumes that every critical point of maximal modulus contributes to the Cauchy integral. This may fail for complex $B$ because of Stokes phenomena."
+},
+{
+"id": "2605.24571-01",
+"arxiv": "2605.24571",
+"date": "2026-05-23",
+"subject": "math.CO",
+"paper": "$t$-tone edge coloring of graphs",
+"label": "c1",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. For edges $e,f\\in E(G)$ define their distance $d(e,f)$ as the distance between $e$ and $f$ in the line graph $L(G)$ (so distinct edges sharing an endpoint are at distance 1; equivalently $d(e,f)=1+\\min\\{d_G(x,y): x\\in e, y\\in f\\}$ for $e\\neq f$). A $2$-tone edge $k$-coloring of $G$ is a map $f$ assigning to each edge $e$ a 2-element subset $f(e)\\subseteq\\{1,\\dots,k\\}$ such that for any two distinct edges $e,e'$ at distance $d$, $|f(e)\\cap f(e')|<d$. Concretely: adjacent edges get disjoint label pairs, edges at distance 2 share at most one color, edges at distance $\\ge 3$ are unconstrained. (Equivalently, this is a 2-tone vertex coloring of $L(G)$.) The $2$-tone chromatic index $\\tau'_2(G)$ is the least $k$ for which such a coloring exists.\n\nConjecture: every cubic (3-regular) graph $G$ satisfies $\\tau'_2(G)\\le 9$. The bound is attained by $K_4$ ($\\tau'_2(K_4)=9$). (The paper says \"cubic graph\"; we read it as simple graphs, not necessarily connected — connectivity is irrelevant since components are colored independently. The paper's definition of edge distance is not shown in the excerpt; the line-graph distance is the natural reading and matches the vertex analogue.)"
+},
+{
+"id": "2605.24571-02",
+"arxiv": "2605.24571",
+"date": "2026-05-23",
+"subject": "math.CO",
+"paper": "$t$-tone edge coloring of graphs",
+"label": "c2",
+"posed_by": null,
+"statement": "Let $G$ be a finite simple graph. For edges $e,f\\in E(G)$, let $d(e,f)$ be the distance between $e$ and $f$ in the line graph $L(G)$. (So $d(e,f)=1$ iff $e,f$ share an endpoint, and $d(e,f)=2$ iff they are disjoint but joined by an edge.) A $2$-tone edge $k$-coloring of $G$ is a map $f$ assigning to each edge $e$ a $2$-element subset $f(e)\\subseteq\\{1,\\dots,k\\}$ such that for all distinct edges $e,e'$ at distance $d=d(e,e')$, $|f(e)\\cap f(e')|<d$. Equivalently: adjacent (incident) edges receive disjoint sets, and edges at distance $2$ share at most one color; edges at distance $\\ge3$ are unconstrained. The $2$-tone chromatic index $\\tau'_2(G)$ is the least $k$ admitting such a coloring.\nConjecture: if $G$ is a cubic (3-regular) simple graph containing no subgraph isomorphic to $K_4$ (for a cubic graph this is equivalent to $G$ having no connected component equal to $K_4$), then $\\tau'_2(G)\\le 8$.\nRemarks: the source does not formally define edge distance in the excerpt; the line-graph reading is the one consistent with $\\tau'_2(K_4)=9$ and with the proof language (\"intermediate vertices\"). The bound is sharp: the paper states $\\tau'_2(K_4-e)=8$ (presumably meaning some cubic graph containing $K_4-e$ attains 8). It is unclear whether \"cubic graph\" allows disconnected graphs; this is immaterial since $\\tau'_2$ of a disjoint union is the max over components."
+},
+{
+"id": "2605.22673-02",
+"arxiv": "2605.22673",
+"date": "2026-05-21",
+"subject": "math.CO",
+"paper": "Ehrhart positivity for lattice path matroids",
+"label": null,
+"posed_by": null,
+"statement": "Let $\\mathsf{M}$ be a matroid on the finite ground set $E=[n]$ with set of bases $\\mathcal{B}$. Its base polytope is $\\mathscr{P}(\\mathsf{M})=\\operatorname{conv}\\{e_B : B\\in\\mathcal{B}\\}\\subset\\mathbb{R}^n$, where $e_B=\\sum_{i\\in B}e_i$. Its Ehrhart polynomial $\\operatorname{ehr}(\\mathscr{P}(\\mathsf{M}),t)$ is the unique polynomial with $\\operatorname{ehr}(\\mathscr{P}(\\mathsf{M}),t)=\\#\\big(t\\,\\mathscr{P}(\\mathsf{M})\\cap\\mathbb{Z}^n\\big)$ for all integers $t\\ge 0$. $\\mathsf{M}$ is called Ehrhart positive if every coefficient of this polynomial is $\\ge 0$.\n\nA matroid is series-parallel if it is connected and has no minor isomorphic to $\\mathsf{U}_{2,4}$ or to $\\mathsf{M}(K_4)$. Equivalently, it is $\\mathsf{U}_{0,1}$, $\\mathsf{U}_{1,1}$, or the cycle matroid of a $2$-connected graph with at least two edges and no $K_4$ minor.\n\nA series-parallel subdivision of $\\mathscr{P}(\\mathsf{M})$ is a polyhedral subdivision (a polytopal complex whose union is $\\mathscr{P}(\\mathsf{M})$) such that every maximal cell is the base polytope $\\mathscr{P}(\\mathsf{N})$ of a series-parallel matroid $\\mathsf{N}$ on $E$. The trivial subdivision $\\{\\mathscr{P}(\\mathsf{M})\\}$ is allowed. Every face of a cell is then automatically a matroid base polytope, namely that of a direct sum of series-parallel matroids. When $\\mathsf{M}$ is connected, the maximal cells have dimension $n-1$, so the corresponding matroids are automatically connected.\n\nConjecture. Let $\\mathsf{M}$ be a connected matroid whose base polytope $\\mathscr{P}(\\mathsf{M})$ admits a series-parallel subdivision. Then $\\mathsf{M}$ is Ehrhart positive, i.e. all coefficients of $\\operatorname{ehr}(\\mathscr{P}(\\mathsf{M}),t)$ are nonnegative.\n\nRemarks (not part of the statement). (i) Taking the trivial subdivision, the conjecture implies that every series-parallel matroid is Ehrhart positive. According to the source, this case is not covered by the paper's main theorem. (ii) According to the source, the conjecture implies the paper's conjecture that positroids are Ehrhart positive. It also implies Ehrhart positivity of transversal and cotransversal matroids and, via closure of the class under minors and duality, of all gammoids."
+},
+{
+"id": "2605.17782-01",
+"arxiv": "2605.17782",
+"date": "2026-05-18",
+"subject": "math.CO",
+"paper": "On the Failure of the Upper Bound in the Refined BMV Conjecture and a Pinching Correction",
+"label": "conj:pinching",
+"posed_by": "Pinching refinement",
+"statement": "Let $A,B$ be $d\\times d$ complex positive semidefinite matrices (any $d\\ge1$). For integers $n,m\\ge0$ let $\\mathcal W_{n,m}$ be the set of all $\\binom{n+m}{n}$ words in two letters with exactly $n$ letters $A$ and $m$ letters $B$, and define the normalized word average\n$$\\mathcal A_{n,m}(A,B)=\\binom{n+m}{n}^{-1}\\sum_{W\\in\\mathcal W_{n,m}}\\operatorname{Tr}W(A,B),$$\nso that $\\binom{n+m}{n}\\mathcal A_{n,m}(A,B)$ is the coefficient of $t^m$ in $\\operatorname{Tr}(A+tB)^{n+m}$. Let $A=\\sum_k \\lambda_k P_k$ be the spectral decomposition of $A$ (distinct eigenvalues $\\lambda_k$, spectral projections $P_k$) and define the pinching $E_A(B)=\\sum_k P_kBP_k$ (when $A$ has simple spectrum, this is the diagonal part of $B$ in an eigenbasis of $A$). Conjecture: for all $n,m\\ge0$,\n$$\\mathcal A_{n,m}(A,B)\\ \\ge\\ \\mathcal A_{n,m}(A,E_A(B))=\\operatorname{Tr}\\big(A^nE_A(B)^m\\big).$$\nEquivalently: every coefficient of the polynomial $t\\mapsto \\operatorname{Tr}(A+tB)^{p}-\\operatorname{Tr}(A+tE_A(B))^{p}$ is nonnegative, for every $p\\ge0$. (Remarks: the inequality evaluated at each fixed $t\\ge0$ holds by the pinching/convexity inequality; the conjecture is the coefficientwise strengthening. The paper proves the cases $m\\le2$; $m=0,1$ are trivial and $n=0$ and $n=1$ follow from pinching/Jensen. The paper does not specify the convention for $E_A$ when $A$ has repeated eigenvalues; the natural block pinching by spectral projections is assumed.)"
+},
+{
+"id": "2605.10276-01",
+"arxiv": "2605.10276",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Principal specializations of Grothendieck polynomials",
+"label": "conj:Gao",
+"posed_by": null,
+"statement": "For $w\\in S_n$ let $\\mathfrak S_w(x_1,\\dots,x_n)$ be the Schubert polynomial of $w$, and let $\\Upsilon_w:=\\mathfrak S_w(1,1,\\dots,1)$ be its principal specialization. By Macdonald's identity this equals $\\Upsilon_w=\\frac{1}{\\ell!}\\sum_{(a_1,\\dots,a_\\ell)\\in\\mathrm{Red}(w)}a_1\\cdots a_\\ell$, where $\\ell=\\ell(w)$ is the length of $w$ and the sum runs over the reduced words of $w$. (The excerpt cuts off the start of this formula; we assume the standard normalization $\\Upsilon_w=\\mathfrak S_w(1^n)$, i.e. the factor $1/\\ell!$. Note that $\\Upsilon_w$ is stable under $S_n\\hookrightarrow S_{n+1}$.) Set $S_0=\\{\\emptyset\\}$ and $\\Upsilon_\\emptyset=1$.\nFor permutations $v\\in S_m$ and $w\\in S_n$, let $p_v(w)$ be the number of index sets $i_1<\\dots<i_m$ such that $w(i_1)\\cdots w(i_m)$ has the same relative order as $v$. By convention $p_\\emptyset(w)=1$.\nDefine $c_w$ recursively by $c_\\emptyset=1$ and, for $n\\ge1$, $c_w=\\Upsilon_w-\\sum_{m<n}\\sum_{v\\in S_m}c_v\\,p_v(w)$. Equivalently, $c_w=\\sum_{\\emptyset\\le u\\le w}(-1)^{|w|-|u|}\\Upsilon_{\\mathrm{perm}(u)}$, where the sum runs over all subwords $u$ of the one-line word of $w$ (all $2^n$ position subsets) and $\\mathrm{perm}(u)$ is the standardization of $u$.\nConjecture (Gao; observed independently by Gaetz): $c_w\\ge0$ for every permutation $w$. Equivalently, $\\Upsilon_w=\\sum_v c_v\\,p_v(w)$ with all $c_v\\in\\mathbb Z_{\\ge0}$."
+},
+{
+"id": "2605.10276-02",
+"arxiv": "2605.10276",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Principal specializations of Grothendieck polynomials",
+"label": "conj:mes",
+"posed_by": null,
+"statement": "Let $S_n$ be the set of permutations of $\\{1,\\dots,n\\}$ (with $S_0=\\{\\emptyset\\}$), written in one-line notation. For $w\\in S_n$ let $\\mathfrak S_w(x_1,\\dots,x_n)$ be the Schubert polynomial of Lascoux–Schützenberger, defined by $\\mathfrak S_{w_0}=x_1^{n-1}x_2^{n-2}\\cdots x_{n-1}$ for $w_0=n\\,n{-}1\\cdots 1$, and $\\mathfrak S_{ws_i}=\\partial_i\\mathfrak S_w$ whenever $w(i)>w(i+1)$, where $\\partial_i f=(f-s_if)/(x_i-x_{i+1})$. Define the principal specialization $\\Upsilon_w:=\\mathfrak S_w(1,1,\\dots,1)$ (the number of reduced pipe dreams of $w$), with $\\Upsilon_\\emptyset=1$. (This definition of $\\Upsilon_w$ is the standard one from the cited literature (Gao; Mészáros–Tanjaya); it is not spelled out in the excerpt itself.)\n\nFor words $u,v$ of distinct positive integers, write $u\\le v$ if $u$ is a subword of $v$ (not necessarily consecutive), with $\\emptyset\\le v$ for all $v$. Let $\\mathrm{perm}(v)$ be the permutation with the same relative order as $v$ (e.g. $\\mathrm{perm}(2574)=1342$), and let $|v|$ be the length of $v$.\n\nConjecture (Mészáros–Tanjaya). For every permutation $w$ and every subword $u\\le w$ (including $u=\\emptyset$),\n$$\\sum_{u\\le v\\le w}(-1)^{|w|-|v|}\\,\\Upsilon_{\\mathrm{perm}(v)}\\;\\ge\\;0,$$\nwhere the sum is over subwords $v$ of $w$ that contain $u$ as a subword (equivalently, over subsets of positions of $w$ that contain the positions of $u$).\n\nFor $u=\\emptyset$ this is Gao's conjecture $c_w\\ge 0$, where $c_\\emptyset=1$ and $c_w$ is defined recursively by $\\Upsilon_w=\\sum_{v} c_v\\,p_v(w)$ (the sum over all permutations $v\\in S_m$, $0\\le m\\le n$), and $p_v(w)$ is the number of occurrences of the pattern $v$ in $w$ (with $p_\\emptyset(w)=1$). Known case (per the source): Mészáros–Tanjaya proved the conjecture when $w$ avoids both $1423$ and $1432$."
+},
+{
+"id": "2605.10276-03",
+"arxiv": "2605.10276",
+"date": "2026-05-11",
+"subject": "math.CO",
+"paper": "Principal specializations of Grothendieck polynomials",
+"label": "Conj:Hugn",
+"posed_by": null,
+"statement": "**Grothendieck polynomials.** For $w\\in S_n$, the $\\beta$-Grothendieck polynomial $\\mathfrak G^{(\\beta)}_w(x_1,\\dots,x_n)\\in\\mathbb Z[\\beta][x]$ is defined by $\\mathfrak G^{(\\beta)}_{w_0}=x_1^{n-1}x_2^{n-2}\\cdots x_{n-1}$ for the longest element $w_0$. If $\\ell(ws_i)<\\ell(w)$, then $\\mathfrak G^{(\\beta)}_{ws_i}=\\pi_i\\mathfrak G^{(\\beta)}_w$, where $\\pi_i f=\\partial_i\\big((1+\\beta x_{i+1})f\\big)$ and $\\partial_i f=(f-s_if)/(x_i-x_{i+1})$. With this sign convention the polynomial is stable under the embedding $S_n\\hookrightarrow S_{n+1}$. Its coefficients lie in $\\mathbb Z_{\\ge0}[\\beta]$, and $\\mathfrak G^{(0)}_w$ is the Schubert polynomial $\\mathfrak S_w$. Equivalently, $\\mathfrak G^{(\\beta)}_w=\\sum_P\\beta^{|P|-\\ell(w)}x^{\\mathrm{wt}(P)}$, where $P$ ranges over the (not necessarily reduced) pipe dreams of $w$ whose Demazure product is $w$.\n\n**Principal specialization.** Define $\\Upsilon_w(\\beta):=\\mathfrak G^{(\\beta)}_w(1,1,\\dots,1)\\in\\mathbb Z_{\\ge0}[\\beta]$. In particular $\\Upsilon_{\\mathrm{id}}=1$, and by convention $\\Upsilon_\\emptyset=1$ for the empty permutation.\n\n**Patterns.** Write $w=w_1\\cdots w_n$ as a word. A subword $v$ of $w$ is a choice of a set of positions $i_1<\\dots<i_m$, $0\\le m\\le n$; the notation $u\\le v\\le w$ means containment of position sets. $\\mathrm{perm}(v)\\in S_m$ is the standardization of $v$, and $|v|=m$. For $v\\in S_m$, $p_v(w)$ is the number of subwords of $w$ whose standardization is $v$. This is the number of occurrences of the pattern $v$; note that $p_\\emptyset(w)=1$.\n\n**Coefficients.** Define $c_v(\\beta)$ recursively by $c_\\emptyset=1$ and, for $w\\in S_n$ with $n\\ge1$,\n$$c_w(\\beta)=\\Upsilon_w(\\beta)-\\sum_{m=0}^{n-1}\\sum_{v\\in S_m}c_v(\\beta)\\,p_v(w).$$\nEquivalently, by inclusion–exclusion,\n$$c_w(\\beta)=\\sum_{\\emptyset\\le v\\le w}(-1)^{|w|-|v|}\\,\\Upsilon_{\\mathrm{perm}(v)}(\\beta),$$\nwhere the sum runs over all subwords (sets of positions) $v$ of $w$.\n\n**Conjecture (Dennin).** For every permutation $w$, $c_w(\\beta)\\in\\mathbb Z_{\\ge0}[\\beta]$. Equivalently, $\\Upsilon_w(\\beta)=\\sum_v c_v(\\beta)\\,p_v(w)$ with all $c_v(\\beta)$ having nonnegative integer coefficients.\n\nAt $\\beta=0$ this is the Gao conjecture (also observed by Gaetz) on the principal specialization of Schubert polynomials. Known cases:\n- Dennin: $w$ avoiding both $1243$ and $2143$.\n- This paper: $w$ avoiding $1423$, and $w$ avoiding $1342$.\n\nThe general case remains open."
+},
+{
+"id": "2605.09475-01",
+"arxiv": "2605.09475",
+"date": "2026-05-10",
+"subject": "math.CO",
+"paper": "On $4$-perfect-matching covers of cubic graphs with two adjacent odd circuits in a $2$-factor",
+"label": null,
+"posed_by": null,
+"statement": "All graphs are finite cubic (3-regular) graphs. The \\emph{perfect matching index} $\\tau(G)$ of a bridgeless cubic graph $G$ is the minimum number of perfect matchings of $G$ whose union is $E(G)$. (It exists by Petersen/Schönberger: every edge lies in some perfect matching. $\\tau(G)=3$ iff $G$ is 3-edge-colourable.) A cubic graph is \\emph{nontrivial} if it is cyclically $4$-edge-connected and has girth at least $5$. A cubic graph $G$ is a \\emph{strong snark} if for every edge $e\\in E(G)$, the graph obtained from $G-e$ by suppressing the two resulting degree-2 vertices (so the result is homeomorphic to a cubic graph, possibly with parallel edges) has no proper $3$-edge-colouring.\n\\textbf{Conjecture} (Karabáš, Máčajová, Nedela, Škoviera). Let $G$ be a nontrivial cubic graph with $\\tau(G)>4$, $G\\neq$ the Petersen graph. Then $G$ is a strong snark.\nEquivalently: if $G$ is nontrivial, not Petersen, and has an edge $e$ such that $G-e$ (with degree-2 vertices suppressed) is 3-edge-colourable, then $G$ can be covered by $4$ perfect matchings. (Note: the 'nontrivial' convention is the one stated in the paper's context; the source does not spell out the treatment of multigraphs after suppression, which is standard.)"
+}
+]

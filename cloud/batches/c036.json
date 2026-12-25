@@ -1,0 +1,355 @@
+[
+{
+"id": "2603.29973-26",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-09",
+"statement": "For real $x>0$ define\n$$f_2(x)=\\frac{\\bigl(\\zeta(2)-\\sum_{n=0}^\\infty (x+n)^{-2}\\bigr)\\,\\Gamma(x)^2}{2x\\,\\Gamma(2x)} = \\frac{(\\zeta(2)-\\psi'(x))\\,\\Gamma(x)^2}{2x\\,\\Gamma(2x)},$$\nso that $f_2(k)=H^{(2)}_{k-1}/(k^2\\binom{2k}{k})$ for positive integers $k$, where $H^{(2)}_{m}=\\sum_{j=1}^m j^{-2}$. Here $f_2^{(j)}$ is the $j$-th derivative in $x$. Conjecture (Z.-W. Sun): the following hold.\n$$\\sum_{k\\ge1} f_2'(k)=\\tfrac{29}{27}\\zeta(5),$$\n$$\\sum_{k\\ge1} f_2''(k)=-\\tfrac{4115}{648}\\zeta(6)-\\tfrac83\\zeta(3)^2,$$\n$$\\sum_{k\\ge1} f_2'''(k)=24\\zeta(3)\\zeta(4)+\\tfrac1{18}\\bigl(1069\\zeta(7)-116\\zeta(2)\\zeta(5)\\bigr),$$\n$$\\sum_{k\\ge1} f_2^{(4)}(k)=-\\tfrac{359939}{648}\\zeta(8)-128\\zeta(3)\\zeta(5)+32\\zeta(2)\\zeta(3)^2+\\tfrac{224}{9}\\zeta(5,3),$$\n$$\\sum_{k\\ge1} f_2^{(5)}(k)=\\tfrac{459385}{81}\\zeta(9)-\\tfrac{10690}{9}\\zeta(2)\\zeta(7)-\\tfrac{640}{3}\\zeta(3)^3+1990\\zeta(4)\\zeta(5)-40\\zeta(3)\\zeta(6).$$\nConvention (not stated in this excerpt, assumed from Sun's usual usage): $\\zeta(5,3)=\\sum_{m>n\\ge1} m^{-5}n^{-3}$. All series converge geometrically (ratio about $1/4$). Context: $\\sum_{k\\ge1}f_2(k)=\\pi^4/1944$ is known.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-28",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-03-05",
+"statement": "For real $x>1/2$ define\n$$f_4(x)=\\frac{e^{\\pi i x}\\,(28x^2-18x+3)\\,\\Gamma(x)^3}{3x^2(2x-1)^3\\,\\Gamma(3x)},$$\nwhere $e^{\\pi i x}=\\cos(\\pi x)+i\\sin(\\pi x)$ and $f_4$ extends analytically to a neighbourhood of $[1,\\infty)$. Let $\\zeta$ be the Riemann zeta function and $\\zeta(5,3)=\\sum_{m>n\\ge1} m^{-5}n^{-3}$. Conjecture (Z.-W. Sun, 2026-03-05):\n(1) $\\sum_{k\\ge1} f_4'(k)=20\\zeta(5)-i\\pi^5/45$;\n(2) $\\sum_{k\\ge1} f_4''(k)=198\\zeta(6)-40i\\pi\\zeta(5)$;\n(3) $\\sum_{k\\ge1} f_4'''(k)=36(91\\zeta(7)-20\\zeta(2)\\zeta(5))-\\tfrac{212}{315}\\pi^7 i$;\n(4) $\\sum_{k\\ge1} f_4^{(4)}(k)=16\\pi i(819\\zeta(7)-20\\pi^2\\zeta(5))-96(243\\zeta(8)+8\\zeta(5,3))$;\n(5) $\\sum_{k\\ge1} f_4^{(5)}(k)=4320(208\\zeta(9)-91\\zeta(2)\\zeta(7)+10\\zeta(4)\\zeta(5))-\\pi i(665\\zeta(8)+16\\zeta(5,3))$.\nKnown (Au 2026): $\\sum_{k\\ge1} f_4(k)=\\sum_{k\\ge1}\\frac{(-1)^k(28k^2-18k+3)}{(2k-1)^3k^4\\binom{2k}{k}\\binom{3k}{k}}=-\\pi^4/45$.\n\nConsistency remark (from triage): write $f_4(x)=e^{\\pi i x}g(x)$ with $g$ real-valued, and set $G_m=\\sum_k g^{(m)}(k)$. Then $\\sum_k f_4^{(m)}(k)=\\sum_j\\binom{m}{j}(i\\pi)^{m-j}G_j$, so the imaginary parts are determined by the real parts of lower orders. With $G_0=-\\pi^4/45$, (1) gives $G_1=20\\zeta(5)$, which forces $\\operatorname{Im}\\sum f_4''(k)=2\\pi G_1=+40\\pi\\zeta(5)$, contradicting the $-40\\pi\\zeta(5)$ in (2). Likewise (2)'s real part forces $\\operatorname{Im}\\sum f_4'''(k)=\\tfrac{184}{315}\\pi^7$, not $-\\tfrac{212}{315}\\pi^7$. So as literally written, the statement is internally inconsistent: most likely the real parts, or the sign convention of $e^{\\pi i x}$, contain a sign typo. The intended reading is ambiguous.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-29",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "5'",
+"posed_by": "2026-03-07",
+"statement": "For real $x>0$, $x\\neq 1/2$, define the complex-valued function\n$$f_5(x)=\\frac{e^{\\pi i x}\\,S(x)\\,\\Gamma(x)^3}{3x^3(2x-1)^4\\,\\Gamma(3x)},\\qquad S(x)=560x^4-640x^3+480x^2-136x+17,$$\nwhere $e^{\\pi i x}=\\cos(\\pi x)+i\\sin(\\pi x)$. Derivatives $f_5^{(m)}$ are taken with respect to the real variable $x$ and evaluated at positive integers $k$. Let $\\zeta$ be the Riemann zeta function and $\\zeta(5,3)=\\sum_{m>n\\ge1}\\frac{1}{m^5n^3}$ the double zeta value. (At $x=k$, $f_5(k)=\\frac{(-1)^kS(k)}{k^5(2k-1)^4\\binom{2k}{k}\\binom{3k}{k}}$, and it is known (Au) that $\\sum_{k\\ge1}f_5(k)=180\\zeta(5)-\\frac{56}{3}\\pi^2\\zeta(3)$.) Conjecture (Z.-W. Sun, 2026-03-07):\n(1) $\\sum_{k\\ge1} f_5'(k)=392\\zeta(3)^2-190\\zeta(6)+4\\pi i\\left(45\\zeta(5)-\\tfrac{14}{3}\\pi^2\\zeta(3)\\right)$;\n(2) $\\sum_{k\\ge1} f_5''(k)=240(16\\zeta(7)-9\\zeta(2)\\zeta(5)-14\\zeta(3)\\zeta(4))+4\\pi i(196\\zeta(3)^2-95\\zeta(6))$;\n(3) $\\sum_{k\\ge1} f_5'''(k)=\\tfrac{18}{5}(1711\\zeta(8)+17360\\zeta(3)\\zeta(5)+2992\\zeta(5,3)-3920\\zeta(2)\\zeta(3)^2)+480\\pi i(24\\zeta(7)-9\\zeta(2)\\zeta(5)-28\\zeta(3)\\zeta(4))$;\n(4) $\\frac{1}{64}\\sum_{k\\ge1} f_5^{(4)}(k)=392\\zeta(3)^3-3695\\zeta(9)-4320\\zeta(2)\\zeta(7)-1575\\zeta(3)\\zeta(6)+1215\\zeta(4)\\zeta(5)+\\frac{\\pi i}{40}(5899\\zeta(8)-23520\\zeta(2)\\zeta(3)^2+156240\\zeta(3)\\zeta(5)+26928\\zeta(5,3))$;\n(5) $\\frac{1}{320\\pi}\\sum_{k\\ge1}\\mathrm{Im}\\,f_5^{(5)}(k)=392\\zeta(3)^3-3695\\zeta(9)-2880\\zeta(2)\\zeta(7)-4662\\zeta(3)\\zeta(6)$.\nAll series converge geometrically (terms are $O(k^{c}27^{-k})$ up to log factors). Note: the source paper elsewhere contains evident typos (e.g. '$f_4^{(5)}$' inside the $f_3$ conjecture), so individual coefficients here could contain transcription errors; the statement is taken literally as written.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-30",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": "f6'",
+"posed_by": null,
+"statement": "For real $x>1/4$ define\n$$f_6(x)=\\frac{P(x)\\,\\Gamma(4x-1)\\,\\Gamma(x)^{16}}{256\\,\\Gamma(2x)^{10}},\\qquad P(x)=5460x^4-8341x^3+4864x^2-1280x+128,$$\nand let $f_6^{(m)}$ denote the $m$-th derivative with respect to the real variable $x$. (At positive integers $k$, $f_6(k)=\\frac{P(k)\\binom{4k}{2k}}{(4k-1)k^7\\binom{2k}{k}^8}$; D. Chen conjectured $\\sum_{k\\ge1}f_6(k)=\\pi^4/15=6\\zeta(4)$.) Conjecture (Z.-W. Sun): with $\\zeta$ the Riemann zeta function,\n$$\\sum_{k=1}^\\infty f_6'(k)=-48\\zeta(5),\\qquad \\sum_{k=1}^\\infty f_6''(k)=356\\zeta(6),$$\n$$\\sum_{k=1}^\\infty f_6'''(k)=288(4\\zeta(2)\\zeta(5)-15\\zeta(7)),\\qquad \\sum_{k=1}^\\infty f_6^{(4)}(k)=12512\\zeta(8),$$\n$$\\sum_{k=1}^\\infty f_6^{(5)}(k)=5760(60\\zeta(2)\\zeta(7)-48\\zeta(4)\\zeta(5)-49\\zeta(9)),$$\n$$\\sum_{k=1}^\\infty f_6^{(6)}(k)=1728(1440\\zeta(5)^2-1999\\zeta(10)),$$\n$$\\frac{1}{241920}\\sum_{k=1}^\\infty f_6^{(7)}(k)=885\\zeta(11)+196\\zeta(2)\\zeta(9)-720\\zeta(4)\\zeta(7)-336\\zeta(5)\\zeta(6).$$\nAll series converge geometrically (the summands decay roughly like $2^{-12k}$ times a power of $k$). The first identity is equivalent to\n$$\\sum_{k\\ge1}\\frac{\\big(P(k)(H_{4k-1}-5H_{2k-1}+4H_{k-1})+(4k-1)Q(k)/4-\\frac{3}{4k-1}\\big)\\binom{4k}{2k}}{(4k-1)k^7\\binom{2k}{k}^8}=-12\\zeta(5),\\quad Q(k)=4095k^2-3488k+780,$$\nwith $H_n$ the harmonic numbers.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-31",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/6$ define\n$$g_1(x)=\\frac{(10x-1)\\,\\Gamma(6x+1)}{(2x+1)\\,512^x\\,\\Gamma(x+1)\\,\\Gamma(2x+1)\\,\\Gamma(3x+1)},$$\na real-analytic function on $(-1/6,\\infty)$. At nonnegative integers $k$, $g_1(k)=\\frac{(10k-1)\\binom{6k}{3k}\\binom{3k}{k}}{(2k+1)512^k}$, and it is known (Sun's conjecture, proved by K. C. Au) that $\\sum_{k\\ge0} g_1(k)=0$. Let $g_1'$ and $g_1''$ be the first and second derivatives with respect to the real variable $x$, evaluated at $x=k$. Conjecture:\n$$\\sum_{k=0}^\\infty g_1'(k)=4\\sqrt2\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_1''(k)=-256\\,L_{-8}(2),$$\nwhere $L_{-8}(2)=\\sum_{n\\ge1}\\left(\\frac{-8}{n}\\right)n^{-2}$ and $\\left(\\frac{-8}{\\cdot}\\right)$ is the Kronecker symbol, i.e. the odd primitive character mod 8 with values $1,1,-1,-1$ at $n\\equiv1,3,5,7\\pmod 8$. Both series converge geometrically, since $\\binom{6k}{3k}\\binom{3k}{k}\\approx 432^k$ and $432<512$, with extra polylogarithmic factors from the derivatives of $\\log\\Gamma$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-32",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/6$ define\n$$g_2(x)=\\frac{(74x+7)\\,\\Gamma(6x+1)}{(2x+1)\\,4096^{x}\\,\\Gamma(3x+1)\\,\\Gamma(x+1)^3}.$$\nAt nonnegative integers, $g_2(k)=\\frac{(74k+7)\\binom{2k}{k}\\binom{3k}{k}\\binom{6k}{3k}}{(2k+1)4096^k}$, and it is known (Chu–Zhang, Example 60) that $\\sum_{k\\ge0}g_2(k)=8$. Derivatives are taken with respect to the real variable $x$ and evaluated at $x=k$; the terms decay geometrically (ratio $1728/4096$ times polynomial-in-$\\log$ factors), so all series converge absolutely.\n\nConjecture (Z.-W. Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_2'(k)=0,\\qquad \\sum_{k=0}^\\infty g_2''(k)=-48\\pi^2,\\qquad \\sum_{k=0}^\\infty g_2'''(k)=10752\\,\\zeta(3).$$\nEquivalently, if $F(a)=\\sum_{k\\ge0}g_2(k+a)$ for $a$ near $0$, then $F(a)=8-24\\pi^2a^2+1792\\zeta(3)a^3+O(a^4)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-33",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/3$ define\n$$g_3(x)=\\frac{(27x^2+18x+2)\\,\\Gamma(3x+1)^2}{(2x+1)\\,729^x\\,\\Gamma(x+1)^4\\,\\Gamma(2x+1)},$$\nso that for integers $k\\ge0$, $g_3(k)=\\frac{(27k^2+18k+2)\\binom{2k}{k}\\binom{3k}{k}^2}{(2k+1)729^k}$ (and it is known, [Chu–Zhang, Example 81], that $\\sum_{k\\ge0}g_3(k)=\\frac{9\\sqrt3}{2\\pi}$). Let $g_3',g_3'',g_3'''$ denote the derivatives of $g_3$ in $x$, evaluated at the integers $k$. Let $L_{-3}(2)=\\sum_{n\\ge1}\\left(\\frac{-3}{n}\\right)n^{-2}=1-\\frac1{2^2}+\\frac1{4^2}-\\frac1{5^2}+\\cdots$ (Dirichlet $L$-function of the nontrivial character mod 3, given by the Legendre symbol $(\\frac{-3}{n})$). Conjecture (Z.-W. Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_3'(k)=0,\\qquad \\sum_{k=0}^\\infty g_3''(k)=-12\\sqrt3\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_3'''(k)=1456\\,L_{-3}(2).$$\nEquivalently, if $F(a)=\\sum_{k\\ge0}g_3(k+a)$ (analytic near $a=0$), then $F'(0)=0$, $F''(0)=-12\\sqrt3\\pi$, $F'''(0)=1456L_{-3}(2)$. The series converge absolutely since $g_3(k)$ decays geometrically (ratio $4\\cdot27/729=4/27$) up to polynomial and $\\log k$ factors.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-34",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define\n$$g_4(x)=\\frac{(66x^2+37x+4)\\,\\Gamma(3x+1)\\,\\Gamma(4x+1)}{(2x+1)\\,729^{x}\\,\\Gamma(x+1)^3\\,\\Gamma(2x+1)^2}.$$\nThis is a real-analytic function on $(-1/4,\\infty)$. At nonnegative integers $x=k$ it equals $\\frac{(66k^2+37k+4)\\binom{3k}{k}^2\\binom{4k}{k}}{(2k+1)729^k}$, because $\\Gamma(3k+1)\\Gamma(4k+1)/(\\Gamma(k+1)^3\\Gamma(2k+1)^2)=\\binom{3k}{k}^2\\binom{4k}{k}$. Let $g_4^{(j)}$ be the $j$-th derivative with respect to the real variable $x$, evaluated at $x=k$. Let $L_{-3}(2)=\\sum_{n\\ge1}\\left(\\frac{n}{3}\\right)n^{-2}=1-\\frac1{2^2}+\\frac1{4^2}-\\frac1{5^2}+\\cdots$, where $\\left(\\frac{\\cdot}{3}\\right)$ is the Legendre symbol mod 3. The conjecture is that\n$$\\sum_{k=0}^\\infty g_4'(k)=0,\\qquad \\sum_{k=0}^\\infty g_4''(k)=-18\\sqrt3\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_4'''(k)=2187\\,L_{-3}(2).$$\nThe series converge, since the terms behave like $k^{O(1)}(\\log k)^j(256/729)^k$. Known context: $\\sum_{k\\ge0}g_4(k)=\\frac{27\\sqrt3}{2\\pi}$ (conjectured by Sun, proved by K. C. Au). Equivalently, if $F(a)=\\sum_{k\\ge0}g_4(k+a)$, the claims are $F'(0)=0$, $F''(0)=-18\\sqrt3\\pi$ and $F'''(0)=2187L_{-3}(2)$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-35",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define the complex-valued function\n$$g_5(x)=\\frac{e^{\\pi i x}\\,(258x^2+167x+20)\\,\\Gamma(3x+1)\\,\\Gamma(4x+1)}{(2x+1)\\,729^{x}\\,\\Gamma(x+1)^3\\,\\Gamma(2x+1)^2},$$\nwhere $729^x=e^{x\\log 729}$ and $e^{\\pi i x}$ is the usual complex exponential. Note $g_5(k)=\\frac{(258k^2+167k+20)\\binom{3k}{k}^2\\binom{4k}{k}}{(2k+1)(-729)^k}$ for $k\\in\\mathbb N$, and $\\sum_{k\\ge0}g_5(k)=27\\sqrt3/\\pi$ (known, Chu–Zhang). Let $L_{-3}(2)=\\sum_{n\\ge1}\\left(\\frac{n}{3}\\right)n^{-2}$, where $\\left(\\frac{n}{3}\\right)$ is the Legendre symbol. Conjecture (Z.-W. Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_5'(k)=27\\sqrt3\\,i,\\qquad \\sum_{k=0}^\\infty g_5''(k)=-90\\sqrt3\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_5'''(k)=108\\left(81L_{-3}(2)-2\\sqrt3\\,\\pi^2 i\\right).$$\nHere $g_5^{(j)}(k)$ is the $j$-th real derivative of $g_5$ at the integer $k$. All series converge absolutely (geometric ratio $256\\cdot27/(4\\cdot729)\\cdot$… in modulus $|{-}6912/729\\cdot\\ldots|$; terms decay like $(256/729\\cdot 27/27)^k$ times polynomial factors in $k$ and $\\log$ factors).",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-36",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define\n$$g_6(x)=\\frac{(48x^2+32x+3)\\,\\Gamma(4x+1)^2}{(2x+1)\\,4096^x\\,\\Gamma(x+1)^2\\,\\Gamma(2x+1)^3},$$\nwhere $4096^x=e^{x\\log 4096}$. At nonnegative integers $k$, $g_6(k)=\\frac{(48k^2+32k+3)\\binom{2k}{k}\\binom{4k}{2k}^2}{(2k+1)4096^k}$, and it is known (Chu–Zhang, Example 82) that $\\sum_{k\\ge0}g_6(k)=8\\sqrt2/\\pi$. Let $g_6',g_6'',g_6'''$ be the derivatives in $x$ (expressible via digamma/polygamma functions). Conjecture:\n$$\\sum_{k=0}^\\infty g_6'(k)=0,\\qquad \\sum_{k=0}^\\infty g_6''(k)=-32\\sqrt2\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_6'''(k)=3072\\,L_{-8}(2),$$\nwhere $L_{-8}(2)=\\sum_{n\\ge1}\\left(\\frac{-8}{n}\\right)n^{-2}$, with $\\left(\\frac{-8}{n}\\right)$ the Kronecker symbol ($=1$ for $n\\equiv1,3\\pmod 8$, $=-1$ for $n\\equiv5,7\\pmod 8$, $0$ for even $n$). All series converge geometrically (terms are $O(k^{c}4^{-k})$).",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-37",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x$ in a neighbourhood of $[0,\\infty)$ define\n$$g_7(x)=\\frac{(296x^2+182x+15)\\,\\Gamma(4x+1)\\,\\Gamma(6x+1)}{(2x+1)\\,2^{14x}\\,\\Gamma(x+1)\\,\\Gamma(2x+1)^3\\,\\Gamma(3x+1)}.$$\nAt nonnegative integers $k$ this equals $\\frac{(296k^2+182k+15)\\binom{3k}{k}\\binom{4k}{2k}\\binom{6k}{3k}}{(2k+1)16384^k}$, and by Chu–Zhang (Example 59) $\\sum_{k\\ge0}g_7(k)=64/\\pi$. Let $g_7',g_7'',g_7'''$ be the derivatives with respect to the real variable $x$, evaluated at $x=k$. Conjecture (Z.-W. Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_7'(k)=0,\\qquad \\sum_{k=0}^\\infty g_7''(k)=-256\\pi,\\qquad \\sum_{k=0}^\\infty g_7'''(k)=24576\\,G,$$\nwhere $G=\\sum_{n\\ge0}(-1)^n/(2n+1)^2$ is Catalan's constant. (The source does not define $G$ here; Catalan's constant is the standard reading in Sun's papers. The source says \"for $x>-1/4$\", but $\\Gamma(6x+1)$ has a pole at $x=-1/6$. This does not affect the statement, which only uses values near nonnegative integers. All three series converge geometrically, since the ratio of consecutive terms tends to $27/64\\cdot$… more precisely $\\binom{3k}{k}\\binom{4k}{2k}\\binom{6k}{3k}\\sim C\\,(27/4\\cdot16\\cdot64)^k k^{-3/2}/\\ldots$, and $6912<16384$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-38",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define\n$$g_8(x)=\\frac{(88x^3+108x^2+36x+3)\\,\\Gamma(4x+1)^2}{(3x+1)(3x+2)\\,1024^x\\,\\Gamma(x+1)^3\\,\\Gamma(2x+1)\\,\\Gamma(3x+1)},$$\na real-analytic function on $(-1/4,\\infty)$. At nonnegative integers $x=k$, $g_8(k)=\\frac{(88k^3+108k^2+36k+3)\\binom{3k}{k}\\binom{4k}{k}^2}{(3k+1)(3k+2)1024^k}$, and it is known (Chu–Zhang, Example 110) that $\\sum_{k\\ge0}g_8(k)=8/\\pi$. Let $G=\\sum_{n\\ge0}(-1)^n/(2n+1)^2$ be Catalan's constant. Conjecture (Z.-W. Sun, 2026-04-10): with $g_8^{(j)}$ the $j$-th derivative in $x$,\n$$\\sum_{k=0}^\\infty g_8'(k)=0,\\qquad \\sum_{k=0}^\\infty g_8''(k)=-16\\pi,\\qquad \\sum_{k=0}^\\infty g_8'''(k)=1152\\,G.$$\n(The series converge geometrically, with ratio $\\approx 4^8/(27\\cdot 4\\cdot 1024)\\approx 0.593$, up to polynomial factors in $k$ and powers of $\\log k$.) Equivalently, if $F(x)=\\sum_{k\\ge0}g_8(k+x)$, the claim is $F'(0)=0$, $F''(0)=-16\\pi$, $F'''(0)=1152G$.",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-39",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define\n$$g_9(x)=\\frac{(368x^3+400x^2+118x+9)\\,\\Gamma(4x+1)^2}{(3x+1)(3x+2)\\,4096^x\\,\\Gamma(x+1)^3\\,\\Gamma(2x+1)\\,\\Gamma(3x+1)},$$\na real-analytic function on $(-1/4,\\infty)$. For integers $k\\ge0$ we have $g_9(k)=\\frac{(368k^3+400k^2+118k+9)\\binom{3k}{k}\\binom{4k}{k}^2}{(3k+1)(3k+2)4096^k}$, and it is known (Chu–Zhang, Example 106) that $\\sum_{k\\ge0}g_9(k)=16/\\pi$.\n\nConjecture (Z.-W. Sun, 2026-04-10): with derivatives taken with respect to $x$ and evaluated at integers $k$,\n$$\\sum_{k=0}^\\infty g_9'(k)=0,\\qquad \\sum_{k=0}^\\infty g_9''(k)=-64\\pi,\\qquad \\sum_{k=0}^\\infty g_9'''(k)=4608\\,G,$$\nwhere $G=\\sum_{n\\ge0}(-1)^n/(2n+1)^2$ is Catalan's constant. Equivalently, the Taylor expansion at $x=0$ of $S(x)=\\sum_{k\\ge0}g_9(k+x)$ is $S(x)=\\frac{16}{\\pi}+0\\cdot x-32\\pi x^2+768G\\,x^3+O(x^4)$. (The series converge absolutely, since $g_9^{(j)}(k)$ decays geometrically like $k^{c}(\\log k)^j(27/64)^k$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-40",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/4$ define\n$$g_{10}(x)=\\frac{e^{\\pi i x}\\,(896x^3+992x^2+296x+21)\\,\\Gamma(4x+1)^2}{(3x+1)(3x+2)\\,2^{14x}\\,\\Gamma(x+1)^3\\,\\Gamma(2x+1)\\,\\Gamma(3x+1)},$$\na complex-valued real-analytic function (with $e^{\\pi i x}=\\cos\\pi x+i\\sin\\pi x$ and $2^{14x}=e^{14x\\log 2}$). At nonnegative integers, $g_{10}(k)=\\frac{(896k^3+992k^2+296k+21)\\binom{3k}{k}\\binom{4k}{k}^2}{(3k+1)(3k+2)(-2^{14})^k}$, and $\\sum_{k\\ge0}g_{10}(k)=32/\\pi$ is known (Chu–Zhang, Example 97). Let $G=\\sum_{n\\ge0}(-1)^n/(2n+1)^2$ be Catalan's constant. Conjecture: the series below converge and\n$$\\sum_{k=0}^\\infty g_{10}'(k)=32i,\\qquad \\sum_{k=0}^\\infty g_{10}''(k)=-256\\pi,\\qquad \\sum_{k=0}^\\infty g_{10}'''(k)=64\\,(288G-11\\pi^2 i),$$\nwhere $g^{(j)}$ denotes the $j$-th derivative with respect to the real variable $x$. (The terms decay geometrically like $(27\\cdot 256^2/(27\\cdot 2^{14}\\cdot\\ldots))$; ratio $|4^8/(27\\cdot 2^{14})|\\cdot 27=1/4$ times polynomial/log factors, so convergence is not an issue.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-41",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/6$ define\n$$g_{11}(x)=\\frac{(360x^3+612x^2+230x+15)\\,\\Gamma(6x+1)^2}{(3x+1)(3x+2)\\,2^{15x}\\,\\Gamma(x+1)\\Gamma(2x+1)\\Gamma(3x+1)^3}.$$\nFor integers $k\\ge0$, $g_{11}(k)=\\frac{(360k^3+612k^2+230k+15)\\binom{3k}{k}\\binom{6k}{3k}^2}{(3k+1)(3k+2)2^{15k}}$. Let $L_{-8}(2)=\\sum_{n\\ge1}\\left(\\frac{-8}{n}\\right)n^{-2}$, where $\\left(\\frac{-8}{n}\\right)$ is the Kronecker symbol ($=1$ for $n\\equiv1,3\\pmod 8$, $=-1$ for $n\\equiv5,7\\pmod 8$, $=0$ for even $n$). Conjecture (Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_{11}'(k)=0,\\qquad \\sum_{k=0}^\\infty g_{11}''(k)=-128\\sqrt2\\,\\pi,\\qquad \\sum_{k=0}^\\infty g_{11}'''(k)=18432\\,L_{-8}(2),$$\nwhere the derivatives are taken in the real variable $x$ and evaluated at $x=k$. (Context: the companion identity $\\sum_k g_{11}(k)=32\\sqrt2/\\pi$ was itself conjectured by Sun, (5.20) in an earlier paper; the text does not say it has been proved.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-42",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/6$ define\n$$g_{12}(x)=\\frac{e^{\\pi i x}\\,(28x^2+10x+1)\\,\\Gamma(2x+1)^6\\,\\Gamma(3x+1)}{(6x+1)\\,64^x\\,\\Gamma(x+1)^9\\,\\Gamma(6x+1)},$$\nwhere $e^{\\pi i x}=\\cos(\\pi x)+i\\sin(\\pi x)$ and $64^x=e^{x\\log 64}$. Derivatives are taken with respect to the real variable $x$. At integers $k\\ge0$ one has $g_{12}(k)=\\frac{(28k^2+10k+1)\\binom{2k}{k}^5}{(6k+1)(-64)^k\\binom{6k}{3k}\\binom{3k}{k}}$, and $\\sum_{k\\ge0}g_{12}(k)=3/\\pi$ (this was conjectured by Sun and later proved by Hou and Sun). Let $G=\\sum_{n\\ge0}(-1)^n/(2n+1)^2$ be Catalan's constant. The conjecture states:\n$$\\sum_{k=0}^\\infty g_{12}'(k)=3i,\\qquad \\sum_{k=0}^\\infty g_{12}''(k)=-12\\pi,$$\n$$\\sum_{k=0}^\\infty g_{12}'''(k)=288G-30\\pi^2 i,\\qquad \\sum_{k=0}^\\infty \\operatorname{Im}\\big(g_{12}^{(4)}(k)\\big)=1152\\pi G.$$\n(Equivalently, if $F(a)=\\sum_{k\\ge0}g_{12}(k+a)$ for small real $a$, the conjecture prescribes $F'(0),F''(0),F'''(0)$ and $\\operatorname{Im}F^{(4)}(0)$. All of these series converge geometrically, since the terms behave like $(27/64\\cdot 64/64\\ldots)$, i.e. they decay with ratio $|{-}2^{10}\\cdot 27/(64\\cdot 6^6/ (2^6))|<1$, up to polynomial factors in $k$.)",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2603.29973-43",
+"arxiv": "2603.29973",
+"date": "2026-03-31",
+"subject": "math.NT",
+"paper": "Various conjectural series identities",
+"label": null,
+"posed_by": "2026-04-10",
+"statement": "For real $x>-1/2$ define\n$$g_{13}(x)=\\frac{e^{\\pi i x}(20x^2+8x+1)\\,\\Gamma(2x+1)^5}{4096^x\\,\\Gamma(x+1)^{10}},$$\nso that $g_{13}(k)=\\frac{20k^2+8k+1}{(-4096)^k}\\binom{2k}{k}^5$ for $k\\in\\mathbb N$. Here $e^{\\pi i x}$ is the principal exponential, $4096^x=e^{x\\log 4096}$, and $g_{13}^{(j)}$ is the $j$-th derivative with respect to the real variable $x$, evaluated at integers $k\\ge 0$. Conjecture (Z.-W. Sun, 2026-04-10):\n$$\\sum_{k=0}^\\infty g_{13}''(k)=-16,\\qquad \\sum_{k=0}^\\infty g_{13}'''(k)=-32\\pi i,$$\n$$\\sum_{k=0}^\\infty g_{13}^{(4)}(k)=256\\pi^2,\\qquad \\sum_{k=0}^\\infty g_{13}^{(5)}(k)=64\\bigl(17\\pi^3 i-840\\,\\zeta(3)\\bigr).$$\n(Known: $\\sum_k g_{13}(k)=8/\\pi^2$ (Guillera) and $\\sum_k g_{13}'(k)=8i/\\pi$ (Sun's conjecture, proved by C. Wei).) Equivalently, $F(x):=\\sum_{k\\ge0} g_{13}(k+x)$ has Taylor expansion at $x=0$ $F(x)=\\frac{8}{\\pi^2}+\\frac{8i}{\\pi}x-8x^2-\\frac{16\\pi i}{3}x^3+\\frac{32\\pi^2}{3}x^4+\\frac{8(17\\pi^3 i-840\\zeta(3))}{15}x^5+O(x^6)$ (sums converge absolutely since terms decay like $(1/128)^k$ times polynomial·logs).",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 301090 (open, 2026-12-16): [batch] 2 files: Erdos1030.erdos_1030.R2.H1.R3, arxiv-2603.29973.R1.H3.R1",
+"lefttosolve2/open-math-agents PR 270092 (open, 2026-12-12): [batch] 1 files: arxiv-2603.29973.R1.H1.R1.H2",
+"google-deepmind/formal-conjectures issue 9889 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures issue 9880 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)",
+"google-deepmind/formal-conjectures PR 9890 (open, 2026-12-09): Add Sun harmonic number series (arXiv 2603.29973, Section 3)",
+"google-deepmind/formal-conjectures PR 9881 (open, 2026-12-09): Add Sun trinomial series for 1/pi (arXiv 2603.29973)"
+]
+},
+{
+"id": "2611.37453-02",
+"arxiv": "2611.37453",
+"date": "2026-11-27",
+"subject": "math.NT",
+"paper": "A Counterexample to Beurling's Conjecture",
+"label": "eq:revised",
+"posed_by": "Revised Beurling conjecture",
+"statement": "A Beurling generalized prime system $\\mathcal P$ is a nondecreasing (finite in each bounded range) sequence of real numbers $1<q_1\\le q_2\\le\\cdots\\to\\infty$ (generalized primes, repetitions allowed in general Beurling theory; in the paper's setting the system is a set of real numbers $>1$ such that distinct formal products give distinct values, as in the construction with $\\sqrt{r_k}$ — the precise convention should be checked in the source). The generalized integers are all finite products $q_{i_1}\\cdots q_{i_m}$ (including the empty product $1$), counted with multiplicity of formal products, and $N_{\\mathcal P}(x)$ is the number of generalized integers $\\le x$. Let $\\mathbb P$ be the set of ordinary primes. Revised Beurling conjecture: if $N_{\\mathcal P}(x)=x+o\\big((\\log x)^{\\log 2/\\log 3}\\big)$ as $x\\to\\infty$, then $\\mathcal P=\\mathbb P$. (Context: the paper shows Beurling's original conjecture, with $o(\\log x)$, is false, with a counterexample having error $O((\\log x)^{\\beta})$, $\\beta=\\log2/\\log(201/100)$, and, under Cramér's conjecture, nonclassical systems with error $O((\\log x)^{\\log2/\\log3})$ with arbitrarily small implied constant. The exact definition of 'generalized prime system' is not given in the excerpt: ambiguity.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 468 (open, 2026-12-24): Latest Papers - December 25, 2026",
+"tomato414941/truth-mines PR 1136 (merged, 2026-12-22): Foundation: identify the central Fourier algebra with normalized tensor fusion",
+"tomato414941/truth-mines PR 907 (merged, 2026-12-20): Bound Montgomery long averages between 0.936 and 1.293 from detector moments"
+]
+},
+{
+"id": "2611.33349-02",
+"arxiv": "2611.33349",
+"date": "2026-11-24",
+"subject": "math.NT",
+"paper": "Stark units and cyclotomic Iwasawa theory over complex cubic fields",
+"label": "conj:elliptic-gamma",
+"posed_by": null,
+"statement": "Setting (following Bergeron–Charollois–García, BCG, and the source paper; several definitions are only referenced, not given in the text provided, so they are flagged below). Let $k$ be a complex cubic field (one real place, one complex place) with complex embedding $x:k\\to\\mathbb C$. Let $\\mathfrak f$ be a nonzero integral ideal of $k$ such that $K:=k(\\mathfrak f)$ (the ray class field of $k$ modulo $\\mathfrak f$, per the paper's convention) is totally imaginary. Let $\\mathfrak a$ be an ideal of $k$ coprime to $6\\,\\mathrm N(\\mathfrak f)$ whose norm $\\mathrm N(\\mathfrak a)$ is an odd rational prime. Let $\\iota:K\\to\\mathbb C$ be an embedding extending $x$.\n\nFor an integral ideal $\\mathfrak b$ of $k$ coprime to $\\mathfrak f$ put $\\mathscr L=\\mathfrak f\\mathfrak b^{-1}$. For an admissible $h\\in k$ (admissibility, and the data $\\eta$, $\\alpha,\\beta,\\gamma$, $a(\\cdot),b(\\cdot)$, $\\tau_1,\\tau_2$, are defined in BCG Sections 2.1–2.2 and the paper; they are NOT reproduced in the provided text), define the representative set $\\mathcal D$ of $\\mathscr L/(\\mathbb Z\\alpha+\\mathbb Z\\beta+\\mathbb Z\\gamma)$ with $0\\le a(\\delta)<a(\\alpha)$, $0\\le b(\\delta)<b(\\beta)$, and $z_\\delta=x(h+\\delta-\\alpha)/x(\\gamma)$. Then\n$$\\Gamma_{\\mathfrak a,h}(\\mathscr L)=\\prod_{\\delta\\in\\mathcal D}\\frac{\\Gamma(z_\\delta,\\tau_1,\\tau_2)^{\\mathrm N(\\mathfrak a)}}{\\Gamma(\\mathrm N(\\mathfrak a)z_\\delta,\\mathrm N(\\mathfrak a)\\tau_1,\\mathrm N(\\mathfrak a)\\tau_2)},$$\nwhere $\\Gamma(z,\\tau_1,\\tau_2)$ is the elliptic gamma function. BCG show this is finite, nonzero, and independent of $\\alpha,\\beta,\\mathcal D$.\n\nConjecture (BCG, Section 2.3): there exist units $u'_{\\mathscr L,\\mathfrak a}\\in\\mathcal O_K^\\times$, indexed by $\\mathscr L=\\mathfrak f\\mathfrak b^{-1}$ ($\\mathfrak b$ integral, coprime to $\\mathfrak f$), such that:\n(i) $\\Gamma_{\\mathfrak a,h}(\\mathscr L)$ is independent of the admissible $h$ and equals $\\iota(u'_{\\mathscr L,\\mathfrak a})$ for every admissible $h$;\n(ii) $|u'_{\\mathscr L,\\mathfrak a}|_{w'}=1$ at every place $w'$ of $K$ above the real place of $k$;\n(iii) for every integral ideal $\\mathfrak c$ of $k$ coprime to $\\mathfrak f$, $\\sigma_{\\mathfrak c}(u'_{\\mathscr L,\\mathfrak a})=u'_{\\mathfrak c^{-1}\\mathscr L,\\mathfrak a}$, where $\\sigma_{\\mathfrak c}$ is the Artin symbol in $\\mathrm{Gal}(K/k)$.\n\nNote: the independence in (i) is proved in the paper (Prop. following the conjecture); the paper also applies its Stark unit constructions to this conjecture (partial results presumably under hypotheses). The remaining content is that the values are algebraic units in $K$ with the stated ",
+"note": "may use notation of the paper",
+"named_on_github": [
+"assaferan/Stark PR 21 (merged, 2026-12-16): Certify the numerical choices behind the table units; robustness fixes; renumber Zhang references",
+"assaferan/Stark PR 11 (merged, 2026-12-07): Elliptic gamma values and evidence for Proposition 5.7",
+"assaferan/Stark PR 10 (merged, 2026-12-07): Theorem B units and a table of Stark units over 28 complex cubic fields"
+]
+},
+{
+"id": "2611.31546-01",
+"arxiv": "2611.31546",
+"date": "2026-11-23",
+"subject": "math.NT",
+"paper": "Smale's Mean Values And Geometric Mean Values",
+"label": null,
+"posed_by": null,
+"statement": "Let $d\\ge 2$ and let $c_1,\\dots,c_{d-1}$ be nonzero complex numbers, not necessarily distinct. Equivalently, they are the critical points, listed with multiplicity, of the polynomial $P$ of degree $d$ with $P(0)=0$ and $P'(z)=\\prod_{j=1}^{d-1}(1-z/c_j)$. For each $1\\le i\\le d-1$ define\n$$f_i(z)=\\prod_{1\\le j\\le d-1,\\ j\\ne i}\\Big(1-\\frac{c_i}{c_j}z\\Big),\\qquad F_i(z)=\\int_0^z f_i(\\xi)\\,d\\xi = z+\\sum_{k=1}^{d-2}\\frac{(-1)^k}{k+1}\\sum_{\\substack{1\\le j_1<\\dots<j_k\\le d-1\\\\ j_s\\ne i}}\\frac{c_i}{c_{j_1}}\\cdots\\frac{c_i}{c_{j_k}}\\,z^{k+1}.$$\n(For context, Smale's quantity is $A_{i,P}=P(c_i)/c_i=G_i(1)$, where $G_i(z)=\\int_0^z F_i$.) The statement the authors propose to study is: for all such $c_1,\\dots,c_{d-1}$,\n$$\\min_{1\\le i\\le d-1}|F_i(1)|\\ \\le\\ 1+\\sum_{k=1}^{d-2}\\Big|\\frac{(-1)^k}{k+1}\\Big| \\;=\\;\\sum_{k=0}^{d-2}\\frac{1}{k+1}=H_{d-1}.$$",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 146438 (closed, 2026-11-30): arxiv-2611.31546",
+"lefttosolve2/open-math-agents PR 147986 (closed, 2026-11-30): arxiv-2611.31546"
+]
+}
+]

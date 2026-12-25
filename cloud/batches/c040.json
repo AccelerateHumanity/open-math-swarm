@@ -1,0 +1,316 @@
+[
+{
+"id": "2610.34300-02",
+"arxiv": "2610.34300",
+"date": "2026-10-25",
+"subject": "math.NT",
+"paper": "Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess",
+"label": null,
+"posed_by": null,
+"statement": "As $k\\to\\infty$, the ratios $N_B(k)/3^k$ behave like independent uniform\r\nrandom numbers in $(0,1)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree PR 2 (merged, 2026-12-09): feat(proof): disprove universal attainment in Finch's Remark 20",
+"the-omega-institute/trureturing issue 23615 (closed, 2026-10-29): Open problem (preregistration): refute Steven Finch’s Conjecture 23 capture/pre-period offset (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 23013 (closed, 2026-10-28): Open problem (preregistration): refute Steven Finch’s Remark 20 universal maximal zero-run attainment (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 25419 (open, 2026-11-01): Open problem (preregistration): prove Steven Finch’s Section 4 third primitive determinant question for every k ≥ 3 (arXiv:2607.07688v4)"
+]
+},
+{
+"id": "2610.34300-03",
+"arxiv": "2610.34300",
+"date": "2026-10-25",
+"subject": "math.NT",
+"paper": "Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess",
+"label": "conj:A",
+"posed_by": null,
+"statement": "$N_A(4m^2+3)=4$ for all $m\\ge0$, and $N_A(3^{2j+1})=4$ for all $j\\ge0$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree PR 2 (merged, 2026-12-09): feat(proof): disprove universal attainment in Finch's Remark 20",
+"the-omega-institute/trureturing issue 23615 (closed, 2026-10-29): Open problem (preregistration): refute Steven Finch’s Conjecture 23 capture/pre-period offset (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 23013 (closed, 2026-10-28): Open problem (preregistration): refute Steven Finch’s Remark 20 universal maximal zero-run attainment (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 25419 (open, 2026-11-01): Open problem (preregistration): prove Steven Finch’s Section 4 third primitive determinant question for every k ≥ 3 (arXiv:2607.07688v4)"
+]
+},
+{
+"id": "2610.34300-04",
+"arxiv": "2610.34300",
+"date": "2026-10-25",
+"subject": "math.NT",
+"paper": "Three Quadratic Recurrences Modulo 3: What We Can Prove and What We Can Guess",
+"label": "conj",
+"posed_by": null,
+"statement": "For every $k\\equiv 2,3\\pmod 4$ with $N_A(k)=4$,\r\n\t\\[\r\n\tz(k)-\\mu_A(k)=6 .\r\n\t\\]\r\n\tEquivalently, the last disagreement with the $4$-cycle happens exactly two\r\n\tsteps before the capture point:\r\n\t\\[\r\n\tx_{z-2}\\neq x_{z-6},\\qquad\\text{and}\\qquad x_n=x_{n-4}\\ \\text{ for all } n>z-2 .\r\n\t\\]",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lean4human/L4H-20261209-094648-BB20-FinchZeroRunsModThree PR 2 (merged, 2026-12-09): feat(proof): disprove universal attainment in Finch's Remark 20",
+"the-omega-institute/trureturing issue 23615 (closed, 2026-10-29): Open problem (preregistration): refute Steven Finch’s Conjecture 23 capture/pre-period offset (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 23013 (closed, 2026-10-28): Open problem (preregistration): refute Steven Finch’s Remark 20 universal maximal zero-run attainment (arXiv:2610.34300v1)",
+"the-omega-institute/trureturing issue 25419 (open, 2026-11-01): Open problem (preregistration): prove Steven Finch’s Section 4 third primitive determinant question for every k ≥ 3 (arXiv:2607.07688v4)"
+]
+},
+{
+"id": "2610.30658-01",
+"arxiv": "2610.30658",
+"date": "2026-10-22",
+"subject": "math.NT",
+"paper": "On the Open Problem in the 2023 Simon Marais Mathematics Competition",
+"label": "q:main",
+"posed_by": null,
+"statement": "{paper}}] Let $n$ be a positive integer that is not a perfect square.\n\t\tFind all pairs $(a, b)$ of positive integers for which\n\t\tthere exists a real number $r$, such that\n\t\t\\[ r^a + \\sqrt{n} \\qquad \\textrm{and} \\qquad r^b + \\sqrt{n} \\]\n\t\tare both rational numbers.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"yachi/lean-playground PR 2 (merged, 2026-10-24): feat: formalize the 2023 Simon Marais open problem (arXiv:2610.30658)"
+]
+},
+{
+"id": "2610.27591-01",
+"arxiv": "2610.27591",
+"date": "2026-10-20",
+"subject": "math.NT",
+"paper": "Small values of the Riemann zeta-function near the critical line",
+"label": "conj_specialcase",
+"posed_by": null,
+"statement": "Let $\\zeta$ be the Riemann zeta-function. For $T$ large, let $t$ be chosen uniformly at random from $[T,2T]$ and let $\\mathbb P$ denote the corresponding probability. Let $\\alpha=\\alpha(T)>0$ satisfy $\\alpha=o(1)$ and $\\alpha\\log T\\gg 1$ (i.e. $\\alpha\\log T\\ge c_0>0$ for some fixed $c_0$) as $T\\to\\infty$. Define\n$$M_\\alpha(t):=\\min_{|h|\\le 1}\\Big|\\zeta\\big(\\tfrac12+\\alpha+i(t+h)\\big)\\Big| .$$\n(Ambiguity: the excerpt does not define $M_\\alpha(t)$ explicitly. The definition above is inferred from the abstract, where $\\min_{|h|\\le1}|\\zeta(\\tfrac12+\\alpha+i(t+h))|$ appears, and from the FHK heuristic on unit-length windows. The excerpt also does not say whether RH is assumed. The heuristic does not need it.)\n\nConjecture: for every $\\varepsilon>0$ there exists $C=C(\\varepsilon)>0$ such that for all sufficiently large $T$,\n$$\\mathbb P\\Big(\\Big|\\log M_\\alpha(t)+\\log\\tfrac1\\alpha-\\tfrac34\\log\\log\\tfrac1\\alpha\\Big|\\le C\\Big)\\ge 1-\\varepsilon .$$\nEquivalently, $M_\\alpha(t)=\\alpha\\,(\\log\\tfrac1\\alpha)^{3/4}\\,e^{O_{\\mathbb P}(1)}$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"goldbach-proofs-resources/goldbach-grh-circle-toolkit PR 333 (merged, 2026-12-06): docs(literature): add 11 audited red/yellow/black shards (2 quarantine + 9 negative-moments/Ratios/Kloosterman)",
+"RiskAverseTech/assuming-rh PR 64 (merged, 2026-11-22): Sweep 45: full-abstract screen, second half, batch 2 of 8"
+]
+},
+{
+"id": "2610.18815-02",
+"arxiv": "2610.18815",
+"date": "2026-10-13",
+"subject": "math.NT",
+"paper": "Counting quaternion extensions by multi-heights",
+"label": "conj_gund",
+"posed_by": "Conjecture 1.5",
+"statement": "Let $K$ be a number field and $G$ a nontrivial finite group. A $G$-extension of $K$ is a continuous homomorphism $\\pi:\\mathrm{Gal}(\\overline K/K)\\to G$ (an étale $G$-algebra); it is a field when $\\pi$ is surjective. Following Gundlach (arXiv 2022, \"Malle's conjecture with multiple invariants\"), let $C_1,\\dots,C_m$ be the $K$-conjugacy classes of nontrivial elements of $G$ (orbits of the conjugacy classes under the cyclotomic action $g\\mapsto g^{a}$, $a\\in\\mathrm{Gal}(K(\\zeta_{|G|})/K)\\subset(\\mathbb Z/|G|)^\\times$). For a tamely ramified prime $\\mathfrak p$ of $K$, a generator of inertia of $M$ at $\\mathfrak p$ lies in a well-defined class $C_i$. Each invariant $\\mathrm{inv}_i(M)$ is essentially $\\prod N(\\mathfrak p)$ over the tamely ramified primes whose inertia generator lies in $C_i$, multiplied by some contribution from the wildly ramified primes as prescribed in Gundlach's paper. (Ambiguity: the source excerpt does not say exactly how wild primes contribute. Gundlach's definition is needed to fix this. The exponents of the main term can also depend on the normalisation of the $\\mathrm{inv}_i$.)\n\nConjecture (Gundlach, Conj. 1.5). Fix $0<\\delta<1$. There is a constant $C=C(K,G,\\delta)>0$ such that, as $X_i\\to\\infty$ for all $i=1,\\dots,m$,\n$$\\#\\{M/K:\\ \\mathrm{Gal}(M/K)\\simeq G,\\ \\delta X_i<\\mathrm{inv}_i(M)\\le X_i\\ \\forall i\\}\\sim C\\prod_{i=1}^m X_i.$$\nGundlach's paper proves this for abelian $G$. Shankar–Thorne prove a version for $S_3$, and Hansen–Zanoli prove one for $D_4$ when the $X_i$ grow at comparable rates. The present paper proves it for $G=Q_8$ over $\\mathbb Q$. It remains open for general $G$ and $K$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 422 (open, 2026-10-14): Latest Papers - October 15, 2026"
+]
+},
+{
+"id": "2610.19193-01",
+"arxiv": "2610.19193",
+"date": "2026-10-13",
+"subject": "math.NT",
+"paper": "A Bounded-Defect Construction for the Mondrian Art Problem",
+"label": null,
+"posed_by": null,
+"statement": "**Setting (Mondrian art problem).** For an integer $n\\ge 3$, a *Mondrian partition* of the $n\\times n$ square $[0,n]^2$ is a dissection into finitely many ($\\ge 2$) axis-parallel rectangles with integer side lengths (vertices on $\\mathbb Z^2$) that are pairwise noncongruent (no two have the same unordered pair of side lengths $\\{a,b\\}$). Its *defect* is $\\max_i \\operatorname{area}(R_i)-\\min_i \\operatorname{area}(R_i)$. Let $M(n)$ be the minimum defect over all Mondrian partitions of the $n\\times n$ square.\n\n**Conjecture (O'Kuhn–Slaughter 2026).** Restrict to Mondrian partitions with exactly seven rectangles, and let $M_7(n)$ be the minimum defect over all Mondrian partitions of $[0,n]^2$ into exactly seven pairwise noncongruent integer-sided rectangles ($M_7(n)=\\infty$ if none exists). Then\n$$\\liminf_{n\\to\\infty} M_7(n)=280.$$\nEquivalently: (i) $M_7(n)\\le 280$ for infinitely many $n$, which the paper proves (family $n_0=315$, $n_1=106785$, $n_{j+2}=340n_{j+1}-n_j$, derived from a seven-rectangle equal-area dissection over $\\mathbb Q(\\sqrt{19})$); and (ii) the open part: $M_7(n)\\ge 280$ for all sufficiently large $n$.\n\n**Ambiguity.** The source writes \"$M(n)$\" but prefaces it with \"For partitions with seven pairwise noncongruent integer-sided rectangles\". The reading $M_7$ above is the one consistent with the surrounding text, which speaks of \"dissections of the same type\". It is unclear whether \"same type\" means exactly seven rectangles of any combinatorial layout, or only the specific seven-rectangle layout used in the paper. For that specific layout, the paper's Proposition already proves the bound 280 within its parameterized family. Read literally as the unrestricted $M(n)$, the statement would be a much stronger claim (no partition with any number of rectangles achieves defect $<280$ for infinitely many $n$).",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22797 (open, 2026-10-27): Open problem (preregistration): prove O'Kuhn–Slaughter Conjecture 2 (arXiv:2610.19193) — the rectangular Mondrian joint-liminf defect bound (Expected settlement",
+"jaredec/todayinai issue 248 (open, 2026-12-17): Lead: Perfect Mondrian partition exists — 1,366,041,600-side square cut into 42 equal-area, pairwise non-congruent integer rectangles, Lean (Ho Kim, GPT-6.3 Ast",
+"the-omega-institute/trureturing issue 27800 (open, 2026-11-07): Successor preregistration: Ferreri–Parameswaran–Yu Conjecture 5.1, full two-clause event (arXiv:2611.07118v1)"
+]
+},
+{
+"id": "2610.19193-02",
+"arxiv": "2610.19193",
+"date": "2026-10-13",
+"subject": "math.NT",
+"paper": "A Bounded-Defect Construction for the Mondrian Art Problem",
+"label": null,
+"posed_by": null,
+"statement": "**Definitions.** Let $m,n\\ge 1$ be integers. A *Mondrian partition* of the rectangle $[0,m]\\times[0,n]$ is a partition into at least two axis-parallel rectangles with integer side lengths (integer vertex coordinates) that are pairwise noncongruent. An $a\\times b$ rectangle and a $b\\times a$ rectangle count as congruent. The *defect* of a partition is (largest rectangle area) minus (smallest rectangle area). $M(m,n)$ is the minimum defect over all Mondrian partitions of $[0,m]\\times[0,n]$, and $M(n)=M(n,n)$ is the square case. The source paper constructs infinitely many $n$ with $M(n)\\le 280$.\n\n**Conjecture (O'Kuhn–Slaughter).** There is a constant $c\\in\\mathbb N$ with $c<280$ such that\n$$\\liminf_{m,n\\to\\infty} M(m,n)\\le c.$$\nIn words, the rectangular Mondrian problem reaches a strictly smaller asymptotic bound on the absolute defect than the square construction gives.\n\n**Ambiguity.** The paper does not define $\\liminf_{m,n\\to\\infty}$ for two indices. The natural reading is: for every $N$ there are $m,n\\ge N$ with $M(m,n)\\le c$, i.e. infinitely many pairs with both sides unbounded and defect at most $c$. The paper also does not say whether the number of rectangles is limited (for example to seven, as in the square conjecture stated just before it). The unrestricted reading is assumed here. The conjecture states only an upper bound, so an explicit infinite family with constant defect below $280$ proves it.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"the-omega-institute/trureturing issue 22797 (open, 2026-10-27): Open problem (preregistration): prove O'Kuhn–Slaughter Conjecture 2 (arXiv:2610.19193) — the rectangular Mondrian joint-liminf defect bound (Expected settlement",
+"jaredec/todayinai issue 248 (open, 2026-12-17): Lead: Perfect Mondrian partition exists — 1,366,041,600-side square cut into 42 equal-area, pairwise non-congruent integer rectangles, Lean (Ho Kim, GPT-6.3 Ast",
+"the-omega-institute/trureturing issue 27800 (open, 2026-11-07): Successor preregistration: Ferreri–Parameswaran–Yu Conjecture 5.1, full two-clause event (arXiv:2611.07118v1)"
+]
+},
+{
+"id": "2610.17267-01",
+"arxiv": "2610.17267",
+"date": "2026-10-12",
+"subject": "math.NT",
+"paper": "Denominators in the Farey Sequence, the Stern Sequence, and the Frobenius Problem with Relatively Prime Multipliers",
+"label": "conj:frob",
+"posed_by": null,
+"statement": "For all $a,b \\geq 2$ relatively prime, we have $g(a,b) \\geq 4 f(a,b)$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 97761 (closed, 2026-11-29): arxiv-2610.17267"
+]
+},
+{
+"id": "2610.17267-02",
+"arxiv": "2610.17267",
+"date": "2026-10-12",
+"subject": "math.NT",
+"paper": "Denominators in the Farey Sequence, the Stern Sequence, and the Frobenius Problem with Relatively Prime Multipliers",
+"label": "conj:bstar",
+"posed_by": null,
+"statement": "For all $a,b \\geq 3$ relatively prime and for $c(a,b)$ the minimum integer satisfying both $c(a,b)>b$ and $\\gcd(c(a,b),a)=1$, we have $g(a,c(a,b))/g(a,b) \\leq 5$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 97761 (closed, 2026-11-29): arxiv-2610.17267"
+]
+},
+{
+"id": "2610.10365-04",
+"arxiv": "2610.10365",
+"date": "2026-10-07",
+"subject": "math.NT",
+"paper": "Cocycle Relations and Elliptic Gamma Values",
+"label": null,
+"posed_by": "BCG conjecture",
+"statement": "Setting. Let $F$ be a complex cubic field: one real embedding $\\sigma_{\\mathbb R}$ and a pair of complex embeddings, of which we fix one, $\\sigma_{\\mathbb C}$. Let $\\mathfrak f$ be a proper integral ideal. Let $\\mathfrak a$ be a prime ideal of prime norm, coprime to $6\\,\\mathrm N\\mathfrak f$. Let $\\mathfrak b$ be an integral ideal coprime to $\\mathfrak f$, and set $L=\\mathfrak f\\mathfrak b^{-1}$. Assume $\\mathcal O_{\\mathfrak f}^{+,*}=\\mathcal O_{\\mathfrak f}^{*}$, where $\\mathcal O_{\\mathfrak f}^{*}$ is the group of units $\\equiv 1 \\pmod{\\mathfrak f}$ and the $+$ means totally positive, i.e. positive at $\\sigma_{\\mathbb R}$. Let $\\varepsilon$ be the generator of $\\mathcal O_{\\mathfrak f}^{+,*}$ with $\\sigma_{\\mathbb R}(\\varepsilon)\\in(0,1)$.\n\nAdmissible elements. An element $h\\in L\\otimes\\mathbb Q$ is admissible if $h\\equiv 1 \\bmod L$ and some rational rescaling of $h$ generates $\\mathfrak a^{-1}L/L$.\n\nThe analytic invariant. Let $\\Gamma_{a,\\varepsilon a}(z,\\sigma_{\\mathbb C};\\Lambda)$ be the elliptic Gamma function attached to a lattice $\\Lambda$ as in Bergeron–Charollois–García (BCG23), where $a$ is the primitive functional on $L$ determined by $h$, $\\sigma_{\\mathbb C}$ and $\\varepsilon$. Here $V$ denotes the auxiliary lattice of BCG; it is presumably $\\mathfrak a^{-1}L$, but the excerpt does not define it. Define\n$$\\mathbf\\Gamma_{\\mathfrak a,h}(L)^{-1}=\\frac{\\Gamma_{a,\\varepsilon a}(\\sigma_{\\mathbb C}(h),\\sigma_{\\mathbb C};L)^{\\mathrm N\\mathfrak a}}{\\Gamma_{a,\\varepsilon a}(\\sigma_{\\mathbb C}(h),\\sigma_{\\mathbb C};V)}.$$\nThe BCG limit formula gives $\\zeta'_{\\mathfrak f,\\mathfrak a}(\\sigma_{\\mathfrak b},0)=\\log|\\mathbf\\Gamma_{\\mathfrak a,h}(L)|^2$, where $\\zeta_{\\mathfrak f,\\mathfrak a}$ is the $\\mathfrak a$-smoothed partial zeta function of the ray class of $\\mathfrak b$.\n\nConjecture (BCG). Let $F^+(\\mathfrak f)$ be the narrow ray class field of conductor $\\mathfrak f$, and let $\\iota:F^+(\\mathfrak f)\\hookrightarrow\\mathbb C$ be an embedding extending $\\sigma_{\\mathbb C}$. Then $\\mathbf\\Gamma_{\\mathfrak a,h}(L)=\\iota(u_{L,\\mathfrak a})$ for some $u_{L,\\mathfrak a}\\in F^+(\\mathfrak f)$ with the following properties:\n(i) $u_{L,\\mathfrak a}\\in\\mathcal O_{F^+(\\mathfrak f)}^{*}$;\n(ii) $|u_{L,\\mathfrak a}|_w=1$ for every complex place $w$ of $F^+(\\mathfrak f)$ extending the real embedding of $F$;\n(iii) reciprocity: $u_{L,\\mathfrak a}^{\\sigma_{\\mathfrak c}}=u_{\\mathfrak c^{-1}L,\\mathfrak a}$ for every fractional ideal $\\mathfrak c$ coprime to $\\mathfrak f$, where $\\sigma_{\\mathfrak c}$ is the Artin symbol;\n(iv) $\\mathbf\\Gamma_{\\mathfrak a,h}(L)$ does not de",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 416 (open, 2026-10-08): Latest Papers - October 09, 2026"
+]
+},
+{
+"id": "2609.36045-01",
+"arxiv": "2609.36045",
+"date": "2026-09-28",
+"subject": "math.NT",
+"paper": "p-adic Rigidity and Supercongruences at Rank Two Attractors",
+"label": "conj:W2-comparison",
+"posed_by": null,
+"statement": "Setting (definitions only partially given in the source; the precise objects live in a section of the paper, \"sec:canonical-lifts\", that is not reproduced here). Let $p$ be a prime and $k=\\mathbb F_p$. Consider a one-parameter family of Calabi–Yau varieties $X\\to S$ given by a Laurent polynomial $f_t$ (Dwork/Beukers–Vlasenko setting), and a point $\\bar t\\in S(k)$ such that: the Laurent parameter is nonzero at $\\bar t$; the fiber $X_{\\bar t}$ is $1$-ordinary; the level-two Dwork quotient and the Beukers–Vlasenko excellent Frobenius $\\sigma_{\\mathrm{exc}}$ are defined on the residue disk $\\widehat S_{\\bar t}$. Let $\\iota:\\widehat S_{\\bar t}\\to \\operatorname{Def}(X_{\\bar t})$ be the classifying morphism, and assume that $\\iota$ identifies $\\widehat S_{\\bar t}$ with a one-dimensional polarized or equivariant formal subscheme $\\mathcal D_{\\bar t}\\subset\\operatorname{Def}(X_{\\bar t})$, and that the point given by the Achinger–Zdanowicz canonical $W_2$-lift of the Frobenius twist lies in $\\mathcal D_{\\bar t}(W_2(k))$. For $t\\in\\widehat S_{\\bar t}(W_2(k))$ define: the Dwork obstruction $\\operatorname{ob}_D(t)$ (measuring the failure of $t$ to be fixed by $\\sigma_{\\mathrm{exc}}$ modulo $p^2$), and the crystalline obstruction $\\operatorname{ob}_C(t)$ (measuring the failure of the lift $X_t/W_2(k)$ to be the Achinger–Zdanowicz canonical lift). These take values in different one-dimensional $k$-spaces, and $\\kappa_{\\bar t}$ is the isomorphism between them built from residue, Kodaira–Spencer and polarization maps (with a specific normalization not given in the excerpt).\n\nConjecture. For every $t\\in\\widehat S_{\\bar t}(W_2(k))$, $\\kappa_{\\bar t}(\\operatorname{ob}_D(t))=\\operatorname{ob}_C(t)$.\n\nAmbiguity note: the exact definitions of $\\operatorname{ob}_D$, $\\operatorname{ob}_C$, the \"level two Dwork quotient\" and the normalization of $\\kappa_{\\bar t}$ are not contained in the provided text, so the statement (including signs/scalars) cannot be fixed precisely from it.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 124177 (merged, 2026-11-29): arxiv-2609.36045",
+"the-omega-institute/trureturing issue 21511 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A291697 %C prime-cube odd-part supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21510 (open, 2026-10-25): Open problem (preregistration): prove both Peter Bala OEIS A008705 %C supercongruences at p and 2p (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21508 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A008485 %C prime-square coloured-partition supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21509 (open, 2026-10-25): Open problem (preregistration): refute Peter Bala's OEIS A270919 %C all-prime supercongruence at p=2 (2023; source arXiv id: not applicable)"
+]
+},
+{
+"id": "2609.36045-02",
+"arxiv": "2609.36045",
+"date": "2026-09-28",
+"subject": "math.NT",
+"paper": "p-adic Rigidity and Supercongruences at Rank Two Attractors",
+"label": "conj:full-canonical-comparison",
+"posed_by": null,
+"statement": "Setting. Let $p$ be a prime, $k=\\mathbb F_p$, $W(k)=\\mathbb Z_p$. Let $X\\to S$ be a one-parameter family of Calabi–Yau varieties (e.g. given by a Laurent polynomial, as in Beukers–Vlasenko's \"Dwork crystals\" framework). Let $\\bar t\\in S(k)$ be a point such that: (i) the Laurent parameter is nonzero at $\\bar t$; (ii) the special fiber $X_{\\bar t}$ is $1$-ordinary; (iii) the level-two Dwork quotient and the Beukers–Vlasenko excellent Frobenius lift $\\sigma_{\\mathrm{exc}}$ are defined on the residue disk $\\widehat S_{\\bar t}$ (the formal completion of $S$ at $\\bar t$). Let $\\iota:\\widehat S_{\\bar t}\\to\\operatorname{Def}(X_{\\bar t})$ be the classifying morphism of the family into the formal deformation space of $X_{\\bar t}$, and assume $\\iota$ identifies $\\widehat S_{\\bar t}$ with a one-dimensional polarized or equivariant formal subscheme $\\mathcal D_{\\bar t}\\subset\\operatorname{Def}(X_{\\bar t})$. Assume further that the Brantner–Taelman deformation group structure on $\\operatorname{Def}(X_{\\bar t})$ exists (Brantner–Taelman 2024, Theorem B), so that the unit section $e$ corresponds to the Brantner–Taelman canonical formal lift (their Definition 8.31), and that this canonical formal lift lies in $\\mathcal D_{\\bar t}$ (and, as in the companion $W_2$ conjecture, that the Achinger–Zdanowicz canonical $W_2$-lift lies in $\\mathcal D_{\\bar t}(W_2(k))$).\n\nConjecture. For every $t\\in\\widehat S_{\\bar t}(W(k))$ (i.e. every $t\\in\\mathbb Z_p$ reducing to $\\bar t$), one has $\\sigma_{\\mathrm{exc}}(t)=t$ if and only if $\\iota(t)=e$, i.e. the fixed points of the excellent Frobenius in the residue disk are exactly the parameters of the Brantner–Taelman canonical formal lift.\n\nNote: the precise definitions of $\\sigma_{\\mathrm{exc}}$, the Dwork quotient, $1$-ordinarity, and the deformation group come from Beukers–Vlasenko (Dwork crystals III) and Brantner–Taelman; the excerpt does not reproduce them, and \"polarized or equivariant\" subscheme is left somewhat informal.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 124177 (merged, 2026-11-29): arxiv-2609.36045",
+"the-omega-institute/trureturing issue 21511 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A291697 %C prime-cube odd-part supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21510 (open, 2026-10-25): Open problem (preregistration): prove both Peter Bala OEIS A008705 %C supercongruences at p and 2p (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21508 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A008485 %C prime-square coloured-partition supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21509 (open, 2026-10-25): Open problem (preregistration): refute Peter Bala's OEIS A270919 %C all-prime supercongruence at p=2 (2023; source arXiv id: not applicable)"
+]
+},
+{
+"id": "2609.36045-03",
+"arxiv": "2609.36045",
+"date": "2026-09-28",
+"subject": "math.NT",
+"paper": "p-adic Rigidity and Supercongruences at Rank Two Attractors",
+"label": "conj:A4-modular-cycle",
+"posed_by": null,
+"statement": "Let $X_t$ denote the Hulek–Verrill $A_4$ family of Calabi–Yau threefolds: a smooth projective (crepant) model of the compactification of the torus hypersurface $\\{(x_1,\\dots,x_5)\\in\\mathbf G_m^5/\\mathbf G_m : (x_1+\\cdots+x_5)(x_1^{-1}+\\cdots+x_5^{-1}) = \\lambda(t)\\}$, where the precise normalization of the parameter $t$ is the one used in the source paper (following Dummigan 2026); **ambiguity:** the text does not specify the relation $\\lambda(t)$ or the choice of resolution, so $t_*=-1/7$ must be interpreted in that convention, which is not reproduced in the excerpt. Let $t_*=-1/7$, a predicted rank-two attractor point. Let $E=X_0(14)$, the elliptic curve over $\\mathbb Q$ attached to the weight-2 newform $f_{14,2}$. Dummigan's Conjecture 1.1 predicts that $H^3_{\\text{ét}}(X_{t_*,\\overline{\\mathbb Q}},\\mathbb Q_\\ell)\\cong H^1_{\\text{ét}}(E_{\\overline{\\mathbb Q}},\\mathbb Q_\\ell)(-1)\\oplus V_{f_{14,4}}$, where $V_{f_{14,4}}$ is the 2-dimensional Galois representation of a weight-4 newform of level 14.\n\n**Conjecture.** There exists a cycle $Z\\in \\mathrm{CH}^2(E\\times X_{t_*})\\otimes\\mathbb Q$ such that the induced correspondence on Betti cohomology, $Z_*: H^1(E,\\mathbb Q)(-1)\\to H^3(X_{t_*},\\mathbb Q)$, $\\alpha\\mapsto (\\mathrm{pr}_2)_*(\\mathrm{pr}_1^*\\alpha\\cup \\mathrm{cl}(Z))$, is nonzero.\n\n(Equivalently, the predicted Tate/Hodge class in $H^1(E)\\otimes H^3(X_{t_*})(2)$ is algebraic; such $Z$ would yield an idempotent cutting out the $f_{14,2}(-1)$ factor and the rational Hodge splitting of $H^3(X_{t_*})$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 124177 (merged, 2026-11-29): arxiv-2609.36045",
+"the-omega-institute/trureturing issue 21511 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A291697 %C prime-cube odd-part supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21510 (open, 2026-10-25): Open problem (preregistration): prove both Peter Bala OEIS A008705 %C supercongruences at p and 2p (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21508 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A008485 %C prime-square coloured-partition supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21509 (open, 2026-10-25): Open problem (preregistration): refute Peter Bala's OEIS A270919 %C all-prime supercongruence at p=2 (2023; source arXiv id: not applicable)"
+]
+},
+{
+"id": "2609.36045-04",
+"arxiv": "2609.36045",
+"date": "2026-09-28",
+"subject": "math.NT",
+"paper": "p-adic Rigidity and Supercongruences at Rank Two Attractors",
+"label": "conj:A4-modular-HW",
+"posed_by": null,
+"statement": "Setting (partly reconstructed; see ambiguities). Let $X_t$ be the Hulek–Verrill Calabi–Yau threefold family of type $A_4$, given by a Laurent polynomial $f=f_t\\in\\mathbb Z[t][x_1^{\\pm1},\\dots,x_n^{\\pm1}]$ whose Newton polytope has interior point $\\mathbf b$. Presumably $f_t=1-t\\,(1+x_1+\\dots+x_4)(1+x_1^{-1}+\\dots+x_4^{-1})$ or an equivalent normalization; the paper does not state $f$ in the excerpt. Specialize to the rank-two-attractor parameter $t_*=-1/7$. Assuming Dummigan's Conjecture 1.1, for good primes $p$ one has\n$$\\det(1-T\\,\\mathrm{Frob}_p\\mid H^3_{et}(X_{t_*,\\bar{\\mathbb Q}},\\mathbb Q_\\ell))=(1-a_p^{(4)}T+p^3T^2)(1-p\\,a_p^{(2)}T+p^3T^2).$$\nHere $a_p^{(4)}$ is the $p$-th Fourier coefficient of a weight-4 newform $f_{14,4}$ of level 14, and $a_p^{(2)}$ is that of the weight-2 newform $f_{14,2}$ of level 14 (the newform of the elliptic curve $X_0(14)$).\n\nFollowing Beukers–Vlasenko (Dwork crystals III), work with the basis $(1/f,\\theta(1/f))$, where $\\theta=t\\,d/dt$, and the coefficient Frobenius $\\sigma_0(t)=t^p$. Let $HW^{(2)}_{\\sigma_0}(t)$ be the $2\\times2$ second (level-two) Hasse–Witt matrix. Its entries are built from coefficients of $f^{p^2-1}$ and $f^{p-1}$ at lattice points in $C_{\\mathbf b}$, as in the paper's \"finite-level two\" proposition. Define\n$$h_p^{(2)}:=\\big(p^{-1}\\det HW^{(2)}_{\\sigma_0}(t_*)\\big)\\bmod p\\in\\mathbb F_p.$$\n\nConjecture: for every prime $p>5$ with $p\\neq7$, $h_p^{(2)}=a_p^{(4)}a_p^{(2)}$ in $\\mathbb F_p$.\n\nAmbiguities and dependencies:\n(i) The excerpt does not give the exact Laurent polynomial $f$, the precise definition of $HW^{(2)}$, or the identification of $f_{14,4}$ among the level-14 weight-4 newforms. These are taken from Dummigan (2026) and Beukers–Vlasenko.\n(ii) The statement depends on Dummigan's Conjecture 1.1, which gives the modular factorization.\n(iii) The paper implicitly assumes that $p^{-1}\\det HW^{(2)}$ is $p$-integral.\n\nOn the two-Dwork-ordinary locus the equality is essentially proved in the paper. The real content is at primes where $a_p^{(4)}a_p^{(2)}\\equiv0\\pmod p$ or where the second Hasse–Witt condition fails.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"lefttosolve2/open-math-agents PR 291940 (open, 2026-12-14): [batch] 18 verified Lean 4 files: arxiv-2509.12902, arxiv-2508.09609, arxiv-2611.16672, erdos-520 (+14 more)",
+"lefttosolve2/open-math-agents PR 124177 (merged, 2026-11-29): arxiv-2609.36045",
+"the-omega-institute/trureturing issue 21511 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A291697 %C prime-cube odd-part supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21510 (open, 2026-10-25): Open problem (preregistration): prove both Peter Bala OEIS A008705 %C supercongruences at p and 2p (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21508 (open, 2026-10-25): Open problem (preregistration): prove Peter Bala's OEIS A008485 %C prime-square coloured-partition supercongruence (2023; source arXiv id: not applicable)",
+"the-omega-institute/trureturing issue 21509 (open, 2026-10-25): Open problem (preregistration): refute Peter Bala's OEIS A270919 %C all-prime supercongruence at p=2 (2023; source arXiv id: not applicable)"
+]
+},
+{
+"id": "2609.25703-01",
+"arxiv": "2609.25703",
+"date": "2026-09-22",
+"subject": "math.NT",
+"paper": "S-integrality for families of ordinary K3 surfaces and algebraicity theorems",
+"label": "conj: ss MT",
+"posed_by": "Supersingular Mumford-Tate",
+"statement": "Fix a prime $p$ and let $\\mathcal{A}_g$ be the mod $p$ special fiber of the moduli space of principally polarized abelian schemes of dimension $g$ (with some auxiliary prime-to-$p$ level). Let $V$ be the standard symplectic representation of $\\mathrm{GSp}_{2g}$; it induces, for each prime $\\ell\\neq p$, the $\\ell$-adic local system $V_{\\mathrm{et},\\ell}$ on $\\mathcal{A}_g$ (the relative étale $H^1$ of the universal abelian scheme), and the $F$-isocrystal $V_{\\mathrm{cris}}$ (relative crystalline cohomology).\n\nLet $X$ be a smooth connected variety over $\\overline{\\mathbb{F}}_p$ with a morphism $X\\to\\mathcal{A}_g$, and let $x\\in X$ be a closed point mapping to a supersingular point, with fibre abelian variety $A_x$. Monodromy gives $\\pi_1^{\\mathrm{et}}(X,x)\\to \\mathrm{GL}(V_{\\mathrm{et},\\ell,x})$; let $H_\\ell$ be the identity component of the Zariski closure of its image (a $\\mathbb{Q}_\\ell$-group). Similarly, let $H_p$ be the identity component of the Tannakian monodromy group of the $F$-isocrystal $V_{\\mathrm{cris}}|_X$ at $x$, a group over $\\mathbb{Q}_p^{\\mathrm{un}}$ (the maximal unramified extension of $\\mathbb{Q}_p$). Through the natural inclusions $\\mathrm{End}^0(A_x)\\otimes\\mathbb{Q}_\\ell\\subset \\mathrm{End}(V_{\\mathrm{et},\\ell,x})$ and the analogous crystalline inclusion, these groups act on (and are regarded inside $\\mathrm{GL}$ of) $\\mathrm{End}^0(A_x)$ after extending scalars. Let $H$ be the smallest $\\mathbb{Q}$-algebraic subgroup of $\\mathrm{GL}(\\mathrm{End}^0(A_x))$ such that $H_{\\mathbb{Q}_\\ell}\\supset H_\\ell$ for all $\\ell\\neq p$ and $H_{\\mathbb{Q}_p^{\\mathrm{un}}}\\supset H_p$.\n\nConjecture: $H_{\\mathbb{Q}_\\ell}=H_\\ell$ for every $\\ell\\neq p$ and $H_{\\mathbb{Q}_p^{\\mathrm{un}}}=H_p$.\n\nAmbiguity note: the source does not spell out exactly how $H_\\ell$ (a subgroup of $\\mathrm{GL}(V_{\\mathrm{et},\\ell,x})$) is viewed inside $\\mathrm{GL}(\\mathrm{End}^0(A_x))_{\\mathbb{Q}_\\ell}$ (presumably via conjugation on $\\mathrm{End}(V_{\\mathrm{et},\\ell,x})\\supset \\mathrm{End}^0(A_x)\\otimes\\mathbb{Q}_\\ell$, which needs $H_\\ell$ to preserve this subspace), nor how the crystalline comparison over $\\mathbb{Q}_p^{\\mathrm{un}}$ is set up. The paper proves the case where $X$ is generically ordinary and lies in a GSpin Shimura subvariety (Theorem \"MT GSpin\").",
+"note": "may use notation of the paper",
+"named_on_github": [
+"liqiangcc/reading-mcp PR 276 (merged, 2026-11-26): fix(pdf): restore inter-word spaces lost in text extraction (#232)"
+]
+},
+{
+"id": "2609.25703-02",
+"arxiv": "2609.25703",
+"date": "2026-09-22",
+"subject": "math.NT",
+"paper": "S-integrality for families of ordinary K3 surfaces and algebraicity theorems",
+"label": "conj: Basic MT",
+"posed_by": null,
+"statement": "Setting. Let $S$ be the special fibre mod $p$ of a Shimura variety (of Hodge type) with good reduction at $p$, attached to a reductive group $G/\\mathbb{Q}$. Let $X\\subset S$ be a geometrically irreducible closed subvariety and $x\\in X$ a closed point in the basic Newton stratum. The adjoint representation of $G$ on $\\mathfrak{G}=\\mathrm{Lie}\\,G$ gives, for each prime $\\ell\\neq p$, an $\\ell$-adic local system $\\mathfrak{G}_{\\mathrm{et},\\ell}$ on $S$, and also an $F$-isocrystal $\\mathfrak{G}_{\\mathrm{cris}}$. Let $H_\\ell\\subset GL(\\mathfrak{G}_{\\mathrm{et},\\ell,x})$ be the monodromy group of $\\mathfrak{G}_{\\mathrm{et},\\ell}|_X$ at $x$, i.e. the Zariski closure of the image of the étale fundamental group of $X$ (presumably its identity component; the exact definition is given only by reference to a 'supersingular case' earlier in the paper and is not reproduced here). Let $H_p$ be the analogous monodromy group (Tannakian group) of the $F$-isocrystal $\\mathfrak{G}_{\\mathrm{cris}}|_X$ at $x$, a group over $\\mathbb{Q}_p^{\\mathrm{un}}$. Let $I_x$ be the $\\mathbb{Q}$-group of self-quasi-isogenies of $x$ (Kisin, 'mod p points on Shimura varieties of abelian type'). There are canonical embeddings $I_{x,\\mathbb{Q}_\\ell}\\subset G_{\\mathbb{Q}_\\ell}$ and $I_{x,\\mathbb{Q}_p^{\\mathrm{un}}}\\subset G_{\\mathbb{Q}_p^{\\mathrm{un}}}$, which are isomorphisms since $x$ is basic; hence $\\mathrm{Lie}\\,I_x$ gives $\\mathfrak{G}_{\\mathrm{et},\\ell,x}$ and $\\mathfrak{G}_{\\mathrm{cris},x}$ a common $\\mathbb{Q}$-structure. Let $H$ be the smallest $\\mathbb{Q}$-algebraic subgroup (for this $\\mathbb{Q}$-structure) with $H_{\\mathbb{Q}_\\ell}\\supset H_\\ell$ for all $\\ell\\neq p$ and $H_{\\mathbb{Q}_p^{\\mathrm{un}}}\\supset H_p$.\n\nConjecture. $H_{\\mathbb{Q}_\\ell}=H_\\ell$ for every $\\ell\\neq p$, and $H_{\\mathbb{Q}_p^{\\mathrm{un}}}=H_p$. Equivalently, all the $\\ell$-adic and $p$-adic monodromy groups of $X$ at $x$ come from one $\\mathbb{Q}$-group defined with respect to the $\\mathbb{Q}$-structure given by $\\mathrm{Lie}\\,I_x$.\n\nAmbiguity: the precise definitions of $H_\\ell$ and $H_p$ (global or local monodromy, connected component or not, which fundamental group) are given only by reference to an earlier part of the paper.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"liqiangcc/reading-mcp PR 276 (merged, 2026-11-26): fix(pdf): restore inter-word spaces lost in text extraction (#232)"
+]
+},
+{
+"id": "2609.26477-01",
+"arxiv": "2609.26477",
+"date": "2026-09-22",
+"subject": "math.NT",
+"paper": "A divisibility of automorphic periods for the real quadratic base change of $\\mathrm{GL}_3$",
+"label": "main_conj",
+"posed_by": null,
+"statement": "Let $\\pi$ be a cohomological cuspidal automorphic representation of $\\mathrm{GL}_3(\\mathbb{A}_\\mathbb{Q})$ which is self-dual. Let $E$ be a real quadratic field with discriminant $D_E$ and associated quadratic Hecke character $\\chi_E$, and assume $\\pi\\not\\simeq\\pi\\otimes\\chi_E$, so that the Arthur–Clozel base change $\\Pi=\\mathrm{BC}(\\pi)$ is a cohomological cuspidal, conjugate self-dual ($\\Pi^\\sigma\\simeq\\Pi^\\vee$) representation of $\\mathrm{GL}_3(\\mathbb{A}_E)$. Fix a prime $p$, a sufficiently large finite extension $K/\\mathbb{Q}_p$ with ring of integers $\\mathcal{O}$, and embeddings $\\overline{\\mathbb{Q}}\\hookrightarrow\\mathbb{C}$, $\\overline{\\mathbb{Q}}\\hookrightarrow\\overline{\\mathbb{Q}}_p$. Let:\n- $\\Omega_2(\\pi),\\Omega_3(\\pi)\\in\\mathbb{C}^\\times$ be the $p$-integral automorphic periods of $\\pi$ attached to the bottom (degree 2) and top (degree 3) cuspidal cohomology of $\\mathrm{GL}_3/\\mathbb{Q}$ (defined in the paper by comparing a rational/$\\mathcal{O}$-integral structure on the $\\pi$-isotypic part of cuspidal cohomology with the Whittaker model);\n- $\\Omega_5(\\Pi,\\varepsilon,-)\\in\\mathbb{C}^\\times$ be the new \"$\\varepsilon$-period\" of $\\Pi$ with sign $-$, defined in the paper inside the middle-degree ($q=5$) cuspidal cohomology of $\\mathrm{GL}_3/E$ (cuspidal cohomology occurs in degrees 4,5,6), using the conjugate self-duality of $\\Pi$ to split the 2-dimensional $\\Pi$-part of $H^5$ into $\\pm$ pieces;\n- $\\eta_\\pi\\in\\mathcal{O}$ the Hecke congruence number of $\\pi$ and $\\eta_\\pi(H^5_{\\mathbf{T}})[+]\\in\\mathcal{O}$ the cohomological congruence number of $\\pi$ on the $+$ part of degree-5 cuspidal cohomology of $\\mathrm{GL}_3/E$ (as in the paper's section on congruence numbers), and $\\nu_\\pi:=\\eta_\\pi\\cdot\\eta_\\pi(H^5_{\\mathbf{T}})[+]^{-1}$, which lies in $\\mathcal{O}$.\nLet $\\mathfrak{n}\\subset\\mathcal{O}_E$ be the mirahoric level of $\\Pi$ and $h_E(\\mathfrak{n})$ the associated ray class number. **Conjecture.** If $p\\nmid 6\\,N_{E/\\mathbb{Q}}(\\mathfrak{n})\\,h_E(\\mathfrak{n})\\,D_E$, then\n$$\\Omega_5(\\Pi,\\varepsilon,-)\\sim\\Omega_2(\\pi)\\,\\Omega_3(\\pi)\\,\\nu_\\pi,$$\nwhere $z_1\\sim z_2$ means $z_1=a z_2$ for some $a\\in\\mathcal{O}^\\times$. (The precise normalizations of the periods, of the congruence numbers and of the sign conventions depend on the paper's definitions, which are not reproduced in the excerpt; the paper proves only one divisibility, and the full equality is equivalent to an automorphic analogue of the Bloch–Kato Tamagawa number conjecture for $\\mathrm{ad}(\\pi)\\otimes\\chi_E$.)",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 402 (open, 2026-09-23): Latest Papers - September 24, 2026"
+]
+},
+{
+"id": "2609.24920-02",
+"arxiv": "2609.24920",
+"date": "2026-09-21",
+"subject": "math.NT",
+"paper": "Abelian dynamical Galois groups over global function fields",
+"label": "our conjecture: intro",
+"posed_by": null,
+"statement": "Let $q$ be a power of a prime $p$ and let $F$ be a finite extension of $\\mathbb{F}_q(T)$ (a global function field), with separable closure $F^{\\mathrm{sep}}$ and algebraic closure $\\overline{F}$. Let $f\\in F[x]$ be a polynomial of degree $d\\ge 2$ with $f'\\not\\equiv 0$, and let $\\alpha\\in F$. Let $C_{f,\\alpha}$ be the set of critical points $c$ of $f$ (zeros of $f'$ in $\\overline F$) such that $\\alpha$ lies in the forward orbit $\\{f^n(c):n\\ge 0\\}$ of $c$, and assume $C_{f,\\alpha}\\subseteq F^{\\mathrm{sep}}$. Let $F_\\infty(f,\\alpha)=F\\big(\\bigcup_{n\\ge1} f^{-n}(\\alpha)\\big)$ be the field generated by all iterated preimages of $\\alpha$ (the arboreal field), and let $G_\\infty(f,\\alpha)=\\mathrm{Gal}(F_\\infty(f,\\alpha)/F)$ be the arboreal (dynamical) Galois group; the hypotheses are meant to ensure the extension is separable/Galois.\n\n**Conjecture.** $G_\\infty(f,\\alpha)$ is virtually abelian (it has an abelian subgroup of finite index) if and only if one of the following holds:\n1. The pair $(f,\\alpha)$ is $\\overline F$-conjugate to a constant pair. That is, there is an affine (Möbius) $\\mu$ over $\\overline F$ such that $\\mu^{-1}\\circ f\\circ\\mu$ has coefficients in $\\overline{\\mathbb{F}}_q$ and $\\mu^{-1}(\\alpha)\\in\\overline{\\mathbb{F}}_q$.\n2. The pair $(f,\\alpha)$ is $\\overline F$-conjugate to a pair $(\\psi,\\beta)$, where $\\psi$ is a Drinfeld–Lattès map attached to a CM Drinfeld module $\\phi$ of generic characteristic (the map induced by an endomorphism $\\phi_a$ of $\\phi$, possibly after taking the quotient by a group of automorphisms of $\\phi$), and $\\beta$ is preperiodic for $\\psi$.\n\nAmbiguities, not resolved by the excerpt: (i) the precise definition of \"Drinfeld–Lattès map\" and of \"conjugate\" (affine vs. Möbius, and whether $\\psi$ is required to be a polynomial) is deferred to a later section of the paper; (ii) the role of the hypothesis $C_{f,\\alpha}\\subseteq F^{\\mathrm{sep}}$ (separability of the tower) is only implicit. The paper proves the conjecture when $d<p$ (main theorem) and when $\\psi$ is a Drinfeld map or a Drinfeld–Lattès map. It leaves open the general case $d\\ge p$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 401 (open, 2026-09-22): Latest Papers - September 23, 2026"
+]
+},
+{
+"id": "2609.24920-03",
+"arxiv": "2609.24920",
+"date": "2026-09-21",
+"subject": "math.NT",
+"paper": "Abelian dynamical Galois groups over global function fields",
+"label": "our conjecture",
+"posed_by": null,
+"statement": "Let $q$ be a power of a prime $p$, and let $F/\\mathbb{F}_q(T)$ be a finite extension, with separable closure $F^{\\mathrm{sep}}$ and algebraic closure $\\overline{F}$. Let $f\\in F[x]$ with $\\deg f\\ge 2$ and $f'\\not\\equiv 0$, and let $\\alpha\\in F$. Set\n$$C_{f,\\alpha}=\\{c\\in\\overline{F}: f'(c)=0 \\text{ and } f^m(c)=\\alpha \\text{ for some } m\\ge 1\\}.$$\nAssume $C_{f,\\alpha}\\subseteq F^{\\mathrm{sep}}$. This is equivalent to every $f^n-\\alpha$ ($n\\ge1$) having all its roots in $F^{\\mathrm{sep}}$. Let $F_n$ be the splitting field of $f^n(x)-\\alpha$ over $F$, let $F_\\infty=\\bigcup_n F_n$, and let $G_\\infty(f,\\alpha)=\\mathrm{Gal}(F_\\infty/F)$ be the arboreal (dynamical) Galois group.\n\n**Conjecture.** $G_\\infty(f,\\alpha)$ is virtually abelian (it has an abelian subgroup of finite index) if and only if one of the following holds.\n1. The pair $(f,\\alpha)$ is $\\overline{F}$-conjugate to a constant (isotrivial) pair. That is, there is an affine map $\\mu\\in\\overline{F}[x]$ of degree 1 such that $\\mu^{-1}\\circ f\\circ\\mu$ has coefficients in $\\overline{\\mathbb{F}_q}$ and $\\mu^{-1}(\\alpha)\\in\\overline{\\mathbb{F}_q}$.\n2. The pair $(f,\\alpha)$ is $\\overline{F}$-conjugate to a pair $(\\psi,\\beta)$, where $\\psi$ is a Drinfeld–Lattès map for a CM Drinfeld module $\\phi$ of generic characteristic and $\\beta$ is preperiodic for $\\psi$.\n\nThe paper uses but does not define in the quoted text the terms \"Drinfeld–Lattès map\" and \"CM\". From context, a Drinfeld–Lattès map is a map $\\psi$ with a semiconjugacy $f\\circ(\\phi_T+\\delta)=\\psi\\circ f$, where $\\phi$ is a Drinfeld module, $\\delta$ is a torsion point, and $f$ is a quotient map. \"CM\" seems to mean that $\\phi$ has potential rank 1, i.e. $\\mathrm{End}$ is large enough. The precise definitions must be taken from the original article.\n\nThe paper proves the case $\\deg f<p$, where the only possibility is case (1). The conjecture concerns the general case $\\deg f\\ge p$.",
+"note": "may use notation of the paper",
+"named_on_github": [
+"bguanmath/ArXiv_MathNT issue 401 (open, 2026-09-22): Latest Papers - September 23, 2026"
+]
+}
+]
