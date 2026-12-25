@@ -69,7 +69,17 @@ int main(int argc,char**argv){
     found++;
     for(int x=0;x<n;x++) par[fd(x)]=fd(f[x]);
   }
-  // order orbits; root of class = representative (smallest element)
+  // Try to enumerate the full automorphism group (cap 300000) for a level-1 stabilizer split.
+  vector<vector<int>> AUT; bool full=true;
+  { vector<int> img(R);
+    function<void(int)> rec=[&](int i){ if(!full) return;
+      if(i==R){ vector<int> f(n); vector<char> seen(n,0);
+        for(int x=0;x<n;x++){ int z=0; for(int a=0;a<R;a++) for(int j=0;j<dig(x,a);j++) z=addE(z,img[a]); if(seen[z]) return; seen[z]=1; f[x]=z; }
+        AUT.push_back(f); if(AUT.size()>300000){ full=false; } return; }
+      for(int y: byord[mod_[i]]){ img[i]=y; rec(i+1); if(!full) return; } };
+    rec(0); }
+  if(!full) AUT.clear();
+  if(full){ for(auto&f:AUT){ for(int it=0;it<50;it++){int a=rng()%n,b=rng()%n; assert(f[addE(a,b)]==addE(f[a],f[b]));} for(int x=0;x<n;x++) par[fd(x)]=fd(f[x]); } }
   vector<int> rep(n,-1); vector<int> reps;
   for(int x=1;x<n;x++){ int c=fd(x); if(rep[c]<0){ rep[c]=x; reps.push_back(x);} }
   W excl = 1; // 0 excluded
@@ -79,12 +89,24 @@ int main(int argc,char**argv){
     W S = 1 | (I1<<x);
     cand &= ~(I1<<negv[x]);
     pick[0]=x;
-    if(K==1 || go(1,S,cand)){ ok=true; break; }
+    if(K==1){ ok=true; break; }
+    if(!full){ if(go(1,S,cand)){ ok=true; break; } }
+    else {
+      vector<int> st; for(int g=0;g<(int)AUT.size();g++) if(AUT[g][x]==x) st.push_back(g);
+      W rem=cand, c1=cand;
+      while(rem){ int y=ctz(rem); W orb=0; for(int g:st) orb|=I1<<AUT[g][y]; rem&=~orb;
+        if((orb&~c1)!=0){ fprintf(stderr,"orbit not invariant\n"); return 2; }
+        W T=shift(S,y), S2=S|T; W bad=0, nw=T&~S; while(nw){int z=ctz(nw); nw&=nw-1; bad|=I1<<negv[z];}
+        pick[1]=y; nodes++;
+        if(K==2 || go(2,S2,(c1&~(I1<<y))&~bad)){ ok=true; break; }
+        c1&=~orb; }
+      if(ok) break;
+    }
     for(int y=1;y<n;y++) if(fd(y)==fd(x)) excl|=I1<<y;
   }
   printf("G=");
   for(int i=0;i<R;i++) printf(i?"x%d":"%d",mod_[i]);
-  printf(" n=%d k=%d %s nodes=%llu orbits=%zu autos=%d", n,K, ok?"FOUND":"NONE", nodes, reps.size(), found);
+  printf(" n=%d k=%d %s nodes=%llu orbits=%zu autos=%d", n,K, ok?"FOUND":"NONE", nodes, reps.size(), full?(int)AUT.size():-found);
   if(ok){ printf(" set:"); for(int i=0;i<K;i++) printf(" %d",pick[i]);
     // verify zero-sum free directly
     for(int m=1;m<(1<<K);m++){ int z=0; for(int i=0;i<K;i++) if(m>>i&1) z=addE(z,pick[i]); assert(z); } printf(" verified"); }

@@ -13,10 +13,11 @@ static inline int pc(W x){return __builtin_popcountll((L)x)+__builtin_popcountll
 static inline int low(W x){return (L)x?__builtin_ctzll((L)x):64+__builtin_ctzll((L)(x>>64));}
 static inline W shift(W s,int x){for(auto&c:tr[x])s=((s&c.lo)<<c.a)|((s&c.hi)>>c.b);return s;}
 vector<vector<int>> A;
-bool go(int d,W S,W cand,bool sym){
+bool go(int d,W S,W N,W cand,bool sym){
   nodes++; int q=K-d; if(!q)return true; int base=pc(S)-1;
   if(base+F[q]>n-1)return false;
   if(q==1){if(!cand)return false;pick[d]=low(cand);return true;}
+  if(q==2&&!sym){while(cand){int x=low(cand);cand&=cand-1;W k=cand&~(N|shift(N,neg[x]));if(k){pick[d]=x;pick[d+1]=low(k);return true;}}return false;}
   // drop x whose addition already violates the counting bound; record gain
   int ord[128],g[128],m=0; W c=cand,c2=0;
   while(c){int x=low(c);c&=c-1;int l=pc(shift(S,x)&~S);if(base+l+F[q-1]>n-1)continue;g[x]=l;ord[m++]=x;c2|=one<<x;}
@@ -31,8 +32,8 @@ bool go(int d,W S,W cand,bool sym){
   int left=m;
   for(int i=0;i<m;i++){int x=ord[i]; if(!(cand>>x&1))continue; if(left<q)return false;
     if(sym)x=uf[x];
-    pick[d]=x; W T=S|shift(S,x),cc=cand&~(one<<x),e=cc,keep=0; while(e){int y=low(e);e&=e-1;if(!(T>>neg[y]&1))keep|=one<<y;}
-    if(go(d+1,T,keep,sym))return true;
+    pick[d]=x; W T=S|shift(S,x),M=N|shift(N,neg[x]),keep=cand&~(one<<x)&~M;
+    if(go(d+1,T,M,keep,sym))return true;
     if(sym){for(int j=0;j<m;j++)if(uf[ord[j]]==x)cand&=~(one<<ord[j]);left=pc(cand);} else {cand&=~(one<<x);left--;}
   } return false;}
 int main(int c,char**v){K=atoi(v[1]);r=c-2;n=1;for(int i=0;i<r;i++){D[i]=atoi(v[2+i]);st[i]=n;n*=D[i];}
@@ -50,5 +51,5 @@ int main(int c,char**v){K=atoi(v[1]);r=c-2;n=1;for(int i=0;i<r;i++){D[i]=atoi(v[
   if(r==2||r==3)for(int i=0;i<r;i++)for(int j=0;j<i;j++)for(int x:ok[i])for(int y:ok[j]){if(x==id[i]||y==id[j])continue;auto im=id;im[i]=x;im[j]=y;tryA(im);}
   if(r>3)for(int i=0;i<r;i++)for(int j=0;j<i;j++)if(D[i]==D[j]){auto im=id;swap(im[i],im[j]);tryA(im);}
   W all=0;for(int x=1;x<n;x++)all|=one<<x;
-  bool z=go(0,one,all,true); printf("%s nodes=%llu aut=%zu",z?"FOUND":"none",nodes,A.size());
+  bool z=go(0,one,one,all,true); printf("%s nodes=%llu aut=%zu",z?"FOUND":"none",nodes,A.size());
   if(z){printf(" :");for(int i=0;i<K;i++)printf(" %d",pick[i]);}puts("");}
