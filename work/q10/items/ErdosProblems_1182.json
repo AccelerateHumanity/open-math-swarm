@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1182.lean",
+   "target": "Erdos1182.erdos_1182.variants.brandt_expects",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "summary": "No new result by us; the full statement (eventually 2n < F n and F n < 6n) is open in every source I could reach. No formalization flaw found. But the target has been cut down a lot by others, contrary to the earlier note that both halves are open. (1) UPPER HALF, F n < 6n eventually: Lean proof file in lefttosolve2/open-math-agents, proofs/Erdos1182.erdos_1182.variants.brandt_expects.R1.H2.lean (for n >= 2*10^8, a connected non-3-good graph with at most 6n edges, from a star and five permutations against a blow-up of C5). Separately, the unrefereed, AI-assisted preprint of P. Kataria (github.com/Sovi11/erdos-1182, v2 Dec 2026) claims F(n) <= 11n/2 and F(n) <= 5.03n for large n, by a first-moment count of maps of a random 11-regular graph into the complement of the balanced C5 blow-up, plus F(n) >= n+floor((n-1)/6) for n >= 4. I re-derived its matching count, exponent and convex-duality bound by hand and found no error; its final step is a numerical branch-and-bound that I did NOT reproduce: I wrote an independent script, but its d=11 and d=12 runs never got a compute slot (its only completed run, d=10, failed to certify, as the preprint also says). (2) LOWER HALF, 2n < F n eventually, i.e. every connected G on n vertices with at most 2n+1 edges embeds in the complement of every triangle-free C on 2n-1 vertices: OPEN. The same project has proof files for: C homomorphic to C5 (R1.H1.R1.H1); 145*maxDegree(C) <= n (R2.H1); 50*indepNum(C) >= 49n (R2.H2). Its reduction R2 has the full target follow from these, the upper-bound witness (R2.H4, proof file present) and one statement with no proof file on its main branch on 2026-12-25, R2.H3: for large n the embedding exists when n < 145*maxDegree(C) and 50*indepNum(C) < 49n. By the C5 case one may also assume C has no homomorphism to C5. I read the statements and final theorems of these files and found no sorry, axiom or native_decide by text search, but did not compile them or check them line by line. I tried, without success, to disprove the lower half: random 4-regular guests have the separators needed to embed against the balanced C5 blow-up, and I found no family with at most 2n+1 edges that fails. Pull request 8292 only adds links for chvatal and F_ge_pred; 5957 was not opened. Not accessible: erdosproblems.com, Zenodo, Palomar, Brandt's 1996 preprint; GitHub searches were mostly rate-limited, so the bodies of open-math-agents PRs 9612 and 324402 were not read and later or open PRs there may be missing.",
+   "lean_status": "none",
+   "next_step": "Do not rework the upper half. The one missing piece is open-math-agents R2.H3: triangle-free C on 2n-1 vertices, max degree > n/145, independence number < 0.98n, not homomorphic to C5; embed every connected G with <= 2n+1 edges into the complement. First search open-math-agents pull requests for R2.H3 and R1.H1.R1.H2. To check the 11n/2 claim, run /home/user/open-math-swarm/work/q10/scratch/ErdosProblems_1182/cert_c5.py with arguments 11 .401 .05 when a slot is free.",
+   "references": [
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/Erdos1182.erdos_1182.variants.brandt_expects.R1.H2.lean",
+    "https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/Erdos1182.erdos_1182.variants.brandt_expects.R2.lean",
+    "https://github.com/lefttosolve2/open-math-agents/pull/9612",
+    "https://github.com/lefttosolve2/open-math-agents/pull/324402",
+    "https://github.com/Sovi11/erdos-1182 (Kataria preprint v2)",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8292"
+   ]
+  }
+ ]
+}

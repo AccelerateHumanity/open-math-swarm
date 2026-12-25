@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "WrittenOnTheWallII/GraphConjecture40.lean",
+   "target": "WrittenOnTheWallII.GraphConjecture40.conjecture40",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.9,
+   "summary": "The conjecture stays open; this is a partial result for bipartite graphs, not reviewed and not in Lean. Let G be connected bipartite with sides A, B, |A|=a, |B|=b, and let k = max over S in A of |S|-|Lambda(S)|, Lambda(S) = vertices of B with at least 2 neighbours in S. (1) f >= b+k, because S together with B\\Lambda(S) induces a star forest; f >= b+k+1 if an optimal S has Lambda(S) nonempty. (2) So if at most k disjoint paths cover A (conjecture of Lavrov and Vandenbussche, implied by Salia's double Hall conjecture), then G has a linear forest with at least 2(a-k) >= 2(n-f) edges, i.e. 2f >= p+b(G). Conjecture 40 asks for 2f >= p+b(G)+1, so it then holds when n+p is odd and is missed by at most 1 otherwise. (3) Unconditionally, using published theorems (Chen-Lavrov-Ma-Su-Vandenbussche Theorem 1.5; Lavrov-Vandenbussche Theorem 5), 2f >= p+b(G) holds for all connected bipartite graphs with one side of at most 7 vertices (other side arbitrary) or maximum degree at most 3; the full conjecture holds if a side of at most 7 vertices has k=1. Not covered: the last unit for k>=2 with n+p even, general bipartite graphs, and all non-bipartite graphs. Exact computation on 600 random bipartite graphs with at most 12 vertices agreed with the lemmas. No flaw found in the formal statement. Prior art: Ozols's repository cites Lavrov-Vandenbussche as related work; the implication is not stated in the parts read. Not opened: issue 4702 (GitHub rate limit), Zenodo, Palomar, the WOWII page, and L. Rutz's candidate proof of 4 Dec 2026, which an earlier agent mentioned and which may settle the conjecture. No claim of novelty.",
+   "references": [
+    "https://arxiv.org/abs/2310.05248",
+    "https://arxiv.org/abs/2502.10903",
+    "https://github.com/cozuya/wowii-conjecture-40",
+    "https://github.com/google-deepmind/formal-conjectures/issues/4702 (not opened)"
+   ],
+   "next_step": "Obtain and check Rutz's candidate proof and issue 4702. Then try to gain the missing +1 in the bipartite case for k >= 2 when every optimal S has Lambda(S) empty and f = b+k.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/WrittenOnTheWallII/GraphConjecture40.md"
+  }
+ ]
+}

@@ -36,6 +36,16 @@ Proof. Delete the end vertices in B from the paths. We get j ≤ k disjoint path
 ℓ ≥ 2(a - k) ≥ 2(a + b - f) = 2τ by Lemma 1. In (b) Lemma 1 gives ℓ ≥ 2τ + 2, in (c) j ≤ k - 1 gives 2τ + 2, and in (d) one
 edge can be added. In (a), 2f ≥ p + n with p + n odd forces 2f ≥ p + n + 1. ∎
 
+**Addendum to Theorem 2, condition (e).** Suppose some y ∈ B has a neighbour in every S with def(S) = k, and LV holds for the graph G'
+obtained by adding to A a vertex x0 adjacent only to y. Then ℓ ≥ 2τ + 1.
+Proof. By (b) we may assume Λ(S) = ∅ whenever def(S) = k. For such S the vertex y has exactly one neighbour in S, so
+def'(S ∪ {x0}) = k + 1 - 1 = k. If def(S) ≤ k - 1, then def'(S ∪ {x0}) ≤ k. So the maximum deficiency of G' is at most k, and at
+most k disjoint paths with ends in A ∪ {x0} cover A ∪ {x0}; they have at least 2(a + 1 - k) edges. Deleting x0, of degree 1 in G',
+leaves at least 2(a - k) + 1 ≥ 2τ + 1 edges. (Case (b) uses LV for G, so assume LV for G as well.) ∎
+So for a side with at most 6 vertices, condition (e) gives the full conjecture. It can fail: take two copies of the bipartite graph with
+A-side {1,2,3} and two B-vertices adjacent to each pair, joined by an edge; no y meets all optimal S there (this graph is not a
+counterexample to the conjecture).
+
 **Proposition 3 (k = 1).** If k = 1, a ≥ 2, and Salia's conjecture holds for (A, B), then ℓ ≥ 2τ + 1.
 Proof. If some S with |S| ≥ 2 has def(S) = 1, then Λ(S) ≠ ∅, and f ≥ b + 2 by Lemma 1. Then τ ≤ a - 2.
 Add to B one new vertex z adjacent to all of A. The new graph has the double Hall property, so it has a cycle through A.
@@ -77,5 +87,8 @@ Vandenbussche) and also the full Conjecture 40 for bipartite graphs with k = 1 o
 
 ## Check by computer
 
-See the section below; script: scratch/WrittenOnTheWallII_GraphConjecture40/check.py. It computes f, ℓ, k exactly on random small connected
-bipartite graphs and asserts Lemma 1, ℓ ≥ 2(a - k), and ℓ ≥ 2τ + 1.
+Script: scratch/WrittenOnTheWallII_GraphConjecture40/check.py, run with arguments `1 600`. It computes f, ℓ and k exactly for 600 random connected
+bipartite graphs with 2 ≤ a ≤ 5, 1 ≤ b ≤ 7 and asserts Lemma 1, ℓ ≥ 2(a - k), ℓ ≥ 2a - 1 when k = 1 and Λ(S) = ∅ for all optimal S,
+and ℓ ≥ 2τ + 1. No assertion failed. (An earlier run stopped on an assertion that was wrong as written: it demanded
+ℓ ≥ 2(a - k) + 1 for k = 1 without the condition on Λ(S), which the text above never claims.) This is a sanity check on tiny
+graphs, inside the range n ≤ 11 already reported verified by Ozols except for a few with n = 12; it is not evidence for the open part.
