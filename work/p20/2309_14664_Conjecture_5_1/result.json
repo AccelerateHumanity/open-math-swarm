@@ -1,0 +1,8 @@
+{"statement": "arXiv:2309.14664 Conjecture 5.1 as printed: K⊂L, A,B finite positive-dim K-subspaces; if dim(aM∩A)+dim(bM∩B) ≤ [M:K]+1 for all a,b∈L and all nontrivial PROPER finite intermediate fields K⊊M⊊L, then dim<ST> ≥ dim S + dim T − 1 for all nonzero S⊂A, T⊂B.",
+ "verdict": "ill_posed", "confidence": 0.93, "complete_argument": true,
+ "summary": "False as printed for a trivial reason: K=R, L=C, A=B=S=T=C; no intermediate field strictly between R and C, so the hypothesis is vacuous, but dim<ST>=2<3. Lean-checked disproof. Corrected version (hypothesis also for M=L when [L:K] finite, as in the group Proposition 2.3) follows from the linear Kneser theorem of Bachoc-Serra-Zemor: with M the stabilizer of <ST>, m=[M:K], x=dim_M SM, y=dim_M TM, Kneser gives dim<ST> ≥ (x+y-1)m, and dim S ≤ dim(A∩sM)+(x-1)m, dim T ≤ dim(B∩tM)+(y-1)m, so the hypothesis yields dim S+dim T ≤ (x+y-1)m+1; M=K case is Kneser directly.",
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2309_14664_Conjecture_5_1_3479d4ba",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2309_14664_Conjecture_5_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2309_14664_Conjecture_5_1/writeup.md",
+ "references": ["arXiv:2309.14664", "Bachoc, Serra, Zemor, Revisiting Kneser's theorem for field extensions, Combinatorica 2018, arXiv:1510.01354", "Hou, Leung, Xiang, A generalization of an addition theorem of Kneser, J. Number Theory 2002"],
+ "next_step": "Check the journal version's wording; optionally formalize the corrected statement (needs linear Kneser theorem, not in Mathlib)."}

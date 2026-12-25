@@ -244,7 +244,7 @@ lemma A_inv (m : ℕ) (t : ℝ) (ht : t ≠ 0) : (A (m + 1)).eval t = t ^ m * (A
 alternating subgroup" (arXiv:2404.01783), exactly as printed: the polynomials `∑ₖ P_{n,k} tᵏ` and
 `∑ₖ Q_{n,k} tᵏ`, where `P_{n,k}` and `Q_{n,k}` are the numbers of even and odd permutations of `[n]`
 with `k` excedances, are all real-rooted for `n ≥ 5`. It fails at `n = 5` only: for `n ≥ 6` the
-assertion is true, which is proved in a separate file. -/
+assertion is true (H. Tang and L. L. Liu, arXiv:2611.00912, Lemma 3.6, with Mantaci's theorem). -/
 def Statement : Prop := ∀ n : ℕ, 5 ≤ n → RealRooted (evenPoly n) ∧ RealRooted (oddPoly n)
 
 /-- At `n = 5` the even polynomial is not real-rooted. -/

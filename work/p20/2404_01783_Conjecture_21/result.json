@@ -1,0 +1,19 @@
+{
+ "statement": "Printed (Conjecture 21): for n >= 5 the polynomials sum_k P_{n,k} t^k and sum_k Q_{n,k} t^k, counting even and odd permutations of [n] by excedances, are real-rooted. Corrected range: the same for all n >= 6.",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Already settled: false at n=5, true for all n>=6. By Mantaci the polynomials are (A_n(t) +- (1-t)^(n-1))/2. H. Tang and L. L. Liu, arXiv:2611.00912 (31 Oct 2026), Lemma 3.6, prove that for n>=6 R_n-1 and R_n+1 have n-1 distinct zeros in [-1,1], where A_n(t)=(1-t)^(n-1) R_n((1+t)/(1-t)); this gives real-rootedness of both polynomials at once. I read and checked that proof (Sections 2-3); the paper does not mention excedances, so the link is the one-line use of Mantaci's theorem. At n=5 the even polynomial is 1+11t+36t^2+11t^3+t^4 = t^2(u^2+11u+34), u=t+1/t, discriminant -15, no real zero; search extracts say a Nov 2026 preprint of D. Bhattacharjee already notes this failure, and an extract credits n>=6 to Tang and Liu (neither text could be opened). Before finding the paper I had an independent proof for n>=6 with explicit test points (dominant term of sum (j+1)^n(-x)^j for 4k^2<=n+1, Lipschitz formula in the centre, exact rational points for 6<=n<=44). It is formalized and accepted, as a formalization of a known result by a different argument, not as a new theorem. The printed n>=5 statement is separately disproved in Lean, id own_arXiv_2404_01783_Conjecture_21_as_prin_a642b33a.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2404_01783_Conjecture_21_correct_8f45083f",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2404_01783_Conjecture_21/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2404_01783_Conjecture_21/writeup.md",
+ "references": [
+  "U. Shankar, arXiv:2404.01783, Discrete Math. 348 (2025) 114521 (arXiv version read)",
+  "H. Tang, L. L. Liu, Real zeros of w-polynomials: cycles and complete cutsets, arXiv:2611.00912, Lemma 3.6 (Sections 2-3 read)",
+  "D. Bhattacharjee, Parity Families of Lattice Paths and Real-Rooted Signed Eulerian Polynomials, Zenodo 24169702 / Preprints.org, Nov 2026 (search extracts only, not opened)",
+  "R. Mantaci, signed excedance enumerator (1-t)^(n-1) (reproved in the Lean file)"
+ ],
+ "next_step": "Do not publish as a new result; list as solved by Tang and Liu, with the Lean file as a formalization. On a machine with access, open the Bhattacharjee preprints to confirm the n=5 attribution. Earlier checker ids ending c90d681a and b6306b72 lack the credit line and are superseded."
+}

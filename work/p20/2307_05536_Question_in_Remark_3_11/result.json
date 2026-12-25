@@ -1,0 +1,14 @@
+{
+ "statement": "Question in Remark 3.11 (Heil-Yu, arXiv:2307.05536v1), answered affirmatively: every separable infinite-dimensional complex Hilbert space H has two orthonormal bases E, R with H_E ∩ H_R = {0}, where H_E = {x in H : sum_n |<x,e_n>| < infinity}.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Yes. In L^2(T) let E be the Fourier basis and R = {h e_n} with h unimodular. Take open dense U_k with measure < 1/(k+1), N(x) = min{k : x not in U_k}, and h = c_{N(x)} with |c_n| = 1, Re c_n = 1/(n+1). If f is in H_E ∩ H_R, then f = F and conj(h) f = G a.e. with F, G continuous, so F = hG a.e. If G(x) != 0 at a good point x with N(x) = n, the open set {Re(F conj G) > |G|^2/(n+2)} contains x and so meets the dense open set U_0 ∩ ... ∩ U_n in positive measure; but there N >= n+1 a.e., so Re(F conj G) <= |G|^2/(n+2), a contradiction. So G = 0 and f = 0; transfer to H by a unitary. The answer is also a short corollary of von Neumann's 1929 theorem (a nonclosed operator range in a separable Hilbert space is disjoint from some unitary image of itself): H_E lies in the nonclosed operator range |x|^{1/4} L^2. It should therefore be presented as an easy consequence of known theory. No explicit earlier answer was found, but Zenodo, Palomar and citation indexes could not be opened and some GitHub queries were rate limited.",
+ "references": ["C. Heil, P.-T. Yu, l^1-Bounded Sets, arXiv:2307.05536v1 (2023)", "A.F.M. ter Elst, M. Sauter, Nonseparability and von Neumann's theorem for domains of unbounded operators, arXiv:1504.07790 (2015), Theorems 1.1 and 3.3", "J. von Neumann (1929), Satz 18 (cited via arXiv:1504.07790, not opened)", "P.A. Fillmore, J.P. Williams, On operator ranges, Adv. Math. 7 (1971), 254-281, Theorem 3.6 (cited via arXiv:1504.07790, not opened)"],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2307_05536_Question_in_Remark_3_1_ee8ec725",
+ "lean_path": "work/p20/2307_05536_Question_in_Remark_3_11/solution.lean",
+ "writeup_path": "work/p20/2307_05536_Question_in_Remark_3_11/writeup.md",
+ "next_step": "Check citation indexes and the published journal version for an earlier explicit answer; present as a short consequence of von Neumann's theorem."
+}

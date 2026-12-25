@@ -1347,7 +1347,11 @@ alternating subgroup" (arXiv:2404.01783), in the corrected range `n ≥ 6`: the 
 `∑ₖ P_{n,k} tᵏ` and `∑ₖ Q_{n,k} tᵏ`, where `P_{n,k}` and `Q_{n,k}` are the numbers of even and odd
 permutations of `[n]` with `k` excedances, are real-rooted. The paper prints the range `n ≥ 5`; for
 `n = 5` the even polynomial is `1 + 11t + 36t² + 11t³ + t⁴`, which is not real-rooted, see
-`not_realRooted_five` and `printed_range_false` below. -/
+`not_realRooted_five` and `printed_range_false` below.
+
+The result for `n ≥ 6` is not new: it follows from Lemma 3.6 of H. Tang and L. L. Liu, "Real zeros
+of w-polynomials: cycles and complete cutsets" (arXiv:2611.00912, 31 October 2026) together with
+Mantaci's signed enumerator `(1-t)^(n-1)`. This file is a formalization by a different argument. -/
 def Statement : Prop := ∀ n : ℕ, 6 ≤ n → RealRooted (evenPoly n) ∧ RealRooted (oddPoly n)
 
 theorem solution : Statement := by

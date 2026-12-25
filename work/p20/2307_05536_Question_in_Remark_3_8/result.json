@@ -1,0 +1,18 @@
+{
+ "statement": "For every Riesz basis E of a separable infinite-dimensional complex Hilbert space H there is a Riesz basis R of H such that H_E is a proper subset of H_R, where H_E = {x in H : sum_n |<x,e_n>| < infinity}. (Question in Remark 3.8, answered affirmatively.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Yes. For E = (e_n), n >= 0, take r_n = e_n - (1/2) e_{floor(n/2)}. If e_n = T b_n with b orthonormal, then W b_n = (1/2) b_{floor(n/2)} is (1/sqrt 2) times the adjoint of the isometry b_m -> (b_{2m}+b_{2m+1})/sqrt 2, so ||W|| <= 1/sqrt 2 < 1, I - W is invertible and r_n = T(I-W)b_n is a Riesz basis. Each m is floor(n/2) for exactly two n, so c -> (c_{floor(n/2)}/2) preserves absolute convergence and sums; hence H_E is contained in H_R. The dual vector x with <x,r_n> = delta_{n,1} lies in H_R, but if x were in H_E, summing would give 1 = 0. Explicitly <x,e_n> = 2^{-floor(log2 n)} for n >= 1. Prior-art caveat: Tessera (arXiv:0910.3285) already gave an operator (free group convolution, via Kesten) invertible on l^2, bounded on l^1, with inverse unbounded on l^1; together with the closed graph theorem this also yields the answer, and it is the scout's example. No source linking it to Remark 3.8 was found. New here: the answer to the question, with an elementary explicit R. Zenodo, Palomar and Semantic Scholar could not be opened, and some GitHub queries were rate limited.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2307_05536_Question_in_Remark_3_8_b80f9e22",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2307_05536_Question_in_Remark_3_8/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2307_05536_Question_in_Remark_3_8/writeup.md",
+ "next_step": "Independent review of the Lean statement; rerun the rate-limited GitHub searches; look at the published journal version of the paper.",
+ "references": [
+  "C. Heil, P.-T. Yu, l^1-Bounded Sets, arXiv:2307.05536",
+  "R. Tessera, The inclusion of the Schur algebra in B(l^2) is not inverse-closed, arXiv:0910.3285, Monatsh. Math. 164 (2011) 115-118",
+  "H. Kesten, Symmetric random walks on groups, Trans. AMS 92 (1959) 336-354 (cited through Tessera)"
+ ]
+}

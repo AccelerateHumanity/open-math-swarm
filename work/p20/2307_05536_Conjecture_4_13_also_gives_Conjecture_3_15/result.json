@@ -1,0 +1,8 @@
+{"statement":"Conjecture 4.13 (Heil-Yu, arXiv:2307.05536v1): in a separable infinite-dimensional complex Hilbert space H the collection of l^1-bounded sets is not closed under finite unions or finite sums. Conjecture 3.15: there are Riesz bases E, R such that no Riesz basis G has H_E u H_R (or H_E + H_R) contained in H_G.",
+"verdict":"already_solved","confidence":0.98,"complete_argument":true,
+"summary":"4.13 was already proved by E. Hou and Principia Math (public GitHub draft dated 31 Aug 2026, committed 11 Sep 2026): standard plus Fourier bases of C^(4^k), using ||g||_1||Fg||_1 >= sqrt(d)||g||^2. Rechecked by hand and correct. That draft does not mention 3.15, which follows by Banach-Steinhaus. An independent counting proof of 4.13 and 3.15 is accepted in Lean. See writeup.md.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2307_05536_Conjecture_4_13_ca54e3d9",
+"lean_path":"work/p20/2307_05536_Conjecture_4_13_also_gives_Conjecture_3_15/solution.lean",
+"writeup_path":"work/p20/2307_05536_Conjecture_4_13_also_gives_Conjecture_3_15/writeup.md",
+"references":["C. Heil, P.-T. Yu, l^1-Bounded Sets, arXiv:2307.05536v1 (2023)","E. Hou and Principia Math, draft preprint, github.com/antoshashakov/Principia-Math-Solutions, mathdb/359102/preprint, 31 Aug 2026 (commit 673e6f4, 11 Sep 2026)"],
+"next_step":"Credit the prior proof of 4.13. Correct the priority remarks for Conjecture 4.10, which the same folder settled in August 2026. Repeat the search for 3.15 when GitHub issue search, Zenodo and citation indexes are reachable."}
