@@ -1,0 +1,282 @@
+[
+{
+"id": "2611.04900",
+"date": "2026-11-03",
+"subject": "cs.DS",
+"title": "The Power of Bidegeneracy for Hypergraph Data Structures",
+"abstract": "A hypergraph $H = (V,E)$ describes a set system over a vertex universe $V$. Hypergraphs are increasingly popular in network science, as they represent interactions between subsets of vertices. A natural challenge is to design a data structure for $H$ to quickly answer basic questions about it, e.g. how many neighbors a vertex $v$ has or whether a hyperedge contains a vertex subset $S$. Such questions are trivial for graphs, for which we simply inspect the adjacency list. The gold standard, from a data structures perspective, would be near-linear time preprocessing and query answering in (poly)logarithmic time. Since this is unlikely for arbitrary $H$, we ask for well-motivated hypergraph properties that can make such a goal possible. We introduce bidegeneracy, a measure of hypergraph sparsity that strictly generalizes many other measures, including bounded degree, bounded rank, and bounded $\\infty$-degeneracy. We show that bounded bidegeneracy yields fast hypergraph data structures. For a large set of fundamental queries, including their listing and sampling versions, we obtain near-linear preprocessing and (poly)logarithmic query time. Moreover, direct reductions from assumptions like the Orthogonal Vectors Conjecture suggest that, without assumptions on the input, these structures require almost-quadratic preprocessing or almost-linear query time. We use bidegeneracy to compute a compressed representation of $H$ and perform careful reductions to stabbing and searching probl"
+},
+{
+"id": "2611.09071",
+"date": "2026-11-06",
+"subject": "cs.DS",
+"title": "Vertex Deletion on $H$-Induced-Minor-Free Graphs: Subexponential FPT Algorithms and Approximation Schemes",
+"abstract": "We study vertex-deletion problems on string graphs and, more generally, on graphs excluding a fixed graph as an induced minor. For every fixed graph $H$, fixed nonnegative integer $t$, and fixed monadic second-order formula $φ$, we consider the problem of finding a minimum-cardinality set $S$ such that $G-S$ has treewidth at most $t$ and satisfies $φ$. This captures classic problems such as Vertex Cover, Feedback Vertex Set, and deletion to graphs of any fixed bounded treewidth. We give an algorithm with running time $2^{k^{2/3} \\log^{O(1)} k}n^{O(1)}$ on $H$-induced-minor-free graphs, where $k$ is the optimum deletion-set size. This resolves in the affirmative the open problem highlighted by Bonnet and Rzążewski [Algorithmica 2019] and Berthe, Bougeret, Gonçalves, and Raymond [ICALP 2025] regarding the existence of a subexponential parameterized algorithm for Feedback Vertex Set on string graphs. Our algorithm significantly improves over existing parameterized algorithms for more restricted classes of problems on more restricted classes of graphs. When the property defined by $φ$ is hereditary, we also obtain a quasi-polynomial time approximation scheme, namely an algorithm that produces a $(1+\\varepsilon)$-approximate solution in quasi-polynomial time. Both the sub-exponential algorithm and the quasi-polynomial time approximation scheme build on the same new structural and algorithmic insights."
+},
+{
+"id": "2611.11476",
+"date": "2026-11-08",
+"subject": "cs.CC",
+"title": "On the Complexity of Extending Prescribed Linear Forests to Hamiltonian Cycles in Hypercubes",
+"abstract": "Let $Q_n$ be the $n$-dimensional hypercube, and let $P\\subseteq E(Q_n)$ be a set of prescribed edges. It is known that, for $n\\ge 2$, every such set $P$ with $|P|\\leq 2n-3$ whose edges form a linear forest is contained in a Hamiltonian cycle of $Q_n$. This bound is sharp for general linear forests. The computational complexity of deciding whether a prescribed edge set of a hypercube can be extended to a Hamiltonian cycle was posed as an open question by Dvořák [SIAM J. Discrete Math. 19 (2005) 135--144]. We prove that the problem is NP-complete even when the prescribed edges form a spanning linear forest with no isolated vertices. We give a polynomial-time reduction from a restricted 3-SAT problem, using local spanning path-forest gadgets for variables and clauses that are uniformly embedded in the hypercube. The same reduction therefore establishes NP-hardness of two versions of Hamiltonian-cycle extension problems for general prescribed edge sets."
+},
+{
+"id": "2611.13281",
+"date": "2026-11-09",
+"subject": "cs.CC",
+"title": "Constant query LCCs over the reals",
+"abstract": "This note describes a new construction, found by ChatGPT Astra, of constant query Locally Correctable Codes (LCCs) over the real numbers. Prior constructions of constant query LCCs were exclusive to fields of positive characteristic and were conjectured not to exist over the reals. The construction uses low degree polynomial evaluations over an integer grid, together with a novel sampling procedure which outputs, for a given grid point $P$, a random quadratic curve through $P$ which intersects the grid in many other points (the decoding queries). The sampler is `smooth' in the sense that no grid point is queried with high probability. These codes have the additional property that the queried locations (the curve/grid intersections) are all nearby grid points."
+},
+{
+"id": "2611.13917",
+"date": "2026-11-10",
+"subject": "cs.CC",
+"title": "Feedback Vertex Set, Max Cut, and Edge Coloring on the Strong Product of a Graph and a Path",
+"abstract": "We examine the computational complexity of well-known problems on subgraphs of the strong product of two paths. Namely, for Max Cut we show NP-hardness on induced subgraphs of $P \\boxtimes P$ answering a question by Dvořák, Huynh, Joret, Liu, and Wood (2021). For 3-Edge Coloring we show NP-hardness on subgraphs of $P \\boxtimes P$ and that it is equivalent to 3-Edge Coloring on planar graphs for induced subgraphs of $P \\boxtimes P$. It is a long standing open question whether 3-Edge Coloring on planar graphs is NP-hard. As a second contribution, we consider graphs of the form $G \\boxtimes P$ and show that Feedback Vertex Set on these graphs is FPT in the clique-width of $G$. Furthermore, we show that it can be solved in polynomial time if $G$ is chordal or co-comparable and that the computational complexity depends on the parity of $P$ if $G$ is bipartite. Namely, it is solvable in polynomial time if $P$ has an even number of vertices but is NP-complete otherwise. For Max Cut, we show that it can be solved in polynomial time if $G$ is bipartite."
+},
+{
+"id": "2611.24709",
+"date": "2026-11-18",
+"subject": "cs.CC",
+"title": "The computational complexity of Undirected Vertex Geography with maximum height 3",
+"abstract": "The impartial game Undirected Vertex Geography is known to be polynomial time solvable. The variant in which vertices are assigned heights with maximum value m that reduce by 1 whenever the token is moved from that vertex, denoted UIRm, is known to be polynomial time solvable when m=2 and PSPACE-complete when m=4. We solve the open question of the computational complexity of UIR3 by a reduction from Directed vertex geography, and show that the complexity holds when the underlying graph is planar and (a) has degree at most 3, (b) is bipartite with maximum degree 4, or (c) is bipartite with maximum degree 5 and only has heights of 1 and 3."
+},
+{
+"id": "2611.27965",
+"date": "2026-11-20",
+"subject": "cs.CC",
+"title": "Recognizing $k$-inducible Digraphs is NP-complete",
+"abstract": "A digraph is k-inducible if its arcs correspond to the pairwise majority relation of a preference profile with k voters. By McGarvey's theorem, every asymmetric digraph is k-inducible for some k, but for every fixed k there are digraphs that are not k-inducible. Whether a digraph is 1-inducible or 2-inducible can easily be decided in polynomial time. The complexity of deciding whether a digraph is k-inducible for every fixed $k\\geq 3$ has been a long-standing open problem. We prove that deciding whether a tournament is 3-inducible is NP-complete and then leverage this result to show that deciding whether a digraph is k-inducible is NP-complete for every fixed $k\\geq 3$. Our results imply that, unless P=NP, k-inducible digraphs cannot be characterized by finitely many forbidden induced subdigraphs."
+},
+{
+"id": "2611.28948",
+"date": "2026-11-21",
+"subject": "cs.DS",
+"title": "Towards a faster parameterized algorithm for Chordal Vertex Deletion",
+"abstract": "The \\textsc{Chordal Vertex Deletion} (\\chvd{}) problem asks whether an input graph $G$ can be made chordal by removing at most $k$ vertices. The problem is fixed-parameter tractable when parameterized by $k$, through several FPT algorithms \\cite{M10,CM16}. Yet, it remains an open question whether \\chvd{} admits a single-exponential FPT algorithm, i.e. an algorithm with running time $O(α^k |V(G)|^c)$ for some constant $α$ independent of $k$. Towards this goal, we describe an FPT algorithm for the compression version of \\chvd{} with the following specification. Given an instance $I = (G,k,X)$ of the disjoint \\chvd{} compression problem such that $|X| = k+1$, $G - X$ is chordal and its longest chordless path has length $L$, we solve $I$ in time $O((L+1)^{3k} k^2 |V(G)|^4)$. The algorithm uses branching on carefully chosen chordless paths, together with a combinatorial property that bounds the recursion depth by $3k$."
+},
+{
+"id": "2611.32927",
+"date": "2026-11-24",
+"subject": "cs.DS",
+"title": "Algorithms and Complexity of Connectivity Switching in Graphs",
+"abstract": "We study computational problems in switch graphs. A switch graph consists of a vertex set and a set of switches, which are collections of edge sets. The goal is to find a configuration, that is, a selection of one edge set per switch, such that the resulting graph satisfies a desired property. This general framework unifies several switching models from prior work, with applications in solving Boolean equation systems, network routing, and SNP genotyping. We focus on connectivity-related switching problems, such as finding a configuration that yields a connected graph (global connectivity) or that connects a specific pair of vertices (local connectivity), presenting polynomial-time algorithms and establishing NP-completeness results depending on the switch structure. For local connectivity, we obtain a full complexity dichotomy. Furthermore, we introduce a natural weighted variant and analyze its parameterized complexity, proving W[1]-hardness with respect to the solution weight via reductions from restricted variants of the weighted satisfiability problem (WSAT). As a byproduct, we resolve an open question of Kanj and Szeider (TCS 2015) on the parameterized complexity of a specific WSAT variant."
+},
+{
+"id": "2611.39505",
+"date": "2026-11-29",
+"subject": "cs.DS",
+"title": "New stronger bounds for online coloring $k$-colorable graphs",
+"abstract": "In the online coloring in the adversarial model, we prove new stronger bounds for $k$-colorable graphs for every fixed $k \\ge 3$, where the algorithm is assumed to know $χ(G)\\le k$. Specifically, we give a deterministic algorithm using at most $n^{(k-2)/(k-1)+o(1)}$ colors, and we prove any randomized algorithm needs polynomially many colors. We also give a randomized algorithm that slightly improves the bound guaranteed by our deterministic algorithm. In particular, for 3-colorable graphs, our deterministic algorithm uses at most $n^{1/2 + o(1)}$ colors, our randomized algorithm uses at most \\(O(\\sqrt{n\\log\\log n/\\log n})\\) colors, and we show any randomized algorithm needs at least $n^{18/89}$ colors. These bounds have improved results by Kierstead \\cite{Kier}, Kawarabayashi, Yoneda, and Yoneda~\\cite{KYYfixed}, Li \\cite{Li}, and Maghrebi \\cite{Maghrebi}, and refutes a conjecture by Yoneda and Yoneda"
+},
+{
+"id": "2611.40054",
+"date": "2026-11-29",
+"subject": "cs.CC",
+"title": "On the Proof of Friedgut's DNF Conjecture",
+"abstract": "Motivated by sharp thresholds in graphs, Friedgut conjectured that any monotone Boolean function $f\\colon \\{0,1\\}^n\\to\\{0,1\\}$ with total influence at most $K$ with respect to the $p$-biased measure must be $\\varepsilon$-close to a width-$w(K,\\varepsilon)$ monotone DNF formula, where $w(K,\\varepsilon)$ depends only on $K$ and $\\varepsilon>0$. This conjecture was recently confirmed by [Liu, Meng], who obtained the width $w(K,\\varepsilon) = 2^{O(K^2/\\varepsilon^2)}$. The main goal of this note is to present a more streamlined proof of Friedgut's conjecture. In doing so, we generalize the statement to general Boolean functions and improve the quantitative value of $w(K,\\varepsilon)$ to be optimal. Specifically, we show that any $f\\colon \\{0,1\\}^n\\to\\{0,1\\}$ with total influence at most $K$ with respect to the $p$-biased measure must be $\\varepsilon$-close to a \\emph{decision list} of width $2^{O(K/\\varepsilon)}$. We also obtain versions of Bourgain's tail theorem for the $p$-biased cube."
+},
+{
+"id": "2612.02321",
+"date": "2026-12-01",
+"subject": "cs.DS",
+"title": "Removing Spanning Trees Better Than Nash-Williams",
+"abstract": "A conjecture of Pritchard states that every $k$-edge-connected graph $G$ contains a spanning tree whose deletion only decreases the edge connectivity of $G$ by $o(k)$. We give a constructive proof of this conjecture: we show that a spanning tree can be found whose deletion reduces the edge-connectivity by $O(k/\\sqrt{\\log k})$. The best result previously obtained in the published literature is a decrease of $\\lceil k/2\\rceil+1$, a simple consequence of the Nash-Williams tree-packing theorem. Recently, OpenAI released a manuscript describing a proof of the strong thin tree conjecture: that every $k$-edge-connected graph contains a spanning tree with at most an $O(1/k)$ fraction of the edges across every cut of the graph. This also implies Pritchard's conjecture, and in fact shows that a spanning tree can be found whose deletion decreases the edge connectivity only by $O(1)$. Our techniques are completely different and much more elementary. Further, they give new insight into the structure of small cuts in graphs. We also discuss some other consequences for the closely related splitting hypothesis of Bang-Jensen and Yeo: that every $k$-edge-connected graph can be split into two spanning subgraphs that are $k/2-O(1)$ connected."
+},
+{
+"id": "2612.04536",
+"date": "2026-12-02",
+"subject": "cs.DS",
+"title": "From Fractional 3-Edge-Connectivity to 2-Edge-Connectivity",
+"abstract": "We give an algorithm that produces a 2-edge-connected graph of cost no greater than the cheapest fractionally 3-edge-connected graph. As a byproduct of our result, we show that every fractionally 3-edge-connected graph is a convex combination of 2-edge-connected graphs. This proves the first non-trivial case of the conjecture that every fractionally $k$-edge-connected graph is a convex combination of integral $(k-1)$-edge-connected graphs."
+},
+{
+"id": "2612.11643",
+"date": "2026-12-07",
+"subject": "cs.DS",
+"title": "An Efficient 1/4-Competitive Prophet Inequality for Subadditive Combinatorial Allocations",
+"abstract": "In recent years, advancements have been made on the topic of online combinatorial allocation with subadditive buyers in the prophet inequality model. A breakthrough result of Correa and Cristi (STOC 2023) first established the existence of a constant (i.e., $1/6$-) competitive algorithm. This was then lifted by MacRury, Neogi, Pashkovich, Singla, Sundaram and Swamy (SODA 2027) from a purely existential result to an efficient algorithm, leaving the exact, optimal competitive ratio as the main open question. We make progress in this regard by showing the existence of a $1/4$-competitive prophet inequality, which we accompany by an efficient $(1/4-ε)$-competitive algorithm for arbitrarily small $ε> 0$. We also show that no online algorithm can attain a better than $\\approx 0.46$-competitive guarantee against the natural configuration linear program (LP) ex-ante benchmark. This negative result provides a separation from the class of fractionally subadditive (i.e., XOS) valuations, where a $1/2$ ex-ante guarantee is attainable via a reduction to online contention resolution schemes. Moreover, motivated by the $\\approx0.49998$ negative result against the prophet due to Cristi and Zhang (2026), we combine our techniques with the XOS construction of Esfandiari and Hajiaghayi (2026) to extend our $0.46$ upper bound to hold against the prophet benchmark. Finally, when buyers' valuations are independent and identically distributed (i.i.d.), we show no online algorithm can attain a bette"
+},
+{
+"id": "2612.16682",
+"date": "2026-12-10",
+"subject": "cs.CC",
+"title": "Blue-Red Hackenbush is PSPACE-complete",
+"abstract": "Blue-Red Hackenbush is a fundamental ruleset in combinatorial game theory, played on a finite undirected graph with blue and red edges. Berlekamp, Conway, and Guy showed that determining whether Left has a first-player winning strategy from a given position under normal play is NP-hard. Whether this problem is PSPACE-hard has long been an open question. This paper resolves the question by proving PSPACE-completeness via a polynomial-time reduction from the Maker-Breaker game."
+},
+{
+"id": "2612.17200",
+"date": "2026-12-10",
+"subject": "cs.DS",
+"title": "Weighted Treewidth on Minor-Free Graphs: Combinatorics and Approximation",
+"abstract": "Tree decompositions and treewidth extend naturally to vertex-weighted graphs by bounding the total weight of the bags in a tree decomposition. For positive integer weights, the weighted treewidth $\\mathrm{wtw}(G)$ of a graph $G$ is essentially equivalent to the (unweighted) treewidth of the graph $G^\\bullet$ obtained by replacing each vertex $v$ with a clique whose size equals the weight of $v$. However, this correspondence does not illuminate how weighted treewidth behaves on structured graph classes such as planar graphs, bounded-genus graphs, or, more generally, graphs excluding a fixed minor. In this work, we show that many classical results on unweighted treewidth extend to the weighted setting. Among other findings, we show that for every fixed graph $H$, there is an $\\mathcal{O}_H(|G|^{\\mathcal{O}(1)})$-time algorithm that, given an $H$-minor-free graph $G$ with weighted treewidth $\\mathrm{wtw}(G)$, computes a tree decomposition of weight $\\mathcal{O}(\\mathrm{wtw}(G)) + \\mathcal{O}_H(Ω(G))$, where $|G|=|E(G)|+\\sum_{v\\in V(G)}\\mathbf{w}(v)$ and $Ω(G)=\\max_{v\\in V(G)}\\mathbf{w}(v)$. Notably, the multiplicative approximation factor is independent of $H$. Even in the unweighted case, such a guarantee was not previously known, thereby we resolve an open question of Gorsky, Stamoulis, Thilikos, and Wiederrecht [SODA '26]."
+},
+{
+"id": "2610.00874",
+"date": "2026-10-01",
+"subject": "cs.DS",
+"title": "Beyond odd characteristic: Faster isomorphism testing of 2-groups of Frattini class 2",
+"abstract": "The finite group isomorphism problem asks whether two finite groups of order $N$ are isomorphic. The first algorithm, attributed to Tarjan (see Miller, STOC '78), runs in time $N^{\\log N + O(1)}$. Despite intensive study, the current best known algorithm has a running time of $N^{(1 / 4 + o(1))\\log N}$ (Rosenbaum, '13). $p$-groups of class $2$ have been recognized as the major bottleneck for faster group isomorphism. Recent progress has led to $N^{o(\\log N)}$-time algorithms for $p$-groups of class $2$ where $p$ is odd (Sun, STOC '23; Ivanyos--Mendoza--Qiao--Sun--Zhang, FOCS '24; Grochow--Qiao--Stange--Sun, STOC '25). However, the case of $p=2$, which represents the majority of $p$-groups of class 2 assuming a well-known conjecture in group enumeration, remained elusive, with essentially no progress until now. In this paper, we present an algorithm for testing the isomorphism of two 2-groups of Frattini class 2 of order $N$ in time $N^{O((\\log N)^{1/2})}$. To our knowledge, this is the first $N^{o(\\log N)}$-time isomorphism algorithm for a class of $2$-groups that constitutes logarithmically almost all $2$-groups, in the sense that $\\lim_{N \\to \\infty} \\frac{\\log(\\text{\\# 2-groups of Frattini class 2 and order } \\leq N)}{\\log(\\text{\\# 2-groups of order} \\leq N)} = 1$. As our main tool, we present the first non-trivial algorithms for the quadratic form space/tuple isometry problems over $\\mathbb{F}_2$. These algorithms rely on combinations of combinatorial and algebraic ideas,"
+},
+{
+"id": "2610.10888",
+"date": "2026-10-07",
+"subject": "cs.DS",
+"title": "Peeling Half the Onion: Embedding $k$-Outerplanar Graphs into $\\ell_1$ and Trees with a Polynomial Distortion (in $k$)",
+"abstract": "Chekuri, Gupta, Newman, Rabinovich, and Sinclair [SODA'03] showed that $k$-outerplanar graphs can be embedded into trees and $\\ell_1$ with distortion $2^{O(k)}$. Their result is perhaps the strongest evidence supporting the still-open planar $\\ell_1$-embedding conjecture: planar metrics can be embedded into $\\ell_1$ with constant distortion. However, the exponential dependency on $k$ in their distortion bound remains the state of the art. Their embedding is obtained by a so-called onion-peeling approach: removing one layer of the graph at a time at the cost of incurring $O(1)$ distortion multiplicatively, and recursively embedding the resulting $(k-1)$-outerplanar graph. In this paper, we devise a new onion peeling approach that peels $k/2$ layers off the input $k$-outerplanar graph at every step. As a result, we obtain the first embedding of $k$-outerplanar graphs into trees and $\\ell_1$ with distortion $\\operatorname{poly}(k)$, an exponential improvement over the best-known distortion bound [SODA'03]. Our result of embeddings into trees comes closer to the distortion lower bound $Ω(k)$ for $k$-outerplanar graphs."
+},
+{
+"id": "2610.24339",
+"date": "2026-10-17",
+"subject": "cs.DS",
+"title": "Near-Linear Time Maximum Clique in Circular Arc Graphs",
+"abstract": "We present a near-linear time algorithm to find a maximum clique in circular arc graphs, the intersection graphs of arcs on the circumference of a circle, answering a 30-year-old open question posed by Bhattacharya and Kaller [J. Algorithms 1997] and Tiskin [CPM 2006]. Our algorithm runs in time $O(n\\log^2 n)$, given $n$ circular arcs, where the graph is implicit. Previous approaches take at least quadratic time (unless the implicitly given graph is sparse). To overcome the quadratic barrier, we solve (structured and related) instances of bipartite matching by interpreting them as a single, offline 2D dominance problem, which in turn we model as a shortest paths problem in a planar grid graph. This allows for the final step, which builds on the theory of Monge matrices to obtain sparse representation and efficient distance computations in the grid graph. Additionally, we provide an observation about the structure of circular arc cliques that leads to an algorithm for the weighted version of the problem with a new parameter, the minimum load $d$, which we define as the minimum, over all points on the circle, of the number of arcs containing that point. The algorithm runs in time $O(dn\\log\\log n + n\\log n)$. This is always at least as good as the previous best maximum weight clique algorithm, which runs in time $O(m\\log\\log n + n\\log n)$, where $m$ denotes the number of edges in the implicit intersection graph, because the minimum load satisfies $d \\le 2m/n$. [Abstract shortene"
+},
+{
+"id": "2611.06092",
+"date": "2026-11-04",
+"subject": "cs.DS",
+"title": "Constant-Round Massively Parallel Algorithms for Approximate MSTs in Metric Spaces",
+"abstract": "We develop a unified algorithmic framework for computing approximate minimum spanning trees (MSTs) in metric spaces in the fully scalable Massively Parallel Computation (MPC) model. Using this framework, we obtain the following results for any fixed constant $σ\\in(0,1)$: - General metrics: Given all pairwise distances, we compute a $(1+\\varepsilon)$-approximate MST in $O(\\log(1/\\varepsilon))$ rounds using $n^σ$ local space per machine and $\\widetilde{O}(n^2)$ total space. - Euclidean spaces: Given $n$ points in $\\mathbb{R}^d$, we compute an $O(1/σ^4)$-approximate MST in $O(1)$ rounds using $(nd)^σ$ local space per machine and $O(nd+n^{1+σ})$ total space. - Doubling metrics: Given $n$ points in a metric of doubling dimension $\\mathrm{ddim}=O(σ\\log n)$, we compute an $O(1/σ)$-approximate MST in $O(\\mathrm{ddim}/σ^4)$ rounds using $n^σ$ local space per machine and $\\widetilde{O}(n^{1+σ})\\cdot 2^{O(\\mathrm{ddim})}$ total space. For any fixed constant $\\varepsilon\\in(0,1)$, these results give the first constant-round MPC algorithms achieving $(1+\\varepsilon)$-approximation in general metrics and $O(1)$-approximation in a high-dimensional Euclidean space, respectively. They improve upon the $O(\\log\\log n+\\log(1/\\varepsilon))$-round algorithm for general metrics [SODA'25] and the $O(\\log\\log n\\cdot\\log\\log\\log n)$-round algorithm for Euclidean spaces [SODA'24], respectively. Moreover, our round complexity for general metrics is asymptotically optimal in its dependence on $\\varepsilo"
+},
+{
+"id": "2611.38855",
+"date": "2026-11-28",
+"subject": "cs.GT",
+"title": "Lower Bounds on Adam's Memory in Generalized Reachability Games with Target Sets of Size Two",
+"abstract": "In a generalized reachability game, Eve tries to visit every one of $k$ target sets and Adam tries to prevent at least one visit. When every target set has at most two vertices, the complexity of deciding the winner is open. Fijalkow and Horn, and later Bose et al., asked whether four memory states suffice whenever Adam wins, which would place the problem in $\\mathrm{coNP}^{\\mathrm{NP}}$. Moreover, Fijalkow conjectured that two states suffice on acyclic arenas. We answer both questions in the negative. We give an acyclic game with five target sets in which Adam wins but needs three memory states. Furthermore, we give two cyclic games with five and six target sets in which Adam needs five and six memory states, respectively. The latter two games extend the example of Löding that provides the known lower bound of four memory states."
+},
+{
+"id": "2612.00811",
+"date": "2026-12-01",
+"subject": "cs.GT",
+"title": "Polynomial-Time Continuous Updates for Global Nash Convergence in Finite Games",
+"abstract": "Given a rational bimatrix game, we construct in polynomial time a polynomial-size circuit for a continuous rational piecewise-affine update on its original mixed-strategy space. From every real initial profile, the iterates converge to a Nash equilibrium that may depend on that profile. The same update admits exact evaluation at rational inputs in time polynomial in the game and query lengths, and real-oracle evaluation to absolute error $2^{-p}$ in time polynomial in the game length and $p$. Suppose that in every rational $n\\times n$ bimatrix game with payoffs in $[0,1]$, the update reaches an additive $1/n$-Nash equilibrium from some pure initial profile within a number of steps polynomial in the game length. Then $\\mathsf{PPAD}\\subseteq\\mathsf{FP}$. For finite normal-form games with explicitly listed rational payoffs, adjoining one fixed polygonal circle permits polynomial-time compilation with both evaluation guarantees. From every real augmented initial state, the strategy converges to a Nash equilibrium and the circle coordinate also converges. On the original strategy space we give two further all-game constructions. One admits polynomial-time absolute-precision evaluation. The other has finite total variation along every orbit and admits exact rational evaluation in time polynomial in the game and current query lengths. Under this exact-query interpretation of local tractability for these games, the implication conjectured by Biggar, Papadimitriou and Piliouras is equ"
+},
+{
+"id": "2610.09882",
+"date": "2026-10-07",
+"subject": "cs.DS",
+"title": "Simulated annealing and Weak Poincaré inequalities with inverse-polynomial accuracy for the Sherrington-Kirkpatrick model",
+"abstract": "We study sampling from the Gibbs distribution of the Sherrington-Kirkpatrick (SK) model with Glauber dynamics. For every fixed inverse temperature $0\\leqβ<1$ and every fixed $M,D>0$, we give a polynomial-time simulated annealing algorithm whose output distribution is within $n^{-M}$ total-variation distance of the Gibbs distribution, with probability at least $1-n^{-D}$ over the interaction matrix. The algorithm starts from uniform product spins and uses Glauber dynamics along an increasing inverse-temperature schedule. The same approach also yields partition-function estimates with relative error $n^{-M}$. The key ingredient is a quantitative weak Poincaré inequality. Building on the stochastic-localization approach to weak Poincaré inequalities [Davies, Lee, Sandhu, and Shi, arXiv:2607.08160, 2026], we use Gaussian isoperimetry to directly compare exact stochastic localization paths. Our comparison tolerates failures of local Lipschitz continuity of the posterior mean by controlling their accumulated cost. The local Lipschitzness comes from approximating the posterior means by stationary points of the Thouless-Anderson-Palmer (TAP) free energy in locally strongly convex regions located by approximate message passing, a paradigm introduced by algorithmic stochastic localization [El Alaoui, Montanari, and Sellke, 2025; Celentano, 2024]. The approximation errors are roughly characterized by the validity of the TAP gradient equations, but in a different coordinate. To show that"
+},
+{
+"id": "2610.32158",
+"date": "2026-10-23",
+"subject": "cs.CC",
+"title": "On the Propeller Conjecture",
+"abstract": "We simplify and improve OpenAI's proof of the propeller conjecture of Khot and Naor from 2008: the sum of the squared lengths of the Gaussian moments of any partition of Euclidean space is at most $9/(8π)$. We show equality only occurs for three 120 degree sectors in the plane (up to symmetries, measure zero changes, and taking orthogonal cross products with Euclidean space). We also remove computer assistance from the three-dimensional case of the conjecture, which previously used an epsilon net traversal."
+},
+{
+"id": "2611.19829",
+"date": "2026-11-15",
+"subject": "cs.DS",
+"title": "Optimal mixing of random-to-random shuffling on linear extensions",
+"abstract": "Uniform sampling of linear extensions is a basic problem in randomized algorithms and the study of finite posets. We prove that the random-to-random shuffle of Ayyer, Schilling, and Thiéry mixes in $O(n\\log n+n\\log(1/\\varepsilon))$ steps on every $n$-element poset, establishing their conjectured mixing order. With constant-time order queries, this gives an $\\varepsilon$-approximate uniform sampler using $O(n^2(\\log n+\\log(1/\\varepsilon)))$ elementary operations after preprocessing. The proof establishes relative-entropy contraction by a factor $1-1/n$ for the promotion half-step. Consequently, the uniform extended-promotion chain has the same mixing order. We represent complete promotion scans as reflected coordinate paths in the order polytope and prove that a convex potential with gradients in the same polytope has diagonal Hessian mass at most one along each path. Applying this estimate to an optimal transport potential yields a sharp entropy factorization for every finite-entropy input. Linearization also gives the spectral-gap lower bound $(n+1)/n^2$."
+},
+{
+"id": "2611.25157",
+"date": "2026-11-18",
+"subject": "cs.DS",
+"title": "Optimal Robust Community Detection",
+"abstract": "We study community detection in the sparse two-community stochastic block model when an adversary may corrupt a small constant fraction of the edges of the observed graph. For every choice of parameters above the Kesten-Stigum threshold and every $\\varepsilon > 0$, we give a nearly-linear-time algorithm which estimates the communities with accuracy within $\\varepsilon$ of the information-theoretically optimal accuracy, while tolerating a small constant fraction of adversarially corrupted edges. Previously, efficient algorithms with optimal accuracy were known only in the absence of corruptions, while robust algorithms either achieved only weak recovery or approached optimal accuracy only in the limit of large signal-to-noise ratio. Our algorithm is simple: approximate the second eigenvector of the nonbacktracking matrix, using a semidefinite program to cope with the corruptions, and use it to initialize belief propagation. Along the way, we show that in the absence of corruptions, belief propagation initialized at this eigenvector achieves optimal accuracy, resolving an open problem of Zdeborová in the two-community case. The proof of this fact is short and independent of our robustness results--its key ingredient is a local characterization of the second eigenvector of the nonbacktracking matrix in terms of constant-depth nonbacktracking walks."
+},
+{
+"id": "2611.39973",
+"date": "2026-11-29",
+"subject": "cs.DS",
+"title": "Adaptivity Gaps for Influence Maximization: Percolation and Depletion",
+"abstract": "In the influence maximization problem, a set of at most $k$ vertices, called seeds, must be selected in a network where each arc is independently present with a known probability in order to maximize the expected number of vertices that are reached from the seeds. A static policy selects all seeds in advance, while an adaptive policy selects them sequentially and draws on the feedback provided by previous cascades. A major open problem is establishing the adaptivity gap between these two classes. First, for undirected graphs, we prove an adaptivity gap of at most $5\\sqrt{k}$, where $k$ is the seed budget. This is the first nontrivial upper bound that holds independently of the graph. Our proof relies on two connection inequalities from percolation theory. Second, for general directed graphs on $n$ vertices, we obtain an $\\mathcal{O}(\\log n/\\log\\log n)$ bound, improving the previous $\\lceil n^{1/3}\\rceil$ guarantee. Third, we establish a constant bound of $2$ for bi-directed forests, unifying and improving existing constant bounds for various orientations of forests. These two results rely on a depletion approach that bounds the influence remaining after successive rounds of seed selection. Finally, we improve the best known lower bound from $e/(e-1)$ to $1+\\varphi$, where $\\varphi$ is the golden ratio."
+},
+{
+"id": "2612.04782",
+"date": "2026-12-03",
+"subject": "cs.CC",
+"title": "Feasible Proofs of the Lovász Local Lemma",
+"abstract": "We study feasible proofs of the Lovász Local Lemma (LLL) in the framework of Bounded Arithmetic. Our main result resolves an open problem of Lê by formalising the Moser-Tardos theorem in the theory $\\mathsf{APC}_1$, under the standard LLL condition, for instances in which the conditional probabilities of the bad events can be computed efficiently, such as those arising from $k$-CNF formulas. For such instances, our proof moreover yields a deterministic polynomial-time many-one reduction of the LLL good-assignment search problem to a single instance of $\\mathsf{LossyCode}$. For bad events given only by their indicator circuits, we formalise the general Moser-Tardos theorem in $\\mathsf{APC}_2$, using Jeřábek's approximate counting by hashing. We also formalise several variants of the LLL under stronger hypotheses or in more restricted settings within weaker theories. In $\\mathsf{PV}_1$, we formalise the Chandrasekaran-Goyal-Haeupler algorithm under constant exponent slack, as well as the deterministic Moser-Tardos construction for fixed dependency degree and fixed multiplicative slack. In $\\mathsf{VNC}^2$, we formalise the Haeupler-Harris parallel construction with a single maximal-independent-set computation in the symmetric atomic-event setting. Together, these results give a proof-theoretic comparison of randomised, deterministic, and parallel forms of the LLL, and show how slack and algorithmic structure affect the strength of the theory needed to prove them."
+},
+{
+"id": "2610.05956",
+"date": "2026-10-05",
+"subject": "cs.GT",
+"title": "The Complexity of Computing Nash Equilibria in Colonel Blotto Games",
+"abstract": "We study the complexity of Nash equilibrium computation in discrete Colonel Blotto games. For two-player general-sum Colonel Blotto with monotonic piecewise-constant battlefield payoffs, we show that computing an inverse-polynomial approximate Nash equilibrium is PPAD-hard, even with only two battlefields and a constant number of pieces per battlefield, thereby resolving an open question of [KPF+25]. Allowing more battlefields, the hardness persists when every battlefield payoff is $2$-piecewise constant with respect to either player's allocation. A general PPAD-membership theorem for multiplayer Blotto with arbitrary local reward functions then implies PPAD-completeness for both hardness results. Motivated by fixed-rank bimatrix games, we then identify a tractable frontier within two-player general-sum Colonel Blotto. If the social payoff has rank-$r$ structure, then, for every fixed $r$, an $\\varepsilon$-Nash equilibrium can be computed in time polynomial in $B_1,B_2,k$, and $1/\\varepsilon$. Thus constant-rank two-player Colonel Blotto remains tractable despite its exponentially large pure strategy spaces. Finally, we study multiplayer winner-takes-all Colonel Blotto with player-specific battlefield values and uncover a sharp tie-breaking frontier. If every highest bidder receives her full battlefield value, an exact pure Nash equilibrium can be computed in polynomial time for arbitrary binary-encoded budgets. In contrast, under ordinary equal splitting among highest bidder"
+},
+{
+"id": "2610.14150",
+"date": "2026-10-09",
+"subject": "cs.GT",
+"title": "Algorithms with Smoothed Polynomial-Time Complexity for Deterministic Discounted-sum and Mean-payoff Games",
+"abstract": "Turn-based deterministic games on graphs are two-player zero-sum games played on finite directed graphs, where the vertex set is partitioned between the Max and the adversarial Min Player. The respective player chooses outgoing edges from their vertices. We consider these games with the classical discounted-sum and mean-payoff objectives. The goal of the Max Player is to maximize the objective against the adversarial Min Player. These games lie in NP $\\cap$ coNP and are among the rare combinatorial problems that belong to this complexity class, yet the existence of a polynomial-time algorithm is a major open question. All known deterministic algorithms require exponential time in the worst case, while the classical strategy iteration (policy iteration) algorithm is remarkably efficient in practice, which motivates the study of the smoothed complexity of these games. Previous results established a smoothed polynomial-time bound only for the restricted class of ergodic games and presented only a high-probability guarantee. Our main result is a new analysis technique for a variant of the strategy iteration algorithm, and we show these algorithms achieve smoothed polynomial complexity for general game graphs with both high-probability and expected runtime guarantees. In particular, our result removes the ergodicity restriction of prior work and strengthens the high-probability guarantee to the stronger expected-runtime guarantee, thereby resolving the open question on the smoothe"
+},
+{
+"id": "2610.25188",
+"date": "2026-10-18",
+"subject": "cs.GT",
+"title": "Strategy recovery for Mean-Payoff Games is as hard as solving them from scratch",
+"abstract": "Mean-Payoff Games (MPGs) form an interesting family of deterministic, infinite-duration, zero-sum, turn-based games played by two players on a finite weighted directed graph. The goal of the players is to minimize, respectively maximize, the $\\textit{limiting average}$ of the costs of the edges on an infinite path constructed by the two players. The complexity of solving MPGs is a long-standing open question. The decision problem associated with these games is known to be in $\\text{NP}\\cap \\text{co-NP}$, and even $\\text{UP}\\cap \\text{co-UP}$, yet the problem is not known to be in $\\text{P}$. This is one of the simplest combinatorial problems with such a status. A full solution of an MPG gives the $\\textit{value}$ of each vertex of the game, along with a pair of $\\textit{optimal strategies}$ for the two players. (Each player has a succinct $\\textit{positional}$ optimal strategy.) The problem of finding optimal strategies for the players given the values of all vertices is known as the $\\textit{strategy recovery}$ problem. We describe a simple reduction from the problem of solving MPGs to the strategy recovery problem for MPGs. This shows that the strategy recovery problem for MPGs is essentially as hard as solving MPGs from scratch, i.e., without knowing the values. The reduction uses simple $\\textit{game transformations}$ and simple $\\textit{self-reducibility}$ and $\\textit{peeling}$ arguments. This answers a question of Andersson and Miltersen. Mamino obtained a similar resu"
+},
+{
+"id": "2610.26772",
+"date": "2026-10-19",
+"subject": "cs.GT",
+"title": "Tight Inapproximability for Generalized Circuits",
+"abstract": "Generalized circuits are a fundamental tool for establishing PPAD-hardness and membership of approximate equilibrium problems. Despite their importance, the complexity of finding approximate solutions has remained unresolved for a wide range of approximation parameters. We settle this question by establishing a tight threshold at $\\varepsilon=1/6$. Specifically, we prove that $\\varepsilon$-GCircuit is PPAD-complete for every constant $0<\\varepsilon<1/6$, even when restricted to four gate types, and polynomial-time solvable for every constant $\\varepsilon\\ge1/6$. This closes the gap between the previously known hardness bound of $1/10$ and the polynomial-time solvability bound of $1/2$. We further investigate the relaxation in which a fraction $δ$ of the gates may be violated. We establish polynomial-time solvability of $(\\varepsilon,δ)$-GCircuit for every constant $\\varepsilon>0$ and $δ>1/5$, and of the fan-out-one formulations of $δ$-Pure-Circuit for every constant $δ>1/8$. These results follow from a decomposition theorem for directed graphs of maximum in-degree two and establish that the PCP-for-PPAD conjecture cannot be true for the aforementioned values of $\\varepsilon$ and $δ$, unless PPAD = P. To showcase the contribution of our positive results, we apply them to a variety of problems in algorithmic game theory, including public goods games, financial networks, Bayesian, polymatrix, and graphical games, and obtain improved approximation guarantees."
+},
+{
+"id": "2610.28213",
+"date": "2026-10-20",
+"subject": "cs.GT",
+"title": "Subjective Valuations Make It Hard to be Fair: The Complexity of Resource Allocation to Groups of Agents",
+"abstract": "We study the parameterized complexity of finding an EF1 allocation of indivisible items in the group-sharing setting, which has received increasing attention in recent years. There, items are not allocated to individual agents but rather to one of two (or possibly more) groups, and agents within that group all share the assigned items. We consider both the \"fixed\" (EF1-Fix) and \"variable\" (EF1-Var) group cases, where in the former the assignments of agents to groups are prescribed. While both are NP-hard in the classical sense, we show that their algorithmic behavior differs significantly from the parameterized perspective. As our main results, we: (1) prove that both cases are NP-hard even when the number of agents is a small constant; (2) circumvent this hardness by establishing fixed-parameter tractability for EF1-Var w.r.t. the number of \"subjective\" items, that is, items which are viewed as chores or goods by different agents---but rule out an analogous result for EF1-Fix; and (3) establish fixed-parameter tractability for EF1-Fix w.r.t. the number of item types, but link the existence of an analogous fixed-parameter algorithm for EF1-Var to a fundamental open question in the setting of Integer Linear Programming."
+},
+{
+"id": "2610.28535",
+"date": "2026-10-20",
+"subject": "cs.GT",
+"title": "Exact Envy-Free Cake Cutting with Polynomial Expected Queries",
+"abstract": "Envy-free cake cutting asks how to divide a resource so that no agent prefers another agent's share. Finding such a division with few queries about preferences has been a longstanding challenge. Aziz and Mackenzie gave the first query bound depending only on the number $n$ of agents: a tower of six $n$'s. Subsequent improvements culminated in Ye and Bai's single-exponential bound of $n^{O(1)}2^n$. A large gap remains between this deterministic upper bound and Procaccia's general lower bound of $Ω(n^2)$. Whether polynomially many queries suffice is a central open question in fair division. We show that a polynomial expected query bound is possible. Our randomised protocol uses only independent, uniformly sampled points from the cake as its source of randomness. For every profile of $n$ agents with nonnegative, additive, nonatomic valuations, the protocol has the following guarantees: (1) It terminates with probability one. (2) Every allocation it returns is complete and exactly envy-free. (3) Its expected number of Robertson-Webb queries is $\\widetilde{O}(n^{30})$. The expectation is taken solely over the protocol's random choices, with no distributional assumptions on preferences."
+},
+{
+"id": "2611.17312",
+"date": "2026-11-12",
+"subject": "cs.GT",
+"title": "The Tournament Equilibrium Set Is PSPACE-Complete, Even under Hereditary Uniqueness",
+"abstract": "The tournament equilibrium set (TEQ), proposed by Schwartz in 1990, is a classical voting rule based on pairwise majority comparisons. Its definition is recursive: an alternative is judged by the alternatives that beat it, called its dominators, and by which of those dominators TEQ itself selects. Deciding whether a given alternative belongs to TEQ was known to be NP-hard and to lie in PSPACE. We close this gap by proving that the problem is PSPACE-complete. To our knowledge, this is the first PSPACE-completeness result for membership in a tournament solution. The hardness persists even when every nonempty subtournament has a unique minimal retentive set, the property conjectured by Schwartz to hold for all tournaments. Moreover, every such subtournament in our hard instances contains an alternative with at most three dominators. We prove that a single alternative with at most four dominators suffices both to guarantee uniqueness and to find a TEQ winner in $O(N^2)$ time. Thus, on our hard instances, finding one winner is efficient even though recognizing a specified winner is PSPACE-complete. We also study how the complexity changes with the dominator bound. If every nonempty subtournament has an alternative with at most one dominator, the entire TEQ can be computed in quadratic time; allowing two dominators makes membership NP-hard. Under the same condition with four dominators, all $t$ winners can be computed in $O(2^t N^2)$ time, where $N$ is the number of alternatives."
+},
+{
+"id": "2611.18201",
+"date": "2026-11-13",
+"subject": "cs.GT",
+"title": "Go under Chinese Rules with a Succinct Game History is Complete for Exponential Space",
+"abstract": "The complexity of games is a central topic in combinatorics, algorithms, and computational complexity theory. It asks how difficult it is to determine the winner of a combinatorial game under optimal play. Many games, such as Hex or Othello, are PSPACE-complete: the game tree has polynomial depth, so the game can be decided in PSPACE. However, some games allow exponentially long plays, for instance Chess (without a generalized 50-move rule) or Go under Japanese rules; these are complete for exponential time. To prevent infinite games, some games employ a no-repetition rule (super-ko rule), for instance Go under Chinese rules. Robson (1984) proved that Chess and Checkers with a no-repetition rule are even harder: deciding whether the first player has a winning strategy is EXPSPACE-complete. Since then, it has been an open problem whether Go with a no-repetition rule is EXPSPACE-complete, too. The complexity of a game under a no-repetition rule is typically interpreted as follows: given a board position, decide whether the first player has a winning strategy such that no repetition occurs from that position on. We introduce the concept of a succinct game history: a Boolean circuit that, given a board position, outputs 1 if the position is in the game history and 0 otherwise. It serves as a \"judge\" that tells the players whether a move is illegal because it creates a repetition. We prove that deciding whether Black has a winning strategy in Go with a no-repetition rule is EXPSPA"
+},
+{
+"id": "2611.20110",
+"date": "2026-11-15",
+"subject": "cs.GT",
+"title": "Who Observes Whom: Network Rationalizability and Its Complexity",
+"abstract": "Nash equilibrium and rationalizability sit at opposite informational extremes: the former presumes that each player knows all opponents' strategies, the latter that players reason from common knowledge of rationality alone. When visibility is partial and asymmetric, we study the solution concepts induced by a directed \\emph{observation network} $G$ in which an edge $i\\to j$ means that $i$ observes $j$'s strategy. A set of profiles is \\emph{self-sustaining} if every profile in it can be justified, for every player, by conjectures from the same set that agree with everything the player observes. We consider \\emph{point} conjectures (single profiles) and \\emph{belief} conjectures (distributions over profiles). Both range from Nash equilibrium on the complete network to point- and correlated rationalizability on the empty network, and shrink monotonically as links are added. Network topology governs both behavior and complexity. A predicted profile can be found in polynomial time on the empty network, whereas a single link makes search $\\mathsf{PPAD}$-hard: under one-sided two-player monitoring, the observed player's strategies are exactly her Nash equilibrium strategies. On hierarchical networks (transitive tournaments), membership reduces recursively to smaller games and admits polynomial-size certificates, placing verification in $\\exists\\mathbb{R}$, and in $\\mathsf{P}$ for two players. On the directed three-cycle, however, iterated elimination may never terminate under either"
+},
+{
+"id": "2611.22216",
+"date": "2026-11-17",
+"subject": "cs.GT",
+"title": "Settling the Time and Structural Complexity of Bertrand Networks",
+"abstract": "In the seminal Bertrand network game introduced by Babaioff et al. (2013), each seller posts a single price to captive buyers and to the markets it shares with neighboring sellers, where sellers cannot price discriminate across the markets. Although the existence of equilibria and polynomial-time algorithms to compute them in trees (Babaioff et al. (2013)) have been known, it has been a major open problem whether there exist efficient algorithms to compute them for general graphs. In this paper, we resolve this open question negatively by proving that computing any constant-error approximate Nash equilibrium in a Bertrand network is $\\PPAD$-complete. This hardness holds even on sparse bipartite graphs of maximum degree five with constant integer market weights. Complementing our hardness result, we design an efficient polynomial-time approximation scheme (EPTAS) when both the maximum degree and the number of sellers with captive buyers are bounded. Beyond time complexity, since exact equilibria require randomizing prices over continuous intervals, another fundamental question left open by Babaioff et al. (2013) is whether an exact equilibrium can always be represented with a finite number of price intervals, \\ie whether its structural complexity is finite. We resolve this question affirmatively by proving that every achievable equilibrium revenue profile can be realized by an equilibrium with structural complexity $O(2^n)$, which leads to an exact algorithm running in doubly "
+},
+{
+"id": "2611.34897",
+"date": "2026-11-25",
+"subject": "cs.GT",
+"title": "Computing Normal-Form Correlated Equilibria in Extensive-Form Games is in PPAD",
+"abstract": "We study the computational complexity of finding any normal-form correlated equilibria (NFCE for short) in the succinct games of extensive-form with perfect recall, which is considered as a major open problem in algorithmic game theory. Our main results place this problem in PPAD for an arbitrary numbers of players. Our second result establishes PPAD-hardness of computing such an NFCE with support size of at most quadratic in the size of the game, even for two-player games. The posed restriction on the support size in PPAD-hardness construction is motivated by our PPAD algorithm, which constructs an NFCE with support size quadratic in the size of the input extensive-form game."
+},
+{
+"id": "2610.08988",
+"date": "2026-10-06",
+"subject": "cs.CC",
+"title": "Associativity of Multiplication Is Hard for Resolution",
+"abstract": "SAT solvers are empirically known to perform poorly when reasoning about multiplication. Yet for over a decade we have lacked a theoretical explanation for this phenomenon. CDCL SAT solvers implicitly search for resolution proofs, and no lower bound on proof size has ruled out the existence of short proofs that solvers simply fail to find. We give the first lower bound of this kind by showing that general resolution proofs of the associativity of $n$-bit multiplication require size $2^{Ω((n/\\log n)^{1/4})}$. This lower bound holds for a broad class of multiplier encodings based on partial product summation, including the standard array and Wallace-tree multipliers used to bit-blast multiplication in SMT solvers. This result resolves an open problem of Beame and Liew. The proof constructs a reduction from a perfect-matching principle on bounded-degree bipartite expander graphs to multiplier associativity. Itsykson, Slabodkin, and Sokolov proved that this principle is hard for resolution. The lower bound for multiplier associativity follows. The same reduction, when combined with Håstad's recent lower bound for the perfect-matching principle of the odd grid, yields an exponential lower bound for multiplier associativity in the stronger bounded-depth Frege proof systems."
+}
+]

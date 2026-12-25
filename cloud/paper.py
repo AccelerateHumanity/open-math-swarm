@@ -1,10 +1,11 @@
 """Get arXiv papers as PDF and plain text.
 
-Usage: python3 cloud/paper.py 2611.27370 [more numbers] [--grep conjecture]
+Usage: python3 cloud/paper.py 2611.27370 [more numbers] [--grep conjecture] [--statements]
 Takes the newest version from arXiv's public bulk copy on Google Cloud Storage (gs://arxiv-dataset, see
 https://info.arxiv.org/help/bulk_data.html) and prints the paths of the PDF and of its text, which are kept in
 $SWARM_LAB/papers. Read the text for searching; read the PDF's pages where a formula matters. --grep prints the
-passages around a word.
+passages around a word, --statements every numbered conjecture, question and open problem and the sentences
+that leave something open.
 """
 import argparse
 import json
@@ -39,6 +40,28 @@ def newest(number):
     return max((x["name"] for x in items), key=lambda s: int(re.search(r"v(\d+)\.pdf$", s)[1]), default=None)
 
 
+HEAD = re.compile(r"^\s*(?:Open |OPEN )?(?:Conjectures?|CONJECTURES?|Questions?|QUESTIONS?|Problems?|PROBLEMS?)\s*(?:(?:[A-Z]?\d+(?:\.\d+)*|[A-Z])\s*(?:[.:(\[]|$|[A-Z])|[.:(\[]|$)")
+LOOSE = re.compile(r"\b(we (?:also |further |therefore |thus )?(?:conjecture|ask|wonder|pose|believe that)|it would be (?:very |also )?interesting|remains? (?:widely |wide |an )?open|is (?:still )?(?:open|unknown|not known)|open (?:problem|question)s?|natural (?:question|problem)|we do not know|(?:is it|does|do|can) [^.?]{12,200}\?)", re.I)
+
+
+def statements(body, limit=9000):
+    """Numbered conjectures, questions and problems with their text, then sentences that leave something open."""
+    cut = re.search(r"\n\s*(References|Bibliography|REFERENCES)\s*\n", body[len(body) // 3:])
+    L = (body[:len(body) // 3 + cut.start()] if cut else body).splitlines()
+    out, last = [], -1
+    for i, line in enumerate(L):
+        if i > last and HEAD.match(line) and len(line) < 400:
+            last = min(len(L), i + 11)
+            out.append(f"[line {i + 1}] " + " ".join(x.strip() for x in L[i:last] if x.strip())[:900])
+    loose = []
+    for i, line in enumerate(L):
+        if LOOSE.search(line + " " + (L[i + 1] if i + 1 < len(L) else "")) and not any(abs(i - j) < 5 for j in loose):
+            loose.append(i)
+    out += [f"[line {i + 1}] ..." + " ".join(x.strip() for x in L[max(0, i - 1):i + 4] if x.strip())[:420] for i in loose]
+    t = "\n".join(out)
+    return t[:limit] + (f"\n(cut; {len(t)} characters in all, read the text file)" if len(t) > limit else "") or "(none found)"
+
+
 def text(pdf, txt):
     if shutil.which("pdftotext"):
         subprocess.run(["pdftotext", "-enc", "UTF-8", str(pdf), str(txt)], check=True)
@@ -55,6 +78,7 @@ def text(pdf, txt):
 ap = argparse.ArgumentParser()
 ap.add_argument("numbers", nargs="+")
 ap.add_argument("--grep")
+ap.add_argument("--statements", action="store_true")
 a = ap.parse_args()
 DIR.mkdir(parents=True, exist_ok=True)
 missing = 0
@@ -88,4 +112,6 @@ for raw in a.numbers:
             if a.grep.lower() in line.lower() and i > shown:
                 shown = min(len(L), i + 14)
                 print(f"  --- line {i + 1}\n" + "\n".join("  " + s for s in L[max(0, i - 3):shown]))
+    if a.statements:
+        print(statements(body))
 sys.exit(1 if missing == len(a.numbers) else 0)

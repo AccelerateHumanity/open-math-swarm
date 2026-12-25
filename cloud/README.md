@@ -63,6 +63,14 @@ these differences:
 - Finished when every conjecture has a `result.json` for each route. If the machine still has time after that, start the script
   once more with only the conjectures whose best verdict is `partial`, and name the open step in `"why"`.
 
+`cloud/run/s01.json`, `s02.json`, ... are lists of papers instead (October to mid-December 2026, not read in round one). Pass the
+content of the file as `args` in the same way. The scouts print every conjecture and question of all their papers with
+`cloud/paper.py --statements` and keep only those that specialists would care about; three agents work on the best of them.
+Finished when every batch has a scout result and every chosen conjecture a `result.json`.
+
+`cloud/known.json.gz` is our copy of what public trackers list as solved or claimed (Left to Solve, Papers With Lean, VibeMathed, qed.bot,
+[MathDB](https://mathdb.com) (CC BY 4.0, state of September 2026) and others). `cloud/prior.py` looks things up in it.
+
 What ends up where:
 
 | Path | Content |

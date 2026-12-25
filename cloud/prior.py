@@ -123,7 +123,7 @@ def local(words, skip):
 
 
 def trackers(kind, key):
-    """Our copy (25 December 2026) of public lists of solved problems: Left to Solve, ProofXiv, VibeMathed, qed.bot and others."""
+    """Our copy (25 December 2026) of public lists of solved problems: Left to Solve, ProofXiv, VibeMathed, qed.bot, MathDB and others."""
     for p, op in ((ROOT / "cloud" / "known.json.gz", gzip.open), (ROOT / "data" / "known.json", open)):
         if p.exists():
             with op(p, "rt", encoding="utf-8") as f: rows = json.load(f)[kind].get(key, [])

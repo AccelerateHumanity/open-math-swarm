@@ -12,7 +12,8 @@ export const meta = {
 
 // args: { root: this repository, lab: the folder of cloud/setup.sh, name: 'p01', catalog: ['cloud/batches/c000.json', ...],
 //         batches: ['cloud/batches/e000.json', ...] (papers whose abstract mentions a conjecture), targets: [candidate, ...], agents: how many run at once,
-//         deep: true (three agents per conjecture at the same time, each on its own route) }
+//         deep: true (three agents per conjecture at the same time, each on its own route), deepFrom: 7 (the same, only for conjectures
+//         of at least this interest), min and minInterest: what a scouted conjecture needs before anybody works on it }
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const ROOT = A.root || '/home/user/open-math-swarm'
 const LAB = A.lab || '/root/lab'
@@ -25,7 +26,8 @@ const BEST = 'claude-opus-5-6', SECOND = 'claude-opus-5-5'
 const BATCHES = (A.batches || []).map((p) => ({ id: p.split('/').pop().replace('.json', ''), path: ROOT + '/' + p }))
 const CATALOG = (A.catalog || []).map((p) => ({ id: p.split('/').pop().replace('.json', ''), path: ROOT + '/' + p, catalog: true }))
 const TARGETS = A.targets || []
-const MIN = A.min || 4
+const MIN = A.min || 4, MIN_INTEREST = A.minInterest || 0
+const isDeep = (c) => !!A.deep || (A.deepFrom || 99) <= (c.interest || 0)
 const clean = (s) => String(s || '').normalize('NFKD').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '')
 const slug = (c) => clean(c.source_id + '_' + c.label).slice(0, 72) + (c.route ? '_route' + c.route : '')
 
@@ -128,12 +130,16 @@ const CHECKER = `LEAN CHECKER. A proof accepted by our checker is the strongest 
 - Not allowed: sorry, admit, new axioms, native_decide, unsafe, metaprogramming (elab, macro, syntax, run_cmd, #eval), \`import Lean\`. Submitted files become public: no local paths or personal details in them.
 - Find exact lemma names with the Grep tool under ${LAB}/fc/.lake/packages/mathlib/Mathlib (the checker's version).`
 
+const BAR = `
+GOAL OF THIS ROUND: results that specialists would talk about. The last round settled many small questions; now we want a counterexample to, or a proof of, a conjecture that people in the field know or that a paper is built around. Interest 7 or more means: a named conjecture, the main conjecture of its paper, or a question that several papers mention. Interest 5 or 6: a precise question whose answer the authors would add to their paper. Leave out remarks, loosely worded questions and anything a five-line example answers. A hard conjecture with a concrete new idea or an unexplored search range is worth more than an easy question: return it with an honest, low tractability (3 is enough).
+`
 const scoutPrompt = (b) => `You are a research mathematician scouting for "open-math-swarm", a parallel AI effort that settles open conjectures and checks the proofs in Lean 4. Your job: find precise conjectures and questions, stated in recent papers, that are still open and that a strong team with computers can settle within a day. Little-noticed conjectures are ideal: nobody has seriously tried them yet.
 
 YOUR BATCH (${b.id}): read ${b.path} with the Read tool (in parts if it is long). It lists papers whose abstract mentions a conjecture or an open question: arXiv number, date, subject, title, abstract.
 
 1. Go through all abstracts. Pick the papers that seem to state their own precise conjecture or question about elementary objects (graphs, permutations, words, integers, finite groups, posets, matrices, polynomials, set systems, simple topological or order-theoretic notions, games, automata, inequalities). Papers that prove part of a conjecture and leave the rest open, or that checked it by computer for small cases only, are good.
-2. Open the most promising 10 to 20 papers (python3 ${ROOT}/cloud/paper.py NUMBER NUMBER ... --grep conjecture, several at once) and find the exact statements, usually in the introduction or the last section.
+${A.minInterest ? BAR + `
+2. Run python3 ${ROOT}/cloud/paper.py NUMBER NUMBER ... --statements on ALL papers of the batch, eight or ten at a time. It prints every numbered conjecture, question and open problem of a paper and the sentences that leave something open. Papers that prove or refute somebody else's conjecture count too: they often end with a new one. Read all of it, then open the text or the PDF pages of the promising ones for the exact statement and its definitions.` : `2. Open the most promising 10 to 20 papers (python3 ${ROOT}/cloud/paper.py NUMBER NUMBER ... --grep conjecture, several at once) and find the exact statements, usually in the introduction or the last section.`}
 3. Prefer statements with several of these features: checked only for small cases, so a longer search may find a counterexample; proved in special cases by a method that seems to extend; "for all sufficiently large n"; likely to follow from a theorem the authors may have overlooked; statable with few definitions beyond Lean's Mathlib. Avoid famous problems, vague questions, questions that only ask for better constants, statements that need heavy theory missing from Mathlib, and conjectures that need huge computations.
 4. For each candidate check that it is still open; drop it if somebody has settled it, also if only an AI system or a preprint claims it. ${SEARCH}
 5. Return the best ones, at most 8, best first; none is better than bad ones. Copy each statement exactly and make it self-contained. Be honest about tractability: 5 means an even chance. Also save the same JSON with the Write tool to ${OUT}/scout/${b.id}.json.
@@ -264,12 +270,12 @@ const settle = async (c) => {
   seen.add(key)
   const score = Math.min(9, c.tractability) * 8 + Math.min(10, c.interest)
   let a = null
-  if (A.deep) { const rs = await deep(c); if (rs.length) { c = rs[0].d; a = rs[0].a } }
+  if (isDeep(c)) { const rs = await deep(c); if (rs.length) { c = rs[0].d; a = rs[0].a } }
   else a = await run(score, attackPrompt(c, ANGLES[0]), { label: 'attack:' + slug(c), phase: 'Attack', schema: RESULT }, null, c)
   if (!a) { log('not completed: ' + slug(c)); return { cand: c, failed: true } }
   let r = a.value
   const done = (x) => x && (x.lean_status === 'accepted' || (['claimed_proof', 'claimed_disproof'].includes(x.verdict) && x.complete_argument))
-  if (!A.deep && !done(r) && ['no_progress', 'partial'].includes(r.verdict) && (c.tractability >= 6.5 || r.verdict === 'partial')) {
+  if (!c.route && !done(r) && ['no_progress', 'partial'].includes(r.verdict) && (c.tractability >= 6.5 || r.verdict === 'partial')) {
     const b = await run(score + 5, attackPrompt(c, ANGLES[1] + '\nWhat a first agent found: ' + r.verdict + '. ' + r.summary), { label: 'attack2:' + slug(c), phase: 'Attack', schema: RESULT }, a.model, c)
     if (b && (done(b.value) || (b.value.verdict === 'partial' && r.verdict === 'no_progress'))) { a = b; r = b.value }
   }
@@ -296,7 +302,7 @@ log('Paper batches: ' + BATCHES.length + ', catalogue batches: ' + CATALOG.lengt
 const scouted = async (b) => {
   const s = await run(b.catalog ? 60 : 50, b.catalog ? pickPrompt(b) : scoutPrompt(b), { label: 'scout:' + b.id, phase: 'Scout', schema: SCOUT_SCHEMA }, null, null)
   if (!s) { log(b.id + ': scout not completed'); return [{ batch: b.id, failed: true }] }
-  const cs = (s.value.candidates || []).filter((c) => (c.tractability || 0) >= MIN)
+  const cs = (s.value.candidates || []).filter((c) => (c.tractability || 0) >= MIN && (c.interest || 0) >= MIN_INTEREST)
   log(b.id + ': ' + (s.value.candidates || []).length + ' conjectures, ' + cs.length + ' to attack')
   return Promise.all(cs.map(settle))
 }

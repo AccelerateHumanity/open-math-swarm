@@ -1,0 +1,275 @@
+[
+{
+"id": "2610.16060",
+"date": "2026-10-12",
+"subject": "cs.DS",
+"title": "Online Submodular Welfare Maximization: Computation is not the Bottleneck",
+"abstract": "We revisit the online submodular welfare maximization problem (OSW), a vast generalization of numerous well-studied online allocation problems, including online bipartite matching, display ads and AdWords. A natural greedy OSW algorithm achieves a competitive ratio of $1/2$ [LLN06], and $1-1/e$ under i.i.d. arrivals [KPV13]. Both bounds are tight for polynomial-time algorithms unless NP=RP [KPV13]. The information-theoretic limits for OSW, in contrast, remained open. This prompted researchers to ask for tighter upper bounds [Mehta13] or conjecture the existence of better-competitive (slow) algorithms [Huang23, LTX+23, CHS24, Huang2024, HTW24}. We resolve Mehta's question and refute the subsequent conjectures, proving that the greedy algorithm is in fact tight for both adversarial and i.i.d. arrivals, regardless of computation time. Seemingly contradicting recent $(1-1/e)$-competitive fractional algorithms for OSW [HJP+24,Patton26], we show that this impossibility even holds for fractional algorithms, provided their outputs correspond to marginals that are roundable in hindsight. Conceptually, our proofs can be seen as identifying that a bottleneck for OSW, even under (deterministic) adversarial arrivals, is the inherently random notion of correlation gap [ADSY12]."
+},
+{
+"id": "2610.20079",
+"date": "2026-10-14",
+"subject": "cs.DS",
+"title": "Undirected Multiple-Unicast Network Coding and Faster External-Memory Integer Sorting",
+"abstract": "In undirected multiple-unicast networks, where independent messages are sent between specified source-destination pairs, network coding allows intermediate nodes to combine messages, whereas fractional routing splits and forwards individual messages along paths without mixing them. Proposed in 2004 by Li and Li and independently by Harvey, Kleinberg, and Lehman, the multiple-unicast conjecture---long a central open problem in network coding with deep connections to computational complexity---asserts that network coding and fractional routing have the same achievable rate region. We construct a counterexample refuting this conjecture and use it to reduce block transfers in external-memory data rearrangement, thereby accelerating external-memory integer sorting and answering in the affirmative the longstanding question of Aggarwal and Vitter (1988) on whether integer operations can beat the comparison-sorting input/output (I/O) bound. Specifically, we give a deterministic sorting algorithm: for $N$ integers of $Θ(\\log N)$ bits, a memory holding $M$ integers, and block transfers of $B$ integers, where $2B\\le M\\le N$, the number of block transfers is $$O\\!\\left(\\frac{N}{B}\\left[1+\\frac{\\log N}{(\\log(M/B))^{1-\\varepsilon}(\\log M)^\\varepsilon}\\right]\\right),$$ where $\\varepsilon=1.5\\times10^{-5}$ is an absolute constant. This bound asymptotically improves on the classical $Θ\\!\\left(\\frac{N}{B}\\left[1+\\frac{\\log(N/M)}{\\log(M/B)}\\right]\\right)$ comparison-sorting bound in certain par"
+},
+{
+"id": "2610.33938",
+"date": "2026-10-24",
+"subject": "cs.CC",
+"title": "Meta-Mathematics of Algebraic Complexity",
+"abstract": "We initiate the study of the meta-mathematics of algebraic circuit lower bounds, aiming both to gain insight into the methods sufficient and necessary to prove algebraic circuit lower bounds, and to contribute to the study of bounded arithmetic as a logical foundation for complexity lower bounds. We demonstrate that while algebraic circuit lower bounds are hard for somewhat weak proof systems such as Polynomial Calculus Resolution ($\\mathsf{PCR}$), contemporary lower bounds are efficiently provable in proof systems and bounded arithmetic theories corresponding to $\\mathsf{NC}^2$, such as $\\mathsf{VNC}^2$ and the corresponding class of propositional Frege proofs of quasipolynomial-size. Moreover, going below $\\mathsf{VNC}^2$ into algebraic constant-depth reasoning is likely insufficient to efficiently prove already constant-depth algebraic circuit lower bounds. Under an algebraic analogue of the Krajicek--Razborov conjecture, our results suggest that proving superpolynomial lower bounds for general algebraic circuits will require stronger reasoning than that used in the rank-based proofs studied here. Specifically, we show the following."
+},
+{
+"id": "2610.41136",
+"date": "2026-10-30",
+"subject": "cs.DS",
+"title": "The Competitive Ratio of Online Budgeted Allocation is Strictly Smaller than $1-1/e$",
+"abstract": "A well-known conjecture in online algorithms is that the (randomized) competitive ratio of online budgeted allocation is $1-1/e$. We refute this conjecture and show that every randomized online algorithm has competitive ratio at most $1 - 1/e - \\varepsilon$ for a (small) absolute constant $\\varepsilon > 0$."
+},
+{
+"id": "2611.08869",
+"date": "2026-11-06",
+"subject": "cs.DS",
+"title": "As Easy as Rank One: Optimal Algorithms for Matroid Secretary and Single-Sample Matroid Prophet",
+"abstract": "We resolve the matroid secretary conjecture in its strong form and the single-sample matroid prophet inequality problem, achieving competitive ratios $e$ and $2$, respectively. Both ratios are optimal, even for rank-one matroids. For matroid secretary, our ordinal algorithm accepts the elements of the canonical optimum independently, each with probability $1/e$. It needs only the number of elements in advance and uses an expected polynomial number of independence queries on arrived elements. For single-sample matroid prophet inequalities, our algorithm uses one sample per independent value distribution and $O(n^2)$ independence queries on a known $n$-element matroid. It works for every arrival order fixed independently of the samples, values, and algorithmic randomness. The selected elements and their values have exactly the joint distribution obtained by independently retaining each element--value pair in the canonical optimum of a fresh product draw with probability $1/2$. Our main algorithms maintain a reference state whose greedy solution contains every accepted element. Its updates, made even after rejections, preserve exact distributional invariants. A short reversible-update argument gives a $4$-probability-competitive secretary algorithm, already resolving the original conjecture; a related invariant gives the optimal single-sample prophet inequality. For secretary, we characterize the distributions achievable by ordinal algorithms through a finite polytope. A continu"
+},
+{
+"id": "2611.23157",
+"date": "2026-11-17",
+"subject": "cs.DS",
+"title": "Computational Hardness of Online Stochastic Matching",
+"abstract": "In the online stochastic matching problem on a bipartite graph, offline vertices are given in advance, and online requests arrive sequentially from known distributions, each matched immediately and irrevocably to a free neighbor or rejected. Computational hardness results of the optimal online strategy have been known only for instances where online vertices have a fixed arrival order [Papadimitriou et al., 2024]. For random-order arrivals or even i.i.d. arrivals, it has been long open since the problem was proposed [Feldman et al., 2009]. In this paper, we give the first computational hardness results for online stochastic matching with random-order arrivals. In particular, we prove that for known i.i.d. arrivals, computing the online optimum is APX-hard, ruling out a Polynomial-Time Approximation Scheme unless P = NP, even in unweighted graphs with two offline neighbors per online vertex. For random-order arrivals, even when there is only one offline node (i.e., the prophet secretary setting), computing the optimal online policy is #P-hard, resolving an open problem since [Dütting et al., 2023]."
+},
+{
+"id": "2610.00608",
+"date": "2026-09-30",
+"subject": "cs.GT",
+"title": "Forming Alliances in the Fog of War: A General Lotto Perspective",
+"abstract": "Agents competing against a common opponent can often gain an edge by forming alliances, but deciding whether to do so is difficult when they lack precise knowledge about their opponent or ally. We study how uncertainty affects opportunities for alliance formation in the coalitional General Lotto game, in which two players compete aganist a shared adversary by allocating their resource budgets over separate sets of valued contests. When all agents know one another's budgets, it is known that a budget transfer from one player to the other can benefit both players. We ask whether such alliances survive when the players know the relevant budgets only up to a multiplicative factor. Under two models, one in which the players are uncertain about the adversary's budget and one in which they are uncertain about each other's budgets, we characterize exactly which games admit a transfer that benefits both players in every game consistent with what they conjecture to be possible. In both models, we show that such robust transfers exist in a set of games of positive measure for every level of uncertainty. These results suggest that alliances can remain worthwhile even when allies are largely in the dark."
+},
+{
+"id": "2610.06773",
+"date": "2026-10-05",
+"subject": "cs.GT",
+"title": "The Hardness of Dominant Strategy Mechanism Design, Revisited",
+"abstract": "We study the communication complexity of \\emph{dominant-strategy incentive-compatible} (DSIC) mechanisms for combinatorial auctions. For $γ\\in [\\log m, m]$, let $\\mathsf{DSIC_{GEN}}(m, γ)$, $\\mathsf{DSIC_{XOS}}(m, γ)$, and $\\mathsf{DSIC_{GS}}(m, γ)$ denote the best approximation ratio attainable by a deterministic, individually rational, no-negative-transfers, DSIC mechanism using at most $2^γ$ communication over $m$ items, for general monotone, XOS, and gross substitutes (GS) valuations, respectively. We give a unified proof that shows $\\mathsf{DSIC_{GEN}}(m, γ) = Ω(m/γ)$, $\\mathsf{DSIC_{XOS}}(m, γ) = Ω((m/γ)^{1/5})$, and $\\mathsf{DSIC_{GS}}(m, γ) = Ω((m/γ)^{1/7})$. The GS lower bound answers an open question of~\\cite{DobzinskiRV22}: although poly-communication welfare maximization for GS valuations admits a poly-communication deterministic truthful mechanism via VCG, no good approximation is possible in poly-communication for deterministic DSIC mechanisms. Additionally, the general lower bound establishes that $\\mathsf{DSIC_{GEN}}(m, γ) = Θ(m/γ)$ due to the deterministic DSIC $O(m/γ)$-approximation of~\\cite{QiuW24}. We also obtain several results in the two-bidder setting. We show that attaining a $1.0001$-approximation for two weighted matroid-rank valuations (a subclass of GS) with a universally DSIC mechanism requires exponential communication. On the other hand, we give a poly-communication $(1+\\sqrt{5})/2 \\approx 1.618$-approximation for two submodular bidders using a "
+},
+{
+"id": "2610.08768",
+"date": "2026-10-06",
+"subject": "cs.GT",
+"title": "Arbitrarily Slow Polynomial Convergence of Fictitious Play",
+"abstract": "We show that fictitious play can converge at arbitrarily slow polynomial rates in two-player zero-sum games. For every integer $k \\ge 2$, we construct a payoff matrix with $(k+1)^2 - 5$ actions per player for which the duality gap of the empirical strategies decays as $Θ(t^{-1/k})$ after $t$ steps. The family starts from the standard rock-paper-scissors matrix, with each higher-order game constructed recursively from the preceding one. After a prescribed common initial action, every subsequent best response under fictitious play is unique. For $k \\ge 3$, these games give counterexamples to Karlin's conjectured $O(t^{-1/2})$ convergence rate, and they extend the recent $Θ(t^{-1/3})$ construction of Wang (2025) to arbitrarily slow polynomial rates."
+},
+{
+"id": "2610.08795",
+"date": "2026-06-01",
+"subject": "cs.GT",
+"title": "Open problem: Computing the optimal deterministic budget-balanced mechanism",
+"abstract": "This is an open problem originally posed during the program \"Economics and Computation\" held in the Fall 2015 semester at the Simons Institute for the Theory of Computing. It asks whether, in automated mechanism design, it is possible to compute the optimal deterministic budget-balanced mechanism in polynomial time. Some variants, also open to my knowledge, are also discussed."
+},
+{
+"id": "2610.08796",
+"date": "2026-06-01",
+"subject": "cs.GT",
+"title": "Open problem: Computing Bayes-Nash equilibrium in simple security games",
+"abstract": "This is an open problem originally posed during the program \"Economics and Computation\" held in the Fall 2015 semester at the Simons Institute for the Theory of Computing. It asks whether a (Bayes-)Nash equilibrium can be computed in polynomial time for Bayesian simple security games."
+},
+{
+"id": "2610.19179",
+"date": "2026-10-13",
+"subject": "cs.GT",
+"title": "Learning in Strategic Queuing with Geometric Recharge: From Bandits to Systems",
+"abstract": "We study packet routing in queuing systems where queues act as selfish, myopic agents that use no-regret learning algorithms to select servers with unknown service rates. To model the small buffers used in data centers, we assume that each server has a single-packet buffer. Even such a tiny buffer already captures the features of buffering: routers can exploit multiple servers while accepted packets remain in service, but packets can occupy servers for multiple rounds, complicating future service and learning. We first analyze a single queue routing packets to $m$ buffered servers with service rates $μ_1, \\dots, μ_m$. This setting is equivalent to an instance of the recharging bandits problem with geometric recharge. We prove that any no-regret learner achieves a long-run average throughput of at least the Hamacher sum of the server rates, and that this bound is tight. Consequently, a single no-regret queue is stable if and only if its arrival rate is below the Hamacher sum of the server rates. Moreover, comparing against an optimal policy, we show that any no-regret learner is at least $0.77$-competitive, which is also tight. We then study multi-queue systems where $n$ queues with arrival rates $λ_1, \\dots, λ_n$, each at most $λ_{\\max}$, compete for service from $m$ buffered servers. We show that the smallest overprovisioning factor that guarantees the system to be stable under high-probability no-regret learning is $\\frac{1}{1-λ_{\\max}}$. Equivalently, in terms of the total"
+},
+{
+"id": "2610.24973",
+"date": "2026-10-18",
+"subject": "cs.GT",
+"title": "A Bulow-Klemperer Theorem for Bundling and Improved Approximation Bounds for Simple Auctions",
+"abstract": "We study simple auctions for one additive bidder whose values for $m$ items are independent. Write $\\mathrm{REV}$ for the optimal revenue, $\\mathrm{SREV}$ and $\\mathrm{BREV}$ for the optimal revenues from separate selling and grand bundling, and $\\mathrm{BSPA}_2$ for the grand-bundle second-price revenue with two independent bidders. For independent regular items, we prove $\\mathrm{REV} \\le \\mathrm{BSPA}_2 \\le 2\\,\\mathrm{BREV}$. Thus, one additional bidder lets a reserve-free second-price auction for the grand bundle match the optimal revenue from one bidder, regardless of the number of items. This gives a Bulow-Klemperer theorem for bundling and resolves an open question of Beyhaghi, Cai, Feng, Li, and Weinberg (EC 2025) on whether constant competition suffices for bundling. The factor-$2$ bundling approximation is also tight. For general independent items, we prove $\\mathrm{REV} \\le \\mathrm{SREV} + \\frac{π^2}{6}\\mathrm{BREV} \\le 2.645 \\max\\{\\mathrm{SREV}, \\mathrm{BREV}\\}$. This improves the previous approximation factors of $6$ from Babaioff, Immorlica, Lucier, and Weinberg (FOCS 2014, JACM 2020) and $5.2$ from Ma and Simchi-Levi (AISTATS 2021). For the lower bound, we construct an instance in which pricing three disjoint bundles earns more than $2.11\\max\\{\\mathrm{SREV},\\mathrm{BREV}\\}$, improving the previous lower bound of $2$ from Rubinstein (ITCS 2016). Together, these results narrow the tight approximation ratio to the range $[2.11, 2.645]$."
+},
+{
+"id": "2610.34369",
+"date": "2026-10-25",
+"subject": "cs.GT",
+"title": "Pricing Information in Search with Nonobligatory Inspection",
+"abstract": "As AI agents reshape Web search and advertising, platforms can monetize information that improves decisions. We study information pricing for sequential search among independent alternatives with nonobligatory inspection: the buyer may select any alternative without buying its report. We show that a common fee maximizes static revenue for identical priors, resolving a uniform-pricing conjecture. Our results also establish that exact optimization is NP-hard for heterogeneous binary priors. Despite this hardness, our polynomial-time static pricing algorithm achieves a $3$-approximation to the information surplus. More generally, a common static fee approximates optimal adaptive revenue within a logarithmic factor in the number of alternatives. This guarantee is asymptotically tight."
+},
+{
+"id": "2610.35848",
+"date": "2026-10-26",
+"subject": "cs.GT",
+"title": "Exploring the Tractability Frontier of Hylland-Zeckhauser Models",
+"abstract": "The Hylland-Zeckhauser (HZ) mechanism provides a market-based approach to one-sided matching, making efficient equilibrium computation central to its implementation. Under bi-valued utilities, it admits a strongly polynomial-time algorithm [VY], whereas with four values per buyer, the problem is PPAD-hard under inverse polynomial approximation [CCPY]. To understand the tractability boundary, we study two extensions of the bi-valued case: a third linear utility value and separable concave utilities with two common slopes. For every fixed rational $a\\in(0,1)$, we prove that computing a normalized additive $\\varepsilon_{*}(a)/N$-equilibrium in an $N$-buyer HZ market is PPAD-complete for some constant $\\varepsilon_{*}(a)>0$, even when all utilities belong to the same prescribed set $\\{0,a,1\\}$. This resolves the main question left open by [VY, CCPY]: whether three utility values already suffice for PPAD-hardness. Assuming the PCP-for-PPAD conjecture, we strengthen the above-stated result to constant additive-error hardness. For the concave extension, we compute an exact equilibrium in strongly polynomial time with two marginal utility slopes common across goods for each buyer and arbitrary rational buyer-good breakpoints. With three common marginal slopes, suitable breakpoints encode the three valued linear case, yielding PPAD-hardness. Thus, our paper identifies two thresholds separating tractable and intractable cases of HZ models with utility functions specified by utility val"
+},
+{
+"id": "2610.36261",
+"date": "2026-10-26",
+"subject": "cs.GT",
+"title": "The Complexity of Strategizing Against No-Regret Learners: Pure When It Is Easy, Hard Even When Mixed",
+"abstract": "We study the computational complexity of clairvoyant strategy optimization against a known online learner in finite-horizon repeated games. In general-sum games with bounded payoffs, unless $\\mathsf{P}=\\mathsf{NP}$, no polynomial-time optimizer can achieve a reward within $cT$ of the reward of the optimal pure-action sequence for an absolute constant $c>0$, even when allowed to output explicitly represented mixed strategies at every round. Our hardness result strengthens prior work along two complementary axes: it extends to a broader class of learning dynamics, including widely used mean-based algorithms, answering an open question of Assos, Dagan, and Rajaraman (2025) for learners beyond multiplicative weights; and it permits mixed outputs while retaining the weaker pure-sequence benchmark. Thus, neither mixed strategies nor algorithmic specificity removes the computational obstruction in general-sum games. In sharp contrast, zero-sum games exhibit the reverse phenomenon: deterministic pure actions suffice for efficiently recovering the leading surplus guarantees previously obtained through mixed play against Follow-the-Regularized-Leader (FTRL) opponents. Thus, the two regimes form a striking mirror image: mixed play cannot overcome general-sum hardness even against a pure benchmark, whereas pure play retains the full surplus guarantees of mixed strategies in zero-sum games."
+},
+{
+"id": "2610.36635",
+"date": "2026-10-27",
+"subject": "cs.GT",
+"title": "Tight Characterizations of AMM Mechanism Design under Weak Efficiency",
+"abstract": "Miner extractable value (MEV) poses a persistent challenge for blockchain ecosystems. It arises from the fact that a block builder can exploit its unilateral control over transaction inclusion and ordering to extract profit, potentially at users' expense. Recent work has explored consensus-aided mechanism design to mitigate MEV. This approach combines generic consensus-layer guarantees with application-layer mechanisms that use these guarantees to address application-specific MEV problems. Prior work exemplifies this approach for automated market makers (AMMs). When the consensus layer offers fair sequencing, which orders transactions according to their arrival times, their proposed mechanism achieves incentive compatibility (IC) and weak local efficiency (wLE). Informally, IC rules out profitable strategic deviations by users and builders. Meanwhile, wLE ensures that after execution, any order willing to trade at the initial price cannot benefit from further trade with the pool at the ending marginal price. In this work, we resolve the main open question left by prior works: whether IC and wLE can be achieved under plain consensus (e.g., current Ethereum) without fair sequencing. We prove that no deterministic, anonymous batch AMM can achieve both properties. The impossibility holds even when the consensus layer guarantees censorship resilience and block space is unlimited, establishing the first separation between censorship resilience and fair sequencing in the context of "
+},
+{
+"id": "2611.04486",
+"date": "2026-11-03",
+"subject": "cs.GT",
+"title": "Balanced Fair Division and Generalized Kneser Graphs",
+"abstract": "We study indivisible goods allocated to two prescribed nonempty groups whose members have arbitrary monotone valuations. We guarantee balanced envy-freeness up to one good (EF1) for at most five agents and up to two goods (EF2) for at most nine, for any number of goods. Bundle sizes differ by at most one. The EF1 threshold is sharp: every split of six agents can fail. EF2 improves the previous five-agent guarantee. Via the connection of Kyropoulou, Suksompong, and Voudouris, these guarantees follow from chromatic bounds for $\\mathrm{KG}(2n,n,r)$, whose vertices are $n$-subsets of a $2n$-set, adjacent when their intersection has size less than $r$. We prove its chromatic number is six for $r=2$, $n\\ge2$, resolving Jafari and Alipour's conjecture, and at least ten for $r=3$, $n\\ge4$, improving the previous lower bound of six; the known upper bound is fourteen. We show that the standard box-complex $\\mathbb{Z}_2$-index bound yields exactly five and nine for $n\\ge3$ and $n\\ge5$, respectively. To exceed these bounds, we exploit restrictions on maps induced by colorings: a proper five- or nine-coloring must induce a nonzero homology map, yet local constraints force all generators, supported on pentagon or rook configurations, to map to zero. The ten-color proof compares integral and fractional common centers using a sharp rounding theorem for five subset constraints. A linear-time retraction from the full allocation graph onto balanced layers adds cardinality balance to known nonli"
+},
+{
+"id": "2611.04753",
+"date": "2026-11-03",
+"subject": "cs.GT",
+"title": "Logarithmic Comparison-Query Complexity for EF1 Allocations",
+"abstract": "We study the comparison-query complexity of computing allocations that are envy-free up to one item (EF1) for $n$ agents with heterogeneous additive preferences over $m$ indivisible items. In this model, the algorithm may only query which of two bundles an agent prefers, without ever observing numerical valuations or costs. Prior work established $O(\\log m)$ query bounds for at most three agents, leaving open whether query complexity logarithmic in $m$ is achievable for every fixed $n \\ge 4$. We resolve this open question in the affirmative: for every fixed $n\\ge2$, we design algorithms that compute EF1 allocations using $O(\\log m)$ comparison queries, matching the known $Ω(\\log m)$ lower bound. Our results hold for both chores with nonnegative costs and goods with nonnegative valuations."
+},
+{
+"id": "2611.05142",
+"date": "2026-11-03",
+"subject": "cs.GT",
+"title": "Tight Analysis of Randomized Truthful Scheduling: An $(m+1)/2$ Lower Bound",
+"abstract": "The Nisan-Ronen conjecture, a central problem in algorithmic game theory, asserts that no deterministic truthful mechanism for makespan minimization on $m$ unrelated machines can achieve an approximation ratio better than $m$. Christodoulou, Koutsoupias, and Kovács resolved it in 2023, but the optimal approximation ratio achievable by randomized truthful mechanisms remained open. Recently, Anastasiadis, Christodoulou, Koutsoupias, Kovács, and Schecker extended techniques from the deterministic proof to establish a $(3/2-\\sqrt{2})(m-1)$ lower bound for universally truthful mechanisms with discrete support and gave a universally truthful mechanism with approximation ratio $m/2+o(m)$. For the broader class of truthful-in-expectation (TIE) mechanisms, however, the gap remained large: the best known upper bound was $(m+5)/2$, while the lower bound was only $2-1/m$. We prove a lower bound of $(m+1)/2$, determining the optimal TIE approximation ratio up to an additive constant as $m/2+Θ(1)$. Our result also improves the leading constant in the lower bound for universally truthful mechanisms from $3/2-\\sqrt{2} \\approx 0.0858$ to $1/2$. Together with their $m/2+o(m)$ upper bound, our result determines the optimal approximation ratio for universally truthful mechanisms up to lower-order terms."
+},
+{
+"id": "2611.05360",
+"date": "2026-11-03",
+"subject": "cs.GT",
+"title": "Almost-MMS allocations with small agent redundancy",
+"abstract": "For a fixed $ε\\ge 0$, let $ρ_{ε, n}$ be the maximum value of $ρ_n$ such that, in every allocation instance with $m$ indivisible goods and $(1 + ε)n$ agents, there is a subset of $n$ agents with the following property. The allocation instance restricted to only this subset of $n$ agents has an allocation that gives each agent at least $ρ_n$-fraction of her $n$-maximin share (MMS). When $ε> 0$ we refer to $εn$ as the {\\em agent redundancy}. The case $ε= 0$ is the standard setting without agent redundancy, and we use $ρ_{0,n}$ and $ρ_n$ interchangeably. For allocation instances with additive valuations, % agents, it is known that $\\frac{7}{9} \\le ρ_n < 1-Ω(\\frac{1}{\\log^2 n})$ for every $n \\ge 2$ (with stronger lower bounds for small $n$). It is an open question whether $ρ_n$ tends to~1 as $n$ grows. We show that with agent redundancy, the answer to this question is positive. That is, for every $ε> 0$, $ρ_{ε, n}$ tends to~1 as $n$ grows. A straightforward corollary of this result is that for every $c > 0$, if the number of items satisfies $m \\le (2 - c)n$, then the answer is positive also for $ρ_n$ (with no agent redundancy). Adapting our techniques to a related setting, we also improve a recent result of Ezra and Garbuz, and show that without agent redundancy, there always exists an allocation that gives $n - O(\\log^2 n)$ agents their full MMS."
+},
+{
+"id": "2611.06350",
+"date": "2026-11-04",
+"subject": "cs.GT",
+"title": "On Existence and Computational Complexity of Quasi-strict Equilibria",
+"abstract": "Quasi-strict Nash equilibrium, introduced by Harsanyi in 1973, is the Nash equilibrium refinement that requires every pure best response to be played with positive probability. Norde established that any bimatrix game admits a quasi-strict Nash equilibrium. We give a substantially simpler proof of this result that in particular avoids an intricate limit argument used in the final step of the proof by Norde. Our existence proof allows us to positively resolve the outstanding open question of PPAD membership of the problem of computing a quasi-strict Nash equilibrium, thereby settling its precise complexity. In games with three or more players, a quasi-strict Nash equilibrium is not guaranteed to exist, leading to the natural problem of deciding the existence of a quasi-strict Nash equilibrium in a given strategic form game. We show that this problem is $\\exists\\mathbb{R}$-complete, strengthening a previous NP-hardness result."
+},
+{
+"id": "2611.20362",
+"date": "2026-11-16",
+"subject": "cs.GT",
+"title": "Settling the Support Complexity of Correlated Equilibria",
+"abstract": "We study the support complexity of approximate correlated equilibria (CE) in two-player games, that is, the minimum number of pure action profiles that must be assigned positive probability to approximate a correlated equilibrium of a two-player matrix game. For $\\varepsilon$-approximate coarse correlated equilibria, constant approximation is possible with support $O(\\log N/\\varepsilon^2)$ in $N\\times N$ games. For correlated equilibria, the best known upper bound was $O(\\log^2 N/\\varepsilon^4)$ [Babichenko et al., 2014, 2017], but whether this bound was tight remained open. We establish a matching lower bound, resolving the open question of Ko and Schvartzman [2017]. Specifically, we show that, already for two-player zero-sum games, for every $1\\leq k\\leq N^{1/2}$ the worst-case correlated-equilibrium gap achievable by a distribution supported on at most $k$ pure profiles is $$ Θ\\left( \\min\\left\\{1,\\frac{\\sqrt{\\log N}}{k^{1/4}}\\right\\} \\right), $$ which implies a $Θ(\\log^2 N/\\varepsilon^4)$ worst-case support bound. The proof builds on a probabilistic-method construction based on random sign matrices."
+},
+{
+"id": "2611.20640",
+"date": "2026-11-16",
+"subject": "cs.GT",
+"title": "A Combinatorial Characterization of Immunity to the Strong Braess Paradox",
+"abstract": "In a nonatomic congestion game, a strong Braess paradox occurs when reducing resource costs, population demands, or both increases at least one population's equilibrium cost. We characterize immunity when each population's available strategies form a fixed finite family of nonempty subsets of a common resource set. Immunity means that no such paradox can arise for any nonnegative continuous nondecreasing resource cost functions common to all populations and any positive demand vector. Our characterization resolves the open question posed by Fujishige et al.(2017) without varying the resource embedding. A menu is positively exposed if it consists of all available strategies of minimum total weight for some strictly positive resource weights. For a single population, we prove that immunity holds if and only if the column matroid of the augmented incidence matrix is series-parallel for every positively exposed menu. For multiple populations, we consider one menu for each population, all exposed by the same positive weights. The associated dual matroid includes one labeled element for each population to track its demand. Immunity holds if and only if, for every such collection of menus, each marked resource block is series-parallel and all demand labels retained in that block are parallel. We establish these characterizations through an affine response criterion and a blockwise ray lemma. Our results recover the immunity of matroid base systems under arbitrary resource sharing an"
+},
+{
+"id": "2611.25757",
+"date": "2026-11-19",
+"subject": "cs.GT",
+"title": "Uniqueness, Proximity, and Scaling in Atomic Splittable Polymatroid Congestion Games",
+"abstract": "We give a polynomial-time algorithm for exact equilibrium computation in atomic splittable polymatroid congestion games with integral ranks and rational player-specific affine latencies with positive slopes. The algorithm first computes equilibria of associated integer-splittable games, in which demands are allocated in multiples of a common packet size. For arbitrary polymatroid bases, no polynomial-time algorithm for these discrete equilibria was previously known. We provide such an algorithm and use progressively finer packets to recover the continuous equilibrium exactly. Our proof uses the multiple-exchange theorem of Oki and Schwarcz (2025) to obtain two exchange matchings that yield equilibrium proximity under changes of packet sizes and ranks, independently of cost coefficients. We then bound the matching deficiency caused by rank changes and construct compatible submodular rank roundings. Together these give a polynomial-time packet-halving algorithm using polynomially many submodular-function minimizations and exact rational arithmetic. The analysis rests on a uniqueness theorem of independent interest: for arbitrary real polymatroid ranks and continuously differentiable, strictly increasing, convex latencies, we prove uniqueness of equilibria, resolving a previously open problem."
+},
+{
+"id": "2611.25892",
+"date": "2026-11-19",
+"subject": "cs.GT",
+"title": "Closing Gaps in Temporal Fair Division for Chores",
+"abstract": "We study the fair division of indivisible chores that must be assigned in a prescribed order. The complete instance is known in advance, but assignments cannot be changed. Temporal envy-freeness up to one chore (TEF1) requires envy-freeness up to one chore after every arrival. For goods, TEF1 allocations need not exist, and deciding whether one exists is NP-hard. For chores, Elkind et al. (AAMAS 2025) showed that TEF1 allocations exist for two agents, but left open whether they always exist, conjecturing that they do not, and whether deciding their existence is hard. We resolve both questions, confirming the conjecture in a strong form: for every $n\\ge3$ and every finite factor, some $n$-agent instance admits no allocation satisfying TEF1 even up to that factor. This holds even when all agents have the same multiset of individual chore costs, with nine chores sufficing for three agents. Deciding TEF1 existence is NP-complete for every fixed $n\\ge3$, even when all costs lie within a factor $1+2^{-m}$ of one another, where $m$ is the number of chores. Instances without TEF1 allocations exist arbitrarily close to the uniform cost matrix with $O(n\\log n)$ chores, and just nineteen for three agents. We then relate fairness to social cost. Even when a TEF1 allocation is supplied, minimizing social cost subject to TEF1 admits no polynomial-time approximation within any factor polynomial in the number of chores unless P$=$NP, already for three agents with strictly positive normalized"
+},
+{
+"id": "2611.28976",
+"date": "2026-11-21",
+"subject": "cs.GT",
+"title": "Finding Integral Stable Matchings is PPAD-Complete: Unimodular Hypergraphs, Network $b$-Matchings, and Kernels in Perfect Graphs",
+"abstract": "Polyhedral integrality guarantees integral stable solutions in several classical stability problems: stable matchings in normal hypergraphs, stable $b$-matchings in unimodular hypergraphs, and kernels in clique-acyclic orientations of perfect graphs. Whether they can be computed efficiently has been a long-standing open question; for kernels in perfect graphs it has been open since the existence theorem of Boros and Gurvich in 1996. We show that, unless $PPAD\\subseteq FP$, they cannot. Finding a stable matching is $PPAD$-complete already in linear unimodular hypergraphs with hyperedges of size at most three and vertex degrees at most three. Consequently, finding a kernel in a clique-acyclic orientation of a perfect graph is $PPAD$-hard even if all cliques have at most three vertices, answering an open question of Pass-Lanneau, Igarashi and Meunier, and stable matchings are $PPAD$-hard to find in balanced and in normal hypergraphs. This contrasts with the polynomial algorithm of Chandrasekaran and Kalathur for network hypergraphs. With capacities, even network hypergraphs are hard: University Dual Admission is $PPAD$-complete with capacities at most nine, so stable $b$-matching is $PPAD$-complete on network hypergraphs with hyperedges of size three. This yields $PPAD$-completeness for a natural class of hospitals/residents markets with couples where stable matchings always exist, and $PPAD$-hardness of computing the near-feasible stable matchings, where capacities are flexible"
+},
+{
+"id": "2611.33051",
+"date": "2026-11-24",
+"subject": "cs.GT",
+"title": "Approximate MMS allocations for large number of agents",
+"abstract": "We consider allocation of indivisible items to agents with non-negative additive valuations, under the maximin share (MMS) fairness benchmark. We prove that for every $ρ< 1$, there exists some $n_ρ$ such that every allocation instance with $n \\ge n_ρ$ agents has a $ρ$-MMS allocation. This was explicitly stated as a conjecture in a recent paper of the authors, where it was shown to hold if the number of items is at most $(2 - ε)n$ (and $n \\ge n_{ρ, ε}$). We build on some techniques from that earlier paper, including the construction of $\\textit{ordinal MMS}$ allocations that give $n - O(\\log^2 n)$ agents their full MMS. Among the new techniques that we introduce is the definition of $\\textit{block-matchings}$ between the MMS partitions of two agents, and a proof that if the number of item types is small, then block-matchings of small width necessarily exist."
+},
+{
+"id": "2611.33193",
+"date": "2026-11-15",
+"subject": "cs.GT",
+"title": "Formalization, Transparency, and Collusion in Open-Source Game Theory",
+"abstract": "Cooperation among AI agents will undermine alignment protocols when it takes the form of collusion. Under these protocols, agents often have some information about one another, and how much they have may determine whether they collude. Open-source game theory studies the extreme case, in which each program reads its opponent's source code and acts based on what it can prove about it. We develop formal foundations for this theory: we specify a concrete proof system, resolve an open problem concerning DupocBot and CupodBot through a transposition argument, and mechanize the framework in Lean 4; to our knowledge, this is the first mechanization of resource-bounded open-source game theory. We then extend the framework to the more realistic setting of partial transparency, where each program receives only partial information about its opponent. In Prisoner's Dilemma experiments, where mutual cooperation models collusion, greater transparency increases both the cooperation sustainable in equilibrium and the cooperation selected by replicator dynamics. This suggests that controlling how much agents can know about one another matters for alignment protocols."
+},
+{
+"id": "2611.34442",
+"date": "2026-11-25",
+"subject": "cs.GT",
+"title": "The Weak Negotiation Function",
+"abstract": "Subgame-perfect equilibria (SPEs) constitute a refinement of Nash equilibria, where the players are not allowed to resort to non-credible threats to discourage deviations. In graph games equipped with a broad class of objectives, SPEs are captured by a tool called the negotiation function. After giving a quick overview of what has already been achieved using this tool, we define a variant of it: the weak negotiation function. We show that weak SPEs, a standard relaxation of SPEs, can be captured by the weak negotiation function exactly like SPEs are captured by the negotiation function. This characterisation yields a new computational result: deciding whether a given game contains a weak SPE where each player's payoff lies in a given interval is an NP-complete problem if the game has mean-payoff objectives. The proof reuses many arguments from its SPE counterpart, demonstrating the robustness of the tool. We also use the weak negotiation function to present a new proof, significantly shorter than the known one, of the existence of weak SPEs in mean-payoff games. We argue that those new techniques should be reusable in other settings, in particular to prove an open conjecture about the existence of randomised $ε$-SPEs in mean-payoff games."
+},
+{
+"id": "2611.36033",
+"date": "2026-11-26",
+"subject": "cs.GT",
+"title": "Equilibrium Thresholds in the Repeated Prisoner's Dilemma with State Costs",
+"abstract": "Cooperation in repeated strategic interactions can depend on strategies that remember past behaviour and respond to deviations. When implementing these strategies carries a recurring complexity cost, players may benefit from adopting simpler implementations, potentially undermining cooperation. We study this trade-off in the infinitely repeated Prisoner's Dilemma by modelling strategies as deterministic finite automata. Each player's utility is their long-run average payoff minus a recurring maintenance cost proportional to the number of automaton states. We study four cost thresholds governing the equilibrium payoffs that remain attainable as state costs increase. We characterize the threshold for eventual mutual cooperation in Nash equilibrium and show that every positive state cost removes some payoffs attainable when states are free. We also establish bounds on the thresholds beyond which mutual defection is the only equilibrium outcome under Nash and semi-perfect equilibrium, and conjecture their exact values."
+},
+{
+"id": "2611.39974",
+"date": "2026-11-29",
+"subject": "cs.GT",
+"title": "Beating Metric Distortion 3 by Randomizing over Two Candidates",
+"abstract": "Every deterministic voting rule has metric distortion at least $3$, while randomized rules can do better. Cai, Gao, Ramakrishnan, and Wang (EC'26) conjectured that a uniform lottery over just two candidates suffices to beat $3$. We prove that randomizing over two candidates, with possibly unequal probabilities, indeed breaks this barrier: in every election, some lottery supported on two candidates has distortion at most $3$ minus an absolute positive constant. Such a lottery can be computed in polynomial time."
+},
+{
+"id": "2612.11418",
+"date": "2026-12-07",
+"subject": "cs.GT",
+"title": "A Square-Root Revenue Shortfall in First-Price Auctions",
+"abstract": "Ipsen and Skoulakis (ICML 2026) conjecture a bound of $O(1/k+ε)$ on the expected revenue loss relative to the second-highest value in a first-price auction with known values, on the grid $\\{0,1/k,\\ldots,1\\}$ and with swap regret at most $ε$ per bidder. I give a counterexample with two bidders, both of value one. For $ε=1/k$, independent bids give an expected loss of at least $2\\sqrt{2/k}-4/k$. The largest loss in this case is $Θ(k^{-1/2})$. I also give a bound for any number of bidders. It uses only the gains of the two bidders with the highest values when they raise their bids to a fixed floor. With two bidders of value $M$ and continuous bids, the largest expected loss is $2\\sqrt{2Mε}-2ε$ for $0\\leε\\le M/2$, and $M$ for $ε\\ge M/2$. On a grid of step $η$ with at least two intervals up to $M$, this maximum changes by at most $2η$. At zero regret the difference is exactly $2η$. The maximum on the grid is therefore of order $\\min\\{M,η+\\sqrt{Mε}\\}$, uniformly in $ε$."
+},
+{
+"id": "2612.11977",
+"date": "2026-12-07",
+"subject": "cs.GT",
+"title": "Near-Tight Bounds for Symmetric Rendezvous on the Line Refute the 4.25 Conjecture",
+"abstract": "Two players start two units apart on a line and move at speed at most one. They have no common orientation and use independent copies of the same randomized strategy. We prove that the minimum expected meeting time satisfies 4.250666578000050321 <= V <= 4.250668911110043857. The bounds refute the conjecture V = 17/4 of Han, Du, Vera and Zuluaga. The lower bound already holds when meeting times are capped at 138. We compare the costs of independent continuations after equal private histories. A family of quadratic inequalities limits the distribution of the opponent in every such comparison. This determines exactly which private walks of length eight occur in any optimal law, up to reflection. A finite strategy with private restarts gives the upper bound. Integer certificates verify both bounds. We also prove that every optimal path law uses unit-speed walks with turns only at integer times."
+},
+{
+"id": "2612.12219",
+"date": "2026-12-07",
+"subject": "cs.GT",
+"title": "On the Computation of Sparse Equilibria in Normal-Form Games",
+"abstract": "Correlated equilibria (CE) and coarse correlated equilibria (CCE) of a normal-form game can be computed in polynomial time via linear programming, but they may involve arbitrary correlation between the players. We study the complexity of computing sparse equilibria, which are mixtures of a small number $T$ of product distributions; for $T=1$, they are Nash equilibria. On the hardness side, we show that for every fixed $T\\geq1$, computing a coarse correlated equilibrium represented as a mixture of $T$ product distributions, to inverse-polynomial accuracy, is PPAD-complete in three-player normal-form games, resolving a central open question from prior work. The same holds for correlated equilibria, even in two-player games under the PCP-for-PPAD conjecture. Both hardness results extend to sparsity $\\exp((\\log N)^a)$ and accuracy $\\exp(-(\\log N)^b)$ for all constants $0<a<b<1$, where $N$ is the size of the game; in this regime, no quasipolynomial-time algorithm exists unless $\\mathrm{PPAD}\\subseteq\\mathrm{QP}$. On the tractability side, we focus on two-player normal-form games and show that an $ε$-CCE of sparsity $O(1/ε)$ can be computed in polynomial time. Further, for every constant $ε>0$, we show that an $ε$-CE of sparsity $O_ε(1)$ can be computed in polynomial time. Prior to our work, all known polynomial-time algorithms for approximate CCE and CE with small constant $ε$ produce distributions whose sparsity grows with the number of actions. We further extend our algorithms t"
+},
+{
+"id": "2612.15114",
+"date": "2026-12-09",
+"subject": "cs.GT",
+"title": "Tight Approximation Bounds for Clock Auctions",
+"abstract": "Clock auctions are a central object at the interface of algorithm design and mechanism design. They are attractive in practice because they are obviously strategyproof, credible, and privacy-preserving, but these properties come with an informational restriction: a clock auction learns about a bidder's value only by raising her price, and a bidder who rejects the price offered to her permanently drops out of the auction, so learning is destructive. We ask how much welfare this restriction costs in the canonical single-parameter setting with downward-closed feasibility constraints. The best previously known upper bound for clock auctions with $n$ bidders was $O(\\log n)$, even if the values are drawn i.i.d. from a known distribution, but no super-constant lower bound was known even for randomized prior-free clock auctions. Whether a constant approximation is possible remained the main open question in this line of work. We settle this question by showing that the worst-case approximation factor for any clock auction is $Ω\\!\\left(\\frac{\\log(n)}{\\log\\log(n)}\\right)$, even in the known i.i.d.\\ setting. In fact, this super-constant lower bound extends to any auction that is obviously strategyproof. We complement this result with a randomized prior-free clock auction that achieves a matching upper bound. Since plain strategyproofness can be achieved without any welfare loss in this setting, we thereby precisely characterize the welfare cost of making strategyproofness obvious in bin"
+},
+{
+"id": "2612.16854",
+"date": "2026-12-10",
+"subject": "cs.GT",
+"title": "Optimal Query-Distortion Tradeoffs for Matching and Voting",
+"abstract": "We study the fundamental problems of one-sided matching and single-winner voting, with the goal of determining how much additional information beyond the ordinal preferences of the agents is needed to approximately maximize social welfare. We resolve a long-standing open question for both problems by showing that a logarithmic number of value queries per agent is necessary and sufficient to achieve constant distortion using deterministic mechanisms. We also investigate the effect of randomization in one-sided matching and characterize the optimal distortion, up to constant factors, for any number $k\\ge 1$ of queries per agent. Our characterization shows that randomization can substantially improve the distortion achievable with a constant number of queries, but does not reduce the asymptotic number of queries necessary to achieve constant distortion."
+},
+{
+"id": "2610.35794",
+"date": "2026-10-26",
+"subject": "cs.CC",
+"title": "Computational complexity of the $H$-coloring problem in cubic graphs",
+"abstract": "If $G$ and $H$ are two cubic graphs, then an $H$-coloring of $G$ is a mapping $f: E(G)\\rightarrow E(H)$, such that for every $v\\in V(G)$ there is a vertex $x\\in V(H)$, such that $f(\\partial_G(v))=\\partial_H(x)$. If $G$ admits an $H$-coloring then it is common to write $H\\prec G$. In this paper, for a fixed connected cubic graph $H$, we consider a decision problem, which we call $H$-coloring. In this problem, on the input one is given a connected cubic graph $G$. The goal is to decide whether $H\\prec G$. A conjecture by Hakobyan and the author states that $H$-coloring is polynomial time solvable, if $H$ does not admit a $P_{12}$-coloring. Here $P_{12}$ is the unique cubic graph obtained from the Petersen graph by expanding one of its vertices into a triangle. In this paper, we disprove this conjecture under $P\\neq NP$, by showing that $S_6$-coloring is NP-complete. Here $S_6$ is the unique cubic graph on six vertices having exactly one bridge. Our second result is an algorithm that solves $H$-coloring problem in time $O^*(c^n)$, where $H$ is a simple connected cubic graph, $n$ is the number of vertices of the input cubic graph $G$ and $c=\\sqrt{8}\\approx 2.8284$."
+},
+{
+"id": "2611.26446",
+"date": "2026-11-19",
+"subject": "cs.CC",
+"title": "Degree Lower Bounds for Symmetric Boolean Functions: Breaking the Prime-Gap Barrier",
+"abstract": "We prove that every nonconstant symmetric Boolean function on $n$ variables has exact real polynomial degree at least $n-O(n^{1/3}(\\log n)^{2/3})$. This makes progress toward the conjecture of von zur Gathen and Roche that the degree is always at least $n-3$. The original prime-gap argument of von zur Gathen and Roche yields a degree deficit of $O(n^{0.525})$ using the theorem of Baker, Harman, and Pintz, or $O(n^{0.52})$ using an estimate claimed in a recent preprint. Our $\\widetilde{O}(n^{1/3})$ bound on the degree deficit improves upon the $\\widetilde{O}(\\sqrt{n})$ bound obtainable from the prime-gap approach, even assuming the Riemann hypothesis or Legendre's conjecture. Notably, our proof avoids prime-gap estimates entirely. The proof combines vanishing binomial moments with the arithmetic of linear recurrences. A quantitative form of the integer Hankel determinant method in the Pólya--Carlson theorem forces the function's values on a central interval of Hamming weights to satisfy a short rational recurrence. A second determinant argument bounds the number of characteristic roots near $-1$. Through the binomial transform, these roots can then be cancelled by a polynomial test of degree below the deficit. An integer annihilator and contour estimates make the test isolate the first failure of the recurrence, yielding a contradiction with the vanishing-moment conditions. If the recurrence agrees with the function on a sufficiently long interval, arithmetic height bounds ins"
+}
+]

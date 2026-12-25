@@ -1,0 +1,282 @@
+[
+{
+"id": "2610.41802",
+"date": "2026-10-30",
+"subject": "math.ST",
+"title": "Bethe Hessian Recovery through the Kesten-Stigum Regime",
+"abstract": "We show that outlier eigenvectors of the Bethe Hessian achieve weak recovery in the stochastic block model down to the Kesten-Stigum threshold, for every fixed common expected degree $d>1$. This extends previous recovery guarantees, which required $d$ to be sufficiently large. This threshold is information-theoretically optimal for the symmetric two-community model and is conjectured to mark the limit of efficient recovery in broader symmetric models. Our result matches the recovery guarantees of non-backtracking spectral methods while using Hermitian $n\\times n$ matrices. To do this, we identify recursive formulas for the negative outlier eigenvalues and show that their eigenspaces have nonvanishing overlap with the corresponding planted eigenspaces. The proof constructs approximate eigenvectors from the planted labels on the limiting Poisson tree, with weights given by its Green's function, and transfers these approximations to the finite graph."
+},
+{
+"id": "2610.34320",
+"date": "2026-10-25",
+"subject": "math.SP",
+"title": "Optimization of the second Robin eigenvalue on a planar exterior domain under fixed area constraint",
+"abstract": "We consider the Robin Laplacian on a planar exterior domain with a negative boundary parameter. For a negative boundary parameter of a sufficiently large absolute value this operator has at least two negative eigenvalues below the bottom of the essential spectrum. We prove that under a fixed area constraint and convexity assumption on the bounded complement of the exterior domain the second Robin eigenvalue is maximized by the exterior of the disk. The inequality is strict for every exterior of a non-circular domain whenever the comparison disk has a negative second eigenvalue. The proof modifies the parallel-coordinate method by allowing the angular phase of a trial function to vary with the distance from the boundary. This result resolves the first item in a 2024 conjecture by the authors under an additional convexity assumption. Relaxing the convexity and the perimeter constraint remain open problems."
+},
+{
+"id": "2611.23461",
+"date": "2026-11-17",
+"subject": "math.OC",
+"title": "Beyond Area: Perimeter Optimization in the Planar Skorokhod Embedding Problem",
+"abstract": "The planar Skorokhod embedding problem asks for a simply connected planar domain whose Brownian exit distribution has a prescribed real marginal $μ$. We investigate the minimization of conformal perimeter over the class of all such embeddings. We first establish the main existence theorem showing that whenever a finite-perimeter embedding exists, the infimum is attained (and vice versa). We derive necessary conditions for finiteness and sufficient conditions based on logarithmic integrability of the density. In particular, we demonstrate that finite area does not guarantee the existence of an embedding with finite perimeter. Although Gross's canonical embedding minimizes area, we construct an explicit family of domains for which Brownian symmetrization strictly increases perimeter, disproving its universal perimeter minimality. On the positive side, using Pruss's containment theorem and inequalities from convex geometry, we establish a general lower bound in terms of the convex hull of the Gross domain. Consequently, whenever the Gross embedding is bounded and convex, it is the unique perimeter minimizer. Finally, we formulate an open problem concerning the relationship between the existence of finite-perimeter embeddings and the regularity of Gross's canonical embedding."
+},
+{
+"id": "2611.37642",
+"date": "2026-11-27",
+"subject": "math.OC",
+"title": "Randomized versus deterministic optimization for convex and symmetric input classes",
+"abstract": "We study global optimization with function evaluations only: we want to compute the supremum of a function from a convex and symmetric class $F$ of bounded functions, using $n$ function values, that is, $n$ queries to a zeroth-order oracle. We compare deterministic algorithms with randomized algorithms in the worst case over $F$. We show that for every such class the error of the best deterministic algorithm with $8n-1$ queries is at most $Cn^2$ times the error of the best randomized algorithm with $n$ queries, where $C$ is a universal constant. The same holds, up to one function value, for the problems of finding a maximizer or minimizer. On the other hand, for all $m$ and $n$ there is a class for which deterministic algorithms with $m$ function values are worse than randomized algorithms with $n$ function values by a factor of order $n^{3/2}$, up to a logarithmic factor, for the computation of the supremum. The upper bound is obtained from a lower bound for randomized algorithms in terms of Bernstein widths. We conjecture that this bound can be improved by a factor $\\sqrt{n}$, which would make the exponent $3/2$ sharp. We also show that, for randomized algorithms, finding a point at which the supremum is almost attained can be harder than computing the supremum by a factor of order $n/\\log n$, while the two problems are known to be equivalent for deterministic algorithms and convex and symmetric input classes."
+},
+{
+"id": "2612.07255",
+"date": "2026-12-04",
+"subject": "math.OC",
+"title": "Conjectures in Real Algebra and Polynomial Optimization through High Precision Semidefinite Programming",
+"abstract": "We study degree bounds for the denominator-free Positivstellensätze in real algebra, based on sums of squares (SOS), or equivalently the convergence rate for the moment-SOS hierarchy in polynomial optimization, from a numerical point of view. As standard semidefinite programming (SDP) solvers do not provide reliable answers in many important instances, we use the high-precision SDP solver Loraine.jl to support our investigation. We study two groups of examples: problems with only asymptotic (algebraic or geometric) convergence, for which we propose closed or approximate formulas, and one-parameter families whose degree of finite convergence is unbounded. We relate this latter phenomenon to the degeneration of the boundary Hessian conditions margin, and propose conjectures for the asymptotic behavior of the degree of finite convergence. Our objective is twofold: to guide future research on effective Positivstellensätze, and to raise awareness of the poor performance of standard SDP solvers in such examples."
+},
+{
+"id": "2610.16901",
+"date": "2026-10-12",
+"subject": "math.OC",
+"title": "Solution Set Dimensions in Convex Optimization and Primal-Polar Facial Signatures",
+"abstract": "We study the possible dimensions of solution sets in linearly perturbed convex optimization problems and their behavior under convex duality. The dimensions of solution sets and inverse solution sets capture two complementary forms of nonuniqueness: that of optimal solutions for a given perturbation, and that of perturbations for which a given point is optimal. Although these two families are linked by Fenchel conjugacy, we show that their collections of dimensions can be prescribed independently for finite supercoercive convex functions. As a geometric consequence, we prove that the facial dimension signatures of a convex body and its polar can be prescribed independently. The connection between these two realization results is obtained by homogenizing the epigraphs of a function and its conjugate. In contrast, under simultaneous facial exposedness, we establish a dimensional obstruction relating the smallest positive proper face dimensions of the body and its polar. These results resolve two open questions posed by Roshchina and Tunçel."
+},
+{
+"id": "2610.25104",
+"date": "2026-10-18",
+"subject": "math.OC",
+"title": "Non-Acceleration of the Heavy-Ball Method in 1D",
+"abstract": "Despite having an asymptotically optimal rate of convergence on convex quadratics, the acceleration of Polyak's heavy-ball method and a characterization of its dynamics within more general settings have remained long standing open problems. Recently, the work of Goujaud et al. [Math. Program. (2025)] made progress regarding acceleration in the context of smooth, strongly convex minimization: for a small enough inverse condition number, either the method does not accelerate on quadratics, or there exists a smooth strongly convex function such that heavy-ball cycles over the roots of unity. The constructed functions have two variables, thus leaving the question of acceleration over univariate functions open. In this work, we use a Fourier-based analysis to i) provide a proof for the non-acceleration of the heavy-ball method over the class of univariate smooth strongly convex functions. We also ii) provide a strict enlargement of the previous root-of-unity cycling region, with insights regarding the \"fractional\" sets of Goujaud et al. [arXiv:2502.19916], and iii) give a higher dimensional cycling instance which is not covered by root-of-unity cycling."
+},
+{
+"id": "2611.18946",
+"date": "2026-11-13",
+"subject": "math.OC",
+"title": "A Fast and Accurate Time-Space Decomposition for Unit Commitment With Storage",
+"abstract": "Grid-scale batteries couple decisions across time. This makes unit commitment (UC) with thousands of buses, batteries, generators, and alternating current constraints intractable. We introduce a time-space decomposition (TSD) heuristic to solve the problem. We first calculate target net battery charge or discharge rates on a zonal level, relaxing spatial constraints. We then incorporate this target into the Relax-and-Round UC (RRUC) solver from our previous work. RRUC enforces the spatial transmission constraints and transfers power between zones, if that reduces costs. We show that our TSD produces an error of about 0.1% on a simpler economic dispatch problem with batteries. This is larger than the error produced by RRUC in the tests in our previous work. So, we conjecture that the combined error of our two approximations is not much larger than 0.1%. We show that TSD with RRUC can solve systems with 10,000 buses in about 6 minutes, with sub-quadratic scaling, making it suitable for real time operations on an ISO-sized system."
+},
+{
+"id": "2611.22598",
+"date": "2026-11-17",
+"subject": "math.OC",
+"title": "Solution-Set Properties of Absolute Value Equations: Inverse Nonnegativity, Boundedness, and Connectedness",
+"abstract": "The solution-set properties of the absolute value equation (AVE) \\(Ax+|x|=b\\) were systematically investigated by Hladík (\\emph{SIAM J. Matrix Anal. Appl.} \\textbf{44}, 175-195, 2023), who also formulated several related open questions. This paper settles and extends some of those questions. A complete converse characterization of inverse nonnegativity is established without restrictions on the matrix order or symmetry. The characterization is accompanied by equivalent criteria involving nonsingular \\(M\\)-matrices and spectral radii. A diagonal semidefinite certificate is then developed for the uniform boundedness of solution sets. Unlike regularity conditions, this certificate permits infinitely many solutions, as illustrated by a three-dimensional example whose solution set contains a nontrivial line segment. Connectedness of the solution set for an individual right-hand side is characterized through a finite graph formed from its orthant components. A further sufficient condition is obtained from the \\(P_0\\)-property of the associated complementarity matrix. The inverse-nonnegativity characterization is finally extended to generalized absolute value equations (GAVE) having a nonnegative absolute-value coefficient matrix."
+},
+{
+"id": "2611.36313",
+"date": "2026-11-26",
+"subject": "math.OC",
+"title": "On Primal Superlinear Convergence of Stabilized Sequential Quadratic Programming",
+"abstract": "We study primal $Q$-superlinear convergence of stabilized sequential quadratic programming (sSQP). We construct a polynomial equality-constrained problem satisfying the linear independence constraint qualification (LICQ) and the second-order sufficient condition (SOSC), together with an sSQP trajectory whose full primal-dual sequence converges $Q$-quadratically while the primal error increases infinitely often. This gives a negative answer to an open question posed by D.~Fernández, A.~F.~Izmailov, and M.~V.~Solodov [\\emph{SIAM J. Optim.}, 20 (2010), pp.~3312--3334]. Under local error bounds and suitable perturbation conditions, we characterize primal $Q$-superlinear convergence of convergent perturbed SQP sequences. For ordinary sSQP, the criterion involves only the primal and multiplier steps. Based on the criterion, we propose a corrected sSQP algorithm that retains the standard primal step and adaptively corrects the multipliers using only vector operations and scalar comparisons. Under SOSC and locally Lipschitz second derivatives, we establish local $Q$-quadratic convergence of both the primal and full primal-dual sequences, without a constraint qualification or strict complementarity. For equality-constrained problems, SOSC can be replaced by noncriticality of the reference multiplier."
+},
+{
+"id": "2611.37540",
+"date": "2026-11-27",
+"subject": "math.OC",
+"title": "A Categorical Approach to Four Problems in Control Theory",
+"abstract": "This work develops a diagrammatic and categorical approach to four problems from the Blondel-Megretski collection of open problems in control theory. Its organizing principle is that many control-theoretic questions ask whether a property visible at the level of behaviours or trajectories has a corresponding witness at the level of equations, certificates, jets, or controllers. Such witnesses exist routinely on the regular part of a problem; the essential difficulty lies on the degenerate set, where inversion fails. The four problems exhibit four characteristic failure modes: non-fullness of a behaviour functor, failure of a smooth lift, a nonzero cokernel, and failure of exactness under passage to an associated graded module. This viewpoint leads to a counterexample to a behavioural Farkas conjecture, a global smooth observer without any finite-order Lipschitz output relation, and an exact computation of the obstruction to arbitrary-order feedback linearization. For regular-feedback implementability, it recovers the full-interconnection result of Vinjamoor and Belur in a structural graded-module form and supplies a necessary-and-sufficient criterion for partial interconnection by identifying the obstruction created by elimination. Central algebraic and dynamical arguments are formalized in Lean 4."
+},
+{
+"id": "2612.05578",
+"date": "2026-12-03",
+"subject": "math.OC",
+"title": "Diversity of Solutions in Mathematical Optimisation",
+"abstract": "Diverse high-quality solutions give decision-makers meaningful choices and can improve algorithms, yet research on computing them is scattered across graph theory, constraint programming and satisfiability, mixed-integer programming, evolutionary computation, energy-systems planning and machine learning. This review distinguishes between selecting a diverse subset of an explicit candidate set and generating diverse, cost-bounded solutions when the feasible set is implicit, and compares diversity measures, quality bounds, complexity results and algorithms across communities. Tractability for optimal solutions does not imply tractability for near-optimal ones. Open questions concern approximation, coverage-based diversity and algorithmic uses of diversity, illustrated by guarantees for robust and interdiction problems."
+},
+{
+"id": "2610.26966",
+"date": "2026-10-18",
+"subject": "math.NA",
+"title": "A noise-level-free parameter-choice rule for iterated Lavrentiev regularization of nonlinear potential monotone ill-posed problems",
+"abstract": "We consider nonlinear ill-posed operator equations $F(x)=y$ in a Hilbert space, where $F$ is monotone with a Lipschitz continuous Fréchet derivative that is self-adjoint near the solution $x^\\dg$ (a locally \\emph{potential} operator), and only noisy data $y^δ$ with unknown noise norm $δ:=\\|y-y^δ\\|$ is available. For the nonstationary iterated Lavrentiev regularization \\[ x_{k+1}^δ=x_k^δ-\\bigl(F'(x_k^δ)+α_kI\\bigr)^{-1}\\bigl(F(x_k^δ)-y^δ+α_k(x_k^δ-x_0)\\bigr), \\] all classical stopping rules require $δ$. We analyze a \\emph{noise-level-free} parameter-choice rule of retrospective type, selecting a minimizer $k_*$ of $θ(k,y^δ)=\\|F(x_k^δ)-y^δ\\|^2/α_k^2$ over a finite computed window. Under a standard noise condition (necessary in view of the Bakushinskii veto) the rule is well defined and $α_{k_*}^2\\ge c\\,δ/\\|x_0-x^\\dg\\|$. If moreover $x_0-x^\\dg\\in\\R(F'(x^\\dg))$ and $k_*\\ge1$, we prove $\\|x_{k_*}^δ-x^\\dg\\|=O(\\sqrt{δ_*}+\\sqrtδ)$ with the computable $δ_*=\\|F(x_{k_*}^δ)-y^δ\\|$ satisfying $κδ\\leδ_*\\le C\\sqrtδ$, yielding the baseline rate $O(δ^{1/4})$ along admissible growing-horizon families, and $O(\\sqrtδ)$ whenever $δ_*=O(δ)$; no range-invariance or tangential cone conditions are imposed. Rates under Hölder source conditions with $p\\ge1$ (including saturation) follow; the case $p<1$, the removal of the self-adjointness assumption, and a full oracle inequality are identified as open problems."
+},
+{
+"id": "2610.00549",
+"date": "2026-09-30",
+"subject": "math.PR",
+"title": "Negative Correlations for Forests and the $q<1$ Random Cluster Model",
+"abstract": "We study negative edge correlation for two well-known models in statistical physics, the arboreal gas and the $q < 1$ random-cluster model. We show that after the edges $e$ and $f$ are removed, their Rayleigh difference is a crossing contribution minus the covariance of two endpoint-connectivity events. For the arboreal gas on an arbitrary finite graph, we analyze the two leading coefficients of this difference. The first is the classical transfer-current square. If it vanishes, the second has an electrical sum-of-squares formula. This proves negative edge correlation at sufficiently large fugacity whenever one of the two leading coefficients of the Rayleigh difference is nonzero, and characterizes simultaneous equality by an equipotential decomposition. For the random-cluster model on the complete graph $K_n$, we prove negative edge correlation throughout $q<1$ when all edge weights are at least $2$. In the uniform case, we prove something stronger:negative correlation holds when all the weights are equal and at least $1$. In particular, distinct edges in a connected spanning subgraph of $K_n$, weighted by a fixed fugacity, are negatively correlated for every $n$. We also explore what seems to be a general phenomenon: positive correlation of connectivity events. For the arboreal gas, we prove positive correlation for connectivity events at high fugacities. On lattices, the conjectured inequality would make the two-point function supermultiplicative and produce a convex inver"
+},
+{
+"id": "2611.19666",
+"date": "2026-11-14",
+"subject": "math.FA",
+"title": "Lau's Fixed Point Problem for Elementary Amenable Groups and Finite Left Amenable Semigroups",
+"abstract": "Lau's fixed point conjecture is proved for elementary amenable groups. More generally, a weak$^*$-continuous nonexpansive representation of such a group on a nonempty weak$^*$-closed nonexpansive retract of a weak$^*$-compact convex subset $C$ of a dual Banach space has a nonempty common fixed point set that is a nonexpansive retract of $C$. For finite left amenable semigroups, continuity and weak$^*$-closedness of the retract are unnecessary. The argument also leads to a new class of amenable groups with the same retraction property, which contains all elementary amenable groups and may be strictly larger. This class may provide a useful framework for further research on Lau's conjecture. Bruck's theorem is also extended from abelian to elementary amenable group actions on nonexpansive retracts of weakly compact convex sets with the fixed point and conditional fixed point properties, without weak continuity, thus partially answering a longstanding question of Bruck. Several consequences of the theorem are recorded."
+},
+{
+"id": "2610.03229",
+"date": "2026-10-02",
+"subject": "math.DS",
+"title": "Non-freezing of the proximity digraph and non-pseudostable convergence in heterogeneous Hegselmann--Krause models: Counterexamples to conjectures and results of Mirtabatabaei and Bullo",
+"abstract": "In 2012, Mirtabatabaei and Bullo studied heterogeneous Hegselmann--Krause models of opinion dynamics, where different agents may have different confidence or influence bounds. They conjectured that opinion vectors always converge, a fundamental problem that remains open. In support of this main conjecture they gave some partial results and made some auxiliary conjectures. Here we give counterexamples to two of these auxiliary conjectures, and even to one theorem in their paper. We explain why these disproved conjectures and false theorem nevertheless likely remain valid for almost all initial opinion vectors. In the last section (Section 7), we describe the role of AI in the production of the results in this paper."
+},
+{
+"id": "2611.41538",
+"date": "2026-11-30",
+"subject": "math.CA",
+"title": "A Kakeya estimate for sticky sets using a planebrush",
+"abstract": "A Besicovitch set is a compact subset of $\\mathbb{R}^n$ that contains a unit line segment in every direction. The Kakeya conjecture asserts that every Besicovitch set in $\\mathbb{R}^n$ has Hausdorff and Minkowski dimension $n$. A recent manuscript released by OpenAI proves Sogge's local smoothing conjecture in all dimensions. Because local smoothing implies the Kakeya conjecture, that manuscript resolves the Kakeya conjecture in full. This paper gives a different proof, using incidence geometry, to a partial result for Kakeya sets in $\\mathbb{R}^n$, with $n\\geq 5$. It is shown that every Besicovitch set with a structural property known as \\emph{stickiness} has Hausdorff dimension at least $0.60376707287\\,n + \\mathcal{O}(1)$. The main tool is the \\emph{$k$-planebrush}, a higher-dimensional analogue of Wolff's hairbrush, which yields a Kakeya estimate for families of tubes that are $(k-1)$-plany. It is also shown, following Katz, Łaba and Tao, that an x-ray transform estimate at a dimension $d$ below this exponent would imply that every Besicovitch set has upper Minkowski dimension greater than $d$."
+},
+{
+"id": "2612.00935",
+"date": "2026-12-01",
+"subject": "math.PR",
+"title": "Commitment depth and the lifetime of nearly irreversible decisions in stochastic reaction networks",
+"abstract": "Models of biochemical decisions often contain irreversible reactions, although the underlying chemistry is reversible. We add to every irreversible reaction of a stochastic mass-action network its reverse, with rate constant $\\varepsilon$ times a fixed positive number, and ask how long a state closed for the unperturbed dynamics survives. The commitment depth $k$ is the least number of reverse reactions on a path leaving a neighbourhood of a closed class $C$. When the neighbourhood is finite, the mean exit time is of order $\\varepsilon^{-k}$, a special case of Freidlin-Wentzell theory. We extend the law to infinite state spaces of gene-regulatory models. If a finite switch modulates a weakly reversible expression network with rates bounded above and below, and switch reactions do not change expression counts, then the mean exit time from every committed state is of order $\\varepsilon^{-k}$. The proof makes the shell construction from our proof of the Anderson-Kim conjecture uniform in $\\varepsilon$. Without the switch structure, weak reversibility inside $C$ and polynomial excursion bounds give the same scale for typical exit times, and a polynomial Lyapunov condition extends it to the mean. The depth law fails without such control. A depth-two network has mean exit time at least $\\exp(c/\\varepsilon)$, while typical exit times are of order $\\varepsilon^{-2}$. In a two-state switch with fixed rates, a comparison of two constants separates mean lifetimes of order $\\varepsilon^{"
+},
+{
+"id": "2610.23817",
+"date": "2026-10-16",
+"subject": "math.CV",
+"title": "On extremal problems related to the Krzyż conjecture",
+"abstract": "We study general extremal problems similar or closely related to the Krzyż conjecture and establish the structural properties of extremal functions, pointing out some differences with the original Krzyż case. We also introduce a family of more specific problems of this kind, interpolating between the Krzyż problem and the problem of maximizing the constant term, and show that they are closely related to the Krzyż conjecture: the conjecture implies the analogous statement for all of them and, conversely, if one of them has the same extremal value as the Krzyż problem, then this value is $2/e$. This may represent a new approach to attacking the original problem. Finally, we show that for these problems an extremal function whose Taylor coefficients $a_1,\\ldots,a_{\\lfloor n/3\\rfloor}$ vanish must be the conjectured one; as a special case, we obtain a new proof of a recent result of MacDonald."
+},
+{
+"id": "2610.22837",
+"date": "2026-10-16",
+"subject": "math.PR",
+"title": "On Niu's Conjecture for Two-Station Tandem Queues",
+"abstract": "In this paper, we prove a long standing conjecture in queueing theory made by Niu (1980): in a two-station tandem queueing system with constant service time (c) at station 1, the stationary average waiting time at station 2 is nonincreasing in c. Two very different proofs are provided: one for the general case and one for a special case in which the arrival process is Poisson and the service time at station 2 is exponential."
+},
+{
+"id": "2610.26670",
+"date": "2026-10-19",
+"subject": "math.PR",
+"title": "Convergence of the critical probabilities for stopping near the top of a random walk",
+"abstract": "Let \\((S_n)_{n\\ge0}\\) be a Bernoulli random walk with \\(P(X_i=1)=p\\) and \\(P(X_i=-1)=q=1-p\\), and let \\(M_n=\\max\\{S_0,\\ldots,S_n\\}\\). We consider the semi-best selection problem of maximizing \\(P(M_N-S_τ\\le1)\\) over stopping times \\(τ\\le N\\). Allaart showed that the optimal decision in the critical state \\((n,1)\\) is determined by critical probabilities \\(p_n\\), and conjectured that \\(p_n\\to1/2\\). In this note, we prove this conjecture. For every fixed \\(p<1/2\\), the stopping value converges to \\(ν=1-(p/q)^2\\), while the continuation value converges to \\(2pν\\). Since \\(2pν<ν\\), stopping is optimal in state \\((n,1)\\) for all sufficiently large \\(n\\). Together with the known bound \\(p_n<1/2\\) for \\(n\\ge4\\), this yields \\(\\lim_{n\\to\\infty}p_n=1/2\\)."
+},
+{
+"id": "2611.24520",
+"date": "2026-11-18",
+"subject": "math.PR",
+"title": "A counterexample to Molchan's orthant persistence conjecture",
+"abstract": "We refute Molchan's conjecture that the persistence probability of the isotropic fractional Brownian field on $[0,R]^d$ satisfies $p_{d,H}(R)=R^{-d(1-H)+o(1)}$ as $R\\to\\infty$. We prove $$ \\limsup_{d\\to\\infty}\\limsup_{R\\to\\infty} \\frac{-\\log p_{d,H}(R)}{d\\log R} \\le 1-\\frac{49}{48}H+o(H), \\qquad H\\downarrow 0. $$ Thus the conjecture fails for every sufficiently small fixed Hurst parameter in all sufficiently large dimensions. A finite-step Gaussian interpolation inequality on the exact positive sphere is proved in an appendix."
+},
+{
+"id": "2611.25882",
+"date": "2026-11-19",
+"subject": "math.PR",
+"title": "A proof of the Lyons-Pemantle-Peres monotonicity conjecture for high offspring laws",
+"abstract": "We prove the Lyons-Pemantle-Peres conjecture for high enough offspring laws, that is we show that the speed satisfies $\\ell'(λ) < 0 $ for the entire transient regime of the bias $λ\\in (0, m)$ in the special case that the number of children $Z$ in the Galton-Watson tree satisfies $Z \\geq 4$ almost surely."
+},
+{
+"id": "2611.32090",
+"date": "2026-11-24",
+"subject": "math.PR",
+"title": "The smallest singular value of a random sign matrix: the Spielman-Teng conjecture",
+"abstract": "Let $A$ be an $n \\times n$ matrix with independent uniform entries in $\\{-1,1\\}$. We prove that $\\mathbb{P}(s_{\\min}(A) \\leq \\varepsilon n^{-1/2}) \\leq \\varepsilon + e^{-cn}$ for all $\\varepsilon \\geq 0$ and an absolute $c > 0$, as conjectured by Spielman and Teng. For $e^{-cn} \\leq \\varepsilon \\leq n^{-θ}$, with $θ> 0$ absolute and $n$ sufficiently large, the upper bound improves to $\\varepsilon(1 - 1/(2n) + O(n^{-1.02}))$. The proof does not give numerical values for the dimension threshold or the exponential rate. We obtain the first-order improvement by comparing a Gaussian surface integral for the sign ensemble with its counterpart for independent spherical rows. An arithmetic small-ball estimate transfers this comparison to exponentially small scales. At polynomial scales, weighting by a coordinate of the least left singular vector yields a negative quadratic term in the crossing density."
+},
+{
+"id": "2611.34193",
+"date": "2026-11-25",
+"subject": "math.PR",
+"title": "Generic non-convergence of low-temperature Ising Glauber dynamics on $\\mathbb Z^2$",
+"abstract": "We study how typical convergence is, in the topological sense of Baire category, for the heat-bath Glauber dynamics of the nearest-neighbour, zero-field Ising model on $\\mathbb Z^2$ started from translation-invariant initial laws. At sufficiently low positive temperature, we show that the initial laws whose evolution has both the plus and the minus phase as weak subsequential limits form a dense $G_δ$ subset of the space of translation-invariant laws with the weak topology. Consequently, the initial laws for which the dynamics converges in distribution form a meagre set, which gives a partial answer to an open problem posed by Liggett. In particular, a large initial magnetisation does not force convergence to the plus phase, even for spatially ergodic initial laws. The proof combines equilibrium and mixing estimates of Gheissari and Sly with a periodic grid of plus spins of vanishing density and Baire's theorem, and it applies to all reversible monotone Glauber dynamics for the Ising model."
+},
+{
+"id": "2611.35757",
+"date": "2026-11-26",
+"subject": "math.PR",
+"title": "Extinction times for synchronous majority dynamics on the square lattice",
+"abstract": "For synchronous four-neighbour majority dynamics with fair tie-breaking on $\\mathbb{Z}^2$, we prove a two-sided comparison between the extinction-time tails under parallel updates and under independent rate-one Poisson clocks. The comparison uses alternating-colour scans, the Peres--Winkler censoring inequality, and two embeddings of the update schedules. It transfers the continuous-time extinction window of Caputo, Martinelli, Simenhaus, and Toninelli to the synchronous process: for constants $0<A<B$ and $K,d>0$, the extinction time $T_N$ of an initially occupied $N\\times N$ square belongs to $(AN^2,BN^2]$ with probability at least $1-Ke^{-dN}$ for all sufficiently large $N$. The filled square maximises the recovery time in stochastic order among finite perturbations fitting in a square of side $N$. Its mean is of order $N^2$, confirming a conjecture of Fatès, Marcovici, and Taati, and $\\mathbb{E} T_N^r=Θ(N^{2r})$ for every fixed $r>0$. The exponential moments of $T_N/N^2$ are also uniformly bounded as $N\\to\\infty$ for every fixed positive parameter. We bound the probability of extinction at subquadratic times. For the filled square, the earliest possible extinction round is $N$ for odd $N$ and $N-1$ for even $N$, and the probability of extinction in that round is $\\exp[-Θ(N^2)]$ as $N\\to\\infty$."
+},
+{
+"id": "2612.04633",
+"date": "2026-12-02",
+"subject": "math.PR",
+"title": "The multi-time hard-edge Pearcey kernel with inliers",
+"abstract": "We define a new correlation kernel, which is the multi--time kernel for the hard--edge Pearcey process with inliers. We prove that this determinantal point process occurs as a hard--edge asymptotic limit of two models: non--intersecting squared Bessel paths and the Jacobi growth process. An interesting feature is that some initial conditions of the Jacobi growth process survive in the asymptotics. As $τ\\to+\\infty$, with the inlier parameter scaled appropriately, this kernel degenerates to a special case of the extended Airy kernel with parameters of Borodin and Péché. This answers a case of an open problem of Forrester and Liu, and extends it to several times and to inliers."
+},
+{
+"id": "2610.06181",
+"date": "2026-10-05",
+"subject": "math.CA",
+"title": "Refinements on the Restriction and Kakeya problems range in $\\mathbb{R}^4$",
+"abstract": "We obtain improved Fourier restriction and Kakeya maximal estimates in $\\mathbb R^4$. More precisely, by proving the two-ends incidence estimates $\\mathbf{TE}\\left(\\frac{269}{89},\\frac{179}{89},\\frac{493}{534}\\right)$ and $\\mathbf{TE}(3.06\\ldots,3.06\\ldots,0.94\\ldots)$, we extend the restriction range to $p>2+ \\frac{356}{447}$ and the Kakeya maximal estimate up to dimension $3.06056$. The implications to the known lower-bounds for the Hausdorff dimension of Kakeya sets in $\\mathbb{R}^4$ and the Bochner--Riesz conjecture are also studied."
+},
+{
+"id": "2610.35213",
+"date": "2026-10-26",
+"subject": "math.CA",
+"title": "Falconer estimate for circular and cinematic Furstenberg problem",
+"abstract": "We prove the Falconer-type bound $\\dim_{\\mathrm H}F\\geq u+1$ for planar circular $(u,v)$-Furstenberg sets whenever $0<u\\leq1$, $0<v\\leq3$, and $2u+v\\geq3$. The same bound holds for smooth cinematic curve families. This resolves the circular Furstenberg conjecture of Green, Harris, Ou, Ren, and Tammen in its full Falconer range $2u+v\\geq3$."
+},
+{
+"id": "2611.02167",
+"date": "2026-11-01",
+"subject": "math.CA",
+"title": "On a hybrid trilinear Hilbert transform",
+"abstract": "In this paper we study the boundedness properties of a \\emph{hybrid} trilinear Hilbert transform characterized by a \\emph{dual regime} which simultaneously exhibits 1) \\emph{resonant} (zero curvature) features, \\emph{i.e.}, modulation invariance properties, and 2) \\emph{non-resonant} (non-zero curvature) features. Specifically, given $a\\in(0,\\infty)\\setminus \\{1,2\\}$ and $\\vecλ:=(λ_1,λ_2,λ_3,λ_4)\\in (\\mathbb{R}\\setminus\\{0\\})^4$ with $λ_1\\neq λ_2$ and $λ_3\\neq λ_4$, we provide wide-range $L^p$ bounds for the trilinear operator $$ HTHT^a_{\\vecλ} (f_1,f_2,f_3)(x):= p.v. \\int_{\\mathbb R} f_1(x-λ_1 t)\\,f_2(x-λ_2 t-λ_3 t^a)\\,f_3(x-λ_4 t^a)\\,\\frac{dt}{t},\\quad x \\in \\mathbb{R}\\,.$$ By combining variable multiresolution, multiscale wave-packet analysis, and Rank II LGC method, our present work establishes a common framework where the diverse methodologies of all of the following naturally converge: i) the maximal truncated bilinear Hilbert transform, ii) the Biest operator, iii) the hybrid bilinear Hilbert-Carleson operator, and iv) the non-resonant (curved) trilinear Hilbert transform. Ultimately, this work reveals that the hybrid trilinear transform sits on a critical intermediate scale between the purely non-resonant case and the purely resonant regime -- the latter remaining a challenging, major (open) problem in harmonic analysis."
+},
+{
+"id": "2611.19824",
+"date": "2026-11-15",
+"subject": "math.CA",
+"title": "The Erdős similarity problem for polynomials and analytic maps",
+"abstract": "Motivated by the polynomial Szemerédi theorem of Bergelson and Leibman, we study polynomial and real-analytic variants of the Erdős similarity problem. We show that if a sequence $A=(a_n)$ decreases strictly to zero and has positive Assouad dimension, then there exists a compact set $E\\subset[0,1]$ of measure arbitrarily close to one containing no tail of $(f(a_n))$ for any real-analytic function $f$ defined and nonconstant near zero. For polynomials, a weaker gap condition suffices, yielding a deterministic proof of a theorem of Kolountzakis on the Erdős similarity conjecture. For every integer $d\\geq1$ and infinite sets $A_1,\\ldots,A_{d+2}\\subset\\mathbb R$, we construct a compact set $E\\subset[0,1]$ of measure arbitrarily close to one containing no image of $A_1+\\cdots+A_{d+2}$ under any nonconstant polynomial of degree at most $d$. If each summand has a finite accumulation point, we also obtain a closed $1$-periodic set with the same property and measure arbitrarily close to one in every unit interval. For $d=1$, it gives a new deterministic proof of Bourgain's theorem on sums of three infinite sets, bypassing his integral criterion and general metric entropy estimates."
+},
+{
+"id": "2611.29803",
+"date": "2026-11-22",
+"subject": "math.CA",
+"title": "The dimensions of curly and dipolar Besicovitch-Kakeya sets",
+"abstract": "In this paper, we establish sharp Hausdorff dimension and box-counting dimension bounds for sets containing meridian circles and for sets whose difference sets contain a sphere. Fix two antipodal points N, S on S^{n-1}, n\\ge 3, and consider the family of great circles passing through them. Assuming the Besicovitch-Kakeya overlapping conjecture in R^{n-1}, we prove that every bounded set K\\subset R^n containing a translated and dilated copy of each circle in this family satisfies \\dim_H K\\ge n-1. In particular, the same conclusion holds for bounded sets containing a circle in every orientation. This bound is sharp, as shown by the unit sphere. We also prove unconditionally that every bounded set K\\subset R^n, n\\ge2, satisfying S^{n-1}\\subset K-K has lower box counting dimension greater than or equal to n(n-1)/(2n-1), and the bound is also sharp."
+},
+{
+"id": "2612.03642",
+"date": "2026-12-02",
+"subject": "math.CA",
+"title": "Extended Turán Stability of Bessel Polynomials via Wronskians and Generalized Gamma Convolutions",
+"abstract": "We settle Conjecture~4.5 of Chasse, Grabarek and Visontai (2015) on the weak Hurwitz stability of extended Turán expressions of Bessel polynomials. After removal of the prescribed zero at the origin, every such expression is strictly Hurwitz stable; more precisely, all its nonzero zeros lie in the open disk $|x+1|<1$. We give two proofs: a differential-algebraic proof based on an explicit positive Wronskian and a root-counting homotopy, and a probabilistic proof via multiplicative closure of generalized gamma convolutions. We also obtain an explicit positive Thorin density, a quantitative modulus inequality, and a nonvanishing theorem for modified-Bessel integrals of arbitrary real order and every integrable power of the hyperbolic sine. Further results include a locally uniform large-order limit and a Stieltjes moment representation yielding strong Turán stability."
+},
+{
+"id": "2612.08452",
+"date": "2026-12-05",
+"subject": "math.CA",
+"title": "The generalized finite free rectangular convolution preserves polynomials with all nonnegative roots",
+"abstract": "For every degree $n$ and every real parameter $α>-1$, we prove the conjecture that the generalized finite free rectangular convolution $\\boxplus_n^α$ preserves nonnegative real roots. The proof uses real stable polynomials. One key step is to use classical Jacobi polynomials and polarization to construct a stable multivariate weighted matching polynomial, a result that might be of independent interest."
+},
+{
+"id": "2610.09277",
+"date": "2026-10-07",
+"subject": "math.CA",
+"title": "Positive-measure intersections of Bedford-McMullen carpets under similitudes",
+"abstract": "Let $K=K(n,m,Γ)$ be a Bedford-McMullen carpet with $n>m\\geq2$ and $1<\\#Γ<nm$, and let $μ$ be a self-affine measure on $K$ with strictly positive weights. We prove that every similitude $f(z)=rOz+a$ satisfying $μ(K\\cap f(K))>0$ has a diagonal or anti-diagonal orthogonal part $O$, without any arithmetic restrictions on the defining bases. Under the same intersection hypothesis, we also show that $r\\in n^{\\mathbb{Q}}\\cup m^{\\mathbb{Q}}$ whenever $K$ is not a segment. For isometries satisfying this hypothesis, we further prove that $f(K)$ is simply a translate of $K$, thereby establishing a strengthened form of the 2010 conjecture of Elekes, Keleti and Máthé in this planar self-affine context."
+},
+{
+"id": "2610.39051",
+"date": "2026-10-28",
+"subject": "math.NA",
+"title": "On a positivity conjecture of Fasi and Higham for Padé approximants to the matrix exponential",
+"abstract": "We study the positivity conjecture of Fasi and Higham [SIAM J. Matrix Anal. Appl. 40 (2019), Conjecture 3.2], which concerns the Taylor coefficients of the reciprocal of the denominator $q_{k,m}(z)$ of the Padé approximant to the matrix exponential. The conjecture asserts that these coefficients are positive whenever $m$ is odd. We prove full positivity for $k=0$ and eventual positivity whenever the unique positive real zero of $q_{k,m}$ is the unique zero of minimal modulus. We also give an explicit computable sufficient threshold beyond which all coefficients are positive. Using Hermite scaling with leading-coefficient normalization, we prove that this spectral minimality holds for each fixed odd $m$ and all sufficiently large $k$. The unrestricted conjecture is nevertheless false. We give exact rational counterexamples and prove a transient scaling theorem showing that on the scale $n\\asymp\\sqrt{k+1}$ the normalized coefficients converge to an explicit oscillatory Hermite profile. For $m=5$ this profile is negative at one point, yielding infinitely many counterexamples. The counterexamples are not diagonal, and the diagonal case $k=m$, which is the case relevant in practice, remains open. These results do not imply a failure of the Fasi--Higham algorithm. Rather, they delimit the range in which the auxiliary positivity conjecture can be used as a theorem."
+},
+{
+"id": "2611.09361",
+"date": "2026-11-06",
+"subject": "math.DS",
+"title": "Positivity of metric entropy of the standard map at large parameters",
+"abstract": "We prove that the standard map $f_k(x,y)=(x+y+k\\sin2πx,\\,y+k\\sin2πx)$ of the two-torus satisfies $\\log(2πk+4)-2^{430}\\le h_m(f_k)\\le\\log(2πk+4)$ for every $k\\ge\\exp(2^{50000})$, where $h_m$ is the metric entropy with respect to area. Thus $h_m(f_k)=\\log k+O(1)$, the order of growth observed numerically since Chirikov; in particular $h_m(f_k)>0$ for all large $k$ and $h_m(f_k)\\to\\infty$, as conjectured by Sinai. Moreover, for each fixed $c<1$ the points whose top Lyapunov exponent is below $c\\log k$ fill an area $O(1/\\log k)$. Positivity of $h_m(f_k)$ for all sufficiently large $k$, with a threshold that is not effective, was obtained in a recent preprint by OpenAI. We keep some of its architecture and follow it closely in about a third of the results. New here are an explicit covering argument for cancellations and a balance across scales at a fixed parameter, an inequality between mean shortfalls that replaces the compactness argument over limits of rescaled orbit geometries; together they yield the explicit constants and the entropy bound."
+},
+{
+"id": "2611.33230",
+"date": "2026-11-24",
+"subject": "math.DS",
+"title": "Cyclicity of period annuli of quadratic codimension four centers",
+"abstract": "Quadratic systems with a center fall into four classes: Hamiltonian $Q_3^H$, reversible $Q_3^R$, generalized Lotka--Volterra $Q_3^{LV}$, and codimension-four $Q_4$. Before this work, the cyclicity of period annuli under quadratic perturbations had been completely determined for $Q_3^H$, whereas only certain special cases had been resolved for $Q_3^R$, $Q_3^{LV}$ and $Q_4$. In this paper, we establish that the period annulus of every center in $Q_4$ has cyclicity three under quadratic perturbations, thereby proving Żoł{ą}dek's 1994 conjecture for this class. The proof combines Picard--Fuchs equations with a Chebyshev criterion. Its key step is a strict Wronskian inequality for two ratios of elliptic integrals on their entire interval of definition. We establish this inequality by constructing a comparison function and excluding a first zero of the Wronskian. The Chebyshev property avoids the two additional zeros allowed by the second-order differential reduction used in earlier proofs."
+},
+{
+"id": "2612.00322",
+"date": "2026-11-30",
+"subject": "math.DS",
+"title": "Entropy realization, reduction, and nonattainment in Kummer mapping classes",
+"abstract": "We explore dynamical properties of diffeomorphisms in the Kummer mapping classes constructed by Farb and Looijenga in [FarbLooijenga, 2025], with a focus on the *Smale diffeomorphisms*: $C^1$-structurally stable diffeomorphisms with $0$-dimensional nonwandering set. The main question we address is: *When does a fixed Farb--Looijenga (FL) class contain a Smale diffeomorphism $f$ whose topological and homological entropies coincide (i.e. $h_{top}(f) = h_{hom}(f)$)?* We obtain the following partial answers. * Some of the FL mapping classes (those admitting an *isentropic factorization*) have Smale representatives with topological entropy equal to those of the representatives constructed in [FL, 2025]. For some of these classes, the equality $h_{top}(f) = h_{hom}(f)$ holds, and thus these Smale diffeomorphisms minimize entropy in their mapping classes. * There are FL mapping classes such that every Axiom A (and thus every Smale) representative $f$ has $h_{top}(f) > h_{hom}(f)$. * There are FL mapping classes with Smale representatives whose entropy is strictly less than that of the representatives constructed in [FL, 2025]. Moreover, the gap above homological entropy can be arbitrarily smaller than the predicted lower bound in Conjecture 1.3 of [FL, 2025]."
+},
+{
+"id": "2610.07741",
+"date": "2026-10-06",
+"subject": "math.PR",
+"title": "Sharp Asymptotics for the Solvability Probability of Random Stable Roommates",
+"abstract": "For even $n$, let $P_n$ be the probability that independent uniform strict preference lists on $n$ participants admit a stable perfect matching. We prove \\[ P_n\\sim\\frac{e\\,2^{1/4}Γ(3/4)}{\\sqrtπ}\\,n^{-1/4}. \\] This establishes Mertens's conjectured exponent of decay, with a leading constant different from his original numerical prediction. The proof starts from Mertens's exact alternating sum over stable permutations. To preserve its cancellation, we construct a common approximation for all cycle structures with the same number of vertices in cycles longer than two. By symmetry, the integrated first-order correction is the same for every such cycle structure, and the remaining errors can be summed in absolute value. The enumeration then reduces the probability to a one-dimensional sum with positive terms."
+}
+]

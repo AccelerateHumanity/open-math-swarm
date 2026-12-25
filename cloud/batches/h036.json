@@ -1,0 +1,282 @@
+[
+{
+"id": "2611.35535",
+"date": "2026-11-26",
+"subject": "math.PR",
+"title": "A heuristic derivation of Cardy's formula for the high-temperature Ising model",
+"abstract": "The spin clusters of the Ising model on the triangular lattice at high temperature are expected to have the same large-scale behavior as the clusters of critical percolation, and in particular to satisfy Cardy's formula. This conjecture is natural, since, by the Edwards-Sokal coupling, the spin configuration is critical percolation on the clusters of its Fortuin-Kasteleyn representation, which are typically small. We explain, in intuitive terms, a heuristic strategy to derive Cardy's formula, and we postpone a detailed proof to a forthcoming paper. There is no exact color-switching lemma for Smirnov's observable, but, if the probabilities that define it are computed conditionally on the Fortuin-Kasteleyn clusters, it satisfies Smirnov's relations exactly on the graph obtained by contracting every cluster to a point. Placing every cluster at its barycenter rotates, dilates, and shears the faces of the lattice. By Green's formula, the holomorphicity of the scaling limit of the observable reduces to a property of a single random interface, namely, that the expected contour integrals of test functions along it vanish. We derive this property by homogenization along the interfaces, using the key symmetry of the triangular lattice under the rotation $z\\mapsto e^{2πi/3}z$."
+},
+{
+"id": "2611.36519",
+"date": "2026-11-26",
+"subject": "math.PR",
+"title": "A truncated-moment Berry-Esseen bound for dependency graphs",
+"abstract": "Let $X_1,\\ldots,X_n$ be centered, square-integrable random variables with a dependency graph of maximum degree $D$. Put $S=\\sum_i X_i$ and suppose that $σ^2=\\operatorname{Var}(S)>0$. We prove that the Kolmogorov distance between $S/σ$ and the standard normal distribution is at most $C(D+1)σ^{-2}\\sum_{i=1}^n \\mathbb{E}[X_i^2\\min\\{1,(D+1)|X_i|/σ\\}]$. For $2<δ\\leq 3$, this gives the bound $C(D+1)^{δ-1}σ^{-δ}\\sum_i\\mathbb{E}|X_i|^δ$ with one absolute constant $C$ for the entire range. This proves the conjecture of Janisch and Lehéricy (2024), including the third-moment case conjectured by Raič in 2003. The proof combines Stein's method, a deterministic inequality for adjacent pairs, and induction on the number of summands. A formalization in Lean 4 accompanies the paper."
+},
+{
+"id": "2611.37267",
+"date": "2026-11-27",
+"subject": "math.FA",
+"title": "A Note on Fundamental Operators Associated with $\\mathbfΘ_n$-Contraction",
+"abstract": "An $n$-tuple of commuting bounded operators $\\mathbf{T} = (T_1, \\dots, T_n)$ on a Hilbert space $\\mathcal{H}$ is called a $\\mathbfΘ_n$-contraction if $\\overline{\\mathbfΘ}_n$ is a spectral set for $\\mathbf{T}$. The fundamental equations of $\\mathbf{T}$ is defined by \\begin{equation*} \\begin{aligned} T_i-T_{n-i}^*T_n^p &= \\sum_{l=0}^{p-1} T_n^{*p-1-l}D_{T_n}A^{(i)}_l D_{T_n}T_n^{p-1} + \\sum_{l=0}^{p-2} T_n^{*p-2-l}D_{T_n}A^{(i)}_l D_{T_n}T_n^{p-2} + \\dots &+ \\sum_{l=0}^{1} T_n^{*1-l}D_{T_n}A^{(i)}_l D_{T_n}T_n + D_{T_n}A^{(i)}_0D_{T_n}, \\quad 1 \\le i \\le n-1, \\end{aligned} \\end{equation*} where $(A^{(i)}_0, \\dots, A^{(i)}_p),$ $1 \\le i \\le n-1$ are referred to as fundamental operators of $\\mathbf{T}$. By using the non-uniqueness of tuples of fundamental operators, we show that there are $\\mathbfΘ_n$-contractions that possess $\\mathbfΘ_n$-isometric dilation, but the fundamental operators do not satisfy some of the conditions assumed in conditional dilation of $\\mathbfΘ_n$-contraction. We also prove that the tuples of fundamental operators do not satisfy \\begin{equation*} \\begin{aligned} D_{T_n}T_i &= \\sum_{l=0}^{p} A^{(i)}_lD_{T_n}T^l_n, \\quad 1 \\le i \\le n-1, \\end{aligned} \\end{equation*} which negatively answers the open question proposed in the paper [\\textit{https://arxiv.org/abs/2608.03574v2}]. Finally, we demonstrate under certain conditions that for a given set of operators $\\{A^{(i)}_l : 1 \\le i \\le n-1, 0 \\le l \\le p-1\\}$ defined on a Hilbert space $\\mathcal{E}$, there "
+},
+{
+"id": "2611.38764",
+"date": "2026-11-28",
+"subject": "math.PR",
+"title": "The mass of the critical C$β$E chaos",
+"abstract": "We study the maximum of the logarithm of the modulus of the characteristic polynomial of the circular beta ensemble C$β$E, taken over the unit circle. In earlier work, it was shown that this maximum, after subtracting an explicit deterministic centering, converges in distribution. The limit is the sum of three terms: a deterministic constant, a scaled Gumbel random variable, and an independent random variable arising from a critical multiplicative chaos (a derivative martingale) built from the characteristic polynomial. In this paper we identify the law of this critical chaos: its logarithm is a Gumbel random variable plus an explicit constant. We do this by showing that the critical chaos coming from the C$β$E is a deterministic multiple of the critical Gaussian multiplicative chaos on the circle, whose total mass has a known law. Consequently, the limiting law of the recentered maximum is a shifted and scaled sum of two independent Gumbel variables. Similar results hold for the imaginary part of the logarithm of the characteristic polynomial. This completes the proof of the random matrix part of the Fyodorov-Hiary-Keating conjecture."
+},
+{
+"id": "2611.38773",
+"date": "2026-11-28",
+"subject": "math.FA",
+"title": "Integer reciprocal contraction ratios of self-similar spectral measures",
+"abstract": "Let $0<ρ<1$ and let $D\\subset\\mathbb Z$ be finite with at least two elements. We prove that spectrality of the equal-weight self-similar measure $μ_{ρ,D}$ implies $ρ^{-1}\\in\\mathbb N$, establishing the contraction-ratio assertion of the Łaba--Wang conjecture for integer digit sets. We also show that an infinite orthogonal family of exponentials forces $ρ^r\\in\\mathbb Q$ for some positive integer $r$. The proof uses a finite partition of orthogonal sets into additive cosets of $\\mathbb Q(ρ)$, the rational-or-transcendental dichotomy for mask zeros, and completeness obstructions for convolution measures."
+},
+{
+"id": "2611.39244",
+"date": "2026-11-29",
+"subject": "math.FA",
+"title": "Extremizers for Contractive Riesz Projections",
+"abstract": "Brevig, Llinares and Seip conjectured that the nonzero extremizers of the contractive inequality $\\|P_+ f\\|_{L_p} \\le \\|f\\|_{L_q}$, where $p = 4(1 - 1/q)$ and $1 < q \\le \\infty$, $q \\ne 2$, are precisely the nonzero constant multiples of inner functions. We prove this conjecture by applying Green's formula to the subharmonic minorant of Fu and Li. The one-variable characterization also yields the equality cases in the corresponding iterated contractive inequalities on the polytorus."
+},
+{
+"id": "2611.39571",
+"date": "2026-11-29",
+"subject": "math.FA",
+"title": "A strict numerical-index bound for complex Lebesgue spaces",
+"abstract": "We prove that the numerical index of a complex Lebesgue space $L_p(μ)$ of dimension at least two is strictly less than $p^{-1/p}q^{-1/q}$ for every $1<p<\\infty$, $p\\ne 2$, where $q$ is the conjugate exponent of $p$. This disproves, in the complex case, a conjecture of Martín, Merí and Popov. The proof is based on a perturbation of a rank-one operator on the two-dimensional complex space $\\ell_p^2$."
+},
+{
+"id": "2611.41119",
+"date": "2026-11-30",
+"subject": "math.PR",
+"title": "Transience of a balanced excited random walk with vertical motion on return visits",
+"abstract": "We prove that the balanced excited random walk $M(3,2,1)$ is transient, as conjectured by Benjamini, Kozma and Schapira. On its first departure from each vertex of $\\mathbb{Z}^3$, the walk takes a planar simple random walk step; on every later departure, it takes a symmetric vertical step. We also show that, almost surely, the range grows linearly in time up to logarithmic factors. These results extend to walks whose first departure is a planar simple random walk step with fixed probability $θ\\in(0,1]$ and a symmetric vertical step otherwise."
+},
+{
+"id": "2612.00628",
+"date": "2026-12-01",
+"subject": "math.PR",
+"title": "Counterexamples to the pure-jump formulation of Getoor's conjecture",
+"abstract": "Getoor conjectured that essentially all Lévy processes satisfy Hunt's hypothesis \\(\\HH\\), with possible exceptions among highly nonsymmetric processes such as uniform motions. Hu and Sun asked whether every pure-jump subordinator with infinite Lévy measure satisfies \\(\\HH\\), and more generally whether every pure-jump Lévy process satisfies it. We give a negative answer to both questions. Our counterexample is a driftless subordinator with a strictly positive smooth Lévy density, bounded smooth transition densities at every positive time, and Lebesgue resolvent densities. To prove that \\(\\HH\\) fails, we exhibit a singular continuous probability measure whose Fourier \\(1\\)-energy is finite and whose \\(λ\\)-energy has a positive limit as \\(λ\\to\\infty\\). By results of Rao and of Blumenthal and Getoor, this limit must be zero if the process satisfies \\(\\HH\\). The same measure gives a two-sided counterexample for each \\(r>1\\), with Lévy density \\(j\\) satisfying \\(j(x)=rj(-x)>0\\) for every \\(x>0\\)."
+},
+{
+"id": "2612.01627",
+"date": "2026-12-01",
+"subject": "math.FA",
+"title": "On Mallat's conjecture for path continuity in nonwindowed wavelet scattering",
+"abstract": "Mallat conjectured that, under suitable admissibility assumptions, the completed nonwindowed scattering transform is continuous in the Dirac scattering metric for every integrable input. We show that, for every tight one-dimensional analytic wavelet pair whose mother wavelet belongs to $W^{2,1}(\\mathbb{R})$, has finite second absolute moment, and has a real-valued positive-frequency Fourier profile nonzero almost everywhere, continuity at the empty path already fails along paths of length two for a dense $G_δ$ set of real inputs. The mechanism depends on simple real zeros: without them, depth-two coefficients are generically unbounded near the empty path, whereas with one they are uniformly bounded but generically fail to converge to the value at the empty path along a suitable sequence of paths. We also establish a frequency-rise dichotomy for depth-two paths whose first frequency tends to zero: bounded ratios of second to first frequencies yield convergence for every integrable input, while unbounded ratios yield generic unboundedness when, in addition, the wavelet modulus belongs to $W^{2,1}(\\mathbb{R})$. Both zero regimes occur for tight pairs. Finally, we construct a tight pair whose wavelet has no real zeros and satisfies Mallat's quantitative admissibility condition. For this pair the windowed scattering transform preserves the $L^2$ norm of real inputs, and the generic unboundedness of the depth-two coefficients disproves the continuity clause in Mallat's original adm"
+},
+{
+"id": "2612.01876",
+"date": "2026-12-01",
+"subject": "math.PR",
+"title": "Le Gall's metric conjecture for circle packings of uniform simple triangulations",
+"abstract": "We establish the full circle-packing metric convergence conjectured by Le Gall for uniform simple sphere triangulations. For every even face count $f$, we choose spherical disk centers and couple the entire sequence so that, in probability, the centers become dense and all graph distances, rescaled by $(3/2)^{1/4}f^{-1/4}$, converge uniformly to one continuous genuine metric on the sphere. Its law is the unit-area $\\sqrt{8/3}$-Liouville quantum gravity metric in three volume-marked coordinates, symmetrized by equatorial reflection. The proof combines joint disk scaling limits, rigidity of packing maps and local conformal recovery to identify the coordinate-metric law."
+},
+{
+"id": "2612.02060",
+"date": "2026-12-01",
+"subject": "math.FA",
+"title": "The upper complex method of interpolation is not the Gagliardo closure of the lower one",
+"abstract": "We construct a regular Banach couple $(A_0,A_1)$ for which the lower complex interpolation spaces are not Gagliardo closed, even though $A_0$ has the Radon--Nikodym property. This settles an open question in interpolation theory asked by Lozanovskiĭ in 1976: In general, the upper complex method does not agree with the Gagliardo closure of the lower one."
+},
+{
+"id": "2612.04243",
+"date": "2026-12-02",
+"subject": "math.PR",
+"title": "Fixed Splits for Banach-Valued Chaoses",
+"abstract": "We compare Banach-valued multilinear chaoses with scalar tests on fixed subsets of their inputs. A conditional-mean bridge gives a convex-order comparison for square-free tensors with a common observation label. An observation--residual criterion characterizes bridge feasibility. The split tests determine a scalar comparison law that gives two-sided bounds in increasing convex order, weak--strong moments, and estimates at the same tail probability. Independent regular coordinates admit explicit constants. For finite-dimensional symmetric laws, a positive self-bridge exists exactly when all linear projections have uniformly regular moments. A covariance defect identity gives the sharp maximal self-rate $1/\\sqrt{12}$ and characterizes its Gaussian equality cases. Combining the comparison with scalar partition estimates gives formulas of every order for Gaussian, log-concave-tail, and regular-moment coordinates in arbitrary real Banach spaces. In particular, we prove the Adamczak--Latała--Meller Gaussian chaos conjecture and establish the matching upper bound for Meller's six-term quadratic lower estimate, extending the latter to regular moment growth."
+},
+{
+"id": "2612.05805",
+"date": "2026-12-03",
+"subject": "math.FA",
+"title": "Essential normality of quotient modules over the bidisk and sub-distinguished variety",
+"abstract": "In the present paper, we give a complete characterization of the essential normality of algebraic quotient modules of $H^2(\\mathbb D^2)$, and hence solve the bidisk-version of Arveson-Douglas conjecture. Precisely, let \\(I\\) be a nonzero ideal of \\(\\mathbb C[z,w]\\), and put \\(q_I=GCD(I)\\). We prove that, if \\([q_I]^\\perp\\) is infinite-dimensional, then \\([I]^\\perp\\) is essentially normal if and only if the contracted part of \\(q_I\\) is sub-distinguished. Moreover, we also focus on distinguished quotient modules of $H^2(\\mathbb D^2)\\otimes \\mathbb C^N$. It is shown that all distinguished quotient modules of $H^2(\\mathbb D^2)\\otimes \\mathbb C^N$ are $(1,\\infty)$-essentially normal. In fact, for a distinguished quotient module, we obtain the following estimate of singular values of commutator $$ s_n\\!\\left([S_{f}^*,S_g]\\right)=O(n^{-1}), $$ Finally, using BDF theory and the normalization maps of the irreducible curve components, we compute the analytic \\(K\\)-homology class associated with each distinguished principal quotient module."
+},
+{
+"id": "2612.05886",
+"date": "2026-12-03",
+"subject": "math.FA",
+"title": "The Douglas property for Cowen--Douglas operators",
+"abstract": "Douglas's open question asks whether multiplication by a finite Blaschke product of degree \\(n\\) on the classical Bergman space is similar to the direct sum of \\(n\\) copies of multiplication by \\(z\\). Jiang and Li answered this question affirmatively. Analogous results on other analytic function spaces yield, after taking adjoints, many rank-one Cowen--Douglas operators with the Douglas property: \\(B(T)\\sim T^{\\oplus°B}\\) for every nonconstant finite Blaschke product \\(B\\). This paper studies this property in higher rank, with strong irreducibility excluding nontrivial direct-sum decompositions up to similarity. For a parameterized family of rank-two flag extensions on weighted analytic Hilbert spaces, the Douglas property is shown to be incompatible with strong irreducibility. This obstruction motivates a construction of Cowen--Douglas operators of rank at least two, without imposing flag intertwining relations. The resulting operators all have the Douglas property. For this family, cumulative matrices give exact criteria for similarity and strong irreducibility. For Jordan extensions, they also characterize the strongly reducible cases that are similar to the direct sum of their original rank-one diagonal blocks. As an application, a logarithmic family provides uncountably many pairwise nonsimilar strongly irreducible examples in each such rank. All these examples have the Douglas property and are weakly homogeneous, yet none is similar to a homogeneous operator."
+},
+{
+"id": "2612.06573",
+"date": "2026-12-03",
+"subject": "math.PR",
+"title": "A Counterexample to the Majorization Conjecture for Absolute Stable Distributions",
+"abstract": "We examine a conjecture of Chen, Hu, Shneer and Zou (2026) concerning the usual stochastic ordering of weighted sums of independent absolute stable random variables. We show that the conjecture fails even for the standard strictly stable laws considered by the authors: a sequence of stable laws approaching a shifted Cauchy law transfers a strict reversal of the proposed ordering. The reversal is established analytically through a firstorder tail calculation and also disproves inverted concavity for these laws. Counterexamples exist with stability indices arbitrarily close to one; a numerical illustration is provided for α = 0.99. On the positive side, we establish inverted concavity for symmetric stable laws with index at most one, for arbitrary skewness when the index is at most one half, and for an explicit additional region of the parameter space. We also show that refining portfolio weights increases weighted sums in usual stochastic order for strictly stable laws with index below one, even when general majorization does not."
+},
+{
+"id": "2612.07595",
+"date": "2026-12-04",
+"subject": "math.FA",
+"title": "A solution to Chollet's permanent conjecture",
+"abstract": "Chollet's permanent conjecture asserts that for any two $n\\times n$ complex Hermitian positive semidefinite matrices $A$ and $B$, one has $\\operatorname{per}(A\\circ B)\\leq \\operatorname{per} A\\,\\operatorname{per} B$, where $\\circ$ denotes the Hadamard product. In this paper, we prove the conjecture. The proof combines the complex Gaussian moment representation of permanents with an entropy inequality of Anari and Rezaei. By deriving bounds on the marginal probabilities of a random permutation associated with a minimal counterexample, we reduce the conjecture to a family of scalar inequalities, which we establish by elementary analytic methods."
+},
+{
+"id": "2612.07606",
+"date": "2026-12-04",
+"subject": "math.PR",
+"title": "The Sharp Dynamical Maximum of the Critical Erdős--Rényi Random Graph",
+"abstract": "We consider the stationary dynamical Erdős--Rényi graph at criticality, in which every edge is refreshed at rate one and each fixed-time marginal has the law of the Erdős--Rényi graph on $n$ vertices with edge probability $1/n$. If $M_n$ is the largest component size observed during one unit of time, we prove $$ \\frac{M_n}{n^{2/3}(\\log n)^{1/3}} \\stackrel{p}{\\to} \\left(\\frac83\\right)^{1/3},$$ resolving the sharp-constant conjecture of~\\cite{RobertsSengul}. The constant balances the static cost $\\exp(-A^3/8)$ of observing an unusually large critical component of size at least $An^{2/3}$ against the $O(n^{1/3+o(1)})$ effective opportunities available in a unit time interval. The upper bound uses interval-union graphs and a near-critical static tail estimate from~\\cite{RobertsStatic}, while the lower bound is obtained by coupling critical configurations from nearby times through the barely subcritical common core decomposition of~\\cite{LubetzkyPeled}. A key tool is a uniform exponent-level moderate-deviation result for the largest component size in a critical rank-one weighted random graph."
+},
+{
+"id": "2612.11054",
+"date": "2026-12-07",
+"subject": "math.FA",
+"title": "Spectral circles for strongly continuous semigroups on Banach spaces",
+"abstract": "We prove the circles conjecture for strongly continuous semigroups on complex Banach spaces, extending a theorem of Herbst for Hilbert spaces. Suppose that at some time $t_0>0$ the operator $T(t_0)$ has a nonzero spectral value $μ$ outside $e^{t_0σ(A)}$, where $A$ is the generator. For almost every $t>0$, we construct approximate eigenvectors of $T(t)$ for every point on the circle of radius $|μ|^{t/t_0}$. The proof uses a periodic group acting on classes of approximate eigenvectors at time $t_0$. For a bounded semigroup whose generator spectrum is disjoint from the imaginary axis, exponential stability is equivalent to $1$ lying outside the approximate point spectrum of $T(t)$ on a set of times of positive measure. A diagonal contraction semigroup shows that the times at which the spectrum fails to contain the whole unit circle can have Hausdorff dimension one."
+},
+{
+"id": "2612.11974",
+"date": "2026-12-07",
+"subject": "math.FA",
+"title": "Quasinilpotent and quasidiagonal operators without invariant subspaces on real and complex Hilbert spaces",
+"abstract": "We show that quasinilpotent, quasidiagonal operators without non-trivial closed invariant subspaces are abundant on Hilbert space. On a separable infinite-dimensional Hilbert space, real or complex, every infinite amplification of a nilpotent matrix is a norm limit of quasinilpotent, quasidiagonal operators whose complexifications have only trivial closed invariant subspaces. A variant of the construction yields a quasinilpotent operator on a real Hilbert space which has no non-trivial closed invariant subspace, while its complexification has exactly four closed invariant subspaces. Abramovich, Aliprantis, Sirotkin and Troitsky conjectured that the complexification of an operator without non-trivial closed invariant subspaces on a real Banach space has no such subspaces either. We explain why this conjecture fails, for a simple spectral reason, and the example above shows that it fails also for quasinilpotent, quasidiagonal operators on Hilbert space."
+},
+{
+"id": "2612.12489",
+"date": "2026-12-08",
+"subject": "math.PR",
+"title": "Countable mixtures in long-range percolation and dimension formulas for groups",
+"abstract": "Let $G$ be a countably infinite group with identity $e$ and $(q_n)_n$ symmetric, finitely supported probability measures with $ q_n(e)=0$ and $\\|q_n\\|_\\infty\\to 0\\ (n\\rightarrow\\infty)$. We prove that for any $t\\in (1,\\infty)$, long-range percolation associated to a deterministic countable convex combination $μ_t$ of a subsequence of $(q_n)_n$ percolates at intensity $t$; and thus a finite-valued symmetric nonnegative function $w$ dominates a sequence of probability measures with percolation thresholds (resp.\\,\\,weighted connective constants) tending to $1$ iff $\\Vert w\\Vert_1=\\infty.$ These give a negative answer to Problem 8.5 in Georgakopoulos and Haslegrave [(2020). Percolation on an infinitely generated group. {\\it Comb. Probab. Comput.} {\\bf 29(4)}, 587-615.]. Then we verify that when $G$ is finitely generated, its percolation and connective dimensions equal the polynomial growth exponent, while its exponential percolation dimension equals the stretched-exponential growth exponent; which answer positively Problems 5.1, 8.1 and Conjecture 8.3 in Georgakopoulos (2024, arXiv:2404.17278 [math.PR]). Finally, we modify percolation dimension to infinite connected graphs by introducing kernel dimension and escape percolation dimension, and show that the canopy tree has an infinite kernel dimension and an escape percolation dimension of $1.$"
+},
+{
+"id": "2612.13579",
+"date": "2026-12-08",
+"subject": "math.PR",
+"title": "Joint Responses and Induced Wishart Orders",
+"abstract": "We derive convolution and Beta integral formulas for Wishart block laws under cross-covariance scaling with fixed marginals. They prove the Genest--Ouimet--Richards grouped determinant lower-tail conjecture at all positive full-admissible shapes and the Genest--Ouimet grouped trace inequality at such shapes $α>1$. They yield shifted determinant product bounds for $α>0$, $α\\ge p-1$, with equality characterized at positive definite scale. To the best of our knowledge, the first proof of the unshifted conjecture in its full original range appeared in our preprint arXiv:2606.29292v7. Under mixed derivative positivity, smooth log-determinant tests of maximum width $d$ admit comparison at full-admissible $α\\ge d+2$; $α\\ge d+1$ suffices under an observed rank-one condition and is sharp at integer shapes. Finally, compressed determinant lower events and trace products each characterize the radial order on pair laws."
+},
+{
+"id": "2612.13590",
+"date": "2026-12-08",
+"subject": "math.FA",
+"title": "Linear Stability in the Finite-Dimensional $P_λ$ Problem near $λ=1$",
+"abstract": "Let $V$ be an $n$-dimensional real Banach space with absolute projection constant at most $1+\\varepsilon$, where $0\\leq\\varepsilon<1/21$. We show that $$ d(V,\\ell_\\infty^n)\\leq 1+\\frac{22\\varepsilon}{1-21\\varepsilon}. $$ This gives a dimension-independent linear rate in Zippin's stability theorem. The linear order is optimal, since $d(V,\\ell_\\infty^n)-1\\geqλ(V)-1$ and $λ(V)$ can approach one from above even in dimension two. The proof combines a selection argument for contact points of John's ellipsoid with a projection estimate for subspaces of $\\ell_\\infty^N$. We also disprove Makeev's conjecture that every $n$-dimensional real normed space contains $n$ unit vectors all of whose pairwise sums and differences have norm $\\sqrt2$. Our counterexamples can be chosen arbitrarily close to Euclidean space in each dimension $n\\geq3$."
+},
+{
+"id": "2612.13603",
+"date": "2026-12-08",
+"subject": "math.PR",
+"title": "The fractal dimension of the exceptional times of the critical dynamical Erdős-Rényi graph",
+"abstract": "The largest component of the critical Erdős-Rényi graph $G(n,1/n)$, when rescaled by $n^{2/3}$, converges in distribution to a non-trivial random variable. Roberts and Şengül showed that for the dynamical Erdős-Rényi graph, when each edge refreshes at rate one, the largest component seen during the time interval $[0,1]$ has exceptional order $n^{2/3}\\log^{1/3}n$. They gave bounds on the prefactor, and conjectured that this converged to a constant limit $β= (8/3)^{1/3}$. This conjecture was recently confirmed by Bhamidi, Budhiraja and Ray. In this article we have an independent short proof via an exponential tilt of the exploration process. The generalised statement for $γ\\in\\mathbb R$ is that when edges are refreshed at rate $n^γ$, the maximum component size on the time interval $[0,1]$, rescaled by $n^{2/3}\\log^{1/3}n$, converges in probability to $[8(γ+1/3)_+]^{1/3}$. For $γ\\leq -1/3$, this limit is $0$ because the maximum instead has order $n^{2/3}$. For $γ>-1/3$ and graph processes independent across sizes, we also give the Hausdorff dimension of the $\\limsup$ of times when the largest component exceeds the exceptional order with any constant factor."
+},
+{
+"id": "2612.13728",
+"date": "2026-08-11",
+"subject": "math.FA",
+"title": "A Rank-One Counterexample to a Four-Matrix Operator-Norm Conjecture",
+"abstract": "Zhang conjectured in 2018 that, for positive semidefinite matrices $A,B,C,D$, \\[ \\left\\lVert A(BC+CB)D+D(BC+CB)A\\right\\rVert_{\\mathrm{op}} \\leq \\frac{1}{64}\\left\\lVert A+B+C+D\\right\\rVert_{\\mathrm{op}}^{4}. \\] The inequality was proposed as a sufficient four-matrix estimate toward the $m=n=4$ case of the Recht--Ré noncommutative arithmetic--geometric mean problem, motivated by sampling without replacement in randomized optimization. We disprove Zhang's conjecture with four rank-one $2\\times2$ positive semidefinite matrices whose sum is the identity. For this quadruple the two sides, after removal of the conjectured coefficient, differ by the exact factor $1+\\sqrt 2$. We embed the example in a natural four-parameter rank-one family and prove that this violation factor is best possible within that family. Finally, we give an explicit positive definite perturbation, showing that singularity of the rank-one matrices is not the source of failure. The counterexample concerns Zhang's stronger sufficient estimate only; it does not disprove the still-open general $m=4$ case of the Recht--Ré inequality."
+},
+{
+"id": "2612.14595",
+"date": "2026-12-09",
+"subject": "math.PR",
+"title": "Worst-Case Mean Wait in GI/GI/1 Queues Given Two Moments",
+"abstract": "We consider the largest possible mean waiting time in a GI/GI/1 queue given the first two moments of the interarrival and service times. Longstanding conjectures by Daley, Kreinin, and Trengove, subsequently investigated by Chen and Whitt, lead to a two-point construction for the worst case. We show that a three-point service-time distribution exceeds the conjectured bound while retaining the conjectured arrival distribution. Using Spitzer's identity, we prove that retaining some variability among ordinary jobs can be more detrimental than concentrating all service-time variance in rare, exceptionally large jobs."
+},
+{
+"id": "2612.15842",
+"date": "2026-12-09",
+"subject": "math.PR",
+"title": "Cutoff and a limit shape for the North-East model in the open ergodic regime",
+"abstract": "The North-East model, introduced in Reiter, Mauch and Jäckle (1992), is an oriented kinetically-constrained (KCM) spin model in which every site $x$ has a spin in $\\{0,1\\}$, and a site may update its spin only when both its south and west neighbours have spin zero. Chleboun (2026) established linear-time pre-cutoff for oriented KCMs under a uniform spectral-gap condition. We establish total-variation cutoff for the North-East model on the finite square $Λ_n = \\{1,\\ldots,n\\}^2$ with exterior spins fixed at zero, at all occupancy rates in the open ergodic regime. Our approach analyzes a corner passage time $T_{n}$ using a standard Doob martingale argument and a more delicate geometric construction. Kordzakhia and Lalley (2006) conjectured that the full \"front\" of sites that have ever had spin 0 in the North-East model also has a limiting speed and shape, a conjecture that is closely related to cutoff. We prove this conjecture for the North-East model on the infinite quadrant $Λ_\\infty=\\{1,2,\\ldots\\}^2$ started from all ones with an evolving equilibrium exterior, again for all occupancies in the open ergodic regime."
+},
+{
+"id": "2612.15848",
+"date": "2026-12-09",
+"subject": "math.FA",
+"title": "Absolute Lipschitz retractions onto $C(K)$ for monotonically normal compact spaces",
+"abstract": "We prove that $C(K)$ is a $2$-absolute Lipschitz retract for every monotonically normal compact Hausdorff space $K$, and that the constant $2$ is optimal whenever $K$ is infinite. This extends a theorem of Kalton for compact metrizable spaces and establishes a further case of a conjecture of Lindenstrauss. Following ideas of Kalton, we use Kubiak's monotone insertion theorem to construct a nonexpansive insertion operator for pairs of semicontinuous functions. In particular, the result applies to every compact line."
+},
+{
+"id": "2612.17147",
+"date": "2026-12-10",
+"subject": "math.PR",
+"title": "Mixing of the white noise KdV flow on the line",
+"abstract": "We prove that the KdV flow on the whole line is mixing with respect to the law of spatial white noise, thereby resolving Conjecture 7.6 of Killip, Murphy, and Visan [Invent. Math. 222 (2020), 203-282]. To achieve this goal, we establish the invariance of a marked spectral measure under double commutation at the positive eigenvalues of the Lax operator. Together with the local escape property of the corresponding eigenfunctions and the covariance of deformations with regularized Hamiltonian flows, this invariance allows us to reduce mixing to the ergodicity of the deformations through a Hopf-type argument. The required ergodicity is then obtained from a two-scale resolvent expansion, which extracts the spatial translation direction solely from positive energies."
+},
+{
+"id": "2612.17258",
+"date": "2026-12-10",
+"subject": "math.FA",
+"title": "Nuclear currents: a characterization of flat chains among metric currents via projective tensor products of Lipschitz-free spaces",
+"abstract": "We consider metric $m$-currents in a sense close to Lang's, without any finite mass assumption: multilinear functionals acting on $(m+1)$-tuples of Lipschitz functions, subject to locality and continuity axioms. We call such a current nuclear if it can be written as an absolutely convergent series of products of weak* continuous linear functionals on Lipschitz functions, i.e., if it lies in the canonical image of a projective tensor product of Lipschitz-free spaces. Our main result is that, in $\\mathbb{R}^d$, nuclear metric $m$-currents are exactly the flat $m$-chains, via a Banach space isomorphism. By contrast, metric currents in $\\mathbb{R}^d$ are exactly the local members of the corresponding injective tensor product. Given the recent disproof of the Ambrosio--Kirchheim flat chain conjecture by Alberti, Bellettini, Marchese and Takáč, the distinction between the two tensor products persists even for currents of finite mass in every dimension $2\\leq m<d$. The main analytical ingredient is an extension theorem for flat forms off the diagonal, under differential constraints arising from tensor-product duality. Replacing the Ambrosio-Kirchheim continuity axiom by the stronger nuclearity axiom yields an alternative theory of currents in complete separable metric spaces. Nuclear currents form a chain complex of Banach spaces and are preserved by Lipschitz pushforwards. All rectifiable metric currents are nuclear, so that boundary rectifiability, closure and compactness of integ"
+},
+{
+"id": "2610.07528",
+"date": "2026-10-05",
+"subject": "math.CV",
+"title": "Finite holomorphic pullbacks, Segre numbers, and generic Lê numbers",
+"abstract": "We study numerical comparisons for hypersurface singularities under finite holomorphic maps between smooth germs. We retain Jelonek's topological proof of the Milnor-number inequality in the isolated case and give an algebraic proof using a cyclic factorization, Brieskorn modules, and trace. For a reduced divisor-theoretic pullback, we prove lexicographic monotonicity of Segre numbers. Componentwise monotonicity follows when the two singular loci have the same dimension and the target Jacobian ideal is equimultiple. For one-dimensional singular loci, we also obtain componentwise comparison under an equality condition on the first nonzero Segre number or a nonramification condition. The arguments use finite-flat pullback of Segre cycles and Hilbert--Samuel multiplicity. Through the identification with generic Lê numbers, the same results hold for these invariants. We distinguish these statements from comparisons in arbitrary prepolar coordinates and formulate the remaining componentwise and ramified cases as conjectures."
+},
+{
+"id": "2610.10511",
+"date": "2026-10-07",
+"subject": "math.DS",
+"title": "The Exact Overlaps Conjecture for Self-Similar Measures on the Real Line",
+"abstract": "A generalization of the exact overlaps conjecture predicts a formula for the dimension of self-similar measures in terms of the random walk entropy and the Lyapunov exponent. We prove the exact overlaps conjecture and its generalized version in dimension one. The proof relies on a new entropy inequality quantifying the information lost under addition of independent random variables in terms of a quantity averaging variance across scales."
+},
+{
+"id": "2610.12499",
+"date": "2026-09-29",
+"subject": "math.CV",
+"title": "A proof of Borcea's quadratic variance conjecture",
+"abstract": "Let $p$ be a complex polynomial of degree $n\\ge2$, and let $σ_2(p)$ be the root mean square distance of its zeros from their centroid, including multiplicities. We prove that every zero of $p$ lies within distance $σ_2(p)$ of a critical point. This proves Borcea's quadratic conjecture and, in particular, gives a new proof of Sendov's conjecture. Two polynomial integration identities prove the result analytically for $n\\ge2048$. For the remaining degrees, we derive explicit necessary inequalities, including a variable integration endpoint and an exact centered coefficient identity. Directed integer arithmetic certifies a finite covering of the resulting parameter domains. Degrees $4$--$26$ use $150\\,845$ certified three-dimensional regions; degrees $27$--$2047$ use a further $27\\,429$ regions, with degree intervals allowed. The cases of degree 2 and 3 were already covered by Khavinson--Pereira--Putinar--Saff--Shimorin."
+},
+{
+"id": "2610.21599",
+"date": "2026-10-15",
+"subject": "math.DS",
+"title": "Persistence in probability for stochastic delay equations with multiplicative noise",
+"abstract": "We study the stochastic delay equation \\begin{equation*} dX(t)=[-γX(t)+r f(X(t-τ))]\\,dt+σX(t)\\,dW(t), \\end{equation*} where $γ,r,τ\\in(0,\\infty)$, $σ\\in[0,\\infty)$, and with $f$ either globally Lipschitz or globally bounded and locally Lipschitz, with $f(0)=0$ and $f(x)\\ge0$ for all $x>0$. Under the condition \\begin{equation*} r\\liminf_{x\\to 0^{+}}\\frac{f(x)}{x}>γ+\\frac{1}{2}σ^2, \\end{equation*} independent of the time delay $τ,$ we obtain that every solution $X$ with nonnegative initial history and $X(0)>0$ is bounded away from zero in probability. This result then confirms a recent conjecture of van den Bosch, van Gaans, and Verduyn Lunel, and yields a non-trivial invariant measure for, e.g., the Mackey--Glass or Nicholson's blowflies equation with multiplicative noise. To get to this result, we apply a transformation to the solution process, essentially rewriting the equation using a stochastic integrating factor. A comparison with a linear equation gives contraction estimates for negative conditional moments and hence boundedness away from zero in probability. The same argument yields persistence whenever the linear comparison equation has a positive first Lyapunov exponent."
+},
+{
+"id": "2610.33830",
+"date": "2026-10-24",
+"subject": "math.DS",
+"title": "On tame amenable flows and generalized Newelski's conjecture",
+"abstract": "We are developing some topological dynamics below a given ambit. We define and study Bohr compactifications below ambits and other related objects. We describe a natural epimorphism from the Ellis group of an ambit to the Bohr compactification below its Ellis semigroup ambit. The first main result says that, assuming tameness and hereditary amenability, this natural map is an isomorphism of topological groups. This is an abstract dynamical generalization of Newelski's conjecture, or rather a theorem of Chernikov and Simon that a natural map from the Ellis group of the flow $(S_G(M),G)$ to the definable Bohr compactification of $G$ is an isomorphism when $G$ is a definably amenable group definable in a NIP structure $M$. We give two proofs of our main result: a shorter dynamical proof and an analytic proof. In the course of the dynamical proof, we prove some results on the universal compactification flow and on the generalized Bohr compactification below a given ambit which admits a left continuous semigroup operation extending the action of $G$. The considerations around the analytic proof yield a description of the measured structure of amenable tame minimal flows, which is the second main result of this paper. We also study specializations of the above abstract topological dynamics context to model theory contexts to recover some known and to obtain some new notions and results. The main new results in the model theory contexts are: (i) a description of the Bohr compactific"
+},
+{
+"id": "2611.11250",
+"date": "2026-11-08",
+"subject": "math.SP",
+"title": "Rayleigh's conjecture in dimensions four and five",
+"abstract": "We prove Rayleigh's conjecture for the clamped plate in dimensions four and five. In fact, we obtain a sharp comparison with the first Dirichlet eigenvalue: on every open set of finite positive measure, the first plate eigenvalue is at least the square of the Dirichlet eigenvalue multiplied by the ratio attained on a ball. The proof uses a homogeneous transformation of a trial function and its gradient. Two divergence identities reduce the comparison to positivity of a quadratic form in the Hessian. We establish the required Bessel inequalities by rational estimates for entire profiles and their remainders. An exact defect identity accounts for regular nodal sets, so the argument allows trial functions of either sign and imposes no boundary regularity. The domains may be disconnected or unbounded. We characterize equality up to sets of zero Sobolev capacity. We also obtain quantitative stability with the optimal quadratic power of the Fraenkel asymmetry."
+},
+{
+"id": "2611.26028",
+"date": "2026-11-19",
+"subject": "math.DS",
+"title": "On the dimension of $V$-variable fractals",
+"abstract": "Random recursive sets have been used to model a wide range of fractal phenomena, but they can be slow and difficult to generate. $V$-variability address this problem by allowing these sets at most $V$ distinct shapes at each level of magnification. The formulae for the almost sure Hausdorff dimension of both classes is known, and it has been conjectured that (under mild assumptions) the $V$-variable dimension converges to the random recursive dimension as $V\\to\\infty$. We prove this conjecture."
+},
+{
+"id": "2611.34744",
+"date": "2026-11-25",
+"subject": "math.DS",
+"title": "Prevalence of the periodicity of maximizing measures",
+"abstract": "For a continuous map $T\\colon X\\rightarrow X$ on a compact metric space $(X,d)$, we say that a function $f\\colon X \\rightarrow \\mathbb{R}$ has the property $\\mathscr{P}_T$ if its time averages along forward orbits of $T$ are maximized at a periodic orbit. In this article, we establish the Hunt--Ott conjecture (cf.~\\cite{HO96a,HO96b}), that is, the property $\\mathscr{P}_T$ is prevalent (in the sense of Hunt--Sauer--Yorke) in the space of Lipschitz functions with respect to a standard metric for subshifts of finite type. This result is a strengthening of \\cite[Theorem~A]{BZ16} and \\cite[Theorem~1.1]{DLZ24}, confirms the prediction mentioned in the ICM proceeding contribution of Bochi (\\cite[Section~1]{Boc18}) suggested by experimental evidence."
+},
+{
+"id": "2611.40078",
+"date": "2026-11-29",
+"subject": "math.CV",
+"title": "The Dirichlet space of the bidisc contains no singular rational inner functions",
+"abstract": "We characterize the membership of rational inner functions in the Dirichlet-type spaces of the bidisc defined by Kaptanoğlu, thereby resolving an open conjecture from past work of Bickel, Pascoe and Sola. In particular, we prove that no rational inner function with singularities belongs to the unweighted Dirichlet space $\\mathfrak{D}(\\mathbb{D}^2).$"
+},
+{
+"id": "2612.01704",
+"date": "2026-12-01",
+"subject": "math.CV",
+"title": "On the complex symmetry of composition operators induced by automorphisms on the Bergman space",
+"abstract": "In this paper, we resolve an open question concerning complex symmetric composition operators on the Bergman space $A^2(\\mathbb{D})$. Using the joint essential spectrum, we prove that, for an automorphism $\\varphi$ of $\\mathbb{D}$, the composition operator $C_{\\varphi}$ is complex symmetric on $A^2(\\mathbb{D})$ if and only if the automorphism $\\varphi$ is a rotation or an involution."
+}
+]

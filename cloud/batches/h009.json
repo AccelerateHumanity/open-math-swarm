@@ -1,0 +1,282 @@
+[
+{
+"id": "2611.28392",
+"date": "2026-11-20",
+"subject": "math.NT",
+"title": "Improved bounds for the binary Chowla conjecture",
+"abstract": "For the Möbius function $μ$ and every fixed $0 < ε< 1$, we prove \\[ \\sum_{n \\le x} μ(n) μ(n + 1) \\ll_ε \\frac{x}{(\\log x)^{1 - ε}}. \\] This improves on OpenAI's recent bound of $x/(\\log x)^c$, where $c > 0$ is a tiny absolute constant. The proof echoes the graph expansion framework of Helfgott, Radziwill, and Pilatte on the logarithmic Chowla conjecture, earlier Fourier analytic methods of Matomäki, Radziwill, and Tao on the Chowla conjecture on average, as well as work of Teräväinen and the author for Möbius on shifted primes. This also yields an improved result, \\[ \\sum_{p \\le x} μ(p + 2) \\ll_ε \\frac{π(x)}{(\\log x)^{1/2 - ε}}. \\] Specifically, we refine the determinant approach from the Poisson-Dirichlet law for prime predecessors. We replace the averaged prime weights of Lü-Wang-Wu with an exact partition of prime intervals. Once sieving out exceptional integers, this enables uniform cancellation with arbitrary log power savings."
+},
+{
+"id": "2611.28840",
+"date": "2026-11-21",
+"subject": "math.NT",
+"title": "Congruences modulo powers of $2$ and $3$ for Lin's function $\\text{PDO}_t(n)$",
+"abstract": "Let $\\text{PDO}_t(n)$ denote the total number of tagged parts over all partitions of $n$ into odd parts with designated summands. Confirming a conjecture of Singh and Barman (2025), Tang (2026) recently proved that $\\text{PDO}_t(3\\times2^{2m-1}n)\\equiv0\\pmod{2^{3m+1}}$ for all $m\\geq1$ and $n\\geq0$. Using elementary techniques, we obtain explicit polynomial expansions for the generating functions of $\\text{PDO}_t(3\\times2^{m+2}n)$, and we use them to determine $\\text{PDO}_t(3\\times2^{k}n)$ modulo one further power of $2$. More precisely, we show that the quotient of $\\text{PDO}_t(3\\times2^{k}n)$ by the relevant power of $2$ is odd exactly when $n$ is an odd square, or $2$, $3$ or $6$ times an odd square, depending on $k$. As a consequence, we obtain several new infinite families of congruences modulo arbitrary powers of $2$, such as \\[ \\text{PDO}_t\\bigl(3\\times4^{m}(3n+2)\\bigr)\\equiv0\\pmod{2^{3m+4}}, \\] and \\[\\text{PDO}_t\\bigl(3\\times4^{m}(6n+5)\\bigr)\\equiv0\\pmod{2^{3m+5}}. \\] We also obtain an analogous improvement of a result of Li and Tang (2026) modulo powers of $3$, and an infinite family of internal congruences modulo powers of $2$."
+},
+{
+"id": "2611.30847",
+"date": "2026-11-23",
+"subject": "math.NT",
+"title": "Exact dimensions for $k$-singularity and arbitrary windows of successive minima",
+"abstract": "We determine the exact Hausdorff and packing dimensions of sets of matrices for which two prescribed successive minima of the associated diagonal lattice orbit tend to zero and infinity, respectively. When the prescribed minima are separated by exactly one intermediate minimum, our formula resolves a conjecture of Das, Fishman, Simmons and Urbański on $k$-singular matrices. More generally, we prescribe the lower asymptotic density of times at which the two minima are simultaneously below $\\varepsilon$ and above $\\varepsilon^{-1}$, respectively, in the limit as $\\varepsilon\\to0$. We determine the complete Hausdorff and packing dimension spectra and show that both are affine functions of the prescribed density. The same formulas hold for level sets and superlevel sets, even after excluding trivially singular matrices. At density one, the dimensions agree with those for permanent divergence except when the two prescribed minima are adjacent, in which case they are strictly larger. The principal upper bounds follow from the variational principle in parametric geometry of numbers, using a piecewise-linear potential and a block-merging argument that reduces general templates to two-block configurations. Explicit two-block excursions give the matching lower bounds when the divergence proportion is prescribed. Permanent divergence between adjacent successive minima is treated separately using convexity of partial sums."
+},
+{
+"id": "2611.36354",
+"date": "2026-11-26",
+"subject": "math.NT",
+"title": "A solution to a conjecture of Banerjee and Bringmann on restricted overpartitions",
+"abstract": "In this paper, we confirm a conjecture of Banerjee and Bringmann on the parity of a restricted overpartition function. Our main result is the congruence \\[ \\op^{[1]}_1(4n)\\equiv\\ped(n)\\pmod2, \\] where $\\ped(n)$ counts partitions of $n$ in which the even parts are distinct. This gives a triangular-number characterization of the parity of the overpartition function and proves both directions of the conjectured Legendre-symbol criterion. We also record an extension to the corresponding family of restricted overpartition functions."
+},
+{
+"id": "2611.36931",
+"date": "2026-11-27",
+"subject": "math.NT",
+"title": "Kimberling's linear complementary equations: automatic structure and exact bounds",
+"abstract": "In 2018 Kimberling added to the On-Line Encyclopedia of Integer Sequences the solutions of complementary equations such as $a(n)=2b(n-1)-b(n-2)+2n$, where $a(0)=1$, $a(1)=2$, $b(0)=3$, $b(1)=4$, and $b$ is the increasing sequence of positive integers not in $a$. For $21$ of these sequences he conjectured bounds of the form $L<x(n)-ρn<U$ for $n\\ge1$, where $ρ$ is the growth constant of $x$. The $11$ equations behind these conjectures have the form $a(n)=2b(n-s)-b(n-s-1)+kn+c$ with $s\\in\\{0,1\\}$ and $k\\in\\{2,3,4\\}$. For each of them we show that $a(n)-(k+1)n$ and $b(n)-n$ are sums of an explicit shift function and an automatic sequence in the Ostrowski numeration system of $[0;k,k,k,\\dots]$, and we verify this with the Walnut prover. From this we compute the exact infimum and supremum of $x(n)-ρn$ for all $22$ sequences; they lie in $\\mathbb{Q}(\\sqrt{k^2+4})$. Twenty of the $21$ conjectures are true, three of them after a misprint is corrected. The conjecture for A297836 is false: it fails at $n=2$ and for infinitely many $n$. We also prove a conjecture of Kimberling and Moses (2019) on three sequences defined by a mex rule, by showing that the first of them is $\\lfloor(1+\\sqrt2)n+1+\\sqrt2/2\\rfloor$."
+},
+{
+"id": "2611.37797",
+"date": "2026-11-27",
+"subject": "math.NT",
+"title": "On the inverse Galois problem for domination polynomials",
+"abstract": "The classical inverse Galois problem asks whether every finite group occurs as the Galois group of a polynomial over $\\mathbb{Q}$. A more restrictive problem arises when the defining polynomial is required to come from a prescribed combinatorial construction. In this paper, we investigate this problem for domination polynomials of graphs. We establish infinite families of realizable groups: complete graphs $K_n$ realize $(\\mathbb{Z}/n\\mathbb{Z})^\\times$, while stars $K_{1,n}$ realize $S_n$ for $n\\not\\equiv5\\pmod6$ and $\\mathbb{Z}/2\\mathbb{Z}\\times S_{n-2}$ for $n\\equiv5\\pmod6$. In fact, using Oboudi's factorization of sunlike graphs, we show that each of the Galois groups arising from stars is realized by infinitely many nonisomorphic trees. More generally, we develop a connected-product principle based on irrelevant edges between domination-covered vertices, yielding, among other examples, connected realizations of $(\\mathbb{Z}/2\\mathbb{Z})^4$ and $D_5\\times\\mathbb{Z}/2\\mathbb{Z}$. We also establish a connection between the inverse Galois problem and Oboudi's conjecture on domination polynomials with real roots. We prove that this conjecture implies that no nontrivial finite group of odd order can occur as the Galois group of a domination polynomial. Thus, a realization of even the smallest such group, $\\mathbb{Z}/3\\mathbb{Z}$, would disprove the conjecture. In contrast, we show that the elementary abelian $3$-groups $(\\mathbb{Z}/3\\mathbb{Z})^m$ occur as Galois groups of chr"
+},
+{
+"id": "2611.39734",
+"date": "2026-11-29",
+"subject": "math.NT",
+"title": "A Proof of the Baruah-Sarma Congruence Conjecture for the Rogers-Ramanujan Continued Fraction",
+"abstract": "Recently, Baruah and Sarma studied congruences satisfied by four infinite products closely related to the celebrated Rogers-Ramanujan continued fraction and proposed a conjecture consisting of three families of congruences. In this paper, we prove this conjecture. Our proof is modular: we realize the relevant quotients as modular functions, construct associated holomorphic modular forms, and apply a Sturm-type theorem. This approach differs from the methods used by Baruah and Sarma in their study of these products."
+},
+{
+"id": "2612.02738",
+"date": "2026-12-01",
+"subject": "math.NT",
+"title": "Iterated block sorting and a maximum over primes",
+"abstract": "We start with the positive integers in increasing order. At stage $t\\ge2$ we fix the first $t$ entries and sort each remaining block of length $t$ in decreasing order if $t$ is prime and in increasing order otherwise. Let $b(j)$ be the eventual value at position $j$, and let $p_i$ be the $i$-th prime. We prove Mikhail Kurkov's conjecture that $b(p_{n-1}+1)=\\max_{1\\le i\\le n}p_i(n+1-i)$ for every $n\\ge2$ except $n=5$, when $b(8)=16$ and the maximum is $15$. David Wasserman used this same maximum to give a lower bound in the problem of Erdős, Freud and Hegyvári on least common multiples of adjacent terms in a permutation. We prove the sorting identity by counting entries at most a given threshold and checking a finite range of indices. We also formalize the identity in Lean. Each $b(p+1)$ with $p$ prime is a strict record, and the running maximum through position $x$ is asymptotic to $x^2/(4\\log x)$."
+},
+{
+"id": "2612.03970",
+"date": "2026-12-02",
+"subject": "math.NT",
+"title": "A Proof of the Inverse and Strong Littlewood Conjectures",
+"abstract": "We prove the strong and inverse Littlewood conjectures as stated by Green. The former is: for $A\\subset\\mathbb{Z}$ of size $N$, $\\lVert \\widehat{1_A} \\rVert_1\\geq \\Bigl( \\frac{4}{π^2}-o(1)\\Bigr) \\log N$, which improves the asymptotic $c$ in $\\lVert \\widehat{1_A} \\rVert_1\\geq c\\log N$ from its current literature bound of $0.1709\\dots$ to $4/π^2\\approx0.405$. The latter is: if $\\lVert \\widehat{1_A} \\rVert_1\\leq K\\log N$, then $1_A$ is a signed combination of $O_{K}(1)$ indicators of progressions outside $o_K(N)$ points. In fact we prove stronger forms of both statements; in particular, for the former, we show that $\\lVert \\widehat{1_A} \\rVert_1\\geq \\lVert \\widehat{1_{[N]}} \\rVert_1$ for large $N$. We show that our inverse theorem is qualitatively best possible, with Petridis's stronger form of the conjecture proved false, and address a question of Wooley on exponential sums over Beatty sequences. The paper is fully formalised in Lean.`"
+},
+{
+"id": "2612.06900",
+"date": "2026-12-04",
+"subject": "math.NT",
+"title": "On three conjectures of Lev on restricted sumsets",
+"abstract": "Let $A$ and $B$ be two finite nonempty subsets of an abelian group $G$. Write $$A\\mathbin{\\widehat{+}}B=\\{a+b:a\\in A,\\ b\\in B,\\ a\\neq b\\}.$$ In this paper we prove that $$|A\\mathbin{\\widehat{+}}B|\\geqslant|A|+|B|-2-\\min_{z\\in A+B}|A\\cap(z-B)|,$$ as conjectured by Lev. In particular, if $A\\mathbin{\\widehat{+}}B\\neq A+B$, then $$|A|+|B|\\leqslant|A\\mathbin{\\widehat{+}}B|+|\\{x\\in G:2x=0\\}|+2.$$ For each $d\\geqslant3$, we give a counterexample in $(\\mathbb Z_4)^d$ to his conjecture that $$|A\\mathbin{\\widehat{+}}B|\\geqslant\\min\\{|A+B|,|A|+|B|-1\\}-2.$$ The difference between the conjectured bound and $|A\\mathbin{\\widehat{+}}B|$ is $d-2$. As an application, if $0\\in A\\subseteq\\mathbb Z_m$, $|A|\\geqslant2$ and $\\gcd(a,m)=1$ for all $a\\in A\\setminus\\{0\\}$, we obtain $$|A\\mathbin{\\widehat{+}}A|\\geqslant\\min\\{m,2|A|-3\\}.$$"
+},
+{
+"id": "2612.09660",
+"date": "2026-12-06",
+"subject": "math.NT",
+"title": "Markov Polynomials and Cohn Matrices",
+"abstract": "We study Markov polynomials, which generalize Markov numbers. Our main result is a proof of a conjecture posed by Evans, Veselov, and Winn in 2025. The principal tool in the proof is the family of generalized Cohn matrices introduced in the same paper."
+},
+{
+"id": "2612.10191",
+"date": "2026-12-07",
+"subject": "math.NT",
+"title": "Proofs of the conjectures about the number of pairs of nondecreasing sequences subject to equality-of-zero-multiplicity and equality-of-sum constraints",
+"abstract": "For positive integers $n$ and $k$, we define the nonnegative integer $T(n,k)$ as follows: Let $S(n,k)$ be the set of pairs of nondecreasing sequences of $n$ integers---with each integer taking a value from $0$ to $k$---such that both sequences in a pair contain the same number of zeros and have the same total sum. We define $T(n,k)$ to be the cardinality of $S(n,k)$. In $2011$, Hardin posted the OEIS entries A203286--A203297. They include conjectures about the recurrence relations for the sequences $(T(1,k), T(2,k), \\dots)$ (where $k$ is fixed at $7$ or less)} and those for the sequences $(T(n,1), T(n,2),\\dots)$ (where $n$ is fixed at $7$ or less). The purpose of this paper is to prove that all Hardin's conjectures are true. For this purpose, we make effective use of Ehrhart theory."
+},
+{
+"id": "2612.10608",
+"date": "2026-12-07",
+"subject": "math.NT",
+"title": "Proof of the Henderson--Matthews Conjecture for Dickson Polynomials of the Second Kind in the Relative Cubic Case",
+"abstract": "Let $p$ be an odd prime and $e\\ge1$. Put $r=p^e$, and $q=r^3$. We prove the Henderson--Matthews conjecture in this relative cubic setting for Dickson polynomials of the second kind $E_k(X,a)$ with nonsquare parameter over $\\mathbb{F}_q$. More precisely, if $a\\in\\mathbb{F}_q^*$ is a nonsquare and $k+1\\equiv \\pm r(r+1)\\pmod{q-1}$, $k+1\\equiv \\pm r(r-1)\\pmod{q+1}$ with independent signs, then $E_k(X,a)$ is a permutation polynomial over $\\mathbb{F}_q$. Starting from the parametrization $x=u+a/u$ and the normalization $z=u^2/a$, we reduce the permutation problem to the injectivity of a rational square map on two odd cosets modulo the involution $z\\mapsto z^{-1}$. The relative cubic exponents $(r^3-1)/(r-1)$ and $(r^3+1)/(r+1)$ force the restrictions of this map to the two odd cosets into the same rational square form. Equality of two values then yields a linear fractional relation, and compatibility with the $r$-Frobenius forces only the identifications $z=w$ and $z=w^{-1}$ within each odd coset and excludes all cross-coset collisions."
+},
+{
+"id": "2612.16050",
+"date": "2026-12-10",
+"subject": "math.NT",
+"title": "Algebraic and combinatorial proofs of Berkovich and Uncu's conjecture on Capparelli partition inequalities",
+"abstract": "Capparelli's partition identities arose from the study of level three standard modules for the affine Lie algebra $A_2^{(2)}$. The first identity was proved by Andrews, and both identities were subsequently proved by Capparelli and independently by Tamba and Xie, with refinements due to Alladi, Andrews and Gordon. Berkovich and Uncu established companion identities involving position-dependent congruence conditions. They further conjectured coefficientwise inequalities between the bounded companion generating functions and the corresponding Capparelli generating functions, and raised the problem of finding an injective proof. In this paper, we prove their conjecture in full by two independent methods, one algebraic and the other combinatorial. The algebraic proof uses finite $q$-series identities and coefficientwise comparisons. The combinatorial proof constructs explicit injections preserving the size and the numbers of parts in each of the two nonzero residue classes modulo three, while respecting the prescribed largest-part bounds. These injections answer Berkovich and Uncu's question concerning an injective proof of the finite inequalities."
+},
+{
+"id": "2612.16111",
+"date": "2026-12-10",
+"subject": "math.NT",
+"title": "Primitive-Product Circular Permutations over Finite Fields: The Shifts Minus One and Plus One in Sun's Conjecture",
+"abstract": "In 2013, Zhi-Wei Sun conjectured that for every finite field F_q of order q > 7, there exist circular permutations (a_1,...,a_{q-1}) and (b_1,...,b_{q-1}) of F_q^* such that a_i a_{i+1} - 1 (respectively, b_i b_{i+1} + 1) is a primitive element of F_q for every 1 <= i <= q - 1 (indices modulo q - 1). Recently, Luo and She (arXiv:2610.06289, 2026) resolved the analogous problem with constant term a_0 = 0 for all q > 4, while for a_0 != 0 they established existence only for q > 18,888,871. We prove the two cases with shifts -1 and +1 for all finite fields F_q with q > 7. Our analytic advance combines the sharp vertex-cut formulation of the Chvatal-Erdos theorem, the exact minimum degree delta(G) >= phi(q-1)-1, a variance-sharpened Jacobi-sum Expander Mixing Lemma, Cohen-Huczynska-Trudgian lower sieves, and e-free upper sieves on both I x (F_q^* \\ I) and A x (A U S) into a unified four-inequality double-squeeze criterion. This collapses the unconditional analytic threshold from q > 18,888,871 down to q >= 8,100, and a certified integer-arithmetic range check over 7 < q < 8,100 leaves only 44 exceptional prime powers (largest q = 4,621, a 4,087x reduction). Sign transport (b_k = sqrt(-1) a_k for q = 1 (mod 4), and characteristic 2 for q = 16), explicit algebraic constructions for F_16 and F_27, and explicit Hamiltonian cycles for the remaining 42 prime and quadratic-extension fields complete the proof. Every step of both proofs has been independently machine-checked in Lean 4.33."
+},
+{
+"id": "2610.20379",
+"date": "2026-10-14",
+"subject": "math.NT",
+"title": "GCD and ABC inequalities for abelian varieties over function fields",
+"abstract": "We prove two height inequalities for rational points on abelian varieties over function fields of characteristic 0. The first is the GCD inequality, which shows that the height with respect to a closed subscheme of an abelian variety of codimension at least 2 is much smaller than the usual height function. This can be viewed as a compact and geometric analogue of a theorem of Levin. The second is a special case of the (geometric) abc conjecture proposed by Vojta, which compares the truncated counting function and the usual counting function. This is a compact analogue of a theorem of Guo, Nguyen, Sun and Wang, and also resolves a conjecture of Buium, which was only known for traceless abelian varieties or constant abelian varieties previously. The proofs of these inequalities follow a common three-step pattern: from microscopic local estimates to local estimates, and then to global estimates. Building on the canonical Xie-Yuan heights, we control discrete counting functions by continuous integrals of Betti forms. The main new tools are uniform Nevanlinna-type estimates for families of linear entire curves on abelian varieties; combined with covering arguments based on Besicovitch theory and averaging, these handle overlaps and gaps precisely."
+},
+{
+"id": "2610.34912",
+"date": "2026-10-26",
+"subject": "math.NT",
+"title": "Dynamical Chowla conjecture for polynomials of several variables",
+"abstract": "In 1965, Chowla conjectured that the mean value of the Liouville function at non-square one-variable polynomials is zero. This conjecture is a generalization of the prime number theorem (PNT). In 2022, Bergelson and Richter established a dynamical generalization of this form of the PNT. For non-square multivariate polynomials, one also expects that Chowla's conjecture is true. In this article, we extend Bergelson and Richter's result to multivariate polynomials whose Birch rank is sufficiently large in terms of their degree. We also establish analogous results for averages over integer points on algebraic varieties."
+},
+{
+"id": "2610.13986",
+"date": "2026-09-26",
+"subject": "math.HO",
+"title": "Triangles and quadrilaterals suffice",
+"abstract": "We prove a conjecture proposed by Robert J. Lang over 20 years ago, stating that in a circle-packed origami design, any axial polygon with 5 or more sides can be reduced by properly adding a new circle. The proof is based on the structure of the medial axis of the region enclosed by the circles, and yields a concrete algorithm for finding the added circle. The result extends to configurations involving rivers."
+},
+{
+"id": "2611.13459",
+"date": "2026-11-10",
+"subject": "math.NT",
+"title": "Bounding the security of the Bromberg-Shpilrain-Vdovina hash function",
+"abstract": "The Bromberg-Shpilrain-Vdovina hash functions are a family of Cayley hash functions indexed by an integer parameter $k\\ge 2$. Hashes are matrices in $SL_2(p)$ where $p$ is a large prime. We present an attack which finds collisions of length $O(\\log p)$ whose average-case time complexity is $O(p^{0.28})$ when $k=2$ and $O(p^{0.36})$ when $k=3$ under an assumption in the spirit of Zaremba's Conjecture on continued fractions. This is an improvement on the more general attacks of Mullan-Tsaban and Slaughter which have average-case time complexity $O(\\sqrt{p})$. For any $k$, the average-case time complexity of our attack is $O(p^{1-δ_k+o(1)})$ where $δ_k$ is the Hausdorff dimension of a certain Cantor set. This tends to $O(\\sqrt{p})$ as $k\\to\\infty$, so our attack has time complexity comparable to Mullan-Tsaban and Slaughter's attacks as $k$ grows. We give examples of collisions for large primes found by our attack when $k=2, 3$."
+},
+{
+"id": "2611.34528",
+"date": "2026-11-25",
+"subject": "math.NT",
+"title": "On infinite torsion of non-CM abelian varieties over large algebraic fields of positive characteristic",
+"abstract": "Let $A$ be a non-zero abelian variety defined over a finitely generated field $F$. A conjecture of Geyer and Jarden [GJ78] asserts that for every $σ\\in Gal(F^{sep}/F)$ outside a set of Haar measure zero, there exist infinitely many primes $\\ell$ such that the $\\ell$-torsion subgroup of $A(F^{sep}(σ))$ is non-zero (or equivalently, the torsion subgroup of $A(F^{sep}(σ))$ is infinite), where $F^{sep}(σ)$ denotes the subfield of $F^{sep}$ fixed by $σ$. While this conjecture remains open in positive characteristic, we prove it for non-CM abelian varieties with connected algebraic monodromy groups."
+},
+{
+"id": "2610.02111",
+"date": "2026-10-01",
+"subject": "math.NT",
+"title": "Integral Closedness and Monogeneity of Polynomial Compositions",
+"abstract": "Let $F$ be a field and let $R_v$ be the valuation ring associated with a Krull valuation $v$ on $F$. We study the integral closedness of $R_v[θ]$, where $θ$ is a root of a polynomial composition involving an arbitrary monic polynomial and a monic trinomial. Under suitable hypotheses on $R_v$, we establish necessary and sufficient conditions for $R_v[θ]$ to be integrally closed. We also derive an explicit formula for the discriminant of such compositions. As an application, we obtain criteria for the monogeneity of polynomial compositions over $\\mathbb{Q}$. We further establish necessary and sufficient conditions for the monogeneity of iterated compositions in which a fixed trinomial is iterated inside an arbitrary monic polynomial, under suitable assumptions. On the quantitative side, assuming the $abc$-conjecture, we prove that a positive proportion of polynomials in certain families of compositions are monogenic. Finally, we apply our results to compositions involving cyclotomic polynomials, obtaining explicit infinite towers of monogenic number fields and establishing a connection with Wieferich primes."
+},
+{
+"id": "2611.36940",
+"date": "2026-11-27",
+"subject": "math.NT",
+"title": "Discrepancy of the words $\\lfloor(2n+k)r\\rfloor-\\lfloor(n+k)r\\rfloor-\\lfloor nr\\rfloor$ and twenty-two conjectures of Kimberling",
+"abstract": "For an irrational $r>0$ and an integer $k\\ge1$, the word $s_k(n)=\\lfloor(2n+k)r\\rfloor-\\lfloor(n+k)r\\rfloor-\\lfloor nr\\rfloor$ takes only the values $0$ and $1$, each with density $1/2$. In 2019 Kimberling added to the OEIS eleven such words, for $r\\in\\{\\varphi,\\sqrt2,\\sqrt3,e\\}$ and $k\\le4$, together with the $22$ sequences $a(n)$ listing the positions of their $0$s and $1$s. For $21$ of these he conjectured that $2n-a(n)$ is unbounded below and above, and for the remaining one that $a(n)-2n$ is unbounded above. We settle all $22$ conjectures: $19$ are true and $3$ are false. The false ones all come from $r=\\sqrt2$ with $k\\in\\{2,4\\}$: the partial sums of $2s_k(n)-1$ never exceed $0$ (for $k=2$) or $1$ (for $k=4$). Hence $a(n)\\ge2n$ for A327207, $2n-a(n)\\ge1$ for A327206, and $2n-a(n)\\ge0$ for A327223. For even $k$ the qualitative statements follow, through a short reduction, from a theorem of Ying and Zheng on the one-sided boundedness of the local discrepancy $D_N(α,1/2)$, and also from earlier formulas of Rocadas and Schoissengeier, which Amoroso and Omarjee applied to $r=e$; for $r\\in\\{\\varphi,\\sqrt2,\\sqrt3\\}$ they also follow from results of Boshernitzan and Ralston and of Dolgopyat and Sarig. The cases with odd $k$, where that reduction leads to a sum of two local discrepancies with irrational cut points, are new, and so are the exact bounds. For quadratic $r$ we prove the results with Ostrowski-automatic sequences, verified in Walnut, and an exact block-sum analysis th"
+},
+{
+"id": "2610.15784",
+"date": "2026-10-11",
+"subject": "math.NT",
+"title": "$6$ powers of $2$ in the Linnik--Goldbach problem",
+"abstract": "Linnik's approximation to Goldbach's conjecture concerns the representation of sufficiently large even integers as the sum of two primes and a bounded number of powers of two. We prove that $6$ powers of $2$ suffice unconditionally and that $5$ suffice under the GRH, improving previous works."
+},
+{
+"id": "2611.18825",
+"date": "2026-11-13",
+"subject": "math.NT",
+"title": "Landau's problems through ratios of $L$-functions",
+"abstract": "Very recently, Lee announced a proof of the Twin Prime Conjecture assuming the Ratios Conjecture for the Riemann zeta function. We obtain conditional asymptotic formulas with power-saving errors for each of Landau's four prime problems. In the function field setting, using Sawin's estimates for factorization functions in squarefree progressions and a discriminant cohomology argument, we obtain unconditional Goldbach and prime-pair asymptotics over sufficiently large fixed odd fields, including prime fields. Similar results may be possible for other problems in analytic number theory."
+},
+{
+"id": "2612.04977",
+"date": "2026-12-03",
+"subject": "math.NT",
+"title": "Rational Hodge splitting and Galois uniqueness for a Hulek-Verrill threefold",
+"abstract": "Calabi-Yau threefolds with (3,0) and (0,3) parts of the middle cohomology spanning a plane over $\\mathbb{Q}$ are special. In string theory they give rank-two attractor points, which are expected to be rare and to be governed by modular forms. In a quotient of the Hulek-Verrill family, numerical evidence singles out the fiber at $\\varphi=-1/7$, and Dummigan conjectured its modularity. We prove that for complex modulus $\\varphi=-1/7$ the middle cohomology splits over $\\mathbb{Q}$ into two orthogonal Hodge planes. Their Galois representations are those of the level-14 newforms of weights four and two (14.4.a.a and 14.2.a.a in L-functions and modular forms database (LMFDB), the latter with a Tate twist). The splitting has a geometric origin: it comes from a transverse crossing of two curves in a larger family of Hulek-Verrill threefolds. This proves Dummigan's conjecture for this model, and it removes the modularity assumption from a theorem of Fu. We then show that the splitting is isolated at the prime 31. At most one smooth 31-adic parameter carries a Galois-stable splitting of this kind, so $-1/7$ is the only one. At every other smooth rational parameter, the 31-adic cohomology is absolutely irreducible."
+},
+{
+"id": "2610.02961",
+"date": "2026-10-02",
+"subject": "math.NT",
+"title": "Some arithmetical aspects of the two dimensional Jacobian Conjecture",
+"abstract": "We prove that any counter-example to the two dimensional Jacobian Conjecture with integral coefficients and determinant of its Jacobian matrix equals one, has only paths of asymptotic values that can contain only finitely many points of the planar integral lattice. The second part of our paper gives some nontrivial applications of the theory of certain Theta functions to the two dimensional Jacobian Conjecture over the real field, and over the complex field."
+},
+{
+"id": "2610.27963",
+"date": "2026-10-20",
+"subject": "math.NT",
+"title": "SEAC from EAC modulo Schanuel: reduction to algebraic exponentials",
+"abstract": "We consider the problem of reducing Zilber's pseudo-exponentiation conjecture to mere exponential-algebraic closedness, assuming Schanuel's conjecture but not Zilber-Pink. Generalising work of Mantova, we show that it would suffice to show that perfectly rotund varieties have non-dense intersection with finitely generated subgroups of the graph of exponentiation in which the exponentials live in a number field."
+},
+{
+"id": "2611.09753",
+"date": "2026-11-06",
+"subject": "math.NT",
+"title": "Harper's beyond square-root conjecture for random matrices",
+"abstract": "For a Haar unitary matrix $U_N$ of size $N$, we prove that the first absolute moment of $\\operatorname{tr}(\\operatorname{Sym}^k U_N)$ tends to zero as $\\min(N,k)\\to\\infty$. This settles the random matrix version of Harper's beyond square-root conjecture formulated by Wang and Xu, with no restriction on $k/N$. The proof is elementary and self-contained, combining exact weighted trace moments with a Gaussian change of measure. It also connects the result to the critical chaos model studied by Soundararajan and Zaman, also known as holomorphic multiplicative chaos."
+},
+{
+"id": "2611.11404",
+"date": "2026-11-08",
+"subject": "math.NT",
+"title": "Revisiting the conjectures of Shapiro and Schanuel",
+"abstract": "We tackle Shapiro's conjecture for exponential polynomials where the coefficients are polynomials, and show that it follows from Schanuel's conjecture. More concretely, given exponential polynomials $f$ and $g$ with infinitely many common zeros, we show that Schanuel's conjecture implies that there is an exponential polynomial $h$ which divides $f$ and $g$ and vanishes at infinitely many of the common zeros of $f$ and $g$."
+},
+{
+"id": "2611.14605",
+"date": "2026-11-10",
+"subject": "math.NT",
+"title": "$\\mathbb Z$ is diophantine over $\\mathbb Q$ with 26 unknowns",
+"abstract": "Recently, OpenAI proved that Hilbert's Tenth Problem over the field $\\mathbb Q$ of rational numbers has a negative solution. Motivated by this work, G. Conant et al. showed that $\\mathbb Z$ is diophantine over $\\mathbb Q$, i.e., there is an integer-coefficient polynomial $F(x,y_1,\\ldots,y_n)$ such that for any $x\\in\\mathbb Q$ we have $$ x\\in\\mathbb Z\\quad\\iff \\exists\\,y_1,\\ldots,y_{n}\\in\\mathbb Q\\ [F(x,y_1,\\ldots,y_{n})=0].$$ They constructed such a polynomial $F$ with $°F=4$ and $n=221$.In this paper, we prove the existence of such a polynomial $F$ with $n=26$. We also show that $16$ existential unknowns suffice under the $abc$-conjecture."
+},
+{
+"id": "2611.17124",
+"date": "2026-11-12",
+"subject": "math.NT",
+"title": "Why should $\\mathbb{Z}$ be Diophantine in $\\mathbb{Q}$?",
+"abstract": "We give a Diophantine definition of the integers in the rational numbers conditional on the $abc$ conjecture, Dickson's conjecture, and finiteness of $2$-primary parts of Shafarevich--Tate groups. We also discuss some consequences of the existence of a Diophantine definition of the integers in the rational numbers. The goal of this work is to serve as an entry point to recent developments around Hilbert's tenth problem for the rational numbers."
+},
+{
+"id": "2611.17706",
+"date": "2026-11-13",
+"subject": "math.NT",
+"title": "Refined random matrix conjectures for zeros of $p$-adic $L$-functions",
+"abstract": "We make and test the conjecture that for $p$-adic $L$-functions associated to quadratic Dirichlet characters and their Teichmüller twists, all local statistics of zeros in the unit disk match those of $p$-adic random matrix eigenvalues. This generalizes the case of the number of zeros in the unit disk previously conjectured by Ellenberg-Jain-Venkatesh, which was well-supported by numerics, as well as the case of the discriminant, where their numerics were more ambiguous. Using recent random matrix results on local statistics of eigenvalues, we make the random matrix prediction explicit for many statistics, analogous to local densities and pair-correlations in the complex setting. To test these, we compute data on $p$-adic $L$-functions for characters of conductor up to $10^7$, and for certain statistics in windows above $10^{10}$. We find good agreement with the new random matrix predictions for these statistics, as well as for the discriminant."
+},
+{
+"id": "2611.19892",
+"date": "2026-11-15",
+"subject": "math.HO",
+"title": "Frege's logic in Grundgesetze is nonclassical",
+"abstract": "I show that the axioms and rules of inference about the horizontal in the subsystem of Grundgesetze without value-ranges fail to capture its intended interpretation. That is, I build a nonstandard model in which $-a$ is the true iff $a$ is not the false, thereby confirming a conjecture made by Landini that $a \\to (-a) = a$ is not provable in this subsystem. This motivates our main result, namely, soundness and completeness proofs for the first-order fragment without value-ranges with respect to a new nonclassical semantics of boolean truncation. Simply put, the widespread assumption that Grundgesetze's first-order logic is classical first-order logic is mistaken."
+},
+{
+"id": "2611.30644",
+"date": "2026-11-23",
+"subject": "math.NT",
+"title": "On the work of Jacob Tsimerman",
+"abstract": "Jacob Tsimerman was awarded a Fields Medal at the\\ ICM in Philadelphia on July 23, 2026 ``For his contribution in the recasting of o-minimality as a fundamental method of arithmetic and complex algebraic geometry, and his role in the proof of many central conjectures including Griffiths' conjecture on the algebraicity of images of the period maps, and the André-Oort conjecture for Siegel modular varieties.'' We describe this work."
+},
+{
+"id": "2612.14963",
+"date": "2026-12-09",
+"subject": "math.NT",
+"title": "Structure of Common Zeros of Exponential Polynomials",
+"abstract": "We prove that the common zero set of two coprime exponential polynomials with polynomial coefficients and phases decomposes into a finite union $U$ of preimages of $\\mathbb{Z}$ under nonconstant polynomials and a remainder. The number of remaining zeros in $|z|\\le R$ grows at most polylogarithmically in $R$, and both $U$ and the remainder are uniquely determined by the common zero set. For linear phases, this bound applies to all common zeros. Assuming Schanuel's conjecture, the remainder is finite, which establishes a generalization of Shapiro's conjecture."
+},
+{
+"id": "2610.00946",
+"date": "2026-10-01",
+"subject": "math.NT",
+"title": "Baire-category transfer between Engel and Pierce expansions",
+"abstract": "In this paper, we construct an explicit correspondence between Engel and Pierce expansion digit sequences, obtained by adding $n-2$ to the $n$th Engel expansion digit, and show that it induces a homeomorphism from the set of irrationals in the unit interval onto the complement of a countable dense subset of this set. This yields a transfer principle for Baire category between the two expansions, and we determine exactly which Borel classes are preserved. We then identify this homeomorphism with the composition of two maps considered by Moroz (2027), and study the continuity of the second map, which sends modified Engel expansions to Pierce expansions. We determine its set of discontinuities, show that every discontinuity is a jump, and prove that the map is nowhere monotone. In particular, this confirms, for this map, the nowhere monotonicity and the continuity outside the exceptional set conjectured by Moroz (2027). As applications, we characterize the non-increasing position-dependent weights for which the associated series of Pierce expansion digits diverges on a comeager set, and we relate the convergence exponents of the Engel and Pierce expansion digit sequences."
+},
+{
+"id": "2610.05914",
+"date": "2026-10-05",
+"subject": "math.NT",
+"title": "Conflict-avoiding codes and near-primitive roots",
+"abstract": "An important role in the theory of conflict-avoiding codes is played by a quantity involving the multiplicative order of $4$ modulo $d$, with $d$ running over all positive divisors of an odd integer $n$. We establish results on its distribution as $n$ varies over the odd prime numbers, respectively odd integers, using techniques from the study of Artin's primitive root conjecture. We also point out some other interpretations of this quantity, with one of them making a connection with the factorization of $X^n-1$ into irreducibles over the finite field $\\mathbb F_2$."
+},
+{
+"id": "2610.12037",
+"date": "2026-10-08",
+"subject": "math.NT",
+"title": "Hyperplane winning for bad in manifolds",
+"abstract": "We prove the hyperplane winning property of weighted badly approximable vectors inside nondegenerate analytic manifolds and affine subspaces satisfying almost optimal Diophantine conditions. This, in particular, answers a conjecture of Badziahin--Velani for higher-dimensional manifolds, including affine cases that were understood only in $\\mathbb{R}^2$."
+},
+{
+"id": "2610.12869",
+"date": "2026-10-09",
+"subject": "math.NT",
+"title": "Odd order cases of Chowla's averages over arbitrary rectangles",
+"abstract": "Let $λ$ be the Liouville function. In this paper we prove an average form of Chowla Conjecture for even $k $. that is, for every fixed even integer $k\\geq 2$, we prove that \\[ \\lim_{\\min\\{M,N\\}\\to \\infty}\\frac{1}{MN}\\sum_{m=1}^M\\sum_{n=1}^Nλ(m)λ(m+a_1n)\\cdotsλ(m+a_kn)=0. \\] We construct a stationary model for both averaging variables, derive the finite conditional-entropy estimates. A comparison of overlapping intervals on the logarithmic axis then forces this function to vanish."
+},
+{
+"id": "2610.16323",
+"date": "2026-10-12",
+"subject": "math.NT",
+"title": "A Lean formalisation of the disproof of Ramaekers's conjecture",
+"abstract": "We describe Redhill, a Lean formalisation of the major results in Hölzl, Kleine and Stephan's \"Improved Lower Bounds for Strong $n$-Conjectures\" (arXiv:2409.13439). Design decisions regarding types and data structures are justified as enabling canonical versions of the paper's claims, and from there the most direct proofs of said claims. The formalisation process also uncovered many errors, omissions and optimisation opportunities in the informal proof, all of which are addressed in the final library. Although Redhill is meant to stand alone, a few lemmas were upstreamed to the primary Lean mathematics library mathlib. We discuss the tension between upstreaming and leaving lemmas in separate libraries. Unlike many other contemporary formalisation projects, Redhill was completed without any assistance from large language models (LLMs). We compare our work with LLM-assisted projects, in particular an extension of arXiv:2409.13439 to $n=4$, aiming to establish design and style guidelines that define good Lean formalisations."
+}
+]
