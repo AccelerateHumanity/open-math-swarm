@@ -1,0 +1,1 @@
+for t in "$@"; do for k in $(seq 20); do python3 /home/user/open-math-swarm/cloud/run.py 1800 python3 /home/user/open-math-swarm/work/q01/scratch/Arxiv_2612_11566_LineAllEvenSets/$t.py > /home/user/open-math-swarm/work/q01/scratch/Arxiv_2612_11566_LineAllEvenSets/$t.log 2>&1; [ $? -eq 75 ] || break; done; done

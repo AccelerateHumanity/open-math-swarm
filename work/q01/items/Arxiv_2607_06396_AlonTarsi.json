@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2607.06396/AlonTarsi.lean",
+   "target": "Arxiv.«2607.06396».alon_tarsi_short_cycle_cover",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "summary": "No proof or counterexample found; no serious proof attempt and no counterexample search was made after the prior-art check. The formal statement is the Alon-Tarsi (Jaeger) 7/5 conjecture for finite simple graphs, and I found no edge-case flaw: Cycle is a based closed walk with Mathlib's IsCycle (length >= 3), covers are finite multisets, the bound is over the rationals, disconnected graphs are harmless, and edgeless graphs use the empty cover. The simple-graph restriction costs nothing: given a bridgeless multigraph M, subdivide each edge (loops too) into 3. The result is a bridgeless simple graph with 3|E(M)| edges, its cycles are exactly the subdivided cycles of M, and all lengths scale by 3, so the simple statement implies the multigraph one (pen-and-paper remark, not checked in Lean). So the target is the full conjecture, which by Jamshy-Tarsi implies the cycle double cover conjecture (for which search extracts report an OpenAI proof in July 2026); no reverse implication is known to me. Per search extracts, the best bounds are 5m/3-(log m)/42 in general, 29m/18+n_2/18 (Song-Zhu) and 212m/135 for cubic graphs (Lukotka); the Petersen graph attains 7/5. No source reached reports a resolution. The public repository lefttosolve2/open-math-agents has a Lean reduction tree for this target. I read its main branch (shallow clone; not built or checked): 36 step files, three top-level reductions R1, R2, R3, none complete. Every route ends in at least two steps with no proof file. The proved steps I looked at are classical (e.g. Veblen; 4/3 bound for graphs that are a union of two even subgraphs). Its open pull requests were seen by title only. Not opened: arXiv papers (extracts only), Zenodo, Palomar registry, Semantic Scholar, and the pull request bodies of open-math-agents.",
+   "next_step": "Low priority: famous open problem. Anyone continuing should start from the open steps of the open-math-agents tree (snarks with no short cycle through a heavy edge, snarks with no heavy edge, and subcubic graphs with degree-2 vertices), or check whether the July 2026 cycle double cover proof method gives length control.",
+   "references": [
+    "Alon, Tarsi, Covering multigraphs by simple circuits, SIAM J. Algebraic Discrete Methods 1985 (cited in the Lean file; not opened)",
+    "arXiv:2607.06396 (source; not opened)",
+    "Song, Zhu, Bound on shortest cycle covers, arXiv:2412.20874 (search extract)",
+    "Lukotka, Short cycle covers of cubic graphs and intersecting 5-circuits, arXiv:1901.10718 (search extract)",
+    "arXiv:2607.15399 and arXiv:2607.16356, on OpenAI's cycle double cover proof (search extracts)",
+    "https://github.com/lefttosolve2/open-math-agents (reductions/ and proofs/ files for this target, main branch, read in part)"
+   ]
+  }
+ ]
+}
