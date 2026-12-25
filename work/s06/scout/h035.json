@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.06289",
+   "label": "Conjecture 1.1 (= Zhi-Wei Sun, arXiv:1309.1679, Conjecture 3.8)",
+   "title": "A Conjecture on Circular Permutations over Finite Fields",
+   "url": "https://arxiv.org/abs/2610.06289",
+   "statement": "Let F_q be a finite field with q > 7. For any given element a_0 in F_q, there exists a circular permutation (a_1, ..., a_{q-1}) of all elements of F_q^* such that a_0 + a_1 a_2, a_0 + a_2 a_3, ..., a_0 + a_{q-2} a_{q-1}, a_0 + a_{q-1} a_1 are primitive elements of F_q (generators of the multiplicative group). OUR FINDING: false as stated for q = 11, a_0 = 2. TARGET: refute it there and prove the corrected theorem: for every prime power q > 7 and every a_0 in F_q the circular permutation exists, except for (q, a_0) = (11, 2).",
+   "known": "Luo and She: true for all a_0 if q > 18,888,871, and for a_0 = 0 if q > 4 (character sums plus the Chvatal-Erdos theorem). S. S. B. (arXiv:2612.16111, Dec 2026): a_0 = -1 and a_0 = +1 for all q > 7, with a Lean proof reported by its author; its Remark 1.2 gives every nonzero NON-primitive a_0 for all q > 7 outside 44 listed prime powers (largest 4621). Left: all primitive a_0 with q <= 18,888,871, and non-primitive a_0 other than +1, -1 in the 44 fields. Our runs: exact dynamic programming over all a_0 for q = 8, 9, 11, 13, 16, 17, 19 finds only the failure (11, 2); a randomized search found cycles for every nonzero a_0 and every prime 13 <= q < 200.",
+   "why": "Counterexample by hand: modulo 11 write nonzero elements as powers of 2; 2 + xy is primitive iff the exponents satisfy i + j in {2, 4, 9} mod 10. The exponents 1 and 6 each have exactly the two neighbours 3 and 8, so a Hamilton cycle would contain the closed 4-cycle 1-3-6-8, impossible on 10 vertices. Then repeat the sieve criterion of 2612.16111 with minimum degree phi(q-1) - 2 instead of phi(q-1) - 1, which should leave a short list of fields of size a few thousand, and find a cycle for each remaining (q, a_0) by rotation-extension; that is a small computation.",
+   "status_check": "Our prior.py lookup ran but most GitHub issue/PR searches were refused (API rate limit, also after waiting); Zenodo, the Palomar registry and Semantic Scholar are blocked here. Rerun prior.py before starting. Read 2610.06289, the introduction, Remark 1.2 and exception list of 2612.16111, and Conjecture 3.8 in Sun's paper: none mentions the failure at (11, 2). Web searches (Sun conjecture with counterexample, q = 11, all shifts) gave extracts only and showed nothing further. The author of 2612.16111 works in the Open Math Agents repository and may extend it soon.",
+   "tractability": 8,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.03785",
+   "label": "Conjecture 4.1 (Bipartite equality); also Conjecture 4.2 (k = 2) and Conjecture 6.4 (chain graphs)",
+   "title": "Upper k-Star-Forming Sets, k-Independence, and Upper Domination",
+   "url": "https://arxiv.org/abs/2610.03785",
+   "statement": "For a finite graph G and k >= 1 let beta_k(G) be the maximum size of a vertex set inducing a subgraph of maximum degree less than k. A set S of vertices is k-star-forming if for every v outside S the graph G[S + v] contains a copy of the star K_{1,k} that contains v; it is minimal if no proper subset is k-star-forming; SF_k(G) is the maximum size of a minimal k-star-forming set. Conjecture 4.1: for every bipartite graph G and every integer k >= 1, beta_k(G) = SF_k(G). Conjecture 4.2: beta_2(G) = SF_2(G) for every bipartite G. Conjecture 6.4: beta_k(G) = SF_k(G) for every chain graph G (bipartite graph with nested neighbourhoods) and every k >= 3. OUR FINDING: Conjecture 4.1 is false for k = 3, 4 and 5.",
+   "known": "beta_k <= SF_k always (Chellali-Favaron). Equality proved for k = 1 on bipartite graphs, for all complete bipartite graphs, and for chain graphs with k = 2.",
+   "why": "Counterexample for k = 3 found here and checked by a second program: vertices 0..11, parts {0..6} and {7..11}, edges 0-7 0-11 1-7 1-8 1-10 2-11 3-7 3-8 3-10 4-9 4-10 4-11 5-8 5-11 6-8 6-9 6-10; beta_3 = 8 but {1,2,3,4,5,6,7,8,10} is a minimal 3-star-forming set of size 9. For k = 4 there are examples on 5 + 5 vertices (beta 7, SF 8). Random search with 150,000 trials per k on at most 12 vertices found none for k = 2, and none for chain graphs with k = 3, 4, 5 (a further 600,000 chain graphs for k = 3 and for k = 4 gave none either); all grids tried (3x4 to 3x7, 4x4 to 4x6; k = 2, 3) satisfy equality. Next: a family refuting every k >= 3, and a proof or counterexample for k = 2 and for chain graphs. The k = 2 case would be the real prize.",
+   "status_check": "Our prior.py lookup ran but most GitHub issue/PR searches were refused (API rate limit, also after waiting); Zenodo, the Palomar registry and Semantic Scholar are blocked here. Rerun prior.py before starting. The current version found (v2) still states all three conjectures as open. One web search on star-forming sets and k-independence showed only this paper (extracts only).",
+   "tractability": 8,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2610.07102",
+   "label": "Problem 1.2",
+   "title": "Cyclic Hamilton Cycle Decompositions of Carousel Tournaments of Order pq",
+   "url": "https://arxiv.org/abs/2610.07102",
+   "statement": "For odd n let T_n be the tournament on Z_n with an arc x -> x + d for every x and every d in {1, ..., (n-1)/2}. For which odd integers n does T_n admit a cyclic Hamilton cycle decomposition, that is, a partition of its arcs into directed Hamilton cycles that is invariant as a family under translation by 1? OUR PROPOSED ANSWER: exactly for all odd n >= 3 other than 15, 21 and the prime powers p^k with k >= 2.",
+   "known": "Yes for n prime (trivial) and for n = pq with primes 7 <= p < q (the paper). The authors state that p in {3, 5} and all other odd composite orders remain open. Case n = 9: a public Lean proof shows there is none.",
+   "why": "A base cycle with stabilizer of order n/L uses L distinct differences, none divisible by L (unless L = 1), with sum s, gcd(s, n) = L and partial sums distinct mod L. For n = p^k the difference p^(k-1) forces L = p^k > (n-1)/2, so none exists. For n = 15 the block sizes 3 and 5 exceed the 7 available differences. For n = 21 the sizes must be 3 + 7, and our exhaustive check of all such splittings finds none. Our randomized search found explicit decompositions for every other odd composite non-prime-power n up to 105 (33, 35, 39, 45, ..., 99, 105), usually with two or three base paths. The hard part is a uniform construction for all n, first for 3p and 5p.",
+   "status_check": "Tracker hit: Open Math Agents pull request 25516 (lefttosolve2/open-math-agents). We read its Lean file: it only refutes the over-general statement 'for every odd n >= 3' at n = 9 and does not classify the orders. Several GitHub searches were refused by the rate limit. One web search (extracts only) showed no other paper on it.",
+   "tractability": 5,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.02065",
+   "label": "Question 3.2",
+   "title": "Linear arboricity conjecture for infinite graphs",
+   "url": "https://arxiv.org/abs/2610.02065",
+   "statement": "Does every connected infinite cubic graph admit an edge decomposition into two isomorphic linear forests? (A linear forest is a graph without cycles and of maximum degree at most 2; infinite paths are allowed as components. The edge set is to be partitioned into two such forests that are isomorphic as graphs.)",
+   "known": "Every infinite cubic graph has linear arboricity 2 (the paper). Finite analogue is Wormald's conjecture: proved for large connected cubic graphs with 4 | n by Kronenberg, Letzter, Pokrovskiy and Yepremyan (arXiv:2210.11458); a finite disconnected counterexample is claimed in arXiv:2610.00086.",
+   "why": "By Thomassen's theorem that finite cubic graphs split into two linear forests with all paths of length at most 5 (recalled, not re-read here) and compactness, an infinite cubic graph splits into two forests with components of length at most 5. Such forests are isomorphic iff for each length 1..5 the numbers of components agree. So it is enough to make every length occur infinitely often in both colours, or equally often in both: try infinitely many far-apart local changes, or colour swaps on regions with small boundary, or force fixed patterns in far-apart balls before applying the finite theorem. Trees and graphs of large girth are a first test.",
+   "status_check": "Our prior.py lookup ran but most GitHub issue/PR searches were refused (API rate limit, also after waiting); Zenodo, the Palomar registry and Semantic Scholar are blocked here. Rerun prior.py before starting. The lookups by paper number that did answer (trackers, issues, repositories) gave nothing for 2610.02065. Two web searches (extracts only) found the finite theorem and the question itself, no answer.",
+   "tractability": 5,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.02913",
+   "label": "Conjecture 1.1 (Jovovic-Koledin-Stanic), remaining orders",
+   "title": "A finite threshold for the double-comet conjecture",
+   "url": "https://arxiv.org/abs/2610.02913",
+   "statement": "For a tree T let g(T) = lambda_1(T) - lambda_2(T) be the difference between its two largest adjacency eigenvalues. A balanced double comet C(k, l) is obtained by attaching k leaves to each endpoint of a path on l vertices (C(0, n) is the path P_n). For every n >= 2, the minimum of g among trees of order n is attained by a balanced double comet. Open part: 24 <= n <= 199 (21 <= n <= 199 for a rigorous proof).",
+   "known": "Computer search for n <= 20 (Jovovic-Koledin-Stanic); proof for all n >= 200 (Cai-Chen-Zhang), with uniqueness up to the parameter k. A public GitHub note reports a floating-point census confirming n = 21, 22, 23, explicitly not a proof.",
+   "why": "The remaining range is finite and the authors name two ways to lower the threshold (a stronger global comparison, or a rigidity criterion at smaller spectral radii). Their proof bounds a nonnegative integer defect E at the spectral centre and needs E <= 3. For n < 200 one could compute sharp numerical versions of the bounds for each n, lowering the threshold to perhaps 50 to 80, and then enumerate rooted halves with small defect using interval arithmetic instead of all trees. The spectral-radius condition (> 4) fails for smaller n, so a new rigidity argument is needed there; that is the real obstacle.",
+   "status_check": "Lookup found one GitHub item, wrq06/ee-open-problems-2026-12 pull request 2 (7 Dec 2026); read it: numerical census for n = 21 to 23 only, it says 24 to 199 stays open. Other GitHub searches were rate-limited. Web search (extracts only) found no full proof.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2610.03122",
+   "label": "Conjecture 8.3",
+   "title": "Series-parallel extensions and Ehrhart positivity",
+   "url": "https://arxiv.org/abs/2610.03122",
+   "statement": "Matching polytopes of finite simple graphs are Ehrhart positive. (The matching polytope M(G) is the convex hull in R^E of the incidence vectors of all matchings of G; Ehrhart positive means that the polynomial t -> #(tM(G) intersected with Z^E) has only nonnegative coefficients.)",
+   "known": "Proved in the paper for forests and even cycles; K_{2,n} follows from a formula of Heuer and Striker, who also computed K_{m,n} for m, n <= 5 with positive coefficients.",
+   "why": "Related positivity conjectures for matroid polytopes and order polytopes failed only for fairly large examples (for instance a matroid on 20 elements), and no general reason for positivity is given, so large structured graphs are the unexplored range. We tested one-vertex amalgams of up to 23 triangles, 17 four-cycles, 24 paths and several stars (dimension up to about 69) and found only positive coefficients. Try next graphs glued along two hubs, blow-ups with many pendant edges, bipartite graphs of small tree-width by transfer matrices, and odd components with larger odd-set constraints; look first at the linear and quadratic coefficients.",
+   "status_check": "Our prior.py lookup ran but most GitHub issue/PR searches were refused (API rate limit, also after waiting); Zenodo, the Palomar registry and Semantic Scholar are blocked here. Rerun prior.py before starting. The lookups by paper number that did answer gave nothing for 2610.03122. Web search (extracts only) found negative results for matroid, order and Schubert-type polytopes, none for matching polytopes.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 40 abstracts; the --statements extract of all 40 papers; the relevant text of 9 batch papers opened (2610.06289, 2610.03785, 2610.07102, 2610.02065, 2610.02913, 2610.03122, 2610.06033, 2610.01584, 2610.03111) and of 3 papers outside the batch (2612.16111, 2609.19114, 1309.1679), in parts, not in full."
+}
