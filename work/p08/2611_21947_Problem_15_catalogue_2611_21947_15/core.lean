@@ -62,11 +62,45 @@ def CF (r : Fin 4 → Fin 14) : Prop :=
     Dbl r i1 1 i2 0 ∧ Dbl r i1 2 i3 0 ∧ Dbl r i2 2 i3 1
 instance (r : Fin 4 → Fin 14) : Decidable (CF r ) := by unfold CF; infer_instance
 
+/-- `mask r` has bit `3 * j + k` set iff `cv r j k`. -/
+def mask : Fin 14 → ℕ := ![0, 585, 1170, 2340, 54, 3456, 325, 2600, 1539, 216, 7, 56, 448, 3584]
+
+lemma mask_spec : ∀ (r : Fin 14) (j : Fin 4) (k : Fin 3),
+    (mask r).testBit (3 * j.val + k.val) = cv r j k := by decide +kernel
+
+lemma cover_mask (r : Fin 4 → Fin 14) (h : Cover r) :
+    mask (r 0) ||| mask (r 1) ||| mask (r 2) ||| mask (r 3) = 4095 := by
+  have hb : ∀ r, mask r < 2 ^ 12 := by decide +kernel
+  apply Nat.eq_of_testBit_eq
+  intro n
+  by_cases hn : n < 12
+  · have h1 : (4095 : ℕ).testBit n = true := by interval_cases n <;> decide
+    rw [h1]
+    obtain ⟨i, hi⟩ := h ⟨n / 3, by omega⟩ ⟨n % 3, by omega⟩
+    have h2 := mask_spec (r i) ⟨n / 3, by omega⟩ ⟨n % 3, by omega⟩
+    rw [hi] at h2
+    have h3 : 3 * (n / 3) + n % 3 = n := by omega
+    simp only [h3] at h2
+    simp only [Nat.testBit_or, Bool.or_eq_true]
+    fin_cases i <;> simp_all
+  · have h0 : ∀ m, m < 2 ^ 12 → m.testBit n = false := fun m hm =>
+      Nat.testBit_lt_two_pow (lt_of_lt_of_le hm (Nat.pow_le_pow_right (by norm_num) (by omega)))
+    simp only [Nat.testBit_or, h0 _ (hb _), h0 4095 (by norm_num), Bool.or_false]
+
+def Cls (r : Fin 4 → Fin 14) : Prop :=
+  CDep r ∨ CA r ∨ CE r ∨ CB r ∨ CC r ∨ CG r ∨ CF r
+instance (r : Fin 4 → Fin 14) : Decidable (Cls r) := by unfold Cls; infer_instance
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-lemma combi : ∀ r0 r1 r2 r3 : Fin 14, Cover ![r0,r1,r2,r3] →
-    CDep ![r0,r1,r2,r3] ∨ CA ![r0,r1,r2,r3] ∨ CE ![r0,r1,r2,r3] ∨ CB ![r0,r1,r2,r3] ∨
-    CC ![r0,r1,r2,r3] ∨ CG ![r0,r1,r2,r3] ∨ CF ![r0,r1,r2,r3] := by
+lemma combi0 : ∀ r0 r1 r2 r3 : Fin 14,
+    mask r0 ||| mask r1 ||| mask r2 ||| mask r3 = 4095 → Cls ![r0,r1,r2,r3] := by
   decide +kernel
+
+lemma combi (r : Fin 4 → Fin 14) (h : Cover r) : Cls r := by
+  have := combi0 (r 0) (r 1) (r 2) (r 3) (cover_mask r h)
+  have e : ![r 0, r 1, r 2, r 3] = r := by
+    funext i; fin_cases i <;> rfl
+  rwa [e] at this
 
 end Swarm

@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.30975",
+   "label": "Conjecture 1.1 (= Burstein, Conjecture 11), the two remaining equivalences; catalogue 2610.30975-01",
+   "title": "Two refined Wilf-equivalences for patterns of length 4 and a conjecture on Dumont permutations of the first kind",
+   "url": "https://arxiv.org/abs/2610.30975",
+   "statement": "For a permutation pi of [n] let Destop(pi) = {pi_i : 1<=i<n, pi_i > pi_{i+1}}. Patterns sigma, tau are Destop-Wilf-equivalent if for every n and every S subset of [n] the number of sigma-avoiding pi in S_n with Destop(pi)=S equals the number of tau-avoiding ones. Conjecture (paper's wording): the non-singleton Destop-Wilf-equivalence classes in S_4 are {1243,3412}; {2413,1423}; {2143,3421}; {2314,3124}; {2431,3142,3241,4132}. What remains open: (A) 2314 ~ 3124, and (B) 2431 ~ 3241 (equivalently 2431 ~ 3142 or 4132), each for all n.",
+   "known": "Burstein (arXiv 2306.08065) checked n<=10. Zhou-Zang-Yan (JCTA 204, 2024) proved 3142~3241~4132 and 2413~1423. 2143~3421 was proved by Dong-Liu-Zhao (2610.01077) and Zhang-Zhao (2610.30975), and 1243~3412 by Zhang-Zhao. Burstein also conjectures the generalisations 231+sigma ~ 312+sigma (direct sum) for Destop (Conj. 16) and Ascbot (Conj. 17) shape-Wilf-equivalence, checked for |sigma|<=2, n<=10. The non-equivalences are finite checks.",
+   "why": "(A) is 231+1 versus 312+1 and (B) is 132-1 versus 213-1 (skew sums), so both have the form (length-3 pattern) followed by one extreme letter. New in our test (n<=8, work/p08/scratch/c052/misc.py): in (A) the pair (Destop, word of right-to-left maxima) is jointly equidistributed, and so is (Destop, last letter); in (B) the same holds for (Destop, word of right-to-left minima) and (Destop, last letter). First attack: fix the right-to-left maxima (minima); the other letters then form a traversal of a Ferrers board avoiding 231 or 312, where Stankova-West and Bloom-Saracino have shape-Wilf bijections. Prove a version that keeps descent tops, by induction on the board (remove the largest letter) or with the block-exchange operators T_i of Zhang-Zhao. Caution: descents between a board letter and a fixed extreme letter must be tracked, and Peak, Asctop and left-to-right statistics are not preserved.",
+   "status_check": "Read 2610.30975, 2610.01077 (extracts) and Section 4 of 2306.08065v6 with its progress report: none covers (A) or (B). Three web searches found no later proof. A search extract says Zhou-Zang-Yan proved 'several' of Burstein's conjectures; his own Theorem 18 list does not contain (A) or (B), but I did not open the JCTA paper. The GitHub lookup (cloud/prior.py and gh api search) was rate-limited for nearly all queries on this paper, so GitHub is NOT cleared: rerun it before starting. Zenodo, the Palomar registry and Semantic Scholar are blocked here. ",
+   "tractability": 5.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.03879",
+   "label": "Conjecture 2 in v2 (second half of item (iv) in the catalogue); catalogue 2611.03879-06",
+   "title": "Lemmas and Conjectures in Spectral Graph Theory",
+   "url": "https://arxiv.org/abs/2611.03879",
+   "statement": "Let G be a finite simple connected graph with n>=2 vertices, R(G) = sum over edges uv of 1/sqrt(d_u d_v) its Randic index and rk(A) the real rank of its adjacency matrix. Conjecture: R(G) >= (3/2) sqrt(rk(A)) + 1 - 3 sqrt(2)/2, with equality for K_2.",
+   "known": "v2 (5 Dec 2026) keeps it as an unproved mined lemma that was not yet submitted to its attacks. The paper tested its open conjectures on all connected graphs with at most 9 vertices and on structured families. Known tools: R >= sqrt(n-1) (Bollobas-Erdos), 2R <= rk(A) lambda_1 (wrong direction), and Haslegrave (2402.12884): R >= (3/2)k^(2/3) - O(sqrt k) for graphs with a nearly perfect matching of size k; his bound c k^(2/3) for all graphs of matching number k is open.",
+   "why": "Tested here on joins K_a v (copies of K_1, K_2, K_3, P_3, P_4), cliques with pendants and spiders: equality only at K_2, next margins 0.015 (triangle with one pendant), 0.023 (K_3), 0.036 (P_4), and larger beyond that. Attack: R >= sqrt(n-1) already settles rk(A) <= about 4n/9, so assume n < 2.25 rk(A) roughly. Rank r gives r disjointly covered vertices (edges and cycles from a nonzero principal r x r minor), and Haslegrave's AM-GM charging over the matching then gives order r^(2/3), which beats 1.5 sqrt(r) for large r. Pendant twins can be removed without changing the rank while R falls. What is left is a bounded range of small r with very small slack, which needs a sharpened charging or a computer check; that is the main risk.",
+   "status_check": "Read v2, where it is still listed as Conjecture 2; its companions (items (i)-(iii), the first half of (iv), and mu_2 + rk(A) <= 2m) were dropped because they are settled or easy. The local clone of trureturing treats other Cazenave statements, not this one. One web search on Randic index versus rank: nothing. Issues in other repositories could not be opened from this session. The GitHub lookup (cloud/prior.py and gh api search) was rate-limited for nearly all queries on this paper, so GitHub is NOT cleared: rerun it before starting. Zenodo, the Palomar registry and Semantic Scholar are blocked here. ",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.39021",
+   "label": "Conjecture 10.1; catalogue 2610.39021-03 (conj:B)",
+   "title": "Hook monomial immanants are Kazhdan-Lusztig positive",
+   "url": "https://arxiv.org/abs/2610.39021",
+   "statement": "For i<j in [n] let B_ij(w) = sum over v<=w (Bruhat order) with v(i)=j, v(j)=i of sgn(v restricted to [n]\\{i,j}) P_{v,w}(1), P_{v,w} the Kazhdan-Lusztig polynomials of S_n; equivalently the coefficient of the Kazhdan-Lusztig immanant Imm_w in x_ij x_ji det x[{i,j}^c,{i,j}^c]. Conjecture. (1) If j-i>=2, let Q={i-1,i,j,j+1} intersected with [n]. Then B_ij(w)=1 if w fixes [n]\\Q and its pattern on Q lies in the Bruhat interval [(i j),(min Q max Q)] of S_|Q|, and B_ij(w)=0 otherwise (for interior pairs the interval is [1324,4231], 16 elements). (2) If j=i+1, let Q={i-1,...,i+2} intersected with [n]. B_ij equals 1 on the w fixing [n]\\Q with pattern >= (i i+1) on Q, except the longest element when |Q|=4, and 2 on the pattern 3412. It is also 1 on the 5-cycles (i-2,i,i+2,i-1,i+1), (i-2,i+1,i-1,i+2,i) (for i>=3) and (i-1,i+1,i+3,i,i+2), (i-1,i+2,i,i+3,i+1) (for i+3<=n), and 0 elsewhere.",
+   "known": "Checked by the author for every pair with n<=8. Proved there: B_ij(w)=0 if w has a left or right descent s_k with {k,k+1} disjoint from {i,j}; B_ij is supported on minimal double coset representatives for blocks [1,i-1],{i},[i+1,j-1],{j},[j+1,n]; B_ij>=0. The author notes the conjecture would follow from an 'inertness' property: a point at distance >=2 (>=3 for adjacent transpositions) from {i,j} is fixed by every w in the support, and deleting it gives the coefficients for S_{n-1}.",
+   "why": "Not tested by us. The answer has bounded support and the base n<=8 is already verified, so it is enough to prove inertness for a transposition, i.e. an induction deleting one far point. The proved descent condition reduces w to 5x5 contingency tables with margins (i-1,1,j-i-1,1,n-j). Attack: write x_ij x_ji = x_ii x_jj - det x[{i,j},{i,j}]. The term det[{i,j}]det[complement] is a product of two complementary minors with an explicit Temperley-Lieb expansion (Rhoades-Skandera); for x_ii x_jj det[complement] apply the paper's one-entry product Lemma 4.1 twice. Then compare the two expansions. Main risk: the three-factor product leaves the Temperley-Lieb (321-avoiding) range.",
+   "status_check": "Read Section 10 of 2610.39021. The author's follow-up 2612.11330 (Haiman for hooks, 7 Dec 2026) was only searched for the word 'conjecture'; no mention of B_ij turned up, but check its text first. One web search found nothing on B_ij. The GitHub lookup (cloud/prior.py and gh api search) was rate-limited for nearly all queries on this paper, so GitHub is NOT cleared: rerun it before starting. Zenodo, the Palomar registry and Semantic Scholar are blocked here. ",
+   "tractability": 4.5,
+   "interest": 4.5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2610.36179",
+   "label": "Conjecture 5.5; catalogue 2610.36179-01 (conj:height)",
+   "title": "Mutation-acyclicity in rank four is decidable but not semialgebraic",
+   "url": "https://arxiv.org/abs/2610.36179",
+   "statement": "A quiver on 4 vertices (no loops or 2-cycles) is a skew-symmetric integer 4x4 matrix B=(b_ij); mutation at k is b'_ij=-b_ij if k in {i,j}, else b'_ij = b_ij + (|b_ik| b_kj + b_ik |b_kj|)/2. ht(Q)=max|b_ij|. Q is mutation-acyclic if some mutation sequence reaches a quiver without oriented cycles. Conjecture: every mutation-acyclic four-vertex quiver Q admits a mutation sequence to an acyclic quiver along which every arrow multiplicity is at most ht(Q).",
+   "known": "Theorem 5.1 of the paper: true with max{ht(Q), m(Q)} in place of ht(Q), m(Q) the Markov invariant of the totally proper wiggle class. Checked there for all connected quivers of height <=3 and for 2000 random mutation-acyclic ones of heights 6 to 60. True if the class contains an acyclic quiver with at least two arrows between every pair of vertices.",
+   "why": "Our tests found no counterexample. (a) Exhaustive minimax search (quiv.cpp): no quiver of height <=7 that reaches an acyclic one inside height <=8 needs to exceed its own height; one whose only route passes above 8 would be missed. (b) 159205 random non-acyclic mutation-acyclic quivers of height <=3000, biased to small and zero multiplicities (qrand.cpp): each reached an acyclic quiver within its own height, visiting at most 1472 states. So look for a proof: adapt the paper's local rerouting of excursions at level T+1 when T<m(Q). The remaining classes have an acyclic seed with some multiplicity 0 or 1, so a finite list of sign and small-entry patterns, treated like the decreasing mutations of Felikson-Tumarkin, is the first thing to try. A counterexample would be a finite certificate and easy in Lean, but looks unlikely.",
+   "status_check": "Read Section 5 of the paper; two web searches found no later work. Open Math Agents has merged Lean files named arxiv-2610.36179, .R1, .R1.H1 and R1.H2.R1 (Nov-Dec 2026, from the batch file); their titles call them reductions, I could not open them, and a grep of the local clone for the paper number gave no hit. Read those pull requests first. The GitHub lookup (cloud/prior.py and gh api search) was rate-limited for nearly all queries on this paper, so GitHub is NOT cleared: rerun it before starting. Zenodo, the Palomar registry and Semantic Scholar are blocked here. ",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.31785",
+   "label": "Conjecture 6.2; catalogue 2610.31785-07 (conj:ps_4X)",
+   "title": "Principal specializations of the t-chromatic symmetric function",
+   "url": "https://arxiv.org/abs/2610.31785",
+   "statement": "For a caterpillar T (a tree whose non-leaf vertices form a path) let ps_4(X_T)(q) = sum over proper colourings kappa: V(T)->{0,1,2,3} of q^(sum of kappa(v)). Conjecture: if T_1, T_2 are caterpillars with ps_4(X_{T_1}) = ps_4(X_{T_2}), then T_1 and T_2 are isomorphic.",
+   "known": "Verified by the authors for caterpillars with at most 25 vertices, and for 5 internal vertices with 30, 35, 40, 45, 50 vertices. False for ps_3 (12 vertices). The weaker Conjecture 6.1 keeps the variable t for the number of colours used. Loebl-Sereni: the full X_T distinguishes caterpillars.",
+   "why": "We extended the check: no two caterpillars on 26, 27 or 28 vertices (16.8 million at n=28) agree, by evaluation at one random q modulo 2^61-1 (cat4.cpp); distinct values prove the polynomials differ. So a proof is the target. ps_4 is a transfer-matrix product with leaf weights D_c=[4]_q - q^c, where D_0 = q D_3 = q(1+q+q^2), D_1 = 1+q^2+q^3, D_2 = 1+q+q^3 are pairwise coprime up to powers of q. Attack: reduce modulo powers of D_1, D_2 and 1+q+q^2, which kills colourings that put that colour on a spine vertex with many leaves, and read off the leaf numbers from the ends. We have no complete argument, hence the low score.",
+   "status_check": "Read Section 6 of the paper; one web search found no proof. trureturing issue 22840 (open on 2026-10-27 according to the batch file) targets the ps_4 caterpillar conjecture, and that project settled the paper's ps_3 questions; its local clone has blueprint files for ps_3 only, and the issue itself could not be opened. The GitHub lookup (cloud/prior.py and gh api search) was rate-limited for nearly all queries on this paper, so GitHub is NOT cleared: rerun it before starting. Zenodo, the Palomar registry and Semantic Scholar are blocked here. ",
+   "tractability": 2.5,
+   "interest": 4,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 catalogue statements from 11 papers read. Papers: read the relevant sections of 7 (2611.03879v2, 2610.36179, 2610.39021, 2610.36290, 2610.30975, 2306.08065, 2610.31785) plus the general-graphs section of 2402.12884; saw only keyword extracts of 2610.36620, 2610.01077 and 2612.11330. Statements from 2611.00572, 2611.01172, 2610.41977 and 2610.34772 were judged from the catalogue text alone. Dropped: 2611.00572-02 (batch file lists a merged GitHub proof, not opened), 2611.03879-05 and the other items of -06 (easy or settled). GitHub search was rate-limited almost throughout; Zenodo, Palomar and Semantic Scholar are blocked."
+}

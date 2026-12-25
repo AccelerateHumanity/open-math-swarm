@@ -192,8 +192,11 @@ lemma F_gt (b : Fin 3 → E3) (hb : Orthonormal ℝ b) : 3 < F b := by
   have h0 : ∀ i j, i ≠ j → inner ℝ (b i) (b j) = (0 : ℝ) := fun i j hij => hb.2 hij
   have hs : ∀ i, b i 0 ^ 2 + b i 1 ^ 2 + b i 2 ^ 2 = 1 := fun i => by
     have := h1 i; rw [inner3] at this; linarith
-  have hc := fun i => core (b i)
-  simp only [hs] at hc
+  have hc : ∀ i, 2 ≤ W (b i) * G (b i) ∧
+      (2 = W (b i) * G (b i) → LA (b i) ∨ LB (b i) ∨ LC (b i)) := fun i => by
+    have := core (b i)
+    rw [hs i, mul_one] at this
+    exact this
   have hge : ∀ i, 1 ≤ W (b i) * G (b i) / 2 := fun i => by linarith [(hc i).1]
   unfold F
   rw [Fin.sum_univ_three]
@@ -201,13 +204,21 @@ lemma F_gt (b : Fin 3 → E3) (hb : Orthonormal ℝ b) : 3 < F b := by
   have q0 := (hc 0).2 (by linarith [hge 0, hge 1, hge 2])
   have q1 := (hc 1).2 (by linarith [hge 0, hge 1, hge 2])
   have q2 := (hc 2).2 (by linarith [hge 0, hge 1, hge 2])
-  have r01 := pair _ _ (h1 0) (h1 1) (h0 0 1 (by decide)) q0 q1
-  have r02 := pair _ _ (h1 0) (h1 2) (h0 0 2 (by decide)) q0 q2
-  have r12 := pair _ _ (h1 1) (h1 2) (h0 1 2 (by decide)) q1 q2
-  have n0 := notBC _ (h1 0)
-  have n1 := notBC _ (h1 1)
-  have n2 := notBC _ (h1 2)
-  tauto
+  have r01 := pair (b 0) (b 1) (h1 0) (h1 1) (h0 0 1 (by decide)) q0 q1
+  have r02 := pair (b 0) (b 2) (h1 0) (h1 2) (h0 0 2 (by decide)) q0 q2
+  have r12 := pair (b 1) (b 2) (h1 1) (h1 2) (h0 1 2 (by decide)) q1 q2
+  have n0 := notBC (b 0) (h1 0)
+  have n1 := notBC (b 1) (h1 1)
+  have n2 := notBC (b 2) (h1 2)
+  rcases r01 with ⟨a, a'⟩ | ⟨a, a'⟩ <;> rcases r12 with ⟨d, d'⟩ | ⟨d, d'⟩ <;>
+    rcases r02 with ⟨e, e'⟩ | ⟨e, e'⟩ <;>
+    first
+    | exact n1 d a'
+    | exact n1 a' d
+    | exact n2 e' d'
+    | exact n2 d' e'
+    | exact n0 a e
+    | exact n0 e a
 
 lemma F_cont : Continuous F := by
   unfold F W G
@@ -221,7 +232,7 @@ lemma exists_bound : ∃ μ : ℝ, 3 < μ ∧ ∀ b : Fin 3 → E3, Orthonormal 
     · have : {b : Fin 3 → E3 | Orthonormal ℝ b} =
           ⋂ i, ⋂ j, {b | inner ℝ (b i) (b j) = if i = j then (1 : ℝ) else 0} := by
         ext b
-        simp only [Set.mem_setOf_eq, Set.mem_iInter, orthonormal_iff_ite]
+        simp only [Set.mem_ofPred_eq, Set.mem_iInter, orthonormal_iff_ite]
       rw [this]
       refine isClosed_iInter fun i => isClosed_iInter fun j => ?_
       exact isClosed_eq (by fun_prop) continuous_const
@@ -328,8 +339,14 @@ lemma T_bounds {v : E3} (h : v ∈ T) : |v 0| ≤ 2 ∧ |v 1| ≤ 2 ∧ |v 2| �
 
 lemma T_compact : IsCompact T := by
   refine IsCompact.of_isClosed_subset (isCompact_closedBall (0 : E3) 3) ?_ ?_
-  · refine IsClosed.inter ?_ (IsClosed.inter ?_ (IsClosed.inter ?_ ?_)) <;>
-      exact isClosed_le continuous_const (by fun_prop)
+  · exact (isClosed_le (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 1 - v 2)
+        continuous_const (by fun_prop)).inter
+      ((isClosed_le (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 1 - 2 * v 2)
+        continuous_const (by fun_prop)).inter
+      ((isClosed_le (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 0 - 2 * v 1 + 2 * v 2)
+        continuous_const (by fun_prop)).inter
+      (isClosed_le (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => 1 - v 0 + v 2)
+        continuous_const (by fun_prop))))
   · intro v hv
     obtain ⟨h0, h1, h2⟩ := T_bounds hv
     rw [mem_closedBall_zero_iff, EuclideanSpace.norm_eq, Fin.sum_univ_three]
@@ -344,9 +361,15 @@ lemma T_interior : (interior T).Nonempty := by
       0 < 1 - v 0 + v 2}, ?_, ?_, ?_⟩⟩
   · rintro v ⟨a, b, c, d⟩
     exact ⟨a.le, b.le, c.le, d.le⟩
-  · refine IsOpen.inter ?_ (IsOpen.inter ?_ (IsOpen.inter ?_ ?_)) <;>
-      exact isOpen_lt continuous_const (by fun_prop)
-  · simp only [Set.mem_setOf_eq]; norm_num
+  · exact (isOpen_lt (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 1 - v 2)
+        continuous_const (by fun_prop)).inter
+      ((isOpen_lt (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 1 - 2 * v 2)
+        continuous_const (by fun_prop)).inter
+      ((isOpen_lt (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => v 0 - 2 * v 1 + 2 * v 2)
+        continuous_const (by fun_prop)).inter
+      (isOpen_lt (f := fun _ : E3 => (0 : ℝ)) (g := fun v : E3 => 1 - v 0 + v 2)
+        continuous_const (by fun_prop))))
+  · simp only [Set.mem_ofPred_eq]; norm_num
 
 lemma ratios_nonempty : (ratios T).Nonempty := by
   refine ⟨200, by norm_num, _, !₂[3/4, 1/4, 0],
@@ -356,7 +379,8 @@ lemma ratios_nonempty : (ratios T).Nonempty := by
     have h0 := abs_le.1 (hv 0)
     have h1 := abs_le.1 (hv 1)
     have h2 := abs_le.1 (hv 2)
-    simp [EuclideanSpace.basisFun_apply] at h0 h1 h2
+    simp only [EuclideanSpace.basisFun_apply, inner3] at h0 h1 h2
+    simp at h0 h1 h2
     rw [memT_iff]
     refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2]
   · intro v hv
@@ -364,8 +388,8 @@ lemma ratios_nonempty : (ratios T).Nonempty := by
     rw [abs_le] at h0 h1 h2
     refine ⟨AffineMap.homothety !₂[3/4, 1/4, 0] (1/200 : ℝ) v, ?_, ?_⟩
     · intro i
-      fin_cases i <;> simp [AffineMap.homothety_apply, EuclideanSpace.basisFun_apply] <;>
-        rw [abs_le] <;> constructor <;> linarith
+      simp only [EuclideanSpace.basisFun_apply, inner3, AffineMap.homothety_apply]
+      fin_cases i <;> simp <;> rw [← le_div_iff₀' (by norm_num), abs_le] <;> constructor <;> linarith
     · simp [AffineMap.homothety_apply, smul_smul]
 
 /-- The answer to Problem 29 is negative, already for a tetrahedron in dimension 3. -/
