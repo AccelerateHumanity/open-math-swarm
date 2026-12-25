@@ -220,7 +220,7 @@ theorem numPre_le {n : ℕ} (C : List (Fin n) → Prop) [DecidablePred C]
     have hτ' : SC C (word τ) = q ++ [a] := by rw [← hπ]; exact hτ
     have hlen : (word τ).length = n := by simp [word]
     have hnd : (word τ).Nodup := List.nodup_ofFn.mpr τ.injective
-    rw [List.coe_toFinset, Set.mem_setOf_eq]
+    rw [List.coe_toFinset, Set.mem_ofPred_eq]
     generalize word τ = w at hτ' hlen hnd
     cases w with
     | nil => simp [SC, run] at hτ'
@@ -239,9 +239,7 @@ theorem numPre_le {n : ℕ} (C : List (Fin n) → Prop) [DecidablePred C]
 
 theorem not_contains_pair {n : ℕ} (x b : Fin n) : ¬ Contains123 [x, b] := by
   rw [← quick_contains]
-  have := x.isLt
   simp [quick]
-  omega
 
 '''
 def lst(name,doc,n,k): return f"/-- {doc} -/\ndef {name} : List (List (Fin {n})) :=\n  {P(k)}\n\n"

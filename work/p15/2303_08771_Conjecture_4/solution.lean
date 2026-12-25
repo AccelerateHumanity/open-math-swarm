@@ -110,11 +110,10 @@ lemma mem_colourClass {V : Type} (G : SimpleGraph V) {k : ℕ} (c : G.edgeSet �
 
 /-- Key counting argument: the union of two edge-disjoint spanning trees on at least two
 vertices has no strongly woody colouring with two colours. -/
-lemma no_two_colouring {V : Type} [Fintype V] [Nontrivial V] (P T : SimpleGraph V)
-    (hP : P.IsTree) (hT : T.IsTree) (hd : Disjoint P.edgeSet T.edgeSet)
-    (c : (P ⊔ T).edgeSet → Fin 2) (hc : IsStronglyWoody (P ⊔ T) c) : False := by
+lemma no_two_colouring {V : Type} [Fintype V] [Nontrivial V] (P T G : SimpleGraph V)
+    (hG : G = P ⊔ T) (hP : P.IsTree) (hT : T.IsTree) (hd : Disjoint P.edgeSet T.edgeSet)
+    (c : G.edgeSet → Fin 2) (hc : IsStronglyWoody G c) : False := by
   classical
-  set G := P ⊔ T with hG
   have hac : ∀ i, (colourClass G c i).IsAcyclic := by
     intro i v p hp
     have hall : ∀ e ∈ p.edges, e ∈ G.edgeSet := fun e he =>
@@ -124,7 +123,7 @@ lemma no_two_colouring {V : Type} [Fintype V] [Nontrivial V] (P T : SimpleGraph 
     obtain ⟨e, he⟩ : ∃ e, e ∈ p.edges := by
       apply List.exists_mem_of_length_pos
       rw [Walk.length_edges]; omega
-    refine hc v _ hp' e (by simpa using he) ⟨i, fun f hf _ => ?_⟩
+    refine hc v _ hp' e (by rw [Walk.edges_transfer]; exact he) ⟨i, fun f hf _ => ?_⟩
     rw [Walk.edges_transfer] at hf
     exact ((mem_colourClass G c i f.1).1 (p.edges_subset_edgeSet hf)).2
   have hun : G.edgeSet = (colourClass G c 0).edgeSet ∪ (colourClass G c 1).edgeSet := by
@@ -454,6 +453,7 @@ lemma exists_trees (L : ℕ) (hL : 2 ≤ L) :
       intro x hx
       rw [ho] at hx
       by_contra h
+      have h0 := Nat.zero_le (x.1 / L)
       have : M * 1 ≤ M * (x.1 % L) := Nat.mul_le_mul_left _ (by omega)
       omega
     obtain ⟨a, ha⟩ := Nat.dvd_of_mod_eq_zero (hmod u hu)
@@ -487,6 +487,6 @@ theorem solution : ¬ Statement := by
     exact_mod_cast (by omega : g ≤ w.length)
   have hz := hg _ (P ⊔ T) harb hgirth
   obtain ⟨c, hc⟩ := exists_stronglyWoody (P ⊔ T) (hz.le.trans harb)
-  exact no_two_colouring P T hP hT hd c hc
+  exact no_two_colouring P T _ rfl hP hT hd c hc
 
 end Swarm

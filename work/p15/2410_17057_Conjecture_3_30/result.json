@@ -1,0 +1,18 @@
+{
+ "statement": "For n >= 1, |Sort_n(SC_231)| = S_{n-1} (large Schroeder numbers 1,2,6,22,90,...), where 231 has its letters 2,3 underlined (adjacent) and Sort_n(SC) is the set of t in S_n with s(SC(t)) = identity, s = West's stack-sorting map.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True. Inserting a new last letter gives a generating tree with labels (g_r,...,g_0) -> (1+g_r) and (g_i+1-j, j, g_{i-1},...,g_0) for 1<=j<=g_i, root (1). An explicit two-variable series solves the recursion and gives S = 1 + zS + zS^2. Fully formalized in Lean. Novelty check incomplete: GitHub was rate-limited; Zenodo, Palomar and Semantic Scholar were blocked.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2410_17057_Conjecture_3_30_fd0d42ad",
+ "lean_path": "work/p15/2410_17057_Conjecture_3_30/solution.lean",
+ "writeup_path": "work/p15/2410_17057_Conjecture_3_30/writeup.md",
+ "references": [
+  "arXiv:2410.17057",
+  "arXiv:2008.12297",
+  "OEIS A006318"
+ ],
+ "next_step": "Redo the GitHub/Zenodo/Palomar prior-art search and check whether a journal version of the paper settles the conjecture."
+}

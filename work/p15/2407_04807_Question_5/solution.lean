@@ -49,7 +49,7 @@ noncomputable def dualDP {V : Type} (G : SimpleGraph V) (m : ℕ) : ℕ :=
     K.IsFold m ∧ K.IsFull m ∧ k = K.numColorings}
 
 /-- Question 5 of J. A. Mudrock and G. Sharbel, "On Polynomial Representations of Dual DP Color
-Functions" (arXiv:2407.04807), answered affirmatively: for each `n ≥ 4` there is no `N` and no
+Functions" (arXiv:2407.04807), in the affirmative: for each `n ≥ 4` there is no `N` and no
 polynomial `p` such that `P*_DP(K_n, m) = p(m)` whenever `m ≥ N`. -/
 def Statement : Prop :=
   ∀ n : ℕ, 4 ≤ n → ¬ ∃ (N : ℕ) (p : Polynomial ℝ),
@@ -1006,11 +1006,10 @@ lemma strict_normal (s : V → V → Equiv.Perm C) (hs : ∀ i j, s j i = (s i j
       - (if A = tri a b c then ((P * (T * m * m) : ℕ) : ℤ) else 0)
       - (if A = qd e f g h then ((P * (D * m) : ℕ) : ℤ) else 0) := by
     intro A hA
-    have hnn : (0 : ℤ) ≤ (P * (T * m + n * r) : ℕ) := by positivity
+    have hnn : (0 : ℤ) ≤ (P * (T * m + n * r) : ℕ) := Int.natCast_nonneg _
     by_cases h1 : A = tri a b c
     · have h2 : A ≠ qd e f g h := by rw [h1]; exact hne
-      simp only [h1, hne, ite_true, ite_false]
-      rw [Dl_tri s hs a b c hab hbc hca]
+      rw [ite_eq_left h1, ite_eq_right h2, h1, sub_zero, Dl_tri s hs a b c hab hbc hca]
       have h3 : m ^ (n - 3) = P * m := by rw [hP, ← pow_succ]; congr 1; omega
       rw [← hmdef, ← hndef, h3, ← hTdef]
       push_cast at hnn ⊢

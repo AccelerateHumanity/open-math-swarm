@@ -12,4 +12,4 @@
 - `cloud/prior.py` changed locally at 08:03 UTC (not committed): GraphQL search is refused here, and its fallback used up GitHub's
   limit of 30 searches a minute, so several early lookups came back empty with an error. Now it skips GraphQL and waits
   4.5 seconds between searches. Lookups for settled conjectures are repeated at the end.
-- `cloud/leancheck.py --probe` changed locally at 08:08 UTC (not committed): one probe grew to 13 GB and was killed for lack of memory together with two others; probes now stop at 6 GB of Lean heap.
+- `cloud/leancheck.py --probe` changed locally (not committed): one probe grew to 13 GB and was killed for lack of memory together with two others. A first fix (`lean -M 6000`, about 08:07 to 08:11 UTC) was wrong and made every probe fail, because Lean counts the mapped Mathlib files; submissions were not affected. Now a probe is stopped when its private memory passes 8 GB; tested with a normal and an oversized file.

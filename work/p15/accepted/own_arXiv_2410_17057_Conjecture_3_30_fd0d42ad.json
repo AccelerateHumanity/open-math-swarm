@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2410_17057_Conjecture_3_30_fd0d42ad",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2410.17057, Conjecture 3.30"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2410_17057_Conjecture_3_30_fd0d42ad (7.3s)\nwarning: Swarm/Cown_arXiv_2410_17057_Conjecture_3_30_fd0d42ad.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2410_17057_Conjecture_3_30_fd0d42ad:irArts\nwarning: Swarm/Cown_arXiv_2410_17057_Conjecture_3_30_fd0d42ad.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Eq (Nat.card (Swarm.SortClass n).Elem) (instHSub.hSub n 1).largeSchroder\",\"Swarm.SortClass : (n : Nat) → Set (Equiv.Perm (Fin n)) := fun n =>\\n  {\\n    Mem := fun π =>\\n      Eq (Swarm.stackSort Swarm.Contains21 (Swarm.stackSort Swarm.ContainsVinc231 (Swarm.word π))) (List.range' 1 n) }\",\"Swarm.stackSort : (List Nat → Prop) → List Nat → List Nat := fun bad t =>\\n  instHAppendOfAppend.hAppend (List.foldl (Swarm.step bad) { fst := List.nil, snd := List.nil } t).fst\\n    (List.foldl (Swarm.step bad) { fst := List.nil, snd := List.nil } t).snd\",\"Swarm.step : (List Nat → Prop) → Prod (List Nat) (List Nat) → Nat → Prod (List Nat) (List Nat) := fun bad st x =>\\n  { fst := instHAppendOfAppend.hAppend st.fst (Swarm.pops bad x st.snd).fst,\\n    snd := List.cons x (Swarm.pops bad x st.snd).snd }\",\"Swarm.pops : (List Nat → Prop) → Nat → List Nat → Prod (List Nat) (List Nat) := fun bad x x_1 => List.brecOn x_1 (Swarm.pops._f bad x)\",\"Swarm.pops._f : (List Nat → Prop) → Nat → (x : List Nat) → List.below x → Prod (List Nat) (List Nat) := fun bad x x_1 f =>\\n  Swarm.pops.match_1 (fun x => List.below x → Prod (List Nat) (List Nat)) x_1\\n    (fun _ x => { fst := List.nil, snd := List.nil })\\n    (fun y s x_2 =>\\n      ite (bad (List.cons x (List.cons y s))) { fst := List.cons y x_2.1.fst, snd := x_2.1.snd }\\n        { fst := List.nil, snd := List.cons y s })\\n    f\",\"Swarm.pops.match_1 : (motive : List Nat → Sort u_1) →\\n  (x : List Nat) → (Unit → motive List.nil) → ((y : Nat) → (s : List Nat) → motive (List.cons y s)) → motive x := fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail\",\"Swarm.Contains21 : List Nat → Prop := fun w => Exists fun a => Exists fun b => And ((List.cons a (List.cons b List.nil)).Sublist w) (instLTNat.lt b a)\",\"Swarm.ContainsVinc231 : List Nat → Prop := fun w =>\\n  Exists fun u =>\\n    Exists fun v =>\\n      Exists fun a =>\\n        Exists fun b =>\\n          Exists fun c =>\\n            And (Eq w (instHAppendOfAppend.hAppend u (List.cons a (List.cons b v))))\\n              (And (List.instMembership.mem v c) (And (instLTNat.lt c a) (instLTNat.lt a b)))\",\"Swarm.word : {n : Nat} → Equiv.Perm (Fin n) → List Nat := fun {n} π => List.ofFn fun i => instHAdd.hAdd (EquivLike.toFunLike.coe π i).val 1\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Eq (Nat.card (Swarm.SortClass n).Elem) (instHSub.hSub n 1).largeSchroder",
+   "Swarm.SortClass : (n : Nat) → Set (Equiv.Perm (Fin n)) := fun n =>\n  {\n    Mem := fun π =>\n      Eq (Swarm.stackSort Swarm.Contains21 (Swarm.stackSort Swarm.ContainsVinc231 (Swarm.word π))) (List.range' 1 n) }",
+   "Swarm.stackSort : (List Nat → Prop) → List Nat → List Nat := fun bad t =>\n  instHAppendOfAppend.hAppend (List.foldl (Swarm.step bad) { fst := List.nil, snd := List.nil } t).fst\n    (List.foldl (Swarm.step bad) { fst := List.nil, snd := List.nil } t).snd",
+   "Swarm.step : (List Nat → Prop) → Prod (List Nat) (List Nat) → Nat → Prod (List Nat) (List Nat) := fun bad st x =>\n  { fst := instHAppendOfAppend.hAppend st.fst (Swarm.pops bad x st.snd).fst,\n    snd := List.cons x (Swarm.pops bad x st.snd).snd }",
+   "Swarm.pops : (List Nat → Prop) → Nat → List Nat → Prod (List Nat) (List Nat) := fun bad x x_1 => List.brecOn x_1 (Swarm.pops._f bad x)",
+   "Swarm.pops._f : (List Nat → Prop) → Nat → (x : List Nat) → List.below x → Prod (List Nat) (List Nat) := fun bad x x_1 f =>\n  Swarm.pops.match_1 (fun x => List.below x → Prod (List Nat) (List Nat)) x_1\n    (fun _ x => { fst := List.nil, snd := List.nil })\n    (fun y s x_2 =>\n      ite (bad (List.cons x (List.cons y s))) { fst := List.cons y x_2.1.fst, snd := x_2.1.snd }\n        { fst := List.nil, snd := List.cons y s })\n    f",
+   "Swarm.pops.match_1 : (motive : List Nat → Sort u_1) →\n  (x : List Nat) → (Unit → motive List.nil) → ((y : Nat) → (s : List Nat) → motive (List.cons y s)) → motive x := fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail",
+   "Swarm.Contains21 : List Nat → Prop := fun w => Exists fun a => Exists fun b => And ((List.cons a (List.cons b List.nil)).Sublist w) (instLTNat.lt b a)",
+   "Swarm.ContainsVinc231 : List Nat → Prop := fun w =>\n  Exists fun u =>\n    Exists fun v =>\n      Exists fun a =>\n        Exists fun b =>\n          Exists fun c =>\n            And (Eq w (instHAppendOfAppend.hAppend u (List.cons a (List.cons b v))))\n              (And (List.instMembership.mem v c) (And (instLTNat.lt c a) (instLTNat.lt a b)))",
+   "Swarm.word : {n : Nat} → Equiv.Perm (Fin n) → List Nat := fun {n} π => List.ofFn fun i => instHAdd.hAdd (EquivLike.toFunLike.coe π i).val 1"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

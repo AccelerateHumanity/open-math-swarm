@@ -80,7 +80,7 @@ continues" (arXiv:2303.08664), Problem 2: show that `Q^ω_W ⊆ Q_G` cannot be d
 axioms of Boolean contact algebras with the interpolation axiom, i.e. it fails in some atomless
 algebra with (IA); similarly, show that it fails in some atomless algebra with (C6).
 Below, the first half is refuted and the second half is proved. -/
-def Statement.{v} : Prop := FirstHalf.{v} ∧ SecondHalf.{v}
+def Statement : Prop := FirstHalf.{u} ∧ SecondHalf.{u}
 
 section basic
 variable {B : Type*} [BooleanAlgebra B] {C : B → B → Prop}

@@ -1,0 +1,18 @@
+{
+ "statement": "For every nonempty closed Z in omega_1 (order topology) and every Vietoris continuous selection g for F(Z), there is a continuous selection f for F(omega_1) with f(S)=g(S) for all S in F(Z). (Question 24 of arXiv:2310.19085, answered yes.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Yes, for omega_1 and for every well-ordered space with the order topology. Let z0=min Z, r(x)=min{z in Z: z>=x} if it exists, else z0. For y<z in Z, r(x) in (y,z] iff x in (y,z]. Hence r is a continuous retraction onto Z taking closed sets to closed sets; its fibre over a limit point z of Z is {z}, and all other fibres are clopen. So R(S)=r(S) is continuous F(X)->F(Z). Put f(S)=min(S meet r^{-1}(g(r(S)))). If g(r(S)) is not a limit point of Z, f is locally the minimum on a clopen set, which is continuous; if it is a limit point z, then for T near S r(f(T)) lies in (y,z], so f(T) does too. f extends g since r fixes Z pointwise. The general theorem and the omega_1 statement are checked in Lean. Hand-checked remark, not in Lean: the same formula on sets of at most two points answers Question 18 of the paper (weak selections, X=omega_1 or omega_1+1) affirmatively. Prior art: web searches (extracts only) and a text search of two later Gutev papers found no answer; GitHub searches were mostly rate limited (one query succeeded, no hit whose title concerns this question; hits not opened); Zenodo, Semantic Scholar and the Palomar registry were unreachable, and the journal version was not opened. No numerical experiments were run.",
+ "references": [
+  "V. Gutev, Extension of Hyperspace Selections, arXiv:2310.19085v2, Question 24",
+  "V. Gutev, Butterfly Points and Hyperspace Selections, arXiv:2401.14384",
+  "V. Gutev, Ordinal Decompositions and Extreme Selections, arXiv:2504.18660"
+ ],
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_24/writeup.md",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2310_19085_Question_24_75ab2f34",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2310_19085_Question_24/solution.lean",
+ "next_step": "Repeat the GitHub prior-art search when the rate limit clears; optionally formalize the Question 18 remark."
+}

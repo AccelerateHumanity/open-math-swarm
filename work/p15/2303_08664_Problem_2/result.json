@@ -1,0 +1,17 @@
+{
+ "statement": "Problem 2 of arXiv:2303.08664: (first half) some atomless Boolean contact algebra with the interpolation axiom (IA) violates Q^omega_W subset of Q_G; (second half) some atomless Boolean contact algebra with the coherence axiom (C6) violates Q^omega_W subset of Q_G.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "First half false: BCA+(IA) alone proves Q^omega_W subset of Q_G, so (C6) is superfluous in the paper's Theorem 5.3. If (r3) fails for u,v with u<<-v, interpolate u<<...<<u_1<<u_0=-v; the products u_i x_i are nonzero, form a <<-chain, and have no nonzero lower bound because they lie below x_i, so A covers an abstractive set that does not cover A. Second half true: functions from omega x {0,1,2} to an atomless algebra, eventually 0 or 1 on each column, with contact = supports contain equal or king-adjacent cells; the tails form a W-representative of coinitiality omega, but columns 0 and 2 overlap all tails and are not in contact. Extra: the 'That is' sentence of the problem omits the superscript omega; read literally, without countability, such an algebra with (IA) does exist (functions on [0,omega_1) x [0,1], contact by closures in [0,omega_1] x [0,1]); replacing [0,omega_1] by the closed long ray gives (C6) too. So (GIA) in Theorem 6.3 cannot be weakened to (IA). Lean checks not-(first and second half), and as separate theorems the refutation of the first half, the second half, and the uncountable (IA) example; the long-ray (C6) variant is only on paper (its coherence lemma for connected L is in Lean). Not searched: Zenodo, Semantic Scholar, Palomar (blocked); GitHub searches were rate limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2303_08664_Problem_2_5d1d8c89",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p15/2303_08664_Problem_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p15/2303_08664_Problem_2/writeup.md",
+ "references": [
+  "arXiv:2303.08664v2 (read)",
+  "Biacino and Gerla, Notre Dame J. Formal Logic 37 (1996) 431-439 (cited through the paper, not read)"
+ ],
+ "next_step": "Repeat the GitHub prior-art search when the rate limit clears. Tell the operator that cloud/leancheck.py was changed by another process at 08:06 to run probes with lean -M 6000, which makes every probe with 'import Mathlib' fail with a memory exception (submission still works)."
+}
