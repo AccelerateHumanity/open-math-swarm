@@ -24,3 +24,8 @@
 
 - Eight agents really run at once: the Workflow tool's cap for this machine. Memory (about 1 GB in use) and the CPUs
   (load about 4 on 4 CPUs) are not the limit in this slice.
+
+## Outcome
+
+- The workflow ran 51 agents in 53 minutes (from 07:52 to 08:45 UTC), none failed; every problem file has a result
+  in `items/`. Peak load about 5 on 4 CPUs; memory was never short after the checker change above.
