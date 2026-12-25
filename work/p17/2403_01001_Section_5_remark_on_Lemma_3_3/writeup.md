@@ -10,6 +10,8 @@ Lemma 3.3 of the paper is this bound when no component is an isolated vertex.
 
 **Verdict.** False, already for graphs. The smallest graph counterexample is H = P_4 + K_1, with b(H) = 3 and bound 2. There are counterexamples for every number k >= 2 of components.
 
+**Priority.** The counterexample P_4 + K_1 is not new here. It was already recorded, with the same argument, in the public repository FlareZ123/sniper (file cited below, dated 2026-12-05). In our project it was found in a preliminary screening of the paper and checked here before that file was found. This note adds a Lean proof, counterexamples for every k, and the corrected bound with + 2; we did not find these three in the files we searched there, but did not check the whole repository.
+
 **Conventions (from the paper).** F_0 is empty. In round r a vertex v catches fire if some non-singleton edge containing v has all its other vertices in F_{r-1}; simultaneously the arsonist burns one source outside F_{r-1}. F_r is the set on fire after round r, and b(H) is the least r for which F_r can be all of V(H). On graphs this is ordinary graph burning.
 
 ## The counterexample
@@ -50,8 +52,11 @@ and H_t shows that this is attained for every k >= 2. This short consequence rel
 
 ## Prior art and limits of the search
 
-Web searches for the paper, its authors and the content found no earlier resolution. The later papers arXiv:2602.13149 and arXiv:2608.25627 were text-searched for "isolated" and "disconnected", without a relevant hit. Zenodo, Semantic Scholar, the Palomar registry and the related Memorial University thesis (research.library.mun.ca/16214) could not be opened, and the GitHub issue search was refused because of rate limits. The counterexample is very small, so it may have been noticed elsewhere.
+- Settled in: github.com/FlareZ123/sniper, `problems/hypergraph-burning-density-and-sources/im-results/density-and-optimal-source-counterexamples-agent29.md`, paragraph "One isolated vertex" (Agent 29, dated 2026-12-05), read at commit 45f5eec7cb99ce77184f13448005e822bca3db9c. It is repeated in that folder's README and in a review file there. The authors call the example elementary and do not count it as a new solution.
+- Web searches for the paper, its authors and the content found no other resolution. The later papers arXiv:2602.13149 and arXiv:2608.25627 were text-searched for "isolated" and "disconnected", without a relevant hit.
+- Not opened: Zenodo, Semantic Scholar, the Palomar registry, the related Memorial University thesis, and the journal version of the paper (Ars Math. Contemp. 26 (2026) P3.07, as cited in the repository above), whose text may differ from arXiv v2. The GitHub issue search was only partly available because of rate limits.
 
 ## References
 
 1. A. C. Burgess, C. W. Jones, D. A. Pike, Extending Graph Burning to Hypergraphs, arXiv:2403.01001v2.
+2. FlareZ123/sniper, GitHub repository, file and commit as above.

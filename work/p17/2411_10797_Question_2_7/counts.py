@@ -21,3 +21,18 @@ for A in product(range(4),repeat=9):
 o=Counter()
 for (t,s,k),v in sorted(C.items()): print(t,s,"order",k,v); o[k]+=v
 print({k:v//3 for k,v in o.items()}, sum(o.values()))
+# A8 by direct enumeration, and the domination check
+from itertools import permutations
+from math import gcd
+a8=Counter()
+for p in permutations(range(8)):
+    seen=[0]*8;l=1;ev=0
+    for x in range(8):
+        n=0
+        while not seen[x]: seen[x]=1;x=p[x];n+=1
+        if n: l=l*n//gcd(l,n);ev+=n-1
+    if ev%2==0:a8[l]+=1
+psl={k:v//3 for k,v in o.items()}
+print(sorted(a8.items()),sum(a8.values()))
+A=sorted(a8.elements());P=sorted(Counter(psl).elements())
+print("os(A8) dominates os(PSL(3,4)):",len(A)==len(P)==20160 and all(x>=y for x,y in zip(A,P)),"different:",A!=P)

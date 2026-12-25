@@ -1,0 +1,17 @@
+{
+ "statement": "Printed: let T be in E(H) (H separable Hilbert, T bounded, some orbit {T^k phi}_{k>=0} a frame for H). Then H is a direct sum of Hilbert spaces H_n, n in N, with (i) T H_n contained in H_n and (ii) for every n some phi_n in H_n with {T^k phi_n} a frame for H_n. The paper does not say whether H_n may be zero. The Lean Statement adds two things to the text: H is infinite-dimensional, and at least two H_n are nonzero.",
+ "verdict": "ill_posed",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "As printed, with zero summands allowed, the conjecture is trivially true (H_0=H, the others 0). If at least two summands must be nonzero (implied by 'all nonzero'), it is false, also in infinite dimension: the unilateral shift S on l^2(N) is in E(H) (the orbit of e_0 is an orthonormal basis) but is indecomposable. Proof: let H=M+N, M and N invariant, M∩N=0. (1) If all x in M have x_0=0, then x=Sy, y=m+p, Sp=x-Sm in M∩N=0, so p=0 and y in M; by induction all coordinates vanish and M=0. (2) If M,N are nonzero, take x in M, y in N with x_0,y_0 nonzero; y_0 x-x_0 y=S(m+p) gives y_0 x-Sm=x_0 y+Sp in M∩N=0, so y_0 x=Sm and y_0 x_0=0, a contradiction. For a Hilbert sum use M=H_i and N=its orthogonal complement, which is S-invariant. Both the trivial truth and the failure of the nonzero reading are proved in the accepted Lean file. The Lean disproof is of the reading with the added clause, not of the literal text, and its docstring says so. The indecomposability of the shift is classical; no novelty is claimed. No earlier answer to the conjecture was found; Zenodo, the Palomar registry and Semantic Scholar could not be searched.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2301_06183_Closing_Conjecture_re_ace02f33",
+ "lean_path": "work/p17/2301_06183_Closing_Conjecture_unnumbered_end_of_the_paper/solution.lean",
+ "writeup_path": "work/p17/2301_06183_Closing_Conjecture_unnumbered_end_of_the_paper/writeup.md",
+ "references": [
+  "arXiv:2301.06183 (read in full)",
+  "A. Beurling, On two problems concerning linear transformations in Hilbert space, Acta Math. 81 (1949) (from memory, used only for a remark)"
+ ],
+ "next_step": "If published, present it as ill-posed, with the non-degenerate reading refuted; do not present it as a disproof of the printed text. Optionally ask the authors which reading they meant."
+}

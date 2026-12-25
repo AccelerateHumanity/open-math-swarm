@@ -1,0 +1,19 @@
+{
+ "statement": "Given an optimal burning sequence S=(x_1,...,x_{b(H)}) of a finite hypergraph H (sequences valid: x_r not on fire at the end of round r-1), there always exists a subset of {x_1,...,x_{b(H)}} that is a minimum lazy burning set of H.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. Counterexample (Lean-checked), connected, simple, 3-uniform: V={0,...,5}, E={123,024,034,015}. S=(1,5,2,3) is valid and burns all in 4 rounds; b>=4 since |F_2|<=2 and no pair lies in more than 2 edges, so |F_3|<=5. {0,2} is lazy burning (4,3,1,5 burn in turn) and b_L=2, but every 2-subset of {1,2,3,5} gets stuck. By-hand Theorem 2 (not in Lean, brute-force checked for k=2,3,4): for each k>=2 a connected simple H_k has b_L=1, b=k+1 and an optimal S whose lazy burning subsets all have size >=k=b-1, the largest gap possible without isolated vertices. Exhaustive search: no counterexample among simple hypergraphs on <=4 vertices, none connected linear 3-uniform on 5 to 8 vertices. Not settled: whether SOME optimal sequence always contains a minimum lazy burning set. Prior art: nothing found by web and GitHub search or in later papers 2412.04389, 2408.06283, 2608.25627; Semantic Scholar, Zenodo, Palomar unreachable, thesis (Memorial University 16214) seen only in search extracts.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2403_01001_Section_5_open_question_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2403_01001_Section_5_open_question_1/writeup.md",
+ "next_step": "Optional: formalize Theorem 2 in Lean; check the thesis for an earlier answer; decide the version with some optimal sequence, and the linear uniform case.",
+ "references": [
+  "arXiv:2403.01001v2",
+  "arXiv:2412.04389",
+  "arXiv:2408.06283",
+  "arXiv:2608.25627"
+ ]
+}

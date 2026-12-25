@@ -1,0 +1,17 @@
+{
+ "statement": "Question 2.7 of arXiv:2411.10797: if n is a positive integer and G is a simple group of order n, then os(G) is a minimal element of the poset of order sequences of all groups of order n under domination.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is no: for n=20160, os(A8) properly dominates os(PSL(3,4)). Numbers of elements of order <=k for k=1,...,7,15 are 1,316,1548,5328,6672,11712,17472,20160 in A8 and 1,316,2556,6336,14400,14400,20160,20160 in PSL(3,4). The domination itself is not new: Cameron and Dey (arXiv:2310.06516, after Question 8.5) record it from the ATLAS; new here are the observation that it answers Question 2.7, a self-contained count and a Lean proof accepted by the checker. The write-up also proves by hand (not in Lean) that os(PSL(3,4)) is minimal, so the weaker reading 'some simple group of order n is minimal' holds at n=20160 and stays open in general. Not searched: Zenodo, Palomar registry, citation lists, part of GitHub; the journal version could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2411_10797_Question_2_7_eea786de",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2411_10797_Question_2_7/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2411_10797_Question_2_7/writeup.md",
+ "next_step": "Compare the wording of Question 2.7 in the journal version (doi 10.1007/s10801-025-01451-1) and credit Cameron-Dey for the domination fact when publishing. Open: the case where G is the only simple group of its order.",
+ "references": [
+  "arXiv:2411.10797",
+  "arXiv:2310.06516"
+ ]
+}

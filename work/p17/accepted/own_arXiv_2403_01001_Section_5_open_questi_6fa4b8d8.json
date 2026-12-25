@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2403.01001, Section 5, open question 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8 (18s)\nwarning: Swarm/Cown_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8:irArts\nwarning: Swarm/Cown_arXiv_2403_01001_Section_5_open_questi_6fa4b8d8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V ι : Type) [Finite V] [Nonempty V] [Finite ι] (E : ι → Set V) (S : List V),\\n  Swarm.IsOptimalBurningSequence E S →\\n    Exists fun L =>\\n      And (Set.instLE.le L { Mem := fun v => List.instMembership.mem S v }) (Swarm.IsMinimumLazyBurningSet E L)\",\"Swarm.IsOptimalBurningSequence : {V ι : Type} → (ι → Set V) → List V → Prop := fun {V ι} E S =>\\n  And (Swarm.IsBurningSequence E S) (∀ (T : List V), Swarm.IsBurningSequence E T → instLENat.le S.length T.length)\",\"Swarm.IsBurningSequence : {V ι : Type} → (ι → Set V) → List V → Prop := fun {V ι} E S =>\\n  And\\n    (∀ (r : Nat) (h : instLTNat.lt r S.length),\\n      Not (Set.instMembership.mem (Swarm.fire E S r) (List.instGetElemNatLtLength.getElem S r h)))\\n    (Eq (Swarm.fire E S S.length) Set.univ)\",\"Swarm.fire : {V ι : Type} → (ι → Set V) → List V → Nat → Set V := fun {V ι} E S x => Nat.brecOn x (Swarm.fire._f E S)\",\"Swarm.fire._f : {V ι : Type} → (ι → Set V) → List V → (x : Nat) → Nat.below x → Set V := fun {V ι} E S x f =>\\n  Swarm.fire.match_1 (fun x => Nat.below x → Set V) x (fun _ x => Set.instEmptyCollection.emptyCollection)\\n    (fun r x =>\\n      Set.instMax.max (Set.instMax.max x.1 (Swarm.spread E x.1))\\n        { Mem := fun v => Eq (List.instGetElem?NatLtLength.getElem? S r) (Option.some v) })\\n    f\",\"Swarm.fire.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((r : Nat) → motive r.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n\",\"Swarm.spread : {V ι : Type} → (ι → Set V) → Set V → Set V := fun {V ι} E F =>\\n  {\\n    Mem := fun v =>\\n      Exists fun i =>\\n        And (Set.instMembership.mem (E i) v)\\n          (And (E i).Nontrivial (∀ (u : V), Set.instMembership.mem (E i) u → Ne u v → Set.instMembership.mem F u)) }\",\"Swarm.IsMinimumLazyBurningSet : {V ι : Type} → (ι → Set V) → Set V → Prop := fun {V ι} E L =>\\n  And (Swarm.IsLazyBurningSet E L) (∀ (L' : Set V), Swarm.IsLazyBurningSet E L' → instLENat.le L.ncard L'.ncard)\",\"Swarm.IsLazyBurningSet : {V ι : Type} → (ι → Set V) → Set V → Prop := fun {V ι} E L => Exists fun r => Eq (Swarm.lazyFire E L r) Set.univ\",\"Swarm.lazyFire : {V ι : Type} → (ι → Set V) → Set V → Nat → Set V := fun {V ι} E L x => Nat.brecOn x (Swarm.lazyFire._f E L)\",\"Swarm.lazyFire._f : {V ι : Type} → (ι → Set V) → Set V → (x : Nat) → Nat.below x → Set V := fun {V ι} E L x f =>\\n  Swarm.fire.match_1 (fun x => Nat.below x → Set V) x (fun _ x => L)\\n    (fun r x => Set.instMax.max x.1 (Swarm.spread E x.1)) f\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V ι : Type) [Finite V] [Nonempty V] [Finite ι] (E : ι → Set V) (S : List V),\n  Swarm.IsOptimalBurningSequence E S →\n    Exists fun L =>\n      And (Set.instLE.le L { Mem := fun v => List.instMembership.mem S v }) (Swarm.IsMinimumLazyBurningSet E L)",
+   "Swarm.IsOptimalBurningSequence : {V ι : Type} → (ι → Set V) → List V → Prop := fun {V ι} E S =>\n  And (Swarm.IsBurningSequence E S) (∀ (T : List V), Swarm.IsBurningSequence E T → instLENat.le S.length T.length)",
+   "Swarm.IsBurningSequence : {V ι : Type} → (ι → Set V) → List V → Prop := fun {V ι} E S =>\n  And\n    (∀ (r : Nat) (h : instLTNat.lt r S.length),\n      Not (Set.instMembership.mem (Swarm.fire E S r) (List.instGetElemNatLtLength.getElem S r h)))\n    (Eq (Swarm.fire E S S.length) Set.univ)",
+   "Swarm.fire : {V ι : Type} → (ι → Set V) → List V → Nat → Set V := fun {V ι} E S x => Nat.brecOn x (Swarm.fire._f E S)",
+   "Swarm.fire._f : {V ι : Type} → (ι → Set V) → List V → (x : Nat) → Nat.below x → Set V := fun {V ι} E S x f =>\n  Swarm.fire.match_1 (fun x => Nat.below x → Set V) x (fun _ x => Set.instEmptyCollection.emptyCollection)\n    (fun r x =>\n      Set.instMax.max (Set.instMax.max x.1 (Swarm.spread E x.1))\n        { Mem := fun v => Eq (List.instGetElem?NatLtLength.getElem? S r) (Option.some v) })\n    f",
+   "Swarm.fire.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((r : Nat) → motive r.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n",
+   "Swarm.spread : {V ι : Type} → (ι → Set V) → Set V → Set V := fun {V ι} E F =>\n  {\n    Mem := fun v =>\n      Exists fun i =>\n        And (Set.instMembership.mem (E i) v)\n          (And (E i).Nontrivial (∀ (u : V), Set.instMembership.mem (E i) u → Ne u v → Set.instMembership.mem F u)) }",
+   "Swarm.IsMinimumLazyBurningSet : {V ι : Type} → (ι → Set V) → Set V → Prop := fun {V ι} E L =>\n  And (Swarm.IsLazyBurningSet E L) (∀ (L' : Set V), Swarm.IsLazyBurningSet E L' → instLENat.le L.ncard L'.ncard)",
+   "Swarm.IsLazyBurningSet : {V ι : Type} → (ι → Set V) → Set V → Prop := fun {V ι} E L => Exists fun r => Eq (Swarm.lazyFire E L r) Set.univ",
+   "Swarm.lazyFire : {V ι : Type} → (ι → Set V) → Set V → Nat → Set V := fun {V ι} E L x => Nat.brecOn x (Swarm.lazyFire._f E L)",
+   "Swarm.lazyFire._f : {V ι : Type} → (ι → Set V) → Set V → (x : Nat) → Nat.below x → Set V := fun {V ι} E L x f =>\n  Swarm.fire.match_1 (fun x => Nat.below x → Set V) x (fun _ x => L)\n    (fun r x => Set.instMax.max x.1 (Swarm.spread E x.1)) f"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

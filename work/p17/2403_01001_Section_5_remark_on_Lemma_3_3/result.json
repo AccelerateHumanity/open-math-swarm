@@ -1,0 +1,17 @@
+{
+ "statement": "If H is a (finite) disconnected hypergraph with connected components G_1,...,G_k, at most one of which is an isolated vertex, then b(H) <= b(G_1)+...+b(G_k)-k+1 (arXiv:2403.01001v2, Section 5, remark on Lemma 3.3).",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The statement is false, and the counterexample was already public. FlareZ123/sniper on GitHub (Agent 29, file dated 2026-12-05) gives H = P_4 + K_1 with the same argument: b(P_4)=2 and b(K_1)=1, so the bound is 2, but after two rounds at most 4 of the 5 vertices burn (a vertex, its at most 2 neighbours, one more source), and b(H)=3. The example was already in the scout's brief; I found that file only after checking the example, writing it up and getting the Lean disproof accepted (PASS). Additions in the write-up that I did not find in the files searched there (whole repository not checked): (1) for t copies of P_4 plus K_1, k=t+1, b=t+2 while the bound is t+1, so the bound fails for every k>=2 (in t+1 rounds each component gets exactly one source, and one path gets its source in round t or t+1, so at most 3 of its vertices burn); (2) P_{m^2}+K_1 has b >= m+1 against bound m, m>=2; (3) with exactly one isolated vertex, b(H) <= sum b(G_i) - k + 2, from the paper's Lemmas 3.2 and 3.3, and this is sharp for every k>=2. Lean covers only the negation of the statement via P_4+K_1; (1)-(3) are proved on paper, with small cases computed. Side remark: Lemma 3.3 itself needs components without singleton-only vertices, since such a vertex is not isolated but has burning number 1. Not opened: journal version (Ars Math. Contemp. 26 (2026) P3.07), the Memorial University thesis, Zenodo, Semantic Scholar, Palomar; GitHub issue search partly rate-limited.",
+ "references": [
+  "A. C. Burgess, C. W. Jones, D. A. Pike, Extending Graph Burning to Hypergraphs, arXiv:2403.01001v2",
+  "https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/hypergraph-burning-density-and-sources/im-results/density-and-optimal-source-counterexamples-agent29.md (paragraph 'One isolated vertex', dated 2026-12-05)"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2403_01001_Section_5_remark_on_L_a58defb1",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Do not present the counterexample as new; credit FlareZ123/sniper. The Lean file can be published as a formalization of a known counterexample. The same repository also claims answers to Question 1 and other Section 5 questions of this paper, so the agent on 2403_01001_Section_5_open_question_1 should check it."
+}

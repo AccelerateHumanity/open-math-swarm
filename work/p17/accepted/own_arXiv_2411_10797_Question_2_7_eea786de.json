@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2411_10797_Question_2_7_eea786de",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2411.10797, Question 2.7"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2411_10797_Question_2_7_eea786de (19s)\nwarning: Swarm/Cown_arXiv_2411_10797_Question_2_7_eea786de.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2411_10797_Question_2_7_eea786de:irArts\nwarning: Swarm/Cown_arXiv_2411_10797_Question_2_7_eea786de.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLTNat.lt 0 n →\\n    ∀ (G : Type) [inst : Group G] [inst_1 : Fintype G],\\n      IsSimpleGroup G → Eq (Fintype.card G) n → Swarm.IsMinimalOrderSeq n (Swarm.orderSeq G)\",\"Swarm.IsMinimalOrderSeq : Nat → List Nat → Prop := fun n s =>\\n  And (Set.instMembership.mem (Swarm.orderSeqs n) s)\\n    (∀ (t : List Nat), Set.instMembership.mem (Swarm.orderSeqs n) t → Swarm.Dominates s t → Eq t s)\",\"Swarm.orderSeqs : Nat → Set (List Nat) := fun n =>\\n  {\\n    Mem := fun s =>\\n      Exists fun G => Exists fun x => Exists fun x_1 => And (Eq (Fintype.card G) n) (Eq s (Swarm.orderSeq G)) }\",\"Swarm.orderSeq : (G : Type) → [Group G] → [Fintype G] → List Nat := fun G [Group G] [Fintype G] => (Multiset.map orderOf Finset.univ.val).sort fun x1 x2 => instLENat.le x1 x2\",\"Swarm.orderSeq._proof_1 : IsTrans Nat fun x1 x2 => instLENat.le x1 x2 := (no value)\",\"Swarm.Dominates : List Nat → List Nat → Prop := fun s t => List.Forall₂ (fun a b => instLENat.le b a) s t\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLTNat.lt 0 n →\n    ∀ (G : Type) [inst : Group G] [inst_1 : Fintype G],\n      IsSimpleGroup G → Eq (Fintype.card G) n → Swarm.IsMinimalOrderSeq n (Swarm.orderSeq G)",
+   "Swarm.IsMinimalOrderSeq : Nat → List Nat → Prop := fun n s =>\n  And (Set.instMembership.mem (Swarm.orderSeqs n) s)\n    (∀ (t : List Nat), Set.instMembership.mem (Swarm.orderSeqs n) t → Swarm.Dominates s t → Eq t s)",
+   "Swarm.orderSeqs : Nat → Set (List Nat) := fun n =>\n  {\n    Mem := fun s =>\n      Exists fun G => Exists fun x => Exists fun x_1 => And (Eq (Fintype.card G) n) (Eq s (Swarm.orderSeq G)) }",
+   "Swarm.orderSeq : (G : Type) → [Group G] → [Fintype G] → List Nat := fun G [Group G] [Fintype G] => (Multiset.map orderOf Finset.univ.val).sort fun x1 x2 => instLENat.le x1 x2",
+   "Swarm.orderSeq._proof_1 : IsTrans Nat fun x1 x2 => instLENat.le x1 x2 := (no value)",
+   "Swarm.Dominates : List Nat → List Nat → Prop := fun s t => List.Forall₂ (fun a b => instLENat.le b a) s t"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
