@@ -1,7 +1,6 @@
 """Finite cases: independence of the products w_u.w_v (uv in F) for F = complement graph.
 Full rank mod P for one W proves generic independence in characteristic 0."""
 import random, itertools, sys
-import igraph
 import networkx as nx
 P=2**31-1
 def rank(rows):
@@ -27,8 +26,36 @@ def rmin(m):
     while r*(r+1)//2<m: r+=1
     return r
 def cert(n,E):
-    p=igraph.Graph(n,list(E)).canonical_permutation()
-    return frozenset((min(p[u],p[v]),max(p[u],p[v])) for u,v in E)
+    """canonical form of a cubic graph: per component, the least BFS code over all starts
+    (root and ordered first arc) where neighbours are explored by a refined colour, all ties branched"""
+    adj=[[] for _ in range(n)]
+    for u,v in E: adj[u].append(v); adj[v].append(u)
+    col=[0]*n
+    while True:
+        sig=[(col[v],tuple(sorted(col[w] for w in adj[v]))) for v in range(n)]
+        ids={x:i for i,x in enumerate(sorted(set(sig)))}
+        new=[ids[x] for x in sig]
+        if len(ids)==len(set(col)): break
+        col=new
+    # individualisation-refinement, all branches
+    best=None; st=[col]
+    while st:
+        c=st.pop()
+        while True:
+            sig=[(c[v],tuple(sorted(c[w] for w in adj[v]))) for v in range(n)]
+            ids={x:i for i,x in enumerate(sorted(set(sig)))}
+            k=len(set(c)); c=[ids[x] for x in sig]
+            if len(ids)==k: break
+        if k==n:
+            code=tuple(sorted((min(c[u],c[v]),max(c[u],c[v])) for u,v in E))
+            if best is None or code<best: best=code
+            continue
+        cells={}
+        for v in range(n): cells.setdefault(c[v],[]).append(v)
+        x=min(k for k in cells if len(cells[k])>1)
+        for v in cells[x]:
+            d=[2*y for y in c]; d[v]-=1; st.append(d)
+    return best
 def regular(n,D):
     """all D-regular graphs on n vertices up to isomorphism: closure under 2-switches
     (the realisations of a degree sequence are connected under 2-switches)"""

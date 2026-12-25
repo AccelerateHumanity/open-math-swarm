@@ -112,7 +112,7 @@ theorem exists_tour {V : Type} [Fintype V] (G : SimpleGraph V) (hG : IsEulerianG
       rw [SimpleGraph.Walk.getElem_edges, SimpleGraph.Walk.getElem_edges]; exact h
     exact (hp.edges_nodup.getElem_inj_iff).mp this
   · intro a b hab
-    exact SimpleGraph.Walk.mk_mem_edges_iff_exists.mp (key2 a (key4 a) b hab)
+    exact p.mk_mem_edges_iff_exists.mp (key2 a (key4 a) b hab)
 
 /-! ### From a colouring of the tour to a colouring of the graph -/
 

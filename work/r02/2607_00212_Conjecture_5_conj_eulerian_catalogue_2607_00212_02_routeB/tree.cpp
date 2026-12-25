@@ -1,7 +1,7 @@
 // Search for a finite "unavoidable configuration" tree.
 // A closed Euler tour is cut at some positions. Config = cyclic list of segments (tour order), each with the label of
-// its start vertex and the type of its length: 0 = exactly 1, 1/2/3 = at least 2 and residue 1/2/0 mod 3.
-// cl[v]=1: every visit of the tour to vertex v is a cut ("closed"); cl[v]=0: some visit is not a cut ("open").
+// its start vertex and the type t of its length L>=1: t=0: L=1;  t=1: L=1 mod 3;  t=2: L=2 mod 3;  t=3: L=0 mod 3.
+// cl[v]=1: every visit of the tour to vertex v is a cut ("closed"); cl[v]=0: nothing is known.
 // Segments are coloured a, a+d, a+2d, ... (mod 3).
 #include <bits/stdc++.h>
 using namespace std;
@@ -27,8 +27,8 @@ bool solveC(const Cfg&c, vector<int>*out=nullptr){
       col[i]=o;cnt[u][a]++;cnt[w][b]++;
       bool ok=cnt[u][a]<=deg[u]/2+(c.cl[u]?1:0)&&cnt[w][b]<=deg[w]/2+(c.cl[w]?1:0);
       if(ok)for(int j:chk[k]){int q=col[j],T=c.s[j].t;
-        if(T==0){for(int z=0;z<3;z++)if(x(U(j),z)+x(W(j),z)>(z==q?1:-1))ok=false;}
-        else{int A=q/2,d=q%2?2:1,B=(A+d*(res(T)+2))%3;if(!endok(U(j),A,(A+d)%3)||!endok(W(j),B,(B+3-d)%3))ok=false;}
+        if(T<=1){int q0=q;int q=T==0?q0:q0/2;for(int z=0;z<3;z++)if(x(U(j),z)+x(W(j),z)>(z==q?1:-1))ok=false;}
+        if(T>=1){int A=q/2,d=q%2?2:1,B=(A+d*(res(T)+2))%3;if(!endok(U(j),A,(A+d)%3)||!endok(W(j),B,(B+3-d)%3))ok=false;}
         if(!ok)break;}
       if(ok&&rec(k+1))return true;
       cnt[u][a]--;cnt[w][b]--;}
@@ -43,13 +43,14 @@ string canon(const Cfg&c){ // relabel by first occurrence, minimise over rotatio
     if(best.empty()||t<best)best=t;}
   return best;}
 Cfg ins(const Cfg&x,int k,int y,int p,int q){Cfg z=x;z.s[k].t=p;z.s.insert(z.s.begin()+k+1,Seg{y,q});return z;}
-// op k<100: cut one edge after the start of segment k.  op 100+u: cut at a further visit of the open label u.
+// op k<50: cut one edge after the start of segment k; op 50+k: cut one edge before the end of segment k.  op 100+u: cut at a further visit of the open label u.
 vector<Cfg> raw(const Cfg&c,int op){vector<Cfg> out;int n=c.cl.size();
-  if(op<100){int t=c.s[op].t;for(int rt=0;rt<4;rt++)if((1+res(rt))%3==res(t)){
-      for(int b=1;b>=0;b--){Cfg z=ins(c,op,n,0,rt);z.cl.push_back(b);out.push_back(z);}
-      for(int u=0;u<n;u++)if(!c.cl[u])for(int b=1;b>=0;b--){Cfg z=ins(c,op,u,0,rt);z.cl[u]=b;out.push_back(z);}}}
-  else{int u=op-100;for(size_t j=0;j<c.s.size();j++)if(c.s[j].t)for(int p=0;p<4;p++)for(int q=0;q<4;q++)if((res(p)+res(q))%3==res(c.s[j].t))
-      for(int b=1;b>=0;b--){Cfg z=ins(c,j,u,p,q);z.cl[u]=b;out.push_back(z);}}
+  if(op<100){int k=op%50,t=c.s[k].t;if(t==1){Cfg z=c;z.s[k].t=0;out.push_back(z);}
+    int rt=t==1?3:t-1,p=op<50?0:rt,q=op<50?rt:0;
+    {Cfg z=ins(c,k,n,p,q);z.cl.push_back(0);out.push_back(z);}
+    for(int u=0;u<n;u++)if(!c.cl[u])out.push_back(ins(c,k,u,p,q));}
+  else{int u=op-100;{Cfg z=c;z.cl[u]=1;out.push_back(z);}
+    for(size_t j=0;j<c.s.size();j++)if(c.s[j].t)for(int p=1;p<4;p++)for(int q=1;q<4;q++)if((p+q)%3==c.s[j].t%3)out.push_back(ins(c,j,u,p,q));}
   return out;}
 string show(const Cfg&c){string t;for(int z:c.cl)t+=char('0'+z);t+=" ";for(auto&e:c.s)t+=to_string(e.u)+":"+to_string(e.t)+" ";return t;}
 struct Info{bool sol;int fail=-1,ok=1000,op=-1;};unordered_map<string,Info> M;int LIM;
@@ -63,38 +64,38 @@ bool prove(const Cfg&c,int depth){
   vector<pair<int,int>> ops;
   auto cost=[&](int op){int b=0;set<string>S;for(auto&x:raw(c,op))if(simple(x)){string q=canon(x);if(!S.insert(q).second)continue;auto jt=M.find(q);if(jt==M.end())jt=M.emplace(q,Info{solveC(x)}).first;if(!jt->second.sol)b++;}return b;};
   if(single>=0)ops.push_back({0,100+single});
-  else{for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)ops.push_back({cost(i),(int)i});for(int u=0;u<n;u++)if(!c.cl[u])ops.push_back({cost(100+u),100+u});}
+  else{for(size_t i=0;i<c.s.size();i++)if(c.s[i].t){ops.push_back({cost(i),(int)i});ops.push_back({cost(50+i),(int)i+50});}for(int u=0;u<n;u++)if(!c.cl[u])ops.push_back({cost(100+u),100+u});}
   sort(ops.begin(),ops.end());int tried=0;
   for(auto&o:ops){if(single<0&&o.first&&depth==1)break;if(++tried>LIM)break;bool all=true;int nd=single>=0?depth:depth-1; // revealing a second visit is free
     for(auto&x:raw(c,o.second))if(!prove(x,nd)){all=false;break;}
     if(all){auto&I=M[k];I.ok=depth;return true;}}
   M[k].fail=depth;return false;}
 struct T{int kind;vector<int> col;int op;vector<T> ch;long size=1;};
-// smallest tree size within the depth bound (memoised on the canonical form); -1 = not provable
-unordered_map<string,long> SZ;int LB;
-vector<int> opsOf(const Cfg&c,bool&single){int n=c.cl.size();vector<int> v(n,0);for(auto&e:c.s)v[e.u]++;single=false;
+// smallest tree among the proofs recorded in M (no new search), memoised on the canonical form
+unordered_map<string,pair<long,int>> SZ;
+bool known(const Cfg&c,int d){if(!simple(c))return true;auto it=M.find(canon(c));return it!=M.end()&&(it->second.sol||it->second.ok<=d);}
+vector<int> opsOf(const Cfg&c,bool&single){int n=c.cl.size();vector<int> v(n,0),r;for(auto&e:c.s)v[e.u]++;single=false;
   for(int u=0;u<n;u++)if(!c.cl[u]&&v[u]==1){single=true;return {100+u};}
-  vector<pair<int,int>> o;auto add=[&](int op){int b=0;for(auto&x:raw(c,op))if(simple(x)&&!prove(x,0))b++;o.push_back({b,op});};
-  for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)add(i);for(int u=0;u<n;u++)if(!c.cl[u])add(100+u);
-  sort(o.begin(),o.end());vector<int> r;for(int i=0;i<(int)o.size()&&i<LB;i++)r.push_back(o[i].second);return r;}
+  for(size_t i=0;i<c.s.size();i++)if(c.s[i].t){r.push_back(i);r.push_back(i+50);}for(int u=0;u<n;u++)if(!c.cl[u])r.push_back(100+u);return r;}
 long size_(const Cfg&c,int depth){
-  if(!simple(c))return 1;if(prove(c,0))return 1;if(!prove(c,depth))return -1;
-  string k=canon(c)+"@"+to_string(depth);auto it=SZ.find(k);if(it!=SZ.end())return it->second;
-  bool single;long best=-1;auto ops=opsOf(c,single);int nd=single?depth:depth-1;if(nd<0)return -1;
-  for(int op:ops){long t=1;for(auto&x:raw(c,op)){long z=size_(x,nd);if(z<0){t=-1;break;}t+=z;if(best>=0&&t>=best){t=-1;break;}}if(t>=0&&(best<0||t<best))best=t;}
-  return SZ[k]=best;}
+  if(!simple(c))return 1;string k0=canon(c);auto&I=M.at(k0);if(I.sol)return 1;
+  string k=k0+"@"+to_string(depth);auto it=SZ.find(k);if(it!=SZ.end())return it->second.first;
+  bool single;long best=-1;auto ops=opsOf(c,single);int nd=single?depth:depth-1;
+  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(auto&x:ch)if(!known(x,nd)){ok=false;break;}if(!ok)continue;
+    long t=1;for(auto&x:ch){long z=size_(x,nd);if(z<0){t=-1;break;}t+=z;}if(t>=0&&(best<0||t<best))best=t;}
+  SZ[k]={best,0};return best;}
 bool build(const Cfg&c,int depth,T&t){
   if(!simple(c)){t=T{1,{},0,{}};return true;}
   vector<int> col;if(solveC(c,&col)){t=T{0,col,0,{}};return true;}
   long want=size_(c,depth);if(want<0)return false;bool single;auto ops=opsOf(c,single);int nd=single?depth:depth-1;
-  for(int L:{0,1}){ if(L){ops.clear();for(size_t i=0;i<c.s.size();i++)if(c.s[i].t)ops.push_back(i);for(size_t u=0;u<c.cl.size();u++)if(!c.cl[u])ops.push_back(100+u);}
-  for(int op:ops){long s=1;bool ok=true;auto ch=raw(c,op);for(auto&x:ch){long z=size_(x,nd);if(z<0||s+z>want){ok=false;break;}s+=z;}if(!ok||s!=want)continue;
-    t=T{2,{},op,{}};for(auto&x:ch){T z;if(!build(x,nd,z))return false;t.size+=z.size;t.ch.push_back(z);}return true;}}
+  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(auto&x:ch)if(!known(x,nd)){ok=false;break;}if(!ok)continue;
+    long s=1;for(auto&x:ch)s+=size_(x,nd);if(s!=want)continue;
+    t=T{2,{},op,{}};for(auto&x:ch){T z;if(!build(x,nd,z))return false;t.size+=z.size;t.ch.push_back(z);}return true;}
   return false;}
 void pr(FILE*f,const T&t){if(t.kind==0){fprintf(f,"c[");for(size_t i=0;i<t.col.size();i++)fprintf(f,"%s%d",i?",":"",t.col[i]);fprintf(f,"]");}
   else if(t.kind==1)fprintf(f,"b");else{fprintf(f,"e%d(",t.op);for(size_t i=0;i<t.ch.size();i++){if(i)fprintf(f," ");pr(f,t.ch[i]);}fprintf(f,")");}}
-int main(int argc,char**argv){int D=atoi(argv[1]);LIM=atoi(argv[2]);LB=argc>4?atoi(argv[4]):3;FILE*f=argc>3?fopen(argv[3],"w"):nullptr;
-  for(int cl=1;cl>=0;cl--)for(int t=0;t<4;t++){Cfg c{{cl},{{0,t}}};bool done=false;
+int main(int argc,char**argv){int D=atoi(argv[1]);LIM=atoi(argv[2]);FILE*f=argc>3?fopen(argv[3],"w"):nullptr;
+  for(int t=1;t<4;t++){Cfg c{{0},{{0,t}}};bool done=false;
     for(int d=0;d<=D&&!done;d++){done=prove(c,d);printf("%s depth %d: %d  configs %zu\n",show(c).c_str(),d,done,M.size());fflush(stdout);
-      if(done&&f){T z;bool r=build(c,d,z);printf("  built %d size %ld\n",r,z.size);fflush(stdout);fprintf(f,"%s| ",show(c).c_str());pr(f,z);fprintf(f,"\n");}}}
+      if(done&&f){printf("  size %ld\n",size_(c,d));fflush(stdout);T z;bool r=build(c,d,z);printf("  built %d size %ld\n",r,z.size);fflush(stdout);fprintf(f,"%s| ",show(c).c_str());pr(f,z);fprintf(f,"\n");}}}
 }
