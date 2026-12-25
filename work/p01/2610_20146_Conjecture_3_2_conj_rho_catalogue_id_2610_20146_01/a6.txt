@@ -1,0 +1,238 @@
+
+/-! ## Good Dunkl operators: stability under `W`, commutators with functions -/
+
+section Good
+variable {n : ℕ} {W : Subgroup (Gl n)} [Finite W] {α : W → Fin n → ℂ}
+  {B : Subalgebra ℂ (RatFun n)}
+
+lemma polyMap_ne {b : Poly n} {v : Fin n → ℂ} (h : MvPolynomial.eval v b ≠ 0) :
+    algebraMap (Poly n) (RatFun n) b ≠ 0 := by
+  intro h0
+  rw [← map_zero (algebraMap (Poly n) (RatFun n))] at h0
+  rw [polyMap_inj h0, map_zero] at h
+  exact h rfl
+
+/-- `s f - f` vanishes on `H'_s`. -/
+lemma diff_mem_idealH (hB : IsStable W B) (s : W) {f : RatFun n} (hf : f ∈ B) :
+    act s.1 f - f ∈ idealH s.1 B := by
+  refine ⟨B.sub_mem (hB s f hf) hf, fun hreg => ?_⟩
+  obtain ⟨a, b, ⟨v, hv, hbv⟩, rfl⟩ := hreg f hf
+  have hi : ∀ v, mv s.1 v = v → ∀ p : Poly n,
+      MvPolynomial.eval v (polyAct s.1 p) = MvPolynomial.eval v p := fun v hv p => by
+    rw [eval_polyAct, (mv_inv_eq_iff _ _).2 hv]
+  have hb' : MvPolynomial.eval v (polyAct s.1 b) ≠ 0 := by rwa [hi v hv]
+  refine ⟨polyAct s.1 a * b - a * polyAct s.1 b, polyAct s.1 b * b, ⟨v, hv, ?_⟩, ?_, ?_⟩
+  · rw [map_mul]; exact mul_ne_zero hb' hbv
+  · intro u hu
+    rw [map_sub, map_mul, map_mul, hi u hu, hi u hu]; ring
+  · rw [map_div₀, act_algebraMap, act_algebraMap, div_sub_div _ _ (polyMap_ne hb') (polyMap_ne hbv),
+      map_sub, map_mul, map_mul, map_mul, mul_comm (algebraMap _ _ a)]
+
+lemma mv_fix_conj (w t : Gl n) {v : Fin n → ℂ} (h : mv t v = v) :
+    mv (w * t * w⁻¹) (mv w v) = mv w v := by
+  rw [mv_conj_eq_iff, mv_inv_mv, h]
+
+lemma eval_polyAct_mv (w : Gl n) (p : Poly n) (v : Fin n → ℂ) :
+    MvPolynomial.eval (mv w v) (polyAct w p) = MvPolynomial.eval v p := by
+  rw [eval_polyAct, mv_inv_mv]
+
+lemma RegularAlong.act {t : Gl n} {z : RatFun n} (w : Gl n) (h : RegularAlong t z) :
+    RegularAlong (w * t * w⁻¹) (act w z) := by
+  obtain ⟨a, b, ⟨v, hv, hb⟩, rfl⟩ := h
+  exact ⟨polyAct w a, polyAct w b, ⟨mv w v, mv_fix_conj w t hv, by rwa [eval_polyAct_mv]⟩, by
+    rw [map_div₀, act_algebraMap, act_algebraMap]⟩
+
+lemma VanishesAlong.act {t : Gl n} {z : RatFun n} (w : Gl n) (h : VanishesAlong t z) :
+    VanishesAlong (w * t * w⁻¹) (act w z) := by
+  obtain ⟨a, b, ⟨v, hv, hb⟩, ha, rfl⟩ := h
+  refine ⟨polyAct w a, polyAct w b, ⟨mv w v, mv_fix_conj w t hv, by rwa [eval_polyAct_mv]⟩, ?_, by
+    rw [map_div₀, act_algebraMap, act_algebraMap]⟩
+  intro u hu
+  rw [eval_polyAct]
+  exact ha _ ((mv_conj_eq_iff _ _ _).1 hu)
+
+lemma idealH_act (hB : IsStable W B) (w t : W) {g : RatFun n} (hg : g ∈ idealH t.1 B) :
+    act w.1 g ∈ idealH (w * t * w⁻¹ : W).1 B := by
+  refine ⟨hB w g hg.1, fun hreg => ?_⟩
+  refine (hg.2 fun f hf => ?_).act w.1
+  have h1 := (hreg _ (hB w f hf)).act (w⁻¹ : W).1
+  have e : (w⁻¹ : W).1 * (w * t * w⁻¹ : W).1 * (w⁻¹ : W).1⁻¹ = t.1 := by
+    show w.1⁻¹ * (w.1 * t.1 * w.1⁻¹) * w.1⁻¹⁻¹ = t.1
+    group
+  rw [e] at h1
+  have e2 : act (w⁻¹ : W).1 (act w.1 f) = f := act_inv_act w.1 f
+  rwa [e2] at h1
+
+/-- Commutator of an Etingof–Dunkl operator with a function. -/
+lemma etingof_fn (hB : IsStable W B) {D : Amb W} (hD : D ∈ etingofDunkl W B) {f : RatFun n}
+    (hf : f ∈ B) : ∃ g0 ∈ B, ∃ g : W → RatFun n, (∀ s ∈ refl W, g s ∈ B) ∧
+      D * fn W f = fn W f * D + (hbar W * fn W g0 + cc W * ∑ s ∈ refl W, fn W (g s) * grp W s) := by
+  induction hD using AddSubgroup.closure_induction with
+  | zero =>
+    refine ⟨0, B.zero_mem, 0, fun _ _ => B.zero_mem, ?_⟩
+    simp
+  | add x y _ _ hx hy =>
+    obtain ⟨g0, h0, g, hg, e⟩ := hx
+    obtain ⟨g0', h0', g', hg', e'⟩ := hy
+    refine ⟨g0 + g0', B.add_mem h0 h0', fun s => g s + g' s, fun s hs => B.add_mem (hg s hs) (hg' s hs), ?_⟩
+    have : ∑ s ∈ refl W, fn W (g s + g' s) * grp W s =
+        ∑ s ∈ refl W, fn W (g s) * grp W s + ∑ s ∈ refl W, fn W (g' s) * grp W s := by
+      rw [← Finset.sum_add_distrib]
+      exact Finset.sum_congr rfl fun s _ => by rw [(fn W).map_add, add_mul]
+    rw [add_mul, e, e', this, (fn W).map_add, mul_add, mul_add, mul_add]
+    abel
+  | neg x _ hx =>
+    obtain ⟨g0, h0, g, hg, e⟩ := hx
+    refine ⟨-g0, B.neg_mem h0, fun s => -g s, fun s hs => B.neg_mem (hg s hs), ?_⟩
+    have : ∑ s ∈ refl W, fn W (-g s) * grp W s = -∑ s ∈ refl W, fn W (g s) * grp W s := by
+      rw [← Finset.sum_neg_distrib]
+      exact Finset.sum_congr rfl fun s _ => by rw [(fn W).map_neg, neg_mul]
+    rw [neg_mul, e, this, (fn W).map_neg, mul_neg, mul_neg, mul_neg]
+    abel
+  | mem x hx =>
+    obtain ⟨g, hg, ξ, hξ, r, hr, rfl⟩ := hx
+    refine ⟨g * ξ f, B.mul_mem hg (hξ f hf), fun s => g * (r s * (act s.1 f - f)), fun s hs => ?_, ?_⟩
+    · have h1 := diff_mem_idealH hB s hf
+      have h2 := (hr s hs _ h1).1
+      have h3 := B.add_mem h2 (hξ _ h1.1)
+      rw [sub_add_cancel] at h3
+      exact B.mul_mem hg h3
+    · have e1 : (∑ s ∈ refl W, fn W (r s) * grp W s) * fn W f =
+          fn W f * (∑ s ∈ refl W, fn W (r s) * grp W s) +
+          ∑ s ∈ refl W, fn W (r s * (act s.1 f - f)) * grp W s := by
+        rw [Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+        refine Finset.sum_congr rfl fun s _ => ?_
+        rw [mul_assoc, grp_mul_fn, ← mul_assoc, ← mul_assoc, ← (fn W).map_mul, ← (fn W).map_mul,
+          ← add_mul, ← (fn W).map_add]
+        congr 2
+        ring
+      have e2 : ∑ s ∈ refl W, fn W (g * (r s * (act s.1 f - f))) * grp W s =
+          fn W g * ∑ s ∈ refl W, fn W (r s * (act s.1 f - f)) * grp W s := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun s _ => by rw [(fn W).map_mul, mul_assoc]
+      have e3 : ∀ x y : Amb W, x * (hbar W * y) = hbar W * (x * y) := fun x y => by
+        rw [← mul_assoc, ← hbar_comm, mul_assoc]
+      have e4 : ∀ x y : Amb W, x * (cc W * y) = cc W * (x * y) := fun x y => by
+        rw [← mul_assoc, ← cc_comm, mul_assoc]
+      rw [mul_assoc, add_mul, mul_assoc (hbar W), mul_assoc (cc W), vec_mul_fn, e1, e2,
+        (fn W).map_mul]
+      simp only [mul_add, e3, e4]
+      rw [← mul_assoc (fn W g) (fn W f), ← mul_assoc (fn W g) (fn W f), fn_comm g f]
+      simp only [mul_assoc]
+      abel
+
+lemma conj_term (w : W) (g : RatFun n) (x : Amb W) :
+    grp W w * (fn W g * x) * grp W w⁻¹ = fn W (act w.1 g) * (grp W w * x * grp W w⁻¹) := by
+  rw [← mul_assoc, grp_mul_fn]; simp only [mul_assoc]
+
+lemma grp_inv_mul (w : W) : grp W w⁻¹ * grp W w = 1 := by
+  rw [grp_mul_grp, inv_mul_cancel, grp_one]
+lemma grp_mul_inv (w : W) : grp W w * grp W w⁻¹ = 1 := by
+  rw [grp_mul_grp, mul_inv_cancel, grp_one]
+
+lemma conj_sum (w : W) (r : W → RatFun n) :
+    grp W w * (∑ s ∈ refl W, fn W (r s) * grp W s) * grp W w⁻¹ =
+      ∑ s ∈ refl W, fn W (act w.1 (r (w⁻¹ * s * w))) * grp W s := by
+  rw [Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_bij (fun s _ => w * s * w⁻¹) (fun s hs => refl_conj W w hs)
+    (fun s _ t _ h => by simpa using h)
+    (fun t ht => ⟨w⁻¹ * t * w, by simpa using refl_conj W w⁻¹ ht, by group⟩) (fun s hs => ?_)
+  have e : w⁻¹ * (w * s * w⁻¹) * w = s := by group
+  rw [conj_term, e, grp_mul_grp, grp_mul_grp]
+
+lemma etingof_conj (hB : IsStable W B) (w : W) {D : Amb W} (hD : D ∈ etingofDunkl W B) :
+    grp W w * D * grp W w⁻¹ ∈ etingofDunkl W B := by
+  induction hD using AddSubgroup.closure_induction with
+  | zero => rw [mul_zero, zero_mul]; exact AddSubgroup.zero_mem _
+  | add x y _ _ hx hy => rw [mul_add, add_mul]; exact AddSubgroup.add_mem _ hx hy
+  | neg x _ hx => rw [mul_neg, neg_mul]; exact AddSubgroup.neg_mem _ hx
+  | mem x hx =>
+    obtain ⟨g, hg, ξ, hξ, r, hr, rfl⟩ := hx
+    refine AddSubgroup.subset_closure ⟨act w.1 g, hB w g hg, conjDer w.1 ξ, ?_,
+      fun s => act w.1 (r (w⁻¹ * s * w)), ?_, ?_⟩
+    · intro f hf
+      rw [conjDer_app]
+      exact hB w _ (hξ _ (hB w⁻¹ f hf))
+    · intro s hs g hg
+      have ht : w⁻¹ * s * w ∈ refl W := by simpa using refl_conj W w⁻¹ hs
+      have h1 : act w.1⁻¹ g ∈ idealH (w⁻¹ * s * w : W).1 B := by
+        have := idealH_act hB w⁻¹ s hg
+        rwa [inv_inv] at this
+      have h2 := idealH_act hB w _ (hr _ ht _ h1)
+      have e : w * (w⁻¹ * s * w) * w⁻¹ = s := by group
+      rw [e, map_sub, map_mul, act_act_inv] at h2
+      exact h2
+    · have e3 : ∀ x y : Amb W, x * (hbar W * y) = hbar W * (x * y) := fun x y => by
+        rw [← mul_assoc, ← hbar_comm, mul_assoc]
+      have e4 : ∀ x y : Amb W, x * (cc W * y) = cc W * (x * y) := fun x y => by
+        rw [← mul_assoc, ← cc_comm, mul_assoc]
+      rw [conj_term, mul_add, add_mul, e3, e4, mul_assoc (hbar W), mul_assoc (cc W), conj_sum,
+        grp_mul_vec, mul_assoc (vec W _), grp_mul_inv, mul_one]
+
+lemma act_lin_root (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) :
+    ∃ k : ℂ, k ≠ 0 ∧ act w.1 (lin (α s)) = algebraMap ℂ _ k * lin (α (w * s * w⁻¹)) := by
+  obtain ⟨u, hu⟩ := root_ne hα hs
+  have ht := refl_conj W w hs
+  have hx : mv w.1 u ⬝ᵥ α (w * s * w⁻¹) ≠ 0 := by
+    intro h
+    have h1 := (hα _ ht _).1 h
+    refine hu ((hα s hs u).2 ?_)
+    have h2 := (mv_conj_eq_iff w.1 s.1 (mv w.1 u)).1 h1
+    rwa [mv_inv_mv] at h2
+  have hc := act_lin_cross (g := w.1) (a := α s) (b := α (w * s * w⁻¹))
+    (x := mv w.1 u ⬝ᵥ α (w * s * w⁻¹)) (y := u ⬝ᵥ α s) (root_conj hα hs w u)
+  refine ⟨(u ⬝ᵥ α s) / (mv w.1 u ⬝ᵥ α (w * s * w⁻¹)), div_ne_zero hu hx, ?_⟩
+  have hx' : algebraMap ℂ (RatFun n) (mv w.1 u ⬝ᵥ α (w * s * w⁻¹)) ≠ 0 := by
+    rw [Ne, map_eq_zero]; exact hx
+  apply mul_left_cancel₀ hx'
+  rw [hc, map_div₀, ← mul_assoc, mul_div_cancel₀ _ hx']
+
+lemma act_prod (hα : IsRootChoice W α) (w : W) : ∃ k : ℂ, k ≠ 0 ∧
+    act w.1 (∏ s ∈ refl W, lin (α s)) = algebraMap ℂ _ k * ∏ s ∈ refl W, lin (α s) := by
+  classical
+  have h : ∀ s : W, ∃ k : ℂ, k ≠ 0 ∧ (s ∈ refl W →
+      act w.1 (lin (α s)) = algebraMap ℂ _ k * lin (α (w * s * w⁻¹))) := by
+    intro s
+    by_cases hs : s ∈ refl W
+    · obtain ⟨k, hk, e⟩ := act_lin_root hα hs w
+      exact ⟨k, hk, fun _ => e⟩
+    · exact ⟨1, one_ne_zero, fun h => absurd h hs⟩
+  choose k hk e using h
+  refine ⟨∏ s ∈ refl W, k s, Finset.prod_ne_zero_iff.2 fun s _ => hk s, ?_⟩
+  rw [map_prod, map_prod, Finset.prod_congr rfl fun s hs => e s hs, Finset.prod_mul_distrib]
+  congr 1
+  exact Finset.prod_bij (fun s _ => w * s * w⁻¹) (fun s hs => refl_conj W w hs)
+    (fun s _ t _ h => by simpa using h)
+    (fun t ht => ⟨w⁻¹ * t * w, by simpa using refl_conj W w⁻¹ ht, by group⟩) (fun s hs => rfl)
+
+lemma regFunctions_act (hα : IsRootChoice W α) (hB : IsStable W B) (w : W) {g : RatFun n}
+    (hg : g ∈ regFunctions W α B) : act w.1 g ∈ regFunctions W α B := by
+  obtain ⟨m, hm⟩ := hg
+  obtain ⟨k, hk, e⟩ := act_prod hα w
+  refine ⟨m, ?_⟩
+  have h1 := hB w _ hm
+  rw [map_mul, map_pow, e, mul_pow, ← map_pow] at h1
+  have h2 := B.mul_mem (B.algebraMap_mem ((k ^ m)⁻¹)) h1
+  have hk' : algebraMap ℂ (RatFun n) (k ^ m)⁻¹ * algebraMap ℂ (RatFun n) (k ^ m) = 1 := by
+    rw [← RingHom.map_mul, inv_mul_cancel₀ (pow_ne_zero _ hk), RingHom.map_one]
+  have e2 : algebraMap ℂ (RatFun n) (k ^ m)⁻¹ * (act w.1 g * (algebraMap ℂ (RatFun n) (k ^ m) *
+      (∏ s ∈ refl W, lin (α s)) ^ m)) = act w.1 g * (∏ s ∈ refl W, lin (α s)) ^ m := by
+    rw [mul_left_comm (act w.1 g), ← mul_assoc, hk', one_mul]
+  rwa [e2] at h2
+
+lemma standard_conj (hα : IsRootChoice W α) (hB : IsStable W B) (w : W) {D : Amb W}
+    (hD : D ∈ standardDunkl W α B) : grp W w * D * grp W w⁻¹ ∈ standardDunkl W α B := by
+  induction hD using AddSubgroup.closure_induction with
+  | zero => rw [mul_zero, zero_mul]; exact AddSubgroup.zero_mem _
+  | add x y _ _ hx hy => rw [mul_add, add_mul]; exact AddSubgroup.add_mem _ hx hy
+  | neg x _ hx => rw [mul_neg, neg_mul]; exact AddSubgroup.neg_mem _ hx
+  | mem x hx =>
+    obtain ⟨g, hg, v, rfl⟩ := hx
+    refine AddSubgroup.subset_closure ⟨act w.1 g, regFunctions_act hα hB w hg, mv w.1 v, ?_⟩
+    rw [conj_term, grp_mul_dunkl hα, mul_assoc (dunkl W α _), grp_mul_inv, mul_one]
+
+lemma good_conj (hα : IsRootChoice W α) (hB : IsStable W B) (w : W) {D : Amb W}
+    (hD : D ∈ goodDunkl W α B) : grp W w * D * grp W w⁻¹ ∈ goodDunkl W α B :=
+  ⟨etingof_conj hB w hD.1, standard_conj hα hB w hD.2⟩
+
+end Good

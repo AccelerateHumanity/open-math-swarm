@@ -285,7 +285,7 @@ theorem refl_conj {s w : W} (hs : s ∈ refl W) : w * s * w⁻¹ ∈ refl W := b
 open Classical in
 theorem wedge_sum (ξ η : V) (hα : HypA W α) (w : W) :
     ∑ p ∈ (refl W ×ˢ refl W).filter (fun p => p.1 * p.2 = w), wedge ξ η (α p.1) (α p.2) = 0 := by
-  have n0 : ∀ s ∈ refl W, α s ≠ 0 := fun s hs => form_of W α hα s hs.1
+  have n0 : ∀ s ∈ refl W, α s ≠ 0 := fun s hs => (form_of W α hα s hs).1
   by_cases hA : ∀ p ∈ (refl W ×ˢ refl W).filter (fun p => p.1 * p.2 = w),
       ∃ d : ℂ, α p.2 = d • α p.1
   · apply Finset.sum_eq_zero

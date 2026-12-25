@@ -37,6 +37,8 @@ s=s.replace("/-- The map `i : O_X ⊗ 𝐤W → H°_c(X, W)` over","""lemma kWH_
     simp only [mul_assoc]
 
 /-- The map `i : O_X ⊗ 𝐤W → H°_c(X, W)` over""",1)
+# PRESHEAF
+s=s.replace("`ρ_U` is `O_X(U)`-linear and bijective. -/","`ρ_U` is `O_X(U)`-linear and bijective. (As `O_X ⊗ 𝐤W` is a sheaf on this basis, the quotients\n`M_{0,c}(U)` below then form a sheaf on it, namely `M_{0,c}`.) -/")
 # move cc_comm lemma before Dunkl section
 a1=open('a1.txt').read()
 i=a1.index("lemma cc_comm"); j=a1.index("lemma grp_mul_grp")

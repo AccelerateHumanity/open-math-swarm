@@ -1,0 +1,11 @@
+{
+  "statement": "arXiv:2609.17806, Conjecture 4.11(2), read literally (no restriction on N): there is d0 such that Q(a_p(f)) = K_f for every weight-2 newform f on Gamma_0(N) (trivial character, any sigma) with [K_f:Q] >= d0 and every prime p not dividing N.",
+  "verdict": "claimed_disproof",
+  "confidence": 0.85,
+  "complete_argument": true,
+  "lean_status": "none",
+  "summary": "Re-checked the written argument step by step; no gap found. For a prime q = 7 mod 8, K = Q(sqrt(-q)), psi((alpha)) = (alpha/q)alpha is a primitive Hecke character of conductor (sqrt(-q)) and infinity type (1,0); its theta series is a weight-2 newform of level q^2 with trivial character (Hecke-Shimura). a_l = 0 for inert l. With p | 2 of class order n >= log2(q+1)-2 (from 4*2^k = x^2+qy^2, x,y nonzero), gamma = psi(p) generates (gamma) = p O_M in M = K(gamma), so n | [M:K]; gamma is a root of x^2 - a_2 x + 2, so [K_f:Q] >= n/2, unbounded. No Lean formalization: Mathlib (Dec 2026) has no Hecke operators on S_2(Gamma_0(N)), no newform theory, no Hecke characters and no modularity of theta series; a faithful Statement would need newforms defined from scratch and the disproof would need the full Hecke-Shimura construction, far beyond this run.",
+  "next_step": "Formalization blocked on Mathlib infrastructure (Hecke operators, newforms, theta series of Hecke characters). Mathematically, report to authors that (2) needs squarefree N (as in Martin) or a non-CM / no-inner-twist hypothesis.",
+  "writeup_path": "/home/user/open-math-swarm/work/p01/2609_17806_Conjecture_4_11_2_catalogue_2609_17806_03_conj_gen_Maeda/writeup.md",
+  "references": ["arXiv:2609.17806", "arXiv:1912.06911", "Iwaniec, Topics in Classical Automorphic Forms, Thm 12.5", "Gross, LNM 776"]
+}
