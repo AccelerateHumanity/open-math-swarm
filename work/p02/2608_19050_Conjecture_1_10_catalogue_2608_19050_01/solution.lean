@@ -174,7 +174,7 @@ lemma le_P {s t m : ℝ} (h : F (m^2) (s^2) (t^2) ≤ 1) : m ≤ P s t :=
   Real.le_sqrt_of_sq_le (le_G (sq_nonneg _) (sq_nonneg _) h)
 
 /-- `t ↦ P s t - t` is nonincreasing. -/
-lemma P_contr {s t r : ℝ} (ht : 0 ≤ t) (hr : 0 ≤ r) : P s (t + r) ≤ P s t + r := by
+lemma P_contr {s t r : ℝ} (_ht : 0 ≤ t) (hr : 0 ≤ r) : P s (t + r) ≤ P s t + r := by
   have hm := P_pos s t
   set m := P s t with hmdef
   have hF : F (m^2) (s^2) (t^2) = 1 := by
@@ -335,7 +335,7 @@ lemma le_P_cert {s t m a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b < 1)
     have := hx.1; have := sub_pos.2 hx.2; positivity
 
 /-- uniform lower bound `P s t ≥ t + δ`, `δ = (c+e)/2` -/
-lemma P_ge_shift {s t c e : ℝ} (ht : 0 ≤ t) (hc : 0 ≤ c) (hce : c < e) (h1 : c * e ≤ s^2)
+lemma P_ge_shift {s t c e : ℝ} (_ht : 0 ≤ t) (hc : 0 ≤ c) (hce : c < e) (h1 : c * e ≤ s^2)
     (h : (e^2 - c^2) / 2 - c * e * log (e / c) ≤ 1) : t + (c + e) / 2 ≤ P s t := by
   have he : 0 < e := hc.trans_lt hce
   set m := t + (c + e) / 2 with hmd
@@ -1785,7 +1785,7 @@ lemma V_meas (j : ℕ) : Measurable (V k a j) := by
 lemma Valid_meas (j : ℕ) : MeasurableSet {ξ : ℕ → ℝ | Valid k a j ξ} := by
   have e : ∀ v : ℕ, Measurable (fun ξ : ℕ → ℝ => ξ v) := fun v => measurable_pi_apply v
   unfold Valid
-  simp only [setOf_and, setOf_forall]
+  simp only [ofPred_and, ofPred_forall]
   refine (measurableSet_eq_fun (e 0) measurable_const).inter
     ((measurableSet_eq_fun (e (k+1)) measurable_const).inter ?_)
   refine Finset.measurableSet_biInter _ fun v _ => Finset.measurableSet_biInter _ fun w _ =>
@@ -2082,10 +2082,10 @@ lemma alt_val : ∀ n m, k = 2*m+n → bval (rem k (wd (alt k)) (2*m)) = S n ^ 2
         intro x hx
         obtain ⟨i, h1, h2, rfl⟩ := mem_rem.1 hx
         exact alt_big h1 h2
-      have f1 : (rem k (wd (alt k)) (2*(m+1))).filter (· < 2*m+2) = [] := by
+      have f1 : (rem k (wd (alt k)) (2*(m+1))).filter (· < 2*(m+1)) = [] := by
         rw [List.filter_eq_nil_iff]
         intro x hx; have := big x hx; simp; omega
-      have f2 : (rem k (wd (alt k)) (2*(m+1))).filter (2*m+2 < ·) = rem k (wd (alt k)) (2*(m+1)) := by
+      have f2 : (rem k (wd (alt k)) (2*(m+1))).filter (2*(m+1) < ·) = rem k (wd (alt k)) (2*(m+1)) := by
         rw [List.filter_eq_self]
         intro x hx; have := big x hx; simp; omega
       have one : bval [2*m+1] = 1^2 := by
@@ -2095,7 +2095,7 @@ lemma alt_val : ∀ n m, k = 2*m+n → bval (rem k (wd (alt k)) (2*m)) = S n ^ 2
         simp only [List.filter_nil, bval_nil]
         rw [show (0:ℝ)^2 = 0 by norm_num] at this
         rw [← this]
-      rw [List.filter_cons, List.filter_cons, f1, f2, ite_eq_left (by simp), ite_eq_right (by simp), ih, one,
+      rw [List.filter_cons, List.filter_cons, f1, f2, ite_eq_left (by simp; omega), ite_eq_right (by simp), ih, one,
         ← P_sq]
       rfl
 
@@ -2106,6 +2106,14 @@ end Words
 /-! ### Lower bound: every online algorithm needs expected time at least `bperm σ` -/
 
 section Lower
+
+lemma cle {a b : ℕ} : ((a : WithTop ℕ) ≤ (b : WithTop ℕ)) ↔ a ≤ b := Nat.cast_le
+lemma cinj {a b : ℕ} (h : (a : WithTop ℕ) = (b : WithTop ℕ)) : a = b := Nat.cast_injective h
+lemma cE (n : ℕ) : ENat.toENNReal ((n : WithTop ℕ)) = (n : ℝ≥0∞) := ENat.toENNReal_coe n
+lemma pair_meas {Ω β γ : Type*} [MeasurableSpace Ω] [MeasurableSpace β] [MeasurableSpace γ]
+    {f : Ω → β} {g : Ω → γ} (hf : Measurable f) (hg : Measurable g) : Measurable fun ω => (f ω, g ω) :=
+  hf.prodMk hg
+
 variable {k : ℕ} {σ : Equiv.Perm (Fin k)}
 
 lemma lower_set_card (s : Finset (Fin k)) (h : ∀ i ∈ s, ∀ j ≤ i, j ∈ s) (i : Fin k) :
@@ -2154,12 +2162,12 @@ lemma emb_meas (A : OnlineEmbedding σ) (t : ℕ) : Measurable[history t] (emb �
     by_cases h2 : 0 < v ∧ v - 1 < k
     · simp only [h2, and_self, dite_true]
       exact @sum_meas _ (history t) t _ _ (fun s ω => ω s)
-        (fun s hs => (A.stopping _).measurableSet_eq_le (by omega)) (fun s hs => coord_meas hs)
+        (fun s hs => (A.stopping _).measurableSet_eq_le (i := s+1) (Nat.succ_le_of_lt hs)) (fun s hs => coord_meas hs)
     · simp only [h2, dite_false]; exact @measurable_const _ _ _ (history t) _
 
 lemma state_meas (A : OnlineEmbedding σ) (t : ℕ) :
     Measurable[history t] fun ω => (cnt A.τ t ω, emb σ A.τ t ω) := by
-  refine @Measurable.prodMk _ _ _ _ _ (history t) _ _ ?_ (emb_meas A t)
+  refine @pair_meas _ _ _ (history t) _ _ _ _ ?_ (emb_meas A t)
   exact @cnt_meas k _ (history t) (fun i ω => A.τ i ω ≤ (t : WithTop ℕ)) _ (fun i => A.stopping i t)
 
 /-- the good event for a sample -/
@@ -2178,7 +2186,7 @@ lemma Good.cnt_iff (g : Good σ τ ω tm) (t : ℕ) (i : Fin k) : i.1 < cnt τ t
     unfold cnt
     rw [Finset.card_filter]
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [g.eq, WithTop.coe_le_coe]
+    simp only [g.eq, cle]
   rw [e, ← lower_set_card]
   · simp
   · intro i hi j hj
@@ -2204,7 +2212,7 @@ lemma Good.emb_sel (g : Good σ τ ω tm) {t : ℕ} {i : Fin k} (h : tm i ≤ t)
   · rw [ite_eq_left]; rw [g.eq]; congr 1; omega
   · intro s _ hs
     rw [ite_eq_right]; rw [g.eq]; intro e
-    have := WithTop.coe_injective e; omega
+    have := cinj e; omega
   · intro hn; exact absurd (Finset.mem_range.2 (by omega)) hn
 
 lemma emb_zero (t : ℕ) : emb σ τ t ω 0 = 0 := by simp [emb]
@@ -2240,7 +2248,7 @@ lemma Good.step_no (g : Good σ τ ω tm) {t : ℕ} (h : ∀ i, tm i ≠ t+1) :
   constructor
   · unfold cnt
     refine Finset.sum_congr rfl fun i _ => ?_
-    simp only [g.eq, WithTop.coe_le_coe]
+    simp only [g.eq, cle]
     have := h i
     exact ite_congr (propext ⟨fun _ => by omega, fun _ => by omega⟩) (fun _ => rfl) (fun _ => rfl)
   · funext v
@@ -2248,7 +2256,7 @@ lemma Good.step_no (g : Good σ τ ω tm) {t : ℕ} (h : ∀ i, tm i ≠ t+1) :
     split_ifs with h1 h2
     · rfl
     · rw [Finset.sum_range_succ, ite_eq_right, add_zero]
-      rw [g.eq]; intro e; exact h _ (WithTop.coe_injective e)
+      rw [g.eq]; intro e; exact h _ (cinj e)
     · rfl
 
 lemma Good.step_yes (g : Good σ τ ω tm) {t : ℕ} {j : Fin k} (h : tm j = t+1) :
@@ -2279,7 +2287,7 @@ lemma Good.step_yes (g : Good σ τ ω tm) {t : ℕ} {j : Fin k} (h : tm j = t+1
     · rfl
     · rw [Finset.sum_range_succ, ite_eq_right, add_zero]
       rw [g.eq]; intro e
-      have e' := WithTop.coe_injective e
+      have e' := cinj e
       have e2 : σ.symm ⟨v-1, h2.2⟩ = j := g.mono.injective (e'.trans h.symm)
       apply hv
       rw [wd_fin, ← e2, Equiv.apply_symm_apply]
@@ -2313,7 +2321,9 @@ lemma psi_ge {a : ℕ → ℕ} {j : ℕ} {ξ : ℕ → ℝ} (hj : ¬ j < k) (z :
   classical
   unfold psi
   refine Finset.sum_eq_zero fun i hi => ?_
-  rw [ite_eq_right]; rintro ⟨h, _⟩; exact hj (h ▸ Finset.mem_range.1 hi)
+  rw [ite_eq_right]; rintro ⟨h, _⟩
+  have h' : j = i := h
+  exact hj (h' ▸ Finset.mem_range.1 hi)
 
 open Classical in
 lemma psi_int {a : ℕ → ℕ} (h : Word k a) {j : ℕ} {ξ : ℕ → ℝ} (hv : Valid k a j ξ) :
@@ -2363,8 +2373,8 @@ lemma Good.W_step (g : Good σ τ ω tm) (t : ℕ) :
       have : y = 0 := by
         rw [hy]; generalize Function.update (emb σ τ t ω) (wd σ j) (ω t) = ξ
         rw [hk']; exact V_last ξ
-      rw [this] at key
-      simpa using key
+      rw [this, ENNReal.ofReal_zero, min_eq_left zero_le] at key
+      rw [this]; exact key
 
 lemma good_ae (A : OnlineEmbedding σ) : ∀ᵐ ω ∂streamLaw, ∃ tm, Good σ A.τ ω tm := by
   filter_upwards [A.embeds, stream_mem] with ω ⟨tm, h1, h2, h3, h4⟩ h5
@@ -2408,10 +2418,10 @@ lemma W_sum (A : OnlineEmbedding σ) : ∀ n, ∫⁻ ω, Wt σ A.τ 0 ω ∂stre
 lemma Good.run_eq (g : Good σ τ ω tm) (hk : 0 < k) :
     (⨆ i, ENat.toENNReal (τ i ω)) = (tm ⟨k-1, by omega⟩ : ℝ≥0∞) := by
   refine le_antisymm (iSup_le fun i => ?_) (le_iSup_of_le ⟨k-1, by omega⟩ ?_)
-  · rw [g.eq]
+  · rw [g.eq, cE]
     have : tm i ≤ tm ⟨k-1, by omega⟩ := g.mono.monotone (Fin.le_def.2 (by simp; omega))
     exact_mod_cast this
-  · rw [g.eq]; exact le_rfl
+  · rw [g.eq, cE]
 
 open Classical in
 lemma Good.sum_le (g : Good σ τ ω tm) (hk : 0 < k) (n : ℕ) :
@@ -2500,5 +2510,300 @@ lemma lower_bound (A : OnlineEmbedding σ) : ENNReal.ofReal (bperm σ) ≤ A.exp
   exact ge_of_tendsto hlim ((eventually_gt_atTop 0).mono hfin)
 
 end Lower
+
+
+/-! ### Upper bound: the greedy algorithm for the potential -/
+
+section Upper
+variable {k : ℕ} (σ : Equiv.Perm (Fin k))
+
+open Classical in
+/-- one step of the optimal algorithm: select `z` iff this decreases the potential -/
+noncomputable def stp (k : ℕ) (a : ℕ → ℕ) (x : ℕ × (ℕ → ℝ)) (z : ℝ) : ℕ × (ℕ → ℝ) :=
+  if x.1 < k ∧ Valid k a (x.1+1) (Function.update x.2 (a x.1) z) ∧
+    V k a (x.1+1) (Function.update x.2 (a x.1) z) < V k a x.1 x.2
+  then (x.1+1, Function.update x.2 (a x.1) z) else x
+
+/-- the state of the optimal algorithm at time `t` -/
+noncomputable def st (k : ℕ) (a : ℕ → ℕ) : ℕ → (ℕ → ℝ) → ℕ × (ℕ → ℝ)
+  | 0, _ => (0, fun v => if v = k+1 then 1 else 0)
+  | t+1, ω => stp k a (st k a t ω) (ω t)
+
+lemma stp_meas (a : ℕ → ℕ) : Measurable fun x : (ℕ × (ℕ → ℝ)) × ℝ => stp k a x.1 x.2 := by
+  classical
+  have h : Measurable fun y : ℕ × ((ℕ → ℝ) × ℝ) => stp k a (y.1, y.2.1) y.2.2 := by
+    refine measurable_from_prod_countable_right fun j => ?_
+    have e : (fun y : (ℕ → ℝ) × ℝ => stp k a (j, y.1) y.2) = fun y =>
+        if j < k ∧ Valid k a (j+1) (Function.update y.1 (a j) y.2) ∧
+          V k a (j+1) (Function.update y.1 (a j) y.2) < V k a j y.1
+        then (j+1, Function.update y.1 (a j) y.2) else (j, y.1) := rfl
+    show Measurable (fun y : (ℕ → ℝ) × ℝ => stp k a (j, y.1) y.2)
+    rw [e]
+    refine Measurable.ite ?_ ?_ ?_
+    · simp only [ofPred_and]
+      refine (MeasurableSet.const _).inter ((upd_meas (a j) (Valid_meas (j+1))).inter ?_)
+      exact measurableSet_lt ((V_meas (j+1)).comp (upd_meas (a j))) ((V_meas j).comp measurable_fst)
+    · exact measurable_const.prodMk (upd_meas (a j))
+    · exact measurable_const.prodMk measurable_fst
+  exact h.comp (f := fun x : (ℕ × (ℕ → ℝ)) × ℝ => (x.1.1, (x.1.2, x.2))) (by fun_prop)
+
+lemma st_step_meas {Ω : Type*} [MeasurableSpace Ω] {a : ℕ → ℕ} {f : Ω → ℕ × (ℕ → ℝ)} {g : Ω → ℝ}
+    (hf : Measurable f) (hg : Measurable g) : Measurable fun ω => stp k a (f ω) (g ω) :=
+  (stp_meas a).comp (hf.prodMk hg)
+
+lemma st_meas (a : ℕ → ℕ) : ∀ t, Measurable[history t] (st k a t)
+  | 0 => @measurable_const _ _ _ (history 0) _
+  | t+1 => @st_step_meas k _ (history (t+1)) a (st k a t) (fun ω => ω t)
+      ((st_meas a t).mono (history.mono (Nat.le_succ t)) le_rfl) (coord_meas (Nat.lt_succ_self t))
+
+lemma st_valid {a : ℕ → ℕ} (ω : ℕ → ℝ) : ∀ t, Valid k a (st k a t ω).1 (st k a t ω).2
+  | 0 => by
+      refine ⟨by simp [st], by simp [st], ?_⟩
+      intro v hv w hw hvw
+      simp only [st, bd, sel, Finset.range_zero, Finset.image_empty, Finset.mem_insert,
+        Finset.notMem_empty, or_false] at hv hw ⊢
+      have h1 : v = 0 := by omega
+      have h2 : w = k+1 := by omega
+      subst h1; subst h2; simp
+  | t+1 => by
+      have ih : Valid k a (st k a t ω).1 (st k a t ω).2 := st_valid ω t
+      simp only [st]; unfold stp
+      split_ifs with h
+      · exact h.2.1
+      · exact ih
+
+lemma st_le {a : ℕ → ℕ} (ω : ℕ → ℝ) : ∀ t, (st k a t ω).1 ≤ k
+  | 0 => by simp [st]
+  | t+1 => by
+      have ih := st_le (a := a) ω t
+      simp only [st]; unfold stp
+      split_ifs with h
+      · exact h.1
+      · exact ih
+
+/-- a step either keeps the state or appends the current number -/
+lemma st_cases {a : ℕ → ℕ} (ω : ℕ → ℝ) (t : ℕ) : st k a (t+1) ω = st k a t ω ∨
+    ((st k a t ω).1 < k ∧
+      st k a (t+1) ω = ((st k a t ω).1+1, Function.update (st k a t ω).2 (a (st k a t ω).1) (ω t))) := by
+  simp only [st]; unfold stp
+  split_ifs with h
+  · exact Or.inr ⟨h.1, rfl⟩
+  · exact Or.inl rfl
+
+lemma st_mono {a : ℕ → ℕ} (ω : ℕ → ℝ) : Monotone fun t => (st k a t ω).1 := by
+  refine monotone_nat_of_le_succ fun t => ?_
+  rcases st_cases (k := k) (a := a) ω t with h | h
+  · rw [h]
+  · rw [h.2]; exact Nat.le_succ _
+
+/-- exact balance of the potential -/
+lemma st_bal {a : ℕ → ℕ} (h : Word k a) (ω : ℕ → ℝ) (t : ℕ) :
+    ENNReal.ofReal (V k a (st k a t ω).1 (st k a t ω).2) =
+      ENNReal.ofReal (V k a (st k a (t+1) ω).1 (st k a (t+1) ω).2) + psi k a (st k a t ω, ω t) := by
+  have hv := st_valid (k := k) (a := a) ω t
+  have hv' := st_valid (k := k) (a := a) ω (t+1)
+  have hle := st_le (k := k) (a := a) ω (t+1)
+  have hc : st k a (t+1) ω = stp k a (st k a t ω) (ω t) := rfl
+  rw [hc] at hv' hle ⊢
+  generalize st k a t ω = x at *
+  obtain ⟨j, ξ⟩ := x
+  simp only at hv ⊢
+  by_cases hj : j < k
+  swap
+  · rw [psi_ge hj, add_zero]
+    unfold stp; rw [ite_eq_right (fun e => hj e.1)]
+  rw [psi_eq hj hv]
+  unfold stp gain at *
+  by_cases h1 : Valid k a (j+1) (Function.update ξ (a j) (ω t))
+  · by_cases h2 : V k a (j+1) (Function.update ξ (a j) (ω t)) < V k a j ξ
+    · rw [ite_eq_left ⟨hj, h1, h2⟩, ite_eq_left h1,
+        ← ENNReal.ofReal_add (V_nonneg h hj h1) (by linarith)]
+      congr 1; simp
+    · rw [ite_eq_right (fun e => h2 e.2.2), ite_eq_left h1, ENNReal.ofReal_of_nonpos (p := _ - _) (by linarith),
+        add_zero]
+  · rw [ite_eq_right (fun e => h1 e.2.1), ite_eq_right h1, add_zero]
+
+open Classical in
+/-- indicator that the algorithm is still running at time `t` -/
+noncomputable def act (k : ℕ) (a : ℕ → ℕ) (t : ℕ) (ω : ℕ → ℝ) : ℝ≥0∞ := if (st k a t ω).1 < k then 1 else 0
+
+lemma act_meas (a : ℕ → ℕ) (t : ℕ) : Measurable (act k a t) := by
+  have : Measurable fun ω => (st k a t ω).1 := ((st_meas (k := k) a t).mono (history.le t) le_rfl).fst
+  exact Measurable.ite (this measurableSet_Iio) measurable_const measurable_const
+
+lemma act_sum {a : ℕ → ℕ} (h : Word k a) : ∀ n, ∑ t ∈ Finset.range n, ∫⁻ ω, act k a t ω ∂streamLaw +
+    ∫⁻ ω, ENNReal.ofReal (V k a (st k a n ω).1 (st k a n ω).2) ∂streamLaw =
+      ENNReal.ofReal (bval (rem k a 0))
+  | 0 => by
+      have : ∀ ω, V k a (st k a 0 ω).1 (st k a 0 ω).2 = bval (rem k a 0) :=
+        fun ω => V_zero h (st_valid ω 0)
+      simp [this]
+  | n+1 => by
+      have hm : Measurable fun ω => psi k a (st k a n ω, ω n) :=
+        (psi_meas _).comp (((st_meas a n).mono (history.le n) le_rfl).prodMk (measurable_pi_apply n))
+      have h1 : ∫⁻ ω, psi k a (st k a n ω, ω n) ∂streamLaw = ∫⁻ ω, act k a n ω ∂streamLaw := by
+        rw [fresh (st_meas a n) (psi_meas a)]
+        exact lintegral_congr fun ω => psi_int h (st_valid ω n)
+      rw [← act_sum h n, Finset.sum_range_succ, add_assoc, ← h1]
+      congr 1
+      simp_rw [st_bal h _ n]
+      rw [lintegral_add_right _ hm, add_comm]
+
+lemma act_tsum {a : ℕ → ℕ} (h : Word k a) :
+    ∫⁻ ω, ∑' t, act k a t ω ∂streamLaw ≤ ENNReal.ofReal (bval (rem k a 0)) := by
+  rw [lintegral_tsum fun t => (act_meas a t).aemeasurable]
+  refine ENNReal.tsum_le_of_sum_range_le fun n => ?_
+  rw [← act_sum h n]; exact le_self_add
+
+open Classical in
+/-- time of the `i`-th selection of the optimal algorithm -/
+noncomputable def tau (k : ℕ) (a : ℕ → ℕ) (i : ℕ) (ω : ℕ → ℝ) : WithTop ℕ :=
+  if h : ∃ t, i < (st k a t ω).1 then ((Nat.find h : ℕ) : WithTop ℕ) else ⊤
+
+lemma tau_le {a : ℕ → ℕ} (i : ℕ) (ω : ℕ → ℝ) (t : ℕ) :
+    tau k a i ω ≤ (t : WithTop ℕ) ↔ i < (st k a t ω).1 := by
+  classical
+  unfold tau
+  split_ifs with h
+  · rw [cle, Nat.find_le_iff]
+    constructor
+    · rintro ⟨m, hm, h1⟩; exact h1.trans_le (st_mono ω hm)
+    · intro h1; exact ⟨t, le_rfl, h1⟩
+  · constructor
+    · intro h1; exact absurd (top_le_iff.1 h1) (WithTop.natCast_ne_top t)
+    · intro h1; exact absurd ⟨t, h1⟩ h
+
+lemma tau_le_tsum {a : ℕ → ℕ} {i : ℕ} (hi : i < k) (ω : ℕ → ℝ) :
+    ENat.toENNReal (tau k a i ω) ≤ ∑' t, act k a t ω := by
+  classical
+  have key : ∀ n : ℕ, (∀ t < n, ¬ i < (st k a t ω).1) → (n:ℝ≥0∞) ≤ ∑' t, act k a t ω := by
+    intro n hn
+    refine le_trans (le_of_eq ?_) (_root_.sum_le_tsum (Finset.range n))
+    have : ∀ t ∈ Finset.range n, act k a t ω = 1 := by
+      intro t ht
+      have := hn t (Finset.mem_range.1 ht)
+      unfold act; exact ite_eq_left (by omega)
+    rw [Finset.sum_congr rfl this]; simp
+  unfold tau
+  split_ifs with h
+  · rw [cE]; exact key _ fun t ht => Nat.find_min h ht
+  · push Not at h
+    have : ∑' t, act k a t ω = ⊤ := by
+      refine ENNReal.eq_top_of_forall_nnreal_le fun r => ?_
+      obtain ⟨n, hn⟩ := exists_nat_ge r
+      exact le_trans (by exact_mod_cast hn) (key n fun t _ => not_lt.2 (h t))
+    rw [this]; exact le_top
+
+/-- values and jump times recorded in the state -/
+lemma st_rec {a : ℕ → ℕ} (h : Word k a) (ω : ℕ → ℝ) : ∀ t, ∀ i < (st k a t ω).1,
+    ∃ s, s < t ∧ (st k a s ω).1 = i ∧ (st k a (s+1) ω).1 = i+1 ∧ (st k a t ω).2 (a i) = ω s
+  | 0, i, hi => by simp [st] at hi
+  | t+1, i, hi => by
+      rcases st_cases (k := k) (a := a) ω t with e | ⟨hk, e⟩
+      · rw [e] at hi ⊢
+        obtain ⟨s, h1, h2, h3, h4⟩ := st_rec h ω t i hi
+        exact ⟨s, by omega, h2, h3, h4⟩
+      · by_cases hi' : i = (st k a t ω).1
+        · refine ⟨t, by omega, hi'.symm, by rw [e, hi'], ?_⟩
+          rw [e, hi']; simp
+        · have hi2 : i < (st k a t ω).1 := by rw [e] at hi; simp only at hi; omega
+          obtain ⟨s, h1, h2, h3, h4⟩ := st_rec h ω t i hi2
+          refine ⟨s, by omega, h2, h3, ?_⟩
+          rw [e]; simp only
+          rw [Function.update_of_ne, h4]
+          intro e'; exact hi' (h.inj i (by omega) _ hk e')
+
+lemma tau_eq {a : ℕ → ℕ} {ω : ℕ → ℝ} {i s : ℕ} (h1 : (st k a s ω).1 = i) (h2 : (st k a (s+1) ω).1 = i+1) :
+    tau k a i ω = ((s+1 : ℕ) : WithTop ℕ) := by
+  classical
+  have h : ∃ t, i < (st k a t ω).1 := ⟨s+1, by omega⟩
+  unfold tau
+  rw [dite_eq_left h]
+  congr 1
+  rw [Nat.find_eq_iff]
+  refine ⟨by omega, fun n hn hc => ?_⟩
+  have := st_mono (k := k) (a := a) ω (show n ≤ s by omega)
+  simp only at this; omega
+
+/-- the optimal algorithm -/
+noncomputable def optAlg : OnlineEmbedding σ where
+  τ i := tau k (wd σ) i
+  stopping i t := by
+    have : {ω | tau k (wd σ) i ω ≤ (t : WithTop ℕ)} = (fun ω => (st k (wd σ) t ω).1) ⁻¹' Ioi i.1 := by
+      ext ω; exact tau_le _ _ _
+    show MeasurableSet[history t] {ω | tau k (wd σ) i ω ≤ (t : WithTop ℕ)}
+    rw [this]
+    exact (@Measurable.fst _ _ _ (history t) _ _ _ (st_meas (wd σ) t)) measurableSet_Ioi
+  embeds := by
+    have hw := wd_word σ
+    have hfin : ∀ᵐ ω ∂streamLaw, ∑' t, act k (wd σ) t ω < ⊤ := by
+      refine ae_lt_top (Measurable.tsum fun t => act_meas _ t) ?_
+      exact ((act_tsum hw).trans_lt ENNReal.ofReal_lt_top).ne
+    filter_upwards [hfin] with ω hω
+    -- all letters are eventually selected
+    obtain ⟨T, hT⟩ : ∃ T, (st k (wd σ) T ω).1 = k := by
+      by_contra hc
+      push Not at hc
+      have : ∀ t, act k (wd σ) t ω = 1 := fun t => by
+        have := st_le (k := k) (a := wd σ) ω t
+        have := hc t
+        unfold act; exact ite_eq_left (by omega)
+      simp_rw [this] at hω
+      simp at hω
+    have hr := st_rec hw ω T
+    rw [hT] at hr
+    choose s h1 h2 h3 h4 using fun i : Fin k => hr i i.2
+    have hv := st_valid (k := k) (a := wd σ) ω T
+    rw [hT] at hv
+    refine ⟨fun i => s i + 1, fun i => tau_eq (h2 i) (h3 i), fun i => Nat.succ_le_succ (Nat.zero_le _), ?_, ?_⟩
+    · intro i j hij
+      by_contra hc
+      have := st_mono (k := k) (a := wd σ) ω (show s j ≤ s i by simp only at hc; omega)
+      simp only [h2] at this
+      exact absurd hij (not_lt.2 (Fin.le_def.2 this))
+    · intro i j
+      simp only [Nat.add_sub_cancel]
+      rw [← h4, ← h4]
+      have mem : ∀ i : Fin k, wd σ i ∈ bd k (wd σ) k := fun i => by
+        simp only [bd, sel, Finset.mem_insert, Finset.mem_image, Finset.mem_range]
+        exact Or.inr (Or.inr ⟨i, i.2, rfl⟩)
+      have hm : StrictMonoOn (st k (wd σ) T ω).2 (bd k (wd σ) k : Set ℕ) :=
+        fun x hx y hy hxy => hv.2.2 x hx y hy hxy
+      rw [hm.lt_iff_lt (mem i) (mem j), wd_fin, wd_fin, Fin.lt_def]; omega
+
+lemma upper_bound : (optAlg σ).expectedTime ≤ ENNReal.ofReal (bperm σ) := by
+  refine le_trans (lintegral_mono fun ω => iSup_le fun i => ?_) (act_tsum (wd_word σ))
+  exact tau_le_tsum i.2 ω
+
+/-- **Bellman equation**: `β σ` is the value of the recursion. -/
+theorem beta_eq : beta σ = ENNReal.ofReal (bperm σ) :=
+  le_antisymm ((iInf_le _ (optAlg σ)).trans (upper_bound σ)) (le_iInf fun A => lower_bound A)
+
+end Upper
+
+lemma beta_alt (k : ℕ) : beta (alt k) = ENNReal.ofReal (S k ^ 2) := by rw [beta_eq, bperm_alt]
+
+lemma alt_min (k : ℕ) (σ : Equiv.Perm (Fin k)) : beta (alt k) ≤ beta σ := by
+  rw [beta_alt, beta_eq]; exact ENNReal.ofReal_le_ofReal (S_sq_le_bperm σ)
+
+lemma alt_lim {u : ℝ} (hu : 0 < u) (h : sinh (2*u) - 2*u = 1) :
+    Tendsto (fun n : ℕ => beta (alt n) / (n : ℝ≥0∞) ^ 2) atTop (𝓝 (ENNReal.ofReal (cosh u ^ 2 / 4))) := by
+  have h1 := ((tend_S hu h).pow 2)
+  rw [show (cosh u / 2)^2 = cosh u ^2 / 4 by ring] at h1
+  refine (ENNReal.tendsto_ofReal h1).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  have hn' : (0:ℝ) < n := by exact_mod_cast hn
+  rw [beta_alt, div_pow, ENNReal.ofReal_div_of_pos (by positivity), ENNReal.ofReal_pow hn'.le,
+    ENNReal.ofReal_natCast]
+
+theorem solution : Statement := by
+  obtain ⟨u, hu, h⟩ := ex_u
+  have hn := obj_num hu h
+  refine ⟨cosh u ^ 2 / 4, ⟨obj_min hu h, ?_, alt_lim hu h⟩, ?_, alt_min⟩
+  · rw [abs_lt]; constructor <;> linarith
+  · have e : ∀ k : ℕ, (⨅ σ : Equiv.Perm (Fin k), beta σ) = beta (alt k) := fun k =>
+      le_antisymm (iInf_le _ _) (le_iInf fun σ => alt_min k σ)
+    simp_rw [e]
+    exact alt_lim hu h
 
 end Swarm

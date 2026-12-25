@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2605.16921, Conjecture 1.6: Let Lambda be an ASL_d(R)-invariant point process with distribution mu. Suppose that (M(R^d), mu) is weakly mixing as an action of R^d. Then Lambda is a Poisson point process. (M(R^d): locally finite sums of Dirac masses; the range of d is not stated in the paper.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False for every d>=1. Let L be a Haar-random unimodular lattice in R^{d+1} and Lambda(L)={x/h : (x,h) in L, 0<h<=1}. It is a simple, locally finite point process. The embedding (A,b) -> [(x,h)->(Ax+hb,h)] into SL_{d+1}(R) makes it ASL_d(R)-invariant, and R^d acts through a closed noncompact subgroup, so by Howe-Moore the action is mixing. Not Poisson: if u,w in L have heights a,b in (0,1], there are integers p,q with H=pa+qb in (0,1] and qb=tH, t in [-3,-1/2] or [3/2,4]. So if Lambda meets the closed balls B1, B2 of radius 1/40 (sup norm) about 0 and the first unit vector e, it also meets B3=B(0,10) minus (B1 u B2). A Poisson process of intensity eta>0 meets B1 and B2 and misses B3 with positive probability; eta=0 is excluded because Lambda is a.s. nonempty (Minkowski). The Lean proof is self-contained: finite covolume of SL_n(Z), mixing along one translation direction, ergodicity of the square.",
+ "writeup_path": "work/p02/2605_16921_Conjecture_1_6_catalogue_2605_16921_02/writeup.md",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2605_16921_Conjecture_1_6_39893217",
+ "lean_mode": "disproof",
+ "lean_path": "work/p02/2605_16921_Conjecture_1_6_catalogue_2605_16921_02/solution.lean",
+ "references": [
+  "M. Fraczyk, S. Machado, ASL_n(Z) invariant random subsets of Z^n, arXiv:2605.16921 (read: introduction and Conjectures 1.5, 1.6)",
+  "R. E. Howe, C. C. Moore, Asymptotic properties of unitary representations, J. Funct. Anal. 32 (1979) (cited from memory, not opened)",
+  "Open Math Agents pull requests 112560, 112605, 248115 (Conjecture 1.5 only)"
+ ],
+ "next_step": "Independent reading of the Lean Statement against the paper. Repeat the prior-art search on Zenodo, Palomar and Semantic Scholar, which were blocked here, and on GitHub, which was partly rate limited."
+}

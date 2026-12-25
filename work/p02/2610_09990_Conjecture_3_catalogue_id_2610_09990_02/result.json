@@ -1,16 +1,17 @@
 {
- "statement": "Conjecture 3 of arXiv:2610.09990: (i) for centrally symmetric P in R^d, vol(P)vol(P^o) = 2^d F(P)/(d!)^2 iff P is a Hanner polytope; (ii) for full-dimensional P in R^d, vol(P)vol((P-P)^o) = F(P)/(d!)^2 iff P is a Hanner polytope or a face of one (up to invertible linear/affine maps; F = number of complete flags).",
- "verdict": "partial",
- "confidence": 0.92,
- "complete_argument": false,
- "summary": "Conjecture not settled. Proved by hand: (A) equality in (1) holds iff every affine function on a face of P extends to P with the same range (E), equivalently (P-P) cap lin(F) = F-F for all faces F. (B) Hence Hanner polytopes and all their faces attain equality (the 'if' direction of both parts). (C) (E) implies P is 2-level; proof by induction on codim of the intersection of two facets, using that codimension-3 faces lie in at most 4 facets. (D) If (ii) holds in dimension d-1 then (i) holds in dimension d: such a symmetric P has the disjoint-faces property, so it is Hanner by theorems of Hanner (1956) and Hansen-Lima (1981), which were cited from search extracts only. Computer enumeration (floating point, exhaustive given A and C): (ii) holds for d<=5 (2, 5, 13, 34 types for d=2..5, equal to the lists of Hanner faces), hence (i) for d<=6. Open remainder: show that a non-centrally-symmetric polytope with (E), all of whose proper faces are faces of Hanner polytopes, is a Cartesian product or a join. Prior-art search was incomplete: Zenodo, Palomar and Semantic Scholar unreachable, several GitHub searches rate-limited.",
- "lean_status": "none",
- "writeup_path": "work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/writeup.md",
- "next_step": "Prove the open remainder: a non-symmetric polytope with property (E) whose proper faces are all faces of Hanner polytopes is a product or a join. Then formalize; check the original statements of Hanner 1956 and Hansen-Lima 1981.",
+ "statement": "Conjecture 3 of arXiv:2610.09990, for d >= 1: (i) for a centrally symmetric full-dimensional polytope P in R^d, vol(P)vol(P^o) = 2^d F(P)/(d!)^2 iff P is a Hanner polytope; (ii) for a full-dimensional polytope P in R^d, vol(P)vol((P-P)^o) = F(P)/(d!)^2 iff P is a Hanner polytope or a face of one (up to invertible linear, resp. affine, maps; F = number of complete flags).",
+ "verdict": "claimed_proof",
+ "confidence": 0.9,
+ "complete_argument": true,
+ "summary": "Complete hand proof of (i) and (ii); not formalised, not independently refereed. It re-checks and builds on the earlier notes in the folder. (A) Equality in (1) iff (E): every affine function on a face extends to P with the same range. (B) Hanner polytopes and their faces have (E). (C) (E) implies 2-level. New: (D) (E) implies P is a face of a Hanner polytope, and Hanner if P=-P, by induction on dimension; the Hanner/Hansen-Lima theorems used in the earlier notes are no longer needed. Step 1: a facet that is a Cartesian product forces P to be a product or a pyramid. Step 2: without product facets, an irreducible (non-join) facet B is a free sum of Hanner polytopes; the extension lemma (**) then gives a pyramid or a maximal irreducible proper face X of codimension >= 2. Step 3: every proper face containing X is a join X*Y. Affine functions phi on X extend canonically to phi^ on P, vanishing on all these Y, with phi^(w) <= 0 for phi >= 0 at the vertices w sharing no facet with X. Either P is a join, or there is such a w and a vertex x of X with w+x = y+y' and phi^(w) = -phi(x). Step 4: if P is not centrally symmetric, take such w,x and a relation x+x~ = j+j~ in X, and separate the disjoint faces <w,j> and <y,x~> of a facet by a function that extends to P with range [0,1]; the two relations then force h(x)=0 and h(x)=1, a contradiction. Step 5: if P=-P, all vertices lie in X, -X or the common kernel of the phi^, so P is a free sum of two smaller polytopes with (E). Checks: lemmas tested numerically without failure on all 94 or fewer types per dimension up to 6; an earlier floating-point enumeration confirms the classification for d <= 5 (2, 5, 13, 34 types). The search found no counterexample. Prior-art search (web, GitHub) found nothing; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/writeup.md",
+ "next_step": "Independent line-by-line refereeing of writeup.md, first Step 1 (1c, 1d), Step 2 (**) and Step 4. Then Lean: draft.lean has only the compiled statement; a formalisation needs Winter's Lemma 4, the face theory of polytopes and Theorems A-D.",
  "references": [
-  "arXiv:2610.09990",
-  "O. Hanner, Intersections of translates of convex bodies, Math. Scand. 4 (1956)",
-  "A. B. Hansen, A. Lima, The structure of finite dimensional Banach spaces with the 3.2. intersection property, Acta Math. 146 (1981)",
-  "A. Lima, Intersection properties of balls in spaces of compact operators, Ann. Inst. Fourier 28 (1978)"
+  "M. Winter, arXiv:2610.09990 (read in full)",
+  "O. Hanner, Math. Scand. 4 (1956), 65-87 (not consulted)",
+  "A. B. Hansen, A. Lima, Acta Math. 146 (1981), 1-23 (not consulted, not used in the proof)"
  ]
 }

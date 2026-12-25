@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 1.10 of arXiv:2608.19050. For beta(pi) = least expected run-time of an online algorithm embedding pi in an i.i.d. Uniform[0,1] stream: (1) c_alt = lim beta(Alt_n)/n^2 exists and equals min_{0<x<1} (1+x)(1-log x)/(8(1-x)) ~ .4883; (2) c_- = lim_k min_{pi in Pi_k} beta(pi)/k^2 = c_alt; (3) for every k, Alt_k minimises beta over Pi_k.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "All three parts are proved, and the full statement (with beta defined through stopping times, and the Bellman equation proved from that definition) is accepted by the Lean checker. Idea: put P(s,t)=sqrt(G(s^2,t^2)), S_k=sqrt(beta(Alt_k)), so S_k=P(1,S_{k-2}). Lemma 1: t->P(s,t)-t is nonincreasing (scaling substitution plus Cauchy-Schwarz). Lemma 2: P(s,t)>=t+d(s), d(s)=s cosh u with s^2(sinh 2u-2u)=1, and P(s,t)>=s+t. By Lemma 1 the differences D_k=S_{k+2}-S_k are nonincreasing, so S_{n+j+1}-S_n decreases under n->n+2, and S_{2j+1}-2S_j and S_{2j+2}-S_j-S_{j+1} decrease under j->j+2. Hence G(beta_j,beta_n)>=beta_{j+n+1} for all j,n follows from finitely many certified inequalities (interval arithmetic in verify.py; integer certificates in the Lean kernel with j<86, 271 direct cases, k<=176). Induction on the Bellman recursion gives (3), and (2) follows from (3) and (1). For (1), D_k decreases to cosh u with sinh 2u-2u=1, so the limit is cosh(u)^2/4=0.48832, which is the minimum of the formula via x=e^{-2v}. Prior art: EPOCH (arXiv:2610.06986, App. J.6) derives the constant in (1) as a candidate without full error control and calls extremality unresolved; GitHub trureturing issue 26597 is a preregistration for (1) whose text could not be opened. No proof of (2) or (3) was found; Zenodo, Semantic Scholar and Palomar could not be searched, and the GitHub repository search was rate limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2608_19050_Conjecture_1_10_103d28a1",
+ "lean_mode": "proof",
+ "lean_path": "work/p02/2608_19050_Conjecture_1_10_catalogue_2608_19050_01/solution.lean",
+ "writeup_path": "work/p02/2608_19050_Conjecture_1_10_catalogue_2608_19050_01/writeup.md",
+ "references": [
+  "arXiv:2608.19050",
+  "arXiv:2610.06986 (Appendix J.6)",
+  "https://github.com/the-omega-institute/trureturing/issues/26597"
+ ],
+ "next_step": "Independent review of the Lean definitions (streamLaw, history, OnlineEmbedding, expectedTime, beta, alt, Statement) against the paper; retry the blocked prior-art sources."
+}

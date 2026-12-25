@@ -1,0 +1,47 @@
+{
+ "id": "own_arXiv_2608_19050_Conjecture_1_10_103d28a1",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2608.19050, Conjecture 1.10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2608_19050_Conjecture_1_10_103d28a1 (29s)\nwarning: Swarm/Cown_arXiv_2608_19050_Conjecture_1_10_103d28a1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2608_19050_Conjecture_1_10_103d28a1:irArts\nwarning: Swarm/Cown_arXiv_2608_19050_Conjecture_1_10_103d28a1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun c =>\\n  And\\n    (And\\n      (IsLeast\\n        (Set.image\\n          (fun x =>\\n            instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd 1 x) (instHSub.hSub 1 (Real.log x)))\\n              (instHMul.hMul 8 (instHSub.hSub 1 x)))\\n          (Set.Ioo 0 1))\\n        c)\\n      (And (Real.instLT.lt (abs (instHSub.hSub c 0.4883)) 5e-5)\\n        (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.beta (Swarm.alt n)) (instHPow.hPow n.cast 2)) Filter.atTop\\n          (nhds (ENNReal.ofReal c)))))\\n    (And\\n      (Filter.Tendsto (fun k => instHDiv.hDiv (iInf fun σ => Swarm.beta σ) (instHPow.hPow k.cast 2)) Filter.atTop\\n        (nhds (ENNReal.ofReal c)))\\n      (∀ (k : Nat) (σ : Equiv.Perm (Fin k)), ENNReal.instLE.le (Swarm.beta (Swarm.alt k)) (Swarm.beta σ)))\",\"Swarm.obj._proof_1 : (instHAdd.hAdd 7 1).AtLeastTwo := (no value)\",\"Swarm.beta : {k : Nat} → Equiv.Perm (Fin k) → ENNReal := fun {k} σ => iInf fun A => A.expectedTime\",\"Swarm.OnlineEmbedding : {k : Nat} → Equiv.Perm (Fin k) → Type := (no value)\",\"Swarm.OnlineEmbedding.expectedTime : {k : Nat} → {σ : Equiv.Perm (Fin k)} → Swarm.OnlineEmbedding σ → ENNReal := fun {k} {σ} A => MeasureTheory.lintegral Swarm.streamLaw fun ω => iSup fun i => ENat.toENNReal (A.τ i ω)\",\"Swarm.streamLaw : MeasureTheory.Measure (Nat → Real) := MeasureTheory.Measure.infinitePi fun x => Swarm.unif\",\"Swarm.unif : MeasureTheory.Measure Real := Real.measureSpace.volume.restrict (Set.Icc 0 1)\",\"Swarm.OnlineEmbedding.τ : {k : Nat} → {σ : Equiv.Perm (Fin k)} → Swarm.OnlineEmbedding σ → Fin k → (Nat → Real) → WithTop Nat := fun k σ self => self.1\",\"Swarm.alt : (k : Nat) → Equiv.Perm (Fin k) := fun k => Function.Involutive.toPerm (Swarm.altFun k) ⋯\",\"Swarm.altFun : (k : Nat) → Fin k → Fin k := fun k i =>\\n  ite (Eq (instHMod.hMod i.val 2) 0)\\n    (if h : instLTNat.lt (instHAdd.hAdd i.val 1) k then ⟨instHAdd.hAdd i.val 1, h⟩ else i) ⟨instHSub.hSub i.val 1, ⋯⟩\",\"Swarm.altFun._proof_1 : ∀ (k : Nat) (i : Fin k), Nat.instPreorder.lt (instHSub.hSub i.val 1) k := (no value)\",\"Swarm.altFun_invol : ∀ (k : Nat), Function.Involutive (Swarm.altFun k) := (no value)\",\"Swarm.altFun_invol._proof_1_1 : ∀ (k : Nat) (i : Fin k),\\n  Eq (instHMod.hMod i.val 2) 0 →\\n    instLTNat.lt (instHAdd.hAdd i.val 1) k → Eq (instHMod.hMod (instHAdd.hAdd i.val 1) 2) 0 → False := (no value)\",\"Swarm.altFun_invol._proof_1_2 : ∀ (k : Nat) (i : Fin k), Eq (instHMod.hMod i.val 2) 0 → Eq (instHMod.hMod (instHAdd.hAdd i.val 1) 2) 0 → False := (no value)\",\"Swarm.altFun_invol._proof_1_3 : ∀ (k : Nat) (i : Fin k),\\n  Not (Eq (instHMod.hMod i.val 2) 0) →\\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 0 → Not (Eq (instHAdd.hAdd (instHSub.hSub i.val 1) 1) i.val) → False := (no value)\",\"Swarm.altFun_invol._proof_1_4 : ∀ (k : Nat) (i : Fin k),\\n  Eq (instHMod.hMod i.val 2) 1 →\\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 0 →\\n      Nat.instLinearOrder.le k (instHAdd.hAdd (instHSub.hSub i.val 1) 1) →\\n        Not (Eq (instHSub.hSub i.val 1) i.val) → False := (no value)\",\"Swarm.altFun_invol._proof_1_5 : ∀ (k : Nat) (i : Fin k),\\n  Not (Eq (instHMod.hMod i.val 2) 0) →\\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 1 → Not (Eq (instHSub.hSub (instHSub.hSub i.val 1) 1) i.val) → False := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun c =>\n  And\n    (And\n      (IsLeast\n        (Set.image\n          (fun x =>\n            instHDiv.hDiv (instHMul.hMul (instHAdd.hAdd 1 x) (instHSub.hSub 1 (Real.log x)))\n              (instHMul.hMul 8 (instHSub.hSub 1 x)))\n          (Set.Ioo 0 1))\n        c)\n      (And (Real.instLT.lt (abs (instHSub.hSub c 0.4883)) 5e-5)\n        (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.beta (Swarm.alt n)) (instHPow.hPow n.cast 2)) Filter.atTop\n          (nhds (ENNReal.ofReal c)))))\n    (And\n      (Filter.Tendsto (fun k => instHDiv.hDiv (iInf fun σ => Swarm.beta σ) (instHPow.hPow k.cast 2)) Filter.atTop\n        (nhds (ENNReal.ofReal c)))\n      (∀ (k : Nat) (σ : Equiv.Perm (Fin k)), ENNReal.instLE.le (Swarm.beta (Swarm.alt k)) (Swarm.beta σ)))",
+   "Swarm.obj._proof_1 : (instHAdd.hAdd 7 1).AtLeastTwo := (no value)",
+   "Swarm.beta : {k : Nat} → Equiv.Perm (Fin k) → ENNReal := fun {k} σ => iInf fun A => A.expectedTime",
+   "Swarm.OnlineEmbedding : {k : Nat} → Equiv.Perm (Fin k) → Type := (no value)",
+   "Swarm.OnlineEmbedding.expectedTime : {k : Nat} → {σ : Equiv.Perm (Fin k)} → Swarm.OnlineEmbedding σ → ENNReal := fun {k} {σ} A => MeasureTheory.lintegral Swarm.streamLaw fun ω => iSup fun i => ENat.toENNReal (A.τ i ω)",
+   "Swarm.streamLaw : MeasureTheory.Measure (Nat → Real) := MeasureTheory.Measure.infinitePi fun x => Swarm.unif",
+   "Swarm.unif : MeasureTheory.Measure Real := Real.measureSpace.volume.restrict (Set.Icc 0 1)",
+   "Swarm.OnlineEmbedding.τ : {k : Nat} → {σ : Equiv.Perm (Fin k)} → Swarm.OnlineEmbedding σ → Fin k → (Nat → Real) → WithTop Nat := fun k σ self => self.1",
+   "Swarm.alt : (k : Nat) → Equiv.Perm (Fin k) := fun k => Function.Involutive.toPerm (Swarm.altFun k) ⋯",
+   "Swarm.altFun : (k : Nat) → Fin k → Fin k := fun k i =>\n  ite (Eq (instHMod.hMod i.val 2) 0)\n    (if h : instLTNat.lt (instHAdd.hAdd i.val 1) k then ⟨instHAdd.hAdd i.val 1, h⟩ else i) ⟨instHSub.hSub i.val 1, ⋯⟩",
+   "Swarm.altFun._proof_1 : ∀ (k : Nat) (i : Fin k), Nat.instPreorder.lt (instHSub.hSub i.val 1) k := (no value)",
+   "Swarm.altFun_invol : ∀ (k : Nat), Function.Involutive (Swarm.altFun k) := (no value)",
+   "Swarm.altFun_invol._proof_1_1 : ∀ (k : Nat) (i : Fin k),\n  Eq (instHMod.hMod i.val 2) 0 →\n    instLTNat.lt (instHAdd.hAdd i.val 1) k → Eq (instHMod.hMod (instHAdd.hAdd i.val 1) 2) 0 → False := (no value)",
+   "Swarm.altFun_invol._proof_1_2 : ∀ (k : Nat) (i : Fin k), Eq (instHMod.hMod i.val 2) 0 → Eq (instHMod.hMod (instHAdd.hAdd i.val 1) 2) 0 → False := (no value)",
+   "Swarm.altFun_invol._proof_1_3 : ∀ (k : Nat) (i : Fin k),\n  Not (Eq (instHMod.hMod i.val 2) 0) →\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 0 → Not (Eq (instHAdd.hAdd (instHSub.hSub i.val 1) 1) i.val) → False := (no value)",
+   "Swarm.altFun_invol._proof_1_4 : ∀ (k : Nat) (i : Fin k),\n  Eq (instHMod.hMod i.val 2) 1 →\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 0 →\n      Nat.instLinearOrder.le k (instHAdd.hAdd (instHSub.hSub i.val 1) 1) →\n        Not (Eq (instHSub.hSub i.val 1) i.val) → False := (no value)",
+   "Swarm.altFun_invol._proof_1_5 : ∀ (k : Nat) (i : Fin k),\n  Not (Eq (instHMod.hMod i.val 2) 0) →\n    Eq (instHMod.hMod (instHSub.hSub i.val 1) 2) 1 → Not (Eq (instHSub.hSub (instHSub.hSub i.val 1) 1) i.val) → False := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

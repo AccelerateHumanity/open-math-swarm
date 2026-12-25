@@ -1,5 +1,5 @@
 """Rigorous finite check for the proof in writeup.md (interval arithmetic, mpmath.iv).
- lo[k] <= beta(Alt_k) <= hi[k] is certified for k<=K, then the finite inequalities (F0)-(F4)."""
+ lo[k] <= beta(Alt_k) <= hi[k] is certified for k<=K, then the finite inequalities (F1)-(F3)."""
 from mpmath import iv, mp, mpf
 from rot import G            # floating point root finder: used only to GUESS the certificates
 iv.prec=120; mp.prec=120
