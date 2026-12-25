@@ -11,5 +11,5 @@ def go(seed,incl,N):
         q.append(nxt)
     return q,True
 for incl in (False,True):
-    q,ok=go([3,5],incl,20000)
+    q,ok=go([3,5],incl,3000)
     print(incl,len(q),ok,q[:15],q[-1])

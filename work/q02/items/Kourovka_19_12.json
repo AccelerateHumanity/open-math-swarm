@@ -1,0 +1,18 @@
+[
+ {
+  "file": "Kourovka/19_12.lean",
+  "target": "Kourovka.«19.12».kourovka_19_12",
+  "verdict": "partial",
+  "tractability": 1,
+  "confidence": 0.85,
+  "summary": "The full statement (all finite simple groups) stays open; the formalization is faithful, with no edge-case flaw found. Partial results, proved by hand and not independently reviewed: (1) By Hall's theorem, G is conjugacy-expansive iff for each class C the bipartite graph D~E iff E is contained in DC on Cl(G) x Cl(G) has a perfect matching, which the character table decides. (2) Computation with GAP tables reduced modulo a prime (nonzero mod p implies nonzero, so the matchings are genuine): the property holds for A_n, 5<=n<=24, all 26 sporadic groups, and the other nonabelian simple groups of the GAP Character Table Library listed in the logs (up to 477 classes); no counterexample. (3) For groups of fixed rank r over F_q, with q large, a counterexample yields a failing pair (N,C) in which fewer than a proportion eps of the classes in N have centralizer order <= B q^r (character-ratio mixing plus Gluck's bound). (4) Consequently PSL_2(q), and with an explicit matrix argument PSL_3(q), is conjugacy-expansive for all sufficiently large q (threshold not computed). No claim of novelty. Not searched or not opened: GitHub issues and pull requests (rate limited), Zenodo, Palomar registry, Semantic Scholar; Gluck's paper is cited from memory.",
+  "references": [
+   "Kourovka Notebook, Problem 19.12 (arXiv:1401.0300v51; read, no solution comment)",
+   "D. Gluck, Sharper character value estimates for groups of Lie type, J. reine angew. Math. 474 (1996) (cited from memory, not opened)",
+   "GAP Character Table Library 1.3.7"
+  ],
+  "lean_status": "none",
+  "writeup_path": "/home/user/open-math-swarm/work/q02/triage/Kourovka/19_12.md",
+  "next_step": "Repeat the GitHub, Zenodo and Palomar prior-art searches; have the PSL_3(q) argument reviewed; then try PSU_3(q), PSp_4(q), G_2(q) for large q, and scan further computed tables of small-rank groups."
+ }
+]

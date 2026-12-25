@@ -1,1 +1,0 @@
-LoadPackage("ctbllib",false);for x in AllCharacterTableNames(IsSimple,true,IsDuplicateTable,false) do t:=CharacterTable(x);if NrConjugacyClasses(t)>183 or IsAbelian(t) then Print(x," ",NrConjugacyClasses(t),"\n");fi;od;QUIT;
