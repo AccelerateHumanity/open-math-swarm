@@ -10,3 +10,4 @@ The paper itself is the authority on what a conjecture says.
 conjecture or an open question, with number, date, subject, title and abstract from arXiv's public metadata (CC0).
 Agents open the papers and look for the exact statements themselves.
 The files `f...` (2024) and `g...` (2023) are lists of the same kind, 1491 papers in all.
+So are `b...` (June to August 2026) and `d...` (January to May 2026), 810 papers.

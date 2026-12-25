@@ -1,0 +1,170 @@
+[
+{
+"id": "2606.06905",
+"date": "2026-06-05",
+"subject": "math.CO",
+"title": "An Explicit $O(r\\log r)$ Threshold for Attaining the Semple--Steel Bound with $r$-State Characters",
+"abstract": "Let $d_r(n)$ be the maximum, over all binary phylogenetic trees with $n$ leaves, of the minimum number of $r$-state characters required to define the tree. Semple and Steel proved that $d_r(n)\\geq\\lceil(n-3)/(r-1)\\rceil$, and Bordewich and Semple proved that equality holds for each fixed $r$ and all sufficiently large $n$. We study the corresponding threshold $n_r$, the least $N$ for which equality holds for every $n\\geq N$. The Bordewich--Semple construction yields an explicit polynomial upper bound of order $O(r^5)$ for this threshold. We prove the near-linear estimate \\[ 3r+1\\leq n_r\\leq \\ceil{64(r-1)\\log_2(r+1)}+3\\qquad(r\\geq4). \\] The proof constructs, for every binary phylogenetic tree with $m=n-3$ internal edges, a linked quartet certificate whose conflict graph has maximum degree at most $16\\lceil\\log_2(m+2)\\rceil+4$. Equitable coloring then packs the certificate into exactly $\\lceil m/(r-1)\\rceil$ $r$-state characters once $m\\geq\\lceil64(r-1)\\log_2(r+1)\\rceil$. We also include the lower bound $n_r\\geq3r+1$, obtained from the snowflake obstruction, and state the natural conjecture that this lower bound is the exact threshold for all $r\\geq4$. The conjectural endpoint is consistent with the known small-state thresholds: $n_4=13$ and $n_5=16$, while the cases $r=2,3$ are also explicitly classified."
+},
+{
+"id": "2606.06987",
+"date": "2026-06-05",
+"subject": "math.CO",
+"title": "Tight Bound for Nikiforov's Spectral Even-Cycle Conjecture",
+"abstract": "Nikiforov conjectured that, for every fixed $k\\ge2$ and all sufficiently large $n$, the unique $n$-vertex $C_{2k+2}$-free graph with maximum adjacency spectral radius is $S^+_{n,k}$, where $S_{n,k}=K_k\\vee\\overline K_{n-k}$ and $S^+_{n,k}$ is obtained from $S_{n,k}$ by adding one edge inside the independent part. Cioabă, Desai and Tait proved this conjecture for $n\\ge k^{O(k)}$. Later, Li and Ning raised the problem of determining the optimal exponent $γ=γ(k)$ such that the same conclusion holds for $n\\ge Ω(k^{γ(k)})$. We prove a stronger uniform theorem for Nikiforov's matrices $A_α(G)=αD(G)+(1-α)A(G)$. More precisely, for every $ε>0$ there are constants $C_ε$ and $k_ε$ such that for all $0\\leα\\le1-ε$, $k\\ge k_ε$ and $n\\ge C_εk$, every $n$-vertex $C_{2k+2}$-free graph $G$ satisfies $ρ_α(G)\\leρ_α(S^+_{n,k})$, with equality if and only if $G\\cong S^+_{n,k}$. In particular, the case $α=0$ answers the problem of Li and Ning, and the $A_α$-spectral even-cycle threshold is linear in $k$, uniformly for all $α$ bounded away from $1$. Our proof introduces a weighted rooted Erdős--Gallai type path lemma, which may be of independent interest in Perron-vector methods for spectral extremal graph problems. The same method also yields asymptotically tight $A_α$-spectral bounds for two local forbidden-subgraph families, namely $(K_1\\vee P_\\ell)$-free graphs and $F_s$-free graphs, where $F_s$ denotes the friendship graph."
+},
+{
+"id": "2606.07310",
+"date": "2026-06-05",
+"subject": "math.CO",
+"title": "On growth rates of infinite and finite sumsets",
+"abstract": "We study growth rates of infinite and finite sumset patterns in sets of positive density. In the infinite setting, we show that no such rate exists, answering a question of Kra, Moreira, Ritcher, and Robertson. Namely, for any proposed growth rate $\\mathcal{H}: \\mathbb{N} \\to \\mathbb{N}$ tending to infinity, we construct a set $A$ of lower density $1$ such that whenever $B,C \\subseteq \\mathbb{N}$ are infinite and $B+C \\subseteq A$ we have the minimum of $|B\\cap [N]|$ and $|C \\cap [N]|$ is less than $\\mathcal{H}(N)$ for infinitely many $N$. In the finitary setting, we prove that for all $δ\\in (0,1)$, for all sufficiently large $N$, for all subsets $A$ of $\\{1,\\dots,N\\}$ of proportion $δ$, one can always find sumset patterns $B+C\\subseteq A$ with $|B|$ and $|C|$ of order $\\log N$, partially resolving a conjecture of Kra, Moreira, Richter, and Robertson. Moreover, we generalize our second result to the case of the $k$-fold sum $B_1 + B_2 + \\ldots + B_k \\subseteq A$."
+},
+{
+"id": "2606.07471",
+"date": "2026-06-05",
+"subject": "math.CO",
+"title": "Dirac subgraphs of powers of cycles are Hamiltonian",
+"abstract": "We show that, for every $\\varepsilon>0$ and all sufficiently large $k$, any spanning subgraph of the $k$th power of a cycle with minimum degree at least $(1+\\varepsilon)k$ contains a Hamilton cycle. This asymptotically settles a conjecture of Espuny Díaz, Lichev, and Wesolek."
+},
+{
+"id": "2606.08163",
+"date": "2026-06-06",
+"subject": "math.CO",
+"title": "A spectral threshold for triangle counting",
+"abstract": "The 1970 spectral extension of Mantel's theorem, proved by Nosal, states that every graph with $m$ edges and spectral radius $ρ_1>\\sqrt{m}$ contains at least one triangle. Its quantitative refinement by Ning and Zhai later established that any graph $G$ with $m$ edges and spectral radius $ρ_1\\geq\\sqrt{m}$ contains at least $\\lfloor\\frac{\\sqrt{m}-1}{2}\\rfloor$ triangles, unless $G$ is a complete bipartite graph. In this paper, we further investigate the minimum number of triangles guaranteed under the strengthened spectral condition $ρ_1\\geq\\sqrt{m}+c$, where $c$ is a positive constant. We prove that for any constant $c\\in (0,\\frac{1}{2}]$ and all sufficiently large $m$, if $s=s(m)$ is a real-valued function satisfying $\\lim_{m\\to\\infty} \\frac{s}{m}=c$, then every $m$-edge graph $G$ with spectral radius $ρ_1$ satisfying $ρ_1^2\\geq m-1+\\frac{2s}{ρ_1-1}$ contains at least $s$ triangles. Moreover, we characterize the extremal graph achieving the minimal number of triangles. In particular, when $s=\\frac{m-1}2$, our result settles a conjecture proposed by Li, Feng, and Peng."
+},
+{
+"id": "2606.08709",
+"date": "2026-06-07",
+"subject": "math.CO",
+"title": "Large point-degrees in intersecting families of finite vector spaces",
+"abstract": "Let \\(V\\) be an \\(n\\)-dimensional vector space over the finite field \\(\\Fq\\), and let \\(\\Gr{V}{k}\\) denote the family of all \\(k\\)-dimensional subspaces of \\(V\\). A family \\(\\cF\\subseteq\\Gr{V}{k}\\) is called intersecting if \\(\\dim(F\\cap F')\\ge1\\) for all \\(F,F'\\in\\cF\\). For a point \\(P\\le V\\), let \\(d_P(\\cF)\\) denote the number of members of \\(\\cF\\) that contain \\(P\\), and order the point-degrees as \\(d_1(\\cF)\\ge d_2(\\cF)\\ge\\cdots\\ge d_{\\points{n}}(\\cF)\\), where \\(\\points{m}=(q^m-1)/(q-1)\\) is the number of points in an \\(m\\)-dimensional subspace. Recent work of Frankl and Wang~\\cite{FW2025} and of Huang and Rao~\\cite{HR2026} established that for \\(k\\)-uniform intersecting families \\(\\cF\\subseteq\\binom{[n]}{k}\\) with \\(n\\ge2k+1\\), the bound \\(\\binom{n-2}{k-2}\\) governs the order statistic \\(d_{2k+1}(\\cF)\\). We prove that every intersecting family \\(\\cF\\subseteq\\Gr{V}{k}\\) with \\(n\\ge2k+1\\) satisfies \\(d_{\\points{k}^{2}}(\\cF)\\le\\qbinom{n-2}{k-2}\\). The naive \\(q\\)-analog of the Huang--Rao \\((k+2)\\)-th degree theorem fails, as a vector-space Hilton--Milner construction has \\(\\points{k+1}\\) points of degree larger than \\(\\qbinom{n-2}{k-2}\\); we prove the corrected bound \\(d_{1+\\points{k+1}}(\\cF)\\le\\qbinom{n-2}{k-2}\\) for fixed \\(q\\), sufficiently large \\(k\\), and \\(n>3k\\), using a structural theorem of Ihringer and Kupavskii~\\cite{IK2026}. For larger degree indices \\(i\\), a saturated Frankl--Hilton--Milner family of Ihringer and Kupavskii identifies the conjectural sharp bound on \\(d_{\\points{i+1}}(\\cF)\\), and we prove two necessary conditions that any strict counterexample to this conjecture must satisfy."
+},
+{
+"id": "2606.09742",
+"date": "2026-06-08",
+"subject": "math.CO",
+"title": "Towards the Lovász conjecture via sublinear expanders",
+"abstract": "Lovász' famous Hamiltonicity conjecture (1969) states that every connected vertex-transitive graph has a Hamiltonian path. A stronger version of the conjecture, often attributed to Thomassen (1978), states that every sufficiently large such graph even has a Hamiltonian cycle. Despite the great amount of attention these conjectures have attracted over the past decades both in the combinatorial and algebraic communities, for more than 40 years the best known lower bound for the maximum length of a cycle (path) in a connected vertex-transitive graph of order $n$ remained of the form $Ω(\\sqrt{n})$, due to Babai (1979). A series of recent works has successively improved the exponent in this lower bound further. In this paper, improving the previous state-of-the-art bound $Ω(n^{9/14})$ due to Norin et al.~(2025), we prove that every connected vertex-transitive graph of order $n$ contains a cycle of length at least $n^{2/3-o(1)}$. This hits a natural barrier for several existing approaches from previous work. Our proofs combine recent embedding techniques for paths in sublinear expanders, sublinear expander decompositions of almost-regular graphs, and several additional combinatorial ideas."
+},
+{
+"id": "2606.16109",
+"date": "2026-06-15",
+"subject": "math.CO",
+"title": "Large Independent Sets in Flag Spheres",
+"abstract": "For every $d \\geq 4$, we construct a family of $(d-1)$-dimensional flag simplicial spheres $\\mathcal K_n$ whose graphs contain independent sets of size asymptotically equal to the number of vertices. More precisely, we prove that for sufficiently large $n$, $$ α(G(\\mathcal K_n)) \\geq f_0(\\mathcal K_n) - \\frac{C\\,f_0(\\mathcal K_n)}{\\left(\\log f_0(\\mathcal K_n)\\right)^{\\lfloor d/2 \\rfloor-1}},$$ where $C = C(d) > 0$. This disproves a recent conjecture of Chudnovsky and Nevo."
+},
+{
+"id": "2606.23469",
+"date": "2026-06-22",
+"subject": "math.CO",
+"title": "Beating the Ahlswede--Khachatrian bound for the Erdős--Frankl--Pach problem",
+"abstract": "In the 1980s, Erdős and, independently, Frankl and Pach conjectured that, for sufficiently large $n$, every $(d+1)$-uniform family on $\\{1,\\ldots,n\\}$ with VC-dimension $d$ has size at most $\\binom{n-1}{d}$, the size of a star. Ahlswede and Khachatrian disproved this conjecture in 1997 by giving a family of size $\\binom{n-1}{d}+\\binom{n-4}{d-2}$. This value has since been widely believed to be best possible, and Mubayi and Zhao explicitly conjectured its optimality in 2007. Very recently, Wang, Xu and Zhang proved their conjecture for $d=2$ and $n\\ge 7$, providing further support for this belief. Surprisingly, we show that the Mubayi-Zhao conjecture is false for every $d\\ge 3$ by constructing families larger than the Ahlswede--Khachatrian bound. Our constructions suggest that the answer to the Erdős--Frankl--Pach problem depends delicately on both $n$ and $d$."
+},
+{
+"id": "2606.23824",
+"date": "2026-06-22",
+"subject": "math.CO",
+"title": "Strong chromatic index of bipartite graphs",
+"abstract": "An edge-coloring of a graph $G$ is called a strong edge-coloring if all its color classes are induced matchings in $G$; the minimum number of colors required for such a coloring, denoted by $χ_{s}'(G)$, is known as the strong chromatic index of $G$. For each vertex $v$ of a graph $G$, let $d_G(v)$ denote the degree of $v$ in $G$. Let $G$ be a bipartite graph with partite sets $A$ and $B$, and let $Δ_A=\\max\\{d_G(a): a\\in A\\}$ and $Δ_B=\\max\\{d_G(b): b\\in B\\}$. A conjecture of Brualdi and Quinn Massey asserts that \\( χ_s'(G) \\le Δ_A Δ_B\\). In this paper, we show that \\(χ_s'(G) \\le 1.676\\, Δ_A Δ_B\\) provided that the product $Δ_AΔ_B$ is sufficiently large."
+},
+{
+"id": "2606.24863",
+"date": "2026-06-23",
+"subject": "math.CO",
+"title": "Structural Reductions for Monochromatic Matchings and Ramsey Tilings",
+"abstract": "The Alon--Frankl--Lovász theorem determines the chromatic number of Kneser hypergraphs; equivalently, it gives the sharp minimum size of a monochromatic matching in every edge-colouring of a complete uniform hypergraph. Its known general proofs are topological. We introduce a topology-free structural framework. It reduces every colouring of a pseudorandom $t$-graph, with only $o(n)$ loss in the largest monochromatic matching, to a colouring of $K_n^{(t)}$ whose vertex set has at most $r$ parts and whose edge colours depend only on intersection profiles. Together with a stability analysis at the critical scale, we prove an exact robust form: there exists $c=c(r,t)>0$ such that, if a $t$-graph satisfies $δ(\\mathcal G)\\ge(1-c)\\binom{n-1}{t-1}$, then every $r$-colouring of $\\mathcal G$ contains a monochromatic matching of the exact optimal size for all sufficiently large $n$. This gives a topology-free proof of the Alon--Frankl--Lovász theorem for large $n$, a sparse random transference theorem, and the exact value predicted by Meunier's stable Kneser conjecture throughout the range covered by our robust AFL theorem. We further develop the framework for Ramsey graph tilings. For a graph $H$, let $Rt_r(H;K_n)$ be the minimum, over all $r$-edge-colourings of $K_n$, of the largest monochromatic $H$-tiling. We prove $$ Rt_r(H;K_n)=(β_{r,H}+o(1))n, $$ where $β_{r,H}$ is effectively computable from finitely many rational linear programs depending only on $H$ and $r$. An additional multipartite Ramsey argument is needed to reconstruct a consistent coloured template. This gives an effective asymptotic solution to the multicolour Ramsey-tiling problem, extending the classical two-colour theorem of Burr, Erdős and Spencer. We also determine explicit constants for several natural fami"
+},
+{
+"id": "2606.25055",
+"date": "2026-06-23",
+"subject": "math.CO",
+"title": "Pseudoshattering Pairs",
+"abstract": "For two vectors $x,y\\in [b]^k$, consider the bipartite graph with two copies of $[b]$ in which $i$ on the left is joined to $j$ on the right if $(x_t,y_t)=(i,j)$ for some coordinate $t$. We study the largest size of a family $C\\subseteq [b]^k$ such that, for every two distinct $x,y\\in C$, this bipartite graph contains a cycle. We give a natural construction for such families and conjecture that it is optimal whenever $k$ is large relative to $b$. We prove an LYM-type upper bound that is asymptotically tight with respect to this construction, and is exact when $k$ is large and divisible by $b$. We then refine the argument using a circular ordering, obtaining the sharp full-support bound when $k\\equiv -1\\pmod b$. In the case $b=3$, we prove the exact general result when $k\\equiv -1\\pmod 3$ and $k$ is sufficiently large. The problem is motivated by the Daniely--Shalev-Shwartz dimension and the pseudocube formulation of a higher-alphabet Sauer-Shelah-Perles lemma."
+},
+{
+"id": "2606.31143",
+"date": "2026-06-30",
+"subject": "math.CO",
+"title": "On the completion of $ε$-dense partial Latin squares",
+"abstract": "A partial Latin square of order $n$ is called $ε$-dense if each row and each column contains at most $εn$ filled cells, and each symbol occurs at most $εn$ times. A partial Latin square is said to be completable if its empty cells can be filled to obtain a Latin square. Daykin and Häggkvist conjectured that every $\\frac{1}{4}$-dense partial Latin square is completable. In this paper, we show that for all sufficiently large integers $n$, every $\\frac{2}{25}$-dense partial Latin square of order $n$ is completable. The proof is obtained by establishing that there exists an $η> 0$ such that every triangle-divisible balanced tripartite graph on $3n$ vertices with partite minimum degree at least $(\\frac{23}{25}-η)n$ admits a fractional triangle decomposition."
+},
+{
+"id": "2607.00561",
+"date": "2026-07-01",
+"subject": "math.CO",
+"title": "A reduction principle for non-$r$-partite spectral extremal problems, with a complete multipartite classification",
+"abstract": "A graph is non-$r$-partite if its chromatic number exceeds $r$. For an edge-color-critical graph $F$ with $χ(F)=r+1$, let $\\mathrm{ex}_{r+1,ρ}(n,F)$ be the maximum adjacency spectral radius among non-$r$-partite $F$-free graphs of order $n$, and let $\\mathrm{EX}_{r+1,ρ}(n,F)$ and $\\mathrm{EX}_{r+1}(n,F)$ be the families of such graphs attaining, respectively, this maximum spectral radius and the maximum number of edges $\\mathrm{ex}_{r+1}(n,F)$. Fang and Lin conjectured that $\\mathrm{EX}_{r+1,ρ}(n,F)\\subseteq\\mathrm{EX}_{r+1}(n,F)$ for every such $F$ and all large $n$. We prove a reduction principle: if $F$ is \\emph{$s$-embeddable} and $\\mathrm{ex}_{r+1}(n,F)=|E(T_{n,r})|-\\lfloor n/r\\rfloor+2(s-1)$, where $T_{n,r}$ is the Turán graph, then the inclusion holds and, moreover, the spectral extremal graph is unique. The reduction replaces the spectral problem by an edge-counting one, and its proof rests on a direct comparison of secular functions together with a second-order residual refinement of the Rayleigh principle. We then determine the spectral extremal graphs for all edge-color-critical complete multipartite forbidden graphs. For $F=K_{1,1,t_3,\\ldots,t_{r+1}}$ with $t_3,\\ldots,t_{r+1}\\ge 2$ we show \\[ \\mathrm{ex}_{r+1}(n,F)=|E(T_{n,r})|-\\Bigl\\lfloor\\frac nr\\Bigr\\rfloor+2(t_{\\min}-1), \\qquad t_{\\min}:=\\min\\{t_3,\\ldots,t_{r+1}\\}, \\] for all sufficiently large $n$, and we identify the unique spectral extremal graph; in particular $\\mathrm{EX}_{r+1,ρ}(n,F)\\subseteq\\mathrm{EX}_{r+1}(n,F)$. The endpoint $t_3=1$ lies outside the embeddability framework and is treated by a separate argument: for $F=K_{1,1,1,t_4,\\ldots,t_{r+1}}$ with $r\\ge3$, the unique non-$r$-partite spectral extremal graph is $Y_r(n)$, obtained through a saturation reduction followed by the spectral refine"
+},
+{
+"id": "2607.00770",
+"date": "2026-07-01",
+"subject": "math.CO",
+"title": "Further Results on the Maximum Number of Stars in Graphs with Forbidden Properties",
+"abstract": "A graph $G$ is called $k$-edge-hamiltonian if every linear forest (i.e., a disjoint union of paths) with at most $k$ edges is contained in a Hamilton cycle of $G$. In 2018, Füredi, Kostochka and Luo determined the maximum number of $t$-stars in nonhamiltonian graphs, thereby extending an earlier result of Erdős. Recently, Berikkyzy, Hogenson, Kirsch and McDonald extended this line of research by determining the maximum number of $t$-stars in graphs that are not $k$-edge-hamiltonian, as well as in graphs failing to satisfy related properties such as traceability, hamiltonian-connectedness and $k$-hamiltonicity. For sufficiently large $t$, they also characterized the extremal graphs, while for smaller values of $t$, they proposed a conjecture. In this paper, we investigate this conjecture. We show that the conjecture fails at the critical value and further establish a threshold-type result describing the behavior of the extremal graphs when $t$ is close to this critical value."
+},
+{
+"id": "2607.01073",
+"date": "2026-07-01",
+"subject": "math.CO",
+"title": "An edge-spectral supersaturation of Mubayi's theorem for color-critical graphs",
+"abstract": "We study the supersaturation problem in its edge-spectral form. Let $λ(G)$ be the adjacency spectral radius of $G$. Nikiforov proved that every $K_{r+1}$-free graph $G$ with $m$ edges satisfies $λ(G)\\le \\sqrt{(1\\!-\\!1/r )2m}$. Recently, Li, Liu and Zhang proved the same bound for every $F$-free graph $G$, where $F$ is any color-critical graph with $χ(F)=r+1\\ge4$, with equality only for regular complete $r$-partite graphs. It is then natural to ask how many copies of $F$ are forced once $λ(G)$ exceeds this threshold. Fang, Lin and Zhai answered this at the threshold itself, and conjectured that for any fixed $C>0$, the condition $λ(G)\\ge \\sqrt{(1\\!-\\!{1}/{r})2m} +C$ forces $Ω\\!\\left(m^{(f-1)/2}\\right)$ copies. In this paper, we answer this question with the best possible constant. Building on the proof framework of Fang, Lin and Zhai, we prove that for every color-critical graph $F$ with $χ(F)=r+1\\ge4$, there exists $δ_F>0$ such that if $m$ is sufficiently large, $0<q\\leδ_F\\sqrt m$, and $G$ is an $m$-edge graph with $λ^2(G)\\ge 2\\left(1-\\tfrac1r\\right)m+q$, then \\[ N_F(G)\\ge\\bigl(B_F-o(1)\\bigr)\\,q\\, m^{{(f-2)}/{2}}, \\quad \\text{where}~~ B_F:=\\tfrac{α_F}{4} (\\tfrac{2r}{r-1} )^{{f}/{2}}, \\] and the constant $B_F$ is best possible. Our result can be viewed as an edge-spectral counterpart of Mubayi's theorem, since it converts the spectral surplus $q$ into a linear number of copies of $F$, and it solves the conjecture of Fang, Lin and Zhai in a stronger form."
+},
+{
+"id": "2607.01577",
+"date": "2026-07-02",
+"subject": "math.CO",
+"title": "Total positivity of transformation matrices for uniform subdivisions",
+"abstract": "The transformation of the $h$-vector of a finite simplicial complex under an $\\mathcal{F}$-uniform subdivision is encoded by a transformation matrix. Mu and Welker conjectured that the transformation matrix of the barycentric subdivision is totally positive. In this paper, we give a new combinatorial proof of this conjecture. We also prove the total positivity of the transformation matrix of the interval subdivision. In addition, we establish a sufficient condition for the transformation matrix of a uniform subdivision to be totally positive of order $2$ (TP$_2$), thereby partially answering a question of Mu and Welker. As an application, we show that the transformation matrix of the $r$-colored barycentric subdivision is TP$_2$."
+},
+{
+"id": "2607.02270",
+"date": "2026-07-02",
+"subject": "math.CO",
+"title": "Towards the Overfull Conjecture II",
+"abstract": "Let $G$ be a simple graph with maximum degree $Δ(G)$. A subgraph $H\\subseteq G$ is $Δ(G)$-overfull if $|E(H)|>Δ(G)\\left\\lfloor |V(H)|/2\\right\\rfloor$. In any edge coloring of $G$, each color class restricted to $H$ is a matching of size at most $\\left\\lfloor |V(H)|/2\\right\\rfloor$. Thus, if $G$ contains a $Δ(G)$-overfull subgraph, then $G$ cannot be edge-colored with only $Δ(G)$ colors. By Vizing's Theorem, $χ'(G)\\le Δ(G)+1$, and hence $G$ is class $2$. In 1986, Chetwynd and Hilton conjectured that whenever $Δ(G)>|V(G)|/3$, the converse also holds: every class $2$ graph $G$ contains a $Δ(G)$-overfull subgraph. This statement, commonly known as the Overfull Conjecture, is one of the most influential conjectures in graph edge coloring. It would imply a polynomial-time algorithm for determining the chromatic index of graphs $G$ with $Δ(G)>|V(G)|/3$, and would also imply several other longstanding conjectures in the area, including the Just-overfull Conjecture and the Vertex-splitting Conjecture. In previous work, the third author verified the conjecture for large graphs $G$ with maximum degree at least $13|V(G)|/14$. In this paper, we confirm the conjecture for robust expanders satisfying certain density constraints. As a consequence, for every $0<\\varepsilon<1$, the conjecture holds for all sufficiently large graphs $G$ with maximum degree at least $(1+\\varepsilon)|V(G)|/2$."
+},
+{
+"id": "2607.03573",
+"date": "2026-07-03",
+"subject": "math.CO",
+"title": "Improved bounds for the chromatic index of $k$-uniform hypergraphs",
+"abstract": "In 1997, Alon and Kim conjectured that if $H$ is a $k$-uniform $t$-simple hypergraph with maximum degree $D$ sufficiently large, then the chromatic index $χ'(H)$ is upper bounded by $(t-1+1/t+\\varepsilon)D$. Using probabilistic techniques and a nibble coloring method, we prove a general coloring theorem stating that a $k$-uniform $t$-simple hypergraph $H$ with large maximum degree $D$ satisfies $$χ'(H) \\le (b+\\varepsilon)kD,$$ where $b$ is a particular parameter derived from local structural information about $H$. We use structural techniques to prove sharp upper bounds on $b$ in the 3-uniform 2-simple, and 3-uniform 3-simple cases. In particular, we deduce as a corollary that for sufficiently large $D$, every 3-uniform 2-simple and 3-simple hypergraph of maximum degree at most $D$ has chromatic index at most $2.3581D$ and $2.6791D$, respectively."
+},
+{
+"id": "2607.04050",
+"date": "2026-07-04",
+"subject": "math.CO",
+"title": "Bergeron's conjecture & a tale of two binomial coefficients",
+"abstract": "Bergeron's conjecture states that, if $1\\leq a<b<c<d$ are integers with $ad=bc$, then one has the coefficient-wise inequality ${\\binom{b+c}b}_q \\ge {\\binom{a+d}a}_q$ among two Gaussian polynomials. It originated in algebraic combinatorics and is wide open. The corresponding inequality for binomial coefficients (i.e., the case $q=1$) must be known to experts, but we could not find it in the literature. We give two proofs, each generalizing the statement in a separate direction. Binomial coefficients (and Gaussian polynomials) are fundamental combinatorial objects, and so one naturally hopes to see a combinatorial proof of this inequality. However, this seems hard to come by. We nevertheless give a combinatorial proof of a special case."
+},
+{
+"id": "2607.04357",
+"date": "2026-07-05",
+"subject": "math.CO",
+"title": "Counting even cycles and even paths with bounded circumference",
+"abstract": "For an integer $L$, write $C_{\\ge L}$ for the family of cycles of length at least $L$. For $L=2a$ let $H(n,L)=K_a+\\overline K_{n-a}$, and for $L=2a+1$ let $H(n,L)$ be obtained from $K_a+\\overline K_{n-a}$ by adding one edge inside the independent part. We prove sharp results for two even target graphs, namely even cycles $C_{2s}$ and even paths $P_{2r+1}$. For even cycles, with $s\\ge3$ and $L\\ge2s$, we have \\[ \\mathrm{ex}(n,C_{2s},C_{\\ge L+1})=C_{2s}(H(n,L)) \\] for all sufficiently large $n$. Together with the known $C_4$ case of Zhu, Győri, He, Lv, Salia and Xiao~[Bull. Lond. Math. Soc. 55 (2023)], this verifies the even-cycle case of their conjecture on $\\mathrm{ex}(n,C_k,C_{\\ge L+1})$. For even paths, with $r\\ge2$ and $L\\ge2r$, we have \\[ \\mathrm{ex}(n,P_{2r+1},C_{\\ge L+1})=N(P_{2r+1},H(n,L)) \\] for all sufficiently large $n$. We also derive the corresponding exact results when the forbidden graph is a path $P_{p+1}$, sharpening the relevant even-cycle and even-path asymptotic results of Győri, Salia, Tompkins and Zamora~[Discrete Math. Theor. Comput. Sci. 21 no. 1 (2019)]."
+},
+{
+"id": "2607.05083",
+"date": "2026-07-06",
+"subject": "math.CO",
+"title": "On the maximal measure of a spherical set avoiding solutions to x + y + z = 0",
+"abstract": "We prove that the maximal normalized surface measure of a spherical set in d dimensions avoiding solutions to x + y + z = 0 approaches 1/2 as d goes to infinity. This gives a partial answer to a question of Bukh, who conjectured 1/2 to be the optimal bound for all d >= 3."
+},
+{
+"id": "2607.06113",
+"date": "2026-07-07",
+"subject": "math.CO",
+"title": "Solution to a conjecture of Alon, Dębski, Grytczuk and Przybyło on fixed-cardinality arithmetic progressions",
+"abstract": "Fix a positive integer $n$, and put $B_d=\\{d,2d,\\ldots,nd\\}$. Let $M_k(n)$ be the least integer $m$ for which one translate of each of $B_1,\\ldots,B_k$ can be placed pairwise disjointly in $[m]$. We prove that, for every $\\eps\\in(0,1)$ and all sufficiently large $k$, one has $M_k(n)\\le n\\lceil(1+\\eps)k\\rceil$. Since the trivial counting bound gives $M_k(n)\\ge nk$, it follows that $M_k(n)=(1+o(1))nk$ for every fixed $n$. This confirms a conjecture of Alon, Dębski, Grytczuk and Przybyło on prescribed-difference packings of fixed-cardinality arithmetic progressions."
+},
+{
+"id": "2607.06443",
+"date": "2026-07-07",
+"subject": "math.CO",
+"title": "On a conjecture regarding the product version of the Hilton-Milner theorem",
+"abstract": "Recently, Frankl and Wang considered a product version of the classical Hilton-Milner theorem. They conjectured that, if $\\mathcal{F} \\subset \\binom{[n]}{k}$ and $\\mathcal{G} \\subset \\binom{[n]}{\\ell}$ are non-trivial cross-intersecting families with $n \\geq 2k > 2\\ell \\geq 4$, the maximum of $|\\mathcal{F}||\\mathcal{G}|$ is attained by the natural Hilton-Milner-type configurations. In this paper, we present two main results concerning this conjecture. Firstly, we show that the conjecture does not hold in general. By introducing a two-center construction, we prove that for every fixed integer $\\ell \\geq 3$ and all sufficiently large $k$, the conjecture is false in a linear range $2k+1 \\leq n \\leq (c_\\ell - ε)k$ for any $0 < ε< c_\\ell - 2$, where $c_\\ell > 2$ is an explicit constant. Secondly, we prove that the conjecture holds when $n > 100\\ell k^2$ and $3 \\leq \\ell < k$, and we completely characterize the extremal families. Our proofs rely on the size of minimal covers and analyzing the structural properties of $2$-cover graphs."
+}
+]

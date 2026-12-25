@@ -1,0 +1,86 @@
+[
+{
+"id": "2607.13517",
+"date": "2026-07-15",
+"subject": "cs.DS",
+"title": "Hardness of Vertex Splitting: Cographs, Chordal Graphs, and Beyond",
+"abstract": "Vertex splitting replaces a vertex (v) by two nonadjacent vertices whose neighborhoods together equal (N(v)). A split is \\emph{exclusive} if these neighborhoods are disjoint and \\emph{shallow} if no newly created vertex is split again. For a graph property (Π), \\textsc{(Π)-Vertex Splitting} asks whether at most (k) splits can transform a graph (G) into one satisfying (Π). We continue the systematic study of this operation and settle several open problems. First, we prove that \\textsc{Cograph Vertex Splitting} is \\textsf{NP}-complete, even on graphs of girth at least 5, resolving a question of Firbas and Sorge (ISAAC 2024). More generally, \\textsc{(P_t)-free Vertex Splitting} is \\textsf{NP}-complete for every fixed (t\\geq 4). We also prove that \\textsc{Chordal Vertex Splitting} and \\textsc{Unit-Interval Vertex Splitting} are \\textsf{NP}-complete, resolving two questions of Abu-Khzam, Chakraborty, Isenmann, and Oijid (IWOCA 2026). Our hardness results extend to the exclusive and shallow variants. Assuming the Exponential Time Hypothesis, none of these problems admits an algorithm running in (2^{o(k)}n^{O(1)}) time; moreover, except for the unit-interval cases, none admits an algorithm running in (2^{o(n)}) time."
+},
+{
+"id": "2608.22524",
+"date": "2026-08-23",
+"subject": "cs.DS",
+"title": "A tight lower bound for malicious online bipartite matching with limited recourse budget",
+"abstract": "We study one-sided online bipartite matching with recourse. In this setting, one side of a bipartite graph is known in advance, while vertices on the other side arrive online together with their incident edges. After each arrival, the algorithm must maintain a maximum-cardinality matching while minimizing the total number of reallocations, also known as the recourse budget. Despite extensive work, the exact recourse complexity of the problem remains unsettled: the best lower bound is $Ω(n \\log n)$, whereas the best upper bound is $\\mathcal{O}(n \\log^2 n)$, where $n$ denotes the number of online vertices. Tight upper bounds of $\\mathcal{O}(n \\log n)$ are known only for restricted graph classes, such as forests. The best known upper bounds are attained by a very simple and natural algorithm SAP, which after each arrival applies a shortest augmenting path, and it is conjectured to be optimal. All known upper bound analyses of this algorithm do not depend on the particular maximum matching maintained by the algorithm. Consequently, they also apply to a more difficult problem, which we call the malicious matching setting: after each arrival, the maintained matching is replaced by a worst-case maximum matching for the next step. This led to the conjecture that the malicious setting still admits an $\\mathcal{O}(n \\log n)$ recourse bound, in line with the conjectured optimal complexity of the original model. Our main result is an $Ω(n \\log^2 n)$ lower bound for the malicious matching setting, thus disproving the conjecture. Together with the previous upper bound, this settles the asymptotic recourse complexity of the malicious variant of the problem. We complement our lower bound with an upper bound of $\\mathcal{O}(n \\log n)$ for expander graphs."
+},
+{
+"id": "2608.29603",
+"date": "2026-08-30",
+"subject": "cs.DS",
+"title": "FirstFit online coloring in the random order model",
+"abstract": "The average performance of FirstFit online coloring on trees in the random order model is completely determined in recent works of Frei et al. and Bosek et al., showing $Θ(\\log n /\\log\\log n)$ number of colors, improving the $Θ(\\log n)$ colors in the adversarial model. We provide a few further results on slightly more general graph classes. Firstly, we extend their method to obtain a simple path-counting principle for sparse graph classes, which immediately yields for example that cactus graphs and uniform hypertrees exhibit a similar improvement. We then show that FirstFit uses only $O(1)$ colors on crown graphs, a standard example where adversarial arrival forces $Θ(n)$ colors. We further show that density alone (even linear minimum degree) is insufficient to guarantee $O(1)$ colors even on bipartite graphs. Finally, we identify graph classes, including unit interval graphs and some graphs of high chromatic number, for which random arrival provides only limited improvement. We end with some open problems."
+},
+{
+"id": "2608.30945",
+"date": "2026-08-31",
+"subject": "cs.DS",
+"title": "Breaking the Exponential Barrier: The First Polynomial-Time Algorithm for the Győri-Lovász Theorem",
+"abstract": "We give the first polynomial-time algorithm, after half a century, for the celebrated Győri-Lovász theorem, which resolved a conjecture of Frank (1975). The theorem, one of the simplest existential theorems to explain, states that every $k$-connected graph can be partitioned into $k$ disjoint connected subgraphs of arbitrary prescribed positive sizes. This is a fundamental structural result with broad applications, such as flexible allocation of connected subnetworks of prescribed sizes in sufficiently connected cloud infrastructures. While Lovász (1977) gave a highly non-constructive proof for a stronger directed version using algebraic topology, Győri's original constructive proof (1976) requires exponential time. Despite more than 50 years of effort, no polynomial-time algorithm was known even for $k>4$. Determining the computational complexity of the Győri-Lovász theorem---whether it admits even a sub-exponential-time algorithm or is computationally hard (in particular, PLS-complete or PPAD)---has remained one of the central open problems in algorithmic graph theory. In this paper, we finally resolve this long-standing problem by a fundamentally new proof of the existential theorem via introducing the novel concept of \\emph{flow-essential assignment}, which genuinely marries matching and cut structures and yields the first polynomial-time constructive algorithm for the Győri-Lovász theorem. In fact, we obtain a polynomial-time algorithm for Lovász's stronger directed version, whose proof was non-constructive even for DAGs; for DAGs, we further obtain a near-linear-time algorithm. We also develop polynomial-time algorithms for weighted generalizations where the seminal work of Chen, Kleinberg, Lovász, Rajaraman, Sundaram, and Vetta (JACM'07) on confluent flows establ"
+},
+{
+"id": "2608.15860",
+"date": "2026-08-16",
+"subject": "math.GT",
+"title": "Linking invariants of spatial graphs",
+"abstract": "We recall definitions of linking numbers and Wu--Simon numbers for spatial graphs. We expose a `converse' to the Conway--Gordon--Sachs theorem (i.e. description of linking functions for embeddings $K_6\\to\\mathbb{R}^3$), and some results on Wu--Simon numbers. We conjecture and discuss a generalization of the Conway--Gordon--Sachs theorem to multiple linking. The exposition is based on plane diagrams, so no knowledge of spatial geometry is required."
+},
+{
+"id": "2608.28484",
+"date": "2026-08-28",
+"subject": "math.GT",
+"title": "An Alexander Polynomial Refinement for Alternating Links, with Trapezoidal Properties",
+"abstract": "We define an invariant of alternating links---a homogeneous, four-variable Laurent polynomial---that encodes the symmetrized Alexander polynomial, the signature, and other topological data. Along the way, we extend a spanning tree formulation of the Alexander polynomial due to Murasugi and Stoimenow from special alternating links to all alternating links. This project is motivated by Fox's trapezoidal conjecture; accordingly, we prove certain sequences associated to our invariant are trapezoidal for all alternating links. We also conjecture our polynomial has $M$-convex support, and that it satisfies symmetry and log-concavity properties. We prove a partial symmetry result."
+},
+{
+"id": "2607.26926",
+"date": "2026-07-29",
+"subject": "math.GT",
+"title": "A topological interpretation of numbers",
+"abstract": "We survey recent advancements on the realisation problem for mapping degree sets. In particular, we explain that any finite set containing zero is the mapping degree set between some $n$-manifolds, for each $n\\geq3$. Our building factors for the construction of the realising manifolds will be aspherical manifolds. Thus, along the way, we review a couple of open questions related to maps of non-zero degree for aspherical manifolds."
+},
+{
+"id": "2606.17275",
+"date": "2026-06-15",
+"subject": "cs.LO",
+"title": "Syntactic Systems Cannot See Semantic Invariants",
+"abstract": "We start from a small open question, where Hetzl and Vierling asked whether two theories of induction, open induction and clause set cycles, are incomparable. They proved one direction and left the other open. Here we close it, and the proof is almost embarrassingly short, because the rules for addition can only fire when the first argument is $0$ or a successor, a Skolem constant is neither, so the terms $a{+}b$ and $b{+}a$ can never be touched, and a machine that can never touch them can never prove they are equal. The thing that separates the two theories is the order of two constants, and that order is a fact about numbers, not about symbols. We extract from this proof a small general principle, the Syntactic Invariance Principle, that names the shape of such arguments. We then close with a few speculative remarks on how this same shape appears, informally, in the known barriers to settling $\\mathsf{P}$ versus $\\mathsf{NP}$, where each barrier seems to point to a level of description that the techniques in the barrier cannot reach. We raise this as a suggestion rather than a theorem, since the analogy is real but we do not push it past the point where we can defend it. Along the way we raise an open question that the analogy suggests but does not settle, on whether a fast algorithm for $\\SAT$, were it to exist, would always be exhibitable as a machine you can write down or whether it could be found, in some cases, only as a function on the numbers."
+},
+{
+"id": "2607.28778",
+"date": "2026-07-30",
+"subject": "cs.LO",
+"title": "Stratified Negation in RDF Rules: A Correct Approach (Extended Version)",
+"abstract": "Combining RDF rule languages, such as N3 or SHACL Rules, with default negation is challenging. Existing methods to stratify negation often fail for RDF rules, since individual triples do not carry enough information to meaningfully restrict potential dependencies. Blank nodes in rule heads further complicate the matter, since the order of rule applications may determine whether new values are created, which in turn can change the applicability of rules with negation. To solve these open problems, we propose chain stratification as a robust new condition that guarantees a well-behaved semantics for RDF rules with negation, and existential rules in general. Our condition combines an elaborate analysis of potential multistep derivations with a mechanism for using integrity constraints to discard impossible cases. Applying rules in any order that respects chain stratification is guaranteed to derive an RDF graph that is unique, lean, and justified under the usual negation-as-failure semantics. To show the practicality, we also provide a prototype implementation."
+},
+{
+"id": "2608.22412",
+"date": "2026-08-23",
+"subject": "math.FA",
+"title": "An Affirmative Answer to Question 4 of Jachymski Concerning Mappings of Type $(γ,c)$",
+"abstract": "In his study of Cantor-type intersection theorems and fixed points of almost affine mappings, Jachymski \\cite{Jachymski} posed four open questions. In this note, we provide an affirmative answer to the fourth question."
+},
+{
+"id": "2608.22882",
+"date": "2026-08-24",
+"subject": "math.FA",
+"title": "On the Spectra of Multiplicative Hilbert Operator on Bergman Spaces of Dirichlet Series",
+"abstract": "For \\(α>1\\), we study the weighted multiplicative Hilbert operator \\[ (T_αf)(s) = \\int_{1/2}^{\\infty} f(t)\\bigl(ζ(s+t)^α-1\\bigr) \\left(t-\\frac12\\right)^{α-1}\\,dt \\] on the Bergman space \\(A_{α,0}^2\\) of Dirichlet series that vanish at infinity. In the natural orthonormal basis, its matrix is given by \\[ \\left( \\frac{Γ(α)\\sqrt{d_α(m)d_α(n)}} {\\sqrt{mn}\\,(\\log(mn))^α} \\right)_{m,n\\ge2}, \\] where \\(d_α\\) is the generalized divisor function defined by \\(ζ(s)^α=\\sum_{n\\ge1}d_α(n)n^{-s}\\) for \\(\\Re s>1\\). Set \\(Λ_α=Γ(α/2)^2/Γ(α)\\). We prove that \\[ σ_{\\mathrm{ess}}(T_α)=[0,Λ_α], \\] and that the spectrum in this interval is purely absolutely continuous with multiplicity one. In contrast, the spectrum above \\(Λ_α\\) consists of at most finitely many eigenvalues, all of which are simple. Moreover, there exists a unique \\(α_*\\in(1,2)\\) such that \\(T_α\\) has eigenvalues above \\(Λ_α\\) if and only if \\(α>α_*\\). Consequently, the associated sharp embedding inequality has a nonzero extremizer precisely when \\(α>α_*\\), and this extremizer is unique up to scalar multiplication. Our proofs employ Mellin transform methods, Mourre theory, and oscillation theory for strictly totally positive kernels. We also pose open questions concerning the explicit evaluation of \\(\\|T_α\\|\\), as well as the explicit diagonalization of \\(T_α\\) for \\(1<α\\leqα_*\\)."
+},
+{
+"id": "2608.29878",
+"date": "2026-08-30",
+"subject": "math.PR",
+"title": "Discontinuous phase transitions in the one-dimensional pair and triplet creation processes",
+"abstract": "Dickman and Tomé (1991) introduced models on $Z$ in which $k$ consecutive occupied sites give birth at rate $λ$, individual particles die at rate 1, and the configuration is subject to nearest neighbor stirring. They claimed that the pair creation model ($k=2$) has a continuous phase transition and was in the universality class of directed percolation, but the triplet creation model ($k=3$) has a discontinuous (or first-order) phase transition when the stirring rate is large. Hinrichsen (2000a) disputed the second claim and argued that first-order phase transitions in 1+1-dimensional nonequilibrium systems with fluctuating ordered phases are impossible. In this paper we prove rigorously that the phase transitions are discontinuous in both the pair and triplet models when the stirring rate is large. At the end of Section 2 we state some open problems and suggest reasons that the results in the physics literature differ from those presented here,"
+}
+]
