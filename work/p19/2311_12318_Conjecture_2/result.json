@@ -1,0 +1,8 @@
+{"statement": "Conjecture 2 of arXiv:2311.12318: if A ⊆ Z_N is d-cube-free (contains no projective cube Σ*S = {Σ_{i∈I} a_i : ∅≠I⊆[d]} of a size-d multiset S) and d | N, then |A| ≤ (d-1)N/d.",
+ "verdict": "claimed_disproof", "confidence": 0.98, "complete_argument": true,
+ "summary": "Counterexample d=5, N=80: A={x in Z_80 : x mod 16 not in {0,4,12}}, |A|=65>64. Reducing mod 16 maps cubes to cubes, so it suffices that any 5 elements of Z_16 have a nonempty subset sum in {0,4,12}. Proof: zero-sum-mod-4 subsets must sum to 8, so no two are disjoint; a residue analysis mod 4 leaves patterns (1^5),(1^4 3),(1^4 2),(1^3 2^2) up to sign, each contradicted by 4x=8 or 2y=8. Checked by brute force and in Lean (PASS). More counterexamples: d=7 (Z_24 lifted to Z_168), d=8 (Z_72, |A|=64>63).",
+ "lean_status": "accepted", "lean_id": "own_arXiv_2311_12318_Conjecture_2_ea5fa200", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_2/writeup.md",
+ "references": ["arXiv:2311.12318"],
+ "next_step": "Determine whether Conjecture 2 holds for d=4 and d=6; determine the true maximal density of d-cube-free sets."}

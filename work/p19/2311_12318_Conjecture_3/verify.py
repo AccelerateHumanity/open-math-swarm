@@ -17,10 +17,16 @@ for d in range(5,17):
     assert ok(H,N,d) and d*len(H)<N; print(d,t,N,len(H),len(H)/N,'<',1/d)
 from ortools.sat.python import cp_model
 def mn(N,d):
+    """(certified lower bound, size found, status) for the minimum hitting set"""
     m=cp_model.CpModel(); v=[m.NewBoolVar(str(i)) for i in range(N)]
     for x in range(N): m.AddBoolOr([v[i] for i in {j*x%N for j in range(1,d)}])
-    m.Minimize(sum(v)); s=cp_model.CpSolver(); s.parameters.num_workers=1; s.parameters.max_time_in_seconds=60
-    assert s.Solve(m)==cp_model.OPTIMAL; return round(s.ObjectiveValue())
-for N in range(1,73): assert 4*mn(N,4)>=N
-print("d=4: min |H| >= N/4 for all N<=72")
-for N in range(5,41,5): print("d=5 N",N,"min|H|",mn(N,5),"N/5",N//5)
+    m.Minimize(sum(v)); s=cp_model.CpSolver(); s.parameters.num_workers=1; s.parameters.max_time_in_seconds=20
+    st=s.StatusName(s.Solve(m)); return round(s.BestObjectiveBound()),round(s.ObjectiveValue()),st
+if __name__=="__main__":
+    opt=[];und=[]
+    for N in range(1,49):
+        lo,up,st=mn(N,4); assert 4*up>=N
+        (opt if st=="OPTIMAL" else und).append(N)
+        if st!="OPTIMAL": print("d=4 N",N,"not optimal:",lo,up,st,flush=True)
+    print("d=4: exact min |H| >= N/4 for",len(opt),"values of N<=48; undecided by solver:",und)
+    for N in range(5,41,5): print("d=5 N",N,"(bound, found, status)",mn(N,5),"N/5 =",N//5,flush=True)

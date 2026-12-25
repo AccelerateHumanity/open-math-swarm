@@ -1,0 +1,7 @@
+{"statement":"Conjecture 3.1 of arXiv:2312.07716: if two zig-zag classes Av(P), Av(Q) are symmetrically equivalent (via reverse, complement, inverse), then Q is P or is formed from P by complementing the labels, by reversing all relations, or by both. All sizes, both orientations of the zig-zag.",
+"verdict":"claimed_proof","confidence":0.98,"complete_argument":true,
+"summary":"True for all sizes. Reverse and complement correspond to the two operations, so only the inverse matters. For n>=5 the inverse of a zig-zag basis is never a zig-zag basis: with k minimal elements, listing minima first and applying one crossing swap shows that position k+1 (or k, in the dual case) is in no forced pair of positions, while every element of a zig-zag Q lies in a relation. For n<=4 a finite check in the Lean kernel.",
+"lean_status":"accepted","lean_id":"own_arXiv_2312_07716_Conjecture_3_1_1dfbb04a","lean_mode":"proof",
+"lean_path":"work/p19/2312_07716_Conjecture_3_1/solution.lean","writeup_path":"work/p19/2312_07716_Conjecture_3_1/writeup.md",
+"next_step":"Repeat the GitHub issue search for 2312.07716 (rate limited) before publication.",
+"references":["arXiv:2312.07716","Electron. J. Combin. 31(3) (2024) P3.3"]}

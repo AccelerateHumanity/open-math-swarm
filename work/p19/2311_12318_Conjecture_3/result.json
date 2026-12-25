@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 3 of arXiv:2311.12318v2: for d | N (d >= 2), if A subset of Z_N contains no full pattern {x,2x,...,(d-1)x} with x in Z_N, then |A| <= (d-1)N/d.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False for every d>=5, true for d=2,3,4 (for d=3,4 the bound holds for all N, without d | N). Let H be the complement of A; H must meet every {x,...,(d-1)x}. Smallest example: d=5, N=40, H={0,4,8,12,20,28,36}, |A|=33>32. General d>=5: take q=2^m with q/2<d<=q, m>=3. If d<=3q/4, H={v2=m-1 or v2>=2m-1} is hit by multipliers 2^i<=q/2 and has density 1/q+2/q^2<4/(3q)<=1/d. If 3q/4<d<=q, let H depend on v2 and v3: v3=0: v2 in {m,2m} or >=3m; v3=1: v2 in {m-2,2m-1} or >=3m-1; v3>=2: v2 in {m-1,2m-1} or >=3m-1. Multipliers 2^i and 3*2^i<=3q/4 always reach H, and the density is (1/q)(8/9+2/(3q)+4/(3q^2))<=(143/144)/q<1/d. This works for every multiple N of 9*2^(3m)*d (Case 1: 2^(2m-1)*d). d=4: |H|>=N/4 for all N by strong induction N->N/9, summing 1_H(x)+1_H(2x)+1_H(3x)>=1 over x outside 3Z_N. Lean proves the disproof and also the full equivalence BoundFor d <-> d<=4 for d>=2. Conjecture 2 of the paper is NOT refuted. Not checked: full text of the journal version (EJC 33(1) P1.16), Zenodo, Semantic Scholar, Palomar; some GitHub searches were rate limited; the listed open-math-agents PRs were not reopened (the scout's notes say they treat only d=3). The d=5, N=40 example came from the scout.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2311_12318_Conjecture_3_4c0914cb",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_3/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2311_12318_Conjecture_3/writeup.md",
+ "references": [
+  "Y. Meng, A note on cube-free problems, arXiv:2311.12318v2; On cube-free problems, Electron. J. Combin. 33(1) (2026) P1.16 (journal full text not opened)",
+  "3-Cube-Free Sets in Cyclic Groups, arXiv:2611.23559 (keyword search of the text only)",
+  "An exact formula for the density of sets without {n,2n,3n}, arXiv:2612.11149 (keyword search of the text only)"
+ ],
+ "next_step": "Check whether the journal version still states the conjecture and inform the author; determine optimal densities for d>=5; Conjecture 2 remains open."
+}

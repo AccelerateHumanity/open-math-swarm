@@ -73,14 +73,14 @@ The constant 1/4 is best possible: for 4 | N take H = 4Z_N.
 
 **Lean 4.** `solution.lean` proves `solution : ¬ Statement`, and also `counterexamples` (all d >= 5, every multiple of M), `bound_three`, `bound_four`, and the full answer `boundFor_iff : 2 ≤ d → (BoundFor d ↔ d ≤ 4)`. The checker accepted it (id own_arXiv_2311_12318_Conjecture_3_4c0914cb) with only the standard axioms propext, Classical.choice, Quot.sound.
 
-**Numerical.** NUMERICAL_PLACEHOLDER
+**Numerical.** `verify.py` checks, by direct enumeration, the d = 5, N = 40 set and the general construction for every d = 5, ..., 16 (for example d = 8, N = 36864: |H| = 4576 < 4608). With an integer-programming solver (OR-Tools CP-SAT) it also computes minimum hitting sets. For d = 4 the minimum is at least N/4 for all N <= 48 except N = 46 and 47, where the solver ran out of time without deciding (the proof covers them). For d = 5 the minima at N = 5, 10, ..., 40 are 2, 3, 4, 5, 7, 7, 10, 7, so according to the solver N = 40 is the smallest counterexample for d = 5 (with x = 0 included in the condition).
 
 ## Prior art and what remains uncertain
 
 - The tracker entries found for this paper (open-math-agents pull requests 15717, 11077, 32129, 194094) concern the d = 3 case, according to the notes this work started from and the titles; they were not reopened here. Web searches found no earlier counterexample.
 - arXiv:2611.23559 (3-cube-free sets in cyclic groups) was searched by keyword, and only d = 3 material turned up. arXiv:2612.11149 (density of sets without {n,2n,3n}) treats the interval {1,...,N}, a different normalization from the d = 4 case here.
 - The full text of the journal version could not be opened; whether it still contains this conjecture was not checked. Its numbering is shifted relative to arXiv. Zenodo, Semantic Scholar and the Palomar registry could not be searched, and some GitHub searches were rate limited.
-- Not addressed: the optimal density for d >= 5, the smallest counterexample N for each d, and Conjecture 2.
+- Not addressed: the optimal density for d >= 5, the smallest counterexample N for each d >= 6, and Conjecture 2.
 
 The d = 5, N = 40 counterexample came from an earlier scouting pass of this project; the general construction, the d = 4 proof and the formalization were done in this pass.
 

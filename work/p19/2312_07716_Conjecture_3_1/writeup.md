@@ -93,4 +93,5 @@ OEIS A262480. That sequence was not opened here, so this is quoted from the pape
 
 Web searches and the full texts of arXiv 2101.12061, 2405.14041, 2510.18761, 2608.18461 and 2610.29846 (searched for "zig-zag") showed
 no treatment of this conjecture. Zenodo, Semantic Scholar, the Palomar registry and OEIS could not be opened from this machine.
-GITHUBNOTE
+The GitHub repository search for the arXiv number returned nothing. Every GitHub issue and pull-request search for the number was
+refused by the rate limit, so it remains to be done; one phrase search ("zig-zag poset permutations avoiding") returned nothing.
