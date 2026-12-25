@@ -1,1 +1,17 @@
-{"statement":"arXiv:2610.14337 Conj 1.3: for n even, d>=2, X_i iid uniform in [0,1]^d, H_n = min Euclidean perfect matching cost, Var(H_n) <= C n^{1-2/d} with C universal.","verdict":"partial","confidence":0.93,"complete_argument":false,"lean_status":"draft","lean_path":"draft.lean","summary":"Proved Var(H_n) <= n/pi^2 for all n,d (H_n is 1-Lipschitz in each point so |grad|^2<=n; Poincare on cube constant 1/pi^2). Hence conjecture holds for n<=A^d with C=A^2/pi^2 (i.e. d>=c log n), and Var <= C min(d,n^{2/d}) n^{1-2/d}. Full conjecture open; obstacle is the pair-move mean difference. Monte Carlo up to d=64 consistent with conjecture."}
+{
+ "statement": "arXiv:2610.14337, Conjecture 1.3: there is a universal C such that for every positive even n and d>=2, with X_1..X_n i.i.d. uniform in [0,1]^d and H_n the minimum total Euclidean length of a perfect matching, Var(H_n) <= C n^{1-2/d}.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2610_14337_Conjecture_1_3_catalogue_2610_14337_01/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2610_14337_Conjecture_1_3_catalogue_2610_14337_01/writeup.md",
+ "summary": "The conjecture is neither proved nor refuted. Rigorous: (1) Var(H_n)<=n/pi^2 (first agent's proof, rechecked: 1-Lipschitz in each point, Poincare on the cube), so with the paper's Theorem 1.2 (constant C_0) any violation of the bound with constant A needs d>A/C_0 and n>(pi^2 A)^{d/2}; no finite computation can refute the statement. (2) New, elementary reduction: by Efron-Stein over single points, Var(H_n)<=n*E Var_x(H(Y+x)|Y) with Y n-1 uniform points, so the conjecture follows from the exchange estimate (E1): E|H(Y+x)-H(Y+x')|^2 <= C n^{-2/d}; the same holds for exchanging pairs. No Markov chain, cells or parity needed. By Poincare in cells of side at most n^{-1/d}, (E1) is equivalent to the cell means of x->H(Y+x) having variance O(n^{-2/d}) on average. (E1) itself is NOT proved. Numerics (blossom on 15-nearest-neighbour graph, n=200 for d=2..24, n=2000 for d=2..8): n^{2/d}*E Var_x falls from about 0.23 at d=2 to 0.02-0.03 for d>=8 and does not grow with n; Var(H_n)/n^{1-2/d} is 0.010 to 0.021. Only d<=6 of these lie outside the range already covered by (1) with constant 1. No sign of a counterexample.",
+ "next_step": "Prove (E1), or at least o(d) n^{-2/d} for it. The naive alternating-path bound with separate thresholds for hops and matched edges appears (heuristically) unable to beat d n^{-2/d}; cancellation between the two is needed.",
+ "references": [
+  "S. Feng, arXiv:2610.14337v2 (introduction, Theorems 1.1-1.2, Conjecture 1.3 and start of Section 2 read; proofs of the later lemmas not rechecked)",
+  "Not searched because blocked: Zenodo, Palomar registry, Semantic Scholar",
+  "Not opened: GitHub trureturing issue 23274, physics-commons issue 3803, preprints.org 202610.1018 (judged by title only, or title unknown)"
+ ]
+}

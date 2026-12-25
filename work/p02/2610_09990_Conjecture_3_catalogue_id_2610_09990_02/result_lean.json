@@ -1,0 +1,14 @@
+{
+ "statement": "Conjecture 3 of arXiv:2610.09990, for d >= 1: (i) for a full-dimensional polytope P = -P in R^d, vol(P)vol(P^o) = 2^d F(P)/(d!)^2 iff P is a Hanner polytope (up to invertible linear maps); (ii) for a full-dimensional polytope P in R^d, vol(P)vol((P-P)^o) = F(P)/(d!)^2 iff P is affinely isomorphic to a Hanner polytope or a nonempty face of one. F(P) = number of complete flags.",
+ "verdict": "claimed_proof",
+ "confidence": 0.88,
+ "complete_argument": true,
+ "summary": "NO LEAN PROOF OF THE CONJECTURE: the formalisation requested here was not completed and nothing was submitted for acceptance. The claim rests on the hand proof in writeup.md. I re-read that proof line by line (Theorem A, C1-C4, F1-F4, Steps 1-5) and found no error; this is a second reading by an AI agent, not a human referee report. The Lean statement was compared with the paper and compiles. draft.lean (713 lines, no sorry, only the standard axioms propext, Classical.choice, Quot.sound) proves: isHanner_isFullPolytope (Hanner polytopes as defined are full-dimensional polytopes with P=-P); isHannerFace_hasE (Hanner polytopes and their faces satisfy (E): every affine function on a face extends to P with the same range; direct induction: split the range over the factors for products, and for free sums correct the constant term by the supporting functional to get linear extensions); equality_i_iff_equality_ii (for P=-P the equalities in (i) and (ii) are equivalent). NOT formalised: Theorem A (equality in (ii) iff (E); needs pulling triangulations, flags and volumes), Theorem C ((E) implies 2-level), Theorem D ((E) implies face of a Hanner polytope), and (H1) (a cs face of a Hanner polytope is Hanner). So neither direction of (i) or (ii) is proved in Lean. Mathlib has no theory of facets, ridges, polytope face lattices or flags; I estimate several thousand further lines, and stopped because of that size, not because of a gap found in the argument.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2610_09990_Conjecture_3_catalogue_id_2610_09990_02/writeup.md",
+ "next_step": "Formalise in this order: (1) facet description of conv(V), faces as intersections of facets, dimension of faces, ridges in exactly two facets; (2) Theorem A by pulling triangulations, which together with isHannerFace_hasE gives the 'if' direction of (ii) and, via equality_i_iff_equality_ii, of (i); (3) Theorem C; (4) (H1) and Theorem D. In parallel, get a human referee for Steps 1, 2 (**) and 4.",
+ "references": [
+  "arXiv:2610.09990 (M. Winter), text read in full"
+ ]
+}

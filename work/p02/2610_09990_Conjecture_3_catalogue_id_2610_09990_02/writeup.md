@@ -7,7 +7,7 @@
 Conjecture 3: (i) equality in (2) is attained exactly for the Hanner polytopes; (ii) equality in (1) is attained exactly for the Hanner polytopes and their faces.
 For P = -P, (1) and (2) are the same inequality. As usual "is a Hanner polytope / a face of one" is meant up to invertible linear (in (i)) and affine (in (ii)) maps, and d >= 1.
 
-**Verdict: claimed proof of both parts** (hand proof, not formalised, not yet refereed).
+**Verdict: claimed proof of both parts** (hand proof, only a small part formalised in Lean, not yet refereed).
 
 **Structure.**
 * Theorem A: equality in (1) holds iff **(E)** every affine function on a face F of P extends to an affine function on P with the same range.
@@ -234,8 +234,13 @@ Let V_2 be the set of vertices k with phi^(k) = 0 for all phi; V_2 = -V_2, and V
 
 ## What remains uncertain
 
-* The proof is by hand and long. It was re-derived step by step by its author (an AI system) but has not been read by an independent referee. The parts most worth an independent look are Step 1 (cases of 1c, 1d), Step 2 (\*\*), and Step 4.
-* No Lean proof. `draft.lean` contains a statement only.
+* The proof is by hand and long. It was re-derived step by step by its author (an AI system) and then read once more, line by line, by a second AI agent while preparing the formalisation, without finding an error. It has not been read by a human referee. The parts most worth an independent look are Step 1 (cases of 1c, 1d), Step 2 (\*\*), and Step 4.
+* No Lean proof of the conjecture: the checker has not accepted anything for it. `draft.lean` compiles without `sorry` and contains the statement and, proved:
+  * Hanner polytopes, as defined there, are full-dimensional polytopes with P = -P (`isHanner_isFullPolytope`);
+  * Hanner polytopes and their faces, and their affine images, have (E) (`isHannerFace_hasE`). This is a direct induction over products and free sums and does not use Theorem A or the volume and flag formulas of Theorem B;
+  * for P = -P the equality in (i) is equivalent to the equality in (ii) (`equality_i_iff_equality_ii`).
+
+  Not formalised: Theorem A (both directions), Theorem C, Theorem D, and (H1) (a cs face of a Hanner polytope is Hanner). Mathlib has no facets, ridges, polytope face lattice, flags or pulling triangulations; these have to be developed first.
 * Prior art: no later work on the equality case was found by web search or on GitHub. Zenodo, the Palomar registry and Semantic Scholar were not reachable.
 
 ## References
