@@ -1,0 +1,45 @@
+{
+ "id": "own_arXiv_2411_18181_Section_5_open_proble_77daf54f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2411.18181, Section 5, open problems 1 and 3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2411_18181_Section_5_open_proble_77daf54f (42s)\nwarning: Swarm/Cown_arXiv_2411_18181_Section_5_open_proble_77daf54f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2411_18181_Section_5_open_proble_77daf54f:irArts\nwarning: Swarm/Cown_arXiv_2411_18181_Section_5_open_proble_77daf54f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And Swarm.Problem1 Swarm.Problem3\",\"Swarm.Problem1 : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (S : Set Swarm.Rel),\\n      Swarm.Defines Swarm.lt S →\\n        Iff (Swarm.Defines S (Swarm.codir n))\\n          (Or (Swarm.Defines S (Swarm.codir 1))\\n            (Exists fun d =>\\n              And (instLENat.le 2 d)\\n                (And (Nat.instDvd.dvd d n)\\n                  (Or (Swarm.SameSpace S (Swarm.codir d)) (Swarm.SameSpace S (Swarm.plus d))))))\",\"Swarm.Rel : Type := (k : Nat) × Set (Fin k → Int)\",\"Swarm.Defines : Set Swarm.Rel → Set Swarm.Rel → Prop := fun S T =>\\n  ∀ (R : Swarm.Rel),\\n    Set.instMembership.mem T R → Set.instEmptyCollection.emptyCollection.Definable (Swarm.relLang S) R.snd\",\"Swarm.relLang : Set Swarm.Rel → FirstOrder.Language := fun S => { Functions := fun x => Empty, Relations := fun k => Subtype fun R => Set.instMembership.mem S ⟨k, R⟩ }\",\"Swarm.relStructure : (S : Set Swarm.Rel) → (Swarm.relLang S).Structure Int := fun S =>\\n  { funMap := fun {n} f x => Swarm.relStructure.match_1 S (fun f => Int) f,\\n    RelMap := fun {n} R x => Set.instMembership.mem R.val x }\",\"Swarm.relStructure.match_1 : (S : Set Swarm.Rel) →\\n  {n : Nat} → (motive : (Swarm.relLang S).Functions n → Sort u_1) → (f : (Swarm.relLang S).Functions n) → motive f := fun S {n} motive f => ⋯.elim\",\"Swarm.lt : Set Swarm.Rel := Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Int.instLTInt.lt (v 0) (v 1) }⟩\",\"Swarm.lt._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)\",\"Swarm.codir : Nat → Set Swarm.Rel := fun n =>\\n  Set.instSingletonSet.singleton\\n    ⟨4,\\n      {\\n        Mem := fun v =>\\n          And (Eq (instHSub.hSub (v 0) (v 1)) (instHSub.hSub (v 2) (v 3)))\\n            (Eq (abs (instHSub.hSub (v 0) (v 1))) n.cast) }⟩\",\"Swarm.codir._proof_1 : NeZero (instHAdd.hAdd 3 1) := (no value)\",\"Swarm.SameSpace : Set Swarm.Rel → Set Swarm.Rel → Prop := fun S T => And (Swarm.Defines S T) (Swarm.Defines T S)\",\"Swarm.plus : Nat → Set Swarm.Rel := fun n => Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Eq (v 1) (instHAdd.hAdd (v 0) n.cast) }⟩\",\"Swarm.Problem3 : Prop := And\\n  (∀ (S : Set Swarm.Rel),\\n    Swarm.Defines Swarm.lt S → Or (Swarm.Defines (Swarm.plus 1) S) (Swarm.Defines S (Swarm.dist 1)))\\n  (∀ (S : Set Swarm.Rel),\\n    Swarm.Defines Swarm.lt S →\\n      Iff (And (Not (Swarm.Defines S (Swarm.dist 1))) (Not (Swarm.Defines (Swarm.dist 1) S)))\\n        (Exists fun n =>\\n          And (instLENat.le 2 n) (Or (Swarm.SameSpace S (Swarm.plus n)) (Swarm.SameSpace S (Swarm.codir n)))))\",\"Swarm.dist : Nat → Set Swarm.Rel := fun n => Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Eq (abs (instHSub.hSub (v 0) (v 1))) n.cast }⟩\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And Swarm.Problem1 Swarm.Problem3",
+   "Swarm.Problem1 : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (S : Set Swarm.Rel),\n      Swarm.Defines Swarm.lt S →\n        Iff (Swarm.Defines S (Swarm.codir n))\n          (Or (Swarm.Defines S (Swarm.codir 1))\n            (Exists fun d =>\n              And (instLENat.le 2 d)\n                (And (Nat.instDvd.dvd d n)\n                  (Or (Swarm.SameSpace S (Swarm.codir d)) (Swarm.SameSpace S (Swarm.plus d))))))",
+   "Swarm.Rel : Type := (k : Nat) × Set (Fin k → Int)",
+   "Swarm.Defines : Set Swarm.Rel → Set Swarm.Rel → Prop := fun S T =>\n  ∀ (R : Swarm.Rel),\n    Set.instMembership.mem T R → Set.instEmptyCollection.emptyCollection.Definable (Swarm.relLang S) R.snd",
+   "Swarm.relLang : Set Swarm.Rel → FirstOrder.Language := fun S => { Functions := fun x => Empty, Relations := fun k => Subtype fun R => Set.instMembership.mem S ⟨k, R⟩ }",
+   "Swarm.relStructure : (S : Set Swarm.Rel) → (Swarm.relLang S).Structure Int := fun S =>\n  { funMap := fun {n} f x => Swarm.relStructure.match_1 S (fun f => Int) f,\n    RelMap := fun {n} R x => Set.instMembership.mem R.val x }",
+   "Swarm.relStructure.match_1 : (S : Set Swarm.Rel) →\n  {n : Nat} → (motive : (Swarm.relLang S).Functions n → Sort u_1) → (f : (Swarm.relLang S).Functions n) → motive f := fun S {n} motive f => ⋯.elim",
+   "Swarm.lt : Set Swarm.Rel := Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Int.instLTInt.lt (v 0) (v 1) }⟩",
+   "Swarm.lt._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)",
+   "Swarm.codir : Nat → Set Swarm.Rel := fun n =>\n  Set.instSingletonSet.singleton\n    ⟨4,\n      {\n        Mem := fun v =>\n          And (Eq (instHSub.hSub (v 0) (v 1)) (instHSub.hSub (v 2) (v 3)))\n            (Eq (abs (instHSub.hSub (v 0) (v 1))) n.cast) }⟩",
+   "Swarm.codir._proof_1 : NeZero (instHAdd.hAdd 3 1) := (no value)",
+   "Swarm.SameSpace : Set Swarm.Rel → Set Swarm.Rel → Prop := fun S T => And (Swarm.Defines S T) (Swarm.Defines T S)",
+   "Swarm.plus : Nat → Set Swarm.Rel := fun n => Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Eq (v 1) (instHAdd.hAdd (v 0) n.cast) }⟩",
+   "Swarm.Problem3 : Prop := And\n  (∀ (S : Set Swarm.Rel),\n    Swarm.Defines Swarm.lt S → Or (Swarm.Defines (Swarm.plus 1) S) (Swarm.Defines S (Swarm.dist 1)))\n  (∀ (S : Set Swarm.Rel),\n    Swarm.Defines Swarm.lt S →\n      Iff (And (Not (Swarm.Defines S (Swarm.dist 1))) (Not (Swarm.Defines (Swarm.dist 1) S)))\n        (Exists fun n =>\n          And (instLENat.le 2 n) (Or (Swarm.SameSpace S (Swarm.plus n)) (Swarm.SameSpace S (Swarm.codir n)))))",
+   "Swarm.dist : Nat → Set Swarm.Rel := fun n => Set.instSingletonSet.singleton ⟨2, { Mem := fun v => Eq (abs (instHSub.hSub (v 0) (v 1))) n.cast }⟩"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

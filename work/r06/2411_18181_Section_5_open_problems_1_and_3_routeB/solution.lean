@@ -1536,7 +1536,7 @@ lemma nr_mul {n : ℕ} (hn : 0 < n) {m : ℤ} {a : α → ℤ} {i j : α} (h : N
   have hn1 : (1 : ℤ) ≤ n := by exact_mod_cast hn
   have : |k| ≤ |a i - a j| := by
     rw [hk, abs_mul, Nat.abs_cast]; nlinarith [abs_nonneg k]
-  exact ⟨⟨k, abs_le.1 (this.trans h2)⟩, by rw [hk]; ring⟩
+  exact ⟨⟨k, abs_le.1 (this.trans h2)⟩, hk.trans (mul_comm _ _)⟩
 
 lemma npat_of {n : ℕ} (hn : 0 < n) {m : ℤ} {a b : α → ℤ}
     (h : ∀ i j, ∀ k : Set.Icc (-m) m, a i - a j = k * n ↔ b i - b j = k * n) : NPat n m a b := by
@@ -1682,9 +1682,9 @@ lemma dist_all {n : ℕ} (hn : 0 < n)
     simp only [J, abs_n]
     constructor
     · constructor
-      · intro h; exact ⟨v x.2.1 + n, .inl rfl, by rw [h]; ring, by ring⟩
+      · intro h; exact ⟨v x.2.1 + n, by simp, by rw [h]; ring, by ring⟩
       · rintro ⟨y, -, h, -⟩; rw [h]; ring
-    · intro h; exact ⟨.inl rfl, by rw [h]; ring, by ring⟩
+    · intro h; exact ⟨by simp, by rw [h]; ring, by ring⟩
 
 /-- reduce to one reflected cluster -/
 lemma one_flip [Finite α] {n : ℕ} {m : ℤ} (hm0 : 0 ≤ m) {P : (α → ℤ) → Prop}
@@ -1776,8 +1776,7 @@ lemma one_flip [Finite α] {n : ℕ} {m : ℤ} (hm0 : 0 ≤ m) {P : (α → ℤ)
             refine ⟨fun i hi => ?_, fun hh => ?_⟩
             · simp only [Set.mem_ofPred_eq] at hi ⊢
               split_ifs at hi
-              · omega
-              · exact hi
+              exact hi
             · have := hh (show r ∈ {i | ε i = -1} from hr)
               simp [hrC] at this
           have := Set.ncard_lt_ncard hss (Set.toFinite _)
@@ -1788,4 +1787,478 @@ lemma one_flip [Finite α] {n : ℕ} {m : ℤ} (hm0 : 0 ≤ m) {P : (α → ℤ)
       exact (hne (hm a b fun i j hij => by
         rw [(h.2 i j hij).1, (h.1 i).resolve_right (hr i)]; ring)).elim
 end classify
+
+section codirection
+variable {L : FirstOrder.Language.{0,0}} [L.Structure ℤ] {α : Type}
+
+lemma codir_of (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df (relLang lt) P)
+    (h1 : ¬ D0 L 1) {n : ℕ} (hn : 0 < n) (hDn : D0 L n)
+    (hd : Df L (fun v : Fin 2 → ℤ => |v 0 - v 1| = n)) [Finite α]
+    {P : (α → ℤ) → Prop} (hP : Df L P) {m : ℤ} (hm0 : 0 ≤ m)
+    (hm : ∀ a b, NPat n m a b → (P a ↔ P b)) {ε a b : α → ℤ} (hab : SE n m ε a b)
+    (hne : ¬ (P a ↔ P b)) :
+    Df L (fun v : Fin 4 → ℤ => v 0 - v 1 = v 2 - v 3 ∧ |v 0 - v 1| = n) := by
+  classical
+  obtain ⟨C, r, a, c, hC, d1, d2, d3, hac⟩ := one_flip hm0 hm _ ε a b hab le_rfl hne
+  have hk : ∀ i, ∃ k : ℤ, i ∈ C → a i - a r = k * n := by
+    intro i
+    by_cases hi : i ∈ C
+    · obtain ⟨k, hk⟩ := hC i hi; exact ⟨k, fun _ => by rw [hk]; ring⟩
+    · exact ⟨0, fun h => (hi h).elim⟩
+  choose k hk using hk
+  let γ := {i // i ∉ C}
+  let R : (Fin 2 → ℤ) → (γ → ℤ) → Prop := fun u w => |u 0 - u 1| = n ∧
+    P (fun i => if h : i ∈ C then u 0 + k i * (u 1 - u 0) else w ⟨i, h⟩)
+  have hR : Df L (fun v : Fin 2 ⊕ γ → ℤ => R (fun e => v (.inl e)) (fun j => v (.inr j))) := by
+    let g : α → (Fin 2 ⊕ γ) ⊕ α := fun i => if h : i ∈ C then .inr i else .inl (.inr ⟨i, h⟩)
+    have h2 : Df L (fun v : Fin 2 ⊕ γ → ℤ => ∃ z : α → ℤ, |v (.inl 0) - v (.inl 1)| = n ∧
+        (∀ i, i ∈ C → ∃ y, J n (k i) (v (.inl 0)) (v (.inl 1)) (z i) y) ∧
+        P (fun i => Sum.elim v z (g i))) := by
+      refine Df.exF (.and (hd.re (β := (Fin 2 ⊕ γ) ⊕ α) ![.inl (.inl 0), .inl (.inl 1)]) (.and
+        (Df.allι fun i => .imp (.const _) (Df.ex1 ?_)) ((hP.re g).congr fun v => ?_)))
+      · exact J_df (α := ((Fin 2 ⊕ γ) ⊕ α) ⊕ Unit) hn hd _ (.inl (.inl (.inl 0)))
+          (.inl (.inl (.inl 1))) (.inl (.inr i)) (.inr ())
+      · refine Iff.of_eq (congrArg P (funext fun i => ?_))
+        cases g i <;> rfl
+    refine h2.congr fun v => ?_
+    constructor
+    · rintro ⟨z, h3, h4, h5⟩
+      refine ⟨h3, (Iff.of_eq (congrArg P (funext fun i => ?_))).1 h5⟩
+      by_cases h : i ∈ C
+      · obtain ⟨y, -, h6, -⟩ := h4 i h
+        simp only [g, h, dite_true, Sum.elim_inr]; linarith
+      · simp [g, h]
+    · rintro ⟨h3, h5⟩
+      refine ⟨fun i => v (.inl 0) + k i * (v (.inl 1) - v (.inl 0)), h3, fun i _ =>
+        ⟨_, h3, by ring, (add_sub_cancel_left _ _ : _ + (v (.inl 1) - v (.inl 0)) - _ = _)⟩,
+        (Iff.of_eq (congrArg P (funext fun i => ?_))).1 h5⟩
+      by_cases h : i ∈ C <;> simp [g, h]
+  have same : ∀ e : ℤ, D0 L e → ∃ s, ∀ x y : ℤ, Ap R s ![x, x + e] ![y, y + e] := by
+    intro e he
+    have ho : ∀ i, D0 L ((![0, e] : Fin 2 → ℤ) i) := by
+      intro i; fin_cases i
+      · exact D0.zero
+      · exact he
+    obtain ⟨F, hF, hT, hoF⟩ := common_F ho
+    obtain ⟨s, hs⟩ := ap_all hL hR h1 hF hT hoF
+    have e1 : ∀ x : ℤ, (fun i => x + (![0, e] : Fin 2 → ℤ) i) = ![x, x + e] := by
+      intro x; funext i; fin_cases i <;> simp
+    exact ⟨s, fun x y => by have := hs x y; rwa [e1, e1] at this⟩
+  have opp : ∀ s (x y : ℤ), ¬ Ap R s ![x, x + n] ![y, y + -n] := by
+    rintro s x y ⟨Q, hQ⟩
+    obtain ⟨M, hM0, hM⟩ := bdd_abs ((((Set.finite_range Q).union (Set.finite_range a)).union
+      (Set.finite_range fun i => x + k i * n)).union (Set.finite_range fun i => y - k i * n))
+    have m1 : ∀ i, -M ≤ Q i ∧ Q i ≤ M := fun i => hM _ (.inl (.inl (.inl ⟨i, rfl⟩)))
+    have m2 : ∀ i, -M ≤ a i ∧ a i ≤ M := fun i => hM _ (.inl (.inl (.inr ⟨i, rfl⟩)))
+    have m3 : ∀ i, -M ≤ x + k i * n ∧ x + k i * n ≤ M := fun i => hM _ (.inl (.inr ⟨i, rfl⟩))
+    have m4 : ∀ i, -M ≤ y - k i * n ∧ y - k i * n ≤ M := fun i => hM _ (.inr ⟨i, rfl⟩)
+    have h2 := hQ (fun j => a j + (2 * M + m + 1)) fun j i => by
+      have := m1 i; have := m2 j; omega
+    simp only [R, Matrix.cons_val_zero, Matrix.cons_val_one, add_sub_cancel_left,
+      sub_add_cancel_left, abs_neg, Nat.abs_cast, true_and, neg_neg] at h2
+    apply hac
+    refine Iff.trans (hm _ _ ?_) (h2.trans (hm _ _ ?_))
+    · intro i j hij
+      by_cases hi : i ∈ C <;> by_cases hj : j ∈ C
+      · have := hk i hi; have := hk j hj
+        simp only [hi, hj, dite_true]; linarith
+      · exfalso
+        rcases hij with hij | hij
+        · exact (d3 i hi j hj).1 hij
+        · have := hij.2
+          simp only [hi, hj, dite_true, dite_false, abs_le] at this
+          have := m3 i; have := m2 j; omega
+      · exfalso
+        rcases hij with hij | hij
+        · exact (d3 j hj i hi).1 hij.symm
+        · have := hij.2
+          simp only [hi, hj, dite_true, dite_false, abs_le] at this
+          have := m3 j; have := m2 i; omega
+      · simp only [hi, hj, dite_false]; ring
+    · intro i j hij
+      by_cases hi : i ∈ C <;> by_cases hj : j ∈ C
+      · have := hk i hi; have := hk j hj; have := d1 i hi j hj
+        simp only [hi, hj, dite_true]; linarith
+      · exfalso
+        rcases hij with hij | hij
+        · have := hij.2
+          simp only [hi, hj, dite_true, dite_false, abs_le, mul_neg] at this
+          have := m4 i; have := m2 j; omega
+        · exact (d3 i hi j hj).2 hij
+      · exfalso
+        rcases hij with hij | hij
+        · have := hij.2
+          simp only [hi, hj, dite_true, dite_false, abs_le, mul_neg] at this
+          have := m4 j; have := m2 i; omega
+        · exact (d3 j hj i hi).2 hij.symm
+      · have := d2 i hi j hj
+        simp only [hi, hj, dite_false]; linarith
+  obtain ⟨s, hs⟩ := same n hDn
+  obtain ⟨s', hs'⟩ := same (-n) hDn.neg
+  have hform : Df L (fun v : Fin 4 → ℤ => (|v 0 - v 1| = n ∧ |v 2 - v 3| = n) ∧
+      (Ap R s (fun e => v (![0, 1] e)) (fun e => v (![2, 3] e)) ∨
+       Ap R s' (fun e => v (![0, 1] e)) (fun e => v (![2, 3] e)))) :=
+    .and (.and (hd.re ![0, 1]) (hd.re ![2, 3])) (.or (Ap.df hR s _ _) (Ap.df hR s' _ _))
+  refine hform.congr fun v => ?_
+  have e1 : (fun e : Fin 2 => v ((![0, 1] : Fin 2 → Fin 4) e)) = ![v 0, v 1] := by
+    funext e; fin_cases e <;> rfl
+  have e2 : (fun e : Fin 2 => v ((![2, 3] : Fin 2 → Fin 4) e)) = ![v 2, v 3] := by
+    funext e; fin_cases e <;> rfl
+  rw [e1, e2]
+  constructor
+  · rintro ⟨⟨h3, h4⟩, h5⟩
+    refine ⟨?_, h3⟩
+    rcases abs_n.1 h3 with h6 | h6 <;> rcases abs_n.1 h4 with h7 | h7
+    · omega
+    · exfalso; rw [h6, h7, sub_eq_add_neg] at h5
+      exact h5.elim (opp _ _ _) (opp _ _ _)
+    · exfalso; rw [h6, h7, sub_eq_add_neg] at h5
+      exact h5.elim (fun h => opp _ _ _ h.symm) (fun h => opp _ _ _ h.symm)
+    · omega
+  · rintro ⟨h3, h4⟩
+    refine ⟨⟨h4, by rw [← h3]; exact h4⟩, ?_⟩
+    rcases abs_n.1 h4 with h6 | h6
+    · left; rw [h6, show v 3 = v 2 + n by omega]; exact hs _ _
+    · right; rw [h6, show v 3 = v 2 + -n by omega, sub_eq_add_neg]; exact hs' _ _
+end codirection
+
+/-! ### the classification below the neighbourhood -/
+lemma hL_of {S : Set Rel} (h : Defines lt S) {α : Type} [Finite α] {P : (α → ℤ) → Prop}
+    (hP : Df (relLang S) P) : Df (relLang lt) P := h.df hP
+
+lemma d0_nat {L : FirstOrder.Language.{0,0}} [L.Structure ℤ] :
+    ∃ n : ℕ, ∀ k, D0 L k ↔ (n : ℤ) ∣ k := by
+  let A : AddSubgroup ℤ :=
+    { carrier := {k | D0 L k}
+      add_mem' := fun h h' => D0.add h h'
+      zero_mem' := D0.zero
+      neg_mem' := fun h => D0.neg h }
+  obtain ⟨g, hg⟩ := (AddSubgroup.isAddCyclic_iff_exists_zmultiples_eq_top A).1 inferInstance
+  refine ⟨g.natAbs, fun k => ?_⟩
+  have : k ∈ A ↔ k ∈ AddSubgroup.zmultiples g := by rw [hg]
+  rw [Int.natAbs_dvd]
+  change k ∈ A ↔ _
+  rw [this, Int.mem_zmultiples_iff]
+
+theorem classify {S : Set Rel} (h : Defines lt S) (hS : ¬ Defines S (dist 1)) :
+    (∀ T, Defines T S) ∨ ∃ n : ℕ, 2 ≤ n ∧
+      (SameSpace S (plus n) ∨ SameSpace S (codir n) ∨ SameSpace S (dist n)) := by
+  have hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df (relLang S) P → Df (relLang lt) P :=
+    fun hP => hL_of h hP
+  obtain ⟨n, hD⟩ := d0_nat (L := relLang S)
+  have h1 : ¬ D0 (relLang S) 1 := fun hc => hS (dist_iff.2 (by
+    exact_mod_cast dist_of one_pos hc fun k _ => one_dvd k))
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · left; intro T
+    exact defines_of fun k P hP => triv_all (fun k hk => by simpa using (hD k).1 hk) hL hP _
+  · right
+    have hn2 : 2 ≤ n := by
+      by_contra hc
+      obtain rfl : n = 1 := by omega
+      exact h1 ((hD 1).2 (by simp))
+    refine ⟨n, hn2, ?_⟩
+    have hDn : D0 (relLang S) n := (hD n).2 dvd_rfl
+    have hd := dist_of (by exact_mod_cast hn) hDn fun k hk => (hD k).1 hk
+    by_cases hA : ∀ (k : ℕ) (P : (Fin k → ℤ) → Prop), Df (relLang S) P → ∀ m : ℤ, 0 ≤ m →
+        (∀ a b, NPat n m a b → (P a ↔ P b)) → ∀ ε a b, SE n m ε a b → (P a ↔ P b)
+    · right; right
+      refine ⟨dist_iff.2 hd, defines_of fun k P hP => ?_⟩
+      obtain ⟨m, hm0, hm⟩ := trunc_inv hL hP h1 hn hD
+      exact dist_all hn (dist_iff.1 (defines_self _)) (hA k P hP m hm0 hm)
+    · push Not at hA
+      obtain ⟨k, P, hP, m, hm0, hm, ε, a, b, hab, hne⟩ := hA
+      have hc := codir_of hL h1 hn hDn hd hP hm0 hm hab (by tauto)
+      by_cases hB : ∀ (k : ℕ) (P : (Fin k → ℤ) → Prop), Df (relLang S) P →
+          ∀ a, P a → P (fun i => - a i)
+      · right; left
+        refine ⟨codir_iff.2 hc, defines_of fun k P hP => ?_⟩
+        obtain ⟨m, hm0, hm⟩ := trunc_inv hL hP h1 hn hD
+        exact codir_all hn (codir_iff.1 (defines_self _)) hm (hB k P hP)
+      · left
+        push Not at hB
+        obtain ⟨k, P, hP, a, ha, ha'⟩ := hB
+        obtain ⟨m, hm0, hm⟩ := trunc_inv hL hP h1 hn hD
+        refine ⟨plus_iff.2 (plus_of hn hc hP hm ha ha'), defines_of fun k P hP => ?_⟩
+        obtain ⟨m, hm0, hm⟩ := trunc_inv hL hP h1 hn hD
+        exact plus_all hn (plus_iff.1 (defines_self _)) hm
+
+/-! ### non-definability -/
+lemma dist_reflect {α : Type} [Finite α] {n : ℕ} (φ : (relLang (dist 1)).BoundedFormula α n) :
+    ∃ m : ℤ, 1 ≤ m ∧ ∀ (a b : α → ℤ) (x y : Fin n → ℤ) (ε : α ⊕ Fin n → ℤ),
+      SE 1 m ε (Sum.elim a x) (Sum.elim b y) → (φ.Realize a x ↔ φ.Realize b y) := by
+  have hterm : ∀ {k : ℕ} (t : (relLang (dist 1)).Term (α ⊕ Fin k)), ∃ i, t = Term.var i := by
+    intro k t
+    cases t with
+    | var i => exact ⟨i, rfl⟩
+    | func f _ => exact nomatch f
+  have mono : ∀ {β : Type} {m m' : ℤ} {ε a b : β → ℤ}, m ≤ m' → SE 1 m' ε a b → SE 1 m ε a b :=
+    fun hm h => ⟨h.1, fun i j hij => h.2 i j (hij.imp (fun x => ⟨x.1, x.2.trans hm⟩)
+      (fun x => ⟨x.1, x.2.trans hm⟩))⟩
+  have nr : ∀ {β : Type} {m : ℤ} {a : β → ℤ} {i j : β}, |a i - a j| ≤ m → Nr 1 m a i j :=
+    fun h => ⟨by simp, h⟩
+  have symm : ∀ {β : Type} {m : ℤ} {ε a b : β → ℤ}, SE 1 m ε a b → SE 1 m ε b a := by
+    intro β m ε a b h
+    refine ⟨h.1, fun i j hij => ?_⟩
+    obtain ⟨h1, h2⟩ := h.2 i j hij.symm
+    refine ⟨?_, h2⟩
+    rcases h.1 i with e | e <;> rw [e] at h1 ⊢ <;> omega
+  induction φ with
+  | falsum => exact ⟨1, le_rfl, fun a b x y _ _ => Iff.rfl⟩
+  | equal t₁ t₂ =>
+    obtain ⟨i, rfl⟩ := hterm t₁
+    obtain ⟨j, rfl⟩ := hterm t₂
+    refine ⟨1, le_rfl, fun a b x y ε h => ?_⟩
+    simp only [BoundedFormula.Realize, Term.realize_var]
+    constructor
+    · intro e
+      have := (h.2 i j (.inl (nr (by rw [e]; simp)))).1
+      rw [e, sub_self, mul_zero] at this; omega
+    · intro e
+      have := ((symm h).2 i j (.inl (nr (by rw [e]; simp)))).1
+      rw [e, sub_self, mul_zero] at this; omega
+  | rel R ts =>
+    refine ⟨1, le_rfl, fun a b x y ε h => ?_⟩
+    obtain ⟨R, hR⟩ := R
+    obtain ⟨rfl, hR⟩ := Sigma.mk.inj_iff.1 (Set.mem_singleton_iff.1 hR)
+    obtain rfl := eq_of_heq hR
+    obtain ⟨i, hi⟩ := hterm (ts 0)
+    obtain ⟨j, hj⟩ := hterm (ts 1)
+    simp only [BoundedFormula.Realize]
+    show (|(ts 0).realize (Sum.elim a x) - (ts 1).realize (Sum.elim a x)| = ((1 : ℕ) : ℤ)) ↔
+      (|(ts 0).realize (Sum.elim b y) - (ts 1).realize (Sum.elim b y)| = ((1 : ℕ) : ℤ))
+    rw [hi, hj]
+    simp only [Term.realize_var]
+    have key : ∀ {a b : α ⊕ Fin _ → ℤ}, SE 1 1 ε a b → |a i - a j| = ((1 : ℕ) : ℤ) →
+        |b i - b j| = ((1 : ℕ) : ℤ) := by
+      intro a b h e
+      rw [(h.2 i j (.inl (nr (by rw [e]; simp)))).1, abs_mul, e]
+      rcases h.1 i with e | e <;> rw [e] <;> simp
+    exact ⟨key h, key (symm h)⟩
+  | imp f g hf hg =>
+    obtain ⟨m, hm, h1⟩ := hf
+    obtain ⟨m', hm', h2⟩ := hg
+    refine ⟨max m m', by omega, fun a b x y ε h => ?_⟩
+    simp only [BoundedFormula.realize_imp]
+    rw [h1 a b x y ε (mono (le_max_left _ _) h), h2 a b x y ε (mono (le_max_right _ _) h)]
+  | @all k f hf =>
+    obtain ⟨m, hm, h1⟩ := hf
+    have key : ∀ (a b : α → ℤ) (x y : Fin k → ℤ) (ε : α ⊕ Fin k → ℤ),
+        SE 1 (2*m) ε (Sum.elim a x) (Sum.elim b y) →
+        (∀ z, f.Realize b (Fin.snoc y z)) → ∀ z, f.Realize a (Fin.snoc x z) := by
+      intro a b x y ε h H z
+      obtain ⟨w, e, he, hw⟩ : ∃ w e : ℤ, (e = 1 ∨ e = -1) ∧ ∀ i,
+          (|(Sum.elim a x : α ⊕ Fin k → ℤ) i - z| ≤ m ∨ |(Sum.elim b y : α ⊕ Fin k → ℤ) i - w| ≤ m) →
+          (Sum.elim b y : α ⊕ Fin k → ℤ) i - w = e * ((Sum.elim a x : α ⊕ Fin k → ℤ) i - z) ∧ ε i = e := by
+        generalize (Sum.elim a x : α ⊕ Fin k → ℤ) = A at h ⊢
+        generalize (Sum.elim b y : α ⊕ Fin k → ℤ) = B at h ⊢
+        by_cases hn : ∃ i, |A i - z| ≤ m
+        · obtain ⟨i, hi⟩ := hn
+          refine ⟨B i - ε i * (A i - z), ε i, h.1 i, fun j hj => ?_⟩
+          have hij : Nr 1 (2*m) A i j ∨ Nr 1 (2*m) B i j := by
+            rcases hj with hj | hj
+            · left; apply nr; rw [abs_le] at hi hj ⊢; omega
+            · right; apply nr
+              rcases h.1 i with e | e <;> rw [e] at hj <;> rw [abs_le] at hi hj ⊢ <;> omega
+          obtain ⟨e1, e2⟩ := h.2 i j hij
+          exact ⟨by linear_combination -e1, e2.symm⟩
+        · push Not at hn
+          obtain ⟨M, hM0, hM⟩ := bdd_abs (Set.finite_range B)
+          refine ⟨M + m + 1, 1, .inl rfl, fun i hi => ?_⟩
+          have := hn i; have := hM _ ⟨i, rfl⟩
+          rcases hi with hi | hi
+          · omega
+          · rw [abs_le] at hi; omega
+      refine (h1 a b _ _ (Sum.elim (fun i => ε (.inl i)) (Fin.snoc (fun i => ε (.inr i)) e : Fin (k+1) → ℤ)) ?_).2 (H w)
+      have e' : ∀ (a : α → ℤ) (x : Fin k → ℤ) (z : ℤ), (Sum.elim a (Fin.snoc x z : Fin (k+1) → ℤ)) =
+          fun i => (Sum.elim (Sum.elim a x) (fun _ : Unit => z) : (α ⊕ Fin k) ⊕ Unit → ℤ)
+            (Sum.elim (fun i => .inl (.inl i))
+              (Fin.lastCases (.inr ()) (fun j => .inl (.inr j))) i) := by
+        intro a x z; funext i
+        rcases i with i | i
+        · rfl
+        · refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
+      have e'' : (Sum.elim (fun i => ε (.inl i)) (fun i => ε (.inr i)) : α ⊕ Fin k → ℤ) = ε := by
+        funext i; rcases i with i | i <;> rfl
+      rw [e', e' b, e', e'']
+      have main : SE 1 m (Sum.elim ε (fun _ : Unit => e))
+          (Sum.elim (Sum.elim a x) (fun _ : Unit => z)) (Sum.elim (Sum.elim b y) (fun _ : Unit => w)) := by
+        refine ⟨?_, ?_⟩
+        · rintro (i | i)
+          · exact h.1 i
+          · exact he
+        rintro (i | i) (j | j) hij
+        · exact (mono (by omega) h).2 i j hij
+        · obtain ⟨h3, h4⟩ := hw i (hij.imp (fun h => h.2) (fun h => h.2))
+          exact ⟨by simp only [Sum.elim_inl, Sum.elim_inr]; rw [h3, h4], h4⟩
+        · obtain ⟨h3, h4⟩ := hw j (hij.imp (fun h => h.symm.2) (fun h => h.symm.2))
+          exact ⟨by simp only [Sum.elim_inl, Sum.elim_inr]; linear_combination -h3, h4.symm⟩
+        · exact ⟨by simp, rfl⟩
+      exact ⟨fun i => main.1 _, fun i j hij => main.2 _ _ hij⟩
+    refine ⟨2*m, by omega, fun a b x y ε h => ?_⟩
+    simp only [BoundedFormula.realize_all]
+    exact ⟨key b a y x ε (symm h), key a b x y ε h⟩
+
+lemma dist_not_codir {n : ℕ} (hn : 0 < n) : ¬ Defines (dist 1) (codir n) := by
+  intro h
+  obtain ⟨φ, hφ⟩ := Set.empty_definable_iff.1 (codir_iff.1 h)
+  obtain ⟨m, hm, H⟩ := dist_reflect φ
+  have e : ∀ v : Fin 4 → ℤ, (v 0 - v 1 = v 2 - v 3 ∧ |v 0 - v 1| = n) ↔ φ.Realize v := fun v =>
+    Iff.of_eq (congrArg (fun s : Set (Fin 4 → ℤ) => v ∈ s) hφ)
+  let K : ℤ := m + 2 * n + 1
+  have h1 : φ.Realize ![0, (n : ℤ), K, K + n] ↔ φ.Realize ![0, (n : ℤ), K + n, K] :=
+    H _ _ _ _ (Sum.elim ![1, 1, -1, -1] (fun _ => 1)) ?_
+  · have h2 := (e ![0, n, K, K + n]).1 (by simp)
+    have h3 := (e ![0, n, K + n, K]).2 (h1.1 h2)
+    simp at h3; omega
+  · refine ⟨?_, ?_⟩
+    · rintro (i | i)
+      · fin_cases i <;> simp
+      · exact i.elim0
+    · rintro (i | i) (j | j) hij
+      · have hij' := hij.imp (fun h => abs_le.1 h.2) (fun h => abs_le.1 h.2)
+        clear hij
+        fin_cases i <;> fin_cases j <;> simp [K] at hij' ⊢ <;> omega
+      · exact j.elim0
+      · exact i.elim0
+      · exact i.elim0
+
+/-- shift one residue class -/
+def shiftClass (d : ℕ) (K : ℤ) : ℤ ≃ ℤ where
+  toFun x := if (d : ℤ) ∣ x then x + d * K else x
+  invFun x := if (d : ℤ) ∣ x then x - d * K else x
+  left_inv x := by
+    by_cases h : (d : ℤ) ∣ x
+    · have : (d : ℤ) ∣ x + d * K := dvd_add h (dvd_mul_right _ _)
+      simp [h]
+    · simp [h]
+  right_inv x := by
+    by_cases h : (d : ℤ) ∣ x
+    · have : (d : ℤ) ∣ x - d * K := dvd_sub h (dvd_mul_right _ _)
+      simp [h, this]
+    · simp [h]
+
+lemma shift_plus (d : ℕ) (K : ℤ) : ∀ R ∈ plus d, ∀ v, v ∈ R.2 ↔ (fun i => shiftClass d K (v i)) ∈ R.2 := by
+  intro R hR v
+  obtain rfl := Set.mem_singleton_iff.1 hR
+  show v 1 = v 0 + d ↔ (if (d : ℤ) ∣ v 1 then v 1 + d * K else v 1) =
+    (if (d : ℤ) ∣ v 0 then v 0 + d * K else v 0) + d
+  constructor
+  · intro h
+    rw [h]
+    by_cases hc : (d : ℤ) ∣ v 0 <;> simp [hc] <;> ring
+  · intro h
+    by_cases h0 : (d : ℤ) ∣ v 0 <;> by_cases h1 : (d : ℤ) ∣ v 1 <;> simp only [h0, h1, if_true, if_false] at h
+    · linarith
+    · exfalso; apply h1; rw [h]; exact dvd_add (dvd_add h0 (dvd_mul_right _ _)) dvd_rfl
+    · exfalso; apply h0
+      have : v 0 = v 1 + d * K - d := by linarith
+      rw [this]; exact dvd_sub (dvd_add h1 (dvd_mul_right _ _)) dvd_rfl
+    · exact h
+
+lemma plus_not_codir {d n : ℕ} (hn : 0 < n) (h : Defines (plus d) (codir n)) : d ∣ n := by
+  by_contra hc
+  have hc' : ¬ (d : ℤ) ∣ n := by exact_mod_cast hc
+  have hd : d ≠ 0 := by
+    rintro rfl
+    have := auto (Equiv.neg ℤ) (S := plus 0) (fun R hR v => by
+      obtain rfl := Set.mem_singleton_iff.1 hR
+      show v 1 = v 0 + (0 : ℕ) ↔ - v 1 = - v 0 + (0 : ℕ)
+      simp) (codir_iff.1 h) ![0, n, 0, n]
+    have h2 := auto (shiftClass 0 0) (shift_plus 0 0) (codir_iff.1 h)
+    have h3 := auto (Equiv.swap 0 (3 * n : ℤ)) (S := plus 0) (fun R hR v => by
+      obtain rfl := Set.mem_singleton_iff.1 hR
+      show v 1 = v 0 + (0 : ℕ) ↔ Equiv.swap 0 (3 * n : ℤ) (v 1) = Equiv.swap 0 (3 * n : ℤ) (v 0) + (0 : ℕ)
+      simp) (codir_iff.1 h) ![0, n, 0, n]
+    have h4 : Equiv.swap (0 : ℤ) (3 * n) n = n := Equiv.swap_apply_of_ne_of_ne (by omega) (by omega)
+    simp [h4] at h3
+    rw [abs_n] at h3; omega
+  have h3 := auto (shiftClass d (3 * n)) (shift_plus d (3 * n)) (codir_iff.1 h) ![0, n, 0, n]
+  simp [shiftClass, hc'] at h3
+  rw [abs_n] at h3
+  have : (1 : ℤ) ≤ d := by omega
+  have : (3 * n : ℤ) ≤ d * (3 * n) := by nlinarith
+  omega
+
+lemma plus_not_dist {n : ℕ} (hn : 2 ≤ n) : ¬ Defines (plus n) (dist 1) := by
+  intro h
+  have h3 := auto (shiftClass n 3) (shift_plus n 3) (dist_iff.1 h) ![0, 1]
+  have hc : ¬ (n : ℤ) ∣ 1 := fun h => by have := Int.le_of_dvd one_pos h; omega
+  simp only [shiftClass, Equiv.coe_fn_mk, Matrix.cons_val_zero, Matrix.cons_val_one, hc, dvd_zero,
+    if_true, if_false] at h3
+  rw [abs_n, abs_n] at h3
+  omega
+
+/-! ### the statement -/
+
+/-- **Open problem 3** of A. L. Semenov and S. F. Soprunov, *On a lattice of relational spaces (reducts)
+for the order of integers*, arXiv:2411.18181, Section 5 ("the question of the elements of our lattice
+that are not comparable to the 1-neighborhood is more complicated"). Answer: every definability space
+`S` of `(ℤ, <)` is contained in the space of `(ℤ, x + 1)` or contains the 1-neighborhood `|x - y| = 1`,
+and the spaces not comparable to the 1-neighborhood are exactly those generated by `y = x + n` or by
+the `n`-codirection for some `n ≥ 2`. -/
+def Problem3 : Prop :=
+  (∀ S : Set Rel, Defines lt S → Defines (plus 1) S ∨ Defines S (dist 1)) ∧
+  (∀ S : Set Rel, Defines lt S →
+    ((¬ Defines S (dist 1) ∧ ¬ Defines (dist 1) S) ↔
+      ∃ n : ℕ, 2 ≤ n ∧ (SameSpace S (plus n) ∨ SameSpace S (codir n))))
+
+/-- **Open problem 1** of the same paper ("What does a lattice of spaces greater than some
+`n`-co-direction (and, of course, smaller than `<`) look like?"), reduced to the case `n = 1` which is
+the Main Theorem of that paper: a space `S` of `(ℤ, <)` contains the `n`-codirection if and only if it
+contains the 1-codirection, or it is generated by the `d`-codirection or by `y = x + d` for a divisor
+`d ≥ 2` of `n`. -/
+def Problem1 : Prop :=
+  ∀ n : ℕ, 1 ≤ n → ∀ S : Set Rel, Defines lt S →
+    (Defines S (codir n) ↔
+      (Defines S (codir 1) ∨
+        ∃ d : ℕ, 2 ≤ d ∧ d ∣ n ∧ (SameSpace S (codir d) ∨ SameSpace S (plus d))))
+
+/-- Answers to open problems 1 and 3 of arXiv:2411.18181, Section 5. A definability space of `(ℤ, <)`
+is given by a set `S` of generating relations, each definable in `(ℤ, <)`. -/
+def Statement : Prop := Problem1 ∧ Problem3
+
+lemma classify' {S : Set Rel} (h : Defines lt S) (hS : ¬ Defines S (dist 1))
+    (hS' : ¬ Defines (dist 1) S) :
+    ∃ n : ℕ, 2 ≤ n ∧ (SameSpace S (plus n) ∨ SameSpace S (codir n)) := by
+  rcases classify h hS with h1 | ⟨n, hn, h1 | h1 | h1⟩
+  · exact (hS' (h1 _)).elim
+  · exact ⟨n, hn, .inl h1⟩
+  · exact ⟨n, hn, .inr h1⟩
+  · refine (hS' (Defines.trans ?_ h1.2)).elim
+    simpa using dist_mul 1 n one_pos
+
+theorem solution : Statement := by
+  have codir1 : ∀ n, Defines (codir 1) (codir n) := fun n => by simpa using codir_mul 1 n
+  refine ⟨fun n hn S hS => ⟨fun h => ?_, ?_⟩, fun S hS => ?_, fun S hS => ⟨fun h => ?_, ?_⟩⟩
+  · by_cases h1 : Defines S (dist 1)
+    · exact .inl (codir_one hn h1 h)
+    · right
+      obtain ⟨d, hd, h2⟩ := classify' hS h1 fun hc => dist_not_codir hn (hc.trans h)
+      refine ⟨d, hd, ?_, h2.symm⟩
+      rcases h2 with h2 | h2
+      · exact plus_not_codir hn (h2.2.trans h)
+      · exact plus_not_codir hn ((plus_codir d).trans (h2.2.trans h))
+  · rintro (h | ⟨d, hd, ⟨c, rfl⟩, h | h⟩)
+    · exact h.trans (codir1 n)
+    · rw [mul_comm]; exact h.1.trans (codir_mul d c)
+    · rw [mul_comm]; exact h.1.trans ((plus_codir d).trans (codir_mul d c))
+  · by_cases h1 : Defines S (dist 1)
+    · exact .inr h1
+    · left
+      have p1 : ∀ n, Defines (plus 1) (codir n) := fun n => (plus_codir 1).trans (codir1 n)
+      rcases classify hS h1 with h2 | ⟨n, hn, h2 | h2 | h2⟩
+      · exact h2 _
+      · refine Defines.trans ?_ h2.2
+        rw [plus_iff]
+        refine (plus_diff (plus_iff.1 (defines_self (plus 1))) n (1 : Fin 2) 0).congr fun v => ?_
+        push_cast; omega
+      · exact (p1 n).trans h2.2
+      · exact ((p1 n).trans (codir_dist n)).trans h2.2
+  · exact classify' hS h.1 h.2
+  · rintro ⟨n, hn, h | h⟩
+    · exact ⟨fun hc => plus_not_dist hn (h.2.trans hc),
+        fun hc => dist_not_codir (by omega) ((hc.trans h.1).trans (plus_codir n))⟩
+    · exact ⟨fun hc => plus_not_dist hn ((plus_codir n).trans (h.2.trans hc)),
+        fun hc => dist_not_codir (by omega) (hc.trans h.1)⟩
+
 end Swarm
