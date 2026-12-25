@@ -1,16 +1,35 @@
 # Running a slice of the swarm on a cloud machine
 
-One session works through one slice of the open-problem queue. A slice is a file in `cloud/run/`.
+One session works through one slice of the open-problem queue. A slice is a file in `cloud/run/`:
+`q01` to `q12` are the general queue, `p01` to `p05` the problems that carry a prize.
 
-1. **Set up** (5 to 10 minutes, safe to repeat): `bash cloud/setup.sh`. It installs Lean, checks out
-   Formal Conjectures at the pinned commit with Mathlib's prebuilt files under `$HOME/lab`, and adds
-   this repository's checker.
-2. **Test the checker**: `python3 checker/run_tests.py $HOME/lab/fc $HOME/lab/test-out` must report every case as expected.
-3. **Save as you go**: run `bash cloud/sync.sh NAME` in the background. Every eight minutes it commits
-   `work/NAME/` and pushes it to the branch `cloud/NAME`. Never push to `main` and never open a pull request.
-4. **Run the slice** with the Workflow tool: `scriptPath` = the absolute path of `cloud/run/NAME.js`,
-   `args` = `{"root": "<absolute path of this repository>", "lab": "<absolute path of $HOME/lab>"}`.
-5. When it ends, run `bash cloud/sync.sh NAME once` and report.
+To start one, open a cloud session on this repository and say, with the slice you want:
+
+> Read cloud/README.md and work through slice q01, start to finish, without asking questions. Use the
+> Workflow tool with as many parallel agents as it allows.
+
+## Steps for the session
+
+1. **Set up** (5 to 10 minutes, safe to repeat): run `bash cloud/setup.sh` in the background at once and
+   read `cloud/swarm.js` meanwhile. It installs Lean, checks out Formal Conjectures at the pinned commit
+   with Mathlib's prebuilt files under `$HOME/lab`, and adds this repository's checker. If the network
+   rules block a download, note the exact host and find another allowed way; everything depends on it.
+2. **Write down the machine** in `work/NAME/environment.md`: CPUs, memory, free disk, how long setup
+   took, blocked hosts, whether the Workflow tool is available. Run `bash cloud/sync.sh NAME once` to push
+   it, because other sessions use it. If the push is refused, say so clearly in the report.
+3. **Test the checker**: `python3 checker/run_tests.py $HOME/lab/fc $HOME/lab/test-out` must report every
+   case as expected. If not, fix the cause first.
+4. **Save as you go**: run `bash cloud/sync.sh NAME` in the background. Every eight minutes it commits
+   `work/NAME/` and pushes it to the branch `cloud/NAME`. Never push to `main`, never open a pull request.
+5. **Run the slice** with the Workflow tool: `scriptPath` = the absolute path of `cloud/run/NAME.js`,
+   `args` = `{"root": "<absolute path of this repository>", "lab": "<absolute path of $HOME/lab>"}`. The
+   script names the models (Opus 5.6 first, Opus 5.5 where 5.6 cannot finish a task); use no others.
+   If the script fails on this machine, fix your copy of `cloud/swarm.js`, say what you changed, and run
+   it again. Without a Workflow tool, run the same prompts with parallel Agent calls. After ten minutes,
+   add to `environment.md` how many agents really run at once and what limits them.
+6. **Finish** when every problem file of the slice has a result: `bash cloud/sync.sh NAME once`, then
+   a short report: accepted proofs, problems found to be already solved (with references), formalization
+   flaws, files not completed and why.
 
 What ends up where:
 
@@ -24,7 +43,7 @@ What ends up where:
 These notes are unreviewed. A result reaches `results/` on `main` only after the public CI has checked
 the proof again and the reviews, including two separate searches for earlier solutions, are done.
 
-House rules for every agent:
+## House rules for every agent
 
 - A wrong claim is far worse than no claim. "No progress" is a fine result for a famous hard problem.
 - First find out whether the problem has already been solved, and credit whoever did it.
