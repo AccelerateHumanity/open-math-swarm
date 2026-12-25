@@ -382,7 +382,10 @@ lemma sum_wt : ∑ x : T, wt x = total := by
 /-- The number of matrices of determinant 1 with exponent `n`. -/
 def cnt (n : ℕ) : ℕ := (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x = n).card
 
-lemma cnt_lt (n : ℕ) : cnt n < 2 ^ 20 := by
+lemma cnt_def (n : ℕ) :
+    cnt n = (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x = n).card := rfl
+
+lemma cnt_lt (n : ℕ) : cnt n < 1048576 := by
   refine lt_of_le_of_lt (Finset.card_le_univ _) ?_
   have : Fintype.card K = 4 := rfl
   simp [Fintype.card_prod, this]
@@ -401,25 +404,41 @@ lemma wt_split (x : T) : wt x = ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ),
     rcases this with h' | h' | h' | h' | h' <;> simp [h, h']
   · simp [h]
 
-lemma cnt_sum : cnt 2 * 2 ^ 40 + cnt 3 * 2 ^ 60 + cnt 4 * 2 ^ 80 + cnt 5 * 2 ^ 100 +
-    cnt 7 * 2 ^ 140 = total := by
-  rw [← sum_wt, Finset.sum_congr rfl (fun x _ => wt_split x), Finset.sum_comm]
-  have h : ∀ n : ℕ, (∑ x : T, if detK x = 1 ∧ ex x = n then 2 ^ (20 * n) else 0) =
-      cnt n * 2 ^ (20 * n) := by
-    intro n
-    rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]; rfl
-  simp only [h]
+lemma sum_ite (n : ℕ) :
+    (∑ x : T, if detK x = 1 ∧ ex x = n then 2 ^ (20 * n) else 0) = cnt n * 2 ^ (20 * n) := by
+  rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
+  rfl
+
+attribute [irreducible] cnt
+
+lemma sum_five (F : ℕ → ℕ) : ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ), F n =
+    F 2 + F 3 + F 4 + F 5 + F 7 := by
   simp [add_assoc]
 
+lemma cnt_sum' : ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ), cnt n * 2 ^ (20 * n) = total :=
+  calc _ = ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ),
+          ∑ x : T, (if detK x = 1 ∧ ex x = n then 2 ^ (20 * n) else 0) :=
+        Finset.sum_congr rfl (fun n _ => (sum_ite n).symm)
+    _ = ∑ x : T, ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ),
+          (if detK x = 1 ∧ ex x = n then 2 ^ (20 * n) else 0) := Finset.sum_comm
+    _ = ∑ x : T, wt x := Finset.sum_congr rfl (fun x _ => (wt_split x).symm)
+    _ = total := sum_wt
+
 lemma cnts : cnt 2 = 948 ∧ cnt 3 = 6720 ∧ cnt 4 = 11340 ∧ cnt 5 = 24192 ∧ cnt 7 = 17280 := by
-  have h := cnt_sum
+  have h := cnt_sum'
+  rw [sum_five] at h
   have h2 := cnt_lt 2
   have h3 := cnt_lt 3
   have h4 := cnt_lt 4
   have h5 := cnt_lt 5
   have h7 := cnt_lt 7
   unfold total at h
-  norm_num at h h2 h3 h4 h5 h7
+  generalize cnt 2 = c2 at *
+  generalize cnt 3 = c3 at *
+  generalize cnt 4 = c4 at *
+  generalize cnt 5 = c5 at *
+  generalize cnt 7 = c7 at *
+  norm_num at h
   omega
 
 /-! #### Powers of a matrix of determinant one -/
@@ -444,7 +463,8 @@ lemma cube (x : T) (hx : detK x = 1) :
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [toM, trK, smK, detK, Matrix.mul_apply, Fin.sum_univ_three] <;>
-      linear_combination (exp := 1) 0 * h2
+      rw [← sub_eq_zero] <;> ring_nf <;>
+      simp only [h2, mul_zero, zero_mul, neg_zero, add_zero, sub_zero]
   rw [key, hx, one_smul]
 
 /-- Multiplying `α A² + β A + γ` by `A`, on coefficients. -/
@@ -564,6 +584,10 @@ lemma card_fiber (Q : Set P) :
     ← Nat.card_congr (QuotientGroup.preimageMkEquivSubgroupProdSet (Subgroup.center S) Q)]
   exact Nat.card_congr ((Equiv.ofBijective toS toS_bij).subtypeEquiv (fun _ => Iff.rfl))
 
+lemma nat_card_filter {α : Type} [Fintype α] (q : α → Prop) [DecidablePred q] :
+    Nat.card {x : α // q x} = (Finset.univ.filter q).card := by
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
+
 lemma le_card_P (s : Finset ℕ) (k : ℕ) (hs : ∀ n ∈ s, n ≤ k) :
     ∑ n ∈ s, cnt n ≤ 3 * (Finset.univ.filter fun g : P => orderOf g ≤ k).card := by
   have h1 : (Finset.univ.filter fun g : P => orderOf g ≤ k).card =
@@ -576,7 +600,7 @@ lemma le_card_P (s : Finset ℕ) (k : ℕ) (hs : ∀ n ∈ s, n ≤ k) :
     rw [Finset.card_eq_sum_card_fiberwise (f := ex) (t := s)]
     · apply Finset.sum_congr rfl
       intro n hn
-      unfold cnt
+      rw [cnt_def]
       congr 1
       ext x
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
@@ -586,7 +610,116 @@ lemma le_card_P (s : Finset ℕ) (k : ℕ) (hs : ∀ n ∈ s, n ≤ k) :
     · intro x hx
       simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hx
       exact hx.2
-  rw [h2, ← Nat.card_eq_card_toFinset_aux]
-  sorry
+  rw [h2, ← nat_card_filter]
+  apply Nat.card_le_card_of_injective
+    (f := fun x : {x : T // detK x = 1 ∧ ex x ∈ s} =>
+      (⟨⟨x.1, x.2.1⟩, (order_le ⟨x.1, x.2.1⟩).trans (hs _ x.2.2)⟩ :
+        {x : {x : T // detK x = 1} // ((toS x : S) : P) ∈ {g : P | orderOf g ≤ k}}))
+  intro x y h
+  apply Subtype.ext
+  exact congrArg (fun z => z.1.1) h
+
+lemma card_S : Nat.card {x : T // detK x = 1} = 60480 := by
+  have h : (Finset.univ.filter fun x : T => detK x = 1).card =
+      ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ), cnt n := by
+    rw [Finset.card_eq_sum_card_fiberwise (f := ex) (t := ({2, 3, 4, 5, 7} : Finset ℕ))]
+    · apply Finset.sum_congr rfl
+      intro n _
+      rw [cnt_def, Finset.filter_filter]
+    · intro x _
+      have := expo_mem (trK x) (smK x)
+        (let (a, b, c, d, e, f, g, h, l) := x; sqK a b c d e f g h l)
+      change ex x = 2 ∨ ex x = 3 ∨ ex x = 4 ∨ ex x = 5 ∨ ex x = 7 at this
+      simpa using this
+  obtain ⟨h2, h3, h4, h5, h7⟩ := cnts
+  rw [nat_card_filter, h, sum_five, h2, h3, h4, h5, h7]
+
+lemma card_P : Fintype.card P = 20160 := by
+  have h := card_fiber Set.univ
+  have h1 : Nat.card {x : {x : T // detK x = 1} // ((toS x : S) : P) ∈ (Set.univ : Set P)} =
+      Nat.card {x : T // detK x = 1} :=
+    Nat.card_congr (Equiv.subtypeUnivEquiv (fun _ => Set.mem_univ _))
+  rw [h1, card_S, Nat.card_congr (Equiv.Set.univ P), Nat.card_eq_fintype_card] at h
+  omega
+
+/-! ### Conclusion -/
+
+lemma P_two : 316 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 2).card := by
+  have h := le_card_P {2} 2 (by simp)
+  rw [Finset.sum_singleton, cnts.1] at h
+  omega
+
+lemma P_three : 2556 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 3).card := by
+  have h := le_card_P {2, 3} 3 (by simp)
+  rw [Finset.sum_pair (by decide), cnts.1, cnts.2.1] at h
+  omega
+
+lemma P_four : 6336 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 4).card := by
+  have h := le_card_P {2, 3, 4} 4 (by simp)
+  rw [Finset.sum_insert (by decide), Finset.sum_pair (by decide),
+    cnts.1, cnts.2.1, cnts.2.2.1] at h
+  omega
+
+lemma P_five : 14400 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 5).card := by
+  have h := le_card_P {2, 3, 4, 5} 5 (by simp)
+  rw [Finset.sum_insert (by decide), Finset.sum_insert (by decide), Finset.sum_pair (by decide),
+    cnts.1, cnts.2.1, cnts.2.2.1, cnts.2.2.2.1] at h
+  omega
+
+lemma P_seven : 20160 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 7).card := by
+  have h := le_card_P {2, 3, 4, 5, 7} 7 (by simp)
+  rw [sum_five, cnts.1, cnts.2.1, cnts.2.2.1, cnts.2.2.2.1, cnts.2.2.2.2] at h
+  omega
+
+lemma P_mono {j k : ℕ} (h : j ≤ k) : (Finset.univ.filter fun g : P => orderOf g ≤ j).card ≤
+    (Finset.univ.filter fun g : P => orderOf g ≤ k).card := by
+  apply Finset.card_le_card
+  intro g hg
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hg ⊢
+  exact hg.trans h
+
+lemma A8_le_P (k : ℕ) :
+    (Finset.univ.filter fun g : alternatingGroup (Fin 8) => orderOf g ≤ k).card ≤
+      (Finset.univ.filter fun g : P => orderOf g ≤ k).card := by
+  by_cases hk : 7 ≤ k
+  · calc _ ≤ Fintype.card (alternatingGroup (Fin 8)) := Finset.card_le_univ _
+      _ = 20160 := card_A8
+      _ ≤ _ := P_seven
+      _ ≤ _ := P_mono hk
+  · have h := (card_A8_le k).trans (A8_bounds k (by omega))
+    refine h.trans ?_
+    have h1 : 1 ≤ (Finset.univ.filter fun g : P => orderOf g ≤ 1).card :=
+      Finset.card_pos.2 ⟨1, by simp⟩
+    have h2 := P_two
+    have h3 := P_three
+    have h4 := P_four
+    have h5 := P_five
+    have h6 := P_mono (show 5 ≤ 6 by norm_num)
+    push Not at hk
+    interval_cases k <;> simp only [List.getD_cons_zero, List.getD_cons_succ] <;> omega
+
+/-- `os(A₈)` dominates `os(PSL(3,4))`. -/
+theorem A8_dominates : Dominates (orderSeq (alternatingGroup (Fin 8))) (orderSeq P) :=
+  dominates_of_card _ _ (card_A8.trans card_P.symm) A8_le_P
+
+/-- The two order sequences are different. -/
+theorem orderSeq_ne : orderSeq P ≠ orderSeq (alternatingGroup (Fin 8)) := by
+  intro h
+  have h1 := countP_orderSeq P 3
+  rw [h, countP_orderSeq] at h1
+  have h2 := (card_A8_le 3).trans (A8_bounds 3 (by omega))
+  have h3 := P_three
+  simp only [List.getD_cons_zero, List.getD_cons_succ] at h2
+  omega
+
+/-- The answer to Question 2.7 is negative: for `n = 20160` the simple group `A₈` has an order
+sequence that properly dominates the order sequence of `PSL(3, 4)`. -/
+theorem solution : ¬ Statement := by
+  intro h
+  have hs : IsSimpleGroup (alternatingGroup (Fin 8)) :=
+    alternatingGroup.isSimpleGroup (by simp)
+  have h1 := (h 20160 (by norm_num) (alternatingGroup (Fin 8)) hs card_A8).2 (orderSeq P)
+    ⟨P, inferInstance, inferInstance, card_P, rfl⟩ A8_dominates
+  exact orderSeq_ne h1
 
 end Swarm

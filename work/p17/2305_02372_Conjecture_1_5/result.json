@@ -1,0 +1,8 @@
+{"statement":"Let k>=2, (p_1,...,p_{k-1}) a permutation of {1/2,...,1/2^{k-1}}, P = sum_{j<k} p_j delta_j + sum_{j>=k} 2^{-j} delta_j. If n>=k+2 and {a_1<...<a_n} is an optimal set of n-means for P, then a_i=i for 1<=i<=n-3.",
+"verdict":"claimed_proof","confidence":0.98,"complete_argument":true,
+"summary":"The conjecture is true. With m=n-2, the set {1,...,m,m+4/3,m+4} gives V_n<=2^{1-m}/3. If consecutive integers i,i+1<=m shared a nearest point of an optimal set A, their masses are distinct powers 2^{-e},2^{-f} with e,f<=m, so they alone cost at least 2^{1-m}/3, and an integer outside the finite set A adds strictly positive error: contradiction. An exchange argument (replace a point nearest to no integer other than t by an integer t not in A) then gives {1,...,n-3} contained in A and that A has no other point <= n-3, so a_i=i. An exact dynamic programme agrees in 459 cases (k<=6, n<=k+4, last cell starting at most at n+5). No earlier proof found, but GitHub was only partly searched (rate limit) and Zenodo, Semantic Scholar and Palomar were not reachable.",
+"lean_status":"accepted","lean_id":"own_arXiv_2305_02372_Conjecture_1_5_6d4b80b8","lean_mode":"proof",
+"lean_path":"/home/user/open-math-swarm/work/p17/2305_02372_Conjecture_1_5/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p17/2305_02372_Conjecture_1_5/writeup.md",
+"references":["arXiv:2305.02372","arXiv:2008.03255","arXiv:2507.07923"],
+"next_step":"Independent review of the Lean statement against the paper; repeat the GitHub, Zenodo and Semantic Scholar prior-art searches where reachable."}
