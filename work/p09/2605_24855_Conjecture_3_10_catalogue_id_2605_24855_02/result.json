@@ -1,9 +1,9 @@
 {
- "statement": "If T_0 maximises the Wiener index among trees with n vertices and diameter d, then its centre and median intersect: d(C(T_0),M(T_0))=0.",
+ "statement": "If T_0 maximises the Wiener index among trees with n vertices and diameter d, then its centre and median intersect: d(C(T_0),M(T_0))=0 (arXiv:2605.24855, Conjecture 3.10).",
  "verdict": "partial",
- "confidence": 0.95,
+ "confidence": 0.9,
  "complete_argument": false,
- "summary": "Not settled. Proved for n >= 4d-2 (Theorem A) and for n-1-d <= n^(2/3)/2 (Theorem B, using the computation for n<27); exact dynamic programme confirms it for all n <= 1000 and all d. Details in writeup.md.",
+ "summary": "Not settled. Proved earlier in this folder: holds for n >= 4d-2 and for n-1-d <= n^(2/3)/2. Exact DP check covers all d for n <= 1000. The second agent added sampled n up to 5001 (1001..2999 step 37, 3001, 4001, 5001): no counterexample and no tie. The minimal gap grows linearly, about 0.19n for odd n and 0.55n for even n, near d = 0.55n. A counterexample looks unlikely.",
  "lean_status": "none",
  "writeup_path": "work/p09/2605_24855_Conjecture_3_10_catalogue_id_2605_24855_02/writeup.md"
 }

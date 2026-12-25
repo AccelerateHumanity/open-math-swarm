@@ -242,7 +242,7 @@ lemma A1 {G : SimpleGraph V} {U : Finset V} {v x : V} (hx : x ∈ nb G U v) :
     2 ^ #(ne G U v x) ≤ #(L G U v) := by
   rw [← card_powerset]; exact card_le_card (ne_sub hx)
 
-lemma exists_mixed {G : SimpleGraph V} {U : Finset V} {x y : V} (hx : x ∈ U) 
+lemma exists_mixed {G : SimpleGraph V} {U : Finset V} {x y : V} (hx : x ∈ U)
     (h : #(nb G U y) < #(nb G U x)) : ∃ v ∈ U, x ∈ nb G U v ∧ (y ∈ U → y ∈ nb Gᶜ U v) := by
   by_contra hc
   push Not at hc
@@ -849,5 +849,789 @@ lemma five {G : SimpleGraph V} {U : Finset V} (hU : #U = 5) (hd : ∀ x ∈ U, #
   have h3 := card_le_card h1
   rw [card_union_of_disjoint h2, card_powersetCard, card_image_of_injOn hinj, hU] at h3
   simpa using h3
+
+
+/-- The bound for `#U = 2k+3`. -/
+def Bd (G : SimpleGraph V) (U : Finset V) (k : ℕ) : Prop :=
+  2 * 2 ^ (k + 1) + 2 * 2 ^ (k + 2) ≤ #(F G U) + #(F Gᶜ U) + 4
+
+lemma Bd.compl {G : SimpleGraph V} {U : Finset V} {k : ℕ} (h : Bd Gᶜ U k) : Bd G U k := by
+  unfold Bd at *; rw [compl_compl] at h; omega
+
+/-- Two neighbours of degree `k+2` with distinct neighbourhoods and a non-neighbour of degree
+`k+1` suffice. -/
+lemma alpha {G : SimpleGraph V} {U : Finset V} {k : ℕ} (hU : #U = 2 * k + 3) {u p q y : V}
+    (hu : u ∈ U) (hp : p ∈ nb G U u) (hq : q ∈ nb G U u) (hy : y ∈ nb Gᶜ U u)
+    (dp : #(nb G U p) = k + 2) (dq : #(nb G U q) = k + 2) (dy : #(nb G U y) = k + 1)
+    (hne : nb G U p ≠ nb G U q) : Good G U (2 ^ (k + 2)) := by
+  refine ⟨u, hu, ?_⟩
+  have c1 := ne_card hu hp
+  have c2 := ne_card hu hq
+  have c3 := ne_card hu hy
+  have c4 := deg_add G U y (nb_sub hy)
+  have h1 := fam2 (ne_sub hp) (ne_sub hq)
+  have h2 := out_half (ne_not_sub hu hp (p := q) (fun h =>
+    hne (eq_of_subset_of_card_le h (by omega)).symm))
+  have h3 := A1 hy
+  rw [show #(ne G U u p) = k + 1 by omega] at h1
+  rw [show #(ne G U u q) = k + 1 by omega] at h2
+  rw [show #(ne Gᶜ U u y) = k by omega] at h3
+  simp only [pow_succ] at *
+  omega
+
+lemma allH {G : SimpleGraph V} {U : Finset V} {k : ℕ} (hU : #U = 2 * k + 3)
+    (hd : ∀ x ∈ U, #(nb G U x) = k + 2) : Good G U (2 ^ (k + 2)) ∨ Bd G U k := by
+  obtain ⟨v, hv⟩ := card_pos.1 (by omega : 0 < #U)
+  rcases Nat.eq_zero_or_pos k with rfl | hk
+  · right
+    have h1 : U.ssubsets ⊆ F G U := by
+      intro S hS
+      have h := mem_ssubsets.1 hS
+      obtain ⟨a, ha, haS⟩ := exists_of_ssubset h
+      simp only [F, mem_filter, mem_powerset]
+      refine ⟨h.1, a, ha, fun w hw => ?_⟩
+      have h2 : nb G U a = U.erase a := by
+        apply eq_of_subset_of_card_le
+        · exact subset_erase.2 ⟨nb_sub, irr⟩
+        · rw [card_erase_of_mem ha, hd a ha]; omega
+      have : w ∈ nb G U a := by
+        rw [h2]; exact mem_erase.2 ⟨fun h => haS (h ▸ hw), h.1 hw⟩
+      exact (mem_nb.1 this).2
+    have h2 : 0 < #(F Gᶜ U) := card_pos.2 ⟨∅, by
+      simp only [F, mem_filter, mem_powerset]; exact ⟨empty_subset _, v, hv, by simp⟩⟩
+    have h3 := card_le_card h1
+    rw [ssubsets, card_erase_of_mem (by simp), card_powerset, hU] at h3
+    unfold Bd; norm_num at h3 ⊢; omega
+  left
+  obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+  have hN := hd v hv
+  have hM := deg_add G U v hv
+  have hcard : ∀ u ∈ nb G U v, #(ne G U v u) = j + 2 := by
+    intro u hu; have := ne_card hv hu; rw [hd u (nb_sub hu)] at this; omega
+  have hself : ∀ u, u ∉ ne G U v u := fun u h => irr (mem_ne'.1 h).2
+  have hsym : ∀ a ∈ nb G U v, ∀ b ∈ nb G U v, a ∈ ne G U v b → b ∈ ne G U v a := by
+    intro a ha b hb h
+    refine mem_ne'.2 ⟨?_, nb_symm (nb_sub hb) (mem_ne'.1 h).2⟩
+    rintro rfl; exact irr hb
+  have hbig : ∀ x ∈ nb G U v, ∃ w ∈ nb G U v, w ∈ ne G U v x := by
+    intro x hx
+    by_contra hc
+    push Not at hc
+    have : ne G U v x ⊆ nb Gᶜ U v := fun w hw =>
+      mem_nbc' (mem_ne.1 hw).2.1 (mem_ne.1 hw).1.symm (fun h => hc w h hw)
+    have := card_le_card this
+    rw [hcard x hx] at this; omega
+  obtain ⟨x, hx⟩ := card_pos.1 (by omega : 0 < #(nb G U v))
+  obtain ⟨x', hx', hxx⟩ := hbig x hx
+  have hxx' := hsym x' hx' x hx hxx
+  have hne : ne G U v x' ≠ ne G U v x := fun h => hself x' (h ▸ hxx)
+  have hns : ¬ ne G U v x' ⊆ ne G U v x := fun h =>
+    hne (eq_of_subset_of_card_le h (by rw [hcard x hx, hcard x' hx']))
+  obtain ⟨y, hy⟩ := card_pos.1 (by omega : 0 < #(nb Gᶜ U v))
+  have b0 := A1 hy
+  have c3 := ne_card hv hy
+  have c4 := deg_add G U y (nb_sub hy)
+  rw [hd y (nb_sub hy)] at c4
+  rw [show #(ne Gᶜ U v y) = j by omega] at b0
+  by_contra hcon
+  have hcon : ¬ 2 ^ (j + 1 + 2) ≤ #(L G U v) + #(L Gᶜ U v) := fun h => hcon ⟨v, hv, h⟩
+  have h4 : ∀ u ∈ nb G U v, ne G U v u = ne G U v x ∨ ne G U v u = ne G U v x' := by
+    intro u hu
+    by_contra hc
+    rw [not_or] at hc
+    have b3 := fam3 (ne_sub hx) (ne_sub hx') (ne_sub hu)
+    have b2h := out_half hns
+    have b3h := out2_quarter (Z := ne G U v u) (X := ne G U v x) (Y := ne G U v x')
+      (fun h => hc.1 (eq_of_subset_of_card_le h (by rw [hcard x hx, hcard u hu])))
+      (fun h => hc.2 (eq_of_subset_of_card_le h (by rw [hcard x' hx', hcard u hu])))
+    rw [hcard x hx] at b3
+    rw [hcard x' hx'] at b2h
+    rw [hcard u hu] at b3h
+    simp only [pow_succ] at *
+    omega
+  have hj : #(ne G U v x' \ ne G U v x) ≤ 1 := by
+    by_contra hj
+    have b2 := fam2 (ne_sub hx) (ne_sub hx')
+    have b3q := out_threeq (by omega : 2 ≤ #(ne G U v x' \ ne G U v x))
+    rw [hcard x hx] at b2
+    rw [hcard x' hx'] at b3q
+    simp only [pow_succ] at *
+    omega
+  have hj' : #(ne G U v x \ ne G U v x') ≤ 1 := by
+    have e1 := card_sdiff_add_card_inter (ne G U v x) (ne G U v x')
+    have e2 := card_sdiff_add_card_inter (ne G U v x') (ne G U v x)
+    rw [inter_comm] at e2
+    rw [hcard x hx] at e1
+    rw [hcard x' hx'] at e2
+    omega
+  have h5 : nb G U v ⊆ (ne G U v x' \ ne G U v x) ∪ (ne G U v x \ ne G U v x') := by
+    intro u hu
+    rcases h4 u hu with h | h
+    · refine mem_union_left _ (mem_sdiff.2 ⟨hsym x' hx' u hu (h ▸ hxx), ?_⟩)
+      rw [← h]; exact hself u
+    · refine mem_union_right _ (mem_sdiff.2 ⟨hsym x hx u hu (h ▸ hxx'), ?_⟩)
+      rw [← h]; exact hself u
+  have := (card_le_card h5).trans (card_union_le _ _)
+  omega
+
+lemma mixedHL {G : SimpleGraph V} {U : Finset V} {k : ℕ} (hU : #U = 2 * k + 3)
+    (hd : ∀ x ∈ U, #(nb G U x) = k + 1 ∨ #(nb G U x) = k + 2) {x0 y0 : V}
+    (hx0 : x0 ∈ U) (hy0 : y0 ∈ U) (dx0 : #(nb G U x0) = k + 2) (dy0 : #(nb G U y0) = k + 1) :
+    Good G U (2 ^ (k + 2)) ∨ Bd G U k := by
+  obtain ⟨v, hv, hx, hy⟩ := exists_mixed (G := G) (y := y0) hx0 (by omega)
+  have hy := hy hy0
+  obtain ⟨x, rfl⟩ : ∃ x, x = x0 := ⟨_, rfl⟩
+  obtain ⟨y, rfl⟩ : ∃ y, y = y0 := ⟨_, rfl⟩
+  by_contra hcon
+  rw [not_or] at hcon
+  obtain ⟨hG, hB⟩ := hcon
+  have hGv : ¬ 2 ^ (k + 2) ≤ #(L G U v) + #(L Gᶜ U v) := fun h => hG ⟨v, hv, h⟩
+  have hdc : ∀ z ∈ U, #(nb G U z) + #(nb Gᶜ U z) = 2 * k + 2 := by
+    intro z hz; have := deg_add G U z hz; omega
+  have hal : ∀ u p q w, u ∈ U → p ∈ nb G U u → q ∈ nb G U u → w ∈ nb Gᶜ U u →
+      #(nb G U p) = k + 2 → #(nb G U q) = k + 2 → #(nb G U w) = k + 1 →
+      nb G U p = nb G U q := by
+    intro u p q w hu hp hq hw dp dq dw
+    by_contra hne
+    exact hG (alpha hU hu hp hq hw dp dq dw hne)
+  have hH : ∀ p ∈ nb G U v, #(nb G U p) = k + 2 → nb G U p = nb G U x :=
+    fun p hp dp => hal v p x y hv hp hx hy dp dx0 dy0
+  have hvx : v ∈ nb G U x := nb_symm hv hx
+  have dv := hd v hv
+  have dvc := hdc v hv
+  have cx : #(ne G U v x) = k + 1 := by have := ne_card hv hx; omega
+  have cy : #(ne Gᶜ U v y) = k := by
+    have := ne_card hv hy; have := hdc y hy0; omega
+  have hxne : ∀ z ∈ nb Gᶜ U v, z ≠ v := fun z hz h => irr (h ▸ hz)
+  by_cases ha : ∀ u ∈ nb G U v, nb G U u ⊆ nb G U x
+  · -- case (a)
+    have hdis : Disjoint (nb G U v) (nb G U x) := by
+      rw [disjoint_left]; intro w hw hw'
+      exact irr (ha w hw (nb_symm hx0 hw'))
+    have hUU : nb G U v ∪ nb G U x ⊆ U := union_subset nb_sub nb_sub
+    have h1 := card_le_card hUU
+    rw [card_union_of_disjoint hdis] at h1
+    have dvL : #(nb G U v) = k + 1 := by omega
+    have hUe : nb G U v ∪ nb G U x = U := by
+      apply eq_of_subset_of_card_le hUU
+      rw [card_union_of_disjoint hdis]; omega
+    have hsplit : ∀ w ∈ U, w ∉ nb G U v → w ∈ nb G U x := by
+      intro w hw h
+      rw [← hUe] at hw
+      exact (mem_union.1 hw).resolve_left h
+    have a1 : ∀ z ∈ nb G U x, #(nb G U z) = k + 1 := by
+      intro z hz
+      by_contra dz
+      have dz : #(nb G U z) = k + 2 := (hd z (nb_sub hz)).resolve_left dz
+      obtain ⟨z', hz', hz'N⟩ : ∃ z' ∈ nb G U z, z' ∉ nb G U v := by
+        by_contra hc
+        push Not at hc
+        have := card_le_card (show nb G U z ⊆ nb G U v from hc)
+        omega
+      have hzU := nb_sub hz
+      have hz'U := nb_sub hz'
+      have hzN : z ∉ nb G U v := fun h => disjoint_left.1 hdis h hz
+      have hz'v : z' ≠ v := by
+        rintro rfl; exact hzN (nb_symm hzU hz')
+      have := hal z' x z v hz'U (nb_symm hx0 (hsplit z' hz'U hz'N)) (nb_symm hzU hz')
+        (mem_nbc' hv hz'v (fun h => hz'N (nb_symm hz'U h))) dx0 dz dvL
+      rw [this] at hvx
+      exact hzN (nb_symm hzU hvx)
+    by_cases a2 : ∀ u ∈ nb G U v, nb G U u = nb G U x
+    · apply hB
+      have hadj : ∀ p ∈ nb G U v, ∀ q ∈ nb G U x, G.Adj p q := by
+        intro p hp q hq; rw [← a2 p hp] at hq; exact (mem_nb.1 hq).2
+      have := bip (G := G) hUe.symm ⟨x, hx⟩ ⟨v, hvx⟩ hadj
+        (by
+          intro p hp q hq h
+          have : q ∈ nb G U p := mem_nb.2 ⟨nb_sub hq, h⟩
+          rw [a2 p hp] at this
+          exact disjoint_left.1 hdis hq this)
+        (by
+          intro p hp q hq h
+          have e : nb G U v = nb G U p := by
+            apply eq_of_subset_of_card_le
+            · intro w hw; exact mem_nb.2 ⟨nb_sub hw, (hadj w hw p hp).symm⟩
+            · rw [a1 p hp, dvL]
+          have : q ∈ nb G U p := mem_nb.2 ⟨nb_sub hq, h⟩
+          rw [← e] at this
+          exact disjoint_left.1 hdis this hq)
+      rw [dvL, dx0] at this
+      exact this
+    · push Not at a2
+      obtain ⟨r, hr, hrx⟩ := a2
+      have hmiss : ∀ u ∈ nb G U v, ∀ s ∈ nb G U x, ∀ t ∈ nb G U x, s ∉ nb G U u →
+          t ∉ nb G U u → s = t := by
+        intro u hu s hs t ht hsu htu
+        by_contra hst
+        have : nb G U u ⊆ ((nb G U x).erase s).erase t :=
+          subset_erase.2 ⟨subset_erase.2 ⟨ha u hu, hsu⟩, htu⟩
+        have := card_le_card this
+        rw [card_erase_of_mem (mem_erase.2 ⟨Ne.symm hst, ht⟩), card_erase_of_mem hs] at this
+        have := hd u (nb_sub hu)
+        omega
+      obtain ⟨a, hax, har⟩ : ∃ a ∈ nb G U x, a ∉ nb G U r := by
+        by_contra hc
+        push Not at hc
+        exact hrx (eq_of_subset_of_card_le (ha r hr) (card_le_card hc))
+      have haU := nb_sub hax
+      have haN : a ∉ nb G U v := fun h => disjoint_left.1 hdis h hax
+      have hav : a ≠ v := by rintro rfl; exact har (nb_symm hv hr)
+      obtain ⟨a', ha', ha'N⟩ : ∃ a' ∈ nb G U a, a' ∉ nb G U v := by
+        by_contra hc
+        push Not at hc
+        have : nb G U a ⊆ (nb G U v).erase r :=
+          subset_erase.2 ⟨hc, fun h => har (nb_symm haU h)⟩
+        have := card_le_card this
+        rw [card_erase_of_mem hr, a1 a hax] at this
+        omega
+      have ha'U := nb_sub ha'
+      have ha'x := hsplit a' ha'U ha'N
+      have ha'v : a' ≠ v := by rintro rfl; exact haN (nb_symm haU ha')
+      have haa' : a' ≠ a := by rintro rfl; exact irr ha'
+      obtain ⟨r', hr', hr'a'⟩ : ∃ r' ∈ nb G U v, a' ∉ nb G U r' := by
+        by_contra hc
+        push Not at hc
+        have : insert a (nb G U v) ⊆ nb G U a' := by
+          intro w hw
+          rcases mem_insert.1 hw with rfl | hw
+          · exact nb_symm haU ha'
+          · exact nb_symm (nb_sub hw) (hc w hw)
+        have := card_le_card this
+        rw [card_insert_of_notMem haN, a1 a' ha'x] at this
+        omega
+      have hra' : a' ∈ nb G U r := by
+        by_contra h; exact haa' (hmiss r hr a' ha'x a hax h har)
+      have hr'a : a ∈ nb G U r' := by
+        by_contra h; exact haa' (hmiss r' hr' a' ha'x a hax hr'a' h)
+      have hk : 2 ≤ k := by
+        have e1 : ({x, r, r'} : Finset V) ⊆ nb G U v := by
+          intro w hw; simp only [mem_insert, mem_singleton] at hw
+          rcases hw with rfl | rfl | rfl <;> assumption
+        have e2 := card_le_card e1
+        have e3 : #({x, r, r'} : Finset V) = 3 := by
+          rw [card_eq_three]
+          refine ⟨x, r, r', ?_, ?_, ?_, rfl⟩
+          · rintro rfl; exact hrx rfl
+          · rintro rfl; exact hr'a' ha'x
+          · rintro rfl; exact hr'a' hra'
+        omega
+      obtain ⟨z, hz, hzn⟩ : ∃ z ∈ nb G U x, z ∉ ({v, a, a'} : Finset V) := by
+        by_contra hc
+        push Not at hc
+        have := (card_le_card (show nb G U x ⊆ {v, a, a'} from hc)).trans card_le_three
+        omega
+      simp only [mem_insert, mem_singleton, not_or] at hzn
+      have hrz : z ∈ nb G U r := by
+        by_contra h; exact hzn.2.1 (hmiss r hr z hz a hax h har)
+      have hr'z : z ∈ nb G U r' := by
+        by_contra h; exact hzn.2.2 (hmiss r' hr' z hz a' ha'x h hr'a')
+      have hxM : ∀ w ∈ nb G U x, w ≠ v → w ∈ nb Gᶜ U v := fun w hw h =>
+        mem_nbc' (nb_sub hw) h.symm (fun h => disjoint_left.1 hdis h hw)
+      have hin : ∀ u ∈ nb G U v, ∀ w ∈ nb G U x, w ∉ nb G U u → u ∈ ne Gᶜ U v w := by
+        intro u hu w hw h
+        refine mem_ne'.2 ⟨fun h => irr (h ▸ hu), mem_nbc' (nb_sub hu) ?_
+          (fun h2 => h (nb_symm (nb_sub hw) h2))⟩
+        rintro rfl; exact disjoint_left.1 hdis hu hw
+      have hnin : ∀ u w, w ∈ nb G U u → u ∈ U → u ∉ ne Gᶜ U v w := by
+        intro u w h hu h2
+        exact not_both (nb_symm hu h) (mem_ne'.1 h2).2
+      have hcc : ∀ w ∈ nb G U x, w ≠ v → #(ne Gᶜ U v w) = k := by
+        intro w hw h
+        have := ne_card hv (hxM w hw h)
+        have := hdc w (nb_sub hw)
+        rw [a1 w hw] at this; omega
+      have b3 := fam3 (ne_sub (hxM z hz hzn.1)) (ne_sub (hxM a hax hav)) (ne_sub (hxM a' ha'x ha'v))
+      have c1 := out_half (Z := ne Gᶜ U v a) (X := ne Gᶜ U v z)
+        (fun h => hnin r z hrz (nb_sub hr) (h (hin r hr a hax har)))
+      have c2 := out2_half (Z := ne Gᶜ U v a') (X := ne Gᶜ U v z) (Y := ne Gᶜ U v a)
+        (fun h => by
+          rcases mem_union.1 (h (hin r' hr' a' ha'x hr'a')) with h | h
+          · exact hnin r' z hr'z (nb_sub hr') h
+          · exact hnin r' a hr'a (nb_sub hr') h)
+      have b1 := A1 hx
+      rw [hcc z hz hzn.1] at b3
+      rw [hcc a hax hav] at c1
+      rw [hcc a' ha'x ha'v] at c2
+      rw [cx] at b1
+      simp only [pow_succ] at *
+      omega
+  · -- case (b)
+    push Not at ha
+    obtain ⟨r, hr, hrx⟩ := ha
+    have hL : ∀ u ∈ nb G U v, ¬ nb G U u ⊆ nb G U x → #(nb G U u) = k + 1 := by
+      intro u hu h
+      rcases hd u (nb_sub hu) with h1 | h1
+      · exact h1
+      · exact absurd (hH u hu h1).subset h
+    have cu : ∀ u ∈ nb G U v, ¬ nb G U u ⊆ nb G U x → #(ne G U v u) = k := by
+      intro u hu h
+      have := ne_card hv hu; rw [hL u hu h] at this; omega
+    have dr := hL r hr hrx
+    have cr := cu r hr hrx
+    have b2 := fam2 (ne_sub hx) (ne_sub hr)
+    have b2h := out_half (ne_not_sub hv hx hrx)
+    rw [cx] at b2
+    rw [cr] at b2h
+    have hyM : ∀ h ∈ nb Gᶜ U v, h ∈ nb Gᶜ U y → ¬ nb Gᶜ U h ⊆ nb Gᶜ U y := by
+      intro h _ hhy hsub
+      exact irr (hsub (nb_symm hy0 hhy))
+    by_cases hb1 : ∀ h ∈ nb Gᶜ U v, nb Gᶜ U h ⊆ nb Gᶜ U y
+    · have m1 : ∀ h ∈ nb Gᶜ U v, h ∉ nb Gᶜ U y := fun h hh h2 => hyM h hh h2 (hb1 h hh)
+      have m2 : ∀ h ∈ nb Gᶜ U v, ∀ h' ∈ nb Gᶜ U v, h ≠ h' → h' ∈ nb G U h := by
+        intro h hh h' hh' hne
+        by_contra hc
+        exact m1 h' hh' (hb1 h hh (mem_nbc' (nb_sub hh') hne hc))
+      have m3 : ∀ e ∈ nb G U v, e ∉ nb Gᶜ U y → ∀ h ∈ nb Gᶜ U v, h ∈ nb G U e := by
+        intro e he hey h hh
+        by_contra hc
+        apply hey
+        apply hb1 h hh
+        refine mem_nbc' (nb_sub he) ?_ (fun h2 => hc (nb_symm (nb_sub hh) h2))
+        rintro rfl; exact not_both he hh
+      have hvy : v ∈ nb Gᶜ U y := nb_symm hv hy
+      have cY : #((nb Gᶜ U y).erase v) = k := cy
+      have hYN : (nb Gᶜ U y).erase v ⊆ nb G U v := by
+        intro w hw
+        obtain ⟨h1, h2⟩ := mem_erase.1 hw
+        by_contra hc
+        exact m1 w (mem_nbc' (nb_sub h2) h1.symm hc) h2
+      have hself : ∀ e ∈ nb G U v, e ∉ nb Gᶜ U y → insert v (nb Gᶜ U v) ⊆ nb G U e := by
+        intro e he hey w hw
+        rcases mem_insert.1 hw with rfl | hw
+        · exact nb_symm hv he
+        · exact m3 e he hey w hw
+      have hvM : v ∉ nb Gᶜ U v := irr
+      have hyU := hy0
+      have hdeg : ∀ s ∈ nb Gᶜ U y, s ≠ v → #(nb G U s) ≤ #(nb G U s ∩ (nb G U v \ (nb Gᶜ U y))) +
+          #(nb G U s ∩ nb Gᶜ U v) + k := by
+        intro s hs hsv
+        have e1 : nb G U s ⊆ (nb G U s ∩ (nb G U v \ (nb Gᶜ U y))) ∪
+            (nb G U s ∩ nb Gᶜ U v) ∪ (nb Gᶜ U y).erase s := by
+          intro w hw
+          have hws : w ≠ s := by rintro rfl; exact irr hw
+          by_cases h1 : w ∈ nb Gᶜ U y
+          · exact mem_union_right _ (mem_erase.2 ⟨hws, h1⟩)
+          · apply mem_union_left
+            by_cases h2 : w ∈ nb G U v
+            · exact mem_union_left _ (mem_inter.2 ⟨hw, mem_sdiff.2 ⟨h2, h1⟩⟩)
+            · refine mem_union_right _ (mem_inter.2 ⟨hw, mem_nbc' (nb_sub hw) ?_ h2⟩)
+              rintro rfl; exact h1 hvy
+        have e2 := (card_le_card e1).trans (card_union_le _ _)
+        have e3 := card_union_le (nb G U s ∩ (nb G U v \ (nb Gᶜ U y))) (nb G U s ∩ nb Gᶜ U v)
+        have e4 : #((nb Gᶜ U y).erase s) = k := by
+          rw [card_erase_of_mem hs, ← cY, card_erase_of_mem hvy]
+        omega
+      rcases dv with dvL | dvH
+      · obtain ⟨e, he, hey⟩ : ∃ e ∈ nb G U v, e ∉ (nb Gᶜ U y).erase v := by
+          by_contra hc
+          push Not at hc
+          have := card_le_card (show nb G U v ⊆ (nb Gᶜ U y).erase v from hc)
+          omega
+        have hev : e ≠ v := by rintro rfl; exact irr he
+        have hey : e ∉ nb Gᶜ U y := fun h => hey (mem_erase.2 ⟨hev, h⟩)
+        have full : ∀ e ∈ nb G U v, e ∉ nb Gᶜ U y → nb G U e = insert v (nb Gᶜ U v) ∧
+            #(nb G U e) = k + 2 := by
+          intro e he hey
+          have h1 := hself e he hey
+          have h2 := card_le_card h1
+          have h4 : #(insert v (nb Gᶜ U v)) = k + 2 := by
+            rw [card_insert_of_notMem hvM]; omega
+          have h3 := hd e (nb_sub he)
+          have h5 : #(nb G U e) = k + 2 := by omega
+          exact ⟨(eq_of_subset_of_card_le h1 (by omega)).symm, h5⟩
+        obtain ⟨e1, e2⟩ := full e he hey
+        have hrY : r ∈ nb Gᶜ U y := by
+          by_contra h
+          have := (full r hr h).2
+          omega
+        have hrv : r ≠ v := by rintro rfl; exact irr hr
+        have hrM : r ∉ nb Gᶜ U v := fun h => not_both hr h
+        obtain ⟨h, hh⟩ : (nb G U r ∩ nb Gᶜ U v).Nonempty := by
+          rw [nonempty_iff_ne_empty]
+          intro hem
+          have h1 := hdeg r hrY hrv
+          have h2 : nb G U r ∩ (nb G U v \ (nb Gᶜ U y)) = ∅ := by
+            rw [eq_empty_iff_forall_notMem]
+            intro w hw
+            obtain ⟨h3, h4⟩ := mem_inter.1 hw
+            obtain ⟨h4, h5⟩ := mem_sdiff.1 h4
+            have h6 := nb_symm (nb_sub hr) h3
+            rw [(full w h4 h5).1] at h6
+            rcases mem_insert.1 h6 with h6 | h6
+            · exact hrv h6
+            · exact hrM h6
+          rw [h2, hem, dr] at h1
+          simp at h1
+        obtain ⟨hhr, hhM⟩ := mem_inter.1 hh
+        have hhU := nb_sub hhr
+        have dh : #(nb G U h) = k + 2 := by
+          have h1 : insert e (insert r ((nb Gᶜ U v).erase h)) ⊆ nb G U h := by
+            intro w hw
+            rcases mem_insert.1 hw with rfl | hw
+            · exact nb_symm (nb_sub he) (m3 w he hey h hhM)
+            rcases mem_insert.1 hw with rfl | hw
+            · exact nb_symm (nb_sub hr) hhr
+            · exact m2 h hhM w (mem_erase.1 hw).2 (mem_erase.1 hw).1.symm
+          have h2 := card_le_card h1
+          have h3 : r ∉ (nb Gᶜ U v).erase h := fun h => hrM (mem_erase.1 h).2
+          have h4 : e ∉ insert r ((nb Gᶜ U v).erase h) := by
+            intro h5
+            rcases mem_insert.1 h5 with rfl | h5
+            · exact hey hrY
+            · exact not_both he (mem_erase.1 h5).2
+          rw [card_insert_of_notMem h4, card_insert_of_notMem h3, card_erase_of_mem hhM] at h2
+          have := hd h hhU
+          omega
+        have hhy : y ≠ h := by
+          rintro rfl
+          exact not_both hhr (nb_symm hyU hrY)
+        have := hal y e h v hyU (nb_symm (nb_sub he) (m3 e he hey y hy)) (m2 y hy h hhM hhy) hvy
+          e2 dh dvL
+        have h1 := nb_symm hv he
+        rw [this] at h1
+        exact not_both (nb_symm hhU h1) hhM
+      · obtain ⟨e, he, hey, s, hs, hsv, hes⟩ : ∃ e ∈ nb G U v, e ∉ nb Gᶜ U y ∧
+            ∃ s ∈ nb Gᶜ U y, s ≠ v ∧ e ∈ nb G U s := by
+          by_contra hc
+          push Not at hc
+          have f1 : ∀ s ∈ (nb Gᶜ U y).erase v, ∃ h ∈ (nb Gᶜ U v).erase y, s ∈ nb G U h := by
+            intro s hs
+            obtain ⟨hsv, hsY⟩ := mem_erase.1 hs
+            have h1 := hdeg s hsY hsv
+            have h2 : nb G U s ∩ (nb G U v \ (nb Gᶜ U y)) = ∅ := by
+              rw [eq_empty_iff_forall_notMem]
+              intro w hw
+              obtain ⟨h3, h4⟩ := mem_inter.1 hw
+              obtain ⟨h4, h5⟩ := mem_sdiff.1 h4
+              exact hc w h4 h5 s hsY hsv h3
+            rw [h2] at h1
+            have h3 := hd s (nb_sub hsY)
+            obtain ⟨h, hh⟩ := card_pos.1 (by simp at h1; omega : 0 < #(nb G U s ∩ nb Gᶜ U v))
+            obtain ⟨h4, h5⟩ := mem_inter.1 hh
+            refine ⟨h, mem_erase.2 ⟨?_, h5⟩, nb_symm (nb_sub hsY) h4⟩
+            rintro rfl
+            exact not_both (nb_symm (nb_sub hsY) h4) hsY
+          choose! f hf hf' using f1
+          have hk : 0 < #(nb Gᶜ U v) := card_pos.2 ⟨y, hy⟩
+          obtain ⟨s, hs, t, ht, hst, hfe⟩ := exists_ne_map_eq_of_card_lt_of_maps_to
+            (s := (nb Gᶜ U y).erase v) (t := (nb Gᶜ U v).erase y) (f := f)
+            (by rw [card_erase_of_mem hy, cY]; omega) (fun s hs => hf s hs)
+          have hh := (mem_erase.1 (hf s hs)).2
+          have hsh := hf' s hs
+          have hth := hf' t ht
+          rw [← hfe] at hth
+          have hYE : Disjoint ((nb G U v) \ (nb Gᶜ U y)) {s, t} := by
+            rw [disjoint_left]; intro w hw hw'
+            simp only [mem_insert, mem_singleton] at hw'
+            rcases hw' with rfl | rfl
+            · exact (mem_sdiff.1 hw).2 (mem_erase.1 hs).2
+            · exact (mem_sdiff.1 hw).2 (mem_erase.1 ht).2
+          have hE : #((nb G U v) \ (nb Gᶜ U y)) = 2 := by
+            have e1 : (nb G U v) \ (nb Gᶜ U y) = (nb G U v) \ ((nb Gᶜ U y).erase v) := by
+              ext w; simp only [mem_sdiff, mem_erase, not_and]
+              constructor
+              · rintro ⟨h1, h2⟩; exact ⟨h1, fun _ => h2⟩
+              · rintro ⟨h1, h2⟩; exact ⟨h1, h2 (fun h => irr (h ▸ h1))⟩
+            rw [e1, card_sdiff_of_subset hYN]; omega
+          have h1 : ((nb G U v) \ (nb Gᶜ U y) ∪ {s, t}) ∪ (nb Gᶜ U v).erase (f s) ⊆
+              nb G U (f s) := by
+            intro w hw
+            rcases mem_union.1 hw with hw | hw
+            · rcases mem_union.1 hw with hw | hw
+              · obtain ⟨h1, h2⟩ := mem_sdiff.1 hw
+                exact nb_symm (nb_sub h1) (m3 w h1 h2 _ hh)
+              · simp only [mem_insert, mem_singleton] at hw
+                rcases hw with rfl | rfl <;> assumption
+            · exact m2 _ hh w (mem_erase.1 hw).2 (mem_erase.1 hw).1.symm
+          have h2 : Disjoint ((nb G U v) \ (nb Gᶜ U y) ∪ {s, t}) ((nb Gᶜ U v).erase (f s)) := by
+            rw [disjoint_left]; intro w hw hw'
+            have hw2 := (mem_erase.1 hw').2
+            clear hw'
+            rcases mem_union.1 hw with hw | hw
+            · exact not_both (mem_sdiff.1 hw).1 hw2
+            · simp only [mem_insert, mem_singleton] at hw
+              rcases hw with rfl | rfl
+              · exact not_both (hYN hs) hw2
+              · exact not_both (hYN ht) hw2
+          have h3 := card_le_card h1
+          rw [card_union_of_disjoint h2, card_union_of_disjoint hYE, hE, card_pair hst,
+            card_erase_of_mem hh] at h3
+          have := hd _ (nb_sub hh)
+          omega
+        have hsU := nb_sub hs
+        have heU := nb_sub he
+        have hse : s ∈ nb G U e := nb_symm hsU hes
+        have hsN : s ∈ nb G U v := hYN (mem_erase.2 ⟨hsv, hs⟩)
+        have de : #(nb G U e) = k + 2 := by
+          have h1 : insert s (insert v (nb Gᶜ U v)) ⊆ nb G U e := by
+            intro w hw
+            rcases mem_insert.1 hw with rfl | hw
+            · exact hse
+            · exact hself e he hey hw
+          have h2 := card_le_card h1
+          have h3 : s ∉ insert v (nb Gᶜ U v) := by
+            intro h
+            rcases mem_insert.1 h with h | h
+            · exact hsv h
+            · exact not_both hsN h
+          rw [card_insert_of_notMem h3, card_insert_of_notMem hvM] at h2
+          have := hd e heU
+          omega
+        have := hal s v e y hsU (nb_symm hv hsN) hes (nb_symm hyU hs) dvH de dy0
+        have h1 := nb_symm hv he
+        rw [← this] at h1
+        exact irr h1
+    · push Not at hb1
+      obtain ⟨h, hh, hhy⟩ := hb1
+      have hk : 0 < k := by
+        by_contra h0
+        have h2 : 0 < #(ne Gᶜ U v h) := by
+          obtain ⟨t, ht, -⟩ := not_subset.1 (ne_not_sub hv hy hhy)
+          exact card_pos.2 ⟨t, ht⟩
+        have h3 := ne_card hv hh
+        have h4 := hdc h (nb_sub hh)
+        have h5 := hd h (nb_sub hh)
+        omega
+      have b3 := fam2 (ne_sub hy) (ne_sub hh)
+      have b3h := out_half (ne_not_sub hv hy hhy)
+      rw [cy] at b3
+      have ch : 2 ^ k ≤ 2 ^ (#(ne Gᶜ U v h) + 1) := by
+        apply Nat.pow_le_pow_right (by norm_num)
+        have h3 := ne_card hv hh
+        have h4 := hdc h (nb_sub hh)
+        have h5 := hd h (nb_sub hh)
+        omega
+      rw [pow_succ] at ch
+      have hw1 : #(ne G U v r \ ne G U v x) ≤ 1 := by
+        by_contra hc
+        have h1 := out_threeq (by omega : 2 ≤ #(ne G U v r \ ne G U v x))
+        rw [cr] at h1
+        simp only [pow_succ] at *
+        omega
+      have htype : ∀ u ∈ nb G U v, ¬ nb G U u ⊆ nb G U x → nb G U u = nb G U r := by
+        intro u hu hux
+        by_contra hc
+        have h1 := fam3 (ne_sub hx) (ne_sub hr) (ne_sub hu)
+        have h2 := out2_quarter (ne_not_sub hv hx hux) (ne_not_sub hv hr (p := u) (fun h =>
+          hc (eq_of_subset_of_card_le h (by rw [dr, hL u hu hux]))))
+        rw [cx] at h1
+        rw [cu u hu hux] at h2
+        simp only [pow_succ] at *
+        omega
+      have hxr : x ∈ nb G U r := by
+        by_contra hxr
+        have hdis : Disjoint (nb G U v) (nb G U x) := by
+          rw [disjoint_left]; intro s hs hs'
+          have h1 := nb_symm hx0 hs'
+          have h2 : ¬ nb G U s ⊆ nb G U x := fun h => irr (h h1)
+          rw [htype s hs h2] at h1
+          exact hxr h1
+        obtain ⟨w, hw, hwx⟩ := not_subset.1 hrx
+        have hUU : nb G U v ∪ nb G U x ⊆ U := union_subset nb_sub nb_sub
+        have h1 := card_le_card hUU
+        rw [card_union_of_disjoint hdis] at h1
+        have hUe : nb G U v ∪ nb G U x = U := by
+          apply eq_of_subset_of_card_le hUU
+          rw [card_union_of_disjoint hdis]; omega
+        have hwU := nb_sub hw
+        have hwN : w ∈ nb G U v := by
+          rw [← hUe] at hwU; exact (mem_union.1 hwU).resolve_right hwx
+        have h2 := nb_symm (nb_sub hr) hw
+        have h3 : ¬ nb G U w ⊆ nb G U x := fun h => disjoint_left.1 hdis hr (h h2)
+        rw [← htype w hwN h3] at hw
+        exact irr hw
+      have hrsub : nb G U r ⊆ insert x (nb G U x) := by
+        intro w hw
+        by_contra hc
+        rw [mem_insert, not_or] at hc
+        have hxv : x ≠ v := by rintro rfl; exact irr hx
+        have hwv : w ≠ v := by rintro rfl; exact hc.2 hvx
+        have h1 : ({w, x} : Finset V) ⊆ ne G U v r \ ne G U v x := by
+          intro t ht; simp only [mem_insert, mem_singleton] at ht
+          rcases ht with rfl | rfl
+          · exact mem_sdiff.2 ⟨mem_ne'.2 ⟨hwv, hw⟩, fun h => hc.2 (mem_ne'.1 h).2⟩
+          · exact mem_sdiff.2 ⟨mem_ne'.2 ⟨hxv, hxr⟩, fun h => irr (mem_ne'.1 h).2⟩
+        have h2 := card_le_card h1
+        rw [card_pair hc.1] at h2
+        omega
+      have hNsub : ∀ u ∈ nb G U v, nb G U u ⊆ insert x (nb G U x) := by
+        intro u hu
+        by_cases h1 : nb G U u ⊆ nb G U x
+        · exact h1.trans (subset_insert _ _)
+        · rw [htype u hu h1]; exact hrsub
+      have hMx : nb Gᶜ U v ⊆ nb G U x := by
+        intro z hz
+        by_contra hc
+        have h1 := deg_M hv hz (fun u hu h1 => by
+          rcases mem_insert.1 (hNsub u hu h1) with rfl | h2
+          · exact not_both hx hz
+          · exact hc h2)
+        have h2 := hd z (nb_sub hz)
+        omega
+      have hrx' : r ∈ nb G U x := nb_symm (nb_sub hr) hxr
+      have h1 : insert v (insert r (nb Gᶜ U v)) ⊆ nb G U x := by
+        intro w hw
+        rcases mem_insert.1 hw with rfl | hw
+        · exact hvx
+        rcases mem_insert.1 hw with rfl | hw
+        · exact hrx'
+        · exact hMx hw
+      have h2 := card_le_card h1
+      have h3 : r ∉ nb Gᶜ U v := fun h => not_both hr h
+      have h4 : v ∉ insert r (nb Gᶜ U v) := by
+        intro h
+        rcases mem_insert.1 h with rfl | h
+        · exact irr hr
+        · exact irr h
+      rw [card_insert_of_notMem h4, card_insert_of_notMem h3, dx0] at h2
+      have dvH : #(nb G U v) = k + 2 := by omega
+      obtain ⟨u, hu, hun⟩ : ∃ u ∈ nb G U v, u ∉ ({x, r} : Finset V) := by
+        by_contra hc
+        push Not at hc
+        have := (card_le_card (show nb G U v ⊆ {x, r} from hc)).trans card_le_two
+        omega
+      simp only [mem_insert, mem_singleton, not_or] at hun
+      have hur : u ∉ nb G U r := by
+        intro h5
+        have h6 := (mem_insert.1 (hrsub h5)).resolve_left hun.1
+        have h7 := nb_symm hx0 h6
+        have h8 := htype u hu (fun h => irr (h h7))
+        rw [← h8] at h5
+        exact irr h5
+      have hru : r ∉ nb G U u := fun h => hur (nb_symm (nb_sub hu) h)
+      have du : #(nb G U u) = k + 1 := by
+        rcases hd u (nb_sub hu) with h5 | h5
+        · exact h5
+        · rw [hH u hu h5] at hru; exact absurd hrx' hru
+      have := hal r x v u (nb_sub hr) hxr (nb_symm hv hr)
+        (mem_nbc' (nb_sub hu) (Ne.symm hun.2) hur) dx0 dvH du
+      rw [this] at hvx
+      exact irr hvx
+
+/-- Odd order, all degrees in `{k+1, k+2}`. -/
+lemma odd_half {G : SimpleGraph V} {U : Finset V} {k : ℕ} (hU : #U = 2 * k + 3)
+    (hd : ∀ x ∈ U, #(nb G U x) = k + 1 ∨ #(nb G U x) = k + 2) :
+    Good G U (2 ^ (k + 2)) ∨ Bd G U k := by
+  by_cases h1 : ∀ x ∈ U, #(nb G U x) = k + 2
+  · exact allH hU h1
+  by_cases h2 : ∀ x ∈ U, #(nb G U x) = k + 1
+  · have hodd : Odd #U := ⟨k + 1, by omega⟩
+    rcases Nat.lt_or_ge k 3 with hk | hk
+    · interval_cases k
+      · exact (parity hodd (by decide) h2).elim
+      · right
+        have e1 := five (G := G) hU h2
+        have e2 := five (G := Gᶜ) hU (by
+          intro x hx; have := deg_add G U x hx; rw [h2 x hx] at this; omega)
+        unfold Bd; norm_num; omega
+      · exact (parity hodd (by decide) h2).elim
+    · obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+      exact Or.inl (odd_reg (by omega) (by omega) h2)
+  push Not at h1 h2
+  obtain ⟨y, hy, h1⟩ := h1
+  obtain ⟨x, hx, h2⟩ := h2
+  exact mixedHL hU hd hx hy ((hd x hx).resolve_left h2) ((hd y hy).resolve_right h1)
+
+lemma odd_step {G : SimpleGraph V} {U : Finset V} {k : ℕ} (hU : #U = 2 * k + 3) :
+    Good G U (2 ^ (k + 2)) ∨ Bd G U k := by
+  by_cases h1 : ∃ x ∈ U, k + 3 ≤ #(nb G U x)
+  · obtain ⟨x, hx, h⟩ := h1
+    exact Or.inl (good_high hx h)
+  by_cases h2 : ∃ x ∈ U, k + 3 ≤ #(nb Gᶜ U x)
+  · obtain ⟨x, hx, h⟩ := h2
+    exact Or.inl (good_high hx h).compl
+  push Not at h1 h2
+  by_cases h3 : ∀ x ∈ U, k + 1 ≤ #(nb G U x)
+  · exact odd_half hU (fun x hx => by have := h1 x hx; have := h3 x hx; omega)
+  by_cases h4 : ∀ x ∈ U, k + 1 ≤ #(nb Gᶜ U x)
+  · rcases odd_half (G := Gᶜ) hU
+      (fun x hx => by have := h2 x hx; have := h4 x hx; omega) with h | h
+    · exact Or.inl h.compl
+    · exact Or.inr h.compl
+  push Not at h3 h4
+  obtain ⟨y, hy, h3⟩ := h3
+  obtain ⟨x, hx, h4⟩ := h4
+  have := deg_add G U x hx
+  have := deg_add G U y hy
+  left
+  have := good_mixed (G := G) (k := k + 1) hx hy (by omega) (by omega) (by omega)
+  rwa [pow_succ, mul_comm]
+
+lemma main_bound (G : SimpleGraph V) : ∀ (n : ℕ) (U : Finset V), #U = n →
+    2 * 2 ^ (n / 2) + 2 * 2 ^ ((n + 1) / 2) ≤ #(F G U) + #(F Gᶜ U) + 4 := by
+  intro n
+  induction n with
+  | zero => intro U _; norm_num
+  | succ n ih =>
+    intro U hU
+    have step : ∀ N, Good G U N →
+        2 * 2 ^ (n / 2) + 2 * 2 ^ ((n + 1) / 2) + N ≤ #(F G U) + #(F Gᶜ U) + 4 := by
+      rintro N ⟨v, hv, h⟩
+      have h1 := ih (U.erase v) (by rw [card_erase_of_mem hv]; omega)
+      have h2 := F_step G U v hv
+      have h3 := F_step Gᶜ U v hv
+      omega
+    rcases Nat.even_or_odd' (n + 1) with ⟨m, hm | hm⟩
+    · obtain ⟨m, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+      rw [show n / 2 = m by omega, show (n + 1) / 2 = m + 1 by omega] at step
+      rw [show (n + 1) / 2 = m + 1 by omega, show (n + 1 + 1) / 2 = m + 1 by omega]
+      rcases even_step (G := G) (hU.trans hm) with h | h
+      · have := step _ h
+        simp only [pow_succ] at *; omega
+      · omega
+    · rcases Nat.eq_zero_or_pos m with rfl | hm0
+      · obtain ⟨v, hv⟩ := card_pos.1 (by omega : 0 < #U)
+        have e : ∀ H : SimpleGraph V, 0 < #(F H U) := fun H => card_pos.2 ⟨∅, by
+          simp only [F, mem_filter, mem_powerset]; exact ⟨empty_subset _, v, hv, by simp⟩⟩
+        have e1 := e G
+        have e2 := e Gᶜ
+        obtain rfl : n = 0 := by omega
+        norm_num; omega
+      · obtain ⟨k, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+        rw [show n / 2 = k + 1 by omega, show (n + 1) / 2 = k + 1 by omega] at step
+        rw [show (n + 1) / 2 = k + 1 by omega, show (n + 1 + 1) / 2 = k + 2 by omega]
+        rcases odd_step (G := G) (U := U) (k := k) (by omega) with h | h
+        · have := step _ h
+          simp only [pow_succ] at *; omega
+        · exact h
+
+lemma mem_F {G : SimpleGraph V} {U S : Finset V} :
+    S ∈ F G U ↔ S ⊆ U ∧ ∃ v ∈ U, ∀ w ∈ S, G.Adj v w := by simp [F]
+
+lemma dom_add [Fintype V] (G : SimpleGraph V) :
+    numDominatingSets G + #(F Gᶜ univ) = 2 ^ Fintype.card V := by
+  have h := card_filter_add_card_filter_not (s := (univ : Finset (Finset V)))
+    (fun S => IsDominatingSet G S)
+  rw [card_univ, Fintype.card_finset] at h
+  have e : (univ : Finset (Finset V)).filter (fun S => ¬ IsDominatingSet G S) = F Gᶜ univ := by
+    ext S
+    rw [mem_filter, mem_F]
+    simp only [subset_univ, mem_univ, true_and, IsDominatingSet,
+      SimpleGraph.compl_adj]
+    constructor
+    · intro h
+      push Not at h
+      obtain ⟨v, h1, h2⟩ := h
+      exact ⟨v, fun w hw => ⟨fun h => h1 (h ▸ hw), h2 w hw⟩⟩
+    · rintro ⟨v, h⟩ hd
+      rcases hd v with hv | ⟨w, hw, hvw⟩
+      · exact (h v hv).1 rfl
+      · exact (h w hw).2 hvw
+  rw [e] at h
+  exact h
+
+theorem solution : Statement := by
+  intro V _ G n hn
+  have h1 := main_bound G n univ (by rw [card_univ, hn])
+  have h2 := dom_add G
+  have h3 := dom_add Gᶜ
+  rw [compl_compl] at h3
+  rw [hn] at h2 h3
+  have h4 : 2 ^ n = 2 ^ (n / 2) * 2 ^ ((n + 1) / 2) := by
+    rw [← pow_add]; congr 1; omega
+  rw [h4] at h2 h3
+  zify at h1 h2 h3
+  linarith
 
 end Swarm

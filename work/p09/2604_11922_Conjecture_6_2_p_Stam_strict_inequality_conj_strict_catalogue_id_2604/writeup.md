@@ -57,3 +57,39 @@ directly since the extension T P_V has l^1 norm up to 2(1-1/n). Not pursued furt
 
 ## References
 arXiv:2604.11922; arXiv:2609.10367 (Hashemi-Hyun); arXiv:2602.15822 (Garza-Vargas, Srivastava, Stier).
+
+## Second pass (counterexample side): extended search, and re-check of the Proposition
+
+### Re-check of the Proposition
+I re-derived each step independently. (i) The identity f [+]_n g = G(D) f, with G(D) = sum_k (-1)^k b_k (n-k)!/n! D^k,
+reproduces the coefficient formula of Def. 2.1 term by term. (ii) For g centred, e_2(r) = -|r|^2/2, so G_eps(D) = 1 + eps^2 beta D^2 + O(eps^3)
+with beta = -|r|^2/(2n(n-1)). (iii) At a simple root, f''(a_i)/f'(a_i) = 2 s_i, so the root shift is -2 beta eps^2 s_i = kappa eps^2 s_i.
+(iv) ds_i/dt = -sum_{j!=i}(s_i-s_j)/(a_i-a_j)^2 and the symmetrised formula for D are correct; D < 0 because phi is strictly increasing
+and s_1 < 0 = mean(s). (v) Phi is C^1 in the roots for p > 1, so Phi(a(eps)) = Phi(a) + kappa D eps^2 + o(eps^2). (vi) F(g_eps) = eps^q F(g).
+All steps hold; the only hypotheses used are: f has simple roots, g is not of the form (x-c)^n (needed for kappa > 0), and 1 < p < 2.
+(If g has a repeated root, F(g) = 0 and the conclusion is even easier.) The p > 2 by-product needs g with simple roots (F(g) > 0).
+
+### Extended counterexample search (search2.py, output in search_output/)
+Objective: rho(f,g) = log F(f [+] g) - log(F(f)+F(g)) (rho > 0 iff g_p > 0), minimised over the root shapes of f and g
+with the variance ratio lam = var(g)/var(f) held FIXED (otherwise every optimiser just drifts to lam -> 0, where rho -> 0 by the
+Proposition). Nelder-Mead from random starts; configurations where f [+] g has a relative root gap below 1e-5 are rejected
+as unreliable in double precision; every minimum below 1e-6 was recomputed in 80-digit arithmetic (mpcheck.py).
+Ranges, including odd degrees and p closer to 1 and 2 than in the paper (which used even n in {6,...,20} and p in {1.05,...,1.8}):
+- n = 3, 4, 5, 7: p in {1.001, 1.01, 1.05, 1.2, 1.5, 1.8, 1.95, 1.99, 1.999}, lam in {1e-4, 1e-3, 1e-2, 0.1, 0.3, 1};
+- n = 6, 9: p in {1.01, 1.5, 1.9, 1.99}, lam in {1e-3, 1e-2, 0.1, 1}.
+Result: every minimum is positive, with a clear margin at fixed lam. Examples (n=7): p=1.5, lam=1: 0.3326; p=1.999, lam=1: 3.47e-4
+(the Hermite value there is (q/2-1)log 2 = 3.47e-4); p=1.01, lam=1: 9.44. The minima scale linearly in lam for small lam,
+as the eps^2 term of the Proposition predicts (lam = eps^2). For p <= 1.2 the minimiser moves g toward the boundary where
+g has a double root (F(g) -> 0), where the deficit tends to F(f [+] g) - F(f) > 0; for p >= 1.5 the minimisers are close to
+Hermite-like shapes. The smallest values (5.1e-7 at p=1.999, lam=1e-4) were confirmed in 80 digits.
+A separate check of the p -> 1 regime (p1.py): the minimum over pairs of max(log Phi_1(f)/Phi_1(h), log Phi_1(g)/Phi_1(h))
+is about 0.29-0.35 for n = 3,...,8, so the l^1 Fisher information cannot be nearly preserved for both inputs at once and
+no counterexample arises as p -> 1+. (One apparently negative double-precision value at n = 6 was a root-finding error;
+recomputed in 80 digits both log-ratios are about 1.1.)
+Conclusion of the search: no counterexample; the numerical picture strongly suggests the conjecture is true, with deficit
+going to 0 only in the degenerate regimes (one polynomial negligible, or a root collision, where the limit value is still
+positive or covered by the Proposition). This is evidence, not proof.
+
+### Sources not reached
+Zenodo, the Palomar registry, Semantic Scholar (blocked); arXiv web pages were seen only as search extracts (papers read
+from the local bulk copy). WebSearch (two further queries, Dec 2026): no proof or counterexample for 1<p<2.

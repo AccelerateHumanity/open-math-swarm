@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2607_25188_Conjecture_1_2_0e705ba8",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2607.25188, Conjecture 1.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8 (14s)\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:6:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:91:46: This simp argument is unused:\n  mem_nbc\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [mem_insert, mem_union, mem_nb]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:107:18: This simp argument is unused:\n  mem_nbc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [mem_nb]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:120:17: This simp argument is unused:\n  subset_inter_iff\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:305:72: This simp argument is unused:\n  subset_inter_iff\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean:464:58: Variable name `hv` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hv\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8:irArts\nwarning: Swarm/Cown_arXiv_2607_25188_Conjecture_1_2_0e705ba8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) (n : Nat),\\n  Eq (Fintype.card V) n →\\n    Int.instLEInt.le\\n      (instHAdd.hAdd (Swarm.numDominatingSets G).cast (Swarm.numDominatingSets (SimpleGraph.instCompl.compl G)).cast)\\n      (instHAdd.hAdd\\n        (instHMul.hMul (instHMul.hMul 2 (instHSub.hSub (instHPow.hPow 2 (instHDiv.hDiv n 2)) 1))\\n          (instHSub.hSub (instHPow.hPow 2 (instHDiv.hDiv (instHAdd.hAdd n 1) 2)) 1))\\n        2)\",\"Swarm.numDominatingSets : {V : Type} → [Fintype V] → SimpleGraph V → Nat := fun {V} [Fintype V] G => (Finset.filter (fun S => Swarm.IsDominatingSet G S) Finset.univ).card\",\"Swarm.IsDominatingSet : {V : Type} → SimpleGraph V → Finset V → Prop := fun {V} G S =>\\n  ∀ (v : V), Or (SetLike.instMembership.mem S v) (Exists fun w => And (SetLike.instMembership.mem S w) (G.Adj v w))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) (n : Nat),\n  Eq (Fintype.card V) n →\n    Int.instLEInt.le\n      (instHAdd.hAdd (Swarm.numDominatingSets G).cast (Swarm.numDominatingSets (SimpleGraph.instCompl.compl G)).cast)\n      (instHAdd.hAdd\n        (instHMul.hMul (instHMul.hMul 2 (instHSub.hSub (instHPow.hPow 2 (instHDiv.hDiv n 2)) 1))\n          (instHSub.hSub (instHPow.hPow 2 (instHDiv.hDiv (instHAdd.hAdd n 1) 2)) 1))\n        2)",
+   "Swarm.numDominatingSets : {V : Type} → [Fintype V] → SimpleGraph V → Nat := fun {V} [Fintype V] G => (Finset.filter (fun S => Swarm.IsDominatingSet G S) Finset.univ).card",
+   "Swarm.IsDominatingSet : {V : Type} → SimpleGraph V → Finset V → Prop := fun {V} G S =>\n  ∀ (v : V), Or (SetLike.instMembership.mem S v) (Exists fun w => And (SetLike.instMembership.mem S w) (G.Adj v w))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

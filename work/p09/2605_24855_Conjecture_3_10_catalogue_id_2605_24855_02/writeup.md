@@ -155,3 +155,12 @@ unreachable. Web searches found no solution of Conjecture 3.10. No Lean file: th
 
 * D. Pandey, P. S. Ravi, On a conjecture of DeLaViña and Waller, arXiv:2605.24855 (read).
 * New results on the Wiener index of trees with a given diameter, arXiv:2507.17885 (Theorem 2.13 and introduction consulted).
+
+## Addendum (second agent, counterexample search)
+
+The second agent searched for a counterexample beyond n = 1000 with the same exact programme (`dp_large.cpp`, identical to `dp.cpp`
+except that the knapsack array holds 8000 entries). Checked: n = 1001, 1038, ..., 2999 (step 37) and n = 3001, 4001, 5001, all d.
+The output is in `dp_1001_5001_sampled.txt`. There is no BAD and no TIE line. The smallest gap between the best tree with C and M meeting
+and the best tree with a heavy branch keeps growing about linearly: roughly 0.19 n for odd n and 0.55 n for even n. It always occurs
+near d = 0.55 n (for example 946 at n = 5001, d = 2760). No structured family that gets close was found. This is evidence that the
+conjecture is true, not a proof. The open range of Section 6 is still open.
