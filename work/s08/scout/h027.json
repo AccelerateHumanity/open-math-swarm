@@ -1,0 +1,70 @@
+{
+  "read": "40 abstracts read; paper.py --statements run on all 40; text opened for 2611.15358, 2610.42005, 2611.38970, 2612.12601, 2612.05761, 2612.05568, 2610.38469, 2610.18340, 2612.15621, 2611.41266, 2610.21017, 2611.01172, 2612.15617, 2612.09330, plus related 2606.28216 and 2605.06953. prior.py gave no hits; its GitHub searches hit the rate limit, and Zenodo, Palomar and Semantic Scholar were blocked, so they were NOT searched. Checks otherwise rely on WebSearch extracts.",
+  "candidates": [
+    {
+      "source_id": "2610.42005",
+      "label": "Question 10.2",
+      "title": "Tiling without a subspace complement: a sharp counterexample in dimension nine over the field with two elements",
+      "url": "https://arxiv.org/abs/2610.42005",
+      "statement": "Let G = F_2^9. A set E ⊆ G is spectral if there is Λ ⊆ G with |Λ| = |E| such that for all distinct λ, λ' in Λ, sum_{x in E} (-1)^{(λ+λ')·x} = 0 (dot product mod 2). E tiles G if there is T ⊆ G such that every g in G is uniquely a+t with a in E and t in T. Question: does every 64-point spectral subset of F_2^9 tile F_2^9?",
+      "known": "Spectral and tile are equivalent in F_2^d for d ≤ 8 (Ferguson–Iosevich preprint; F_2^7 also in arXiv 2610.24022). This paper gives a 64-point spectral tile in F_2^9 with no linear-subspace complement, so the subspace-complement shortcut fails at d = 9. Ferguson–Sothanaphan (2019) list p = 2, d = 7, 8, 9 as the open cases of finite Fuglede over prime fields, beyond brute force. The paper classifies all spectra and complements of its own example.",
+      "why": "This is the spectral-to-tile half of Fuglede's conjecture in F_2^9, the last open binary dimension. The 64-point case is the one the authors single out. Possible attack: spectra of 64-point sets correspond to 64 x 64 Hadamard-type sign patterns. Use the layer construction (six 3-dimensional subspaces of F_2^6 in eight layers) as a search space for spectral sets, and test tiling with a SAT or exact-cover solver. Search for a spectral non-tile there, or prove tiling within the class of layer constructions.",
+      "status_check": "WebSearch for Fuglede F_2^9 / Z_2^9 spectral tile 2026: found the F_2^7 preprint and Ferguson–Sothanaphan; nothing settles d = 9 or the 64-point case. prior.py: no hits (GitHub rate-limited).",
+      "tractability": 2,
+      "interest": 7,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2611.15358",
+      "label": "Conjecture 4.1",
+      "title": "The minimum size of the 3-dimensional torus",
+      "url": "https://arxiv.org/abs/2611.15358",
+      "statement": "Let d ≥ 2. If K is a finite simplicial complex whose (integral) cohomology ring H^*(K) is isomorphic to the cohomology ring H^*(T^d) of the d-torus (the exterior algebra on d degree-one generators), then K has at least 2^{d+1} - 1 vertices.",
+      "known": "Kühnel–Lassmann triangulate T^d with 2^{d+1}-1 vertices. Lutz conjectured these are vertex-minimal among triangulations of T^d. The paper proves 15 is the minimum for triangulations of T^3, using only manifold-specific duality and induced subcomplexes. For d = 2 and triangulated surfaces the minimum is 7 (Heawood/Császár). For arbitrary complexes with this cohomology ring (non-manifolds, any dimension) nothing is stated, even for d = 2.",
+      "why": "Two quick tests. (1) For d = 2: enumerate all simplicial complexes on 6 vertices (at most about 7.8 million antichains, far fewer up to isomorphism) and check for one with H^1 = Z^2, H^2 = Z, no higher cohomology, and a nonzero cup product. This either finds a counterexample to the conjecture's d = 2 case or confirms it by computer. (2) For d = 3: run a randomized or SAT search over non-manifold complexes on at most 14 vertices with the cup structure of T^3. Lower bounds from covering type (Govc–Marzantowicz–Pavešić) give only about 6 and 10 vertices. So a counterexample with fewer vertices than the torus is plausible, and it would show that the proposed approach to Lutz's conjecture cannot work.",
+      "status_check": "WebSearch on the conjecture wording and on covering type or cup length vertex bounds: only the paper itself and the general Govc–Marzantowicz–Pavešić framework appear; no exact value is reported for complexes with the cohomology of a torus. prior.py: no hits.",
+      "tractability": 4,
+      "interest": 6,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2611.38970",
+      "label": "Section 8 (Further questions); Schilling's Conjecture 6.2.2 for (a,b)=(7,4)",
+      "title": "Extremal distributions for (a:b)-cuts in hypergraphs and the coupon collector's problem with group drawings",
+      "url": "https://arxiv.org/abs/2611.38970",
+      "statement": "There are a = 7 coupons. Each draw is an s-subset D of [7] chosen independently from a fixed distribution y on the s-subsets. Let T be the first time all 7 coupons have been seen, and let Φ_k(y) = P(T ≤ k). Family F_s: fix a split [7] = {1,2,3} ∪ {4,5,6,7} and 0 < p < 1/4. For s = 3, the triple {1,2,3} has probability 1-4p and each of the four triples inside {4,5,6,7} has probability p. For s = 4, the 4-set {4,5,6,7} has probability 1-4p and each 4-set containing {1,2,3} has probability p. (a) (Schilling, s = 3, i.e. (a,b) = (7,4)) the minimum of E[T] over all y is attained in F_3. (b) For s = 3 and for s = 4, is there for every y one y* in F_s with Φ_k(y*) ≥ Φ_k(y) for all k ≥ 0 simultaneously? The paper also asks for the maximizers of Φ_k (k ≥ 3) and the minimizers of E[T] for s = 4.",
+      "known": "The paper settles the cases b | a, s | a, b = 2, s = 2 completely. (7,3) and (7,4) are the first open cases. Schilling's thesis (2020) conjectured (a). Berend–Sher proved a different Schilling conjecture (the uniform distribution is not optimal), which does not settle this. My own quick numerical check (exponentiated-gradient descent from 300 random starts on the 35-dimensional simplex, using E[T] = sum over nonempty C of (-1)^{|C|+1}/(1-q_C)) gives the same minimum as F_s in both cases: E[T] ≈ 4.6586294412 at p ≈ 0.15743 for s = 3, and E[T] ≈ 2.9692681642 at p ≈ 0.12812 for s = 4. Neither part (b) nor Φ_k was tested.",
+      "why": "Both are finite-dimensional problems on a 35-point simplex with a closed-form objective, so a certified global optimization (interval branch and bound after reducing by symmetry, or SOS or KKT case analysis on supports) is realistic. The paper's support-component restrictions and its triangle-comparison technique for s = 2 suggest how a proof could go. Part (b) for small k (k = 3, 4, 5) can be scanned numerically first for a counterexample.",
+      "status_check": "WebSearch on the coupon collector with group drawings, seven coupons and Schilling's conjecture: found Berend–Sher 2509.17201 (a different conjecture), 2605.06953 (asymptotics) and 2606.28216 (Fano plane, about maximizing time among fair mechanisms, a different question). None addresses minimization for (7,3) or (7,4). prior.py: no hits.",
+      "tractability": 4,
+      "interest": 5,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2612.12601",
+      "label": "Section 8, 'Other graphs'",
+      "title": "Every planar grid graph admits a prime labeling",
+      "url": "https://arxiv.org/abs/2612.12601",
+      "statement": "A graph on N vertices is prime if there is a bijection from its vertices onto {1,...,N} under which adjacent vertices get coprime labels. Problem (suggested in Section 8): show that every cylinder P_m □ C_{2n} and every torus C_{2m} □ C_{2n} (m, n ≥ 1, resp. ≥ 2) is prime. (P_m □ C_n with n odd and m ≥ 2 is not prime.)",
+      "known": "The paper proves the Sundaram–Ponraj–Somasundaram conjecture that all grids P_m □ P_n are prime. It uses explicit labelings for N < 25000 (Hamiltonian paths in an auxiliary prime-sum graph Γ_m) and Hall's theorem with even labels on one color class for large N. The proof is formalized in Lean. The author notes that the method only needs bipartiteness, maximum degree at most 4 and strip decompositions, and that large cylinders and tori are prime by Haxell–Pikhurko–Taraz, which is not effective. The all-sizes statement is left open.",
+      "why": "Reuse the grid paper's framework, whose Lean code is public. Snake labelings with consecutive labels in columns give the wrap-around edges in the cycle direction almost for free, and a column order given by a Hamiltonian cycle (not path) of Γ_m handles the torus. Small cases are a direct computer search, and the Hall-based method should carry over with a modified boundary analysis.",
+      "status_check": "WebSearch on prime labelings of torus grids and cylinders: only other labelings (graceful and so on) and the planar-grid papers turned up. I found no complete result for cylinders or tori. Gallian's survey was NOT checked directly, so partial known families (for example prisms) are possible. prior.py: no hits (rate-limited).",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2612.05761",
+      "label": "Conjecture (Section 'Stabilization in degrees six and higher')",
+      "title": "Sharp quadratic and cubic Turan thresholds for regular partitions",
+      "url": "https://arxiv.org/abs/2612.05761",
+      "statement": "Let b_k(n) be the number of k-regular partitions of n (no part divisible by k), with b_∞ = p. Let J^{d,m}_k(X) = sum_{j=0}^d C(d,j) b_k(m+j) X^j be the degree-d Jensen polynomial with shift m. Let N_k(d) be the least N such that J^{d,m}_k is hyperbolic (only real roots) for all m ≥ N, and let K_d be the least K with N_k(d) = N_∞(d) for every k ≥ K. Conjecture: K_d ≤ N_∞(d) + d for every d ≥ 6. In particular, for d = 6 the authors predict N_226(6) = 608 and N_k(6) = N_∞(6) = 610 for all k ≥ 227.",
+      "known": "The paper proves that K_d exists for every d, finds K_2 = 30 and K_3 = 56, and has computed d = 6 for shifts m ≤ 2200 and all k ≥ 2. N_∞(6) = 610 is itself only conjectured (Griffin–Ono–Rolen–Zagier computations). Larson–Wagner proved N_∞(d) for d ≤ 5.",
+      "why": "The d = 6 prediction is a finite computation combined with an effective tail bound. Larson–Wagner's effective method for p(n) and this paper's uniform saddle-point estimate should give an explicit shift beyond which degree-six polynomials are hyperbolic for all k. This would prove N_∞(6) = 610 and the k ≥ 227 transition together. It is hard but concrete.",
+      "status_check": "WebSearch on Jensen polynomials, k-regular partitions, degree six and 610: no result proving the degree-six threshold, even for p(n). prior.py: no hits.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 8
+    }
+  ]
+}
