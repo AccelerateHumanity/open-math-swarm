@@ -1,7 +1,7 @@
 """Independent recheck for the PROOF review of Conjecture 6.1, arXiv:2609.26752.
 A: Betti numbers of K[S] from the S-graded Koszul complex of K[S] itself (no Apery reduction).
 B: brute-force dimension c_p of the (alpha,beta) system vs 2C(k,p-N)+N C(k,p-N+1).
-C: the final binomial identity, and beta_0, for m<120.  D: matrix rank identity on A."""
+C: the final binomial identity, and beta_0, for m<120."""
 import itertools, sys
 from math import comb
 def C(a,b): return comb(a,b) if 0<=b<=a else 0

@@ -35,7 +35,7 @@ for m in range(6,10):
             if any(s-a in S for a in G): S.add(s)
         assert all(s in S for s in range(2*m,B+1))            # cofinite: a numerical semigroup
         mg=[s for s in sorted(S) if s and not any(a and s-a and (s-a) in S for a in S if a<=s)]
-        assert mg==G and len(mg)==m-2 and min(mg)==m and max(mg)-min(mg)==m-1
+        assert mg==G and len(mg)==m-2 and min(mg)==m and max(mg)-min(mg)==(m-1 if n<m-2 else m-3)  # n=m-2 omits 2m-2 and 2m-1 (Remark 2.3)
         for p in (2,3,5):
             b=[0]*(m+1)
             for s in S:
