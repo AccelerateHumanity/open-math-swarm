@@ -1,0 +1,14 @@
+{"problems": [
+{"file": "OEIS/153330.lean", "target": "OeisA153330.conjecture1", "verdict": "no_progress", "tractability": 1, "confidence": 0.85, "lean_status": "none",
+ "summary": "Formal statement: liminf of #{1<=i<=n : a(i)=some 0}/n exceeds 1/2. A direct computation gives a zero fraction of 0.4597 for n <= 2*10^5, so the conjecture is about large-n behaviour. Easy residue patterns, e.g. a(8k+4)=0 for k>=1 (both 8k+4 and 8k+5 reach 3k+2 in 4 steps), give only small provable densities. The sources I could reach show no resolution. I found no formalization flaw.",
+ "next_step": "Would need a density theorem for Collatz step-count coincidences; out of reach.",
+ "references": ["https://oeis.org/A153330 (search extract only)"]},
+{"file": "OEIS/153330.lean", "target": "OeisA153330.conjecture3", "verdict": "no_progress", "tractability": 1, "confidence": 0.85, "lean_status": "none",
+ "summary": "Formal statement: every defined term v other than 1, 3 and 6 has |v| = 5x+8y with x,y in N. So |v| never lies in {2,4,7,9,11,12,14,17,19,22,27}, and the values -1, -3 and -6 never occur. A check of n <= 2*10^5 found no counterexample: the only terms with a non-representable absolute value were a(1)=1, a(2)=6 and a(4)=a(5)=3. Proving that particular differences never occur is at least as hard as conjecture2, which PR 10156 settles with about 10 GiB of certificates. That work (SatoriYoukai's Lean repo; Nikzad-Frinkle-Bagherzadeh, Hexagon 2611.00033) addresses only conjecture2. I found no source that settles conjecture3.",
+ "next_step": "One could extend the PR 10156 certificate method to exclude the eleven further non-representable values, but that is very costly.",
+ "references": ["https://github.com/google-deepmind/formal-conjectures/pull/10156", "https://github.com/SatoriYoukai/collatz-step-differences-lean4"]},
+{"file": "OEIS/153330.lean", "target": "OeisA153330.conjecture4", "verdict": "no_progress", "tractability": 1, "confidence": 0.85, "lean_status": "none",
+ "summary": "Formal statement: for m with |m| not in {1,3,6,16} that occurs as a term, count(m)/count(-m) up to n tends to 1, with x/0 = 0. Issue 6566 (tadamcz) noted that the statement ranged over all integers m. It was closed after commit #6601 added the hypothesis hocc. The statement now holds trivially for m=0, and it implicitly asserts that -m also occurs. For n <= 2*10^5, the values -336, -295, -251, -217 and 318 occur without their negatives (all near the end of the range), so they are expected to appear later. A disproof would need a proof that some -m never occurs, which is out of reach. The sources I could reach show no resolution.",
+ "next_step": "None feasible.",
+ "references": ["https://github.com/google-deepmind/formal-conjectures/issues/6566"]}
+]}

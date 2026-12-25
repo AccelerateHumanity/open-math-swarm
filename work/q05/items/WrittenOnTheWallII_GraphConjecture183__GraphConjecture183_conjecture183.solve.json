@@ -1,0 +1,18 @@
+{
+  "file": "WrittenOnTheWallII/GraphConjecture183.lean",
+  "target": "WrittenOnTheWallII.GraphConjecture183.conjecture183",
+  "verdict": "claimed_proof",
+  "tractability": 10,
+  "confidence": 0.99,
+  "summary": "Full proof, accepted by the Lean checker (axioms propext, Classical.choice, Quot.sound). A greedy growth lemma gives a connected dominating set D and an induced bipartite set B with |B| >= |D|+1, so Ls+b >= n+1. This suffices unless, for a vertex v of maximum degree in G^2, there is exactly one vertex at each distance 3..e, e = 2 rad(G^2)-1, and none further; then n+2 is needed. If n+2 failed (G 'tight'), the same lemma shows G is claw-free. e >= 5 is excluded by the pendant vertex at the end of the path. For e = 3 (the case the first agent left open) a longest induced path through v and the unique far vertex w closes up to an odd hole C of length l >= 7 through both, longer than any induced path through both; a common neighbour of v and another vertex of C at C-distance >= 3 then forces, by two exchange steps, a common neighbour of v and w, contradicting d(v,w) = 3. The Formal Conjectures file cites an earlier preprint by B. Ardic (doi:10.5281/zenodo.24696228) said to prove the conjecture; it could not be opened, so it was not compared and no novelty is claimed. Not opened: that preprint, the WOWII register, the Palomar registry; GitHub searches were stopped by a rate limit.",
+  "lean_status": "accepted",
+  "lean_mode": "proof",
+  "lean_id": "WrittenOnTheWallII_GraphConjecture183_5416d1a5",
+  "lean_path": "/home/user/open-math-swarm/work/q05/lean/WrittenOnTheWallII_GraphConjecture183__GraphConjecture183_conjecture183/solution.lean",
+  "writeup_path": "/home/user/open-math-swarm/work/q05/deep/WrittenOnTheWallII_GraphConjecture183__GraphConjecture183_conjecture183.md",
+  "next_step": "On a machine that reaches Zenodo, read the Ardic preprint (and any Lean companion), credit it for priority if its proof is correct, and compare the arguments.",
+  "references": [
+    "E. DeLaVina, Written on the Wall II, Conjecture 183 (cited in the Lean file; register not opened)",
+    "B. Ardic, preprint, doi:10.5281/zenodo.24696228 (cited in the Lean file; not opened)"
+  ]
+}

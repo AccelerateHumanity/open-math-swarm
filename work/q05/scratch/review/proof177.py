@@ -84,9 +84,9 @@ for G in graph_atlas_g():
 print('all connected n<=7',dict(st)); sys.stdout.flush()
 random.seed(177)
 import time; t=time.time()
-while time.time()-t<600:
+while time.time()-t<240:
     n=random.randint(8,11); 
-    if random.random()<.5: G=nx.gnp_random_graph(n,random.uniform(.2,.7),seed=random.random())
+    if random.random()<.5: G=nx.gnp_random_graph(n,random.uniform(.2,.7),seed=random.randrange(10**9))
     else:
         # few-clique/bipartite-ish graphs with large alpha and large sigma
         a=random.randint(n//2,n-3); G=nx.empty_graph(n); p=random.uniform(.35,.9); q=random.uniform(0,.4)

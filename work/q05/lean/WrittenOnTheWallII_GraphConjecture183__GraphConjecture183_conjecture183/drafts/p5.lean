@@ -7,9 +7,9 @@ lemma geo {G : SimpleGraph α} (h : G.Connected) (v x : α) : ∃ X : ℕ → α
     p.adj_getVert_succ (by omega)⟩
   intro i hi
   have h1 : G.dist v (p.getVert i) ≤ i :=
-    (dist_le (p.take i)).trans (by rw [Walk.length_take]; exact min_le_left _ _)
+    (dist_le (p.take i)).trans (by rw [Walk.take_length]; exact min_le_left _ _)
   have h2 : G.dist (p.getVert i) x ≤ G.dist v x - i :=
-    (dist_le (p.drop i)).trans (by rw [Walk.length_drop, hp])
+    (dist_le (p.drop i)).trans (by rw [Walk.drop_length, hp])
   have h3 := h.dist_triangle (u := v) (v := p.getVert i) (w := x)
   omega
 

@@ -936,11 +936,14 @@ lemma step2 {G : SimpleGraph α} {v w : α} (B : Base G v w) {c : ℤ → α} {l
     (bip_Arc fun i j a1 a2 a3 => ⟨h.ne i j a2 (by omega), fun ha => by
       have := (h.adj i j a2 (by omega)).mp ha
       omega⟩) (by
-      have e1 := card_insert_le t (Arc c 3 (k - 1) ∪ Arc c (k + 2) l)
+      have e1 : X.card ≤ (Arc c 3 (k - 1) ∪ Arc c (k + 2) l).card + 1 := card_insert_le _ _
       have e2 := card_union_le (Arc c 3 (k - 1)) (Arc c (k + 2) l)
-      rw [card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega),
-        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)] at e2
-      rw [card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)]
+      have e3 : (Arc c 3 (k - 1)).card = (k - 1 + 1 - 3).toNat :=
+        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)
+      have e4 : (Arc c (k + 2) l).card = (l + 1 - (k + 2)).toNat :=
+        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)
+      have e5 : (Arc c 2 l).card = (l + 1 - 2).toNat :=
+        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)
       omega) v
   have hn : ∀ i, 0 ≤ i → i < 0 + l → i ≠ 1 → i ≠ 2 → i ≠ k → i ≠ k + 1 → ¬ G.Adj z (c i) := by
     intro i a b e1 e2 e3 e4
@@ -1220,4 +1223,643 @@ lemma no_good {G : SimpleGraph α} {v w : α} (B : Base G v w)
     refine chord B (g.refl 2) (b := l + 2 - b) (j0 := l + 2 - j0) (u := u)
       (by norm_num [h1]) (by omega) (by omega) (by rw [pp, b3]) (by omega) (by omega) (by omega)
       (by norm_num; exact u1) (by norm_num; exact u0) (by rw [pp]; exact uj)
+
+/-- On an even hole, every edge has a vertex that sees exactly its two ends. -/
+lemma priv {G : SimpleGraph α} {v w : α} (B : Base G v w) {c : ℤ → α} {l : ℤ}
+    (h : Hole G c l) (hl : 5 ≤ l) (hev : l % 2 = 0) (hnp : NP G v w l)
+    (hv : ∃ i, c i = v) (hw : ∃ i, c i = w) (k : ℤ) :
+    ∃ t, Sees G c l t k (fun i => i = k ∨ i = k + 1) := by
+  have ad : ∀ i j, i < j → j < i + l → (j = i + 1 ∨ j = i + l - 1) → G.Adj (c i) (c j) :=
+    fun i j a b e => (h.adj i j a b).mpr e
+  have hX : ∀ i, k + 2 ≤ i → i ≤ k + l - 1 → c i ∈ Arc c (k + 2) (k + l - 1) :=
+    fun i a b => mem_Arc.mpr ⟨i, a, b, rfl⟩
+  obtain ⟨z, hz, r, hr, hzr, -⟩ := key B.conn B.tight (X := Arc c (k + 2) (k + l - 1))
+    (W := Arc c k (k + l - 1)) ⟨_, hX (k + 2) (by omega) (by omega)⟩
+    (cn_Arc fun i a b => ad i (i + 1) (by omega) (by omega) (by omega)) (by
+      intro x hx
+      obtain ⟨i, h1, h2, rfl⟩ := mem_Arc.mp hx
+      by_cases hi : i = k
+      · subst hi
+        exact Or.inr ⟨_, hX (i + l - 1) (by omega) (by omega),
+          ad i (i + l - 1) (by omega) (by omega) (by omega)⟩
+      by_cases hi' : i = k + 1
+      · subst hi'
+        exact Or.inr ⟨_, hX (k + 2) (by omega) (by omega),
+          ad (k + 1) (k + 2) (by omega) (by omega) (by omega)⟩
+      exact Or.inl (hX i (by omega) h2))
+    (bip_Arc fun i j a1 a2 a3 => ⟨h.ne i j a2 (by omega), fun ha => by
+      have := (h.adj i j a2 (by omega)).mp ha
+      omega⟩) (by
+      have e1 : (Arc c (k + 2) (k + l - 1)).card = (k + l - 1 + 1 - (k + 2)).toNat :=
+        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)
+      have e2 : (Arc c k (k + l - 1)).card = (k + l - 1 + 1 - k).toNat :=
+        card_Arc fun i j a1 a2 a3 => h.ne i j a2 (by omega)
+      omega) v
+  have hn : ∀ i, k + 2 ≤ i → i ≤ k + l - 1 → ¬ G.Adj z (c i) := fun i a b => hz.2 _ (hX i a b)
+  have hne : ∀ i, k ≤ i → i < k + l → z ≠ c i := by
+    intro i a b e
+    subst e
+    by_cases hi : i = k
+    · subst hi
+      exact hn (i + l - 1) (by omega) (by omega) (ad i (i + l - 1) (by omega) (by omega) (by omega))
+    by_cases hi' : i = k + 1
+    · subst hi'
+      exact hn (k + 2) (by omega) (by omega) (ad (k + 1) (k + 2) (by omega) (by omega) (by omega))
+    exact hz.1 (hX i (by omega) (by omega))
+  by_cases p : G.Adj z (c k) <;> by_cases q : G.Adj z (c (k + 1))
+  · refine ⟨z, fun i a b => ⟨hne i a b, ⟨fun e => ?_, fun e => ?_⟩⟩⟩
+    · by_contra hc
+      exact hn i (by omega) (by omega) e
+    · rcases e with rfl | rfl <;> assumption
+  · exfalso
+    refine no_one h hl hnp hv hw B.far B.ne (z := z) (k := k) ?_
+    intro i a b
+    by_cases hi : i = k - 1
+    · subst hi
+      rw [← h.per]
+      refine ⟨hne _ (by omega) (by omega), ⟨fun e => ?_, fun e => by omega⟩⟩
+      exact (hn _ (by omega) (by omega) e).elim
+    refine ⟨hne i (by omega) (by omega), ⟨fun e => ?_, fun e => e ▸ p⟩⟩
+    by_contra hc
+    by_cases hi' : i = k + 1
+    · subst hi'; exact q e
+    exact hn i (by omega) (by omega) e
+  · exfalso
+    refine no_one h hl hnp hv hw B.far B.ne (z := z) (k := k + 1) ?_
+    intro i a b
+    refine ⟨hne i (by omega) (by omega), ⟨fun e => ?_, fun e => e ▸ q⟩⟩
+    by_contra hc
+    by_cases hi' : i = k
+    · subst hi'; exact p e
+    exact hn i (by omega) (by omega) e
+  · exfalso
+    obtain ⟨i, a, b, rfl⟩ := mem_Arc.mp hr
+    by_cases hi : i = k
+    · subst hi; exact p hzr
+    by_cases hi' : i = k + 1
+    · subst hi'; exact q hzr
+    exact hn i (by omega) b hzr
+
+/-- An induced path through `v` and `w` with `m` vertices. -/
+def HasP (G : SimpleGraph α) (v w : α) (m : ℕ) : Prop :=
+  ∃ p, IP G p m ∧ (∃ i, 0 ≤ i ∧ i < (m : ℤ) ∧ p i = v) ∧ (∃ i, 0 ≤ i ∧ i < (m : ℤ) ∧ p i = w)
+
+lemma hasP_le {G : SimpleGraph α} {v w : α} {m : ℕ} (h : HasP G v w m) :
+    m ≤ Fintype.card α := by
+  obtain ⟨p, hp, -⟩ := h
+  have := card_Arc (c := p) (a := 0) (b := m - 1) (fun i j a1 a2 a3 => (hp i j a1 a2 (by omega)).1)
+  have h2 := card_le_univ (Arc p 0 (m - 1))
+  omega
+
+/-- A longest induced path through `v` and `w` closes up to an odd hole. -/
+lemma exists_good {G : SimpleGraph α} {v w : α} (B : Base G v w) (h4 : HasP G v w 4)
+    (hlen : ∀ c l, Hole G c l → (∃ i, c i = v) → (∃ i, c i = w) → l % 2 = 1 → 5 ≤ l → 7 ≤ l) :
+    ∃ c l, Good G v w c l := by
+  classical
+  obtain ⟨m, hm4, hm, hmax⟩ : ∃ m, 4 ≤ m ∧ HasP G v w m ∧ ∀ n, m < n → ¬ HasP G v w n := by
+    refine ⟨Nat.findGreatest (HasP G v w) (Fintype.card α), Nat.le_findGreatest (hasP_le h4) h4,
+      Nat.findGreatest_spec (hasP_le h4) h4, fun n h1 h2 => ?_⟩
+    exact Nat.findGreatest_is_greatest h1 (hasP_le h2) h2
+  have hNP : ∀ l : ℤ, (m : ℤ) < l → NP G v w l := by
+    intro l hl p h1 h2 h3
+    have e : ((l.toNat : ℕ) : ℤ) = l := by omega
+    exact hmax l.toNat (by omega) ⟨p, by rwa [e], by rwa [e], by rwa [e]⟩
+  obtain ⟨p, hp, hv, hw⟩ := hm
+  have hX : ∀ i, 1 ≤ i → i ≤ (m : ℤ) - 2 → p i ∈ Arc p 1 (m - 2) :=
+    fun i a b => mem_Arc.mpr ⟨i, a, b, rfl⟩
+  obtain ⟨z, hz, r, hr, hzr, -⟩ := key B.conn B.tight (X := Arc p 1 (m - 2))
+    (W := Arc p 0 (m - 1)) ⟨_, hX 1 (by omega) (by omega)⟩
+    (cn_Arc fun i a b => (hp i (i + 1) (by omega) (by omega) (by omega)).2.mpr rfl) (by
+      intro x hx
+      obtain ⟨i, h1, h2, rfl⟩ := mem_Arc.mp hx
+      by_cases hi : i = 0
+      · subst hi
+        exact Or.inr ⟨_, hX 1 (by omega) (by omega),
+          (hp 0 1 (by omega) (by omega) (by omega)).2.mpr rfl⟩
+      by_cases hi' : i = m - 1
+      · subst hi'
+        exact Or.inr ⟨_, hX (m - 2) (by omega) (by omega),
+          ((hp (m - 2) (m - 1) (by omega) (by omega) (by omega)).2.mpr (by ring)).symm⟩
+      exact Or.inl (hX i (by omega) (by omega)))
+    (bip_Arc fun i j a1 a2 a3 => ⟨(hp i j a1 a2 (by omega)).1, fun ha => by
+      have := (hp i j a1 a2 (by omega)).2.mp ha
+      omega⟩) (by
+      have e1 : (Arc p 1 (m - 2)).card = ((m : ℤ) - 2 + 1 - 1).toNat :=
+        card_Arc fun i j a1 a2 a3 => (hp i j (by omega) a2 (by omega)).1
+      have e2 : (Arc p 0 (m - 1)).card = ((m : ℤ) - 1 + 1 - 0).toNat :=
+        card_Arc fun i j a1 a2 a3 => (hp i j (by omega) a2 (by omega)).1
+      omega) v
+  have hn : ∀ i, 1 ≤ i → i ≤ (m : ℤ) - 2 → ¬ G.Adj z (p i) := fun i a b => hz.2 _ (hX i a b)
+  have hne : ∀ i, 0 ≤ i → i < (m : ℤ) → z ≠ p i := by
+    intro i a b e
+    subst e
+    by_cases hi : i = 0
+    · subst hi
+      exact hn 1 (by omega) (by omega) ((hp 0 1 (by omega) (by omega) (by omega)).2.mpr rfl)
+    by_cases hi' : i = m - 1
+    · subst hi'
+      exact hn (m - 2) (by omega) (by omega)
+        ((hp (m - 2) (m - 1) (by omega) (by omega) (by omega)).2.mpr (by ring)).symm
+    exact hz.1 (hX i (by omega) (by omega))
+  have hboth : G.Adj z (p 0) ∧ G.Adj z (p (m - 1)) := by
+    have hor : G.Adj z (p 0) ∨ G.Adj z (p (m - 1)) := by
+      obtain ⟨i, a, b, rfl⟩ := mem_Arc.mp hr
+      by_cases hi : i = 0
+      · subst hi; exact Or.inl hzr
+      by_cases hi' : i = m - 1
+      · subst hi'; exact Or.inr hzr
+      exact (hn i (by omega) (by omega) hzr).elim
+    by_contra hc
+    by_cases q : G.Adj z (p 0)
+    · have q' : ¬ G.Adj z (p (m - 1)) := fun h => hc ⟨q, h⟩
+      refine hNP (m + 1) (by omega) (fun i => if i = 0 then z else p (i - 1)) ?_ ?_ ?_
+      · intro i j a1 a2 a3
+        by_cases hi : i = 0
+        · subst hi
+          simp only [ite_true, if_neg (by omega : ¬ j = 0)]
+          refine ⟨hne _ (by omega) (by omega), ⟨fun e => ?_, fun e => ?_⟩⟩
+          · by_contra hj
+            by_cases hj' : j = m
+            · subst hj'; exact q' e
+            exact hn (j - 1) (by omega) (by omega) e
+          · subst e; simpa using q
+        · simp only [if_neg hi, if_neg (by omega : ¬ j = 0)]
+          have := hp (i - 1) (j - 1) (by omega) (by omega) (by omega)
+          refine ⟨this.1, ?_⟩
+          rw [this.2]; omega
+      · obtain ⟨i, a, b, e⟩ := hv
+        exact ⟨i + 1, by omega, by omega, by rw [if_neg (by omega), ← e]; congr 1; ring⟩
+      · obtain ⟨i, a, b, e⟩ := hw
+        exact ⟨i + 1, by omega, by omega, by rw [if_neg (by omega), ← e]; congr 1; ring⟩
+    · have q' := hor.resolve_left q
+      refine hNP (m + 1) (by omega) (fun i => if i = m then z else p i) ?_ ?_ ?_
+      · intro i j a1 a2 a3
+        by_cases hj : j = m
+        · simp only [if_pos hj, if_neg (by omega : ¬ i = m)]
+          refine ⟨(hne _ (by omega) (by omega)).symm, ⟨fun e => ?_, fun e => ?_⟩⟩
+          · by_contra hi
+            by_cases hi' : i = 0
+            · subst hi'; exact q e.symm
+            exact hn i (by omega) (by omega) e.symm
+          · have : i = m - 1 := by omega
+            subst this; exact q'.symm
+        · simp only [if_neg hj, if_neg (by omega : ¬ i = m)]
+          exact hp i j (by omega) (by omega) (by omega)
+      · obtain ⟨i, a, b, e⟩ := hv
+        exact ⟨i, by omega, by omega, by rw [if_neg (by omega), ← e]⟩
+      · obtain ⟨i, a, b, e⟩ := hw
+        exact ⟨i, by omega, by omega, by rw [if_neg (by omega), ← e]⟩
+  obtain ⟨c, hc, hcv, hcw⟩ : ∃ c, Hole G c (m + 1) ∧ (∃ i, c i = v) ∧ (∃ i, c i = w) := by
+    refine ⟨_, Hole.mk' (q := fun i => if i = m then z else p i) (l := m + 1) (by omega) ?_, ?_, ?_⟩
+    · intro i j a1 a2 a3
+      by_cases hj : j = m
+      · simp only [if_pos hj, if_neg (by omega : ¬ i = m)]
+        refine ⟨(hne _ (by omega) (by omega)).symm, ⟨fun e => ?_, fun e => ?_⟩⟩
+        · by_contra hi
+          exact hn i (by omega) (by omega) e.symm
+        · by_cases hi : i = 0
+          · subst hi; exact hboth.1.symm
+          · have : i = m - 1 := by omega
+            subst this; exact hboth.2.symm
+      · simp only [if_neg hj, if_neg (by omega : ¬ i = m)]
+        have := hp i j (by omega) (by omega) (by omega)
+        refine ⟨this.1, ?_⟩
+        rw [this.2]; omega
+    · obtain ⟨i, a, b, e⟩ := hv
+      refine ⟨i, ?_⟩
+      simp only [Int.emod_eq_of_lt a (by omega : i < (m : ℤ) + 1)]
+      rw [if_neg (by omega), e]
+    · obtain ⟨i, a, b, e⟩ := hw
+      refine ⟨i, ?_⟩
+      simp only [Int.emod_eq_of_lt a (by omega : i < (m : ℤ) + 1)]
+      rw [if_neg (by omega), e]
+  by_cases hpar : (m : ℤ) % 2 = 0
+  · exact ⟨c, m + 1, hc, hlen c _ hc hcv hcw (by omega) (by omega), hNP _ (by omega), hcv, hcw⟩
+  -- the closed path is an even hole
+  obtain ⟨c, hc1, hc, hcw⟩ : ∃ c : ℤ → α, c 1 = v ∧ Hole G c (m + 1) ∧ ∃ i, c i = w := by
+    obtain ⟨i, hi⟩ := hcv
+    obtain ⟨j, hj⟩ := hcw
+    exact ⟨_, by simp [hi], hc.shift (i - 1), j - (i - 1), by simp [hj]⟩
+  have hcv : ∃ i, c i = v := ⟨1, hc1⟩
+  have a12 : G.Adj (c 1) (c 2) := (hc.adj 1 2 (by omega) (by omega)).mpr (by omega)
+  have hv2 : c 2 ≠ v := fun e => a12.ne (hc1.trans e.symm)
+  have hw2 : c 2 ≠ w := fun e => B.nadj (hc1 ▸ e ▸ a12)
+  obtain ⟨t1, ht1⟩ := priv B hc (by omega) (by omega) (hNP _ (by omega)) hcv hcw 1
+  obtain ⟨t2, ht2⟩ := priv B hc (by omega) (by omega) (hNP _ (by omega)) hcv hcw 2
+  have hS1 : ∀ i, 3 ≤ i → i ≤ (m : ℤ) + 2 → t1 ≠ c i ∧ (G.Adj t1 (c i) ↔ i = m + 2) := by
+    intro i a b
+    by_cases hi : i = m + 2
+    · have := ht1 1 (by omega) (by omega)
+      rw [← hc.per 1, show (1 : ℤ) + (m + 1) = m + 2 by ring] at this
+      subst hi
+      refine ⟨this.1, ?_⟩
+      rw [this.2]; omega
+    · have := ht1 i (by omega) (by omega)
+      refine ⟨this.1, ?_⟩
+      rw [this.2]; omega
+  have hS2 : ∀ i, 3 ≤ i → i ≤ (m : ℤ) + 2 → t2 ≠ c i ∧ (G.Adj t2 (c i) ↔ i = 3) := by
+    intro i a b
+    have := ht2 i (by omega) (by omega)
+    refine ⟨this.1, ?_⟩
+    rw [this.2]; omega
+  have h12 : t1 ≠ t2 := by
+    rintro rfl
+    have := (hS1 3 (by omega) (by omega)).2.mp ((hS2 3 (by omega) (by omega)).2.mpr rfl)
+    omega
+  -- the sequence t2, c 3, ..., c (m + 2) = c 1, t1
+  let q : ℤ → α := fun i => if i = 0 then t2 else if i = m + 1 then t1 else c (i + 2)
+  have q0 : q 0 = t2 := by simp [q]
+  have q1 : q (m + 1) = t1 := by
+    simp only [q]
+    rw [if_neg (by omega)]; simp
+  have qi : ∀ i, i ≠ 0 → i ≠ (m : ℤ) + 1 → q i = c (i + 2) := by
+    intro i a b
+    simp only [q]
+    rw [if_neg a, if_neg b]
+  have hqne : ∀ i j, 0 ≤ i → i < j → j < (m : ℤ) + 2 → q i ≠ q j ∧
+      ((i = 0 ∧ j = m + 1) ∨ (G.Adj (q i) (q j) ↔ j = i + 1)) := by
+    intro i j a1 a2 a3
+    by_cases hi : i = 0
+    · subst hi
+      by_cases hj : j = m + 1
+      · subst hj; rw [q0, q1]; exact ⟨h12.symm, Or.inl ⟨rfl, rfl⟩⟩
+      · rw [q0, qi j (by omega) hj]
+        have := hS2 (j + 2) (by omega) (by omega)
+        refine ⟨this.1, Or.inr ?_⟩
+        rw [this.2]; omega
+    · rw [qi i hi (by omega)]
+      by_cases hj : j = m + 1
+      · subst hj; rw [q1]
+        have := hS1 (i + 2) (by omega) (by omega)
+        refine ⟨this.1.symm, Or.inr ?_⟩
+        rw [G.adj_comm, this.2]; omega
+      · rw [qi j (by omega) hj]
+        refine ⟨hc.ne _ _ (by omega) (by omega), Or.inr ?_⟩
+        rw [hc.adj _ _ (by omega) (by omega)]; omega
+  have hqmem : ∀ x, (∃ i, c i = x) → c 2 ≠ x → ∃ i, 0 ≤ i ∧ i < (m : ℤ) + 2 ∧ q i = x := by
+    rintro x ⟨i, rfl⟩ hx
+    obtain ⟨j, b1, b2, b3⟩ := hc.window (by omega) 2 i
+    have : j ≠ 2 := by rintro rfl; exact hx b3
+    refine ⟨j - 2, by omega, by omega, ?_⟩
+    rw [qi _ (by omega) (by omega), ← b3]; congr 1; ring
+  by_cases ha : G.Adj t2 t1
+  · have hH : Hole G (fun i => q (i % (m + 2))) (m + 2) := by
+      refine Hole.mk' (by omega) ?_
+      intro i j a1 a2 a3
+      obtain ⟨e1, e2⟩ := hqne i j a1 a2 a3
+      refine ⟨e1, ?_⟩
+      rcases e2 with ⟨rfl, rfl⟩ | e2
+      · rw [q0, q1]
+        exact ⟨fun _ => by omega, fun _ => ha⟩
+      · by_cases hh : i = 0 ∧ j = m + 1
+        · obtain ⟨rfl, rfl⟩ := hh
+          rw [q0, q1]
+          exact ⟨fun _ => by omega, fun _ => ha⟩
+        rw [e2]; omega
+    have mm : ∀ x, (∃ i, c i = x) → c 2 ≠ x → ∃ i, q (i % ((m : ℤ) + 2)) = x := by
+      intro x h1 h2
+      obtain ⟨i, a, b, e⟩ := hqmem x h1 h2
+      exact ⟨i, by rw [Int.emod_eq_of_lt a b, e]⟩
+    have m1 := mm v hcv hv2
+    have m2 := mm w hcw hw2
+    exact ⟨_, _, hH, hlen _ _ hH m1 m2 (by omega) (by omega), hNP _ (by omega), m1, m2⟩
+  · exfalso
+    refine hNP (m + 2) (by omega) q ?_ (hqmem v hcv hv2) (hqmem w hcw hw2)
+    intro i j a1 a2 a3
+    obtain ⟨e1, e2⟩ := hqne i j a1 a2 a3
+    refine ⟨e1, ?_⟩
+    rcases e2 with ⟨rfl, rfl⟩ | e2
+    · rw [q0, q1]
+      exact ⟨fun h => (ha h).elim, fun _ => by omega⟩
+    · exact e2
+
+/-- Main case: `w` is the only vertex at distance at least three from `v`. -/
+lemma unique_far {G : SimpleGraph α} {v w : α} (B : Base G v w)
+    (huniq : ∀ x, x ≠ w → x = v ∨ G.Adj v x ∨ ∃ y, G.Adj y v ∧ G.Adj y x) : False := by
+  classical
+  obtain ⟨s, hs⟩ : ∃ s, G.Adj w s := by
+    by_contra hc
+    push Not at hc
+    have := B.conn (fun x => if x = w then 1 else 0) (by
+      intro x _ y _ hxy
+      have h1 : x ≠ w := fun e => hc y (e ▸ hxy)
+      have h2 : y ≠ w := fun e => hc x (e ▸ hxy.symm)
+      simp [h1, h2]) v (mem_univ _) w (mem_univ _)
+    simp [B.ne] at this
+  have hsv : s ≠ v := fun e => B.nadj (e ▸ hs.symm)
+  have hsv' : ¬ G.Adj v s := fun e => B.far s e.symm hs.symm
+  obtain ⟨a, a1, a2⟩ := ((huniq s hs.ne').resolve_left hsv).resolve_left hsv'
+  have haw : ¬ G.Adj a w := fun e => B.far a a1 e
+  have haw' : a ≠ w := fun e => B.nadj (e ▸ a1.symm)
+  have h4 : HasP G v w 4 := by
+    refine ⟨fun i => if i = 0 then v else if i = 1 then a else if i = 2 then s else w, ?_,
+      ⟨0, by omega, by norm_num, by simp⟩, ⟨3, by omega, by norm_num, by simp⟩⟩
+    intro i j b1 b2 b3
+    norm_num at b3
+    obtain rfl | rfl | rfl : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+    · obtain rfl | rfl | rfl : j = 1 ∨ j = 2 ∨ j = 3 := by omega
+      · simp [a1.symm, a1.ne']
+      · simp [hsv', hsv.symm]
+      · simp [B.nadj, B.ne]
+    · obtain rfl | rfl : j = 2 ∨ j = 3 := by omega
+      · simp [a2, a2.ne]
+      · simp [haw, haw']
+    · obtain rfl : j = 3 := by omega
+      simp [hs.symm, hs.ne']
+  obtain ⟨c, l, g⟩ := exists_good B h4 (by
+    intro c l h hv hw hodd hl
+    by_contra hc
+    obtain rfl : l = 5 := by omega
+    obtain ⟨i, hi⟩ := hv
+    obtain ⟨i', hi'⟩ := hw
+    obtain ⟨j, b1, b2, b3⟩ := h.window (by omega) i i'
+    rw [hi'] at b3
+    have ad : ∀ i j, i < j → j < i + 5 → (j = i + 1 ∨ j = i + 5 - 1) → G.Adj (c i) (c j) :=
+      fun i j a b e => (h.adj i j a b).mpr e
+    obtain e | e | e | e | e : j = i ∨ j = i + 1 ∨ j = i + 2 ∨ j = i + 3 ∨ j = i + 4 := by omega
+    · subst e; exact B.ne (hi.symm.trans b3)
+    · subst e; exact B.nadj (hi ▸ b3 ▸ ad _ _ (by omega) (by omega) (by omega))
+    · subst e
+      exact B.far (c (i + 1)) (hi ▸ (ad i (i + 1) (by omega) (by omega) (by omega)).symm)
+        (b3 ▸ ad (i + 1) (i + 2) (by omega) (by omega) (by omega))
+    · subst e
+      exact B.far (c (i + 4)) (hi ▸ (ad i (i + 4) (by omega) (by omega) (by omega)).symm)
+        (b3 ▸ (ad (i + 3) (i + 4) (by omega) (by omega) (by omega)).symm)
+    · subst e; exact B.nadj (hi ▸ b3 ▸ ad _ _ (by omega) (by omega) (by omega)))
+  exact no_good B huniq g
+
+/-- A leaf at the end of an induced path `y, q, p, w` is impossible in a tight graph. -/
+lemma leaf {G : SimpleGraph α} (hG : Cn G univ) (hT : Tight G) {y q p w : α}
+    (h1 : G.Adj y q) (h2 : G.Adj q p) (h3 : G.Adj p w) (n1 : ¬ G.Adj y p) (n2 : ¬ G.Adj y w)
+    (n3 : ¬ G.Adj q w) (hyp : y ≠ p) (hyw : y ≠ w) (hqw : q ≠ w)
+    (hw : ∀ z, G.Adj w z → z = p) : False := by
+  classical
+  obtain ⟨z, hz, r, hr, hzr, hry⟩ := key hG hT (X := {q, p}) (W := {y, q, p, w}) ⟨q, by simp⟩ (by
+      intro f hf a ha b hb
+      have e := hf q (by simp) p (by simp) h2
+      simp only [mem_insert, mem_singleton] at ha hb
+      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl <;> simp [e]) (by
+      intro x hx
+      simp only [mem_insert, mem_singleton] at hx
+      rcases hx with rfl | rfl | rfl | rfl
+      · exact Or.inr ⟨q, by simp, h1⟩
+      · exact Or.inl (by simp)
+      · exact Or.inl (by simp)
+      · exact Or.inr ⟨p, by simp, h3.symm⟩) (by
+      have n1' : ¬ G.Adj p y := fun h => n1 h.symm
+      have n2' : ¬ G.Adj w y := fun h => n2 h.symm
+      have n3' : ¬ G.Adj w q := fun h => n3 h.symm
+      refine ⟨fun x => decide (x = y ∨ x = p), ?_⟩
+      intro a ha b hb hab
+      simp only [mem_insert, mem_singleton] at ha hb
+      rcases ha with rfl | rfl | rfl | rfl <;> rcases hb with rfl | rfl | rfl | rfl <;>
+        first
+        | exact (hab.ne rfl).elim
+        | exact (n1 hab).elim
+        | exact (n2 hab).elim
+        | exact (n3 hab).elim
+        | exact (n1' hab).elim
+        | exact (n2' hab).elim
+        | exact (n3' hab).elim
+        | simp [h1.ne, h1.ne', h2.ne, h2.ne', h3.ne, h3.ne', hyw.symm, hqw]) (by
+      rw [card_pair h2.ne, card_insert_of_notMem (by simp [h1.ne, hyp, hyw]),
+        card_insert_of_notMem (by simp [h2.ne, hqw]), card_pair h3.ne]) y
+  have z1 : ¬ G.Adj z q := hz.2 q (by simp)
+  have z2 : ¬ G.Adj z p := hz.2 p (by simp)
+  simp only [mem_insert, mem_singleton] at hr
+  rcases hr with rfl | rfl | rfl | rfl
+  · exact hry rfl
+  · exact z1 hzr
+  · exact z2 hzr
+  · exact hz.1 (by rw [hw z hzr.symm]; simp)
+
+/-- A shortest path from `v` to `x`. -/
+lemma geo {G : SimpleGraph α} (h : G.Connected) (v x : α) : ∃ X : ℕ → α, X (G.dist v x) = x ∧
+    (∀ i ≤ G.dist v x, G.dist v (X i) = i) ∧ ∀ i < G.dist v x, G.Adj (X i) (X (i + 1)) := by
+  obtain ⟨p, hp⟩ := h.exists_walk_length_eq_dist v x
+  refine ⟨p.getVert, by rw [← hp, p.getVert_length], ?_, fun i hi =>
+    p.adj_getVert_succ (by omega)⟩
+  intro i hi
+  have h1 : G.dist v (p.getVert i) ≤ i :=
+    (dist_le (p.take i)).trans (by rw [Walk.take_length]; exact min_le_left _ _)
+  have h2 : G.dist (p.getVert i) x ≤ G.dist v x - i :=
+    (dist_le (p.drop i)).trans (by rw [Walk.drop_length, hp])
+  have h3 := h.dist_triangle (u := v) (v := p.getVert i) (w := x)
+  omega
+
+lemma sq_adj {G : SimpleGraph α} (h : G.Connected) (u x : α) :
+    (graphSquare G).Adj u x ↔ u ≠ x ∧ G.dist u x ≤ 2 := by
+  have e : G.edist u x = (G.dist u x : ℕ∞) := (h.preconnected u x).coe_dist_eq_edist.symm
+  change (u ≠ x ∧ G.edist u x ≤ 2) ↔ _
+  rw [e]
+  exact and_congr_right fun _ => by exact_mod_cast Iff.rfl
+
+lemma sq_edist {G : SimpleGraph α} (h : G.Connected) (v : α) : ∀ (d : ℕ) (x : α),
+    G.dist v x = d → (graphSquare G).edist v x ≤ (((d + 1) / 2 : ℕ) : ℕ∞) := by
+  intro d
+  induction d using Nat.strong_induction_on with
+  | _ d ih =>
+    intro x hx
+    by_cases hvx : v = x
+    · subst hvx; simp
+    by_cases h2 : d ≤ 2
+    · have ha := (sq_adj h v x).mpr ⟨hvx, hx ▸ h2⟩
+      have h0 : d ≠ 0 := by
+        rintro rfl
+        exact hvx (h.dist_eq_zero_iff.mp hx)
+      have e : (d + 1) / 2 = 1 := by omega
+      rw [e, edist_eq_one_iff_adj.mpr ha]
+      simp
+    · obtain ⟨X, X1, X2, X3⟩ := geo h v x
+      rw [hx] at X1 X2 X3
+      have a1 := ih (d - 2) (by omega) (X (d - 2)) (X2 _ (by omega))
+      have b1 := X3 (d - 2) (by omega)
+      have b2 := X3 (d - 1) (by omega)
+      rw [show d - 2 + 1 = d - 1 by omega] at b1
+      rw [show d - 1 + 1 = d by omega, X1] at b2
+      have b3 : G.dist (X (d - 2)) x ≤ 2 := by
+        have := h.dist_triangle (u := X (d - 2)) (v := X (d - 1)) (w := x)
+        rw [dist_eq_one_iff_adj.mpr b1, dist_eq_one_iff_adj.mpr b2] at this
+        exact this
+      have b4 : X (d - 2) ≠ x := by
+        intro e
+        have := X2 (d - 2) (by omega)
+        rw [e, hx] at this; omega
+      have a2 := edist_eq_one_iff_adj.mpr ((sq_adj h _ _).mpr ⟨b4, b3⟩)
+      refine (SimpleGraph.edist_triangle (v := X (d - 2))).trans ?_
+      rw [a2]
+      refine (add_le_add_left a1 1).trans ?_
+      have e : (d + 1) / 2 = (d - 2 + 1) / 2 + 1 := by omega
+      rw [e]; push_cast; exact le_rfl
+
+theorem solution : type_of% @WrittenOnTheWallII.GraphConjecture183.conjecture183 := by
+  intro α _ _ _ G _ h
+  classical
+  have hconn : Cn G univ := by
+    intro f hf x _ y _
+    obtain ⟨w⟩ := h.preconnected x y
+    induction w with
+    | nil => rfl
+    | cons ha _ ih => exact (hf _ (mem_univ _) _ (mem_univ _) ha).trans (ih (mem_univ _) (mem_univ _))
+  have fin : ∀ (D B : Finset α) (k N : ℕ), D.Nonempty → Cn G D →
+      (∀ x, x ∉ D → ∃ y ∈ D, G.Adj x y) → Bip G B → D.card + k ≤ B.card →
+      N ≤ Fintype.card α + k → (N : ℝ) ≤ Ls G + b G := by
+    intro D B k N d1 d2 d3 d4 d5 d6
+    have l1 := Ls_ge G d1 d2 d3
+    have l2 := b_ge G d4
+    have l3 : (D.card : ℝ) + k ≤ B.card := by exact_mod_cast d5
+    have l4 : (N : ℝ) ≤ Fintype.card α + k := by exact_mod_cast d6
+    linarith
+  obtain ⟨v, hv⟩ := (graphSquare G).exists_maximal_degree_vertex
+  set R := (graphSquare G).radius.toNat with hR
+  let far : Finset α := univ.filter (fun x => 3 ≤ G.dist v x)
+  have mfar : ∀ x, x ∈ far ↔ 3 ≤ G.dist v x := fun x => by simp [far]
+  have hcount : (graphSquare G).maxDegree + 1 + far.card = Fintype.card α := by
+    rw [hv, ← card_neighborFinset_eq_degree]
+    have hvn : v ∉ (graphSquare G).neighborFinset v := by simp
+    rw [← card_insert_of_notMem hvn, ← card_union_of_disjoint, ← card_univ]
+    · congr 1
+      ext x
+      simp only [mem_union, mem_insert, mem_neighborFinset, mfar, sq_adj h, mem_univ, iff_true]
+      by_cases e : x = v
+      · exact Or.inl (Or.inl e)
+      · by_cases e2 : G.dist v x ≤ 2
+        · exact Or.inl (Or.inr ⟨fun h => e h.symm, e2⟩)
+        · exact Or.inr (by omega)
+    · rw [Finset.disjoint_left]
+      intro x hx hx'
+      rw [mfar] at hx'
+      rcases mem_insert.mp hx with rfl | hx
+      · simp at hx'
+      · rw [mem_neighborFinset, sq_adj h] at hx
+        omega
+  obtain ⟨w, hw⟩ := (graphSquare G).exists_edist_eq_eccent_of_finite v
+  set e := G.dist v w with he
+  have hRe : 2 * R ≤ e + 1 := by
+    have h1 : (graphSquare G).radius ≤ (((e + 1) / 2 : ℕ) : ℕ∞) :=
+      (radius_le_eccent (u := v)).trans (hw ▸ sq_edist h v e w he.symm)
+    have h2 : R ≤ (e + 1) / 2 := by
+      have := ENat.toNat_le_toNat h1 (ENat.coe_ne_top _)
+      rwa [ENat.toNat_coe] at this
+    omega
+  obtain ⟨X, X1, X2, X3⟩ := geo h v w
+  rw [← he] at X1 X2 X3
+  have hXinj : ∀ i j, i ≤ e → j ≤ e → X i = X j → i = j := by
+    intro i j a b c
+    rw [← X2 i a, ← X2 j b, c]
+  have hsub : (Finset.Icc 3 e).image X ⊆ far := by
+    intro x hx
+    obtain ⟨i, hi, rfl⟩ := mem_image.mp hx
+    rw [Finset.mem_Icc] at hi
+    rw [mfar, X2 i hi.2]; exact hi.1
+  have hcim : ((Finset.Icc 3 e).image X).card = e + 1 - 3 := by
+    rw [card_image_of_injOn, Nat.card_Icc]
+    intro i hi j hj hij
+    simp only [Finset.coe_Icc, Set.mem_Icc] at hi hj
+    exact hXinj i j hi.2 hj.2 hij
+  have hfar := card_le_card hsub
+  rw [hcim] at hfar
+  suffices hmain : (((graphSquare G).maxDegree + 2 * R : ℕ) : ℝ) ≤ Ls G + b G by
+    push_cast at hmain
+    exact hmain
+  by_cases hc : 2 * R ≤ far.card + 2
+  · obtain ⟨y, hy⟩ : ∃ y, G.Adj v y := by
+      obtain ⟨y, hy⟩ := card_pos.mp (h.preconnected.degree_pos_of_nontrivial v)
+      exact ⟨y, (mem_neighborFinset _ _ _).mp hy⟩
+    obtain ⟨D, B, d1, d2, d3, d4, d5⟩ := greedy hconn 1 _ {v} {v, y} le_rfl (singleton_nonempty _)
+      (by
+        intro f _ a ha b hb
+        rw [mem_singleton] at ha hb
+        rw [ha, hb]) (by
+        intro x hx
+        simp only [mem_insert, mem_singleton] at hx
+        rcases hx with rfl | rfl
+        · exact Or.inl (by simp)
+        · exact Or.inr ⟨v, by simp, hy.symm⟩) (by
+        refine ⟨fun x => decide (x = v), ?_⟩
+        intro a ha b hb hab
+        simp only [mem_insert, mem_singleton] at ha hb
+        rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+        · exact (hab.ne rfl).elim
+        · simp [hab.ne']
+        · simp [hab.ne]
+        · exact (hab.ne rfl).elim) (by rw [card_pair hy.ne, card_singleton])
+      ⟨fun _ => y, fun _ _ _ _ _ => rfl, fun z hz r hr ha => by
+        simp only [mem_insert, mem_singleton] at hr
+        rcases hr with rfl | rfl
+        · exact (hz.2 r (by simp) ha).elim
+        · rfl⟩
+    exact fin D B 1 _ d1 d2 d3 d4 d5 (by omega)
+  · have hfe : (Finset.Icc 3 e).image X = far := eq_of_subset_of_card_le hsub (by omega)
+    have hdiff : ∀ x y, G.Adj x y → G.dist v y ≤ G.dist v x + 1 := by
+      intro x y hxy
+      have := h.dist_triangle (u := v) (v := x) (w := y)
+      rwa [dist_eq_one_iff_adj.mpr hxy] at this
+    by_cases hT : Tight G
+    · exfalso
+      by_cases h3 : e = 3
+      · have huf : ∀ x, 3 ≤ G.dist v x → x = w := by
+          intro x hx
+          rw [← mfar, ← hfe, h3] at hx
+          obtain ⟨i, hi, rfl⟩ := mem_image.mp hx
+          rw [Finset.mem_Icc] at hi
+          obtain rfl : i = 3 := by omega
+          rw [← h3]; exact X1
+        have hwv : v ≠ w := by
+          intro hh
+          have : G.dist v w = 0 := by rw [← hh]; simp
+          omega
+        refine unique_far (G := G) (v := v) (w := w) ⟨hconn, hT, ?_, ?_, hwv⟩ ?_
+        · intro y hy hy'
+          have a1 := dist_eq_one_iff_adj.mpr hy.symm
+          have a2 := hdiff y w hy'
+          omega
+        · intro ha
+          have := dist_eq_one_iff_adj.mpr ha
+          omega
+        · intro x hx
+          have hd : G.dist v x ≤ 2 := by
+            by_contra hh
+            exact hx (huf x (by omega))
+          obtain ⟨Y, Y1, Y2, Y3⟩ := geo h v x
+          have Y0 : Y 0 = v := ((h.dist_eq_zero_iff).mp (Y2 0 (by omega))).symm
+          obtain h0 | h0 | h0 : G.dist v x = 0 ∨ G.dist v x = 1 ∨ G.dist v x = 2 := by omega
+          · exact Or.inl ((h.dist_eq_zero_iff).mp h0).symm
+          · exact Or.inr (Or.inl (dist_eq_one_iff_adj.mp h0))
+          · right; right
+            rw [h0] at Y1 Y3
+            exact ⟨Y 1, Y0 ▸ (Y3 0 (by omega)).symm, Y1 ▸ Y3 1 (by omega)⟩
+      · have he5 : 5 ≤ e := by omega
+        have c1 := X3 (e - 3) (by omega)
+        have c2 := X3 (e - 2) (by omega)
+        have c3 := X3 (e - 1) (by omega)
+        rw [show e - 3 + 1 = e - 2 by omega] at c1
+        rw [show e - 2 + 1 = e - 1 by omega] at c2
+        rw [show e - 1 + 1 = e by omega] at c3
+        have d0 := X2 (e - 3) (by omega)
+        have d1 := X2 (e - 2) (by omega)
+        have d2 := X2 (e - 1) (by omega)
+        have d3 := X2 e le_rfl
+        refine leaf hconn hT c1 c2 c3 ?_ ?_ ?_ ?_ ?_ ?_ ?_
+        · intro ha; have := hdiff _ _ ha; omega
+        · intro ha; have := hdiff _ _ ha; omega
+        · intro ha; have := hdiff _ _ ha; omega
+        · intro ha; have := hXinj _ _ (by omega) (by omega) ha; omega
+        · intro ha; have := hXinj _ _ (by omega) (by omega) ha; omega
+        · intro ha; have := hXinj _ _ (by omega) (by omega) ha; omega
+        · intro z hz
+          have a1 := hdiff _ _ hz.symm
+          have a2 : z ∈ far := (mfar z).mpr (by omega)
+          rw [← hfe] at a2
+          obtain ⟨i, hi, rfl⟩ := mem_image.mp a2
+          rw [Finset.mem_Icc] at hi
+          have a3 := X2 i hi.2
+          have a4 : i ≠ e := by rintro rfl; exact hz.ne rfl
+          obtain rfl : i = e - 1 := by omega
+          rfl
+    · unfold Tight at hT
+      push Not at hT
+      obtain ⟨D, B, d1, d2, d3, d4, d5⟩ := hT
+      exact fin D B 2 _ d1 d2 d3 d4 (by omega) (by omega)
+
 end Swarm
