@@ -43,7 +43,21 @@ def search(r,p,q,tl):
         for R in I.combinations(range(q),r-1):
             for k2 in range(p):
                 if k2!=k: S.add_clause([-x[k,i] for i in R]+[x[k2,i] for i in R])
-    # symmetry: degrees of I nonincreasing is not valid with lex... use simple: vertex k=0 adjacent to i=0
+    # double-lex symmetry breaking: rows and columns of the KxI matrix lex-nonincreasing
+    def lexge(A,B):
+        nonlocal top
+        eq=None
+        for a,b in zip(A,B):
+            pre=[] if eq is None else [-eq]
+            S.add_clause(pre+[a,-b])  # if equal so far then a>=b
+            top+=1;ne=top  # ne <-> eq and (a==b)
+            base=[] if eq is None else [eq]
+            S.add_clause([-ne]+base) if eq is not None else None
+            S.add_clause([-ne,-a,b]);S.add_clause([-ne,a,-b])
+            S.add_clause(([-eq] if eq is not None else [])+[ne,a,b]); S.add_clause(([-eq] if eq is not None else [])+[ne,-a,-b])
+            eq=ne
+    for k in range(p-1): lexge([x[k,i] for i in range(q)],[x[k+1,i] for i in range(q)])
+    for i in range(q-1): lexge([x[k,i] for k in range(p)],[x[k,i+1] for k in range(p)])
     it=0
     while S.solve():
         it+=1
