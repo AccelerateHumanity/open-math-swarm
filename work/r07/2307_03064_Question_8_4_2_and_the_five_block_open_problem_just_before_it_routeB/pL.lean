@@ -258,7 +258,9 @@ theorem classical_limit (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : 
           rw [e1, add_mul, mul_add, mul_add, neg_mul, neg_mul, Algebra.commutes]
           have e2 : ((s : ℂ) ^ 2) = -(Complex.I * s * (Complex.I * s)) := by
             linear_combination ((s : ℂ) ^ 2) * Complex.I_sq
-          rw [e2, map_neg, map_mul]; abel
+          have e3 : algebraMap ℂ (E n →L[ℂ] E n) (Complex.I * s * (Complex.I * s)) =
+            algebraMap ℂ _ (Complex.I * s) * algebraMap ℂ _ (Complex.I * s) := map_mul _ _ _
+          rw [e2, map_neg, e3]; abel
         rw [e]
         refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
         · rw [sq]; exact norm_mul_le _ _

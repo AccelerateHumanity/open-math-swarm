@@ -1,0 +1,281 @@
+
+/-! ### The core existence theorem -/
+section LemF
+open scoped Kronecker ComplexOrder
+
+variable {d N r : ℕ}
+
+/-- one-site matrix unit on the column factor -/
+def E1 (d : ℕ) (i j : Fin N) : Matrix (Fin d × Fin N) (Fin d × Fin N) ℂ :=
+  (1 : Matrix (Fin d) (Fin d) ℂ) ⊗ₖ Matrix.single i j (1 : ℂ)
+
+/-- one-site matrix unit on the column factor, restricted to the label `k` -/
+def E2 (d : ℕ) (k : Fin r) (i j : Fin N) :
+    Matrix ((Fin d × Fin N) × Fin r) ((Fin d × Fin N) × Fin r) ℂ :=
+  E1 d i j ⊗ₖ Matrix.single k k (1 : ℂ)
+
+lemma E1_star (i j : Fin N) : star (E1 d i j) = E1 d j i := by
+  simp [E1, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_kronecker]
+
+lemma E2_star (k : Fin r) (i j : Fin N) : star (E2 d k i j) = E2 d k j i := by
+  rw [E2, Matrix.star_eq_conjTranspose, Matrix.conjTranspose_kronecker,
+    ← Matrix.star_eq_conjTranspose, E1_star]
+  simp [E2]
+
+lemma E1_mul (a b c e : Fin N) : E1 d a b * E1 d c e = if b = c then E1 d a e else 0 := by
+  rw [E1, E1, ← Matrix.mul_kronecker_mul, Matrix.one_mul]
+  split_ifs with h
+  · subst h; simp [E1]
+  · rw [Matrix.single_mul_single_of_ne _ _ _ _ h]; simp
+
+lemma E2_mul (k l : Fin r) (a b c e : Fin N) :
+    E2 d k a b * E2 d l c e = if k = l then (if b = c then E2 d k a e else 0) else 0 := by
+  rw [E2, E2, ← Matrix.mul_kronecker_mul, E1_mul]
+  by_cases h : k = l
+  · subst h
+    by_cases h' : b = c
+    · simp [h', E2]
+    · simp [h']
+  · rw [Matrix.single_mul_single_of_ne _ _ _ _ h]; simp [h]
+
+/-- tag a cell with the label of its block -/
+def J1 (kk : Fin d × Fin N → Fin r) : Matrix ((Fin d × Fin N) × Fin r) (Fin d × Fin N) ℂ :=
+  Matrix.of fun y q => if y.1 = q ∧ kk q = y.2 then 1 else 0
+
+/-- forget the label -/
+def m1 (d N r : ℕ) : Matrix (Fin d × Fin N) ((Fin d × Fin N) × Fin r) ℂ :=
+  Matrix.of fun q y => if y.1 = q then 1 else 0
+
+lemma m1_J1 (kk : Fin d × Fin N → Fin r) : m1 d N r * J1 kk = 1 := by
+  ext p q
+  simp only [m1, J1, Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type (α₁ := Fin d × Fin N)]
+  rw [Finset.sum_eq_single p]
+  · by_cases h : p = q
+    · subst h; simp
+    · simp [h]
+  · intro b _ hb; simp [hb]
+  · simp
+
+lemma J1_J1 (kk : Fin d × Fin N → Fin r) : (J1 kk)ᴴ * J1 kk = 1 := by
+  ext p q
+  simp only [J1, Matrix.mul_apply, Matrix.of_apply, Matrix.conjTranspose_apply,
+    Fintype.sum_prod_type (α₁ := Fin d × Fin N)]
+  rw [Finset.sum_eq_single p]
+  · by_cases h : p = q
+    · subst h; simp
+    · simp [h]
+  · intro b _ hb; simp [hb]
+  · simp
+
+lemma J1_J1' (kk : Fin d × Fin N → Fin r) :
+    J1 kk * (J1 kk)ᴴ = diagonal fun y => if kk y.1 = y.2 then 1 else 0 := by
+  ext ⟨p, k⟩ ⟨q, l⟩
+  simp only [J1, Matrix.mul_apply, Matrix.of_apply, Matrix.conjTranspose_apply, Matrix.diagonal_apply]
+  rw [Finset.sum_eq_single p]
+  · by_cases h : q = p
+    · subst h
+      by_cases h1 : kk q = k
+      · subst h1; by_cases h2 : kk q = l <;> simp [h2]
+      · simp only [h1]; simp
+    · simp [h, Ne.symm h]
+  · intro b _ hb; simp [Ne.symm hb]
+  · simp
+
+lemma m1_E2 (i j : Fin N) : m1 d N r * (∑ k : Fin r, E2 d k i j :
+    Matrix ((Fin d × Fin N) × Fin r) ((Fin d × Fin N) × Fin r) ℂ) = E1 d i j * m1 d N r := by
+  ext p ⟨q, l⟩
+  have e : ∀ p' l', (∑ k, E2 d k i j : Matrix ((Fin d × Fin N) × Fin r) _ ℂ) (p', l') (q, l)
+      = if l' = l then E1 d i j p' q else 0 := by
+    intro p' l'
+    rw [Matrix.sum_apply]
+    simp only [E2, Matrix.kroneckerMap_apply, Matrix.single_apply]
+    by_cases h : l' = l
+    · subst h; simp
+    · rw [if_neg h]
+      refine Finset.sum_eq_zero fun k _ => ?_
+      rw [if_neg, mul_zero]
+      rintro ⟨h1, h2⟩; exact h (h1.symm.trans h2)
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fintype.sum_prod_type]
+  simp only [e, m1, Matrix.of_apply]
+  rw [Finset.sum_eq_single p, Finset.sum_eq_single q]
+  · simp
+  · intro b _ hb; simp [Ne.symm hb]
+  · simp
+  · intro b _ hb; simp [hb]
+  · simp
+
+/-- the matrix of (normalised) one-body operators for the label `k` -/
+noncomputable def TM (d N r n : ℕ) (k : Fin r) : Matrix (Fin N) (Fin N)
+    (Matrix (Fin (n + 1) → (Fin d × Fin N) × Fin r) (Fin (n + 1) → (Fin d × Fin N) × Fin r) ℂ) :=
+  Matrix.of fun i j => Gam n (E2 d k i j)
+
+/-- the same without labels -/
+noncomputable def TV (d N n : ℕ) : Matrix (Fin N) (Fin N)
+    (Matrix (Fin (n + 1) → (Fin d × Fin N)) (Fin (n + 1) → (Fin d × Fin N)) ℂ) :=
+  Matrix.of fun i j => Gam n (E1 d i j)
+
+lemma TM_star (n : ℕ) (k : Fin r) : (TM d N r n k)ᴴ = TM d N r n k := by
+  ext1 i j
+  rw [Matrix.conjTranspose_apply]
+  simp only [TM, Matrix.of_apply, Gam_star, E2_star]
+
+lemma TV_star (n : ℕ) : (TV d N n)ᴴ = TV d N n := by
+  ext1 i j
+  rw [Matrix.conjTranspose_apply]
+  simp only [TV, Matrix.of_apply, Gam_star, E1_star]
+
+lemma TM_rel (n : ℕ) (k : Fin r) (a b c e : Fin N) :
+    TM d N r n k a b * TM d N r n k c e - TM d N r n k c e * TM d N r n k a b =
+      ((n + 1 : ℕ) : ℂ)⁻¹ • ((if b = c then TM d N r n k a e else 0)
+        - (if a = e then TM d N r n k c b else 0)) := by
+  simp only [TM, Matrix.of_apply]
+  rw [Gam_comm, E2_mul, E2_mul, Gam_sub]
+  congr 2
+  · simp only [ite_true]; split_ifs <;> simp [Gam_zero]
+  · simp only [ite_true, eq_comm (a := e)]; split_ifs <;> simp [Gam_zero]
+
+lemma TM_comm (n : ℕ) {k l : Fin r} (h : k ≠ l) (a b c e : Fin N) :
+    Commute (TM d N r n k a b) (TM d N r n l c e) := by
+  rw [commute_iff_eq, ← sub_eq_zero]
+  simp only [TM, Matrix.of_apply]
+  rw [Gam_comm, E2_mul, E2_mul, if_neg h, if_neg h.symm, sub_zero, Gam_zero, smul_zero]
+
+/-- the operator `D` -/
+noncomputable def DM (d N r n L : ℕ) (g : Fin r → ℕ → ℝ) :=
+  ∑ k, cas L (g k) (TM d N r n k)
+
+lemma TM_DM (n L : ℕ) (g : Fin r → ℕ → ℝ) (k : Fin r) (a b : Fin N) :
+    Commute (TM d N r n k a b) (DM d N r n L g) := by
+  refine Commute.sum_right _ _ _ fun l _ => ?_
+  by_cases h : k = l
+  · subst h; exact comm_cas _ _ (TM_rel n k) L _ a b
+  · exact commute_cas_of _ _ (fun c e => TM_comm n h a b c e) L _
+
+lemma Gam_diag {Y : Type*} [Fintype Y] [DecidableEq Y] (n : ℕ) (w : Y → ℂ) :
+    Gam n (diagonal w) = diagonal fun f : Fin (n + 1) → Y => ((n + 1 : ℕ) : ℂ)⁻¹ * ∑ s, w (f s) := by
+  ext f g
+  rw [Gam, Matrix.smul_apply, Matrix.sum_apply]
+  have e : ∀ s, siteHom s (diagonal w) f g = if f = g then w (f s) else 0 := by
+    intro s
+    change site s (diagonal w) f g = _
+    rw [site_apply]
+    by_cases h : f = g
+    · subst h; simp
+    · rw [if_neg h]
+      obtain ⟨t, ht⟩ := Function.ne_iff.mp h
+      by_cases hts : t = s
+      · subst hts; simp [ht]
+      · rw [Finset.prod_eq_zero (Finset.mem_erase.2 ⟨hts, Finset.mem_univ t⟩) (by simp [ht]),
+          mul_zero]
+  simp only [e, Matrix.diagonal_apply]
+  split_ifs <;> simp
+
+/-- `D` preserves the space of words which are compatible with the labels.
+This is the step where the tiling property is used. -/
+lemma DM_J (kk : Fin d × Fin N → Fin r) (Ro : Fin r → Fin d → Prop) (Co : Fin r → Fin N → Prop)
+    (hk : ∀ k a i, (Ro k a ∧ Co k i) ↔ kk (a, i) = k) (n L : ℕ) (g : Fin r → ℕ → ℝ) :
+    DM d N r n L g * tpow n (J1 kk) =
+      tpow n (J1 kk) * ((tpow n (J1 kk))ᴴ * DM d N r n L g * tpow n (J1 kk)) := by
+  classical
+  let wR : (Fin d × Fin N) × Fin r → ℂ := fun y => if Ro y.2 y.1.1 then 0 else 1
+  let wC : (Fin d × Fin N) × Fin r → ℂ := fun y => if Co y.2 y.1.2 then 0 else 1
+  have hC : diagonal wC = ∑ k, ∑ i, if Co k i then 0 else E2 d k i i := by
+    ext ⟨⟨a, i⟩, k⟩ ⟨⟨a', i'⟩, k'⟩
+    rw [Matrix.sum_apply, Finset.sum_eq_single k, Matrix.sum_apply, Finset.sum_eq_single i]
+    · by_cases h : Co k i
+      · simp [wC, h, Matrix.diagonal_apply]
+      · simp only [h, ite_false, E2, E1, Matrix.kroneckerMap_apply, Matrix.diagonal_apply,
+          Matrix.single_apply, Matrix.one_apply, wC, Prod.mk.injEq]
+        by_cases h1 : a = a' <;> by_cases h2 : i = i' <;> by_cases h3 : k = k' <;> simp [h1, h2, h3]
+    · intro b _ hb
+      split_ifs
+      · simp
+      · simp [E2, E1, Matrix.single_apply, hb]
+    · simp
+    · intro b _ hb
+      rw [Matrix.sum_apply]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      split_ifs
+      · simp
+      · simp [E2, Matrix.single_apply, hb]
+    · simp
+  have cC : Commute (Gam n (diagonal wC)) (DM d N r n L g) := by
+    rw [hC, Gam_sum]
+    refine Commute.sum_left _ _ _ fun k _ => ?_
+    rw [Gam_sum]
+    refine Commute.sum_left _ _ _ fun i _ => ?_
+    split_ifs
+    · rw [Gam_zero]; exact Commute.zero_left _
+    · exact TM_DM n L g k i i
+  have cR : Commute (Gam n (diagonal wR)) (DM d N r n L g) := by
+    refine Commute.sum_right _ _ _ fun l _ => commute_cas_of _ _ (fun a b => ?_) L _
+    rw [commute_iff_eq, ← sub_eq_zero]
+    simp only [TM, Matrix.of_apply]
+    rw [Gam_comm]
+    have : diagonal wR * E2 d l a b - E2 d l a b * diagonal wR = 0 := by
+      ext ⟨⟨a, i⟩, k⟩ ⟨⟨a', i'⟩, k'⟩
+      simp only [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, Matrix.zero_apply,
+        E2, E1, Matrix.kroneckerMap_apply, Matrix.single_apply, Matrix.one_apply, wR]
+      by_cases h1 : a = a'
+      · subst h1
+        by_cases h2 : l = k ∧ l = k'
+        · obtain ⟨rfl, rfl⟩ := h2; ring
+        · simp [h2]
+      · simp [h1]
+    rw [this, Gam_zero, smul_zero]
+  have cZ := cC.add_left cR
+  rw [Gam_diag, Gam_diag, Matrix.diagonal_add] at cZ
+  set z : (Fin (n + 1) → (Fin d × Fin N) × Fin r) → ℂ := fun f =>
+    ((n + 1 : ℕ) : ℂ)⁻¹ * ∑ s, wC (f s) + ((n + 1 : ℕ) : ℂ)⁻¹ * ∑ s, wR (f s) with hz
+  have hne : ((n + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+  have hgood : ∀ f, z f = 0 ↔ ∀ s, kk (f s).1 = (f s).2 := by
+    intro f
+    have e : z f = ((n + 1 : ℕ) : ℂ)⁻¹ * ((∑ s, ((if Co (f s).2 (f s).1.2 then 0 else 1)
+        + (if Ro (f s).2 (f s).1.1 then 0 else 1)) : ℕ) : ℂ) := by
+      rw [hz]
+      simp only [← mul_add, ← Finset.sum_add_distrib, wC, wR]
+      push_cast
+      rfl
+    rw [e, mul_eq_zero, or_iff_right (inv_ne_zero hne), Nat.cast_eq_zero, Finset.sum_eq_zero_iff]
+    refine ⟨fun h s => ?_, fun h s _ => ?_⟩
+    · have h1 := h s (Finset.mem_univ s)
+      refine (hk (f s).2 (f s).1.1 (f s).1.2).1 ⟨?_, ?_⟩
+      · by_contra h2; simp [h2] at h1
+      · by_contra h2; simp [h2] at h1
+    · obtain ⟨h1, h2⟩ := (hk (f s).2 (f s).1.1 (f s).1.2).2 (h s)
+      simp [h1, h2]
+  have hJJ : tpow n (J1 kk) * (tpow n (J1 kk))ᴴ
+      = diagonal fun f => if z f = 0 then 1 else 0 := by
+    rw [tpow, tens_ct, tens_mul, J1_J1', tens_diag]
+    congr 1
+    ext f
+    by_cases h : z f = 0
+    · rw [if_pos h]
+      exact Finset.prod_eq_one fun s _ => if_pos ((hgood f).1 h s)
+    · rw [if_neg h]
+      have h1 := fun h2 => h ((hgood f).2 h2)
+      push Not at h1
+      obtain ⟨s, hs⟩ := h1
+      exact Finset.prod_eq_zero (Finset.mem_univ s) (if_neg hs)
+  have hcomm : DM d N r n L g * (tpow n (J1 kk) * (tpow n (J1 kk))ᴴ)
+      = (tpow n (J1 kk) * (tpow n (J1 kk))ᴴ) * DM d N r n L g := by
+    rw [hJJ]
+    ext f h
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul]
+    have h1 := congrFun (congrFun cZ.eq f) h
+    rw [Matrix.mul_diagonal, Matrix.diagonal_mul] at h1
+    by_cases h2 : DM d N r n L g f h = 0
+    · rw [h2]; simp
+    · have h3 : z f = z h := by
+        rw [mul_comm] at h1; exact mul_left_cancel₀ h2 h1
+      rw [h3, mul_comm]
+  have hJ : (tpow n (J1 kk))ᴴ * tpow n (J1 kk) = 1 := by
+    rw [tpow, tens_ct, tens_mul, J1_J1, tens_one]
+  calc DM d N r n L g * tpow n (J1 kk)
+      = DM d N r n L g * (tpow n (J1 kk) * ((tpow n (J1 kk))ᴴ * tpow n (J1 kk))) := by
+        rw [hJ, Matrix.mul_one]
+    _ = (DM d N r n L g * (tpow n (J1 kk) * (tpow n (J1 kk))ᴴ)) * tpow n (J1 kk) := by
+        simp only [Matrix.mul_assoc]
+    _ = _ := by rw [hcomm]; simp only [Matrix.mul_assoc]
+
+end LemF

@@ -1,0 +1,197 @@
+
+/-! ### Assembly -/
+section LemE
+open scoped ComplexOrder
+
+lemma lemB' {S V : Type*} [NormedAddCommGroup S] [InnerProductSpace ℂ S] [FiniteDimensional ℂ S]
+    [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
+    (J : V →ₗ[ℂ] S) (m : S →ₗ[ℂ] V) (Φs Ds : S →ₗ[ℂ] S) (Φ D' : V →ₗ[ℂ] V)
+    (hΦs : Φs.IsSymmetric) (hDs : Ds.IsSymmetric) (hΦ : Φ.IsSymmetric) (hD' : D'.IsSymmetric)
+    (pΦs : ∀ v, 0 ≤ (inner ℂ v (Φs v)).re) (pDs : ∀ v, 0 ≤ (inner ℂ v (Ds v)).re)
+    (pΦ : ∀ v, 0 ≤ (inner ℂ v (Φ v)).re) (pD' : ∀ v, 0 ≤ (inner ℂ v (D' v)).re)
+    (hc : Φs ∘ₗ Ds = Ds ∘ₗ Φs) (hm : m ∘ₗ Φs = Φ ∘ₗ m) (hJ : Ds ∘ₗ J = J ∘ₗ D')
+    (hmJ : m ∘ₗ J = LinearMap.id) (v : V) (hv : ‖v‖ = 1) :
+    ∃ u : S, ‖u‖ = 1 ∧
+      ‖Φs u + Ds u‖ ≤ 2 * ((inner ℂ v (Φ v)).re + (inner ℂ v (D' v)).re) := by
+  classical
+  let n := Module.finrank ℂ S
+  have hsum : (Φs + Ds).IsSymmetric := hΦs.add hDs
+  let e := hsum.eigenvectorBasis (rfl : Module.finrank ℂ S = n)
+  let c := hsum.eigenvalues (rfl : Module.finrank ℂ S = n)
+  have he : ∀ i, (Φs + Ds) (e i) = (c i : ℂ) • e i := fun i => hsum.apply_eigenvectorBasis rfl i
+  have hne : Nonempty (Fin n) := by
+    by_contra h
+    rw [not_nonempty_iff] at h
+    have h1 : J v = 0 := by rw [← e.sum_repr (J v)]; simp
+    have h2 : m (J v) = v := LinearMap.congr_fun hmJ v
+    rw [h1, map_zero] at h2
+    rw [← h2, norm_zero] at hv
+    exact zero_ne_one hv
+  obtain ⟨i0, hi0⟩ := Finite.exists_min c
+  have hquad : ∀ s, (inner ℂ s (Φs s + Ds s)).re = ∑ i, c i * ‖inner ℂ (e i) s‖ ^ 2 := by
+    intro s
+    change (inner ℂ s ((Φs + Ds) s)).re = _
+    rw [← OrthonormalBasis.sum_inner_mul_inner e s ((Φs + Ds) s), Complex.re_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← hsum, he, inner_smul_left, ← inner_conj_symm s (e i)]
+    have : (starRingEnd ℂ) (inner ℂ (e i) s) * ((starRingEnd ℂ) (c i : ℂ) * inner ℂ (e i) s)
+       = (c i : ℂ) * ((starRingEnd ℂ) (inner ℂ (e i) s) * inner ℂ (e i) s) := by
+      rw [Complex.conj_ofReal]; ring
+    rw [this, ← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq]
+    norm_cast
+  have hpos : ∀ s, c i0 * ‖s‖ ^ 2 ≤ (inner ℂ s (Φs s + Ds s)).re := by
+    intro s
+    rw [hquad, ← OrthonormalBasis.sum_sq_norm_inner_right e s, Finset.mul_sum]
+    exact Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_right (hi0 i) (by positivity)
+  have hc0 : 0 ≤ c i0 := by
+    have h1 := pΦs (e i0)
+    have h2 := pDs (e i0)
+    have h3 : (inner ℂ (e i0) ((Φs + Ds) (e i0))).re = c i0 := by
+      rw [he, inner_smul_right, inner_self_eq_norm_sq_to_K]; simp
+    rw [LinearMap.add_apply, inner_add_right, Complex.add_re] at h3
+    linarith
+  have h := lemB J m Φs Ds Φ D' hΦs hDs hΦ hD' pΦ pD' hc hm hJ hmJ (c i0) hpos v
+  refine ⟨e i0, e.orthonormal.1 i0, ?_⟩
+  have h4 : Φs (e i0) + Ds (e i0) = (c i0 : ℂ) • e i0 := he i0
+  rw [h4, norm_smul, e.orthonormal.1 i0, Complex.norm_real, Real.norm_of_nonneg hc0]
+  rw [hv] at h
+  linarith
+
+lemma psd_facts {I : Type*} [Fintype I] [DecidableEq I] (M : Matrix I I ℂ) (hM : M.PosSemidef) :
+    (toEuclideanLin M).IsSymmetric ∧
+      ∀ v, 0 ≤ (inner ℂ v (toEuclideanLin M v)).re := by
+  refine ⟨isSymmetric_toEuclideanLin_iff.2 hM.1, fun v => ?_⟩
+  have h := hM.re_dotProduct_nonneg v.ofLp
+  have e : inner ℂ v (toEuclideanLin M v) = star v.ofLp ⬝ᵥ (M *ᵥ v.ofLp) := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct_comm]; rfl
+  rw [e]; exact h
+
+lemma lemBm {I K : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K]
+    (J : Matrix I K ℂ) (m : Matrix K I ℂ) (Φs Ds : Matrix I I ℂ) (Φ : Matrix K K ℂ)
+    (h1 : Φs.PosSemidef) (h2 : Ds.PosSemidef) (h3 : Φ.PosSemidef)
+    (hc : Φs * Ds = Ds * Φs) (hm : m * Φs = Φ * m) (hJ : Ds * J = J * (Jᴴ * Ds * J))
+    (hmJ : m * J = 1) (v : EuclideanSpace ℂ K) (hv : ‖v‖ = 1) (hJv : ‖toEuclideanLin J v‖ = 1) :
+    ∃ u : EuclideanSpace ℂ I, ‖u‖ = 1 ∧
+      ‖toEuclideanCLM (n := I) (𝕜 := ℂ) (Φs + Ds) u‖ ≤
+        2 * (‖toEuclideanCLM (n := K) (𝕜 := ℂ) Φ v‖
+          + ‖toEuclideanCLM (n := I) (𝕜 := ℂ) Ds (toEuclideanLin J v)‖) := by
+  have h4 : (Jᴴ * Ds * J).PosSemidef := h2.conjTranspose_mul_mul_same J
+  obtain ⟨u, hu, hu'⟩ := lemB' (toEuclideanLin J) (toEuclideanLin m) (toEuclideanLin Φs)
+    (toEuclideanLin Ds) (toEuclideanLin Φ) (toEuclideanLin (Jᴴ * Ds * J))
+    (psd_facts _ h1).1 (psd_facts _ h2).1 (psd_facts _ h3).1 (psd_facts _ h4).1
+    (psd_facts _ h1).2 (psd_facts _ h2).2 (psd_facts _ h3).2 (psd_facts _ h4).2
+    (by rw [← toLpLin_mul, ← toLpLin_mul, hc]) (by rw [← toLpLin_mul, ← toLpLin_mul, hm])
+    (by rw [← toLpLin_mul, ← toLpLin_mul, hJ]) (by rw [← toLpLin_mul, hmJ, toLpLin_one]) v hv
+  refine ⟨u, hu, ?_⟩
+  have e1 : toEuclideanCLM (n := I) (𝕜 := ℂ) (Φs + Ds) u
+      = toEuclideanLin Φs u + toEuclideanLin Ds u := by rw [map_add]; rfl
+  rw [e1]
+  refine hu'.trans ?_
+  have e2 : (inner ℂ v (toEuclideanLin Φ v)).re ≤ ‖toEuclideanCLM (n := K) (𝕜 := ℂ) Φ v‖ := by
+    refine ((Complex.re_le_norm _).trans (norm_inner_le_norm _ _)).trans ?_
+    rw [hv, one_mul]; exact le_rfl
+  have e3 : (inner ℂ v (toEuclideanLin (Jᴴ * Ds * J) v)).re ≤
+      ‖toEuclideanCLM (n := I) (𝕜 := ℂ) Ds (toEuclideanLin J v)‖ := by
+    have e4 : inner ℂ v (toEuclideanLin (Jᴴ * Ds * J) v)
+        = inner ℂ (toEuclideanLin J v) (toEuclideanLin Ds (toEuclideanLin J v)) := by
+      rw [Matrix.mul_assoc, toLpLin_mul (q := 2), toLpLin_mul (q := 2),
+        toEuclideanLin_conjTranspose_eq_adjoint]
+      simp only [LinearMap.comp_apply]
+      rw [LinearMap.adjoint_inner_right]
+    rw [e4]
+    refine ((Complex.re_le_norm _).trans (norm_inner_le_norm _ _)).trans ?_
+    rw [hJv, one_mul]; exact le_rfl
+  linarith
+
+lemma lln_free {ι : Type} {E : ℕ → Type} [∀ n, NormedAddCommGroup (E n)]
+    [∀ n, InnerProductSpace ℂ (E n)] [∀ n, CompleteSpace (E n)]
+    (t : ∀ n, ι → (E n →L[ℂ] E n)) (C : ℝ) (hC : ∀ n i, ‖t n i‖ ≤ C) (v : ∀ n, E n)
+    (c : ι → ℂ) (h : ∀ i, Tendsto (fun n => ‖t n i (v n) - c i • v n‖) atTop (𝓝 0))
+    (w : FreeAlgebra ℂ ι) :
+    Tendsto (fun n => ‖ev t n w (v n) - (FreeAlgebra.lift ℂ c w) • v n‖) atTop (𝓝 0) := by
+  induction w with
+  | grade0 r =>
+    refine tendsto_const_nhds.congr fun n => ?_
+    rw [AlgHom.commutes, AlgHom.commutes, Algebra.algebraMap_eq_smul_one]
+    simp
+  | grade1 i => simpa [ev] using h i
+  | mul a b ha hb =>
+    obtain ⟨K, hK⟩ := ev_bdd t C hC a
+    refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_)
+      (g := fun n => K * ‖ev t n b (v n) - (FreeAlgebra.lift ℂ c b) • v n‖
+        + ‖FreeAlgebra.lift ℂ c b‖ * ‖ev t n a (v n) - (FreeAlgebra.lift ℂ c a) • v n‖)
+      (by simpa using (hb.const_mul K).add (ha.const_mul ‖FreeAlgebra.lift ℂ c b‖))
+    have e : ev t n (a * b) (v n) - (FreeAlgebra.lift ℂ c (a * b)) • v n
+        = ev t n a (ev t n b (v n) - (FreeAlgebra.lift ℂ c b) • v n)
+          + (FreeAlgebra.lift ℂ c b) • (ev t n a (v n) - (FreeAlgebra.lift ℂ c a) • v n) := by
+      have e0 : ev t n (a * b) (v n) = ev t n a (ev t n b (v n)) := by rw [map_mul]; rfl
+      rw [e0]
+      simp only [map_mul, map_sub, map_smul, smul_sub, smul_smul]
+      rw [mul_comm (FreeAlgebra.lift ℂ c b)]
+      abel
+    rw [e]
+    refine (norm_add_le _ _).trans (add_le_add ?_ (norm_smul_le _ _))
+    exact ((ev t n a).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hK n) (norm_nonneg _))
+  | add a b ha hb =>
+    refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_) (by simpa using ha.add hb)
+    have e : ev t n (a + b) (v n) - (FreeAlgebra.lift ℂ c (a + b)) • v n
+        = (ev t n a (v n) - (FreeAlgebra.lift ℂ c a) • v n)
+          + (ev t n b (v n) - (FreeAlgebra.lift ℂ c b) • v n) := by
+      simp only [map_add, ContinuousLinearMap.add_apply, add_smul]
+      abel
+    rw [e]
+    exact norm_add_le _ _
+
+lemma cas_psd {N : ℕ} {I : Type*} [Fintype I] [DecidableEq I] (L : ℕ) (h : ℕ → ℝ)
+    (T : Matrix (Fin N) (Fin N) (Matrix I I ℂ)) (hT : Tᴴ = T) : (cas L h T).PosSemidef := by
+  rw [cas]
+  refine Matrix.posSemidef_sum _ fun j _ => ?_
+  have h1 : star (trace (T ^ j) - algebraMap ℂ (Matrix I I ℂ) (h j))
+      = trace (T ^ j) - algebraMap ℂ (Matrix I I ℂ) (h j) := by
+    rw [star_sub, trace_pow_star T hT, ← algebraMap_star_comm]; simp
+  rw [sq]
+  nth_rw 1 [← h1]
+  exact Matrix.posSemidef_conjTranspose_mul_self _
+
+lemma tr_re {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hM : Mᴴ = M) (j : ℕ) :
+    (((trace (M ^ j)).re : ℝ) : ℂ) = trace (M ^ j) :=
+  Complex.conj_eq_iff_re.1 (trace_pow_star M hM j)
+
+lemma cas_real {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hM : Mᴴ = M) (L : ℕ) (h : ℕ → ℝ) :
+    cas L h M = ((∑ j ∈ range L, ((trace (M ^ j)).re - h j) ^ 2 : ℝ) : ℂ) := by
+  rw [cas]; push_cast
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [tr_re M hM]; rfl
+
+lemma cas_self {N : ℕ} (M : Matrix (Fin N) (Fin N) ℂ) (hM : Mᴴ = M) (L : ℕ) :
+    cas L (fun j => (trace (M ^ j)).re) M = 0 := by
+  rw [cas_real M hM]; simp
+
+lemma cas_zero {N r L : ℕ} (M : Fin r → Matrix (Fin N) (Fin N) ℂ) (hM : ∀ k, (M k)ᴴ = M k)
+    (H : Matrix (Fin N) (Fin N) ℂ) (hH : Hᴴ = H) (B : Fin r → Matrix (Fin N) (Fin N) ℂ)
+    (hB : ∀ k, (B k)ᴴ = B k)
+    (h : cas L (fun j => (trace (H ^ j)).re) (∑ k, M k)
+      + ∑ k, cas L (fun j => (trace ((B k) ^ j)).re) (M k) = 0) :
+    (∀ j < L, trace ((∑ k, M k) ^ j) = trace (H ^ j)) ∧
+    ∀ k, ∀ j < L, trace ((M k) ^ j) = trace ((B k) ^ j) := by
+  have hs : (∑ k, M k)ᴴ = ∑ k, M k := by rw [Matrix.conjTranspose_sum]; simp [hM]
+  rw [cas_real _ hs] at h
+  simp only [fun k => cas_real _ (hM k)] at h
+  rw [← Complex.ofReal_sum, ← Complex.ofReal_add, Complex.ofReal_eq_zero] at h
+  have p1 : ∀ (M H : Matrix (Fin N) (Fin N) ℂ), 0 ≤ ∑ j ∈ range L,
+      ((trace (M ^ j)).re - (trace (H ^ j)).re) ^ 2 := fun M H =>
+    Finset.sum_nonneg fun j _ => sq_nonneg _
+  have p2 : ∀ (M H : Matrix (Fin N) (Fin N) ℂ), Mᴴ = M → Hᴴ = H → ∑ j ∈ range L,
+      ((trace (M ^ j)).re - (trace (H ^ j)).re) ^ 2 = 0 →
+      ∀ j < L, trace (M ^ j) = trace (H ^ j) := by
+    intro M H hM hH h0 j hj
+    have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => sq_nonneg _)).1 h0 j (Finset.mem_range.2 hj)
+    rw [← tr_re M hM, ← tr_re H hH]
+    congr 1
+    nlinarith [sq_eq_zero_iff.1 this]
+  have p3 := Finset.sum_nonneg (s := univ) fun k _ => p1 (M k) (B k)
+  have p4 := p1 (∑ k, M k) H
+  refine ⟨p2 _ _ hs hH (by linarith), fun k => p2 _ _ (hM k) (hB k) ?_⟩
+  exact (Finset.sum_eq_zero_iff_of_nonneg (fun k _ => p1 (M k) (B k))).1 (by linarith) k
+    (Finset.mem_univ k)
+end LemE

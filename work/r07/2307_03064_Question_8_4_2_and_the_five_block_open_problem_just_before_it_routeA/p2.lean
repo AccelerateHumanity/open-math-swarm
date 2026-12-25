@@ -40,9 +40,9 @@ lemma qrT (w : Fin N → K) (L : K × Fin m → ℕ) (g : K → Matrix (Fin m) (
   rw [show g = fun k => U k * R k from funext h3, T_mul, hb R h2, map_smul]
 
 /-- Squared column norm. -/
-noncomputable def cs (G : Matrix (Fin m) (Fin m) ℂ) (i : Fin m) : ℝ := ∑ l, ‖G l i‖ ^ 2
+noncomputable def cs {d : ℕ} (G : Matrix (Fin d) (Fin m) ℂ) (i : Fin m) : ℝ := ∑ l, ‖G l i‖ ^ 2
 
-lemma cs_eq (G : Matrix (Fin m) (Fin m) ℂ) (i : Fin m) : cs G i = ((Gᴴ * G) i i).re := by
+lemma cs_eq {d : ℕ} (G : Matrix (Fin d) (Fin m) ℂ) (i : Fin m) : cs G i = ((Gᴴ * G) i i).re := by
   simp only [cs, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.re_sum]
   refine Finset.sum_congr rfl fun l _ => ?_
   rw [RCLike.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.ofReal_re, Complex.normSq_eq_norm_sq]
@@ -146,7 +146,7 @@ lemma entry_deriv (A B X : Matrix (Fin m) (Fin m) ℂ) (f : ℂ → Matrix (Fin 
       map_smul' := fun c Y => by simp }
   exact (LinearMap.toContinuousLinearMap ℓ).hasFDerivAt.comp_hasDerivAt (0 : ℂ) hf
 
-lemma cs_exp (X U : Matrix (Fin m) (Fin m) ℂ) (hX : Xᴴ = X) (hU : Uᴴ * U = 1) (i) :
+lemma cs_exp (X U : Matrix (Fin m) (Fin m) ℂ) (hX : Xᴴ = X) (i) :
     HasDerivAt (fun t : ℝ => cs (NormedSpace.exp ((t : ℂ) • X) * U) i)
       (2 * ((Uᴴ * X * U) i i).re) 0 := by
   have h1 : ∀ t : ℝ, cs (NormedSpace.exp ((t : ℂ) • X) * U) i =
@@ -224,9 +224,9 @@ lemma overlap (w : Fin N → K) (π : K → K0) (L0 : K0 × Fin m → ℕ) (L : 
       ∑ c : K × Fin m, L c * (2 * (((U c.1)ᴴ * X (π c.1) * U c.1) c.2 c.2).re)) 0 := by
     refine HasDerivAt.add ?_ ?_
     · refine HasDerivAt.fun_sum fun c _ => ?_
-      exact ((cs_exp _ _ (hX' _) (hU0 _) _).sub_const 1).const_mul _
+      exact ((cs_exp _ _ (hX' _) _).sub_const 1).const_mul _
     · refine HasDerivAt.fun_sum fun c _ => ?_
-      exact ((cs_exp _ _ (hX _) (hU _) _).sub_const 1).const_mul _
+      exact ((cs_exp _ _ (hX _) _).sub_const 1).const_mul _
   have hmin : IsLocalMin φ 0 := Filter.Eventually.of_forall fun t => by rw [φ0]; exact φpos t
   have h0 := hmin.hasDerivAt_eq_zero hd
   have e1 : ∑ c : K0 × Fin m, (L0 c : ℝ) * (2 * (((U0 c.1)ᴴ * (-X c.1) * U0 c.1) c.2 c.2).re) =

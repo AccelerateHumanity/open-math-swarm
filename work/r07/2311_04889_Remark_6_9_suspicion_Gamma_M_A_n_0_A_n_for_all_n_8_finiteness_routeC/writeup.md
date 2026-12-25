@@ -8,7 +8,7 @@
 
 **Verdict.** Claimed proof. The statement is formalized in `solution.lean` and accepted by the project checker (id `own_arXiv_2311_04889_Remark_6_9_2611980b`, axioms propext, Classical.choice, Quot.sound). The proof uses no computation, and it does not use the GAP result for n = 8.
 
-**Credit within the project.** The auxiliary group in Step 1 (acting on Γ x {0,1}) and Lemma 2(a), including their first Lean versions, come from the notes of the parallel agent "routeA". The rest of the proof was written here. RouteA was completing its own Lean file at the same time.
+**Credit within the project.** The auxiliary group in Step 1 (acting on Γ x {0,1}) and Lemma 2(a), including their first Lean versions, come from the notes of the parallel agent "routeA". The rest of the proof was written here. RouteA finished its own Lean proof shortly after this one (accepted id `own_arXiv_2311_04889_Remark_6_9_82a9ab5c`), stated with the matrix definition of the paper.
 
 ## Proof
 

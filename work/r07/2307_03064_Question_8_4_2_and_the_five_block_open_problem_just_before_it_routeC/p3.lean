@@ -206,7 +206,135 @@ lemma pair_cont {κ₀ : Type} [Fintype κ₀] (τ₀ : Fin N → κ₀) (τ : F
   · refine (continuous_finsetSum _ fun w _ => Continuous.mul ?_ continuous_const)
     exact continuous_finsetProd _ fun i _ => h2 _ _ _
 
-set_option maxHeartbeats 1600000 in
+/-- conjugated real diagonal matrix. -/
+noncomputable def Dg (Z : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℝ) : Matrix (Fin n) (Fin n) ℂ :=
+  Z * diagonal (fun i => (d i : ℂ)) * Zᴴ
+
+lemma Dg_herm (Z : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℝ) : (Dg Z d)ᴴ = Dg Z d := by
+  have h : (diagonal (fun i => (d i : ℂ)))ᴴ = diagonal (fun i => (d i : ℂ)) := by
+    rw [Matrix.diagonal_conjTranspose]
+    congr 1
+  rw [Dg, Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
+    h, Matrix.mul_assoc]
+
+lemma Dg_mul (Z : Matrix (Fin n) (Fin n) ℂ) (hZ : Zᴴ * Z = 1) (d e : Fin n → ℝ) :
+    Dg Z d * Dg Z e = Dg Z (fun i => d i * e i) := by
+  unfold Dg
+  calc _ = Z * diagonal (fun i => (d i : ℂ)) * (Zᴴ * Z) * diagonal (fun i => (e i : ℂ)) * Zᴴ := by
+        simp only [Matrix.mul_assoc]
+    _ = _ := by
+      rw [hZ, Matrix.mul_one, Matrix.mul_assoc Z, Matrix.diagonal_mul_diagonal]
+      simp only [Complex.ofReal_mul]
+
+lemma Dg_trace (Z : Matrix (Fin n) (Fin n) ℂ) (d : Fin n → ℝ) (M : Matrix (Fin n) (Fin n) ℂ) :
+    (Dg Z d * M).trace.re = ∑ i, d i * ((Zᴴ * M * Z) i i).re := by
+  rw [Dg, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc,
+    Matrix.trace, Complex.re_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Matrix.diag_apply, Matrix.diagonal_mul, Complex.re_ofReal_mul]
+
+lemma Dg_one (Z : Matrix (Fin n) (Fin n) ℂ) (hZ : Z * Zᴴ = 1) : Dg Z (fun _ => 1) = 1 := by
+  simp [Dg, hZ]
+
+lemma Dg_sum (Z : Matrix (Fin n) (Fin n) ℂ) (hZ : Z * Zᴴ = 1)
+    (W : κ → Matrix (Fin n) (Fin n) ℂ) (m : κ → Fin n → ℕ)
+    (hW : ∀ k, W k ∈ Matrix.unitaryGroup (Fin n) ℂ) (d : Fin n → ℝ) :
+    ∑ k, ∑ j, (m k j : ℝ) * ((((W k)ᴴ * Dg Z d * W k) j j).re - 1) =
+      ∑ i, (d i - 1) * ((Zᴴ * Hs W (fun k j => (m k j : ℝ)) * Z) i i).re := by
+  have e : ∀ G : Matrix (Fin n) (Fin n) ℂ, ∑ k, ∑ j, (m k j : ℝ) * (((W k)ᴴ * G * W k) j j).re =
+      (G * Hs W (fun k j => (m k j : ℝ))).trace.re := by
+    intro G
+    rw [Hs_trace]
+    simp only [Complex.re_sum, Complex.re_ofReal_mul]
+  have e1 := e (Dg Z d)
+  have e2 := e (Dg Z (fun _ => 1))
+  rw [Dg_trace] at e1 e2
+  simp only [mul_sub, sub_mul, Finset.sum_sub_distrib, mul_one]
+  rw [e1, ← e2]
+  congr 1
+  refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
+  have := Matrix.mem_unitaryGroup_iff'.mp (hW k)
+  rw [Matrix.star_eq_conjTranspose] at this
+  rw [Dg_one Z hZ, Matrix.mul_one, this]; simp
+
+lemma diag_eq {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] {τ₀ : Fin N → κ₀} {τ : Fin N → κ}
+    {l₀ : κ₀ → Fin n → ℕ} {l : κ → Fin n → ℕ}
+    {t₀ t : (Fin N → Fin n) → ℂ} (h₀ : t₀ ∈ HW τ₀ l₀) (h : t ∈ HW τ l)
+    (V₀ : κ₀ → Matrix (Fin n) (Fin n) ℂ) (V : κ → Matrix (Fin n) (Fin n) ℂ)
+    (hV₀ : ∀ k, V₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hV : ∀ k, V k ∈ Matrix.unitaryGroup (Fin n) ℂ)
+    (hpos : 0 < ‖pair τ₀ τ t₀ t V₀ V‖)
+    (hmax : ∀ W₀ W, (∀ k, W₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
+      (∀ k, W k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
+      ‖pair τ₀ τ t₀ t W₀ W‖ ≤ ‖pair τ₀ τ t₀ t V₀ V‖)
+    (Z : Matrix (Fin n) (Fin n) ℂ) (hZ1 : Zᴴ * Z = 1) (hZ2 : Z * Zᴴ = 1) (i : Fin n) :
+    ((Zᴴ * Hs V (fun k j => (l k j : ℝ)) * Z) i i).re =
+      ((Zᴴ * Hs V₀ (fun k j => (l₀ k j : ℝ)) * Z) i i).re := by
+  apply scalar_eq
+  intro a ha
+  let d : Fin n → ℝ := fun j => if j = i then a else 1
+  have hd : ∀ j, d j ≠ 0 := by intro j; by_cases h : j = i <;> simp [d, h, ha.ne']
+  have hHG : (Dg Z (fun j => (d j)⁻¹))ᴴ * Dg Z d = 1 := by
+    rw [Dg_herm, Dg_mul Z hZ1, ← Dg_one Z hZ2]
+    congr 1; funext j; exact inv_mul_cancel₀ (hd j)
+  have h5 := moment_ineq h₀ h V₀ V hpos hmax _ _ hHG
+  rw [Dg_herm, Dg_herm, Dg_mul Z hZ1, Dg_mul Z hZ1, Dg_sum Z hZ2 V₀ l₀ hV₀, Dg_sum Z hZ2 V l hV,
+    Finset.sum_eq_single i, Finset.sum_eq_single i] at h5
+  · simpa [d, pow_two] using h5
+  · intro j _ hj; simp [d, hj]
+  · simp
+  · intro j _ hj; simp [d, hj]
+  · simp
+
+lemma herm_eq (L L₀ : Matrix (Fin n) (Fin n) ℂ) (hL : L.IsHermitian) (hL₀ : L₀.IsHermitian)
+    (h : ∀ Z : Matrix (Fin n) (Fin n) ℂ, Zᴴ * Z = 1 → Z * Zᴴ = 1 → ∀ i,
+      ((Zᴴ * L * Z) i i).re = ((Zᴴ * L₀ * Z) i i).re) : L₀ = L := by
+  have hD : (L - L₀).IsHermitian := hL.sub hL₀
+  obtain ⟨Z, hZ⟩ : ∃ Z : Matrix (Fin n) (Fin n) ℂ, Z = hD.eigenvectorUnitary := ⟨_, rfl⟩
+  have hZ1 : Zᴴ * Z = 1 := by
+    rw [hZ]; exact (Matrix.mem_unitaryGroup_iff'.mp hD.eigenvectorUnitary.2)
+  have hZ2 : Z * Zᴴ = 1 := by
+    rw [hZ]; exact (Matrix.mem_unitaryGroup_iff.mp hD.eigenvectorUnitary.2)
+  have h3 := hD.spectral_theorem
+  rw [Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose, ← hZ] at h3
+  have h6 : Zᴴ * (L - L₀) * Z = diagonal (RCLike.ofReal ∘ hD.eigenvalues) := by
+    conv_lhs => rw [h3]
+    calc _ = (Zᴴ * Z) * diagonal (RCLike.ofReal ∘ hD.eigenvalues) * (Zᴴ * Z) := by
+          simp only [Matrix.mul_assoc]
+      _ = _ := by rw [hZ1, Matrix.mul_one, Matrix.one_mul]
+  have hev : hD.eigenvalues = 0 := by
+    funext i
+    have h7 := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => (M i i).re) h6
+    simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_apply, Complex.sub_re, h Z hZ1 hZ2 i,
+      sub_self, Matrix.diagonal_apply_eq] at h7
+    simpa using h7.symm
+  have := hD.eigenvalues_eq_zero_iff.mp hev
+  exact (sub_eq_zero.mp this).symm
+
+lemma exists_max {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] (τ₀ : Fin N → κ₀) (τ : Fin N → κ)
+    (t₀ t : (Fin N → Fin n) → ℂ) :
+    ∃ (V₀ : κ₀ → Matrix (Fin n) (Fin n) ℂ) (V : κ → Matrix (Fin n) (Fin n) ℂ),
+      (∀ k, V₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧ (∀ k, V k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧
+      ∀ W₀ W, (∀ k, W₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
+      (∀ k, W k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
+      ‖pair τ₀ τ t₀ t W₀ W‖ ≤ ‖pair τ₀ τ t₀ t V₀ V‖ := by
+  have key : ∀ (A B : Type) [TopologicalSpace A] [TopologicalSpace B] (S₀ : Set A) (S : Set B)
+      (f : A × B → ℝ), Continuous f → IsCompact S₀ → IsCompact S → S₀.Nonempty → S.Nonempty →
+      ∃ a ∈ S₀, ∃ b ∈ S, ∀ a' ∈ S₀, ∀ b' ∈ S, f (a', b') ≤ f (a, b) := by
+    intro A B _ _ S₀ S f hf h1 h2 n1 n2
+    obtain ⟨p, hp, hmax⟩ := (h1.prod h2).exists_isMaxOn (n1.prod n2) hf.continuousOn
+    exact ⟨p.1, hp.1, p.2, hp.2, fun a ha b hb => hmax (Set.mk_mem_prod ha hb)⟩
+  have hc : ∀ κ' : Type, IsCompact {V : κ' → Matrix (Fin n) (Fin n) ℂ |
+      ∀ k, V k ∈ (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))} := by
+    intro κ'
+    exact isCompact_pi_infinite (fun _ => compact_unitary)
+  have hn : ∀ κ' : Type, {V : κ' → Matrix (Fin n) (Fin n) ℂ |
+      ∀ k, V k ∈ (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))}.Nonempty := by
+    intro κ'
+    exact ⟨fun _ => 1, fun _ => (Matrix.unitaryGroup (Fin n) ℂ).one_mem⟩
+  obtain ⟨V₀, h1, V, h2, h3⟩ := key _ _ _ _ _ (pair_cont τ₀ τ t₀ t) (hc κ₀) (hc κ) (hn κ₀) (hn κ)
+  exact ⟨V₀, V, h1, h2, fun W₀ W a b => h3 W₀ a W b⟩
+
 lemma moment {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] {τ₀ : Fin N → κ₀} {τ : Fin N → κ}
     {l₀ : κ₀ → Fin n → ℕ} {l : κ → Fin n → ℕ}
     {t₀ t : (Fin N → Fin n) → ℂ} (h₀ : t₀ ∈ HW τ₀ l₀) (h : t ∈ HW τ l)
@@ -215,20 +343,7 @@ lemma moment {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] {τ₀ : Fin N �
     ∃ (V₀ : κ₀ → Matrix (Fin n) (Fin n) ℂ) (V : κ → Matrix (Fin n) (Fin n) ℂ),
       (∀ k, V₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧ (∀ k, V k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧
       Hs V₀ (fun k j => (l₀ k j : ℝ)) = Hs V (fun k j => (l k j : ℝ)) := by
-  let S : Set ((κ₀ → Matrix (Fin n) (Fin n) ℂ) × (κ → Matrix (Fin n) (Fin n) ℂ)) :=
-    (Set.pi Set.univ fun _ => (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ))) ×ˢ
-    (Set.pi Set.univ fun _ => (Matrix.unitaryGroup (Fin n) ℂ : Set (Matrix (Fin n) (Fin n) ℂ)))
-  have hS : IsCompact S := (isCompact_univ_pi fun _ => compact_unitary).prod
-    (isCompact_univ_pi fun _ => compact_unitary)
-  obtain ⟨⟨V₀, V⟩, hV, hmax⟩ := hS.exists_isMaxOn
-    ⟨(fun _ => 1, fun _ => 1), fun _ _ => one_mem _, fun _ _ => one_mem _⟩
-    (pair_cont τ₀ τ t₀ t).continuousOn
-  have hV₀ : ∀ k, V₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ := fun k => hV.1 k (Set.mem_univ k)
-  have hV₁ : ∀ k, V k ∈ Matrix.unitaryGroup (Fin n) ℂ := fun k => hV.2 k (Set.mem_univ k)
-  have hmax' : ∀ W₀ W, (∀ k, W₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
-      (∀ k, W k ∈ Matrix.unitaryGroup (Fin n) ℂ) →
-      ‖pair τ₀ τ t₀ t W₀ W‖ ≤ ‖pair τ₀ τ t₀ t V₀ V‖ := fun W₀ W a b =>
-    hmax (show (W₀, W) ∈ S from ⟨fun k _ => a k, fun k _ => b k⟩)
+  obtain ⟨V₀, V, hV₀, hV, hmax⟩ := exists_max τ₀ τ t₀ t
   have hpos : 0 < ‖pair τ₀ τ t₀ t V₀ V‖ := by
     choose W₀ b₀ a1 a2 a3 _ using fun k => qr (g₀ k)
     choose W b c1 c2 c3 _ using fun k => qr (g k)
@@ -239,97 +354,42 @@ lemma moment {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] {τ₀ : Fin N �
       intro h0
       rw [h0, norm_zero, mul_zero, norm_eq_zero] at e2
       exact hne e2
-    exact e3.trans_le (hmax' _ _ a1 c1)
-  refine ⟨V₀, V, hV₀, hV₁, ?_⟩
-  set L₀ := Hs V₀ (fun k j => (l₀ k j : ℝ)) with hL₀
-  set L := Hs V (fun k j => (l k j : ℝ)) with hL
-  have hD : (L - L₀).IsHermitian := (Hs_herm _ _).sub (Hs_herm _ _)
-  let Z : Matrix (Fin n) (Fin n) ℂ := hD.eigenvectorUnitary
-  have hZ1 : Zᴴ * Z = 1 := (Matrix.mem_unitaryGroup_iff'.mp hD.eigenvectorUnitary.2)
-  have hZ2 : Z * Zᴴ = 1 := (Matrix.mem_unitaryGroup_iff.mp hD.eigenvectorUnitary.2)
-  -- trace formula
-  have tr1 : ∀ (d : Fin n → ℝ) (M : Matrix (Fin n) (Fin n) ℂ),
-      ((Z * diagonal (fun i => (d i : ℂ)) * Zᴴ) * M).trace.re = ∑ i, d i * ((Zᴴ * M * Z) i i).re := by
-    intro d M
-    rw [Matrix.mul_assoc, Matrix.trace_mul_comm, ← Matrix.mul_assoc, Matrix.trace_mul_comm,
-      Matrix.trace, Complex.re_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Matrix.diag_apply, Matrix.diagonal_mul, Complex.re_ofReal_mul]
-  have tr0 : ∀ (M : Matrix (Fin n) (Fin n) ℂ), M.trace.re = ∑ i, ((Zᴴ * M * Z) i i).re := by
-    intro M
-    have := tr1 (fun _ => 1) M
-    simpa [hZ2] using this
-  have hsum : ∀ (κ' : Type) [Fintype κ'] [DecidableEq κ'] (W : κ' → Matrix (Fin n) (Fin n) ℂ) (m : κ' → Fin n → ℕ)
-      (hW : ∀ k, W k ∈ Matrix.unitaryGroup (Fin n) ℂ) (d : Fin n → ℝ),
-      ∑ k, ∑ j, (m k j : ℝ) * ((((W k)ᴴ * (Z * diagonal (fun i => (d i : ℂ)) * Zᴴ) * W k) j j).re - 1) =
-      ∑ i, (d i - 1) * ((Zᴴ * Hs W (fun k j => (m k j : ℝ)) * Z) i i).re := by
-    intro κ' _ _ W m hW d
-    have e1 := congrArg Complex.re (Hs_trace W (fun k j => (m k j : ℝ))
-      (Z * diagonal (fun i => (d i : ℂ)) * Zᴴ))
-    have e2 := congrArg Complex.re (Hs_trace W (fun k j => (m k j : ℝ)) 1)
-    rw [tr1] at e1
-    rw [Matrix.one_mul, tr0] at e2
-    simp only [sub_mul, one_mul, Finset.sum_sub_distrib, mul_sub, mul_one, e1, e2, Complex.re_sum,
-      Complex.re_ofReal_mul]
-    congr 1
-    refine Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => ?_
-    have := Matrix.mem_unitaryGroup_iff'.mp (hW k)
-    rw [Matrix.star_eq_conjTranspose] at this
-    rw [this]; simp
-  have hmain : ∀ i, ((Zᴴ * L * Z) i i).re = ((Zᴴ * L₀ * Z) i i).re := by
-    intro i
-    apply scalar_eq
-    intro a ha
-    let d : Fin n → ℝ := fun j => if j = i then a else 1
-    have hd : ∀ j, d j ≠ 0 := by intro j; by_cases h : j = i <;> simp [d, h, ha.ne']
-    let G : Matrix (Fin n) (Fin n) ℂ := Z * diagonal (fun i => (d i : ℂ)) * Zᴴ
-    let H : Matrix (Fin n) (Fin n) ℂ := Z * diagonal (fun i => ((d i)⁻¹ : ℂ)) * Zᴴ
-    have mulZ : ∀ x y : Fin n → ℂ, (Z * diagonal x * Zᴴ) * (Z * diagonal y * Zᴴ) =
-        Z * diagonal (fun i => x i * y i) * Zᴴ := by
-      intro x y
-      calc _ = Z * diagonal x * (Zᴴ * Z) * diagonal y * Zᴴ := by simp only [Matrix.mul_assoc]
-        _ = _ := by rw [hZ1, Matrix.mul_one, Matrix.mul_assoc Z, Matrix.diagonal_mul_diagonal]
-    have hG : Gᴴ = G := by
-      simp only [G, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
-        Matrix.diagonal_conjTranspose, Matrix.mul_assoc]
-      congr 3; funext j; simp
-    have hH : Hᴴ = H := by
-      simp only [H, Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose,
-        Matrix.diagonal_conjTranspose, Matrix.mul_assoc]
-      congr 3; funext j; simp
-    have hHG : Hᴴ * G = 1 := by
-      rw [hH, mulZ]
-      have : (fun i => ((d i)⁻¹ : ℂ) * (d i : ℂ)) = fun _ => 1 := by
-        funext j; exact inv_mul_cancel₀ (by exact_mod_cast hd j)
-      rw [this, Matrix.diagonal_one, Matrix.mul_one, hZ2]
-    have h5 := moment_ineq h₀ h V₀ V hpos hmax' G H hHG
-    rw [hG, hH, mulZ, mulZ] at h5
-    have c1 : (fun i => (d i : ℂ) * (d i : ℂ)) = fun i => ((d i ^ 2 : ℝ) : ℂ) := by
-      funext j; push_cast; ring
-    have c2 : (fun i => ((d i)⁻¹ : ℂ) * ((d i)⁻¹ : ℂ)) = fun i => (((d i)⁻¹ ^ 2 : ℝ) : ℂ) := by
-      funext j; push_cast; ring
-    rw [c1, c2, hsum κ₀ V₀ l₀ hV₀, hsum κ V l hV₁, Finset.sum_eq_single i, Finset.sum_eq_single i] at h5
-    · simpa [d] using h5
-    · intro j _ hj; simp [d, hj]
-    · simp
-    · intro j _ hj; simp [d, hj]
-    · simp
-  have hev : hD.eigenvalues = 0 := by
-    funext i
-    have h6 : Zᴴ * (L - L₀) * Z = diagonal (fun i => (hD.eigenvalues i : ℂ)) := by
-      have h3 := hD.spectral_theorem
-      rw [Unitary.conjStarAlgAut_apply, Matrix.star_eq_conjTranspose] at h3
-      change L - L₀ = Z * _ * Zᴴ at h3
-      conv_lhs => rw [h3]
-      calc _ = (Zᴴ * Z) * diagonal (RCLike.ofReal ∘ hD.eigenvalues) * (Zᴴ * Z) := by
-            simp only [Matrix.mul_assoc]
-        _ = _ := by rw [hZ1, Matrix.mul_one, Matrix.one_mul]; rfl
-    have h7 := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => (M i i).re) h6
-    simp only [Matrix.mul_sub, Matrix.sub_mul, Matrix.sub_apply, Complex.sub_re, hmain i, sub_self,
-      Matrix.diagonal_apply_eq, Complex.ofReal_re] at h7
-    exact h7.symm
-  have := hD.eigenvalues_eq_zero_iff.mp hev
-  exact (sub_eq_zero.mp this).symm
+    exact e3.trans_le (hmax _ _ a1 c1)
+  exact ⟨V₀, V, hV₀, hV, herm_eq _ _ (Hs_herm _ _) (Hs_herm _ _)
+    fun Z h1 h2 i => diag_eq h₀ h V₀ V hV₀ hV hpos hmax Z h1 h2 i⟩
 
-end
-end Swarm
+/-- if the projections do not multiply to zero, a decomposition of integral spectra exists. -/
+lemma prj_moment {κ₀ : Type} [Fintype κ₀] [DecidableEq κ₀] (τ₀ : Fin N → κ₀) (τ : Fin N → κ)
+    (l₀ : κ₀ → Fin n → ℕ) (l : κ → Fin n → ℕ) (hne : prj (Iso τ₀ l₀) * prj (Iso τ l) ≠ 0) :
+    ∃ (V₀ : κ₀ → Matrix (Fin n) (Fin n) ℂ) (V : κ → Matrix (Fin n) (Fin n) ℂ),
+      (∀ k, V₀ k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧ (∀ k, V k ∈ Matrix.unitaryGroup (Fin n) ℂ) ∧
+      Hs V₀ (fun k j => (l₀ k j : ℝ)) = Hs V (fun k j => (l k j : ℝ)) := by
+  by_contra hcon
+  have h1 : ∀ x ∈ Iso τ₀ l₀, ∀ y ∈ Iso τ l, star x ⬝ᵥ y = 0 := by
+    intro x hx y hy
+    induction hx using Submodule.span_induction with
+    | mem x h =>
+      obtain ⟨g, t, ht, rfl⟩ := h
+      induction hy using Submodule.span_induction with
+      | mem y h =>
+        obtain ⟨g', t', ht', rfl⟩ := h
+        by_contra h
+        exact hcon (moment ht ht' g g' h)
+      | zero => simp
+      | add a b _ _ ha hb => rw [dotProduct_add, ha, hb, add_zero]
+      | smul c a _ ha => rw [dotProduct_smul, ha, smul_zero]
+    | zero => simp
+    | add a b _ _ ha hb => rw [star_add, add_dotProduct, ha, hb, add_zero]
+    | smul c a _ ha => rw [star_smul, smul_dotProduct, ha, smul_zero]
+  apply hne
+  apply Matrix.ext_of_mulVec_single
+  intro i
+  rw [Matrix.zero_mulVec, ← dotProduct_star_self_eq_zero, ← Matrix.mulVec_mulVec]
+  have hy : prj (Iso τ l) *ᵥ Pi.single i 1 ∈ Iso τ l := prj_mem _ _
+  generalize prj (Iso τ l) *ᵥ Pi.single i 1 = y at hy
+  have a := h1 (prj (Iso τ₀ l₀) *ᵥ y) (prj_mem _ _) y hy
+  rw [Matrix.dotProduct_mulVec]
+  have : star (prj (Iso τ₀ l₀) *ᵥ y) ᵥ* prj (Iso τ₀ l₀) = star (prj (Iso τ₀ l₀) *ᵥ y) := by
+    conv_rhs => rw [← prj_eq _ (prj_mem (Iso τ₀ l₀) y), Matrix.star_mulVec, prj_herm]
+  rw [this]
+  exact a

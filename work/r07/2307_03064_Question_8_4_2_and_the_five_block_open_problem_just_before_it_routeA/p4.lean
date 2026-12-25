@@ -130,7 +130,6 @@ lemma HS_split (w : Fin N → K) (A : K → Matrix (Fin d) (Fin m) ℂ) (S S' : 
   refine Finset.sum_congr rfl fun I _ => ?_
   set x := row w A I
   have e : (Sᗮ ⊓ S').starProjection x = S'.starProjection x - S.starProjection x := by
-    symm
     refine Submodule.eq_starProjection_of_mem_of_inner_eq_zero (𝕜 := ℂ) (K := Sᗮ ⊓ S') (Submodule.mem_inf.2 ⟨?_, ?_⟩) ?_
     · rw [Submodule.mem_orthogonal]
       intro u hu
