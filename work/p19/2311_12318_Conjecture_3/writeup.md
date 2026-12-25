@@ -67,7 +67,7 @@ Case 1 alone, repeated periodically (v = m-1 mod m), has limiting density 1/(q-1
   - *3 | M, M = 3L.* The map x -> 3x from 3Z_N to 9Z_N is 3-to-1, so R = 3|H ∩ 9Z_N|. The subgroup 9Z_N is a copy of Z_L in which H is hitting, so by induction |H ∩ 9Z_N| >= L/4. Hence 3|H| >= 6L + 3L/4, i.e. |H| >= 9L/4 = N/4.
   - *3 does not divide M.* The map x -> 3x permutes 3Z_N, a copy of Z_M, so R = |H_1|, and |H_1| >= M/4 by the first case. Hence 3|H| >= 2M + M/4, i.e. |H| >= 3M/4 = N/4. QED
 
-The constant 1/4 is best possible: for 4 | N take H = 4Z_N.
+The constant 1/4 cannot be improved: for N = 4*9^j the set H = {n : v_3(n) odd, or 9^j | n} meets every {x, 2x, 3x} (if v_3(x) is even and less than 2j, then 3x is in H) and has N/4 + 3 elements, so its density tends to 1/4. (Corrected after review: an earlier version named H = 4Z_N, which misses {1,2,3}. This remark is not part of the Lean file.)
 
 ## Verification
 
@@ -77,7 +77,7 @@ The constant 1/4 is best possible: for 4 | N take H = 4Z_N.
 
 ## Prior art and what remains uncertain
 
-- The tracker entries found for this paper (open-math-agents pull requests 15717, 11077, 32129, 194094) concern the d = 3 case, according to the notes this work started from and the titles; they were not reopened here. Web searches found no earlier counterexample.
+- The tracker entries found for this paper (open-math-agents pull requests 15717, 11077, 32129, 194094) concern the d = 3 case. Pull requests 15717 and 32129 were opened afterwards: both prove only the known bound for 3-cube-free sets; 11077 and 194094 were not opened in that second check. Web searches found no earlier counterexample.
 - arXiv:2611.23559 (3-cube-free sets in cyclic groups) was searched by keyword, and only d = 3 material turned up. arXiv:2612.11149 (density of sets without {n,2n,3n}) treats the interval {1,...,N}, a different normalization from the d = 4 case here.
 - The full text of the journal version could not be opened; whether it still contains this conjecture was not checked. Its numbering is shifted relative to arXiv. Zenodo, Semantic Scholar and the Palomar registry could not be searched, and some GitHub searches were rate limited.
 - Not addressed: the optimal density for d >= 5, the smallest counterexample N for each d >= 6, and Conjecture 2.

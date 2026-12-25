@@ -1,0 +1,18 @@
+{
+ "statement": "For every alphabet size sigma >= 2 there is a constant W (depending only on sigma, W > 2) such that for all 2 <= w <= k the expected density DR_sigma(k,w) of a uniformly random minimizer satisfies DR > 2/(w+1) if w < W and DR < 2/(w+1) if w >= W. (The strict form of Remark 2; it implies the >=/< form in the brief.) Proved with W = 17, 17, 19 for sigma = 2, 3, 4 and W = 2 sigma + 10 for sigma >= 5.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "True, with explicit crossing point. With P(p) the number of primitive words and rho_p = 1 - P(p)/sigma^p, the paper's formula reads Dev(w+1)-Dev(w) = sigma^w T(w)/((w+1)(w+2)), T(w) = w + w sigma rho_{w+1} - sum_{p<=w} rho_p (2 sigma + (w-2p)(sigma-1)). Key idea: T(w+1)-T(w) = 1 + (w+1) sigma rho_{w+2} - (sigma+w+1) rho_{w+1} - (sigma-1) sum_{p<=w} rho_p is negative for w >= 16, and for w >= 10 if sigma >= 5, because (sigma-1) sum_{p<=8} rho_p already exceeds 1 by about 1/sigma while rho_p <= 2 sigma^{-ceil(p/2)}. So the increment changes sign at most once. For sigma = 2..5 exact values of Dev up to W finish the proof. For sigma >= 6, T(2 sigma+8) >= 10/sigma^3 - O(sigma^-4) > 0 gives Dev > 0 up to 2 sigma+9, and explicit upper bounds on T at 2 sigma+7, 2 sigma+8, 2 sigma+9 with Dev(w) <= sigma^w/(w(w+1)) give Dev(2 sigma+10) < 0; monotonicity of T keeps Dev negative afterwards. The Lean proof starts from the definition (marked positions, limit density of random words, average over all orders) and also proves Lemmas 1-2, the periodicity lemmas and Theorem 2 of the paper. Prior art: a Lean formalization of the paper in google-deepmind/formal-papers-2024 proves the threshold only for sigma = 2 and 10; no proof for all sigma was found. Not searched: GitHub issues and pull requests (rate limit refused every query), Zenodo, Semantic Scholar, Palomar (blocked).",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2410_16968_Section_5_first_parag_c505cb20",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2410_16968_Section_5_first_paragraph_with_Remark_2_the_density_passes_2_w_1_only/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2410_16968_Section_5_first_paragraph_with_Remark_2_the_density_passes_2_w_1_only/writeup.md",
+ "references": [
+  "S. Golan, A. M. Shur, Expected Density of Random Minimizers, arXiv:2410.16968v2",
+  "google-deepmind/formal-papers-2024, arxiv/2410.16968, HorizontalThresholds.lean (sigma = 2 and 10 only)",
+  "N. J. Fine, H. S. Wilf, Uniqueness theorems for periodic functions, Proc. AMS 16 (1965) 109-114"
+ ],
+ "next_step": "Before publication, search GitHub issues and pull requests, Zenodo and Palomar for a proof covering all sigma, since those sources could not be searched here."
+}

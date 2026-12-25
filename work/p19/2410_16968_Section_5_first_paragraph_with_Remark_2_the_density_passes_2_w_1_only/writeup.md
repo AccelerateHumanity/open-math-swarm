@@ -69,11 +69,20 @@ After inserting the upper bounds and σ = t+6 the left side is −N(t)/(20(t+6)^
 * `check.py`: compares brute force over all words of length w+k with the formula (σ = 2, 3, 4, small k), and checks the crossing point in exact arithmetic for 2 ≤ σ ≤ 40 and σ = 60, 100, with w up to max(60, 3σ+30).
 * `solution.lean`: complete Lean 4 proof. It defines the marked positions of a word, the density as the limit of the expected marked fraction in random words (`tendsto_expectedDensity` proves that the limit exists), and DR as the average over all orders. It proves the gamechanger description, Lemmas 1 and 2, the periodicity lemmas, Theorem 2 (`DR_formula`), the recurrence (`Dev_succ`), and the theorem with its explicit crossing point (`crossing`). `Statement` is the existence of a single separating constant for each σ; the bound W > 2 there says that both sides occur.
 
+The checker accepted `solution.lean` as `own_arXiv_2410_16968_Section_5_first_parag_c505cb20` (axioms: propext, Classical.choice, Quot.sound).
+
+## Relation to earlier work
+
+The repository google-deepmind/formal-papers-2024 (folder `arxiv/2410.16968`) contains a Lean formalization of the whole paper by an AI system. Its file `HorizontalThresholds.lean` proves the single threshold for σ = 2 (w = 17) and σ = 10 (w = 30), the two alphabets of the paper's tables. We found no statement there for arbitrary σ. We used none of its code and found it only after our own proof was complete. Its README also points out a misprint in Lemma 8 of the paper: in Δ_σ(7) the last term should be −7σ, not −5σ. The proof above computes these polynomials from the formula for T and does not use the printed ones.
+
 ## What remains uncertain
 
-The mathematics is machine-checked. "Passes only once" is read as in Remark 2 of the paper: one constant separates the zones DFR > 2 and DFR < 2 for 2 ≤ w ≤ k. The range w > k is not treated. For prior art, web searches found no earlier proof, but Zenodo, Semantic Scholar and the Palomar registry could not be opened here, and GitHub searches were refused for most of the session (rate limit).
+The mathematics is machine-checked. "Passes only once" is read as in Remark 2 of the paper: one constant separates the zones DFR > 2 and DFR < 2 for 2 ≤ w ≤ k. The range w > k is not treated.
+
+Novelty is less certain than correctness. Web searches and GitHub code search found no proof for all σ, but GitHub refused every search of issues and pull requests (rate limit), and Zenodo, Semantic Scholar and the Palomar registry could not be opened from this machine.
 
 ## References
 
 1. S. Golan, A. M. Shur, Expected Density of Random Minimizers, arXiv:2410.16968v2 (2024).
 2. N. J. Fine, H. S. Wilf, Uniqueness theorems for periodic functions, Proc. Amer. Math. Soc. 16 (1965) 109–114.
+3. google-deepmind/formal-papers-2024, arxiv/2410.16968 (Lean formalization of the paper; thresholds for σ = 2 and σ = 10).

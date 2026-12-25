@@ -1,0 +1,20 @@
+brute comparisons 717 bad 0
+  sec2 not strict 4 3 2 () (3,)
+  sec2 not strict 4 3 2 (2,) (1,)
+  sec2 not strict 4 3 2 (3,) ()
+  sec2 not strict 5 4 2 (3,) ()
+  sec2 not strict 5 4 3 (2, 2) ()
+  nonstrict term r,m,d,a 2 1 3 1 () (3,) 4 4
+  nonstrict term r,m,d,a 2 1 3 1 (2,) (1,) 4 4
+  nonstrict term r,m,d,a 2 1 3 1 (3,) () 6 4
+  nonstrict term r,m,d,a 3 1 4 1 (2, 2) () 24 24
+part1 done
+k=n r 6 types 75 fails {((2, 2), 1), ((4,), 1)} [[52, 88, 170, 284, 150, 0, 0, 0, 0], [54, 108, 222, 336, 168, 0, 0, 0, 0]]
+k=n r 7 types 133 fails set() []
+k=n r 8 types 229 fails set() []
+k=n r 9 types 383 fails set() []
+k=n r 10 types 625 fails set() []
+k=n r 11 types 1000 fails set() []
+k=n r 12 types 1573 fails set() []
+k=n r 13 types 2434 fails set() []
+k=n r 14 types 3716 fails set() []
