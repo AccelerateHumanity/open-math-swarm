@@ -7,7 +7,7 @@ arXiv:2502.21184v5, Conjecture 2.42 (consequence of Conjecture 2.41).
 partition, padded with zeros to length #S, has at most two distinct values (in particular for every
 rectangular partition), for every arborescent S; and, for every partition, on every interval [a,b]
 whose endpoints differ only in the placement of two consecutive values. Checked by computer:
-the full conjecture for surjective v with m <= 8 (range and exception below).
+the full conjecture for surjective v with #S <= 8 (all cases).
 
 ## Statement
 
@@ -121,9 +121,9 @@ It carries [a,b] onto an interval, since [a,b] lies in its domain. ∎
   | 5 | 672 | 43,350 |
   | 6 | 4,224 | 1,966,936 |
   | 7 | 27,456 | 123,045,661 |
-  | 8 | 182,610 of 183,040 | 6,478,563,440 |
+  | 8 | 183,040 | 10,203,316,783 |
 
-  For m=8, the run `mobius 8 5100` left out the 430 posets with more than 5100 elements.
+  The second argument is a cap on the poset size; the m=8 run used `mobius 8 40320`, so nothing was left out.
 * `twovalued.py`: compares the recursion with the interval-cover formula in the proof of Theorem A for
   all forests with m <= 9 and all N; it also asserts that atoms differ from the bottom by the indicator
   of an interval. No discrepancy.

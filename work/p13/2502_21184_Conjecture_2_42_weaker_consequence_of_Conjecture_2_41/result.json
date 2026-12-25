@@ -1,0 +1,14 @@
+{
+ "statement": "Conjecture 2.42 of arXiv:2502.21184v5: for every finite poset S with an injective order-reversing v: S -> {1<...<m} such that v(s)<v(t)<v(r) and s>r imply t>r, and every partition lambda (repeated parts allowed), the Moebius function of the poset D_S(lambda) of S-dominant rearrangements of lambda (zero outside v(S), d_{v(s)}>=d_{v(t)} for s>t), with the induced Bruhat order, takes values in {-1,0,1}. The brief matches the paper.",
+ "verdict": "partial",
+ "confidence": 0.96,
+ "complete_argument": false,
+ "summary": "The conjecture itself stays open. Proved: (A) it holds for every arborescent S when lambda, padded by zeros to length #S, has at most two distinct values (e.g. all rectangular partitions); (B) for arbitrary lambda it holds on every interval [a,b] whose endpoints differ only in the placement of two consecutive values. Idea: in the two-valued case elements are up-sets F of S of fixed size N, ordered by counting functions f(n)=|F cap [1,n]|. The pointwise minimum of two such functions is again one, so every interval is a lattice. An exchange lemma shows that each atom of [F,G] lowers f by the indicator of an integer interval. Rota's cross-cut theorem then gives mu(F,G) as the signed count of families of these intervals covering {f>g} (0 if f-g reaches 2), and an induction with a sign-reversing involution shows such a count is -1, 0 or 1. (B) reduces to (A) for the induced forest on the positions carrying the two values. Computation: the full conjecture was checked for all S with #S<=8 and all lambda (for #S=8: 183040 posets, about 1.02*10^10 comparable pairs), all values in {-1,0,1}; the cover formula was checked against the recursion for all forests with at most 9 nodes. Unproved observation (checked for #S<=6): when one repeated value is split into a single entry and the rest, mu(.,b) along the chain over a fixed element has at most two nonzero values, of opposite signs; this would imply the conjecture from the regular case. No Lean work was done, since the conjecture is not settled. Zenodo, the Palomar registry and Semantic Scholar could not be opened for the prior-art check.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2502_21184_Conjecture_2_42_weaker_consequence_of_Conjecture_2_41/writeup.md",
+ "references": [
+  "arXiv:2502.21184v5 (Khoroshkin, Makedonskyi), Conjectures 2.41, 2.42, Corollary 2.34",
+  "G.-C. Rota, On the foundations of combinatorial theory I: theory of Moebius functions, 1964"
+ ],
+ "next_step": "Prove the alternation property: for the refinement splitting one repeated value into (1,n-1) or (n-1,1), mu(.,b) has at most two nonzero values, of opposite signs, along each fibre chain. Merging values one at a time from the regular case then gives the conjecture."
+}

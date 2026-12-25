@@ -159,3 +159,39 @@ In particular the same holds for the Bollobás–Riordan polynomial: Conjecture 
 - `sys.py`, `sys2.py`: collisions of the systole invariants.
 - `check_rot.py`: check of the rotation system.
 - `draft.lean`: the formal statement.
+
+## 9. Second agent: counterexample search (rigorous finite verification)
+
+**Result.** For every p with 3 <= p < 9000 and all q, q' coprime to p in different orbits {+-q^{+-1}}, the spanning-tree numbers differ: tau(G(p,q)) != tau(G(p,q')). Since tau = T(1,1) = R(1,0,1,1), the Tutte polynomials, and hence the Bollobas-Riordan polynomials, differ. **So Conjecture 2 holds for all p < 9000.** That is 6,169,599 orbits, and no counterexample exists in this range.
+
+**Method (`tau_mod.cpp`, output in `tau_mod_output.txt`).** The Laplacian of the circulant C_p(1,q) (with multi-edges when q = +-1) has eigenvalues 4 - w^j - w^{-j} - w^{jq} - w^{-jq}, where w runs over the p-th roots of unity. The matrix-tree theorem gives
+
+  p * tau = prod_{j=1}^{p-1} (4 - w^j - w^{-j} - w^{jq} - w^{-jq}).
+
+This is an identity in Z[w], so it can be reduced modulo a prime ideal over a prime l = 1 (mod p).
+
+- The program picks a prime l = 1 (mod p) near 2^61 (Miller-Rabin with the first 12 primes as bases, which is deterministic for 64-bit integers).
+- It takes a primitive p-th root of unity w in F_l and evaluates the product in F_l for one representative q of each orbit.
+- Distinct residues certify distinct tau, because p < l is invertible.
+- Residue classes containing more than one orbit are re-tested with a second prime near 2^60. No class with two orbits survived, for any p < 9000.
+
+**Checks.**
+- Representatives are taken as min(q, p-q, q^{-1}, p-q^{-1}).
+- Exact Kirchhoff determinants (Fractions) for p < 40 confirm two things: tau is constant on orbits and separates them.
+- The modular residues agree with the exact tau for (13,5), (37,11) and (30,7).
+
+**Consequence.** No two non-equivalent lens spaces L(p,q) with p < 9000 even share the Laplacian spectrum of their Heegaard graphs, since the spectrum determines tau.
+
+**Prior art, revisited.** I read the arXiv texts math/0512332 (Garijo-Gitler-Marquez-Revuelta) and math/0512334 (Garijo-Marquez-Revuelta), which cite both locally-grid Tutte-uniqueness papers.
+- math/0512334 says the cross-checking of all pairs of locally grid graphs "has been done for locally grid graphs in [7]" (Garijo-Marquez-Revuelta, Ars Combin.).
+- The CORE abstract of [7] (seen only as a search extract) says "most" locally grid graphs are Tutte unique.
+- I could not read [7] or the 2003 Discrete Math. paper themselves.
+
+**Which G(p,q) are locally grid.** My own derivation, not checked against those papers: G(p,q) is locally grid iff L_q has no nonzero vector of l1-norm <= 4 and none of (+-3,+-2), (+-2,+-3). Equivalently, q avoids the orbits of 1, 2, 3 and 3/2, and q != p/2+-1.
+
+**Conditional claim.** If [7] proves Tutte uniqueness of every toroidal locally grid graph, then with Theorem 23 of the source the conjecture follows for all those q. What would remain is the degenerate orbits listed above:
+- the orbits of 1, 2 and 3, and p/2+-1, are handled by Section 6 for large p;
+- the orbit of 3/2 is also covered by Section 6 for p > 25: the primitive vector (3,2) has norm 5 and 25 < p;
+- small p are covered by the computation above.
+
+This is **unverified**, because the full text of [7] was not available here.
