@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2302.10491",
+   "label": "Conjecture 5.4 (upper bound)",
+   "title": "The Laplacian spectral ratio of connected graphs",
+   "statement": "For a connected graph G on n vertices let R_L(G) = (largest Laplacian eigenvalue)/(second smallest Laplacian eigenvalue). The broom B_n^t is the tree on n vertices obtained from the path P_{n-t-1} and the star K_{1,t} by joining one pendant vertex of the path to the centre of the star by an edge. Conjecture 5.4: Let T be a tree with n >= 8 vertices. Then R_L(K_{1,n-1}) <= R_L(T) <= R_L(B_n^{(n-3)/2}) if n is odd, and R_L(K_{1,n-1}) <= R_L(T) <= R_L(B_n^{(n-4)/2}) if n is even. The left (right) equality holds if and only if T = K_{1,n-1} (T = B_n^{(n-3)/2} or T = B_n^{(n-4)/2}).",
+   "known": "The paper computed all trees with 9 vertices and gives the Laplacian characteristic polynomial of B_n^t (Theorem 5.3). The lower (star) bound is the You-Liu conjecture, proved in arXiv:2604.17907 (Theorem 1.8). The upper bound is not treated there.",
+   "why": "The upper bound is FALSE at n = 19 by a computation done during scouting: R_L(B_19^7) = 254.27888... > R_L(B_19^8) = 254.24590.... Both ratios were enclosed in disjoint rational intervals by exact LDL^T inertia counts (not independently re-checked). In floating point, among brooms, the best t differs from the conjectured one at n = 19, 21, 23, 25, 27 and at every n from 29 to 60. Heuristic for large n with t = tau*n: R_L/n^3 tends to tau(1-tau)^2/theta^2, where tan(theta) = -theta*tau/(1-tau) and pi/2 < theta < pi; the maximum is near tau = 0.44, not 1/2. To finish: a Lean certificate for n = 19 from the two characteristic polynomials (sign checks at rational points bracket the extreme eigenvalues). Extension: all large n, and the true optimal broom.",
+   "status_check": "No tracker or paper found that settles it. Not reachable from this machine: Zenodo, Palomar, Semantic Scholar, OpenAlex; several GitHub issue searches were rate-limited (no answer), so repeat prior.py before publishing. Checked: prior.py (no tracker names the paper; its search for the paper number on GitHub got no answer), three web searches, and the text of arXiv:2604.17907, which proves only the star bound. A Czechoslovak Math. J. version of the paper exists ('New bounds on the Laplacian spectral ratio of connected graphs'); I did not open it, so check whether the conjecture was changed there.",
+   "tractability": 9.7,
+   "interest": 4,
+   "lean_difficulty": 5,
+   "url": "https://arxiv.org/abs/2302.10491"
+  },
+  {
+   "source_id": "2303.08771",
+   "label": "Conjecture 4",
+   "title": "Strong arboricity of graphs",
+   "statement": "All graphs are finite and simple. arb(G) is the least number of colours in an edge colouring of G with no monochromatic cycle. A broken cycle is a subgraph C - e with C a cycle of G and e an edge of C. zeta(G) (strong arboricity) is the least number of colours in an edge colouring of G with no monochromatic broken cycle. Conjecture 4: For every integer k there is an integer g(k) such that every graph G with arb(G) <= k and girth at least g(k) satisfies zeta(G) = arb(G).",
+   "known": "The paper proves zeta <= 4 arb^2, zeta <= acyclic chromatic number, and zeta = 2 for cubic graphs of girth at least 7. Its Corollary 4 says that graphs of maximum degree Delta and girth at least 60*Delta-61 satisfy zeta(G) = arb(G); the argument below contradicts this as stated for Delta = 4 (the proof gives only zeta <= ceil((Delta+1)/2)).",
+   "why": "Appears FALSE for every k >= 2 by a short argument found during scouting (not independently checked). Let G be the union of k edge-disjoint spanning trees on n vertices. Then G has k(n-1) edges and arb(G) = k. In a colouring with k colours and no monochromatic broken cycle every class is a forest, so by counting every class is a spanning tree; an edge of another colour then closes a monochromatic path with at least 2 edges into a cycle, so that path is a monochromatic broken cycle. Hence zeta(G) > k. Such G exist with arbitrarily large girth: a 2k-regular, 2k-edge-connected graph of large girth contains k edge-disjoint spanning trees (Nash-Williams, Tutte); keep only their union. The work left is a clean, preferably elementary construction with large girth, for instance k = 2 with two Hamiltonian paths whose union has large girth, and the Lean proof.",
+   "status_check": "No tracker or paper found that settles it. Not reachable from this machine: Zenodo, Palomar, Semantic Scholar, OpenAlex; several GitHub issue searches were rate-limited (no answer), so repeat prior.py before publishing. Checked: prior.py. Left to Solve has Lean proofs of the paper's Theorem 1 only (I read the statement file). kolinhuang0427/open-math-results refuted Conjecture 3 (zeta <= col) with a 9-vertex graph; its target list has no entry for Conjecture 4. Two web searches found no refutation. The journal version is Graphs and Combinatorics 41 (2025), Art. 80, which I did not open.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 6,
+   "url": "https://arxiv.org/abs/2303.08771"
+  },
+  {
+   "source_id": "2303.08771",
+   "label": "Conjecture 2",
+   "title": "Strong arboricity of graphs",
+   "statement": "With arb(G) and zeta(G) as follows: for a finite simple graph G, arb(G) is the least number of colours in an edge colouring with no monochromatic cycle, and zeta(G) is the least number of colours in an edge colouring with no monochromatic broken cycle (a cycle of G minus one of its edges). Conjecture 2: Every graph G satisfies zeta(G) <= 2 arb(G).",
+   "known": "zeta(G) <= 4 arb(G)^2 for all G; zeta(K_n) = chi'(K_n) and arb(K_n) = ceil(n/2). The stronger Conjecture 3 (zeta <= col) is refuted in kolinhuang0427/open-math-results by a 9-vertex, 24-edge graph with col = 5 and zeta = 6; that graph has arb = 3, so it meets the bound 2 arb with equality.",
+   "why": "A colouring is valid exactly when every colour class is a forest whose components are induced trees of G. The known 9-vertex graph is already tight, so a slightly larger gadget may give zeta = 7 with arb = 3. First attack: SAT or exact cover on graphs with arb 2 or 3 built from K_4 or K_5 plus complete bipartite layers. A pigeonhole gadget also gives a 2-degenerate graph with zeta >= 4: vertices a, b, ten common neighbours v_i, and two common neighbours for each pair v_i, v_j. Iterating it could reach 5 with arb = 2. A proof for all graphs looks harder.",
+   "status_check": "No tracker or paper found that settles it. Not reachable from this machine: Zenodo, Palomar, Semantic Scholar, OpenAlex; several GitHub issue searches were rate-limited (no answer), so repeat prior.py before publishing. Checked: same searches as for Conjecture 4. The kolinhuang0427 repository names a parked target for Conjecture 1 and a solved one for Conjecture 3; no entry for Conjecture 2 was found.",
+   "tractability": 4.5,
+   "interest": 5,
+   "lean_difficulty": 5,
+   "url": "https://arxiv.org/abs/2303.08771"
+  },
+  {
+   "source_id": "2302.11067",
+   "label": "Conjecture 27",
+   "title": "Ending States of a Special Variant of the Chip-Firing Algorithm",
+   "statement": "N >= 2 violinists occupy N consecutive rooms of a hotel with rooms indexed by the integers, one per room. In a move, choose two adjacent occupied rooms i, i+1; one of the two violinists goes to the nearest empty room to the left of i and the other to the nearest empty room to the right of i+1. Moves continue until no two adjacent rooms are occupied. At every state the move is chosen uniformly at random among all possible moves. Every final state has, up to translation, the form F_{N,r}: N occupied rooms with exactly one empty room between consecutive ones, except for one gap of two empty rooms, which comes after the r-th occupied room (1 <= r <= N-1). Conjecture 27: the probability of ending in a final state of shape F_{N,r} equals 1/(N-1) for all 1 <= r <= N-1.",
+   "known": "The authors checked it by computer for up to 13 violinists. The possible final states are classified, and the final shape is determined by the centre of mass. Conjecturally the finer distribution is given by permutations of N-1 with a given number of descents and a given last entry, for which the paper proves a recursion.",
+   "why": "Exact and elementary, with a stronger conjectured refinement (descents and last entry) that can serve as induction hypothesis. First attack: compute the law of the sum of positions modulo N from every reachable state, not only the flat one, and guess a formula for general states that is preserved by averaging over moves. The difficulty is that clusters interact when they merge.",
+   "status_check": "No tracker or paper found that settles it. Not reachable from this machine: Zenodo, Palomar, Semantic Scholar, OpenAlex; several GitHub issue searches were rate-limited (no answer), so repeat prior.py before publishing. Checked: prior.py and two web searches. Left to Solve has a Lean statement for this paper, but it is Theorem 7 (at most one occupant per room), not this conjecture. The follow-up arXiv:2306.11655 (3 pages; keyword search of its text) says nothing about probabilities. A journal version is in Enumerative Combinatorics and Applications 4 (2024), which I did not open.",
+   "tractability": 3.5,
+   "interest": 5.5,
+   "lean_difficulty": 6,
+   "url": "https://arxiv.org/abs/2302.11067"
+  }
+ ],
+ "read": "All 24 abstracts read. 18 papers fetched and searched for conjectures and questions; about 12 of them read around the statements. Dropped as already settled: 2303.06717 Conj. 1 (disproved, Left to Solve), 2303.17804 (listed with a proof in kolinhuang0427/open-math-results), 2303.08771 Conj. 3 (refuted there), 2304.14167 Conj. 1.2 and 2303.09513 (Lean proofs, Left to Solve), 2304.10243 Conj. 1.9, 1.11 and 1.12 (arXiv:2612.03547, seen only as a search extract). 2303.05507 Conj. 1.1 is false as literally stated in degenerate cases (G = K_2: opposite edges of C_4 coloured 1 and 2); with the authors' restriction k <= chi'(G)-1 a quick program found no counterexample for graphs with 3 to 6 vertices, so it was not proposed."
+}

@@ -8,4 +8,4 @@
 - Blocked (HTTP 403 from the proxy): arxiv.org, oeis.org, mathoverflow.net, cache.mathlib.org, zenodo.org,
   api.semanticscholar.org, data.palomar-registry.org.
 - Workflow tool: available. `cloud/papers.js` started unmodified at 07:43 UTC, with its limit of 8 agents at once.
-- Agents at once: 7 at the start (one per batch); updated below.
+- Agents at once: 7 at the start (one per batch), then 8. The limit is the setting in `cloud/papers.js`, not memory (14 GB available with 8 running).

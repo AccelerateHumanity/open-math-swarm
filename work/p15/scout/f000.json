@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2410.17057",
+   "title": "Stack-sorting with Stacks Avoiding Vincular Patterns",
+   "url": "https://arxiv.org/abs/2410.17057",
+   "label": "Conjecture 4.14 and Conjecture 4.19 (also Conjecture 5.2)",
+   "statement": "Definitions. For a permutation t=t_1...t_n and a pattern s of length 3 in which some neighbouring letters may be required to be adjacent, SC_s(t) is produced by reading t from left to right with one stack: before pushing the next letter x, pop the top of the stack to the output as long as the stack with x on top, read from top to bottom, would contain s; then push x. When the input is used up, pop everything to the output. SC_s(t) is the output word. Here s = 1 23 with the letters 2 and 3 required to be adjacent (vincular pattern, '23' underlined): the stack read from top to bottom may not contain x...yz with y,z adjacent and x<y<z. Conjecture 4.14: for n >= 2, max over pi in S_n of |SC_s^{-1}(pi)| = 2^{n-2} (and the same for the complementary pattern 3 21, '21' underlined). Conjecture 4.19: the maximum for 1 23 is uniquely achieved by pi=(n-1)(n-2)...1 n (for 3 21 by 23...n1). Conjecture 5.2: for n >= 3 the second-largest number of preimages under this map is 2^{n-3}, and exactly 2n-2 permutations have that many.",
+   "known": "Paper: pi=(n-1)...1n has exactly 2^{n-2} preimages (Lemma 4.15), and some maximiser ends in n (Corollary 4.18, whose proof uses the conjecture inductively). Scout computation, unreviewed: all of S_n for n<=10. Maxima for n=2..10: 1,2,4,8,16,32,64,144,320. So 4.14 is FALSE at n=9: 7 6 5 4 3 2 8 1 9 has 144 > 128 preimages. 4.19 is false already at n=8: 65432718, 65432817 and 76543218 all have 64. 5.2 is false at n=5: 32415 and 32514 have 5 preimages, more than 4.",
+   "why": "Already refuted by exhaustive search. A C++ and a separate Python program agree on the counts for the top permutations at n=5, 8 and 9; both reproduce Lemma 4.15 or its count, and the C++ one reproduces the paper's worked example 514362 and its sequences for other patterns. The underlining was read from the PDF pages. Left to do: independent check, a kernel-checkable Lean proof (list 129 distinct preimages of 765432819 and evaluate the map), and preferably the true growth of the maximum, e.g. an infinite family beating 2^{n-2}.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. A listing gives a journal version (Discrete Mathematics, 2025) that I could not open: check whether it still states the conjectures. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 10,
+   "interest": 4,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2407.04807",
+   "title": "On Polynomial Representations of Dual DP Color Functions",
+   "url": "https://arxiv.org/abs/2407.04807",
+   "label": "Question 5",
+   "statement": "Definitions. A full m-fold cover of K_n is a choice, for every pair i<j of vertices, of a permutation s_ij of an m-element colour set. A colouring of the cover is a map f from the n vertices to the colours with f(j) != s_ij(f(i)) for all i<j. The dual DP color function P*_DP(K_n,m) is the maximum number of colourings over all full m-fold covers. Question 5: For each n >= 4, is it the case that there is no N and no polynomial p(m) such that P*_DP(K_n,m)=p(m) whenever m >= N?",
+   "known": "Yes for n=4: P*_DP(K_4,m)=m^4-6m^3+15m^2-13m for even m and the same minus 3 for odd m (Theorem 3). Open for n>=5.",
+   "why": "Expected answer yes. For even m the cover in which every s_ij is one fixed-point-free involution is the natural optimum; for odd m it does not exist. Attack: expand the number of colourings by inclusion-exclusion over edge sets. Triangles and 4-vertex subgraphs carry the leading cover-dependent terms, and 5-vertex subgraphs come one power of m lower. Show a stability statement: a cover with d defects against the involution structure loses at least c*d*m^{n-4}, while the lower terms change only by O(d*m^{n-5}). This would give the even formula for large m and a strict deficit for odd m. This is a sketch, not a proof; the delicate point is that the odd deficit is itself only of order m^{n-4}.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. Published in Discussiones Mathematicae Graph Theory. The later paper 2412.16790 (extract only) treats complete bipartite graphs, not K_n. prior.py's local trackers and local arXiv copy: nothing. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2410.17057",
+   "title": "Stack-sorting with Stacks Avoiding Vincular Patterns",
+   "url": "https://arxiv.org/abs/2410.17057",
+   "label": "Conjecture 3.30",
+   "statement": "Definitions. For a permutation t=t_1...t_n and a pattern s of length 3 in which some neighbouring letters may be required to be adjacent, SC_s(t) is produced by reading t from left to right with one stack: before pushing the next letter x, pop the top of the stack to the output as long as the stack with x on top, read from top to bottom, would contain s; then push x. When the input is used up, pop everything to the output. SC_s(t) is the output word. Here s = 23 1 with the letters 2 and 3 required to be adjacent ('23' underlined). Let Sort_n be the set of t in S_n such that SC_s(t) avoids the classical pattern 231 (equivalently, West's stack-sorting map sends SC_s(t) to the identity). Conjecture: |Sort_n| = S_{n-1}, the large Schroeder number (1, 2, 6, 22, 90, 394, 1806, ... for n=1,2,3,...).",
+   "known": "The paper proves that Sort_n is the set of permutations avoiding 1324 and one mesh pattern on 2413, and lists the numbers up to 41586 (n=9). Scout computation: also 206098 at n=10, the next Schroeder number.",
+   "why": "The class is already characterised, so only an enumeration is missing. First attack: split by left-to-right minima or by the position of 1 or n and derive S(x)=1+xS+xS^2, or find a bijection with a known Schroeder class such as Av(1324,2314), which appears for a related pair of stacks. An insertion encoding or generating tree can be guessed by computer from the data.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. A search for the Schroeder enumeration of this class found only the (132,231)-machine result with Av(1324,2314), a different class. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2410.17057",
+   "title": "Stack-sorting with Stacks Avoiding Vincular Patterns",
+   "url": "https://arxiv.org/abs/2410.17057",
+   "label": "Conjecture 5.1",
+   "statement": "Definitions. For a permutation t=t_1...t_n and a pattern s of length 3 in which some neighbouring letters may be required to be adjacent, SC_s(t) is produced by reading t from left to right with one stack: before pushing the next letter x, pop the top of the stack to the output as long as the stack with x on top, read from top to bottom, would contain s; then push x. When the input is used up, pop everything to the output. SC_s(t) is the output word. Let A be SC_s for the classical pattern s=312 (the paper shows it equals the map for 31 2 with '31' underlined), and let B be SC_s for s=3 12 with the letters 1 and 2 required to be adjacent ('12' underlined). Conjecture: {t in S_n : A(t) avoids 231} = {t in S_n : B(t) avoids 231} for all n, and A(t)=B(t) for every t in this set.",
+   "known": "The paper notes equal counts up to n=9 (OEIS A202062). Scout computation: the two sets and the two maps on them agree for all n<=10 (86245 permutations at n=10).",
+   "why": "Looks like a direct invariant argument. Follow both stacks until the first step at which they differ: there the A-stack contains a 312 whose last two letters are not adjacent in the stack, and one shows that both outputs then contain 231. The enumeration of the class is a separate, harder question and is not needed.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. Searches on the 312-machine and A202062 found no solution. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 7,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2406.12941",
+   "title": "Metered Parking Functions",
+   "url": "https://arxiv.org/abs/2406.12941",
+   "label": "Question 6.5",
+   "statement": "Definitions. n spots 1..n in a row, cars 1..m arrive one after another, car i prefers spot a_i. Each car stays while the next t cars arrive and then leaves (so when car i arrives, exactly the cars i-t,...,i-1 are still parked). Car i takes the first free spot >= a_i, and fails if there is none. a in [n]^m is a t-metered (m,n)-parking function if no car fails; MPF_{m,n}(t) is the set of these, mpf_{m,n}(t) its size. Car i is lucky if it parks in its preferred spot a_i. Question 6.5: Fix t >= 1, m >= 2 and 1 <= k <= m-1. Let a_k(n) = |{a in MPF_{m,n}(t) : exactly k cars are lucky}|. Prove or provide a counterexample to the claim that the sequence a_k(n), n >= m-1, is given by a polynomial in n of degree k.",
+   "known": "The paper observed it for t=1 and m=3,4,5, and proves formulas for k=1 and k=m. Scout computation: true for t=1,2,3 and all m<=6, tested on 9 or 10 consecutive values of n starting at n=m-1.",
+   "why": "Probably true. The weight of an outcome (p_1,...,p_m) is a product of lengths of occupied runs, which depends only on the relative positions of touching clusters. Grouping outcomes by cluster pattern gives polynomial counts for large n, and each lucky car contributes one free position. The real work is to show that polynomiality starts already at n=m-1. Try a transfer or deletion recursion in n, or a circular version of the street.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. The paper appeared in Integers 25 (2025), A73. Extracts of papers on lucky cars concern classical parking functions. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 6,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2406.12941",
+   "title": "Metered Parking Functions",
+   "url": "https://arxiv.org/abs/2406.12941",
+   "label": "Conjecture 2.10",
+   "statement": "Definitions. n spots 1..n in a row, cars 1..m arrive one after another, car i prefers spot a_i. Each car stays while the next t cars arrive and then leaves (so when car i arrives, exactly the cars i-t,...,i-1 are still parked). Car i takes the first free spot >= a_i, and fails if there is none. a in [n]^m is a t-metered (m,n)-parking function if no car fails; MPF_{m,n}(t) is the set of these, mpf_{m,n}(t) its size. Conjecture 2.10: If t1 < t2, then mpf_{m,n}(t2) <= mpf_{m,n}(t1).",
+   "known": "The sets are not nested, so inclusion fails. Equality holds for m-1 <= t1 when n >= m, and mpf_{m,n}(t)=0 for m>n, t>=n. The paper supports the conjecture by data tables. Scout computation: no violation for n<=7, m<=14, 1<=t<=min(m,n).",
+   "why": "Elementary, with explicit data. First attack: compare t and t+1 by an injection that changes preferences only when the car about to leave matters, or prove a stronger statement by induction on m with the current set of occupied spots as state (removing the oldest car never lowers the weighted number of continuations). If that fails, search larger m with small n through transfer matrices, comparing growth rates.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 4,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2407.04807",
+   "title": "On Polynomial Representations of Dual DP Color Functions",
+   "url": "https://arxiv.org/abs/2407.04807",
+   "label": "Question 4",
+   "statement": "Definitions. A full m-fold cover of K_n is a choice, for every pair i<j of vertices, of a permutation s_ij of an m-element colour set. A colouring of the cover is a map f from the n vertices to the colours with f(j) != s_ij(f(i)) for all i<j. The dual DP color function P*_DP(K_n,m) is the maximum number of colourings over all full m-fold covers. Question 4: Let P(2l) be the number of maps f from the n vertices of K_n to {-l,...,-1,1,...,l} with f(u) != -f(v) for all u != v. Is it the case that P*_DP(K_n,2l) = P(2l) for each l in N?",
+   "known": "Yes for n<=4 (paper). '>=' is clear, since these maps are the colourings of the cover with all s_ij equal to x -> -x. Scout computation, heuristic local search only: for (n,2l)=(5,2),(5,4) the best cover found equals P (2, 124); for (6,4),(7,4) nothing better than P was found (P=252, 508).",
+   "why": "For fixed n and large l it should come out of the same stability argument as Question 5. The case of all l needs a separate idea, e.g. induction on n by averaging over the colour of one vertex. A counterexample with n large compared with l is also possible; an exact search for l=2 and n=5,6 is feasible with symmetry reduction.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2410.01049",
+   "label": "Conjecture 6.4",
+   "title": "List strong and list normal edge-coloring of (sub)cubic graphs",
+   "url": "https://arxiv.org/abs/2410.01049",
+   "statement": "A strong edge-colouring of a graph gives different colours to any two edges that are adjacent or joined by an edge. chi'_s(G) is the least number of colours of such a colouring; chi'_{s,l}(G) is the least k such that for every assignment of lists of k colours to the edges there is a strong edge-colouring taking each edge's colour from its list. Conjecture 6.4: For every cubic graph G with chi'_s(G)=5 we have chi'_{s,l}(G) > 5.",
+   "known": "chi'_s(G)=5 holds exactly for the cubic graphs that cover the Petersen graph (Theorem 4.1, from earlier work). The paper proves the conclusion for an infinite family of such graphs, mentions the dodecahedron and GP(10,3) as examples, and shows that the list value of the Petersen graph is 7.",
+   "why": "One bad list assignment per cover suffices, and strong 5-edge-colourings are very rigid around short cycles. Start with small covers of the Petersen graph and a SAT solver to find bad lists that are {1,...,5} except on few edges, then look for a local pattern that lifts to every cover. Covers of large girth are the difficulty: colourings are not forced locally there, so a counting or entropy argument may be needed.",
+   "status_check": "Web searches (title, author, content together with proved/counterexample/2025/2026) found only the paper itself and unrelated or background papers, no follow-up on this statement; only search extracts were read. The paper says that M. Hasanvand obtained the infinite-family result independently; I did not open that work, and it should be checked for a stronger theorem. GitHub search was rate-limited for the whole run (every GitHub query of prior.py that I saw failed), and Zenodo, Palomar and the citation index are blocked here: NOT searched, must be redone. ",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "24 abstracts (the whole batch); 18 papers fetched, their conjecture and question passages read through text search, none read in full. Closest reading: 2410.17057, 2407.04807, 2406.12941, 2410.01049, 2409.14409. Dropped: 2408.09059 Conjecture 1.7, whose outerplanar half is reported proved in arXiv 2610.37497 (search extract only); 2409.14409 (disjoint Golomb rulers), where small-case and random tests of Conjectures 1 and 4 gave no counterexample and no proof idea is in sight. Not opened: arXiv pages, Zenodo, Palomar, citation index; GitHub search was rate-limited."
+}
