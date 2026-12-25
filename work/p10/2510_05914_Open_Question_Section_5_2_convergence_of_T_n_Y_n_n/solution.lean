@@ -958,9 +958,10 @@ lemma pastSigma_le {P : Measure Ω} {α β γ : ℝ} {X : ℤ → ℤ → Ω →
     (hX : IsForestFire P α β γ X) (n : ℕ) : pastSigma X n ≤ (inferInstance : MeasurableSpace Ω) :=
   iSup_le fun j => iSup_le fun k => iSup_le fun _ => (hX.measurable j k).comap_le
 
-lemma lev_step {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : ℤ → ℤ → Ω → Bool}
+lemma cond_ker {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : ℤ → ℤ → Ω → Bool}
     (hX : IsForestFire P α β γ X) (n : ℕ) (e : Fin (n + 2) → Bool) :
-    P.real (lev X (n + 1) ⁻¹' {e}) = ∑ v, P.real (lev X n ⁻¹' {v}) * ker α β γ v e := by
+    P[Set.indicator (lev X (n + 1) ⁻¹' {e}) (fun _ => (1 : ℝ)) | pastSigma X n]
+      =ᵐ[P] fun ω => ker α β γ (lev X n ω) e := by
   have h := hX.condLaw n (fun j => ext e j)
   have hset : {ω | ∀ j ∈ Finset.range (n + 2), X j (n + 1 - j) ω = ext e j}
       = lev X (n + 1) ⁻¹' {e} := by
@@ -980,6 +981,18 @@ lemma lev_step {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : �
       rw [dite_eq_left (by push_cast; omega)]
       simp
   rw [hset] at h
+  refine h.trans (Eventually.of_forall fun ω => ?_)
+  simp only [ker, ext_lev hX]
+  rw [← Fin.prod_univ_eq_prod_range (fun j : ℕ => statusProb α β γ
+      (X ((j : ℤ) - 1) (n + 1 - j) ω) (X j (n - j) ω) (ext e j)) (n + 2)]
+  refine Finset.prod_congr rfl fun j _ => ?_
+  rw [show (n : ℤ) - ((j : ℕ) - 1) = n + 1 - (j : ℕ) by ring]
+  rw [ext_fin]
+
+lemma lev_step {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : ℤ → ℤ → Ω → Bool}
+    (hX : IsForestFire P α β γ X) (n : ℕ) (e : Fin (n + 2) → Bool) :
+    P.real (lev X (n + 1) ⁻¹' {e}) = ∑ v, P.real (lev X n ⁻¹' {v}) * ker α β γ v e := by
+  have h := cond_ker hX n e
   have hm : MeasurableSet (lev X (n + 1) ⁻¹' {e}) :=
     measurable_lev hX (n + 1) (MeasurableSet.singleton e)
   calc P.real (lev X (n + 1) ⁻¹' {e})
@@ -987,13 +1000,6 @@ lemma lev_step {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : �
         rw [integral_indicator_const _ hm]; simp
     _ = ∫ ω, ker α β γ (lev X n ω) e ∂P := by
         rw [← integral_condExp (pastSigma_le hX n), integral_congr_ae h]
-        refine integral_congr_ae (Eventually.of_forall fun ω => ?_)
-        simp only [ker, ext_lev hX]
-        rw [← Fin.prod_univ_eq_prod_range (fun j : ℕ => statusProb α β γ
-          (X ((j : ℤ) - 1) (n + 1 - j) ω) (X j (n - j) ω) (ext e j)) (n + 2)]
-        refine Finset.prod_congr rfl fun j _ => ?_
-        rw [show (n : ℤ) - ((j : ℕ) - 1) = n + 1 - (j : ℕ) by ring]
-        rw [ext_fin]
     _ = ∑ v, P.real (lev X n ⁻¹' {v}) * ker α β γ v e := by
         have := integral_map (μ := P) (measurable_lev hX n).aemeasurable
           (f := fun v => ker α β γ v e) (measurable_of_countable _).aestronglyMeasurable
@@ -1014,7 +1020,7 @@ noncomputable def mrk (α β γ : ℝ) : Measure Mk :=
 lemma mrk_prob {α β γ : ℝ} (h1 : α ≤ γ) (h2 : β ≤ γ) (h3 : γ ≤ 1) (h4 : γ ≤ α + β) :
     IsProbabilityMeasure (mrk α β γ) := by
   constructor
-  simp only [mrk, Measure.add_apply, Measure.smul_apply, measure_univ, smul_eq_mul, mul_one]
+  simp only [mrk, add_apply, smul_apply, measure_univ, smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_add (by linarith) (by linarith), ← ENNReal.ofReal_add (by linarith)
     (by linarith), ← ENNReal.ofReal_add (by linarith) (by linarith)]
   rw [← ENNReal.ofReal_one]; congr 1; ring
@@ -1042,12 +1048,12 @@ lemma mrk_status {α β γ : ℝ} (h1 : α ≤ γ) (h2 : β ≤ γ) (h3 : γ ≤
       intro r p hr
       rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hr, Measure.dirac_apply' _ hm]
       by_cases h : rul p l d = e <;> simp [Set.indicator, h]
-    simp only [measureReal_def, mrk, Measure.add_apply, Measure.smul_apply, smul_eq_mul]
+    simp only [measureReal_def, mrk, add_apply, smul_apply, smul_eq_mul]
     rw [ENNReal.toReal_add (ENNReal.add_ne_top.2 ⟨ENNReal.add_ne_top.2 ⟨ht _ _, ht _ _⟩, ht _ _⟩)
       (ht _ _), ENNReal.toReal_add (ENNReal.add_ne_top.2 ⟨ht _ _, ht _ _⟩) (ht _ _),
       ENNReal.toReal_add (ht _ _) (ht _ _), hd _ _ a1, hd _ _ a2, hd _ _ a3, hd _ _ a4]
   rw [key]
-  cases l <;> cases d <;> cases e <;> simp [rul, statusProb, burnProb] <;> ring
+  cases l <;> cases d <;> cases e <;> simp [rul, statusProb, burnProb]
 
 open Classical in
 /-- The `n`-th level of the graphical model as a finite vector. -/
@@ -1082,15 +1088,13 @@ lemma glev_succ (n : ℕ) (w : ℕ × ℤ → Mk) (j : Fin (n + 2)) :
   rw [Bool.eq_iff_iff]
   simp only [glev, decide_eq_true_eq, prc_succ, rul, Bool.or_eq_true, Bool.and_eq_true]
   rw [← glev_ext, ← glev_ext]
-  rfl
 
 lemma num_eq (n : ℕ) (w : ℕ × ℤ → Mk) : num n w = cnt (glev n w) := by
   classical
   unfold num cnt
   rw [Finset.card_filter, ← Fin.sum_univ_eq_sum_range
     (fun x : ℕ => if (x : ℤ) ∈ prc {0} n w then 1 else 0) (n + 1)]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp [glev]
+  exact Finset.sum_congr rfl fun j _ => by simp [glev]
 
 lemma glev_step {α β γ : ℝ} (h1 : α ≤ γ) (h2 : β ≤ γ) (h3 : γ ≤ 1) (h4 : γ ≤ α + β)
     (n : ℕ) (e : Fin (n + 2) → Bool) :
@@ -1125,8 +1129,8 @@ lemma glev_step {α β γ : ℝ} (h1 : α ≤ γ) (h2 : β ≤ γ) (h3 : γ ≤ 
       (glev n ⁻¹' {v} ∩ C v) := by
     ext w
     simp only [Set.mem_preimage, Set.mem_singleton_iff, Finset.mem_univ, Set.iUnion_true,
-      Set.mem_iUnion, Set.mem_inter_iff, exists_eq_left', C, B, Set.mem_ofPred_eq, funext_iff,
-      glev_succ, ext_fin]
+      Set.mem_iUnion, Set.mem_inter_iff, exists_eq_left', C, B, Set.mem_ofPred_eq, ext_fin]
+    simp only [funext_iff (f := glev (n + 1) w), glev_succ]
   have hGm : ∀ v, MeasurableSet[sg {i | i.1 < n}] (glev n ⁻¹' {v}) :=
     fun v => glev_meas n (MeasurableSet.singleton v)
   rw [hset, measureReal_biUnion_finset]
@@ -1195,7 +1199,7 @@ lemma burnt_meas {P : Measure Ω} {α β γ : ℝ} {X : ℤ → ℤ → Ω → B
     (hX : IsForestFire P α β γ X) (n : ℕ) : Measurable (burntCount X n) := by
   have : burntCount X n = fun ω => cnt (lev X n ω) := funext (burnt_eq X n)
   rw [this]
-  exact (measurable_of_countable _).comp (measurable_lev hX n)
+  exact (measurable_of_countable (cnt (n := n + 1))).comp (measurable_lev hX n)
 
 /-- Once the fire is extinct it stays extinct, almost surely. -/
 lemma absorb {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : ℤ → ℤ → Ω → Bool}
@@ -1215,16 +1219,43 @@ lemma absorb {P : Measure Ω} [IsProbabilityMeasure P] {α β γ : ℝ} {X : ℤ
       refine Measurable.of_comap_le ?_
       exact le_iSup_of_le (j : ℕ) (le_iSup_of_le (n - (j : ℕ)) (le_iSup_of_le (by omega) le_rfl))
     exact hV (MeasurableSet.singleton _)
-  have hj : ∀ k ∈ Finset.range (n + 2), ∀ᵐ ω ∂P, lev X n ω = (fun _ => false) →
-      X k (n + 1 - k) ω = false := by
-    intro k hk
-    sorry
-  have hj' := (Finset.eventually_all (Finset.range (n + 2))).2 hj
-  filter_upwards [hj'] with ω hω h0
+  have hj : ∀ e : Fin (n + 2) → Bool, ∀ᵐ ω ∂P, e ≠ (fun _ => false) →
+      lev X n ω = (fun _ => false) → lev X (n + 1) ω ≠ e := by
+    intro e
+    by_cases he : e = fun _ => false
+    · exact Eventually.of_forall fun ω h => absurd he h
+    have hk : ker α β γ (fun _ : Fin (n + 1) => false) e = 0 := by
+      have : ∃ j, e j = true := by
+        by_contra hc
+        push Not at hc
+        exact he (funext fun j => by simpa using hc j)
+      obtain ⟨j, hj⟩ := this
+      have hx : ∀ x, ext (fun _ : Fin (n + 1) => false) x = false := by
+        intro x; unfold ext; split_ifs <;> rfl
+      refine Finset.prod_eq_zero (Finset.mem_univ j) ?_
+      rw [hx, hx, hj]; simp [statusProb, burnProb]
+    have hS : MeasurableSet (lev X (n + 1) ⁻¹' {e}) :=
+      measurable_lev hX (n + 1) (MeasurableSet.singleton e)
+    have h1 := setIntegral_condExp (μ := P) (pastSigma_le hX n)
+      (f := Set.indicator (lev X (n + 1) ⁻¹' {e}) (fun _ => (1 : ℝ)))
+      ((integrable_const 1).indicator hS) hA
+    have hA' := pastSigma_le hX n _ hA
+    have h2 : ∫ ω in lev X n ⁻¹' {fun _ => false},
+        (P[Set.indicator (lev X (n + 1) ⁻¹' {e}) (fun _ => (1 : ℝ)) | pastSigma X n]) ω ∂P = 0 := by
+      rw [setIntegral_congr_ae (g := fun _ => (0 : ℝ)) hA']
+      · simp
+      · filter_upwards [cond_ker hX n e] with ω hω hmem
+        have hmem' : lev X n ω = fun _ => false := hmem
+        rw [hω, hmem', hk]
+    rw [h2, integral_indicator_const _ hS, smul_eq_mul, mul_one, measureReal_restrict_apply hS]
+      at h1
+    have h3 := (measureReal_eq_zero_iff).1 h1.symm
+    filter_upwards [measure_eq_zero_iff_ae_notMem.1 h3] with ω hω _ h0 h4
+    exact hω ⟨h4, h0⟩
+  filter_upwards [ae_all_iff.2 hj] with ω hω h0
   rw [hz] at h0 ⊢
-  funext j
-  have := hω j (Finset.mem_range.2 j.2) h0
-  simp only [lev]; push_cast; exact this
+  by_contra hc
+  exact hω _ hc h0 rfl
 
 /-- The main theorem in its strong form: `T_n = Y_n / n` converges in probability, and the limit is
 a constant `c` on the event that the fire survives for ever and `0` on extinction. -/

@@ -216,11 +216,11 @@ theorem all_cyc (o : Bool) (u v w : LocCell) (hu : ori u = o) (hv : ori v = o) (
     have e : (cyc p q w)⁻¹ = cyc p w q := by
       unfold cyc
       rw [mul_inv_rev, Equiv.swap_inv, Equiv.swap_inv]
-      ext x
+      refine Equiv.ext fun x => ?_
       by_cases x1 : x = p
-      · subst x1; simp [Equiv.swap_apply_of_ne_of_ne a2.symm h01, Equiv.swap_apply_of_ne_of_ne h01 a2.symm]
+      · subst x1; simp [Equiv.swap_apply_of_ne_of_ne a2.symm h01]
       · by_cases x2 : x = q
-        · subst x2; simp [Equiv.swap_apply_of_ne_of_ne h01.symm a4.symm]
+        · subst x2; simp [Equiv.swap_apply_of_ne_of_ne h01 a2.symm]
         · by_cases x3 : x = w
           · subst x3; simp [Equiv.swap_apply_of_ne_of_ne h01.symm a4.symm, Equiv.swap_apply_of_ne_of_ne a2 a4]
           · simp [Equiv.swap_apply_of_ne_of_ne, x1, x2, x3]
@@ -233,7 +233,7 @@ theorem all_cyc (o : Bool) (u v w : LocCell) (hu : ori u = o) (hv : ori v = o) (
     · subst a3
       -- `(w p q)` is a rotation of `(p q w)`
       have : cyc w p v = cyc p v w := by
-        ext x
+        refine Equiv.ext fun x => ?_
         by_cases x1 : x = p
         · subst x1; rw [cyc_two a5.symm h01, cyc_one h01 a2.symm]
         · by_cases x2 : x = v
@@ -246,7 +246,7 @@ theorem all_cyc (o : Bool) (u v w : LocCell) (hu : ori u = o) (hv : ori v = o) (
       · subst a4
         have : cyc w p v = (cyc p w v)⁻¹ := by
           rw [eq_inv_iff_mul_eq_one]
-          ext x
+          refine Equiv.ext fun x => ?_
           rw [Equiv.Perm.mul_apply, Equiv.Perm.one_apply]
           by_cases x1 : x = p
           · subst x1; rw [cyc_one h01 a1.symm, cyc_one a2 a5.symm]
@@ -259,7 +259,7 @@ theorem all_cyc (o : Bool) (u v w : LocCell) (hu : ori u = o) (hv : ori v = o) (
       · exact s1 v w hv hw a1 a2 a3 a4 a5
   have rot : ∀ a b c : LocCell, a ≠ b → a ≠ c → b ≠ c → cyc a b c = cyc b c a := by
     intro a b c n1 n2 n3
-    ext x
+    refine Equiv.ext fun x => ?_
     by_cases x1 : x = a
     · subst x1; rw [cyc_one n1 n2, cyc_three]
     · by_cases x2 : x = b
