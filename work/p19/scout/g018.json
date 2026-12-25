@@ -1,0 +1,31 @@
+{
+ "read": "15 abstracts read; 9 papers opened (2306.09564, 2307.07495, 2308.09031, 2310.07977, 2310.20132, 2311.14842, 2312.01819, 2312.01874, plus follow-up 2605.04300). The batch is mostly cs.IT/cs.GT surveys and RIS hardware papers; only 2312.01874 has an elementary, precise, apparently open statement.",
+ "candidates": [
+  {
+   "source_id": "2312.01874",
+   "label": "Conjecture in Remark 2 (Section 4.3), on q_n",
+   "title": "Fair Division via Quantile Shares",
+   "url": "https://arxiv.org/abs/2312.01874",
+   "statement": "For integers n >= 2 and t >= 1 let Y_{n,t} ~ Binomial(tn-1, 1/n). Let q_n = inf_{t in N, t>=1} P[Y_{n,t} < t] = inf_t sum_{k=0}^{t-1} C(tn-1,k) (1/n)^k (1-1/n)^{tn-1-k}. Conjecture: q_n = (1-1/n)^{n-1} for every n >= 2, i.e. the infimum is attained at t = 1. Equivalently: for all n >= 2 and t >= 1, P[Bin(tn-1,1/n) <= t-1] >= (1-1/n)^{n-1}.",
+   "known": "For n = 2 the value is exactly 1/2 for every t, so the inequality holds with equality. The authors prove only q_n >= 1/e - 1/(2 sqrt(n(n-1))) (Proposition 6, via Teicher's Poisson bound). If the conjecture holds, (1-1/n)^{n-1} is the exact critical quantile for matroid-rank valuations for every n, because the bound is tight via uniform matroids of rank t on tn-1 goods. My own floating-point check found the inequality true for 3 <= n <= 8 and t <= 29, with the values apparently increasing in t towards 1/2.",
+   "why": "This is a one-line inequality about binomial tails. A natural route is to prove that a_t = P[Bin(tn-1,1/n) <= t-1] is nondecreasing in t. One could write a_{t+1} - a_t through the standard identity linking the binomial CDF to the incomplete beta function: P[Bin(N,p) <= k] = (N-k) C(N,k) * integral_p^1 x^k (1-x)^{N-k-1} dx. Alternatively, couple Bin((t+1)n-1) = Bin(tn-1) + Bin(n) and compare the boundary terms. Another option is the Camp-Paulson / Greenberg-Mohri style arguments used to show P[Bin <= mean] > 1/4. My quick check showed that the Poisson comparison goes the wrong way here (the binomial value lies below the Poisson(t-1/n) value), so a direct Anderson-Samuels reduction does not work. For large t, a CLT bound gives values near 1/2, and the target (1-1/n)^{n-1} is at most 1/2, so only finitely many t per n need an exact check plus uniformity in n. A team could plausibly settle it in a day. Lean: the statement uses only Finset sums and Nat.choose. A full proof needs real analysis, which is moderate.",
+   "status_check": "prior.py --arxiv 2312.01874 with three phrasings: the trackers returned nothing; the GitHub searches hit the rate limit, so they were NOT searched; Zenodo, Palomar and the citations service are blocked here. I ran 5 WebSearch queries: on quantile shares with (1-1/n)^{n-1}, on Bin(kn-1,1/n) monotonicity, on the Hart-Weiss binomial monotonicity paper, and on Alm's binomial monotonicity report. None states this inequality. I opened the 2026 follow-up arXiv 2605.04300 (Thinned Quantile Shares are Universally Feasible) and grepped it; it does not address q_n. I could not open the journal version (holzman.net.technion.ac.il quantile_shares_journal.pdf) or Alm's report, so either might contain a proof.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2312.01874",
+   "label": "Conjecture in Section 5.1 (critical threshold (1-1/n)^{n-1}); combinatorial form from Section 5.1.1 / Proposition 1",
+   "title": "Fair Division via Quantile Shares",
+   "url": "https://arxiv.org/abs/2312.01874",
+   "statement": "Let n >= 2 and m >= 1. An allocation is a map S: [m] -> [n] (good j goes to agent S(j)); there are n^m of them. Each agent i has a monotone 0/1 valuation u_i: 2^[m] -> {0,1} (A subset of B implies u_i(A) <= u_i(B)). Suppose that, for every agent i, the number of allocations S with u_i(S^{-1}(i)) = 0 is at most n^{m-n+1} (n-1)^{n-1} - 1. Conjecture: then some allocation S has u_i(S^{-1}(i)) = 1 for all i. (Equivalently, the (1-1/n)^{n-1}-quantile share is universally feasible for n agents with monotone valuations. The authors state they 'tend to conjecture' this, and more ambitiously so than the 1/e threshold as n -> infinity.)",
+   "known": "This is sharp: the bound + 1 fails (Proposition 3). Proved for n = 2 (Corollary 1) and for n = 3, 2 <= m <= 6 by hand (Proposition 8). Checked by Gurobi integer programming for n = 3, m <= 9 and for n = 4, 5, m <= 8 (Proposition 9). Even the weaker 1/e version is known only conditionally, from the rainbow Erdos matching conjecture (2605.04300, Theorem 1.7).",
+   "why": "A computer could look for a counterexample at n = 3, m = 10-12, or n = 4, m = 9, using SAT/IP with symmetry breaking. A proof in general would be a major result, since it implies a strong form of the main open question, so only a counterexample is realistic within a day.",
+   "status_check": "Same searches as for the first candidate. The 2026 paper 2605.04300 proves a 'thinned' variant unconditionally and the 1/e version conditionally on the rainbow EMC; it does not settle this statement. GitHub searches hit the rate limit (not searched); Zenodo and Palomar are blocked.",
+   "tractability": 1,
+   "interest": 6,
+   "lean_difficulty": 4
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "read": "11 abstracts read; 7 batch papers opened (2412.17459, 2409.07601, 2406.02982, 2409.19907, 2410.23097, 2412.13974, 2412.10880), plus 3 related papers (2104.08008 BCLP, 2105.03702 Bartoli-Timpanella, 2603.15146 Bartoli-Stanica). Most of the batch is either already solved (Stanton's conjecture, Merca's conjectures, Ono's question) or needs heavy theory (Iwasawa, Malle, mirror-map integrality, Kim's g-values). Open Problem 7.3 of 2410.23097 is in effect already answered: by Remark 3 of 2104.08008, C_u is never a permutation when 3 does not divide m (every u is then a 7th power), and the cases m = 9, 15, 21 were checked by computer there. Sources I could not open: arxiv.org, zenodo, Semantic Scholar and the Palomar registry (blocked). GitHub search was partly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2410.23097",
+      "label": "Open Problem 7.1 (repeated as Problem 2 in arXiv:2603.15146)",
+      "title": "Non-permutation phenomena in trivariate families over F_{2^m} and resolution of a conjecture",
+      "url": "https://arxiv.org/abs/2410.23097",
+      "statement": "Let m be odd, q = 2^i with 1 <= i < m and gcd(i,m) = 1, and a2, a3 in F_{2^m}. Let G(x,y,z) = (x^{q+1} + a2*y*z^q, x^q*z + y^{q+1}, a3*x*y^q + z^{q+1}), a map from F_{2^m}^3 to itself (this is the 'Type I' case a1 = a4 = 0 of the normalized family). For m = 3 exactly 13 pairs (a2,a3) make G a permutation: (0,0) and 12 pairs with a2, a3 not in {0,1}. Open problem: do any of the nontrivial Type I permutations extend to infinite families, i.e. are there infinitely many odd m with some (a2,a3) != (0,0) for which G is a permutation of F_{2^m}^3? The natural conjectured negative form: for every odd m >= 5, G is a permutation only if a2 = a3 = 0. Sub-question in 2603.15146: are any of the m = 3 Type I permutations APN?",
+      "known": "m = 3 was classified by exhaustive search in the paper (13 Type I and 7 Type II permutations, for q = 2 and q = 4). The authors say their Lang-Weil method does not apply to Type I, because a1 = a4 = 0. My own quick checks: (i) I reproduced the 13 Type I permutations for m = 3. (ii) All 12 nontrivial ones are APN (differential uniformity 2) for both q = 2 and q = 4, which answers the APN sub-question of 2603.15146 Problem 2 at once; the trivial (0,0) map has uniformity 128. (iii) For m = 5 and all i in {1,2,3,4}, a full search over all 1024 pairs (a2,a3) found only the trivial permutation (0,0).",
+      "why": "Elementary and fully explicit. The APN sub-question is now a finite certificate on F_8^3, which can be checked in Lean by decide or native_decide over GF(8). For the main question, the evidence (m = 5 has none) points to a negative answer. An attack: find, for each (a2,a3) != (0,0), a nontrivial solution of D_{(alpha,beta,gamma)}G = 0. This is F_2-linear in (x,y,z) once alpha, beta, gamma are fixed. Then either use a Lang-Weil bound on a surface defined over the two-parameter base, or find explicit families of (alpha,beta,gamma) depending on (a2,a3). The small m would then be closed by computer (m = 7 needs 2^14 pairs, each quick to rule out with random differentials). A full proof for every m is hard, because the parameter space grows like 2^{2m}.",
+      "status_check": "prior.py on arXiv 2410.23097 and on phrasings of the problem: no hits (some GitHub queries were rate-limited; Zenodo and Palomar were blocked). Web search found the follow-up arXiv:2603.15146 (Bartoli-Stanica, March 2026). It restates the Type I question as still open and does not settle it. I found no later work.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 6
+    }
+  ]
+}
