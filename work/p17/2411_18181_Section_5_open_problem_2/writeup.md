@@ -18,7 +18,7 @@ A *definability space* is a set of relations on Z (all finite arities) closed un
 
 Remarks.
 
-- The printed formula for S in the paper has no brackets. We use the usual separation relation, (B(a,b,c) ∨ B(a,d,c)) ∧ (B(b,a,d) ∨ B(b,c,d)): the pair a,c separates the pair b,d.
+- S is the relation printed in Section 1 of the paper, (B(a,b,c) ∨ B(a,d,c)) ∧ (B(b,a,d) ∨ B(b,c,d)): the pair a,c separates the pair b,d.
 - The paper's main theorem (the six spaces from A up to <) is not assumed; it is reproved. Neither the classification of the reducts of (Q,<) nor Svenonius' theorem is used.
 - That the seven spaces are pairwise different is a claim of the paper. It is not needed for the theorem and is not in the Lean file.
 
