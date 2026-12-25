@@ -1,0 +1,14 @@
+{
+ "statement": "Remark 2.11, item 2 (listed as an open problem): for a finite Borel measure mu on (0,infinity) and fixed l'>0, E_mu[T_MRCA(0,delta_l+delta_l')] is monotone in l in (0,infinity).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False for every nonzero finite mu with K=int(1/l)dmu<infinity and every l'>0: there are l0<l1<l2 with E(l1)<E(l0) and E(l1)<E(l2). Let A and u(l) be the expected times from two active blocks and from one active block plus one dormant block with label l. The first-step equations give E(l)=(1+l u(l')+l' u(l))/(l+l') and u(l)(1+h(l))=(1/l)(1+h(l))+A+int u(m)/(l+m) dmu, with h(l)=int dmu(m)/(l+m)<=K. A minimum principle gives u>=A; inserting this twice gives u(l)>A+1/l strictly; also u(l)->A as l->infinity. So E(l)-u(l')=(1+l'u(l)-l'u(l'))/(l+l') is negative for large l and tends to 0, while E(l)->infinity as l->0. Example mu=delta_1, l'=1: E(1)=6, E(10)=5.475, E(100)=5.4953, limit 5.5. For mu=0 E is strictly decreasing; for K=infinity it is identically infinite (these two cases are in the write-up only). Lean: process built from the jump rates; the general result (dips, not_monotone) and the refutation with mu=delta_1, l'=1 are accepted.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2402_14149_Remark_2_11_item_2_c948761f",
+ "lean_path": "work/p21/2402_14149_Remark_2_11_item_2/solution.lean",
+ "writeup_path": "work/p21/2402_14149_Remark_2_11_item_2/writeup.md",
+ "next_step": "Optional: show that E has exactly one turning point (seen on a grid for 60 random measures). Zenodo, the Palomar registry and citation lists could not be searched.",
+ "references": ["L. Jiao, Properties of the continuum seed-bank coalescent, arXiv:2402.14149v1, Remark 2.11, item 2"]
+}
