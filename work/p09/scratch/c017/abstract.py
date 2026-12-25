@@ -1,6 +1,7 @@
 # (A) J doubly stochastic, u centred: (|Ju|_p/|u|_p)^q <= c^2 ?  c = norm of J on centred vectors, q = p/(p-1)
 # (B) A,B doubly stochastic, AA^T+BB^T <= I on centred vectors, s=Au=Bv centred: (|s|/|u|)^q+(|s|/|v|)^q <= 1 ?
 import numpy as np, itertools, sys
+NS=(3,4)
 from scipy.optimize import minimize
 rng=np.random.default_rng(1)
 def setup(n):
@@ -24,7 +25,7 @@ def fB(x,n,p,P):
     if abs(A@u-s).max()+abs(B@v-s).max()>1e-7*abs(s).max(): return 5.
     return -np.logaddexp(q*np.log(N(s,p)/N(u,p)),q*np.log(N(s,p)/N(v,p)))
 for name,f,k in (('A',fA,1),('B',fB,2)):
-    for n in (3,4):
+    for n in NS:
         P=setup(n)
         for p in (1.05,1.3,1.6,1.9):
             b=(9,None)
