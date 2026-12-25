@@ -1,0 +1,21 @@
+{
+  "problems": [
+    {
+      "file": "Wikipedia/DiscreteLogarithm.lean",
+      "target": "PolyTime.isPolyTime_discreteLogDecision",
+      "verdict": "no_progress",
+      "tractability": 0,
+      "confidence": 0.97,
+      "summary": "IsPolyTime discreteLogDecision asks whether the threshold decision version of the discrete logarithm problem modulo a prime is in deterministic polynomial time. I verified the formalization is faithful: BitstringEncoding ℕ is Computability.encodeNat (little-endian binary) and the Prod instance concatenates delimited blocks, so the input length of (g,h,p,k) is Theta(log g + log h + log p + log k) — no unary-encoding loophole. The guard (p prime, 0<g<p, 0<h<p) makes it a total problem, false off the promise domain; h=1 is always true via x=0 since 1 % p = 1 for p>=2, which is mathematically correct; g need not generate. The bounded form 'exists x <= k' is polynomial-time equivalent to computing the discrete log (binary search on k costs O(log p) queries), so the statement is exactly 'DLP mod p is in P'. Proving it would require a classical polynomial-time DLP algorithm; disproving it would require a superpolynomial deterministic lower bound for a problem in NP and coNP, separating P from NP ∩ coNP. No formalization flaw, no partial progress possible for an all-or-nothing Nonempty-of-Turing-machine statement. Prior art: cloud/prior.py found no trackers (its GitHub leg was rate-limited; Zenodo and the Palomar registry are blocked here); web search extracts show only subexponential 2026 claims (an IACR ePrint with expected time 2^{O(b/(log b)^{1/4})} for ECDLP, and a disputed L[1/2] ECDLP preprint), none of which would give IsPolyTime; the file is unchanged in main since commit #4416 and still tagged research open. PR 5423 was fetched and diffed: it does NOT settle this statement — it adds an independent, also-open formalization 'discreteLogarithm_polytime : answer(sorry) ↔ HasPolyTimeSolver DiscreteLogarithmPromise DiscreteLogarithmOutput' (the search/promise version), with supporting definitions, uniqueness lemmas and decide-checked examples, but no proof in either direction.",
+      "lean_status": "none",
+      "next_step": "Do not spend further swarm effort on this statement. If anything, the only useful Lean-side work is infrastructure shared with the parallel PR 5423 formalization (a polynomial-time equivalence between the threshold decision version here and the search version HasPolyTimeSolver DiscreteLogarithmPromise DiscreteLogarithmOutput), which would be a genuine lemma but not progress on the open question.",
+      "references": [
+        "https://github.com/google-deepmind/formal-conjectures/pull/5423 (henrykmichalewski, open, adds a parallel OPEN formalization discreteLogarithm_polytime; does not settle this statement)",
+        "https://en.wikipedia.org/wiki/Discrete_logarithm",
+        "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+        "https://eprint.iacr.org/2026/3187 (search extract only: subexponential ECDLP, not polynomial)"
+      ],
+      "writeup_path": "/home/user/open-math-swarm/work/q04/triage/no_progress/Wikipedia_DiscreteLogarithm.md"
+    }
+  ]
+}
