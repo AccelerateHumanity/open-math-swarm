@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_14_at_the_very_8da5176a",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 14 at the very least"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a (35s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean:171:43: Variable name `w` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _w\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean:638:12: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead\n\nNote: The updated constant has a different type:\n  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)\ninstead of\n  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean:654:23: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead\n\nNote: The updated constant has a different type:\n  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)\ninstead of\n  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean:658:20: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead\n\nNote: The updated constant has a different type:\n  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]\n    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],\n    CompactSpace (Convexity.StdSimplex R M)\ninstead of\n  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]\n    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],\n    IsCompact (stdSimplex 𝕜 ι)\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_14_at_the_very_8da5176a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt n.cast (Swarm.maxCtrDist n)\",\"Swarm.maxCtrDist : Nat → ENNReal := fun n =>\\n  CompleteLattice.toCompletePartialOrder.sSup\\n    {\\n      Mem := fun d =>\\n        Exists fun C =>\\n          Exists fun M =>\\n            And (Swarm.IsBody C) (And (Swarm.IsBody M) (And (Swarm.CentrallySymmetric M) (Eq d (Swarm.ctrDist C M)))) }\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.IsBody : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)\",\"Swarm.CentrallySymmetric : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} M => Exists fun z => Swarm.IsCenter z M\",\"Swarm.IsCenter : {n : Nat} → Swarm.E n → Set (Swarm.E n) → Prop := fun {n} z M =>\\n  ∀ (x : Swarm.E n), Set.instMembership.mem M x → Set.instMembership.mem M (instHSub.hSub (instHSMul.hSMul 2 z) x)\",\"Swarm.IsCenter._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.ctrDist : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → ENNReal := fun {n} C M =>\\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\\n    { Mem := fun d => Exists fun lam => And (Swarm.Admissible C M lam) (Eq d (ENNReal.ofReal lam)) }\",\"Swarm.Admissible : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real → Prop := fun {n} C M lam =>\\n  And (Real.instLT.lt 0 lam)\\n    (Exists fun a =>\\n      Exists fun z =>\\n        And (Swarm.IsCenter z M)\\n          (And (Set.instLE.le M (Set.image (EquivLike.toFunLike.coe a) C))\\n            (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\\n              (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety z lam)) M))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 3 n → ENNReal.instPartialOrder.lt n.cast (Swarm.maxCtrDist n)",
+   "Swarm.maxCtrDist : Nat → ENNReal := fun n =>\n  CompleteLattice.toCompletePartialOrder.sSup\n    {\n      Mem := fun d =>\n        Exists fun C =>\n          Exists fun M =>\n            And (Swarm.IsBody C) (And (Swarm.IsBody M) (And (Swarm.CentrallySymmetric M) (Eq d (Swarm.ctrDist C M)))) }",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.IsBody : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)",
+   "Swarm.CentrallySymmetric : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} M => Exists fun z => Swarm.IsCenter z M",
+   "Swarm.IsCenter : {n : Nat} → Swarm.E n → Set (Swarm.E n) → Prop := fun {n} z M =>\n  ∀ (x : Swarm.E n), Set.instMembership.mem M x → Set.instMembership.mem M (instHSub.hSub (instHSMul.hSMul 2 z) x)",
+   "Swarm.IsCenter._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.ctrDist : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → ENNReal := fun {n} C M =>\n  ConditionallyCompleteLattice.toConditionallyCompletePartialOrder.toConditionallyCompletePartialOrderInf.sInf\n    { Mem := fun d => Exists fun lam => And (Swarm.Admissible C M lam) (Eq d (ENNReal.ofReal lam)) }",
+   "Swarm.Admissible : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real → Prop := fun {n} C M lam =>\n  And (Real.instLT.lt 0 lam)\n    (Exists fun a =>\n      Exists fun z =>\n        And (Swarm.IsCenter z M)\n          (And (Set.instLE.le M (Set.image (EquivLike.toFunLike.coe a) C))\n            (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\n              (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety z lam)) M))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

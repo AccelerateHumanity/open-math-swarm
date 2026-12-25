@@ -18,9 +18,15 @@ for (N,m,sg,p) in [(6,2,-.5,7),(3,2,-1,5),(7,1.5,-.5,4)]:
     tt=np.r_[H.t,np.log(Xi)+np.linspace(0,8,400)]
     h=np.r_[H.y[0],1+K*np.exp(-th*tt[len(H.t):])]; h1=np.r_[H.y[1],-th*K*np.exp(-th*tt[len(H.t):])]
     h2=np.r_[[rhs(t,v)[1] for t,v in zip(H.t,H.y.T)],th*th*K*np.exp(-th*tt[len(H.t):])]
+    print('  max|h|=%.3g Xi=%.3g x1=%.3g c0=%.3g K=%.3g'%(np.abs(h).max(),Xi,x1,c0,K))
     eps=min(nu,.4)/np.abs(h).max()
+    # residual = Lh + nonlinear remainder; Lh = -1 on the ODE part, explicit formula on x>=Xi
+    n=len(H.t); Lh=np.r_[-np.ones(n),(h2+(d+c0*np.exp(th*tt))*h1+(q-1)*k*h)[n:]]
     while True:
-        J=1+eps*h; ex=h2+d*h1+((J**q-J)*k)/eps+c0*np.exp(th*tt)*h1*J**(1/m-1)
-        if ex.max()<0: break
+        z=eps*h; small=np.abs(z)<1e-5
+        with np.errstate(all='ignore'):
+            r1=np.where(small,q*(q-1)/2*eps*h*h,((1+z)**q-(1+z))/eps-(q-1)*h)
+        ex=Lh+k*r1+c0*np.exp(th*tt)*h1*np.expm1((1/m-1)*np.log1p(z))
+        if ex.max()<-.1: break
         eps/=2
-    print((N,m,sg,p),"d=%.2f top y/Y=%.4f mu=%.3g x1=%.3g x2=%.3g eps=%.3g max residual=%.3f tail/A-1=%.3g"%(d,top,mu,x1,x2,eps,ex.max(),(1+eps)**(1/m)-1))
+    print((N,m,sg,p),"d=%.2f top y/Y=%.4f mu=%.3g x1=%.3g x2=%.3g eps=%.3g max residual=%.3f tail/A-1=%.3g"%(d,top,mu,x1,x2,eps,ex.max(),eps/m))

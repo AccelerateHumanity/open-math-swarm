@@ -1,0 +1,16 @@
+{
+ "statement": "arXiv:2611.21947, Problem 18, 'at the very least' part, for n=3 (C^2 in the paper is a misprint for C^n): there is a convex body C in R^3 with d^cen(C,T) > 3 for every simplex T, and hence a pair of convex bodies C, D in R^3 with d^cen(C,D) > 3. The exact maxima, the first sentence of the problem, are not addressed.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Instance: M = {x1^4+2x2^4+3x3^4+4(x1+x2+x3)^4 <= 1} in R^3 has d^cen(M,T) > 3 for every tetrahedron T. Idea: M is symmetric, so all centroids are 0. In the basis of half-sums (v0+vi)/2 of the vertices of S=a(T), the vertices are the sign vectors s_i with product 1, and M in S in lM gives (s_i.u)^4 <= G(u) and G(s_i) <= l^4 for the quartic form G of M. So l >= 3, and l = 3 would force grad G(s_i) = 108 s_i, hence all odd moments sum c x y^3, c x y^2 z, c x y z^2, c x z^3, c x^3 y, c x^3 z of the four weighted rows vanish. A case analysis of parallel pairs shows this is impossible when the weights 1,2,3,4 are distinct. Compactness makes the infimum strictly larger than 3. Formalized in Lean with the real Lebesgue centroid and the infimum over affine maps and homotheties. The write-up also has two paper-only results, not formalized: for every n>=2 a generic small even polynomial perturbation of the ball has d^cen(M,T) > n (dimension count and Sard), and the same M has d^ctr(T,M) > 3, which would answer Problem 15 negatively. The exact maxima stay open. Prior-art search was incomplete: GitHub issue search was rate-limited throughout, and Zenodo, Palomar and Semantic Scholar were blocked.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2611_21947_Problem_18_the_at_th_01f392a2",
+ "lean_path": "/home/user/open-math-swarm/work/p08/2611_21947_Problem_18_the_at_the_very_least_part_catalogue_2611_21947_18/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p08/2611_21947_Problem_18_the_at_the_very_least_part_catalogue_2611_21947_18/writeup.md",
+ "next_step": "Repeat the GitHub issue search when the quota is back. Formalize the d^ctr version, which settles Problem 15, and have a second reader check the paper-only Theorem 2.",
+ "references": [
+  "arXiv:2611.21947, Definition 6, Corollary 4, Problems 14, 15, 18"
+ ]
+}

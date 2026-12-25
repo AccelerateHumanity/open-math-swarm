@@ -17,7 +17,7 @@ ratio l > 0.
 origin-symmetric convex body, and d^cen(M,T) > 3 for every tetrahedron T.
 
 So M is an instance for the first quantity, and the pair (M,T) for the second. Theorem 1 is proved in
-Lean (`solution.lean`). Theorem 2 below (every n >= 2) is proved on paper only.
+Lean (`solution.lean`, checker id own_arXiv_2611_21947_Problem_18_the_at_th_01f392a2). Theorem 2 below (every n >= 2) is proved on paper only.
 
 ## Proof of Theorem 1
 
@@ -94,6 +94,15 @@ m·prod_{j≠i} L_j^2, with m even of degree <= 2, have zero 1-jet at every w_j,
 at w_i. So the triples (w,c,p) satisfying (5) form a smooth manifold of dimension
 n^2 + n + 1 + N - (n+1)^2 = N - n < N, and its projection to V is a null set. Any other small p gives
 d^cen(M_p,T) > n. QED
+
+## Remark on Problems 14 and 15 (paper proof, not formalized)
+
+Let d^ctr(T,M) be the least l with M ⊂ S ⊂ l M, S an affine image of T and M centred at 0, without any
+condition on the centroid of S. With b_i the barycentric coordinates of S and t_i = b_i(0), symmetry gives
+|b_i - t_i| <= t_i on M, so 1 = b_i(v_i) <= (1+l) t_i, and summing over i gives l >= n, with equality only if
+all t_i = 1/(n+1), that is, only if the centroid of S is 0. The infimum is attained, so d^ctr(T,M) = n would
+give d^cen(M,T) = n. Hence Theorem 1 also gives d^ctr(T,M) > 3, which answers Problem 15 negatively, and
+Theorem 2 gives a lower estimate above n in Problem 14 for every n >= 3.
 
 ## Numerics (not used in the proofs)
 

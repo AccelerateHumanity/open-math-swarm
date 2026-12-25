@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_18_the_at_th_01f392a2",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 18 (the 'at the very least' part, n = 3)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_18_the_at_th_01f392a2 (283s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_18_the_at_th_01f392a2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_18_the_at_th_01f392a2:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_18_the_at_th_01f392a2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (Exists fun C =>\\n    And (Swarm.IsConvexBody C) (∀ (T : Set (Swarm.E 3)), Swarm.IsSimplex T → Real.instLT.lt 3 (Swarm.dcen C T)))\\n  (Exists fun C =>\\n    Exists fun D => And (Swarm.IsConvexBody C) (And (Swarm.IsConvexBody D) (Real.instLT.lt 3 (Swarm.dcen C D))))\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.IsConvexBody : {n : Nat} → Set (Swarm.E n) → Prop := (no value)\",\"Swarm.IsSimplex : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} T =>\\n  Exists fun v =>\\n    And (AffineIndependent Real v)\\n      (Eq T ((ClosureOperator.instFunLike (Set (Swarm.E n))).coe (convexHull Real) (Set.range v)))\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.dcen : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\\n  Real.instInfSet.sInf\\n    {\\n      Mem := fun l =>\\n        And (Real.instLT.lt 0 l)\\n          (Exists fun a =>\\n            Exists fun c =>\\n              And (Set.instLE.le C (Set.image (EquivLike.toFunLike.coe a) D))\\n                (And\\n                  (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) D)\\n                    (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety c l)) C))\\n                  (And (Eq (Swarm.cen C) (Swarm.cen (Set.image (EquivLike.toFunLike.coe a) D)))\\n                    (Eq (Swarm.cen (Set.image (EquivLike.toFunLike.coe a) D))\\n                      (Swarm.cen\\n                        (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety c l))\\n                          C)))))) }\",\"Swarm.cen : {n : Nat} → Set (Swarm.E n) → Swarm.E n := fun {n} K => MeasureTheory.average (measureSpaceOfInnerProductSpace.volume.restrict K) fun x => x\",\"Swarm.cen._proof_1 : ∀ {n : Nat}, Module.Finite Real (WithLp 2 (Fin n → Real)) := (no value)\",\"Swarm.cen._proof_2 : ∀ {n : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (Exists fun C =>\n    And (Swarm.IsConvexBody C) (∀ (T : Set (Swarm.E 3)), Swarm.IsSimplex T → Real.instLT.lt 3 (Swarm.dcen C T)))\n  (Exists fun C =>\n    Exists fun D => And (Swarm.IsConvexBody C) (And (Swarm.IsConvexBody D) (Real.instLT.lt 3 (Swarm.dcen C D))))",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.IsConvexBody : {n : Nat} → Set (Swarm.E n) → Prop := (no value)",
+   "Swarm.IsSimplex : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} T =>\n  Exists fun v =>\n    And (AffineIndependent Real v)\n      (Eq T ((ClosureOperator.instFunLike (Set (Swarm.E n))).coe (convexHull Real) (Set.range v)))",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.dcen : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) → Real := fun {n} C D =>\n  Real.instInfSet.sInf\n    {\n      Mem := fun l =>\n        And (Real.instLT.lt 0 l)\n          (Exists fun a =>\n            Exists fun c =>\n              And (Set.instLE.le C (Set.image (EquivLike.toFunLike.coe a) D))\n                (And\n                  (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) D)\n                    (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety c l)) C))\n                  (And (Eq (Swarm.cen C) (Swarm.cen (Set.image (EquivLike.toFunLike.coe a) D)))\n                    (Eq (Swarm.cen (Set.image (EquivLike.toFunLike.coe a) D))\n                      (Swarm.cen\n                        (Set.image ((AffineMap.instFunLike Real (Swarm.E n) (Swarm.E n)).coe (AffineMap.homothety c l))\n                          C)))))) }",
+   "Swarm.cen : {n : Nat} → Set (Swarm.E n) → Swarm.E n := fun {n} K => MeasureTheory.average (measureSpaceOfInnerProductSpace.volume.restrict K) fun x => x",
+   "Swarm.cen._proof_1 : ∀ {n : Nat}, Module.Finite Real (WithLp 2 (Fin n → Real)) := (no value)",
+   "Swarm.cen._proof_2 : ∀ {n : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
