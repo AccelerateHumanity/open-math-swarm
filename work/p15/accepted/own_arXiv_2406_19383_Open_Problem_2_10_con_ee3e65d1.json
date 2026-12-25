@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2406_19383_Open_Problem_2_10_con_ee3e65d1",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2406.19383, Open Problem 2.10 (conjecture)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2406_19383_Open_Problem_2_10_con_ee3e65d1 (19s)\nwarning: Swarm/Cown_arXiv_2406_19383_Open_Problem_2_10_con_ee3e65d1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2406_19383_Open_Problem_2_10_con_ee3e65d1:irArts\nwarning: Swarm/Cown_arXiv_2406_19383_Open_Problem_2_10_con_ee3e65d1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (p q : Real) (f : Real → Real),\\n  Set.instMembership.mem (Set.Ioo 0 1) p →\\n    Set.instMembership.mem (Set.Ioo 0 1) q →\\n      (∀ (x : Real), Set.instMembership.mem (Set.Icc 0 1) x → Set.instMembership.mem (Set.Icc 0 1) (f x)) →\\n        Eq (Swarm.h p f (1 / 2)) (1 / 2) →\\n          (∀ (y : Real), Set.instMembership.mem (Set.Ioo 0 1) y → Eq (Swarm.h p f y) y → Eq y (1 / 2)) →\\n            (∀ (C : Set Real),\\n                IsClosed C →\\n                  Set.instLE.le C (Set.instSDiff.sdiff (Set.Ioo 0 1) (Set.instSingletonSet.singleton (1 / 2))) →\\n                    Exists fun δ =>\\n                      And (GT.gt δ 0)\\n                        (∀ (y : Real),\\n                          Set.instMembership.mem C y →\\n                            Real.instLE.le (instHMul.hMul (instHSub.hSub y (1 / 2)) (instHSub.hSub (Swarm.h p f y) y))\\n                              (Real.instNeg.neg δ))) →\\n              Filter.Eventually (fun x => DifferentiableAt Real (Swarm.h p f) x) (nhds (1 / 2)) →\\n                Real.instLT.lt (1 / 2) (deriv (Swarm.h p f) (1 / 2)) →\\n                  ∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\\n                    [MeasureTheory.IsProbabilityMeasure μ] (X : Nat → Ω → Int),\\n                    Swarm.IsGeneralizedElephantWalk p q f μ X →\\n                      Filter.Eventually (fun ω => { Mem := fun n => Eq (Swarm.S X n ω) 0 }.Finite) (MeasureTheory.ae μ)\",\"Swarm.h : Real → (Real → Real) → Real → Real := fun p f x => instHAdd.hAdd (instHSub.hSub 1 p) (instHMul.hMul (instHSub.hSub (instHMul.hMul 2 p) 1) (f x))\",\"Swarm.h._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.IsGeneralizedElephantWalk : Real → Real → (Real → Real) → {Ω : Type} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Nat → Ω → Int) → Prop := (no value)\",\"Swarm.S : {Ω : Type} → (Nat → Ω → Int) → Nat → Ω → Int := fun {Ω} X n ω => (Finset.Icc 1 n).sum fun i => X i ω\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (p q : Real) (f : Real → Real),\n  Set.instMembership.mem (Set.Ioo 0 1) p →\n    Set.instMembership.mem (Set.Ioo 0 1) q →\n      (∀ (x : Real), Set.instMembership.mem (Set.Icc 0 1) x → Set.instMembership.mem (Set.Icc 0 1) (f x)) →\n        Eq (Swarm.h p f (1 / 2)) (1 / 2) →\n          (∀ (y : Real), Set.instMembership.mem (Set.Ioo 0 1) y → Eq (Swarm.h p f y) y → Eq y (1 / 2)) →\n            (∀ (C : Set Real),\n                IsClosed C →\n                  Set.instLE.le C (Set.instSDiff.sdiff (Set.Ioo 0 1) (Set.instSingletonSet.singleton (1 / 2))) →\n                    Exists fun δ =>\n                      And (GT.gt δ 0)\n                        (∀ (y : Real),\n                          Set.instMembership.mem C y →\n                            Real.instLE.le (instHMul.hMul (instHSub.hSub y (1 / 2)) (instHSub.hSub (Swarm.h p f y) y))\n                              (Real.instNeg.neg δ))) →\n              Filter.Eventually (fun x => DifferentiableAt Real (Swarm.h p f) x) (nhds (1 / 2)) →\n                Real.instLT.lt (1 / 2) (deriv (Swarm.h p f) (1 / 2)) →\n                  ∀ (Ω : Type) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n                    [MeasureTheory.IsProbabilityMeasure μ] (X : Nat → Ω → Int),\n                    Swarm.IsGeneralizedElephantWalk p q f μ X →\n                      Filter.Eventually (fun ω => { Mem := fun n => Eq (Swarm.S X n ω) 0 }.Finite) (MeasureTheory.ae μ)",
+   "Swarm.h : Real → (Real → Real) → Real → Real := fun p f x => instHAdd.hAdd (instHSub.hSub 1 p) (instHMul.hMul (instHSub.hSub (instHMul.hMul 2 p) 1) (f x))",
+   "Swarm.h._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.IsGeneralizedElephantWalk : Real → Real → (Real → Real) → {Ω : Type} → [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Nat → Ω → Int) → Prop := (no value)",
+   "Swarm.S : {Ω : Type} → (Nat → Ω → Int) → Nat → Ω → Int := fun {Ω} X n ω => (Finset.Icc 1 n).sum fun i => X i ω"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

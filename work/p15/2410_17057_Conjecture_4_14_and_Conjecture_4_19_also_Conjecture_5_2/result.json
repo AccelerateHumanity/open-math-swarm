@@ -1,0 +1,19 @@
+{
+ "statement": "Zhao, arXiv:2410.17057. SC for the vincular pattern 1 23 (2,3 adjacent). Conj 4.14: for n>=2, max over S_n of |SC^{-1}(pi)| is 2^{n-2}, for 1 23 and for 3 21. Conj 4.19: the maximum is attained only at (n-1)...1 n (resp. 23...n1). Conj 5.2: for n>=3 the second-largest number of preimages is 2^{n-3}, attained by exactly 2n-2 permutations.",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Conjectures 4.14 and 5.2 were already refuted in Lean in the-omega-institute/trureturing (issue #8634, PR #8682 merged 2026-09-18, file ZhaoVincularPreimageRefutations.lean, read but not compiled by us), with the same counterexamples: 129 preimages of 765432819 at n=9, and 5 and 8 preimages of 32415 and 43215 at n=5. The issue title also names 4.19, but that file has no theorem on it. GitHub was rate-limited at the start, so we found this only after our own independent work: three disproofs accepted by our checker (4.14, 4.19, 5.2). Beyond the earlier refutation, proved on paper in writeup.md, tested numerically, not formalised and not externally reviewed: (n-2)...2 (n-1) 1 n has exactly n*2^{n-5} preimages for n>=4, so 4.14 fails for every n>=9, 4.19 for every n>=8 and 5.2 for every n>=5 (the n=8 case of 5.2 uses exhaustive computation); the maximum M_n satisfies lim M_n^{1/n} >= (3+sqrt 3)/2 = 2.366. Idea: F(sigma n) is a sum over factorisations of sigma at left-to-right minima of products of F of the block interiors.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2410_17057_Conjecture_4_14_25bbd7a3",
+ "lean_path": "work/p15/2410_17057_Conjecture_4_14_and_Conjecture_4_19_also_Conjecture_5_2/solution.lean",
+ "writeup_path": "work/p15/2410_17057_Conjecture_4_14_and_Conjecture_4_19_also_Conjecture_5_2/writeup.md",
+ "references": [
+  "arXiv:2410.17057",
+  "doi:10.1016/j.disc.2025.114834 (not opened)",
+  "https://github.com/the-omega-institute/trureturing/pull/8682",
+  "https://github.com/the-omega-institute/trureturing/issues/8634 (title only)"
+ ],
+ "next_step": "Credit trureturing for 4.14 and 5.2. Have the n*2^{n-5} family and the growth bound reviewed; optionally formalise the family for all n>=9 and look for an upper bound on the growth rate. Other accepted ids: own_arXiv_2410_17057_Conjecture_4_19_49382ac1 and own_arXiv_2410_17057_Conjecture_5_2_15d4b0f0. Note: since 08:06 UTC leancheck.py --probe runs lean with -M 6000 and at that time failed even on a trivial file; the full check still worked."
+}

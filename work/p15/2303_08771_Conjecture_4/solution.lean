@@ -190,11 +190,11 @@ lemma cycle_sup_edge {V : Type} (G : SimpleGraph V) (a b : V) (L : ℕ)
   by_cases hmem : s(a, b) ∈ p.edges
   · have ha : a ∈ p.support := p.fst_mem_support_of_mem_edges hmem
     have hc := hp.rotate ha
-    have hlen : (p.rotate ha).length = p.length := by
+    have hlen : (p.rotate a ha).length = p.length := by
       rw [← Walk.length_edges, ← Walk.length_edges]
-      exact (p.rotate_edges ha).perm.length_eq
-    have hmem' : s(a, b) ∈ (p.rotate ha).edges := (p.rotate_edges ha).perm.mem_iff.2 hmem
-    generalize p.rotate ha = c at hc hlen hmem'
+      exact (p.rotate_edges a ha).perm.length_eq
+    have hmem' : s(a, b) ∈ (p.rotate a ha).edges := (p.rotate_edges a ha).perm.mem_iff.2 hmem
+    generalize p.rotate a ha = c at hc hlen hmem'
     have hb : b ∈ c.support := c.snd_mem_support_of_mem_edges hmem'
     have hspec := c.take_spec hb
     have hl : (c.takeUntil b hb).length + (c.dropUntil b hb).length = c.length := by
