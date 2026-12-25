@@ -1,0 +1,11 @@
+{
+ "statement": "arXiv:2611.21947, Problem 9(ii), first question: for n >= 3, is the radius of C^n (min over convex bodies K of max over L of the Banach-Mazur distance d(K,L)) strictly larger than sqrt(n)?",
+ "verdict": "no_progress",
+ "confidence": 0.9,
+ "complete_argument": false,
+ "summary": "Not settled. Rigorous elementary reductions: radius = sqrt(n) would force diam(C^n) = n (so one body C with d(C,T) > n settles dimension n), and the shape of a hypothetical centre is pinned down (regular inscribed simplex, inball/insimplex coupling), which gives no contradiction. For n=3, local search gives d(antiprism, T) ~ 3.0293 (an upper bound only); two interval branch-and-bound certification attempts (normal and vertex parametrisations) did not finish.",
+ "lean_status": "none",
+ "writeup_path": "work/p01/2611_21947_Problem_9_ii_first_question_catalogue_2611_21947_09/writeup.md",
+ "next_step": "Certify d(A,T) > 3 for the square antiprism after first reducing the dimension (fix combinatorial type of the active constraints, KKT certificates), or find a 3-d body with a larger margin over 3.",
+ "references": ["arXiv:2611.21947", "arXiv:2510.20511", "arXiv:1710.01170", "arXiv:1707.04830"]
+}
