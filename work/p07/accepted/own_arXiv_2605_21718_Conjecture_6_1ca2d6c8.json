@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2605_21718_Conjecture_6_1ca2d6c8",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2605.21718, Conjecture 6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8 (93s)\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:157:34: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:157:34: Unused tactic linter: `simp` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:323:34: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:336:36: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:323:34: Unused tactic linter: `simp` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:336:36: Unused tactic linter: `simp` is never executed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:553:2: Unused tactic linter: `try` can be removed.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:558:58: Unused tactic linter: `push_cast` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\ninfo: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:653:21: Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:1082:18: Unused tactic linter: `push_cast at h2` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:1197:45: This simp argument is unused:\n  Function.comp_def\n\nHint: Omit it from the simp argument list.\n  [apply] simp [dbl, Multiset.map_map]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean:1371:11: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8:irArts\nwarning: Swarm/Cown_arXiv_2605_21718_Conjecture_6_1ca2d6c8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLTNat.lt 5 n → Swarm.Unimodal (Swarm.numB n)\",\"Swarm.Unimodal : Polynomial Int → Prop := fun f =>\\n  Exists fun p =>\\n    And\\n      (∀ (i j : Nat),\\n        instLENat.le i j →\\n          instLENat.le j p → Int.instLEInt.le (Finsupp.instFunLike.coe f.coeff i) (Finsupp.instFunLike.coe f.coeff j))\\n      (∀ (i j : Nat),\\n        instLENat.le p i →\\n          instLENat.le i j → Int.instLEInt.le (Finsupp.instFunLike.coe f.coeff j) (Finsupp.instFunLike.coe f.coeff i))\",\"Swarm.numB : Nat → Polynomial Int := fun n => ((Swarm.B n).sum fun la => Swarm.hB n la).divByMonic (Swarm.GB n)\",\"Swarm.B : (n : Nat) → Finset n.Partition := fun n =>\\n  Finset.filter\\n    (fun la => ∀ (i : Nat), Multiset.instMembership.mem la.parts i → Exists fun k => Eq i (instHPow.hPow 2 k))\\n    Finset.univ\",\"Swarm.hB : (n : Nat) → n.Partition → Polynomial Int := fun n la =>\\n  (Swarm.allowed n).prod fun i =>\\n    instHPow.hPow (instHAdd.hAdd 1 (instHPow.hPow Polynomial.X i))\\n      (instHSub.hSub (instHDiv.hDiv n i) (Multiset.count i la.parts))\",\"Swarm.allowed : Nat → Finset Nat := fun n => Finset.filter (fun i => Exists fun k => Eq i (instHPow.hPow 2 k)) (Finset.Icc 1 n)\",\"Swarm.GB : Nat → Polynomial Int := fun n => (Swarm.B n).gcd (Swarm.hB n)\",\"Swarm.GB._proof_1 : UniqueFactorizationMonoid (Polynomial Int) := (no value)\",\"Swarm.GB._proof_2 : NoZeroDivisors Int := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLTNat.lt 5 n → Swarm.Unimodal (Swarm.numB n)",
+   "Swarm.Unimodal : Polynomial Int → Prop := fun f =>\n  Exists fun p =>\n    And\n      (∀ (i j : Nat),\n        instLENat.le i j →\n          instLENat.le j p → Int.instLEInt.le (Finsupp.instFunLike.coe f.coeff i) (Finsupp.instFunLike.coe f.coeff j))\n      (∀ (i j : Nat),\n        instLENat.le p i →\n          instLENat.le i j → Int.instLEInt.le (Finsupp.instFunLike.coe f.coeff j) (Finsupp.instFunLike.coe f.coeff i))",
+   "Swarm.numB : Nat → Polynomial Int := fun n => ((Swarm.B n).sum fun la => Swarm.hB n la).divByMonic (Swarm.GB n)",
+   "Swarm.B : (n : Nat) → Finset n.Partition := fun n =>\n  Finset.filter\n    (fun la => ∀ (i : Nat), Multiset.instMembership.mem la.parts i → Exists fun k => Eq i (instHPow.hPow 2 k))\n    Finset.univ",
+   "Swarm.hB : (n : Nat) → n.Partition → Polynomial Int := fun n la =>\n  (Swarm.allowed n).prod fun i =>\n    instHPow.hPow (instHAdd.hAdd 1 (instHPow.hPow Polynomial.X i))\n      (instHSub.hSub (instHDiv.hDiv n i) (Multiset.count i la.parts))",
+   "Swarm.allowed : Nat → Finset Nat := fun n => Finset.filter (fun i => Exists fun k => Eq i (instHPow.hPow 2 k)) (Finset.Icc 1 n)",
+   "Swarm.GB : Nat → Polynomial Int := fun n => (Swarm.B n).gcd (Swarm.hB n)",
+   "Swarm.GB._proof_1 : UniqueFactorizationMonoid (Polynomial Int) := (no value)",
+   "Swarm.GB._proof_2 : NoZeroDivisors Int := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

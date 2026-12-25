@@ -62,6 +62,7 @@ for y in ys:
         gM=min(gM,(M-a).min()/w)
         bad=a<fy-1e-12
         if bad.any(): gm=min(gm,(a[bad]-m).min()/w)
+# The second figure is spoiled by cancellation at r=1e-9 (A_r=A_0 exactly there); see proof_recheck_arc.py.
 print('arc radii: min scaled gap to max %.4f; to min (where A_r<A_0) %.4f'%(gM,gm))
 # pointwise inequalities used
 z=np.linspace(-ep,P-ep,2000001); print('min f-sin(z-ph) on [-ep,P-ep]: %.1e'%(f(z)-np.sin(z-ph)).min())

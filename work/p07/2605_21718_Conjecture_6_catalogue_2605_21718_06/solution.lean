@@ -1311,7 +1311,7 @@ lemma dnZ (n : ℕ) : ∀ x : ℤ, 0 < x →
       rw [add_zero] at h2
       rw [show (2*m+1)/2 = m by omega, Z_odd]
       rw [show 2*m/2 = m by omega] at a1
-      rw [← a1, h1, h2, pow_one]; field_simp
+      rw [← a1, h1, h2, pow_one]; field_simp; ring
 
 lemma count_le {n : ℕ} (la : n.Partition) (i : ℕ) (hi : 0 < i) : la.parts.count i ≤ n / i := by
   rw [Nat.le_div_iff_mul_le hi]
@@ -1351,7 +1351,10 @@ lemma sum_hB (n : ℕ) : ∑ la ∈ B n, hB n la = N (n/2) := by
   refine Set.Infinite.mono (s := Set.Ioi (0:ℤ)) (fun x hx => ?_) (Set.Ioi_infinite 0)
   have hx : 0 < x := hx
   have h := dnZ n x hx
-  rw [Set.mem_setOf_eq, eval_finset_sum]
+  show eval x (∑ la ∈ B n, hB n la) = eval x (N (n/2))
+  have e0 : eval x (∑ la ∈ B n, hB n la) = ∑ la ∈ B n, eval x (hB n la) :=
+    map_sum (evalRingHom x) _ _
+  rw [e0]
   have : ((∑ la ∈ B n, (hB n la).eval x : ℤ) : ℚ) = ((N (n/2)).eval x : ℤ) := by
     rw [← h, Z, Finset.mul_sum]; push_cast
     exact Finset.sum_congr rfl fun la hla => hB_eval hla x hx
@@ -1361,7 +1364,7 @@ lemma sum_hB (n : ℕ) : ∑ la ∈ B n, hB n la = N (n/2) := by
 
 lemma exists_factor {n : ℕ} {q : ℤ[X]} (hq : Prime q) (la : n.Partition) (h : q ∣ hB n la) :
     ∃ i ∈ allowed n, q ∣ 1 + X^i ∧ la.parts.count i ≠ n / i := by
-  rw [hB, hq.dvd_finset_prod_iff] at h
+  rw [hB, Prime.dvd_finsetProd_iff hq] at h
   obtain ⟨i, hi, h⟩ := h
   refine ⟨i, hi, hq.dvd_of_dvd_pow h, fun h2 => ?_⟩
   rw [h2, Nat.sub_self, pow_zero] at h
@@ -1409,10 +1412,9 @@ lemma common_unit (n : ℕ) (d : ℤ[X]) (hd : ∀ la ∈ B n, d ∣ hB n la) : 
     have := zero_dvd_iff.1 (hd la hla)
     rw [hB, Finset.prod_eq_zero_iff] at this
     obtain ⟨i, hi, h⟩ := this
-    have h2 := congrArg (eval 1) (pow_eq_zero_iff_of_pos (by
-      by_contra h3; obtain h4 : n / i - la.parts.count i = 0 := by omega
-      rw [h4, pow_zero] at h; exact one_ne_zero h) |>.1 h)
-    simp at h2
+    have h2 := congrArg (eval 1) h
+    simp only [eval_pow, eval_add, eval_one, eval_X, one_pow, eval_zero] at h2
+    exact absurd h2 (by positivity)
   obtain ⟨q, hq, hqd⟩ := WfDvdMonoid.exists_irreducible_factor hu h0
   have hqp : Prime q := hq.prime
   obtain ⟨l1, m1, c1⟩ := ones_mem n
@@ -1436,14 +1438,15 @@ lemma common_unit (n : ℕ) (d : ℤ[X]) (hd : ∀ la ∈ B n, d ∣ hB n la) : 
   rw [eq_C_of_natDegree_eq_zero hdeg] at d1
   have h4 := C_dvd_iff_dvd_coeff _ _ |>.1 d1 0
   have h5 : (1 + X^(2^a) : ℤ[X]).coeff 0 = 1 := by
-    rw [coeff_add, coeff_one_zero, coeff_X_pow, ite_eq_right (by positivity : (2^a) ≠ 0).symm]; rfl
+    have : (0:ℕ) ≠ 2^a := (by positivity : (2^a:ℕ) ≠ 0).symm
+    simp [coeff_X_pow, this]
   rw [h5] at h4
   apply hq.not_isUnit
   rw [eq_C_of_natDegree_eq_zero hdeg]
   exact (isUnit_of_dvd_one h4).map C
 
 lemma GB_one (n : ℕ) : GB n = 1 := by
-  letI := UniqueFactorizationMonoid.toNormalizedGCDMonoid ℤ[X]
+  let _ := UniqueFactorizationMonoid.toNormalizedGCDMonoid ℤ[X]
   have h1 : IsUnit ((B n).gcd (hB n)) := common_unit n _ fun la h => Finset.gcd_dvd h
   have h2 : normalize ((B n).gcd (hB n)) = (B n).gcd (hB n) := Finset.normalize_gcd
   show (B n).gcd (hB n) = 1

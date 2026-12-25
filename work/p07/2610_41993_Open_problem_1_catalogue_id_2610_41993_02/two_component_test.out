@@ -1,0 +1,38 @@
+quadrature: sum K = 0.3 1.0000064768358619
+quadrature: sum K = 0.5 1.0000061427620701
+quadrature: sum K = 0.9 1.0000003176775003
+quadrature: sum K = 0.95 1.000000125257603
+quadrature: sum K = 0.99 1.000000020561603
+(A) alpha, 1-g -> time and xi when zeta=0 (None: not reached)
+0.99 [(0.0001, (2.4, np.float64(-0.12180526301089056))), (0.01, (2.525, np.float64(-0.09481002812772686))), (0.03, (2.99, np.float64(-0.02479844641555623)))]
+0.95 [(0.0001, (2.61, np.float64(-0.07537605622495451))), (0.01, (2.82, np.float64(-0.04513789522307317))), (0.03, None)]
+0.9 [(0.0001, (3.245, np.float64(-0.010832530316149752))), (0.01, None), (0.03, None)]
+0.8 [(0.0001, None), (0.01, None), (0.03, None)]
+0.7 [(0.0001, None), (0.01, None), (0.03, None)]
+0.6 [(0.0001, None), (0.01, None), (0.03, None)]
+0.5 [(0.0001, None), (0.01, None), (0.03, None)]
+0.4 [(0.0001, None), (0.01, None), (0.03, None)]
+0.3 [(0.0001, None), (0.01, None), (0.03, None)]
+(B) full runs
+0.95 0.998 lt1 predicted phase-I limit 12.853
+  t=1e+06: t^mu x=12.868, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1000004.2
+  t=1e+08: t^mu x=12.854, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1.0000043e+08
+  t=1e+10: t^mu x=12.853, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1.0000043e+10
+0.95 0.998 eq1 
+  t=1e+06: t^mu x=3084.6, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1000004.2
+  t=1e+08: t^mu x=3075.9, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1.0000043e+08
+  t=1e+10: t^mu x=3075.8, y/x=0.998 (limit 0.998); y=0 after 2.645, x/X=-0.06982; x=y=0 at t=1.0000043e+10
+0.99 0.98 lt1 predicted phase-I limit 0.25397
+  t=1e+06: t^mu x=0.25399, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1000003.6
+  t=1e+08: t^mu x=0.25397, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1.0000037e+08
+  t=1e+10: t^mu x=0.25397, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1.0000037e+10
+0.99 0.98 eq1 
+  t=1e+06: t^mu x=6.2601, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1000003.6
+  t=1e+08: t^mu x=6.2588, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1.0000037e+08
+  t=1e+10: t^mu x=6.2588, y/x=0.98 (limit 0.98); y=0 after 2.690, x/X=-0.06479; x=y=0 at t=1.0000037e+10
+0.9 0.995 lt1 predicted phase-I limit 10.538
+  t=1e+06: t^mu x=10.546, y/x=0.995 (limit 0.995); no zero of y with x<0 (phase II fails)
+0.9 0.995 eq1 
+  t=1e+06: t^mu x=954.35, y/x=0.995 (limit 0.995); no zero of y with x<0 (phase II fails)
+(C)
+violations 0 max tP'/al = 0.2761217171726439

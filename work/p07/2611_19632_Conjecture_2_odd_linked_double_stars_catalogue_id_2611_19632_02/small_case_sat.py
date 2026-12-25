@@ -1,6 +1,6 @@
 """CEGAR SAT test of r(S_{2p+1}(n,m)) <= N: search a 2-colouring of K_N without a monochromatic tree.
 Usage: small_case_sat.py n m p N [seconds]. UNSAT means the upper bound N holds.
-Symmetry breaking: vertex 0 has red degree >= blue degree, with red neighbours listed first; lex-ordered row 1 inside blocks."""
+Symmetry breaking: vertex 0 has red degree at least (N-1)/2 (swap colours) and its red neighbours come first (relabel)."""
 import sys, time, itertools
 from pysat.solvers import Cadical153
 from pysat.card import CardEnc

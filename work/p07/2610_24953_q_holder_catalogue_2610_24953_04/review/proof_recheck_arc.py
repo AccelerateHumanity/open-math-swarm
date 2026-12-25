@@ -23,10 +23,11 @@ for y in ys:
         for i in range(41):
             r=lo+(c+ep-lo)*i/40; a=A(y,r)
             gM=min(gM,((M-a)/w,y,r,k0))
-            if a<f(y): n+=1; gm=min(gm,((a-m)/w,y,r,k0))
+            if a<f(y)-mpf(10)**-25: n+=1    # exact equality holds for y+r<=1/100
+            if a<f(y)-mpf(10)**-25: gm=min(gm,((a-m)/w,y,r,k0))
 for nme,g in (('max',gM),('min, where A_r<A_0',gm)):
     print(nme,'smallest scaled gap',mp.nstr(g[0],8),'at y,r =',mp.nstr(g[1],8),mp.nstr(g[2],8),'kind',g[3])
-print('cases with A_r<A_0:',n,' of those with y<=1/100, first kind: see below')
+print('cases with A_r<A_0:',n,'')
 b=0;worst=mpf(9)
 for k in range(1,200):
     y=ep*k/200
