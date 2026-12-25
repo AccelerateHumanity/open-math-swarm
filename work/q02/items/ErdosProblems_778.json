@@ -1,0 +1,55 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/778.lean",
+   "target": "Erdos778.erdos_778.parts.i",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "references": [
+    "https://arxiv.org/abs/2410.18304 (v2, read)",
+    "https://arxiv.org/abs/2505.03497 (v2, read)",
+    "https://github.com/the-omega-institute/trureturing/issues/9481 (opening part of the body read)",
+    "https://github.com/1337isnot1337/solved-conjectures/issues/893 (body read)"
+   ],
+   "summary": "Open in the sources reached. Known: if Alice wins at n then Bob wins at n+1, n+2, n+3, hence density at least 3/4 (Malekshahian-Spiro), and Bob wins for 3<=n<=8 by computer (Cambie-Provoost); my own exhaustive search agrees for 3<=n<=7. No formalization flaw found. Not opened: erdosproblems.com, Zenodo, Palomar registry, Guy 1983. I also did not open formal-conjectures issues 940 and 10670 (the task notes say they are not served here); the title of 10670 and the current main branch concern only the solved variants.",
+   "next_step": "None promising; any proof needs a tie strategy for Bob at bias 1:1 for all n."
+  },
+  {
+   "file": "ErdosProblems/778.lean",
+   "target": "Erdos778.erdos_778.parts.ii",
+   "verdict": "partial",
+   "tractability": 2,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/ErdosProblems/778.md",
+   "references": [
+    "https://arxiv.org/abs/2410.18304 (v2, read)",
+    "https://arxiv.org/abs/2505.03497 (v2, read)",
+    "https://github.com/the-omega-institute/trureturing/issues/9481 (opening part of the body read)",
+    "https://github.com/1337isnot1337/solved-conjectures/issues/893 (body read)",
+    "https://zenodo.org/records/21813052 (not opened; as described in trureturing issue 9481)",
+    "https://zenodo.org/records/21940324 (not opened; as described there)"
+   ],
+   "summary": "Partial result: Bob wins the (1:2) clique game for every n >= 53972103595008291268474687193089 (about 5.4e31), and for 4<=n<=8 by exhaustive search; 9<=n<5.4e31 is not covered, so the formal statement is not settled. The large-n statement was claimed earlier by others: Didin/Pimenov (Zenodo 21813052, Lean deposit 21940324 with threshold n >= 3^158, about 1e75, as described in trureturing issue 9481; I could not open Zenodo) and issue 893 of 1337isnot1337/solved-conjectures. My argument was found independently; its threshold is smaller than the quoted one, but I could not compare proofs. Method: Bob greedily maximises psi(e)=phi(e)+tau*[e is a star edge at his current clique vertex], phi being an Erdos-Selfridge potential over k-sets with base r in (2,3). This gives him nearly 2/3 of each successive star at bounded potential growth, so he builds a blue K_{k+1} (sizes shrink by about 0.634 per stage, for k about 1.94 ln n) while no red K_{k+1} appears. The range up to 7.8e66 is checked in exact arithmetic over 444 parameter intervals; beyond that there is a hand estimate. Not opened: erdosproblems.com, Zenodo, Palomar registry, Guy 1983. I also did not open formal-conjectures issues 940 and 10670 (the task notes say they are not served here); the title of 10670 and the current main branch concern only the solved variants.",
+   "next_step": "Independent review of the write-up; compare with the Zenodo records. The full statement needs a different, non-asymptotic strategy for 9<=n<5.4e31."
+  },
+  {
+   "file": "ErdosProblems/778.lean",
+   "target": "Erdos778.erdos_778.parts.iii",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "references": [
+    "https://arxiv.org/abs/2410.18304 (v2, read)",
+    "https://arxiv.org/abs/2505.03497 (v2, read)",
+    "https://github.com/the-omega-institute/trureturing/issues/9481 (opening part of the body read)",
+    "https://github.com/1337isnot1337/solved-conjectures/issues/893 (body read)"
+   ],
+   "summary": "Open in the sources reached. Exhaustive search gives Alice winning exactly n=2,3 among 2<=n<=7, consistent with Cambie-Provoost Conjecture 7, which would make the answer {2,3}; their table also has Bob winning on K_8. Known in general: an Alice win at n>=3 forces Bob wins at n+1 and n+2 (Malekshahian-Spiro). No proof and no formalization flaw found. Not opened: erdosproblems.com, Zenodo, Palomar registry, Guy 1983. I also did not open formal-conjectures issues 940 and 10670 (the task notes say they are not served here); the title of 10670 and the current main branch concern only the solved variants.",
+   "next_step": "Prove Bob can always tie in maximum degree for n>=4."
+  }
+ ]
+}
