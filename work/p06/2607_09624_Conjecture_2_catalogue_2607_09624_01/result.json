@@ -1,0 +1,14 @@
+{
+ "statement": "Conjecture 2 of arXiv:2607.09624: for k >= 3, the maximum number of induced copies of C_{2k+1} in a planar graph on n vertices is h_k(n) = max{x_1...x_k : x_1+...+x_k = n-k-1, x_i positive integers} (attained by evenly blowing up k pairwise non-adjacent vertices of C_{2k+1}). Refuted also in the weaker reading 'for all n sufficiently large in terms of k'.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False for every k >= 3 and every n >= 4k+2 (Lean: every n >= 6k+2). Take the blow-up of C_{2k+1} with hubs H_0..H_k, classes V_1..V_k of sizes x_i and edge H_0H_k; add one vertex w adjacent to exactly H_0, H_k, one y in V_1 and one z in V_k. An explicit straight-line drawing shows planarity. Besides the prod x_i old cycles there are the induced cycles w H_0 v_1 H_1 ... H_{k-1} z (v_1 != y) and their mirror images, giving at least prod x_i + (x_1+x_k-2) x_2...x_{k-1} induced copies on n = sum x_i + k + 2 vertices. For balanced sizes with minimum m >= 3 and P = prod x_i, h_k(n) = P + P/m, and m(x_1+x_k-2) > x_1 x_k in all three cases. The leading term (n/k)^k is not affected. Direct counts agree with the formula in 21 cases with k = 3, 4, 5. Prior-art search found nothing, but the GitHub search by paper number was rate limited and Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2607_09624_Conjecture_2_c5dc4799",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2607_09624_Conjecture_2_catalogue_2607_09624_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2607_09624_Conjecture_2_catalogue_2607_09624_01/writeup.md",
+ "references": ["arXiv:2607.09624", "arXiv:2108.00526", "arXiv:2110.07319", "arXiv:2004.01162", "arXiv:2608.13162"],
+ "next_step": "Rerun the GitHub issue search by paper number when the rate limit clears; optionally determine the true second-order term."
+}

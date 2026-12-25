@@ -1,0 +1,18 @@
+{
+ "statement": "For every (finite) simple graph G on [n+1] with distinguished vertex v=n+1, Res^{aut(G)}_{aut_v(G)}(Slim_G) is isomorphic to Park_G as an aut_v(G)-representation, where Park_G = C[x_1..x_n]/<prod_{s in S} x_s^{d_S(s)} : S nonempty subset of V\\{v}> and Slim_G is the span of p(H)=prod_{ij in H, i<j}(x_i-x_j) in C[x_1..x_{n+1}] over H with G\\H connected.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The paper's own map phi_G (set x_v=0, reduce mod I_G, i.e. read off the coefficients at G-parking monomials) is bijective for every G. Proof by deletion/contraction into a root set R: for an edge e joining u to R, parking functions with a_u=0 are those of (E,R+u), and those with a_u>=1 are a+eps_u with a parking for (E-e,R); on the slim side x_u*Slim(E-e,R) lies in Slim(E,R), and x_u=0 maps Slim(E,R) onto Slim(E,R+u). This gives surjectivity by induction. Injectivity is proved by the same induction on the larger space of f with deg_t f(x+t*1_S) < D_S for all nonempty S avoiding R (D_S = edges leaving S): f|_{x_u=0}=0 gives f=x_u*g, and g satisfies the condition for E-e. Translation invariance recovers f from f|_{x_v=0}. phi_G is equivariant and homogeneous, so the isomorphism is even graded. No tree count and no use of Postnikov-Shapiro Theorem 3.1, from which the result also follows by duality. Lean accepted; an independent rank check passes for 173 graphs with at most 6 vertices and 9 edges and all 963 roots.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2608_14987_Conjecture_4_1_0cecbd0a",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2608_14987_Conjecture_4_1_catalogue_2608_14987_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2608_14987_Conjecture_4_1_catalogue_2608_14987_01/writeup.md",
+ "next_step": "Human review of the Lean statement against Conjecture 4.1. Repeat the prior-art search on Zenodo, Palomar and Semantic Scholar (unreachable here) and the rate-limited GitHub phrases.",
+ "references": [
+  "arXiv:2608.14987 (source, read)",
+  "arXiv:math/0301110, Postnikov-Shapiro, Trans. AMS 356 (2004) (Theorem 3.1 read; not used in the proof)",
+  "Berget-Rhoades, Extending the parking space, JCTA 123 (2014) (cited from the source, not read)"
+ ]
+}

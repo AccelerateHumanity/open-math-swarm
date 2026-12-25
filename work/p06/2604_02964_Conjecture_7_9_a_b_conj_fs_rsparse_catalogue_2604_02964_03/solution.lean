@@ -396,7 +396,9 @@ lemma good_of {L : ℕ → Finset (List ℕ)} (P : List ℕ → Prop) (hP : P []
       have q1 := hst (a, b)
       have q2 := hst (a', b')
       simp only at q1 q2
-      obtain ⟨rfl, rfl, rfl⟩ := glue_inj hu hu' he.symm (by omega) (by omega)
+      obtain ⟨rfl, rfl, rfl⟩ := glue_inj (b := b) (b' := b')
+        (s := s (a, b)) (s' := s (a', b')) (t := t (a, b)) (t' := t (a', b')) hu hu' he.symm
+        (by omega) (by omega)
         (fun haa => by
           have hbb : b = b' := by omega
           rw [haa, hbb]

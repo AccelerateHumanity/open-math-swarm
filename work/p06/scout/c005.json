@@ -1,0 +1,31 @@
+{
+  "read": "20 catalogue statements read (10 are one-line complexity-class questions from 2611.05956, skipped as famous/vague). Papers opened: 2604.01105, 2611.08203, 2612.15073 (follow-up), 2611.01064, 2604.07234, 2612.02321 (path only). Dropped as settled: 2604.01105 q=14,18 (Lizardi preprint June 2026 with both tables; Nithil R Zenodo note q=14; conjecture-proofs repo has a Lean-checked q=18 table); 2611.08203 Conj 6.9 (proved by the same author in arXiv:2612.15073, 'The weight hierarchy of projective Reed-Muller codes'); 2609.38243 (open-lemma PR 26 says proved). Could not open: zenodo, palomar, semantic scholar; GitHub search was rate-limited for most prior.py queries.",
+  "candidates": [
+    {
+      "source_id": "2611.01064",
+      "label": "Conjecture 6.2 (catalogue 2611.01064-01)",
+      "title": "Maximal input entropy for binary two-deletion and two-insertion channels",
+      "url": "https://arxiv.org/abs/2611.01064",
+      "statement": "For binary words u,v let e(u,v) be the number of index sets S with |S|=|v| such that u restricted to S equals v. Let A_n=0101... (length n, starting with 0) and \\bar A_n its complement. 3-deletion channel, uniform input: X uniform on {0,1}^{n+3}, 3 uniformly random positions deleted; for y in {0,1}^n the posterior is P(X=x|Y=y)=e(x,y)/(binom(n+3,3)2^3); H_{D,3}(y) is its Shannon entropy. 3-insertion channel, uniform input: X uniform on {0,1}^{n-3}, P(X=x|Y=y)=e(y,x)/binom(n,3); H_{I,3}(y) its entropy. Conjecture 6.2: For every n>=1, the only maximizers of H_{D,3} over y in {0,1}^n are A_n and \\bar A_n. For every n>=7, the only maximizers of H_{I,3} are A_n and \\bar A_n.",
+      "known": "Paper proves the k=2 (two-deletion, two-insertion) analogue and gives exact closed forms of H_{D,3}(A_n), H_{I,3}(A_n) for all n (Thms 5.1, 5.3). Exact exhaustive check: deletion n<=12, insertion n<=18 (exceptions at n<=6 listed, e.g. 011001 for insertion n=6).",
+      "why": "Our C++ enumeration (work/p06/scratch/c005/ent3.cpp; minimizes sum_x e log e, reduced by complement+reversal) extends the check: deletion maximizers are exactly A_n, \\bar A_n for n<=19, insertion for n<=22. Margins are large (e.g. deletion n=19: S=25034.5 vs runner-up 25190.4; insertion n=22: 1198.3 vs 1231.3) and the runner-up is always the alternating word with one doubled letter near the middle. So the conjecture looks true and a proof is the goal. Attack: follow the paper's k=2 proof (organize by run excess and mask coincidences) - write Q(y) via the run-length vector, show that splitting any run of length >=2 (or the merge operation that the runner-up suggests) strictly decreases sum e log e, i.e. a local-improvement/majorization argument on the histogram of embedding multiplicities; the complication at radius 3 is triple coincidences of masks. A computer-assisted proof via a transfer-matrix description of the histogram as a function of the run vector may be possible.",
+      "status_check": "prior.py --arxiv 2611.01064: only Papers With Lean (the paper's own Lean companion); GitHub issue search rate-limited. Catalogue lists the-omega-institute/trureturing issue 26534 (open preregistration, no result). WebSearch 'three-deletion channel input entropy maximizer alternating ... proved': nothing beyond the paper; k=1 (Atashpendar et al.) proved in arXiv 2407.10026.",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2604.07234",
+      "label": "Conjecture 5.2 (catalogue 2604.07234-02)",
+      "title": "The Random Subsequence Model and Uniform Codes for the Deletion Channel",
+      "url": "https://arxiv.org/abs/2604.07234",
+      "statement": "For B in R_{>=0}^{N x M} define Z_{n,0}=1, Z_{n,m}=0 for m>n, Z_{n,m}=B_{n,m}Z_{n-1,m-1}+Z_{n-1,m}; equivalently Z_{N,M}=sum_{i_1<...<i_M} prod_j B_{i_j,j}. Null Random Subsequence Model: B_{ij}=1{X_i=Y_j} with X in {0,1}^N, Y in {0,1}^M independent uniform. Bernoulli Matching Model (BMM): B_{ij} i.i.d. uniform on {0,1}. Strict-Weak polymer SW(1,1/2): B_{ij} i.i.d. Exponential with mean 1/2 (the paper: 'same mean and variance as in the Random Subsequence Model ... a=1, b=1/2 ... i.i.d. Exponential(2)'; its exact formula (1.9) inf_{lambda>0}{-(1-alpha)Psi(lambda)+Psi(1+lambda)+alpha log b} uses b as scale). Free energies f(alpha)=lim (1/N) log Z_{N,floor(alpha N)} (limit in probability, which is how f_null is defined in Thm 1.1 for alpha<1/2). Conjecture 5.2: for all alpha in [0,1], f_null(alpha) <= f^BMM(alpha) <= f^{SW(1,1/2)}(alpha).",
+      "known": "Paper proves existence of f_null for alpha<1/2 and h(2 alpha)/2 <= f_null < f_null^ann; f^SW is exactly solvable (Corwin-Seppalainen-Shen). All three models have the same annealed free energy h(alpha)-alpha log 2. For alpha>1/2 both null and BMM have Z=0 whp (greedy: each column consumes a Geometric(1/2) number of rows), so the statement is only meaningful for alpha<=1/2.",
+      "why": "Monte Carlo (work/p06/scratch/c005/fe.cpp, log-domain DP): first inequality null < BMM holds clearly for alpha>=0.3 (alpha=0.45, N=8000: null 0.3553, BMM 0.3614, SW 0.3678); but BMM and SW are extremely close for alpha<=0.25: at alpha=0.2, N=1000..16000 (320..20 reps) the BMM-SW difference is -6e-5,+3e-5,-3e-5,-5e-5,-3e-5 with errors ~6e-5, i.e. indistinguishable. The SW quenched-annealed gap is ~alpha^3/24 at small alpha (computed from (1.9)), and since Bernoulli(1/2) and Exp(mean 1/2) share mean and variance, the leading gap coefficients may coincide, so the order is decided at a higher order in alpha, where it could reverse (Bernoulli has smaller third moment). Attack: a small-alpha cluster expansion of the quenched free energy of the i.i.d. models (the alpha^3 and alpha^4 coefficients depend on the first few moments of B); if BMM's alpha^4 coefficient exceeds SW's, the second inequality fails near 0, which a rigorous finite-N superadditivity lower bound could then confirm. Low chance of a full proof.",
+      "status_check": "prior.py --arxiv 2604.07234: nothing (GitHub issue search rate-limited). WebSearch 'Jeong Pernice random subsequence model Bernoulli matching model free energy conjecture': only the paper itself.",
+      "tractability": 1.5,
+      "interest": 5,
+      "lean_difficulty": 9
+    }
+  ]
+}

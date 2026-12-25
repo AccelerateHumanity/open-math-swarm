@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 7.9 (a),(b) of arXiv:2604.02964: for u,v independent and uniform in Av_n(231), E[FS(u,v)] = 2n-5+o(1) as n->infinity; and the same for Av_n(132). FS(u,v) = max_{1<=i<=1+max(FS(u),FS(v))} (Lambda_i(u)+Lambda_i(v)+i-1) (Hardt-Wallach, formula (1.2)).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Both parts are false: liminf(E[FS]-2n) >= -5+1/16. Splitting at the maximum gives, in both classes, total number of records C_{n+1}-C_n (so the mean is 3n/(n+2)<3) and exactly C_{n-1} permutations with position 2 a record (probability >= 1/4). With Y_i=Lambda_i(u)+Lambda_i(v)+i-1: Y_1=2n-R(u)-R(v), Y_2=Y_1+1 always, Y_3=Y_1+2 if position 2 is a record of both; index 3 is allowed unless u=v=id. So E[FS] >= 2n-6n/(n+2)+1+(C_{n-1}/C_n)^2-1/C_n^2, which exceeds 2n-5+1/32 for all n>=4. The write-up also proves, not formalized, that E[FS]-2n converges to a constant c=-6+E[D] >= -4.9375; numerically (floating point, not proved) c is about -4.921622. Parts (c)-(e) of Conjecture 7.9 are not addressed. In Lean, FS(u,v) is defined by formula (1.2), not via Schubert polynomials; not_partA and not_partB are both proved. Brute force for n<=8 agrees. Not searched: Zenodo, Palomar registry, Semantic Scholar, live arXiv listing; one GitHub phrase search was rate-limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2604_02964_Conjecture_7_9_a_b_c0c8488c",
+ "lean_mode": "disproof",
+ "lean_path": "work/p06/2604_02964_Conjecture_7_9_a_b_conj_fs_rsparse_catalogue_2604_02964_03/solution.lean",
+ "writeup_path": "work/p06/2604_02964_Conjecture_7_9_a_b_conj_fs_rsparse_catalogue_2604_02964_03/writeup.md",
+ "references": [
+  "arXiv:2604.02964 (Hardt, Hodges, Yin)",
+  "arXiv:2412.06976 (Hardt, Wallach; formula (1.2), cited via the paper, not read)",
+  "github.com/rhodges-math/schubert-forward-stability"
+ ],
+ "next_step": "Independent check of the statement against the paper; optionally a closed form or rigorous enclosure of the limit constant."
+}
