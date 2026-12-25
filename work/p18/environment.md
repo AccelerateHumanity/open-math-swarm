@@ -8,3 +8,4 @@
 - Pushing to `cloud/p18`: works.
 - Changes to the kit: none.
 - GitHub search: the REST search quota (secondary rate limit) ran out after the first 15 minutes, since all agents of the session share it. `cloud/prior.py` and `gh api search/issues` then fail for a while, and several prior-art searches were cut short for that reason.
+- Run stopped early at 09:06 UTC, at the request of another session that passed on a message from the project owner to save usage. At that point 15 of the 17 chosen conjectures had a result.
