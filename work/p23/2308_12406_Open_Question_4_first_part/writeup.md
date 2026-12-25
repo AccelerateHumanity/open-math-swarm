@@ -1,5 +1,7 @@
 # arXiv:2308.12406 (K. O'Bryant, "Constructing Thick B_h-sets"), Open Question 4, first part
 
+> **Status (added after review):** the answer (yes) already follows from published lemmas: arXiv:1309.6350, Lemma 2.2, and arXiv:1403.4489, Lemma 2.1. This is a Lean-checked proof of a known fact, not a new result. The rest of Open Question 4 is untouched.
+
 ## Statement
 Let q be a prime power, K = F_{q^2}, theta a generator of K^*, M = q^2 - 1, and
 BoseCh_2(q,1) = { a in Z/MZ : theta^a - theta in F_q }  (Definition 1, h = 2, b = 1; q elements).
@@ -34,7 +36,7 @@ Is {0,1,4,10,18,23,25} contained in m*BoseCh_2(q,1)+s mod q^2-1 for some q,m,s?
 Since 0,1 are in the image, gcd(m, M) = 1 is forced; then with t = m^{-1} the relative-difference-set
 property fixes the translate uniquely, so each q needs only phi(M) checks. `search.cpp` checked all odd
 primes 7 <= q <= 1500 (generator theta = c + x in F_q[x]/(x^2 - nonresidue); the choice of generator
-only changes the set by a dilation): no example found. Prime powers that are not primes were not searched.
+only changes the set by a dilation and a translation): no example found. Prime powers that are not primes were not searched.
 The same run also confirmed numerically that every odd prime q <= 1500 has a consecutive pair in B
 and that B is a relative difference set. The heuristic count of hits is about q^{-3} per q, so an example,
 if any, would be at small q.
@@ -42,4 +44,4 @@ if any, would be at small q.
 ## Prior art
 prior.py (GitHub search partly rate-limited; Zenodo, Palomar, Semantic Scholar blocked) and web searches
 found no resolution. The underlying fact is classical (Bose 1942; Halberstam-Laxton 1963), so the
-first part is answered by known theory; the explicit observation appears to be new as an answer to this question.
+first part is answered by known theory; it is not new: it follows at once from the known description of the difference set, A - A = Z_{q^2-1} minus the nonzero multiples of q+1 (arXiv:1309.6350, Lemma 2.2; arXiv:1403.4489, Lemma 2.1, which calls the lemma known; both predate arXiv:2308.12406). Our contribution is only a short explicit proof checked in Lean.

@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2408_05509_Conjecture_2_f647b1c2",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2408.05509, Conjecture 2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2408_05509_Conjecture_2_f647b1c2 (4.7s)\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:105:2: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:161:4: Try this: \n  haveI̵\n\nThe goal is a proposition, so `have` is preferred over `haveI`.\nThe difference between `have` and `haveI` is that `haveI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:167:4: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:203:14: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:208:14: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:214:22: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean:215:37: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2408_05509_Conjecture_2_f647b1c2:irArts\nwarning: Swarm/Cown_arXiv_2408_05509_Conjecture_2_f647b1c2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (∀ (F : Type u) [inst : Field F] (k : Nat) (M : Matrix (Fin k) (Fin k) F),\\n    M.IsSymm →\\n      (∀ (P : Equiv.Perm (Fin k)),\\n          Module.End.HasEigenvalue\\n            (EquivLike.toFunLike.coe Matrix.toLin'\\n              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Equiv.Perm.permMatrix F P) M))\\n            (-1)) →\\n        Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => M i j)\\n          (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg k.cast))\\n  (∀ (F : Type u) [inst : Field F] (k : Nat) (M : Matrix (Fin k) (Fin k) F),\\n    (∀ (P : Equiv.Perm (Fin k)),\\n        Module.End.HasEigenvalue\\n          (EquivLike.toFunLike.coe Matrix.toLin'\\n            (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Equiv.Perm.permMatrix F P) M))\\n          (-1)) →\\n      Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => M i j)\\n        (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg k.cast))\",\"Swarm.Statement._proof_1 : ∀ (F : Type u_1) [inst : Field F], RingHomInvPair (RingHom.id F) (RingHom.id F) := (no value)\",\"Swarm.Statement._proof_2 : ∀ (F : Type u_1) [inst : Field F] (k : Nat), SMulCommClass F F (Fin k → F) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (∀ (F : Type u) [inst : Field F] (k : Nat) (M : Matrix (Fin k) (Fin k) F),\n    M.IsSymm →\n      (∀ (P : Equiv.Perm (Fin k)),\n          Module.End.HasEigenvalue\n            (EquivLike.toFunLike.coe Matrix.toLin'\n              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Equiv.Perm.permMatrix F P) M))\n            (-1)) →\n        Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => M i j)\n          (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg k.cast))\n  (∀ (F : Type u) [inst : Field F] (k : Nat) (M : Matrix (Fin k) (Fin k) F),\n    (∀ (P : Equiv.Perm (Fin k)),\n        Module.End.HasEigenvalue\n          (EquivLike.toFunLike.coe Matrix.toLin'\n            (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (Equiv.Perm.permMatrix F P) M))\n          (-1)) →\n      Eq (Finset.univ.sum fun i => Finset.univ.sum fun j => M i j)\n        (SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.neg k.cast))",
+   "Swarm.Statement._proof_1 : ∀ (F : Type u_1) [inst : Field F], RingHomInvPair (RingHom.id F) (RingHom.id F) := (no value)",
+   "Swarm.Statement._proof_2 : ∀ (F : Type u_1) [inst : Field F] (k : Nat), SMulCommClass F F (Fin k → F) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

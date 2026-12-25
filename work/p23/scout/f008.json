@@ -1,0 +1,57 @@
+{
+  "read": "All 24 abstracts of the batch. Text of 17 papers fetched; conjecture and open-problem sections read in about 13, none read cover to cover. Four follow-up papers fetched (2509.22619, 2606.24739, 2611.19881, 2611.29504) and read in part. DROPPED AS SETTLED: 2407.17051 Conj 5.1 (disproved, arXiv 2606.24739, abstract read); 2405.12013 Conj 6.1 (disproved, arXiv 2612.30281, search extract only) and Problem 1.1 (arXiv 2511.13564, extract only); 2401.10074 Conj 1.6 (proved, arXiv 2611.19881, abstract read) and Conj 1.1 for odd k (arXiv 2610.15024 and 2611.22760, extracts only); 2406.02971 Conj 5.7 (disproved by a preprint of 20 Dec 2026, extract only; we independently checked the length-14 word 01010001110101: unique most frequent subword 01001101 of length 8, 144 occurrences); 2404.06445 Conj 8.9 (disproof with a Lean file in lefttosolve2/open-math-agents; we also found counterexamples, k=3, n=16) and Conj 8.11 (proved for k>=3, arXiv 2611.29504); 2405.09656 Question 6.1 (order n^{3/2} already in Erdos-Howorka 1980, seen in the Zentralblatt extract); 2408.02225 Conj 5.5 and 5.6 (a Karlsruhe bachelor's thesis is reported to give cc=2c for arbitrarily large cop number, extract only). NOT SEARCHABLE HERE: Zenodo, Palomar, Semantic Scholar, citation lists; several GitHub searches hit the rate limit.",
+  "candidates": [
+    {
+      "source_id": "2404.06445",
+      "label": "Conjecture 8.10",
+      "title": "Extremal minimal bipartite matching covered graphs",
+      "url": "https://arxiv.org/abs/2404.06445",
+      "statement": "In a minimal k-extendable bipartite graph, where k >= 1, |V_{k+1}| >= n/2 + 2. Definitions: for k >= 1, a connected graph of order at least 2k+2 is k-extendable if it has a matching of size k and every matching of size k extends to a perfect matching. It is minimal if deleting any edge gives a graph that is not k-extendable. n is the number of vertices and V_{k+1} the set of vertices of degree exactly k+1.",
+      "known": "k=1 is classical (Lovasz-Plummer). Lou (1999): the vertices of degree >= k+2 induce a forest, hence |V_{k+1}| >= (kn+2)/(2k+1). The authors derive 8.10 from their Main Conjecture 8.9, but 8.9 is false for k=3, so 8.10 has lost that support. Our random greedy search (edge deletion with a Hall-condition test; not exhaustive) over k=2 (n=10..18), k=3 (n=12..22), k=4 (n=16..22), k=5 (n=22,24), k=6 (n=28) found no counterexample; equality occurs, e.g. k=2 n=12, k=3 n=16,18,20, k=4 n=20, k=5 n=24, k=6 n=28.",
+      "why": "Equivalent to: at most n/2 - 2 vertices have degree >= k+2. The Hall form (|N(S)| >= |S|+k unless N(S)=B) and the tight sets attached to each non-deletable edge between two high-degree vertices are the tools with which arXiv 2611.29504 proved the companion edge bound; try the same tight-set counting on the forest of high-degree vertices, by induction on its edges. In parallel run a directed search near the equality cases for larger k, where 8.9 already fails.",
+      "status_check": "prior.py by arXiv number: the only hits concern Conjecture 8.9 (Lean statement file opened: it is 8.9, not 8.10). Three web searches found 2611.29504 (proves 8.11; we searched its text and saw no claim about 8.10) and 2611.22690 (minimum degree, extract only). No proof or counterexample of 8.10 found. The issue 164809 in open-math-agents could not be opened. Zenodo and Palomar not searched.",
+      "tractability": 5,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2405.05195",
+      "label": "Conjecture 22",
+      "title": "Trail Trap: a variant of Partizan Edge Geography",
+      "url": "https://arxiv.org/abs/2405.05195",
+      "statement": "For any m, n >= 3, the grid graph P_m x P_n (Cartesian product of paths) is P2-win. Rules of Trail Trap: Player 1 chooses any edge and moves a token from one endpoint to the other; Player 2 then chooses a different edge and does the same with a second token. Alternating turns, each player moves their own token along an edge not used so far by either player from its current vertex to an adjacent vertex. The first player who cannot move loses. P2-win means that Player 2 has a winning strategy.",
+      "known": "The paper proves P2-win when m and n have the same parity, and P1-win for m=2 and n odd, n >= 5. So the open case is opposite parity with m,n >= 3. Our own solver (memoised search, agrees with the paper's results on 2x3, 2x4, 2x5, 2x7, 3x3, 3x5, 4x4) gives P2-win for 3x4, 3x6, 3x8, 3x10, 3x12, 4x5, 4x7 and 5x6.",
+      "why": "The search needs surprisingly few positions (22508 for 3x6, 1.9 million for 3x12), which suggests that Player 2 wins by a short local trap near Player 1's token. First extract Player 2's winning replies, bound the length of the game, and look for a strategy inside a window of bounded size; then finitely many windows (interior, side, corner) finish the proof by computer. The risk is that the trap is not local.",
+      "status_check": "prior.py by number and by 'Trail Trap', 'Partizan Edge Geography' (the last two partly blocked by the rate limit), 'Trail Trap grid': nothing relevant. Two web searches: only versions of the paper itself. No later result found.",
+      "tractability": 5,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2406.02971",
+      "label": "Conjecture 5.2",
+      "title": "Maximal number of subword occurrences in a word",
+      "url": "https://arxiv.org/abs/2406.02971",
+      "statement": "L_2 > log_2(3/2). Definitions: for words u, w let occ(w,u) be the number of sets of positions of w at which u occurs as a (not necessarily consecutive) subsequence; maxocc(w) = max_u occ(w,u); minS(n) = min of log_2 maxocc(w) over binary words w of length n; L_2 = lim minS(n)/n, which exists by superadditivity. Equivalently: there are c > 3/2 and n_0 such that every binary word of length n >= n_0 has a subsequence occurring at least c^n times.",
+      "known": "log_2(3/2) <= L_2 <= (1/2) log_2(1+sqrt 2) = 0.636 (Fang). The lower bound averages over all u of length about n/3. The minimum is computed for n <= 40, and M_2(40) = 5500610 only gives 2^{L_2} >= 1.474. Bukh and Saatashvili (arXiv 2509.22619) prove rates of convergence and the growth for large alphabets, and still quote 3/2 as the best lower bound for the binary case.",
+      "why": "Only an exponentially small gain over a plain average is needed. If the bound were tight, then for near-optimal w a random subsequence of length n/3 would have almost full entropy, so its local statistics would be uniform. That should force w to have uniform local statistics too, but for such w a random subsequence carries positive information about w (as for the deletion channel), a contradiction. This is a sketch, not a proof; the inversion step needs care. A finite alternative: choose u by a small Markov rule adapted to blocks of w and certify the gain by computer.",
+      "status_check": "prior.py by number and by 'subword entropy' found nothing; the 'most frequent subword' and 'most frequent subsequence' queries were blocked by the rate limit. Web searches found the paper, its slides and 2509.22619 (relevant passages read), none proving the strict inequality. A preprint of 20 Dec 2026 on the length of the most frequent binary subsequence settles Conjecture 5.7 of the same paper; seen only as an extract, so check it for 5.2 before starting.",
+      "tractability": 5,
+      "interest": 5,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2407.10556",
+      "label": "Conjecture 8.1",
+      "title": "Isometric Cycles and a Generalization of Moore Graphs",
+      "url": "https://arxiv.org/abs/2407.10556",
+      "statement": "There exists an equatorial graph with degree delta and girth g if and only if there exists a Moore graph with degree delta and girth g. Definitions: let k = ceil(g/2) - 1 and let M(delta,g) be the Moore bound, i.e. 1 + delta*sum_{i=0}^{k-1}(delta-1)^i for g odd and 2*sum_{i=0}^{k}(delta-1)^i for g even. A Moore graph is a graph of girth g, minimum degree delta and order M(delta,g). The equator q of a connected graph is the length of a longest isometric cycle. A graph of girth g, minimum degree delta and equator q > 6k+3 has order at least (q/g) M(delta,g); it is equatorial if equality holds.",
+      "known": "The 'if' direction is proved (Theorem 4.1). The converse is proved when the canonical partition L_0,...,L_{q-1} has a part of size one (Proposition 6.2); girths 3 and 4 and the case delta=3, g=5 are characterised. Theorem 5.12: G is regular, edges stay inside a part or join consecutive parts, and for odd g the k-ball of a vertex of L_i is L_{i-k} u ... u L_{i+k}.",
+      "why": "For odd g the ball property says that the Moore polynomial F_k(A) equals the 0-1 block matrix of the pairs of parts at cyclic distance <= k, so the Hoffman-Singleton eigenvalue argument has a direct analogue. For g=5: A^2 + A - (delta-1)I = T with T of rank at most q. A rough trace count (assuming T has full rank q and 4*delta-3 is not a square) already forces delta <= 8, leaving few degrees. Girth 5 looks feasible within a day; the full conjecture needs an analogue of Bannai-Ito and Damerell, and for even girth of Feit-Higman, so the realistic target is girth 5.",
+      "status_check": "prior.py by number found nothing (the two phrase queries were blocked by the rate limit). Two web searches with the title, the author, 'equatorial graph' and 'Moore graph' returned only the paper itself and Moore-graph background; no later work on the conjecture seen.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 8
+    }
+  ]
+}

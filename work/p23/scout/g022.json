@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2301.10578",
+   "label": "Conjecture 13",
+   "title": "Strongly proper connected coloring of graphs",
+   "url": "https://arxiv.org/abs/2301.10578",
+   "statement": "Conjecture 13 (verbatim): 'Let P be any honest property of sequences. Then there exists a constant t(P) such that every 2-connected graph G satisfies P-c(G) <= t(P).' Definitions: for a property P of finite sequences (of colors), P-c(G) is the minimum number of colors in an edge coloring of G such that every pair of vertices is joined by at least one path whose color sequence satisfies P. P is called honest if (i) if a sequence S has property P, then each nonempty block (subsequence of consecutive terms) of S also satisfies P; (ii) if S and T are two sequences over disjoint alphabets (color sets) satisfying P, then their concatenation ST also satisfies P; (iii) there exist arbitrarily long sequences over some finite alphabet satisfying property P.",
+   "known": "The authors get it for honest P with the extra property (ii)': if S, T satisfy P, the last term of S does not occur in T and the first term of T does not occur in S, then ST satisfies P. Also P-c(G) <= 2m(P) whenever G has two edge-disjoint spanning trees (so for 4-connected G), where m(P) is the least alphabet size in (iii).",
+   "why": "Looks FALSE, by a short argument found while scouting (hand proof, not independently checked, not in Lean). Let P = concatenations of pieces with pairwise disjoint alphabets, where in each piece any 3 consecutive terms are distinct and w_i = w_{i+3}. P satisfies (i), (ii), and (iii) with 3 colors. Let G = K_{2,N} with every edge-pair branch replaced by a path (ear) of length L between hubs s and t; G is 2-connected. Suppose t colors suffice, take L > 8t, L not divisible by 3, N > t^L. Two ears have the same color word A. If the word A is not in P, use that a vertex deep inside an ear must still reach the hubs, to find a long piece in it; choose a position p well inside a 3-periodic piece of length >= 8. The two vertices at position p in the two ears are joined only (a) directly through one hub, which gives a word with two equal consecutive colors, not in P, or (b) by A[p+1..L] M A[1..p] (or its reverse), M the word of a third ear. The start and the end of this word share colors, so the word lies in one piece and is 3-periodic of length 2L with last color the predecessor of the first, forcing 3 | 2L, a contradiction. Point to write carefully: why A contains a long piece (vertices at positions p run over all of the ear, so suffixes and prefixes of A are in P). A small exhaustive run agrees: for 3 colors a common word A exists for L=3,6 and none for L=4,5,7 (M was restricted to 3-periodic words for L=6,7). First step: write this proof, then ask whether 3-connected graphs still have a bound (the paper raises that too).",
+   "status_check": "prior.py --arxiv 2301.10578: no tracker or GitHub hit among the sources that answered. No file for 2301.10578 in Open Math Agents. Web searches (strongly proper connected, spc(G)<=3, strong proper connection number, P-connected / honest property, counterexample, proved) returned only the paper itself and older work on proper connection numbers. No settlement found. Could not open: Zenodo, Palomar registry, Semantic Scholar/citation lists (blocked on this machine). Several GitHub issue searches were refused by rate limits; a later combined GitHub pull-request search and a file listing of the Open Math Agents repository (clone of 2026-12-25) did work. ",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2308.12268",
+   "label": "Conjecture 1.20",
+   "title": "Extremal, enumerative and probabilistic results on ordered hypergraph matchings",
+   "url": "https://arxiv.org/abs/2308.12268",
+   "statement": "Let r, n, m >= 1 and let P be an r-partite r-pattern. Then ex_<(n, P^(m)) = C(n,r) - C((n - r(m-1))^+, r). Definitions: an ordered r-graph has a totally ordered vertex set. An r-matching is an r-uniform hypergraph in which every vertex lies in exactly one edge; it is r-partite if, after cutting the ordered vertex set into r consecutive intervals of equal length, every edge has exactly one vertex in each interval. An r-pattern is an r-matching with 2 edges. P^(m), the P-clique of size m, is the r-matching with m edges on [rm] in which every two edges form the pattern P. Concretely for r-partite P: in each of the r consecutive blocks of m vertices, edges 1..m appear in increasing or in decreasing order, as P prescribes for that block. ex_<(n,H) is the maximum number of edges of an ordered r-graph on n vertices with no ordered copy of H. x^+ = max(x,0).",
+   "known": "The lower bound holds in general. Equality is proved for m=2 (all P), for all m when P is the alternating pattern |AB|BA|AB|..., and for r=2 (Jonsson-Welker and others). In general the upper bound is O(r^2 (m-1) C(n,r-1)) for large n. Scouting computation (CP-SAT, solved to optimality): it holds for all r=3 pattern types with m=3, n=10,11,12 and m=4, n=14, and for four r=4 pattern types with m=3, n=13.",
+   "why": "Clean finite min-max statement, first open case r=3 with P=|AB|AB|AB| or |AB|AB|BA| and m=3. The hitting-set version says that at least C(n-r(m-1),r) edges must be deleted from the complete r-graph to destroy all copies of P^(m). Attack: partition the r-subsets into chains, each of whose m-subsets is a P-clique, with sum of (|C|-m+1)^+ equal to C(n-r(m-1),r); this works for the alternating pattern because the relation is transitive. Otherwise find a weight-preserving map between patterns that flips one block (Jonsson-Welker for r=2), or induct on n by a last-vertex shadow argument. Use LP duality on small n to guess the packing, and extend the search in n for a counterexample. The authors warn that bijective proofs may not extend to r>=3.",
+   "status_check": "prior.py --arxiv 2308.12268 plus two phrasings: no tracker hit, no GitHub issue or repository hit, nothing in the local copy of recent papers; no file in Open Math Agents. Web searches (exact ordered extremal number, r-partite pattern, crossing matching, 2024-2026) found only the paper, its Forum Math. Sigma 2025 version and the Sauermann-Zakharov paper (arXiv 2309.04813; seen only in search extracts), which treats the Ramsey question. No settlement found. Zenodo, Palomar, citation lists blocked.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2301.10578",
+   "label": "Conjecture 10",
+   "title": "Strongly proper connected coloring of graphs",
+   "url": "https://arxiv.org/abs/2301.10578",
+   "statement": "Every 3-connected graph G satisfies spc(G) <= 3. Definitions: G is a finite simple graph. In an edge-colored graph a path is strongly proper if any two of its edges that are consecutive, or separated by exactly one edge of the path, have different colors. spc(G) is the least number of colors in an edge coloring (not necessarily proper) of G such that every two vertices are joined by at least one strongly proper path.",
+   "known": "spc(G) <= 5 for every 2-connected G; some 2-connected graphs of arbitrarily large girth have spc >= 4; spc(G) <= 3 if G is 2-connected and all cycle lengths are divisible by 3. The authors do not know whether any connectivity, however high, forces spc <= 3.",
+   "why": "With 3 colors a strongly proper path must read 123123... in one direction, so the coloring turns into reachability in a directed graph, which is easy for SAT or local search. A counterexample seems possible. Replace the degree-3 vertices of K_{3,N} by copies of a 3-legged gadget H (3-connected after contracting the legs to one vertex). For large N many copies are colored alike, and then every vertex of H needs a directed 123-path out through one leg and in through another. Search small cubic gadgets with no such 3-coloring; first check all small 3-connected cubic graphs. If all pass, try a proof by a decomposition of 3-connected graphs, choosing ear lengths mod 3.",
+   "status_check": "prior.py --arxiv 2301.10578: no tracker or GitHub hit among the sources that answered. No file for 2301.10578 in Open Math Agents. Web searches (strongly proper connected, spc(G)<=3, strong proper connection number, P-connected / honest property, counterexample, proved) returned only the paper itself and older work on proper connection numbers. No settlement found. Could not open: Zenodo, Palomar registry, Semantic Scholar/citation lists (blocked on this machine). Several GitHub issue searches were refused by rate limits; a later combined GitHub pull-request search and a file listing of the Open Math Agents repository (clone of 2026-12-25) did work. ",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2301.01137",
+   "label": "Conjecture 1.2",
+   "title": "On non-degenerate Berge-Turan problems",
+   "url": "https://arxiv.org/abs/2301.01137",
+   "statement": "If chi(F) > k and n is sufficiently large, then ex_k(n, Berge-F) = ex(n, K_k, F). Definitions: F is a fixed finite graph, k >= 3. A hypergraph H is a Berge-F if there is a bijection between the edges of F and the hyperedges of H such that each edge is contained in its image (V(F) being embedded in V(H)). ex_k(n, Berge-F) is the maximum number of hyperedges in an n-vertex k-uniform hypergraph with no Berge-F subhypergraph. ex(n, K_k, F) is the maximum number of copies of K_k in an n-vertex F-free graph.",
+   "known": "Proved in the paper for k <= 4, for chi(F) large in terms of k, for F with a color-critical vertex (color-critical edge earlier), and for some disjoint unions; in general the two sides differ by O(1). In Open Math Agents the statement is formalized and a Lean reduction to two hypotheses is merged: H1 (extremal blue-red graphs have boundedly many red edges, i.e. Theorem 1.7(ii)), and H2 (for F-free G with at most C red edges, red edges plus blue K_k's are at most ex(n,K_k,F) for large n). A pull request for H1 is merged; no proof of H2 was found.",
+   "why": "Only H2 is left: remove O(1) red edges. The paper compares the K_k-degree of an endpoint of a red edge with the typical degree. That comparison gives nothing for k=5, chi(F)=6: two vertices joined to 2 parts fully and to complementary halves of the other 3 reach exactly the typical degree (3/4+1/4=1), and for k=6, chi(F)=7 they exceed it (9/8). So the first open cases are concrete. Attack: use the global optimum, not only the degree bound: compare all exceptional vertices B with the F-free graph K_{s-1}+T(n-s+1,r), s the smallest color class of F, as a finite optimization over density vectors; or build F from that borderline configuration for a counterexample.",
+   "status_check": "prior.py and GitHub search show active work in Open Math Agents: PR 85909 (statement), PR 142259 (reduction), PR 296073 (H1), all merged; PRs 292693 and 292709 with a second reduction R2 are open and were NOT read. In the repository clone of 2026-12-25 there is no proof of H2 and no complete proof. Web searches found the published version (Graphs Combin. 40, 2024) and no proof or counterexample. Recheck R2 and any H2 proof before starting. Zenodo, Palomar, citation lists blocked.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2301.10578",
+   "label": "Problem 9",
+   "title": "Strongly proper connected coloring of graphs",
+   "url": "https://arxiv.org/abs/2301.10578",
+   "statement": "Determine the least possible number k such that every 2-connected graph G satisfies spc(G) <= k (known: k = 4 or k = 5). Here spc(G) is the least number of colors in an edge coloring (not necessarily proper) of the finite simple graph G such that every two vertices are joined by a path in which any two edges that are consecutive or separated by exactly one edge have different colors.",
+   "known": "spc(G) <= 5 for every 2-connected G (longest-ear decomposition with colored orientations); there are 2-connected graphs of arbitrarily large girth with spc >= 4. No 2-connected graph needing 5 colors is known.",
+   "why": "Binary question. For a graph needing 5 colors: take K_{2,N}-like graphs whose branches are copies of a 2-terminal gadget H; for large N many copies are colored alike, which reduces to a finite search over 4-colorings of small H. For the bound 4: the proof uses the fifth color only in the greedy condition on short ears (lengths 2 and 3); allow different colors on out-edges, and let SAT find which local extensions fail.",
+   "status_check": "prior.py --arxiv 2301.10578: no tracker or GitHub hit among the sources that answered. No file for 2301.10578 in Open Math Agents. Web searches (strongly proper connected, spc(G)<=3, strong proper connection number, P-connected / honest property, counterexample, proved) returned only the paper itself and older work on proper connection numbers. No settlement found. Could not open: Zenodo, Palomar registry, Semantic Scholar/citation lists (blocked on this machine). Several GitHub issue searches were refused by rate limits; a later combined GitHub pull-request search and a file listing of the Open Math Agents repository (clone of 2026-12-25) did work. ",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2301.09765",
+   "label": "Conjecture 2",
+   "title": "Enumeration of multi-rooted plane trees",
+   "url": "https://arxiv.org/abs/2301.09765",
+   "statement": "Let n, r, s be integers and n >= 0. Then sum_{k=0}^{n} C(2n-2k+s, n-k) C(2k+r, k) = sum_{k=0}^{floor(n/2)} C(2n+2+r+s, n-2k), where C(a,k) = a(a-1)...(a-k+1)/k! for integers a and k >= 0.",
+   "known": "The paper restates it as an equality of hypergeometric values and leaves it as a conjecture (v3). Scouting check in exact arithmetic: true for n <= 8 and all |r|,|s| <= 12.",
+   "why": "TRUE and easy; low value, listed only as a quick Lean item. With B = (1-sqrt(1-4x))/(2x), the standard identity sum_k C(2k+r,k) x^k = B^r/sqrt(1-4x) gives generating function B^(r+s)/(1-4x) for the left side. The right side gives sum_j x^(2j) B^(r+s+2+4j)/sqrt(1-4x) = B^(r+s+2)/((1-x^2 B^4) sqrt(1-4x)); since xB^2 = B-1 and sqrt(1-4x) = (2-B)/B, this is the same series. In Lean, prove it for naturals r, s, then extend by polynomial identity.",
+   "status_check": "prior.py --arxiv 2301.09765: no hit among the sources that answered; no file in Open Math Agents; web searches found no paper that mentions it as settled. It follows at once from textbook identities (Concrete Mathematics, sec. 5.4, cited from memory), so specialists would call it known. Zenodo, Palomar, citation lists blocked.",
+   "tractability": 10,
+   "interest": 2,
+   "lean_difficulty": 4
+  }
+ ],
+ "read": "24 abstracts read. 18 batch papers fetched; conjecture and question passages searched in all 18, with longer sections read in 5 (2301.10578, 2308.12268, 2301.01137, 2301.09765, 2304.06050). 7 later papers fetched for status checks. Dropped as settled: 2304.06050 Conj 1.1 (Gau, LAA 682, 2024, seen as extract); 2302.00900 Conj 5.1 and 5.2 (Zhu, 2307.08121); 2302.07694 Conj 5.3 (2503.14782), and Conj 4.10 reported to fail for a partition of 7 (talk extract) with a disproof also claimed on a tracker. Dropped because Open Math Agents has merged pull requests on it, not opened: 2303.12046; also 2312.17054 (open and closed pull requests, needs heavy theory)."
+}

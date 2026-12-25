@@ -1,0 +1,7 @@
+{"statement": "For every field F and k>=1: if M is a k x k matrix over F (symmetric: condition Pi_k; and in general) such that PM has -1 as an eigenvalue for every permutation matrix P, then the sum of all entries of M is -k.",
+ "verdict": "claimed_proof", "confidence": 0.98, "complete_argument": true,
+ "lean_status": "accepted", "lean_id": "own_arXiv_2408_05509_Conjecture_2_f647b1c2", "lean_mode": "proof",
+ "lean_path": "work/p23/2408_05509_Conjecture_2/solution.lean", "writeup_path": "work/p23/2408_05509_Conjecture_2/writeup.md",
+ "summary": "Proved in all characteristics, in the stronger form Me=-e or M^T e=-e. Write B_tau = M + P_tau. Swap lemma: if ker B_tau = span(x) and y^T B_tau = 0, then a kernel vector of B_{(ij)tau} gives (x_i-x_j)(y_{tau^-1 i}-y_{tau^-1 j})=0, so x or y is constant, which gives the dichotomy. If no B_tau has a 1-dimensional kernel, every B_tau has a kernel vector vanishing at any chosen coordinate. Then the principal submatrix M' (delete i0) satisfies the hypothesis, and by induction some B'_{tau'} has a 1-dimensional kernel. The 'partial' permutations (i0 b) tau then force x'=0 or y'=0, a contradiction. No division by integers. Formalized in Lean and accepted.",
+ "references": ["arXiv:2408.05509", "arXiv:2410.11246"],
+ "next_step": "None needed; optionally notify the authors."}
