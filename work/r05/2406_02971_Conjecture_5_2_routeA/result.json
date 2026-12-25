@@ -1,0 +1,8 @@
+{"statement":"L_2 > log_2(3/2), where L_2 = lim_n (1/n) min over binary words w of length n of log_2 max_u occ(w,u); existence of the limit is included in the formal statement.",
+"verdict":"claimed_proof","confidence":0.99,"complete_argument":true,
+"summary":"Proved, with an accepted Lean proof. Lower-bound maxocc(w) by exponentially tilted averages over u. Either some short-range pair correlation of w is non-negligible, and a pair tilt gains exponentially (binomial thinning of correlations is injective by analyticity, made uniform by compactness), or all short correlations are small, and tilting by block means gains about sqrt(K) per window of length K against a log K loss. The gain is not explicit.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6",
+"lean_path":"/home/user/open-math-swarm/work/r05/2406_02971_Conjecture_5_2_routeA/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/r05/2406_02971_Conjecture_5_2_routeA/writeup.md",
+"references":["arXiv:2406.02971","arXiv:2509.22619"],
+"next_step":"Independent review of the Lean statement against the paper; repeat the rate-limited GitHub searches; optionally make the gain explicit."}

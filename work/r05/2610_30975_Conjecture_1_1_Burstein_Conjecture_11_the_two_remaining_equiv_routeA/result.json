@@ -1,0 +1,19 @@
+{
+ "statement": "For every n and every set S, the number of permutations of [n] with descent top set S (Destop = {pi_i : i<n, pi_i>pi_{i+1}}) avoiding 2314 equals the number avoiding 3124 (A), and the number avoiding 2431 equals the number avoiding 3241 (B). These are the two equivalences of Burstein's Conjecture 11 = Conjecture 1.1 of arXiv:2610.30975 that remained open.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Both equivalences are proved, and the Lean proof was accepted. Type each value M (right-to-left maximum), U (next letter larger) or D (the rest). Claim: for every word w in {M,D,U}^n, equally many 2314-avoiders and 3124-avoiders have type word w. This gives (A), since Destop is the D-values plus all M-values except the smallest; it gives (B) by complementation, since Destop of the complement corresponds to the U-values. Proof: remove the values 1,2,... in turn from the reversed word; what remains is a list of slots, and avoidance is remembered by a finite list of integers (0/1 'allowed' marks for 2314, a ballot-like list for 3124). So the counts are path counts of two transfer systems with step operators M, D, U. In both systems, state by state (first letter acts first): UM=U+D+M, UDM=UD+DD+DM+M, UDD=DUD+UD-DU. With the trivial values for words without U or not ending in M, these relations determine every count by induction on length and on the number of D's after the last U. Direct enumeration for n<=13 agrees (published check: n<=10). The other equivalences of Conjecture 1.1 are cited from the literature, not formalized; the non-equivalences are a finite check that needs n=8 (done in route C, not by this run). Zhou-Zang-Yan (JCTA 2024) was not opened; GitHub search was partly rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r05/2610_30975_Conjecture_1_1_Burstein_Conjecture_11_the_two_remaining_equiv_routeA/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r05/2610_30975_Conjecture_1_1_Burstein_Conjecture_11_the_two_remaining_equiv_routeA/writeup.md",
+ "references": [
+  "arXiv:2610.30975 (Zhang, Zhao)",
+  "arXiv:2306.08065 (Burstein, DMTCS 26:1, 2025, #8)",
+  "arXiv:2610.01077 (Dong, Liu, Zhao)",
+  "Zhou, Zang, Yan, J. Combin. Theory Ser. A 204 (2024) 105863 (quoted via Burstein, not opened)"
+ ],
+ "next_step": "Rerun the rate-limited GitHub lookup and look at Zhou-Zang-Yan before announcing. Possibly ask Burstein about the convention in his Conjectures 16 and 17: under our reading the Ferrers-board Destop version fails on small boards (extra.py)."
+}

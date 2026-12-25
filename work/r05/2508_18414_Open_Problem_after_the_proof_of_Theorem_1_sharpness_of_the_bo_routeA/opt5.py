@@ -74,13 +74,13 @@ def solve(lam,deg=True,sec=True,cap=100):
     ex=b*(o5-lam)-s-sum(A@cp.vec(q,order='F') for A,q in zip(S,Q)); br=b*np.ones(len(G4))
     con=[b<=cap]
     if sec: ex=ex-(MD_-lam*M1_)@cp.vec(Z,order='F'); br=br-M14_@cp.vec(Z,order='F')
-    if deg: ex=ex-(Fd_-lam*F1_)@c; br=br-F14_@c
+    if deg: con.append(cp.abs(c)<=cap); ex=ex-(Fd_-lam*F1_)@c; br=br-F14_@c
     pr=cp.Problem(cp.Maximize(s),con+[ex>=0,br>=1]); pr.solve(solver=cp.CLARABEL); return s.value,b.value,pr.status
 if __name__=="__main__":
     for deg,sec in ((0,0),(1,0),(0,1),(1,1)):
-        lo,hi=.40,.46
-        for _ in range(9):
+        lo,hi=.40,.50
+        for _ in range(11):
             m=(lo+hi)/2; r=solve(m,deg,sec)
-            if r[0] is not None and r[0]>-1e-7: lo=m
+            if r[0] is not None and r[0]>1e-6: lo=m
             else: hi=m
         print('deg',deg,'second',sec,'bound',lo,r,flush=True)

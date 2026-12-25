@@ -6,7 +6,7 @@
 (A) #{π ∈ S_n(2314) : Destop π = S} = #{π ∈ S_n(3124) : Destop π = S};
 (B) #{π ∈ S_n(2431) : Destop π = S} = #{π ∈ S_n(3241) : Destop π = S}.
 
-**Verdict.** Both are proved below (claimed proof). With the published cases (Zhou–Zang–Yan: 1423 ~ 2413 and 3142 ~ 3241 ~ 4132; Dong–Liu–Zhao and Zhang–Zhao: 2143 ~ 3421; Zhang–Zhao: 1243 ~ 3412) and the finite check that the five classes and the remaining patterns are pairwise inequivalent (`classes.cpp`: separated at n = 8, not earlier), this gives all of Conjecture 11.
+**Verdict.** Both are proved below. The parallel route A of this project finished first, with a Lean proof accepted by our checker (id own_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a), so this run counts as a duplicate; it serves as an independent hand proof and check. With the published cases (Zhou–Zang–Yan: 1423 ~ 2413 and 3142 ~ 3241 ~ 4132; Dong–Liu–Zhao and Zhang–Zhao: 2143 ~ 3421; Zhang–Zhao: 1243 ~ 3412) and the finite check that the five classes and the remaining patterns are pairwise inequivalent (`classes.cpp`: separated at n = 8, not earlier), this gives all of Conjecture 11.
 
 **Credit.** The three relations R1–R3 and the recursive form of the operators were found by the parallel "route A" run of this project. This text re-derives them by hand, proves the link to permutations independently, and checks everything with separate code.
 
@@ -130,7 +130,7 @@ All pass. They are checks only; the proof does not use them, except that the non
 
 ## 6. What remains uncertain
 
-- Prior art: arXiv full texts of 2306.08065, 2610.30975 and web searches show no earlier proof. GitHub search was partly rate-limited; Zenodo, the Palomar registry and Semantic Scholar could not be opened; the paper of Zhou, Zang and Yan was not opened (its results are quoted from 2306.08065 and 2610.30975).
+- Prior art: PR 55473 of lefttosolve2/open-math-agents (on arXiv:2306.08065) was read; it formalizes only Burstein's published length-3 theorem 231 ~ 312. arXiv full texts of 2306.08065, 2610.30975 and web searches show no earlier proof. GitHub search was partly rate-limited; Zenodo, the Palomar registry and Semantic Scholar could not be opened; the paper of Zhou, Zang and Yan was not opened (its results are quoted from 2306.08065 and 2610.30975).
 - Burstein's Conjectures 16 and 17 (231⊕σ ~ 312⊕σ for general σ, shape version) are not addressed.
 
 ## References

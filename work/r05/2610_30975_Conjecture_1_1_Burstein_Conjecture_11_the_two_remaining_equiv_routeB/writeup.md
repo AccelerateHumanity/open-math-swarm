@@ -167,11 +167,15 @@ by K=1+XDK and (9). So W(empty)=V(empty)=K, the same series as for 3124. This pr
 
 By-product: in (A) the pair (Destop, set of right-to-left maxima) is jointly equidistributed, since X marks the right-to-left maxima.
 
-## 5. What remains uncertain
+## 5. Status and what remains uncertain
 
-The argument was rederived step by step and its statements tested by computer. The Lean status is given in result.json.
-Zenodo, Semantic Scholar and the Palomar registry could not be searched. The paper of Zhou, Zang and Yan was not opened; its results are quoted from Theorem 18 of
-arXiv:2306.08065v6, which does not contain (A) or (B).
+* The route A run of this project proved the same two equivalences by a different and shorter argument, and its Lean file was accepted by the checker
+  (id own_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a). The proof above was found separately and is not formalized; it is a second proof by functional equations.
+* The final equations were tested by computer (`verify.py`); the intermediate identities were derived by hand and not tested one by one.
+* Prior art is not fully cleared. A public tracker lists pull request 55473 of lefttosolve2/open-math-agents (29 November 2026), titled "proof, outcome known", on Burstein's
+  paper arXiv:2306.08065. It could not be opened (rate limits), so it is not known which result of that paper it concerns.
+* Zenodo, Semantic Scholar and the Palomar registry could not be searched. The paper of Zhou, Zang and Yan was not opened; its results are quoted from
+  Theorem 18 of arXiv:2306.08065v6, which does not contain (A) or (B).
 
 ## References
 

@@ -41,3 +41,26 @@ for Q in Qs:
         for a in range(i+1,k):
             l=A[a][i]/A[i][i]
             for b in range(k): A[a][b]-=l*A[i][b]
+# integer LDL output for Lean
+from math import lcm,gcd
+vecs=[];
+for n,Q in zip(names,Qs):
+    k=len(Q);A=[r[:] for r in Q]
+    for i in range(k):
+        if A[i][i]==0: assert all(a==0 for a in A[i]); continue
+        assert A[i][i]>0
+        row=[A[i][j]/A[i][i] for j in range(k)]; den=1
+        for r in row: den=lcm(den,r.denominator)
+        vecs.append((n,A[i][i]/den**2/(1 if n=='s0triv' else 3),[int(r*den) for r in row])); piv=A[i][i]
+        A=[[A[a][b]-A[a][i]*A[i][b]/piv for b in range(k)] for a in range(k)]
+W=1
+for v in vecs: W=lcm(W,v[1].denominator)
+W=lcm(W,(10*C).denominator)
+print('W',W); g=[];ws=[]
+for n,w,l in vecs:
+    if n=='s0triv': g.append(f"fun s p q r => cond s 0 (tv ({l[0]}) ({l[1]}) ({l[2]}) ({l[3]}) p q r)");ws.append(int(w*W))
+    else:
+        for a in ('p q r','q r p','p r q'):
+            z=f"sd ({l[0]}) ({l[1]}) {a}"; g.append(f"fun s p q r => cond s ({z}) 0" if n=='s1std' else f"fun s p q r => cond s 0 ({z})");ws.append(int(w*W))
+pickle_=dict(W=W,g=g,w=ws,C=C)
+import pickle;pickle.dump(pickle_,open('/root/lab/tmp/cert.pkl','wb'))

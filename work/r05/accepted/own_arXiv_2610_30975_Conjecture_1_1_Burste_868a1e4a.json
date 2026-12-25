@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.30975, Conjecture 1.1 (Burstein, Conjecture 11), the two remaining equivalences 2314~3124 and 2431~3241"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a (36s)\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1190:48: This simp argument is unused:\n  Finset.sum_range_succ\n\nHint: Omit it from the simp argument list.\n  [apply] simp [okT]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1224:19: This simp argument is unused:\n  ht\n\nHint: Omit it from the simp argument list.\n  [apply] simp [alA, List.replicate_succ]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1225:23: This simp argument is unused:\n  List.replicate_succ\n\nHint: Omit it from the simp argument list.\n  [apply] simp [alA, ht]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1256:13: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1254:10: Unused tactic linter: there are no goals left for `try rfl`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1255:8: Unused tactic linter: there are no goals left for `try\n  ( refine Finset.sum_congr rfl fun i _ => ?_\n    simp [sysA, chA, List.replicate_succ])`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean:1376:33: This simp argument is unused:\n  Set.mem_range\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [rw', List.mem_ofFn]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a:irArts\nwarning: Swarm/Cown_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (Swarm.DestopWilf (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty))))\\n    (Matrix.vecCons 3 (Matrix.vecCons 1 (Matrix.vecCons 2 (Matrix.vecCons 4 Matrix.vecEmpty)))))\\n  (Swarm.DestopWilf (Matrix.vecCons 2 (Matrix.vecCons 4 (Matrix.vecCons 3 (Matrix.vecCons 1 Matrix.vecEmpty))))\\n    (Matrix.vecCons 3 (Matrix.vecCons 2 (Matrix.vecCons 4 (Matrix.vecCons 1 Matrix.vecEmpty)))))\",\"Swarm.DestopWilf : {k : Nat} → (Fin k → Nat) → (Fin k → Nat) → Prop := fun {k} σ τ =>\\n  ∀ (n : Nat) (S : Set Nat),\\n    Eq (Nat.card (Subtype fun π => And (Not (Swarm.Contains σ π)) (Eq (Swarm.Destop π) S)))\\n      (Nat.card (Subtype fun π => And (Not (Swarm.Contains τ π)) (Eq (Swarm.Destop π) S)))\",\"Swarm.Contains : {k n : Nat} → (Fin k → Nat) → Equiv.Perm (Fin n) → Prop := fun {k n} σ π =>\\n  Exists fun f =>\\n    And (StrictMono f)\\n      (∀ (i j : Fin k),\\n        Iff (instLTNat.lt (σ i) (σ j))\\n          (instLTFin.lt (EquivLike.toFunLike.coe π (f i)) (EquivLike.toFunLike.coe π (f j))))\",\"Swarm.Destop : {n : Nat} → Equiv.Perm (Fin n) → Set Nat := fun {n} π =>\\n  {\\n    Mem := fun x =>\\n      Exists fun i =>\\n        Exists fun h =>\\n          And (instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i 1, h⟩) (EquivLike.toFunLike.coe π ⟨i, ⋯⟩))\\n            (Eq x (instHAdd.hAdd (EquivLike.toFunLike.coe π ⟨i, ⋯⟩).val 1)) }\",\"Swarm.Destop._proof_2 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → instLTNat.lt i n := (no value)\",\"Swarm.Destop._proof_1 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → Not (instLTNat.lt i n) → False := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (Swarm.DestopWilf (Matrix.vecCons 2 (Matrix.vecCons 3 (Matrix.vecCons 1 (Matrix.vecCons 4 Matrix.vecEmpty))))\n    (Matrix.vecCons 3 (Matrix.vecCons 1 (Matrix.vecCons 2 (Matrix.vecCons 4 Matrix.vecEmpty)))))\n  (Swarm.DestopWilf (Matrix.vecCons 2 (Matrix.vecCons 4 (Matrix.vecCons 3 (Matrix.vecCons 1 Matrix.vecEmpty))))\n    (Matrix.vecCons 3 (Matrix.vecCons 2 (Matrix.vecCons 4 (Matrix.vecCons 1 Matrix.vecEmpty)))))",
+   "Swarm.DestopWilf : {k : Nat} → (Fin k → Nat) → (Fin k → Nat) → Prop := fun {k} σ τ =>\n  ∀ (n : Nat) (S : Set Nat),\n    Eq (Nat.card (Subtype fun π => And (Not (Swarm.Contains σ π)) (Eq (Swarm.Destop π) S)))\n      (Nat.card (Subtype fun π => And (Not (Swarm.Contains τ π)) (Eq (Swarm.Destop π) S)))",
+   "Swarm.Contains : {k n : Nat} → (Fin k → Nat) → Equiv.Perm (Fin n) → Prop := fun {k n} σ π =>\n  Exists fun f =>\n    And (StrictMono f)\n      (∀ (i j : Fin k),\n        Iff (instLTNat.lt (σ i) (σ j))\n          (instLTFin.lt (EquivLike.toFunLike.coe π (f i)) (EquivLike.toFunLike.coe π (f j))))",
+   "Swarm.Destop : {n : Nat} → Equiv.Perm (Fin n) → Set Nat := fun {n} π =>\n  {\n    Mem := fun x =>\n      Exists fun i =>\n        Exists fun h =>\n          And (instLTFin.lt (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i 1, h⟩) (EquivLike.toFunLike.coe π ⟨i, ⋯⟩))\n            (Eq x (instHAdd.hAdd (EquivLike.toFunLike.coe π ⟨i, ⋯⟩).val 1)) }",
+   "Swarm.Destop._proof_2 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → instLTNat.lt i n := (no value)",
+   "Swarm.Destop._proof_1 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → Not (instLTNat.lt i n) → False := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

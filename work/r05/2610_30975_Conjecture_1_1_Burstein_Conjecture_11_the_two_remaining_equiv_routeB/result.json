@@ -1,0 +1,17 @@
+{
+ "statement": "For every n and every S in [n], with Destop(pi)={pi_i : i<n, pi_i>pi_{i+1}}: (A) the numbers of 2314-avoiding and of 3124-avoiding pi in S_n with Destop(pi)=S are equal; (B) the same for 2431 and 3241. These are the two equivalences of Burstein's Conjecture 11 = Conjecture 1.1 of arXiv:2610.30975 not covered by the cited literature.",
+ "verdict": "duplicate",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Duplicate: the parallel route A run has a Lean proof of exactly (A) and (B) accepted by the checker (id own_arXiv_2610_30975_Conjecture_1_1_Burste_868a1e4a; I read its Statement and the definitions, and did not rerun the checker). Independently I found a second, different proof, written in full in writeup.md, not formalized. Idea: count avoiders with Destop contained in S by inserting n,...,1; a gap after a letter outside S is closed. Each pattern gives a transfer system on lists of active gaps, and the series of insertion histories in noncommuting letters x (letter in S), y (not in S), X (insertion at the right end) satisfies a catalytic equation. (B): both patterns give f_a = 1 + sum_{p=0..a}(x f_{a+1-p} + y f_{a-p}) K^{-1} f_p with K=f_0. (A): both give K=1/(1-XD), D=N(0), N = 1 + yN + (x+ty)N^2/(1-t) + X(N-N(0))/t. The step for 3241 and 3124 is a pair of linear identities that collapse to a geometric recursion N Z_k = M Z_{k+1}. Checked by computer: the four transfer systems against brute force for all S, n<=7; the final equations on all words of length <=6 (lowest coefficients in t); intermediate identities only by hand. OPEN PRIOR-ART ITEM: a tracker lists lefttosolve2/open-math-agents PR 55473 ('proof, outcome known', 2026-11-29) on Burstein's paper 2306.08065; I could not open it (API rate limits, clone refused twice with HTTP 429), so I do not know whether it touches (A) or (B). Zenodo, Palomar and Semantic Scholar are blocked; the Zhou-Zang-Yan paper was not opened (quoted via Burstein's Theorem 18).",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r05/2610_30975_Conjecture_1_1_Burstein_Conjecture_11_the_two_remaining_equiv_routeB/writeup.md",
+ "references": [
+  "arXiv:2610.30975 (Zhang, Zhao)",
+  "arXiv:2306.08065v6 (Burstein)",
+  "arXiv:2610.01077 (Dong, Liu, Zhao)",
+  "Zhou, Zang, Yan, JCTA 204 (2024) 105863 (not opened)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/55473 (not opened)"
+ ],
+ "next_step": "Before announcing: open PR 55473 of lefttosolve2/open-math-agents and the Zhou-Zang-Yan paper to confirm that neither contains (A) or (B)."
+}

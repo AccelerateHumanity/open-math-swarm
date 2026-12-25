@@ -1,0 +1,27 @@
+
+/-- The minimal probability `p*` of an obtuse triangle: the infimum, over all Borel probability
+measures `μ` on the plane for which three independent `μ`-random points are almost surely not
+collinear, of the probability that three independent `μ`-random points form a triangle with an
+angle greater than `π / 2`. -/
+noncomputable def pStar : ENNReal :=
+  ⨅ (μ : Measure Plane) (_ : IsProbabilityMeasure μ)
+    (_ : ∀ᵐ p ∂(μ.prod (μ.prod μ)), ¬ Collinear ℝ {p.1, p.2.1, p.2.2}),
+    (μ.prod (μ.prod μ)) {p | Obtuse p.1 p.2.1 p.2.2}
+
+/-- Drivas and Retakh, "How doth the random triangle" (arXiv:2508.18414), prove `1/3 ≤ p*` and
+write "The sharpness of the bound 1/3 is open", asking whether obtuse triangles can occur with
+likelihood `1/3`.  The statement: the bound is not sharp, `1/3 < p*`. -/
+def Statement : Prop := 1 / 3 < pStar
+
+/-- The explicit bound `p* ≥ 213/500 = 0.426`. -/
+theorem pStar_ge : ENNReal.ofReal (213 / 500) ≤ pStar := by
+  refine le_iInf fun μ => le_iInf fun _ => le_iInf fun hμ => ?_
+  exact (ENNReal.ofReal_le_iff_le_toReal (measure_ne_top _ _)).2 (main_bound μ hμ)
+
+theorem solution : Statement := by
+  refine lt_of_lt_of_le ?_ pStar_ge
+  rw [show (1 / 3 : ENNReal) = ENNReal.ofReal (1 / 3) by
+    rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp]
+  exact (ENNReal.ofReal_lt_ofReal_iff (by norm_num)).2 (by norm_num)
+
+end Swarm
