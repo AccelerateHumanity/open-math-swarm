@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2507_16622_Conjecture_3_4_c0092c62",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2507.16622, Conjecture 3.4"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62 (62s)\nwarning: Swarm/Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62.lean:827:0: automatically included section variable(s) unused in theorem `Swarm.pr_comm`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nwarning: Swarm/Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62.lean:860:0: automatically included section variable(s) unused in theorem `Swarm.Q.le_three`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nwarning: Swarm/Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62.lean:915:0: automatically included section variable(s) unused in theorem `Swarm.pr_cliqueFree`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62:irArts\nwarning: Swarm/Cown_arXiv_2507_16622_Conjecture_3_4_c0092c62.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 4 n →\\n    And (Eq (Swarm.mob (SimpleGraph.turanGraph n 3)) 2)\\n      (∀ (G : SimpleGraph (Fin n)),\\n        Eq (Swarm.mob G) 2 →\\n          And (instLENat.le G.edgeSet.ncard (SimpleGraph.turanGraph n 3).edgeSet.ncard)\\n            (Eq G.edgeSet.ncard (SimpleGraph.turanGraph n 3).edgeSet.ncard →\\n              Nonempty (G.Iso (SimpleGraph.turanGraph n 3))))\",\"Swarm.mob : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Nat := fun {V} [DecidableEq V] G =>\\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun S => And (Eq S.card k) (Swarm.IsMobile G S) }\",\"Swarm.IsMobile : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Prop := fun {V} [DecidableEq V] G S =>\\n  And (Swarm.IsGenPos G S)\\n    (Exists fun l =>\\n      And (List.IsChain (Swarm.LegalMove G) (List.cons S l))\\n        (∀ (v : V),\\n          Exists fun S' => And (List.instMembership.mem (List.cons S l) S') (SetLike.instMembership.mem S' v)))\",\"Swarm.IsGenPos : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Prop := fun {V} [DecidableEq V] G S =>\\n  ∀ (u v : V) (p : G.Walk u v),\\n    Eq p.length (G.dist u v) → instLENat.le (Finset.filter (fun x => List.instMembership.mem p.support x) S).card 2\",\"Swarm.LegalMove : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Finset V → Prop := fun {V} [DecidableEq V] G S S' =>\\n  And (Swarm.IsGenPos G S)\\n    (And (Swarm.IsGenPos G S')\\n      (Exists fun u =>\\n        And (SetLike.instMembership.mem S u)\\n          (Exists fun u' =>\\n            And (Not (SetLike.instMembership.mem S u'))\\n              (And (G.Adj u u') (Eq S' (Finset.instInsert.insert u' (S.erase u)))))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 4 n →\n    And (Eq (Swarm.mob (SimpleGraph.turanGraph n 3)) 2)\n      (∀ (G : SimpleGraph (Fin n)),\n        Eq (Swarm.mob G) 2 →\n          And (instLENat.le G.edgeSet.ncard (SimpleGraph.turanGraph n 3).edgeSet.ncard)\n            (Eq G.edgeSet.ncard (SimpleGraph.turanGraph n 3).edgeSet.ncard →\n              Nonempty (G.Iso (SimpleGraph.turanGraph n 3))))",
+   "Swarm.mob : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Nat := fun {V} [DecidableEq V] G =>\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun S => And (Eq S.card k) (Swarm.IsMobile G S) }",
+   "Swarm.IsMobile : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Prop := fun {V} [DecidableEq V] G S =>\n  And (Swarm.IsGenPos G S)\n    (Exists fun l =>\n      And (List.IsChain (Swarm.LegalMove G) (List.cons S l))\n        (∀ (v : V),\n          Exists fun S' => And (List.instMembership.mem (List.cons S l) S') (SetLike.instMembership.mem S' v)))",
+   "Swarm.IsGenPos : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Prop := fun {V} [DecidableEq V] G S =>\n  ∀ (u v : V) (p : G.Walk u v),\n    Eq p.length (G.dist u v) → instLENat.le (Finset.filter (fun x => List.instMembership.mem p.support x) S).card 2",
+   "Swarm.LegalMove : {V : Type u_1} → [DecidableEq V] → SimpleGraph V → Finset V → Finset V → Prop := fun {V} [DecidableEq V] G S S' =>\n  And (Swarm.IsGenPos G S)\n    (And (Swarm.IsGenPos G S')\n      (Exists fun u =>\n        And (SetLike.instMembership.mem S u)\n          (Exists fun u' =>\n            And (Not (SetLike.instMembership.mem S u'))\n              (And (G.Adj u u') (Eq S' (Finset.instInsert.insert u' (S.erase u)))))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

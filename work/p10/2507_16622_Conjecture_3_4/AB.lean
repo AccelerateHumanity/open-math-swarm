@@ -5,7 +5,7 @@ namespace Swarm
 /-!
 # The maximum size of a graph with mobile general position number two
 
-Conjecture 3.4 of E. Shallcross, J. Tuite, A. Evans, A. Krishnakumar, S. Boshar,
+Conjecture 3.4 of E. Shallcross, J. Tuite, A. Evans, A. Krishnakumar,
 "Solution to some conjectures on mobile position problems", arXiv:2507.16622.
 
 `T(n,3)` is Mathlib's `SimpleGraph.turanGraph n 3`. The paper writes `n ≥ 3`, but for `n = 3` the
@@ -505,6 +505,7 @@ variable {V : Type*} [DecidableEq V] {G : SimpleGraph V}
 theorem IsGenPos.mono {S S' : Finset V} (h : IsGenPos G S) (hs : S' ⊆ S) : IsGenPos G S' :=
   fun u v p hp => (card_le_card (filter_subset_filter _ hs)).trans (h u v p hp)
 
+omit [DecidableEq V] in
 /-- positions on a shortest path determine distances. -/
 theorem dist_getVert {u v : V} (p : G.Walk u v) (hp : p.length = G.dist u v) {i j : ℕ}
     (hij : i ≤ j) (hj : j ≤ p.length) : G.dist (p.getVert i) (p.getVert j) = j - i := by
@@ -652,7 +653,7 @@ theorem le_mob [Fintype V] {S : Finset V} (h : IsMobile G S) : S.card ≤ mob G 
   le_csSup bdd ⟨S, rfl, h⟩
 
 /-- three robots starting in a `K₄` of a graph with `mob G = 2` leave some vertex unvisited. -/
-theorem exists_sys [Fintype V] (hc : G.Connected) (hm : mob G = 2) {a b c d : V}
+theorem exists_sys [Fintype V] (hm : mob G = 2) {a b c d : V}
     (ab : G.Adj a b) (ac : G.Adj a c) (ad : G.Adj a d) (bc : G.Adj b c) (bd : G.Adj b d)
     (cd : G.Adj c d) : ∃ v T, Sys G v T ∧ Good G T a b c d := by
   have hg : IsGenPos G {a, b, c} := by
@@ -702,8 +703,7 @@ theorem Spread.genPos {S : Finset V} (h : Spread G S) : IsGenPos G S := by
   · exact h2 h
   · exact h3 h
 
-theorem Spread.move {S : Finset V} (h : Spread G S) {x x' : V} (hx : x ∈ S) (hx' : x' ∉ S)
-    (ha : G.Adj x x') : Spread G (insert x' (S.erase x)) := by
+theorem Spread.move {S : Finset V} (h : Spread G S) {x x' : V} (hx : x ∈ S) (ha : G.Adj x x') : Spread G (insert x' (S.erase x)) := by
   constructor
   · intro v
     obtain ⟨y, hy, hr⟩ := h.1 v
@@ -749,7 +749,7 @@ theorem Spread.isMobile [Fintype V] {S : Finset V} (h : Spread G S) : IsMobile G
       intro S hS ha
       by_cases hb : b ∈ S
       · exact ih S hS hb
-      · have hS' := hS.move ha hb hab
+      · have hS' := hS.move ha hab
         obtain ⟨S', h1, h2⟩ := ih _ hS' (mem_insert_self _ _)
         exact ⟨S', .head ⟨hS.genPos, hS'.genPos, a, ha, b, hb, hab, rfl⟩ h1, h2⟩
   exact key x v p S h hx
@@ -882,7 +882,7 @@ theorem Q.indep (hQ : Q G) {W : Finset V} (hW : G.IsNClique 4 W) {x y : V} (hx :
     exact (mem_filter.1 hw).2
   have hW' : G.IsNClique 4 (insert x (W.erase a)) := by
     have h3 : G.IsNClique 3 (W.erase a) := by
-      refine ⟨hW.isClique.subset (by simpa using erase_subset a W), ?_⟩
+      refine ⟨hW.isClique.subset (by simp), ?_⟩
       rw [card_erase_of_mem ha, hW.card_eq]
     exact h3.insert (key x hx hx3)
   have hy' : y ∉ insert x (W.erase a) := by
@@ -958,11 +958,14 @@ theorem sq_step (m : ℕ) : (m + 1) ^ 2 / 3 = m ^ 2 / 3 + (2 * m + 2) / 3 := by
 
 theorem sq_step4 (m : ℕ) : (m + 4) ^ 2 / 3 = m ^ 2 / 3 + 2 * m + 3 + (2 * m + 8) / 3 := by
   have h1 := sq_step m
-  have h2 := sq_step (m + 1)
-  have h3 := sq_step (m + 2)
-  have h4 := sq_step (m + 3)
-  simp only [add_assoc] at h1 h2 h3 h4 ⊢
-  norm_num at h1 h2 h3 h4 ⊢
+  have h2 : (m + 2) ^ 2 / 3 = (m + 1) ^ 2 / 3 + (2 * (m + 1) + 2) / 3 := sq_step (m + 1)
+  have h3 : (m + 3) ^ 2 / 3 = (m + 2) ^ 2 / 3 + (2 * (m + 2) + 2) / 3 := sq_step (m + 2)
+  have h4 : (m + 4) ^ 2 / 3 = (m + 3) ^ 2 / 3 + (2 * (m + 3) + 2) / 3 := sq_step (m + 3)
+  have h5 : (2 * m + 2) / 3 + (2 * (m + 1) + 2) / 3 + (2 * (m + 2) + 2) / 3 = 2 * m + 3 := by
+    obtain h | h | h : m % 3 = 0 ∨ m % 3 = 1 ∨ m % 3 = 2 := by omega
+    all_goals omega
+  have h6 : 2 * (m + 3) + 2 = 2 * m + 8 := by ring
+  rw [h6] at h4
   omega
 
 /-- facts about a `K₄` inside `S`. `X` is the set of vertices with three neighbours in it. -/
@@ -1034,7 +1037,14 @@ theorem boundC (hQ : Q G) : ∀ (n : ℕ) (S : Finset V), S.card = n →
     have hXc := card_le_card hX
     set m := (S \ W).card with hmdef
     have hs4 := sq_step4 m
-    by_cases hx : 3 * X.card + 1 ≤ 2 * m ∨ m = 0
+    by_cases hm0 : m = 0
+    · have hE : S \ W = ∅ := card_eq_zero.1 (by rw [← hmdef]; exact hm0)
+      have h5 : pr G (S \ W) W = 0 := by rw [hE]; simp [pr]
+      have h6 : pr G (S \ W) (S \ W) = 0 := by rw [hE]; simp [pr]
+      rw [h5, h6] at h1
+      rw [← hm, hm0]
+      omega
+    by_cases hx : 3 * X.card + 1 ≤ 2 * m
     · have h5 := ih m (by omega) (S \ W) rfl
       rw [← hm, hs4]
       omega
@@ -1089,6 +1099,30 @@ end Extremal
 
 section Final
 
+theorem k4_vertices {V : Type*} [DecidableEq V] {G : SimpleGraph V} {W : Finset V}
+    (h : G.IsNClique 4 W) : ∃ a b c d, G.Adj a b ∧ G.Adj a c ∧ G.Adj a d ∧ G.Adj b c ∧
+      G.Adj b d ∧ G.Adj c d ∧ W = {a, b, c, d} := by
+  obtain ⟨a, ha⟩ : W.Nonempty := by rw [← card_pos, h.card_eq]; omega
+  have h3 : (W.erase a).card = 3 := by rw [card_erase_of_mem ha, h.card_eq]
+  obtain ⟨b, c, d, bc, bd, cd, he⟩ := card_eq_three.1 h3
+  have hW : W = {a, b, c, d} := by rw [← insert_erase ha, he]
+  have hm : ∀ x ∈ ({b, c, d} : Finset V), x ∈ W ∧ a ≠ x := by
+    intro x hx
+    rw [← he, mem_erase] at hx
+    exact ⟨hx.2, hx.1.symm⟩
+  have hb := hm b (by simp)
+  have hc := hm c (by simp)
+  have hd := hm d (by simp)
+  exact ⟨a, b, c, d, h.isClique ha hb.1 hb.2, h.isClique ha hc.1 hc.2, h.isClique ha hd.1 hd.2,
+    h.isClique hb.1 hc.1 bc, h.isClique hb.1 hd.1 bd, h.isClique hc.1 hd.1 cd, hW⟩
+
+/-- three residues without an induced path, before and after a move: impossible. -/
+theorem residues {x y u w : ℕ} (hx : x < 3) (hy : y < 3) (hu : u < 3) (hw : w < 3) (h : u ≠ w)
+    (a1 : x ≠ u → u ≠ y → x ≠ y) (a2 : u ≠ x → x ≠ y → u ≠ y) (a3 : u ≠ y → y ≠ x → u ≠ x)
+    (b1 : x ≠ w → w ≠ y → x ≠ y) (b2 : w ≠ x → x ≠ y → w ≠ y) (b3 : w ≠ y → y ≠ x → w ≠ x) :
+    False := by
+  interval_cases x <;> interval_cases y <;> interval_cases u <;> interval_cases w <;> simp_all
+
 theorem dg_four {V : Type*} [DecidableEq V] {G : SimpleGraph V} [DecidableRel G.Adj]
     {x a b c d : V} (ab : a ≠ b) (ac : a ≠ c) (ad : a ≠ d) (bc : b ≠ c) (bd : b ≠ d) (cd : c ≠ d) :
     dg G x {a, b, c, d} = (if G.Adj x a then 1 else 0) + ((if G.Adj x b then 1 else 0) +
@@ -1101,8 +1135,8 @@ theorem clique_facts {V : Type*} [Fintype V] [DecidableEq V] {G : SimpleGraph V}
     [DecidableRel G.Adj] (hc : G.Connected) (hm : mob G = 2) {W : Finset V}
     (hW : G.IsNClique 4 W) :
     (∃ v, v ∉ W ∧ dg G v W = 0) ∧ ∃ a ∈ W, ∀ x, x ∉ W → 3 ≤ dg G x W → ¬ G.Adj x a := by
-  obtain ⟨a, b, c, d, ab, ac, ad, bc, bd, cd, rfl⟩ := SimpleGraph.is4Clique_iff.1 hW
-  obtain ⟨v, T, S, g⟩ := exists_sys hc hm ab ac ad bc bd cd
+  obtain ⟨a, b, c, d, ab, ac, ad, bc, bd, cd, rfl⟩ := k4_vertices hW
+  obtain ⟨v, T, S, g⟩ := exists_sys hm ab ac ad bc bd cd
   obtain ⟨⟨e1, e2, e3, e4⟩, a', ha', h⟩ := local_lemma hc S g
   have f : ∀ w, 2 ≤ G.dist w v → v ≠ w ∧ ¬ G.Adj v w := by
     intro w hw
@@ -1146,7 +1180,7 @@ theorem mob_turanGraph {n : ℕ} (hn : 4 ≤ n) : mob (SimpleGraph.turanGraph n 
       ∀ x ∈ T, ∀ y ∈ T, ∀ z ∈ T, x ≠ z → (x : ℕ) % 3 ≠ y % 3 → (y : ℕ) % 3 ≠ z % 3 →
       (x : ℕ) % 3 ≠ z % 3 := by
     intro T hT x hx y hy z hz hxz h1 h2 h3
-    exact not_genPos_path hx hy hz hxz h1 h2 (fun h => h h3) hT
+    exact not_genPos_path hx hy hz hxz h1 h2 (fun h => (SimpleGraph.turanGraph_adj.1 h) h3) hT
   cases l with
   | nil =>
     have hall : ∀ v, v ∈ S := by
@@ -1178,7 +1212,8 @@ theorem mob_turanGraph {n : ℕ} (hn : 4 ≤ n) : mob (SimpleGraph.turanGraph n 
     have b1 := np _ hg' x hx' u' hu'' y hy' hxy
     have b2 := np _ hg' u' hu'' x hx' y hy' hyu'.symm
     have b3 := np _ hg' u' hu'' y hy' x hx' hxu'.symm
-    omega
+    exact residues (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega))
+      (Nat.mod_lt _ (by omega)) hadj a1 a2 a3 b1 b2 b3
 
 /-- For `n = 3` the graph `T(3,3) = K₃` has mobile general position number three, so the printed
 range `n ≥ 3` has to be read as `n ≥ 4`. -/
@@ -1220,7 +1255,7 @@ theorem solution : Statement := by
   · -- a `K₄` forces strictly fewer edges
     simp only [SimpleGraph.CliqueFree, not_forall, not_not] at hf
     obtain ⟨W, hW⟩ := hf
-    obtain ⟨a, b, c, d, ab, -⟩ := SimpleGraph.is4Clique_iff.1 hW
+    obtain ⟨a, b, c, d, ab, -⟩ := k4_vertices hW
     have hc : G.Connected := by
       by_contra hcon
       have := (two_le_mob ab).2 hcon

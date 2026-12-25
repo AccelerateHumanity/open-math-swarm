@@ -57,6 +57,7 @@ variable {V : Type*} [DecidableEq V] {G : SimpleGraph V}
 theorem IsGenPos.mono {S S' : Finset V} (h : IsGenPos G S) (hs : S' ⊆ S) : IsGenPos G S' :=
   fun u v p hp => (card_le_card (filter_subset_filter _ hs)).trans (h u v p hp)
 
+omit [DecidableEq V] in
 /-- positions on a shortest path determine distances. -/
 theorem dist_getVert {u v : V} (p : G.Walk u v) (hp : p.length = G.dist u v) {i j : ℕ}
     (hij : i ≤ j) (hj : j ≤ p.length) : G.dist (p.getVert i) (p.getVert j) = j - i := by
@@ -204,7 +205,7 @@ theorem le_mob [Fintype V] {S : Finset V} (h : IsMobile G S) : S.card ≤ mob G 
   le_csSup bdd ⟨S, rfl, h⟩
 
 /-- three robots starting in a `K₄` of a graph with `mob G = 2` leave some vertex unvisited. -/
-theorem exists_sys [Fintype V] (hc : G.Connected) (hm : mob G = 2) {a b c d : V}
+theorem exists_sys [Fintype V] (hm : mob G = 2) {a b c d : V}
     (ab : G.Adj a b) (ac : G.Adj a c) (ad : G.Adj a d) (bc : G.Adj b c) (bd : G.Adj b d)
     (cd : G.Adj c d) : ∃ v T, Sys G v T ∧ Good G T a b c d := by
   have hg : IsGenPos G {a, b, c} := by
@@ -254,8 +255,7 @@ theorem Spread.genPos {S : Finset V} (h : Spread G S) : IsGenPos G S := by
   · exact h2 h
   · exact h3 h
 
-theorem Spread.move {S : Finset V} (h : Spread G S) {x x' : V} (hx : x ∈ S) (hx' : x' ∉ S)
-    (ha : G.Adj x x') : Spread G (insert x' (S.erase x)) := by
+theorem Spread.move {S : Finset V} (h : Spread G S) {x x' : V} (hx : x ∈ S) (ha : G.Adj x x') : Spread G (insert x' (S.erase x)) := by
   constructor
   · intro v
     obtain ⟨y, hy, hr⟩ := h.1 v
@@ -301,7 +301,7 @@ theorem Spread.isMobile [Fintype V] {S : Finset V} (h : Spread G S) : IsMobile G
       intro S hS ha
       by_cases hb : b ∈ S
       · exact ih S hS hb
-      · have hS' := hS.move ha hb hab
+      · have hS' := hS.move ha hab
         obtain ⟨S', h1, h2⟩ := ih _ hS' (mem_insert_self _ _)
         exact ⟨S', .head ⟨hS.genPos, hS'.genPos, a, ha, b, hb, hab, rfl⟩ h1, h2⟩
   exact key x v p S h hx
