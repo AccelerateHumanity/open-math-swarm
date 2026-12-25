@@ -119,7 +119,7 @@ def build(A,b,st,pts,depth):
     return ('split',k,ch[0],ch[1]),tot
 def depth(t): return 0 if t[0]=='leaf' else 1+max(depth(t[2]),depth(t[3]))
 def leaves(t): return [t[1]] if t[0]=='leaf' else leaves(t[2])+leaves(t[3])
-if __name__=='__main__':
+if __name__=="__main__":
     BEAM=150
     sys.setrecursionlimit(10000)
     A=np.zeros((0,n)); b=np.zeros(0)
