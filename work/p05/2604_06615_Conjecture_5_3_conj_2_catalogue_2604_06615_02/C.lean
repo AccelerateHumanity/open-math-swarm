@@ -202,7 +202,7 @@ theorem kostka_count {n m : ℕ} (ν μ : n.Partition) (B : Fin n → ℕ × ℕ
     have he : ∀ a, e (B a).1 (B a).2 = f a := by
       intro a
       have h : ∃ a', B a' = ((B a).1, (B a).2) := ⟨a, rfl⟩
-      simp only [e, dif_pos h]
+      simp only [e, dite_eq_left h]
       rw [hB h.choose_spec]
     refine ⟨⟨⟨e, ?_, ?_, ?_⟩, ?_⟩, ?_⟩
     · intro i j1 j2 hj hc
@@ -221,7 +221,7 @@ theorem kostka_count {n m : ℕ} (ν μ : n.Partition) (B : Fin n → ℕ × ℕ
       exact hf2 a b (by rw [ha, hb]) (by rw [ha, hb]; exact hi)
     · intro i j hc
       have : ¬ ∃ a, B a = (i, j) := fun h => hc ((hBm _).mpr h)
-      simp only [e, dif_neg this]
+      simp only [e, dite_eq_right this]
     · intro k
       change ((ofPartition ν).cells.filter (fun c => e c.1 c.2 = k)).card = _
       rw [hcnt]

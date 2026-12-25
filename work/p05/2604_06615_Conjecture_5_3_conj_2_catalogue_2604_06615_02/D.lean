@@ -19,7 +19,7 @@ theorem prod_X_eq {M n : ℕ} (R : Type*) [CommRing R] (s : Sym (Fin M) n) :
     | empty => simp
     | cons a s ih =>
       rw [Multiset.map_cons, Multiset.prod_cons, ih, ← Multiset.singleton_add, map_add,
-        Multiset.toFinsupp_singleton, X, monomial_mul, one_mul]
+        Multiset.toFinsupp_singleton, X, monomial_mul_monomial, one_mul]
   exact key s.1
 
 theorem toFinsupp_eq_iff {M n : ℕ} (α : Fin M →₀ ℕ) (h : α.degree = n) (s : Sym (Fin M) n) :
@@ -116,7 +116,7 @@ theorem exists_perm {M n : ℕ} (α β : Fin M →₀ ℕ) (h : α.degree = n) (
   refine ⟨e, ?_⟩
   ext i
   obtain ⟨j, rfl⟩ := e.surjective i
-  have h1 : α.mapDomain e (e j) = α j := Finsupp.mapDomain_apply e.injective α j
+  have h1 : α.mapDomain e (e j) = α j := Finsupp.mapDomain_apply_of_injective e.injective α j
   rw [h1]
   exact Equiv.ofFiberEquiv_map _ j
 
@@ -215,15 +215,18 @@ theorem col_strip : IsBorderStrip col1 col0 where
       intro i
       induction i with
       | zero => exact fun _ => Relation.ReflTransGen.refl
-      | succ i ih => exact fun hi =>
-          Relation.ReflTransGen.tail (ih (by omega)) ⟨Or.inr ⟨rfl, Or.inl rfl⟩, hmem _ hi⟩
+      | succ i ih =>
+        intro hi
+        exact Relation.ReflTransGen.tail (ih (by omega)) ⟨Or.inr ⟨rfl, Or.inl rfl⟩, hmem _ hi⟩
     have hdown : ∀ i, i < 5 → Relation.ReflTransGen
         (fun x y => BoxAdj x y ∧ y ∈ skewCells col1 col0) (i, 0) (0, 0) := by
       intro i
       induction i with
       | zero => exact fun _ => Relation.ReflTransGen.refl
-      | succ i ih => exact fun hi => Relation.ReflTransGen.head
-          ⟨Or.inr ⟨rfl, Or.inr rfl⟩, hmem _ (by omega)⟩ (ih (by omega))
+      | succ i ih =>
+        intro hi
+        exact Relation.ReflTransGen.head (b := (i, 0)) ⟨Or.inr ⟨rfl, Or.inr rfl⟩, hmem i (by omega)⟩
+          (ih (by omega))
     rintro ⟨i, j⟩ ⟨hi, _, hj⟩ ⟨i', j'⟩ ⟨hi', _, hj'⟩
     have e1 : j = 0 := Nat.lt_one_iff.mp hj
     have e2 : j' = 0 := Nat.lt_one_iff.mp hj'
@@ -282,11 +285,11 @@ theorem F_eval : eval (Pi.single 0 1 : Fin 5 → MvPolynomial (Fin N) ℝ)
   rw [stanleyStembridgeF, map_sum]
   refine Finset.sum_congr rfl fun ν _ => ?_
   rw [map_mul, eval_C, immanant, map_sum, map_sum]
-  congr 1
+  refine congrArg (fun z => schur N ℝ ν * z) ?_
   refine Finset.sum_congr rfl fun π _ => ?_
   rw [map_mul, map_prod, IsScalarTower.algebraMap_apply ℝ (MvPolynomial (Fin N) ℝ), algebraMap_eq,
     algebraMap_eq, eval_C, C_mul]
-  congr 1
+  refine congrArg (fun z => C (character ν π) * z) ?_
   have h1 : ∀ i, eval (Pi.single 0 1 : Fin 5 → MvPolynomial (Fin N) ℝ)
       (jacobiTrudi 5 (MvPolynomial (Fin N) ℝ) col1 col0 i (π i)) =
       if (i : ℕ) ≤ (π i : ℕ) + 1 then 1 else 0 := by
@@ -441,7 +444,8 @@ theorem E_p5 (E : Nat.Partition 5 → MvPolynomial (Fin N) ℝ)
     decide
   simp only [coeff_C_mul, coeff_schur _ _ hd, ht] at h1
   rw [Finset.sum_eq_single p5, K_5_5 p5 p5 rfl rfl] at h1
-  · simpa using h1
+  · rw [Nat.cast_one, mul_one] at h1
+    exact h1
   · intro θ _ hne
     have : kostka θ p5 = 0 := by
       by_contra h

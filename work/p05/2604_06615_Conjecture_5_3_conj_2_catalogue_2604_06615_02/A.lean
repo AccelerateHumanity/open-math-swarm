@@ -283,6 +283,7 @@ theorem I32 (ν : Nat.Partition 5) (h : ν.parts = ([3,2] : List ℕ)) :
     (by simp only [hc]; decide +kernel) (by simp only [hc]; decide +kernel)
   exact_mod_cast this
 
+set_option maxHeartbeats 4000000 in
 theorem I311 (ν : Nat.Partition 5) (h : ν.parts = ([3,1,1] : List ℕ)) :
     (∑ π : S5, character ν π * if Hess π then 1 else 0) = 1 := by
   have hc := cfun_eq_cfast ![0,0,0,1,2] ![0,1,2,0,0]
