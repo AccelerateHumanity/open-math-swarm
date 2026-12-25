@@ -2,7 +2,7 @@
 import sys,json
 from ortools.sat.python import cp_model
 from fam import *
-MS=[0,1,2,3,9,10]
+MS=[0,1,2,20,21]
 def bulk(n0,m0,t,m,p1,arr):
     H=n0+4*t;N=n0+4*m0;p2=p1+N//2
     st=[p1,p2+2*m];s02=st[arr];s13=st[1-arr];e0=s02%2;out=[]

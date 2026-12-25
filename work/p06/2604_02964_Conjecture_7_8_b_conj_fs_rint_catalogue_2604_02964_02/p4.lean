@@ -38,7 +38,9 @@ lemma acc_iff {k} {x : Conf} (hx : x ∈ confs k) : acc x.l = true ↔ FI k x.c 
     refine ⟨fun hf => ?_, h.con k le_rfl fun hk => by have := h.sub k hk; omega⟩
     obtain ⟨i, rfl⟩ : ∃ i, k = i + 1 := ⟨k - 1, by omega⟩
     apply h.edge
-    by_contra hi; rw [fst_succ hi] at hf; omega
+    by_contra hi
+    have := fst_succ (i := i) hi
+    omega
 
 lemma mono_block {c : Perm ℕ} {I} (h : ∀ i ∈ I, c i < c (i + 1)) {e t} (h1 : fst I e ≤ t)
     (h2 : t ≤ e) : c (fst I e) ≤ c t := by
@@ -128,7 +130,7 @@ lemma phi_surj {k w} (h : w ∈ Lev (k + 1)) : ∃ c I, FI k c I ∧ phi c I = w
       have := fst_le I e
       have r1 := rev_eq hrev hiI (fst_le I i) le_rfl
       have r2 := rev_eq hrev heI (t := i + 1) (by omega) (by omega)
-      have h4 := fun h => hiI ((hiff i (by omega)).2 h)
+      have h4 : ¬ w⁻¹ (i + 1) < w⁻¹ i := fun h => hiI ((hiff i (by omega)).2 h)
       rw [← hc, ← hc, show w0 I i = fst I i by omega, show w0 I (i + 1) = e by omega] at h4
       have hp : prv I e = fst I i := by rw [prv, hi, Nat.add_sub_cancel]
       rw [hp]; omega
@@ -140,9 +142,6 @@ lemma phi_inj {k c I c' I'} (h : FI k c I) (h' : FI k c' I') (he : phi c I = phi
   subst hI
   refine ⟨?_, rfl⟩
   simpa [phi] using he
-
-lemma fst_mono_lt {I : Finset ℕ} {a b} (h : a < fst I b) (hb : fst I b ≤ b) : fst I a < fst I b := by
-  have := fst_le I a; omega
 
 lemma lam_bound {k c I} (h : FI k c I) : k + 1 ≤ Lam 0 (phi c I) + (Rs k c I).ncard := by
   set w := phi c I with hw
@@ -246,7 +245,18 @@ lemma list_sum_acc (L : List Conf) (a : ℤ) :
     obtain ⟨l, c, I, r⟩ := x
     simp only [cn_cons, rn_cons, List.filter_cons]
     obtain ⟨h1, h2⟩ := ih
-    cases l <;> simp [acc, h1, h2] <;> first | done | (constructor <;> ring) | ring
+    have a1 : acc .s0 = true := rfl
+    have a2 : acc .s1 = true := rfl
+    have a3 : acc .d0 = true := rfl
+    have a4 : acc .e0 = true := rfl
+    have a5 : acc .vm = false := rfl
+    have a6 : acc .vp = false := rfl
+    have a7 : acc .d2 = false := rfl
+    have a8 : acc .d1 = false := rfl
+    have a9 : acc .e2 = false := rfl
+    cases l <;> simp only [a1, a2, a3, a4, a5, a6, a7, a8, a9, ite_true, Bool.false_eq_true,
+      ite_false, List.map_cons, List.sum_cons, List.length_cons, Nat.cast_add, Nat.cast_one,
+      h1, h2, reduceCtorEq] <;> constructor <;> ring
 
 lemma s0_pos (k : ℕ) : 1 ≤ N k .s0 := by
   induction k with

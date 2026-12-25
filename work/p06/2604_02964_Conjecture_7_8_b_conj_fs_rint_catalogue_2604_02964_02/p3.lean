@@ -412,8 +412,14 @@ lemma v1 : N 1 .s0 = 1 ∧
   have h1 := N1 0
   have h2 := R1 0
   have h3 := v0
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v2 : N 2 .s0 = 2 ∧
     N 2 .s1 = 3 ∧
@@ -436,8 +442,14 @@ lemma v2 : N 2 .s0 = 2 ∧
   have h1 := N1 1
   have h2 := R1 1
   have h3 := v1
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v3 : N 3 .s0 = 6 ∧
     N 3 .s1 = 10 ∧
@@ -460,8 +472,14 @@ lemma v3 : N 3 .s0 = 6 ∧
   have h1 := N1 2
   have h2 := R1 2
   have h3 := v2
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v4 : N 4 .s0 = 24 ∧
     N 4 .s1 = 36 ∧
@@ -484,8 +502,14 @@ lemma v4 : N 4 .s0 = 24 ∧
   have h1 := N1 3
   have h2 := R1 3
   have h3 := v3
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v5 : N 5 .s0 = 99 ∧
     N 5 .s1 = 138 ∧
@@ -508,8 +532,14 @@ lemma v5 : N 5 .s0 = 99 ∧
   have h1 := N1 4
   have h2 := R1 4
   have h3 := v4
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v6 : N 6 .s0 = 400 ∧
     N 6 .s1 = 542 ∧
@@ -532,8 +562,14 @@ lemma v6 : N 6 .s0 = 400 ∧
   have h1 := N1 5
   have h2 := R1 5
   have h3 := v5
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v7 : N 7 .s0 = 1590 ∧
     N 7 .s1 = 2140 ∧
@@ -556,8 +592,14 @@ lemma v7 : N 7 .s0 = 1590 ∧
   have h1 := N1 6
   have h2 := R1 6
   have h3 := v6
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v8 : N 8 .s0 = 6277 ∧
     N 8 .s1 = 8446 ∧
@@ -580,8 +622,14 @@ lemma v8 : N 8 .s0 = 6277 ∧
   have h1 := N1 7
   have h2 := R1 7
   have h3 := v7
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v9 : N 9 .s0 = 24732 ∧
     N 9 .s1 = 33302 ∧
@@ -604,8 +652,14 @@ lemma v9 : N 9 .s0 = 24732 ∧
   have h1 := N1 8
   have h2 := R1 8
   have h3 := v8
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v10 : N 10 .s0 = 97422 ∧
     N 10 .s1 = 131240 ∧
@@ -628,8 +682,14 @@ lemma v10 : N 10 .s0 = 97422 ∧
   have h1 := N1 9
   have h2 := R1 9
   have h3 := v9
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma v11 : N 11 .s0 = 383797 ∧
     N 11 .s1 = 517114 ∧
@@ -652,8 +712,14 @@ lemma v11 : N 11 .s0 = 383797 ∧
   have h1 := N1 10
   have h2 := R1 10
   have h3 := v10
-  simp only [Nat.reduceAdd] at h1 h2
-  omega
+  obtain ⟨e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17⟩ := h3
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7, b8⟩ := h1
+  obtain ⟨b9, b10, b11, b12, b13, b14, b15, b16, b17⟩ := h2
+  simp only [Nat.reduceAdd] at b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17
+  simp only [b0, b1, b2, b3, b4, b5, b6, b7, b8,
+    b9, b10, b11, b12, b13, b14, b15, b16, b17,
+    e0, e1, e2, e3, e4, e5, e6, e7, e8, e9, e10, e11, e12, e13, e14, e15, e16, e17]
+  norm_num
 
 lemma pot (k : ℕ) : Pot (k + 11) (0) .s0 ∧
     Pot (k + 11) (-22189) .s1 ∧

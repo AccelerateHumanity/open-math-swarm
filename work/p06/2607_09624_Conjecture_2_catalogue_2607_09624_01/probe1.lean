@@ -552,6 +552,21 @@ lemma cyc_inj {k : ℕ} (hk : 3 ≤ k) {a b : Bool} {c : ℕ → ℕ} (hA : Adm 
     | (rcases a <;> rcases b <;> simp_all)
     | cases e
 
+lemma cyc_odd (k : ℕ) (a b : Bool) (c : ℕ → ℕ) (s : ℕ) :
+    cyc k a b c (2 * s + 1) = cls s (c s) := by
+  have h : (2 * s + 1) / 2 = s := by omega
+  unfold cyc
+  rw [ite_eq_left (by omega), h]
+
+lemma cyc_even (k : ℕ) (a b : Bool) (c : ℕ → ℕ) (s : ℕ) :
+    cyc k a b c (2 * s) = if (s = 0 ∧ a = true) ∨ (s = k ∧ b = true) then w else hub s := by
+  have h : 2 * s / 2 = s := by omega
+  have h0 : 2 * s = 0 ↔ s = 0 := by omega
+  have h1 : 2 * s = 2 * k ↔ s = k := by omega
+  unfold cyc
+  rw [ite_eq_right (by omega), h]
+  simp only [h0, h1]
+
 lemma cyc_edge {k : ℕ} (hk : 3 ≤ k) {a b : Bool} {c : ℕ → ℕ} (hA : Adm k a b c) {q r : ℕ}
     (hq : q < 2 * k + 1) (hr : r < 2 * k + 1) :
     (GG k).Adj (cyc k a b c q) (cyc k a b c r) ↔ (q + 1 = r ∨ r + 1 = q ∨
@@ -559,25 +574,34 @@ lemma cyc_edge {k : ℕ} (hk : 3 ≤ k) {a b : Bool} {c : ℕ → ℕ} (hA : Adm
   have hne : cyc k a b c q ≠ cyc k a b c r ↔ q ≠ r :=
     ⟨fun h e => h (by rw [e]), fun h e => h (cyc_inj hk hA e)⟩
   obtain ⟨h1, h2, h3⟩ := hA
-  have z : ∀ m, m / 2 = 0 → c (m / 2) = c 0 := fun m h => by rw [h]
-  have l : ∀ m, m / 2 + 1 = k → c (m / 2) = c (k - 1) := fun m h => by
-    rw [show m / 2 = k - 1 by omega]
-  have zq := z q
-  have zr := z r
-  have lq := l q
-  have lr := l r
+  have z : ∀ m, m = 0 → c m = c 0 := fun m h => by rw [h]
+  have l : ∀ m, m + 1 = k → c m = c (k - 1) := fun m h => by
+    rw [show m = k - 1 by omega]
   rw [GG, SimpleGraph.fromRel_adj, hne]
-  clear hne z l
-  unfold cyc
-  generalize c (q / 2) = cq at *
-  generalize c (r / 2) = cr at *
-  generalize c 0 = c0 at *
-  generalize c (k - 1) = c1 at *
-  rcases a <;> rcases b <;> simp only [Bool.false_eq_true, and_false, or_false, false_or, and_true,
+  clear hne
+  have hq' : ∃ s, q = 2 * s ∨ q = 2 * s + 1 := ⟨q / 2, by omega⟩
+  have hr' : ∃ s, r = 2 * s ∨ r = 2 * s + 1 := ⟨r / 2, by omega⟩
+  obtain ⟨s, hs⟩ := hq'
+  obtain ⟨t, ht⟩ := hr'
+  have zq := z s
+  have zr := z t
+  have lq := l s
+  have lr := l t
+  clear z l
+  rcases hs with rfl | rfl <;> rcases ht with rfl | rfl <;>
+  simp only [cyc_odd, cyc_even] <;>
+  generalize c s = cq at * <;>
+  generalize c t = cr at * <;>
+  generalize c 0 = c0 at * <;>
+  generalize c (k - 1) = c1 at * <;>
+  rcases a <;> rcases b <;>
+  simp only [Bool.false_eq_true, and_false, or_false, false_or, and_true,
     ite_false, false_implies, true_implies, not_true, and_self, not_false_eq_true] at * <;>
-  split_ifs <;> simp only [R] <;> try omega
-  all_goals trace_state
-  all_goals fail
+  (try split_ifs) <;> simp only [R, or_false, false_or, and_false] <;>
+  (try simp only [false_and, false_or, or_false, false_iff]) <;>
+  first
+  | omega
+  | (constructor <;> intro h <;> omega)
 
 /-- Extension of a choice by zero. -/
 def ext {k : ℕ} {x : Fin k → ℕ} (c : ∀ i, Fin (x i)) (i : ℕ) : ℕ :=

@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_37_5f7d0892",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2611.21947, Problem 37"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_37_5f7d0892 (20s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_37_5f7d0892.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_37_5f7d0892:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_37_5f7d0892.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Swarm.SimplexIsExtremal n\",\"Swarm.SimplexIsExtremal : Nat → Prop := fun n =>\\n  ∀ (P T : Set (Fin n → Real)),\\n    Swarm.IsParallelotope P →\\n      Swarm.IsSimplex T →\\n        IsGreatest { Mem := fun r => Exists fun C => And (Swarm.IsConvexBody C) (Eq r (Swarm.vr P C)) } (Swarm.vr P T)\",\"Swarm.IsParallelotope : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} P => Exists fun a => Eq P (Set.image (EquivLike.toFunLike.coe a) (Swarm.unitCube n))\",\"Swarm.unitCube : (n : Nat) → Set (Fin n → Real) := fun n => Set.Icc 0 1\",\"Swarm.IsSimplex : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} T =>\\n  Exists fun v =>\\n    And (AffineIndependent Real v)\\n      (Eq T ((ClosureOperator.instFunLike (Set (Fin n → Real))).coe (convexHull Real) (Set.range v)))\",\"Swarm.IsConvexBody : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} C => And (Convex Real C) (And (IsCompact C) (interior C).Nonempty)\",\"Swarm.vr : {n : Nat} → Set (Fin n → Real) → Set (Fin n → Real) → ENNReal := fun {n} K L =>\\n  iInf fun a =>\\n    iInf fun x =>\\n      instHPow.hPow\\n        (instHDiv.hDiv (MeasureTheory.Measure.instFunLike.coe MeasureTheory.MeasureSpace.pi.volume K)\\n          (MeasureTheory.Measure.instFunLike.coe MeasureTheory.MeasureSpace.pi.volume\\n            (Set.image (EquivLike.toFunLike.coe a) L)))\\n        (instHDiv.hDiv 1 n.cast)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 1 n → Swarm.SimplexIsExtremal n",
+   "Swarm.SimplexIsExtremal : Nat → Prop := fun n =>\n  ∀ (P T : Set (Fin n → Real)),\n    Swarm.IsParallelotope P →\n      Swarm.IsSimplex T →\n        IsGreatest { Mem := fun r => Exists fun C => And (Swarm.IsConvexBody C) (Eq r (Swarm.vr P C)) } (Swarm.vr P T)",
+   "Swarm.IsParallelotope : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} P => Exists fun a => Eq P (Set.image (EquivLike.toFunLike.coe a) (Swarm.unitCube n))",
+   "Swarm.unitCube : (n : Nat) → Set (Fin n → Real) := fun n => Set.Icc 0 1",
+   "Swarm.IsSimplex : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} T =>\n  Exists fun v =>\n    And (AffineIndependent Real v)\n      (Eq T ((ClosureOperator.instFunLike (Set (Fin n → Real))).coe (convexHull Real) (Set.range v)))",
+   "Swarm.IsConvexBody : {n : Nat} → Set (Fin n → Real) → Prop := fun {n} C => And (Convex Real C) (And (IsCompact C) (interior C).Nonempty)",
+   "Swarm.vr : {n : Nat} → Set (Fin n → Real) → Set (Fin n → Real) → ENNReal := fun {n} K L =>\n  iInf fun a =>\n    iInf fun x =>\n      instHPow.hPow\n        (instHDiv.hDiv (MeasureTheory.Measure.instFunLike.coe MeasureTheory.MeasureSpace.pi.volume K)\n          (MeasureTheory.Measure.instFunLike.coe MeasureTheory.MeasureSpace.pi.volume\n            (Set.image (EquivLike.toFunLike.coe a) L)))\n        (instHDiv.hDiv 1 n.cast)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

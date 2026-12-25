@@ -183,7 +183,7 @@ theorem slim_good {E : Finset ι} {R : Finset V} {f : MvPolynomial V ℂ} (hf : 
         intro e _
         rw [map_sub, map_sub, sh_z_X R S hd, sh_z_X R S hd]
         unfold Cross
-        by_cases h1 : s e ∈ S <;> by_cases h2 : t e ∈ S <;> simp only [h1, h2, if_true, if_false,
+        by_cases h1 : s e ∈ S <;> by_cases h2 : t e ∈ S <;> simp only [h1, h2, ite_true, ite_false,
           iff_true, iff_false, not_true, not_false_iff, iff_self]
         · rw [add_sub_add_right_eq_sub, ← Polynomial.C_sub, Polynomial.natDegree_C]
         · rw [add_zero, add_sub_right_comm, ← Polynomial.C_sub, add_comm]
@@ -670,22 +670,38 @@ theorem parkIdeal_invariant {G : SimpleGraph V} {v : V} (g : autFix G v) :
   rw [rename_cutMonomial]
   exact Ideal.subset_span ⟨_, hS.image _, rfl⟩
 
+/-- The endomorphism of `Park_G` induced by `x_w ↦ x_{g w}`. -/
+noncomputable def parkMap {G : SimpleGraph V} {v : V} (g : autFix G v) :
+    ParkSpace G v →ₐ[ℂ] ParkSpace G v :=
+  Ideal.quotientMapₐ (parkIdeal G v) (rename (permNe g)) (parkIdeal_invariant g)
+
+theorem parkMap_mk {G : SimpleGraph V} {v : V} (g : autFix G v)
+    (f : MvPolynomial {w : V // w ≠ v} ℂ) :
+    parkMap g (Ideal.Quotient.mk (parkIdeal G v) f) =
+      Ideal.Quotient.mk (parkIdeal G v) (rename (permNe g) f) := rfl
+
+theorem permNe_one {G : SimpleGraph V} {v : V} : permNe (1 : autFix G v) = id := rfl
+
+theorem permNe_mul {G : SimpleGraph V} {v : V} (g h : autFix G v) :
+    permNe (g * h) = permNe g ∘ permNe h := rfl
+
+theorem parkMap_one {G : SimpleGraph V} {v : V} (q : ParkSpace G v) :
+    parkMap (1 : autFix G v) q = q := by
+  obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective q
+  rw [parkMap_mk, permNe_one, rename_id_apply]
+
+theorem parkMap_mul {G : SimpleGraph V} {v : V} (g h : autFix G v) (q : ParkSpace G v) :
+    parkMap (g * h) q = parkMap g (parkMap h q) := by
+  obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective q
+  rw [parkMap_mk, parkMap_mk, parkMap_mk, permNe_mul, rename_rename]
+
 /-- The representation of `aut_v(G)` on `Park_G = ℂ[x_w : w ≠ v] / I_G`: an automorphism `g`
 sends (the class of) the variable `x_w` to `x_{g w}`; so it permutes the monomials. -/
 noncomputable def parkRep (G : SimpleGraph V) (v : V) :
     Representation ℂ (autFix G v) (ParkSpace G v) where
-  toFun g := (Ideal.quotientMapₐ (parkIdeal G v) (rename (permNe g)) (parkIdeal_invariant g)).toLinearMap
-  map_one' := by
-    ext1 f
-    obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective f
-    change Ideal.Quotient.mk _ (rename (id : {w : V // w ≠ v} → _) f) = Ideal.Quotient.mk _ f
-    rw [rename_id_apply]
-  map_mul' g h := by
-    ext1 f
-    obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective f
-    change Ideal.Quotient.mk _ (rename (permNe g ∘ permNe h) f) =
-      Ideal.Quotient.mk _ (rename (permNe g) (rename (permNe h) f))
-    rw [rename_rename]
+  toFun g := (parkMap g).toLinearMap
+  map_one' := LinearMap.ext parkMap_one
+  map_mul' g h := LinearMap.ext (parkMap_mul g h)
 
 end Reps
 
@@ -720,7 +736,7 @@ theorem cross_mk (S : Finset V) (a b : V) :
   rw [Sym2.inf_mk, Sym2.sup_mk]
   rcases le_total a b with h | h
   · rw [inf_eq_left.mpr h, sup_eq_right.mpr h]
-  · rw [inf_eq_right.mpr h, sup_eq_left.mpr h, iff_comm]
+  · rw [inf_eq_right.mpr h, sup_eq_left.mpr h, iff_comm (a := b ∈ S)]
 
 theorem isSlim_iff (H : Finset (Sym2 V)) :
     IsSlim G H ↔ SlimR Sym2.inf Sym2.sup (edg G) {v} H := by
@@ -760,7 +776,7 @@ theorem isSlim_iff (H : Finset (Sym2 V)) :
         apply hc
         simp only [Finset.mem_filter, Finset.mem_univ, true_and]
         exact not_congr ⟨fun h1 => hab.symm.reachable.trans h1, fun h1 => hab.reachable.trans h1⟩
-      haveI : Nonempty V := ⟨v⟩
+      have : Nonempty V := ⟨v⟩
       exact ⟨fun x y => (hr x).trans (hr y).symm⟩
 
 theorem sl_eq : sl Sym2.inf Sym2.sup (edg G) {v} = (slimSpace G).map (z {v}).toLinearMap := by
@@ -824,7 +840,7 @@ theorem expo_le (S : Finset {w : V // w ≠ v}) (b : {w : V // w ≠ v} →₀ �
       if w ∈ S then outDeg G (S.map (Function.Embedding.subtype _)) w else 0 := by
     intro w
     unfold expo
-    rw [Finsupp.finset_sum_apply]
+    rw [Finsupp.finsetSum_apply]
     simp only [Finsupp.single_apply]
     rw [Finset.sum_ite_eq' S w]
   constructor
@@ -853,7 +869,7 @@ theorem mem_parkIdeal (P : MvPolynomial {w : V // w ≠ v} ℂ) :
   rw [h1, mem_ideal_span_monomial_image]
   have hval : ∀ (b : {w : V // w ≠ v} →₀ ℕ) (w : {w : V // w ≠ v}),
       b.mapDomain Subtype.val w.1 = b w := fun b w =>
-    Finsupp.mapDomain_apply Subtype.val_injective b w
+    Finsupp.mapDomain_apply_of_injective Subtype.val_injective b w
   have key : ∀ b : {w : V // w ≠ v} →₀ ℕ,
       PF Sym2.inf Sym2.sup (edg G) {v} (b.mapDomain Subtype.val) ↔
         ¬ ∃ m ∈ {m | ∃ S : Finset {w : V // w ≠ v}, S.Nonempty ∧ m = expo G v S}, m ≤ b := by
@@ -873,7 +889,7 @@ theorem mem_parkIdeal (P : MvPolynomial {w : V // w ≠ v} ℂ) :
       refine ⟨?_, fun S hS hd => ?_⟩
       · intro r hr
         rw [Finset.mem_singleton.mp hr]
-        apply Finsupp.mapDomain_notin_range
+        apply Finsupp.mapDomain_of_notMem_range
         rintro ⟨w, hw⟩
         exact w.2 hw
       · by_contra hcon

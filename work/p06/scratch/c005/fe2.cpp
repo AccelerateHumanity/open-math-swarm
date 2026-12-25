@@ -29,7 +29,7 @@ int main(int argc,char**argv){
   for(double a:alphas){
     int M=(int)(a*N);
     double s[3]={0,0,0}, s2[3]={0,0,0};
-    for(int r=0;r<reps;r++) for(int mo=0;mo<3;mo++){ double v=run(mo,N,M); s[mo]+=v; s2[mo]+=v*v; }
+    for(int r=0;r<reps;r++) for(int mo=1;mo<3;mo++){ double v=run(mo,N,M); s[mo]+=v; s2[mo]+=v*v; }
     double ann = (lgamma(N+1.0)-lgamma(M+1.0)-lgamma(N-M+1.0))/N - (double)M/N*log(2.0);
     printf("alpha=%.3f ann=%.6f null=%.6f(+-%.6f) BMM=%.6f(+-%.6f) SW=%.6f(+-%.6f)\n",a,ann,
       s[0]/reps,sqrt(max(0.0,s2[0]/reps-pow(s[0]/reps,2))/reps), s[1]/reps,sqrt(max(0.0,s2[1]/reps-pow(s[1]/reps,2))/reps), s[2]/reps,sqrt(max(0.0,s2[2]/reps-pow(s[2]/reps,2))/reps));

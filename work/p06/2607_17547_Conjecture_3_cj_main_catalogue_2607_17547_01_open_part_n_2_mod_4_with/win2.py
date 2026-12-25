@@ -1,7 +1,7 @@
 import fam,itertools,sys,random
 import trans2
 from trans2 import *
-trans2.MS[:]=[0,1,6]
+trans2.MS[:]=[0,1,20]
 n0=int(sys.argv[1]);L=n0//2;seed=int(sys.argv[2]);random.seed(seed)
 base=[a for a,_ in fam.CFG[n0]]
 orders=sorted(set(itertools.permutations(base)))
