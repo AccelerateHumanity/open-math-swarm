@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2404.10870",
+   "label": "Conjecture 6.2",
+   "title": "Monotone parameters on Cayley graphs of finitely generated groups",
+   "url": "https://arxiv.org/abs/2404.10870",
+   "statement": "Definitions. A marked group (G,S) is a group G with a finite ordered symmetric generating tuple S of size k (so the projection S' of S to a quotient is again a k-tuple, repetitions allowed). The Cheeger constant is phi(G,S) = inf over nonempty finite X in G of |E(X, G\\X)|/(k|X|), E(X,Y) being the edges (x,xs), s in S, from X to Y. Conjecture 6.2 (verbatim): 'Let G = <S>, let N be a finitely generated normal subgroup of G, and let S' be the projection of S onto G/N. Then phi(G,S) < phi(G/N,S') if and only if N is nonamenable.' NOTE: the inequality sign is a misprint. Proposition 6.1 of the paper says phi is increasing, i.e. phi(G/N,S') <= phi(G,S) always, so the intended statement is phi(G/N,S') < phi(G,S) iff N is nonamenable (strict monotonicity, the analogue of Kesten's theorem for the spectral radius).",
+   "known": "Kesten: the analogue for the spectral radius holds (Lemma 1.4). Prop. 6.1: weak inequality phi(G/N,S') <= phi(G,S). Prop. 6.3: the 'if' part would give continuum many values of phi. The authors say strictness 'remains open'.",
+   "why": "I believe the 'if' part is FALSE by this counterexample (my own hand derivation, not independently checked). Let N = F(c,d), Q = F(a,b), G = N x| Q where a acts trivially on N and b swaps c and d; S = (a,b,c and inverses), k = 6. S generates G since d = b c b^-1. N is free of rank 2, so nonamenable and finitely generated. In Q the tuple S' is (a,b,e and inverses): a finite X in the 4-regular tree has at least 2|X|+2 boundary edges and the e-edges are loops, so phi(Q,S') = 2/6 = 1/3. In G, a and c commute; X = {a^i c^j : 0<=i,j<n} has boundary 2n^2 + 4n, so phi(G,S) <= 1/3. With the weak inequality both are 1/3. To avoid loops use S = (a, ac, b and inverses), again 1/3 = 1/3. The literal (misprinted) statement fails too, by weak monotonicity. First step: write this up and check it. Then prove the 'only if' part (N amenable gives equality, by Folner sets in fibres) and look for a corrected hypothesis.",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): nothing names the paper. Grepped clones of trureturing and unsolved-science: no mention. WebSearch for the title, authors, Cheeger constant strictly increasing, counterexample/disproved: only the paper and its versions. Not reachable from here: Zenodo, Palomar, Semantic Scholar.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2404.10870",
+   "label": "Conjecture 6.5",
+   "title": "Monotone parameters on Cayley graphs of finitely generated groups",
+   "url": "https://arxiv.org/abs/2404.10870",
+   "statement": "Definitions. S is a finite ordered symmetric generating tuple of G, x_n is simple random walk on Cay(G,S) from e, |z| is the word length for S, and the speed is sigma(G,S) = lim E|x_n|/n. Conjecture 6.5 (verbatim): 'Let G = <S> and let N be a finitely generated normal subgroup of G. Suppose N is nonamenable, and let S' be the projection of S onto G/N. Then sigma(G,S) < sigma(G/N,S').' NOTE: the sign is a misprint, since Proposition 6.4 says sigma is increasing, i.e. sigma(G/N,S') <= sigma(G,S). The intended statement is sigma(G/N,S') < sigma(G,S) whenever N is nonamenable.",
+   "known": "Prop. 6.4: weak inequality. Prop. 6.6: the conjecture would give continuum many values of the speed. The analogue for asymptotic entropy (Lemma 1.8) is a theorem.",
+   "why": "I believe it is FALSE by this counterexample (my own hand derivation, not independently checked). Let F be free on A = {x,y and inverses}, S = A x A (16 pairs) in F x F. S generates G = {(u,v): |u| = |v| mod 2}, and the word length for S is exactly max(|u|,|v|): pad the shorter word with letters t t^-1, possible because parities agree. Projection to the second factor is onto F with kernel N = words of even length, free of rank 3, so nonamenable and finitely generated. S' is A with every letter 4 times, so the quotient walk is simple random walk on the 4-regular tree, of speed 1/2. Both coordinates of the walk on G are such walks, so max(|u_n|,|v_n|)/n -> 1/2 almost surely, and bounded convergence gives sigma(G,S) = sigma(G/N,S') = 1/2. This refutes the literal and the corrected statement. Lean needs the speed of the walk on the 4-regular tree (strong law or a second-moment bound).",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): nothing names the paper. Clones of trureturing and unsolved-science: no mention. WebSearch on speed / rate of escape, strict monotonicity, nonamenable normal subgroup, authors: nothing settles it. Not reachable from here: Zenodo, Palomar, Semantic Scholar. The GitHub phrase search on speed was rate-limited.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2411.16284",
+   "label": "Problem 9.1",
+   "title": "Answering Five Open Problems Involving Semigroup Conjugacy",
+   "url": "https://arxiv.org/abs/2411.16284",
+   "statement": "Problem 9.1 (verbatim up to notation): 'For each ~ in {~o, ~tr, ~p*, ~n, ~u}, what is the largest n in N such that ~ cap H = ~g for all semigroups with at most n elements?' Definitions for a semigroup S, with S^1 = S plus an identity if needed. a H b iff aS^1 = bS^1 and S^1a = S^1b. a ~g b iff a = b or some subgroup of S contains a, b and some g with g a g^-1 = b. a ~o b iff ag = gb and bh = ha for some g,h in S. a ~p b iff a = uv, b = vu for some u,v in S; ~p* is its transitive closure. a ~n b iff ag = gb, bh = ha, hag = b, gbh = a for some g,h in S^1. a ~u b iff u^-1 a u = b for some unit u of S. a ~tr b iff there are g,h in S^1 with ghg = g, hgh = h, hg = a^w, gh = b^w, g a^(w+1) h = b^(w+1), where a^w is the idempotent power of a. The text also asks whether ~u cap H = ~g for all semigroups with fewer than 13 elements.",
+   "known": "In the paper: examples of order 3 for ~o, order 5 for ~tr, order 13 for ~u; GAP check that ~n cap H = ~p* cap H for all semigroups of order at most 6.",
+   "why": "A finite computation that I have nearly finished. My exhaustive C search over all semigroups of order at most 5 (counts 8, 113, 3492, 183732 agree with the known ones) finds: ~o first fails at order 3 (answer 2), ~tr first at order 5 (answer 4), and ~p*, ~n, ~u do not fail up to order 5. I also have a 7-element example S = {1,u,e,x,a,b,0} (checked associative): {1,u} and {e,x} groups of order 2, ue = eu = e, ux = xu = x; ua = b, ub = a, au = a, bu = b; ae = a, be = b, ax = b, bx = a; e and x kill a, b from the left; products of a, b with each other are 0. There u a u = b and a H b, but a lies in no subgroup. It answers the question about orders below 13 negatively, and since ~u cap H lies in ~n cap H and ~p* cap H it bounds all three answers by 6. Left to do: semigroups of order 6 (about 17 million tables, 15973 up to (anti-)isomorphism). My run on order 6 hit its time limit; symmetry breaking on the pair a, b will finish it. Expected answers: 2, 4, then 5 or 6 for the other three.",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): 4 hits for this paper, all about Problem 9.4 (finite Otto congruence, settled in Lean in trureturing and unsolved-science, so left out here). Grep of both clones: all files naming the paper concern Problem 9.4. WebSearch: nothing on 9.1. The paper has appeared in Semigroup Forum (2026) according to an issue title; I read only arXiv v1, so check the journal version. Not reachable from here: Zenodo, Palomar, Semantic Scholar. The GitHub phrase searches were rate-limited.",
+   "tractability": 9.5,
+   "interest": 2,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2411.16284",
+   "label": "Problem 9.3",
+   "title": "Answering Five Open Problems Involving Semigroup Conjugacy",
+   "url": "https://arxiv.org/abs/2411.16284",
+   "statement": "Problem 9.3 (verbatim): 'Is there a first-order definable semigroup conjugacy other than ~g that is strictly contained in ~u cap H?' Here a semigroup conjugacy is a relation given by a definition for every semigroup which, on every semigroup that is a group, equals group conjugacy; ~1 is contained in ~2 if this holds in every semigroup, strictly if some semigroup separates them. a ~g b iff a = b or some subgroup of S contains a, b and some g with g a g^-1 = b; a ~u b iff u^-1 a u = b for some unit u; H is Green's relation (aS^1 = bS^1 and S^1a = S^1b).",
+   "known": "The paper proves chains of such relations and claims ~g is strictly contained in ~u cap H.",
+   "why": "As worded the answer is yes for a cheap reason: let a ~ b iff a = b, or S is a group (a first-order sentence) and a, b are conjugate in it. This is first-order, equals conjugacy on groups, is contained in ~u cap H, strictly by the 13-element or my 7-element example (see Problem 9.1), and differs from ~g on S3 with a zero adjoined. A less artificial candidate is ~u cap H restricted to group elements. Also worth recording: the claimed inclusion ~g in ~u cap H in Theorem 4.1 looks false; in S3 with a NEW identity adjoined the only unit is the new identity, so ~u is equality while ~g is not. The likely objection is that the relation is degenerate, so a good answer gives a natural one too.",
+   "status_check": "Same searches as for Problem 9.1: all hits for this paper concern Problem 9.4. I read only arXiv v1, not the 2026 journal version.",
+   "tractability": 9,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2402.13672",
+   "label": "Second Question at the end of Section 12",
+   "title": "Permutation groups of prime power degree and p-complements",
+   "url": "https://arxiv.org/abs/2402.13672",
+   "statement": "For finite simple groups G: 'Are there instances of isomorphic maximal subgroups which are not conjugate in Aut G?' That is, find a finite simple group G with maximal subgroups M1 isomorphic to M2 such that no automorphism of G maps M1 to M2, or prove there is none.",
+   "known": "The authors' brief search found none. They list simple groups with NON-isomorphic maximal subgroups of the same order, e.g. HS (order 40320, index 1100) and McL (order 40320, index 22275).",
+   "why": "Those lists should give the answer yes inside alternating groups. If H is almost simple with two maximal subgroups K1, K2 of the same index n and not equivalent under Aut H, the two primitive actions embed H in S_n as isomorphic subgroups that are not conjugate in S_n = Aut A_n (n > 6). By the Liebeck-Praeger-Saxl theorem such subgroups are maximal in A_n (or, met with A_n, maximal there) apart from listed exceptions. Try HS or HS:2 of degree 1100 (point stabilisers L3(4):2_1 and S8 in HS) and McL or McL:2 of degree 22275; check parity and overgroups with GAP's primitive groups library (degree below 4096) and the LPS tables. Avoid M23 of degree 253, where one action lies in A_23 acting on pairs. Full Lean verification is unrealistic because of LPS.",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): no tracker or repository hit; one GitHub search was rate-limited. WebSearch found only the source and a paper on second maximal subgroups of A_n and S_n (arXiv 0810.3721; extract only) saying that isomorphic maximal subgroups of these groups are 'usually but not always' conjugate in S_n. Such examples may therefore already be in the literature: read 0810.3721 first. Novelty risk is high. Not reachable from here: Zenodo, Palomar, Semantic Scholar.",
+   "tractability": 8,
+   "interest": 4,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2405.15300",
+   "label": "Conjecture 2",
+   "title": "On the regularity number of a finite group and other base-related invariants",
+   "url": "https://arxiv.org/abs/2405.15300",
+   "statement": "R_sol(S_n) = R_sol(A_n) = 2 for all sufficiently large n. Equivalently: there is n0 such that for n >= n0 and G = S_n or A_n, for all soluble subgroups H, K of G there is x in G with H cap x^-1 K x = 1 (and some nontrivial soluble H exists, so the number is not 1).",
+   "known": "R_sol computed for n <= 11. The value for maximal soluble-type subgroups is 3 at n = 16, and pairs fail up to n = 20 through (S4 wr S4) x S_m; the authors guess n >= 21 suffices. Dixon: soluble subgroups have order at most 24^((n-1)/3). Zenkov: nilpotent pairs are regular except in S_8.",
+   "why": "First-moment heuristic: for H = K = S4^(n/4) the expected number of transpositions in H cap K^x is about 4.5 and of 3-cycles O(1/n), so a union bound fails only through elements of small support, where Poisson behaviour should leave a positive chance of trivial intersection. Attack: treat large-support classes by the union bound with Dixon-type counts, and small support by a switching argument or by constructing x explicitly from a bipartite or graph-packing problem on the orbits and blocks of H and K. Transitive imprimitive groups with small blocks are the hard case. Real work, but the target is asymptotic only.",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): nothing. WebSearch: Baykalov 1701.04231 (conjugate soluble subgroups), 2506.19745 and 2508.03479 (Sylow and nilpotent intersections), 2511.08705 (Cameron-type conjecture); extracts only, none claims this statement. Not reachable from here: Zenodo, Palomar, Semantic Scholar. GitHub phrase searches were rate-limited.",
+   "tractability": 3.5,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2409.03539",
+   "label": "Question 1",
+   "title": "On groups with at most five irrational conjugacy classes",
+   "url": "https://arxiv.org/abs/2409.03539",
+   "statement": "Let G be a finite group with at most 5 rational irreducible characters (complex irreducible characters with all values in Q). Is it true that the number of rational conjugacy classes of G equals the number of rational irreducible characters of G? (A class is rational if every complex irreducible character takes a rational value on it.)",
+   "known": "True for 2-groups (Theorem 8), for all groups with exactly 2 rational irreducible characters (Navarro-Tiep), and by GAP for all groups of order at most 1000. With 'rational classes' in place of 'rational characters' it fails: SmallGroup(32,15) has 4 rational classes and 6 rational characters.",
+   "why": "Checked only for orders up to 1000. The dual statement already fails at order 32, so a counterexample of somewhat larger order is plausible. Search quotients with few rational characters (2-generator 2-groups extended by elementary abelian groups, Frobenius-like groups p^k : C with C cyclic or metacyclic, orders 1000 to 2000 and selected larger families) with a Brauer permutation-lemma count: the two numbers are equal when the Galois group acts through a cyclic quotient, so concentrate on exponents with a noncyclic Galois group. Needs GAP, which is not installed on this machine.",
+   "status_check": "cloud/prior.py (trackers, GitHub issues/PRs/repos): nothing relevant (one unrelated Sage PR; the second phrase was rate-limited). WebSearch: Kaur-Panja 2503.20452 (2025, extract only) still cites it as a question; the group SmallGroup(672,128) sometimes quoted as a counterexample has the two numbers interchanged, as the source explains. Not reachable from here: Zenodo, Palomar, Semantic Scholar.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts (the whole batch). 15 papers fetched and searched for conjectures, questions and open problems; the relevant passages of 8 of them read closely, none read in full. Dropped: 2411.16284 Problem 9.4 (settled in Lean by two public repositories); 2411.16284 Problem 9.2 (already answered by the paper's own 5-element example: tr-conjugate, H-related, not p*-conjugate); 2411.10797 Question 2.7 (as worded already answered no: os(A8) dominates os(PSL(3,4)), per a search extract of Cameron-Dey 2310.06516, and I recomputed the two sequences by hand); 2408.16064 Conjecture 1 and 2401.09306 Conjectures 6.1, 6.2 (too hard for a day). Several GitHub searches were rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable."
+}

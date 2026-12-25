@@ -44,7 +44,7 @@ lemma ncard_le {V : Type} {G : SimpleGraph V} (H : G.Subgraph) {a : ℕ} (y : Fi
   have key : ∀ j x, H.Adj (y j) x → g j = s(y j, x) := by
     intro j x hx
     have h : ∃ x, H.Adj (y j) x := ⟨x, hx⟩
-    simp only [g, dif_pos h]
+    simp only [g, dite_eq_left h]
     rw [h2 j _ _ h.choose_spec hx]
   have hsub : H.edgeSet ⊆ Set.range g := by
     intro e
@@ -136,7 +136,7 @@ lemma exists_graph {m : ℕ} (hm : 5 ≤ m) :
   have hE : (SimpleGraph.fromEdgeSet (f '' (T : Set _))).edgeSet = f '' (T : Set _) := by
     rw [SimpleGraph.edgeSet_fromEdgeSet]
     ext e
-    simp only [Set.mem_diff, and_iff_left_iff_imp]
+    simp only [Set.mem_sdiff, and_iff_left_iff_imp]
     rintro ⟨p, -, rfl⟩
     simp [f]
   refine ⟨SimpleGraph.fromEdgeSet (f '' (T : Set _)), ?_, ?_⟩

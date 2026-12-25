@@ -798,10 +798,14 @@ lemma lap_succ (y : K) (k : ℕ) : op lap y (k+1) =
   rw [op_apply, tsum_eq_sum (s := {k, k+1, k+2})]
   · rw [Finset.sum_insert (by simp), Finset.sum_insert (by simp), Finset.sum_singleton]
     have h1 : lap.m (k+1) k = -bw k := by
-      simp only [lap]; simp
+      have a1 : ¬ k + 1 = k := by omega
+      have a2 : ¬ k = k + 1 + 1 := by omega
+      simp only [lap, a1, a2, ite_false, ite_true]
     have h2 : lap.m (k+1) (k+1) = bw (k+1) + bw k := by simp [lap]
     have h3 : lap.m (k+1) (k+2) = -bw (k+1) := by
-      simp only [lap]; rw [ite_eq_right (by omega), ite_eq_left (by omega)]
+      have a1 : ¬ k + 1 = k + 2 := by omega
+      have a2 : k + 2 = k + 1 + 1 := by omega
+      simp only [lap, a1, a2, ite_false, ite_true]
     rw [h1, h2, h3]; push_cast; ring
   · intro j hj
     simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hj

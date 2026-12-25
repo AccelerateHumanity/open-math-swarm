@@ -1,0 +1,16 @@
+{
+ "statement": "Let mu, mu' be finite Borel measures on (0,infinity) with equal total mass, and mu'((l,inf)) <= mu((l,inf)) for all l>0. Then E_mu[T_MRCA(2,0)] <= E_mu'[T_MRCA(2,0)] for the continuum seed-bank coalescent (values in [0,infinity]). Equal mass is implicit in the paper; without it the inequality fails (2 delta_1 versus delta_1: 9 and 4).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Closed form E_mu[T_MRCA(2,0)] = (1+K)^2 with K = int (1/l) mu(dl), also when K is infinite. With A, u(l) the expected times from (2,0) and (1,delta_l), and h(l) = int mu(dm)/(l+m), the first-step equations give u(l)+u(l)h(l) = 1/l + A + h(l)/l + int u(m)/(l+m) mu(dm) and (2c+1)A = 1+2 int u dmu. An explicit supersolution of the form B + a + b/l shows that, for K finite, u is mu-integrable and int u h dmu is finite. Integrating against mu, the symmetric kernel terms cancel and int int 1/(l(l+m)) = K^2/2, so int u = K + cA + K^2/2 and A = (1+K)^2. If K is infinite, u(l) >= 1/l gives A infinite. Equal mass and dominance give K(mu) <= K(mu') by the layer-cake formula. The Lean statement constructs the actual jump process for two individuals (embedded chain by Ionescu-Tulcea, independent exponential holding times) and defines T_MRCA as a hitting time; it does not assume the first-step equations. Not reachable in the prior-art search: Zenodo, Palomar registry, citation lists; one GitHub search was rate-limited.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2402_14149_Remark_2_11_item_3_1c950039",
+ "lean_path": "work/p21/2402_14149_Remark_2_11_item_3/solution.lean",
+ "writeup_path": "work/p21/2402_14149_Remark_2_11_item_3/writeup.md",
+ "next_step": "Independent review of the Lean statement against Definition 2.1, (1.2) and (2.5); repeat the prior-art search on Zenodo, Palomar and citation lists from a machine that can reach them.",
+ "references": [
+  "L. Jiao, Properties of the continuum seed-bank coalescent, arXiv:2402.14149, Remark 2.11 item 3"
+ ]
+}

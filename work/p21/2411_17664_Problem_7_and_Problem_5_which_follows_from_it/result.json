@@ -1,0 +1,13 @@
+{
+ "statement": "Problem 7: there is a complex selfadjoint T (T = C T* C, densely defined, on a nonzero separable complex Hilbert space) with D(T^2) = {0}. Problem 5: there is a complex selfadjoint T with T^2 closed and not complex selfadjoint; proved with T^2 also densely defined.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Both problems have a positive answer. T is an explicit operator on l2(N)^4 with graph a2=D b0, b1=D a3, b2=A a0+B b3, a1=-B a0+E b3 (A,B,D,E bounded real symmetric matrices), always complex selfadjoint. Tree adjacency matrices A=E,B and D=diag(4^-i) give D(T^2)={0}. A=B^2, B a weighted path Laplacian, D=E=diag(16^-k) give T^2 closed, densely defined, injective, with non-dense range, hence not complex selfadjoint. Fully verified in Lean.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2411_17664_Problem_7_and_Problem_3d9c234d",
+ "lean_path": "work/p21/2411_17664_Problem_7_and_Problem_5_which_follows_from_it/solution.lean",
+ "writeup_path": "work/p21/2411_17664_Problem_7_and_Problem_5_which_follows_from_it/writeup.md",
+ "references": ["arXiv:2411.17664", "arXiv:2503.10583", "arXiv:1808.09523"]
+}

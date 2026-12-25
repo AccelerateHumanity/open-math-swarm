@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2307.15825",
+   "label": "Conjecture 1 (Section 5)",
+   "title": "Tautological Intersection Numbers and Order-Consecutive Partition Sequences",
+   "url": "https://arxiv.org/abs/2307.15825",
+   "statement": "For d = (d_1,...,d_n) in N^n and D = d_1+...+d_n put L_d(g) = (g+m)! 24^(g+m) prod_i (2d_i+1)!! * <tau_{d_1}...tau_{d_n} tau_{3(g+m)-2+n-D}>_{g+m}, where <...>_h is the Witten-Kontsevich psi-class intersection number on the moduli space of stable genus h curves with n+1 marked points, and the shift m (called m but not spelled out in Section 5) is such that g=1 is the smallest genus where the number is defined; this choice reproduces the f*-vectors of the paper's Table C.1 that we recomputed. L_d is a polynomial in g of degree D. Define f*_i and h*_i by L_d(g) = sum_{i=0}^D f*_i binom(g-1,i) = sum_{i=0}^D h*_i binom(g+D-i,D). Conjecture: for every d both sequences (f*_i) and (h*_i) are log-concave, i.e. a_i^2 >= a_{i-1} a_{i+1}. (The abstract states only the f* part.)",
+   "known": "Paper: proved for d=(1,...,1); numerical table for six vectors d. The h*-column of the paper's table is not correct: its entries are alternating binomial multiples of f*_0; recomputation gives other numbers. Scout computation with exact rationals (Dijkgraaf-Verlinde-Verlinde recursion; f*-vectors agree with the paper for (2,1,1),(2,2,1),(2,2,2),(5,1,1)): the h* half is FALSE. For d=(2,2,2,2,2), h* contains the consecutive entries 5407471224000, 78854472000, 1431172800 and 78854472000^2 < 5407471224000*1431172800; this does not depend on the shift by one. For d=(2) with L(g)=15,87,231,... one gets h*=(15,-30,87). The f* half held for all 508 vectors tested (n<=5, d_i>=1, D up to at most 16, search stopped by a time limit).",
+   "why": "The conjecture as printed (f* and h*) is refuted by a finite computation that needs an independent check. The remaining f* half is the real target: f* is a forward-difference vector of a product-like polynomial; first try real-rootedness of sum f*_i x^i or an induction through the string/dilaton/DVV recursion, starting with n=1 and the closed two-point formula, and in parallel search large d for a counterexample.",
+   "status_check": "cloud/prior.py: no tracker, issue, pull request or repository names 2307.15825; one of the phrase searches was cut off by the GitHub rate limit. WebSearch for log-concavity of f*/h* of psi-class Ehrhart polynomials: only the source paper. Zenodo, the Palomar registry and Semantic Scholar could not be opened.",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2301.03417",
+   "label": "Conjecture 13 (= Conjecture 24)",
+   "title": "Digraph redicolouring",
+   "url": "https://arxiv.org/abs/2301.03417",
+   "statement": "An oriented graph is a digraph without loops and without directed 2-cycles. A 2-dicolouring is a map from the vertices to {1,2} such that neither colour class contains a directed cycle. An oriented graph is 2-mixing if any 2-dicolouring can be transformed into any other by recolouring one vertex at a time, all intermediate colourings being 2-dicolourings. Conjecture: any non 2-mixing oriented graph has maximum average degree at least 4 (i.e. some nonempty subgraph H has |A(H)| >= 2|V(H)|).",
+   "known": "Paper: true if the graph has a frozen 2-dicolouring (then |A| >= 2|V|); every non 2-mixing oriented graph has maximum average degree at least 7/2 (discharging); tight if true; subcubic oriented graphs are 2-mixing. Scout test: random oriented graphs with minimum degree at least 3 and |A| = 2|V|-1 for |V| = 7 to 11 (about 0.2 to 1 million each) gave no counterexample; this is only a light random search.",
+   "why": "Elementary, finite to test, and the gap between 7/2 and 4 is small. First: exhaustive generation of minimal candidates (minimum degree 3, |A| <= 2|V|-1) up to about 10 vertices plus local search with larger order; then sharpen the paper's discharging with extra reducible configurations found by computer (3-vertices with a lonely neighbour, 4-vertices), or look for an orientation/matroid-type counting argument.",
+   "status_check": "cloud/prior.py: nothing in trackers or on GitHub for the number or the phrases 'digraph redicolouring', '2-dicolouring mixing oriented graph'. WebSearch on the content with proved/disproved: only the source and papers on undirected recolouring. Papers citing the source could not be listed (Semantic Scholar blocked).",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2306.10387",
+   "label": "Conjecture 1.9",
+   "title": "Projective and external saturation problem for posets",
+   "url": "https://arxiv.org/abs/2306.10387",
+   "statement": "Let B_n be the set of subsets of [n] ordered by inclusion, and let a strong copy of a finite poset P in a family of sets be a subfamily whose inclusion order is isomorphic to P. A family F of subsets of [N], N >= n, is external P-saturated for B_n if there is a set A contained in {n+1,...,N} such that (i) F contains no strong copy of P, (ii) for every G in {A union B : B subset of [n]} not in F, the family F union {G} contains a strong copy of P, and (iii) F cap [n] != F' cap [n] for any two different F, F' in F. Conjecture: for every finite poset P there is a constant C_P such that for every n there is an external P-saturated family for B_n with at most C_P members.",
+   "known": "Paper: true for antichains, for posets whose comparability graph has an isolated vertex or an isolated edge, for complete bipartite posets K_{s,t} (at most 4(s+t-1)), for forks, cherries, diamonds and 2C_2. Dichotomy: the number is bounded or at least of order sqrt(n).",
+   "why": "N and A are free, so it is a construction problem; without condition (iii) it is trivial. First: SAT/ILP search of optimal families for all posets on 4 and 5 points and n up to about 5 to read off a pattern, then a general construction in which all but boundedly many sets of the cube play the same element of P. If one small poset grows with n, prove a lower bound for it.",
+   "status_check": "cloud/prior.py found two entries. BoundlessResearch/OpenProblems lists it as MATH-CO-COMB-0148, status open (README read); the statement file for this paper in lefttosolve2/open-math-agents (read) treats only Proposition 1.10 on antichains, not this conjecture. WebSearch: no resolution. It is a published open problem there, so others may be working on it.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2305.19830",
+   "label": "Conjecture 12",
+   "title": "Inequalities among Symmetric Polynomial Functions: Counter-examples and New Conjectures",
+   "url": "https://arxiv.org/abs/2305.19830",
+   "statement": "For n variables let h_k be the complete homogeneous symmetric polynomial of degree k and H_k = h_k / binom(n+k-1,k). For a partition mu = (mu_1,...,mu_r) of d let H_{n,mu} = H_{mu_1}...H_{mu_r}. Write H_{n,mu} >= H_{n,lambda} if the inequality holds at every point of [0,infinity)^n. Conjecture: for partitions mu, lambda of d, H_{n,mu} >= H_{n,lambda} holds if and only if for all nonnegative integers u+v=n and all t >= 0 it holds at the point with u coordinates equal to t and v coordinates equal to 1.",
+   "known": "Paper: checked with Maple (difference substitution) for a range of cases, some undecided because of memory. Scout test in floating point: no violation for n=3, d=8 to 12 and n=4, d=8 to 11 over all pairs of partitions on a logarithmic grid of the simplex (for example 2819 pairs with nonnegative two-value minimum at n=3, d=12).",
+   "why": "Only finitely many polynomials per degree, so a longer search (n=3,4,5, d up to 20, optimisation near pairs whose two-value minimum is exactly 0) is cheap. For a proof: study critical points of sum log H_{mu_i} - sum log H_{lambda_i} on the simplex and show that a minimiser has at most two distinct coordinates, using the generating function prod 1/(1-x_i z); n=3 first. Lemma 12 of 2505.08149 does this for one pair by Lagrange multipliers when the resulting one-variable equation is quadratic, and the boundary of the simplex goes by induction on n.",
+   "status_check": "cloud/prior.py: nothing names 2305.19830 (one phrase search was cut off by the rate limit). WebSearch: no solution. The authors' later paper 2505.08149 (searched and read in parts) disproves the Cuttler-Greene-Skandera conjecture for all n at once; it proves the 'at most two distinct components' property only for interior minimisers of one pair, (2,2,2,2) against (3,1,1,1,1,1), and does not settle Conjecture 12.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2306.04115",
+   "label": "Conjecture 7 (Roberts), special case of Conjecture 9",
+   "title": "Minimizing the Number of Unions",
+   "url": "https://arxiv.org/abs/2306.04115",
+   "statement": "For a finite family A of finite sets let <A> be the family of all unions of nonempty subfamilies of A. Conjecture: let t >= k >= 1 be integers and let A be a family of exactly binom(t,k) distinct k-element sets. Then |<A>| >= sum_{j=k}^{t} binom(t,j), the number of subsets of a t-set with at least k elements.",
+   "known": "Proved for k=2 (all family sizes; Leck, Roberts, Simpson) and, in the paper, for each fixed k and all sufficiently large t. Jafari (2609.11358, September 2026; abstract and introduction read) treats layered versions: the first strip, the second strip for k=3, and further strips only when the size cutoff is large compared with k; it still states Roberts's size conjecture as a conjecture.",
+   "why": "Clean statement with a large-t theorem, so k=3 with small t is the natural target: make the threshold for t explicit for k=3 and close the finite rest by computer. Compression does not work directly because unions are not monotone under shifting; try induction on the element of smallest degree together with the known k=2 theorem for links.",
+   "status_check": "cloud/prior.py: no tracker entry and no hit for the phrases; the search for the number itself was cut off by the GitHub rate limit both times. WebSearch: found 2609.11358 and the journal version (Electronic J. Combin. 33(1), P1.47), no full proof. The rest of 2609.11358 should be read first to see exactly which cases with cutoff n=k it covers.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2302.14194",
+   "label": "Conjecture 5.11",
+   "title": "Rigidity, Tensegrity and Reconstruction of Polytopes under Metric Constraints",
+   "url": "https://arxiv.org/abs/2302.14194",
+   "statement": "Let P and Q be combinatorially equivalent convex polytopes in R^d with vertices p_i and q_i in correspondence, and let alpha_i(x) be the Wachspress coordinates of x in P. For simple P = {x : <n_f,x> <= 1 for all facets f} and x in the interior they are alpha_i(x) = w_i(x)/sum_j w_j(x) with w_i(x) = |det(n_f : f contains p_i)| / prod_{f contains p_i} (1-<n_f,x>), extended continuously to the boundary; in general alpha_i(x) is proportional to the volume of the cone over the facet dual to p_i in the polar dual of P-x. Conjecture: the Wachspress map P -> Q, x -> sum_i alpha_i(x) q_i, is injective.",
+   "known": "Proved for d=2 by Floater and Kosinka; surjectivity in all dimensions is proved in the paper (Lemma 4.9). Scout test: Jacobian sign for about 47000 random pairs (combinatorial cubes, triangular prisms, pentagonal prisms; 1500 points each) never changed inside one polytope when the two labelled polytopes had the same orientation, so a simple counterexample in these types is unlikely.",
+   "why": "The first case, the triangular prism in dimension 3, has only 5 facets: the Jacobian determinant is an explicit rational function, and one can try to show that all coefficients are nonnegative in the facet distances and orientation determinants, as in the planar proof. For a counterexample test nonsimple types and dimension 4.",
+   "status_check": "cloud/prior.py: nothing on 'Wachspress map injective'; the statement file for this paper in lefttosolve2/open-math-agents (read) is only Theorem 2.1 on simplices. Two WebSearches: no proof or counterexample for d >= 3.",
+   "tractability": 2,
+   "interest": 6,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "All 24 abstracts of the batch. For 15 papers fetched the text and read the passages around the conjectures (not whole papers); also the introduction of 2609.11358. Dropped as settled or claimed: 2308.13882 Conjecture 1 (the README of BoundlessResearch/OpenProblems CS-H-NLP-0032 reports a December 2026 proof by Jandhyala of anti-squares in every even length from 24) and Conjecture 2 (an open-math-agents review title gives the counterexample aaabbacc); 2304.14231 Conjecture 16 (MathWorld extract reports a 2026 proof by Ulyanov); 2310.08081 Question 7.2 (counterexamples in 2606.09518, extract). 2308.07642 was left out because several of its Hankel determinant conjectures are reported proved in later papers and the rest were not sorted out. Not reachable: Zenodo, Palomar registry, Semantic Scholar; GitHub searches were partly cut off by rate limits; pull request pages of other repositories could not be opened."
+}
