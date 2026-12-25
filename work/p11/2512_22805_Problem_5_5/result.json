@@ -1,0 +1,18 @@
+{
+ "statement": "Every finite simple graph G is proper conflict-free (2*degree+1)-choosable: if |L(v)| >= 2d(v)+1 for every v, there is a proper colouring phi with phi(v) in L(v) such that for every non-isolated v some colour appears exactly once on N(v). (arXiv:2512.22805, Problem 5.5, posed as a question; answer yes.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Affirmative answer by the known greedy argument. Order the vertices arbitrarily; let f(u) be the first neighbour of u. When colouring v avoid phi(u) for coloured neighbours u and phi(f(u)) for neighbours u with f(u) coloured: at most 2d(v) colours. The colouring is proper, and phi(f(u)) appears exactly once on N(u), since every other neighbour w of u is coloured later and avoided it. This is Cranston-Liu Prop. 3 / Kashima-Skrekovski-Xu (2509.12560) Prop. 2 with the number of earlier neighbours bounded by d(v) instead of the degeneracy, so it is an immediate observation of low novelty. We found no place where the statement is recorded as proved. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); GitHub issue search was partly rate limited, and issue 887 of 1337isnot1337/solved-conjectures, which cites the paper, could not be opened. Lean proof accepted.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2512_22805_Problem_5_5_2ad1fa30",
+ "lean_path": "work/p11/2512_22805_Problem_5_5/solution.lean",
+ "writeup_path": "work/p11/2512_22805_Problem_5_5/writeup.md",
+ "references": [
+  "arXiv:2512.22805 (Wang, Zhang), Problem 5.5",
+  "arXiv:2211.02818 (Cranston, Liu), Proposition 3",
+  "arXiv:2509.12560 (Kashima, Skrekovski, Xu), Proposition 2"
+ ],
+ "next_step": "Before announcing, repeat the GitHub issue search and read issue 887 of 1337isnot1337/solved-conjectures; present it as a short observation crediting the greedy argument."
+}

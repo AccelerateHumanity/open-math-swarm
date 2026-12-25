@@ -1,0 +1,17 @@
+{
+ "statement": "Qu-Zang, arXiv:2501.13753v1, Conjecture 1.7: let b_{2,i}(n) be the total number of cells of hook length i in the Young diagrams of all partitions of n into odd parts. For even k >= 8, b_{2,k}(n) >= b_{2,k+1}(n) for all n >= 0 with n != k+1.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False as printed: b_{2,10}(13)=5 < 6=b_{2,11}(13), checked over the 18 odd partitions of 13 and accepted by the Lean checker. Our definitions reproduce the paper's own values b_{2,3}(82)=515393 and b_{2,4}(82)=515487, so the authors' reported check for 8<=k<=20 is not consistent with these values. Further results, proved on paper but not in Lean: (1) for every even k>=4, b_{2,k}(k+3)=5 and b_{2,k+1}(k+3)=k/2+1, so the conjecture fails for every even k>=10; (2) for each fixed odd s, n=k+s is an exception for all large even k (b_{2,k}(k+s) is bounded in k, b_{2,k+1}(k+s) is not), so the number of exceptions is unbounded; (3) b_{2,k}(n)-b_{2,k+1}(n) tends to +infinity for even k>=2 and to -infinity for odd k>=1, because the generating function is prod(1+q^n) times a rational function with simple poles at roots of unity, whose coefficients have mean +-1/(2k(k+1)); so exceptions are finite for each even k, and this strengthens the paper's Theorem 1.4. (4) Computer-assisted, in exact integers and for all n: the exception set is {9} for k=8, so the conjecture holds there; {11,13,15} for k=10; {13,...,19} for k=12; and explicit runs of odd n starting at k+1 for k up to 22. Not proved: that for general even k the exceptions are exactly the odd n in an interval starting at k+1.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2501_13753_Conjecture_1_7_1f447afc",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2501_13753_Conjecture_1_7/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2501_13753_Conjecture_1_7/writeup.md",
+ "next_step": "Prove that for general even k the exceptions are exactly the odd n in an interval [k+1, M_k], and find the growth of M_k; optionally formalise the n=k+3 family. Prior-art gaps: the GitHub issue search was rate-limited in this run; Zenodo, Palomar, Semantic Scholar and publisher pages could not be opened; only arXiv v1 was read, so a journal version may have corrected the statement.",
+ "references": [
+  "W. Qu, W. J. T. Zang, On the hook length biases of the 2- and 3-regular partitions, arXiv:2501.13753v1",
+  "G. Singh, R. Barman, Hook length biases in ordinary and t-regular partitions, J. Number Theory 264 (2024), 41-58 (cited through Qu-Zang, not read)"
+ ]
+}

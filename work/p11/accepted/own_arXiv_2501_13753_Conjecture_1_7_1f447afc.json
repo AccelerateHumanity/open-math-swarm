@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2501_13753_Conjecture_1_7_1f447afc",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2501.13753, Conjecture 1.7"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2501_13753_Conjecture_1_7_1f447afc (9.2s)\nwarning: Swarm/Cown_arXiv_2501_13753_Conjecture_1_7_1f447afc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2501_13753_Conjecture_1_7_1f447afc:irArts\nwarning: Swarm/Cown_arXiv_2501_13753_Conjecture_1_7_1f447afc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat),\\n  Even k →\\n    instLENat.le 8 k →\\n      ∀ (n : Nat), Ne n (instHAdd.hAdd k 1) → instLENat.le (Swarm.b 2 (instHAdd.hAdd k 1) n) (Swarm.b 2 k n)\",\"Swarm.b : Nat → Nat → Nat → Nat := fun t i n =>\\n  (Finset.filter (fun p => Swarm.IsRegular t p) Finset.univ).sum fun p =>\\n    (Finset.filter (fun c => Eq (Swarm.hookLength (Swarm.diagram p) c) i) (Swarm.diagram p).cells).card\",\"Swarm.IsRegular : Nat → {n : Nat} → n.Partition → Prop := fun t {n} p => ∀ (i : Nat), Multiset.instMembership.mem p.parts i → Not (Nat.instDvd.dvd t i)\",\"Swarm.instDecidableIsRegular : (t : Nat) → {n : Nat} → (p : n.Partition) → Decidable (Swarm.IsRegular t p) := fun t {n} p => id inferInstance\",\"Swarm.hookLength : YoungDiagram → Prod Nat Nat → Nat := fun μ c =>\\n  instHAdd.hAdd\\n    (instHAdd.hAdd (instHSub.hSub (instHSub.hSub (μ.rowLen c.fst) c.snd) 1)\\n      (instHSub.hSub (instHSub.hSub (μ.colLen c.snd) c.fst) 1))\\n    1\",\"Swarm.diagram : {n : Nat} → n.Partition → YoungDiagram := fun {n} p => YoungDiagram.ofRowLens (p.parts.sort fun x1 x2 => GE.ge x1 x2) ⋯\",\"Swarm.diagram._proof_1 : SetRel.IsTrans { Mem := fun x => SetRel.id.match_1 (fun x => Prop) x fun a b => b.le a } := (no value)\",\"Swarm.diagram._proof_2 : Std.Antisymm (Function.swap instLENat.le) := (no value)\",\"Swarm.diagram._proof_3 : Std.Total (Function.swap instLENat.le) := (no value)\",\"Swarm.diagram._proof_4 : ∀ {n : Nat} (p : n.Partition), (p.parts.sort fun x1 x2 => GE.ge x1 x2).SortedGE := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat),\n  Even k →\n    instLENat.le 8 k →\n      ∀ (n : Nat), Ne n (instHAdd.hAdd k 1) → instLENat.le (Swarm.b 2 (instHAdd.hAdd k 1) n) (Swarm.b 2 k n)",
+   "Swarm.b : Nat → Nat → Nat → Nat := fun t i n =>\n  (Finset.filter (fun p => Swarm.IsRegular t p) Finset.univ).sum fun p =>\n    (Finset.filter (fun c => Eq (Swarm.hookLength (Swarm.diagram p) c) i) (Swarm.diagram p).cells).card",
+   "Swarm.IsRegular : Nat → {n : Nat} → n.Partition → Prop := fun t {n} p => ∀ (i : Nat), Multiset.instMembership.mem p.parts i → Not (Nat.instDvd.dvd t i)",
+   "Swarm.instDecidableIsRegular : (t : Nat) → {n : Nat} → (p : n.Partition) → Decidable (Swarm.IsRegular t p) := fun t {n} p => id inferInstance",
+   "Swarm.hookLength : YoungDiagram → Prod Nat Nat → Nat := fun μ c =>\n  instHAdd.hAdd\n    (instHAdd.hAdd (instHSub.hSub (instHSub.hSub (μ.rowLen c.fst) c.snd) 1)\n      (instHSub.hSub (instHSub.hSub (μ.colLen c.snd) c.fst) 1))\n    1",
+   "Swarm.diagram : {n : Nat} → n.Partition → YoungDiagram := fun {n} p => YoungDiagram.ofRowLens (p.parts.sort fun x1 x2 => GE.ge x1 x2) ⋯",
+   "Swarm.diagram._proof_1 : SetRel.IsTrans { Mem := fun x => SetRel.id.match_1 (fun x => Prop) x fun a b => b.le a } := (no value)",
+   "Swarm.diagram._proof_2 : Std.Antisymm (Function.swap instLENat.le) := (no value)",
+   "Swarm.diagram._proof_3 : Std.Total (Function.swap instLENat.le) := (no value)",
+   "Swarm.diagram._proof_4 : ∀ {n : Nat} (p : n.Partition), (p.parts.sort fun x1 x2 => GE.ge x1 x2).SortedGE := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

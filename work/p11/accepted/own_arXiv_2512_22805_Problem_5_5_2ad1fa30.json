@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2512_22805_Problem_5_5_2ad1fa30",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2512.22805, Problem 5.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_22805_Problem_5_5_2ad1fa30 (5.4s)\nwarning: Swarm/Cown_arXiv_2512_22805_Problem_5_5_2ad1fa30.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_22805_Problem_5_5_2ad1fa30:irArts\nwarning: Swarm/Cown_arXiv_2512_22805_Problem_5_5_2ad1fa30.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\\n  Swarm.ProperConflictFreeDegreeChoosable G 2 1\",\"Swarm.ProperConflictFreeDegreeChoosable : {V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Nat → Nat → Prop := fun {V} [Fintype V] G [DecidableRel G.Adj] l k =>\\n  ∀ (L : V → Finset Nat),\\n    (∀ (v : V), instLENat.le (instHAdd.hAdd (instHMul.hMul l (G.degree v)) k) (L v).card) →\\n      Exists fun φ => Swarm.IsProperConflictFreeListColoring G L φ\",\"Swarm.IsProperConflictFreeListColoring : {V : Type u_1} → SimpleGraph V → (V → Finset Nat) → (V → Nat) → Prop := fun {V} G L φ =>\\n  And (∀ (v : V), SetLike.instMembership.mem (L v) (φ v))\\n    (And (∀ (u v : V), G.Adj u v → Ne (φ u) (φ v))\\n      (∀ (v : V),\\n        (Exists fun u => G.Adj v u) → Exists fun u => And (G.Adj v u) (∀ (w : V), G.Adj v w → Ne w u → Ne (φ w) (φ u))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],\n  Swarm.ProperConflictFreeDegreeChoosable G 2 1",
+   "Swarm.ProperConflictFreeDegreeChoosable : {V : Type u_1} → [Fintype V] → (G : SimpleGraph V) → [DecidableRel G.Adj] → Nat → Nat → Prop := fun {V} [Fintype V] G [DecidableRel G.Adj] l k =>\n  ∀ (L : V → Finset Nat),\n    (∀ (v : V), instLENat.le (instHAdd.hAdd (instHMul.hMul l (G.degree v)) k) (L v).card) →\n      Exists fun φ => Swarm.IsProperConflictFreeListColoring G L φ",
+   "Swarm.IsProperConflictFreeListColoring : {V : Type u_1} → SimpleGraph V → (V → Finset Nat) → (V → Nat) → Prop := fun {V} G L φ =>\n  And (∀ (v : V), SetLike.instMembership.mem (L v) (φ v))\n    (And (∀ (u v : V), G.Adj u v → Ne (φ u) (φ v))\n      (∀ (v : V),\n        (Exists fun u => G.Adj v u) → Exists fun u => And (G.Adj v u) (∀ (w : V), G.Adj v w → Ne w u → Ne (φ w) (φ u))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
