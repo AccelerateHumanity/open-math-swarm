@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2305.07620",
+   "label": "Conjecture 48",
+   "title": "Cyclotomic generating functions",
+   "url": "https://arxiv.org/abs/2305.07620",
+   "statement": "Let Phi^uni be the set of polynomials f in Z[q] with nonnegative coefficients and constant term 1 that are products of cyclotomic polynomials Phi_n(q), n >= 2, and whose coefficient sequence is unimodal. Conjecture: any element f != 1 of Phi^uni has a cyclotomic factor of the form Phi_p(q) for some prime p.",
+   "known": "Checked by the authors up to degree 50. The analogue with prime powers p^k is proved for all f with nonnegative coefficients (Lemma 46(iv)).",
+   "why": "APPARENTLY FALSE, found during this scouting by a small search: f = Phi_4^8 * Phi_9^7 * Phi_30^2 has degree 74, is palindromic, and its coefficients up to the middle are 1,2,9,21,46,99,177,308,517,778,1175,1680,2263,3039,3876,4741,5786,6694,7565,8485,9088,9598,10116,10258,10457,10749,10874,11203,11883,12466,13352,14610,15632,16725,18040,18646,19175,19604 (increasing); expanded exactly with sympy. By unique factorisation it has no factor Phi_p with p prime. Idea: the q-coefficient is minus the sum of mu(n), so a factor such as Phi_30 (mu = -1) replaces the prime factors, and mixing Phi_4 with Phi_9 kills all other peaks on the unit circle. Remaining work: independent check, minimal degree (between 51 and 74), Lean certificate, maybe the log-concave version.",
+   "status_check": "prior.py on the arXiv number and three phrasings: no tracker hit. Four web searches: no solution found. arXiv:2603.22226 (2026), which says it solves a problem of Billey and Swanson, was opened: it treats Problem 60 (HSOP monoid), not this conjecture. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 9.7,
+   "interest": 5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2305.07620",
+   "label": "Conjecture 33",
+   "title": "Cyclotomic generating functions",
+   "url": "https://arxiv.org/abs/2305.07620",
+   "statement": "Write [n]_q = 1+q+...+q^(n-1). Suppose f(q) = prod_{k=1}^m [a_k]_q/[b_k]_q is a polynomial with nonnegative integer coefficients, where a_1 <= ... <= a_m and b_1 <= ... <= b_m are positive integers. Then for all l in {1,...,m}: sum_{k=1}^l a_k >= sum_{k=1}^l b_k and sum_{k=l}^m a_k >= sum_{k=l}^m b_k.",
+   "known": "Checked for multisets with 7 elements and largest entry at most 15 (70653669 CGFs) and for all f of degree <= 42. True for l=1 in the first and l=m in the second inequality; the full sums (degree) are trivial.",
+   "why": "APPARENTLY FALSE, found during this scouting: f = Phi_2^10 Phi_3^36 Phi_5^8 Phi_8^35 Phi_12^39 Phi_14^39, degree 644, equals the quotient with numerator multiset {2^10,3^36,5^8,8^35,12^39,14^39} and denominator multiset {1^15,4^74,6^39,7^39} (167 entries each, exponents are multiplicities). Exact expansion: all coefficients are >= 1; the first partial-sum inequality fails by 11 at l=46. Found by a linear program: large powers become positive once |f(re^{it})| < f(r) for 0<r<=1, and under this constraint the partial-sum functionals can be negative. The second family of inequalities (sums from the top) was not violated in the LP for n <= 60, so that half may be true and provable. Next: smaller counterexample, short certificate (product of small nonnegative factors), Lean check, and a proof of the top half.",
+   "status_check": "prior.py: no tracker hit. Web searches with majorization, q-integers, disproved: nothing. arXiv:2603.22226 opened: it does not mention this conjecture (it cites only Remark 32 and Problem 60). Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2306.08187",
+   "label": "Conjecture (abstract and Section 5, unnumbered)",
+   "title": "Maximal Algebraic Connectivity for Paths with Fixed Effective Resistance",
+   "url": "https://arxiv.org/abs/2306.08187",
+   "statement": "Let G be a finite connected graph with n vertices. For positive edge weights w let 0 = l_1 < l_2(w) <= ... <= l_n(w) be the eigenvalues of the weighted Laplacian and R(w) = n*sum_{j>=2} 1/l_j(w) the total effective resistance. Conjecture: for every graph G, the maximum of l_2(w) among weights with R(w) equal to a given constant is attained at weights invariant under all automorphisms of G.",
+   "known": "Proved for the paths P_3 and P_4 by explicit solution. The analogue with fixed total weight is a theorem of Fiedler (by concavity).",
+   "why": "APPARENTLY FALSE, found during this scouting: by scaling one maximises F(w) = l_2 * sum 1/l_j. For K_{2,3} all edges lie in one orbit, so invariant weights are uniform: eigenvalues 2,2,3,5 and F = 46/15 = 3.0667. Give weight 2/5 to the three edges at one vertex of the 2-side and weight 1 to the other three: eigenvalues 7/5, 7/5 and the roots of t^2-(28/5)t+6 (1.4436 and 4.156), so F = 2+(7/5)(28/30) = 3.3067 > 3.0667. Rescale to restore R. A numerical optimum is 10/3 at weight (3-sqrt5)/2. Reason: maximising a convex function (R) over the convex set l_2 >= 1 favours symmetry breaking. Remaining: write-up, Lean check with explicit eigenvectors, and which graphs satisfy the statement (trees and paths P_n look worth proving).",
+   "status_check": "prior.py on the number and three phrasings: no hit. Web search found the paper and a companion paper by the same authors on fixed total resistance that still calls it conjectured (seen as an extract only); no counterexample or proof found. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 9.7,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2306.15702",
+   "label": "Conjecture 6.8",
+   "title": "Extremal Bounds on Peripherality Measures",
+   "url": "https://arxiv.org/abs/2306.15702",
+   "statement": "Let G be a finite connected graph with distance d. For an integer a and vertices u,v let n_a(u,v) be the number of vertices x with d(x,u) < a + d(x,v), and N_a(u,v) = n_a(u,v) - n_a(v,u). G is NT-balanced if N_0(u,v)=0 for all u,v, and ultra NT-balanced if N_a(u,v)=0 for all integers a and all u,v. Conjecture: every NT-balanced graph is also ultra NT-balanced.",
+   "known": "Supported only by examples in the paper (rhombic dodecahedron and triacontahedron graphs and products of ultra NT-balanced graphs).",
+   "why": "APPARENTLY FALSE, found during this scouting by a random search over Cayley graphs: the Cayley graph of S_3 x Z_4 (24 vertices, 5-regular, diameter 4) with connection set {(r,0),(r^-1,0),(s,1),(s,3),(t,2)}, r a 3-cycle, s=(1 2), t=(0 1). Rechecked with a second networkx program: NT-balanced, but for one pair the distribution of d(x,u)-d(x,v) is {0:4, 2:3, -2:1, -1:7, 1:6, -3:2, 3:1}, which is not symmetric. Further examples occur on A_4 x C_3 and S_3 x S_3 (36 vertices). For graphs whose vertices all have the same distance sum, such as vertex-transitive graphs, diameter <= 3 cannot give a counterexample (two linear equations force symmetry), which explains why small examples mislead. Remaining: smallest counterexample, Lean by decide.",
+   "status_check": "prior.py: no tracker hit. Two web searches (NT-balanced, Trinajstic index, counterexample, follow-ups): nothing on this conjecture; MathWorld and a Filomat 2024 paper on the index appear only as extracts and were not opened. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 9.7,
+   "interest": 3,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2307.07308",
+   "label": "Conjectures 6.1 and 6.2",
+   "title": "Attainable bounds for algebraic connectivity and maximally-connected regular graphs",
+   "url": "https://arxiv.org/abs/2307.07308",
+   "statement": "The algebraic connectivity AC of a graph is the second smallest eigenvalue of its Laplacian. Conjecture 6.1: for a fixed degree d and order n, the graph with maximum possible AC (among d-regular graphs on n vertices) has the maximum possible girth. Conjecture 6.2: let f(g; d, n) be the maximum possible AC among the graphs of given degree d, order n and girth g; then f(g; d, n) is an increasing function of g.",
+   "known": "Suggested by complete lists of cubic and quartic graphs of small order.",
+   "why": "APPARENTLY FALSE as stated for all d, n, found during this scouting: d=6, n=15. The collinearity graph of GQ(2,2) (2-subsets of a 6-set, adjacent if disjoint; srg(15,6,1,3)) has girth 3 and AC = 5. A triangle-free 6-regular graph on 15 vertices is not bipartite, so by Andrasfai's theorem (minimum degree 2n/5, equality case) it is the balanced blow-up of C_5, with girth 4 and AC = 6 - 3(sqrt5-1)/2 = 4.146. So the maximum possible girth is 4 but every AC-maximal graph has girth 3, and f(3;6,15) >= 5 > f(4;6,15). Computed numerically and by hand. Remaining: self-contained proof of the equality case (or a direct eigenvalue bound for triangle-free graphs), and whether the statement survives for d = 3 or for n large against d.",
+   "status_check": "prior.py: no tracker hit. Web search found only the paper, and a 2022 counterexample to a similar conjecture on reliability (Boesch), not this one. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 9.3,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2305.08331",
+   "label": "Conjecture 1",
+   "title": "On the Halin Turan number of short cycles",
+   "url": "https://arxiv.org/abs/2305.08331",
+   "statement": "A Halin graph is obtained from a tree with no vertex of degree two (and at least one vertex of degree >= 3), embedded in the plane, by adding a cycle through its leaves in the cyclic order of the embedding. Let ex_H(n, C_6) be the maximum number of edges of an n-vertex Halin graph that contains no cycle of length 6 as a subgraph. Conjecture: for n >= 21, ex_H(n, C_6) <= (8/5)(n-1).",
+   "known": "The paper determines ex_H(n, C_4) exactly for n >= 16. No computer check is mentioned for C_6.",
+   "why": "An n-vertex Halin graph has n-1 plus (number of leaves) edges, so the claim is that a C_6-free Halin graph has at most 3(n-1)/5 leaves. C_6-freeness is local, so (a) enumerate plane trees up to n about 25-30, or run a finite-state dynamic program on rooted plane trees that records short boundary paths, to compute the exact maximum and look for counterexamples just above 21; (b) prove the bound by discharging at lowest branching vertices. Not tested here.",
+   "status_check": "prior.py: no tracker hit. Web search found only the paper and results on planar Turan numbers of C_6, a different problem. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 5.5,
+   "interest": 3,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2306.15702",
+   "label": "Conjecture 4.6",
+   "title": "Extremal Bounds on Peripherality Measures",
+   "url": "https://arxiv.org/abs/2306.15702",
+   "statement": "For a connected graph G and vertices x,u let n_G(x,u) be the number of vertices strictly closer to x than to u. Put espr(G) = sum over edges {u,v} of sum over vertices x not in {u,v} of (n_G(x,u)+n_G(x,v)). Conjecture: the maximum value of espr(G) over all bipartite n-vertex graphs G is n^4/8 - O(n^2).",
+   "known": "Proved for bipartite graphs of diameter at most 3.",
+   "why": "A numerical search over weighted blow-ups of random bipartite graphs with up to 10 classes found nothing above the constant 1/8, so it looks true to leading order. Attack: extend the diameter-3 proof (swap sums, split by the distance of the counted vertex y to u, Jensen) to every distance, using that n(x,u)+n(x,v) concerns an edge uv of a bipartite graph. A failure of the O(n^2) error term (an n^3 gain) is also conceivable and can be tested by local search at n about 10-20.",
+   "status_check": "prior.py: no tracker hit. Two web searches: no later work on this conjecture found. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 4.5,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2307.09736",
+   "label": "Conjecture 2",
+   "title": "Multipartite Ramsey numbers of complete bipartite graphs arising from algebraic combinatorial structures",
+   "url": "https://arxiv.org/abs/2307.09736",
+   "statement": "K_{c x s} is the complete multipartite graph with c parts of size s. m_c(G_1,G_2) is the smallest s such that every red-blue colouring of the edges of K_{c x s} contains a red G_1 or a blue G_2. Conjecture: m_n(K_{2,n}, K_{2,n}) = 5 for every n >= 2.",
+   "known": "Known for n = 2 and for prime powers n congruent to 1 mod 4 with n >= 7.",
+   "why": "Upper bound: counting monochromatic cherries in K_{n x 5} seems to settle n >= 7 (sketch). Lower bound: a colouring of K_{n x 4} is needed for each n. SAT runs here found colourings for n = 3,4,5,6 and proved the upper bound for n = 3; n = 7 timed out after 400 s, and the upper bound for n = 4,5,6 was not settled. The same count is tight for pairs in one part of K_{n x 4}: every vertex must split each other part 2-2 and rows in one part must be orthogonal, so the colouring behaves like a conference-type matrix of order 3n. Hence some n (first n = 8, or n where conference matrices fail) may have no colouring, which would disprove the conjecture; a proof for all n looks hard.",
+   "status_check": "prior.py: no tracker hit. Web search: only the paper and other multipartite Ramsey papers, none on this conjecture. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar citations; some GitHub issue searches were rate-limited.",
+   "tractability": 3.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts read; texts of 23 papers fetched, conjecture sections read in about 18 (plus arXiv:2603.22226 for a status check). Dropped as settled: 2306.15785 Conj. 7.2/7.3 (arXiv:2612.13204, seen as a search extract), 2306.13034 Conj. 5.2 (proved by Shankar according to a search extract), 2306.08065 (partly proved by Zhou, Zang, Yan). Counterexamples to the first five candidates were computed during scouting and need an independent check."
+}

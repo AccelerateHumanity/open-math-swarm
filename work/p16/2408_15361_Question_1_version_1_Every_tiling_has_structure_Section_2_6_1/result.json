@@ -1,0 +1,16 @@
+{
+ "statement": "arXiv:2408.15361, Section 2.6.1, Question 1, version (1): for every finite A in Z and every tiling T of Z by translates of A and -A, there is a finite translational tile A' of Z, tiling Z by a set of translates B', such that every A'+b' (b' in B') is a union of copies belonging to T (Property S). 'Finite' is our reading: the paper calls A' the analogue of {0,...,8}, and with A'=Z the question is empty.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "False, already for the paper's own set A={0,1,5}. Let R={0,4,5}. T is: blocks [0,9)=A u (R+2) u (A+3) shifted by 9i for i<0; one block [0,12)=A u (A+2) u (R+4) u (R+6); blocks [0,9)+12+9i for i>=0. Suppose finite A' and B' group T. B' is periodic to the right from arbitrarily far left (pigeonhole on windows). So there are b far left and b+9q far right, both in B', such that X=A'+b contains some x=2 mod 9, and both X and X+9q are unions of copies of T. If y in X and y=2 mod 9, the left copy y+{0,4,5} gives y+4 in X; on the right y+4+9q is 6 mod 9 and its copy is y+4+9q+{0,1,5}, so y+9 is in X. Hence X is infinite, a contradiction. The disproof is accepted by the Lean checker. Not formalised: version (2) is true (closed walk in the finite graph of boundary states). The third question (does non-periodicity force an A' tiled in two ways) stays open; it holds by computer for all A of diameter at most 17.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2408_15361_Question_1_version_1_989e3046",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Referee the reading 'A' finite', and repeat the prior-art lookup where it failed: GitHub issue search was rate-limited, and Zenodo, Palomar and Semantic Scholar were blocked. Then try the remaining companion question: must zero-entropy boundary-state graphs have only periodic tilings?",
+ "references": [
+  "M. Kolountzakis, Orthogonal Fourier Analysis on Domains, arXiv:2408.15361v3, Section 2.6.1"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "statement": "For every real p != 1 the inequality (|C1D1|^p+|C1E1|^p)^(1/p) > (|CD|^p+|CE|^p)^(1/p) (product for p=0) of Problem 3 of arXiv:2406.05702v7 does NOT hold for all triangles CDE and all C1 != C, where K on DE has |DK|/|KE|=(|DC|/|CE|)^p, KL, KM are perpendicular to CD, CE, vec(AC)=vec(DL), vec(BC)=vec(EM), rays C1A, C1B meet DE at D1, E1. Convention made explicit: C1 is on the same side of DE as C (implicit in the paper; without it the inequality fails trivially, even for p=1).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Problem 3 is settled with the answer the author expected: the inequality fails for every p != 1, even when the angles at D, E are acute, A, B are strictly inside the sides, and C1 is on C's side of DE. Idea: with |CD|=r, |CE|=s and cos C = -k, one gets A=aD, B=bE (origin C); at k=kappa=(s/r)^(p-1)<1 one has A=D and b=beta=kappa(s+kappa r)/(kappa s+r)<1. Take k=kappa-t and C1 just beyond B; as t->0+, |C1D1| -> |D-beta E| and |C1E1| -> (1-beta)|E+psi(D-E)|. For p<1 take s=1, psi=1, 2r^(1-p)+r<1: the limits are <1=s and <r, so J drops by monotonicity. For p>1 take r=1, sigma=s^(p-1), g=s+sigma<=1/(40p), psi=sg/4: explicit exponential bounds give X^p+Y^p < 1+s^p. All steps are formalized in Lean (lemma `strong` is the strong form) and checked numerically for 16 values of p.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2406_05702_Problem_3_8741ec91",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2406_05702_Problem_3_Open/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2406_05702_Problem_3_Open/writeup.md",
+ "references": [
+  "Y. N. Aliyev, The dual of Philo's shortest line segment problem, arXiv:2406.05702v7, Problem 3"
+ ],
+ "next_step": "Have a reviewer compare the Lean Statement with Problem 3 (the same-side condition on C1 is the only addition). Rerun prior.py when GitHub is not rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable, so prior art there was not checked."
+}
