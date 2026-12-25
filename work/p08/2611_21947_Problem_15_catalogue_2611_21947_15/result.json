@@ -1,0 +1,8 @@
+{"statement":"Problem 15 of arXiv:2611.21947 (conjecture of Lassak): xi_M = 3 for every centrally symmetric convex body M in E^3, where xi_M = sup over convex bodies C of d_ctr(C,M), d_ctr(C,M) = inf{lambda : M subset a(C) subset h_lambda(M)}, a affine, h_lambda the homothety of positive ratio lambda centered at the center of M.",
+"verdict":"claimed_disproof","confidence":0.98,"complete_argument":true,
+"summary":"False. For M = conv(+-e1,+-e2,+-e3,+-(2,2,2)) and T a tetrahedron, d_ctr(T,M) > 3, so xi_M > 3. The infimum is attained by compactness; a ratio <= 3 forces barycentric constants 1/4 and hence a linear image of M lying in the octahedron |x|+|y|+|z|<=1 and containing its eight facet centers. An exhaustive check of sign patterns of the four generators leaves seven cases, each excluded by the relation 2g1+2g2+2g3=g4 or by 1/u+1/(1-u)>=4. Numerically d_ctr(T,M) is about 3.2039 (not proved). Proof formalized and accepted in Lean 4.",
+"lean_status":"accepted","lean_id":"own_arXiv_2611_21947_Problem_15_ee9475ac","lean_mode":"disproof",
+"lean_path":"work/p08/2611_21947_Problem_15_catalogue_2611_21947_15/solution.lean",
+"writeup_path":"work/p08/2611_21947_Problem_15_catalogue_2611_21947_15/writeup.md",
+"next_step":"Rerun the GitHub phrase searches that hit rate limits and check Zenodo, Palomar and Semantic Scholar before publishing; compute d_ctr(T,M) exactly.",
+"references":["arXiv:2611.21947, Section 5, Problems 14 and 15"]}

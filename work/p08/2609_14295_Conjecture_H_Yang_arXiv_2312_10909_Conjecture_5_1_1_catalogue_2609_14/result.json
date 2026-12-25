@@ -1,0 +1,17 @@
+{
+ "statement": "Yang, arXiv:2312.10909, Conjecture 5.1(1) (= Conjecture H of arXiv:2609.14295): with Delta f(n)=f(n+1)-f(n) and L_m(a)(n)=(1/2) sum_{j=0}^{2m} (-1)^{j+m} C(2m,j) a(n+j)a(n+2m-j), for all 1<=m<=11, 1<=k<=5: L_m(Delta^k p)(n)>=0 for n>=L_p(k,m) and L_m(Delta^k pbar)(n)>=0 for n>=L_pbar(k,m), thresholds as printed in Tables 1 and 2.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False as printed, for p and for pbar: 6 of the 110 table thresholds are too small. Exact negative values: L_4(Delta^3 p)(2162) (printed 1767), L_5(Delta^4 p)(3898) (2346), L_9(Delta pbar)(2151) (2146), L_8(Delta^2 pbar)(1860) (1859), L_11(Delta^2 pbar)(3873) (3785), L_6(Delta^3 pbar)(1129) (1126). All six are proved in Lean, which also refutes the backward-difference reading of 2609.14295 (indices move up by k). Method: P*E=1 and O*E^2=E(q^2) with the pentagonal number theorem, evaluated at q=2^B modulo 2^(BN); the values are base-2^B digits of a kernel-checked modular inverse. CAVEAT: these are errors in individual table entries, some of them apparently clerical (1767 and 2346 repeat other entries; 3785 may be 3875). With thresholds 2163, 3899, 2152, 1861, 3874, 1130 in those places, an exact search found no violation for n+m<=22000, and that corrected conjecture remains open. Correction to the brief: 198 failures, not 202, from 1767 on for p, k=3, m=4. Not checked: GitHub searches for 2312.10909 and content words (quota used up), Zenodo, Semantic Scholar, Palomar (blocked); no journal version was found, so corrected tables there cannot be excluded.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2312_10909_Conjecture_5_1_1_d6027fbc",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Rerun cloud/prior.py for 2312.10909 when the GitHub quota is back, and look for a journal version of Yang's paper with corrected tables before publishing.",
+ "references": [
+  "arXiv:2312.10909v1, Conjecture 5.1(1), Tables 1 and 2",
+  "arXiv:2609.14295v2, Conjecture H, Theorem 1.12"
+ ]
+}
