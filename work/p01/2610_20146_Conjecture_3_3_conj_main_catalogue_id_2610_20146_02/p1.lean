@@ -119,8 +119,7 @@ theorem exists_vf (φ : Module.Dual ℂ V →ₗ[ℂ] RatFun V) : ∃ v : VF V, 
     g.toLinearMap) ?_, ?_⟩
   · intro a b
     change TrivSqZeroExt.snd (g (a * b)) = a • TrivSqZeroExt.snd (g b) + b • TrivSqZeroExt.snd (g a)
-    rw [map_mul, TrivSqZeroExt.snd_mul, hg1, hg1]
-    rfl
+    rw [map_mul, TrivSqZeroExt.snd_mul, hg1, hg1, op_smul_eq_smul]
   · intro β
     simp only [Derivation.coe_mk', LinearMap.comp_apply, AlgHom.toLinearMap_apply]
     rw [lin_eq, hg]
@@ -170,7 +169,7 @@ theorem cc_comm (x : Amb V) : cc * x = x * cc := by
   have h : ∀ y : (Op V)[X], (X : (Op V)[X]) * y = y * X := fun y => (commute_X y).eq
   have key : ∀ x : (Op V)[X][X], (C X : (Op V)[X][X]) * x = x * C X := by
     intro x
-    ext1 n
+    refine Polynomial.ext fun n => ?_
     rw [coeff_C_mul, coeff_mul_C, h]
   exact key x
 

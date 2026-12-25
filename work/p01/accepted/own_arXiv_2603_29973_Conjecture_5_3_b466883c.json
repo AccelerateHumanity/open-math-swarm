@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2603_29973_Conjecture_5_3_b466883c",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2603.29973, Conjecture 5.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2603_29973_Conjecture_5_3_b466883c (26s)\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_5_3_b466883c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2603_29973_Conjecture_5_3_b466883c:irArts\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_5_3_b466883c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And (Filter.Tendsto (fun N => (Finset.range N).sum fun k => deriv Swarm.g3 k.cast) Filter.atTop (nhds 0))\\n  (And\\n    (Filter.Tendsto (fun N => (Finset.range N).sum fun k => iteratedDeriv 2 Swarm.g3 k.cast) Filter.atTop\\n      (nhds (instHMul.hMul (instHMul.hMul (-12) (Real.sqrt 3)) Real.pi)))\\n    (Filter.Tendsto (fun N => (Finset.range N).sum fun k => iteratedDeriv 3 Swarm.g3 k.cast) Filter.atTop\\n      (nhds (instHMul.hMul 1456 Swarm.L3))))\",\"Swarm.g3 : Real → Real := fun x =>\\n  instHDiv.hDiv\\n    (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 27 (instHPow.hPow x 2)) (instHMul.hMul 18 x)) 2)\\n      (instHPow.hPow (Real.Gamma (instHAdd.hAdd (instHMul.hMul 3 x) 1)) 2))\\n    (instHMul.hMul\\n      (instHMul.hMul (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 x) 1) (instHPow.hPow 729 x))\\n        (instHPow.hPow (Real.Gamma (instHAdd.hAdd x 1)) 4))\\n      (Real.Gamma (instHAdd.hAdd (instHMul.hMul 2 x) 1)))\",\"Swarm.g3._proof_1 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)\",\"Swarm.g3._proof_2 : (instHAdd.hAdd 17 1).AtLeastTwo := (no value)\",\"Swarm.g3._proof_3 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.g3._proof_4 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.g3._proof_5 : (instHAdd.hAdd 728 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 11 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_2 : (instHAdd.hAdd 1455 1).AtLeastTwo := (no value)\",\"Swarm.L3 : Real := tsum fun n => instHDiv.hDiv (jacobiSym n.cast 3).cast (instHPow.hPow n.cast 2)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And (Filter.Tendsto (fun N => (Finset.range N).sum fun k => deriv Swarm.g3 k.cast) Filter.atTop (nhds 0))\n  (And\n    (Filter.Tendsto (fun N => (Finset.range N).sum fun k => iteratedDeriv 2 Swarm.g3 k.cast) Filter.atTop\n      (nhds (instHMul.hMul (instHMul.hMul (-12) (Real.sqrt 3)) Real.pi)))\n    (Filter.Tendsto (fun N => (Finset.range N).sum fun k => iteratedDeriv 3 Swarm.g3 k.cast) Filter.atTop\n      (nhds (instHMul.hMul 1456 Swarm.L3))))",
+   "Swarm.g3 : Real → Real := fun x =>\n  instHDiv.hDiv\n    (instHMul.hMul (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 27 (instHPow.hPow x 2)) (instHMul.hMul 18 x)) 2)\n      (instHPow.hPow (Real.Gamma (instHAdd.hAdd (instHMul.hMul 3 x) 1)) 2))\n    (instHMul.hMul\n      (instHMul.hMul (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 2 x) 1) (instHPow.hPow 729 x))\n        (instHPow.hPow (Real.Gamma (instHAdd.hAdd x 1)) 4))\n      (Real.Gamma (instHAdd.hAdd (instHMul.hMul 2 x) 1)))",
+   "Swarm.g3._proof_1 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)",
+   "Swarm.g3._proof_2 : (instHAdd.hAdd 17 1).AtLeastTwo := (no value)",
+   "Swarm.g3._proof_3 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.g3._proof_4 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.g3._proof_5 : (instHAdd.hAdd 728 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 11 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_2 : (instHAdd.hAdd 1455 1).AtLeastTwo := (no value)",
+   "Swarm.L3 : Real := tsum fun n => instHDiv.hDiv (jacobiSym n.cast 3).cast (instHPow.hPow n.cast 2)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

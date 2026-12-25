@@ -1,0 +1,262 @@
+
+/-! ## The Dunkl operators commute -/
+
+section Commute
+variable {n : ℕ} {W : Subgroup (Gl n)} [Finite W] {α : W → Fin n → ℂ}
+
+/-- The part of the Dunkl operator without derivatives. -/
+def Bop (α : W → Fin n → ℂ) (v : Fin n → ℂ) : Amb W :=
+  ∑ s ∈ refl W, fn W (bc α s v) * grp W s
+
+lemma dunkl_eq (v : Fin n → ℂ) :
+    dunkl W α v = hbar W * vec W (constField v) - cc W * Bop α v := rfl
+
+lemma bc_add (s : W) (u v : Fin n → ℂ) : bc α s (u + v) = bc α s u + bc α s v := by
+  rw [bc, bc, bc, add_dotProduct, mul_add, RingHom.map_add, add_div]
+
+lemma bc_smul (s : W) (r : ℂ) (v : Fin n → ℂ) :
+    bc α s (r • v) = algebraMap ℂ _ r * bc α s v := by
+  rw [bc, bc, smul_dotProduct, smul_eq_mul, mul_left_comm, RingHom.map_mul, mul_div_assoc]
+
+lemma Bop_add (u v : Fin n → ℂ) : Bop α (u + v) = Bop α u + Bop α v := by
+  rw [Bop, Bop, Bop, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun s _ => by rw [bc_add, (fn W).map_add, add_mul]
+
+lemma Bop_smul (r : ℂ) (v : Fin n → ℂ) :
+    Bop α (r • v) = fn W (algebraMap ℂ _ r) * Bop α v := by
+  rw [Bop, Bop, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun s _ => by rw [bc_smul, (fn W).map_mul, mul_assoc]
+
+lemma Bop_sub (u v : Fin n → ℂ) : Bop α (u - v) = Bop α u - Bop α v := by
+  rw [eq_sub_iff_add_eq, ← Bop_add, sub_add_cancel]
+
+lemma fn_comm (f g : RatFun n) : fn W f * fn W g = fn W g * fn W f := by
+  rw [← (fn W).map_mul, ← (fn W).map_mul, mul_comm]
+
+lemma grp_mul_const (w : W) (r : ℂ) :
+    grp W w * fn W (algebraMap ℂ _ r) = fn W (algebraMap ℂ _ r) * grp W w := by
+  rw [grp_mul_fn, act_const]
+
+lemma const_comm_Bop (r : ℂ) (v : Fin n → ℂ) :
+    fn W (algebraMap ℂ _ r) * Bop α v = Bop α v * fn W (algebraMap ℂ _ r) := by
+  rw [Bop, Finset.mul_sum, Finset.sum_mul]
+  exact Finset.sum_congr rfl fun s _ => by
+    rw [mul_assoc, grp_mul_const, ← mul_assoc, ← mul_assoc, fn_comm]
+
+lemma grp_mul_Bop (hα : IsRootChoice W α) (w : W) (v : Fin n → ℂ) :
+    grp W w * Bop α v = Bop α (mv w.1 v) * grp W w := by
+  rw [Bop, Bop, Finset.mul_sum, Finset.sum_mul]
+  refine Finset.sum_bij (fun s _ => w * s * w⁻¹) (fun s hs => refl_conj W w hs)
+    (fun s _ t _ h => by simpa using h)
+    (fun t ht => ⟨w⁻¹ * t * w, by simpa using refl_conj W w⁻¹ ht, by group⟩) (fun s hs => ?_)
+  rw [← mul_assoc, grp_mul_fn, act_bc hα hs, mul_assoc (fn W _), mul_assoc (fn W _), grp_mul_grp, grp_mul_grp]
+  exact congrArg (fun x => fn W (bc α (w * s * w⁻¹) (mv w.1 v)) * grp W x) (by group)
+
+lemma Bop_mul_fn (v : Fin n → ℂ) (f : RatFun n) :
+    Bop α v * fn W f = fn W f * Bop α v +
+      ∑ s ∈ refl W, fn W (bc α s v * (act s.1 f - f)) * grp W s := by
+  rw [Bop, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  rw [mul_assoc, grp_mul_fn, ← mul_assoc, ← mul_assoc, ← (fn W).map_mul, ← (fn W).map_mul,
+    ← add_mul, ← (fn W).map_add]
+  congr 2
+  ring
+
+/-- The constants in `[B_v, x]`. -/
+def kc (x : Fin n → ℂ) (s : W) (v : Fin n → ℂ) : ℂ := s.1.1.det * ((mv s.1⁻¹ v - v) ⬝ᵥ x)
+
+lemma kc_swap (hα : IsRootChoice W α) (x : Fin n → ℂ) {s : W} (hs : s ∈ refl W) (u v : Fin n → ℂ) :
+    kc x s v • (u - mv s.1 u) = kc x s u • (v - mv s.1 v) := by
+  obtain ⟨z, hz⟩ := root_ne hα hs
+  have h1 : ∀ v, v - mv s.1 v = ((v ⬝ᵥ α s) / (z ⬝ᵥ α s)) • (z - mv s.1 z) := fun v => by
+    have := root_swap hα hs z v
+    rw [div_eq_inv_mul, mul_smul, ← this, smul_smul, inv_mul_cancel₀ hz, one_smul]
+  have h2 : ∀ v, mv s.1⁻¹ v - v = ((v ⬝ᵥ α s) / (z ⬝ᵥ α s)) • (mv s.1⁻¹ z - z) := fun v => by
+    have := root_swap_inv hα hs z v
+    rw [div_eq_inv_mul, mul_smul, ← this, smul_smul, inv_mul_cancel₀ hz, one_smul]
+  rw [kc, kc, h1 u, h1 v, h2 u, h2 v, smul_dotProduct, smul_dotProduct, smul_smul, smul_smul]
+  congr 1
+  simp only [smul_eq_mul]
+  ring
+
+/-- `K_v = [B_v, x]`. -/
+def Kop (x v : Fin n → ℂ) : Amb W :=
+  ∑ s ∈ refl W, fn W (algebraMap ℂ _ (kc x s v)) * grp W s
+
+lemma Bop_mul_lin (hα : IsRootChoice W α) (x v : Fin n → ℂ) :
+    Bop α v * fn W (lin x) = fn W (lin x) * Bop α v + Kop x v := by
+  rw [Bop_mul_fn, Kop]
+  exact congrArg (fun y => fn W (lin x) * Bop α v + y)
+    (Finset.sum_congr rfl fun s hs => by rw [bc_mul_diff hα hs, kc])
+
+lemma BK (hα : IsRootChoice W α) (x u v : Fin n → ℂ) :
+    Bop α u * Kop x v - Kop x v * Bop α u = Bop α v * Kop x u - Kop x u * Bop α v := by
+  have key : ∀ u v : Fin n → ℂ, Bop α u * Kop x v - Kop x v * Bop α u =
+      ∑ s ∈ refl W, Bop α (kc x s v • (u - mv s.1 u)) * grp W s := by
+    intro u v
+    rw [Kop, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun s hs => ?_
+    rw [mul_assoc, grp_mul_Bop hα, ← mul_assoc, ← mul_assoc, ← const_comm_Bop, Bop_smul, Bop_sub,
+      mul_sub, sub_mul]
+  rw [key, key]
+  exact Finset.sum_congr rfl fun s hs => by rw [kc_swap hα x hs]
+
+/-- `[B_u, B_v]` commutes with linear forms. -/
+lemma comm_lin (hα : IsRootChoice W α) (x u v : Fin n → ℂ) :
+    (Bop α u * Bop α v - Bop α v * Bop α u) * fn W (lin x) =
+      fn W (lin x) * (Bop α u * Bop α v - Bop α v * Bop α u) := by
+  have h1 := Bop_mul_lin hα x u
+  have h2 := Bop_mul_lin hα x v
+  have e1 : Bop α u * Bop α v * fn W (lin x) = fn W (lin x) * Bop α u * Bop α v +
+      Kop x u * Bop α v + Bop α u * Kop x v := by
+    rw [mul_assoc, h2, mul_add, ← mul_assoc, h1, add_mul]
+  have e2 : Bop α v * Bop α u * fn W (lin x) = fn W (lin x) * Bop α v * Bop α u +
+      Kop x v * Bop α u + Bop α v * Kop x u := by
+    rw [mul_assoc, h1, mul_add, ← mul_assoc, h2, add_mul]
+  have h3 := BK hα x u v
+  rw [sub_mul, e1, e2, mul_sub, ← mul_assoc, ← mul_assoc]
+  rw [sub_eq_sub_iff_add_eq_add] at h3
+  rw [← sub_eq_zero]
+  have h4 := sub_eq_zero.2 h3
+  rw [← h4]
+  abel
+
+/-- Coefficient functions of elements of `ℂ(V) ⋊ W`. -/
+def IsFunc (Q : Amb W) : Prop := ∃ q : W → RatFun n, ∀ w,
+  Q.coeff w = Polynomial.C (Polynomial.C (mulOp (q w)))
+
+lemma mulOp_add (f g : RatFun n) : mulOp (f + g) = mulOp f + mulOp g :=
+  Ops.ext' fun z => by rw [Ops.add_app, mulOp_app, mulOp_app, mulOp_app, add_mul]
+lemma mulOp_mul (f g : RatFun n) : mulOp (f * g) = mulOp f * mulOp g :=
+  Ops.ext' fun z => by rw [Ops.mul_app, mulOp_app, mulOp_app, mulOp_app, mul_assoc]
+lemma mulOp_zero : mulOp (0 : RatFun n) = 0 :=
+  Ops.ext' fun z => by rw [Ops.zero_app, mulOp_app, zero_mul]
+lemma mulOp_neg (f : RatFun n) : mulOp (-f) = -mulOp f := by
+  rw [eq_neg_iff_add_eq_zero, ← mulOp_add, neg_add_cancel, mulOp_zero]
+
+lemma coeff_fn_grp (f : RatFun n) (v w : W) [Decidable (v = w)] :
+    (fn W f * grp W v).coeff w =
+      Polynomial.C (Polynomial.C (mulOp (if v = w then f else 0))) := by
+  rw [fn_eq, op_eq, grp, SkewMonoidAlgebra.single_mul_single, one_mul, one_smul, mul_one,
+    SkewMonoidAlgebra.coeff_single_apply]
+  split_ifs
+  · rfl
+  · rw [mulOp_zero, map_zero, map_zero]
+
+lemma IsFunc.add {P Q : Amb W} (hP : IsFunc P) (hQ : IsFunc Q) : IsFunc (P + Q) := by
+  obtain ⟨p, hp⟩ := hP
+  obtain ⟨q, hq⟩ := hQ
+  exact ⟨fun w => p w + q w, fun w => by
+    rw [SkewMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, mulOp_add, map_add, map_add]⟩
+
+lemma IsFunc.neg {P : Amb W} (hP : IsFunc P) : IsFunc (-P) := by
+  obtain ⟨p, hp⟩ := hP
+  exact ⟨fun w => - p w, fun w => by
+    rw [SkewMonoidAlgebra.coeff_neg, Finsupp.neg_apply, hp, mulOp_neg, map_neg, map_neg]⟩
+
+lemma isFunc_zero : IsFunc (0 : Amb W) := ⟨fun _ => 0, fun w => by
+  rw [mulOp_zero, map_zero, map_zero]; rfl⟩
+
+lemma isFunc_sum {ι : Type*} (S : Finset ι) (P : ι → Amb W) (h : ∀ i ∈ S, IsFunc (P i)) :
+    IsFunc (∑ i ∈ S, P i) :=
+  Finset.sum_induction _ IsFunc (fun _ _ => IsFunc.add) isFunc_zero h
+
+lemma isFunc_term (f : RatFun n) (w : W) : IsFunc (fn W f * grp W w) := by
+  classical exact ⟨_, fun v => coeff_fn_grp f w v⟩
+
+lemma term_mul (f g : RatFun n) (v w : W) : (fn W f * grp W v) * (fn W g * grp W w) =
+    fn W (f * act v.1 g) * grp W (v * w) := by
+  rw [mul_assoc, ← mul_assoc (grp W v), grp_mul_fn, mul_assoc, grp_mul_grp, ← mul_assoc,
+    ← (fn W).map_mul]
+
+lemma Bop_mul_Bop (u v : Fin n → ℂ) : Bop α u * Bop α v =
+    ∑ s ∈ refl W, ∑ t ∈ refl W, fn W (bc α s u * act s.1 (bc α t v)) * grp W (s * t) := by
+  rw [Bop, Bop, Finset.sum_mul_sum]
+  exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun t _ => term_mul _ _ _ _
+
+lemma isFunc_BB (u v : Fin n → ℂ) : IsFunc (Bop α u * Bop α v) := by
+  rw [Bop_mul_Bop]
+  exact isFunc_sum _ _ fun s _ => isFunc_sum _ _ fun t _ => isFunc_term _ _
+
+lemma CC_inj {P Q : Ops n} (h : (Polynomial.C (Polynomial.C P) : (Ops n)[X][X]) =
+    Polynomial.C (Polynomial.C Q)) : P = Q :=
+  Polynomial.C_injective (Polynomial.C_injective h)
+
+/-- A nontrivial element moves some coordinate function. -/
+lemma exists_moved {w : W} (hw : w ≠ 1) : ∃ x : Fin n → ℂ, act w.1 (lin x) ≠ lin x := by
+  by_contra h
+  push Not at h
+  refine hw (inv_eq_one.1 (Subtype.ext (gl_ext fun v => ?_)))
+  show mv w.1⁻¹ v = mv 1 v
+  rw [mv_one]
+  funext i
+  have h1 := h (Pi.single i 1)
+  rw [lin, act_algebraMap] at h1
+  have h2 := congrArg (MvPolynomial.eval v) (polyMap_inj h1)
+  rw [eval_polyAct, eval_lin, eval_lin] at h2
+  simpa using h2
+
+lemma func_central {Q : Amb W} (hQ : IsFunc Q)
+    (h : ∀ x : Fin n → ℂ, Q * fn W (lin x) = fn W (lin x) * Q) (w : W) (hw : w ≠ 1) :
+    Q.coeff w = 0 := by
+  obtain ⟨q, hq⟩ := hQ
+  obtain ⟨x, hx⟩ := exists_moved hw
+  have h1 := congrArg (fun P : Amb W => P.coeff w) (h x)
+  simp only [fn_eq, op_eq] at h1
+  rw [SkewMonoidAlgebra.coeff_single_one_mul, SkewMonoidAlgebra.coeff_mul_single_one, hq,
+    Polynomial.smul_C, Polynomial.smul_C, ← map_mul, ← map_mul, ← map_mul, ← map_mul] at h1
+  have h2 := congrArg (fun P : Ops n => P (act w.1 1)) (CC_inj h1)
+  change q w * act w.1 (lin x * act w.1⁻¹ (act w.1 1)) = lin x * (q w * act w.1 1) at h2
+  rw [act_inv_act, mul_one, map_one, mul_one] at h2
+  have h3 : q w * (act w.1 (lin x) - lin x) = 0 := by rw [mul_sub, h2]; ring
+  rcases mul_eq_zero.1 h3 with h4 | h4
+  · rw [hq, h4, mulOp_zero, map_zero, map_zero]
+  · exact absurd (sub_eq_zero.1 h4) hx
+
+lemma bc_inv_symm (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u v : Fin n → ℂ) :
+    bc α s u * act s.1 (bc α s⁻¹ v) = bc α s v * act s.1 (bc α s⁻¹ u) := by
+  have hi := refl_inv W hs
+  have e : s * s⁻¹ * s⁻¹ = s⁻¹ := by group
+  rw [act_bc hα hi, act_bc hα hi, e, bc, bc, bc, bc, div_mul_div_comm, div_mul_div_comm,
+    ← RingHom.map_mul, ← RingHom.map_mul]
+  congr 2
+  have hk : ∀ z, (dotL (α s)) z = 0 → (dotL (α s⁻¹) ∘ₗ mvL s.1) z = 0 := by
+    intro z hz
+    have hz' := (hα _ hs _).1 hz
+    refine (hα _ hi _).2 ?_
+    show mv s.1⁻¹ (mv s.1 z) = mv s.1 z
+    rw [mv_inv_mv, hz']
+  have := ker_cross hk u v
+  simp only [LinearMap.comp_apply, dotL_app, mvL_app] at this
+  linear_combination s.1.1.det * (s⁻¹ : W).1.1.det * this
+
+lemma BB_coeff_one (hα : IsRootChoice W α) (u v : Fin n → ℂ) :
+    (Bop α u * Bop α v).coeff 1 = (Bop α v * Bop α u).coeff 1 := by
+  classical
+  have hs : ∀ (S : Finset W) (P : W → Amb W), (∑ i ∈ S, P i).coeff 1 = ∑ i ∈ S, (P i).coeff 1 := by
+    intro S P
+    induction S using Finset.induction_on with
+    | empty => rfl
+    | insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih,
+      SkewMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [Bop_mul_Bop, Bop_mul_Bop, hs, hs]
+  refine Finset.sum_congr rfl fun s hs' => ?_
+  rw [hs, hs]
+  refine Finset.sum_congr rfl fun t ht => ?_
+  rw [coeff_fn_grp, coeff_fn_grp]
+  split_ifs with h
+  · have ht : t = s⁻¹ := (inv_eq_of_mul_eq_one_right h).symm
+    rw [ht, bc_inv_symm hα hs']
+  · rfl
+
+lemma Bop_comm (hα : IsRootChoice W α) (u v : Fin n → ℂ) :
+    Bop α u * Bop α v = Bop α v * Bop α u := by
+  rw [← sub_eq_zero]
+  refine SkewMonoidAlgebra.ext fun w => ?_
+  by_cases hw : w = 1
+  · rw [hw, SkewMonoidAlgebra.coeff_sub, Finsupp.sub_apply, BB_coeff_one hα, sub_self]; rfl
+  · refine func_central ?_ (fun x => comm_lin hα x u v) w hw
+    rw [sub_eq_add_neg]
+    exact (isFunc_BB u v).add (isFunc_BB v u).neg
+
+end Commute

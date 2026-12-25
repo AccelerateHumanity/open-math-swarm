@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 7(i) (catalogue 2611.21947-07, tag rad-sym)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Definitions: C^n is the set of convex bodies (compact, convex, non-empty interior) in R^n up to affine equivalence, M^n the subset of centrally symmetric ones; d_BM(C,D) = inf{lambda >= 1 : a(D) subset C subset h(a(D)) for an affine bijection a and a homothety h with ratio lambda}. The radius of a class X is min over K in X of max over L in X of d_BM(K,L). Problem 7: For n >= 3, is the radius of M^n (i) strictly smaller than sqrt(n)? [(ii) smaller than theta*sqrt(n), where theta in (0,1) is a universal constant?] Only part (i) is proposed.",
+   "known": "Radius <= sqrt(n) with the Euclidean ball B as centre (John); for n=2 the radius is sqrt(3/2) (Asplund, Stromquist). The survey says Lassak (Bull. Pol. Ac. Math. 39 (1991), proof of Thm 3) built a body W_n and conjectured it is a better centre than B; that would solve (i). Grundbacher-Kobos (arXiv 2407.08829) study d(M,B)=sqrt(n); a search extract says that for n<=3 only the cube and cross-polytope are extremal.",
+   "why": "I have a short pen-and-paper argument for YES in every dimension n>=2 (not independently checked). (1) Let d(B,M)=sqrt(n), M in Loewner position, X = contact points of M with the sphere S, Theta = unit vectors with h_M = 1/sqrt(n). From sum c_i x_i x_i^T = I, sum c_i = n, and |<x,theta>| <= 1/sqrt(n) one gets |<x,theta>| = 1/sqrt(n) for all x in X, theta in Theta. Extremality forbids a symmetric A with x^T A x < theta^T A theta on X x Theta, so conv{xx^T} and conv{theta theta^T} share some G with trace 1; then theta^T G theta = x^T G x = 1/n, tr G^2 = 1/n, so G = I/n. Hence X and Theta both span and are finite, (X,Theta) is coded by a finite sign matrix, and the Gram matrix is the unique John maximiser for that matrix: only finitely many pairs (X_a,Theta_a) up to rotation. (2) X_a and Theta_a are disjoint since 1/sqrt(n)<1; choose generic rotations so that W = union X_a and Z = union Theta_a are disjoint finite sets. Take g smooth and even, g=1 near W, g=0 near Z, 0<=g<=1, and K_eps with radial function 1+eps*g (convex for small eps). (3) If radius = sqrt(n), there are M_eps with d(K_eps,M_eps) >= sqrt(n); a limit M is extremal, and in Loewner position suitably rotated its contacts lie in W and Z, so (1+eps)M_eps subset K_eps subset sqrt(n) M_eps for small eps, a contradiction. First task: check each step, above all the compactness step (3).",
+   "status_check": "cloud/prior.py --arxiv 2611.21947: trackers nothing, GitHub repositories naming the paper: nothing, local list of recent arXiv papers: nothing. NOT CHECKED: GitHub issues/pull requests (API rate limit on every attempt; repeat this lookup), Zenodo, Palomar registry and Semantic Scholar (blocked). Web searches on the radius of the Banach-Mazur compactum, a centre better than the ball, and Lassak's conjecture gave no solution. Opened or grepped 2608.21112 (radius of l_infinity^n), 2607.27041, 2407.08829, 2604.12692, 2603.18268: none treats this question.",
+   "tractability": 9,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 9(i), first question (catalogue 2611.21947-09, tag rad-nonsym)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Definitions: C^n is the set of convex bodies (compact, convex, non-empty interior) in R^n up to affine equivalence, M^n the subset of centrally symmetric ones; d_BM(C,D) = inf{lambda >= 1 : a(D) subset C subset h(a(D)) for an affine bijection a and a homothety h with ratio lambda}. The radius of a class X is min over K in X of max over L in X of d_BM(K,L). Problem 9(i): Is the radius of C^n strictly smaller than n for n >= 3? [The paper continues: Is it << n (as n -> infinity)?] Only the first question is proposed.",
+   "known": "Bounds sqrt(n) and n for general n. For n=2 a heptagon centre gives radius < 1.672 (Brodiuk-Palko-Prymak). Leichtweiss and Palmon: d(C,B)=n only if C is a simplex (cited in the paper).",
+   "why": "Short argument for YES (not independently checked). Let T0 be the regular simplex with vertices v_i on the unit sphere, K_eps = conv(B union {(1+eps)v_i}), 0<eps<=1/2. Then (1+eps)T0 subset K_eps subset nT0, so d(K_eps,T) <= n/(1+eps). If C_k -> T with optimal positions C'_k subset B subset rho_k C'_k + t_k, rho_k = d(C_k,B) <= n, the limit is a simplex inside B whose n-fold homothet contains B, so by Euler's R >= nr it is a rotated T0 and the homothety is centred at 0. Hence there is eta, independent of eps <= 1/2, such that for every C within eta of T the tips (1+eps)v_i (after rotation) lie in rho C' + t, so C' subset K_eps subset rho C' + t and d(K_eps,C) <= d(B,C) < n for C not a simplex, by Palmon. For C at distance >= eta from T, compactness gives d(B,C) <= n - delta(eta), so d(K_eps,C) <= (1+eps)(n-delta) < n for eps small. The maximum over the compact C^n is attained, so it is < n. First task: write it out with care about the homothety centre.",
+   "status_check": "cloud/prior.py --arxiv 2611.21947: trackers nothing, GitHub repositories naming the paper: nothing, local list of recent arXiv papers: nothing. NOT CHECKED: GitHub issues/pull requests (API rate limit on every attempt; repeat this lookup), Zenodo, Palomar registry and Semantic Scholar (blocked). Web searches on the radius of C^n and centres other than the ball: nothing. Grep of 2607.27041 (diameter bounds near the simplex) found diameter bounds, no statement on the radius.",
+   "tractability": 9,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 8(i) (catalogue 2611.21947-08, tag diam-nonsym), case n=3 first",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Definitions: C^n is the set of convex bodies (compact, convex, non-empty interior) in R^n up to affine equivalence, M^n the subset of centrally symmetric ones; d_BM(C,D) = inf{lambda >= 1 : a(D) subset C subset h(a(D)) for an affine bijection a and a homothety h with ratio lambda}. The radius of a class X is min over K in X of max over L in X of d_BM(K,L). Problem 8: For n >= 3, do there exist K_n, L_n in C^n with (i) d_BM(K_n,L_n) > n? [(ii) d_BM(K_n,L_n)/n -> infinity?] Concrete claim proposed for n=3: the square antiprism A = conv{(cos(j pi/2), sin(j pi/2), 0), (cos(pi/4+j pi/2), sin(pi/4+j pi/2), 1) : j=0,1,2,3} satisfies d_BM(A,tetrahedron) > 3.",
+   "known": "n=2: triangle and regular pentagon have distance 1+sqrt(5)/2 = 2.118 > 2. d(M,T)=n for symmetric M; d(C,T) <= n+2 in general, <= 13/3 for n=3 (Novotny). The paper names no pair with distance > n for n >= 3.",
+   "why": "Numerical find: d(A,tetrahedron) = 3.0293194691 is the best value over 900 random starts of a sequential-LP minimisation (scripts work/p01/scratch/c000/anti.py, anti2.py); no start went lower and the value recurs in several starts to about 7 digits. An independent C++ pattern search gave 3.035 (it stops earlier). Both programs are local searches, so they give upper bounds for the distance; the lower bound > 3 still has to be proved. The code returns 3.0000 for cube and octahedron and 2.1180 for the pentagon, as it should. Twists 0.70 and 0.75 give 3.020 and 3.026, top/bottom ratio 0.98 gives 2.9991, 5- and 7-gonal antiprisms 3.0000. First attack: certified lower bound: minimise 1+sum_i max_v(-lambda_i(v)) over tetrahedra in A (12 parameters, symmetry group of order 16) by branch and bound over which vertex of A is extreme for each barycentric coordinate, with exact arithmetic; the margin is only 0.03. A bigger margin may come from optimising the body first. For general n a construction is missing: bipyramid and prism over A, and four other 4-dimensional bodies I tried, gave at most 4.000 (4-d values are upper bounds from few starts). So n=3 is the realistic target; all n is much harder.",
+   "status_check": "cloud/prior.py --arxiv 2611.21947: trackers nothing, GitHub repositories naming the paper: nothing, local list of recent arXiv papers: nothing. NOT CHECKED: GitHub issues/pull requests (API rate limit on every attempt; repeat this lookup), Zenodo, Palomar registry and Semantic Scholar (blocked). Web searches 'distance to simplex greater than n in dimension 3' and 'square antiprism tetrahedron Banach-Mazur': no example found.",
+   "tractability": 7,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 9(ii), first question (catalogue 2611.21947-09)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Definitions: C^n is the set of convex bodies (compact, convex, non-empty interior) in R^n up to affine equivalence, M^n the subset of centrally symmetric ones; d_BM(C,D) = inf{lambda >= 1 : a(D) subset C subset h(a(D)) for an affine bijection a and a homothety h with ratio lambda}. The radius of a class X is min over K in X of max over L in X of d_BM(K,L). Problem 9(ii): Is the radius of C^n strictly larger than sqrt(n) for n >= 3? [The paper continues: Is it >> sqrt(n) (as n -> infinity)?] Only the first question is proposed.",
+   "known": "Radius >= sqrt(n) because the simplex T and any symmetric M have distance n. For n=2 the triangle-pentagon pair gives >= (1+sqrt(5)/2)^(1/2) = 1.455 > sqrt(2).",
+   "why": "Any pair with distance > n gives radius > sqrt(n), so a proof of the n=3 antiprism claim (3.0293 numerically, see Problem 8(i)) settles n=3. For general n assume a centre K with radius exactly sqrt(n). Then d(K,T) = sqrt(n) and d(K,M) = sqrt(n) for EVERY symmetric M. Fixing T regular and taking M = ellipsoid I get K inside the unit ball B, K contains the vertices v_i of T, and B/sqrt(n)+a subset K subset sqrt(n)T+a; every symmetric M has an affine image M0, centred at 0, with K-m subset M0 subset sqrt(n)(K-a)+m for some m. When all m vanish, B is both John and Loewner ellipsoid of every M, which is absurd for the cube. The case m != 0 is open: my attempts with M = cube and M near B gave no contradiction. First attack: control m, or use further test bodies C with d(K,C) <= sqrt(n).",
+   "status_check": "cloud/prior.py --arxiv 2611.21947: trackers nothing, GitHub repositories naming the paper: nothing, local list of recent arXiv papers: nothing. NOT CHECKED: GitHub issues/pull requests (API rate limit on every attempt; repeat this lookup), Zenodo, Palomar registry and Semantic Scholar (blocked). Same web searches as for 9(i): nothing on this lower bound.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21947",
+   "label": "Problem 12 (catalogue 2611.21947-12)",
+   "title": "Banach-Mazur distance and related methods of comparing convex bodies",
+   "url": "https://arxiv.org/abs/2611.21947",
+   "statement": "Definitions: C^n is the set of convex bodies (compact, convex, non-empty interior) in R^n up to affine equivalence, M^n the subset of centrally symmetric ones; d_BM(C,D) = inf{lambda >= 1 : a(D) subset C subset h(a(D)) for an affine bijection a and a homothety h with ratio lambda}. The radius of a class X is min over K in X of max over L in X of d_BM(K,L). Context: Novotny proved d_BM(C,T) <= 13/3 for every C in C^3 and the tetrahedron T; (24) is d_BM(C,T) <= n+2 for every C in C^n, n >= 2, T the n-simplex. Problem 12: Improve this estimate [13/3] or show that it is optimal. More generally, improve the estimate (24) for bodies C in C^n for general n.",
+   "known": "n+2 (Lassak; also cited: [176],[117]), from a maximal-volume inscribed simplex; the constant is sharp only if the homothety is centred at the centroid of that simplex. n=2: 9/4 (Fleischer et al.), conjectured 1+sqrt(5)/2. n=3: 13/3.",
+   "why": "Open-ended, but any smaller constant counts. My searches over polytopes with 6 to 12 vertices in R^3 (random and structured starts) never exceeded about 3.03, far below 13/3. With barycentric coordinates lambda_i of a maximal-volume T one has C subset {|lambda_i| <= 1} and d(C,T) <= 1+sum_i max_C(-lambda_i) <= n+2. By compactness a strict improvement in dimension n follows once equality is excluded. Equality forces points p_i in C with lambda_i(p_i) = -1 for every maximal-volume T, and all minors of the matrix (p_ij) lie in [-1,1]. When all other coordinates of the p_i are nonnegative (automatic for n <= 3), I get a contradiction by choosing, among maximal-volume simplices, one maximising a generic linear functional summed over the vertices. For large n negative coordinates occur: a totally unimodular example with 6 vertices (n=5) meets the conditions for one T, so the swap argument needs a better potential. For n=3 try a computer-assisted bound below 13/3 on the same reduction.",
+   "status_check": "cloud/prior.py --arxiv 2611.21947: trackers nothing, GitHub repositories naming the paper: nothing, local list of recent arXiv papers: nothing. NOT CHECKED: GitHub issues/pull requests (API rate limit on every attempt; repeat this lookup), Zenodo, Palomar registry and Semantic Scholar (blocked). Web searches for improvements of 13/3 and of n+2: none found; Novotny's paper itself was not opened.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.23511",
+   "label": "Conjecture in Section 1 on f f^(k) = H^n (catalogue 2611.23511-02)",
+   "title": "Periodicity of Entire Solutions of ff''=H^2",
+   "url": "https://arxiv.org/abs/2611.23511",
+   "statement": "Let H be a given transcendental entire function. Then the differential equation f f^(k) = H^n (k and n positive integers) has no entire solutions f if k >= 2, n >= 3 and H has a zero.",
+   "known": "Proposition in the paper: no entire solution if H has exactly one zero, k >= 2, n >= 1. Solutions exist for k=n=2 and for k=1, n >= 3 (Examples 1.1-1.3).",
+   "why": "Either a sporadic counterexample or a Nevanlinna proof. Heuristic parameter count for f = P(e^z)e^{cz} or P(z)e^{h(z)}: solutions are expected only if 1/k+1/n >= 1, i.e. k=n=2, so the conjecture looks true. Excluded by hand: f = g^n with f^(k)(z) = C f(z+s) for exponential polynomials g; f=e^h with h' a cubic polynomial, k=2, n=3. Sketch for k=2 when all zeros of f have the same multiplicity a: with w=f'/f, phi=f''/f, psi=phi'/phi, the function W=w+(a/2)psi has poles only at zeros of phi, and eliminating w gives L1*psi+L0=0 with T(r,L1) <= 2*Nbar(1/phi)+S, hence Nbar(1/f) <= 2*Nbar(1/phi)+S unless L1 vanishes identically; with n*Nbar(1/phi) <= 2*Nbar(1/f)+S this would exclude n >= 5. Left: L1 = 0, variable multiplicities, n=3,4, all k >= 3. None of this is checked in detail. First attack: complete k=2, and in parallel solve P*(D+c)^k P = Q^n for small degrees by Groebner bases.",
+   "status_check": "cloud/prior.py --arxiv 2611.23511: trackers and local recent papers nothing; GitHub got no answer (rate limit), Zenodo and Palomar blocked, so repeat the lookup. One web search on the companion periodicity conjecture; opened 2606.24918 and 2611.18185 in part: they treat periodicity of f f^(k), not this equation. No search for this exact equation beyond that.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "20 statements in the batch (7 papers; no abstract sweep). Text fetched for 6 of the batch papers: 2611.23511 introduction and part of the proof, 2611.21947 sections 3-4 plus a keyword listing of all 53 problems, 2611.27370 and 2611.27678 introductions and ends, 2611.21141 most of it (disproves its own conjecture), 2611.22876 abstract and first pages (abstract says radial symmetry is proved). 2611.22155 was not opened. Related papers fetched and grepped or read in part: 2608.21112, 2607.27041, 2407.08829, 1804.08212, 2604.12692, 2603.18268, 2606.24918, 2611.18185. Dropped: 2611.27678-02 (paper reduces it to an OpenAI preprint of 5 October 2026), 2611.27678-01 (upper bound refuted in 2611.27370). GitHub issue search was rate limited throughout."
+}

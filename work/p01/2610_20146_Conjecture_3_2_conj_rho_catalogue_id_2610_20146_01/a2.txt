@@ -154,20 +154,17 @@ lemma act_lin_cross {g : Gl n} {a b : Fin n → ℂ} {x y : ℂ}
   refine congrArg (algebraMap (Poly n) (RatFun n)) (MvPolynomial.funext fun v => ?_)
   rw [map_mul, map_mul, eval_polyAct, eval_lin, eval_lin, MvPolynomial.eval_C, MvPolynomial.eval_C, h]
 
-lemma act_bc (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) (u : Fin n → ℂ) :
-    act w.1 (bc α s u) = bc α (w * s * w⁻¹) (mv w.1 u) := by
+lemma det_conj (w s : Gl n) : (w * s * w⁻¹).1.det = s.1.det := by
+  have h1 : (w * s * w⁻¹).1.det = Matrix.GeneralLinearGroup.det (w * s * w⁻¹) := rfl
+  have h2 : s.1.det = Matrix.GeneralLinearGroup.det s := rfl
+  rw [h1, h2, map_mul, map_mul, map_inv, mul_right_comm, mul_inv_cancel, one_mul]
+
+lemma act_lin_ne (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : Gl n) :
+    act w (lin (α s)) ≠ 0 := (map_ne_zero_iff _ (act w).injective).2 (lin_ne hα hs)
+
+lemma root_conj (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) (u v : Fin n → ℂ) :
+    (mv w.1 u ⬝ᵥ α (w * s * w⁻¹)) * (mv w.1⁻¹ v ⬝ᵥ α s) = (u ⬝ᵥ α s) * (v ⬝ᵥ α (w * s * w⁻¹)) := by
   have ht := refl_conj W w hs
-  have hdet : (w * s * w⁻¹ : W).1.1.det = s.1.1.det := by
-    show (w.1 * s.1 * w.1⁻¹).1.det = _
-    have h1 : (w.1 * s.1 * w.1⁻¹).1.det = Matrix.GeneralLinearGroup.det (w.1 * s.1 * w.1⁻¹) := rfl
-    have h2 : s.1.1.det = Matrix.GeneralLinearGroup.det s.1 := rfl
-    rw [h1, h2, map_mul, map_mul, map_inv, mul_right_comm, mul_inv_cancel, one_mul]
-  rw [bc, bc, map_div₀, act_const, hdet, map_mul, map_mul, mul_div_assoc, mul_div_assoc]
-  congr 1
-  have h1 : act w.1 (lin (α s)) ≠ 0 := (map_ne_zero_iff _ (act w.1).injective).2 (lin_ne hα hs)
-  rw [div_eq_div_iff h1 (lin_ne hα ht)]
-  symm
-  refine act_lin_cross fun v => ?_
   have hk : ∀ z, (dotL (α s)) z = 0 → (dotL (α (w * s * w⁻¹)) ∘ₗ mvL w.1) z = 0 := by
     intro z hz
     refine (hα _ ht _).2 ?_
@@ -177,7 +174,18 @@ lemma act_bc (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) (u : 
   have := ker_cross hk u (mv w.1⁻¹ v)
   simp only [LinearMap.comp_apply, dotL_app, mvL_app, mv_mv_inv] at this
   rw [mul_comm]
-  rw [this.symm]
+  exact this.symm
+
+lemma act_bc (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) (u : Fin n → ℂ) :
+    act w.1 (bc α s u) = bc α (w * s * w⁻¹) (mv w.1 u) := by
+  have ht := refl_conj W w hs
+  have hdet : (w * s * w⁻¹ : W).1.1.det = s.1.1.det := det_conj w.1 s.1
+  have hc := act_lin_cross (g := w.1) (a := α s) (b := α (w * s * w⁻¹))
+    (x := mv w.1 u ⬝ᵥ α (w * s * w⁻¹)) (y := u ⬝ᵥ α s) (root_conj hα hs w u)
+  have e1 := map_div₀ (act w.1) (algebraMap ℂ (RatFun n) (s.1.1.det * (u ⬝ᵥ α s))) (lin (α s))
+  rw [bc, bc, e1, act_const, hdet, div_eq_div_iff (act_lin_ne hα hs w.1) (lin_ne hα ht),
+    RingHom.map_mul, RingHom.map_mul, mul_assoc (algebraMap ℂ (RatFun n) _),
+    mul_assoc (algebraMap ℂ (RatFun n) _), hc]
 
 lemma bc_mul_diff (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u x : Fin n → ℂ) :
     bc α s u * (act s.1 (lin x) - lin x) =
@@ -185,8 +193,8 @@ lemma bc_mul_diff (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u x : F
   rw [bc, div_mul_eq_mul_div, div_eq_iff (lin_ne hα hs), lin, lin, act_algebraMap, algebraMap_C,
     algebraMap_C, ← map_sub, ← map_mul, ← map_mul]
   refine congrArg (algebraMap (Poly n) (RatFun n)) (MvPolynomial.funext fun v => ?_)
-  rw [map_mul, map_sub, eval_polyAct, eval_lin, eval_lin, map_mul, MvPolynomial.eval_C,
-    MvPolynomial.eval_C, eval_lin, ← sub_dotProduct]
+  simp only [map_mul, map_sub, eval_polyAct, eval_lin, MvPolynomial.eval_C]
+  rw [← sub_dotProduct]
   have := congrArg (· ⬝ᵥ x) (root_swap_inv hα hs u v)
   simp only [smul_dotProduct, smul_eq_mul] at this
   linear_combination s.1.1.det * this

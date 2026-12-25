@@ -1,0 +1,326 @@
+
+section Commute2
+variable {n : ℕ} {W : Subgroup (Gl n)} [Finite W] {α : W → Fin n → ℂ}
+
+lemma constField_const (v : Fin n → ℂ) (r : ℂ) : constField v (algebraMap ℂ (RatFun n) r) = 0 :=
+  Derivation.map_algebraMap _ _
+
+lemma constField_lin (v a : Fin n → ℂ) : constField v (lin a) = algebraMap ℂ _ (v ⬝ᵥ a) := by
+  rw [lin, constField_algebraMap, map_sum]
+  simp only [Derivation.leibniz, MvPolynomial.mkDerivation_X, MvPolynomial.derivation_C,
+    smul_zero, add_zero]
+  rw [dotProduct, map_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Algebra.smul_def, ← algebraMap_C, ← map_mul, mul_comm]
+
+lemma constField_add (u v : Fin n → ℂ) : constField (u + v) = constField u + constField v :=
+  der_ext fun i => by
+    rw [Derivation.add_apply, constField_X, constField_X, constField_X, Pi.add_apply, map_add]
+
+lemma constField_smul (r : ℂ) (v : Fin n → ℂ) :
+    constField (r • v) = algebraMap ℂ (RatFun n) r • constField v :=
+  der_ext fun i => by
+    rw [Derivation.smul_apply, constField_X, constField_X, Pi.smul_apply, smul_eq_mul, map_mul,
+      smul_eq_mul]
+
+lemma X_eq_lin (i : Fin n) :
+    algebraMap (Poly n) (RatFun n) (MvPolynomial.X i) = lin (Pi.single i 1) := by
+  rw [lin]
+  refine congrArg _ (MvPolynomial.funext fun v => ?_)
+  rw [eval_lin, MvPolynomial.eval_X]
+  simp
+
+lemma act_lin_eq (g : Gl n) (a : Fin n → ℂ) : act g⁻¹ (lin a) = lin (a ᵥ* g.1) := by
+  rw [lin, lin, act_algebraMap]
+  refine congrArg _ (MvPolynomial.funext fun v => ?_)
+  rw [eval_polyAct, eval_lin, eval_lin, inv_inv, mv, dotProduct_comm, Matrix.dotProduct_mulVec,
+    dotProduct_comm]
+
+lemma conjDer_constField (g : Gl n) (v : Fin n → ℂ) :
+    conjDer g (constField v) = constField (mv g v) :=
+  der_ext fun i => by
+    rw [X_eq_lin, conjDer_app, act_lin_eq, constField_lin, constField_lin, act_const]
+    congr 1
+    rw [mv, dotProduct_comm, ← Matrix.dotProduct_mulVec, dotProduct_comm]
+
+lemma constField_comm (u v : Fin n → ℂ) (z : RatFun n) :
+    constField u (constField v z) = constField v (constField u z) := by
+  have h : ⁅constField u, constField v⁆ = 0 := der_ext fun i => by
+    rw [Derivation.commutator_apply, constField_X, constField_X, constField_const, constField_const,
+      sub_zero]; rfl
+  have h2 := DFunLike.congr_fun h z
+  rw [Derivation.commutator_apply] at h2
+  exact sub_eq_zero.1 h2
+
+lemma vec_comm (u v : Fin n → ℂ) : vec W (constField u) * vec W (constField v) =
+    vec W (constField v) * vec W (constField u) := by
+  rw [vec_eq, vec_eq, ← map_mul, ← map_mul]
+  exact congrArg _ (Ops.ext' fun z => constField_comm u v z)
+
+lemma bc_eq (s : W) (v : Fin n → ℂ) :
+    bc α s v = algebraMap ℂ _ (v ⬝ᵥ α s) * (algebraMap ℂ _ s.1.1.det * (lin (α s))⁻¹) := by
+  rw [bc, RingHom.map_mul, div_eq_mul_inv]; ring
+
+lemma der_bc (s : W) (u v : Fin n → ℂ) :
+    constField u (bc α s v) = constField v (bc α s u) := by
+  have key : ∀ u v : Fin n → ℂ, constField u (bc α s v) =
+      algebraMap ℂ _ (v ⬝ᵥ α s) * (algebraMap ℂ _ s.1.1.det *
+        (-((lin (α s))⁻¹ ^ 2) * algebraMap ℂ _ (u ⬝ᵥ α s))) := by
+    intro u v
+    rw [bc_eq, Derivation.leibniz, constField_const, smul_zero, add_zero, smul_eq_mul,
+      Derivation.leibniz, constField_const, smul_zero, add_zero, smul_eq_mul,
+      Derivation.leibniz_inv, constField_lin, smul_eq_mul]
+  rw [key, key]; ring
+
+lemma vec_sub_const (u v : Fin n → ℂ) :
+    vec W (constField (u - v)) = vec W (constField u) - vec W (constField v) := by
+  rw [eq_sub_iff_add_eq, ← vec_add, ← constField_add, sub_add_cancel]
+
+lemma bc_vec (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u v : Fin n → ℂ) :
+    fn W (bc α s v) * vec W (constField (u - mv s.1 u)) =
+      fn W (bc α s u) * vec W (constField (v - mv s.1 v)) := by
+  have key : ∀ u v : Fin n → ℂ, fn W (bc α s v) * vec W (constField (u - mv s.1 u)) =
+      fn W (algebraMap ℂ _ s.1.1.det * (lin (α s))⁻¹) *
+        vec W (constField ((v ⬝ᵥ α s) • (u - mv s.1 u))) := by
+    intro u v
+    rw [bc_eq, constField_smul, vec_fsmul, (fn W).map_mul (algebraMap ℂ _ (v ⬝ᵥ α s)), fn_comm,
+      mul_assoc]
+  rw [key, key, root_swap hα hs]
+
+lemma vec_Bop (hα : IsRootChoice W α) (u v : Fin n → ℂ) :
+    vec W (constField u) * Bop α v - Bop α v * vec W (constField u) =
+      vec W (constField v) * Bop α u - Bop α u * vec W (constField v) := by
+  have key : ∀ u v : Fin n → ℂ, vec W (constField u) * Bop α v - Bop α v * vec W (constField u) =
+      ∑ s ∈ refl W, (fn W (bc α s v) * vec W (constField (u - mv s.1 u)) +
+        fn W (constField u (bc α s v))) * grp W s := by
+    intro u v
+    rw [Bop, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun s _ => ?_
+    rw [mul_assoc (fn W _), grp_mul_vec, conjDer_constField, ← mul_assoc, ← mul_assoc, vec_mul_fn,
+      ← sub_mul, vec_sub_const, mul_sub]
+    congr 1
+    abel
+  rw [key, key]
+  exact Finset.sum_congr rfl fun s hs => by rw [bc_vec hα hs, der_bc]
+
+lemma ring_comm_aux {R : Type*} [Ring R] {h c U V P Q : R} (hh : ∀ x, h * x = x * h)
+    (hc : ∀ x, c * x = x * c) (h1 : U * V = V * U) (h2 : P * Q = Q * P)
+    (h3 : U * Q - Q * U = V * P - P * V) :
+    (h * U - c * P) * (h * V - c * Q) = (h * V - c * Q) * (h * U - c * P) := by
+  have e : ∀ a b : R, (∀ x, b * x = x * b) → ∀ x y, (a * x) * (b * y) = a * b * (x * y) := by
+    intro a b hb x y
+    rw [mul_assoc, ← mul_assoc x, ← hb x, mul_assoc, mul_assoc]
+  have hq : U * Q + P * V = V * P + Q * U := by
+    rw [sub_eq_sub_iff_add_eq_add] at h3; exact h3
+  rw [sub_mul, mul_sub, mul_sub, sub_mul, mul_sub, mul_sub, e h h hh, e h c hc, e c h hh, e c c hc,
+    e h h hh, e h c hc, e c h hh, e c c hc, h1, h2, ← hh c]
+  have : h * c * (U * Q) + h * c * (P * V) = h * c * (V * P) + h * c * (Q * U) := by
+    rw [← mul_add, ← mul_add, hq]
+  rw [← sub_eq_zero] at this ⊢
+  rw [← neg_eq_zero, ← this]
+  abel
+
+/-- The Dunkl operators commute (Dunkl, Dunkl–Opdam). -/
+lemma dunkl_comm (hα : IsRootChoice W α) (u v : Fin n → ℂ) :
+    dunkl W α u * dunkl W α v = dunkl W α v * dunkl W α u :=
+  ring_comm_aux (hbar_comm W) (cc_comm W) (vec_comm u v) (Bop_comm hα u v) (vec_Bop hα u v)
+
+lemma grp_mul_dunkl (hα : IsRootChoice W α) (w : W) (v : Fin n → ℂ) :
+    grp W w * dunkl W α v = dunkl W α (mv w.1 v) * grp W w := by
+  rw [dunkl_eq, dunkl_eq, mul_sub, sub_mul, ← mul_assoc, ← mul_assoc, ← hbar_comm, ← cc_comm,
+    mul_assoc, mul_assoc, grp_mul_vec, grp_mul_Bop hα, conjDer_constField, ← mul_assoc, ← mul_assoc]
+
+lemma dunkl_mul_fn (v : Fin n → ℂ) (f : RatFun n) :
+    dunkl W α v * fn W f = fn W f * dunkl W α v + (hbar W * fn W (constField v f) -
+      cc W * ∑ s ∈ refl W, fn W (bc α s v * (act s.1 f - f)) * grp W s) := by
+  rw [dunkl_eq, sub_mul, mul_assoc, mul_assoc, vec_mul_fn, Bop_mul_fn, mul_add, mul_add, mul_sub,
+    ← mul_assoc (fn W f), ← mul_assoc (fn W f), ← hbar_comm, ← cc_comm, mul_assoc, mul_assoc]
+  abel
+
+lemma dunkl_add (u v : Fin n → ℂ) : dunkl W α (u + v) = dunkl W α u + dunkl W α v := by
+  rw [dunkl_eq, dunkl_eq, dunkl_eq, constField_add, vec_add, Bop_add, mul_add, mul_add]
+  abel
+
+lemma dunkl_smul (r : ℂ) (v : Fin n → ℂ) :
+    dunkl W α (r • v) = fn W (algebraMap ℂ _ r) * dunkl W α v := by
+  rw [dunkl_eq, dunkl_eq, constField_smul, vec_fsmul, Bop_smul, mul_sub, ← mul_assoc, ← mul_assoc,
+    ← mul_assoc, ← mul_assoc, hbar_comm, cc_comm]
+
+lemma dunkl_zero : dunkl W α 0 = 0 := by
+  have := dunkl_add (W := W) (α := α) 0 0
+  rw [add_zero] at this
+  exact left_eq_add.1 this
+
+lemma dunkl_expand (v : Fin n → ℂ) : dunkl W α v =
+    ∑ i, fn W (algebraMap ℂ _ (v i)) * dunkl W α (Pi.single i 1) := by
+  have h : ∀ S : Finset (Fin n), dunkl W α (∑ i ∈ S, v i • Pi.single i (1 : ℂ)) =
+      ∑ i ∈ S, fn W (algebraMap ℂ _ (v i)) * dunkl W α (Pi.single i 1) := by
+    intro S
+    induction S using Finset.induction_on with
+    | empty => rw [Finset.sum_empty, Finset.sum_empty, dunkl_zero]
+    | insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, dunkl_add, dunkl_smul, ih]
+  rw [← h]
+  congr 1
+  funext j
+  simp [Finset.sum_apply, Pi.single_apply]
+
+end Commute2
+
+/-! ## Monomials in commuting elements -/
+
+section Mon
+variable {n : ℕ} {M : Type*} [Monoid M]
+
+/-- `∏ dᵢ ^ aᵢ` for commuting `dᵢ`. -/
+def mon (d : Fin n → M) (hd : ∀ i j, Commute (d i) (d j)) (a : Fin n → ℕ) : M :=
+  MonoidHom.noncommPiCoprod (N := fun _ : Fin n => Multiplicative ℕ) (fun i => powersHom M (d i))
+    (fun i j _ x y => ((hd i j).pow_pow _ _)) (fun i => Multiplicative.ofAdd (a i))
+
+lemma mon_zero (d : Fin n → M) (hd) : mon d hd 0 = 1 := map_one (MonoidHom.noncommPiCoprod _ _)
+
+lemma mon_add (d : Fin n → M) (hd) (a b : Fin n → ℕ) : mon d hd (a + b) = mon d hd a * mon d hd b :=
+  map_mul (MonoidHom.noncommPiCoprod _ _) _ _
+
+lemma mon_single (d : Fin n → M) (hd) (i : Fin n) : mon d hd (Pi.single i 1) = d i := by
+  have : (fun j => Multiplicative.ofAdd ((Pi.single i 1 : Fin n → ℕ) j)) =
+      Pi.mulSingle (M := fun _ : Fin n => Multiplicative ℕ) i (Multiplicative.ofAdd 1) := by
+    funext j
+    by_cases h : j = i
+    · subst h; simp
+    · simp [h]
+  refine (congrArg _ this).trans ((MonoidHom.noncommPiCoprod_mulSingle _ _ _).trans ?_)
+  exact pow_one (d i)
+
+lemma fun_induction {P : (Fin n → ℕ) → Prop} (h0 : P 0) (h1 : ∀ i, P (Pi.single i 1))
+    (hadd : ∀ a b, P a → P b → P (a + b)) (a : Fin n → ℕ) : P a := by
+  have hs : ∀ i k, P (Pi.single i k) := by
+    intro i k
+    induction k with
+    | zero => rw [Pi.single_zero]; exact h0
+    | succ k ih => rw [Pi.single_add]; exact hadd _ _ ih (h1 i)
+  rw [← Finset.univ_sum_single a]
+  exact Finset.sum_induction _ P hadd h0 fun i _ => hs i _
+
+end Mon
+
+/-! ## Independence of the operators `∂ᵃ` over `ℂ(V)` -/
+
+section Indep
+variable {n : ℕ}
+
+/-- `∂ᵢ` as an operator -/
+def dd (i : Fin n) : Ops n := vecOp (constField (Pi.single i 1))
+
+lemma dd_comm (i j : Fin n) : Commute (dd i) (dd j) := Ops.ext' fun z => constField_comm _ _ z
+
+lemma dd_poly (i : Fin n) (p : Poly n) :
+    dd i (algebraMap _ _ p) = algebraMap _ _ (MvPolynomial.pderiv i p) := by
+  show constField _ (algebraMap _ _ p) = _
+  induction p using MvPolynomial.induction_on with
+  | C a => rw [← algebraMap_C, constField_const, MvPolynomial.pderiv_C, map_zero]
+  | add p q hp hq => rw [map_add, map_add, map_add, map_add, hp, hq]
+  | mul_X p j hp =>
+    rw [map_mul, Derivation.leibniz, Derivation.leibniz, constField_X, hp, map_add, smul_eq_mul,
+      smul_eq_mul, smul_eq_mul, smul_eq_mul, map_mul, map_mul, MvPolynomial.pderiv_X, algebraMap_C]
+    congr 2
+    by_cases h : j = i
+    · subst h; simp
+    · simp [Pi.single_apply, h, Ne.symm h]
+
+/-- The effect of `∂ᵇ` on monomials. -/
+def DDProp (b : Fin n → ℕ) : Prop := ∀ s : Fin n →₀ ℕ,
+    ((∀ i, b i ≤ s i) → ∃ r : ℂ, r ≠ 0 ∧ ∀ z, mon dd dd_comm b
+      (algebraMap (Poly n) _ (MvPolynomial.monomial s z)) =
+      algebraMap (Poly n) _ (MvPolynomial.monomial (s - Finsupp.equivFunOnFinite.symm b) (z * r))) ∧
+    ((¬ ∀ i, b i ≤ s i) → ∀ z, mon dd dd_comm b
+      (algebraMap (Poly n) _ (MvPolynomial.monomial s z)) = 0)
+
+lemma dd_mon (b : Fin n → ℕ) : DDProp b := by
+  refine fun_induction (P := DDProp) ?_ ?_ ?_ b
+  · intro s
+    refine ⟨fun _ => ⟨1, one_ne_zero, fun z => ?_⟩, fun h => absurd (fun i => Nat.zero_le _) h⟩
+    have e : s - Finsupp.equivFunOnFinite.symm (0 : Fin n → ℕ) = s := by ext i; simp
+    rw [mon_zero, Ops.one_app, mul_one, e]
+  · intro i s
+    have hf : Finsupp.equivFunOnFinite.symm (Pi.single i 1) = Finsupp.single i 1 := by
+      ext j; simp [Finsupp.single_apply, Pi.single_apply, eq_comm]
+    refine ⟨fun h => ⟨s i, ?_, fun z => ?_⟩, fun h z => ?_⟩
+    · have := h i
+      rw [Pi.single_eq_same] at this
+      exact_mod_cast (by omega : s i ≠ 0)
+    · rw [mon_single, dd_poly, MvPolynomial.pderiv_monomial, hf]
+    · rw [mon_single, dd_poly, MvPolynomial.pderiv_monomial]
+      have : s i = 0 := by
+        by_contra h0
+        refine h fun j => ?_
+        by_cases hj : j = i
+        · subst hj; rw [Pi.single_eq_same]; omega
+        · rw [Pi.single_eq_of_ne hj]; omega
+      rw [this]; simp
+  · intro a b ha hb s
+    refine ⟨fun h => ?_, fun h z => ?_⟩
+    · obtain ⟨r, hr, h1⟩ := (hb s).1 fun i => by have := h i; rw [Pi.add_apply] at this; omega
+      obtain ⟨r', hr', h2⟩ := (ha (s - Finsupp.equivFunOnFinite.symm b)).1 fun i => by
+        have := h i; rw [Pi.add_apply] at this
+        rw [Finsupp.tsub_apply]; simp only [Finsupp.equivFunOnFinite_symm_apply_apply]; omega
+      refine ⟨r * r', mul_ne_zero hr hr', fun z => ?_⟩
+      have e : s - Finsupp.equivFunOnFinite.symm b - Finsupp.equivFunOnFinite.symm a =
+          s - Finsupp.equivFunOnFinite.symm (a + b) := Finsupp.ext fun i => by
+        simp only [Finsupp.tsub_apply, Finsupp.equivFunOnFinite_symm_apply_apply, Pi.add_apply]
+        omega
+      rw [mon_add, Ops.mul_app, h1, h2, mul_assoc, e]
+    · rw [mon_add, Ops.mul_app]
+      by_cases hb' : ∀ i, b i ≤ s i
+      · obtain ⟨r, hr, h1⟩ := (hb s).1 hb'
+        rw [h1]
+        refine (ha _).2 (fun h' => h fun i => ?_) _
+        have h2 := h' i
+        rw [Finsupp.tsub_apply] at h2
+        simp only [Finsupp.equivFunOnFinite_symm_apply_apply] at h2
+        have := hb' i
+        rw [Pi.add_apply]; omega
+      · rw [(hb s).2 hb']
+        exact map_zero (show Module.End ℂ (RatFun n) from mon dd dd_comm a)
+
+lemma ops_sum_app {ι : Type*} (T : Finset ι) (P : ι → Ops n) (z : RatFun n) :
+    (∑ x ∈ T, P x) z = ∑ x ∈ T, P x z := by
+  classical
+  induction T using Finset.induction_on with
+  | empty => rfl
+  | insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Ops.add_app, ih]
+
+lemma dd_indep {ι : Type*} (T : Finset ι) (e : ι → Fin n → ℕ) (g : ι → RatFun n)
+    (hinj : ∀ x ∈ T, ∀ y ∈ T, g x ≠ 0 → g y ≠ 0 → e x = e y → x = y)
+    (h : ∑ x ∈ T, mulOp (g x) * mon dd dd_comm (e x) = 0) : ∀ x ∈ T, g x = 0 := by
+  classical
+  by_contra hne
+  push Not at hne
+  obtain ⟨x0, hx0, hg0⟩ := hne
+  obtain ⟨a, ha, hmin⟩ := Finset.exists_min_image (T.filter fun x => g x ≠ 0) (fun x => ∑ i, e x i)
+    ⟨x0, Finset.mem_filter.2 ⟨hx0, hg0⟩⟩
+  obtain ⟨haT, hga⟩ := Finset.mem_filter.1 ha
+  have h1 := congrArg (fun P : Ops n => P (algebraMap (Poly n) _
+    (MvPolynomial.monomial (Finsupp.equivFunOnFinite.symm (e a)) 1))) h
+  simp only [ops_sum_app, Ops.mul_app, mulOp_app, Ops.zero_app] at h1
+  rw [Finset.sum_eq_single a] at h1
+  · obtain ⟨r, hr, h2⟩ := (dd_mon (e a) (Finsupp.equivFunOnFinite.symm (e a))).1 fun i => by simp
+    rw [h2, tsub_self, one_mul] at h1
+    rcases mul_eq_zero.1 h1 with h3 | h3
+    · exact hga h3
+    · rw [← map_zero (algebraMap (Poly n) (RatFun n))] at h3
+      have := polyMap_inj h3
+      rw [MvPolynomial.monomial_eq_zero] at this
+      exact hr this
+  · intro b hb hba
+    by_cases hgb : g b = 0
+    · rw [hgb, zero_mul]
+    · rw [(dd_mon (e b) _).2, mul_zero]
+      intro hle
+      simp only [Finsupp.equivFunOnFinite_symm_apply_apply] at hle
+      have hm := hmin b (Finset.mem_filter.2 ⟨hb, hgb⟩)
+      have heq : ∑ i, e b i = ∑ i, e a i := le_antisymm (Finset.sum_le_sum fun i _ => hle i) hm
+      have := (Finset.sum_eq_sum_iff_of_le fun i _ => hle i).1 heq
+      exact hba (hinj b hb a haT hgb hga (funext fun i => this i (Finset.mem_univ _)))
+  · intro h'; exact absurd haT h'
+
+end Indep

@@ -23,7 +23,7 @@ s=s.replace("""(kWH W α B))
 s=s.replace("/-- The map `i : O_X ⊗ 𝐤W → H°_c(X, W)` over","""lemma kWH_smul (r : ℂ) (f : B) (a : MonoidAlgebra (Polynomial ℂ) W) :
     fnH W α B (r • f) * kWH W α B a = fnH W α B f * kWH W α B (r • a) := by
   induction a using MonoidAlgebra.induction_linear with
-  | zero => simp
+  | zero => rw [smul_zero, (kWH W α B).map_zero, mul_zero, mul_zero]
   | add a b ha hb => rw [smul_add, (kWH W α B).map_add, (kWH W α B).map_add, mul_add, mul_add, ha, hb]
   | single w p =>
     rw [MonoidAlgebra.smul_single]

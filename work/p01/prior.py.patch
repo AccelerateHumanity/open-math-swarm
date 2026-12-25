@@ -1,0 +1,57 @@
+diff --git a/cloud/prior.py b/cloud/prior.py
+index c7dfc63..102c014 100644
+--- a/cloud/prior.py
++++ b/cloud/prior.py
+@@ -16,7 +16,7 @@ except ImportError:
+     import fcntl
+     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
+ ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
+-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
++GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2, "ghrest": 1.2}
+ STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
+ 
+ 
+@@ -69,13 +69,22 @@ def gql(kind, q, n):
+ 
+ 
+ def gh(kind, q, n=15):
+-    if shutil.which("gh"):
+-        try: return gql(kind, q, n)
+-        except Exception: pass  # not signed in on this machine: use the public search below
+     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
+-    r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
+-    if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
+-    return json.loads(r.stdout)["items"]
++    off = CACHE / "no_graphql"  # GraphQL refused on this machine: REST search, 30 requests a minute for all agents together
++    if not off.exists():
++        try: return gql(kind, q, n)
++        except Exception: off.touch()
++    wall = CACHE / "ghrest.until"  # the limit is per account, so other machines use it up too: everybody here waits for the reset
++    for i in range(8):
++        time.sleep(max(0, min(65, (float(wall.read_text() or 0) if wall.exists() else 0) - time.time())))
++        slot("ghrest")
++        r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
++        if not r.returncode: return json.loads(r.stdout)["items"]
++        err = r.stderr.decode("utf-8", "replace")[:200] + r.stdout.decode("utf-8", "replace")[:200]
++        if "rate limit" not in err.lower(): raise RuntimeError(err)
++        t = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.search.reset"], capture_output=True, text=True, timeout=60).stdout.strip()
++        wall.write_text(str(int(t) + .5 if t.isdigit() else time.time() + 20))
++    raise RuntimeError("GitHub search limit used up: NOT SEARCHED, run this again later")
+ 
+ 
+ issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
+@@ -134,12 +143,13 @@ def trackers(kind, key):
+ 
+ def show(name, rows):
+     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
+-    print(f"## {name}: {len(rows) or 'nothing'}")
++    print(f"## {name}: {len(rows) or 'nothing'}", flush=True)
+     for x in rows: print("  -", " | ".join(str(v) for v in x.values() if v not in (None, "")))
+ 
+ 
+ if __name__ == "__main__":
+     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
++    print("(GitHub search is limited and shared: this can take several minutes. Use a Bash timeout of 600000. If it is cut off, run it again: answers so far are kept.)", flush=True)
+     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
+     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
+     if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
