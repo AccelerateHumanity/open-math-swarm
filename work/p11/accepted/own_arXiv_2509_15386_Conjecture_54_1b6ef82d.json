@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2509_15386_Conjecture_54_1b6ef82d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2509.15386, Conjecture 54"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2509_15386_Conjecture_54_1b6ef82d (13s)\nwarning: Swarm/Cown_arXiv_2509_15386_Conjecture_54_1b6ef82d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2509_15386_Conjecture_54_1b6ef82d:irArts\nwarning: Swarm/Cown_arXiv_2509_15386_Conjecture_54_1b6ef82d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat) (hm : instLENat.le 2 m) (n : Fin m → Nat),\\n  Antitone n →\\n    (∀ (i : Fin m), instLENat.le 1 (n i)) →\\n      IsGreatest\\n        {\\n          Mem := fun x =>\\n            Exists fun t =>\\n              And (instLENat.le 1 t)\\n                (And (instLENat.le t m)\\n                  (And (instLENat.le t (n ⟨instHSub.hSub m 1, ⋯⟩))\\n                    (Eq x\\n                      (instHAdd.hAdd t\\n                        ((Finset.filter (fun i => instLTNat.lt i.val t) Finset.univ).sum fun i =>\\n                          instHAdd.hAdd (instHSub.hSub (n i) t) 1))))) }\\n        (Swarm.GC (SimpleGraph.completeMultipartiteGraph fun i => Fin (n i)))\",\"Swarm.Statement._proof_2 : ∀ (m : Nat), instLENat.le 2 m → instLTNat.lt (instHSub.hSub m 1) m := (no value)\",\"Swarm.Statement._proof_1 : ∀ (m : Nat), instLENat.le 2 m → Not (instLTNat.lt (instHSub.hSub m 1) m) → False := (no value)\",\"Swarm.GC : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Nat := fun {V} [Fintype V] [DecidableEq V] G =>\\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun P => And (Swarm.IsGCPartition G P) (Eq P.parts.card k) }\",\"Swarm.IsGCPartition : {V : Type u_1} → [inst : Fintype V] → [inst_1 : DecidableEq V] → SimpleGraph V → Finpartition Finset.univ → Prop := fun {V} [Fintype V] [DecidableEq V] G P =>\\n  ∀ (A : Finset V),\\n    SetLike.instMembership.mem P.parts A →\\n      And (Not (Swarm.IsGlobalDominatingSet G (Finset.instSetLike.coe A)))\\n        (Exists fun B =>\\n          And (SetLike.instMembership.mem P.parts B)\\n            (Swarm.IsGlobalCoalition G (Finset.instSetLike.coe A) (Finset.instSetLike.coe B)))\",\"Swarm.IsGlobalDominatingSet : {V : Type u_1} → SimpleGraph V → Set V → Prop := fun {V} G S => And (Swarm.IsDominatingSet G S) (Swarm.IsDominatingSet (SimpleGraph.instCompl.compl G) S)\",\"Swarm.IsDominatingSet : {V : Type u_1} → SimpleGraph V → Set V → Prop := fun {V} G S =>\\n  ∀ (v : V), Not (Set.instMembership.mem S v) → Exists fun u => And (Set.instMembership.mem S u) (G.Adj v u)\",\"Swarm.IsGlobalCoalition : {V : Type u_1} → SimpleGraph V → Set V → Set V → Prop := fun {V} G A B =>\\n  And (Disjoint A B)\\n    (And (Not (Swarm.IsGlobalDominatingSet G A))\\n      (And (Not (Swarm.IsGlobalDominatingSet G B)) (Swarm.IsGlobalDominatingSet G (Set.instMax.max A B))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat) (hm : instLENat.le 2 m) (n : Fin m → Nat),\n  Antitone n →\n    (∀ (i : Fin m), instLENat.le 1 (n i)) →\n      IsGreatest\n        {\n          Mem := fun x =>\n            Exists fun t =>\n              And (instLENat.le 1 t)\n                (And (instLENat.le t m)\n                  (And (instLENat.le t (n ⟨instHSub.hSub m 1, ⋯⟩))\n                    (Eq x\n                      (instHAdd.hAdd t\n                        ((Finset.filter (fun i => instLTNat.lt i.val t) Finset.univ).sum fun i =>\n                          instHAdd.hAdd (instHSub.hSub (n i) t) 1))))) }\n        (Swarm.GC (SimpleGraph.completeMultipartiteGraph fun i => Fin (n i)))",
+   "Swarm.Statement._proof_2 : ∀ (m : Nat), instLENat.le 2 m → instLTNat.lt (instHSub.hSub m 1) m := (no value)",
+   "Swarm.Statement._proof_1 : ∀ (m : Nat), instLENat.le 2 m → Not (instLTNat.lt (instHSub.hSub m 1) m) → False := (no value)",
+   "Swarm.GC : {V : Type u_1} → [Fintype V] → [DecidableEq V] → SimpleGraph V → Nat := fun {V} [Fintype V] [DecidableEq V] G =>\n  Nat.instSupSet.sSup { Mem := fun k => Exists fun P => And (Swarm.IsGCPartition G P) (Eq P.parts.card k) }",
+   "Swarm.IsGCPartition : {V : Type u_1} → [inst : Fintype V] → [inst_1 : DecidableEq V] → SimpleGraph V → Finpartition Finset.univ → Prop := fun {V} [Fintype V] [DecidableEq V] G P =>\n  ∀ (A : Finset V),\n    SetLike.instMembership.mem P.parts A →\n      And (Not (Swarm.IsGlobalDominatingSet G (Finset.instSetLike.coe A)))\n        (Exists fun B =>\n          And (SetLike.instMembership.mem P.parts B)\n            (Swarm.IsGlobalCoalition G (Finset.instSetLike.coe A) (Finset.instSetLike.coe B)))",
+   "Swarm.IsGlobalDominatingSet : {V : Type u_1} → SimpleGraph V → Set V → Prop := fun {V} G S => And (Swarm.IsDominatingSet G S) (Swarm.IsDominatingSet (SimpleGraph.instCompl.compl G) S)",
+   "Swarm.IsDominatingSet : {V : Type u_1} → SimpleGraph V → Set V → Prop := fun {V} G S =>\n  ∀ (v : V), Not (Set.instMembership.mem S v) → Exists fun u => And (Set.instMembership.mem S u) (G.Adj v u)",
+   "Swarm.IsGlobalCoalition : {V : Type u_1} → SimpleGraph V → Set V → Set V → Prop := fun {V} G A B =>\n  And (Disjoint A B)\n    (And (Not (Swarm.IsGlobalDominatingSet G A))\n      (And (Not (Swarm.IsGlobalDominatingSet G B)) (Swarm.IsGlobalDominatingSet G (Set.instMax.max A B))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

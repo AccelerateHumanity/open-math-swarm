@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 4.1 (arXiv:2503.23661v4): for any fixed m, as k -> infinity, c(S(m,k)) ~ (e^m / sqrt(2 pi m)) k^m, where S(m,k) is the mountain-valley assignment with m alternating blocks, each of size k, and c counts valid layer orderings (Definitions 2.1, 2.2). '~' is read as asymptotic equality.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "With ~ read as asymptotic equality, the conjecture is false for every m>=1. The order k^m is right, but the constant is m^m/m!, which is strictly smaller than e^m/sqrt(2 pi m) by Stirling's strict inequality; the printed constant is Stirling's approximation to it. Theorem (paper proof, not formalized): c(S(m,k)) = (m^m/m!) k^m + O_m(k^(m-1)). Lean (PASS) proves only the falsity of the literal statement through m=1: c(S(1,k)) <= k while e/sqrt(2 pi) > 1. Proof idea for general m: (1) cutting the plane along the folded strip, foldings correspond to plane trees with mk+1 edges, one marked edge (the gap at infinity) and a prescribed cyclic +/- corner word, such that every vertex has exactly one minus corner except the two ends of the marked edge, which have none; for S(m,k) the word is 2m alternating runs of length k, up to two extra plus letters. (2) Contracting long chains of degree-2 vertices leaves boundedly many types; a type contributes O(k^f), f = number of components of special vertices containing no run border, and a degree count gives f<=m. (3) Types with f=m are exactly a quadrangulation of the 2m-gon with positive edge weights plus a position for the infinity edge, so their number is mk*P_m(k)+O(k^(m-1)), where P_m(k)=C((k+1)m,m)/(km+1) counts non-crossing +/- pairings of (-^k +^k)^m. The tree model was checked against direct enumeration for all assignments with n<=11 faces (n<=7 against the literal definition), and the classification and the exact count of top types for m=2, k<=18 and m=3, k<=14. Exact polynomiality in k is not proved. If the authors meant only an approximation for large m, the theorem confirms it. Prior art: no hit; Zenodo, Palomar registry and Semantic Scholar could not be opened. Process note: while stopping my own slow run I used pkill -f 'python3 check.py', which matches by name and could also have killed another agent's check.py at about that time (several p11 folders contain one); I found no evidence either way.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2503_23661_Conjecture_4_1_2b2023f1",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2503_23661_Conjecture_4_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2503_23661_Conjecture_4_1/writeup.md",
+ "references": [
+  "arXiv:2503.23661v4, T. C. Hull, A. Ibrahim, J. Paltrowitz, N. Ter-Saakov, G. Wang (text read)",
+  "T. Kemp, K. Mahlburg, A. Rattan, C. Smyth, Enumeration of non-crossing pairings on bit strings (from memory, not opened; not needed for the proof)"
+ ],
+ "next_step": "Independent review of the general-m proof in writeup.md, Sections 1-4, which the Lean file does not cover. Other p11 agents whose check.py run ended unexpectedly during this session should rerun it (see the process note)."
+}

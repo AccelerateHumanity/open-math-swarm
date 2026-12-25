@@ -142,7 +142,7 @@ lemma gds_iff {m : ℕ} (hm : 2 ≤ m) (n : Fin m → ℕ) (h1 : ∀ i, 1 ≤ n 
   · intro h
     refine ⟨?_, ?_⟩
     · rintro ⟨i, a⟩ -
-      haveI : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.2 hm
+      have : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.2 hm
       obtain ⟨j, hj⟩ := exists_ne i
       obtain ⟨b, hb⟩ := h j
       exact ⟨_, hb, by simpa using hj.symm⟩
@@ -176,7 +176,7 @@ lemma val_eq {m : ℕ} (n : Fin m → ℕ) {t : ℕ} (ht : t ≤ m) (h : ∀ i, 
     refine Finset.sum_congr rfl fun k hk => ?_
     have hk : k < m := by have := Finset.mem_range.1 hk; omega
     have := h ⟨k, hk⟩
-    simp only [ext, hk, dif_pos]
+    simp only [ext, hk, dite_eq_left]
     omega
   simp only [Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one] at this
   omega
@@ -190,7 +190,7 @@ lemma sum_le_top {m : ℕ} (n : Fin m → ℕ) (hn : Antitone n) (J : Finset (Fi
   rw [e, Finset.sum_range]
   refine Finset.sum_le_sum fun k _ => ?_
   have hk : (k : ℕ) < m := by omega
-  simp only [ext, hk, dif_pos]
+  simp only [ext, hk, dite_eq_left]
   apply hn
   have key : ∀ (r : ℕ) (hr : r < J.card), r ≤ (J.orderEmbOfFin rfl ⟨r, hr⟩ : ℕ) := by
     intro r
@@ -349,7 +349,7 @@ lemma upper {m : ℕ} (hm : 2 ≤ m) (n : Fin m → ℕ) (hn : Antitone n)
       rw [Finset.sum_range_succ] at this
       have h3 : t ≤ ext n 1 := by
         have h : 1 < m := by omega
-        simp only [ext, h, dif_pos]
+        simp only [ext, h, dite_eq_left]
         exact htn _
       exact ⟨2, by omega, hm, h2n, by omega⟩
   · have := val_eq n hqm (fun i => hqt.trans (htn i))
@@ -373,7 +373,7 @@ lemma lower {m : ℕ} (hm : 2 ≤ m) (n : Fin m → ℕ) (h1 : ∀ i, 1 ≤ n i)
       IsGCPartition (SimpleGraph.completeMultipartiteGraph (fun i : Fin m => Fin (n i))) P ∧
       t + ∑ i : Fin m with i.val < t, (n i - t + 1) ≤ P.parts.card := by
   classical
-  haveI : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.2 hm
+  have : Nontrivial (Fin m) := Fin.nontrivial_iff_two_le.2 hm
   let g := lab n t ht
   let F : (Fin t ⊕ (Σ i : Fin m, Fin (n i))) → Finset (Σ i : Fin m, Fin (n i)) :=
     fun x => Finset.univ.filter (fun v => g v = x)
@@ -398,12 +398,12 @@ lemma lower {m : ℕ} (hm : 2 ≤ m) (n : Fin m → ℕ) (h1 : ∀ i, 1 ≤ n i)
       ((v.2 : ℕ) = v.1 ∨ t ≤ (v.2 : ℕ)) → g v = Sum.inr v := by
     intro v h h'
     simp only [g, lab]
-    rw [if_pos ⟨h, h'⟩]
+    rw [ite_eq_left ⟨h, h'⟩]
   have hinl : ∀ (k : Fin t) (i : Fin m), (i : ℕ) ≠ k →
       g ⟨i, ⟨k, k.2.trans_le (htn i)⟩⟩ = Sum.inl k := by
     intro k i hik
     simp only [g, lab]
-    rw [if_neg, dif_pos k.2]
+    rw [ite_eq_right, dite_eq_left k.2]
     rintro ⟨h3, h4 | h4⟩
     · exact hik h4.symm
     · exact absurd k.2 (not_lt.2 h4)
@@ -424,11 +424,11 @@ lemma lower {m : ℕ} (hm : 2 ≤ m) (n : Fin m → ℕ) (h1 : ∀ i, 1 ≤ n i)
     intro hall
     rcases x with k | w
     · obtain ⟨a, ha⟩ := hall ⟨k, k.2.trans_le htm⟩
-      have ha : g _ = _ := by simpa [F] using ha
+      have ha : g ⟨_, a⟩ = Sum.inl k := by simpa [F] using ha
       exact hmiss k _ ha rfl
     · obtain ⟨j, hj⟩ := exists_ne w.1
       obtain ⟨a, ha⟩ := hall j
-      have ha : g _ = _ := by simpa [F] using ha
+      have ha : g ⟨_, a⟩ = Sum.inr w := by simpa [F] using ha
       have := (hinr _ _ ha).1
       exact hj (congrArg Sigma.fst this)
   -- a singleton in part `k` and `H_k` together meet all parts

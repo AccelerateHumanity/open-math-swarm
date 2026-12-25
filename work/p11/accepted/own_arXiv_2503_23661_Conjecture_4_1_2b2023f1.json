@@ -1,0 +1,47 @@
+{
+ "id": "own_arXiv_2503_23661_Conjecture_4_1_2b2023f1",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2503.23661, Conjecture 4.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2503_23661_Conjecture_4_1_2b2023f1 (97s)\nwarning: Swarm/Cown_arXiv_2503_23661_Conjecture_4_1_2b2023f1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2503_23661_Conjecture_4_1_2b2023f1:irArts\nwarning: Swarm/Cown_arXiv_2503_23661_Conjecture_4_1_2b2023f1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat),\\n  instLENat.le 1 m →\\n    Asymptotics.IsEquivalent Filter.atTop (fun k => (Swarm.c (Swarm.S m k)).cast) fun k =>\\n      instHMul.hMul (instHDiv.hDiv (Real.exp m.cast) (instHMul.hMul (instHMul.hMul 2 Real.pi) m.cast).sqrt)\\n        (instHPow.hPow k.cast m)\",\"Swarm.c : {n : Nat} → (Fin n → Swarm.Crease) → Nat := fun {n} μ => Nat.card (Subtype fun σ => Swarm.IsValid μ σ)\",\"Swarm.Crease : Type := (no value)\",\"Swarm.IsValid : {n : Nat} → (Fin n → Swarm.Crease) → Equiv.Perm (Fin (instHAdd.hAdd n 1)) → Prop := fun {n} μ σ =>\\n  And\\n    (∀ (i : Fin n),\\n      ite (Or (And (Eq (μ i) Swarm.Crease.M) (Even i.val)) (And (Eq (μ i) Swarm.Crease.V) (Odd i.val)))\\n        (instLTFin.lt (EquivLike.toFunLike.coe σ i.succ) (EquivLike.toFunLike.coe σ i.castSucc))\\n        (instLTFin.lt (EquivLike.toFunLike.coe σ i.castSucc) (EquivLike.toFunLike.coe σ i.succ)))\\n    (∀ (i j : Fin n),\\n      Eq (instHMod.hMod i.val 2) (instHMod.hMod j.val 2) →\\n        Not\\n          (Swarm.CircLt (EquivLike.toFunLike.coe σ i.castSucc).val (EquivLike.toFunLike.coe σ j.castSucc).val\\n            (EquivLike.toFunLike.coe σ i.succ).val (EquivLike.toFunLike.coe σ j.succ).val))\",\"Swarm.Crease.M : Swarm.Crease := (no value)\",\"Swarm.Crease.V : Swarm.Crease := (no value)\",\"Swarm.instDecidableEqCrease : DecidableEq Swarm.Crease := fun x y => if h : Eq x.ctorIdx y.ctorIdx then Decidable.isTrue ⋯ else Decidable.isFalse ⋯\",\"Swarm.Crease.ctorIdx : Swarm.Crease → Nat := fun x => Swarm.Crease.casesOn x 0 1\",\"Swarm.Crease.casesOn : {motive : Swarm.Crease → Sort u} → (t : Swarm.Crease) → motive Swarm.Crease.M → motive Swarm.Crease.V → motive t := fun {motive} t M V => Swarm.Crease.rec M V t\",\"Swarm.Crease.rec : {motive : Swarm.Crease → Sort u} → motive Swarm.Crease.M → motive Swarm.Crease.V → (t : Swarm.Crease) → motive t := (no value)\",\"Swarm.instDecidableEqCrease._proof_1 : ∀ (x y : Swarm.Crease), Eq x.ctorIdx y.ctorIdx → Eq x y := (no value)\",\"Swarm.Crease.ofNat : Nat → Swarm.Crease := fun n => bif n.ble 0 then Swarm.Crease.M else Swarm.Crease.V\",\"Swarm.Crease.ofNat_ctorIdx : ∀ (x : Swarm.Crease), Eq (Swarm.Crease.ofNat x.ctorIdx) x := (no value)\",\"Swarm.instDecidableEqCrease._proof_2 : ∀ (x y : Swarm.Crease), Not (Eq x.ctorIdx y.ctorIdx) → Eq x y → False := (no value)\",\"Swarm.CircLt : Nat → Nat → Nat → Nat → Prop := fun p q r s =>\\n  Or (And (instLTNat.lt p q) (And (instLTNat.lt q r) (instLTNat.lt r s)))\\n    (Or (And (instLTNat.lt q r) (And (instLTNat.lt r s) (instLTNat.lt s p)))\\n      (Or (And (instLTNat.lt r s) (And (instLTNat.lt s p) (instLTNat.lt p q)))\\n        (And (instLTNat.lt s p) (And (instLTNat.lt p q) (instLTNat.lt q r)))))\",\"Swarm.S : (m k : Nat) → Fin (instHMul.hMul m k) → Swarm.Crease := fun m k i => ite (Even (instHDiv.hDiv i.val k)) Swarm.Crease.M Swarm.Crease.V\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat),\n  instLENat.le 1 m →\n    Asymptotics.IsEquivalent Filter.atTop (fun k => (Swarm.c (Swarm.S m k)).cast) fun k =>\n      instHMul.hMul (instHDiv.hDiv (Real.exp m.cast) (instHMul.hMul (instHMul.hMul 2 Real.pi) m.cast).sqrt)\n        (instHPow.hPow k.cast m)",
+   "Swarm.c : {n : Nat} → (Fin n → Swarm.Crease) → Nat := fun {n} μ => Nat.card (Subtype fun σ => Swarm.IsValid μ σ)",
+   "Swarm.Crease : Type := (no value)",
+   "Swarm.IsValid : {n : Nat} → (Fin n → Swarm.Crease) → Equiv.Perm (Fin (instHAdd.hAdd n 1)) → Prop := fun {n} μ σ =>\n  And\n    (∀ (i : Fin n),\n      ite (Or (And (Eq (μ i) Swarm.Crease.M) (Even i.val)) (And (Eq (μ i) Swarm.Crease.V) (Odd i.val)))\n        (instLTFin.lt (EquivLike.toFunLike.coe σ i.succ) (EquivLike.toFunLike.coe σ i.castSucc))\n        (instLTFin.lt (EquivLike.toFunLike.coe σ i.castSucc) (EquivLike.toFunLike.coe σ i.succ)))\n    (∀ (i j : Fin n),\n      Eq (instHMod.hMod i.val 2) (instHMod.hMod j.val 2) →\n        Not\n          (Swarm.CircLt (EquivLike.toFunLike.coe σ i.castSucc).val (EquivLike.toFunLike.coe σ j.castSucc).val\n            (EquivLike.toFunLike.coe σ i.succ).val (EquivLike.toFunLike.coe σ j.succ).val))",
+   "Swarm.Crease.M : Swarm.Crease := (no value)",
+   "Swarm.Crease.V : Swarm.Crease := (no value)",
+   "Swarm.instDecidableEqCrease : DecidableEq Swarm.Crease := fun x y => if h : Eq x.ctorIdx y.ctorIdx then Decidable.isTrue ⋯ else Decidable.isFalse ⋯",
+   "Swarm.Crease.ctorIdx : Swarm.Crease → Nat := fun x => Swarm.Crease.casesOn x 0 1",
+   "Swarm.Crease.casesOn : {motive : Swarm.Crease → Sort u} → (t : Swarm.Crease) → motive Swarm.Crease.M → motive Swarm.Crease.V → motive t := fun {motive} t M V => Swarm.Crease.rec M V t",
+   "Swarm.Crease.rec : {motive : Swarm.Crease → Sort u} → motive Swarm.Crease.M → motive Swarm.Crease.V → (t : Swarm.Crease) → motive t := (no value)",
+   "Swarm.instDecidableEqCrease._proof_1 : ∀ (x y : Swarm.Crease), Eq x.ctorIdx y.ctorIdx → Eq x y := (no value)",
+   "Swarm.Crease.ofNat : Nat → Swarm.Crease := fun n => bif n.ble 0 then Swarm.Crease.M else Swarm.Crease.V",
+   "Swarm.Crease.ofNat_ctorIdx : ∀ (x : Swarm.Crease), Eq (Swarm.Crease.ofNat x.ctorIdx) x := (no value)",
+   "Swarm.instDecidableEqCrease._proof_2 : ∀ (x y : Swarm.Crease), Not (Eq x.ctorIdx y.ctorIdx) → Eq x y → False := (no value)",
+   "Swarm.CircLt : Nat → Nat → Nat → Nat → Prop := fun p q r s =>\n  Or (And (instLTNat.lt p q) (And (instLTNat.lt q r) (instLTNat.lt r s)))\n    (Or (And (instLTNat.lt q r) (And (instLTNat.lt r s) (instLTNat.lt s p)))\n      (Or (And (instLTNat.lt r s) (And (instLTNat.lt s p) (instLTNat.lt p q)))\n        (And (instLTNat.lt s p) (And (instLTNat.lt p q) (instLTNat.lt q r)))))",
+   "Swarm.S : (m k : Nat) → Fin (instHMul.hMul m k) → Swarm.Crease := fun m k i => ite (Even (instHDiv.hDiv i.val k)) Swarm.Crease.M Swarm.Crease.V",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
