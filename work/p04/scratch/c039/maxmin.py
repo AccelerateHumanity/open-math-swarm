@@ -59,4 +59,13 @@ for d in range(int(sys.argv[2]) if len(sys.argv)>2 else 2,int(sys.argv[1])+1):
                 nl=sum((R[:,T|1<<e]-R[:,T]).astype(int) for e in b)
                 ok&=(nl==R[:,U]-R[:,T]); T=U
             M[:,j]=ok
+        piv={};r2=0
+        for row in M:
+            v=int(''.join(map(str,row.tolist())),2)
+            while v:
+                h=v.bit_length()
+                if h in piv: v^=piv[h]
+                else: piv[h]=v;r2+=1;break
+        print(d,len(N),"rank mod 2:",r2,flush=True)
+        if r2==len(N): continue
         print(d,len(N),"orient",orient,"rank",rankmod(M.copy()),flush=True)
