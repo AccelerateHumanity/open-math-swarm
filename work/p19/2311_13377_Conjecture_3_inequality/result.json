@@ -1,0 +1,16 @@
+{
+ "statement": "Savchenko arXiv:2311.13377 Conjecture 3 (inequality): T strong tournament of order n>=4 with diameter d>=3, 2h<=n-d+1 => c_{n-h}(T) >= C(n-d+1,h).",
+ "verdict": "partial",
+ "confidence": 0.9,
+ "complete_argument": false,
+ "summary": "Exhaustive computer check (nauty gentourng -c, all 9,355,949 strong tournaments of order 10 and all smaller orders) shows the stronger inequality s_{n-h}(T) >= C(n-d+1,h) for strong subtournament counts (hence c_{n-h} by Camion) for all n<=10, d>=3, 2h<=n-d+1; no violation. Natural inductive lemmas (diameter-hereditary non-critical deletion; replacing diameter by number of non-critical vertices) are shown false by small counterexamples. No proof for general n.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2311_13377_Conjecture_3_inequality/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2311_13377_Conjecture_3_inequality/writeup.md",
+ "references": [
+  "arXiv:2311.13377",
+  "Savchenko, J. Graph Theory 70 (2012)",
+  "OEIS A051337"
+ ],
+ "next_step": "Prove the vertex-deletion lemma (existence of w with diam(T-w)<=max(d,3) and >=C(n-d,h) strong (n-h)-sets through w), or extend the check to n=11 (~9e8 strong tournaments, distributed run)."
+}

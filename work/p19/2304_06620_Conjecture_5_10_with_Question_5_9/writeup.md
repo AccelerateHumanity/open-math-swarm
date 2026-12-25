@@ -121,3 +121,74 @@ one.
 ## Files
 `enum.cpp`, `groups.cpp`, `lem.py`, `sat2.py`, `sat3.py`, `sat4.py`, `t1.py`, `t2.py`,
 `t3.py`, `draft.lean`.
+
+---
+
+# Second pass (counterexample search first, then a sharper reduction)
+
+**Verdict of this pass: still partial.** I found no counterexample. Part (ii) is now reduced to a
+cleaner statement, the Main Lemma below, which I checked by SAT much further than before. The
+Main Lemma itself is **not proved**.
+
+## Counterexample search
+- `mainlemma.py` uses SAT (CaDiCaL via python-sat). It searches for S with 0 ∈ S, the condition
+  of Question 5.9, trivial stabilizer, and |S \ -S| >= 2. It found **no such S** in:
+  - Z/n for every 3 <= n <= 64;
+  - Z2², Z2xZ4, Z3², Z2xZ6, Z4², Z2xZ8, Z2²xZ4, Z3xZ6, Z2xZ10, Z5², Z2xZ12, Z2²xZ6, Z3xZ9,
+    Z4xZ8, Z2²xZ8, Z6², Z2xZ14, Z2xZ16, Z3xZ12, Z2xZ18, Z7², Z2³xZ6, Z4xZ12, Z3xZ15, Z5xZ10,
+    Z2xZ20, Z4xZ10, Z2²xZ10, Z3³, Z3²xZ6, Z8², Z4³, Z2xZ4xZ8, Z2xZ32.
+- Sanity check of the encoding: if the aperiodicity clauses are dropped, the solver at once
+  finds S with |A| >= 2 in Z/9, Z3² and Z/12. Those are periodic examples, such as
+  S = {0,2,3,5,6,8} in Z/9.
+- By the reduction below, this confirms Conjecture 5.10 for every e <= 64. The earlier pass
+  had e <= 26.
+- `data.cpp` enumerates exactly, up to multiplication by units, all aperiodic asymmetric
+  solutions in Z/e for e <= 30. Every one has |A| = 1, so the Main Lemma cannot be
+  strengthened to |A| = 0.
+
+## Reduction of (ii) to the Main Lemma (proved)
+Let G be a finite abelian group and S ⊆ G a solution: for all x, y ∈ S, x+y ∈ S or x-y ∈ S.
+Let P = {g : S+g = S} be the stabilizer of S, A = S \ (-S), and T = {t ∈ S : 2t = 0}.
+
+**Lemma A.** T ⊆ P.
+*Proof.* Let t ∈ T and x ∈ S. Then x-t = x+t, so the pair (x, t) gives x+t ∈ S. Hence
+S+t ⊆ S, and S+t = S because S is finite. ∎
+
+**Lemma B.** Let π : G → G/P. Then S̄ = π(S) is a solution in G/P with trivial stabilizer.
+Moreover S = π⁻¹(S̄), |S| = |P|·|S̄|, and A = π⁻¹(S̄ \ -S̄).
+*Proof.* S is a union of P-cosets, and so is -S, since P = -P. For the solution property, lift
+x̄, ȳ to x, y ∈ S and push x+y or x-y forward. If S̄ + ḡ = S̄, then S+g = S, so ḡ = 0. Finally
+x ∈ -S iff -x̄ ∈ S̄. ∎
+
+**Lemma C.** If 0 ∈ S and S has trivial stabilizer, then |S| ≡ 1 + |A| (mod 2).
+*Proof.* By Lemma A, T = {0}. So x ↦ -x is a fixed-point-free involution of (S ∩ -S) \ {0}. ∎
+
+**Main Lemma (conjectured, not proved).** If 0 ∈ S and S has trivial stabilizer, then
+|S \ -S| <= 1.
+
+**Theorem.** The Main Lemma for finite cyclic groups implies Conjecture 5.10 (ii). The Main
+Lemma for all finite abelian groups implies the analogue of the conjecture in all of them.
+*Proof.* Let |S| be odd. By part (i), proved above, 0 ∈ S. Every quotient of a cyclic group is
+cyclic. With Lemma B, |S̄| = |S|/|P| is odd and 0 ∈ S̄. By Lemma C, |Ā| is even. By the Main
+Lemma, |Ā| <= 1, so Ā = ∅. By Lemma B, A = ∅, that is S = -S. In Z/e, given 0 ∈ S, this is
+the statement that S ∪ {e} is symmetric about e/2. ∎
+
+Equivalently, the Main Lemma says: for every solution with 0 ∈ S, the set A is empty or a single
+coset of Stab(S). This fits all the data of the first pass.
+
+## A small wrap-around lemma (proved)
+If 0 ∈ S and a ∈ A, let m >= 1 be least with m·a ∉ S. It exists because (ord a - 1)·a = -a ∉ S.
+Then m is even, and -2a, -4a, ..., -(m-2)a ∈ S.
+*Proof.* For 1 <= i <= m-1, both ia and (m-i)a lie in S, and their sum ma does not. So the
+difference (2i-m)a lies in S. If m were odd, then m >= 3, and i = (m-1)/2 would give -a ∈ S. ∎
+
+## Empirical lemma that would be a step (not proved)
+For a ∈ A, every bottom s of an a-run (s ∈ S, s-a ∉ S) satisfies -s ∈ S. Equivalently,
+a, b ∈ A implies b-a ∈ S. This holds for all solutions in Z/n with n <= 16 (`props.py`). It
+fails in Z, for example with S = N, so a proof must use finiteness.
+
+## Sources not opened
+- Zenodo, the Palomar registry and Semantic Scholar are blocked here.
+- GitHub issue search was rate-limited.
+- The authors' script repository (github.com/architkarandikar/queens-domination) was not
+  cloned.
