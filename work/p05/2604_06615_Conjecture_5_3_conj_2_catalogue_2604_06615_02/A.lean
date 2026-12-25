@@ -58,7 +58,7 @@ theorem coeff_symm (r l : Fin 5 → ℕ) (w : S5) :
   refine Finset.sum_congr rfl fun q _ => ?_
   rw [MonoidAlgebra.coeff_mul_single_apply, h1]
   by_cases h : ∀ k, l (q k) = l k <;> by_cases h' : ∀ k, r ((w * q⁻¹) k) = r k <;>
-    simp only [h, h', implies_true, and_true, true_and, and_false, false_and, if_true, if_false, one_mul, zero_mul, mul_zero,
+    simp only [h, h', implies_true, and_true, true_and, and_false, false_and, ite_true, ite_false, one_mul, zero_mul, mul_zero,
       Int.cast_zero, and_self]
 
 theorem rowSum_inv (r : Fin 5 → ℕ) (p : S5) (hp : ∀ k, r (p k) = r k) :

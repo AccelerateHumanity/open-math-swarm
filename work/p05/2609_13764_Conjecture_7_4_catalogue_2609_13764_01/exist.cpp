@@ -1,0 +1,7 @@
+// exhaustive existence check: every pi in S_m whose first entry is congruent to R mod K has a rho. No reductions used.
+#include <bits/stdc++.h>
+using namespace std;int n,m,s[40];bool u[40];long long nodes,mx;
+static bool bad(int k){int c=s[k],H=1e9,Hp=-1,L=-1,Lp=-1;for(int i=k-1;i>=0;i--){int x=s[i];if(x<c){if(L<x){if(L>=0&&Hp>=0&&Lp<Hp)return true;L=x;Lp=i;}}else if(x<H){H=x;Hp=i;}}return false;}
+bool rec(int g){if(g==m-1)return true;nodes++;int t=(s[2*g]+1)/2;/* try rows near the current odd first */for(int d=0;d<2*m;d++){int v=(d&1)?t-(d+1)/2:t+d/2;if(v<1||v>m-1||u[v])continue;s[2*g+1]=2*v;if(bad(2*g+1)||bad(2*g+2))continue;u[v]=1;bool r=rec(g+1);u[v]=0;if(r){s[2*g+1]=2*v;return true;}}return false;}
+bool full(){for(int i=0;i<n;i++){int b=s[i],L=-1,Lp=-1,H=1e9,Hp=-1;for(int l=i+1;l<n;l++){int c=s[l];if(c>b){if(c<H){if(L>=0&&Hp>=0&&Lp<Hp)return true;H=c;Hp=l;}}else if(c>L){L=c;Lp=l;}}}return false;}
+int main(int a,char**v){m=atoi(v[1]);n=2*m-1;int R=atoi(v[2]),K=atoi(v[3]);vector<int>p(m);iota(p.begin(),p.end(),1);long long N=0,f=0;do{if(p[0]%K!=R)continue;N++;for(int i=0;i<m;i++)s[2*i]=2*p[i]-1;nodes=0;if(!rec(0)){f++;printf("NO RHO:");for(int x:p)printf(" %d",x);puts("");}else if(full()){puts("checker disagreement");return 1;}mx=max(mx,nodes);}while(next_permutation(p.begin(),p.end()));printf("m=%d class %d/%d: %lld permutations, without rho: %lld, max nodes %lld\n",m,R,K,N,f,mx);}

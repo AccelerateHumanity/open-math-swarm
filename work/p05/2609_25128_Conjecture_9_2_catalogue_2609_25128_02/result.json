@@ -1,0 +1,14 @@
+{
+ "statement": "arXiv:2609.25128v4, Conjecture 9.2: for every finite simple graph G of order n>=2, psi_sq(G)+psi_sq(complement of G) <= n+2, where psi_sq(G) is the maximum k such that there is an onto partial map f:V(G)->{1..k} with domain S satisfying |{u in N[v] cap S: f(u)=f(v)}| >= |N[v] cap S|/2 for all v in S.",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Already proved in the public repository derekblair/math-proofs (PR #54, 'Prove the complementary sub-quorum coloring bound', merged 2026-11-25), directory research/dossiers/sub-quorum-nordhaus, theorem QuorumBounds.conjecture9_2 (Lean 4.27). We read the statement, definitions and proof; they match Definition 2.2 and Conjecture 9.2. We re-derived the written argument by hand and found it correct. We did not compile the Lean files; the clean axiom report is the repository's own log. Argument: for onto colourings f of G and g of the complement, take the bipartite graph on the disjoint union of the two palettes with an edge f(x)g(x) for each doubly coloured x. A component with k colours and r assigned vertices has k<=r+1, and k=r+1 (positive) forces all r vertices to be doubly coloured. For x in a positive component of size r, its same-coloured neighbours in G and in the complement are disjoint subsets of the other r-1 vertices, while each doubly coloured vertex outside the component is an other-coloured neighbour of x in exactly one of the two graphs; the two quorum inequalities give at most (r-1)+2=r+1 such vertices. Three positive components of sizes a,b,c would give b+c<=a+1, a+c<=b+1, a+b<=c+1, so a=b=c=1, and then the graph induced by G on the three vertices is 1-regular, impossible by parity. So at most two components are positive and the total number of colours is at most n+2.",
+ "lean_status": "none",
+ "references": [
+  "arXiv:2609.25128v4, Sub-quorum colorings of graphs, Definition 2.2 and Conjecture 9.2",
+  "https://github.com/derekblair/math-proofs/pull/54 (merged 2026-11-25)",
+  "https://github.com/derekblair/math-proofs/tree/eafcfaba38f1ea510388d6dfbfe6f6fb493d652f/research/dossiers/sub-quorum-nordhaus"
+ ],
+ "next_step": "None for this conjecture; mark the catalogue entry as solved and credit derekblair/math-proofs."
+}
