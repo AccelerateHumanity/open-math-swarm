@@ -89,6 +89,13 @@ They show that length 1 is not inherited when vertical arrows are removed. Only 
 - Not reachable: Zenodo, the Palomar registry, Semantic Scholar.
 - arXiv:2612.18614 (a December 2026 paper on double categories of bimodules) appeared in a search, but its text was not available; it was not read.
 
+## Correction (December 25, 2026): not first
+
+Zixuan He had already posted essentially the same counterexample: *A framed bicategory with a square of vertical length two*, Zenodo,
+doi:10.5281/zenodo.24766752, December 3, 2026. The Zenodo copy has since been deleted; the abstract is still registered at DataCite. Our example was
+found independently, before we could search Zenodo, and is checked in Lean, but it is not the first. It says nothing about Mod, Prof or the other
+standard framed bicategories.
+
 ## References
 
 1. J. Orendain, arXiv:2402.16296.
