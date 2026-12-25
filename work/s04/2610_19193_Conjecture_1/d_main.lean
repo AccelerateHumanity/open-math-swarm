@@ -33,8 +33,8 @@ theorem IsMondrianPartition.tile {n : ℕ} {P : Finset Rect} (h : IsMondrianPart
     by_contra hcon
     push Not at hcon
     obtain ⟨c1, c2, c3, c4⟩ := hcon
-    obtain ⟨u, hu1, hu2⟩ := exists_between (max_lt (lt_min h1 c1) (lt_min c2 h3))
-    obtain ⟨v, hv1, hv2⟩ := exists_between (max_lt (lt_min h2 c3) (lt_min c4 h4))
+    obtain ⟨u, hu1, hu2⟩ := exists_between (max_lt (lt_min h1 c2) (lt_min c1 h3))
+    obtain ⟨v, hv1, hv2⟩ := exists_between (max_lt (lt_min h2 c4) (lt_min c3 h4))
     rw [max_lt_iff] at hu1 hv1
     rw [lt_min_iff] at hu2 hv2
     rw [interior_region, interior_region] at hd
@@ -108,7 +108,8 @@ theorem lower (n : ℕ) (hn : 1000000000 ≤ n) (P : Finset Rect) (hP : IsMondri
     ext R
     rw [List.mem_toFinset, List.mem_map, hr.mem]
   have hnd : (τ.map (ev x y)).Nodup := by
-    rw [← List.toFinset_card_eq_length_iff] 
+    rw [← Multiset.coe_nodup, ← Multiset.toFinset_card_eq_card_iff_nodup]
+    change (τ.map (ev x y)).toFinset.card = (τ.map (ev x y)).length
     rw [hPim, hc, List.length_map, hlen τ hτ]
   have hinj : ∀ i ∈ τ, ∀ j ∈ τ, i ≠ j → ¬ (ev x y i).Congruent (ev x y j) := by
     intro i hi j hj hne
@@ -117,7 +118,51 @@ theorem lower (n : ℕ) (hn : 1000000000 ≤ n) (P : Finset Rect) (hP : IsMondri
     exact hne (List.inj_on_of_nodup_map hnd hi hj he)
   -- areas are large
   have hbig : ∀ i ∈ τ, 280 ≤ (ev x y i).width ∧ 280 ≤ (ev x y i).height := by
-    sorry
+    -- two of eight diagonal points lie in the same rectangle
+    have hpt : ∀ j : Fin 8, ∃ R ∈ P, R.l ≤ (j : ℕ) * (n / 8 : ℝ) ∧ (j : ℕ) * (n / 8 : ℝ) < R.r ∧
+        R.b ≤ (j : ℕ) * (n / 8 : ℝ) ∧ (j : ℕ) * (n / 8 : ℝ) < R.t := by
+      intro j
+      have h1 : ((j : ℕ) : ℝ) ≤ 7 := by exact_mod_cast Nat.le_of_lt_succ j.2
+      have h2 : (j : ℕ) * (n / 8 : ℝ) < n := by nlinarith
+      exact hT.cov _ _ (by positivity) h2 (by positivity) h2
+    choose F hF1 hF2 using hpt
+    obtain ⟨j, -, k, -, hjk, hFe⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to
+      (s := (Finset.univ : Finset (Fin 8))) (t := P) (f := F) (by rw [hc]; simp)
+      (fun j _ => hF1 j)
+    have hlarge : ∃ R ∈ P, (n : ℝ) ^ 2 / 64 ≤ R.area := by
+      have main : ∀ j k : Fin 8, j < k → F j = F k → (n : ℝ) ^ 2 / 64 ≤ (F j).area := by
+        intro j k hlt he
+        have h1 := hF2 j
+        have h2 := hF2 k
+        rw [← he] at h2
+        have h3 : ((j : ℕ) : ℝ) + 1 ≤ ((k : ℕ) : ℝ) := by exact_mod_cast hlt
+        have h4 : (n / 8 : ℝ) ≤ (F j).width := by simp only [Rect.width]; nlinarith
+        have h5 : (n / 8 : ℝ) ≤ (F j).height := by simp only [Rect.height]; nlinarith
+        calc (n : ℝ) ^ 2 / 64 = (n / 8) * (n / 8) := by ring
+          _ ≤ (F j).width * (F j).height :=
+            mul_le_mul h4 h5 (by positivity) (le_trans (by positivity) h4)
+      rcases lt_or_gt_of_ne hjk with h | h
+      · exact ⟨F j, hF1 j, main j k h hFe⟩
+      · exact ⟨F k, hF1 k, main k j h hFe.symm⟩
+    obtain ⟨R, hR, hRa⟩ := hlarge
+    intro i hi
+    have hiP := (hr.mem _).2 ⟨i, hi, rfl⟩
+    have h1 := area_diff_le_defect P _ _ hR hiP
+    have hq := hT.pos _ hiP
+    have hw0 : 0 < (ev x y i).width := by simp only [Rect.width]; linarith
+    have hh0 : 0 < (ev x y i).height := by simp only [Rect.height]; linarith
+    have hw1 : (ev x y i).width ≤ n := by simp only [Rect.width]; linarith
+    have hh1 : (ev x y i).height ≤ n := by simp only [Rect.height]; linarith
+    have h2 : (n : ℝ) ^ 2 / 64 - 280 < (ev x y i).width * (ev x y i).height := by
+      have : (ev x y i).area = (ev x y i).width * (ev x y i).height := rfl
+      linarith
+    constructor
+    · by_contra hcon
+      push Not at hcon
+      nlinarith
+    · by_contra hcon
+      push Not at hcon
+      nlinarith
   have hok : Ok τ := by
     have hnd' : τ.Nodup := hnd.of_map _
     refine (List.Pairwise.and_mem.1 hnd').imp ?_
@@ -222,7 +267,7 @@ theorem lower (n : ℕ) (hn : 1000000000 ≤ n) (P : Finset Rect) (hP : IsMondri
     replace r4 := congrArg (fun z => (n : ℝ) * z) r4
     replace r5 := congrArg (fun z => (n : ℝ) * z) r5
     replace r6 := congrArg (fun z => (n : ℝ) * z) r6
-    simp only at r1 r2 r3 r4 r5 r6
+    try simp only at r1 r2 r3 r4 r5 r6
     rw [abs_lt] at u1 u2 u5 u6 v2 v4 v5 v6
     have s1 := int_zero (25 * w5 - 63 * h5) (by push_cast; rw [abs_lt]; constructor <;> linarith)
     have s2 := int_zero (5 * w1 - 7 * h4) (by push_cast; rw [abs_lt]; constructor <;> linarith)
@@ -261,6 +306,52 @@ noncomputable def fam (p q : ℝ) : Fin 7 → Rect := ![
   ⟨7 * (7 * q - p), 42 * q, 5 * (8 * q - p), 15 / 2 * (7 * q + p)⟩,
   ⟨42 * q, 7 * (7 * q + p), 5 * (13 * q - p), 15 / 2 * (7 * q + p)⟩]
 
+set_option maxHeartbeats 4000000 in
+theorem fam_cong (p q : ℝ) (hqR : 3 ≤ q) (lo : (43 / 10 : ℝ) * q < p) (hi : p < 44 / 10 * q) :
+    ∀ i j, i ≠ j → ¬ (fam p q i).Congruent (fam p q j) := by
+  intro i j hij hc
+  fin_cases i <;> fin_cases j <;> first
+    | exact hij rfl
+    | (simp [fam, Rect.Congruent, Rect.width, Rect.height] at hc
+       rcases hc with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith)
+
+set_option maxHeartbeats 4000000 in
+theorem fam_disj (p q : ℝ) (hqR : 3 ≤ q) (lo : (43 / 10 : ℝ) * q < p) (hi : p < 44 / 10 * q) (i j : Fin 7) (hne : i ≠ j) :
+    Disjoint (interior (fam p q i).region) (interior (fam p q j).region) := by
+  rw [interior_region, interior_region, Set.disjoint_left]
+  rintro ⟨u, v⟩ ⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩ ⟨⟨b1, b2⟩, ⟨b3, b4⟩⟩
+  fin_cases i <;> fin_cases j <;> first
+    | exact hne rfl
+    | (simp [fam] at a1 a2 a3 a4 b1 b2 b3 b4; linarith)
+
+set_option maxHeartbeats 4000000 in
+theorem fam_cover (p q : ℝ) (hqR : 3 ≤ q) (lo : (43 / 10 : ℝ) * q < p) (hi : p < 44 / 10 * q) (u v : ℝ) :
+    (∃ i, ((fam p q i).l ≤ u ∧ u ≤ (fam p q i).r) ∧ ((fam p q i).b ≤ v ∧ v ≤ (fam p q i).t)) ↔
+      (0 ≤ u ∧ u ≤ 105 * q) ∧ (0 ≤ v ∧ v ≤ 105 * q) := by
+  constructor
+  · rintro ⟨i, ⟨a1, a2⟩, ⟨a3, a4⟩⟩
+    fin_cases i <;> simp [fam] at a1 a2 a3 a4 <;>
+      exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
+  · rintro ⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩
+    rcases le_total u (7 * (7 * q - p)) with ha | ha
+    · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
+      · exact ⟨1, by simp [fam]; exact ⟨⟨a1, ha⟩, ⟨a3, hf⟩⟩⟩
+      · exact ⟨2, by simp [fam]; exact ⟨⟨a1, by linarith⟩, ⟨hf, a4⟩⟩⟩
+    · rcases le_total v (5 * (8 * q - p)) with hd | hd
+      · exact ⟨0, by simp [fam]; exact ⟨⟨ha, a2⟩, ⟨a3, hd⟩⟩⟩
+      · rcases le_total u (42 * q) with hb | hb
+        · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
+          · exact ⟨5, by simp [fam]; exact ⟨⟨ha, hb⟩, ⟨hd, hf⟩⟩⟩
+          · exact ⟨2, by simp [fam]; exact ⟨⟨a1, by linarith⟩, ⟨hf, a4⟩⟩⟩
+        · rcases le_total v (5 * (13 * q - p)) with he | he
+          · exact ⟨4, by simp [fam]; exact ⟨⟨hb, a2⟩, ⟨hd, he⟩⟩⟩
+          · rcases le_total u (7 * (7 * q + p)) with hc | hc
+            · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
+              · exact ⟨6, by simp [fam]; exact ⟨⟨hb, hc⟩, ⟨he, hf⟩⟩⟩
+              · exact ⟨2, by simp [fam]; exact ⟨⟨a1, hc⟩, ⟨hf, a4⟩⟩⟩
+            · exact ⟨3, by simp [fam]; exact ⟨⟨hc, a2⟩, ⟨he, a4⟩⟩⟩
+
+set_option maxHeartbeats 2000000 in
 open Classical in
 theorem upper (p q : ℕ) (hq : 3 ≤ q) (h : p ^ 2 + 2 = 19 * q ^ 2) :
     ∃ P, IsMondrianPartition (105 * q) P ∧ P.card = 7 ∧ defect P ≤ 280 := by
@@ -283,12 +374,7 @@ theorem upper (p q : ℕ) (hq : 3 ≤ q) (h : p ^ 2 + 2 = 19 * q ^ 2) :
       simp [pow_two, Int.add_emod, Int.mul_emod, a, b] at h1 <;> omega
     exact ⟨((p : ℤ) - q) / 2, by omega⟩
   have hmR : (p : ℝ) = q + 2 * m := by exact_mod_cast hm
-  have hcong : ∀ i j, i ≠ j → ¬ (fam p q i).Congruent (fam p q j) := by
-    intro i j hij hc
-    fin_cases i <;> fin_cases j <;> first
-      | exact hij rfl
-      | (simp [fam, Rect.Congruent, Rect.width, Rect.height] at hc
-         rcases hc with ⟨h1, h2⟩ | ⟨h1, h2⟩ <;> linarith)
+  have hcong := fam_cong p q hqR lo hi
   have hinj : Function.Injective (fam p q) := by
     intro i j hij
     by_contra hne
@@ -330,37 +416,12 @@ theorem upper (p q : ℕ) (hq : 3 ≤ q) (h : p ^ 2 + 2 = 19 * q ^ 2) :
     · intro R hR S hS hne
       obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hR
       obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hS
-      rw [interior_region, interior_region, Set.disjoint_left]
-      rintro ⟨u, v⟩ ⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩ ⟨⟨b1, b2⟩, ⟨b3, b4⟩⟩
-      fin_cases i <;> fin_cases j <;> first
-        | exact hne rfl
-        | (simp [fam] at a1 a2 a3 a4 b1 b2 b3 b4; linarith)
+      exact fam_disj p q hqR lo hi i j (fun h => hne (by rw [h]))
     · ext ⟨u, v⟩
       simp only [Finset.mem_image, Finset.mem_univ, true_and, Set.iUnion_exists,
         Set.iUnion_iUnion_eq', Set.mem_iUnion, Rect.region, Set.mem_prod, Set.mem_Icc]
       push_cast
-      constructor
-      · rintro ⟨i, ⟨a1, a2⟩, ⟨a3, a4⟩⟩
-        fin_cases i <;> simp [fam] at a1 a2 a3 a4 <;>
-          exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
-      · rintro ⟨⟨a1, a2⟩, ⟨a3, a4⟩⟩
-        rcases le_total u (7 * (7 * q - p)) with ha | ha
-        · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
-          · exact ⟨1, by simp [fam]; exact ⟨⟨a1, ha⟩, ⟨a3, hf⟩⟩⟩
-          · exact ⟨2, by simp [fam]; exact ⟨⟨a1, by linarith⟩, ⟨hf, a4⟩⟩⟩
-        · rcases le_total v (5 * (8 * q - p)) with hd | hd
-          · exact ⟨0, by simp [fam]; exact ⟨⟨ha, a2⟩, ⟨a3, hd⟩⟩⟩
-          · rcases le_total u (42 * q) with hb | hb
-            · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
-              · exact ⟨5, by simp [fam]; exact ⟨⟨ha, hb⟩, ⟨hd, hf⟩⟩⟩
-              · exact ⟨2, by simp [fam]; exact ⟨⟨a1, by linarith⟩, ⟨hf, a4⟩⟩⟩
-            · rcases le_total v (5 * (13 * q - p)) with he | he
-              · exact ⟨4, by simp [fam]; exact ⟨⟨hb, a2⟩, ⟨hd, he⟩⟩⟩
-              · rcases le_total u (7 * (7 * q + p)) with hc | hc
-                · rcases le_total v (15 / 2 * (7 * q + p)) with hf | hf
-                  · exact ⟨6, by simp [fam]; exact ⟨⟨hb, hc⟩, ⟨he, hf⟩⟩⟩
-                  · exact ⟨2, by simp [fam]; exact ⟨⟨a1, hc⟩, ⟨hf, a4⟩⟩⟩
-                · exact ⟨3, by simp [fam]; exact ⟨⟨hc, a2⟩, ⟨he, a4⟩⟩⟩
+      exact fam_cover p q hqR lo hi u v
     · intro R hR S hS hne
       obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hR
       obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hS
@@ -399,12 +460,14 @@ theorem solution : Statement := by
     obtain ⟨P, hP, hc, hd⟩ := upper p q h2 h3
     refine ⟨105 * q, by omega, ?_⟩
     refine (iInf_le _ ⟨P, hP, hc⟩).trans ?_
-    exact_mod_cast hd
+    change ((defect P : ℝ) : EReal) ≤ ((280 : ℝ) : EReal)
+    exact EReal.coe_le_coe_iff.2 hd
   · apply le_liminf_of_le
     · isBoundedDefault
     · filter_upwards [eventually_ge_atTop 1000000000] with n hn
       apply le_iInf
       rintro ⟨P, hP, hc⟩
-      exact_mod_cast lower n hn P hP hc
+      change ((280 : ℝ) : EReal) ≤ ((defect P : ℝ) : EReal)
+      exact EReal.coe_le_coe_iff.2 (lower n hn P hP hc)
 
 end Swarm

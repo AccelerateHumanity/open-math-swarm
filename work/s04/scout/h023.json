@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.19600",
+   "label": "Section 7, first conjecture (and the second question)",
+   "title": "The Deepest Pairs of Points Are Not as Deep as Conjectured",
+   "url": "https://arxiv.org/abs/2611.19600",
+   "statement": "For a set X of n points in the plane in general position and u,v in X, let pi(u,v) be the minimum, over all circles through u and v, of the number of points of X strictly inside the circle; let Pi(n) = min over |X|=n of max over pairs u,v of pi(u,v). For n points Y in general and convex position in R^3, let psi(a,b) be the minimum, over planes through a and b, of the number of points strictly on one side of the plane, and Psi(n) = min_Y max_{a,b} psi(a,b). Conjecture of the authors: the lower bound constant 1/2 - 1/sqrt(12) = 0.2113... is tight for both, i.e. lim Pi(n)/n = lim Psi(n)/n = 1/2 - 1/sqrt(12). Second question: if k,n are positive integers with binom(n,2) <= 3kn - 3k(k+1), are there n points in R^3 (even in convex position) such that every pair has plane depth at most k-1? Concrete first step: improve the constant 3/14, for example by 99 points in the plane all of whose pairs have circle depth at most 20 (would give 7/33 = 0.2121...).",
+   "known": "Lower bound (1/2-1/sqrt 12)n+O(1) (Edelsbrunner, Hasan, Seidel, Shen 1989). Upper bound Pi(n) <= 6*ceil(n/28)-1, i.e. constant 3/14 = 0.2142..., from an explicit 28-point set found with AI tools and a blow-up (each point replaced by m points on a short segment) that needs a suitable orientation of the deepest pairs. Tight cases of the counting bound are (k,n) = (1,4),(2,9),(6,28),(21,99),(77,364),... The authors verified the second question for all relevant (n,k) with n <= 28.",
+   "why": "Any set of n points with maximal pair depth k-1, k/n < 3/14, whose deepest pairs can be oriented as in the blow-up lemma improves the published constant; it need not be the tight (21,99) one. First attack: use the relaxed route of the paper (plane depth on a convex surface with 3-fold symmetry, then one-sided, then circles), start from blow-ups of the 28-point set (56, 84, 112 points) and minimise the number of too-deep pairs by local search with exact arithmetic. For the full conjecture: look for a recursion matching k_t=4k_{t-1}-k_{t-2}-1 or a limiting continuous measure for which every pair at depth j lies in exactly two j-facets. A certificate is a list of integer points, easy to check.",
+   "status_check": "Read the paper (statements, sections 3-5 and 7). WebSearch on circle depth, the constant 1/2-1/sqrt(12), and the title: only this paper and older ones (Ramos-Viana, Hayward et al.); nothing below 3/14 found. MathWorld entry seen only as an extract. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 4,
+   "interest": 7.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.02833",
+   "label": "Question 9.3 (lattice part of Erdos Problem 1183)",
+   "title": "Resolving Erdos-Ulam Monochromatic Union-Closed Family Conjectures",
+   "url": "https://arxiv.org/abs/2610.02833",
+   "statement": "Let f(n) be the minimum, over all 2-colourings of the subsets of [n]={1,...,n}, of the largest size of a monochromatic family that is closed under both union and intersection (a sublattice of 2^[n]). Is f(n) = O(n)? Is f(n) = ceil((n+1)/2) for every n?",
+   "known": "Theorem 1.4 of the paper: ceil((n+1)/2) <= f(n) <= min(n^2+n+1, nL(3L+2)+2n+3L+3) with L=floor(log2 n)+1, so f(n) <= (3+o(1)) n (log2 n)^2. Lower bound from one maximal chain, upper bound from a random colouring and a count of sublattices. Our own quick SAT run while scouting: f(n)=ceil((n+1)/2) holds for n=2,...,7 (clauses: chains and Boolean squares with a point above or below; the reduction to these minimal sublattices was not written out). The solutions found for n = 4,5,6,7 seem to depend only on the size of the set.",
+   "why": "Two separate targets. (1) O(n), or at least removing logarithms: a uniformly random colouring needs a union bound over about n! chains, but a colouring by cardinality with a random set R of sizes has only about 2^O(n) weighted patterns; a sublattice in it is a weighted poset all of whose ideal weights lie in R, and many ideals with few distinct weights force long progressions or cubes in R, which are short in a random set. (2) Exact equality: SAT for n=8,9,10 restricted to cardinality colourings, then either a pattern or a counterexample; for large n the unavoidable Hilbert cubes in any cardinality colouring suggest that equality may fail, which would need a lower bound strictly above the chain bound for arbitrary colourings.",
+   "status_check": "Read the statement, the introduction and the proof of Theorem 1.4. WebSearch for Erdos Problem 1183 with sublattice and linear bound: only this paper. Papers With Lean lists its Lean code. erdosproblems.com was not opened. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 4.5,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.35194",
+   "label": "Section 7, problem 1 (and 2)",
+   "title": "More than 2^d neighbourly simplices in R^d",
+   "url": "https://arxiv.org/abs/2611.35194",
+   "statement": "Two d-simplices in R^d are neighbourly if their intersection has dimension d-1. Let S_d be the largest size of a family of pairwise neighbourly d-simplices in R^d. Determine S_4, known to satisfy 18 <= S_4 <= 23. In particular: are there 19 pairwise neighbourly 4-simplices in R^4? Related: let b_d be the largest size of a pairwise neighbourly family of d-simplices in R^d that all lie on one side of a hyperplane H and have a facet in H, where the family is also pierced (as defined in the paper; this is what the doubling step S_d >= 2 b_d needs). Is b_4 >= 10?",
+   "known": "The conjecture S_d=2^d (Bagemihl, Baston) holds for d<=3 and is refuted in this paper for all d>=4 by nine based 4-simplices, giving S_4>=18 and S_d>=9*2^(d-3). Upper bounds by neighbourly codes: words of weight 5 over {0,1,*} with distinct supports, any two conflicting in exactly one position; the maximum is 24 with a unique extremal code (abstract of the current version), which is not realisable, so S_4<=23. For based families 9 <= b_4 <= 12.",
+   "why": "The nine simplices were found recently and nothing suggests that nine is optimal. Attack: enumerate neighbourly 5-codes of size 19 to 23 (or based codes of size 10 to 12) by SAT, discard those with three words sharing three letters (the paper's geometric obstruction), and for the rest solve for hyperplanes by nonlinear optimisation, then round to rationals. b_4>=10 would give S_4>=20 and S_d>=10*2^(d-3) at once. A certificate is a list of rational vertices.",
+   "status_check": "Read abstract (batch version), introduction and section 7 of v1. The local text is v1, which still has the bound 24 and lists M_k=3*2^(k-2) as open; the abstract in the batch says this is now proved, so only S_4 and b_d remain. WebSearch on neighbourly simplices in R^4 and the authors' names: nothing beyond 18. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 3.5,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.05060",
+   "label": "Erdos-Gyarfas conjecture for Cayley graphs (case left open by Theorem 1.1 and Corollary 1.4)",
+   "title": "Odd-ordered Cayley graphs satisfy Erdos-Gyarfas",
+   "url": "https://arxiv.org/abs/2611.05060",
+   "statement": "Let G be a finite group and S a subset of G without the identity, S = S^{-1}, |S| >= 3. Then the undirected Cayley graph Cay(G,S) (edges {g,gs} for g in G, s in S) contains a simple cycle of length 2^n for some n >= 2. (This is the Erdos-Gyarfas conjecture, that every graph of minimum degree at least 3 has a cycle of power-of-two length, restricted to Cayley graphs; the paper proves it for |G| odd and for G nilpotent. The restriction to all finite groups, or to all solvable groups, is our formulation of the remaining case, not a numbered statement of the paper.)",
+   "known": "Proved for |G| odd and G nilpotent (this paper); abelian, dihedral, semidihedral, generalised quaternion groups and order p^3 (Ghaffari-Mostaghim 2018); orders 2p^2 and 4p (Ghasemi-Varmazyar 2021). Lemma 1.3: a power-of-two cycle lifts from G/P to G for a normal 2-subgroup P. General graphs: a counterexample needs at least 41 vertices, 50 if cubic.",
+   "why": "It is enough to treat |S|=3 (three involutions, or an involution and x, x^-1) and S={x,y,x^-1,y^-1}. For solvable groups the paper's induction (lift a pair of translated cycles meeting in one vertex through an abelian normal subgroup) fails only where involutions occur, and its Lemma 1.3 already removes normal 2-subgroups, so an even-order solvable version looks like a finite extra case analysis. For counterexamples: run through cubic Cayley graphs of order up to about 1280 and through PSL(2,q), testing lengths 4, 8, 16, 32, 64; none of the sources we saw reports such a search. All finite groups is much harder than solvable groups.",
+   "status_check": "Read the introduction and section 3 of the paper. Three WebSearch queries (Cayley, vertex-transitive, solvable, 2026): only the families above; the general conjecture is described as open in 2026 papers. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 3.5,
+   "interest": 7,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.21577",
+   "label": "Conjecture 1.1 (Kubertin), rank 4",
+   "title": "Generalized Erdos-Ginzburg-Ziv Constants for finite abelian groups of rank three",
+   "url": "https://arxiv.org/abs/2610.21577",
+   "statement": "Let q be a prime power and s_{kq}(C_q^r) the least t such that every sequence (repetition allowed) of t elements of C_q^r has a subsequence of length kq with sum zero. Kubertin's conjecture: s_{kq}(C_q^r) = (k+r)q - r for all k >= r. First open rank: r = 4, for q a power of 2 or 3. Example: every sequence of 28 elements of C_4^4 has a zero-sum subsequence of length 16 (k=r=4, q=4).",
+   "known": "The lower bound holds always. Rank 3 is now complete for k>=3 (this paper: the last cases were s_{3*2^n}(C_{2^n}^3)=6*2^n-3 and s_{4*3^n}(C_{3^n}^3)=7*3^n-3). Han-Zhang (arXiv 1809.06548, seen as an extract) say that ranks up to 4 are done except for some cases with p<=3. He (arXiv 1503.06905, extract): true for k>=p+r and 2p>=7r-3. True when kq>=q^r (Gao). Which rank 4 cases with p<=3 are really left must be read off from those papers first.",
+   "why": "The paper settles rank 3 by adding Grynkiewicz's generalisation of Chevalley-Warning and Ax-Katz to group-ring counts of N_t(S) modulo p, and it does not mention rank 4. Try the same system of congruences for r=4, p=2 and p=3, solved by computer algebra for small q first, then an induction q -> pq. For the smallest groups (C_4^4) a SAT or local search for a sequence of length 27+1 without a zero-sum 16-subsequence tests the conjecture. A strong team could at least settle one full family.",
+   "status_check": "Read the introduction of the paper, which says the conjecture 'remains widely open' for rank at least 3 before its own rank 3 result. WebSearch with the formula, rank four, p=2 and p=3: no proof found. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.05631",
+   "label": "Question 3, case (k,d)=(3,4): authors' belief that Br(3,4) is not finite",
+   "title": "On Diameter Graphs Problems: A proof of Brass's Conjecture",
+   "url": "https://arxiv.org/abs/2611.05631",
+   "statement": "The diameter graph DG(S) of a finite set S in R^d joins two points when their distance equals diam S. Br(k,d) is the least c such that from every finite S in R^d one can remove at most c points so that the subgraph of DG(S) induced on the remaining points is k-colourable (infinite if there is no such c). Show that Br(3,4) is infinite: for every m there is a finite S in R^4 such that after removing any m points the induced subgraph of DG(S) is still not 3-colourable. (The authors write: 'We believe that Br(3,4) is not finite, although we have not found a construction that proves this fact.')",
+   "known": "Br(1,d) is infinite for d>=2, Br(2,2)=1, Br(2,3) is infinite (Alon), Br(3,3)=1 (this paper, Brass's conjecture), so Br(1,4) and Br(2,4) are infinite. Br(k,4) is unknown for k=3,...,7; they call Br(4,4) more interesting because of the Borsuk number of R^4.",
+   "why": "Known constructions exist one dimension lower. Two complete K_4 in a diameter graph in R^4 must share two points, so many K_4 cannot be used; instead use 4-critical graphs with large odd cycles (odd wheels, Mycielski type or join-like graphs) placed on two orthogonal spheres of slightly different radii, and perturb as in Alon's R^3 family. Numerical optimisation can first look for two 4-critical diameter graphs in R^4 with few common points inside one set of diameter 1, then for families without a small hitting set.",
+   "status_check": "Read sections 1, 4 and 5 of the paper. WebSearch on diameter graphs in R^4, Brass and Borsuk: no result on removing points in dimension 4 (extracts only). prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.05631",
+   "label": "Question 4",
+   "title": "On Diameter Graphs Problems: A proof of Brass's Conjecture",
+   "url": "https://arxiv.org/abs/2611.05631",
+   "statement": "Let S1, S2 in R^d be finite point sets of diameter 1 whose union also has diameter 1. The diameter graph DG(S) joins two points of S at distance diam S; a graph is d-critical if it has chromatic number d and every proper subgraph has smaller chromatic number. If both DG(S1) and DG(S2) are d-critical, is it true that |S1 intersect S2| >= d-2? First open case d=4: do any two 4-critical diameter graphs of diameter 1 in R^4 whose union has diameter 1 share at least two points?",
+   "known": "True when both graphs are d-cliques, and true for d=3 (two odd cycles in a diameter graph in R^3 share a vertex, Dol'nikov). The authors met the pattern while trying to show that Br(3,4) is infinite.",
+   "why": "A counterexample is a small configuration: two 4-critical graphs (K_4 and odd wheels, or two wheels with 6 to 10 vertices) in R^4 sharing at most one point, all distances at most 1 and prescribed distances equal to 1. This is a small system of equations and inequalities, well suited to numerical search followed by an exact or interval certificate. Two disjoint examples would also point towards Br(3,4) infinite. Higher d gives more freedom, for example cliques joined with Reuleaux polygons on orthogonal spheres.",
+   "status_check": "Read section 5 of the paper. WebSearch as for the previous entry: nothing on this question. prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 4.5,
+   "interest": 5.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2612.08869",
+   "label": "Question 1",
+   "title": "Minimal Cayley graphs with vanishing independence ratio and large girth",
+   "url": "https://arxiv.org/abs/2612.08869",
+   "statement": "A Cayley graph Cay(G,S), G a finite group, is minimal if it is connected and removing any generator (with its inverse) from S gives a disconnected graph. A d-regular minimal Cayley graph is called a Ramanujan minimal Cayley graph if all eigenvalues of its adjacency matrix are at least -2*sqrt(d-1). Do there exist Ramanujan minimal Cayley graphs with arbitrarily large degree d?",
+   "known": "For infinitely many d the paper constructs minimal Cayley graphs of degree d with all eigenvalues greater than -4 d^(7/8), from SL(2,q) acting on F_q^2; this proves Babai's conjecture on vanishing independence ratio. Theorem 12: the smallest eigenvalue of every d-regular minimal Cayley graph is at most -2 sqrt(d-1) + O(d^(1/6)). A minimal Cayley graph always has second eigenvalue at least d-4, so it cannot be Ramanujan in the usual sense for large d.",
+   "why": "The question is only months old and the gap from d^(7/8) to d^(1/2) has a single paper behind it. First aim: exponent 1/2+o(1) by other semidirect products V:H, where the spectrum splits into H-orbits of characters of V and only negative eigenvalues need control, or by adding generators whose contribution to the spectrum is nonnegative. The exact constant 2 may be out of reach for infinitely many d; a negative answer would need to sharpen Theorem 12, whose walk count uses only products of distinct generators and may leave room.",
+   "status_check": "Read section 5, Theorem 12 and the AI declaration of the paper. WebSearch on minimal Cayley graphs, smallest eigenvalue, Babai, Davies-Hatzel-Yepremyan: only this paper and arXiv 2608.06254 (seen as an extract). prior.py (local trackers and local arXiv copy): no hit; its GitHub searches were rate limited several times, so GitHub is NOT fully checked; Zenodo, Palomar, Semantic Scholar blocked.",
+   "tractability": 2.5,
+   "interest": 6.5,
+   "lean_difficulty": 7.5
+  }
+ ],
+ "read": "50 abstracts of batch h023 read; paper.py --statements run on all 50 papers (output is cut for very long papers); the relevant sections of about 14 papers opened as text. Dropped: the triangle conjecture 5.1 of 2611.03096, because several GitHub entries of open-math-agents (from 2026-11-29 on) already give a 239-triangle counterexample on 28 pseudolines. Not opened or blocked: Zenodo, Palomar registry, Semantic Scholar, erdosproblems.com; GitHub searches for the returned papers were mostly rate limited and should be repeated before work starts."
+}

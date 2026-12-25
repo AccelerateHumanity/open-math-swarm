@@ -1,0 +1,38 @@
+PROBE exit 0
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:314:34: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_append, List.mem_cons] at hi ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:356:34: warning: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_append, List.mem_cons] at hm ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:920:70: warning: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:1364:8: warning: Unused tactic linter: `simp only at r1 r2 r3 r4 r5 r6` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:1413:71: warning: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/user/open-math-swarm/work/s04/2610_19193_Conjecture_1/p3.lean:1468:21: warning: This simp argument is unused:
+  Int.add_emod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_two, Int.mul_emod, a, b] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+

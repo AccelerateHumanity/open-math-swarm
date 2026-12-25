@@ -1,0 +1,43 @@
+{
+ "id": "own_arXiv_2610_19193_Conjecture_1_166fb080",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.19193, Conjecture 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_19193_Conjecture_1_166fb080 (41s)\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:314:34: This simp argument is unused:\n  List.mem_singleton\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [List.mem_append, List.mem_cons] at hi ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:356:34: This simp argument is unused:\n  List.mem_singleton\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [List.mem_append, List.mem_cons] at hm ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:920:70: Variable name `hv` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hv\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:1364:8: Unused tactic linter: `simp only at r1 r2 r3 r4 r5 r6` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:1413:71: Variable name `hi` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hi\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean:1468:21: This simp argument is unused:\n  Int.add_emod\n\nHint: Omit it from the simp argument list.\n  [apply] simp [pow_two, Int.mul_emod, a, b] at h1\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_19193_Conjecture_1_166fb080:irArts\nwarning: Swarm/Cown_arXiv_2610_19193_Conjecture_1_166fb080.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Eq (Filter.liminf Swarm.M7 Filter.atTop) 280\",\"Swarm.M7 : Nat → EReal := fun n => iInf fun P => (Swarm.defect P.val).toEReal\",\"Swarm.Rect : Type := (no value)\",\"Swarm.IsMondrianPartition : Nat → Finset Swarm.Rect → Prop := (no value)\",\"Swarm.defect : Finset Swarm.Rect → Real := fun P =>\\n  instHSub.hSub (Real.instSupSet.sSup (Set.image Swarm.Rect.area (Finset.instSetLike.coe P)))\\n    (Real.instInfSet.sInf (Set.image Swarm.Rect.area (Finset.instSetLike.coe P)))\",\"Swarm.Rect.area : Swarm.Rect → Real := fun R => instHMul.hMul R.width R.height\",\"Swarm.Rect.width : Swarm.Rect → Real := fun R => instHSub.hSub R.r R.l\",\"Swarm.Rect.r : Swarm.Rect → Real := fun self => self.2\",\"Swarm.Rect.l : Swarm.Rect → Real := fun self => self.1\",\"Swarm.Rect.height : Swarm.Rect → Real := fun R => instHSub.hSub R.t R.b\",\"Swarm.Rect.t : Swarm.Rect → Real := fun self => self.4\",\"Swarm.Rect.b : Swarm.Rect → Real := fun self => self.3\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 279 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Eq (Filter.liminf Swarm.M7 Filter.atTop) 280",
+   "Swarm.M7 : Nat → EReal := fun n => iInf fun P => (Swarm.defect P.val).toEReal",
+   "Swarm.Rect : Type := (no value)",
+   "Swarm.IsMondrianPartition : Nat → Finset Swarm.Rect → Prop := (no value)",
+   "Swarm.defect : Finset Swarm.Rect → Real := fun P =>\n  instHSub.hSub (Real.instSupSet.sSup (Set.image Swarm.Rect.area (Finset.instSetLike.coe P)))\n    (Real.instInfSet.sInf (Set.image Swarm.Rect.area (Finset.instSetLike.coe P)))",
+   "Swarm.Rect.area : Swarm.Rect → Real := fun R => instHMul.hMul R.width R.height",
+   "Swarm.Rect.width : Swarm.Rect → Real := fun R => instHSub.hSub R.r R.l",
+   "Swarm.Rect.r : Swarm.Rect → Real := fun self => self.2",
+   "Swarm.Rect.l : Swarm.Rect → Real := fun self => self.1",
+   "Swarm.Rect.height : Swarm.Rect → Real := fun R => instHSub.hSub R.t R.b",
+   "Swarm.Rect.t : Swarm.Rect → Real := fun self => self.4",
+   "Swarm.Rect.b : Swarm.Rect → Real := fun self => self.3",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 279 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

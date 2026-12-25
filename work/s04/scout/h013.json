@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "1203.1482",
+   "label": "Conjecture 6 (restated as Karp's Conjecture 2 in arXiv:2312.07754); batch paper 2610.18895 settles only r=2",
+   "title": "Positivity of Toeplitz determinants formed by rising factorial series and properties of related polynomials (D. Karp); found through 'A proof of Karp's conjecture on the zeros of Toeplitz determinants of rising factorial series'",
+   "url": "https://arxiv.org/abs/1203.1482",
+   "statement": "Let (x)_k = x(x+1)...(x+k-1), (x)_0 = 1. For f_0,...,f_n (with f_k = 0 for k > n) and r >= 2 put P_n^r(x) = sum over k_1+...+k_r = n of [n!/(k_1!...k_r!)] f_{k_1}...f_{k_r} det[ (x+j-i)_{k_i} ]_{i,j=1..r}. Conjecture 6: Suppose {f_k}_{k=0}^n is in PF_infinity (equivalently, for a finite nonnegative nonzero sequence, sum f_k z^k has only real nonpositive zeros). Then all zeros of the polynomial P_n^r(x) are real and negative for each r >= 2.",
+   "known": "r=2 proved for positive sequences by Zweiman (2610.18895). Karp reported 'massive numerical evidence' for his conjectures 1-3; the r>=3 case of Conjecture 6 is left untouched by 2610.18895. The neighbouring Conjectures 1 (proved), 2 and 5 (refuted) are settled in public GitHub repositories, but the repository that refutes Conjecture 5 says in its text that the PF_infinity real-root conjecture remains undecided.",
+   "why": "IT APPEARS TO BE FALSE; I found counterexamples while scouting. For r=3, n=11, f_k = C(11,k) (generating polynomial (1+z)^11), P_11^3(x) is a positive multiple of 883x^5+9764x^4+41969x^3+87604x^2+88956x+35280 = (x+2)(x+3)(883x^3+5349x^2+9926x+5880), and the cubic has one real zero and the pair about -1.4367 +/- 0.1644i. Computed in exact rational arithmetic in two ways (generating-function determinant, and the multinomial definition above), with a Sturm count of 3 real zeros out of 5. Also n=12 with C(12,k) (4 of 6 real), n=9 with unequal roots (1 of 3 real), and r=4 with n=17 and 18. To do: an independent recomputation, a proof that the cubic has negative discriminant, then perhaps smallest n (none at n=8 in 400 random tests) and all r>=3. The Lean proof is a finite polynomial identity plus a root count of a cubic.",
+   "status_check": "prior.py on 1203.1482 (GitHub part rate-limited, Zenodo/Palomar/Semantic Scholar blocked), later direct GitHub issue searches; cloned and searched the-omega-institute/trureturing (refutes only Conjecture 2; its note says the literature it screened includes 'higher-order determinant counterexamples' without a reference, which should be traced before claiming novelty), PrincipiaMathOrg/math-solutions (snapshot of 27 Nov 2026: proves Conjecture 1, refutes 2 and 5, lists the PF_infinity conjecture as open), 1337isnot1337/solved-conjectures (nothing in the files; its issue 89 on Karp's coefficient-positivity conjecture was seen by title only). Three web searches: no settlement of Conjecture 6 for r>=3 found.",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2610.00252",
+   "label": "Conjecture stated after Theorem 1.1 (unnumbered)",
+   "title": "The edge case of the Hilbert matrix operator between weighted Bergman spaces",
+   "url": "https://arxiv.org/abs/2610.00252",
+   "statement": "For p>1 and real g let A^p_{v_{g,p-2}} be the space of analytic f on the unit disc with ||f||^p = integral over D of |f(z)|^p (log(e/(1-|z|^2)))^g (1-|z|^2)^{p-2} dA(z) finite (up to a normalising constant). Let H f(z) = integral_0^1 f(t)/(1-tz) dt. Conjecture: H : A^p_{v_{gamma,p-2}} -> A^p_{v_{beta,p-2}} is bounded when p > 2 and gamma = beta + p > p - 1.",
+   "known": "Theorem 1.1: H is well defined iff gamma > p-1; for p <= 2 it is bounded iff gamma-beta >= p; for p > 2 bounded if gamma-beta > p and unbounded if gamma-beta < p. Only the critical line gamma-beta = p, p > 2 is open.",
+   "why": "I have a short proof sketch that looks complete. (1) Subharmonicity on discs D(t,(1-t)/2) gives int_0^1 |f(t)|^p (1-t)^{p-1} log^gamma(e/(1-t)) dt <= C||f||^p. (2) |1-tz| >= c max(1-t,|1-z|), so for |1-z| ~ s, |Hf(z)| <= C[ s^{-1} int_{1-s}^1 |f| + int_0^{1-s} |f(t)|/(1-t) dt ]. (3) The weighted area of {|1-z| ~ s} is O(s^p log^beta(e/s)). (4) With s=e^{-u} and phi(v)=e^{-v}|f(1-e^{-v})| the first term needs int u^beta (int_u^inf phi)^p du <= C int phi^p u^{beta+p} du, the classical weighted Hardy inequality, valid because beta > -1; the second term is a convolution with an exponentially decaying kernel. Nothing uses p <= 2. First step: write it out with care near u=0 and for negative beta.",
+   "status_check": "prior.py: trackers and one GitHub issue search returned nothing, the searches by arXiv number were rate-limited; no mention in the three cloned repositories; one web search on the critical case found no later paper. Zenodo, Palomar and Semantic Scholar could not be reached.",
+   "tractability": 9,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.18657",
+   "label": "Problem 1",
+   "title": "Multidimensional Szemeredi Theorem for Pairwise Independent Jointly Intersective Polynomials (Frantzikinakis, Sclosa)",
+   "url": "https://arxiv.org/abs/2610.18657",
+   "statement": "Let T, S be measure-preserving transformations (not assumed to commute or to be ergodic) on a probability space (X, X, mu) and suppose that for some s in N we have Z_s(T) = Z_s(S) = X, where Z_s(T) is the Host-Kra factor of order s of (X, mu, T) (so almost every ergodic component of T, and of S, is an inverse limit of s-step nilsystems). Is it then true that for every measurable A with mu(A) > 0 there exists n in N such that mu(A ∩ T^{-n}A ∩ S^{-n}A) > 0?",
+   "known": "True for commuting T, S (Furstenberg-Katznelson). Without commutativity double recurrence fails for general pairs, also in zero entropy, but those examples are not of finite order. The authors say they do not know the answer even in the simplest cases.",
+   "why": "The case s=1 is concrete: T and S act on their ergodic components as rotations of compact abelian groups. If the spectra are finitely generated, a Lebesgue density argument on the closed orbit of (T,S) should give a positive answer (heuristic, not checked). The difficulty is with infinitely generated spectra: the S-component, hence the common spectrum, varies with the point, so uncountably many null sets occur. Try a counterexample with odometers on a product of Z/q_i, where the common set of primes depends on the point, or prove s=1 by a martingale argument along the common factor. A counterexample with s=1 or 2 or a proof of s=1 would be a real answer.",
+   "status_check": "Web search: Kosloff-Sanadhya 2507.15528, Austin 2407.08630 and Frantzikinakis-Host 2111.01518 (read as extracts only) treat double recurrence or convergence without commutativity, none under the hypothesis Z_s = X. A GitHub issue search by number gave only a listing of new papers.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.21656",
+   "label": "Section 6.3, question 1 on minimal configurations (question 4 on two radii is a companion)",
+   "title": "Cycles of Arbitrary Period in Multidimensional Heterogeneous Hegselmann-Krause Dynamics",
+   "url": "https://arxiv.org/abs/2611.21656",
+   "statement": "Scalar heterogeneous Hegselmann-Krause model: agents i=1..n have opinions x_i(t) in R and radii rho_i >= 0; x_i(t+1) is the average of x_j(t) over N_i(t) = { j : |x_j(t)-x_i(t)| <= rho_i }. Can five agents exhibit a nonconstant periodic trajectory in the scalar heterogeneous HK model? (Companion question 4: do two distinct positive radii suffice for a nonconstant periodic trajectory in the scalar model, with any number of agents?)",
+   "known": "No nonconstant periodic orbit for n <= 4 in any norm (2611.21656); six agents with three distinct positive radii give a period-10 orbit (Etesami-Touri 2610.20783), which refuted the convergence conjecture of Mirtabatabaei and Bullo; five agents suffice in dimension d >= 3 for non-Euclidean l_q norms. Every extreme opinion must stay occupied by a stationary agent along a periodic orbit (their Lemma 20).",
+   "why": "By Lemma 20 the two extreme positions are held by stationary agents, so at most three agents move. For a given word of neighbourhood graphs the orbit is the fixed point of a rational affine map and the conditions on radii are linear inequalities, so a random search plus an exact search over switching words is feasible for short periods; if nothing appears, try a proof by cases (one, two or three moving agents, order types). Found through the batch paper 2610.37246, whose own open question 3 (a non-periodic non-convergent trajectory) can be examined with the same code.",
+   "status_check": "Two web searches found 2610.03229, 2610.20783, 2610.37246 and 2611.21656 and no answer; no mention of Hegselmann in the three cloned repositories; GitHub issue search was rate-limited, so that source is unchecked.",
+   "tractability": 4.5,
+   "interest": 5.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.09362",
+   "label": "Conjecture 11.4",
+   "title": "Schur Stability of Gegenbauer Turan Expressions (Ding, Newton, Zeng)",
+   "url": "https://arxiv.org/abs/2612.09362",
+   "statement": "For lambda = t+3/2 let C_k^{(lambda)} be the Gegenbauer polynomial and M_k(t,u) = 4^k (k!)^2 |C_k^{(lambda)}(e^{i theta})|^2 with u = sin^2(theta), a polynomial in t and u with integer coefficients. Put D_k(t,u) = (k+1)^2 M_k(t,u)^2 - k^2 M_{k-1}(t,u) M_{k+1}(t,u). Conjecture: for every k >= 1, i >= 0 and 0 <= u <= 1 the coefficient [t^i] D_k(t,u) is >= 0.",
+   "known": "k=1 explicit; 2 <= k <= 176 verified by exact integer arithmetic (strict positivity). D_k(t,u) >= 0 for t >= 0 is proved for all k. M_k has the explicit product formula (6.1) of the paper.",
+   "why": "The coefficient of u^j in M_k is an explicit product of linear factors in t, and for 46 <= k <= 176 a simple criterion (a positive quadratic d0+d1u+d2u^2 plus nonnegative prefix sums) always suffices, which suggests a uniform proof: treat the low powers of u by explicit formulas and prove the prefix sums by a recurrence in k (creative telescoping) or a sum-of-products identity. A counterexample is unlikely after k=176.",
+   "status_check": "One web search found only the paper itself; no mention of the arXiv number in the three cloned repositories; the GitHub search was rate-limited, so that source is unchecked. The paper is from 6 December 2026.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "All 40 abstracts; the --statements extract of all 40 papers; opened the text of about 12 batch papers in part, plus 1203.1482, 2312.07754, 2305.09029, 2610.03229 and 2611.21656. The batch is mostly analysis and probability, so few elementary questions. Not reachable: Zenodo, Palomar, Semantic Scholar; GitHub search was rate-limited most of the time."
+}
