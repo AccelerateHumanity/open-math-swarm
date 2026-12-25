@@ -65,13 +65,16 @@ noncomputable def quarterTwist {L : Type} (i : Fin 3) (a : Coord L) : Equiv.Perm
       rotate_isInf i _ (rotate_isInf i _ (rotate_isInf i _ c.2))⟩ else c
   left_inv c := by
     by_cases h : c.1 i = a
-    · simp only [h, if_true, rotate_same]
-      exact Subtype.ext (rotate_four i c.1)
+    · apply Subtype.ext
+      have h' : rotate i c.1 i = a := by rw [rotate_same, h]
+      simp [h, h', rotate_four]
     · simp [h]
   right_inv c := by
     by_cases h : c.1 i = a
-    · simp only [h, if_true, rotate_same]
-      exact Subtype.ext (rotate_four i c.1)
+    · apply Subtype.ext
+      have h' : rotate i (rotate i (rotate i c.1)) i = a := by
+        rw [rotate_same, rotate_same, rotate_same, h]
+      simp [h, h', rotate_four]
     · simp [h]
 
 /-- A basic twist: `T_{i,a}`, `T_{i,a}^2` or `T_{i,a}^3` (the power is `pow + 1`). -/
@@ -174,7 +177,7 @@ theorem run_limit (σ : Ordinal.{0} → BasicTwist L) (f : Config L) (l : Ordina
   · rintro ⟨β, hβ, h2⟩
     have h1 : ∃ γ : Color, ∃ β < l, ∀ η, ∀ _ : η < l, β ≤ η → run σ f η c = some γ :=
       ⟨γ, β, hβ, h2⟩
-    rw [dif_pos h1]
+    rw [dite_eq_left h1]
     obtain ⟨β', hβ', h3⟩ := h1.choose_spec
     rw [← h3 (max β β') (max_lt hβ hβ') (le_max_right _ _),
       h2 (max β β') (max_lt hβ hβ') (le_max_left _ _)]
@@ -184,8 +187,7 @@ theorem run_congr (σ τ : Ordinal.{0} → BasicTwist L) (f : Config L) (θ : Or
     (h : ∀ η < θ, σ η = τ η) : run σ f θ = run τ f θ := by
   induction θ using Ordinal.limitRecOn with
   | zero => rw [run_zero, run_zero]
-  | succ o ih =>
-    rw [← Ordinal.add_one_eq_succ] at *
+  | add_one o ih =>
     rw [run_succ, run_succ, h o (lt_add_one o), ih (fun η hη => h η (hη.trans (lt_add_one o)))]
   | limit o ho ih =>
     funext c
@@ -211,7 +213,7 @@ theorem block_lt (i t : ℕ) : ω * (i : Ordinal.{0}) + t < ω * ((i + 1 : ℕ) 
   have h2 : ω * ((i + 1 : ℕ) : Ordinal.{0}) = ω * (i : Ordinal) + ω := by
     push_cast; rw [mul_add, mul_one]
   rw [h2]
-  exact (add_lt_add_iff_left _).2 (Ordinal.nat_lt_omega0 t)
+  exact (add_lt_add_iff_left _).2 (Ordinal.natCast_lt_omega0 t)
 
 theorem block_limit (i : ℕ) : Order.IsSuccLimit (ω * ((i + 1 : ℕ) : Ordinal.{0})) := by
   have h2 : ω * ((i + 1 : ℕ) : Ordinal.{0}) = ω * (i : Ordinal) + ω := by
@@ -229,15 +231,15 @@ theorem run_block (σ : Ordinal.{0} → BasicTwist L) (f : Config L) (i : ℕ) (
     rcases le_total (ω * (i : Ordinal)) β with h1 | h1
     · obtain ⟨T, rfl⟩ := lt_omega_block hβ h1
       exact ⟨T, fun t ht => h _ (block_lt i t) (by gcongr)⟩
-    · exact ⟨0, fun t _ => h _ (block_lt i t) (h1.trans (Ordinal.le_add_right _ _))⟩
+    · exact ⟨0, fun t _ => h _ (block_lt i t) (h1.trans (le_add_of_nonneg_right zero_le))⟩
   · rintro ⟨T, h⟩
     refine ⟨_, block_lt i T, fun η hη hb => ?_⟩
-    obtain ⟨t, rfl⟩ := lt_omega_block hη ((Ordinal.le_add_right _ _).trans hb)
+    obtain ⟨t, rfl⟩ := lt_omega_block hη ((le_add_of_nonneg_right zero_le).trans hb)
     exact h t (by simpa using hb)
 
 theorem lt_omega_sq {η : Ordinal.{0}} (h : η < ω ^ 2) : ∃ i t : ℕ, η = ω * (i : Ordinal) + t := by
   rw [pow_two] at h
-  have h1 : η / ω < ω := (Ordinal.div_lt Ordinal.omega0_ne_zero).2 h
+  have h1 : η / ω < ω := (Ordinal.lt_mul_iff_div_lt Ordinal.omega0_ne_zero).1 h
   obtain ⟨i, hi⟩ := Ordinal.lt_omega0.1 h1
   obtain ⟨t, ht⟩ := Ordinal.lt_omega0.1 (Ordinal.mod_lt η Ordinal.omega0_ne_zero)
   exact ⟨i, t, by rw [← hi, ← ht, Ordinal.div_add_mod]⟩
@@ -245,7 +247,7 @@ theorem lt_omega_sq {η : Ordinal.{0}} (h : η < ω ^ 2) : ∃ i t : ℕ, η = �
 theorem block_lt_sq (i t : ℕ) : ω * (i : Ordinal.{0}) + t < ω ^ 2 := by
   refine (block_lt i t).trans ?_
   rw [pow_two]
-  exact (mul_lt_mul_iff_right₀ Ordinal.omega0_pos).2 (Ordinal.nat_lt_omega0 _)
+  exact (mul_lt_mul_iff_right₀ Ordinal.omega0_pos).2 (Ordinal.natCast_lt_omega0 _)
 
 theorem run_sq (σ : Ordinal.{0} → BasicTwist L) (f : Config L) (c : Cell L) (γ : Color) (i₀ : ℕ)
     (h : ∀ i, i₀ ≤ i → ∀ t : ℕ, run σ f (ω * (i : Ordinal) + t) c = some γ) :
@@ -262,11 +264,39 @@ theorem run_sq (σ : Ordinal.{0} → BasicTwist L) (f : Config L) (c : Cell L) (
   have h2 : ω * ((i + 1 : ℕ) : Ordinal.{0}) ≤ ω * (i₀ : Ordinal) := by
     gcongr
     omega
-  exact absurd (h1.trans_le (h2.trans ((Ordinal.le_add_right _ _).trans hb))) (lt_irrefl _)
+  exact absurd (h1.trans_le (h2.trans ((le_add_of_nonneg_right zero_le).trans hb))) (lt_irrefl _)
 
+open Classical in
 /-- The transfinite sequence made of the blocks `tw i 0, tw i 1, …`. -/
 noncomputable def ofBlocks (tw : ℕ → ℕ → BasicTwist L) : Ordinal.{0} → BasicTwist L :=
-  fun η => tw (Ordinal.toNat (η / ω)) (Ordinal.toNat (η % ω))
+  fun η => if h : ∃ p : ℕ × ℕ, η = ω * (p.1 : Ordinal) + p.2 then tw h.choose.1 h.choose.2
+    else tw 0 0
+
+theorem block_inj {i t i' t' : ℕ}
+    (h : ω * (i : Ordinal.{0}) + t = ω * (i' : Ordinal) + t') : i = i' ∧ t = t' := by
+  have key : ∀ {i t i' t' : ℕ}, ω * (i : Ordinal.{0}) + t = ω * (i' : Ordinal) + t' → ¬ i < i' := by
+    intro i t i' t' h hlt
+    have h1 := block_lt i t
+    have h2 : ω * ((i + 1 : ℕ) : Ordinal.{0}) ≤ ω * (i' : Ordinal) := by
+      gcongr
+      omega
+    rw [h] at h1
+    exact absurd (h1.trans_le (h2.trans (le_add_of_nonneg_right zero_le))) (lt_irrefl _)
+  have h1 : i = i' := by
+    have a := key h
+    have b := key h.symm
+    omega
+  subst h1
+  refine ⟨rfl, ?_⟩
+  have := (add_right_inj _).1 h
+  exact_mod_cast this
+
+theorem ofBlocks_apply (tw : ℕ → ℕ → BasicTwist L) (i t : ℕ) :
+    ofBlocks tw (ω * (i : Ordinal) + t) = tw i t := by
+  have h : ∃ p : ℕ × ℕ, ω * (i : Ordinal.{0}) + t = ω * (p.1 : Ordinal) + p.2 := ⟨(i, t), rfl⟩
+  rw [ofBlocks, dite_eq_left h]
+  obtain ⟨h1, h2⟩ := block_inj h.choose_spec
+  rw [← h1, ← h2]
 
 end Runs
 

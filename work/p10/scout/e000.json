@@ -1,0 +1,44 @@
+{
+ "read": "24 abstracts read; 20 papers opened (2508.00946, 2508.01163, 2510.22361, 2506.10471, 2508.02985, 2504.20616, 2505.23128, 2504.19325, 2507.11013, 2505.07051, 2505.24577, 2507.15667, 2505.04543, 2504.01181, 2507.04552, 2504.17184, 2502.10147, 2502.16078, 2507.01332, 2506.19443) plus 2607.01956 (Bordelles-Daval). Already settled elsewhere, so dropped: 2508.00946 Conj. 1 (Lean proof in Open Math Agents, ported from Zenodo 23541141); 2510.22361 Conj. 1-5 (12fn/mehiri-parity-hanoi and AAdityaisme/open-math-problem); 2504.17184, 2504.01181 Conj. 7.2, 2507.11013 Conj. 1 (counterexample, so Conj. 2 fails as well) and 2508.02985 Thm 1.1, all in Open Math Agents; 2508.01163 Conj. 1.4 (Chen-Li) and Conj. 4.12 (web extract: arXiv 2607.22874 / Paone; our own random search also found a connected 16-edge graph with s(L(G))=2); 2504.20616 Conj. 1.7 (k=2: proved for digraphs, WG 2026; part (ii) disproved in Open Math Agents). Could not open: zenodo, Semantic Scholar, Palomar (blocked). GitHub search through prior.py was mostly rate-limited. Open Math Agents PR pages could not be read (403); the repository tree was read by git.",
+ "candidates": [
+  {
+   "source_id": "2508.00946",
+   "label": "Conjecture after Theorem 3 (abstract and Section 1: 'the number of 3-good partitions is greater than 2 for any other n, except 13')",
+   "title": "Partitioning set [n] = {1, ..., n} into subsets of size at most m such that all sums are powers of m",
+   "url": "https://arxiv.org/abs/2508.00946",
+   "statement": "A 3-good partition of [n]={1,...,n} is a partition of [n] into parts of size at most 3 whose element sums are powers of 3 (3^0=1 allowed). Theorem 3 (v3) says the 3-good partition is unique for n in Nu = {1,2,3,4} ∪ {3^t-4, 3^t-2, 3^t-1, 3^t, 3^t+1, 3^t+2, 3^t+3, 3^t+5 : t >= 2}, and that there are exactly two for n = 3^t-3 and for n = 13. Conjecture: for every other positive integer n, [n] has more than 2 3-good partitions.",
+   "known": "The paper says this and Conjecture 1 were checked by computer for n <= 844 (D. Rybin). Existence (Conjecture 1) is now proved, in Lean, in Open Math Agents (ported from Zenodo 23541141). OUR CHECK: I enumerated exhaustively with two independent programs (Python and C, largest element placed first). n = 21 = 3^3-6, which is not in Nu, not of the form 3^t-3 and not 13, has exactly 2 3-good partitions: {6,21},{7,20},{8,19},{4,5,18},{10,17},{11,16},{12,15},{13,14},{9},{3},{1,2} and {6,21},{7,20},{8,19},{9,18},{10,17},{11,16},{12,15},{13,14},{4,5},{3},{1,2}. n = 75 = 3^4-6 and n = 237 = 3^5-6 also have exactly 2 (C search). So the conjecture is false, and n = 3^t-6 (t >= 3) looks like another family with exactly two partitions.",
+   "why": "Disproof is done: n = 21 is a counterexample a human can check (21 must pair with 6, or form a triple with sum 27, i.e. with {1,5} or {2,4}; then 20, 19, ... are forced in turn). The Lean statement is 'the set of 3-good Finpartitions of Icc 1 21 has card 2'. Prove it with decide over a verified enumerator, or by the forced-chain case split. Natural follow-up for the swarm: prove count(3^t-6) = 2 for all t >= 3 by the paper's forcing argument (numbers 3^t-6+j must pair with 6-j... down to 3^(t-1)) and state the corrected conjecture.",
+   "status_check": "prior.py --arxiv 2508.00946: the only tracker hit is the existence proof (Left to Solve PR 43254 / OMA proofs/arxiv-2508.00946.lean, statement = Conjecture 1 only). The Open Math Agents tree has no other file for 2508.00946. WebSearch (3 phrasings, incl. 'n = 21', '3^t-6', 'counterexample number of partitions') found nothing on the counting conjecture. The v3 (Jul 2026) text still states it. GitHub search was rate-limited; Zenodo was not searched (blocked).",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2505.07051",
+   "label": "Conjecture 2.4 (Main conjecture)",
+   "title": "Some Observations about the \"Generalized Abundancy Index\"",
+   "url": "https://arxiv.org/abs/2505.07051",
+   "statement": "Let sigma(n) be the sum of the divisors of n and d(M) = sum_{n=1}^{M} sigma(n)/n - zeta(2) M + (1/2) ln M. Then lim_{N->infinity} (1/N) sum_{M=1}^{N} d(M) = -mu, where mu = gamma/2 + ln(24 zeta(2))/4 - zeta(2)/2 = (gamma + ln(2 pi) - zeta(2))/2 ≈ 0.38507933 (gamma = Euler-Mascheroni constant). Paper's form: lim_{N->inf} (1/N) sum_{N'=1}^{N} ( sum_{n=1}^{N'} B(2,n)/n - zeta(2) N' + (1/2) ln N' ) = -mu, with B(2,n) = sigma(n).",
+   "known": "The paper supports it with numerics up to N = 10^6 and a heuristic. OUR CHECK: the Cesaro mean is -0.3850822 at N = 3*10^6 (target -0.3850793). It seems to follow from Bordelles-Daval (arXiv 2607.01956, Thm 1.1): with D(x) = sum_{n<=x} sigma(n) - x^2 zeta(2)/2, D(x) - x d(x) = (x/2)(ln 2pi + gamma - 1) + O(x^{3/10} ln x). Exact summation by parts gives sum_{M<=N} d(M) = (N+1)d(N) - D(N) + N zeta(2)/2 + (1/2)(ln N! - (N+1) ln N) up to lower-order terms. Then Stirling and d(N) = O(log^{2/3} N) give exactly -mu N + o(N). That paper does not cite 2505.07051.",
+   "why": "Likely a direct corollary of a theorem the author did not have (2607.01956 appeared later). An elementary proof is also plausible: sum_{M<=N} sum_{n<=M} sigma(n)/n = sum_{k} (1/k) sum_{M<=N} floor(M/k), with an explicit formula for sum_{M<=N} floor(M/k). Since only o(N) error is needed, Walfisz-type depth is avoided. For Lean, Mathlib has sigma, Stirling, eulerMascheroniConstant and riemannZeta 2 = pi^2/6. Expect a medium-length analytic formalization.",
+   "status_check": "prior.py --arxiv 2505.07051 plus 2 phrasings: nothing (GitHub mostly rate-limited). No Open Math Agents file for 2505.07051. WebSearch (2 phrasings) found only the paper itself and Bordelles-Daval 2607.01956. I read 2607.01956's statements; it does not mention this conjecture.",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2506.19443",
+   "label": "Conjecture 5.8 (second sentence: the count of split positroidal subdivisions)",
+   "title": "From dual canonical bases to positroidal subdivisions",
+   "url": "https://arxiv.org/abs/2506.19443",
+   "statement": "For k >= 2 (and n >= k+2), the number of split positroidal subdivisions of the hypersimplex Delta(k,n) = {x in [0,1]^n : sum x_i = k} is ((k-1)/2) n (n-k-1). Here a positroidal subdivision is a regular subdivision of Delta(k,n) into positroid polytopes (matroid polytopes of positroids, for the cyclic order 1<2<...<n), and a split is one with exactly two maximal cells. (The first half of Conjecture 5.8, which characterises the corresponding prime tableaux, is separate and not included.)",
+   "known": "Proved for k = 2 (count n(n-3)/2). Checked by Sagemath/polymake for Delta(3,7..9), Delta(4,8..11) and Delta(5,10..11). OUR CHECK: by Herrmann-Joswig (Splitting polytopes, 2008), the splits of Delta(k,n) are the hyperplanes sum_{i in A} x_i = mu with A ⊔ B = [n], 1 <= mu <= k-1, |A| >= mu+1, |B| >= k-mu+1. Counting those with A a cyclic interval (the pair (A,mu) and (B,k-mu) giving the same split) yields exactly ((k-1)/2) n(n-k-1) for all 2 <= k <= 6 and n <= k+8.",
+   "why": "The proof plan is: (1) the HJ classification of splits; (2) a split is positroidal iff A (equivalently B) is a cyclic interval. The 'if' part holds because cells cut out by cyclic-interval inequalities are positroid polytopes (Ardila-Rincon-Williams). The 'only if' part holds because a positroid polytope's facets are given by cyclic-interval inequalities (Lam-Postnikov / ARW). (3) Count. Steps (1) and (3) are routine. Step (2) needs care for small |A| or degenerate mu, where the hyperplane may coincide with one from a cyclic interval. Lean is very hard: subdivisions and positroids are not in Mathlib. Only the final count is easy to formalize.",
+   "status_check": "WebSearch (2 phrasings: the formula and 'split positroidal subdivisions count') found only the paper. Lukowski-Parisi-Williams' work on positroidal subdivisions was mentioned but does not state the count in the extracts I saw. prior.py was not run for this one: GitHub was rate-limited at the time and the Open Math Agents tree has no file for 2506.19443.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 9
+  }
+ ]
+}
