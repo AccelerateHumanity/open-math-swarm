@@ -51,6 +51,7 @@ for k in range(3):
                     M.Add(P(Xa,t,n-1)==1).OnlyEnforceIf(e); M.Add(P(Xa,t-1,n+1)==0).OnlyEnforceIf(e)
                 else:
                     M.Add(D[n,t]>=(Ga[n-1][t]-Ga[n][t])+(P(Xa,t,n)-P(Xa,t-1,n))).OnlyEnforceIf(e)
+                    M.Add(D[n,t]>=Xa[n][t]+Xa[n-1][t-1]).OnlyEnforceIf(e) # shared entry: the combined swap also lowers the corner
 S=cp_model.CpSolver(); S.parameters.max_time_in_seconds=T; S.parameters.num_workers=int(sys.argv[3]) if len(sys.argv)>3 else 2
 st=S.Solve(M); print(m,S.StatusName(st),round(S.WallTime(),1),flush=True)
 if st in (2,4):
