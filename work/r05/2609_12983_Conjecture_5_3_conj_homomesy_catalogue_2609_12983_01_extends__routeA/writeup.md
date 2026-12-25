@@ -134,8 +134,11 @@ These are checks, not part of the proof.
 ## What remains uncertain
 - For delta != 0 the proof relies on Theorem 1.1 of the source, a preprint; I read its proof but did not re-derive every step
   (it is confirmed by `verify_delta.py` in small cases). For delta = 0 the argument is self-contained.
-- Prior art: the GitHub searches of this run failed (rate limit), and Zenodo, Palomar and Semantic Scholar are blocked
-  here. Web searches showed no settlement; I saw only extracts of the results.
+- Prior art: GitHub search answered only partly (rate limits). It showed issue 22789 of the-omega-institute/trureturing, a
+  preregistration of this conjecture whose text claims no result; its three comments could not be opened, and a clone of the
+  repository of 2026-12-26 (local time of the commit) contains nothing on the conjecture. It also showed arxiv-2609.12983 of
+  Open Math Agents, which formalizes Theorem 1.1. Zenodo, Palomar and Semantic Scholar are blocked here. Web searches (extracts only)
+  showed no settlement.
 - Lean: `draft.lean` contains the statement and two `sorry`s.
 
 ## References

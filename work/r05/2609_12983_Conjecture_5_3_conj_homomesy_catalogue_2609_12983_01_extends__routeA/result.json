@@ -1,0 +1,19 @@
+{
+ "statement": "For any coprime integers 0<a<b and any (a,b)-rational alt Tamari lattice L=Tam_delta(nu), the down-degree statistic ddeg is homomesic for rowmotion on L with average (a-1)(b-1)/(a+b-1). (arXiv:2609.12983, Conjecture 5.3)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "TRUE (no counterexample exists). By Theorem 1.1 of the source (used as cited, not reproved) take delta=0: order ideals of the boxes above nu. (1) During Row (toggles, top to bottom) the boxes added are exactly the minimal elements of the complement, so the ddeg-sum over a Row-orbit is the number of additions along it. (2) Shifting the history of box (p,q) by q sweeps turns Row-histories into promotion histories (toggles by increasing p+q), with the same number of additions per orbit. (3) On words w=N w_1..w_N, N=a+b-1, promotion replaces by N the first E, at place t, that crosses the line through (0,1) parallel to the diagonal, deletes the first letter and appends E; it makes a-1-n(w) additions, n(w)=#N among w_1..w_{t-1}. (4) The noncrossing partition pi(w) of Z/N (homogeneous, Armstrong-Rhoades-Williams) has a blocks, each with exactly one N (its minimum); promotion rotates it by -1; t is the next element after 0 in its block, so n(w) is the number of blocks inside that gap. Over N promotions, sum n = sum over blocks B of (number of blocks in the cyclic gaps of B) = a(a-1), since each other block lies in exactly one gap of B. So there are N(a-1)-a(a-1)=(a-1)(b-1) additions per N steps, and the average is (a-1)(b-1)/(a+b-1). Rotation and noncrossing lemmas are proved in the write-up. Checked by computer: the conjecture for delta=0, 38 pairs with a<=8, a+b<=19; all lemmas of (3),(4) for a+b<=18; and the conjecture for every delta from the raw definitions, a<=5, b<=12, at most 60 paths. Prior art incomplete: GitHub search was rate limited, the 3 comments on trureturing issue 22789 (a preregistration without a result) could not be read, Zenodo/Palomar/Semantic Scholar are blocked.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r05/2609_12983_Conjecture_5_3_conj_homomesy_catalogue_2609_12983_01_extends__routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r05/2609_12983_Conjecture_5_3_conj_homomesy_catalogue_2609_12983_01_extends__routeA/writeup.md",
+ "next_step": "Lean: draft.lean compiles with the full statement and two sorries. First prove promotion_core (Steps 3-4 of the write-up), then Steps 1-2 for delta=0, then the transfer Theorem 1.1 for all delta (the longest part; Open Math Agents arxiv-2609.12983 formalizes it, check its fidelity and licence). Before publishing, retry the GitHub search and read the comments on trureturing issue 22789.",
+ "references": [
+  "arXiv:2609.12983 (Conjecture 5.3, Theorem 1.1; Sections 3-5 read)",
+  "arXiv:2208.10464 (Conjecture 5.16, cited through the source)",
+  "Armstrong, Rhoades, Williams, Rational associahedra and noncrossing partitions (cited through the source)",
+  "Striker, Williams, Promotion and rowmotion (background)",
+  "github.com/the-omega-institute/trureturing/issues/22789 (preregistration, no result in its text)"
+ ]
+}
