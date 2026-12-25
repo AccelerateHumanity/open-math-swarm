@@ -15,3 +15,8 @@
 - Eight agents run at once, which is the scheduler's cap in `cloud/swarm.js` (and the Workflow tool's cap per workflow).
   Memory is not the limit (about 1 GB in use of 15). The load average was 5 to 7 on 4 CPUs, from computations and Lean checks.
 - Zenodo, the Palomar registry and Semantic Scholar are blocked (403), so `prior.py` reports them as NOT SEARCHED.
+
+## Stopped early
+
+- The run was stopped at about 09:08 UTC, at the project owner's request relayed by another session, to save usage.
+  Problem files without a result were not completed for that reason.
