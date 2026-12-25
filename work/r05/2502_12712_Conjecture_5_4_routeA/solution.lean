@@ -221,21 +221,14 @@ lemma factorial_F3 : IsFactorial F3 := by
     exact decomp a
 
 lemma fg_F3 : Monoid.FG F3 := by
-  classical
-  refine ⟨⟨{mk3 1 0 0, mk3 0 1 0, mk3 0 0 1}, ?_⟩⟩
+  refine Monoid.fg_iff.2 ⟨{mk3 1 0 0, mk3 0 1 0, mk3 0 0 1}, ?_, Set.toFinite _⟩
   rw [eq_top_iff]
   intro u _
   rw [← decomp u]
   have hsub := Submonoid.subset_closure (M := F3)
-    (s := (({mk3 1 0 0, mk3 0 1 0, mk3 0 0 1} : Finset F3) : Set F3))
-  have hx : mk3 1 0 0 ∈ (({mk3 1 0 0, mk3 0 1 0, mk3 0 0 1} : Finset F3) : Set F3) := by
-    rw [Finset.mem_coe, Finset.mem_insert]; exact Or.inl rfl
-  have hy : mk3 0 1 0 ∈ (({mk3 1 0 0, mk3 0 1 0, mk3 0 0 1} : Finset F3) : Set F3) := by
-    rw [Finset.mem_coe, Finset.mem_insert, Finset.mem_insert]; exact Or.inr (Or.inl rfl)
-  have hl : mk3 0 0 1 ∈ (({mk3 1 0 0, mk3 0 1 0, mk3 0 0 1} : Finset F3) : Set F3) := by
-    rw [Finset.mem_coe, Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton]
-    exact Or.inr (Or.inr rfl)
-  exact mul_mem (mul_mem (pow_mem (hsub hx) _) (pow_mem (hsub hy) _)) (pow_mem (hsub hl) _)
+    (s := {mk3 1 0 0, mk3 0 1 0, mk3 0 0 1})
+  exact mul_mem (mul_mem (pow_mem (hsub (Or.inl rfl)) _) (pow_mem (hsub (Or.inr (Or.inl rfl))) _))
+    (pow_mem (hsub (Or.inr (Or.inr rfl))) _)
 
 lemma fg_red : Monoid.FG (Associates F3) := by
   have := fg_F3
