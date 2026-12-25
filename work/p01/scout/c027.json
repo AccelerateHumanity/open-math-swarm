@@ -1,0 +1,57 @@
+{
+ "read": "20 statements read; 7 papers opened (2609.05302, 2609.09366 App. J, 2609.20505, 2609.06822, 2609.28509, 2610.07214, 2609.37886). The GitHub search in prior.py was rate-limited (secondary limit) for almost all queries. Zenodo, Palomar and Semantic Scholar were not reachable. 2609.05302-01 was dropped as settled by arXiv 2609.11813 (seen as a web-search extract only).",
+ "candidates": [
+  {
+   "source_id": "2609.06822",
+   "label": "Conjecture A (catalogue 2609.06822-01)",
+   "title": "High dimensional Riemann--Roch spaces in linear spaces with small squares",
+   "url": "https://arxiv.org/abs/2609.06822",
+   "statement": "Let K be an algebraically closed field and F a non-trivial extension field of K. Let S be a finite-dimensional K-subspace of F containing a nonzero element s with F = K(s^{-1}S). Write S^2 = span_K{ab : a,b in S}, and suppose dim_K S^2 <= 3 dim_K S - 4. By the Couvreur-Zemor 3k-4 theorem, F is then a function field of one variable over K with full constant field K; let g be its genus. For a divisor G of F, L(G) = {f in F^x : (f)+G >= 0} union {0}. Conjecture: there is a divisor G of F with L(G) contained in S^2 and dim_K L(G) >= 2 dim_K S + g - 1.",
+   "known": "The paper (Tanisali-Wessel) proves it when S lies in L(D) with codimension b and 2b <= dim S + 2 (Theorem B). The general range is 0 <= b <= dim S - 3 - g. Earlier: gamma = 0, 1 were done by Bachoc-Couvreur-Zemor, and gamma = 2 for F = K(x) by Wessel. The case of monomial S in K(x) is exactly Freiman's integer theorem (|B+B| <= 3|B|-4 implies an interval of length 2|B|-1 in B+B).",
+   "why": "Our test (rr.py) covers genus 0 over F_p with p = 1000003. This is valid over the algebraic closure because all the conditions are linear. In K(x), any L(G) inside S^2, which lies in Poly_{<=2N}, has the form f*Poly_{<=m} with f a polynomial. So the conjecture becomes a linear kernel computation in the coefficients of f, with m = 2k-2. We tested 1057 subspaces S, with k = 9..13 and 2b > k+2, all outside Theorem B and all with small squares. Each S was cut out by Taylor-coefficient ('hole') conditions at 0, 1, 2, 5 and infinity. None violated the conjecture. First attack: extend the paper's weight / evaluation-form method to codimension b up to k-3 in genus 0, where everything is explicit polynomial linear algebra. In parallel, search more widely for counterexamples, using conditions of type f(P) = alpha f(Q) and derivative-type conditions, and genus 1.",
+   "status_check": "WebSearch for the title and for 'Freiman function field Riemann-Roch' found only the paper and its predecessors (2408.00183, 2405.10724, 1709.00087). GitHub search was rate-limited. The catalogue lists open-math-agents PRs 50367 (merged) and 219666 (open) named 'arxiv-2609.06822'. We could not open them, so their content (formalized statement or partial step) is unknown. No claimed solution was found.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2609.20505",
+   "label": "Conjecture 5.2 (catalogue 2609.20505-06; the weaker 5.1 is 2609.20505-05)",
+   "title": "Computational results on sums of a prime with squares or cubes",
+   "url": "https://arxiv.org/abs/2609.20505",
+   "statement": "Conjecture. There are no positive integers a, b, c, t such that t^3 + a^3 = (t-1)^3 + b^3 = (t-2)^3 + c^3. (Over Z without positivity there are the trivial solutions a=-t, b=-(t-1), c=-(t-2) and the nontrivial one (t,a,b,c) = (6,-3,4,5).)",
+   "known": "The authors ran a brute force over t < 10^4. They found a 1-parameter family (and a 2-parameter extension) solving the first equality, and the superelliptic curve c^3 = 54x^6-108x^5+126x^4-107x^3+60x^2-24x+8 coming from the 1-parameter family.",
+   "why": "Put u = t-1. Then the equations read c^3 - a^3 = 6u^2+2 and b^3 - a^3 = 3u^2+3u+1. For each m = c-a, the first is a Pell-type conic. Our exhaustive search (cubes3.cpp) over all (a,m) with c^3-a^3 <= 6T^2+2 found no positive solution for t <= 4*10^7. Almost every hit of the c-equation comes from the trivial family c = t, a = t-2, and that family forces b^3 = u^3+6u, which is impossible. Realistic plan: push the search to t ~ 10^9 along the Pell orbits for each m, and settle the curve from the 1-parameter family (integral points on the superelliptic curve, via Thue equations in Magma or PARI). A full proof needs control of rational curves on a surface, which is unlikely within a day. A counterexample is the only quick outcome, and it looks heuristically unlikely.",
+   "status_check": "WebSearch with the equations found only the paper. The catalogue lists open-math-agents PRs 230809 (problem proposal) and 345201 (merged 2026-12-23, 'three-equal-sums-of-cubes'), plus 345191 on the Applegate-Pratt sextic cube curve. We could not open them, because GitHub was rate-limited and not attached, so it is unknown whether they claim anything beyond a formal statement. Check them before working on this.",
+   "tractability": 1,
+   "interest": 3,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2609.09366",
+   "label": "Conjecture J.3 (catalogue 2609.09366-09)",
+   "title": "Regular Arithmetic Functions, Volume I. Theory, Applications, Examples",
+   "url": "https://arxiv.org/abs/2609.09366",
+   "statement": "Let G(n,k) = (1/2)(1 + gcd(n,k)/n) for 1 <= k <= n. Fix beta > 0 and define real a_k recursively by sum_{k=1}^n a_k G(n,k) = n^{-beta} for all n >= 1. Let A(n) = sum_{k<=n} a_k. Conjecture: (i) for 0 < beta < 1, A(n) ~ 2 n^{-beta}; (ii) for beta >= 1 and every eps > 0, A(n) = O_{beta,eps}(n^{-1+eps}).",
+   "known": "Proved in the paper: the identity A(n) + (1/n) sum_{d|n} phi(d) A_d(n/d) = 2n^{-beta}, where A_d(m) = sum_{l<=m} a_{dl}; a double Dirichlet series identity; and the fact that T p_gamma = (1/2)(n-1)^{-gamma} + O(n^{-1+eps}) for the operator T with A = p_beta + T A. Two sufficient conditions are known: A_d(m) << d^{-1+eps} m^eps for d >= 2, or a_n = O(n^{-1+eps}). The paper also gives numerics up to n = 4000.",
+   "why": "Our exact forward substitution (raf.cpp) to n = 2*10^5 gives n^beta A(n)/2 = 1.00037 at beta = 1/2. The sup of |a_n| n for n >= 100 is 0.60 at beta = 1/2 and about 0.3-0.4 at beta = 1 and 3/2. At beta = 3/2, nA(n) drifts down slowly (0.17 at 2*10^5), consistent with (ii). The sections A_2 and A_3 drift slowly, about -0.13 to -0.25. First attack: prove a_n = O(n^{-1+eps}) by induction, with a bootstrap on the multiplicatively graded section system (J.2). A naive contraction bound loses a factor tau(n)/eps per step, so some cancellation in gcd(n,k+1) - gcd(n,k) has to be used.",
+   "status_check": "WebSearch for the kernel and the title found only the monograph (single-author, 391 pages). GitHub was rate-limited. No other work was found.",
+   "tractability": 2,
+   "interest": 2,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.28509",
+   "label": "Conjecture 1.2 (catalogue 2609.28509-01)",
+   "title": "Rank-two Nahm sums, modularity obstructions, and the McKay--Thompson series T_{31A}",
+   "url": "https://arxiv.org/abs/2609.28509",
+   "statement": "Let F_{a,b}(q) = sum_{r,s>=0} q^{3r^2+31rs+93s^2+ar+bs} / ((q;q)_r (q^31;q^31)_s), G(q) = sum q^{n^2}/(q;q)_n, H(q) = sum q^{n^2+n}/(q;q)_n, and U(1,31) = H(q)G(q^31) - q^6 G(q)H(q^31). Conjecture: F_{0,0}(q) + q^2 F_{3,31}(q) - q^22 F_{16,93}(q) = U(1,31) as formal power series (equivalently F_{0,0}+q^2F_{5,31}+q^8F_{9,62}+q^9F_{11,62} = U(1,31); equivalently q^{-1}S_31^3 = T_{31A}).",
+   "known": "Verified to O(q^2001) in exact arithmetic in the paper. The target identity T_{31A} = q^{-1}U(1,31)^3 is proved there. The positive reformulation (Prop 5.2) and the radial leading amplitude are also proved. Modularity of the sum side is unknown, so a Sturm bound does not apply.",
+   "why": "The paper names the route: a summation transformation, finitization or recurrence certificate. First attack: sum over r with s fixed by a q-Gauss/Bailey-lemma style transformation, using the coupling q^{31rs} and the base change q -> q^31. Alternatively, find a finitization of both sides and prove it with creative telescoping (qZeil / HolonomicFunctions). This is hard but concrete.",
+   "status_check": "WebSearch found only the paper and related Wang-Wang / Mizuno work, with no proof. open-math-agents has merged step files arxiv-2609.28509.R1.H1 and R1.H2 and an open R1.H3.R1 (PRs 191366, 236392, 300424), so another agent is decomposing it. We could not open them (GitHub rate limit).",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 10
+  }
+ ]
+}

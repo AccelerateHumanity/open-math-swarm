@@ -32,6 +32,12 @@ double dist(VP V,int starts,int iters,array<P,N+1>*best=0){P c{};for(auto&v:V)fo
   if(b<B){B=b;if(best)*best=T;}}
  return B;}
 int main(int c,char**v){int m=atoi(v[1]);rg.seed(atoi(v[2]));double tl=atof(v[3]);mode=c>4?atoi(v[4]):0;
+ #ifdef CLIMB
+ {VP V(m);for(auto&p:V)for(auto&z:p)cin>>z;auto t1=time(0);double cur=dist(V,300,3000),h=.15;printf("start %.6f\n",cur);
+  while(time(0)-t1<tl&&h>1e-4){VP W=V;if(U()<.5){auto&p=W[rg()%m];for(auto&z:p)z+=h*G();}else for(auto&p:W)for(auto&z:p)z+=h*G()*.5;
+   double d=dist(W,8,500);if(d>cur)d=min(d,dist(W,60,1500));if(d>cur)d=min(d,dist(W,200,2500));if(d>cur){cur=d;V=W;h*=1.4;}else h*=.97;}
+  printf("end %.6f (recheck %.6f):",cur,dist(V,1500,6000));for(auto&p:V){printf(" (");for(auto z:p)printf("%.4f ",z);printf(")");}puts("");return 0;}
+ #endif
  #ifdef STDINV
  VP V(m);for(auto&p:V)for(auto&z:p)cin>>z;printf("%.6f\n",dist(V,400,4000));return 0;
  #endif

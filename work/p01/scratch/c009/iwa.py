@@ -1,6 +1,6 @@
 # arXiv 2609.25866 closing Conjecture (i),(ii): scan q satisfying (A1), |A(k1)|=2, compute A(k2) (GRH)
 import cypari2, sys, time
-pari=cypari2.Pari(); pari.allocatemem(2*10**9)
+pari=cypari2.Pari(); pari.default("nbthreads",1); pari.allocatemem(6*10**8)
 lo,hi=int(sys.argv[1]),int(sys.argv[2])
 def twopart(cyc):
     out=[]
