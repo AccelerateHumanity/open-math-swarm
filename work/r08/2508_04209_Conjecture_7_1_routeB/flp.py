@@ -7,7 +7,7 @@ from scipy.sparse import csr_matrix
 M=int(sys.argv[1]);TS=eval(sys.argv[2]);NG=int(sys.argv[3]) if len(sys.argv)>3 else 11
 ty=[(i/M,j/M) for i in range(M+1) for j in range(M+1-i) if i+j>0]
 nt=len(ty);q0=5+len(TS);NV=nt*q0+1
-B=200.
+B=float(sys.argv[4]) if len(sys.argv)>4 else 200.
 def rows():
     for a in range(nt):
         for b in range(a+1):

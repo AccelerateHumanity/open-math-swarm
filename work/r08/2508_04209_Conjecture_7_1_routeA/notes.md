@@ -19,3 +19,4 @@ Better pointwise candidate with exact sum: G=(al1 be+al be1)/2 + (th_ij/2)[(P_ij
 (The LP over x in cert4 is trivial by homogeneity: x->0. x only matters as proof help.)
 pt2.py: exact-sum family G=(phi_i p_j+phi_j p_i)/2-(phi_i+phi_j)P_ij+phi_ij^2+(B_i+B_j)phi_ij th_ij+(C_i+C_j)th_ij^2, C(1-th)<=1/2+phi(B-1/2).
 lpf.py: LP over arbitrary vertex functions x,a,b,A,B,C of (phi,theta) deciding if any pointwise certificate of this quadratic type exists.
+lpf: tiny violation .004 -> add PSD kernels (Gram: sum K_ij theta_ij >=0 etc.). sdp.py

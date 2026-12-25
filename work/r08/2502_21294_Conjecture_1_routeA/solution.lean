@@ -39,7 +39,9 @@ lemma SubQuot.mk_eq_zero {Z : Submodule F W} (B : Submodule F W) (z : Z) :
 lemma SubQuot.map_mk {Z B Z' B' : Submodule F W} (hZ : Z ≤ Z') (hB : B ≤ B') (z : Z) :
     SubQuot.map hZ hB (SubQuot.mk B z) = SubQuot.mk B' (Submodule.inclusion hZ z) := rfl
 
-lemma SubQuot.finrank_bot (Z : Submodule F W) : finrank F (SubQuot Z ⊥) = finrank F Z := by
+lemma SubQuot.finrank_eq (Z B : Submodule F W) (h : B = ⊥) :
+    finrank F (SubQuot Z B) = finrank F Z := by
+  subst h
   have : (⊥ : Submodule F W).submoduleOf Z = ⊥ := by simp [Submodule.submoduleOf]
   exact (Submodule.quotEquivOfEqBot _ this).finrank_eq
 end Subquotient
@@ -1320,21 +1322,31 @@ lemma betti_turan (n k : ℕ) :
     rcases le_total (k + 1) n with h | h
     · exact (tcol_image n (k + 1) (Nat.succ_pos k) h).le
     · exact Finset.card_image_le.trans (by simpa using h)
-  unfold betti Homology
-  rw [boundaries_Mp_bot _ _ _ h]
-  exact SubQuot.finrank_bot _
+  exact SubQuot.finrank_eq _ _ (boundaries_Mp_bot _ _ _ h)
 end Turan
 
 section Count
 variable {F : Type*} [Field F] {V : Type*} [Fintype V] [LinearOrder V]
 
+lemma coef_zero {M ι : Type*} [AddCommMonoid M] [Module F M] [Fintype ι] [DecidableEq ι]
+    {p : ι → Prop} (e : M ≃ₗ[F] ({i // p i} → F)) (c : ι → F) (q : ι → Prop) [DecidablePred q]
+    (h : ∑ i, c i • e.symm (fun i' => if i'.1 = i ∧ q i then 1 else 0) = 0)
+    (i0 : ι) (hp : p i0) (hq : q i0) : c i0 = 0 := by
+  have h4 := congrFun (congrArg e h) ⟨i0, hp⟩
+  rw [map_sum, map_zero, Finset.sum_apply, Finset.sum_eq_single i0] at h4
+  · simpa [hq] using h4
+  · intro i _ hi
+    simp [hi.symm]
+  · intro h; exact absurd (Finset.mem_univ _) h
+
+set_option maxHeartbeats 1000000 in
 theorem card_le_gn (m k : ℕ) (K : ℕ → Set (Finset V)) (hD : ∀ t, Down (K t)) (hK : Monotone K)
     (B : Barcode F (fun t : Fin m => Homology F (K t) k)
       (fun s t h => homologyMap F (hK h) k)) : Fintype.card B.ι ≤ gn F m K (k + 1) := by
   classical
   let X : B.ι → ∀ t : Fin m, Homology F (K t) k := fun i t =>
     (B.iso t).symm fun i' => if i'.1 = i ∧ B.death i = t.1 + 1 then 1 else 0
-  have hrep : ∀ i t, ∃ z : cycles F (K t) (k + 1),
+  have hrep : ∀ (i : B.ι) (t : Fin m), ∃ z : cycles F (K t) (k + 1),
       SubQuot.mk (boundaries F (K t) (k + 1)) z = X i t :=
     fun i t => SubQuot.mk_surj _ _
   choose z hz using hrep
@@ -1342,7 +1354,8 @@ theorem card_le_gn (m k : ℕ) (K : ℕ → Set (Finset V)) (hD : ∀ t, Down (K
   have hmem : ∀ i, y i ∈ ZT F m K (k + 1) ⊓ (BT F m K (k + 1)).comap (shift F m _) := by
     intro i
     refine ⟨mem_ZT.mpr fun t => (z i t).2, ?_⟩
-    rw [Submodule.mem_comap, mem_BT]
+    show shift F m _ (y i) ∈ BT F m K (k + 1)
+    rw [mem_BT]
     intro t
     by_cases ht : t.1 = 0
     · simp [shift, ht]
@@ -1382,21 +1395,214 @@ theorem card_le_gn (m k : ℕ) (K : ℕ → Set (Finset V)) (hD : ∀ t, Down (K
       have e : ((∑ i, c i • z i t : cycles F (K t) (k + 1)) : Finset V →₀ F) = (∑ i, c i • y i) t := by
         rw [Finset.sum_apply, Submodule.coe_sum]; rfl
       rw [e]; exact h2
-    have h4 := congrFun (congrArg (B.iso t) h3) ⟨i0, by simp only [t]; omega, by simp only [t]; omega⟩
-    rw [map_sum, map_zero, Finset.sum_apply, Finset.sum_eq_single i0] at h4
-    · simp only [X, map_smul, LinearEquiv.apply_symm_apply, Pi.smul_apply, Pi.zero_apply] at h4
-      rw [ite_eq_left ⟨rfl, by simp only [t]; omega⟩] at h4
-      simpa using h4
-    · intro i _ hi
-      simp only [X, map_smul, LinearEquiv.apply_symm_apply, Pi.smul_apply]
-      rw [ite_eq_right (fun h => hi h.1.symm), smul_zero]
-    · intro h; exact absurd (Finset.mem_univ _) h
+    exact coef_zero (B.iso t) c (fun i => B.death i = t.1 + 1) h3 i0
+      (by simp only [t]; omega) (by simp only [t]; omega)
   have hli2 : LinearIndependent F fun i =>
       (⟨(BT F m K (k + 1)).mkQ (y i), Submodule.mem_map_of_mem (hmem i)⟩ :
         ↥((ZT F m K (k + 1) ⊓ (BT F m K (k + 1)).comap (shift F m _)).map (BT F m K (k + 1)).mkQ)) :=
     LinearIndependent.of_comp (Submodule.subtype _) hli
   exact hli2.fintype_card_le_finrank
 end Count
+
+section Existence
+/-! Barcodes exist, so the statement above is not vacuous (this section is not used in the proof). -/
+universe u
+variable {F : Type*} [Field F]
+
+theorem exists_barcode {m : ℕ} (D : ℕ) : ∀ (M : Fin m → Type u) [∀ t, AddCommGroup (M t)]
+    [∀ t, Module F (M t)] [∀ t, FiniteDimensional F (M t)]
+    (φ : ∀ s t : Fin m, s ≤ t → (M s →ₗ[F] M t))
+    (_ : ∀ t x, φ t t le_rfl x = x)
+    (_ : ∀ r s t (h : r ≤ s) (h' : s ≤ t) x, φ s t h' (φ r s h x) = φ r t (h.trans h') x),
+    ∑ t, finrank F (M t) = D → Nonempty (Barcode F M φ) := by
+  classical
+  induction D using Nat.strong_induction_on with
+  | _ D ih =>
+  intro M _ _ _ φ hid hcomp hD
+  by_cases h0 : ∀ t, finrank F (M t) = 0
+  · have hs : ∀ t, Subsingleton (M t) := fun t => Module.finrank_zero_iff.mp (h0 t)
+    exact ⟨{ ι := Empty
+             birth := fun i => i.elim
+             death := fun i => i.elim
+             birth_lt_death := fun i => i.elim
+             death_le := fun i => i.elim
+             iso := fun t => LinearEquiv.ofBijective (0 : M t →ₗ[F] _)
+               ⟨fun a b _ => Subsingleton.elim a b, fun g => ⟨0, funext fun i => i.1.elim⟩⟩
+             compat := fun _ _ _ _ i => i.1.elim }⟩
+  push Not at h0
+  -- the first nonzero space
+  obtain ⟨t0, ht0, hmin⟩ : ∃ t0, finrank F (M t0) ≠ 0 ∧ ∀ t < t0, finrank F (M t) = 0 := by
+    have hne : (Finset.univ.filter fun t => finrank F (M t) ≠ 0).Nonempty :=
+      h0.imp fun t ht => Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩
+    refine ⟨Finset.min' _ hne, (Finset.mem_filter.mp (Finset.min'_mem _ hne)).2, fun t ht => ?_⟩
+    by_contra hcon
+    exact absurd (Finset.min'_le _ t (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcon⟩)) (not_le.mpr ht)
+  have hsub : ∀ t < t0, ∀ y : M t, y = 0 := fun t ht y =>
+    (Module.finrank_zero_iff.mp (hmin t ht)).elim y 0
+  obtain ⟨x, hx⟩ : ∃ x : M t0, x ≠ 0 := by
+    by_contra hcon; push Not at hcon
+    exact ht0 (Module.finrank_zero_iff.mpr ⟨fun a b => (hcon a).trans (hcon b).symm⟩)
+  let X : ∀ t, M t := fun t => if h : t0 ≤ t then φ t0 t h x else 0
+  have hXφ : ∀ s t (h : s ≤ t), t0 ≤ s → φ s t h (X s) = X t := by
+    intro s t h hs
+    simp only [X, hs, hs.trans h, dite_true]; exact hcomp _ _ _ _ _ _
+  -- the last index at which `x` survives
+  obtain ⟨e, he0, hXe, hmax⟩ : ∃ e, t0 ≤ e ∧ X e ≠ 0 ∧ ∀ t, e < t → X t = 0 := by
+    have hne : (Finset.univ.filter fun t => X t ≠ 0).Nonempty :=
+      ⟨t0, Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simp only [X, le_rfl, dite_true, hid]; exact hx⟩⟩
+    have h1 := (Finset.mem_filter.mp (Finset.max'_mem _ hne)).2
+    refine ⟨Finset.max' _ hne, ?_, h1, fun t ht => ?_⟩
+    · by_contra hcon; exact h1 (by simp only [X, hcon, dite_false])
+    · by_contra hcon
+      exact absurd (Finset.le_max' _ t (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hcon⟩)) (not_le.mpr ht)
+  obtain ⟨l, hl⟩ : ∃ l : M e →ₗ[F] F, l (X e) = 1 := by
+    obtain ⟨f, hf⟩ : ∃ f : Module.Dual F (M e), f (X e) ≠ 0 := by
+      by_contra hcon; push Not at hcon
+      exact hXe ((Module.forall_dual_apply_eq_zero_iff F _).mp hcon)
+    exact ⟨(f (X e))⁻¹ • f, by simp [hf]⟩
+  let L : ∀ t, M t →ₗ[F] F := fun t => if h : t ≤ e then l ∘ₗ φ t e h else 0
+  have hLφ : ∀ s t (h : s ≤ t), t ≤ e → ∀ y, L t (φ s t h y) = L s y := by
+    intro s t h ht y
+    simp only [L, ht, h.trans ht, dite_true, LinearMap.comp_apply, hcomp]
+  have hLgt : ∀ t, e < t → ∀ y, L t y = 0 := by
+    intro t ht y; simp only [L, not_le.mpr ht, dite_false, LinearMap.zero_apply]
+  have hLX : ∀ t, t0 ≤ t → t ≤ e → L t (X t) = 1 := by
+    intro t h1 h2
+    simp only [L, h2, dite_true, LinearMap.comp_apply]; rw [hXφ t e h2 h1, hl]
+  let N : ∀ t, Submodule F (M t) := fun t => LinearMap.ker (L t)
+  have hNφ : ∀ s t (h : s ≤ t), ∀ y ∈ N s, φ s t h y ∈ N t := by
+    intro s t h y hy
+    show L t _ = 0
+    rcases le_or_gt t e with ht | ht
+    · rw [hLφ s t h ht]; exact hy
+    · exact hLgt t ht _
+  have hp : ∀ t y, y - L t y • X t ∈ N t := by
+    intro t y
+    show L t _ = 0
+    rcases le_or_gt t e with ht | ht
+    · rcases le_or_gt t0 t with h | h
+      · rw [map_sub, map_smul, hLX t h ht]; simp
+      · rw [hsub t h y]; simp
+    · exact hLgt t ht _
+  let p : ∀ t, M t →ₗ[F] N t := fun t =>
+    LinearMap.codRestrict (N t) (LinearMap.id - (L t).smulRight (X t)) (hp t)
+  have hpv : ∀ t y, ((p t y : N t) : M t) = y - L t y • X t := fun t y => rfl
+  have hpN : ∀ t (y : N t), p t y = y := by
+    intro t y; apply Subtype.ext
+    have : L t y = 0 := y.2
+    rw [hpv, this, zero_smul, sub_zero]
+  -- the induction hypothesis for the complement
+  obtain ⟨B⟩ := ih (∑ t, finrank F (N t)) (by
+      rw [← hD]
+      refine Finset.sum_lt_sum (fun t _ => Submodule.finrank_le _) ⟨e, Finset.mem_univ _, ?_⟩
+      refine Submodule.finrank_lt (fun h => ?_)
+      have h1 : X e ∈ N e := h ▸ Submodule.mem_top
+      have h2 : L e (X e) = 0 := h1
+      rw [hLX e he0 le_rfl] at h2; exact one_ne_zero h2)
+    (fun t => N t) (fun s t h => (φ s t h).restrict (hNφ s t h))
+    (fun t y => Subtype.ext (hid t y)) (fun r s t h h' y => Subtype.ext (hcomp r s t h h' y)) rfl
+  let bi : Option B.ι → ℕ := fun i => i.elim t0.1 B.birth
+  let de : Option B.ι → ℕ := fun i => i.elim (e.1 + 1) B.death
+  let I : ∀ t : Fin m, M t →ₗ[F] ({i // bi i ≤ t.1 ∧ t.1 < de i} → F) := fun t =>
+    { toFun := fun y i => match i with
+        | ⟨none, _⟩ => L t y
+        | ⟨some i, h⟩ => B.iso t (p t y) ⟨i, h⟩
+      map_add' := by
+        intro a b; funext i
+        rcases i with ⟨_ | i, h⟩ <;> simp
+      map_smul' := by
+        intro a b; funext i
+        rcases i with ⟨_ | i, h⟩ <;> simp }
+  have hInone : ∀ t y h, I t y ⟨none, h⟩ = L t y := fun _ _ _ => rfl
+  have hIsome : ∀ t y i h, I t y ⟨some i, h⟩ = B.iso t (p t y) ⟨i, h⟩ := fun _ _ _ _ => rfl
+  have hbij : ∀ t, Function.Bijective (I t) := by
+    intro t
+    constructor
+    · refine (injective_iff_map_eq_zero _).mpr fun y hy => ?_
+      have h1 : p t y = 0 := by
+        apply (B.iso t).injective; rw [map_zero]; funext i
+        exact congrFun hy ⟨some i.1, i.2⟩
+      have h2 : L t y = 0 := by
+        by_cases h : t0 ≤ t ∧ t ≤ e
+        · have := congrFun hy ⟨none, Fin.le_def.mp h.1, Nat.lt_succ_of_le (Fin.le_def.mp h.2)⟩
+          rwa [hInone] at this
+        · rcases le_or_gt t e with ht | ht
+          · rw [hsub t (not_le.mp fun h' => h ⟨h', ht⟩) y, map_zero]
+          · exact hLgt t ht y
+      have h3 := hpv t y
+      rw [h1, h2, zero_smul, sub_zero] at h3
+      exact h3.symm
+    · intro g
+      set y0 : N t := (B.iso t).symm (fun i => g ⟨some i.1, i.2⟩) with hy0
+      have hy0L : L t y0 = 0 := y0.2
+      have hB : ∀ i, B.iso t y0 i = g ⟨some i.1, i.2⟩ := by
+        intro i; rw [hy0, LinearEquiv.apply_symm_apply]
+      by_cases h : t0 ≤ t ∧ t ≤ e
+      · set c := g ⟨none, Fin.le_def.mp h.1, Nat.lt_succ_of_le (Fin.le_def.mp h.2)⟩ with hc
+        have hL : L t (y0 + c • X t) = c := by
+          rw [map_add, map_smul, hy0L, hLX t h.1 h.2]; simp
+        have hpy : p t (y0 + c • X t) = y0 := by
+          apply Subtype.ext; rw [hpv, hL]; abel
+        refine ⟨y0 + c • X t, funext fun i => ?_⟩
+        rcases i with ⟨_ | i, hi⟩
+        · rw [hInone, hL]
+        · rw [hIsome, hpy, hB]
+      · refine ⟨y0, funext fun i => ?_⟩
+        rcases i with ⟨_ | i, hi⟩
+        · exact absurd ⟨Fin.le_def.mpr hi.1, Fin.le_def.mpr (Nat.le_of_lt_succ hi.2)⟩ h
+        · rw [hIsome, hpN, hB]
+  refine ⟨{ ι := Option B.ι
+            birth := bi
+            death := de
+            birth_lt_death := ?_
+            death_le := ?_
+            iso := fun t => LinearEquiv.ofBijective (I t) (hbij t)
+            compat := ?_ }⟩
+  · rintro (_ | i)
+    · exact Nat.lt_succ_of_le (Fin.le_def.mp he0)
+    · exact B.birth_lt_death i
+  · rintro (_ | i)
+    · exact e.2
+    · exact B.death_le i
+  · intro s t h y i
+    simp only [LinearEquiv.ofBijective_apply]
+    rcases i with ⟨_ | i, hi⟩
+    · have ht : t ≤ e := Fin.le_def.mpr (Nat.le_of_lt_succ hi.2)
+      rw [hInone, hLφ s t h ht]
+      split_ifs with hs
+      · rfl
+      · rw [hsub s (not_le.mp fun h' => hs (Fin.le_def.mp h')) y, map_zero]
+    · have key : p t (φ s t h y) = (φ s t h).restrict (hNφ s t h) (p s y) := by
+        apply Subtype.ext
+        rw [hpv, LinearMap.restrict_coe_apply, hpv, map_sub, map_smul]
+        congr 1
+        rcases le_or_gt t0 s with hs | hs
+        · rw [hXφ s t h hs]
+          rcases le_or_gt t e with ht | ht
+          · rw [hLφ s t h ht]
+          · rw [hmax t ht, smul_zero, smul_zero]
+        · rw [hsub s hs y]; simp
+      rw [hIsome, key]
+      exact B.compat s t h (p s y) ⟨i, hi⟩
+
+lemma exists_barcode_subQuot {W : Type u} [AddCommGroup W] [Module F W] [FiniteDimensional F W]
+    {m : ℕ} (Z B : Fin m → Submodule F W) (hZ : ∀ s t, s ≤ t → Z s ≤ Z t)
+    (hB : ∀ s t, s ≤ t → B s ≤ B t) :
+    Nonempty (Barcode F (fun t => SubQuot (Z t) (B t))
+      (fun s t h => SubQuot.map (hZ s t h) (hB s t h))) := by
+  refine exists_barcode _ (fun t => SubQuot (Z t) (B t)) _ ?_ ?_ rfl
+  · intro t x; obtain ⟨z, rfl⟩ := SubQuot.mk_surj _ x; rfl
+  · intro r s t h h' x; obtain ⟨z, rfl⟩ := SubQuot.mk_surj _ x; rfl
+
+/-- Every filtration of graphs has a barcode in every degree. -/
+theorem barcode_nonempty (F : Type) [Field F] (n k m : ℕ)
+    (G : Fin m → (⊤ : SimpleGraph (Fin n)).Subgraph) (hG : Monotone G) :
+    Nonempty (Barcode F (fun t => Homology F (flag (G t)) k)
+      (fun s t h => homologyMap F (flag_mono (hG h)) k)) :=
+  exists_barcode_subQuot (fun t => cycles F (flag (G t)) (k + 1))
+    (fun t => boundaries F (flag (G t)) (k + 1))
+    (fun _ _ h => cycles_mono (flag_mono (hG h)) _) (fun _ _ h => boundaries_mono (flag_mono (hG h)) _)
+end Existence
 
 theorem solution : Statement := by
   intro F _ n k m G hG B
