@@ -1,0 +1,8 @@
+{"statement": "arXiv:2603.29973 Conjecture 3.3 eq (3.5) as printed: sum_{k>=0} binom(2k,k)^2 binom(3k,k)/(-8640)^k ((9k+1)(H_{2k}-2H_k) - (27k+13)/(6k+3)) = 48 log 3/(sqrt(15) pi).",
+ "verdict": "claimed_disproof", "confidence": 0.97, "complete_argument": true,
+ "summary": "False as printed: the first term is -13/3 and |t_k| <= 7(8/135)^k for k>=1, so all partial sums are <= -23/6, while the right side is positive. The printed sum is -4.3204, the right side is 4.3340. With + (27k+13)/(6k+3) the identity holds to 90 digits (a sign misprint; the corrected form is not proved here). Lean disproof accepted.",
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2603_29973_Conjecture_3_3_eq_3_5_catalogue_2603_29973_16_identity_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2603_29973_Conjecture_3_3_eq_3_5_catalogue_2603_29973_16_identity_1/writeup.md",
+ "references": ["Z.-W. Sun, Various conjectural series identities, arXiv:2603.29973v3, Conjecture 3.3", "Z.-W. Sun, Y. Zhou, arXiv:2602.12091"],
+ "next_step": "Prove the corrected identity with + (27k+13)/(6k+3) (e.g. by modular methods), and report the misprint to the author."}

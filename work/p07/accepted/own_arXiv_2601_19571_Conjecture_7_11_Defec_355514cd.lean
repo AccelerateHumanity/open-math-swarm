@@ -3,17 +3,27 @@ import Mathlib
 namespace Swarm
 open Matrix Polynomial
 
+/-!
+A finite digraph (loops and multiple arcs allowed) is encoded, up to isomorphism, by its
+adjacency matrix `A : Matrix V V ℕ`, where `A v w` is the number of arcs `v → w`.
+(Lei–Müller use the transpose convention; transposition changes neither the characteristic
+polynomial nor the dimension of the `1`-eigenspace, so `a`, `b` and `δ` are unaffected.)
+-/
+
 /-- Strong connectivity of the digraph with adjacency matrix `A` (`A v w` = number of arcs
 `v → w`): for every ordered pair of vertices `(v, w)` there is a directed path of positive
 length from `v` to `w`. -/
 def StronglyConnected {V : Type*} (A : Matrix V V ℕ) : Prop :=
   ∀ v w : V, Relation.TransGen (fun x y => 0 < A x y) v w
 
-/-- `a(X)`: algebraic multiplicity of the eigenvalue `1` of the adjacency matrix. -/
+/-- `a(X)`: algebraic multiplicity of the eigenvalue `1` of the adjacency matrix
+(= `-ord_{u=1} Z_X(u)` with `Z_X(u) = det(I - u A_X)⁻¹`), i.e. the multiplicity of `1` as a root
+of the characteristic polynomial over `ℚ`. -/
 noncomputable def algMult {V : Type*} [Fintype V] [DecidableEq V] (A : Matrix V V ℕ) : ℕ :=
   (A.map (Nat.cast : ℕ → ℚ)).charpoly.rootMultiplicity 1
 
-/-- `b(X)`: geometric multiplicity of the eigenvalue `1` of the adjacency matrix. -/
+/-- `b(X)`: geometric multiplicity of the eigenvalue `1` of the adjacency matrix, i.e.
+`dim_ℚ ker(A_X - 1)`, which equals `rank_ℤ coker(I - A_X)` (the rank of the Bowen–Franks group). -/
 noncomputable def geomMult {V : Type*} [Fintype V] [DecidableEq V] (A : Matrix V V ℕ) : ℕ :=
   Module.finrank ℚ (Module.End.eigenspace (Matrix.toLin' (A.map (Nat.cast : ℕ → ℚ))) 1)
 
@@ -21,18 +31,26 @@ noncomputable def geomMult {V : Type*} [Fintype V] [DecidableEq V] (A : Matrix V
 noncomputable def defect {V : Type*} [Fintype V] [DecidableEq V] (A : Matrix V V ℕ) : ℤ :=
   (algMult A : ℤ) - (geomMult A : ℤ)
 
-/-- Adjacency matrix of layer `m` of the constant `ℤ_p`-tower of `X` with voltage `τ`. -/
+/-- Adjacency matrix of layer `X_m` of the constant `ℤ_p`-tower of `X` with voltage `τ`:
+the derived digraph with vertex set `V × ℤ/p^m` and one arc `(v, g) → (w, g + τ)` for each
+arc `v → w` of `X` (here `τ` is reduced mod `p^m`). -/
 noncomputable def constLayer (p : ℕ) [Fact p.Prime] {V : Type*} (A : Matrix V V ℕ) (τ : ℤ_[p]) (m : ℕ) :
     Matrix (V × ZMod (p ^ m)) (V × ZMod (p ^ m)) ℕ :=
   fun x y => if y.2 = x.2 + PadicInt.toZModPow m τ then A x.1 y.1 else 0
 
+/-- Defect Conjecture (Lei–Müller, arXiv:2601.19571, Conjecture 7.11; restated in
+Kundu–Müller–Newton–Stewart–Wang, arXiv:2609.16702): let `(X_m)_m` be a constant `ℤ_p`-tower
+(voltage assignment sending every arc to one fixed `τ ∈ ℤ_p^×`) of strongly connected digraphs.
+Then `δ(X_m) = δ(X)` for all `m`, where `δ = a - b`. -/
 def Statement : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (r : ℕ) (A : Matrix (Fin r) (Fin r) ℕ) (τ : ℤ_[p]),
     IsUnit τ → (∀ m : ℕ, StronglyConnected (constLayer p A τ m)) →
     ∀ m : ℕ, defect (constLayer p A τ m) = defect A
 
+/-- The counterexample digraph on 4 vertices (simple, no loops). -/
 def A0 : Matrix (Fin 4) (Fin 4) ℕ := !![0,0,0,1; 0,0,0,1; 1,1,0,1; 1,1,1,0]
 
+/-- Action of a layer's adjacency matrix on a vector. -/
 lemma mulVec_layer (p : ℕ) [Fact p.Prime] {V : Type*} [Fintype V] (A : Matrix V V ℕ)
     (τ : ℤ_[p]) (m : ℕ) (x : V × ZMod (p ^ m) → ℚ) (v : V) (g : ZMod (p ^ m)) :
     ((constLayer p A τ m).map (Nat.cast : ℕ → ℚ) *ᵥ x) (v, g) =

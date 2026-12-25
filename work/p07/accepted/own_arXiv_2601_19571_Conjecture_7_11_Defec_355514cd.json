@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2601.19571, Conjecture 7.11 (Defect Conjecture; also arXiv:2609.16702)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd (7.7s)\nwarning: Swarm/Cown_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd.lean:166:4: Unused tactic linter: `norm_num at a b` does not change the goal.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd:irArts\nwarning: Swarm/Cown_arXiv_2601_19571_Conjecture_7_11_Defec_355514cd.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (p : Nat) [inst : Fact (Nat.Prime p)] (r : Nat) (A : Matrix (Fin r) (Fin r) Nat) (τ : PadicInt p),\\n  IsUnit τ →\\n    (∀ (m : Nat), Swarm.StronglyConnected (Swarm.constLayer p A τ m)) →\\n      ∀ (m : Nat), Eq (Swarm.defect (Swarm.constLayer p A τ m)) (Swarm.defect A)\",\"Swarm.StronglyConnected : {V : Type u_1} → Matrix V V Nat → Prop := fun {V} A => ∀ (v w : V), Relation.TransGen (fun x y => instLTNat.lt 0 (A x y)) v w\",\"Swarm.constLayer : (p : Nat) →\\n  [inst : Fact (Nat.Prime p)] →\\n    {V : Type u_1} →\\n      Matrix V V Nat →\\n        PadicInt p → (m : Nat) → Matrix (Prod V (ZMod (instHPow.hPow p m))) (Prod V (ZMod (instHPow.hPow p m))) Nat := fun p [Fact (Nat.Prime p)] {V} A τ m x y =>\\n  ite (Eq y.snd (instHAdd.hAdd x.snd (RingHom.instFunLike.coe (PadicInt.toZModPow m) τ))) (A x.fst y.fst) 0\",\"Swarm.defect : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Int := fun {V} [Fintype V] [DecidableEq V] A => instHSub.hSub (Swarm.algMult A).cast (Swarm.geomMult A).cast\",\"Swarm.algMult : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Nat := fun {V} [Fintype V] [DecidableEq V] A => Polynomial.rootMultiplicity 1 (A.map Nat.cast).charpoly\",\"Swarm.geomMult : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Nat := fun {V} [Fintype V] [DecidableEq V] A =>\\n  Module.finrank Rat\\n    (Subtype fun x =>\\n      SetLike.instMembership.mem (Module.End.eigenspace (EquivLike.toFunLike.coe Matrix.toLin' (A.map Nat.cast)) 1) x)\",\"Swarm.geomMult._proof_1 : RingHomInvPair (RingHom.id Rat) (RingHom.id Rat) := (no value)\",\"Swarm.geomMult._proof_2 : ∀ {V : Type u_1}, SMulCommClass Rat Rat (V → Rat) := (no value)\",\"Swarm.Statement._proof_1 : ∀ (p : Nat) [Fact (Nat.Prime p)] (m : Nat), NeZero (instHPow.hPow p m) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (p : Nat) [inst : Fact (Nat.Prime p)] (r : Nat) (A : Matrix (Fin r) (Fin r) Nat) (τ : PadicInt p),\n  IsUnit τ →\n    (∀ (m : Nat), Swarm.StronglyConnected (Swarm.constLayer p A τ m)) →\n      ∀ (m : Nat), Eq (Swarm.defect (Swarm.constLayer p A τ m)) (Swarm.defect A)",
+   "Swarm.StronglyConnected : {V : Type u_1} → Matrix V V Nat → Prop := fun {V} A => ∀ (v w : V), Relation.TransGen (fun x y => instLTNat.lt 0 (A x y)) v w",
+   "Swarm.constLayer : (p : Nat) →\n  [inst : Fact (Nat.Prime p)] →\n    {V : Type u_1} →\n      Matrix V V Nat →\n        PadicInt p → (m : Nat) → Matrix (Prod V (ZMod (instHPow.hPow p m))) (Prod V (ZMod (instHPow.hPow p m))) Nat := fun p [Fact (Nat.Prime p)] {V} A τ m x y =>\n  ite (Eq y.snd (instHAdd.hAdd x.snd (RingHom.instFunLike.coe (PadicInt.toZModPow m) τ))) (A x.fst y.fst) 0",
+   "Swarm.defect : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Int := fun {V} [Fintype V] [DecidableEq V] A => instHSub.hSub (Swarm.algMult A).cast (Swarm.geomMult A).cast",
+   "Swarm.algMult : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Nat := fun {V} [Fintype V] [DecidableEq V] A => Polynomial.rootMultiplicity 1 (A.map Nat.cast).charpoly",
+   "Swarm.geomMult : {V : Type u_1} → [Fintype V] → [DecidableEq V] → Matrix V V Nat → Nat := fun {V} [Fintype V] [DecidableEq V] A =>\n  Module.finrank Rat\n    (Subtype fun x =>\n      SetLike.instMembership.mem (Module.End.eigenspace (EquivLike.toFunLike.coe Matrix.toLin' (A.map Nat.cast)) 1) x)",
+   "Swarm.geomMult._proof_1 : RingHomInvPair (RingHom.id Rat) (RingHom.id Rat) := (no value)",
+   "Swarm.geomMult._proof_2 : ∀ {V : Type u_1}, SMulCommClass Rat Rat (V → Rat) := (no value)",
+   "Swarm.Statement._proof_1 : ∀ (p : Nat) [Fact (Nat.Prime p)] (m : Nat), NeZero (instHPow.hPow p m) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

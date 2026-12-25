@@ -17,3 +17,5 @@
   this session's copy of `cloud/prior.py`: no GraphQL attempt; each query waits for free quota, at most three minutes per
   call, then says NOT SEARCHED; every single answer is kept, so a repeated call goes on where the last one stopped.
   Lookups missed by the agents are repeated at the end for the results that matter.
+- `cloud/prior.py` also saves the full text of each matching issue or pull request now, because single issues of other
+  repositories cannot be opened here; one of them held an earlier refutation of a conjecture settled in this session.

@@ -1,0 +1,16 @@
+{
+ "statement": "Open Problem 3.11: can Theorem 3.9 be proved in ZF? Theorem 3.9: X Archimedean Riesz space in which every nonzero band contains a nonzero projection band, Y (Archimedean) Riesz space; then every order continuous orthogonally additive T: X->Y is order bounded.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Yes; the ZF proof does not need the band hypothesis, so it also answers Open Problem 3.10 affirmatively. (1) For a,d>=0 the net a^(nd)+u, indexed by n in N and all u in [0,a] with u^d=0, increases to a (Archimedean property). (2) With p=(x-y)+, q=(y-x)+, d=p+q, the four nets for x, y, xvy, x^y have the same index set and split into disjoint pieces under np, nq and u, so orthogonal additivity and order continuity give T(xvy)+T(x^y)=T(x)+T(y) for x,y>=0. (3) T is bounded on {|x-c|<=e/(n+1)} for some n, using the net of all pairs (n,x). (4) Let S={s in [0,1]: T([0,se]) order bounded}, sigma=sup S; by (3) at sigma*e and T(x)=T(xvse)+T(x^se)-T(se), 1 is in S. Then use x=x+ + (-x-). All nets are explicit with full index sets, only finitely many existential instantiations are made, and all lattice identities are derived from the axioms, so neither AC nor DC is used. The Lean proof certifies Theorem 3.9 (and the version without the band hypothesis), not the ZF claim: Mathlib uses choice, so that claim rests on the inspection of the written proof. Prior-art search incomplete: Zenodo, Semantic Scholar and the Palomar registry were blocked, GitHub search was partly rate limited.",
+ "references": [
+  "arXiv:2610.17846v1 (A. Uyar), Theorem 3.9, Open Problems 3.10 and 3.11"
+ ],
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_17846_Open_Problem_3_11_74956f48",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_17846_Open_Problem_3_11_catalogue_2610_17846_03/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_17846_Open_Problem_3_11_catalogue_2610_17846_03/writeup.md",
+ "next_step": "Reconcile with the separate work on Open Problem 3.10, which the same proof settles (Swarm.general in solution.lean). Repeat the rate-limited GitHub search before publishing."
+}

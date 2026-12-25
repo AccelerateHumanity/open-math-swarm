@@ -127,7 +127,8 @@ fixed element. Every order bounded set lies in some [-e,e]. ∎
 
 ## 6. Lean
 
-`solution.lean` (`draft.lean` until accepted) contains a formal proof, in Lean 4 with Mathlib, of
+`solution.lean` (accepted by the project's checker, id
+`own_arXiv_2610_17846_Open_Problem_3_11_74956f48`) contains a formal proof, in Lean 4 with Mathlib, of
 the theorem in the generality above (`Swarm.general`), and of Theorem 3.9 as stated in the paper
 (`Swarm.Statement`, `Swarm.solution`), following Sections 0 to 4 step by step. **It verifies the
 mathematics, not the metamathematical claim**: Mathlib uses the axiom of choice throughout, and

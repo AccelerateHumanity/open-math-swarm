@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2603.29973, Conjecture 3.3 eq (3.5)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081 (11s)\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081:irArts\nwarning: Swarm/Cown_arXiv_2603_29973_Conjecture_3_3_eq_3_5_8d99b081.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Filter.Tendsto (fun n => (Finset.range n).sum fun k => Swarm.term k) Filter.atTop\\n  (nhds (instHDiv.hDiv (instHMul.hMul 48 (Real.log 3)) (instHMul.hMul (Real.sqrt 15) Real.pi)))\",\"Swarm.term : Nat → Real := fun k =>\\n  instHMul.hMul\\n    (instHDiv.hDiv\\n      (instHMul.hMul (instHPow.hPow ((instHMul.hMul 2 k).choose k).cast 2) ((instHMul.hMul 3 k).choose k).cast)\\n      (instHPow.hPow (-8640) k))\\n    (instHSub.hSub\\n      (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 9 k.cast) 1)\\n        (instHSub.hSub (harmonic (instHMul.hMul 2 k)).cast (instHMul.hMul 2 (harmonic k).cast)))\\n      (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 27 k.cast) 13) (instHAdd.hAdd (instHMul.hMul 6 k.cast) 3)))\",\"Swarm.term._proof_1 : (instHAdd.hAdd 8639 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_2 : (instHAdd.hAdd 8 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_3 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_4 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_5 : (instHAdd.hAdd 12 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_6 : (instHAdd.hAdd 5 1).AtLeastTwo := (no value)\",\"Swarm.term._proof_7 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 47 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_2 : (instHAdd.hAdd 14 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Filter.Tendsto (fun n => (Finset.range n).sum fun k => Swarm.term k) Filter.atTop\n  (nhds (instHDiv.hDiv (instHMul.hMul 48 (Real.log 3)) (instHMul.hMul (Real.sqrt 15) Real.pi)))",
+   "Swarm.term : Nat → Real := fun k =>\n  instHMul.hMul\n    (instHDiv.hDiv\n      (instHMul.hMul (instHPow.hPow ((instHMul.hMul 2 k).choose k).cast 2) ((instHMul.hMul 3 k).choose k).cast)\n      (instHPow.hPow (-8640) k))\n    (instHSub.hSub\n      (instHMul.hMul (instHAdd.hAdd (instHMul.hMul 9 k.cast) 1)\n        (instHSub.hSub (harmonic (instHMul.hMul 2 k)).cast (instHMul.hMul 2 (harmonic k).cast)))\n      (instHDiv.hDiv (instHAdd.hAdd (instHMul.hMul 27 k.cast) 13) (instHAdd.hAdd (instHMul.hMul 6 k.cast) 3)))",
+   "Swarm.term._proof_1 : (instHAdd.hAdd 8639 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_2 : (instHAdd.hAdd 8 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_3 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_4 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_5 : (instHAdd.hAdd 12 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_6 : (instHAdd.hAdd 5 1).AtLeastTwo := (no value)",
+   "Swarm.term._proof_7 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 47 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_2 : (instHAdd.hAdd 14 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

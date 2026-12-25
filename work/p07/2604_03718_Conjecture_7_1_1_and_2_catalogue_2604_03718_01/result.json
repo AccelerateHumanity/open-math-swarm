@@ -1,0 +1,14 @@
+{
+ "statement": "Koizumi-Liu, arXiv:2604.03718v5, Conjecture 7.1(1),(2): for a real central hyperplane arrangement A of rank r with n=#A and Mag(A,q)=P/Q reduced: (1) if r>=3 is odd, the tope graph T(A) is not vertex-transitive iff Phi_{2n}(q) divides Q(q); (2) if r>=4 is even, T(A) is not vertex-transitive iff Phi_n(q) divides Q(q). (No irreducibility hypothesis in the source.)",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": false,
+ "lean_status": "none",
+ "summary": "Both clauses were already refuted publicly, with a Lean proof, in the-omega-institute/trureturing PR #45747 (merged 2026-12-19, issue #45729), theorem KoizumiLiu.result. I read the statement definitions, the problem note and the main steps of the Lean file on that repository's main branch; I did not compile it. Its witnesses are the same as in our brief: x1, x2, x3, -(x1+x2+x3), y1,...,yt in R^(3+t), with n=t+4, rank 3+t. The tope graph is (4-cube minus two antipodal vertices) x (t-cube), which has vertices of degrees 3+t and 4+t, so it is not vertex-transitive. Its magnitude is 2^t(14-20q+14q^2)/((1+q)^(t+2)(1+q^4)). Every pole is an 8th root of unity, so Phi_12 does not divide Q for t=2 (r=5, n=6), which refutes (1), and Phi_5 does not divide Q for t=1 (r=4, n=5), which refutes (2). Independent check: direct exact computation (work/p07/scratch/c069/magexact.py, rerun) gives 2(7q^2-10q+7)/((q+1)^2(q^4+1)) for t=0 and 4(7q^2-10q+7)/((q+1)^3(q^4+1)) for t=1, both matching the formula; t=2 follows by multiplicativity under direct sums. Not covered by that refutation: the reverse implications and the version restricted to irreducible arrangements. The brief reports no counterexample to the irreducible version in about 3700 random cases (not rerun here), and I found no published treatment of it. The Left to Solve statement file (PR 89698) concerns only Proposition 2.3 of the paper and is unrelated. Not searched because blocked: Zenodo, Palomar, Semantic Scholar. The GitHub issue and PR discussion pages were not opened (API access not enabled); only repository files were read.",
+ "references": [
+  "the-omega-institute/trureturing, PR #45747 'Refute both Koizumi-Liu cyclotomic magnitude equivalences', merged 2026-12-19, https://github.com/the-omega-institute/trureturing/pull/45747 (issue #45729)",
+  "File D5/S3/Combinatorics/Geometry/HyperplaneArrangements/KoizumiLiuCyclotomicRefutation.lean in that repository",
+  "J. Koizumi, Y. Liu, Magnitude homology of real hyperplane arrangements, arXiv:2604.03718v5, Conjecture 7.1"
+ ],
+ "next_step": "Do not claim the disproof as new. The remaining open question is the repaired conjecture for irreducible arrangements, which would need its own candidate entry and is not a statement printed in the source."
+}
