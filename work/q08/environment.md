@@ -9,3 +9,4 @@
 - GitHub GraphQL is refused here; `cloud/prior.py` falls back to the REST search, which is
   rate limited (secondary limits were hit).
 - The Workflow tool is available and allows 8 agents at once.
+- Checker tests: every case as expected.

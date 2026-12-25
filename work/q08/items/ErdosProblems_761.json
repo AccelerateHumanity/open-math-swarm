@@ -1,0 +1,35 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/761.lean",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "references": [
+    "Mohar, Wu, Dichromatic number and fractional chromatic number, Forum Math. Sigma 4 (2016) e32, arXiv:1510.05982 (introduction read in part: f_1=1, f_2=3, existence of f_3 open)",
+    "Harutyunyan, Picasarri-Arrieta, Puig i Surroca, On the list version of a conjecture of Erdos and Neumann-Lara, arXiv:2603.01020v2, April 2026 (read in part: conjecture still described as open)",
+    "github.com/lefttosolve2/open-math-agents: reductions Erdos761.erdos_761.parts.i.R1 and R2 (headers and opening code read), open pull requests 193878 (parts.ii.R1; description read) and 290386 (file list only)"
+   ],
+   "target": "Erdos761.erdos_761.parts.i",
+   "summary": "Open; no proof or counterexample found. Part i is the Erdos-Neumann-Lara conjecture (chi(G) large forces an orientation of large dichromatic number). I found no formalization flaw: IsOrientation, IsAcyclicOn, the infimum in N-infinity and the restriction to finite V match the intended meaning. The case k<=2 is elementary (m=3 for k=2, since chi>=3 gives a cycle). For k=3 the existence of a bound was still open in Mohar-Wu (2016), and an April 2026 paper still calls the conjecture a famous open problem. The sources I could reach show only partial results: fractional version, Kneser graphs, list version, and Lean reductions to bounded clique number (open-math-agents). erdosproblems.com, the Palomar registry and Zenodo could not be opened, and several GitHub searches were rate-limited, so the prior-art search is incomplete.",
+   "lean_status": "none",
+   "next_step": "Decide k=3 for graphs of bounded clique number (does large chi force dichromatic number at least 3?)."
+  },
+  {
+   "file": "ErdosProblems/761.lean",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "references": [
+    "Mohar, Wu, Dichromatic number and fractional chromatic number, Forum Math. Sigma 4 (2016) e32, arXiv:1510.05982 (introduction read in part: f_1=1, f_2=3, existence of f_3 open)",
+    "Harutyunyan, Picasarri-Arrieta, Puig i Surroca, On the list version of a conjecture of Erdos and Neumann-Lara, arXiv:2603.01020v2, April 2026 (read in part: conjecture still described as open)",
+    "github.com/lefttosolve2/open-math-agents: reductions Erdos761.erdos_761.parts.i.R1 and R2 (headers and opening code read), open pull requests 193878 (parts.ii.R1; description read) and 290386 (file list only)"
+   ],
+   "target": "Erdos761.erdos_761.parts.ii",
+   "summary": "Open; no proof or counterexample found. Part ii is equivalent to part i within a fixed universe. ii => i is the solved variant in the file (via Problem 760). i => ii is immediate: cochromaticNumber G <= chromaticNumber G, so take H = the top subgraph and the same m. I wrote this easy direction in Lean (equiv.lean, theorem parts_i_imp_ii); it compiles without sorry in probe mode but was not submitted, because it does not settle a target. So part ii has exactly the difficulty of the Erdos-Neumann-Lara conjecture, whose k=3 case was already listed as open in Mohar-Wu (2016). No formalization flaw found. Same gaps in the prior-art search as for part i.",
+   "lean_status": "draft",
+   "lean_path": "/home/user/open-math-swarm/work/q08/lean/ErdosProblems_761/equiv.lean",
+   "next_step": "Work on part i only; the two parts are equivalent."
+  }
+ ]
+}

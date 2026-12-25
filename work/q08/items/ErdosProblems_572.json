@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/572.lean",
+   "target": "Erdos572.erdos_572",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "No progress. The target states that for every k >= 3 there is c > 0 with ex(n; C_{2k}) >= c n^{1+1/k} for all large n. Read by hand, the formalization is faithful: extremalNumber is the maximum edge count over graphs on Fin n with no (not necessarily induced) copy of the cycle, c may depend on k, 1/k is real division, and k >= 3 excludes degenerate cycles. I found no edge-case flaw. The statement covers all k >= 3, so it includes the octagon case k = 4. Two arXiv papers from September 2026 (2609.10975 and 2609.10003, relevant passages read) say matching lower bounds are known only for k = 2, 3, 5; for general k, 2609.10975 quotes the Lazebnik-Ustimenko-Woldar bound n^{1+2/(3k-3+v)}, v = 0 for odd k and 1 for even k. The searches I could complete show no resolution. No new construction was attempted, given how well studied the problem is; the known cases k = 3, 5 do not settle the target.\n\nNOT SEARCHED OR NOT OPENED: GitHub issue and pull request content searches were rate limited on every attempt, so an unnoticed claim there is possible; erdosproblems.com, the Palomar registry and Zenodo are blocked here. The 15 formal-conjectures pull request branches in the local clone show no change to this file, and the file on current main is identical to ours. A December 2026 GitHub preprint on leading coefficients of even-cycle Turan numbers (zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor) was seen only as a search extract; it is described as an upper bound, which would not bear on this target.",
+   "references": [
+    "arXiv:2609.10975, Balanced even cycles in signed graphs (relevant passage read)",
+    "arXiv:2609.10003, An Improved Upper Bound for the Turan Number of the Hexagon (relevant passage read)",
+    "F. Lazebnik, V. A. Ustimenko, A. J. Woldar, A new series of dense graphs of high girth, Bull. AMS 1995 (not opened; cited via arXiv:2609.10975)",
+    "https://github.com/zxcipo753/even-cycle-turan-numbers-without-logarithmic-factor (search extract only)"
+   ],
+   "next_step": "None recommended for the full statement. Repeat the GitHub issue and pull request search for erdos_572 when the rate limit clears. Formalizing the known cases k = 3 and k = 5 (Benson) would be a long project and would not settle the target."
+  }
+ ]
+}
