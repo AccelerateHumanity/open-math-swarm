@@ -1,0 +1,17 @@
+{
+ "statement": "For every positive integer b there is a connected finite simple graph with at least 2 vertices that admits exactly b irreducible FAT colorings (arXiv:2510.18494, Question 8, under the paper's standing convention that graphs are connected with at least 2 vertices).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "TRUE. PRIOR ART, must be credited: S. Shaebani, arXiv:2606.22374 (June 2026), already answered the question affirmatively, but for b>=3 uses the disconnected graph K_{b-1} + K_1, which the source's standing convention (all graphs connected) excludes; he does not discuss connectedness. New here: connected examples for every b>=3. If one ignores the connectedness convention, the question should be treated as already solved by Shaebani. Construction: b=1: K_2; b=2: C_6 (both known). b>=3, n=b-2: hubs c,d; y_0..y_{n+1} adjacent to c and d; for each j<n a path c-u_j-v_j-d and a triangle c,p_j,q_j. Proof idea: triangles force alpha=1/2, so the two neighbours of every degree-2 vertex lie in different classes; counting at d (degree 2n+2) excludes a third class; then u_j are with c, v_j,p_j,q_j with d, and exactly n+1 of the n+2 vertices y_i are with c. This gives exactly n+2=b two-class FAT colorings, all irreducible, and the 1-coloring is reducible. Exhaustive search confirms b=3 and b=4; the full statement and proof are accepted by the Lean checker.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2510_18494_Question_8_4394a3d2",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2510_18494_Question_8/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2510_18494_Question_8/writeup.md",
+ "references": [
+  "arXiv:2510.18494 (Beers, Mulas)",
+  "arXiv:2606.22374 (Shaebani, On The Number of Irreducible FAT Colorings; read in full)"
+ ],
+ "next_step": "In any publication present this as the connected case and credit Shaebani's prior affirmative answer. Rerun prior.py when GitHub is not rate-limited; Zenodo, Palomar and Semantic Scholar could not be searched."
+}

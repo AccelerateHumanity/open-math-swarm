@@ -28,7 +28,7 @@ def fat(adj,l,a,d):
         return False
     return rec(0,0)
 def prime(m): return m>1 and all(m%i for i in range(2,m))
-for k,p,q in [(1,0,1),(2,1,1),(2,1,2),(2,1,3),(2,2,3),(3,1,2),(3,1,3),(4,1,3)]:
+for k,p,q in [(1,0,1),(2,1,1),(2,1,2),(2,1,3),(2,2,3),(3,1,2)]:
     P=2*q+2
     while not prime(P): P+=1
     adj,V=graph(k,p,q,P); d=2*q

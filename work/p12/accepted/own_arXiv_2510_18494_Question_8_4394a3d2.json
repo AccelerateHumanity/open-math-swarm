@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2510_18494_Question_8_4394a3d2",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.18494, Question 8"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_18494_Question_8_4394a3d2 (22s)\nwarning: Swarm/Cown_arXiv_2510_18494_Question_8_4394a3d2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_18494_Question_8_4394a3d2:irArts\nwarning: Swarm/Cown_arXiv_2510_18494_Question_8_4394a3d2.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (b : Nat),\\n  instLTNat.lt 0 b →\\n    Exists fun V =>\\n      Exists fun x =>\\n        Exists fun G =>\\n          And G.Connected\\n            (And (instLENat.le 2 (Fintype.card V)) (Eq { Mem := fun r => Swarm.IsIrreducibleFAT G r }.ncard b))\",\"Swarm.IsIrreducibleFAT : {V : Type} → SimpleGraph V → Setoid V → Prop := fun {V} G r => Minimal (Swarm.IsFAT G) r\",\"Swarm.IsFAT : {V : Type} → SimpleGraph V → Setoid V → Prop := fun {V} G r =>\\n  Exists fun α =>\\n    And (Real.instLE.le 0 α)\\n      (And (Real.instLE.le α 1)\\n        (And (Eq r.classes.ncard 1 → Eq α 0)\\n          (∀ (v : V) (C : Set V),\\n            Set.instMembership.mem r.classes C →\\n              And (Not (Set.instMembership.mem C v) → Eq (Swarm.e G v C).cast (instHMul.hMul α (Swarm.deg G v).cast))\\n                (Set.instMembership.mem C v →\\n                  Eq (Swarm.e G v C).cast\\n                    (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (instHSub.hSub r.classes.ncard.cast 1) α))\\n                      (Swarm.deg G v).cast)))))\",\"Swarm.e : {V : Type} → SimpleGraph V → V → Set V → Nat := fun {V} G v S => (Set.instMin.min (G.neighborSet v) S).ncard\",\"Swarm.deg : {V : Type} → SimpleGraph V → V → Nat := fun {V} G v => (G.neighborSet v).ncard\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (b : Nat),\n  instLTNat.lt 0 b →\n    Exists fun V =>\n      Exists fun x =>\n        Exists fun G =>\n          And G.Connected\n            (And (instLENat.le 2 (Fintype.card V)) (Eq { Mem := fun r => Swarm.IsIrreducibleFAT G r }.ncard b))",
+   "Swarm.IsIrreducibleFAT : {V : Type} → SimpleGraph V → Setoid V → Prop := fun {V} G r => Minimal (Swarm.IsFAT G) r",
+   "Swarm.IsFAT : {V : Type} → SimpleGraph V → Setoid V → Prop := fun {V} G r =>\n  Exists fun α =>\n    And (Real.instLE.le 0 α)\n      (And (Real.instLE.le α 1)\n        (And (Eq r.classes.ncard 1 → Eq α 0)\n          (∀ (v : V) (C : Set V),\n            Set.instMembership.mem r.classes C →\n              And (Not (Set.instMembership.mem C v) → Eq (Swarm.e G v C).cast (instHMul.hMul α (Swarm.deg G v).cast))\n                (Set.instMembership.mem C v →\n                  Eq (Swarm.e G v C).cast\n                    (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (instHSub.hSub r.classes.ncard.cast 1) α))\n                      (Swarm.deg G v).cast)))))",
+   "Swarm.e : {V : Type} → SimpleGraph V → V → Set V → Nat := fun {V} G v S => (Set.instMin.min (G.neighborSet v) S).ncard",
+   "Swarm.deg : {V : Type} → SimpleGraph V → V → Nat := fun {V} G v => (G.neighborSet v).ncard"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

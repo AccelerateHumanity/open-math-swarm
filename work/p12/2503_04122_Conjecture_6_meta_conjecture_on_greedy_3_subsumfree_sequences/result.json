@@ -1,0 +1,20 @@
+{
+ "statement": "Let d>=2, g>=d+1. A positive integer z lies in the greedy 3-subsumfree sequence S_{1,g,g+d} iff z in {1,g,2g+d-1,2g+d}, or z>=g+d and z mod (5g+2d) in {g+d-2,...,2g+d-2}; and after the first g+3 entries the sequence modulo 5g+2d is periodic with period g+1. CORRECTION: the paper prints 'z > g+d', which is literally false at the starting value z=g+d; the authors' own Walnut code uses z>=g+d, and that version is what is proved.",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "ALREADY SOLVED. The conjecture, with the arXiv v1 misprint z>g+d corrected to z>=g+d, is exactly Theorem 19 of D. van Berkel and W. Bosma, 'On t-sumfree sequences', arXiv:2609.16843 (read in v2, 11 Nov 2026), including the periodicity clause; their Theorem 20 covers a wider family. Earlier claim: A. Hingston, GitHub hingstona/peanut, ATTACK-4.md, commit dated 17 Aug 2026 (proofs not checked by us). Earlier Lean proof: N. Patel, GitHub thatnealpatel/proofs, GreedySubsumfreeMetaConjecture.lean, 21 Oct 2026 (not compiled by us). We found these only after completing our own interval-sumset proof, because the first searches missed them and GitHub was rate-limited. Our proof and its accepted Lean file are an independent re-verification, not a new result. The literal printed statement fails at z=g+d, the third starting value.",
+ "references": [
+  "arXiv:2503.04122 (Bosma, Bruin, Fokkink, Grube, Reuijl, Tromp), Conjecture 6",
+  "arXiv:2609.16843 (van Berkel, Bosma), Theorem 19",
+  "https://github.com/hingstona/peanut research/attacks/ATTACK-4.md",
+  "https://github.com/thatnealpatel/proofs Proofs/Combinatorics/GreedySubsumfreeMetaConjecture.lean",
+  "arXiv:2606.17447 (Shtrezi), the case d=1"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2503_04122_Conjecture_6_misprint_f655baf9",
+ "lean_path": "work/p12/2503_04122_Conjecture_6_meta_conjecture_on_greedy_3_subsumfree_sequences/solution.lean",
+ "writeup_path": "work/p12/2503_04122_Conjecture_6_meta_conjecture_on_greedy_3_subsumfree_sequences/writeup.md",
+ "next_step": "Do not publish as a new result. The PASS record in work/p12/accepted carries no prior-art note and should be excluded from any list of new results or labelled as an independent Lean verification of arXiv:2609.16843, Theorem 19."
+}

@@ -271,7 +271,7 @@ lemma dB_le {S₀ S₁ p₀ p₁} (h₀ : Datum S₀ p₀) (h₁ : Datum S₁ p�
     have hper : Function.Periodic (fun q => W (θ s q)) 1 := by
       intro q; simp only [hθ, (hdat s).inv_add, hWp]
     obtain ⟨r, hr, hr'⟩ := hper.exists_mem_Ico one_pos q 0
-    simp only at hr'
+    change W (θ s q) = W (θ s r) at hr'
     rw [hr']
     have hmono : Monotone (θ s) := by
       intro a b hab

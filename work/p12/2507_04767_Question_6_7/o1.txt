@@ -1,39 +1,6 @@
-PROBE exit 1
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:692:4: error: `simp` made no progress
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:736:20: error(lean.unknownIdentifier): Unknown identifier `Ι`
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:733:49: error: unsolved goals
-K : Type u_1
-inst✝ : RCLike K
-F F' : ℝ → K
-hF : ∀ (x : ℝ), HasDerivAt F (F' x) x
-hF'c : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] F'
-Θ : ℝ → ℝ
-hΘ : Monotone Θ
-w : ℝ → K
-hw : Measurable w
-hw1 : ∀ (q : ℝ), ‖w q‖ ≤ 1
-φ : ℝ
-hFc : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] F
-hΘm : Measurable Θ
-⊢ HasDerivAt (fun φ => ∫ (q : ℝ) in 0..1, F (φ - Θ q) * w q) (∫ (q : ℝ) in 0..1, F' (φ - Θ q) * w q) φ
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:940:27: error(lean.invalidField): Invalid field `ofReal`: The environment does not contain `And.ofReal`, so it is not possible to project the field `ofReal` from an expression
-  IntervalIntegrable.sub j1 j0
-of type
-  IntegrableOn (fun x => E₁ (φ - Θ x) * 1 - E₀ (φ - Θ x) * 1) (Ioc 0 1) volume ∧
-    IntegrableOn (fun x => E₁ (φ - Θ x) * 1 - E₀ (φ - Θ x) * 1) (Ioc 1 0) volume
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:1027:14: error(lean.unknownIdentifier): Unknown constant `Real.cos_sq_half`
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:1048:27: error: `fun_prop` was unable to prove `ContinuousAt (fun r => { cauchy := r.cauchy * (Complex.sin ↑x).1.cauchy }) 1`
-
-Issues:
-  No theorems found for `Real.ofCauchy` in order to prove `ContinuousAt (fun r0 => { cauchy := r0 }) (Real.cauchy 1 * (Complex.sin ↑x).1.cauchy)`
-  No theorems found for `Real.ofCauchy` in order to prove `ContinuousAt (fun r => { cauchy := r.cauchy * (Complex.sin ↑x).1.cauchy }) 1`
-/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/t1.lean:1048:41: error: `fun_prop` was unable to prove `ContinuousAt (fun r => { cauchy := 1 + -(r.cauchy * (Complex.cos ↑x).1.cauchy) }) 1`
-
-Issues:
-  No theorems found for `Real.ofCauchy` in order to prove `ContinuousAt (fun r0 => { cauchy := r0 }) (1 + -(Real.cauchy 1 * (Complex.cos ↑x).1.cauchy))`
-  No theorems found for `Real.ofCauchy` in order to prove `ContinuousAt (fun r => { cauchy := 1 + -(r.cauchy * (Complex.cos ↑x).1.cauchy) }) 1`
+PROBE exit 0
 
 
-real	1m8.070s
-user	1m1.862s
-sys	0m1.895s
+real	1m19.945s
+user	1m14.931s
+sys	0m2.409s

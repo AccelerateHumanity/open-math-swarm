@@ -8,7 +8,7 @@ lemma avg_deriv {K : Type*} [RCLike K] {F F' : ℝ → K} (hF : ∀ x, HasDerivA
       (∫ q in (0:ℝ)..1, F' (φ - Θ q) * w q) φ := by
   have hFc : Continuous F := continuous_iff_continuousAt.2 fun x => (hF x).continuousAt
   have hΘm : Measurable Θ := hΘ.measurable
-  have hmem : ∀ q ∈ Ι (0:ℝ) 1, ∀ x ∈ Metric.ball φ 1,
+  have hmem : ∀ q ∈ uIoc (0:ℝ) 1, ∀ x ∈ Metric.ball φ 1,
       x - Θ q ∈ Icc (φ - 1 - Θ 1) (φ + 1 - Θ 0) := by
     intro q hq x hx
     rw [uIoc_of_le zero_le_one] at hq
@@ -212,7 +212,10 @@ lemma dB_ker_le {E₀ E₁} (h₀ : Ker E₀) (h₁ : Ker E₁) {Θ : ℝ → �
     have i0 := avg_ii hΘ (e_meas hΘ) (fun q => (norm_e _).le) h₀.Qs.continuous φ 0 1
     have j1 := avg_ii hΘ (w := fun _ => (1:ℝ)) measurable_const (by simp) h₁.Es.continuous φ 0 1
     have j0 := avg_ii hΘ (w := fun _ => (1:ℝ)) measurable_const (by simp) h₀.Es.continuous φ 0 1
-    have k := ((j1.sub j0).ofReal (𝕜 := ℂ)).mul_const (e φ)
+    have k0 : IntervalIntegrable
+        (fun q => ((E₁ (φ - Θ q) * 1 - E₀ (φ - Θ q) * 1 : ℝ) : ℂ)) volume 0 1 :=
+      ⟨(j1.sub j0).1.ofReal, (j1.sub j0).2.ofReal⟩
+    have k := k0.mul_const (e φ)
     unfold avP avS
     rw [← intervalIntegral.integral_sub i1 i0, ← intervalIntegral.integral_sub j1 j0,
       ← intervalIntegral.integral_ofReal, ← intervalIntegral.integral_mul_const,
@@ -299,7 +302,8 @@ lemma pk_one {x : ℝ} (h0 : 0 < x) (h1 : x < 2 * Real.pi) : pk 1 x = 1 := by
     have e1 : Real.sin x = 2 * Real.sin (x/2) * Real.cos (x/2) := by
       rw [← Real.sin_two_mul]; congr 1; ring
     have e2 : 1 - Real.cos x = 2 * Real.sin (x/2) ^ 2 := by
-      have := Real.cos_sq_half x
+      have h2 := Real.cos_two_mul (x/2)
+      rw [show 2 * (x / 2) = x by ring] at h2
       have := Real.sin_sq_add_cos_sq (x/2)
       linarith
     rw [one_mul, one_mul, e1, e2]
@@ -320,7 +324,8 @@ lemma pk_tendsto {r : ℕ → ℝ} (hr : Tendsto r atTop (𝓝 1)) {x : ℝ} (h0
     have hne : 1 - 1 * Real.cos x ≠ 0 := by
       rw [one_mul]; exact sub_ne_zero.2 (Ne.symm hc)
     have h2 : ContinuousAt (fun r => r * Real.sin x / (1 - r * Real.cos x)) 1 :=
-      ContinuousAt.div (by fun_prop) (by fun_prop) hne
+      ContinuousAt.div (continuousAt_id.mul continuousAt_const)
+        (continuousAt_const.sub (continuousAt_id.mul continuousAt_const)) hne
     exact continuousAt_const.add ((Real.continuous_arctan.continuousAt.comp h2).div_const _)
   have h3 := this.tendsto.comp hr
   rwa [pk_one h0 h1] at h3
