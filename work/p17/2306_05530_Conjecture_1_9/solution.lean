@@ -247,7 +247,7 @@ theorem denominators_pos {d : ℕ} {S : Submonoid (Matrix (Fin (d + 1)) (Fin (d 
   have hle : (0 : Fin d → ℕ) ≤ phi d x := fun j => Nat.zero_le _
   constructor
   · exact (Set.ncard_pos hfin).2 ⟨0, _, hh, hle⟩
-  · exact (Set.ncard_pos (hfin.subset (Set.setOf_subset_setOf.2 fun _ ha => ha.2))).2 ⟨0, h0, _, hh, hle⟩
+  · exact (Set.ncard_pos (hfin.subset (Set.ofPred_subset_ofPred.2 fun _ ha => ha.2))).2 ⟨0, h0, _, hh, hle⟩
 
 theorem solution : Statement := by
   intro d _ S hS

@@ -74,7 +74,10 @@ lemma pow_bound : (740 : ℝ) < (60 : ℝ) ^ ((1 + Real.sqrt 5) / 2) := by
     have hpos : (0 : ℝ) ≤ (60 : ℝ) ^ ((323 : ℝ) / 200) := Real.rpow_nonneg (by norm_num) _
     apply lt_of_pow_lt_pow_left₀ 200 hpos
     rw [← Real.rpow_natCast ((60 : ℝ) ^ ((323 : ℝ) / 200)) 200, ← Real.rpow_mul (by norm_num)]
-    norm_num
+    have e : ((323 : ℝ) / 200 * ((200 : ℕ) : ℝ)) = ((323 : ℕ) : ℝ) := by norm_num
+    rw [e, Real.rpow_natCast]
+    have : (740 : ℕ) ^ 200 < (60 : ℕ) ^ 323 := by decide +kernel
+    exact_mod_cast this
   linarith
 
 theorem solution : ¬ Statement := by

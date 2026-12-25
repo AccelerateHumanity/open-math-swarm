@@ -1,0 +1,8 @@
+{"statement":"Conjecture 1.5 of arXiv:2306.05530: for every closed subgroup G of U(n,C) defined over Q with M=G_N finitely generated, and every submonoid S of M with M\\S finite, d_G r_M(S)^{d_G} <= e(S) n_M(S).",
+"verdict":"claimed_disproof","confidence":0.93,"complete_argument":true,
+"summary":"False for general embedded G, because r_M(S) depends on the embedding and e(S) does not. A: G={(1,a,ma)} in U(3,C), S=M minus a=1: d=1, r=m+1, n=1, e=2, so m+1<=2 fails for all m>=2 (Lean: m=2). B (nonabelian): U(3,C) x that G, S=M minus (1,1): d=4, r=m+1, n=2(m+1)^3-1, e=8, fails for all m>=3. The cases G=U(n,C) and G=P(n,C) (Conjecture 1.7) remain open.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2306_05530_Conjecture_1_5_cb671f2e",
+"lean_path":"work/p17/2306_05530_Conjecture_1_5_Unipotent_Wilf_Conjecture/solution.lean",
+"writeup_path":"work/p17/2306_05530_Conjecture_1_5_Unipotent_Wilf_Conjecture/writeup.md",
+"next_step":"Compare the wording in the journal version, Port. Math. 81 (2024) 21-55.",
+"references":["arXiv:2306.05530","arXiv:2407.06319"]}

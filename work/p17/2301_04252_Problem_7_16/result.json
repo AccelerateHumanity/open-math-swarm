@@ -1,0 +1,17 @@
+{
+ "statement": "Problem 7.16 of arXiv:2301.04252: there is an infinite set of first-order definable notions of conjugacy for semigroups (rules giving an equivalence relation on every semigroup, equal to group conjugacy on every group, defined by one first-order formula in the language of semigroups) that is an antichain under inclusion.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Yes. For k>=2 let C_k(a) say a^k=a^(k+1) and a^(k-1)!=a^k, and let a ~_k b iff a ~n b, or C_k(a), C_k(b) and a^k ~n b^k (~n natural conjugacy). If a ~n b then a^i ~n b^i with the same conjugators and C_k(a) iff C_k(b), so ~_k is an equivalence relation; in a group C_k never holds, so ~_k is group conjugacy; it is first-order for fixed k. In the multiplicative semigroup Z/3^m, m>=2, 3 ~_m -3, but 3 ~_k -3 fails for k!=m: ~n is equality in commutative semigroups, 3!=-3, and C_k(3) holds only for k=m. So the ~_k are pairwise incomparable. Remarks proved on paper only: on epigroups ~_k lies between ~n and ~tr, and the finite subsets of N embed in the order of definable conjugacies. The family is elementary and somewhat artificial. Novelty not certain: GitHub search was partly rate limited; Zenodo, Palomar, citation lists and the journal version could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2301_04252_Problem_7_16_7fe83220",
+ "lean_path": "work/p17/2301_04252_Problem_7_16/solution.lean",
+ "writeup_path": "work/p17/2301_04252_Problem_7_16/writeup.md",
+ "references": [
+  "arXiv:2301.04252v3, Sections 1.1-1.2 and Problem 7.16",
+  "arXiv:2411.16284, Section 7 (infinite chain)"
+ ],
+ "next_step": "Check the journal version, citation lists, Zenodo and Palomar for prior solutions."
+}

@@ -357,7 +357,8 @@ def tot (a b : K) : ℕ :=
 
 /-- The histogram of exponents over `SL(3, 4)`, packed in one number. -/
 def total : ℕ :=
-  948 * 2 ^ 40 + 6720 * 2 ^ 60 + 11340 * 2 ^ 80 + 24192 * 2 ^ 100 + 17280 * 2 ^ 140
+  948 * (2 ^ 20) ^ 2 + 6720 * (2 ^ 20) ^ 3 + 11340 * (2 ^ 20) ^ 4 + 24192 * (2 ^ 20) ^ 5 +
+    17280 * (2 ^ 20) ^ 7
 
 lemma tot_eq : (sumR fun a => sumR fun b => tot a b) = total := by decide +kernel
 
@@ -385,7 +386,7 @@ def cnt (n : ℕ) : ℕ := (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x 
 lemma cnt_def (n : ℕ) :
     cnt n = (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x = n).card := rfl
 
-lemma cnt_lt (n : ℕ) : cnt n < 1048576 := by
+lemma cnt_lt (n : ℕ) : cnt n < 2 ^ 20 := by
   refine lt_of_le_of_lt (Finset.card_le_univ _) ?_
   have : Fintype.card K = 4 := rfl
   simp [Fintype.card_prod, this]
@@ -424,22 +425,39 @@ lemma cnt_sum' : ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ), cnt n * 2 ^ (20 * n) 
     _ = ∑ x : T, wt x := Finset.sum_congr rfl (fun x _ => (wt_split x).symm)
     _ = total := sum_wt
 
-lemma cnts : cnt 2 = 948 ∧ cnt 3 = 6720 ∧ cnt 4 = 11340 ∧ cnt 5 = 24192 ∧ cnt 7 = 17280 := by
-  have h := cnt_sum'
-  rw [sum_five] at h
-  have h2 := cnt_lt 2
-  have h3 := cnt_lt 3
-  have h4 := cnt_lt 4
-  have h5 := cnt_lt 5
-  have h7 := cnt_lt 7
-  unfold total at h
-  generalize cnt 2 = c2 at *
-  generalize cnt 3 = c3 at *
-  generalize cnt 4 = c4 at *
-  generalize cnt 5 = c5 at *
-  generalize cnt 7 = c7 at *
-  norm_num at h
-  omega
+lemma dig (B x y r s : ℕ) (hx : x < B) (hr : r < B) (h : x + B * y = r + B * s) : x = r ∧ y = s := by
+  have h1 := congrArg (· % B) h
+  have h2 := congrArg (· / B) h
+  have hB : 0 < B := by omega
+  simp only [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt hx, Nat.mod_eq_of_lt hr] at h1
+  simp only [Nat.add_mul_div_left _ _ hB, Nat.div_eq_of_lt hx, Nat.div_eq_of_lt hr, zero_add] at h2
+  exact ⟨h1, h2⟩
+
+lemma digits (B c2 c3 c4 c5 c7 : ℕ) (hB : 60000 < B) (h2 : c2 < B) (h3 : c3 < B) (h4 : c4 < B)
+    (h5 : c5 < B)
+    (h : c2 * B ^ 2 + c3 * B ^ 3 + c4 * B ^ 4 + c5 * B ^ 5 + c7 * B ^ 7 =
+      948 * B ^ 2 + 6720 * B ^ 3 + 11340 * B ^ 4 + 24192 * B ^ 5 + 17280 * B ^ 7) :
+    c2 = 948 ∧ c3 = 6720 ∧ c4 = 11340 ∧ c5 = 24192 ∧ c7 = 17280 := by
+  have h' : c2 + B * (c3 + B * (c4 + B * (c5 + B * (0 + B * c7)))) =
+      948 + B * (6720 + B * (11340 + B * (24192 + B * (0 + B * 17280)))) := by
+    apply Nat.eq_of_mul_eq_mul_left (show 0 < B ^ 2 by positivity)
+    linarith
+  obtain ⟨a, h'⟩ := dig _ _ _ _ _ h2 (by omega) h'
+  obtain ⟨b, h'⟩ := dig _ _ _ _ _ h3 (by omega) h'
+  obtain ⟨c, h'⟩ := dig _ _ _ _ _ h4 (by omega) h'
+  obtain ⟨d, h'⟩ := dig _ _ _ _ _ h5 (by omega) h'
+  obtain ⟨_, h'⟩ := dig _ _ _ _ _ (by omega) (by omega) h'
+  exact ⟨a, b, c, d, h'⟩
+
+lemma digits' (f : ℕ → ℕ) (hf : ∀ n, f n < 2 ^ 20)
+    (h : ∑ n ∈ ({2, 3, 4, 5, 7} : Finset ℕ), f n * 2 ^ (20 * n) = total) :
+    f 2 = 948 ∧ f 3 = 6720 ∧ f 4 = 11340 ∧ f 5 = 24192 ∧ f 7 = 17280 := by
+  rw [sum_five, total] at h
+  simp only [pow_mul] at h
+  exact digits (2 ^ 20) _ _ _ _ _ (by norm_num) (hf 2) (hf 3) (hf 4) (hf 5) h
+
+lemma cnts : cnt 2 = 948 ∧ cnt 3 = 6720 ∧ cnt 4 = 11340 ∧ cnt 5 = 24192 ∧ cnt 7 = 17280 :=
+  digits' cnt cnt_lt cnt_sum'
 
 /-! #### Powers of a matrix of determinant one -/
 

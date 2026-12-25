@@ -1,0 +1,44 @@
+{
+ "id": "own_arXiv_2301_04252_Problem_7_16_7fe83220",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2301.04252, Problem 7.16"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2301_04252_Problem_7_16_7fe83220 (6.8s)\nwarning: Swarm/Cown_arXiv_2301_04252_Problem_7_16_7fe83220.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2301_04252_Problem_7_16_7fe83220.lean:183:42: Variable name `S` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _S\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2301_04252_Problem_7_16_7fe83220:irArts\nwarning: Swarm/Cown_arXiv_2301_04252_Problem_7_16_7fe83220.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun F =>\\n  And F.Infinite\\n    (And\\n      (∀ (r : Swarm.SemigroupRel),\\n        Set.instMembership.mem F r → And (Swarm.IsConjugacyNotion r) (Swarm.FirstOrderDefinable r))\\n      (IsAntichain Swarm.Included F))\",\"Swarm.SemigroupRel : Type (u + 1) := (S : Type u) → [Semigroup S] → S → S → Prop\",\"Swarm.IsConjugacyNotion : Swarm.SemigroupRel → Prop := fun r =>\\n  And (∀ (S : Type u) [inst : Semigroup S], Equivalence (r S))\\n    (∀ (G : Type u) [inst : Group G] (a b : G), Iff (r G a b) (IsConj a b))\",\"Swarm.FirstOrderDefinable : Swarm.SemigroupRel → Prop := fun r =>\\n  Exists fun φ =>\\n    ∀ (S : Type u) [inst : Semigroup S] (a b : S),\\n      Iff (r S a b) (φ.Realize (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty)))\",\"Swarm.semigroupLang : FirstOrder.Language := { Functions := Swarm.MulFunc, Relations := fun x => Empty }\",\"Swarm.MulFunc : Nat → Type := (no value)\",\"Swarm.semigroupStructure : (S : Type u) → [Semigroup S] → Swarm.semigroupLang.Structure S := fun S [Semigroup S] =>\\n  {\\n    funMap := fun {n} f v =>\\n      Swarm.semigroupStructure.match_1 S (fun n f v => S) n f v fun v => instHMul.hMul (v 0) (v 1),\\n    RelMap := fun {n} r x => Swarm.semigroupStructure.match_3 (fun r => Prop) r }\",\"Swarm.semigroupStructure.match_1 : (S : Type u_2) →\\n  (motive : (n : Nat) → Swarm.semigroupLang.Functions n → (Fin n → S) → Sort u_1) →\\n    (n : Nat) →\\n      (f : Swarm.semigroupLang.Functions n) →\\n        (v : Fin n → S) → ((v : Fin 2 → S) → motive 2 Swarm.MulFunc.mul v) → motive n f v := fun S motive n f v h_1 =>\\n  Swarm.MulFunc.casesOn (motive := fun a x => Eq n a → HEq f x → motive n f v) f\\n    (fun h =>\\n      Eq.ndrec (motive := fun n =>\\n        (f : Swarm.semigroupLang.Functions n) → (v : Fin n → S) → HEq f Swarm.MulFunc.mul → motive n f v)\\n        (fun f v h => Eq.ndrec (h_1 v) ⋯) ⋯ f v)\\n    ⋯ ⋯\",\"Swarm.MulFunc.mul : Swarm.MulFunc 2 := (no value)\",\"Swarm.MulFunc.casesOn : {motive : (a : Nat) → Swarm.MulFunc a → Sort u} →\\n  {a : Nat} → (t : Swarm.MulFunc a) → motive 2 Swarm.MulFunc.mul → motive a t := fun {motive} {a} t mul => Swarm.MulFunc.rec mul t\",\"Swarm.MulFunc.rec : {motive : (a : Nat) → Swarm.MulFunc a → Sort u} →\\n  motive 2 Swarm.MulFunc.mul → {a : Nat} → (t : Swarm.MulFunc a) → motive a t := (no value)\",\"Swarm.semigroupStructure._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)\",\"Swarm.semigroupStructure.match_3 : {n : Nat} → (motive : Swarm.semigroupLang.Relations n → Sort u_1) → (r : Swarm.semigroupLang.Relations n) → motive r := fun {n} motive r => ⋯.elim\",\"Swarm.Included : Swarm.SemigroupRel → Swarm.SemigroupRel → Prop := fun r s => ∀ (S : Type u) [inst : Semigroup S] (a b : S), r S a b → s S a b\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun F =>\n  And F.Infinite\n    (And\n      (∀ (r : Swarm.SemigroupRel),\n        Set.instMembership.mem F r → And (Swarm.IsConjugacyNotion r) (Swarm.FirstOrderDefinable r))\n      (IsAntichain Swarm.Included F))",
+   "Swarm.SemigroupRel : Type (u + 1) := (S : Type u) → [Semigroup S] → S → S → Prop",
+   "Swarm.IsConjugacyNotion : Swarm.SemigroupRel → Prop := fun r =>\n  And (∀ (S : Type u) [inst : Semigroup S], Equivalence (r S))\n    (∀ (G : Type u) [inst : Group G] (a b : G), Iff (r G a b) (IsConj a b))",
+   "Swarm.FirstOrderDefinable : Swarm.SemigroupRel → Prop := fun r =>\n  Exists fun φ =>\n    ∀ (S : Type u) [inst : Semigroup S] (a b : S),\n      Iff (r S a b) (φ.Realize (Matrix.vecCons a (Matrix.vecCons b Matrix.vecEmpty)))",
+   "Swarm.semigroupLang : FirstOrder.Language := { Functions := Swarm.MulFunc, Relations := fun x => Empty }",
+   "Swarm.MulFunc : Nat → Type := (no value)",
+   "Swarm.semigroupStructure : (S : Type u) → [Semigroup S] → Swarm.semigroupLang.Structure S := fun S [Semigroup S] =>\n  {\n    funMap := fun {n} f v =>\n      Swarm.semigroupStructure.match_1 S (fun n f v => S) n f v fun v => instHMul.hMul (v 0) (v 1),\n    RelMap := fun {n} r x => Swarm.semigroupStructure.match_3 (fun r => Prop) r }",
+   "Swarm.semigroupStructure.match_1 : (S : Type u_2) →\n  (motive : (n : Nat) → Swarm.semigroupLang.Functions n → (Fin n → S) → Sort u_1) →\n    (n : Nat) →\n      (f : Swarm.semigroupLang.Functions n) →\n        (v : Fin n → S) → ((v : Fin 2 → S) → motive 2 Swarm.MulFunc.mul v) → motive n f v := fun S motive n f v h_1 =>\n  Swarm.MulFunc.casesOn (motive := fun a x => Eq n a → HEq f x → motive n f v) f\n    (fun h =>\n      Eq.ndrec (motive := fun n =>\n        (f : Swarm.semigroupLang.Functions n) → (v : Fin n → S) → HEq f Swarm.MulFunc.mul → motive n f v)\n        (fun f v h => Eq.ndrec (h_1 v) ⋯) ⋯ f v)\n    ⋯ ⋯",
+   "Swarm.MulFunc.mul : Swarm.MulFunc 2 := (no value)",
+   "Swarm.MulFunc.casesOn : {motive : (a : Nat) → Swarm.MulFunc a → Sort u} →\n  {a : Nat} → (t : Swarm.MulFunc a) → motive 2 Swarm.MulFunc.mul → motive a t := fun {motive} {a} t mul => Swarm.MulFunc.rec mul t",
+   "Swarm.MulFunc.rec : {motive : (a : Nat) → Swarm.MulFunc a → Sort u} →\n  motive 2 Swarm.MulFunc.mul → {a : Nat} → (t : Swarm.MulFunc a) → motive a t := (no value)",
+   "Swarm.semigroupStructure._proof_1 : NeZero (instHAdd.hAdd 1 1) := (no value)",
+   "Swarm.semigroupStructure.match_3 : {n : Nat} → (motive : Swarm.semigroupLang.Relations n → Sort u_1) → (r : Swarm.semigroupLang.Relations n) → motive r := fun {n} motive r => ⋯.elim",
+   "Swarm.Included : Swarm.SemigroupRel → Swarm.SemigroupRel → Prop := fun r s => ∀ (S : Type u) [inst : Semigroup S] (a b : S), r S a b → s S a b"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

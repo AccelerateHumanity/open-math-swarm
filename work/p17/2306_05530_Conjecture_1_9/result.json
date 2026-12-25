@@ -1,0 +1,18 @@
+{
+ "statement": "For n>=2, M=P(n,N), and S a submonoid of M with finite complement: c_M(S)/c(phi(S)) <= n_M(S)/n(phi(S)). This is the printed form of (4); the brief gave the cross-multiplied equivalent c_M/n_M <= c/n. For S=M the right-hand denominators are 0, so the printed statement concerns S != M.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True, by a short counting argument. Let r be the generating number, d=n-1, T=phi(S), H=N^d\\T, g=|H|>0, B=[0,r)^d and D the down-closure of H. By definition of r, H is contained in D, which is contained in B. So c_M=|B|=r^d, n_M=|B|-g, c(T)=|D|, n(T)=|D|-g, and n(T)>=1 because 0 is in T and in D. Then n_M*c - c_M*n = g(c_M - c) >= 0, which is the claim. Equality holds iff (r-1,...,r-1) is a hole. Consequence: the Generalized Wilf Conjecture 1.8 for T implies Conjecture 1.7 for S; neither is settled. The result is easy and may have been noticed elsewhere. A direct enumeration of 6836 monoids (d<=4) found no violation. Example 6.12 of the paper appears to have a slip: c should be 32, not 34. Prior art: no proof found by web search extracts, GitHub search (partly rate limited) or local trackers. Not opened: journal version (ems.press), Zenodo, Palomar registry, citation lists. The Lean statement uses the paper's matrix definitions over N and takes dim P(n,C)=n-1 as d; it includes S=M, where division by zero makes it 0<=0, and a separate theorem proves both denominators positive for S != M.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2306_05530_Conjecture_1_9_c40217b3",
+ "lean_path": "work/p17/2306_05530_Conjecture_1_9/solution.lean",
+ "writeup_path": "work/p17/2306_05530_Conjecture_1_9/writeup.md",
+ "references": [
+  "M. B. Can, N. Sakran, On Generalized Wilf Conjectures, arXiv:2306.05530; Port. Math. 81 (2024), 21-55",
+  "C. Cisto et al., A generalization of Wilf's conjecture for generalized numerical semigroups, Semigroup Forum 101 (2020), 303-325",
+  "M. B. Can, N. Sakran, Irreducible Unipotent Numerical Monoids, arXiv:2407.06319 (keyword search only)"
+ ],
+ "next_step": "Check the journal version (Port. Math. 81, 2024) for an existing remark before publishing."
+}

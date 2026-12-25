@@ -1,0 +1,42 @@
+{
+ "id": "own_arXiv_2306_05530_Conjecture_1_9_c40217b3",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2306.05530, Conjecture 1.9"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2306_05530_Conjecture_1_9_c40217b3 (14s)\nwarning: Swarm/Cown_arXiv_2306_05530_Conjecture_1_9_c40217b3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2306_05530_Conjecture_1_9_c40217b3:irArts\nwarning: Swarm/Cown_arXiv_2306_05530_Conjecture_1_9_c40217b3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (d : Nat),\\n  instLENat.le 1 d →\\n    ∀ (S : Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat)),\\n      Swarm.IsUnipotentNumericalMonoid d S →\\n        Rat.instLE.le\\n          (instHDiv.hDiv (Swarm.conductorM d S).cast\\n            (Swarm.c (Set.image (Swarm.phi d) (Submonoid.instSetLike.coe S))).cast)\\n          (instHDiv.hDiv (Swarm.sporadicityM d S).cast\\n            (Swarm.n (Set.image (Swarm.phi d) (Submonoid.instSetLike.coe S))).cast)\",\"Swarm.IsUnipotentNumericalMonoid : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Prop := fun d S =>\\n  And (Set.instLE.le (Submonoid.instSetLike.coe S) (Swarm.P d))\\n    (Set.instSDiff.sdiff (Swarm.P d) (Submonoid.instSetLike.coe S)).Finite\",\"Swarm.P : (d : Nat) → Set (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) := fun d => { Mem := fun x => And (Eq (x 0 0) 1) (∀ (i j : Fin (instHAdd.hAdd d 1)), Ne i 0 → Eq (x i j) (1 i j)) }\",\"Swarm.P._proof_1 : ∀ (d : Nat), NeZero (instHAdd.hAdd d 1) := (no value)\",\"Swarm.conductorM : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S => instHPow.hPow (Swarm.generatingNumber d S) d\",\"Swarm.generatingNumber : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S =>\\n  Nat.instInfSet.sInf\\n    {\\n      Mem := fun k =>\\n        And (instLTNat.lt 0 k)\\n          (Set.instLE.le (Set.instMin.min (Swarm.fundamental (instHAdd.hAdd d 1) k) (Swarm.P d))\\n            (Submonoid.instSetLike.coe S)) }\",\"Swarm.fundamental : (n : Nat) → Nat → Set (Matrix (Fin n) (Fin n) Nat) := fun n k =>\\n  Set.instMax.max\\n    {\\n      Mem := fun x =>\\n        And (Set.instMembership.mem (Swarm.U n) x) (Exists fun i => Exists fun j => instLENat.le k (x i j)) }\\n    (Set.instSingletonSet.singleton 1)\",\"Swarm.U : (n : Nat) → Set (Matrix (Fin n) (Fin n) Nat) := fun n => { Mem := fun x => And (∀ (i : Fin n), Eq (x i i) 1) (∀ (i j : Fin n), instLTFin.lt j i → Eq (x i j) 0) }\",\"Swarm.c : {d : Nat} → Set (Fin d → Nat) → Nat := fun {d} T =>\\n  { Mem := fun a => Exists fun b => And (Set.instMembership.mem (Set.instCompl.compl T) b) (Pi.hasLe.le a b) }.ncard\",\"Swarm.phi : (d : Nat) → Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat → Fin d → Nat := fun d x j => x 0 j.succ\",\"Swarm.sporadicityM : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S =>\\n  (Set.instMax.max (Set.instSingletonSet.singleton 1)\\n      (Set.instSDiff.sdiff (Submonoid.instSetLike.coe S)\\n        (Swarm.fundamental (instHAdd.hAdd d 1) (Swarm.generatingNumber d S)))).ncard\",\"Swarm.n : {d : Nat} → Set (Fin d → Nat) → Nat := fun {d} T =>\\n  {\\n      Mem := fun a =>\\n        And (Set.instMembership.mem T a)\\n          (Exists fun b => And (Set.instMembership.mem (Set.instCompl.compl T) b) (Pi.hasLe.le a b)) }.ncard\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (d : Nat),\n  instLENat.le 1 d →\n    ∀ (S : Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat)),\n      Swarm.IsUnipotentNumericalMonoid d S →\n        Rat.instLE.le\n          (instHDiv.hDiv (Swarm.conductorM d S).cast\n            (Swarm.c (Set.image (Swarm.phi d) (Submonoid.instSetLike.coe S))).cast)\n          (instHDiv.hDiv (Swarm.sporadicityM d S).cast\n            (Swarm.n (Set.image (Swarm.phi d) (Submonoid.instSetLike.coe S))).cast)",
+   "Swarm.IsUnipotentNumericalMonoid : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Prop := fun d S =>\n  And (Set.instLE.le (Submonoid.instSetLike.coe S) (Swarm.P d))\n    (Set.instSDiff.sdiff (Swarm.P d) (Submonoid.instSetLike.coe S)).Finite",
+   "Swarm.P : (d : Nat) → Set (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) := fun d => { Mem := fun x => And (Eq (x 0 0) 1) (∀ (i j : Fin (instHAdd.hAdd d 1)), Ne i 0 → Eq (x i j) (1 i j)) }",
+   "Swarm.P._proof_1 : ∀ (d : Nat), NeZero (instHAdd.hAdd d 1) := (no value)",
+   "Swarm.conductorM : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S => instHPow.hPow (Swarm.generatingNumber d S) d",
+   "Swarm.generatingNumber : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S =>\n  Nat.instInfSet.sInf\n    {\n      Mem := fun k =>\n        And (instLTNat.lt 0 k)\n          (Set.instLE.le (Set.instMin.min (Swarm.fundamental (instHAdd.hAdd d 1) k) (Swarm.P d))\n            (Submonoid.instSetLike.coe S)) }",
+   "Swarm.fundamental : (n : Nat) → Nat → Set (Matrix (Fin n) (Fin n) Nat) := fun n k =>\n  Set.instMax.max\n    {\n      Mem := fun x =>\n        And (Set.instMembership.mem (Swarm.U n) x) (Exists fun i => Exists fun j => instLENat.le k (x i j)) }\n    (Set.instSingletonSet.singleton 1)",
+   "Swarm.U : (n : Nat) → Set (Matrix (Fin n) (Fin n) Nat) := fun n => { Mem := fun x => And (∀ (i : Fin n), Eq (x i i) 1) (∀ (i j : Fin n), instLTFin.lt j i → Eq (x i j) 0) }",
+   "Swarm.c : {d : Nat} → Set (Fin d → Nat) → Nat := fun {d} T =>\n  { Mem := fun a => Exists fun b => And (Set.instMembership.mem (Set.instCompl.compl T) b) (Pi.hasLe.le a b) }.ncard",
+   "Swarm.phi : (d : Nat) → Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat → Fin d → Nat := fun d x j => x 0 j.succ",
+   "Swarm.sporadicityM : (d : Nat) → Submonoid (Matrix (Fin (instHAdd.hAdd d 1)) (Fin (instHAdd.hAdd d 1)) Nat) → Nat := fun d S =>\n  (Set.instMax.max (Set.instSingletonSet.singleton 1)\n      (Set.instSDiff.sdiff (Submonoid.instSetLike.coe S)\n        (Swarm.fundamental (instHAdd.hAdd d 1) (Swarm.generatingNumber d S)))).ncard",
+   "Swarm.n : {d : Nat} → Set (Fin d → Nat) → Nat := fun {d} T =>\n  {\n      Mem := fun a =>\n        And (Set.instMembership.mem T a)\n          (Exists fun b => And (Set.instMembership.mem (Set.instCompl.compl T) b) (Pi.hasLe.le a b)) }.ncard"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

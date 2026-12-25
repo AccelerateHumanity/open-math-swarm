@@ -1,0 +1,17 @@
+{
+ "statement": "For every simplicial complex H on a finite nonempty set V (containing all subsets of size <= 1): if the face-counting function alpha_H is unimodal, then alpha_{H^up} is unimodal, where H^up = H ∪ {I ∪ {p} : I in H, p in V \\ I}.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False. (A) V has 51 points, M is a fixed 8-subset, and H = all points, all 28 pairs of M, and 28 triples of M such that every 4-subset of M contains one of them. Then alpha_H=(1,51,28,28) is unimodal. In H^up all pairs are faces (1275), the 3-faces are the triples with at least 2 points in M (56+28*43=1260), and the 4-faces are the 4-sets containing a chosen triple (70+28*43=1274), so alpha_{H^up}=(1,51,1275,1260,1274) is not unimodal. (B) It also fails for boolean representable H: take V with 122 points, M of size 10, K = all points, all pairs of M and 44 triples of M (Turan's 45-triple covering system minus one triple), and H=K^up, which is boolean representable by Theorem 3.1 of the paper. Then alpha_H=(1,122,7381,5160,5135) is unimodal but alpha_{H^up}=(1,122,7381,295240,293370,296940) is not. Both examples were checked by direct enumeration and their counts are proved in Lean; only the citation of Theorem 3.1 (K^up is boolean representable) is not formalized. The paper's definition of unimodal has a misprint (m >= i < j should be m <= i < j). Prior-art search is incomplete: GitHub issue/PR search was mostly rate-limited; Zenodo, Palomar and Semantic Scholar could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2309_07676_open_question_at_the_e_1b3167a4",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2309.07676 (Sections 2, 3, 3.1, Theorem 3.1)",
+  "Turan's construction for the (n,4,3) covering problem (cited from memory; covering checked by enumeration)"
+ ],
+ "next_step": "Repeat the GitHub, Zenodo, Palomar and citation searches where reachable; optionally find the smallest counterexamples and consider the implication for matroids."
+}
