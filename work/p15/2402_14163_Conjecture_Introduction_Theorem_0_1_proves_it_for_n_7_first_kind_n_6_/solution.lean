@@ -413,4 +413,104 @@ noncomputable def uFirst {w : R → WithBot ℕ} (hw : IsDumasValuationFirstKind
 
 end Wrap
 
+theorem solution : Statement := by
+  intro R _ _ n φ hn
+  constructor
+  · rintro w hw ⟨hφn, m, hm, hφ0, hgcd⟩ hB
+    have hφn0 : φ n ≠ 0 := by
+      intro h; rw [h, (hw.eq_bot_iff 0).mpr rfl] at hφn; exact WithBot.bot_ne_zero hφn
+    have hu : ∀ x, uFirst hw n x = F1 n (w x) := fun x => rfl
+    have hfin : ∀ x, x ≠ 0 → ∃ k : ℕ, w x = WithBot.some k := fun x hx =>
+      (WithBot.ne_bot_iff_exists.mp ((hw.eq_bot_iff x).not.mpr hx)).imp fun _ h => h.symm
+    have h0 : wt (uFirst hw n) (-(m : ℤ)) (dumasPoly n φ) 0
+        = (((n : ℤ) * (-(m : ℤ)) : ℤ) : WithTop ℤ) := by
+      unfold wt
+      rw [dumasPoly_coeff, if_pos (Nat.zero_le _), hu, hφ0, Nat.cast_withBot, F1_coe,
+        ← WithTop.coe_add]
+      congr 1; push_cast; ring
+    have hnn : wt (uFirst hw n) (-(m : ℤ)) (dumasPoly n φ) n
+        = (((n : ℤ) * (-(m : ℤ)) : ℤ) : WithTop ℤ) := by
+      unfold wt
+      rw [dumasPoly_coeff, if_pos le_rfl, hu, hφn, ← WithBot.coe_zero, F1_coe,
+        ← WithTop.coe_add]
+      congr 1; push_cast; ring
+    apply core (uFirst hw n) ?_ n (-(m : ℤ)) ?_ ?_ (dumasPoly n φ)
+      (dumasPoly_natDegree n φ hφn0) h0 hnn ?_
+    · intro x hx
+      by_contra hne
+      obtain ⟨k, hk⟩ := hfin x hne
+      rw [hu, hk, F1_coe] at hx
+      exact WithTop.coe_ne_top hx
+    · rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_neg, Int.gcd_natCast_natCast]; exact hgcd
+    · intro x hx
+      obtain ⟨k, hk⟩ := hfin x hx
+      refine ⟨-(k : ℤ), ?_⟩
+      rw [hu, hk, F1_coe]; congr 1; ring
+    · intro j
+      by_cases hj : j ≤ n
+      · rcases Nat.eq_zero_or_pos j with hj0 | hj0
+        · subst hj0; exact le_of_eq h0.symm
+        rcases eq_or_lt_of_le hj with hjn | hjn
+        · subst hjn; exact le_of_eq hnn.symm
+        have hBj := hB j hj0 (by omega)
+        unfold wt
+        rw [dumasPoly_coeff, if_pos hj, hu]
+        by_cases hb : w (φ j) = ⊥
+        · rw [hb, F1_bot, WithTop.top_add]; exact le_top
+        obtain ⟨k, hk⟩ := WithBot.ne_bot_iff_exists.mp hb
+        rw [← hk] at hBj ⊢
+        rw [hφ0, Nat.cast_withBot, Nat.cast_withBot, Nat.cast_withBot, ← WithBot.coe_mul,
+          ← WithBot.coe_mul, WithBot.coe_le_coe] at hBj
+        rw [F1_coe, ← WithTop.coe_add, WithTop.coe_le_coe]
+        have hz : ((n * k : ℕ) : ℤ) ≤ (((n - j) * m : ℕ) : ℤ) := by exact_mod_cast hBj
+        push_cast [Nat.cast_sub hj] at hz
+        nlinarith
+      · rw [wt_eq_top_of_coeff _ _ _ _ (by rw [dumasPoly_coeff, if_neg hj])]; exact le_top
+  · rintro w hw ⟨hφn, m, hm, hφ0, hgcd⟩ hB
+    have hφn0 : φ n ≠ 0 := by
+      intro h; rw [h, (hw.eq_top_iff 0).mpr rfl] at hφn; exact ENat.top_ne_zero hφn
+    have hu : ∀ x, uSecond hw n x = F2 n (w x) := fun x => rfl
+    have hfin : ∀ x, x ≠ 0 → ∃ k : ℕ, w x = (k : ℕ∞) := fun x hx =>
+      (ENat.ne_top_iff_exists.mp ((hw.eq_top_iff x).not.mpr hx)).imp fun _ h => h.symm
+    have h0 : wt (uSecond hw n) (m : ℤ) (dumasPoly n φ) 0
+        = (((n : ℤ) * (m : ℤ) : ℤ) : WithTop ℤ) := by
+      unfold wt
+      rw [dumasPoly_coeff, if_pos (Nat.zero_le _), hu, hφ0, F2_coe, ← WithTop.coe_add]
+      congr 1
+    have hnn : wt (uSecond hw n) (m : ℤ) (dumasPoly n φ) n
+        = (((n : ℤ) * (m : ℤ) : ℤ) : WithTop ℤ) := by
+      unfold wt
+      rw [dumasPoly_coeff, if_pos le_rfl, hu, hφn, ← Nat.cast_zero, F2_coe, ← WithTop.coe_add]
+      congr 1; push_cast; ring
+    apply core (uSecond hw n) ?_ n (m : ℤ) ?_ ?_ (dumasPoly n φ)
+      (dumasPoly_natDegree n φ hφn0) h0 hnn ?_
+    · intro x hx
+      by_contra hne
+      obtain ⟨k, hk⟩ := hfin x hne
+      rw [hu, hk, F2_coe] at hx
+      exact WithTop.coe_ne_top hx
+    · rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]; exact hgcd
+    · intro x hx
+      obtain ⟨k, hk⟩ := hfin x hx
+      exact ⟨k, by rw [hu, hk, F2_coe]⟩
+    · intro j
+      by_cases hj : j ≤ n
+      · rcases Nat.eq_zero_or_pos j with hj0 | hj0
+        · subst hj0; exact le_of_eq h0.symm
+        rcases eq_or_lt_of_le hj with hjn | hjn
+        · subst hjn; exact le_of_eq hnn.symm
+        have hBj := hB j hj0 (by omega)
+        unfold wt
+        rw [dumasPoly_coeff, if_pos hj, hu]
+        by_cases hb : w (φ j) = ⊤
+        · rw [hb, F2_top, WithTop.top_add]; exact le_top
+        obtain ⟨k, hk⟩ := ENat.ne_top_iff_exists.mp hb
+        rw [← hk] at hBj ⊢
+        rw [hφ0] at hBj
+        rw [F2_coe, ← WithTop.coe_add, WithTop.coe_le_coe]
+        have hz : (((n - j) * m : ℕ) : ℤ) ≤ ((n * k : ℕ) : ℤ) := by exact_mod_cast hBj
+        push_cast [Nat.cast_sub hj] at hz
+        nlinarith
+      · rw [wt_eq_top_of_coeff _ _ _ _ (by rw [dumasPoly_coeff, if_neg hj])]; exact le_top
+
 end Swarm

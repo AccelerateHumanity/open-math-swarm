@@ -21,8 +21,9 @@ def table(w):
     for i in range(m,-1,-1):
         F[i][i]=G[i][i]=1
         for j in range(i+1,m+1):
-            F[i][j]=F[i][j-1] if w[j-1]=='d' else G[i][j-1]
-            if w[j-1]=='d':
+            F[i][j]=F[i][j-1] if w[j-1]=='d' or j==i+1 else G[i][j-1]
+            if j==i+1: G[i][j]=1   # the first letter of an interval is always a left-to-right minimum
+            elif w[j-1]=='d':
                 # last block (k,j], ends in d; the part before is empty or is itself such a composition
                 G[i][j]=sum(G[i][k]*F[k][j-1] for k in range(i,j))
     return F,G

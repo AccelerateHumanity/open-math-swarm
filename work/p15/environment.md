@@ -9,3 +9,7 @@
   api.semanticscholar.org, data.palomar-registry.org.
 - Workflow tool: available. `cloud/papers.js` started unmodified at 07:43 UTC, with its limit of 8 agents at once.
 - Agents at once: 7 at the start (one per batch), then 8. The limit is the setting in `cloud/papers.js`, not memory (14 GB available with 8 running).
+- `cloud/prior.py` changed locally at 08:03 UTC (not committed): GraphQL search is refused here, and its fallback used up GitHub's
+  limit of 30 searches a minute, so several early lookups came back empty with an error. Now it skips GraphQL and waits
+  4.5 seconds between searches. Lookups for settled conjectures are repeated at the end.
+- `cloud/leancheck.py --probe` changed locally at 08:08 UTC (not committed): one probe grew to 13 GB and was killed for lack of memory together with two others; probes now stop at 6 GB of Lean heap.
