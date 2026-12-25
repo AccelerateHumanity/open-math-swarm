@@ -1,0 +1,16 @@
+{
+ "statement": "(ZFC) There is a Mazurkiewicz set M in R^2 (every straight line meets M in exactly two points) such that for every angle theta and every Hamel function h: R -> R in the sense of Plotka (graph is a Q-basis of R^2), the rotation of M about the origin by theta does not contain the graph of h.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Problem 1 has a positive answer. For independent vectors a,u put the six points na+qu, (n,q) in C={(1,0),(1,1),(2,0),(2,1),(3,3),(3,4)}: two on each of three lines parallel to u, no three collinear, all in the 2-dimensional Q-space Qa+Qu. If M is Mazurkiewicz and contains them, any function graph inside M in direction u takes one point from each of the three lines, so three distinct vectors in a 2-dimensional Q-space, hence is Q-dependent. M is built by recursion of length continuum, keeping 0 outside and no three points collinear; each stage completes one line to two points and adds a configuration for one direction d, with u=lambda d where lambda is chosen so that no earlier point is a rational multiple of u, and a=(t,t^2) with t avoiding fewer than continuum many finite sets. Only linear dependence is used, so M contains no Q-independent function graph in any direction. Prior art: web searches found only the paper itself; Zenodo, Semantic Scholar and Palomar were blocked and the GitHub issue search was rate limited, so novelty is not certain.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2504_12603_Problem_1_Section_5_36cb1def",
+ "lean_path": "/home/user/open-math-swarm/work/p14/2504_12603_Problem_1_Section_5/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2504_12603_Problem_1_Section_5/writeup.md",
+ "references": [
+  "Cheng-Han Pan, Mazurkiewicz sets and containment of Sierpinski-Zygmund functions under rotations, arXiv:2504.12603v2; Fund. Math. 271 (2025)"
+ ],
+ "next_step": "Repeat the GitHub issue search when the rate limit clears, and check the blocked sources (Zenodo, Semantic Scholar citations, Palomar) before announcing novelty."
+}

@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2504_12603_Problem_1_Section_5_36cb1def",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2504.12603, Problem 1 (Section 5)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2504_12603_Problem_1_Section_5_36cb1def (6.3s)\nwarning: Swarm/Cown_arXiv_2504_12603_Problem_1_Section_5_36cb1def.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2504_12603_Problem_1_Section_5_36cb1def:irArts\nwarning: Swarm/Cown_arXiv_2504_12603_Problem_1_Section_5_36cb1def.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun M =>\\n  And (Swarm.IsMazurkiewicz M)\\n    (∀ (θ : Real) (h : Real → Real),\\n      Swarm.IsHamelFunction h → Not (Set.instLE.le (Swarm.graph h) (Set.image (Swarm.rot θ) M)))\",\"Swarm.IsMazurkiewicz : Set (Prod Real Real) → Prop := fun M =>\\n  ∀ (L : AffineSubspace Real (Prod Real Real)),\\n    (AffineSubspace.instSetLike.coe L).Nonempty →\\n      Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem L.direction x)) 1 →\\n        Eq (Set.instMin.min M (AffineSubspace.instSetLike.coe L)).ncard 2\",\"Swarm.IsHamelFunction : (Real → Real) → Prop := fun h => And (LinearIndependent Rat fun p => p.val) (Eq (Submodule.span Rat (Swarm.graph h)) Submodule.instTop.top)\",\"Swarm.graph : (Real → Real) → Set (Prod Real Real) := fun h => { Mem := fun p => Eq p.snd (h p.fst) }\",\"Swarm.IsHamelFunction._proof_1 : CharZero Real := (no value)\",\"Swarm.rot : Real → Prod Real Real → Prod Real Real := fun θ p =>\\n  { fst := instHSub.hSub (instHMul.hMul (Real.cos θ) p.fst) (instHMul.hMul (Real.sin θ) p.snd),\\n    snd := instHAdd.hAdd (instHMul.hMul (Real.sin θ) p.fst) (instHMul.hMul (Real.cos θ) p.snd) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun M =>\n  And (Swarm.IsMazurkiewicz M)\n    (∀ (θ : Real) (h : Real → Real),\n      Swarm.IsHamelFunction h → Not (Set.instLE.le (Swarm.graph h) (Set.image (Swarm.rot θ) M)))",
+   "Swarm.IsMazurkiewicz : Set (Prod Real Real) → Prop := fun M =>\n  ∀ (L : AffineSubspace Real (Prod Real Real)),\n    (AffineSubspace.instSetLike.coe L).Nonempty →\n      Eq (Module.finrank Real (Subtype fun x => SetLike.instMembership.mem L.direction x)) 1 →\n        Eq (Set.instMin.min M (AffineSubspace.instSetLike.coe L)).ncard 2",
+   "Swarm.IsHamelFunction : (Real → Real) → Prop := fun h => And (LinearIndependent Rat fun p => p.val) (Eq (Submodule.span Rat (Swarm.graph h)) Submodule.instTop.top)",
+   "Swarm.graph : (Real → Real) → Set (Prod Real Real) := fun h => { Mem := fun p => Eq p.snd (h p.fst) }",
+   "Swarm.IsHamelFunction._proof_1 : CharZero Real := (no value)",
+   "Swarm.rot : Real → Prod Real Real → Prod Real Real := fun θ p =>\n  { fst := instHSub.hSub (instHMul.hMul (Real.cos θ) p.fst) (instHMul.hMul (Real.sin θ) p.snd),\n    snd := instHAdd.hAdd (instHMul.hMul (Real.sin θ) p.fst) (instHMul.hMul (Real.cos θ) p.snd) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

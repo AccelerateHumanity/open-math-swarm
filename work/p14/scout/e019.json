@@ -1,0 +1,44 @@
+{
+ "read": "16 abstracts read; 15 papers opened (12 from the batch: 2509.06989, 2509.26119, 2510.22259, 2511.01306, 2511.03810, 2512.05235, 2512.07243, 2512.11193, 2512.22691, 2512.23316, 2511.16897, 2510.15065; plus 3 follow-ups: 2609.00532, 2612.01079, 2602.16406). Could not open: arxiv.org web pages, OEIS, Zenodo, Palomar, Semantic Scholar. The GitHub part of prior.py hit rate limits.",
+ "candidates": [
+  {
+   "source_id": "2509.26119",
+   "label": "Open question after Proposition 3 (Section II): is S_k(n;(e_0,...,e_{k-1})) invariant under all permutations of (e_0,...,e_{k-1})?",
+   "title": "Coding for Ordered Composite DNA Sequences",
+   "url": "https://arxiv.org/abs/2509.26119",
+   "statement": "Fix k>=1 and n>=1. A word s in {0,1,...,k}^n is sent as k binary rows s_0,...,s_{k-1} of length n, where s_j[t] = 1 iff s[t] >= k-j (letter i becomes the column 0^{k-i}1^i). Row s_j goes through its own binary substitution channel that makes at most e_j errors. A code C in {0,...,k}^n is an (e_0,...,e_{k-1})-CECC if for any two distinct x,y in C there is a j with d_H(x_j,y_j) > 2 e_j. In that case the possible outputs of x and y never overlap. Let S_k(n;(e_0,...,e_{k-1})) be the largest size of such a code. The paper proves invariance under reversal of the tuple (Prop. 3) and under any permutation for one error (Prop. 4). It asks: does S_k(n;(e_0,...,e_{k-1})) = S_k(n;(e_{pi(0)},...,e_{pi(k-1)})) hold for every permutation pi?",
+   "known": "Prop. 3: reversal symmetry. Prop. 4: all unit vectors e_i give the same value. The general case is stated as open, with 'no clear reason to expect the equality'. The 2026 follow-up 2602.16406 proves related equivalences but not this. OUR COMPUTATION (CP-SAT max independent set, here, 2026-12-25) answers it NO. For k=3, n=4: S_3(4;(1,1,0)) = S_3(4;(0,1,1)) = 28 (proved optimal) but S_3(4;(1,0,1)) = 26 (proved optimal). Explicit 28-word code for (1,1,0), checked pairwise: 0000 0001 0010 0011 0100 0101 0110 0121 0212 0333 1000 1001 1010 1011 1101 1110 1123 1331 2032 2302 2313 2320 3023 3132 3203 3211 3230 3300. For n=5: (1,0,1) gives 68 (optimal), while (1,1,0) gives at least 79.",
+   "why": "Already settled negatively by a small computation, so it is a near-certain Lean target. The lower bound 28 is a decide over 378 pairs. The upper bound S_3(4;(1,0,1)) <= 26 needs a certificate: an LRAT/SAT proof that no 27 of the 256 words are pairwise non-confusable, a clique cover, or a hand argument. A swarm could also look for a family that gives a clean proof for all n >= 4.",
+   "status_check": "prior.py (arXiv 2509.26119, 'ordered composite DNA', 'composite error correcting code permutation'): no hits. Its GitHub part was rate-limited. WebSearch on ordered composite DNA codes and CECC permutation found only the follow-up 2602.16406 (Ye, Li, Lan, Ge). I opened it: it has no permutation-invariance result. The paper's v3 still calls the question open.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.00532",
+   "label": "Remaining cases of d(C(2, 2^{2s}+2^s+1, 5, 1)) (follow-up to Conjecture 5.3 / Open Problem 8.3 of 2510.22259; Theorem 17 and Remark 19 of 2609.00532)",
+   "title": "Solutions to Three Conjectures and an Open Problem on Binary BCH Codes (follow-up of 2510.22259, Infinitely many families of distance-optimal binary linear codes with respect to the sphere packing bound)",
+   "url": "https://arxiv.org/abs/2609.00532",
+   "statement": "Let s>=2, q=2^s, n=q^2+q+1, and let H be the subgroup of order n of GF(2^{3s})^*. The binary narrow-sense BCH code C(2,n,5,1) has minimum distance 5 iff there are five pairwise distinct x_1,...,x_5 in H with x_1+...+x_5 = 0 and x_1^3+...+x_5^3 = 0. Determine d(C(2,n,5,1)) for all s. Conjectured answer (from our computations): d = 5 iff 3 does not divide s. In particular: (a) d = 5 for every s with 3 not dividing s; (b) no such five elements exist when 3 | s.",
+   "known": "2609.00532 (Thm 17) proves d=5 for s = 2,4 mod 6, and for 5|s with 15 not dividing s. Its Remark 19 (Magma) gives d=6 for s=3. The Dec 2026 survey list in 2612.01079 shows no other cases. OUR COMPUTATION (exhaustive C search with x_1=1): weight-5 words exist for s=2,4,5,7 (s=7 is new; for x_1=1 there are 735 solution sets for s=7, 75 for s=5, 35 for s=4, 5 for s=2). None exist for s=3 and s=6. Since n(7) divides n(7t) when gcd(t,3)=1, the s=7 witness lifts. So d=5 also holds for all s with 7|s and 21 not dividing s.",
+   "why": "(a) Lifting from subfields reduces (a) to s prime (s>=5, s!=3). An explicit construction, as in the paper's s=2,4 mod 6 case (which uses 21|n), or a Weil-type count of the variety in H^5 might give all s with 3 not dividing s. Note 7|n exactly when 3 does not divide s. (b) is a clean impossibility statement about the Singer subgroup H = GF(q^3)^*/GF(q)^*-type group when 3|s; a trace/norm argument may rule out the relation. The case s=9 is a feasible check (about 3.5e10 pairs in C).",
+   "status_check": "WebSearch: 'binary BCH code length 2^{2s}+2^s+1 designed distance 5', the paper titles, and Ding/Chen-Xie-Ding follow-ups. I read 2609.00532 (it settles Conjectures 4.8, 5.3, 6.9 of 2510.22259, so those are dropped) and the Dec 2026 survey section of 2612.01079. Neither settles the general s. No hit gives the 3|s pattern.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2512.05235",
+   "label": "Main Question / Conclusion: does a Condorcet-consistent 2-NM_1 tournament rule exist (conjecture of Pennock-Schvartzman-Xue, ADT 2024)?",
+   "title": "Strategyproof Tournament Rules for Teams with a Constant Degree of Selfishness",
+   "url": "https://arxiv.org/abs/2512.05235",
+   "statement": "A tournament rule r assigns to each tournament T on n labelled teams a probability vector r(T). r is Condorcet-consistent if r_i(T)=1 whenever i beats every other team. r is 2-NM_lambda if r_i(T')+r_j(T') <= r_i(T)+r_j(T) + lambda*max{r_i(T)-r_i(T'), r_j(T)-r_j(T')} for all i,j and all T != T' that differ only in the i-j match. Conjecture (Pennock et al.): for every n there is a Condorcet-consistent 2-NM_1 rule. lambda<1 is known to be impossible.",
+   "known": "Pennock et al. found such rules by computer for n<=6. 2512.05235 gives a monotone Condorcet-consistent 2-NM_11 rule for all n. The question for lambda=1 (and any lambda<11) is open.",
+   "why": "This is only a partial target. With monotonicity added the constraints become linear. Averaging over relabellings is then valid, so the LP runs over isomorphism classes: 456 tournaments for n=7, 6880 for n=8. A day's computation could extend the evidence to n=7,8, or find infeasibility for monotone rules. Settling all n is unlikely in a day.",
+   "status_check": "Read the paper's intro and conclusion. Searched only through the paper's own discussion; no later solution was seen. prior.py was not run for this one because of GitHub rate limits.",
+   "tractability": 1,
+   "interest": 6,
+   "lean_difficulty": 8
+  }
+ ]
+}
