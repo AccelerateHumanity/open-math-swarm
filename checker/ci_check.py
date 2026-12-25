@@ -13,6 +13,9 @@ Each candidate is a pair <id>.lean + <id>.json, where the JSON gives
   target       fully qualified upstream theorem name, e.g. Erdos123.erdos_123
   problem      upstream file relative to FormalConjectures/, e.g. ErdosProblems/123.lean
   mode         proof | disproof | answer          (default proof)
+               own | own-disproof: a conjecture that is not in Formal Conjectures. The candidate states
+               it as `def Swarm.Statement : Prop`; target is Swarm.Statement and there is no problem file.
+  source       for the own modes: where the conjecture is stated, e.g. arXiv:2603.16004, Conjecture 2.9
   answer_const upstream answer constant, for mode answer
 """
 import concurrent.futures as cf
