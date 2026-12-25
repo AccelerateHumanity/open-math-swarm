@@ -47,6 +47,12 @@ lemma tot_add_le {p b : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) 
   refine (mul_le_mul_right (modN_add_le μ hp hf x) _).trans (le_of_eq ?_)
   ring
 
+lemma lp_self {p : ℝ} (hp : 1 ≤ p) (f : X → V) : ∫⁻ x, ‖f x - f x‖ₑ ^ p ∂μ = 0 := by
+  simp [show 0 < p by linarith]
+
+lemma tot_self {p b : ℝ} (hp : 1 ≤ p) (f : X → V) : tot μ p b (fun x => f x - f x) = 0 := by
+  simp [tot, modN, show 0 < p by linarith]
+
 lemma energy_add_le {p b r : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) :
     energy μ p b r (fun x => f x + g x) ≤ 2 ^ p * (energy μ p b r f + energy μ p b r g) := by
   unfold energy
@@ -240,8 +246,8 @@ theorem core_conv [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
   obtain ⟨κ1, hκ1⟩ := fine_scales μ hp ha0 ha hψ hG hG' hR hGp hE0 h1 h2 hη
   obtain ⟨κ2, hκ2⟩ := fine_scales μ hp ha0 ha (ψ := fun _ => ψ') (G := fun _ => G') (G' := G')
     (fun _ => hψ') (fun _ => hG') hG' (fun _ => hR') hGp hE0
-    (by simp [ENNReal.zero_rpow_of_pos (show 0 < p by linarith)])
-    (by simp [tot, modN, ENNReal.zero_rpow_of_pos (show 0 < p by linarith)]) hη
+    (by simpa only [lp_self μ hp] using tendsto_const_nhds)
+    (by simpa only [tot_self μ hp] using tendsto_const_nhds) hη
   obtain ⟨_, hκ2⟩ := hκ2.exists
   set κ := max κ1 κ2 with hκ
   have hfar : (∫⁻ h in (ball (0 : X) (rr κ))ᶜ, ‖h‖ₑ ^ (-b) ∂μ) * (2 ^ p * 2) ≠ ∞ :=
@@ -271,3 +277,4 @@ theorem core_conv [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
   · refine le_trans ?_ hθη
     rw [mul_assoc (∫⁻ h in _, _ ∂μ)]
     gcongr
+    exact hn2

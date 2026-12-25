@@ -2,7 +2,7 @@
 
 **Source.** L. E. Hientzsch, R. Scandone, R. Wegner, *Boundedness and continuity of phase-corrected gradients on Sobolev spaces*, arXiv:2610.35584v1, Problem 1. The paper settles p = 2 (bounded iff s < 3/2, Theorem 1.1) and says its method is not naturally applicable to p != 2.
 
-**Status.** Claimed complete proof, written by an AI agent. It has not been refereed or checked in Lean. Problem 2 of the paper (continuity) is not treated.
+**Status.** Proved, and checked in Lean 4 with Mathlib: `solution.lean`, accepted by the project checker with id `own_arXiv_2610_35584_Problem_1_b4f963f3` (axioms propext, Classical.choice, Quot.sound only). Written by an AI agent; no human has refereed it. The Lean proof of sufficiency is the shorter one below ("Sufficiency, the proof checked in Lean"). The earlier dyadic proof is kept as a second argument; it has not been checked in Lean. Problem 2 of the paper (continuity) is not treated.
 
 ## Statement
 
@@ -29,7 +29,37 @@ Let chi in C_c^infinity with chi = 1 on Q = [-1,1]^d, and psi(x) = x_1 chi(x). T
 
 If p < infinity and s >= 1 + 1/p then tp >= 1, so all cases are covered.
 
-## Sufficiency
+## Sufficiency, the proof checked in Lean
+
+Let 1 <= p < infinity, t = s-1 in (0,1/p), T = tp in (0,1), g_j the weak partial derivatives of psi. The case s = 1 is |G_i| <= |g_i|. No Poincaré inequality, no dyadic cubes and no slicing into lines by Fubini are needed. Names of the Lean lemmas are in brackets. C depends on d, t, p only.
+
+**1. Translations** [`transl_grad`, `transl_line`]. For every h, psi(x+h) - psi(x) = int_0^1 h.g(x+rh) dr for a.e. x (test against C_c^infinity and use Fubini). In particular, for a.e. x and a.e. s > 0, psi(x+s e_j) - psi(x) = int_0^s g_j(x+r e_j) dr.
+
+**2. Directional seminorm** [`slice`]. With Phi(h) = int |g(x+h)-g(x)|^p dx one has Phi(s e) <= 2^{p-1}(Phi(w) + Phi(s e - w)). Averaging over |w| < s gives
+
+int_0^infinity Phi(s e) s^{-1-T} ds <= C int Phi(h) |h|^{-d-T} dh = C [g]^p.
+
+**3. A Hardy type inequality** [`line_good`, `point_cmp`, `hardy_trunc`]. Fix j, write f = g_j, e = e_j, and for delta > 0 let rho = max(|psi|/|f|, delta) (rho = delta where f = 0). Then
+
+X := int |f|^p rho^{-T} dx <= C [f]^p, with C independent of delta.
+
+Put F = |f|^p rho^{-T} and A(x) = int_0^infinity |f(x+se)-f(x)|^p s^{-1-T} ds. Let M >= 12 and kappa = (4M)^{-p} M^{-T}/4. If A(x) >= kappa F(x), then F(x) <= A(x)/kappa. Otherwise put L = M rho(x). By Chebyshev and step 1, for s in a subset of (L/2, L] of measure at least L/4 and y = x+se,
+
+|f(y)-f(x)| <= |f(x)|/(4M) and |psi(y)-psi(x)-s f(x)| <= rho(x)|f(x)|/2.
+
+Since |psi(x)| <= rho(x)|f(x)|, this gives | |psi(y)|/|f(y)| - s | <= 3 rho(x). Hence rho(y) = |psi(y)|/|f(y)| lies between M rho(x)/4 and (3/2) M rho(x), |s - rho(y)| <= 12 rho(y)/M, and F(x)/(M rho(x)) <= 3*2^p M^T F(y)/rho(y). Therefore, for a.e. x,
+
+F(x) <= A(x)/kappa + 12*2^p M^T int_0^infinity 1{|s-rho(y)| <= 12 rho(y)/M} F(y)/rho(y) ds, y = x+se.
+
+Integrate in x and replace x by y = x+se for fixed s. The s-integral is at most 24/M, so X <= kappa^{-1} int A + 288*2^p M^{T-1} X. As T < 1, a large M makes the last factor at most 1/2. X is finite because rho >= delta and f is in L^p, so it can be absorbed. Step 2 bounds int A.
+
+**4. Conclusion** [`phase_pt`, `hardy_ker`, `core`]. Let D(x,h) = int_0^1 sum_j |g_j(x+rh)-g_j(x)| dr. By step 1, |psi(x+h)-psi(x)| <= |h|(sum_j |g_j(x)| + D). With P = conj(psi)/|psi| (0 where psi = 0), |P(x+h)-P(x)| <= min(2, 2|psi(x+h)-psi(x)|/|psi(x)|), so
+
+|G_i(x+h)-G_i(x)| <= |g_i(x+h)-g_i(x)| + 2D + 2d sum_j |g_j(x)| min(1, |h||g_j(x)|/|psi(x)|),
+
+the minimum being 1 where psi(x) = 0. Take p-th powers and integrate against |h|^{-d-T}. The first term gives [g_i]^p, the second at most C sum_j [g_j]^p by Jensen and scaling in r. For the third, int |h|^{-d-T} min(1,|h|/R)^p dh = C R^{-T} (finite since 0 < T < p), and step 3 with delta -> 0 (Fatou) bounds it by C sum_j [g_j]^p. QED
+
+## Sufficiency, second proof (dyadic, not checked in Lean)
 
 For s = 1, |G(psi)| = |grad psi| a.e., so G is bounded for all p. Let now p < infinity, 0 < t, tp < 1; hence t < 1. Write f = grad psi in L^p, [f] = [f]_{t,p}, and assume [f] < infinity. C denotes constants depending only on d, t, p.
 
@@ -124,7 +154,7 @@ Absorb X_N and let N -> infinity to get (3). Letting K -> infinity in (2), by mo
 
 ## What remains uncertain
 
-* No independent referee and no Lean proof; `draft.lean` contains only the formal statement, with the proof left as `sorry`.
+* No human referee. The Lean file proves the statement as formalized there: norms with value infinity outside the space, the sum of the component norms on C^d-valued functions, and the Slobodeckij reading for p != 2.
 * Prior art: the source (Sections 1.1-1.6, the rest only searched for remarks on p != 2), web search and the local tracker lookup were used and showed no earlier solution. Zenodo, Palomar and citation indices could not be opened; GitHub issue search was partly rate-limited.
 * Not covered: continuity (Problem 2), and H^{s,p} or general Besov scales.
 

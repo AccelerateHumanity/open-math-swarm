@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2609.13361",
+   "label": "Question 7.6 (not in the catalogue batch; same paper as 2609.13361-04)",
+   "title": "Matroids with cycle systems are regular",
+   "url": "https://arxiv.org/abs/2609.13361",
+   "statement": "Let M be a matroid on a finite set E with corank g=|E|-rk(M). A cycle is a union of circuits. For C={C_1,...,C_g} and S a subset of [g], the unique union C_S is the set of elements of E that lie in exactly one C_i with i in S. A cycle system is a set of g cycles such that C_S is dependent in M for every nonempty S; a circuit system is a cycle system whose members are circuits. Question 7.6: Suppose M is a connected matroid with circuit system C. Is the unique union operator P([g]) -> P(E), S -> C_S, injective?",
+   "known": "Posed as a strengthening of Conjecture 7.4 (uniqueness when C_S is a circuit), which is claimed proved in kolinhuang0427/open-math-results. The symmetric-difference operator is injective.",
+   "why": "Answer NO, with an explicit counterexample already found and checked. M has 7 elements and rank 2 over F_2 with parallel classes {a,c}, {d}, {b,e,h,f} (so corank 5). Circuits C1=ade, C2=be, C3=cdh, C4=eh, C5=fh. All 31 nonempty unique unions are dependent, M is connected, and C_{1235}=C_{12345}={a,b,c,f}. Script q76_verify.py checks this directly from the definition. Exhaustive growth (q77all.cpp) over unique-union bases finds no connected example with corank <=4 and 16 classes with corank 5. Remaining work: write-up, a Lean check by decide, and a complete novelty search. {a,b,c,f} is not a circuit, so there is no conflict with 7.4.",
+   "status_check": "cloud/prior.py: trackers kolinhuang0427/open-math-results and omr/results name the paper. I cloned the first (its target dochtermann-2609.13361-conj7.5, Nov 2026): it claims Conjectures 7.4 and 7.5 (so catalogue 2609.13361-01, -02, -04, -05 are dropped); a grep of its PROOF, TARGET and AUDIT files finds no mention of 7.6 or 7.7. GitHub issues/PRs and repositories naming 2609.13361: nothing. Read 2609.17446v2 only by grep: no hit for these questions. Web searches (unique union operator injective, unique union basis, authors' names): no solution seen. NOT searched: GitHub keyword search (rate limit exceeded on every try), omr/results contents, Zenodo, Palomar, Semantic Scholar (blocked). Repeat the GitHub search before claiming novelty.",
+   "tractability": 9.7,
+   "interest": 3,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2609.13361",
+   "label": "Question 7.7 (not in the catalogue batch; same paper as 2609.13361-04)",
+   "title": "Matroids with cycle systems are regular",
+   "url": "https://arxiv.org/abs/2609.13361",
+   "statement": "Let M be a matroid on a finite set E with corank g=|E|-rk(M). A cycle is a union of circuits. For C={C_1,...,C_g} and S a subset of [g], the unique union C_S is the set of elements of E that lie in exactly one C_i with i in S. A cycle system is a set of g cycles such that C_S is dependent in M for every nonempty S; a circuit system is a cycle system whose members are circuits. For a binary matroid M and a basis B={B_1,...,B_g} of its circuit space (over F_2), B is a unique union basis if every circuit D of M, written as the symmetric difference of the B_i with i in S, also satisfies D = unique union of {B_i : i in S}. Question 7.7: Suppose M is a connected binary matroid, and let B be a unique union basis for its circuit space. Is it true that B is a cycle system for M?",
+   "known": "Circuit systems of connected matroids are bases of the circuit space (paper). The converse without the unique-union hypothesis fails.",
+   "why": "Strong evidence for YES. Unique-union bases are closed under contraction, so all of them grow from bases of F_2^g by adding elements (an element is its membership vector in F_2^g). I enumerated all of them up to permutation for g<=6 (q77all.cpp; the g=6 run finished with 168642 classes): every connected one is a cycle system. Connectedness is needed: 3 disconnected classes fail for g=4, 178 for g=5, 16815 for g=6. First attack: minimal counterexample. Cycle systems survive contraction too, so assume every contraction of M by a non-loop is disconnected or fine, take S minimal with B_S independent, and split the symmetric difference over S into circuits D_j with index sets S_j; use a circuit meeting two of them (connectivity) to get a circuit inside B_S. The enumeration can test each intermediate lemma.",
+   "status_check": "cloud/prior.py: trackers kolinhuang0427/open-math-results and omr/results name the paper. I cloned the first (its target dochtermann-2609.13361-conj7.5, Nov 2026): it claims Conjectures 7.4 and 7.5 (so catalogue 2609.13361-01, -02, -04, -05 are dropped); a grep of its PROOF, TARGET and AUDIT files finds no mention of 7.6 or 7.7. GitHub issues/PRs and repositories naming 2609.13361: nothing. Read 2609.17446v2 only by grep: no hit for these questions. Web searches (unique union operator injective, unique union basis, authors' names): no solution seen. NOT searched: GitHub keyword search (rate limit exceeded on every try), omr/results contents, Zenodo, Palomar, Semantic Scholar (blocked). Repeat the GitHub search before claiming novelty.",
+   "tractability": 6,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2606.01919",
+   "label": "Conjecture 6.6 (catalogue 2606.01919-04)",
+   "title": "The 1/2-Conjecture for q-Binomial Coefficients with Fractional Index",
+   "url": "https://arxiv.org/abs/2606.01919",
+   "statement": "With [k,j]_q the Gaussian binomial coefficient, let U_k(q) = sum_{l=1}^{floor(k/2)} q^{2l(l+1)} [k,2l]_q - sum_{l=1}^{floor(k/3)} (-1)^l q^{l(9l+5)/2} [k,3l]_q. Conjecture 6.6: For all k >= 19, U_k(q) has only nonnegative coefficients.",
+   "known": "Checked by the authors for 19<=k<=150; for k<=18 negative coefficients occur exactly for k=6,8,10,12,18. They prove the weaker statement U_k/(q;q)_k >= 0 for k<=150 through prefix sums.",
+   "why": "The conjecture seems to reduce to one local inequality. Put N_s=q^{s(s+2)/2}[k,s]_q for even s. Odd l contribute positive terms; the negative ones have s=6j, and loss_s=(q^{s(s+1)/2+s/3}-q^{s(s+2)/2})[k,s]_q. The neighbours s-2, s+2 of different multiples of 6 are disjoint, so loss_s <= N_{s-2}+N_{s+2} (coefficientwise, s=0 mod 6, N_{k+1}=N_{k+2}=0) suffices. I checked this for every k from 8 to 70: it fails only for (k,s)=(8,6),(10,6),(12,12),(18,18), so it holds for all 19<=k<=70 (hk_s4.py). Even with weight 1/2 only s=k in {24,30} fails, by one coefficient (k<=60 and k=80, huk_local.py). Attack: prove the two-parameter inequality, with [k,s-2] against [k,s] by an injection of partitions in a box or by induction on k through the q-Pascal rule, with exact computation for small k-s and small s. The difficulty is that these are polynomials, so the high-degree end needs its own argument.",
+   "status_check": "Conjecture 2.2/2.3 of the paper (catalogue 2606.01919-01, -02) are dropped: Ono 2608.00323 reduced them to r=1/(2m), and Arun Saha's preprint (GitHub arunsahabytes/han-xiong-half-conjecture, Nov 2026; an unrefereed claim) proves the rest by half-weight pairing. Its concluding remark says explicitly that Conjectures 6.5 and 6.6 'are not implied by our method and remain open'; the author's collected repository math-research has nothing newer on them. Web search for 6.5/6.6: nothing. No GitHub repository names the paper apart from trackers; an issue on Conjecture 2.2 exists (the-omega-institute/trureturing #20130, seen only as a search extract). NOT searched: GitHub issue search (rate limit exceeded), aim/rj contents, Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2606.01919",
+   "label": "Conjecture 6.5 (companion of catalogue 2606.01919-04)",
+   "title": "The 1/2-Conjecture for q-Binomial Coefficients with Fractional Index",
+   "url": "https://arxiv.org/abs/2606.01919",
+   "statement": "With [k,j]_q the Gaussian binomial coefficient, let H_k(q) = sum_{l=1}^{floor(k/2)} q^{2l(l+1)} [k,2l]_q - sum_{l=1}^{floor(k/4)} q^{l(8l+3)} [k,4l]_q. Conjecture 6.5: For all k >= 19, H_k(q) has only nonnegative coefficients.",
+   "known": "Checked by the authors for 19<=k<=150; H_k has a negative coefficient for every k from 4 to 18.",
+   "why": "Same method as for Conjecture 6.6. With N_s=q^{s(s+2)/2}[k,s]_q and loss_s=(q^{s(s+1)/2+s/4}-q^{s(s+2)/2})[k,s]_q, s=0 mod 4, it suffices that 2 loss_s <= N_{s-2}+N_{s+2} for s>=8 and 2 loss_4 <= 2N_2+N_6 (N_2 has no other user). For s>=8 the first holds for all 19<=k<=60 and k=80 except one coefficient at k=s=20 (huk_local.py). The s=4 version holds for 23<=k<=70 (hk_s4.py) and k=19..22 are covered by the authors' check. At s=4 with half weights the negative coefficients are the same for all k from 29 to 60 and k=80 (degrees 21,23,25,27,29), which suggests a clean uniform proof. A proof of a general inequality in s, k and the shift would give 6.5 and 6.6 together.",
+   "status_check": "Conjecture 2.2/2.3 of the paper (catalogue 2606.01919-01, -02) are dropped: Ono 2608.00323 reduced them to r=1/(2m), and Arun Saha's preprint (GitHub arunsahabytes/han-xiong-half-conjecture, Nov 2026; an unrefereed claim) proves the rest by half-weight pairing. Its concluding remark says explicitly that Conjectures 6.5 and 6.6 'are not implied by our method and remain open'; the author's collected repository math-research has nothing newer on them. Web search for 6.5/6.6: nothing. No GitHub repository names the paper apart from trackers; an issue on Conjecture 2.2 exists (the-omega-institute/trureturing #20130, seen only as a search extract). NOT searched: GitHub issue search (rate limit exceeded), aim/rj contents, Zenodo, Palomar, Semantic Scholar (blocked).",
+   "tractability": 4.5,
+   "interest": 4,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "No abstracts were screened; the batch had 20 statements from 10 papers, all read. Text of 9 papers fetched and read in part (2609.13361, 2606.01919, 2607.18746, 2607.21420, 2608.02115, 2608.04040, 2606.30588, 2608.00323, 2609.17446), mostly the relevant sections or by grep; 2608.12207 and 2608.11183 fetched but not opened, 2609.17744 not opened. An interrupted earlier run had left scripts, which I reused: its q76_verify.py contains the Question 7.6 counterexample, which I re-ran. Dropped after tests or as settled: 2608.02115-02 (the paper itself reports a counterexample); 2608.11183-03 and 2609.17744 (tracker lists a candidate solution, not checked by me); 2607.21420-01 (Moebius function agrees with Reiner's conjecture on all intervals of B(7,3), the first open case, and on about 158 million sampled intervals of B(8,3), B(8,4), B(9,3), B(9,4); no counterexample, no proof idea); 2606.30588-03 (searches for a counterexample with minimum outdegree 7 and 8 all timed out, inconclusive); 2607.18746 and 2608.12207 (hard; the earlier run left search scripts, whose surviving output shows no counterexample but is incomplete); 2608.04040 (no idea for the uniform bound)."
+}

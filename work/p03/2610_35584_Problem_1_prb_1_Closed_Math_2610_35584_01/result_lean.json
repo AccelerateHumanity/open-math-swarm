@@ -1,0 +1,17 @@
+{
+ "statement": "Let d>=1, s>=1, 1<=p<=infinity, with W^{s,p} the Sobolev space (integer s) or Sobolev-Slobodeckij space (non-integer s; for p != 2 this reading is ours). The map psi -> conj(P) grad psi (psi=|psi|P, |P|=1) is bounded from W^{s,p}(R^d;C) to W^{s-1,p}(R^d;C^d) if and only if p<infinity and s<1+1/p, or p=infinity and s=1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The full equivalence is proved in Lean 4/Mathlib and the checker printed PASS (axioms propext, Classical.choice, Quot.sound). Sufficiency uses a new, shorter argument than the original dyadic one, with T=(s-1)p<1 and g=grad psi: (1) psi(x+h)-psi(x)=int_0^1 h.g(x+rh)dr for a.e. x; (2) directional seminorms are bounded by the full one; (3) a Hardy type inequality int |g_j|^p (|g_j|/|psi|)^T <= C[g_j]_{t,p}^p: if g_j oscillates little along the line through x at scale M rho(x), rho=|psi|/|g_j|, then rho(x+s e_j) is close to s for most s in (M rho/2, M rho), and integrating bounds these points by C M^{T-1} times the whole integral, which is absorbed for large M (rho truncated below by delta for finiteness); (4) |G_i(x+h)-G_i(x)| <= |g_i(x+h)-g_i(x)| + 2 int_0^1 sum_j|g_j(x+rh)-g_j(x)|dr + 2d sum_j |g_j(x)| min(1,|h||g_j(x)|/|psi(x)|), integrated against |h|^{-d-T}. Necessity: psi=x_1 chi gives sign(x_1) near 0, which has infinite Slobodeckij seminorm for (s-1)p>=1, is not Hoelder continuous, and has no locally integrable weak gradient. Conventions in the Lean statement: norms take the value infinity outside the space, the C^d-valued norm is the sum of component norms, and W^{s,p} for non-integer s is Sobolev-Slobodeckij (the paper writes this only for p=2; the reading for p != 2 is ours). Continuity (Problem 2) and Bessel potential spaces are not treated. The original dyadic proof is kept in the write-up as a second argument and is not checked in Lean. No new prior-art search was made in this step; the earlier one could not open Zenodo, Palomar or citation indices.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2610_35584_Problem_1_b4f963f3",
+ "lean_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_1_prb_1_Closed_Math_2610_35584_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_1_prb_1_Closed_Math_2610_35584_01/writeup.md",
+ "next_step": "Reviewers compare the definitions IsWeakGrad, slobodeckij, sobolevNormAux, phaseGrad and PhaseGradBounded with the paper; repeat the prior-art search on a machine that reaches the blocked sources.",
+ "references": [
+  "arXiv:2610.35584 (Hientzsch, Scandone, Wegner), Problem 1, Theorem 1.1; Sections 1.1-1.6 read",
+  "Bourdaud-Meyer and Oswald on u -> |u| for s<1+1/p (known only through search extracts and the source; not used in the proof)"
+ ]
+}
