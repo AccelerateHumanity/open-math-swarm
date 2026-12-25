@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2510.05914",
+   "label": "Open Question, Section 5.2 (convergence of T_n = Y_n/n)",
+   "title": "A Probabilistic Model for Forest Fires",
+   "url": "https://arxiv.org/abs/2510.05914",
+   "statement": "Let 0 < alpha, beta <= gamma <= 1 with alpha+beta > 1. Define random X(j,k) in {0,1} for integers j,k >= 0 by X(0,0)=1, X(j,-1)=X(-1,k)=0, and, writing X^n_j = X(j,n-j) for 0<=j<=n: conditionally on the levels 0,...,n, the variables X^{n+1}_0,...,X^{n+1}_{n+1} are independent, and P(X^{n+1}_j = 1) equals 0 if X^n_{j-1}=X^n_j=0; alpha if X^n_{j-1}=1, X^n_j=0; beta if X^n_{j-1}=0, X^n_j=1; gamma if X^n_{j-1}=X^n_j=1. Let Y_n = X^n_0+...+X^n_n and T_n = Y_n/n. Open Question (verbatim): 'Does T_n converge, at least in distribution?' [The introduction poses it for the case alpha+beta > 1.]",
+   "known": "For gamma=1 the paper has 1+(alpha+beta-1)n <= E[Y_n], limsup E[Y_n]/n <= (alpha+beta-1)/(alpha beta), and lim P(Y_n=0) >= (1-alpha)(1-beta)/(alpha beta); the last two also hold for gamma<1. v1 stated the convergence as a conjecture, v2 and v3 as an open question. Methods: moment recursions; the words percolation and random walk do not occur in v3.",
+   "why": "The model is the (asymmetric) Domany-Kinzel automaton, which the paper does not mention. Scout's sketch, not independently reviewed. gamma=1 is elementary: the burnt sites of a level always form an interval, so until absorption at 0 Y_n is a random walk with Y_{n+1}-Y_n = -1+Ber(alpha)+Ber(beta) (independent), hence T_n -> (alpha+beta-1)*1{survival} almost surely. A small simulation (1500 runs, n=150, two parameter pairs) agrees. gamma<1: the process is attractive since gamma >= max(alpha,beta), and additive since gamma <= 1 < alpha+beta, so the first attack is Durrett's 1984 programme for oriented percolation in two dimensions: edge speeds by subadditivity, coupling with the process started from the half-lines and the full line between the edges, density from the ergodic theorem, limit = density*(right speed - left speed)^+ on survival. The asymmetric case and the critical case must be checked, and the source theorem was not opened.",
+   "status_check": "prior.py was run, but only its tracker, repository-copy and local recent-arXiv parts answered (no hit). GitHub search was rate-limited on every attempt (shared quota), and Zenodo, the Palomar registry and Semantic Scholar are blocked here: RE-RUN the GitHub lookup before starting. WebSearch with title, author and content phrasings: only the versions of the paper itself, no answer found.",
+   "tractability": 8.5,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2510.05914",
+   "label": "Remark 7 (equality in (122))",
+   "title": "A Probabilistic Model for Forest Fires",
+   "url": "https://arxiv.org/abs/2510.05914",
+   "statement": "Let 0 < alpha, beta < 1 with alpha+beta > 1. Let X^0_0=1 and, given level n of a {0,1}-valued triangular array (X^n_j), 0<=j<=n (with X^n_{-1}=X^n_{n+1}=0), let X^{n+1}_j, 0<=j<=n+1, be conditionally independent with P(X^{n+1}_j=1) = 0, alpha, beta, 1 according as (X^n_{j-1},X^n_j) = (0,0), (1,0), (0,1), (1,1). Let Y_n = sum_j X^n_j. Then lim_{n->infinity} P(Y_n = 0) = (1-alpha)(1-beta)/(alpha beta). (Paper: 'It is tempting to conjecture that (122) becomes equality whenever alpha+beta > 1 and gamma = 1.')",
+   "known": "The inequality >= is formula (122); equality is noted in the paper for alpha=1 or beta=1 and for alpha+beta=1.",
+   "why": "Looks like a short proof (scout's sketch, not independently reviewed): with gamma=1 the ones of each level form an interval, and only its two end sites are random, so Y_n is a random walk absorbed at 0 with up-probability alpha*beta and down-probability (1-alpha)(1-beta). Gambler's ruin from 1 gives extinction probability (1-alpha)(1-beta)/(alpha beta). Simulation at n=150: 0.287 vs 0.286 and 0.169 vs 0.167. In Lean: the interval invariant plus the minimal fixed point of h = up*h^2+(1-up-down)*h+down. Natural companion of the previous item, but easy.",
+   "status_check": "prior.py was run, but only its tracker, repository-copy and local recent-arXiv parts answered (no hit). GitHub search was rate-limited on every attempt (shared quota), and Zenodo, the Palomar registry and Semantic Scholar are blocked here: RE-RUN the GitHub lookup before starting. WebSearch found only the paper itself. Not checked whether the known 'compact directed percolation' literature already states this formula; it very likely does in the symmetric case.",
+   "tractability": 9.7,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2512.10442",
+   "label": "Question 5.11",
+   "title": "Bollobas-type theorems for range strongly exposing operators",
+   "url": "https://arxiv.org/abs/2512.10442",
+   "statement": "Question 5.11 (verbatim): 'Suppose that X has finite dimension and Y is uniformly convex. Does the pair (X,Y) have the BPBp(-RSE)?' Definitions: (X,Y) has the BPBp if for every eps>0 there is eta>0 such that whenever T:X->Y is linear with ||T||=1 and x in S_X satisfies ||Tx||>1-eta, there are S:X->Y with ||S||=1 and u in S_X with ||Su||=1, ||u-x||<eps, ||S-T||<eps. BPBp-RSE asks in addition that S be range strongly exposing: there is x0 in S_X such that every sequence (x_n) in B_X with ||S x_n|| -> ||S|| has a subsequence along which S x_n -> theta*S(x0) for some scalar theta of modulus 1. Y is uniformly convex if for every eps>0 there is delta>0 such that x,y in B_Y, ||x-y||>=eps imply ||(x+y)/2|| <= 1-delta.",
+   "known": "The BPBp part is true if X and Y are both finite-dimensional, if X is uniformly convex, and for X = l_1^n, l_infinity^n with Y uniformly convex. According to the paper a positive answer to BPBp gives BPBp-RSE by its Corollary 2.8. An extract of Kim-Lee-Martin (operators from l_1 sums) suggests they left a related uniformly convex case open; that paper was not opened.",
+   "why": "The scout has a draft COUNTEREXAMPLE with real dim X = 4 (sketch, needs independent checking). Let D be the unit disc of l_4^2; near e1 its boundary is 1-s^4/4 to leading order. Let Q1, Q2 be symmetric convex bodies inscribed in D whose boundaries near e1 are polygonal, with vertices on the boundary of D at e1 and at second coordinates about +-2^{-k} for Q1, +-1.5*2^{-k} for Q2. X = Q1 (+)_1 Q2. Y = l_2-sum of 2-dimensional Y_n whose norms tend to that of l_4^2 and whose boundary curvature near e1 is about max(3 s^2, eta_n^2) with eta_n -> 0; these are uniformly convex with a common modulus. T_n(u,v) = u+v into Y_n, normalised, x = (e1/2,e1/2). If S is near T_n and attains its norm near x, strict convexity gives S1 q1 = S2 q2 = y with q_i a vertex of Q_i near e1. Comparing Bregman (tangent-deviation) functions of the bodies at the contact, on scales comparable with the second coordinate p of y: the added curvature excludes q_i = e1, and contact at all neighbouring vertices forces p/q_i -> 1 for both i, impossible because the ratios q1/q2 stay away from 1. First step: write out this rescaling with uniform constants, including the components of S outside Y_n.",
+   "status_check": "prior.py was run, but only its tracker, repository-copy and local recent-arXiv parts answered (no hit). GitHub search was rate-limited on every attempt (shared quota), and Zenodo, the Palomar registry and Semantic Scholar are blocked here: RE-RUN the GitHub lookup before starting. WebSearch in several phrasings (title, author, content, counterexample): no answer to the question found; an extract that seemed to claim a positive answer only covers finite-dimensional Y, l_infinity^n, or ranges with property beta. Opened: 2512.10442 (text), and the relevant lines of 1407.7872 and 1709.00032.",
+   "tractability": 7.5,
+   "interest": 5.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2512.05913",
+   "label": "Section 2.4, open problem 1 (monotonicity of V(N))",
+   "title": "A model of discrete interacting updates",
+   "url": "https://arxiv.org/abs/2512.05913",
+   "statement": "N >= 2 counters take integer values. At each time step a uniformly random pair of distinct counters is chosen; if their values differ, the smaller one is increased by 1, and if they are equal, both are increased by 1. Let V(N) be the long-run (stationary) average number of counters updated per step. Show that V(N) is a decreasing function of N. (Paper: 'numerical evidence strongly suggest that V(N) is a decreasing function of N. This is an interesting open problem.')",
+   "known": "V(2)=2, V(3)=3/2, V(4)<V(3) proved with stationary distributions; upper and lower bounds for V(N) as N -> infinity; numerically V(infinity) is about 1.2422.",
+   "why": "Elementary and little noticed, but the authors tried couplings without success. V(N)=1+P(chosen pair is tied). First attack: high-precision stationary computations for N=4..8, then look for a coupling of N+1 counters with a random N-subset, or a Lyapunov or linear-programming certificate for V(5)<V(4). Proving it for all N in a day is unlikely.",
+   "status_check": "prior.py was run, but only its tracker, repository-copy and local recent-arXiv parts answered (no hit). GitHub search was rate-limited on every attempt (shared quota), and Zenodo, the Palomar registry and Semantic Scholar are blocked here: RE-RUN the GitHub lookup before starting. WebSearch with authors, title and content: only the paper itself.",
+   "tractability": 1.5,
+   "interest": 4,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "Batch e025 has 24 papers: read all 24 abstracts. Fetched the text of 14 and searched each for conjectures and questions; read the relevant sections of 2510.16846, 2510.05914, 2512.05913 and 2512.10442, and only the search extracts of the other 10. Dropped the Tang-Zhang conjecture (2510.16846, Conjecture 3.1): search extracts report counterexamples (2608.15558, 2608.18112; p=3/2, m=n=2) and a proof for p>=2 (2608.17565), and our tracker lists a disproof; those papers were not opened. The rest of the batch is mostly heavy analysis or probability, or questions about abstract spaces. Not reachable: GitHub search (rate-limited), Zenodo, Palomar registry, Semantic Scholar."
+}

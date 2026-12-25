@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2504.11282",
+   "label": "Conjecture (Peng and Rascoussier), introduction; open for regions with holes (end of Section 5)",
+   "title": "Minimum-Turn Tours of Even Polyominoes",
+   "url": "https://arxiv.org/abs/2504.11282",
+   "statement": "Let S be a finite set of unit cells of the square grid, connected through common sides, and let P = 2S be the region obtained by replacing each cell of S by a 2x2 block of unit cells. A tour of P is a Hamiltonian cycle in the graph whose vertices are the cells of P, with cells adjacent when they share a side; its turns are the vertices where its two edges are perpendicular. Each spanning tree T of the adjacency graph of S gives a tour of P, the closed curve running around T (for two side-adjacent blocks, the tour uses both of the two edges joining them if the blocks are adjacent in T, and neither otherwise). Tours obtained this way are called regular. Conjecture. (Peng and Rascoussier) Let P be an even region [P = 2S as above]. Then all minimum-turn tours of P are regular.",
+   "known": "Proved in the paper when P is a topological disk (no holes): cycle flips turn an irregular tour with t turns into a pseudotour with s cycles and at most t-2s turns, then s-1 stitchings cost at most 2 turns each. Open when P has holes. My own frontier dynamic programme (scouting check, not a proof) compared the least number of turns of irregular and of regular tours: all connected S with a hole in a 4x4 box (529 placed regions) and about 12800 random samples (repeats possible) with holes in boxes 5x5, 6x5, 6x6, 7x5, 8x4: no counterexample; whenever an irregular tour exists it has at least 2 more turns, exactly the bound t-2 of the disk proof.",
+   "why": "The gap of at least 2 turns seems to persist with holes, so the statement is probably true and the disk proof should extend. The disk hypothesis enters through the claim that acyclic components of the turn graph lie in the even part; first attack: treat components of the turn graph near holes (choose cycles to flip relative to the hole they surround, or use a parity/homology argument for turns) and keep the count t'' <= t-2. In parallel, search larger regions with several holes for a counterexample with the fast DP. Lean needs planar-grid topology, which is laborious, but a counterexample would be a finite check.",
+   "status_check": "prior.py (arXiv number and phrasings): no hits in trackers, repositories, or the answered GitHub issue searches. Web searches (conjecture with holes, counterexample, irregular tours, follow-up 2026): only the source paper and summaries of it, all calling the case with holes open. GitHub issue search was partly rate-limited; Zenodo, the Palomar registry, Semantic Scholar and OEIS could not be opened.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2506.20087",
+   "label": "Introduction, paragraph after Conjecture 1.3 (unnumbered: 'it is tempting to conjecture')",
+   "title": "On minors of non-hamiltonian graphs",
+   "url": "https://arxiv.org/abs/2506.20087",
+   "statement": "Every minor-minimal 4-connected non-hamiltonian graph G has an odd number of vertices and is bipartite, with one part consisting of (|V(G)|+1)/2 vertices of degree 4. (Graphs are finite and simple; G is minor-minimal 4-connected non-hamiltonian if G is 4-connected, has no Hamilton cycle, and no proper minor of G is both 4-connected and non-hamiltonian. This definition is the natural reading; the paper does not spell it out.)",
+   "known": "The 2-connected analogue has the single minimal graph K_{2,3}; the 3-connected analogue has exactly K_{3,4}, Q+ (cube plus a vertex joined to three independent vertices) and the Herschel graph (proved in this paper and its companion 2506.20086), all bipartite of odd order. For 4-connected graphs the paper proves only that a non-hamiltonian one has a K_{3,4} minor. No computer search is reported.",
+   "why": "A single graph refutes it. Try: (1) enumerate 4-connected non-hamiltonian graphs on 9, 10, 11 vertices (edge-minimal ones suffice) and test all their proper minors; (2) test structured 4-connected non-hamiltonian graphs that are 1-tough or have even order (Meredith-type graphs, Petersen inflations, line graphs) by greedy minor reduction with a hamiltonicity solver and see whether the reduction ends in a non-bipartite or even-order graph. A small counterexample is a finite check in Lean (4-connectivity, no Hamilton cycle, finitely many minors), though minor-minimality is the awkward part. If the conjecture is true, a proof is likely out of reach within a day.",
+   "status_check": "prior.py: no hits. Web searches for the characterization, counterexamples and later papers: 2603.27973 (4-connected graphs without K_{3,4} minor, seen only as a search extract) concerns another question; nothing settles this one. GitHub issue search was partly rate-limited; Zenodo, the Palomar registry, Semantic Scholar and OEIS could not be opened.",
+   "tractability": 3.5,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2504.21451",
+   "label": "Conjecture (Bhattacharya), introduction; smallest open rows m = 6 and m = 7 (Section 9)",
+   "title": "Powers of 2 in Balanced Grid Colourings",
+   "url": "https://arxiv.org/abs/2504.21451",
+   "statement": "Let B(m, n) be the number of ways to colour the cells of a 2m x 2n grid black and white so that in each row and each column half of the cells are white and half are black, and let s_2(x) be the number of 1s in the binary expansion of x. Conjecture. (Bhattacharya) The exponent of 2 in the prime factorisation of the number of balanced grid colourings B(m, n) equals s_2(m)s_2(n), for all positive integers m and n.",
+   "known": "Proved for m = 2^k and m = 2^k+1 with n arbitrary, and for some sparse families. OEIS data agree for m <= 5, n <= 50 and for m = 6, 7, 8, 9 up to n = 39, 30, 25, 22. The paper names m = 6 (all n) as the smallest open row and m = 7 as the smallest open row with s_2(m) >= 3, and says its domino method does not apply directly to even m or to s_2(m) >= 3.",
+   "why": "Very short statement with strong data. Attacks: symmetric functions, B(m,n) = coefficient of (x_1...x_{2m})^n in e_m(x_1..x_{2m})^{2n}, with Dwork-type congruences modulo powers of 2 relating n to 2n and 2n+1; or quotient by a Sylow 2-subgroup acting on rows and columns and induction on binary digits. A proof for the single row m = 6 would already be new. More data (larger m, n by transfer over column-sum types) could also find a failure.",
+   "status_check": "prior.py: no hits. Web searches: the paper appeared in Enumerative Combinatorics and Applications 6 (2026); 2506.12789 (Powers of 2 in High-Dimensional Lattice Walks) still treats the conjecture as open; no proof or counterexample found. GitHub issue search was partly rate-limited; Zenodo, the Palomar registry, Semantic Scholar and OEIS could not be opened.",
+   "tractability": 2.5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2506.23238",
+   "label": "Conjecture dim Lambda^{S^r}_{V_d}[rd] = 1 (Section 2.2), uniqueness part",
+   "title": "An acyclic d-partition of the r-uniform complete hypergraph K_{rd}^{(r)}",
+   "url": "https://arxiv.org/abs/2506.23238",
+   "statement": "Let k be a field of characteristic zero, r, d >= 1, and V a d-dimensional k-vector space. Consider multilinear maps D that take a family of vectors v_A in V, one for each r-element subset A of {1,...,rd}, to k, and that vanish whenever there is an (r+1)-element subset X of {1,...,rd} such that v_A is the same vector for all r-element subsets A of X. Conjecture: the space of all such maps D is one-dimensional for every r and d. (Equivalent to dim_k Lambda^{S^r}_{V_d}[rd] = 1; restated from the paper in terms of multilinear maps.)",
+   "known": "Existence (dimension at least 1) is proved in this paper for all r and d. Uniqueness is known for r = 1 (the determinant), for r = 2 with d <= 4, and for r = 3 with d = 2. A preprint of November 2026 (2611.19473) proves r = 2, d = 5. All other cases, for example (r,d) = (4,2) and (3,3), appear open.",
+   "why": "Only the uniqueness part for r >= 3 is proposed; the case r = 2 is being worked on by its authors. For d = 2 the maps are multilinear polynomials in one variable per r-subset, with a vanishing condition for each (r+1)-subset; look for a second solution, using complexes with torsion homology, or prove uniqueness for d = 2 and all r by induction on the vertex number. The first open case (4,2) has 70 vectors, so the weight space of size C(70,35) rules out direct linear algebra; symmetry or a structural idea is needed. The statement itself needs only Mathlib's multilinear maps.",
+   "status_check": "prior.py: no hits. Web searches: 2611.19473 (opened) settles only r = 2, d = 5; 2211.10375 (opened) lists uniqueness for (2,2), (2,3), (3,2) only; 2407.13959 covers (2,4). Nothing found for r >= 4 or for (3,3). GitHub issue search was partly rate-limited; Zenodo, the Palomar registry, Semantic Scholar and OEIS could not be opened.",
+   "tractability": 1.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "24 abstracts (the whole batch); full texts of 24 papers fetched and searched for conjectures and questions, relevant sections read in about 12. Dropped as settled: 2504.00129 Conjecture 1.2 (proved in 2611.39247) and the conjecture in 2503.07072 (2607.18122 claims the full determination; only its first page read). Both are preprints. Other papers in the batch prove their conjecture, or leave only famous, vague or theory-heavy questions."
+}
