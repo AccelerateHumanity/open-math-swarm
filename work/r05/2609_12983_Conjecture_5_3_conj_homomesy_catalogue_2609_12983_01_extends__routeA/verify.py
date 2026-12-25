@@ -46,12 +46,26 @@ def pro(w,a,b):
         if w[i]: n+=1
         else: e+=1
     return tuple(w),ups
-def succ(w,a,b):
-    "0-based: matching E step of each non-final step; None -> singleton/last of block"
-    pass
+def heights(w,a,b):
+    h=[0]
+    for s in w: h.append(h[-1]+(b if s else -a))
+    return h
 def partition(w,a,b):
-    """blocks: N opens a block; E at position p joins/extends the top open block.  Stack rule from decomposition."""
-    raise NotImplementedError
+    "blocks of {0..N-1}: N at i opens block i; E at j joins the largest i<=j with h[i]<h[j+1]"
+    h=heights(w,a,b);N=a+b-1;B={i:[i] for i in range(N) if w[i]}
+    for j in range(N):
+        if not w[j]: B[max(i for i in range(j+1) if h[i]<h[j+1])].append(j)
+    return frozenset(frozenset(x) for x in B.values())
+def gapsum(pi,N):
+    "sum over x of #blocks lying entirely in the open cyclic arc from x to the next element of its block"
+    tot=0
+    for B in pi:
+        for x in B:
+            g=min(((y-x)%N or N) for y in B)
+            for y in B:
+                g=min(g,(y-x)%N or N)
+            tot+=sum(all(0<(z-x)%N<g for z in C) for C in pi)
+    return tot
 def orbits(P,f):
     seen=set()
     for p in P:
@@ -83,6 +97,9 @@ if __name__=="__main__":
                         if w[t]==0 and a*(e+1)>b*n: break
                         if w[t]: n+=1
                         else: e+=1
+                    pi=partition(w,a,b)
+                    assert len(pi)==a and gapsum(pi,N)==a*(a-1)
+                    assert partition(v,a,b)==frozenset(frozenset((z-1)%N for z in C) for C in pi)
                     assert v==w[1:t]+(1,)+w[t+1:]+(0,) and ups==a-1-n
                 assert u*N==T*len(o)
                 Q.append((len(o),u))

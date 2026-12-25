@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2406.02971, Conjecture 5.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6 (18s)\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean:873:24: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean:922:37: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean:937:27: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean:971:22: `mul_le_one₀` has been deprecated: No replacement, use constituent lemmas from proof.\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6:irArts\nwarning: Swarm/Cown_arXiv_2406_02971_Conjecture_5_2_2ec2d6f6.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun L =>\\n  And (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.minEntropy n) n.cast) Filter.atTop (nhds L))\\n    (Real.instLT.lt (Real.logb 2 (3 / 2)) L)\",\"Swarm.minEntropy : Nat → Real := fun n => iInf fun w => Swarm.subwordEntropy (List.ofFn w)\",\"Swarm.subwordEntropy : List Bool → Real := fun w => Real.logb 2 (Swarm.maxocc w).cast\",\"Swarm.subwordEntropy._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.maxocc : List Bool → Nat := fun w => iSup fun u => Swarm.occ w u\",\"Swarm.occ : List Bool → List Bool → Nat := fun w u => (Finset.filter (fun P => Eq (Swarm.subwordAt w P) u) Finset.univ).card\",\"Swarm.subwordAt : (w : List Bool) → Finset (Fin w.length) → List Bool := fun w P => List.map w.get (P.sort fun x1 x2 => instLEFin.le x1 x2)\",\"Swarm.subwordAt._proof_1 : ∀ (w : List Bool), IsTrans (Fin w.length) fun x1 x2 => instLEFin.le x1 x2 := (no value)\",\"Swarm.subwordAt._proof_2 : ∀ (w : List Bool), Std.Antisymm fun x1 x2 => Fin.instPartialOrder.le x1 x2 := (no value)\",\"Swarm.subwordAt._proof_3 : ∀ (w : List Bool), Std.Total fun x1 x2 => Fin.instLinearOrder.le x1 x2 := (no value)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun L =>\n  And (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.minEntropy n) n.cast) Filter.atTop (nhds L))\n    (Real.instLT.lt (Real.logb 2 (3 / 2)) L)",
+   "Swarm.minEntropy : Nat → Real := fun n => iInf fun w => Swarm.subwordEntropy (List.ofFn w)",
+   "Swarm.subwordEntropy : List Bool → Real := fun w => Real.logb 2 (Swarm.maxocc w).cast",
+   "Swarm.subwordEntropy._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.maxocc : List Bool → Nat := fun w => iSup fun u => Swarm.occ w u",
+   "Swarm.occ : List Bool → List Bool → Nat := fun w u => (Finset.filter (fun P => Eq (Swarm.subwordAt w P) u) Finset.univ).card",
+   "Swarm.subwordAt : (w : List Bool) → Finset (Fin w.length) → List Bool := fun w P => List.map w.get (P.sort fun x1 x2 => instLEFin.le x1 x2)",
+   "Swarm.subwordAt._proof_1 : ∀ (w : List Bool), IsTrans (Fin w.length) fun x1 x2 => instLEFin.le x1 x2 := (no value)",
+   "Swarm.subwordAt._proof_2 : ∀ (w : List Bool), Std.Antisymm fun x1 x2 => Fin.instPartialOrder.le x1 x2 := (no value)",
+   "Swarm.subwordAt._proof_3 : ∀ (w : List Bool), Std.Total fun x1 x2 => Fin.instLinearOrder.le x1 x2 := (no value)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

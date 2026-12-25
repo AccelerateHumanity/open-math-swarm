@@ -33,7 +33,7 @@ for hi,h in enumerate(H):
                 for A in itertools.combinations(rest,u):
                     B=[x for x in rest if x not in A]
                     a=fl.setdefault(flagcanon(sub(h,p+A),s,m),len(fl)); b=fl.setdefault(flagcanon(sub(h,p+tuple(B)),s,m),len(fl))
-                    if a<=b: cnt[(s,tc),a,b]+=w/(1 if a==b else 1)
+                    if a<=b: cnt[(s,tc),a,b]+=w*(1 if a==b else 2)
     rows.append(cnt)
 keys=list(blocks); print('H',len(H),'blocks',[(k[0],len(blocks[k])) for k in keys])
 nt=len(TS[N]); K=len(H)

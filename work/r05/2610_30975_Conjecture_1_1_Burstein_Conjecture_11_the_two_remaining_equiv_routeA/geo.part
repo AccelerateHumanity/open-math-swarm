@@ -1,0 +1,296 @@
+
+/-! ### Slots: the combinatorial transfer systems -/
+
+abbrev Tup := List (List ℕ)
+
+def pos (T : Tup) (x : ℕ) : ℕ := T.flatten.idxOf x
+def slot (T : Tup) (x : ℕ) : ℕ := T.findIdx (fun L => decide (x ∈ L))
+
+/-- how the picture changes when the least letter `v` is removed -/
+structure Geo (F F' : ℕ → Prop) (v i N kx ky : ℕ) (p q p' q' : ℕ → ℕ) : Prop where
+  mem : ∀ x, F x ↔ x = v ∨ F' x
+  pv : p v = N
+  qv : q v = i
+  lt : ∀ x, F' x → v < x
+  cls : ∀ x, F' x →
+    (p x < N ∧ p' x = p x ∧ q x ≤ i ∧ q' x = q x ∧ (q x = i → kx = 1)) ∨
+    (p x = p' x + 1 ∧ N ≤ p' x ∧ q x = i ∧ q' x = i + kx ∧ ky = 1) ∨
+    (p x = p' x + 1 ∧ N ≤ p' x ∧ i < q x ∧ q' x + 1 = q x + kx + ky)
+  occ : ∀ m, m < i → ∃ d, F' d ∧ q d = m
+  occX : kx = 1 → ∃ y, F' y ∧ q y = i ∧ p y + 1 = N
+  kx1 : kx ≤ 1
+  ky1 : ky ≤ 1
+
+/-- avoiding `4132` (the reverse of `2314`) with slot data `s` -/
+def QA (s : List ℕ) (F : ℕ → Prop) (p q : ℕ → ℕ) : Prop :=
+  (∀ d a c b, F d → F a → F c → F b → p d < p a → p a < p c → p c < p b →
+    a < b → b < c → c < d → False) ∧
+  (∀ d c b, F d → F c → F b → q d < q c → p c < p b → b < c → c < d → False) ∧
+  (∀ d c, F d → F c → q d < q c → c < d → s.getD (q c - 1) 0 ≠ 0)
+
+/-- avoiding `4213` (the reverse of `3124`) with slot data `s` -/
+def QB (s : List ℕ) (F : ℕ → Prop) (p q : ℕ → ℕ) : Prop :=
+  (∀ d b a c, F d → F b → F a → F c → p d < p b → p b < p a → p a < p c →
+    a < b → b < c → c < d → False) ∧
+  (∀ d b c, F d → F b → F c → p d < p b → q b < q c → b < c → c < d → False) ∧
+  (∀ d c, F d → F c → q d < q c → c < d → q c ≤ s.getD (q d) 0 + q d)
+
+def alA (s : List ℕ) (i : ℕ) : Prop := i = 0 ∨ s.getD (i - 1) 0 ≠ 0
+def alB (s : List ℕ) (i : ℕ) : Prop := ∀ m, m < i → i ≤ s.getD m 0 + m
+
+lemma stepA_abs {F F' v i N kx ky p q p' q'} (g : Geo F F' v i N kx ky p q p' q')
+    (s s' : List ℕ)
+    (hs : ∀ j, s'.getD j 0 = if j + (1 - kx) < i then 0 else if ky = 1 ∧ j + (1 - kx) = i then 1
+      else s.getD (j + (1 - kx) - ky) 0) :
+    QA s F p q ↔ alA s i ∧ QA s' F' p' q' := by
+  obtain ⟨mem, pv, qv, lt, cls, occ, occX, kx1, ky1⟩ := g
+  have memv : F v := (mem v).2 (.inl rfl)
+  have sub : ∀ x, F' x → F x := fun x h => (mem x).2 (.inr h)
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    have hal : alA s i := by
+      by_cases hi : i = 0
+      · exact .inl hi
+      · obtain ⟨d, hd, hq⟩ := occ 0 (by omega)
+        have := h3 d v (sub d hd) memv (by omega) (lt d hd)
+        rw [qv] at this; exact .inr this
+    refine ⟨hal, ?_, ?_, ?_⟩
+    · intro d a c b hd ha hc hb e1 e2 e3 l1 l2 l3
+      have := cls d hd; have := cls a ha; have := cls c hc; have := cls b hb
+      exact h1 d a c b (sub _ hd) (sub _ ha) (sub _ hc) (sub _ hb) (by omega) (by omega) (by omega)
+        l1 l2 l3
+    · intro d c b hd hc hb e1 e2 l1 l2
+      have := cls d hd; have := cls c hc; have := cls b hb
+      by_cases h : q d < q c
+      · exact h2 d c b (sub _ hd) (sub _ hc) (sub _ hb) h (by omega) l1 l2
+      · exact h1 d v c b (sub _ hd) memv (sub _ hc) (sub _ hb) (by omega) (by omega) (by omega)
+          (lt b hb) l1 l2
+    · intro d c hd hc e1 l1
+      have cd := cls d hd; have cc := cls c hc
+      have hvc := lt c hc
+      rw [hs]
+      rcases cc with cc | cc | cc
+      · exact (h2 d c v (sub _ hd) (sub _ hc) memv (by omega) (by omega) hvc l1).elim
+      · rw [ite_eq_right (by omega), ite_eq_left (by omega)]; omega
+      · have := h3 d c (sub _ hd) (sub _ hc) (by omega) l1
+        rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+        have e : q' c - 1 + (1 - kx) - ky = q c - 1 := by omega
+        rw [e]; exact this
+  · rintro ⟨hal, h1, h2, h3⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro d a c b hd ha hc hb e1 e2 e3 l1 l2 l3
+      rcases (mem d).1 hd with rfl | hd
+      · rcases (mem a).1 ha with rfl | ha
+        · omega
+        · have := lt a ha; omega
+      rcases (mem c).1 hc with rfl | hc
+      · rcases (mem a).1 ha with rfl | ha
+        · omega
+        · have := lt a ha; omega
+      rcases (mem b).1 hb with rfl | hb
+      · rcases (mem a).1 ha with rfl | ha
+        · omega
+        · have := lt a ha; omega
+      have cd := cls d hd; have cc := cls c hc; have cb := cls b hb
+      rcases (mem a).1 ha with rfl | ha
+      · exact h2 d c b hd hc hb (by omega) (by omega) l2 l3
+      · have ca := cls a ha
+        exact h1 d a c b hd ha hc hb (by omega) (by omega) (by omega) l1 l2 l3
+    · intro d c b hd hc hb e1 e2 l1 l2
+      rcases (mem c).1 hc with rfl | hc
+      · rcases (mem b).1 hb with rfl | hb
+        · omega
+        · have := lt b hb; omega
+      rcases (mem d).1 hd with rfl | hd
+      · have := lt c hc; omega
+      have cd := cls d hd; have cc := cls c hc
+      rcases (mem b).1 hb with rfl | hb
+      · have := h3 d c hd hc (by omega) l2
+        rw [hs, ite_eq_left (by omega)] at this; exact this rfl
+      · have cb := cls b hb
+        exact h2 d c b hd hc hb (by omega) (by omega) l1 l2
+    · intro d c hd hc e1 l1
+      rcases (mem d).1 hd with rfl | hd
+      · rcases (mem c).1 hc with rfl | hc
+        · omega
+        · have := lt c hc; omega
+      have cd := cls d hd
+      rcases (mem c).1 hc with rfl | hc
+      · rcases hal with hal | hal
+        · omega
+        · rw [qv]; exact hal
+      have cc := cls c hc
+      have h := h3 d c hd hc (by omega) l1
+      rw [hs] at h
+      rcases cc with cc | cc | cc
+      · rw [ite_eq_left (by omega)] at h; exact absurd rfl h
+      · rcases hal with hal | hal
+        · omega
+        · rw [cc.2.2.1]; exact hal
+      · rw [ite_eq_right (by omega), ite_eq_right (by omega)] at h
+        have e : q' c - 1 + (1 - kx) - ky = q c - 1 := by omega
+        rw [e] at h; exact h
+
+lemma stepB_abs {F F' v i N kx ky p q p' q'} (g : Geo F F' v i N kx ky p q p' q')
+    (s s' : List ℕ)
+    (hs : ∀ j, s'.getD j 0 = if j + (1 - kx) ≤ i then i + ky - (j + (1 - kx))
+      else s.getD (j + (1 - kx) - ky) 0) :
+    QB s F p q ↔ alB s i ∧ QB s' F' p' q' := by
+  obtain ⟨mem, pv, qv, lt, cls, occ, occX, kx1, ky1⟩ := g
+  have memv : F v := (mem v).2 (.inl rfl)
+  have sub : ∀ x, F' x → F x := fun x h => (mem x).2 (.inr h)
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    refine ⟨?_, ?_, ?_, ?_⟩
+    · intro m hm
+      obtain ⟨d, hd, hq⟩ := occ m hm
+      have := h3 d v (sub d hd) memv (by omega) (lt d hd)
+      rwa [qv, hq] at this
+    · intro d b a c hd hb ha hc e1 e2 e3 l1 l2 l3
+      have := cls d hd; have := cls a ha; have := cls c hc; have := cls b hb
+      exact h1 d b a c (sub _ hd) (sub _ hb) (sub _ ha) (sub _ hc) (by omega) (by omega) (by omega)
+        l1 l2 l3
+    · intro d b c hd hb hc e1 e2 l1 l2
+      have := cls d hd; have := cls c hc; have := cls b hb
+      by_cases h : q b < q c
+      · exact h2 d b c (sub _ hd) (sub _ hb) (sub _ hc) (by omega) h l1 l2
+      · exact h1 d b v c (sub _ hd) (sub _ hb) memv (sub _ hc) (by omega) (by omega) (by omega)
+          (lt b hb) l1 l2
+    · intro d c hd hc e1 l1
+      have cd := cls d hd; have cc := cls c hc
+      have hvc := lt c hc
+      rw [hs]
+      rcases cd with cd | cd | cd
+      · rw [ite_eq_left (by omega)]
+        by_contra hcon
+        exact h2 d v c (sub _ hd) memv (sub _ hc) (by omega) (by omega) hvc l1
+      · have := h3 d c (sub _ hd) (sub _ hc) (by omega) l1
+        rw [ite_eq_right (by omega)]
+        have e : q' d + (1 - kx) - ky = q d := by omega
+        rw [e]; omega
+      · have := h3 d c (sub _ hd) (sub _ hc) (by omega) l1
+        rw [ite_eq_right (by omega)]
+        have e : q' d + (1 - kx) - ky = q d := by omega
+        rw [e]; omega
+  · rintro ⟨hal, h1, h2, h3⟩
+    refine ⟨?_, ?_, ?_⟩
+    · intro d b a c hd hb ha hc e1 e2 e3 l1 l2 l3
+      have hva : v ≤ a := by
+        rcases (mem a).1 ha with rfl | ha
+        · omega
+        · have := lt a ha; omega
+      rcases (mem d).1 hd with rfl | hd
+      · omega
+      rcases (mem c).1 hc with rfl | hc
+      · omega
+      rcases (mem b).1 hb with rfl | hb
+      · omega
+      have cd := cls d hd; have cc := cls c hc; have cb := cls b hb
+      rcases (mem a).1 ha with rfl | ha
+      · exact h2 d b c hd hb hc (by omega) (by omega) l2 l3
+      · have ca := cls a ha
+        exact h1 d b a c hd hb ha hc (by omega) (by omega) (by omega) l1 l2 l3
+    · intro d b c hd hb hc e1 e2 l1 l2
+      have hvb : v ≤ b := by
+        rcases (mem b).1 hb with rfl | hb
+        · omega
+        · have := lt b hb; omega
+      rcases (mem c).1 hc with rfl | hc
+      · omega
+      rcases (mem d).1 hd with rfl | hd
+      · omega
+      have cd := cls d hd; have cc := cls c hc
+      rcases (mem b).1 hb with rfl | hb
+      · have := h3 d c hd hc (by omega) l2
+        rw [hs, ite_eq_left (by omega)] at this; omega
+      · have cb := cls b hb
+        exact h2 d b c hd hb hc (by omega) (by omega) l1 l2
+    · intro d c hd hc e1 l1
+      rcases (mem d).1 hd with rfl | hd
+      · rcases (mem c).1 hc with rfl | hc
+        · omega
+        · have := lt c hc; omega
+      have cd := cls d hd
+      rcases (mem c).1 hc with rfl | hc
+      · rw [qv] at e1 ⊢; exact hal _ e1
+      have cc := cls c hc
+      rcases cd with cd | cd | cd
+      · by_cases hq : q c ≤ i
+        · have := hal (q d) (by omega); omega
+        · have h := h3 d c hd hc (by omega) l1
+          rw [hs, ite_eq_left (by omega)] at h; omega
+      all_goals
+        have h := h3 d c hd hc (by omega) l1
+        rw [hs, ite_eq_right (by omega)] at h
+        have e : q' d + (1 - kx) - ky = q d := by omega
+        rw [e] at h; omega
+
+/-- type of the letter `x` -/
+def IsM (F : ℕ → Prop) (p : ℕ → ℕ) (x : ℕ) : Prop := ∀ y, F y → p y < p x → y < x
+def IsU (F : ℕ → Prop) (p q : ℕ → ℕ) (x : ℕ) : Prop := ∃ y, F y ∧ q y = q x ∧ p x = p y + 1 ∧ x < y
+
+open Classical in
+noncomputable def tyF (F : ℕ → Prop) (p q : ℕ → ℕ) (x : ℕ) : Ty :=
+  if IsM F p x then .M else if IsU F p q x then .U else .D
+
+lemma ty_step {F F' v i N kx ky p q p' q'} (g : Geo F F' v i N kx ky p q p' q') (x : ℕ)
+    (hx : F' x) : tyF F p q x = tyF F' p' q' x := by
+  obtain ⟨mem, pv, qv, lt, cls, occ, occX, kx1, ky1⟩ := g
+  have cx := cls x hx
+  have h1 : IsM F p x ↔ IsM F' p' x := by
+    constructor
+    · intro h y hy hp
+      have := cls y hy
+      exact h y ((mem y).2 (.inr hy)) (by omega)
+    · intro h y hy hp
+      rcases (mem y).1 hy with rfl | hy
+      · exact lt x hx
+      · have := cls y hy
+        exact h y hy (by omega)
+  have h2 : IsU F p q x ↔ IsU F' p' q' x := by
+    constructor
+    · rintro ⟨y, hy, a, b, c⟩
+      rcases (mem y).1 hy with rfl | hy
+      · have := lt x hx; omega
+      · have := cls y hy
+        exact ⟨y, hy, by omega, by omega, c⟩
+    · rintro ⟨y, hy, a, b, c⟩
+      have := cls y hy
+      exact ⟨y, (mem y).2 (.inr hy), by omega, by omega, c⟩
+  simp only [tyF]; rw [propext h1, propext h2]
+
+def okT : Ty → ℕ → ℕ → Prop
+  | .U, _, kx => kx = 1
+  | .M, i, kx => i = 0 ∧ kx = 0
+  | .D, i, kx => i ≠ 0 ∧ kx = 0
+
+lemma ty_v {F F' v i N kx ky p q p' q'} (g : Geo F F' v i N kx ky p q p' q') (t : Ty) :
+    tyF F p q v = t ↔ okT t i kx := by
+  obtain ⟨mem, pv, qv, lt, cls, occ, occX, kx1, ky1⟩ := g
+  have h1 : IsM F p v ↔ i = 0 ∧ kx = 0 := by
+    constructor
+    · intro h
+      by_contra hcon
+      by_cases hi : i = 0
+      · obtain ⟨y, hy, a, b⟩ := occX (by omega)
+        have := h y ((mem y).2 (.inr hy)) (by omega)
+        have := lt y hy; omega
+      · obtain ⟨y, hy, a⟩ := occ 0 (by omega)
+        have c := cls y hy
+        have := h y ((mem y).2 (.inr hy)) (by omega)
+        have := lt y hy; omega
+    · rintro ⟨rfl, rfl⟩ y hy hp
+      rcases (mem y).1 hy with rfl | hy
+      · omega
+      · have := cls y hy; omega
+  have h2 : IsU F p q v ↔ kx = 1 := by
+    constructor
+    · rintro ⟨y, hy, a, b, c⟩
+      rcases (mem y).1 hy with rfl | hy
+      · omega
+      · have := cls y hy; omega
+    · intro h
+      obtain ⟨y, hy, a, b⟩ := occX h
+      exact ⟨y, (mem y).2 (.inr hy), by omega, by omega, lt y hy⟩
+  simp only [tyF]; rw [propext h1, propext h2]
+  cases t <;> simp only [okT] <;> split_ifs <;> simp <;> omega

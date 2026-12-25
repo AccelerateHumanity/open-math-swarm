@@ -1,0 +1,523 @@
+
+def ne (X : List ℕ) : Tup := if X = [] then [] else [X]
+def nz (X : List ℕ) : ℕ := if X = [] then 0 else 1
+
+lemma flatten_ne (X : List ℕ) : (ne X).flatten = X := by unfold ne; split_ifs with h <;> simp [h]
+lemma length_ne (X : List ℕ) : (ne X).length = nz X := by unfold ne nz; split_ifs <;> simp
+
+lemma slot_append_left {A B : Tup} {x : ℕ} (h : x ∈ A.flatten) :
+    slot (A ++ B) x = slot A x ∧ slot A x < A.length := by
+  have h' : slot A x < A.length := by
+    obtain ⟨L, hL, hx⟩ := List.mem_flatten.1 h
+    exact List.findIdx_lt_length_of_exists ⟨L, hL, by simpa using hx⟩
+  refine ⟨?_, h'⟩
+  unfold slot at *
+  rw [List.findIdx_append, ite_eq_left h']
+
+lemma slot_append_right {A B : Tup} {x : ℕ} (h : x ∉ A.flatten) :
+    slot (A ++ B) x = A.length + slot B x := by
+  have : A.findIdx (fun L => decide (x ∈ L)) = A.length := by
+    rw [List.findIdx_eq_length]
+    intro L hL
+    have : x ∉ L := fun hx => h (List.mem_flatten.2 ⟨L, hL, hx⟩)
+    simp [this]
+  unfold slot
+  rw [List.findIdx_append, this, ite_eq_right (lt_irrefl _)]; omega
+
+lemma slot_cons_self {L : List ℕ} {B : Tup} {x : ℕ} (h : x ∈ L) : slot (L :: B) x = 0 := by
+  simp [slot, List.findIdx_cons, h]
+lemma slot_cons_ne {L : List ℕ} {B : Tup} {x : ℕ} (h : x ∉ L) :
+    slot (L :: B) x = slot B x + 1 := by
+  simp [slot, List.findIdx_cons, h]
+
+lemma geo_of (pre post : Tup) (X Y : List ℕ) (v : ℕ) (hne : ∀ L ∈ pre, L ≠ [])
+    (hnd : (pre ++ (X ++ v :: Y) :: post).flatten.Nodup)
+    (hlt : ∀ x ∈ (pre ++ ne X ++ ne Y ++ post).flatten, v < x) :
+    Geo (· ∈ (pre ++ (X ++ v :: Y) :: post).flatten) (· ∈ (pre ++ ne X ++ ne Y ++ post).flatten)
+      v pre.length (pre.flatten ++ X).length (nz X) (nz Y)
+      (pos (pre ++ (X ++ v :: Y) :: post)) (slot (pre ++ (X ++ v :: Y) :: post))
+      (pos (pre ++ ne X ++ ne Y ++ post)) (slot (pre ++ ne X ++ ne Y ++ post)) := by
+  have hF : (pre ++ (X ++ v :: Y) :: post).flatten = (pre.flatten ++ X) ++ v :: (Y ++ post.flatten) := by
+    simp
+  have hF' : (pre ++ ne X ++ ne Y ++ post).flatten = (pre.flatten ++ X) ++ (Y ++ post.flatten) := by
+    simp [flatten_ne]
+  rw [hF] at hnd
+  have hnd' := hnd
+  rw [List.nodup_append] at hnd
+  obtain ⟨n1, n2, n3⟩ := hnd
+  rw [List.nodup_append] at n1
+  obtain ⟨n4, n5, n6⟩ := n1
+  have n7 := (List.nodup_cons.1 n2)
+  obtain ⟨n8, n9⟩ := n7
+  rw [List.nodup_append] at n9
+  obtain ⟨n10, n11, n12⟩ := n9
+  have vA : v ∉ pre.flatten ++ X := fun h => n3 v h v (by simp) rfl
+  have vpre : v ∉ pre.flatten := fun h => vA (by simp only [List.mem_append]; exact .inl h)
+  constructor
+  · intro x; simp only [hF, hF', List.mem_append, List.mem_cons]; tauto
+  · simp only [pos, hF]; rw [List.idxOf_append_of_notMem vA]; simp
+  · rw [slot_append_right vpre, slot_cons_self (by simp)]; rfl
+  · intro x hx; exact hlt x hx
+  · intro x hx
+    simp only [hF', List.mem_append] at hx
+    have hxv : x ≠ v := by
+      rintro rfl; exact lt_irrefl _ (hlt x (by simp only [hF', List.mem_append]; exact hx))
+    by_cases hA : x ∈ pre.flatten ++ X
+    · have hp : pos (pre ++ (X ++ v :: Y) :: post) x = (pre.flatten ++ X).idxOf x := by
+        simp only [pos, hF]; rw [List.idxOf_append_of_mem hA]
+      have hp' : pos (pre ++ ne X ++ ne Y ++ post) x = (pre.flatten ++ X).idxOf x := by
+        simp only [pos, hF']; rw [List.idxOf_append_of_mem hA]
+      refine .inl ⟨by rw [hp]; exact List.idxOf_lt_length_iff.2 hA, by rw [hp, hp'], ?_⟩
+      by_cases hpre : x ∈ pre.flatten
+      · have a := slot_append_left (B := (X ++ v :: Y) :: post) hpre
+        have b := slot_append_left (B := ne X ++ (ne Y ++ post)) hpre
+        simp only [List.append_assoc]
+        refine ⟨by omega, by omega, fun h => by omega⟩
+      · have hX : x ∈ X := by simpa [hpre] using hA
+        have hX0 : X ≠ [] := List.ne_nil_of_mem hX
+        have a := slot_append_right (B := (X ++ v :: Y) :: post) hpre
+        have b := slot_append_right (B := ne X ++ (ne Y ++ post)) hpre
+        rw [slot_cons_self (by simp [hX])] at a
+        simp only [ne, hX0, ite_false, List.cons_append, List.nil_append] at b
+        rw [slot_cons_self hX] at b
+        simp only [List.append_assoc, ne, hX0, ite_false, List.cons_append, List.nil_append]
+          at b ⊢
+        refine ⟨by omega, by omega, fun _ => by simp [nz, hX0]⟩
+    · have hB : x ∈ Y ∨ x ∈ post.flatten := by simp only [List.mem_append] at hA; tauto
+      have hpre : x ∉ pre.flatten := fun h => hA (List.mem_append.2 (.inl h))
+      have hX : x ∉ X := fun h => hA (List.mem_append.2 (.inr h))
+      have hp : pos (pre ++ (X ++ v :: Y) :: post) x
+          = (pre.flatten ++ X).length + ((Y ++ post.flatten).idxOf x + 1) := by
+        simp only [pos, hF]; rw [List.idxOf_append_of_notMem hA, List.idxOf_cons_ne _ (Ne.symm hxv)]
+      have hp' : pos (pre ++ ne X ++ ne Y ++ post) x
+          = (pre.flatten ++ X).length + (Y ++ post.flatten).idxOf x := by
+        simp only [pos, hF']; rw [List.idxOf_append_of_notMem hA]
+      have a := slot_append_right (B := (X ++ v :: Y) :: post) hpre
+      have hpX : x ∉ (pre ++ ne X).flatten := by simpa [flatten_ne] using ⟨by simpa using hpre, hX⟩
+      by_cases hY : x ∈ Y
+      · have hY0 : Y ≠ [] := List.ne_nil_of_mem hY
+        rw [slot_cons_self (by simp [hY])] at a
+        have b := slot_append_right (B := ne Y ++ post) hpX
+        have c : slot (ne Y ++ post) x = 0 := by
+          simp only [ne, hY0, ite_false, List.cons_append, List.nil_append]; exact slot_cons_self hY
+        rw [c, List.length_append, length_ne] at b
+        refine .inr (.inl ⟨by omega, by omega, by omega, ?_, by simp [nz, hY0]⟩)
+        rw [List.append_assoc (pre ++ ne X)]; omega
+      · have hpost : x ∈ post.flatten := by tauto
+        rw [slot_cons_ne (by simp [hX, hxv, hY])] at a
+        have hpY : x ∉ (pre ++ ne X ++ ne Y).flatten := by
+          intro h; rw [List.flatten_append, List.mem_append, flatten_ne] at h; tauto
+        have b := slot_append_right (B := post) hpY
+        rw [List.length_append, List.length_append, length_ne, length_ne] at b
+        exact .inr (.inr ⟨by omega, by omega, by omega, by omega⟩)
+  · intro m hm
+    have hL := hne _ (List.getElem_mem hm)
+    obtain ⟨d, hd⟩ := List.exists_mem_of_ne_nil _ hL
+    have e : pre = pre.take m ++ pre[m] :: pre.drop (m+1) := by simp
+    have hdp : d ∈ pre.flatten := List.mem_flatten.2 ⟨_, List.getElem_mem hm, hd⟩
+    refine ⟨d, by simp only [hF', List.mem_append]; exact .inl (.inl hdp), ?_⟩
+    rw [(slot_append_left hdp).1]
+    have hn : d ∉ (pre.take m).flatten := by
+      intro h
+      have n4' := n4
+      rw [e, List.flatten_append, List.nodup_append] at n4'
+      exact n4'.2.2 d h d (List.mem_flatten.2 ⟨pre[m], List.mem_cons_self, hd⟩) rfl
+    rw [e, slot_append_right hn, slot_cons_self hd]; simp; omega
+  · intro h
+    have hX0 : X ≠ [] := by rintro rfl; simp [nz] at h
+    have hl := List.getLast_mem hX0
+    have hpre : X.getLast hX0 ∉ pre.flatten := fun h => n6 _ h _ hl rfl
+    refine ⟨X.getLast hX0, by simp only [hF', List.mem_append]; exact .inl (.inr hl), ?_, ?_⟩
+    · rw [slot_append_right hpre, slot_cons_self (by simp [hl])]; rfl
+    · simp only [pos, hF]
+      rw [List.idxOf_append_of_mem (List.mem_append.2 (.inr hl)), List.idxOf_append_of_notMem hpre,
+        List.length_append]
+      have hlen := List.length_pos_of_ne_nil hX0
+      have : X.idxOf (X.getLast hX0) = X.length - 1 := by
+        rw [List.getLast_eq_getElem]; exact n5.idxOf_getElem _ _
+      omega
+  · unfold nz; split_ifs <;> omega
+  · unfold nz; split_ifs <;> omega
+
+/-- child states; `kx`, `ky` say which of the two new slots are kept -/
+def up : ℕ → List ℕ
+  | 0 => []
+  | n + 1 => (n + 1) :: up n
+def dn : ℕ → List ℕ
+  | 0 => [0]
+  | n + 1 => (n + 1) :: dn n
+
+def chA (s : List ℕ) (i kx ky : ℕ) : List ℕ :=
+  (List.replicate i 0 ++ (if ky = 1 then 1 :: s.drop i else s.drop i)).drop (1 - kx)
+def chB (s : List ℕ) (i kx ky : ℕ) : List ℕ :=
+  (if ky = 1 then up (i + 1) ++ s.drop i else dn i ++ s.drop (i + 1)).drop (1 - kx)
+
+lemma up_length (n : ℕ) : (up n).length = n := by induction n <;> simp [up, *]
+lemma dn_length (n : ℕ) : (dn n).length = n + 1 := by induction n <;> simp [dn, *]
+lemma getD_up (n j : ℕ) (h : j < n) : (up n).getD j 0 = n - j := by
+  induction n generalizing j with
+  | zero => omega
+  | succ n ih => cases j with
+    | zero => simp [up]
+    | succ j => simp only [up, List.getD_cons_succ]; rw [ih _ (by omega)]; omega
+lemma getD_dn (n j : ℕ) (h : j ≤ n) : (dn n).getD j 0 = n - j := by
+  induction n generalizing j with
+  | zero => obtain rfl : j = 0 := by omega
+            simp [dn]
+  | succ n ih => cases j with
+    | zero => simp [dn]
+    | succ j => simp only [dn, List.getD_cons_succ]; rw [ih _ (by omega)]; omega
+
+lemma getD_drop' (l : List ℕ) (n j : ℕ) : (l.drop n).getD j 0 = l.getD (n + j) 0 := by
+  simp [List.getD_eq_getElem?_getD]
+
+lemma chA_getD (s : List ℕ) (i kx ky j : ℕ) (hy : ky ≤ 1) :
+    (chA s i kx ky).getD j 0 = if j + (1 - kx) < i then 0 else if ky = 1 ∧ j + (1 - kx) = i then 1
+      else s.getD (j + (1 - kx) - ky) 0 := by
+  unfold chA
+  rw [getD_drop', Nat.add_comm (1 - kx) j]
+  generalize j + (1 - kx) = m
+  by_cases h : m < i
+  · rw [ite_eq_left h, List.getD_append _ _ _ _ (by simpa using h)]; simp [List.getD_eq_getElem?_getD, h]
+  · rw [ite_eq_right h, List.getD_append_right _ _ _ _ (by simpa using h), List.length_replicate]
+    by_cases hk : ky = 1
+    · subst hk
+      by_cases hm : m = i
+      · simp [hm]
+      · obtain ⟨r, rfl⟩ : ∃ r, m = i + r + 1 := ⟨m - i - 1, by omega⟩
+        have : i + r + 1 - i = r + 1 := by omega
+        simp only [this, ite_true, List.getD_cons_succ, getD_drop', hm, and_false, ite_false]
+        congr 1
+    · obtain rfl : ky = 0 := by omega
+      simp only [Nat.zero_ne_one, ite_false, false_and, getD_drop']
+      congr 1; omega
+
+lemma chB_getD (s : List ℕ) (i kx ky j : ℕ) (hy : ky ≤ 1) :
+    (chB s i kx ky).getD j 0 = if j + (1 - kx) ≤ i then i + ky - (j + (1 - kx))
+      else s.getD (j + (1 - kx) - ky) 0 := by
+  unfold chB
+  rw [getD_drop', Nat.add_comm (1 - kx) j]
+  generalize j + (1 - kx) = m
+  by_cases hk : ky = 1
+  · subst hk
+    rw [ite_eq_left rfl]
+    by_cases h : m ≤ i
+    · rw [ite_eq_left h, List.getD_append _ _ _ _ (by rw [up_length]; omega), getD_up _ _ (by omega)]
+    · rw [ite_eq_right h, List.getD_append_right _ _ _ _ (by rw [up_length]; omega), up_length,
+        getD_drop']
+      congr 1; omega
+  · obtain rfl : ky = 0 := by omega
+    rw [ite_eq_right (by omega)]
+    by_cases h : m ≤ i
+    · rw [ite_eq_left h, List.getD_append _ _ _ _ (by rw [dn_length]; omega), getD_dn _ _ h]; rfl
+    · rw [ite_eq_right h, List.getD_append_right _ _ _ _ (by rw [dn_length]; omega), dn_length,
+        getD_drop']
+      congr 1; omega
+
+lemma chA_length (s : List ℕ) (i kx ky : ℕ) (hi : i < s.length) (hx : kx ≤ 1) (hy : ky ≤ 1) :
+    (chA s i kx ky).length + 1 = s.length + kx + ky := by
+  unfold chA; split_ifs <;> simp <;> omega
+lemma chB_length (s : List ℕ) (i kx ky : ℕ) (hi : i < s.length) (hx : kx ≤ 1) (hy : ky ≤ 1) :
+    (chB s i kx ky).length + 1 = s.length + kx + ky := by
+  unfold chB; split_ifs <;> simp [up_length, dn_length] <;> omega
+
+/-- data of a slot system -/
+structure Sys where
+  al : List ℕ → ℕ → Prop
+  ch : List ℕ → ℕ → ℕ → ℕ → List ℕ
+  Q : List ℕ → (ℕ → Prop) → (ℕ → ℕ) → (ℕ → ℕ) → Prop
+  len : ∀ s i kx ky, i < s.length → kx ≤ 1 → ky ≤ 1 → (ch s i kx ky).length + 1 = s.length + kx + ky
+  step : ∀ {F F' v i N kx ky p q p' q'}, Geo F F' v i N kx ky p q p' q' → ∀ s,
+    (Q s F p q ↔ al s i ∧ Q (ch s i kx ky) F' p' q')
+  nil : ∀ F p q, (∀ x, ¬ F x) → Q [] F p q
+
+def sysA : Sys where
+  al := alA
+  ch := chA
+  Q := QA
+  len := chA_length
+  step g s := stepA_abs g s _ (fun j => chA_getD s _ _ _ j g.ky1)
+  nil _ _ _ h := ⟨fun d _ _ _ hd => (h d hd).elim, fun d _ _ hd => (h d hd).elim,
+    fun d _ hd => (h d hd).elim⟩
+
+def sysB : Sys where
+  al := alB
+  ch := chB
+  Q := QB
+  len := chB_length
+  step g s := stepB_abs g s _ (fun j => chB_getD s _ _ _ j g.ky1)
+  nil _ _ _ h := ⟨fun d _ _ _ hd => (h d hd).elim, fun d _ _ hd => (h d hd).elim,
+    fun d _ hd => (h d hd).elim⟩
+
+/-- `T` is a filling of the slots by the values `v, v+1, ...` with type word `w` -/
+def InS (S : Sys) (w : List Ty) (v : ℕ) (s : List ℕ) (T : Tup) : Prop :=
+  T.length = s.length ∧ (∀ L ∈ T, L ≠ []) ∧ T.flatten.Perm (List.range' v w.length) ∧
+  S.Q s (· ∈ T.flatten) (pos T) (slot T) ∧
+  (List.range' v w.length).map (tyF (· ∈ T.flatten) (pos T) (slot T)) = w
+
+lemma nz_le (X : List ℕ) : nz X ≤ 1 := by unfold nz; split_ifs <;> omega
+
+lemma inS_step (S : Sys) (t : Ty) (w : List Ty) (v : ℕ) (s : List ℕ) (pre post : Tup)
+    (X Y : List ℕ) (hne : ∀ L ∈ pre ++ post, L ≠ []) :
+    InS S (t :: w) v s (pre ++ (X ++ v :: Y) :: post) ↔
+      pre.length < s.length ∧ okT t pre.length (nz X) ∧ S.al s pre.length ∧
+      InS S w (v + 1) (S.ch s pre.length (nz X) (nz Y)) (pre ++ ne X ++ ne Y ++ post) := by
+  have hF : (pre ++ (X ++ v :: Y) :: post).flatten = (pre.flatten ++ X) ++ v :: (Y ++ post.flatten) := by
+    simp
+  have hF' : (pre ++ ne X ++ ne Y ++ post).flatten = (pre.flatten ++ X) ++ (Y ++ post.flatten) := by
+    simp [flatten_ne]
+  have hperm : (pre ++ (X ++ v :: Y) :: post).flatten.Perm (List.range' v (t :: w).length) ↔
+      (pre ++ ne X ++ ne Y ++ post).flatten.Perm (List.range' (v+1) w.length) := by
+    rw [hF, hF', List.length_cons, List.range'_succ]
+    exact ⟨fun h => List.Perm.cons_inv (List.perm_middle.symm.trans h),
+      fun h => List.perm_middle.trans (h.cons v)⟩
+  have hnemp : (∀ L ∈ pre ++ (X ++ v :: Y) :: post, L ≠ []) ↔
+      ∀ L ∈ pre ++ ne X ++ ne Y ++ post, L ≠ [] := by
+    constructor
+    · intro _ L hL
+      simp only [List.mem_append] at hL
+      have hz : ∀ Z : List ℕ, L ∈ ne Z → L ≠ [] := by
+        intro Z hZ; unfold ne at hZ; split_ifs at hZ with h
+        · simp at hZ
+        · simp at hZ; rw [hZ]; exact h
+      rcases hL with ((h | h) | h) | h
+      · exact hne L (by simp [h])
+      · exact hz _ h
+      · exact hz _ h
+      · exact hne L (by simp [h])
+    · intro _ L hL
+      simp only [List.mem_append, List.mem_cons] at hL
+      rcases hL with h | h | h
+      · exact hne L (by simp [h])
+      · rw [h]; simp
+      · exact hne L (by simp [h])
+  have main : (pre ++ ne X ++ ne Y ++ post).flatten.Perm (List.range' (v+1) w.length) →
+      Geo (· ∈ (pre ++ (X ++ v :: Y) :: post).flatten) (· ∈ (pre ++ ne X ++ ne Y ++ post).flatten)
+      v pre.length (pre.flatten ++ X).length (nz X) (nz Y)
+      (pos (pre ++ (X ++ v :: Y) :: post)) (slot (pre ++ (X ++ v :: Y) :: post))
+      (pos (pre ++ ne X ++ ne Y ++ post)) (slot (pre ++ ne X ++ ne Y ++ post)) := by
+    intro h
+    refine geo_of pre post X Y v (fun L hL => hne L (by simp [hL])) ?_ ?_
+    · exact (hperm.2 h).nodup_iff.2 List.nodup_range'
+    · intro x hx
+      have := (h.mem_iff).1 hx
+      simp only [List.mem_range'_1] at this; omega
+  have hty : ∀ (h : (pre ++ ne X ++ ne Y ++ post).flatten.Perm (List.range' (v+1) w.length)),
+      ((List.range' v (t :: w).length).map (tyF (· ∈ (pre ++ (X ++ v :: Y) :: post).flatten)
+        (pos (pre ++ (X ++ v :: Y) :: post)) (slot (pre ++ (X ++ v :: Y) :: post))) = t :: w ↔
+      okT t pre.length (nz X) ∧ (List.range' (v+1) w.length).map
+        (tyF (· ∈ (pre ++ ne X ++ ne Y ++ post).flatten)
+        (pos (pre ++ ne X ++ ne Y ++ post)) (slot (pre ++ ne X ++ ne Y ++ post))) = w) := by
+    intro h
+    have g := main h
+    rw [List.length_cons, List.range'_succ, List.map_cons, List.cons.injEq, ty_v g]
+    have : (List.range' (v+1) w.length).map (tyF (· ∈ (pre ++ (X ++ v :: Y) :: post).flatten)
+        (pos (pre ++ (X ++ v :: Y) :: post)) (slot (pre ++ (X ++ v :: Y) :: post))) =
+        (List.range' (v+1) w.length).map (tyF (· ∈ (pre ++ ne X ++ ne Y ++ post).flatten)
+        (pos (pre ++ ne X ++ ne Y ++ post)) (slot (pre ++ ne X ++ ne Y ++ post))) := by
+      apply List.map_congr_left
+      intro x hx
+      exact ty_step g x (h.mem_iff.2 hx)
+    rw [this]
+  have hlen : (pre ++ (X ++ v :: Y) :: post).length = s.length ↔ pre.length < s.length ∧
+      (pre ++ ne X ++ ne Y ++ post).length = (S.ch s pre.length (nz X) (nz Y)).length := by
+    simp only [List.length_append, List.length_cons, length_ne]
+    constructor
+    · intro h
+      have hi : pre.length < s.length := by omega
+      have := S.len s pre.length _ _ hi (nz_le X) (nz_le Y)
+      exact ⟨hi, by omega⟩
+    · rintro ⟨hi, h⟩
+      have := S.len s pre.length _ _ hi (nz_le X) (nz_le Y)
+      omega
+  unfold InS
+  constructor
+  · rintro ⟨a, b, c, d, e⟩
+    have c' := hperm.1 c
+    obtain ⟨d1, d2⟩ := (S.step (main c') s).1 d
+    obtain ⟨e1, e2⟩ := (hty c').1 e
+    obtain ⟨a1, a2⟩ := hlen.1 a
+    exact ⟨a1, e1, d1, a2, hnemp.1 b, c', d2, e2⟩
+  · rintro ⟨a1, e1, d1, a2, b, c', d2, e2⟩
+    exact ⟨hlen.2 ⟨a1, a2⟩, hnemp.2 b, hperm.2 c', (S.step (main c') s).2 ⟨d1, d2⟩,
+      (hty c').2 ⟨e1, e2⟩⟩
+
+def glue (v i kx ky : ℕ) (T : Tup) : Tup :=
+  T.take i ++ ((if kx = 1 then (T.drop i).headD [] else []) ++ v ::
+    (if ky = 1 then (T.drop (i + kx)).headD [] else [])) :: T.drop (i + kx + ky)
+
+lemma glue_eq (v : ℕ) (pre post : Tup) (X Y : List ℕ) :
+    glue v pre.length (nz X) (nz Y) (pre ++ ne X ++ ne Y ++ post) = pre ++ (X ++ v :: Y) :: post := by
+  unfold glue
+  by_cases hX : X = [] <;> by_cases hY : Y = [] <;>
+    simp [ne, nz, hX, hY, List.drop_append]
+  have h1 : pre.length + 1 + 1 - pre.length = 2 := by omega
+  rw [List.drop_eq_nil_of_le (by omega), h1]; simp
+
+lemma exists_form (T : Tup) (i kx ky : ℕ) (hx : kx ≤ 1) (hy : ky ≤ 1) (h : i + kx + ky ≤ T.length)
+    (hne : ∀ L ∈ T, L ≠ []) : ∃ pre X Y post, pre.length = i ∧ nz X = kx ∧ nz Y = ky ∧
+      T = pre ++ ne X ++ ne Y ++ post := by
+  have key : ∀ (R : Tup) (k : ℕ), k ≤ 1 → k ≤ R.length → (∀ L ∈ R, L ≠ []) →
+      ∃ Z R', nz Z = k ∧ R = ne Z ++ R' := by
+    intro R k hk hl hR
+    rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hk with rfl | rfl
+    · exact ⟨[], R, by simp [nz], by simp [ne]⟩
+    · cases R with
+      | nil => simp at hl
+      | cons L R =>
+        have := hR L (by simp)
+        exact ⟨L, R, by simp [nz, this], by simp [ne, this]⟩
+  obtain ⟨X, R, h1, h2⟩ := key (T.drop i) kx hx (by simp; omega)
+    (fun L hL => hne L (List.mem_of_mem_drop hL))
+  have hl : R.length + kx = T.length - i := by
+    have := congrArg List.length h2; simp [length_ne, h1] at this; omega
+  obtain ⟨Y, R', h3, h4⟩ := key R ky hy (by omega)
+    (fun L hL => hne L (List.mem_of_mem_drop (by rw [h2]; simp [hL])))
+  refine ⟨T.take i, X, Y, R', by simp; omega, h1, h3, ?_⟩
+  rw [List.append_assoc, List.append_assoc, ← h4, ← h2, List.take_append_drop]
+
+lemma split_v (T : Tup) (v : ℕ) (h : v ∈ T.flatten) :
+    ∃ pre X Y post, T = pre ++ (X ++ v :: Y) :: post := by
+  obtain ⟨L, hL, hv⟩ := List.mem_flatten.1 h
+  obtain ⟨pre, post, rfl⟩ := List.append_of_mem hL
+  obtain ⟨X, Y, rfl⟩ := List.append_of_mem hv
+  exact ⟨pre, X, Y, post, rfl⟩
+
+lemma uniq_mid {α : Type*} {v : α} {A B C D : List α} (hA : v ∉ A) (hC : v ∉ C)
+    (h : A ++ v :: B = C ++ v :: D) : A = C ∧ B = D := by
+  induction A generalizing C with
+  | nil => cases C with
+    | nil => simpa using h
+    | cons c C => simp at h; simp [h.1] at hC
+  | cons a A ih => cases C with
+    | nil => simp at h; simp [h.1] at hA
+    | cons c C =>
+      simp only [List.cons_append, List.cons.injEq] at h
+      simp only [List.mem_cons, not_or] at hA hC
+      obtain ⟨r1, r2⟩ := ih hA.2 hC.2 h.2
+      exact ⟨by rw [h.1, r1], r2⟩
+
+lemma uniq_form {v : ℕ} {pre post pre' post' : Tup} {X Y X' Y' : List ℕ}
+    (hn : (pre ++ (X ++ v :: Y) :: post).flatten.Nodup)
+    (h : pre ++ (X ++ v :: Y) :: post = pre' ++ (X' ++ v :: Y') :: post') :
+    pre = pre' ∧ X = X' ∧ Y = Y' ∧ post = post' := by
+  have aux : ∀ {pre post : Tup} {X Y : List ℕ}, (pre ++ (X ++ v :: Y) :: post).flatten.Nodup →
+      v ∉ pre.flatten ∧ v ∉ X := by
+    intro pre post X Y hn
+    have : (pre ++ (X ++ v :: Y) :: post).flatten = (pre.flatten ++ X) ++ v :: (Y ++ post.flatten) := by
+      simp
+    rw [this, List.nodup_append] at hn
+    constructor
+    · intro hv; exact hn.2.2 v (List.mem_append.2 (.inl hv)) v (by simp) rfl
+    · intro hv; exact hn.2.2 v (List.mem_append.2 (.inr hv)) v (by simp) rfl
+  obtain ⟨a1, a2⟩ := aux hn
+  obtain ⟨b1, b2⟩ := aux (h ▸ hn)
+  have main : pre = pre' ∧ X ++ v :: Y = X' ++ v :: Y' ∧ post = post' := by
+    clear hn a2 b2
+    induction pre generalizing pre' with
+    | nil => cases pre' with
+      | nil => simpa using h
+      | cons c C =>
+        simp only [List.nil_append, List.cons_append, List.cons.injEq] at h
+        exact absurd (by rw [List.flatten_cons, ← h.1]; simp) b1
+    | cons a A ih => cases pre' with
+      | nil =>
+        simp only [List.nil_append, List.cons_append, List.cons.injEq] at h
+        exact absurd (by rw [List.flatten_cons, h.1]; simp) a1
+      | cons c C =>
+        simp only [List.cons_append, List.cons.injEq] at h
+        simp only [List.flatten_cons, List.mem_append, not_or] at a1 b1
+        obtain ⟨r1, r2⟩ := ih h.2 a1.2 b1.2
+        exact ⟨by rw [h.1, r1], r2⟩
+  obtain ⟨c1, c2⟩ := uniq_mid a2 b2 main.2.1
+  exact ⟨main.1, c1, c2, main.2.2⟩
+
+open Classical in
+/-- number of paths -/
+noncomputable def V (S : Sys) : List Ty → Fn
+  | [] => φ0
+  | t :: w => fun s => ∑ q ∈ (Finset.range s.length ×ˢ Finset.range 2 ×ˢ Finset.range 2).filter
+      (fun q => okT t q.1 q.2.1 ∧ S.al s q.1), V S w (S.ch s q.1 q.2.1 q.2.2)
+
+open Classical in
+theorem count (S : Sys) (w : List Ty) (v : ℕ) (s : List ℕ) :
+    ∃ F : Finset Tup, (∀ T, T ∈ F ↔ InS S w v s T) ∧ (F.card : ℤ) = V S w s := by
+  induction w generalizing v s with
+  | nil =>
+    have hT : ∀ T, InS S [] v s T ↔ T = [] ∧ s = [] := by
+      intro T
+      constructor
+      · rintro ⟨a, b, c, -, -⟩
+        have : T = [] := by
+          cases T with
+          | nil => rfl
+          | cons L T =>
+            have hL := b L (by simp)
+            simp at c; exact absurd c.1 hL
+        subst this
+        exact ⟨rfl, List.length_eq_zero_iff.1 (by simpa using a.symm)⟩
+      · rintro ⟨rfl, rfl⟩
+        exact ⟨rfl, by simp, by simp, S.nil _ _ _ (by simp), by simp⟩
+    by_cases hs : s = []
+    · exact ⟨{[]}, fun T => by rw [hT]; simp [hs], by simp [V, φ0, hs]⟩
+    · exact ⟨∅, fun T => by rw [hT]; simp [hs], by simp [V, φ0, hs]⟩
+  | cons t w ih =>
+    choose G hG1 hG2 using ih
+    let I := (Finset.range s.length ×ˢ Finset.range 2 ×ˢ Finset.range 2).filter
+      (fun q => okT t q.1 q.2.1 ∧ S.al s q.1)
+    have hform : ∀ q ∈ I, ∀ T' ∈ G (v+1) (S.ch s q.1 q.2.1 q.2.2), ∃ pre X Y post,
+        q = (pre.length, nz X, nz Y) ∧ T' = pre ++ ne X ++ ne Y ++ post ∧
+        glue v q.1 q.2.1 q.2.2 T' = pre ++ (X ++ v :: Y) :: post ∧
+        InS S (t :: w) v s (pre ++ (X ++ v :: Y) :: post) := by
+      intro q hq T' hT'
+      simp only [I, Finset.mem_filter, Finset.mem_product, Finset.mem_range] at hq
+      obtain ⟨⟨q1, q2, q3⟩, q4, q5⟩ := hq
+      have hI := (hG1 _ _ _).1 hT'
+      have hl := S.len s q.1 q.2.1 q.2.2 q1 (by omega) (by omega)
+      obtain ⟨pre, X, Y, post, e1, e2, e3, e4⟩ := exists_form T' q.1 q.2.1 q.2.2 (by omega)
+        (by omega) (by rw [hI.1]; omega) hI.2.1
+      refine ⟨pre, X, Y, post, by rw [e1, e2, e3], e4, ?_, ?_⟩
+      · rw [← e1, ← e2, ← e3, e4]; exact glue_eq v pre post X Y
+      · rw [inS_step]
+        · rw [e1, e2, e3, ← e4]; exact ⟨q1, q4, q5, hI⟩
+        · intro L hL
+          apply hI.2.1 L; rw [e4]; simp only [List.mem_append] at hL ⊢; tauto
+    refine ⟨I.biUnion (fun q => (G (v+1) (S.ch s q.1 q.2.1 q.2.2)).image
+      (glue v q.1 q.2.1 q.2.2)), ?_, ?_⟩
+    · intro T
+      simp only [Finset.mem_biUnion, Finset.mem_image]
+      constructor
+      · rintro ⟨q, hq, T', hT', rfl⟩
+        obtain ⟨pre, X, Y, post, -, -, h3, h4⟩ := hform q hq T' hT'
+        rw [h3]; exact h4
+      · intro hT
+        have hv : v ∈ T.flatten := hT.2.2.1.mem_iff.2 (by simp [List.mem_range'_1])
+        obtain ⟨pre, X, Y, post, rfl⟩ := split_v T v hv
+        have := (inS_step S t w v s pre post X Y (fun L hL => hT.2.1 L (by
+          simp only [List.mem_append, List.mem_cons] at hL ⊢; tauto))).1 hT
+        refine ⟨(pre.length, nz X, nz Y), ?_, _, (hG1 _ _ _).2 this.2.2.2, glue_eq v pre post X Y⟩
+        simp only [I, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+        have := nz_le X; have := nz_le Y
+        exact ⟨⟨by tauto, by omega, by omega⟩, by tauto, by tauto⟩
+    · have huniq : ∀ q ∈ I, ∀ T' ∈ G (v+1) (S.ch s q.1 q.2.1 q.2.2), ∀ q' ∈ I,
+          ∀ T'' ∈ G (v+1) (S.ch s q'.1 q'.2.1 q'.2.2),
+          glue v q.1 q.2.1 q.2.2 T' = glue v q'.1 q'.2.1 q'.2.2 T'' → q = q' ∧ T' = T'' := by
+        intro q hq T' hT' q' hq' T'' hT'' h
+        obtain ⟨pre, X, Y, post, h1, h2, h3, h4⟩ := hform q hq T' hT'
+        obtain ⟨pre', X', Y', post', h1', h2', h3', h4'⟩ := hform q' hq' T'' hT''
+        rw [h3, h3'] at h
+        obtain ⟨rfl, rfl, rfl, rfl⟩ := uniq_form
+          (h4.2.2.1.nodup_iff.2 List.nodup_range') h
+        exact ⟨by rw [h1, h1'], by rw [h2, h2']⟩
+      rw [Finset.card_biUnion, V, Nat.cast_sum]
+      · apply Finset.sum_congr rfl
+        intro q hq
+        rw [Finset.card_image_of_injOn, hG2]
+        intro a ha b hb hab
+        exact (huniq q hq a ha q hq b hb hab).2
+      · intro q hq q' hq' hqq
+        rw [Function.onFun, Finset.disjoint_left]
+        intro T h1 h2
+        obtain ⟨a, ha, rfl⟩ := Finset.mem_image.1 h1
+        obtain ⟨b, hb, hab⟩ := Finset.mem_image.1 h2
+        exact hqq (huniq q' hq' b hb q hq a ha hab).1.symm
