@@ -47,7 +47,7 @@ if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
     sys.exit("LEAN NOT READY: Mathlib is still being compiled on this machine. Do not wait and do not run lake "
              "yourself. Save the Lean file as a draft (lean_status draft, with lean_path); it is checked later.")
 
-slot = take_slot("lean", SLOTS, 3000)
+slot = take_slot("lean", SLOTS, 3000) if a.probe else take_slot("check", 1, 3000)  # a full check can need 8 GB
 if slot is None:
     sys.exit("BUSY: no free Lean slot after 50 minutes; try again")
 
@@ -106,6 +106,7 @@ if rec.get("ok") and rec.get("replay") == "ok":
         print("answer:", c["answer"])
     sys.exit(0)
 c = rec.get("checker") or {}
+print("(If the log shows 'Killed' or exit code 137, memory ran out: run the same check again.)")
 print(f"FAIL id={cid} stage={rec.get('stage')} {rec.get('error') or c.get('error') or ''}")
 print((rec.get("build_log") or rec.get("checker_log") or "")[-9000:])
 sys.exit(1)

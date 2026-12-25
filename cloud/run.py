@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 
-SLOTS = max(2, (os.cpu_count() or 4) - 1)
+SLOTS = max(2, (os.cpu_count() or 4) - 2)
 if not (pathlib.Path(os.environ.get("SWARM_LAB", pathlib.Path.home() / "lab"))
         / "fc/.lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
     SLOTS = 2  # Mathlib is still being compiled and needs most of the memory

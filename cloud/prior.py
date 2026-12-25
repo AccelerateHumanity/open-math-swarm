@@ -16,7 +16,7 @@ except ImportError:
     import fcntl
     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
 ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+GAP = {"github": 2.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
 STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
 
 
@@ -35,18 +35,30 @@ def slot(svc):
             except OSError: pass
 
 
+def search_wait():
+    """Seconds until the GitHub search limit (30 a minute, shared by all sessions) starts again."""
+    try:
+        r = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.search.reset"], capture_output=True, timeout=30)
+        return max(1, min(60, int(r.stdout) - time.time() + 1)) + (os.getpid() % 40) / 10
+    except Exception: return 35
+
+
 def ask(svc, key, fn):
     p = CACHE / (svc + "_" + hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
     if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
     err = None
-    for i in range(3):
+    for i in range(int(os.environ.get('PRIOR_TRIES', 3))):
         slot(svc)
         try:
             v = fn(); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8"); os.replace(t, p); return v
         except Exception as e:
             err = e
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
-            time.sleep(4 * (i + 1))
+            if "rate limit" in str(e).lower():
+                if "PRIOR_TRIES" not in os.environ: return {"error": "GitHub search limit used up, NOT SEARCHED: this is not a negative result; try once more later, and say so in the result if it stays that way"}
+                time.sleep(search_wait() + 60 * ("secondary" in str(e)))
+            elif i >= 2: break
+            else: time.sleep(4 * (i + 1))
     return {"error": repr(err)[:200]}
 
 
@@ -70,15 +82,20 @@ def gql(kind, q, n):
 
 def gh(kind, q, n=15):
     if shutil.which("gh"):
-        try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
+        pass  # GraphQL is refused in cloud sessions: use the REST search below
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
     r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
     if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
     return json.loads(r.stdout)["items"]
 
 
-issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
+issues_of = lambda q, k: ask("github", "i" + k + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for x in gh("issues", q + " " + k)])
+def issues(q):
+    got = [issues_of(q, k) for k in ("is:issue", "is:pull-request")]
+    bad = [g for g in got if isinstance(g, dict)]
+    return bad[0] if bad else got[0] + got[1]
+
+
 repos = lambda q: ask("github", "r" + q, lambda: [{"where": x["full_name"], "date": x["created_at"][:10], "title": (x["description"] or "")[:200], "url": x["html_url"]} for x in gh("repositories", q, 8)])
 zen = lambda q: ask("zenodo", q, lambda: [{"date": h["metadata"].get("publication_date"), "title": h["metadata"]["title"][:220], "url": h["links"].get("self_html")} for h in web("https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "size": 8, "sort": "bestmatch"}))["hits"]["hits"]])
 
@@ -132,6 +149,16 @@ def trackers(kind, key):
     return []
 
 
+def pulls(key):
+    """Commit messages of all Formal Conjectures pull requests (local copy made with git, no API needed)."""
+    p = pathlib.Path.home() / "lab" / "pulls.tsv"
+    if not p.exists(): return []
+    m = re.fullmatch(r"A0*(\d+)", key); e = re.fullmatch(r"Erdos(\d+)", key); u = re.search(r"Kourovka.*?(\d+)\D(\d+\w?)", key)
+    k = re.compile(rf"(?<!\d)0*{m[1]}(?!\d)" if m and int(m[1]) > 999 else rf"(\bA0*|OEIS\W*(A0*)?){m[1]}(?!\d)" if m else rf"erd\w*\W*(problems?\W*)?{e[1]}(?!\d)" if e
+                   else rf"(?<!\d){u[1]}[._]{u[2]}(?!\w)" if u else re.escape(key), re.I); rows = [x.rstrip("\n").split("\t") for x in p.open(encoding="utf-8", errors="replace")]
+    return [{"pr": "https://github.com/google-deepmind/formal-conjectures/pull/" + x[0], "date": x[1], "message": x[2][:300]} for x in rows if len(x) > 2 and k.search(x[2])][-15:]
+
+
 def show(name, rows):
     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
     print(f"## {name}: {len(rows) or 'nothing'}")
@@ -142,7 +169,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
-    if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
+    if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); s = n.split(".")[0]; s = re.sub("^Oeis", "", s); show(f"Formal Conjectures pull requests whose commit messages mention {s} (local copy)", pulls(s)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
     if num:
         show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
