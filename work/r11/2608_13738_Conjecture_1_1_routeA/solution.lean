@@ -133,9 +133,14 @@ lemma continuous_pot (w : Plane) :
 lemma exists_min {A : Set Plane} (hA : IsCompact A) (w : Plane) (hne : (Adm A w).Nonempty) :
     ∃ (v : Fin 3 → Plane) (c : Fin 3 → ℝ), (v, c) ∈ Adm A w ∧
       ∀ v' c', (v', c') ∈ Adm A w → pot w v ≤ pot w v' := by
-  obtain ⟨⟨v, c⟩, hT, hmin⟩ :=
-    (isCompact_adm hA w).exists_isMinOn hne (continuous_pot w).continuousOn
-  exact ⟨v, c, hT, fun v' c' h => hmin h⟩
+  have h := (isCompact_adm hA w).exists_isMinOn hne (continuous_pot w).continuousOn
+  obtain ⟨T, hT, hmin⟩ := h
+  rw [isMinOn_iff] at hmin
+  refine ⟨T.1, T.2, hT, ?_⟩
+  intro v' c' h
+  have h' := hmin (v', c') h
+  dsimp only at h'
+  exact h'
 
 /-- Replacing `u` by `t` changes the potential by `|t-z|² - |u-z|² - |t-u|²`. -/
 lemma pot_identity (z t u : Plane) :
