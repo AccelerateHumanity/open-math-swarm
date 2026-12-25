@@ -1,0 +1,12 @@
+# Machine for session p08
+
+- 4 CPUs (x86-64, 2.1 GHz), 15 GB memory, no swap; 49 GB disk free after setup.
+- Setup took 2 min 45 s (07:30:38 to 07:33:22 UTC). Lean 4.36.0 came from GitHub and Mathlib's prebuilt
+  files from this repository's release `lab`, because the usual hosts are blocked.
+- Blocked hosts (proxy answers 403): arxiv.org, export.arxiv.org, oeis.org, mathoverflow.net, zenodo.org,
+  api.semanticscholar.org, data.palomar-registry.org, closedmath.com, cache.mathlib.org,
+  release.lean-lang.org, reservoir.lean-lang.org. Reachable: github.com, storage.googleapis.com, pypi.org.
+- Checker test (`checker/run_tests.py`): all 9 cases as expected, 2 min 40 s while the agents were running.
+  It needs `$HOME/.elan/bin` on the PATH; without it the script stops with "No such file or directory: lake".
+- Workflow tool available. The script starts at most 8 agents at once.
+- Pushing to the branch `cloud/p08` works.

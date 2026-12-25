@@ -1,0 +1,22 @@
+k 1 a(10)= [1, 4, 13, 35, 86, 195, 419, 858, 1693, 3232, 6003]
+L k=1 m=1 thr=1 violations>=thr:[] last below thr:[]
+L k=1 m=2 thr=12 violations>=thr:[] last below thr:[3]
+L k=1 m=3 thr=53 violations>=thr:[] last below thr:[28]
+L k=1 m=4 thr=132 violations>=thr:[] last below thr:[79]
+L k=1 m=5 thr=251 violations>=thr:[] last below thr:[]
+L k=1 m=6 thr=420 violations>=thr:[] last below thr:[]
+L k=1 m=7 thr=639 violations>=thr:[] last below thr:[]
+L k=1 m=8 thr=912 violations>=thr:[] last below thr:[]
+L k=1 m=9 thr=1245 violations>=thr:[] last below thr:[]
+L k=1 m=10 thr=1636 violations>=thr:[] last below thr:[]
+L k=1 m=11 thr=2091 violations>=thr:[] last below thr:[]
+L k=1 m=12 thr=2612 violations>=thr:[] last below thr:[]
+L k=1 m=13 thr=3201 violations>=thr:[] last below thr:[]
+L k=1 m=14 thr=3858 violations>=thr:[] last below thr:[]
+D k=1 m=1 violations:[]
+D k=1 m=2 violations:[]
+Traceback (most recent call last):
+  File "/home/user/open-math-swarm/work/p08/scratch/c016/broken.py", line 52, in <module>
+    if detint([[a[n-i+j] if n-i+j>=0 else 0 for j in range(1,m+1)] for i in range(1,m+1)])<=0: bad.append(n)
+                ~^^^^^^^
+IndexError: list index out of range

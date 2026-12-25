@@ -1,0 +1,20 @@
+P30 [[-4, 0, 0], [4, 0, 0], [2, 1, 0], [-2, -1, 1]] 3.333806186338619
+P30 [[-4, 0, 0], [4, 0, 0], [1, 2, 1], [-1, -2, 1]] 3.2499999999972005
+/home/user/open-math-swarm/work/p08/scratch/c007/t2.py:22: RuntimeWarning: overflow encountered in exp
+  U=R.from_rotvec(x[:3]).as_matrix(); r=np.exp(x[3:6]); m=x[9:13]
+P30 [[-4, 0, 0], [4, 0, 0], [2, 2, 1], [-2, -2, 1]] 3.199999999998417
+P30 [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]] 2.9999999999980567
+rand 3.44789650689951
+/home/user/open-math-swarm/work/p08/scratch/c007/t2.py:23: RuntimeWarning: divide by zero encountered in divide
+  a=u@U.T*r; p=(V@U.T-x[6:9])/r
+/home/user/open-math-swarm/work/p08/scratch/c007/t2.py:24: RuntimeWarning: invalid value encountered in matmul
+  return np.r_[(m[:,None]-a).ravel(),(m[:,None]+a).ravel(),(1-p@S.T).ravel()]
+/home/user/open-math-swarm/work/p08/scratch/c007/t2.py:23: RuntimeWarning: overflow encountered in divide
+  a=u@U.T*r; p=(V@U.T-x[6:9])/r
+rand 3.2262035103155275
+rand 3.2814918202755483
+rand 3.1714905884722504
+rand 3.166790063594302
+rand 3.407817409451549
+rand 3.2729392346904915
+rand 3.138720220514129
