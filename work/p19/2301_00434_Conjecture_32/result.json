@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 32 (arXiv:2301.00434v5): every connected graph G on n vertices satisfies pi^c(G) <= 2n/3 + o(n). Connectedness is the paper's standing assumption.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Conjecture 32 is NOT settled; a partial result is proved. Theorem: if X is a vertex set, H=G-X has k components and no cycle of length < 8h-6 (h>=1), then pi^c(G) <= 2n/3 + |X|/3 + (2/3)(k+n/h). Hence for connected G with finite girth g>=10, pi^c(G) <= 2n/3 + (2/3)(1+n/floor((g+6)/8)), so the conjecture holds for connected graphs with girth tending to infinity; it also holds for connected bounded-degree graphs with o(n) cycles of each fixed length (degrees 1 and 2 allowed). Proof idea: occupy X; cut spanning trees of H by depth mod h into at most k+n/h subtrees of diameter <= r=2h-2; put an optimal pebbling configuration (<= ceil(2m/3) cops, Bunde et al., quoted from the paper's Result 11) on each. The ball of radius 2r about the robber's start is a tree, and all pairs of cops there step toward the robber each turn. Invariant: after t rounds every vertex the robber can reach without crossing a cop is pebbling-reachable from cops within distance r-t, so he is caught within r rounds. 'complete_argument' refers to this theorem, not to the conjecture. Minimum degree >= 3 follows from Corollary 6 plus the Liu-Chang bound gamma_R <= 2n/3 (seen only in extracts). Open: graphs with degree 1 or 2 vertices and linearly many short cycles. Computer checks: pi^c <= ceil(2n/3) for all connected graphs with n<=10, and for n=11,12 with at most 13 edges; the strategy won on 375 random test graphs against all robber play. Prior art: the open-math-agents entry for this paper was read and formalizes only the paper's dominating-set bound. GitHub search was partly rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2301_00434_Conjecture_32/writeup.md",
+ "next_step": "Treat short cycles at linear density: graphs of short pieces (P_2, C_5) attached to a base graph, using radius-2 stacks of 4 cops and merging of cells. Alternatively formalize the high-girth theorem in Lean (needs the 2n/3 optimal pebbling bound for trees).",
+ "references": [
+  "arXiv:2301.00434v5",
+  "Bunde, Chambers, Cranston, Milans, West, Pebbling and optimal pebbling in graphs, J. Graph Theory 57 (2008) 215-238 (as quoted in the source)",
+  "Liu, Chang, Upper bounds on Roman domination numbers of graphs, Discrete Math. (2012) (extract only)",
+  "Liu, Chang, Roman domination on 2-connected graphs, SIAM J. Discrete Math. 26 (2012) 193-205 (extract only)"
+ ]
+}

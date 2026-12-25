@@ -121,7 +121,8 @@ theorem part_i : ∀ e : ℕ, 1 ≤ e → ∀ S : Finset ℕ, S ⊆ Finset.range
   have h0 := zero_mem_of_odd S' hS2 hn (by rw [hcard]; exact hodd)
   obtain ⟨z, hz, hz0⟩ := Finset.mem_image.mp h0
   have : z % e = 0 % e := (ZMod.natCast_eq_natCast_iff' z 0 e).mp (by simpa using hz0)
-  rwa [Nat.mod_eq_of_lt (hlt z hz), Nat.zero_mod] at this ▸ hz
+  rw [Nat.mod_eq_of_lt (hlt z hz), Nat.zero_mod] at this
+  rw [← this]; exact hz
 
 theorem solution : Statement := by
   intro e he S hsub hS hodd
