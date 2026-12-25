@@ -29,7 +29,7 @@ DoGrp:=function(L,name,extra,maxd)
     PP:=OnePairs(P,mats); PQ:=OnePairs(Q,mats);
     Print("{\"name\":\"",name,"\",\"n\":",Size(L),",\"pi\":",S,",\"ps\":",ps,",\"mp\":",List(mats,m->m.p),",\"md\":",List(mats,m->m.dim),",\"L\":",PL,",\"P\":",PP,",\"Q\":",PQ,"}\n");
   fi; od; end;
-SizeScreen([100000,24]);
+PrintFormattingStatus("*stdout*",false);
 for n in [lo..hi] do if Length(Set(Factors(n)))>1 and SMALL_AVAILABLE(n)<>fail and not n in [384,192,288,320] then
  for i in [1..NrSmallGroups(n)] do L:=SmallGroup(n,i);
   if IsSolvableGroup(L) and not IsNilpotentGroup(L) and ForAll(Set(Factors(n)),p->IsTrivial(HallSubgroup(L,[p])) or true) then
