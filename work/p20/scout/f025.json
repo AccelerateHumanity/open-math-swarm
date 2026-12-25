@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2404.01783",
+   "label": "Conjecture 21",
+   "title": "Synchronicity of descent and excedance enumerators in the alternating subgroup",
+   "url": "https://arxiv.org/abs/2404.01783",
+   "statement": "For a permutation pi of [n] let exc(pi) = #{i : pi(i) > i}. Let P_{n,k} and Q_{n,k} be the numbers of even and odd permutations in S_n with k excedances. Conjecture 21: the polynomials sum_k P_{n,k} t^k and sum_k Q_{n,k} t^k are all real-rooted for n >= 5. (As printed this fails at n = 5, see 'known'; the meaningful target is the same statement for all n >= 6.)",
+   "known": "The paper proves only ultra-log-concavity for n >= 5. By Mantaci's theorem the signed sum is (1-t)^(n-1), so the polynomials are (A_n(t) +- (1-t)^(n-1))/2 with A_n the Eulerian polynomial (constant term 1). Found while scouting: at n = 5 the even polynomial is 1+11t+36t^2+11t^3+t^4; with u = t+1/t it becomes u^2+11u+34, of discriminant -15, so it has no real root and the conjecture as printed is FALSE at n = 5. An exact Sturm computation gives real-rootedness of both polynomials for all 6 <= n <= 60. A web-search extract (not opened) indicates that Shankar's slides at Zeilberger's seminar state it for n > 5, so the author probably knows the corrected range.",
+   "why": "The literal statement is settled by a one-line computation. For n >= 6: (A_n(t) +- (1-t)^(n-1))/(1-t)^(n+1) = sum_{k>=0} ((k+1)^n +- (k+1)) t^k. Show that A_n takes alternating signs with |A_n(t)| > (1-t)^(n-1) at suitable points between consecutive negative roots. In the centre A_n(t)/(1-t)^(n-1) is factorially large; near t = 0 the terms k^n t^(k-1) dominate. Alternatively induct with t d/dt starting from m^(n-1) +- 1. Then a finite check for small n.",
+   "status_check": "prior.py: trackers and local arXiv copy show nothing. Four web searches found no proof or counterexample. Searched the full text of 2609.07325 (Alexandersson, real-rooted Eulerian polynomials) and 2611.37621 (Ma, linear combinations of Eulerian-type polynomials) for this family: neither treats it. Not searched: Zenodo, Palomar, Semantic Scholar citations (blocked), and most GitHub queries of prior.py failed on rate limits, so re-run prior.py before starting.",
+   "tractability": 8,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "1910.04258",
+   "label": "Conjecture 1.3 (repeated as Conjecture 9 in 2404.01783)",
+   "title": "On the joint distribution of descents and signs of permutations",
+   "url": "https://arxiv.org/abs/1910.04258",
+   "statement": "Let A_n^+(t) = sum of t^(des(w)+1) over even permutations w in S_n and A_n^-(t) = the same sum over odd permutations, where des(w) = #{i < n : w(i) > w(i+1)}. Conjecture: these polynomials have only real roots: A_n^+(t) has real roots for n >= 1 and A_n^-(t) has real roots for n >= 2.",
+   "known": "Verified by the authors for n <= 100 (our own Sturm run agrees for n <= 60). They show that the case n = 2m implies n = 2m+1, so only even n matters. The coefficients are ultra-log-concave for n >= 5 (2404.01783).",
+   "why": "By the signed Eulerian theorem of Desarmenien and Foata, with h = floor(n/2), 2A_n^+-(t)/t = E_n(t) +- (1-t)^h E_{n-h}(t), where E_n = sum_w t^des(w). Hence 2A_n^+-(t)/(t(1-t)^(n+1)) = sum_{k>=0} ((k+1)^n +- (k+1)^ceil(n/2)) t^k. The second term is a much smaller perturbation of the Eulerian polynomial, so try a sign-alternation argument at points between consecutive roots, with uniform estimates near t = 0 and in the centre, and leave n <= 100 to the computer. A common theorem for m^n +- m^j would also cover the excedance version. The hard part is a uniform estimate in the transition zone.",
+   "status_check": "prior.py on 1910.04258: trackers and local arXiv copy show nothing. Two extended web searches by title, authors and content found only the source and 2404.01783, which still calls it a conjecture in 2024. The text of 2609.07325 and 2611.37621 does not mention it. This paper is not in the batch; it was reached through 2404.01783. Not searched: Zenodo, Palomar, Semantic Scholar citations (blocked), and most GitHub queries of prior.py failed on rate limits, so re-run prior.py before starting.",
+   "tractability": 6,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2403.06291",
+   "label": "Conjecture 13",
+   "title": "On the Ohba Number and Generalized Ohba Numbers of Complete Bipartite Graphs",
+   "url": "https://arxiv.org/abs/2403.06291",
+   "statement": "For a <= b let tau_s(a,b) be the smallest integer p >= 0 such that chi_l(K_p v K_{a,b}) - chi(K_p v K_{a,b}) <= s, where v is the join, K_p the complete graph, chi_l the list chromatic number (K_0 v G = G). Conjecture 13: for l in N and s a nonnegative integer, tau_s(s+2,b) = l if and only if C(l+s+1, l) (l+s+1)^(s+1) <= b <= C(l+s+2, l+1) (l+s+2)^(s+1) - 1, where C is the binomial coefficient.",
+   "known": "The lower bound tau_s(s+2,b) >= l for b >= C(l+s+1,l)(l+s+1)^(s+1) is Theorem 6. Proved in full for s = 0 (all l) and for l = 1 (all s). In general only tau_s(s+2,b) <= l-1 for b <= (l+s+1)^(s+2) - 1 is known (Theorem 10).",
+   "why": "Our reduction: put k = l+s+2. If two lists on the (s+2)-side share a colour, a colouring with at most k-1 colours exists and extends. So the open upper bound is equivalent to: for pairwise disjoint k-sets A_1..A_{s+2} and arbitrary k-sets C_1..C_l, the number of k-sets that are transversals of (A_1,...,A_{s+2},C_1,...,C_l) is at least C(k,l+1) k^(s+1), i.e. a minimum number of bases of a transversal matroid, with equality when all C_j = A_1. Small search: complete over profiles with initial-segment sets for (s,l) = (0,2), partial for (1,2),(0,3),(1,3),(0,4),(2,2); the predicted minimum was attained and never beaten. Attack: add the C_j one at a time and double count pairs (basis, new element) with ratio (k-j)/(j+1), or use compression pushing C_j into one A_i.",
+   "status_check": "prior.py: trackers, GitHub issues naming the paper, GitHub repositories and local arXiv copy show nothing. Web searches on Ohba number, generalized Ohba number, authors, and bases of transversal matroids found no later progress. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); one GitHub content query failed on a rate limit.",
+   "tractability": 6,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2403.07181",
+   "label": "Question 6.8",
+   "title": "Zig-zag Eulerian polynomials",
+   "url": "https://arxiv.org/abs/2403.07181",
+   "statement": "For r >= 0 the r-chainlink poset Z_n^r is a partial order on [n] made of consecutive chains of r+1 elements linked so that any two elements i, j with |i-j| <= r are comparable (r = 0: antichain; r = 1: zig-zag poset 1<2>3<4>...). Explicitly, as we read Figure 4: writing i-1 = a(r+1)+b, j-1 = c(r+1)+d with 0 <= b,d <= r, i < j in Z_n^r iff a >= c and a-c <= d-b, i != j. Let Z_n^r(t) = sum over linear extensions pi of Z_n^r of t^(1+des_r(pi)), des_r(pi) = #{i : pi(i) > pi(i+1)+r}. Question 6.8: are the polynomials Z_n^r(t) real-rooted for all r >= 0 and n >= 1?",
+   "known": "r = 0 is Frobenius's theorem on Eulerian polynomials. r = 1 (Conjecture 6.1(a)) was proved in 2026 by Alexandersson (2609.07325) and by Torres (2611.22110). For r >= 2 the paper proves gamma-nonnegativity. The formula for the order printed in Section 6.4 of the paper seems to contain a slip (it gives a chain for r = 0); our reading reproduces the entries of its Table 9 that we compared. Our Sturm runs found only real roots for r = 2, n <= 30; r = 3, n <= 36; r = 4, n <= 39.",
+   "why": "Two fresh proofs for r = 1 are available to generalize: first compare Alexandersson's recurrence argument, then Torres's transfer-matrix argument. A counterexample for larger r is also possible, since the dynamic programme over order ideals is fast. For fixed r = 2 a proof may be a realistic partial goal.",
+   "status_check": "Torres (Nov 2026) writes explicitly that he does not take up Question 6.8. A text search of Alexandersson's paper for 'relaxed' and 'Question 6.8' finds nothing. Web search for chainlink posets finds only the source. prior.py: trackers and local copy show nothing. Not searched: Zenodo, Palomar, Semantic Scholar citations (blocked), and most GitHub queries of prior.py failed on rate limits, so re-run prior.py before starting.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "All 24 abstracts of the batch. Fetched 23 of the 24 papers plus six later or related papers (2609.07325, 2611.22110, 2611.37621, 2603.23380, 2509.22648, 2502.05438) and 1910.04258, and read only extracts around the conjectures, not whole papers. Dropped as settled: 2403.14538 Conj. 4.3 (counterexamples in 2606.02257, seen as search extract only), 2403.15929 Conj. 2 (disproved in 2508.17682, search extract, and listed in a tracker), 2403.07181 Conj. 6.1(a),(b). Left out as too hard or vague: 2403.02458 Conj. 4.2, 2403.04101 Conj. 1.1 and 1.4, 2403.06318, 2403.09082, 2404.03175. Zenodo, Palomar and Semantic Scholar could not be opened; GitHub search was mostly rate-limited."
+}

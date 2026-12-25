@@ -1,0 +1,44 @@
+{
+ "candidates": [
+  {
+   "source_id": "2409.20106",
+   "label": "Problem G (Section 6.4)",
+   "title": "Turk's head knots and links: a survey",
+   "url": "https://arxiv.org/abs/2409.20106",
+   "statement": "Verify Fox's trapezoidal conjecture for all Turk's head knots Th(p,q). [Th(p,q), p>=3, q>=2, gcd(p,q)=1, is the closure of the p-strand braid (s_1 s_2^{-1} s_3 s_4^{-1} ... s_{p-1}^{+-1})^q. Fox's conjecture for an alternating knot K with Alexander polynomial Delta_K(t) = +- sum_{i=0}^{2n} alpha_i (-t)^i, alpha_i>0: there is an integer r<=n with alpha_0 < alpha_1 < ... < alpha_{n-r} = ... = alpha_{n+r} > ... > alpha_{2n}.] Equivalent elementary form, by the known product formula (Lemma 3 of arXiv:2610.32269): the coefficients of D_{p,q}(y) = E(y) * prod_{j=1}^{floor((p-1)/2)} prod_{k=1}^{q-1} (y^2 + (2 + 2cos(2 pi j/p) - 2cos(2 pi k/q)) y + 1), with E = 1 for p odd and E = 1+y+...+y^{q-1} for p even, form a trapezoidal sequence (log-concavity and positivity suffice, since the sequence is palindromic).",
+   "known": "p=3 (AlSukaiti-Chbili, as cited in the survey) and p=4 (Saurabh, arXiv:2606.15256, June/July 2026, by a computer-assisted four-block smoothing theorem). The general product formula appears in arXiv:2610.32269 (Oct 2026), which does not treat Fox's conjecture. My own computation: all 1084 pairs (p,q) tested with p+q<=74 and (p-1)(q-1)<=330, links included, are trapezoidal and even log-concave.",
+   "why": "The product formula reduces everything to a one-parameter lemma: for each real c in [0,4] and q>=2 the polynomial F_{q,c}(y) = prod_{k=1}^{q-1} (y^2 + (c - 2cos(2 pi k/q)) y + 1) has positive log-concave coefficients. Then D_{p,q} is a product of such F with c = 4cos^2(pi j/p), times a geometric sum, and products of positive log-concave sequences are log-concave. I tested the lemma with exact rational arithmetic (odd q<=33, c in steps of 0.1; even q up to about 50, c in steps of 0.05) with no failure. It is NOT proved. For odd q, F is a square W^2, and W alone fails log-concavity for 0<c<1, so the square is needed. First attack: with Y=y+1/y+c=L+1/L, F is (L^q+L^{-q}-2)/(Y-2) up to a power of y; get explicit nonnegative formulas for the coefficients and for a_k^2-a_{k-1}a_{k+1} from the three-term recurrence, or a combinatorial (spanning tree of a wheel-like graph / Lorentzian) model. In Lean the elementary product form is easy to state; the link to knots would have to be cited.",
+   "status_check": "prior.py on the arXiv number and on key words: no tracker entry; Zenodo, Palomar and the citation index are blocked and were not searched, and several GitHub keyword queries hit the rate limit. WebSearch with four phrasings (all Turk's head knots, arbitrary number of strands, weaving knots, authors' names) found only the p=4 result. Read the front matter of 2606.15256 and most of 2610.32269: neither settles general p. Neighbouring problems of the same survey fell in October 2026 (Takemura's conjecture in arXiv:2610.32269; Hoste's condition, Problem H, in a Zenodo note by the same author that I could not open), so somebody is active here: recheck Zenodo 10.5281/zenodo.23568322 before starting.",
+   "tractability": 7,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2401.11152",
+   "label": "Question 6.9",
+   "title": "Vertex Bounds in Triangulated d-Manifolds and an Application to 4-Manifold Complexity",
+   "url": "https://arxiv.org/abs/2401.11152",
+   "statement": "Can we find an infinite family of 4-dimensional (pseudomanifold) triangulations P_k such that lim_{k->infinity} f_0/f_4 > 3/4? [A (generalised) triangulation of dimension 4 is a finite set of f_4 abstract 4-simplices whose tetrahedral faces are glued in pairs by affine maps given by vertex bijections (a face is never glued to itself, two faces of one simplex may be glued); closed: every tetrahedral face is glued; connected: the dual graph is connected; f_0 is the number of classes of vertices after gluing. It is a pseudomanifold triangulation if it is closed and connected and no face of any dimension is identified with itself by a non-identity map.]",
+   "known": "Trivial bound f_0 <= f_4+4. The 'dumplings' D_k have f_4=4k+6, f_0=3k+6, giving 3/4; the authors found nothing better. In dimension d their families reach (d-1)/d.",
+   "why": "Purely finite and combinatorial. For a negative answer prove f_0 <= (3/4)f_4 + O(1): in a connected gluing with f_4>1 a simplex contains at most one vertex of degree 1 (two would force its five facets to be matched among themselves), and such a simplex is a leaf of the dual graph, so there are about 3/4 f_4 of them at most; the work is to trade the other vertices against leaves, using the parity argument of Lemma 6.5. For a positive answer look for a small block: m simplices with one unglued facet and k interior vertices with 4k > 3m+1 (first case m=3, k=3), put in place of the one-simplex double snapped balls. Exhaustive search for m=3 is easy. My quick annealing was too weak to be evidence (it missed even the known optimum for f_4=4 to 14).",
+   "status_check": "prior.py on the arXiv number and on key words: no tracker entry; Zenodo, Palomar and the citation index are blocked and were not searched, and several GitHub keyword queries hit the rate limit. The Left-to-Solve repository open-math-agents has pull requests on this paper (133676, 292637, 292731); the part I could open is a reduction concerning the manifold bound (Conjecture 5.1), not this question. I could not open the whole statement file (HTTP 429) nor PR 292637. Two web searches found no answer.",
+   "tractability": 5,
+   "interest": 3.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2401.11152",
+   "label": "Question 6.11",
+   "title": "Vertex Bounds in Triangulated d-Manifolds and an Application to 4-Manifold Complexity",
+   "url": "https://arxiv.org/abs/2401.11152",
+   "statement": "Is there a 4-dimensional triangulation with f_0 > f_4/2 + 4 that has fewer than 14 pentachora? [Triangulation: finite set of f_4 abstract 4-simplices (pentachora) with all tetrahedral faces glued in pairs by vertex bijections (never a face to itself), connected; f_0 = number of vertex classes after gluing. The authors' example is moreover a pseudomanifold: no face is identified with itself by a non-identity map.]",
+   "known": "An example with 14 pentachora and f_0=12 exists (dumpling D_2). The bound f_0 <= f_4/2+4 holds when the branching number of the dual graph is at most 4 (Corollary 5.22), and for balanced triangulations.",
+   "why": "Finite question: f_4 is even, so the cases are f_4 = 2,4,...,12 and one asks for f_0 >= f_4/2+5. The branching theorem f_0 <= f_4/2 + 4 + (branch-2)/3 removes all dual graphs with branching number at most 4, leaving 5-regular multigraphs with many loops and leaves. Then branch-and-bound over gluings, tracking only the partition of the vertices, or a hand proof through the inequality wanted for Question 6.9. A proof of f_0 <= (3f_4+6)/4 for the leaf-rich graphs would settle it, since that gives 10 for f_4=12.",
+   "status_check": "prior.py on the arXiv number and on key words: no tracker entry; Zenodo, Palomar and the citation index are blocked and were not searched, and several GitHub keyword queries hit the rate limit. Same checks as for Question 6.9; no answer found. PR 292637 of open-math-agents, which names this paper, could not be opened.",
+   "tractability": 5.5,
+   "interest": 2.5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "7 abstracts (the whole batch has only 7 papers); fetched all 7 and searched each for conjectures and questions, then read the relevant sections of 3 (2401.11152, 2401.14927, 2409.20106). Also opened 2609.33651, 2610.32269 and 2606.15256 for status. Dropped as settled: Conjecture 1.6 of 2401.14927 (Corollary 7.1 of arXiv:2609.33651 claims it), Takemura's conjecture (arXiv:2610.32269), Problem H of 2409.20106 (Zenodo note, known only from its citation). Dropped as unsuitable: Conjecture 5.1 of 2401.11152 (needs PL topology; others are working on it), 2407.00238 (braid indices), 2406.03800 (algorithmic conjectures), 2410.09860 (in Russian; keyword search only, one vague problem seen), 2412.12293 (stable Andrews-Curtis). Not reachable: Zenodo, Palomar registry, Semantic Scholar, OEIS; GitHub search was partly rate-limited."
+}

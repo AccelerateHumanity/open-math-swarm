@@ -9,3 +9,5 @@
   data.palomar-registry.org, api.semanticscholar.org. Reachable: GitHub, storage.googleapis.com (arXiv bulk copy), pypi.org.
 - Pushing to `cloud/p20` works.
 - The Workflow tool is available. `cloud/papers.js` was used unchanged.
+- Eight agents run at once (seven while the scouts started). The limit is the scheduler in `cloud/papers.js` (8 on a 4-CPU
+  machine), not memory: after 15 minutes the load was 0.5 to 6 and 14 GB were available.
