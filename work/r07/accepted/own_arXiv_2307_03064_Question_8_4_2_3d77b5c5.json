@@ -1,0 +1,57 @@
+{
+ "id": "own_arXiv_2307_03064_Question_8_4_2_3d77b5c5",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2307.03064, Question 8.4.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_03064_Question_8_4_2_3d77b5c5 (90s)\nwarning: Swarm/Cown_arXiv_2307_03064_Question_8_4_2_3d77b5c5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_03064_Question_8_4_2_3d77b5c5:irArts\nwarning: Swarm/Cown_arXiv_2307_03064_Question_8_4_2_3d77b5c5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "...\n       (Finset.univ.sum fun k => instHPow.hPow (Swarm.mu (instHAdd.hAdd (j k) 1) (B.block A k)) 2))\",\"Swarm.BlockPartition : Nat → Nat → Nat → Type := (no value)\",\"Swarm.BlockPartition.m : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.4\",\"Swarm.absM : {n m : Nat} → Matrix (Fin n) (Fin m) Complex → Matrix (Fin m) (Fin m) Complex := fun {n m} X => CFC.sqrt (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul X.conjTranspose X)\",\"Swarm.absM._proof_1 : ∀ {m : Nat}, SMulCommClass Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.absM._proof_2 : ∀ {m : Nat}, IsScalarTower Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.absM._proof_3 : ∀ {m : Nat}, StarOrderedRing (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.absM._proof_8 : ∀ {m : Nat}, NonUnitalContinuousFunctionalCalculus Real (Matrix (Fin m) (Fin m) Complex) IsSelfAdjoint := (no value)\",\"Swarm.absM._proof_4 : Nontrivial Real := (no value)\",\"Swarm.absM._proof_5 : IsTopologicalSemiring Real := (no value)\",\"Swarm.absM._proof_6 : ∀ {m : Nat}, IsScalarTower Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.absM._proof_7 : ∀ {m : Nat}, SMulCommClass Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.absM._proof_9 : ∀ {m : Nat}, NonnegSpectrumClass Real (Matrix (Fin m) (Fin m) Complex) := (no value)\",\"Swarm.BlockPartition.n : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.3\",\"Swarm.BlockPartition.block : {d d' r : Nat} →\\n  (B : Swarm.BlockPartition d d' r) →\\n    Matrix (Fin d) (Fin d') Complex → (k : Fin r) → Matrix (Fin (B.n k)) (Fin (B.m k)) Complex := fun {d d' r} B A k =>\\n  EquivLike.toFunLike.coe Matrix.of fun i j => A ⟨instHAdd.hAdd (B.row k) i.val, ⋯⟩ ⟨instHAdd.hAdd (B.col k) j.val, ⋯⟩\",\"Swarm.BlockPartition.row : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.1\",\"Swarm.BlockPartition.block._proof_3 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (i : Fin (B.n k)),\\n  instLTNat.lt (instHAdd.hAdd (B.row k) i.val) d := (no value)\",\"Swarm.BlockPartition.row_le : ∀ {d d' r : Nat} (self : Swarm.BlockPartition d d' r) (k : Fin r),\\n  instLENat.le (instHAdd.hAdd (self.row k) (self.n k)) d := (no value)\",\"Swarm.BlockPartition.block._proof_1 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (i : Fin (B.n k)),\\n  instLENat.le (instHAdd.hAdd (B.row k) (B.n k)) d →\\n    instLTNat.lt i.val (B.n k) → Not (instLTNat.lt (instHAdd.hAdd (B.row k) i.val) d) → False := (no value)\",\"Swarm.BlockPartition.col : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.2\",\"Swarm.BlockPartition.block._proof_4 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (j : Fin (B.m k)),\\n  instLTNat.lt (instHAdd.hAdd (B.col k) j.val) d' := (no value)\",\"Swarm.BlockPartition.col_le : ∀ {d d' r : Nat} (self : Swarm.BlockPartition d d' r) (k : Fin r),\\n  instLENat.le (instHAdd.hAdd (self.col k) (self.m k)) d' := (no value)\",\"Swarm.BlockPartition.block._proof_2 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (j : Fin (B.m k)),\\n  instLENat.le (instHAdd.hAdd (B.col k) (B.m k)) d' →\\n    instLTNat.lt j.val (B.m k) → Not (instLTNat.lt (instHAdd.hAdd (B.col k) j.val) d') → False := (no value)\",\"Swarm.mu : {n m : Nat} → Nat → Matrix (Fin n) (Fin m) Complex → Real := fun {n m} j X =>\\n  Finsupp.instFunLike.coe (EquivLike.toFunLike.coe Matrix.toEuclideanLin X).singularValues (instHSub.hSub j 1)\",\"Swarm.mu._proof_1 : ∀ {m : Nat}, Module.Finite Complex (WithLp 2 (Fin m → Complex)) := (no value)\",\"Swarm.mu._proof_2 : RingHomInvPair (RingHom.id Complex) (RingHom.id Complex) := (no value)\",\"Swarm.mu._proof_3 : ∀ {n : Nat}, SMulCommClass Complex Complex (WithLp 2 (Fin n → Complex)) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (d d' r : Nat) (B : Swarm.BlockPartition d d' r) (A : Matrix (Fin d) (Fin d') Complex),\n  And\n    (Exists fun U =>\n      And (∀ (k : Fin r), Eq (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (U k).conjTranspose (U k)) 1)\n        (Eq (instHPow.hPow (Swarm.absM A) 2)\n          (Finset.univ.sum fun k =>\n            Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul\n              (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul (U k) (instHPow.hPow (Swarm.absM (B.block A k)) 2))\n              (U k).conjTranspose)))\n    (∀ (j : Fin r → Nat),\n      Real.instLE.le (instHPow.hPow (Swarm.mu (instHAdd.hAdd (Finset.univ.sum fun k => j k) 1) A) 2)\n        (Finset.univ.sum fun k => instHPow.hPow (Swarm.mu (instHAdd.hAdd (j k) 1) (B.block A k)) 2))",
+   "Swarm.BlockPartition : Nat → Nat → Nat → Type := (no value)",
+   "Swarm.BlockPartition.m : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.4",
+   "Swarm.absM : {n m : Nat} → Matrix (Fin n) (Fin m) Complex → Matrix (Fin m) (Fin m) Complex := fun {n m} X => CFC.sqrt (Matrix.instHMulOfFintypeOfMulOfAddCommMonoid.hMul X.conjTranspose X)",
+   "Swarm.absM._proof_1 : ∀ {m : Nat}, SMulCommClass Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.absM._proof_2 : ∀ {m : Nat}, IsScalarTower Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.absM._proof_3 : ∀ {m : Nat}, StarOrderedRing (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.absM._proof_8 : ∀ {m : Nat}, NonUnitalContinuousFunctionalCalculus Real (Matrix (Fin m) (Fin m) Complex) IsSelfAdjoint := (no value)",
+   "Swarm.absM._proof_4 : Nontrivial Real := (no value)",
+   "Swarm.absM._proof_5 : IsTopologicalSemiring Real := (no value)",
+   "Swarm.absM._proof_6 : ∀ {m : Nat}, IsScalarTower Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.absM._proof_7 : ∀ {m : Nat}, SMulCommClass Real (Matrix (Fin m) (Fin m) Complex) (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.absM._proof_9 : ∀ {m : Nat}, NonnegSpectrumClass Real (Matrix (Fin m) (Fin m) Complex) := (no value)",
+   "Swarm.BlockPartition.n : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.3",
+   "Swarm.BlockPartition.block : {d d' r : Nat} →\n  (B : Swarm.BlockPartition d d' r) →\n    Matrix (Fin d) (Fin d') Complex → (k : Fin r) → Matrix (Fin (B.n k)) (Fin (B.m k)) Complex := fun {d d' r} B A k =>\n  EquivLike.toFunLike.coe Matrix.of fun i j => A ⟨instHAdd.hAdd (B.row k) i.val, ⋯⟩ ⟨instHAdd.hAdd (B.col k) j.val, ⋯⟩",
+   "Swarm.BlockPartition.row : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.1",
+   "Swarm.BlockPartition.block._proof_3 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (i : Fin (B.n k)),\n  instLTNat.lt (instHAdd.hAdd (B.row k) i.val) d := (no value)",
+   "Swarm.BlockPartition.row_le : ∀ {d d' r : Nat} (self : Swarm.BlockPartition d d' r) (k : Fin r),\n  instLENat.le (instHAdd.hAdd (self.row k) (self.n k)) d := (no value)",
+   "Swarm.BlockPartition.block._proof_1 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (i : Fin (B.n k)),\n  instLENat.le (instHAdd.hAdd (B.row k) (B.n k)) d →\n    instLTNat.lt i.val (B.n k) → Not (instLTNat.lt (instHAdd.hAdd (B.row k) i.val) d) → False := (no value)",
+   "Swarm.BlockPartition.col : {d d' r : Nat} → Swarm.BlockPartition d d' r → Fin r → Nat := fun d d' r self => self.2",
+   "Swarm.BlockPartition.block._proof_4 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (j : Fin (B.m k)),\n  instLTNat.lt (instHAdd.hAdd (B.col k) j.val) d' := (no value)",
+   "Swarm.BlockPartition.col_le : ∀ {d d' r : Nat} (self : Swarm.BlockPartition d d' r) (k : Fin r),\n  instLENat.le (instHAdd.hAdd (self.col k) (self.m k)) d' := (no value)",
+   "Swarm.BlockPartition.block._proof_2 : ∀ {d d' r : Nat} (B : Swarm.BlockPartition d d' r) (k : Fin r) (j : Fin (B.m k)),\n  instLENat.le (instHAdd.hAdd (B.col k) (B.m k)) d' →\n    instLTNat.lt j.val (B.m k) → Not (instLTNat.lt (instHAdd.hAdd (B.col k) j.val) d') → False := (no value)",
+   "Swarm.mu : {n m : Nat} → Nat → Matrix (Fin n) (Fin m) Complex → Real := fun {n m} j X =>\n  Finsupp.instFunLike.coe (EquivLike.toFunLike.coe Matrix.toEuclideanLin X).singularValues (instHSub.hSub j 1)",
+   "Swarm.mu._proof_1 : ∀ {m : Nat}, Module.Finite Complex (WithLp 2 (Fin m → Complex)) := (no value)",
+   "Swarm.mu._proof_2 : RingHomInvPair (RingHom.id Complex) (RingHom.id Complex) := (no value)",
+   "Swarm.mu._proof_3 : ∀ {n : Nat}, SMulCommClass Complex Complex (WithLp 2 (Fin n → Complex)) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

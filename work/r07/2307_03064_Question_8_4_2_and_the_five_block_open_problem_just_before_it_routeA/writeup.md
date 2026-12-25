@@ -114,3 +114,13 @@ of the top j+1 eigenvectors of |A|^2, and mu_{j+1}(A)^2 <= <x,|A|^2x> <= sum mu_
 Web searches and the project's lookup found no later treatment. Zenodo, Palomar, Semantic Scholar and part of the GitHub search were not
 available, so this is not a proof of novelty. The tools are close to the quantum-information approach to the Horn problem (Keyl-Werner spectrum
 estimation, Christandl-Mitchison); those papers were not opened here and the proof above does not rely on them.
+
+## Lean verification
+
+`solution.lean` (Lean 4.36, Mathlib) states both halves for every `BlockPartition` (every partition of [d] x [d'] into
+rectangles of consecutive rows and columns) and proves them along the lines above. It was accepted by the project's checker with id
+`own_arXiv_2307_03064_Question_8_4_2_3d77b5c5`; the only axioms used are propext, Classical.choice and Quot.sound.
+Singular values are Mathlib's `LinearMap.singularValues`, renumbered from 1; |X| is `CFC.sqrt (X* X)`.
+
+**Verdict.** Both open questions are settled: Theorem 8.2.1 and Corollary 8.2.2 hold for all partitionings into rectangular blocks,
+in particular for the five-block pinwheel.

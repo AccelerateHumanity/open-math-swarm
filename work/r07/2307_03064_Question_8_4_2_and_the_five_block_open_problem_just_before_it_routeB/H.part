@@ -217,17 +217,22 @@ noncomputable def rsb {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) :
     OrthonormalBasis (Fin m) ℂ (EuclideanSpace ℂ (Fin m)) :=
   (Matrix.toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvectorBasis finrank_euclideanSpace_fin
 
+lemma rsb_apply {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (i : Fin m) :
+   (LinearMap.adjoint (toEuclideanLin X) ∘ₗ (toEuclideanLin X)) (rsb X i) = ((sv X i ^ 2 : ℝ) : ℂ) • rsb X i := by
+  have h00 : sv X i ^ 2 = (toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvalues finrank_euclideanSpace_fin i :=
+      (toEuclideanLin X).sq_singularValues_fin finrank_euclideanSpace_fin i
+  rw [h00]
+  unfold rsb
+  rw [LinearMap.IsSymmetric.apply_eigenvectorBasis]
+  rfl
+
 lemma sv_quad {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (x : EuclideanSpace ℂ (Fin m)) :
     ‖Matrix.toEuclideanLin X x‖ ^ 2 = ∑ i : Fin m, sv X i ^ 2 * ‖inner ℂ (rsb X i) x‖ ^ 2 := by
   set T := Matrix.toEuclideanLin X
   have hs := T.isSymmetric_adjoint_comp_self
   have he : ∀ i : Fin m, (LinearMap.adjoint T ∘ₗ T) (rsb X i) = ((sv X i ^ 2 : ℝ) : ℂ) • rsb X i := by
     intro i
-    have h0 := hs.apply_eigenvectorBasis (n := m) finrank_euclideanSpace_fin i
-    have h00 : sv X i ^ 2 = hs.eigenvalues finrank_euclideanSpace_fin i :=
-      T.sq_singularValues_fin finrank_euclideanSpace_fin i
-    rw [h00]
-    exact h0
+    exact rsb_apply X i
   have h1 : ((‖T x‖ ^ 2 : ℝ) : ℂ) = inner ℂ x ((LinearMap.adjoint T ∘ₗ T) x) := by
     rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K]
     push_cast; rfl

@@ -1525,7 +1525,6 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
     intro n
     simp only [wV, map_cas]
     congr 1
-    ext1 i j; simp [XV, TV, ev, tV]
   -- approximate eigenvectors
   have lD := lln_free t C hC (fun n => WithLp.toLp 2 (pv (fun _ : Fin (n + 1) => y)))
     (fun i => ((cut A kk i.1)ᴴ * cut A kk i.1) i.2.1 i.2.2) (fun i => by
@@ -1582,6 +1581,8 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
     rw [e]
     exact hu'
   choose u hu hu' using hex
+  have hz : ∀ K : ℝ, Tendsto (fun n : ℕ => (1 / ((n : ℝ) + 1)) * K) atTop (𝓝 0) := fun K => by
+    simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).mul_const K
   obtain ⟨c, hc1, hc2⟩ := classical_limit t C hC (fun i => (i.1, i.2.2, i.2.1))
     (fun n i => by
       change star (toEuclideanCLM (𝕜 := ℂ) (Gam n _)) = toEuclideanCLM (𝕜 := ℂ) (Gam n _)
@@ -1595,7 +1596,7 @@ theorem core (A : Matrix (Fin d) (Fin N) ℂ)
       refine squeeze_zero (fun n => norm_nonneg _) (fun n => ?_)
         (g := fun n : ℕ => (1 / ((n : ℝ) + 1)) * ‖cl _ (E2 d i.1 i.2.1 i.2.2 * E2 d j.1 j.2.1 j.2.2
             - E2 d j.1 j.2.1 j.2.2 * E2 d i.1 i.2.1 i.2.2)‖)
-        (by simpa using tendsto_one_div_add_atTop_nhds_zero_nat.mul_const _)
+        (hz _)
       rw [e, norm_smul, norm_inv, Complex.norm_natCast]
       push_cast
       rw [one_div]
@@ -1717,7 +1718,7 @@ lemma coord_iso {m N : ℕ} (e : Fin m → Fin N) (he : Function.Injective e) :
   rw [Finset.sum_eq_single (e p)]
   · by_cases h : p = q
     · subst h; simp
-    · simp [h, fun h' => h (he h').symm]
+    · simp [h, show ¬ e q = e p from fun h' => h (he h').symm]
   · intro b _ hb; simp [Ne.symm hb]
   · simp
 
@@ -1841,17 +1842,22 @@ noncomputable def rsb {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) :
     OrthonormalBasis (Fin m) ℂ (EuclideanSpace ℂ (Fin m)) :=
   (Matrix.toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvectorBasis finrank_euclideanSpace_fin
 
+lemma rsb_apply {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (i : Fin m) :
+   (LinearMap.adjoint (toEuclideanLin X) ∘ₗ (toEuclideanLin X)) (rsb X i) = ((sv X i ^ 2 : ℝ) : ℂ) • rsb X i := by
+  have h00 : sv X i ^ 2 = (toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvalues finrank_euclideanSpace_fin i :=
+      (toEuclideanLin X).sq_singularValues_fin finrank_euclideanSpace_fin i
+  rw [h00]
+  unfold rsb
+  rw [LinearMap.IsSymmetric.apply_eigenvectorBasis]
+  rfl
+
 lemma sv_quad {n m : ℕ} (X : Matrix (Fin n) (Fin m) ℂ) (x : EuclideanSpace ℂ (Fin m)) :
     ‖Matrix.toEuclideanLin X x‖ ^ 2 = ∑ i : Fin m, sv X i ^ 2 * ‖inner ℂ (rsb X i) x‖ ^ 2 := by
   set T := Matrix.toEuclideanLin X
   have hs := T.isSymmetric_adjoint_comp_self
   have he : ∀ i : Fin m, (LinearMap.adjoint T ∘ₗ T) (rsb X i) = ((sv X i ^ 2 : ℝ) : ℂ) • rsb X i := by
     intro i
-    have h0 := hs.apply_eigenvectorBasis (n := m) finrank_euclideanSpace_fin i
-    have h00 : sv X i ^ 2 = hs.eigenvalues finrank_euclideanSpace_fin i :=
-      T.sq_singularValues_fin finrank_euclideanSpace_fin i
-    rw [h00]
-    exact h0
+    exact rsb_apply X i
   have h1 : ((‖T x‖ ^ 2 : ℝ) : ℂ) = inner ℂ x ((LinearMap.adjoint T ∘ₗ T) x) := by
     rw [LinearMap.comp_apply, LinearMap.adjoint_inner_right, inner_self_eq_norm_sq_to_K]
     push_cast; rfl
