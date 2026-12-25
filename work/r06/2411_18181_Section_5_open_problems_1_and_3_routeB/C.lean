@@ -39,11 +39,11 @@ lemma ap_near [Finite B] {m : ℤ} (hm0 : 0 ≤ m)
     push Not at hc
     obtain ⟨i, hi⟩ := hP (w j) (Set.mem_iUnion.2 ⟨e, hc.1, hc.2⟩)
     exact hw j i hi
-  rintro (i | i) (j | j) <;> simp only [Sum.elim_inl, Sum.elim_inr, abs_le]
+  rintro (i | i) (j | j) <;> try exact ⟨Iff.rfl, fun _ => rfl⟩
+  all_goals simp only [Sum.elim_inl, Sum.elim_inr, abs_le]
   · exact ⟨by omega, fun _ => by omega⟩
   · have := hw' i j; exact ⟨by omega, by omega⟩
   · have := hw' j i; exact ⟨by omega, by omega⟩
-  · exact ⟨Iff.rfl, fun _ => rfl⟩
 
 lemma ap_all (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df Language.order P)
     [Finite B] [Finite γ]
@@ -168,15 +168,15 @@ lemma generic_eq [Finite γ] {m S : ℤ} (hm0 : 0 ≤ m)
     have := hx j; rw [abs_le] at this; omega
   have k1 : R (fun e => x + o₁ e) w ↔ R (fun e => x + o₁ e) (W i) := by
     refine hm (Sum.elim (fun e => x + o₁ e) w) (Sum.elim (fun e => x + o₁ e) (W i)) ?_
-    rintro (a | a) (b | b) <;> simp only [Sum.elim_inl, Sum.elim_inr, abs_le, W]
-    · exact ⟨by omega, fun _ => by omega⟩
+    rintro (a | a) (b | b) <;> try exact ⟨Iff.rfl, fun _ => rfl⟩
+    all_goals simp only [Sum.elim_inl, Sum.elim_inr, abs_le, W]
     · have := h1 a; have := hx' b; split_ifs <;> exact ⟨by omega, by omega⟩
     · have := h1 b; have := hx' a; split_ifs <;> exact ⟨by omega, by omega⟩
     · have := hx' a; have := hx' b; split_ifs <;> exact ⟨by omega, by omega⟩
   have k2 : R (fun e => y + o₂ e) w ↔ R (fun e => y + o₂ e) (W i) := by
     refine hm (Sum.elim (fun e => y + o₂ e) w) (Sum.elim (fun e => y + o₂ e) (W i)) ?_
-    rintro (a | a) (b | b) <;> simp only [Sum.elim_inl, Sum.elim_inr, abs_le, W]
-    · exact ⟨by omega, fun _ => by omega⟩
+    rintro (a | a) (b | b) <;> try exact ⟨Iff.rfl, fun _ => rfl⟩
+    all_goals simp only [Sum.elim_inl, Sum.elim_inr, abs_le, W]
     · have := h2 a; have := hy b; split_ifs <;> exact ⟨by omega, by omega⟩
     · have := h2 b; have := hy a; split_ifs <;> exact ⟨by omega, by omega⟩
     · have := hx' a; have := hx' b; split_ifs <;> exact ⟨by omega, by omega⟩
