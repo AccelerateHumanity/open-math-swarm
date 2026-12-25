@@ -1,0 +1,18 @@
+{
+ "statement": "C, the lattice of all sets X of decidable theories with G(G(X)) = X (ordered by inclusion, meet = intersection, join = GG of the union), where G(X) is the set of decidable theories combinable with every theory in X, is distributive. (Posed as an open question in arXiv:2511.17374, Section 6.1; the answer is no.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "C is not distributive. Signature: nullary predicates P_0, P_1, ..., pairwise exclusive; if none holds, any cardinality is allowed. Fix a non-computable set A. For B a set of naturals, in T_B the predicate P_i forces |M| = 2i+2, or 2i+1 if i is in B; T = T_N; in E, P_i forces 2i+1; in R_B, P_i forces M infinite, or |M| = 2i+1 if i is in B. All are decidable, and (T,E), (T,R_empty), (T_A,R_{A^c}), (T_{A^c},R_A) are combinable, while T and R_A are not, since P_i & Q_i is satisfiable in the combination iff i is in A. Take X = cl(T), Y = cl(T_A), Z = cl(T_{A^c}). (i) The models of T are the models of T_A together with those of T_{A^c}, so anything combinable with both is combinable with T; hence T is in X meet (Y join Z). (ii) If S is combinable with E, R_empty and R_{A^c}, it is combinable with R_A: phi is satisfiable in S+R_A iff it is satisfiable in S+R_empty, or for some Q_j occurring in phi, phi & Q_j is satisfiable in S+E but not in S+R_{A^c}. So R_A is combinable with every member of X meet Y, and with every member of X meet Z because R_A is combinable with T_{A^c}. Since R_A is not combinable with T, T is not in (X meet Y) join (X meet Z). Formalized in Lean and accepted by the checker as the negation of Statement.",
+ "references": [
+  "arXiv:2511.17374 (Przybocki, Toledo, Zohar), Section 6.1 and Proposition 3.3",
+  "arXiv:2605.30762 (follow-up on the same lattice; keyword search only, does not mention distributivity)",
+  "arXiv:2610.04228 (follow-up; keyword search only, does not mention distributivity)"
+ ],
+ "next_step": "Optional: decide whether C is modular or contains M3. Zenodo, Palomar registry and Semantic Scholar could not be searched, and some GitHub phrase searches were rate-limited; rerun prior.py before publication.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2511_17374_Question_in_Section_6_313a636a",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p14/2511_17374_Question_in_Section_6_1_lattice_theoretic_properties_of_C/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2511_17374_Question_in_Section_6_1_lattice_theoretic_properties_of_C/writeup.md"
+}
