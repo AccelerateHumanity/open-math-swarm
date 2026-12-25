@@ -82,6 +82,12 @@ Do the same with Q and Ψ_t. With homotheties about the centroid of T and any η
 
 **Prior art.** No earlier answer was found by web search (extracts only) or in the trackers we hold a copy of. Several GitHub content searches were refused by rate limits, and Zenodo, the Palomar registry and Semantic Scholar could not be reached, so novelty is not certain.
 
+## Correction (December 25, 2026): follows from known results
+
+Short deduction from section 4.5.2.1 of W. M. Goldman, 'Geometric Structures on Manifolds', AMS Graduate Studies in Mathematics 227 (2022), https://www.math.umd.edu/~wmg/gstom.pdf (projective images of a domain with a corner converge to a triangle)
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - M. Lassak, S. J. Szarek, arXiv:2611.21947.
