@@ -1,0 +1,19 @@
+{
+ "statement": "Conjecture 4.6 of arXiv:2310.02499: for a covered set S={pi_1,...,pi_m} of patterns (pattern 1 excluded), with S_i obtained from S by replacing pi_i by its reduction (the pattern of pi_i(2)...pi_i(k)), L_S = max_i L_{S_i}, where L_S = lim f_n(S)^(1/n)/n and f_n(S) counts rooted labeled forests on [n] avoiding S.",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "ALREADY DISPROVED elsewhere, with the same counterexample S={132,312}: Open Math Agents (github.com/lefttosolve2/open-math-agents), proofs/ren-forest-tail-reduction.lean, author Apkallu Works, merged 24 Dec 2026 as PR #347767 (commit fea733cd1); formal statement by cenyejinxi, PR #346637; problem proposed by JJYYY-JJY, PR #248808, whose 10 Dec 2026 commit is titled 'Refute Ren's forest tail-reduction conjecture' but holds only the proposal. Their file is sorry-free and bounds the count below by Delannoy numbers; I read its statement, outline and ending but did not compile it or check it line by line. Before opening it I had found a different, shorter proof, accepted by our Lean checker. It is a second proof, not a first solution: S_1={21,312} and S_2={132,12} have at most n! avoiding forests, while f_n(S) >= (1/8)c^n n! for all n with c=(11/10)^(1/9)>1. Idea: call a leaf good if it exceeds all its ancestors. Insert a new minimum label either as a leaf anywhere (n+1 ways) or directly above a good leaf (a ways); this is injective, preserves avoidance and loses at most one good leaf, so N(n+1,a-1) >= (n+1+a)N(n,a). Increasing forests have (n+1)/2 leaves on average, so N(n,a) >= n!/4 for 4a<=n. Starting from 8m+r vertices with a=2m and inserting m minima gives a factor (11/10)^m over n!, n=9m+r. So liminf f_n(S)^(1/n)/n >= c/e > 1/e whether or not L_S exists. Brute force for n<=6 agrees. Not searched or not opened: Zenodo, Palomar, Semantic Scholar, the discussion of PR #248808; most GitHub searches were rate limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2310_02499_Conjecture_4_6_97226c05",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_6/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_6/writeup.md",
+ "references": [
+  "M. Ren, Stanley-Wilf Limits for Patterns in Rooted Labeled Forests, arXiv:2310.02499",
+  "https://github.com/lefttosolve2/open-math-agents/pull/347767 (disproof, merged 24 Dec 2026)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/346637 (formal statement)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/248808 (problem proposal)"
+ ],
+ "next_step": "Do not publish as a new solution. If the accepted Lean file is listed at all, label it as an independent second proof and credit PR #347767. Still open: existence and value of L_{132,312} (numerically about 0.488)."
+}
