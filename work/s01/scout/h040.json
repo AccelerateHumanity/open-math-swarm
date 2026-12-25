@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.24297",
+   "label": "Conjecture 1 (Petrusevski-Skrekovski); also Conjecture 1.1 of 2610.21868",
+   "title": "Two results on rich-neighbour 5-colouring of subcubic graphs (conjecture also in: Rich-neighbor 5-edge-colorings of subcubic graphs whose 3-vertices induce a matching)",
+   "url": "https://arxiv.org/abs/2611.24297",
+   "statement": "Graphs are finite, loopless, parallel edges allowed. In a proper edge-colouring an edge e is rich if all edges adjacent to e (sharing an end vertex with e, different from e) receive pairwise distinct colours. A rich-neighbour k-colouring is a proper edge-colouring with colours {1,...,k} in which every non-isolated edge is adjacent to at least one rich edge. Conjecture: every connected graph G of maximum degree at most 3 with G not isomorphic to K4 has a rich-neighbour 5-colouring.",
+   "known": "Proved: 7 colours always suffice (Petrusevski-Skrekovski); 5 colours if no two 3-vertices are adjacent (Chen-Tan-Zhou), if the 3-vertices induce a subgraph of maximum degree at most 1 (2610.21868), for claw-free subcubic multigraphs and for 2-connected outerplanar subcubic multigraphs (2611.24297). 6 colours if mad < 36/13. No computer range is stated in the two papers. My own exact backtracking on random connected samples (not exhaustive): 138,834 subcubic multigraphs with 4-9 vertices, 104,116 with 6-14 vertices and 5,039 cubic simple graphs with 16-24 vertices (1 of these timed out): the only failures were copies of K4.",
+   "why": "A finite local colouring condition on cubic graphs, with a new partial result every month and no published computer search. First attack: reduce a minimal counterexample (bridges, 2-edge cuts, parallel edges, triangles, 4-cycles) by exact computer enumeration of the boundary behaviour of small pieces; then look for a global construction on cubic graphs: pick a set R of edges to be rich that dominates all edges, and 5-colour so that only the edges of R see five colours (R sparse makes the conflict graph sparse). In parallel, a SAT search over all cubic multigraphs up to about 22 vertices and over snarks and bridge-glued pieces for a counterexample. The random tests suggest that it is true, so the proof is the main task; that makes a one-day success unlikely.",
+   "status_check": "prior.py for 2610.21868, 2611.24297 and the words rich-neighbo(u)r colouring: only a problem proposal (Open Math Agents PR 167120, merged 2026-12-01) and a statement-only PR (336319, open 2026-12-22); I saw the title and the statement file name of the latter, not a proof. WebSearch: only the partial results above; 2611.24297 (Nov 2026) says the conjecture itself remains open. Zenodo, Palomar and Semantic Scholar were blocked; part of the GitHub queries hit a rate limit.",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.18235",
+   "label": "Conjecture 1.2 of Chen (arXiv:0806.3392), restated as open in the concluding remarks of 2610.18235",
+   "title": "On Chen's conjecture for the log-concavity of the longest increasing subsequence distribution",
+   "url": "https://arxiv.org/abs/2610.18235",
+   "statement": "For 1<=k<=n let P_{n,k} be the number of permutations of {1,...,n} whose longest increasing subsequence has length k. For a finite sequence a=(a_1,...,a_n) of real numbers put a_0=a_{n+1}=0 and L(a)_k = a_k^2 - a_{k-1}a_{k+1}. Conjecture (Chen 2008): for every n>=1 the sequence (P_{n,k})_{k=1..n} is infinitely log-concave, that is, all entries of L^i(P_{n,1},...,P_{n,n}) are nonnegative for every i>=0.",
+   "known": "n<=50 by computer (Bona, Lackner, Sagan 2017), using the criterion that a positive sequence with a_k^2 >= r a_{k-1}a_{k+1}, r=(3+sqrt 5)/2, is infinitely log-concave. Ordinary log-concavity (i=1): large n by Xia (2610.18235), and all n by Yupeng Li (2610.36483, a preprint using a Haeggstroem-type coupling of conditioned Plancherel measures and reversibility of the down-up chain). My own run (exact counts from a discrete Painleve II recursion modulo primes, then 400-digit decimals, so not a certified proof) found no failure for any n<=480; the r-criterion holds after at most 7 applications of L.",
+   "why": "The first-order statement was settled for all n in October 2026 by a short coupling proof, so the second-order statement is a natural next step. The new recursion makes the counts for n up to 1000 or more cheap. First attack: try to prove the quantitative inequality P_{n,k}^2 >= (1+c_{n,k}) P_{n,k-1}P_{n,k+1} with explicit c of the binomial type (as for real-rooted polynomials) and an invariant class of ratio sequences that L preserves; test every candidate class against the data to n=480. A counterexample looks unlikely: the smallest ratios lie near k=0.6n in the bulk and improve quickly under iteration. If only finitely many applications of L are controlled, the result is partial.",
+   "status_check": "WebSearch: ordinary version proved in 2610.36483 (I read its introduction; it treats only i=1); nothing found on the infinite version. prior.py for 0806.3392, 1511.08653 and 2610.18235, and the open-math-results repository (cloned and searched): Chen's Conjecture 1.4 (infinite q-log-convexity) is reported as disproved at n=5 and Conjecture 1.8 (matchings) is also listed as settled there; no entry for this infinite log-concavity conjecture. Zenodo, Palomar and Semantic Scholar blocked, some GitHub queries rate-limited.",
+   "tractability": 2,
+   "interest": 7.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.25049",
+   "label": "Frankl's Intersection-Union Product Conjecture (stated before Theorem 1.3); first open case p=q=2",
+   "title": "Proving the optimality of the product construction for the intersection--union problem",
+   "url": "https://arxiv.org/abs/2610.25049",
+   "statement": "For positive integers n>=p+q let w(n,p,q) be the maximum of 2^{-n}|F| over families F of subsets of [n] with |A cap B|>=p and |[n] \\ (A cup B)|>=q for all A,B in F. Let w(m,t) be the maximum of 2^{-m}|G| over families G of subsets of [m] with |A cap B|>=t for all A,B in G (A=B allowed, so members have size at least t; Katona's theorem gives the value: for m-t even it is 2^{-m} times the number of subsets of size at least (m+t)/2, and w(m,t)=w(m-1,t) for m-t odd). Conjecture (Frankl): w(n,p,q) = max over n1+n2=n of w(n1,p) w(n2,q). The case p=q=2 for all n>=4 is the original form.",
+   "known": "Proved: p=1 or q=1 (Frankl 1975); n at most roughly p+q+(p+q)^{1/3}/2 (Frankl-Wang 2026, as quoted in the paper); n>=2^15 (p+q-2)^3 for p,q>=2 (Chang-Frankl-Wang, this paper). So for p=q=2 the paper leaves the range below n=2^18. My own tabu search (heuristic, lower bounds only) for 29 triples with n<=12 reached exactly the product value every time and never exceeded it, e.g. 110 sets for (10,2,2), 220 for (11,2,2), 174 for (12,3,3).",
+   "why": "An old conjecture whose co-proposer is an author of the paper, with a proof for large n and a finite gap for each p,q. First attack: counterexample search in the unexplored middle range (n between 12 and 40, p and q unequal or large), restricted to families invariant under a Young subgroup S_{m1} x S_{m2} x S_{m3}, where the problem becomes a small maximum independent set problem on size vectors. For a proof with p=q=2: an induction on n for pairs of cross-intersecting families, or a sharper influence argument lowering 2^18, combined with symmetric-LP certificates for small n. Honest view: the search data suggest it is true, and closing the whole range is hard.",
+   "status_check": "prior.py (arXiv number and two phrasings; one GitHub query rate-limited): nothing. WebSearch: only this paper and unrelated Frankl conjectures; no proof or counterexample for all n found. I did not open Frankl-Wang (JCTA 217, 2026). Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 2,
+   "interest": 7.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.20648",
+   "label": "Question 9.6 (connectivity part)",
+   "title": "Connectivity and Diameter of Friends and Strangers Graphs Using Minimum Degree",
+   "url": "https://arxiv.org/abs/2610.20648",
+   "statement": "For graphs X,Y on n vertices, FS(X,Y) is the graph whose vertices are the bijections s:V(X)->V(Y), with s and s' adjacent if s'=s o (a b) for an edge ab of X such that s(a)s(b) is an edge of Y. Theorem 1.9: if X and Y are connected and 2 min(d(X),d(Y)) + 3 max(d(X),d(Y)) >= 3n (d = minimum degree), then FS(X,Y) is connected with diameter O(n^2/min(d(X),d(Y))). Question 9.6: what is the largest c such that the theorem holds with 3n-c in place of 3n? The authors note that this is equivalent to asking whether c=0 or c=1. Core question: if X and Y are connected graphs on n vertices with 2 min(d(X),d(Y)) + 3 max(d(X),d(Y)) = 3n-1, is FS(X,Y) always connected?",
+   "known": "c<=1: for even n, X=C_n and Y=K_n minus a perfect matching give 3n-2 and a disconnected FS. The clique-type examples only reach 3n-5. True with 3n. My own random tests at 3n-1 with edge-minimal connected graphs (not exhaustive) found no disconnected case: n=7 with degrees (4,4), 5000 pairs; n=8 with (4,5), 1500 pairs; n=9 with (4,6), 60 pairs.",
+   "why": "Equality 3n-1 forces the smaller degree to be 1 mod 3 (after ordering), so the extra cases are few: (1,n-1) is trivial, then (4,n-3), (7,n-5), ... First attack: go through the 54-page proof of Theorem 1.9 and list each place where 3n is used with equality, repair each by one extra vertex count, and treat the small exceptional configurations by exhaustive computer search for n<=9. In parallel, enumerate all pairs with n=10 and degrees (7,4) or n=12 with (7,7) by random and structured search for a counterexample. The proof length is the main risk.",
+   "status_check": "prior.py for the arXiv number and friends-and-strangers: no mathematical hit. WebSearch with several key words: earlier papers (2009.07840, 2410.21334, 2504.00373, 2509.23511), none on the sharp constant. Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "All 40 abstracts of batch h040; the extracted conjectures, questions and open sentences of all 40 papers; longer text passages of 11 of them (2610.18235, 19249, 20648, 21388, 22142, 23755, 25049, 25886, 25951, 27498, 21868) and of the later papers 2611.24297 and 2610.36483. No paper was read in full. Dropped because settled or claimed settled elsewhere: Guo-Krattenthaler Conjecture 7.4 and Conjecture 4.4 of 2610.19249 (proof in kolinhuang0427/open-math-results), Elphick-Wocjan (2607.18044, per trackers), Chen's ordinary log-concavity (2610.36483) and Conjecture 1.4 of Chen, Luo-Tian-Wu (2612.29104, seen only in a search extract), Erdos 561 (2606.04439, seen only in a search extract). Dropped because two public projects are finishing it: wild number of K_n (2610.22142; only orders 15, 21, 22, 27, 28, 33, 34 remain). Dropped as too unlikely: Conjecture 6.1 of 2610.25886 (it implies that nearly doubly regular tournaments exist for every order 4k+1; circulant tournaments up to order 41 gave no counterexample)."
+}

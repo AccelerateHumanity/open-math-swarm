@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.03291",
+   "label": "Conjecture 7.3 (Witness-descent), Problem 9.1",
+   "title": "Recamán's sequence at high altitude",
+   "statement": "A walk is a function u: Z_{>=0} -> Z with u_{t+1} = u_t ± 1; step t goes from u_t to u_{t+1}. A time s < t witnesses step t if u_t = u_s + 1 and sum_{s<=i<t} (u_i - u_s) = -1. Among the first N steps let W be the number of up-steps (u_{t+1} = u_t + 1) that have a witness, and D the number of down-steps. Conjecture: for every walk and every N, W <= D.",
+   "known": "Paper: W <= 2D (Lean); W <= D for words with no two consecutive down-steps; true for all words of length <= 30; true for all words if only witnesses at distance <= 28 are counted; an additive o(N) error is equivalent to the exact statement. The trureturing repository has a Lean file for 2W <= 3D (it answers Problem 9.2). Words with W = D exist (-+++ and --++++-+++).",
+   "why": "Main conjecture of the paper: it implies a(n) = o(n^2) for Recamán's sequence. Refutation is one finite word: beam search or simulated annealing over periodic words of length 50-400 with incremental witness counting; the paper notes that long witnesses behave differently from short ones (a word of length 194 breaks a related inequality), so exhaustive checks to 30 say little. Proof: refine the published 3/2 charging argument (level-by-level flow of charges) or look for a limiting potential.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. OMA holds only the proposal and statement recaman-witness-descent, no proof file. trureturing proves only the constant 3/2 (I read its summary page, not the Lean proof) and has an open issue announcing a counterexample search. Web search found no solution. Other groups are working on it.",
+   "tractability": 4,
+   "interest": 8,
+   "lean_difficulty": 3,
+   "url": "https://arxiv.org/abs/2612.03291"
+  },
+  {
+   "source_id": "2611.06362",
+   "label": "Conjecture 1.2 (Pokrovskiy), remaining case r = 3",
+   "title": "Four-colour counterexamples for monochromatic path partitions",
+   "statement": "Let b_path(3) be the least k such that for every n and every colouring of the edges of the complete bipartite graph K_{n,n} with 3 colours, the vertex set can be partitioned into at most k vertex-disjoint monochromatic paths (a single vertex counts as a path). Pokrovskiy's conjecture b_path(r) <= 2r-1 for r = 3 says b_path(3) = 5. Prove this, or give a 3-edge-colouring of some K_{n,n} in which every partition into monochromatic paths has at least 6 paths.",
+   "known": "5 <= b_path(3) <= 6 (Pokrovskiy; Stein). b_path(2) = 3. The conjecture is false for r = 4 (this paper, n >= 60; b_path(4) >= 8) and for all large r (Li-Wang, 2608.09895). Five disjoint monochromatic cycles cover all but o(n) vertices for r = 3 (Lang-Schaudt-Stein).",
+   "why": "Only the values 5 and 6 remain, and the four-colour case fell to a small blow-up of a coloured design. First attack: enumerate 3-colourings of small reduced bipartite graphs (up to about 6x6 classes) with weights on the classes, and compute by linear or integer programming how many paths a blow-up needs; look for unbalanced monochromatic components that force 6 paths. For three colours the almost-cover by five cycles means that a counterexample must exploit o(n) defects, which limits the search but makes success less likely.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. Three GitHub hits name the paper; by their titles they concern only four colours. No OMA or trureturing file on this case. Web searches for the three-colour case found only the older bounds.",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 6,
+   "url": "https://arxiv.org/abs/2611.06362"
+  },
+  {
+   "source_id": "2611.17022",
+   "label": "Conjecture 19",
+   "title": "Large diameter for (Δ+2)-colouring reconfiguration",
+   "statement": "For a finite graph G and integer k let R_k(G) be the graph whose vertices are the proper k-colourings of G, two being adjacent if they differ on exactly one vertex of G. Let Δ(G) be the maximum degree and n(G) the number of vertices. Conjecture: if k >= Δ(G)+2 then diam R_k(G) <= (3/2) n(G).",
+   "known": "Original motivating conjecture of Cambie, Cames van Batenburg and Cranston. Known: diam <= 2n-1 for every n; true for bipartite, complete multipartite and subcubic graphs; sharp for K_n and K_{n/2,n/2}. The stronger bounds n + μ and n + τ (μ matching number, τ vertex cover number) are disproved here by graphs with diameter >= n + 3μ/2 - 2, which have small μ and so do not touch 3n/2.",
+   "why": "The new counterexamples are 1-subdivisions of multigraphs, hence bipartite, where 3n/2 is proved. Unexplored: attach or combine such gadgets with dense non-bipartite pieces (cliques already reach floor(3n/2)) so that the matching number is near n/2 while many vertices must be recoloured twice. Exact distances can be computed by SAT or A* for n up to about 12 and Δ = 4, 5; one graph with a pair of colourings at distance > 3n/2 refutes the conjecture.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. trureturing has an open issue that only announces work on Conjecture 19, and trureturing-research one on smaller regular obstructions and lower bounds; I saw titles only, the bodies could not be opened. No proof file in OMA or trureturing. Web search found no solution.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 4,
+   "url": "https://arxiv.org/abs/2611.17022"
+  },
+  {
+   "source_id": "2611.08071",
+   "label": "Conjecture 7.1, case r = 2 (triangle-free graphs)",
+   "title": "Diameter bounds for complexes that are close to flag or close to normal",
+   "statement": "Let G be a triangle-free graph on m >= 2 vertices whose nonempty edge set is partitioned into nonempty layers L_0, ..., L_N such that for every vertex v the set of indices t for which some edge of L_t contains v is an interval of integers (possibly empty). Then the number of layers satisfies N + 1 <= m - 1.",
+   "known": "The full conjecture (flag 1-layered families of r-subsets of an m-set have at most m-r+1 layers) has a Lean disproof for r = 3 in the OMA repository (m = 30, 29 layers). The case r = 2, which the paper singles out as open, is not covered by it. General bound 2m-3; false for graphs with triangles; random tests found nothing. K_{s,s} with edge x_i y_j in layer i+j has 2s-1 = m-1 layers, so the bound is sharp.",
+   "why": "Small combinatorial statement, and the r = 3 disproof shows that the general principle fails. Proof idea: for an edge vw in a layer, N(v) and N(w) are disjoint and deg(v) is at least the number of layers of v, so the union interval of v and w has length <= deg(v)+deg(w)-1; cover the layers by such intervals and induct. Otherwise search: exact dynamic programming for m <= 9 and, beyond, blow-ups of triangle-free graphs with shifted layers b_XY + i + j and unequal class sizes, the pattern of the r = 3 example.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. I opened the OMA disproof: its counterexample has r = 3 only. Web search returned only the source paper for the r = 2 case.",
+   "tractability": 5,
+   "interest": 6,
+   "lean_difficulty": 3,
+   "url": "https://arxiv.org/abs/2611.08071"
+  },
+  {
+   "source_id": "2612.13484",
+   "label": "Section 6, item (2) (conjecture gap(L_n) = n)",
+   "title": "Mixing Time of a Random Transpositions Chain on Dyck Paths",
+   "statement": "Let D_n be the set of words with n letters U and n letters D in which every prefix has at least as many U as D. Two distinct words of D_n are adjacent if one arises from the other by interchanging a U and a D at some pair of positions. Let (L_n f)(x) = sum_{y adjacent to x} (f(x) - f(y)) be the graph Laplacian and gap(L_n) its smallest nonzero eigenvalue. Conjecture: gap(L_n) = n for all n >= 2.",
+   "known": "(n+6)/3 <= gap(L_n) <= n for n >= 3, with an explicit eigenfunction for n; gap(L_2) = 2. Numerical support, including an equivalent reduced inequality gap(N_{0,m}) >= m+1 tested for m <= 18.",
+   "why": "Exact spectral gap of a natural chain on a Catalan object, left open after answering a question of Cohen, Tetali and Yeliussizov. The paper reduces it to one operator inequality Q_{0,m} >= ((m+1)/4)(I - projection to constants). First attack: compute the bottom eigenvectors for n <= 9, guess a recursion that conditions on the last letter or on the returns to zero, and prove the bound by induction in the style of Caputo-Liggett-Richthammer; or find a sum-of-squares certificate that is uniform in n.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. No file in OMA or trureturing; web search found only the source paper and older weaker bounds. A tracker notes that Lean code of the authors exists for the paper; its statement of Theorem 1.2 leaves equality open.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 5,
+   "url": "https://arxiv.org/abs/2612.13484"
+  },
+  {
+   "source_id": "2610.40694",
+   "label": "Conjecture 1.20",
+   "title": "Barely lonely runners: four to seven speeds and short odd relations",
+   "statement": "For distinct positive integers v_1,...,v_n let ML(v) = max over real t of min_i ||v_i t||, where ||x|| is the distance to the nearest integer. Conjecture: let n >= 4. Every set of n positive integers with ML < 1/n contains three distinct elements a, b, c with a + b = c. Equivalently, a set of n >= 4 positive integers in which no element is the sum of two others has ML >= 1/n.",
+   "known": "Proved for n = 4, 5, 6, 7 through full classifications; checked for n = 8 with speeds up to 256. A proposer in OMA reports exhaustive checks for (n, max speed) = (9,40), (10,36), (11,34), (12,32). For n >= 11, ML <= 1/n forces a relation between two disjoint subsets with an odd total number of terms.",
+   "why": "A structural strengthening of the Lonely Runner bound 1/(n+1) for sum-free speed sets. Beyond n = 8 only very small speeds were searched. First attack: targeted search for n = 9..16 among sum-free modifications of tight instances ({1,...,n} with elements replaced by multiples, Goddyn-Wong type), where ML just below 1/n is likely; odd numbers and sets close to {k+1,...,2k+1} are natural sum-free starts.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. OMA has the proposal and statement barely-lonely-runners-sum-triple and no proof file; Formal Conjectures lists the paper. Web search found no solution.",
+   "tractability": 2,
+   "interest": 7,
+   "lean_difficulty": 4,
+   "url": "https://arxiv.org/abs/2610.40694"
+  },
+  {
+   "source_id": "2611.41641",
+   "label": "Conjecture 1",
+   "title": "Maximum total distance under radius and diameter constraints: algorithms, asymptotics, and structure",
+   "statement": "The total distance W(G) of a connected graph is the sum of d(u,v) over unordered pairs of vertices. A clique-rooted tree is a graph obtained from a forest of rooted trees by adding all edges between the roots. Conjecture: for n sufficiently large in terms of d, the maximum total distance among all graphs of order n and diameter d is attained by a tree if d is even and by a clique-rooted tree if d is odd.",
+   "known": "Problem of Plesník (1984); asymptotics known (Cambie). The authors give algorithms for the best tree and the best clique-rooted tree of given order and diameter, solve the radius version, and treat small orders. Smaller exceptions exist, for example near n = 2d+1.",
+   "why": "It generalises conjectures of Sun et al. and would settle Plesník's problem for large order. First attack: d = 3 and d = 5 by a stability argument around the asymptotic extremal structure (all but o(n) vertices are end vertices of long branches), then the general case; in parallel compare the authors' optimal clique-rooted trees with graphs whose core is a clique with a few edges removed, or a small non-complete core, for n in the hundreds, to look for a persistent counterexample for odd d.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. No tracker entry and no file in OMA or trureturing; the GitHub issue search gave no answer (rate limit). Web search found the source paper and work on the DeLaViña-Waller conjecture and on trees of given diameter, no solution.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 7,
+   "url": "https://arxiv.org/abs/2611.41641"
+  },
+  {
+   "source_id": "2611.12829",
+   "label": "Conjecture 10.6 (Overlap one)",
+   "title": "Permutations, Pattern Covers, Posets and Positivity, Part II: Regular Pattern Packings and Moment Sequences",
+   "statement": "Let K >= 2 and let π be a permutation of {1,...,K}. For j >= 1 let N(j) be the number of permutations σ of {1,...,j(K-1)+1} such that for every t = 0,...,j-1 the word σ(t(K-1)+1) ... σ(t(K-1)+K) is order isomorphic to π. Conjecture: (N(r+1))_{r>=0} is a Stieltjes moment sequence, i.e. there is a positive measure on [0,∞) whose r-th moment is N(r+1) for every r >= 0.",
+   "known": "Proved in the paper when the first and last letters of π differ by 1 or 2. Authors report extensive numerical checks. My own exact computation for this scouting run: the Hankel determinants of the sequence and of its shift are positive for the first 19 terms, for all K <= 12 and all pairs of first and last letter (up to symmetry; the pair 1, K is the trivial constant sequence).",
+   "why": "The count depends only on K and on the first and last letters a < b, and equals (j(K-1)+1)! times an iterated Volterra integral with kernel (up to factorial constants) x^{a-1}(y-x)^{b-a-1}(1-y)^{K-b}. First attack: write the iterated integral as a product or mixture of Beta-type moments by a change of variables that extends the proofs for b-a = 1, 2, or prove total nonnegativity of a production matrix. A counterexample by small search is unlikely after the check above.",
+   "status_check": "Lookup: GitHub search was partly rate-limited; Zenodo, Palomar registry and Semantic Scholar were blocked, so not searched. File list of the Open Math Agents (OMA) repository of 2026-12-25 and of trureturing checked. trureturing has an open issue titled as a research unit on Conjecture 10.6 (title seen only, body not opened); no result file in its repository and none in OMA. Web search found no solution.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 7,
+   "url": "https://arxiv.org/abs/2611.12829"
+  }
+ ],
+ "read": "Read all 40 abstracts and the extracted statements (paper.py --statements) of all 40 papers (the list for the survey 2611.12104 was cut by the tool and I did not read the rest); opened the text of 14 of them around the promising statements (no complete paper read), plus the problem section of 2608.09895. Dropped because the OMA repository has proof files: 2612.08962 Conjectures 5.5 and 5.6 (well-ve-covered graphs of girth 8 and 7; I opened both files) and the general form of 2611.08071 Conjecture 7.1 (disproved for r = 3; file opened). Also dropped because a proof file with the paper's number exists there, content not opened: 2611.20784, 2610.09474, 2611.29782, 2611.19371, 2611.02191. Zenodo, Palomar and Semantic Scholar were blocked; GitHub issue search was mostly rate-limited."
+}
