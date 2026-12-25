@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2412.19593v1, Remark 2.1 (stated belief): there are infinitely many n such that B_n(q) = sum over w in W(A_n)=S_{n+1} of q^{L(w)} is not unimodal, where L(w) = #{i<j : j-i odd, w(i)>w(j)}.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.88,
+ "complete_argument": true,
+ "summary": "Theorem: P_m (= B_{m-1}) is unimodal for every sufficiently large m, so only finitely many B_n fail and the stated belief is false. The threshold is not computed (it would be astronomically large), so it is NOT proved that n=3 and n=11 are the only failures; exact computation gives only these two for n<=29 (m<=30), including the case n=19 the paper calls out of reach. Correction to the brief: exchanging the entries at positions i,i+2 changes L by 0 or 2, not 1, so the suggested switch bound fails near t=pi. Idea: given the values at one parity class of positions (inside blocks of consecutive values), L is a constant plus a sum of independent integer variables f_p(x_p), each a +-1 walk, to which a local limit theorem with tilting applies. By symmetry it suffices to show a_k<=a_{k+1} for k<=(N-1)/2, N=floor(m^2/4). (A) k<=Cm: permute values inside blocks of bounded size B; every such class has at least as many elements at level k+1 as at level k (adjacent-value switches near the minimum, tilted local limit theorem otherwise). (B) Cm<=k<=N/2-m^{1.55}: value blocks of size eps*k/m; each fibre with enough balanced blocks whose conditional mean is above k by order sqrt(m)*b, with tilt at most 1/b, is increasing at k by a relative amount of order at least m^{-3/2}; all other fibres carry an at most exp(-m^{0.09}) fraction of {L<=k}, by two-sided bounds on the growth of #{L<=x} (a deletion/re-appending injection, a reinsertion injection, and an entropy argument with Han's inequality); induction on k gives P(L=k)>=P(L<=k)/m^2. (C) centre: linear projection plus bilinear remainder gives E e^{zL} up to a factor 1+O(m^{-0.2}) and a contour integral gives a_{k+1}>a_k. The deterministic lemmas were tested numerically. The proof was checked only by its author, is not refereed, and is not formalized: the Lean draft has the statement and the reduction, with eventual unimodality left as sorry.",
+ "lean_status": "draft",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2412_19593_Remark_2_1_stated_belief_infinitely_many_failures/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2412_19593_Remark_2_1_stated_belief_infinitely_many_failures/writeup.md",
+ "next_step": "Independent line-by-line review, above all of Section 7 (order of constants, steps (i)-(iv)) and Lemmas 2-4. Then formalize eventually_unimodal; this is long (local limit theorem, Han's inequality, McDiarmid). An explicit threshold would be needed to show that n=3 and n=11 are the only failures.",
+ "references": [
+  "N. Chapelier-Laget, J. Fromentin, A counterexample to a Brenti-Carnevale conjecture, arXiv:2412.19593v1 (read)",
+  "F. Brenti, A. Carnevale, Odd length: odd diagrams and descent classes, arXiv:1707.00987 (search extracts only)",
+  "V. V. Petrov, Sums of Independent Random Variables, Ch. V (standard estimates, quoted from memory)",
+  "Prior-art gaps: GitHub search partly rate-limited; Zenodo, Palomar registry and Semantic Scholar not reachable; the-omega-institute/trureturing issue 29508 names this paper but its title concerns Conjecture 4.1, and its text could not be opened"
+ ]
+}

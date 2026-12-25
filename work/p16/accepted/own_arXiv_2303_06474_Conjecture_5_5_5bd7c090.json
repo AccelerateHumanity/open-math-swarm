@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2303_06474_Conjecture_5_5_5bd7c090",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2303.06474, Conjecture 5.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2303_06474_Conjecture_5_5_5bd7c090 (6.7s)\nwarning: Swarm/Cown_arXiv_2303_06474_Conjecture_5_5_5bd7c090.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2303_06474_Conjecture_5_5_5bd7c090:irArts\nwarning: Swarm/Cown_arXiv_2303_06474_Conjecture_5_5_5bd7c090.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (A : Finset Nat),\\n  Swarm.IsMinGenNumSgp A →\\n    instLENat.le 2 A.card →\\n      Iff (Swarm.UnivFree A)\\n        (Exists fun B =>\\n          Exists fun C =>\\n            And B.Nonempty\\n              (And C.Nonempty\\n                (And (Disjoint B C)\\n                  (And (Eq (Finset.instMax.max B C) A)\\n                    (And (Eq ((B.gcd id).lcm (C.gcd id)) (A.lcm id))\\n                      (And (Swarm.IsUnivFreeNumSgp (Finset.image (fun x => instHDiv.hDiv x (B.gcd id)) B))\\n                        (Swarm.IsUnivFreeNumSgp (Finset.image (fun x => instHDiv.hDiv x (C.gcd id)) C))))))))\",\"Swarm.IsMinGenNumSgp : Finset Nat → Prop := fun A =>\\n  And (Not (SetLike.instMembership.mem A 0))\\n    (And (Eq (A.gcd id) 1)\\n      (∀ (a : Nat),\\n        SetLike.instMembership.mem A a →\\n          Not (SetLike.instMembership.mem (AddSubmonoid.closure (Finset.instSetLike.coe (A.erase a))) a)))\",\"Swarm.UnivFree : Finset Nat → Prop := fun A => ∀ (l : List Nat), l.Nodup → Eq l.toFinset A → Swarm.FreeFor l\",\"Swarm.FreeFor : List Nat → Prop := fun l =>\\n  ∀ (a : Nat) (t : List Nat),\\n    (List.cons a t).IsSuffix l →\\n      Ne t List.nil →\\n        SetLike.instMembership.mem (AddSubmonoid.closure { Mem := fun x => List.instMembership.mem t x })\\n          (a.lcm (t.toFinset.gcd id))\",\"Swarm.IsUnivFreeNumSgp : Finset Nat → Prop := fun X => And (Swarm.IsMinGenNumSgp X) (Swarm.UnivFree X)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (A : Finset Nat),\n  Swarm.IsMinGenNumSgp A →\n    instLENat.le 2 A.card →\n      Iff (Swarm.UnivFree A)\n        (Exists fun B =>\n          Exists fun C =>\n            And B.Nonempty\n              (And C.Nonempty\n                (And (Disjoint B C)\n                  (And (Eq (Finset.instMax.max B C) A)\n                    (And (Eq ((B.gcd id).lcm (C.gcd id)) (A.lcm id))\n                      (And (Swarm.IsUnivFreeNumSgp (Finset.image (fun x => instHDiv.hDiv x (B.gcd id)) B))\n                        (Swarm.IsUnivFreeNumSgp (Finset.image (fun x => instHDiv.hDiv x (C.gcd id)) C))))))))",
+   "Swarm.IsMinGenNumSgp : Finset Nat → Prop := fun A =>\n  And (Not (SetLike.instMembership.mem A 0))\n    (And (Eq (A.gcd id) 1)\n      (∀ (a : Nat),\n        SetLike.instMembership.mem A a →\n          Not (SetLike.instMembership.mem (AddSubmonoid.closure (Finset.instSetLike.coe (A.erase a))) a)))",
+   "Swarm.UnivFree : Finset Nat → Prop := fun A => ∀ (l : List Nat), l.Nodup → Eq l.toFinset A → Swarm.FreeFor l",
+   "Swarm.FreeFor : List Nat → Prop := fun l =>\n  ∀ (a : Nat) (t : List Nat),\n    (List.cons a t).IsSuffix l →\n      Ne t List.nil →\n        SetLike.instMembership.mem (AddSubmonoid.closure { Mem := fun x => List.instMembership.mem t x })\n          (a.lcm (t.toFinset.gcd id))",
+   "Swarm.IsUnivFreeNumSgp : Finset Nat → Prop := fun X => And (Swarm.IsMinGenNumSgp X) (Swarm.UnivFree X)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

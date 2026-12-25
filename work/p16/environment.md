@@ -10,3 +10,4 @@
 - Workflow tool: available. Push to `cloud/p16`: works.
 - Agents at once: 8, the limit set in `cloud/papers.js` for a 4-CPU machine. Computations are capped at three at once
   by `cloud/run.py`, Lean checks at two by `cloud/leancheck.py`.
+- The session was stopped early on request, at about 09:15 UTC; see the report for what stayed open.
