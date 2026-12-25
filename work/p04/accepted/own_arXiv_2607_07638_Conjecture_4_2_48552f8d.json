@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2607_07638_Conjecture_4_2_48552f8d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2607.07638, Conjecture 4.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2607_07638_Conjecture_4_2_48552f8d (20s)\nwarning: Swarm/Cown_arXiv_2607_07638_Conjecture_4_2_48552f8d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2607_07638_Conjecture_4_2_48552f8d:irArts\nwarning: Swarm/Cown_arXiv_2607_07638_Conjecture_4_2_48552f8d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (And (StrictMono fun n => instHDiv.hDiv (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (Swarm.SunS 3 3 n).cast)\\n    (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (Swarm.SunS 3 3 n).cast)\\n      Filter.atTop (nhds 27)))\\n  (And\\n    (StrictAntiOn\\n      (fun n =>\\n        instHDiv.hDiv\\n          (instHPow.hPow (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)))\\n          (instHPow.hPow (Swarm.SunS 3 3 n).cast (instHDiv.hDiv 1 n.cast)))\\n      (Set.Ici 1))\\n    (Filter.Tendsto\\n      (fun n =>\\n        instHDiv.hDiv\\n          (instHPow.hPow (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)))\\n          (instHPow.hPow (Swarm.SunS 3 3 n).cast (instHDiv.hDiv 1 n.cast)))\\n      Filter.atTop (nhds 1)))\",\"Swarm.SunS : Nat → Nat → Nat → Nat := fun l m n => (Finset.Nat.antidiagonalTuple l n).sum fun k => instHPow.hPow (Nat.multinomial Finset.univ k) m\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (And (StrictMono fun n => instHDiv.hDiv (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (Swarm.SunS 3 3 n).cast)\n    (Filter.Tendsto (fun n => instHDiv.hDiv (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (Swarm.SunS 3 3 n).cast)\n      Filter.atTop (nhds 27)))\n  (And\n    (StrictAntiOn\n      (fun n =>\n        instHDiv.hDiv\n          (instHPow.hPow (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)))\n          (instHPow.hPow (Swarm.SunS 3 3 n).cast (instHDiv.hDiv 1 n.cast)))\n      (Set.Ici 1))\n    (Filter.Tendsto\n      (fun n =>\n        instHDiv.hDiv\n          (instHPow.hPow (Swarm.SunS 3 3 (instHAdd.hAdd n 1)).cast (instHDiv.hDiv 1 (instHAdd.hAdd n.cast 1)))\n          (instHPow.hPow (Swarm.SunS 3 3 n).cast (instHDiv.hDiv 1 n.cast)))\n      Filter.atTop (nhds 1)))",
+   "Swarm.SunS : Nat → Nat → Nat → Nat := fun l m n => (Finset.Nat.antidiagonalTuple l n).sum fun k => instHPow.hPow (Nat.multinomial Finset.univ k) m",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 26 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

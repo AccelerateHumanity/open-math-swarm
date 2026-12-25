@@ -1,0 +1,19 @@
+{
+ "statement": "Every finite simple graph G satisfies DOM(L(G)) >= delta(G), where DOM is the maximum number of parts of a partition of the vertices into dominating sets, L(G) the line graph and delta(G) the minimum degree (arXiv:2606.02030, Problem 4).",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True. Let d=delta(G)>=2, I a maximal independent set, G'=G-I, e(v)>=1 the number of neighbours in I of a vertex v outside I. Splitting vertices into pieces of degree at most d-1 and applying Vizing's theorem gives a d-colouring of E(G') in which v sees at least min(deg_G'(v),d-1) >= d-e(v) colours. The e(v) edges from v to I then receive the at most e(v) colours missing at v; they do not interfere, as each such edge has one end outside I. So every vertex outside I sees all d colours, and every edge has an end outside I. Formalized in Lean including Vizing's theorem.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2606_02030_Problem_4_3b82ad16",
+ "lean_path": "work/p04/2606_02030_Problem_4_not_a_catalogue_entry_of_this_batch_the_batch_entry_2606_02/solution.lean",
+ "writeup_path": "work/p04/2606_02030_Problem_4_not_a_catalogue_entry_of_this_batch_the_batch_entry_2606_02/writeup.md",
+ "references": [
+  "arXiv:2606.02030, Section 8.4, Problem 4",
+  "B. Zelinka, Edge-domatic number of a graph, Czechoslovak Math. J. 33 (1983) (cited through the source)",
+  "R. P. Gupta, thesis, 1967 (cited through the source)",
+  "Vizing's theorem (1964)"
+ ],
+ "next_step": "Repeat the GitHub, Zenodo and Palomar prior-art search from a machine that can reach them before publication."
+}

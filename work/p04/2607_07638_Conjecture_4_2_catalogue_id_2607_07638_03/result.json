@@ -1,0 +1,17 @@
+{
+ "statement": "Let a(n)=S_3^{(3)}(n)=sum_{k1+k2+k3=n, ki>=0} (n!/(k1!k2!k3!))^3. Then (a(n+1)/a(n))_{n>=0} is strictly increasing to the limit 27, and (a(n+1)^{1/(n+1)}/a(n)^{1/n})_{n>=1} is strictly decreasing to the limit 1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true as stated. (1) a(n)=sum_k C(n,k)^3 f(k) with f the Franel numbers; explicit telescoping certificates (in the writeup) prove the order-3 recurrence P a(n)=A a(n-1)-B a(n-2)+C a(n-3) given in the brief. (2) Two-step induction from the recurrence gives, for n>=6, l(n)/n^4 < a(n)/a(n-1) < (l(n)+15)/n^4 with l(x)=27x^4-54x^3+48x^2-18x; each inequality reduces to a polynomial with nonnegative coefficients after n=y+8. (3) With r(n)=a(n+1)/a(n), the bounds plus direct checks for n<5 give r strictly increasing, r->27, and r(n)r(n+2)<r(n+1)^2 for all n>=0. (4) D(n)=n(n+1)(log r(n+1)-log r(n))+2 log a(n)-2n log r(n) satisfies D(0)=0 and D(n+1)-D(n)=(n+1)(n+2)*(second difference of log r)<0, so D(n)<0 for n>=1. This is n(n+1)(n+2) times the second difference of log a(n)/n, so the root ratio is strictly decreasing; its limit 1 follows by Cesaro means. Fully formalized; checker printed PASS with standard axioms only. Novelty is not certain: Zenodo, the Palomar registry, the citation index and OEIS could not be opened, GitHub repository-name search was rate-limited, and one GitHub issue naming the paper (lefttosolve2/open-math-agents #276138, title about OEIS A228289) was seen by title only.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2607_07638_Conjecture_4_2_48552f8d",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p04/2607_07638_Conjecture_4_2_catalogue_id_2607_07638_03/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p04/2607_07638_Conjecture_4_2_catalogue_id_2607_07638_03/writeup.md",
+ "next_step": "Before publication, open the unread GitHub issue 276138 and repeat the prior-art search on the sources that were blocked or rate-limited.",
+ "references": [
+  "Z.-W. Sun, A new kind of numbers and related congruences, arXiv:2607.07638v3, Conjecture 4.2",
+  "OEIS A141057 (not opened)"
+ ]
+}
