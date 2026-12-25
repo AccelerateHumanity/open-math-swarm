@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.12036",
+   "label": "Conjecture 4.1",
+   "title": "Constructing pathological symmetric abstract rigidity matroids",
+   "url": "https://arxiv.org/abs/2610.12036",
+   "statement": "Definitions. An abstract d-rigidity matroid on K_n (n>=d+2) is a matroid on the edge set of K_n of rank dn-C(d+1,2) in which every copy of K_{d+2} is a circuit. It is symmetric if independence is invariant under permutations of [n]. An abstract d-rigidity matroid family is a sequence (M_n) of symmetric abstract d-rigidity matroids, M_n on K_n, such that the restriction of M_n to any copy of K_{n-1} is isomorphic to M_{n-1}. Conjecture 4.1: For each d >= 2, there are infinitely many positive integers n for which there exists a symmetric abstract d-dimensional rigidity matroid on K_n that is not contained in any abstract d-rigidity matroid family (i.e. is not the member M_n of such a family).",
+   "known": "d=2 proved for every n>=13 (Corollary 1.4), using Tyomkyn's theorem (arXiv 2602.11892): an abstract 2-rigidity matroid family in which K_{3,3} is independent is the generic family R_2. For all d>=2 and n>=d+11 the paper constructs symmetric matroids M_G(R_{d,n}) by turning the copies of one suitable basis G of the generic matroid R_{d,n} into circuits; the graphs for higher d come from coning.",
+   "why": "There seems to be a short reduction to d=2 that the authors do not mention (my own sketch, not checked in detail). Let G be a good graph for d=2 and G' its (d-2)-fold cone; M_{G'}(R_{d,n}) agrees with R_d on n-1 vertices. If it lay in a family K, contract in each K_N all edges meeting d-2 fixed vertices. Rank count, 0-extensions and the K_{d+2} circuits suggest that the contractions form an abstract 2-rigidity matroid family. The cone of K_{3,3} is independent in K (few vertices, so it agrees with R_d), hence K_{3,3} is independent in the contraction, which is then R_2 by Tyomkyn; but G is dependent there, a contradiction. First steps: check that contraction gives a family, and use Lemma 3.5 of the paper (the cone of an acceptable graph without a vertex of degree n-2 is acceptable).",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. No GitHub hit for 2610.12036 or for the conjecture; the web search found only the paper itself and Tyomkyn's papers.",
+   "tractability": 8,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.11409",
+   "label": "Conjecture 1.1 (English, Gordon, Graber, Methuku, Sullivan, Conjecture 6.3), family case",
+   "title": "A linear upper bound for Berge saturation numbers",
+   "url": "https://arxiv.org/abs/2610.11409",
+   "statement": "A hypergraph H is a Berge-F, for a graph F, if there is a bijection psi: E(F) -> E(H) with V(F) contained in V(H) and e a subset of psi(e) for all e in E(F). For a family F of graphs a k-uniform hypergraph is Berge-F-saturated if it contains no Berge-F for any F in the family, but adding any missing k-edge creates a Berge-F for some F in the family; sat_k(n, Berge-F) is the least number of edges of such a hypergraph on n vertices. Conjecture 1.1: For every fixed integer k >= 2 and every fixed finite nonempty family F of graphs, each having at least one edge, sat_k(n, Berge-F) = O_{F,k}(n). Open part: k >= 3 and families with at least two graphs.",
+   "known": "The single-graph case is proved for every k in this paper (earlier for 3<=k<=5 by English, Gerbner, Methuku, Tait). Pikhurko's theorem gives O(n^{k-1}) for every finite family. k=2 is ordinary graph saturation, where linear bounds go back to Kaszonyi and Tuza.",
+   "why": "The single-graph proof builds a sparse Berge-F-free hypergraph H0 all of whose Berge-F-free extensions have O(n) edges. For a family it is enough that H0 avoids every member while one member already forces linearly many edges. First attack: choose the member by a lexicographic minimum of the parameters used in the proof (vertex cover number, then the degree parameter) and check that the construction avoids all other members. The case split between star and matching type is where this could fail; that is also the place to look for a counterexample.",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. GitHub searches on Berge saturation and on 2610.11409 gave nothing relevant. Web extracts give only the single-graph theorem; no paper on families was found.",
+   "tractability": 5,
+   "interest": 7,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.12036",
+   "label": "Conjecture 4.3",
+   "title": "Constructing pathological symmetric abstract rigidity matroids",
+   "url": "https://arxiv.org/abs/2610.12036",
+   "statement": "Definitions. An abstract d-rigidity matroid on K_n (n>=d+2) is a matroid on the edge set of K_n of rank dn-C(d+1,2) in which every copy of K_{d+2} is a circuit. It is symmetric if independence is invariant under permutations of [n]. R_{2,n} is the generic 2-dimensional rigidity matroid: E is independent iff every nonempty subset F of E satisfies |F| <= 2|V(F)|-3. For a connected graph G=([n],E) let M_G(R_{2,n}) be the set system on the edges of K_n whose circuits are the circuits of R_{2,n} that contain no copy of E, together with all copies of E. Conjecture 4.3: Let G=([n],E) be a graph where M_G(R_{2,n}) is an abstract 2-rigidity matroid. If G is not isomorphic to K_{3,3}, then M_G(R_{2,n}) is not linearly realisable over any field of characteristic 0.",
+   "known": "Proved for the triangular prism, n=6 (Proposition 4.2). Tyomkyn (arXiv 2609.16747) shows that every linearly representable abstract 2-rigidity matroid is the row matroid of the rigidity matrix R(p) for some, possibly special, points p in the plane. No good graph has 7 vertices; infinitely many exist (all n>=13).",
+   "why": "By Tyomkyn's theorem the question is about n points in the plane for which all n! placements of G are infinitesimally flexible while every other Laman-type basis stays rigid. Every placement of G then has an everywhere nonzero stress and a unique motion. First attack: compare placements that differ by one transposition to get strong algebraic conditions on the points, and settle n=8,9,10 by Groebner bases to see the pattern; for K_{3,3} the condition is that all points lie on a conic.",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. No GitHub hit for 2610.12036; the web search found no later paper on it.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.08362",
+   "label": "Conjecture 5.2",
+   "title": "Optimal Bounds on Spanning Tree Embeddings",
+   "url": "https://arxiv.org/abs/2610.08362",
+   "statement": "inj(T,G) is the number of injective maps V(T) -> V(G) that preserve adjacency. Conjecture 5.2: There exists an absolute constant C > 0, such that for any d >= 2 and any n-vertex tree T and any n-vertex graph G with maximum degree at most d, we have inj(T,G) <= (d/e)^n exp(C n (log d)/d).",
+   "known": "The paper proves the bound with error exp(O(n (log^2 d / d)^{1/3})) for large d, by Bregman's inequality and entropy. The complete (d-1)-ary tree shows that an error of about this size is needed. By the paper's Lemma 3.1 the conjecture holds for trees with O(n/d) leaves.",
+   "why": "Only the error term is missing. The present loss comes from a random marking with rate theta=1/q. First attack: treat leaves and internal vertices separately, since the leaves are counted by a permanent with row sums at most d (Bregman gives exactly the error log d / d), and bound the internal part by an entropy argument that charges its loss to the reduced leaf degrees. Test caterpillars with s leaves per spine vertex for a possible counterexample; my rough count gives no contradiction.",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. No GitHub hit for 2610.08362; the web search found only the paper with the o_d(1) error and an earlier related paper, arXiv 2603.17630.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.10292",
+   "label": "Jackson-Ordaz conjecture (Hamiltonian version)",
+   "title": "A near-linear Chvatal-Erdos condition for Hamilton cycles in digraphs",
+   "url": "https://arxiv.org/abs/2610.10292",
+   "statement": "Digraphs are finite, without loops or parallel arcs (opposite arcs are allowed). alpha_2(D) is the largest size of a vertex set containing no directed 2-cycle; kappa(D) is the largest k such that |V(D)|>=k+1 and D-S is strongly connected for every vertex set S with |S|<k. Conjecture (Jackson and Ordaz): every digraph D with kappa(D) >= alpha_2(D)+1 has a Hamilton cycle. In particular f_2(a) <= a+1, where f_2(a) is the least k such that every k-strongly connected digraph with alpha_2 <= a is Hamiltonian.",
+   "known": "f_2(a)=O(a (log a)^4/(log log a)^2) (this paper), after 2a^3+2 (Ai, Shi) and 2^a (a+2)! (Jackson); f_2(a) >= a for a>=2. The companion conjecture, that the same condition forces cycles of all lengths, is disproved in this paper.",
+   "why": "First unexplored range: a=2, that is 3-strong digraphs in which every three vertices contain a 2-cycle, on up to about 12 vertices. A counterexample search by SAT or by local search is possible, since the graph of non-2-cycles is triangle-free. The failure of the pancyclicity version shows that the condition is weaker than it looks. I ran no search myself; a proof of the full statement is out of reach within a day.",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. GitHub had nothing relevant. Web extracts of 2606.08401 and 2610.10292 call the Hamiltonian version open, and no counterexample was found.",
+   "tractability": 2,
+   "interest": 8,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.16446",
+   "label": "Conjecture 13",
+   "title": "The rich-neighbor chromatic index is linear in the maximum degree",
+   "url": "https://arxiv.org/abs/2610.16446",
+   "statement": "In a proper edge-coloring of a graph G an edge e is rich if all edges adjacent to e have mutually distinct colors. The coloring is a rich-neighbor coloring if every non-isolated edge is adjacent to at least one rich edge; chi'_rn(G) is the least number of colors. A connected graph is exceptional if it is one of C_4, C_7, K_4, K_{2,2,2}, K_6. Conjecture 13: Every connected graph G with maximum degree Delta >= 2 which is not exceptional satisfies chi'_rn(G) <= 2 Delta - 1.",
+   "known": "Delta=2 is proved. Bounds 6 Delta-8 in general and 5 Delta-8 for Delta-regular graphs (Delta>=3). Delta=3 is the conjecture of Petrusevski and Skrekovski for simple graphs, known only for some classes (claw-free, outerplanar 2-connected, 3-vertices inducing a matching).",
+   "why": "Only a counterexample looks possible within a day. My quick test: random labelled graphs with maximum degree 4, 5, 6 on up to 10 vertices, regular or with at most two edges removed; it found colorings with 2 Delta-1 colors in all cases except K_{2,2,2} and K_6. This was random sampling, not an exhaustive search. Next range: exhaustive regular graphs up to 11 or 12 vertices, multipartite and circulant graphs with larger Delta, and dense graphs where the rich edges must cover almost all vertices.",
+   "status_check": "Our prior.py lookup (GitHub part rate-limited at first; repeated by hand with gh search for issues and pull requests) and one or two web searches. Zenodo, Palomar registry, Semantic Scholar were blocked, so not searched. arXiv 2611.24297 (November 2026, statement list read) says that the subcubic case remains open. A closed problem proposal on the subcubic case in open-math-agents (pull request 167120) appeared in the search by title; I did not open it. No proof or counterexample found.",
+   "tractability": 2,
+   "interest": 6,
+   "lean_difficulty": 4
+  }
+ ],
+ "read": "Batch of 40: all 40 abstracts read, and the extracted conjectures and open-problem sentences of all 40 papers; relevant sections of about 10 papers opened. Dropped as already settled: 2610.14241 Conjectures 3 and 9 (repository anaxia-research/odd-antihole claims a proof), 2610.15132 Conjecture 4 (repository allred-mudrock-lean4 claims a Lean proof), weighted bisection conjecture of 2610.15024 (arXiv 2611.22760, seen as search extract). I read the READMEs of the two repositories, not the proofs."
+}

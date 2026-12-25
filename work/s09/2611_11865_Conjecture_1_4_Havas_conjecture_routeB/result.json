@@ -1,0 +1,14 @@
+{
+ "statement": "For each prime p>3, let G_p be the largest quotient of <a,b,c,d | [b,a]=[d,c]> of exponent p and nilpotency class at most 2p-1. Then M(G_p) = C_{p^2} x C_p^{a_p} for some a_p>=0 (equivalently exp M(G_p) > p).",
+ "verdict": "no_progress",
+ "confidence": 0.9,
+ "complete_argument": false,
+ "lean_status": "none",
+ "summary": "No proof was found and no prime p>=7 was settled. Checked reductions: (R1) W = <b^a + c^d>, so M(G_p)^p = <m^p> with m=[b,a][c,d]; the conjecture holds iff m^p != 1 in F/[R,F]. (R2) m is central, so m^p = [b,a]^p [d,c]^{-p} = Z_p(a,b) - Z_p(c,d) in gamma_{2p}, where Z_p is the universal (p,p)-multiweight expression from Lemma 7.9. (R3) The conjecture holds iff some 4-generator group H exists with p-th powers central, [b,a][c,d] central, class <= 2p and m^p != 1. New observation: by Theorem 1.3(1), no such witness can have a 3-generated quotient H/C. So generator specialisations cannot detect m^p. The known arguments give only upper bounds; a lower bound needs explicit weight-2p computation, which was not feasible here (no GAP or Magma).",
+ "writeup_path": "/home/user/open-math-swarm/work/s09/2611_11865_Conjecture_1_4_Havas_conjecture_routeB/writeup.md",
+ "next_step": "Compute Z_7 in the 2-generator class-14 group with 7th powers central, then search for a small witness H using the Z^3-grading components (7-t,7-t,t,t).",
+ "references": [
+  "arXiv:2611.11865",
+  "arXiv:2008.06848"
+ ]
+}
