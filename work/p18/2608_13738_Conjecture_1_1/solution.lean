@@ -161,10 +161,14 @@ lemma phi_lt {x a b c e : Plane} (h : ‖a + b + c - (2 : ℝ) • x - e‖ < �
   have h2 : phi x a b e - phi x a b c = ⟪a + b - (2 : ℝ) • x, e - c⟫ := by
     have e1 : a + b - (2 : ℝ) • x = (a - x) + (b - x) := by module
     have e2 : e - c = (e - x) - (c - x) := by abel
-    rw [e1, e2, inner_add_left, inner_sub_right, inner_sub_right]
-    simp only [phi]
-    rw [real_inner_comm (a - x) (e - x), real_inner_comm (a - x) (c - x)]
-    ring
+    have gen : ∀ p q r s : Plane, (⟪p, q⟫ + ⟪q, s⟫ + ⟪s, p⟫) - (⟪p, q⟫ + ⟪q, r⟫ + ⟪r, p⟫)
+        = ⟪p + q, s - r⟫ := by
+      intro p q r s
+      rw [inner_add_left, inner_sub_right, inner_sub_right, real_inner_comm p s,
+        real_inner_comm p r]
+      ring
+    rw [e1, e2]
+    exact gen (a - x) (b - x) (c - x) (e - x)
   nlinarith [sq_nonneg ‖e - c‖]
 
 lemma phi_rot (x a b c : Plane) : phi x a b c = phi x b c a := by
@@ -220,7 +224,8 @@ lemma main_step {A : Set Plane} (hA : IsCompact A) {D : ℝ}
       0 ≤ u' → 0 ≤ v' → 0 ≤ w' → u' + v' + w' = 1 → u' • a' + v' • b' + w' • c' = x →
       phi x a' b' c' ≤ phi x a b c := by
     intro a' b' c' u' v' w' h1 h2 h3 h4 h5 h6 h7 h8
-    exact hmax (memK h1 h2 h3 h4 h5 h6 h7 h8)
+    have h9 := isMaxOn_iff.1 hmax _ (memK h1 h2 h3 h4 h5 h6 h7 h8)
+    exact h9
   -- no reflected point of `A` is in the hull
   have hrefl : ∀ p ∈ A, (2 : ℝ) • x - p ∉ convexHull ℝ A := by
     intro p hp hin

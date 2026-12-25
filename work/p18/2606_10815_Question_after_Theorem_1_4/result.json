@@ -1,0 +1,18 @@
+{
+ "statement": "For every n >= 2 and every non-empty compact A in R^n: d(A(n)) <= (1 - 1/n) d(A), where d(A) = sup_{x in conv A} dist(x,A) (Euclidean norm) and A(n) = (A+...+A)/n with n summands (question after Theorem 1.4 of arXiv:2606.10815).",
+ "verdict": "claimed_proof",
+ "confidence": 0.94,
+ "complete_argument": true,
+ "summary": "The bound is TRUE for all n >= 2, hence also Meyer's Conjecture 1.1 (n = 2, arXiv:2608.13738). Scale d(A)=1, K=conv A; only interior x not of the form (a+(n-1)z)/n (a in A, z in K) matter. n >= 3: let b be the boundary point nearest x, h=|x-b|<1/(n-1), in a face F orthogonal to x-b; Caratheodory gives nb = v+(n-1)y, v in A, y in F. A lemma finds m=n-1 points of A with sum within m of (my, nh): repeat a point a' near y if it is deep; else combine a' with m-1 copies of a point near y-(lateral error)/(m-1), or near the exit point of that ray from F, or use a vertex of F; worst case (m-1+m/(2m-1))^2+(nh)^2 <= m^2, true for m>=3 and for m=2, h<=0.368. For n=3, h>0.368 use the nearest point q, a point near x-h(q-x)/|q-x| and a third point; failure forces j^3+hj^2-j+2h^2+h^3<0, impossible. n = 2: take A finite, x=0, suppose all |a+a'|>1. Minimise |v|^2/2+max_a(<a,v>-|a|^2/2) over K cap -K; optimality gives y and a* in the hull of the points of A nearest y with -a*-y normal. If -a*=y, a covering lemma for triangles inscribed in a circle gives |a+a'|<=1. Otherwise y is on an edge F of K, and a sign argument along the points of A nearest to F, with a quarter-circle inequality, gives a contradiction. Constant sharp for every n. Main lemmas tested numerically; counterexample searches (n=2: 0.5; n=3: at most 0.522 < 2/3) agree. Not formalized and not independently refereed.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2606_10815_Question_after_Theorem_1_4/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2606_10815_Question_after_Theorem_1_4/writeup.md",
+ "next_step": "Independent line-by-line check of writeup.md (above all Section 4), then Lean: draft.lean has the exact statement and two proved inequalities (quarter_circle, cubic_pos); the main theorem is still sorry. No fixed-point theorem is needed. Coordinate with the agent on 2608.13738 Conjecture 1.1, which is the case n=2. Zenodo, Palomar and Semantic Scholar could not be searched.",
+ "references": [
+  "arXiv:2606.10815 (P. van Hintum)",
+  "arXiv:2608.13738 (M. Meyer)",
+  "arXiv:2611.32879 (keyword search only)",
+  "Fradelizi, Madiman, Marsiglietti, Zvavitch, EMS Surv. Math. Sci. 5 (2018) (cited through the source, not opened)"
+ ]
+}

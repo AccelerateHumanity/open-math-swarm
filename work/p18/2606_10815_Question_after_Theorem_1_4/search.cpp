@@ -1,3 +1,4 @@
+// usage: search n m margin runs iterations seed [p]   (p: start from flat "pancake" configurations; keep m small, m<=9)
 // maximise dist(x,A(n))/d(A) over m-point sets A in R^n (n=2,3) and x in K=conv A,
 // subject to x not in a/n+(1-1/n)K for all a (the only case not covered by the known argument), with margin mar*d(A).
 // d(A) is exact: max of dist(.,A) over intersections of faces of K with bisectors.
