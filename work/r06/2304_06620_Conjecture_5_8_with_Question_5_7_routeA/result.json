@@ -1,0 +1,17 @@
+{
+ "statement": "Let e >= p >= 2 and 0=C_0<...<C_p=e, 0=R_0<...<R_p=e be integers such that for all i,j either C_i+R_j mod e lies in both {C_i} and {R_j}, or C_i-R_j mod e lies in {C_i} and R_j-C_i mod e lies in {R_j}. Then for odd p: C_i=R_i and C_i+R_{p-i}=e for all i; for even p at least one of these two symmetries holds. (The brief is accurate.)",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "The conjecture for general e stays open; no counterexample was found. Paper proofs (not in Lean) of: (1) the full conjecture, odd and even p, for every prime e; (2) the odd-p part for e=q^k a prime power when q does not divide binom(p,(p-1)/2), e.g. all odd p<q; (3) the odd-p part for all e follows from the inequality (*) |D(C)| <= |C|+|Stab C| in finite cyclic groups, where D(C)={y: for all c in C, c+y in C or c-y in C}. Idea: with C,R as p-subsets of Z/e, r=0 and c=0 in the hypothesis give R u -R = C u -C = U, and U is inside D(C). If |U|<=p then C=R=-R. For e prime, prod_{c in C}(x+y-c)(x-y-c) vanishes on C x U and the Combinatorial Nullstellensatz (top part (x^2-y^2)^p) gives |U|<=p+1; |U| is odd, so odd p is done. For p even and |U|=p+1, C=U\\{-a}, R=U\\{-b}; if b is not +-a, a second-order coefficient computation for x*prod_{C cap R}(x+y-m)*prod_{C cap -R}(x-y-m) on C x R gives (2/p)*binom(p-2,p/2-1)*b=0 mod e, a contradiction. For prime powers, the same argument in Z[zeta_e] forces e_{(p-1)/2}(zeta^{-c}: c in C)=0, which is binom(p,(p-1)/2) modulo the prime above q. (*) is unproved: no violation for all C in Z/e, e<=27, in 14 small non-cyclic groups, nor in 43929 local searches with e from 20 to 200. Route B's notes say it checked Lemma 1 and the odd prime case line by line; the rest has had no second reader. GitHub searches were partly rate-limited; Zenodo, Palomar and Semantic Scholar were not searchable.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/r06/2304_06620_Conjecture_5_8_with_Question_5_7_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r06/2304_06620_Conjecture_5_8_with_Question_5_7_routeA/writeup.md",
+ "references": [
+  "arXiv:2304.06620 (Karandikar, Dutta), Electron. J. Combin. 31(4) (2024) P4.38",
+  "N. Alon, Combinatorial Nullstellensatz, Combin. Probab. Comput. 8 (1999) (cited from memory)",
+  "work/p19 on branch cloud/p19 (unreviewed notes, SAT check e<=60)",
+  "work/r06 routeB notes (odd part equivalent to Conjecture 5.10)"
+ ],
+ "next_step": "Prove (*) |D(C)| <= |C|+|Stab C| in finite cyclic groups (a Kneser-type statement); it settles odd p, and Conjecture 5.10 by route B's equivalence. Then extend the even-p equality analysis to composite e. Theorem 1 could be formalised with Mathlib's Combinatorial Nullstellensatz; draft.lean has the full statement only."
+}

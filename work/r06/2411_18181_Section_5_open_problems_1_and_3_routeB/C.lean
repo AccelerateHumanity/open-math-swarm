@@ -45,7 +45,7 @@ lemma ap_near [Finite B] {m : ℤ} (hm0 : 0 ≤ m)
   · have := hw' i j; exact ⟨by omega, by omega⟩
   · have := hw' j i; exact ⟨by omega, by omega⟩
 
-lemma ap_all (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df Language.order P)
+lemma ap_all (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df (relLang lt) P)
     [Finite B] [Finite γ]
     (hR : Df L (fun v : B ⊕ γ → ℤ => R (fun e => v (.inl e)) (fun j => v (.inr j))))
     (h1 : ¬ D0 L 1) {F : Set ℤ} (hF : F.Finite) (hT : T2 L F) {o : B → ℤ} (ho : ∀ e, o e ∈ F) :
@@ -184,7 +184,7 @@ lemma generic_eq [Finite γ] {m S : ℤ} (hm0 : 0 ≤ m)
   exact hP _ hi
 
 /-- moving one block -/
-lemma move (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df Language.order P)
+lemma move (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df (relLang lt) P)
     [Finite B] [Finite γ]
     (hR : Df L (fun v : B ⊕ γ → ℤ => R (fun e => v (.inl e)) (fun j => v (.inr j))))
     (h1 : ¬ D0 L 1) {o : B → ℤ} (ho : ∀ e, D0 L (o e)) :

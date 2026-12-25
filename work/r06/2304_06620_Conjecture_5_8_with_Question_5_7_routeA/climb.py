@@ -6,7 +6,7 @@ def val(e,c):
     s=[sh(y) for y in range(e)]
     d=sum(1 for y in range(e) if not c&~(s[y]|s[-y]))
     return d-bin(c).count('1')-s.count(c)
-while time.time()-t0<700:
+while time.time()-t0<300:
     e=random.randint(20,200); runs+=1; n=random.randint(3,e-2); kind=random.random()
     if kind<.4: c=sum(1<<i for i in random.sample(range(e),n))
     elif kind<.7:

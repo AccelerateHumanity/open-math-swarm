@@ -108,11 +108,12 @@ An element of order 2 in D(C/H) would stabilise C/H (as in Theorem 2). So there 
 As |C| = n is odd, |C|/|H| is odd as well. By (★), |D(C)|/|H| <= |C|/|H| + 1, and by parity |D(C)| <= |C| = n. So |U| <= n, and Lemma 0 applies. ∎
 
 (★) resembles Kneser's theorem. Lemma 1 is (★) for groups of prime order. Equality is common, for instance
-C = {0,1,3,4}, D(C) = {0,±1,±3} in Z/e for large e. Since this C contains no pair A+B with |A|+|B| >= |D(C)|, deducing (★) from
-Kneser's theorem through sumsets A+B ⊆ C does not work directly.
+C = {0,1,3,4}, D(C) = {0,±1,±3} in Z/e for large e.
 
 **Evidence for (★), not a proof.** `dstar.cpp` checks every C containing 0, with no violation, in Z/e for 2 <= e <= 27 and in
-Z2², Z3², Z2×Z4, Z2³, Z4², Z2²×Z4, Z2⁴, Z3×Z6, Z2×Z10, Z2×Z8, Z5², Z2×Z12, Z2²×Z6, Z3³. CLIMB_LINE
+Z2², Z3², Z2×Z4, Z2³, Z4², Z2²×Z4, Z2⁴, Z3×Z6, Z2×Z10, Z2×Z8, Z5², Z2×Z12, Z2²×Z6, Z3³. `climb.py 2` ran 43929 local searches in Z/e
+with random e from 20 to 200 (300 seconds). The largest value of |D(C)| - |C| - |H(C)| found was 0, reached 13783 times. An earlier 700-second run
+with seed 1 was stopped by a time limit before it printed its totals.
 
 ## Checks of the proofs
 `checks.py`:
@@ -125,6 +126,10 @@ An earlier SAT run of this project (branch cloud/p19, not rerun here) reports th
 ## What remains open
 Conjecture 5.8 for composite e, apart from the cases of Theorem 2. For odd p, (★) would suffice. For even p, (★) alone is not enough;
 the second half of the proof of Theorem 1 would also need a composite version.
+
+## Relation to route B
+Route B (folder ending in routeB) shows separately that the odd-p part is equivalent to Conjecture 5.10. Its notes say that it checked
+Lemma 1 and the odd case of Theorem 1 here line by line. The even case and Theorems 2 and 3 have been checked only by their author.
 
 ## Lean
 `draft.lean` contains the statement only and compiles with `sorry`. Theorems 1 to 3 are not formalised.

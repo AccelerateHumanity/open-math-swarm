@@ -1,0 +1,6 @@
+{"statement":"Conjecture 5.10 of arXiv:2605.09601v2: if L is a (finite) mutable lattice, then all vertices of the underlying undirected graph of Hasse(L) have the same degree N.",
+"verdict":"claimed_proof","confidence":0.99,"complete_argument":true,
+"summary":"True. Let a be an atom of a locally mutable L, A=[0,a'], B=[a,1], L'=mu_a(L). Below a v b there are only the atoms a,b. If a cover c of a lies below a v b and a v b' (b,b' atoms other than a), the join j of 0 and c in L' lies in A, is nonzero, and is below both a v b and a v b' in L; an atom e<=j is not a, so e=b=b'. So sending a to 0 and each atom b!=a to a cover of a below a v b is injective from neighbours of 0 to neighbours of a: deg(0)<=deg(a). Applying this to L', whose least element is a and which has 0 as an atom, gives equality. Flipping along a covering chain from 0 to x gives deg(x)=deg(0).",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2605_09601_Conjecture_5_10_8e2d0fa5",
+"lean_path":"solution.lean","writeup_path":"writeup.md","references":["arXiv:2605.09601v2"],
+"next_step":"Retry the rate-limited GitHub prior-art queries; Zenodo, Palomar and Semantic Scholar were not reachable."}

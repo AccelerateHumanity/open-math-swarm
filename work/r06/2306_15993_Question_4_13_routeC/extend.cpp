@@ -32,6 +32,7 @@ int main(int c,char**v){ // args: seedfile(orders as digits/letters, one domain 
   while(true){ int n=pool[0][0].size(); if(n>=maxn)break; set<Dom> out; auto t0=chrono::steady_clock::now(); size_t i=0,runs=0; int bestgap=1000; 
     while(chrono::duration<double>(chrono::steady_clock::now()-t0).count()<secs){extend(pool[i%pool.size()],20000,out,(n+1)*n/2+1+slack,1+g()%5);i++;runs++;}
     vector<array<int,3>> key;vector<Dom> all; map<pair<int,int>,int> h; for(auto&E:out){int f=fixedPairs(E);if(nonamp&&!f)continue;int gap=(int)E.size()-(n+1)*n/2-1;h[{gap,f}]++;key.push_back({gap-(g()%2?f*alpha/10:0),-f,(int)all.size()});all.push_back(E);}
+    if(c>9){ofstream df(string(v[9])+to_string(n+1)+".txt");for(auto&E:all){for(auto&o:E){for(int x:o)df<<(char)(x<9?'1'+x:'a'+x-9);df<<' ';}df<<"\n";}}
     sort(key.begin(),key.end()); printf("n=%d runs %zu found %zu; (gap,fixed):count",n+1,runs,all.size());int z=0;for(auto&x:h)if(z++<14)printf(" (%d,%d):%d",x.first.first,x.first.second,x.second);puts("");
     if(all.empty())break; pool.clear(); for(size_t j=0;j<key.size()&&j<beam;j++)pool.push_back(all[key[j][2]]);
     for(int j=0;j<2&&j<(int)pool.size();j++){printf("  size %zu:",pool[j].size());for(auto&o:pool[j]){printf(" ");for(int x:o)putchar(x<9?'1'+x:'a'+x-9);}puts("");}fflush(stdout);}

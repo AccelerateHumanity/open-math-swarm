@@ -119,7 +119,7 @@ lemma hit_finite [Finite γ] : ∀ (s : ℕ) (H : Set (γ → ℤ)),
       exact ⟨a, k', hk⟩
     · rw [hij]; exact Fin.insertNth_self_removeNth i p
 
-lemma hitting (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df Language.order P)
+lemma hitting (hL : ∀ {α : Type} [Finite α] {P : (α → ℤ) → Prop}, Df L P → Df (relLang lt) P)
     [Finite γ] {H : ℤ → (γ → ℤ) → Prop}
     (hH : Df L (fun v : Unit ⊕ γ → ℤ => H (v (.inl ())) (fun j => v (.inr j)))) {C : ℤ}
     (hC : ∀ x w, H x w → ∃ j, |x - w j| ≤ C) :
