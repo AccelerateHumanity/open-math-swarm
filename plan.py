@@ -21,5 +21,6 @@ for q in Q:
         cur = s['pageInfo']['endCursor']
 for x in json.load(open('repos.json')): R.setdefault(x, 0)
 R = {k: v for k, v in R.items() if not k.lower().startswith('acceleratehumanity/')}
-L = sorted(R, key=lambda k: -R[k]); N = 16
-json.dump([L[i::N] for i in range(N)], open('shards.json', 'w')); print(len(L), 'repositories')
+BIG = 'lefttosolve2/open-math-agents'; R.pop(BIG, None)
+L = sorted(R, key=lambda k: -R[k]); N = 19
+json.dump([L[i::N] for i in range(N)] + [[BIG]], open('shards.json', 'w')); print(len(L), 'repositories')
