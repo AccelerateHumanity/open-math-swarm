@@ -65,6 +65,13 @@ the search extracts, about rational parameters; its full text was not opened. Th
 Zenodo, the Palomar registry and Semantic Scholar were unreachable. So novelty is not certain.
 Conjectures 4.3 and 4.7 of the paper (α > 1) are not addressed here.
 
+## Correction (December 25, 2026): not first
+
+Artūras Dubickas had already proved this. *Difference between two floor functions*, Monatshefte für Mathematik 209 (2026), 613-635, online March 11, 2026,
+https://doi.org/10.1007/s00605-026-02173-7, settles the conjectures of Bényi and Ćurgus for irrational parameters. The authors say so on page 1 of
+*Exact ranges of certain generalized polynomials with rational parameters* (Ann. West Univ. Timisoara 62 (2026), 60-71). Our proof was found
+independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - Á. Bényi, B. Ćurgus, Floor, ceiling and the space between, arXiv:2507.14244; Ann. West Univ. Timisoara 61 (2025).
