@@ -122,8 +122,7 @@ int main(int argc, char** argv) {
   for (int s = 2; s < L; s++)
     for (int t = 4; (long)s * t < L; t += 2) {
       bool wi = s % 2 == 0 && s >= 4;
-      if (wi && s > t) break;
-      if (wi && t < s) continue;
+      if (wi && t < s) continue;                          // tori are listed once, with s <= t
       if (id++ % np != part) continue;
       VI f;
       if (!solve(s, t, wi, f) || !verify(s, t, wi, f)) { fail++; printf("NOT SETTLED s=%d t=%d %s\n", s, t, wi ? "torus" : "cylinder"); fflush(stdout); continue; }

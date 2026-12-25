@@ -1,0 +1,19 @@
+{
+ "statement": "Let (W,S) be a finite Weyl group (proved for every finite Coxeter group), delta an automorphism of W preserving S, d>=1. If c.delta and c'.delta (c,c' in W) are good roots of the full twist, i.e. (bold c delta)^d = bold w0^2 delta^d in Br_W x| <delta> and l((c delta)^i)=i l(c) for 1<=i<=floor(d/2), and the same for c', then g (bold c delta) g^-1 = bold c' delta for some g in Br_W.",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "The conjecture is true for all delta. (1) d=2k: goodness gives (c delta)^k=w0 delta^k. d=2q+1: c is fixed by sigma=delta^d; in W^sigma, y=(c delta)^{-q}w0 iota (iota=conjugation by w0, w0 iota=-1 central) satisfies y^2=c delta and y^d=w0 iota, with length N/d, so conjugating the y's conjugates the good roots. (2) Now x=c delta, x^k=w0 delta^k; c lies in the fixed group of iota delta^k, and folding to it gives x^k=-1. (3) In W-chamber gC each root has an odd number of sign changes along v,xv,...,x^kv, all equal to 1 iff l(g^-1 c delta(g))=N/k. Moving v by (1+x/2)(1+x^-1/2) keeps exactly one sign change, each generic wall crossing lifts to a braid conjugation by s or s^-1, and v tends to the real part of a regular e^{i pi/k}-eigenvector (its first Fourier coefficient is nonzero). (4) Springer's coset theorem (proof included) and a slightly perturbed path in the connected regular part of the eigenspace join the two good roots. Extra (Theorem 2): any b in Br_W with (b delta)^d=FT delta^d, lift of a Weyl group element or not, is conjugate to a good root, by taking a join of an orbit of nondecreasing maps (1/d)Z->Br_W; so all d-th roots in Br_W.delta are conjugate. Brute-force checks with braid normal forms passed for 34 pairs (W,delta), including 2A5, 3D4, 2D5, 2F4 and permuted products. Routes A and B in the parallel folders reach the same verdict by other proofs; this one was found before reading them, and none has an accepted Lean proof. Not refereed. Standard facts (Matsumoto, folding, lattice order, basic invariants) are cited; Springer, Steinberg, Digne-Michel 2006, Broue-Michel and Bessis were not opened. The novelty search was incomplete: GitHub search was rate-limited, and Zenodo, Palomar and Semantic Scholar were blocked.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "draft.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2611.16017, Conjecture 1.0.3 = 3.1.7",
+  "F. Digne, J. Michel, Endomorphisms of Deligne-Lusztig varieties, Nagoya Math. J. 183 (2006), Conjecture 2.2 (not opened)",
+  "D. Bessis, arXiv:math/0610777, Theorem 12.4(ii) (case delta=1, quoted from the source)",
+  "T. A. Springer, Regular elements of finite reflection groups, Invent. Math. 25 (1974), Theorem 6.4 (not opened; proof included)",
+  "M. Broue, J. Michel (1997), 3.17 and 6.8 (quoted from the source)"
+ ],
+ "next_step": "Independent expert reading. For Lean: Matsumoto's theorem, the reflection representation and chambers, folding, and Springer's coset theorem are missing from Mathlib; draft.lean has the statement, the square-root identity and the sign-change lemma proved, and one sorry."
+}

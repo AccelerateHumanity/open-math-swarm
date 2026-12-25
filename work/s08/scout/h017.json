@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.34382",
+   "label": "Open Problem 3.13 of arXiv:2508.02586, remaining case; Section 5 'The list size N+1' of this paper",
+   "title": "The Functional Batch Conjecture And Its Extension To All Finite Fields",
+   "url": "https://arxiv.org/abs/2611.34382",
+   "statement": "Let q be a prime power, s>=1, N=(q^s-1)/(q-1). An s x n matrix over F_q (columns = servers) is t-functional batch if for every list r_1,...,r_t of nonzero vectors of F_q^s (repetitions allowed) there are pairwise disjoint sets of columns R_1,...,R_t with r_i in the span of R_i. FB(s,t,q) is the least such n. Question: is FB(s,N+1,q)=2N for all even q>=4 and s>=3? (Equality for all q,s is Open Problem 3.13 of Kilic-Ravagnani-Salizzoni.) The lower bound FB>=2N is proved. Sufficient, as the paper notes: any two distinct nonzero vectors chosen on each line of F_q^s serve every list of N+1 requests. My reformulation of that sufficient statement with recovery sets of size at most two: in PG(s-1,q), q even, put two tokens on every point; for every multiset of N+1 points, each requested point P can be given either one token on P or two tokens on distinct points A,B with A,B,P distinct and collinear, all tokens used being different.",
+   "known": "Proved for s<=2 (all q), for q=2 (all s) and for all odd q (Theorem 2.3 and Corollary 1.2(b)); the paper says it does not know the case of even q>=4, s>=3. The paper's methods: a Pfaffian 2-adic proof of the Balister-Gyori-Schelp conjecture, applied to one subgroup for even q, and a separate argument for odd q. My own test: in PG(2,4) (N=21) an integer program found a solution for all 555 multisets tried (155 with 2 or 3 distinct points, 400 random).",
+   "why": "With locality two the field coefficients disappear and only the incidence geometry of PG(s-1,q) remains, so small cases (PG(2,4), PG(2,8), PG(3,4)) can be tested exhaustively up to symmetry or by an integer program. First attack: carry the odd-q proof over; the parity obstacle is that a line minus P has an even number q of points, which should help; or induct on s by projecting from the most requested point, with M. Hall type prescribed-difference theorems on F_q^s viewed as an elementary abelian 2-group. It completes the answer to a published open problem.",
+   "status_check": "Web searches on the content, both papers' titles and the authors found only arXiv:2508.02586 and this paper (November 2026), which states the case as open; GitHub searches on the arXiv number and 'functional batch' returned nothing relevant. Lookup prior.py: Zenodo, Palomar and Semantic Scholar are blocked on this machine and were NOT searched; GitHub was often rate-limited, so I repeated the GitHub issue/PR search by hand.",
+   "tractability": 6,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.05430",
+   "label": "Conjecture 1.2",
+   "title": "On the most informative Boolean function under noise",
+   "url": "https://arxiv.org/abs/2611.05430",
+   "statement": "Let 0<=p<=1/2 and n>=1. Let X be uniform on [0,1]^n and let Y be obtained from X by independently replacing each coordinate, with probability 2p, by a fresh uniform sample from [0,1]. Let C be a random bit obtained as a function of Y, with mean mu=E[C], and let T_mu be the indicator of the event Y_1<=mu. Conjecture: I(C:X) <= I(T_mu:X) for all 0<=p<=1/2 and 0<=mu<=1. Equivalently, with h the binary entropy and l=1-2p: E_X h(P(C=1|X)) >= mu*h(l+(1-l)mu)+(1-mu)*h((1-l)mu).",
+   "known": "Implies the Courtade-Kumar conjecture (coarsen each coordinate to a bit), which the paper proves by a short induction on n with the functional Q(C)=J_p H(C)-(J_p-I_p)4mu(1-mu), J_p=(1-2p)^2. The paper shows that this Q is too strong for the continuous model when mu is not 1/2. The case n=1 is easy (convexity and symmetry). The paper reports no computation. My own test: greedy local search over sets in the grids [m]^n for (m,n) in {(2,3..6),(3,2),(3,3),(4,2),(4,3),(5,2),(6,2)} and 8 noise levels found no violation; every set found that is not equivalent to a threshold stayed several percent below the bound. For mu->0 my heuristic expansion shows that intersections of k thresholds tie at leading order and lose at the next order.",
+   "why": "The exact bound G(mu)=I(T_mu:X) is explicit and it tensorizes, so one can try the paper's own induction with Q replaced by a function of (H(C),mu): condition on the last coordinate and reduce to an inequality for a function mu(y) on [0,1] whose extreme cases are two-valued. A counterexample search on finer grids and at small mu runs in parallel. It is the only conjecture the paper leaves, it gives the full information curve at each mean, and it extends the most informative bit theorem from bits to general product spaces.",
+   "status_check": "Web searches (continuous cube, resampling, q-ary symmetric channel, fixed mean, 2026) found proofs of the binary conjecture only (e.g. 2609.24931, 2609.26444) and nothing on this statement; I saw extracts and did not read those papers. GitHub PR and issue searches on the arXiv number and the content gave no hits. Lookup prior.py: Zenodo, Palomar and Semantic Scholar are blocked on this machine and were NOT searched; GitHub was often rate-limited, so I repeated the GitHub issue/PR search by hand.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.00868",
+   "label": "Conjecture 1 (1/2-stability conjecture)",
+   "title": "Noise Stability on the Hypercube: Order 7/8",
+   "url": "https://arxiv.org/abs/2611.00868",
+   "statement": "For f:{-1,1}^n->{0,1} and 0<=rho<=1 let T_rho f(x)=E[f(Y)|X=x], where Y is obtained from x by flipping each coordinate independently with probability p=(1-rho)/2. Conjecture: for every 1/2<=alpha<1, every rho, every n and every balanced f (E f=1/2), E[(T_rho f)^alpha] >= (p^alpha+(1-p)^alpha)/2, the value of a dictator f(x)=(1+x_i)/2. Open for 1/2<=alpha<7/8; the case alpha=1/2, E[sqrt(T_rho f)] >= (sqrt(p)+sqrt(1-p))/2, implies all the others by interpolation.",
+   "known": "The paper proves 7/8<=alpha<1 (hence the Li-Medard conjecture for 1<alpha<2). It says that 7/8 is not optimized and may be lowered with the same method, and that alpha=1/2 appears to need a new auxiliary kernel. The symmetric version, with f and 1-f averaged, is proved at alpha=1/2 for all rho in 2612.13118 and 2612.11578. My own test: true for all balanced f with n<=4 at alpha=1/2 and ten values of rho (floating point, exhaustive).",
+   "why": "A named conjecture with fresh tools: the symmetric half-order proofs supply explicit concave kernels G with G(t)+G(1-t)=2F(t) and a certified induction on dimension. First attack: look for a kernel that is not reflected and lies below sqrt(t)-t, tight at p and 1-p, with a polynomial profile in the mean, by semidefinite or linear programming; even alpha=3/4 would be new. In parallel search for counterexamples near rho=1, where the leading term is p^alpha*E[1_{A^c}(X)*d_A(X)^alpha], d_A(x) the number of neighbours of x in A: a one-sided vertex/edge isoperimetric quantity that can be tested on structured sets in high dimension.",
+   "status_check": "2612.13118 and 2612.11578 (December 2026) settle only the symmetric form; 2612.11578 describes the order-7/8 result as the state of the art for the one-sided problem. google-deepmind/formal-conjectures PR 9936 (9 December 2026) adds the conjecture as open. The word search in the truth-mines repository found only a formalization of the different Conjecture 3.11 of 2612.11578. Web searches found no proof. Lookup prior.py: Zenodo, Palomar and Semantic Scholar are blocked on this machine and were NOT searched; GitHub was often rate-limited, so I repeated the GitHub issue/PR search by hand.",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.19627",
+   "label": "Conjecture 5.2",
+   "title": "A Recursive Construction of Perfect and Odd Perfect Sequences of Unbounded Length over the Unit Quaternions",
+   "url": "https://arxiv.org/abs/2611.19627",
+   "statement": "Conjecture: no sequence of length M>=2 over Q8={+-1,+-i,+-j,+-k} has type +-i, +-j or +-k. By Proposition 5.1 of the paper this is equivalent to: for M>=2 divisible by 4 there is no sequence s_0,...,s_{M-1} in {1,-1,i,-i} whose aperiodic autocorrelations C(t)=sum_{m=0}^{M-1-t} s_m*conj(s_{m+t}) satisfy C(t)=i*conj(C(M-t)) for all 0<t<M.",
+   "known": "Proved in the paper unless 4 divides M; excluded by exhaustive search for M=4, 8, 12.",
+   "why": "My algebraic sketch, to be checked: the condition says s*s^bar=M in Z[i][x]/(x^M-i). Write M=2^a*m with m odd. If -1 is a power of 2 modulo m (m=1,3,5,9,11,13,17,19,...), the primes above 2 are self-conjugate, so (1+i)^a divides every s(zeta) with zeta^M=i, and splitting off the group C_m gives (1+i)^a | m*s_n, impossible for a unit s_n. That would settle all M=4k below 28 and all powers of two. The first lengths left are M=28, 56, 60, 84, 92. There, list the solutions of |z|^2=M in the cyclotomic ring (finitely many ideals) and either lift one to a unimodular sequence (counterexample) or exclude it by field descent. A single M with a solution refutes the conjecture; a full proof may be as hard as circulant Hadamard type problems.",
+   "status_check": "Web searches on the twisted, constacyclic and quaternary formulations found only this paper (November 2026) and general work on Butson and nearly perfect sequences (1407.6548, 2511.11230; extracts only, not read). GitHub searches found nothing relevant. Lookup prior.py: Zenodo, Palomar and Semantic Scholar are blocked on this machine and were NOT searched; GitHub was often rate-limited, so I repeated the GitHub issue/PR search by hand.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "40 abstracts and the extracted conjecture/open-problem statements of all 40 papers; opened relevant passages of about 14 of them (none read in full). Dropped as already settled or claimed on GitHub: 2611.01064 Conjecture 6.2 (mxym/math PR 158 gives a 64-bit counterexample for three deletions and says PR 157 proves the three-insertion half), Tarpey's simplex conjecture from 2611.36858 (truth-mines PR 760), 2612.11578 Conjecture 3.11 (truth-mines PR 387); I read only the PR descriptions, not the proofs. Left out as famous or too vague: the 9- and 10-variable nonlinearity problems of 2610.17897, single-track Gray codes of length 2m for composite m (2611.36149), deep holes of projective Reed-Solomon codes (2610.31531). Zenodo, Palomar and Semantic Scholar could not be opened."
+}
