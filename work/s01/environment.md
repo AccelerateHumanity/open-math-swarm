@@ -5,3 +5,4 @@
 - Blocked hosts seen so far: cache.mathlib.org (replaced by the release copy), data.palomar-registry.org, zenodo.org, api.semanticscholar.org
 - Workflow tool: available; `cloud/papers.js` started with `agents: 10`
 - Pushing to `cloud/s01` works
+- Checker test: all 9 cases as expected, 2 min 4 s (`$HOME/.elan/bin` must be on the PATH for `checker/run_tests.py`)
