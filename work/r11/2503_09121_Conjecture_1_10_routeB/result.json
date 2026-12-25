@@ -1,0 +1,8 @@
+{"statement": "Conjecture 1.10 of arXiv:2503.09121: for every integer Delta>=1, finite nonempty A,B in Z with |B|<=|A| and R subset A x B with max degree on B at most Delta, |A +_R B| >= |A|+|B|-1-floor(5 Delta/2).",
+ "verdict": "claimed_disproof", "confidence": 0.99, "complete_argument": true,
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2503_09121_Conjecture_1_10_88c5a810",
+ "lean_path": "/home/user/open-math-swarm/work/r11/2503_09121_Conjecture_1_10_routeB/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r11/2503_09121_Conjecture_1_10_routeB/writeup.md",
+ "summary": "Counterexample at Delta=3: A=[0,19]\\{1,8,9,18} (|A|=16), B=[0,15], R={(a,b): a+b in S}, S={0,1,2,3,8,9,23,24,31,32,33,34}. A+B=[0,34]; every translate A+b meets S in <=3 points; |A+_R B|=35-12=23 < 24 = 16+16-1-7. This attains Theorem 1.5(i)'s bound |A|+|B|-3Delta. Further verified counterexamples for Delta=5,6,7,8; none found for Delta=4. Lean disproof accepted.",
+ "next_step": "Determine the true constant c(Delta) in |A+_R B| >= |A|+|B|-c(Delta) (between floor(5D/2)+1 and 3D for D=3,5,6,7,8); settle Delta=4; find a general family.",
+ "references": ["arXiv:2503.09121 (Ouyang), Conjecture 1.10, Theorems 1.5, 1.9"]}

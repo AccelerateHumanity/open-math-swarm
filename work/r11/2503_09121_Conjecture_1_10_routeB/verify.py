@@ -1,38 +1,21 @@
-"""Counterexamples to Conjecture 1.10 of arXiv:2503.09121.
-check(A,B,S): S = set of deleted sums; R = {(a,b): a+b in S}.
-Returns (max degree of R on B, |A +_R B|), computed from the definition."""
-from itertools import combinations
-def check(A,B,S):
-    A,B,S=set(A),set(B),set(S)
-    R={(a,b) for a in A for b in B if a+b in S}
-    deg=max(sum((a,b) in R for a in A) for b in B)
-    return deg,len({a+b for a in A for b in B if (a,b) not in R})
-def build(D,x,d,De):
-    K=set(range(x,x+De-1))
-    A=(set(range(d))-K)|{d+t for t in D}
-    B=set(range(d+1))
-    S=set(range(De))|{2*d+t for t in D}|{s for s in range(3*d) if s%d in K}
-    S&={a+b for a in A for b in B}
-    return A,B,S
-def general(De):
-    g=max(De-1,1); D=[g*(2**i-1) for i in range(De)]
-    y=D[-1]; x=y+2*De; d=x+y+2*De
-    return build(D,x,d,De)
-if __name__=="__main__":
-    for De in range(1,10):
-        A,B,S=general(De); deg,s=check(A,B,S)
-        print("Delta",De,"n",len(A),len(B),"deg",deg,"size",s,"m+n-3Delta",len(A)+len(B)-3*De,"conj",len(A)+len(B)-1-5*De//2)
-        assert deg<=De and len(A)==len(B) and s==len(A)+len(B)-3*De
-    for De in (3,4):
-        found=False
-        for d in range(2*De,40):
-            for D in combinations(range(d),De):
-                for x in range(d-De+2):
-                    if any(x<=t<x+De-1 for t in D): continue
-                    A,B,S=build(D,x,d,De)
-                    if any(sum((s-b) in A for s in S)>De for b in B): continue
-                    deg,s=check(A,B,S)
-                    if deg<=De and len(A)>=len(B) and s<len(A)+len(B)-1-5*De//2:
-                        print("small",De,"d",d,"D",D,"x",x,"A",sorted(A),"S",sorted(S),"size",s); found=True;break
-                if found:break
-            if found:break
+"""Independent check of counterexamples to Conjecture 1.10 of arXiv:2503.09121.
+Each example (Delta, A, B, S): R = {(a,b) in A x B : a+b in S}.
+Checks |B| <= |A|, max degree of R on B <= Delta, and |A +_R B| < |A|+|B|-1-floor(5 Delta/2)."""
+EXAMPLES = [
+ (3, [0,2,3,4,5,6,7,10,11,12,13,14,15,16,17,19], list(range(16)), [0,1,2,3,8,9,23,24,31,32,33,34]),
+ (5, [0,3,5,6,7,8,9,10,11,12,13,17,18,19,20,21,22,23,24,25,26,27,28,29,30,32,33], list(range(27)),
+     [0,1,2,3,4,5,6,7,14,15,16,40,41,42,54,55,56,57,58,59]),
+ (8, [0,2,4,5,6,7,8,9,10,11,12,13,14,15,16,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,45,47],
+     list(range(39)), [0,1,2,3,4,5,6,7,8,11,17,18,19,20,21,55,56,57,58,59,68,77,78,79,80,81,82,83,84,85]),
+(6, [0, 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 35, 36], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], [0, 1, 2, 3, 4, 5, 6, 7, 16, 17, 18, 19, 43, 44, 45, 46, 55, 56, 57, 58, 59, 60, 61, 62, 63]) ,
+(7, [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], [0, 1, 2, 3, 4, 5, 6, 7, 14, 15, 16, 17, 44, 45, 46, 47, 51, 53, 54, 62, 63, 64, 65]) ,
+]
+for D, A, B, S in EXAMPLES:
+    R = {(a, b) for a in A for b in B if a + b in S}
+    deg = max(sum((a, b) in R for a in A) for b in B)
+    rs = {a + b for a in A for b in B if (a, b) not in R}
+    bound = len(A) + len(B) - 1 - (5 * D) // 2
+    ok = len(set(A)) == len(A) and len(set(B)) == len(B) and len(B) <= len(A) and deg <= D and len(rs) < bound
+    print(f"Delta={D} |A|={len(A)} |B|={len(B)} maxdeg_B={deg} |A+_R B|={len(rs)} conjectured>={bound} "
+          f"(|A|+|B|-3Delta={len(A)+len(B)-3*D}) counterexample={ok}")
+    assert ok

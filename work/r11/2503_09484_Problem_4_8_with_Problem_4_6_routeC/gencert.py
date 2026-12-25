@@ -52,5 +52,4 @@ def gen(n,step,good,st0):
     r=go(n,n,st0)
     return r,cnt
 if __name__=="__main__":
-    a,c=gen(46,step46,good46,{(0,)*4:0});print(c,len(a));open('/root/lab/tmp/c46.txt','w').write(a)
-    a,c=gen(61,step61,good61,{(0,)*8:0});print(c,len(a));open('/root/lab/tmp/c61.txt','w').write(a)
+    a,c=gen(46,step46,good46,{(0,)*4:0});print(c,len(a));open('c46.txt','w').write(a)

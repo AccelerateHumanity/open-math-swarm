@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 1.10 of arXiv:2503.09121: for an integer Delta >= 1, finite nonempty A, B in Z with |B| <= |A|, and R in A x B with every b in B of degree at most Delta, |A +_R B| >= |A| + |B| - 1 - floor(5 Delta/2).",
+ "verdict": "duplicate",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is FALSE (disproof). Labelled duplicate only because route B's Lean disproof (id own_arXiv_2503_09121_Conjecture_1_10_88c5a810, 16-element sets) was accepted about 8 minutes before mine, as the brief prescribes; mine was found independently, is smaller, and also printed PASS (own_arXiv_2503_09121_Conjecture_1_10_04825629). Counterexample, Delta=3: A={0,2..8,11..16,18}, B={0..14}, R={(a,b): a+b in S}, S={0,1,2,3,9,10,23,24,29,30,31,32}. |A|=|B|=15, all degrees on B are at most 3, |A+_R B|=21 < 22. Beyond route B's Lean proof, writeup.md has a written proof (not formalized; checked numerically for Delta=3..24) of a general family: with q=floor(Delta/3), r=floor((Delta+q)/2), for every n>=2Delta+4q+2r there are |A|=|B|=n with |A+_R B| <= |A|+|B|-1-2Delta-r. So the conjecture fails for Delta=3 and every Delta>=5, the loss is about 8Delta/3, and the paper's bound |A|+|B|-3Delta is sharp for Delta=3. Delta=4 and the optimal constant remain open. Prior art: no earlier resolution found, but GitHub lookup was rate-limited and Zenodo, Palomar and Semantic Scholar could not be searched; arXiv 2612.06900 seen only as a search extract.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2503_09121_Conjecture_1_10_04825629",
+ "lean_path": "/home/user/open-math-swarm/work/r11/2503_09121_Conjecture_1_10_routeA/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r11/2503_09121_Conjecture_1_10_routeA/writeup.md",
+ "next_step": "Publish one disproof (the 15-element example is the smaller one) together with the general family; optionally formalize the family, settle Delta=4, and look for the optimal constant between 8/3 and 3. Rerun the GitHub prior-art lookup when the rate limit clears.",
+ "references": [
+  "M. Ouyang, On restricted sumsets with bounded degree relations, arXiv:2503.09121v3, Conjecture 1.10, Theorems 1.5 and 1.9"
+ ]
+}

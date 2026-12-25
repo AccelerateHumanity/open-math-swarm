@@ -74,7 +74,7 @@ lemma conn_of_desc (S : Finset V) (r : V) (hr : r ∈ S) (d : V → ℕ)
         have h1 := ih (d w) (hn ▸ hl) w hw rfl
         have h2 : (G.induce (S : Set V)).Adj ⟨v, hv⟩ ⟨w, hw⟩ := ha
         exact h2.reachable.trans h1
-  haveI : Nonempty (S : Set V) := ⟨⟨r, hr⟩⟩
+  have : Nonempty (S : Set V) := ⟨⟨r, hr⟩⟩
   refine SimpleGraph.Connected.mk ?_
   rintro ⟨u, hu⟩ ⟨v, hv⟩
   exact (key _ u hu rfl).trans (key _ v hv rfl).symm
@@ -197,10 +197,10 @@ lemma bkge_succ (l : List ℕ) (c j : ℕ) :
     have := ih (c / 16)
     simp only [bkge, bk]
     rcases lt_trichotomy (c % 16) j with h | h | h
-    · rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), this]
-    · rw [if_pos (by omega), if_pos h, if_neg (by omega), ← Multiset.cons_coe, this,
+    · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), this]
+    · rw [ite_eq_left (by omega), ite_eq_left h, ite_eq_right (by omega), ← Multiset.cons_coe, this,
         ← Multiset.cons_coe, Multiset.cons_add]
-    · rw [if_pos (by omega), if_neg (by omega), if_pos (by omega), ← Multiset.cons_coe, this,
+    · rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left (by omega), ← Multiset.cons_coe, this,
         ← Multiset.cons_coe, Multiset.add_cons]
 
 /-- the checker: `good pre code` is tested at the leaves -/
@@ -277,7 +277,7 @@ lemma par_adj : ∀ v : Fin 46, v ≠ 12 → spider.Adj v (par v) ∧ dep (par v
 lemma spider_conn : spider.Connected := by
   have h := conn_of_desc spider univ 12 (mem_univ _) dep
     (fun v _ hv => ⟨par v, mem_univ _, par_adj v hv⟩)
-  haveI : Nonempty (Fin 46) := ⟨0⟩
+  have : Nonempty (Fin 46) := ⟨0⟩
   refine SimpleGraph.Connected.mk fun u v => ?_
   have := h.preconnected ⟨u, by simp⟩ ⟨v, by simp⟩
   exact this.map (SimpleGraph.Embedding.induce _).toHom
@@ -309,17 +309,20 @@ lemma spider_fill (A B C R : List ℕ) (s : ℕ) (hs : 0 < s)
     (cp_empty _) (by simp)
   have c2 := cp_path spider g2 2 (by decide +kernel) (by decide +kernel) B pB 0 _ _ (by omega) c1 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1] at hv
     simp only [g2]
     split_ifs at * <;> omega)
   have c3 := cp_path spider g3 1 (by decide +kernel) (by decide +kernel) C pC 0 _ _ (by omega) c2 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1, g2] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1, g2] at hv
     simp only [g3]
     split_ifs at * <;> omega)
   have c4 := cp_path spider g4 30 (by decide +kernel) (by decide +kernel) R pR 0 _ _ (by omega) c3 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1, g2, g3] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1, g2, g3] at hv
     simp only [g4]
     split_ifs at * <;> omega)
   set S := _ ∪ univ.filter (fun v => 0 ≤ g4 v ∧ g4 v < 0 + R.sum) with hS

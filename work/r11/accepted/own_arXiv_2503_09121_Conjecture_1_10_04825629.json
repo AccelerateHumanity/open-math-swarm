@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2503_09121_Conjecture_1_10_04825629",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2503.09121, Conjecture 1.10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2503_09121_Conjecture_1_10_04825629 (11s)\nwarning: Swarm/Cown_arXiv_2503_09121_Conjecture_1_10_04825629.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2503_09121_Conjecture_1_10_04825629:irArts\nwarning: Swarm/Cown_arXiv_2503_09121_Conjecture_1_10_04825629.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (Δ : Nat),\\n  instLENat.le 1 Δ →\\n    ∀ (A B : Finset Int),\\n      A.Nonempty →\\n        B.Nonempty →\\n          instLENat.le B.card A.card →\\n            ∀ (R : Finset (Prod Int Int)),\\n              Finset.instPartialOrder.le R (Finset.instSProd.sprod A B) →\\n                (∀ (b : Int), SetLike.instMembership.mem B b → instLENat.le (Swarm.degreeOnB A R b) Δ) →\\n                  Int.instLEInt.le\\n                    (instHSub.hSub (instHSub.hSub (instHAdd.hAdd A.card.cast B.card.cast) 1)\\n                      (Int.floor (instHDiv.hDiv (instHMul.hMul 5 Δ.cast) 2)))\\n                    (Swarm.restrictedSumset A B R).card.cast\",\"Swarm.degreeOnB : Finset Int → Finset (Prod Int Int) → Int → Nat := fun A R b => (Finset.filter (fun a => SetLike.instMembership.mem R { fst := a, snd := b }) A).card\",\"Swarm.restrictedSumset : Finset Int → Finset Int → Finset (Prod Int Int) → Finset Int := fun A B R =>\\n  Finset.image (fun x => instHAdd.hAdd x.fst x.snd)\\n    (Finset.filter (fun x => Not (SetLike.instMembership.mem R x)) (Finset.instSProd.sprod A B))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (Δ : Nat),\n  instLENat.le 1 Δ →\n    ∀ (A B : Finset Int),\n      A.Nonempty →\n        B.Nonempty →\n          instLENat.le B.card A.card →\n            ∀ (R : Finset (Prod Int Int)),\n              Finset.instPartialOrder.le R (Finset.instSProd.sprod A B) →\n                (∀ (b : Int), SetLike.instMembership.mem B b → instLENat.le (Swarm.degreeOnB A R b) Δ) →\n                  Int.instLEInt.le\n                    (instHSub.hSub (instHSub.hSub (instHAdd.hAdd A.card.cast B.card.cast) 1)\n                      (Int.floor (instHDiv.hDiv (instHMul.hMul 5 Δ.cast) 2)))\n                    (Swarm.restrictedSumset A B R).card.cast",
+   "Swarm.degreeOnB : Finset Int → Finset (Prod Int Int) → Int → Nat := fun A R b => (Finset.filter (fun a => SetLike.instMembership.mem R { fst := a, snd := b }) A).card",
+   "Swarm.restrictedSumset : Finset Int → Finset Int → Finset (Prod Int Int) → Finset Int := fun A B R =>\n  Finset.image (fun x => instHAdd.hAdd x.fst x.snd)\n    (Finset.filter (fun x => Not (SetLike.instMembership.mem R x)) (Finset.instSProd.sprod A B))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

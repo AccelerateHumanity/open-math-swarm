@@ -74,7 +74,7 @@ lemma conn_of_desc (S : Finset V) (r : V) (hr : r ∈ S) (d : V → ℕ)
         have h1 := ih (d w) (hn ▸ hl) w hw rfl
         have h2 : (G.induce (S : Set V)).Adj ⟨v, hv⟩ ⟨w, hw⟩ := ha
         exact h2.reachable.trans h1
-  haveI : Nonempty (S : Set V) := ⟨⟨r, hr⟩⟩
+  have : Nonempty (S : Set V) := ⟨⟨r, hr⟩⟩
   refine SimpleGraph.Connected.mk ?_
   rintro ⟨u, hu⟩ ⟨v, hv⟩
   exact (key _ u hu rfl).trans (key _ v hv rfl).symm
@@ -197,10 +197,10 @@ lemma bkge_succ (l : List ℕ) (c j : ℕ) :
     have := ih (c / 16)
     simp only [bkge, bk]
     rcases lt_trichotomy (c % 16) j with h | h | h
-    · rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), this]
-    · rw [if_pos (by omega), if_pos h, if_neg (by omega), ← Multiset.cons_coe, this,
+    · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega), this]
+    · rw [ite_eq_left (by omega), ite_eq_left h, ite_eq_right (by omega), ← Multiset.cons_coe, this,
         ← Multiset.cons_coe, Multiset.cons_add]
-    · rw [if_pos (by omega), if_neg (by omega), if_pos (by omega), ← Multiset.cons_coe, this,
+    · rw [ite_eq_left (by omega), ite_eq_right (by omega), ite_eq_left (by omega), ← Multiset.cons_coe, this,
         ← Multiset.cons_coe, Multiset.add_cons]
 
 /-- the checker: `good pre code` is tested at the leaves -/

@@ -31,7 +31,7 @@ lemma par_adj : ∀ v : Fin 46, v ≠ 12 → spider.Adj v (par v) ∧ dep (par v
 lemma spider_conn : spider.Connected := by
   have h := conn_of_desc spider univ 12 (mem_univ _) dep
     (fun v _ hv => ⟨par v, mem_univ _, par_adj v hv⟩)
-  haveI : Nonempty (Fin 46) := ⟨0⟩
+  have : Nonempty (Fin 46) := ⟨0⟩
   refine SimpleGraph.Connected.mk fun u v => ?_
   have := h.preconnected ⟨u, by simp⟩ ⟨v, by simp⟩
   exact this.map (SimpleGraph.Embedding.induce _).toHom
@@ -63,17 +63,20 @@ lemma spider_fill (A B C R : List ℕ) (s : ℕ) (hs : 0 < s)
     (cp_empty _) (by simp)
   have c2 := cp_path spider g2 2 (by decide +kernel) (by decide +kernel) B pB 0 _ _ (by omega) c1 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1] at hv
     simp only [g2]
     split_ifs at * <;> omega)
   have c3 := cp_path spider g3 1 (by decide +kernel) (by decide +kernel) C pC 0 _ _ (by omega) c2 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1, g2] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1, g2] at hv
     simp only [g3]
     split_ifs at * <;> omega)
   have c4 := cp_path spider g4 30 (by decide +kernel) (by decide +kernel) R pR 0 _ _ (by omega) c3 (by
     intro v hv
-    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and, g1, g2, g3] at hv
+    simp only [mem_union, notMem_empty, false_or, mem_filter, mem_univ, true_and] at hv
+    simp only [g1, g2, g3] at hv
     simp only [g4]
     split_ifs at * <;> omega)
   set S := _ ∪ univ.filter (fun v => 0 ≤ g4 v ∧ g4 v < 0 + R.sum) with hS
