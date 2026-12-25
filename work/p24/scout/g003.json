@@ -1,0 +1,44 @@
+{
+  "read": "24 abstracts read; 19 papers opened (2305.09432, 2312.10554, 2301.02843, 2301.09405, 2305.12919, 2310.10000, 2304.00120, 2301.01340, 2311.03645, 2306.11127, 2307.09585, 2303.14899, 2304.14524, 2301.06131, 2307.04266, 2312.02057, 2306.14576, 2306.09268) plus the follow-ups 2504.02650, 2409.17098 and 2603.18484. I could not open Zenodo, the Palomar registry or Semantic Scholar (blocked). GitHub search in prior.py was partly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2303.14899",
+      "label": "Problem 1",
+      "title": "Classification and enumeration of lattice polygons in a disc",
+      "url": "https://arxiv.org/abs/2303.14899",
+      "statement": "A convex lattice polygon is a set P = K ∩ Z^2 (K a convex body) whose convex hull is 2-dimensional. Two of them are equivalent if a Z^2-preserving unimodular affine map x -> Ax+t (A in GL(2,Z), t in Z^2) carries one onto the other. Let B_R be the closed disc of radius R centred at the origin, and let κ(R) be the number of equivalence classes that contain a convex lattice polygon lying in B_R. The paper proves (1/2)(6/π)^{1/3} <= liminf R^{-2/3} log κ(R) <= limsup R^{-2/3} log κ(R) <= 11(2π)^{2/3}. Problem: decide whether lim_{R->∞} R^{-2/3} log κ(R) exists, and find it if it does.",
+      "known": "Only the two-sided bounds of order R^{2/3} above (Theorem 2.1), plus a computer enumeration for R = 2, 3, 4. The authors cite Bárány–Pach and Bárány–Vershik but not Bárány's limit-shape theorem for general convex bodies.",
+      "why": "This looks settled by an overlooked theorem. Bárány (Affine perimeter and limit shape, J. reine angew. Math. 1997) shows that lim n^{-2/3} log N(nK) exists for every convex body K, where N(nK) counts convex lattice polygons in nK. The limit equals a constant times A*(K), the largest affine perimeter of a convex subset of K. Almost all such polygons lie Hausdorff-close to the limit shape, which for a disc is the disc itself. Upper bound: κ(R) <= N(B_R). Lower bound: every polygon close to the disc contains B_{R/2}. If A P + t ⊂ B_R with A in GL(2,Z), then ||A|| <= 2, so only finitely many A are possible, and |t| = O(R). So each class meets at most C R^2 such polygons, and log κ(R) >= log N(B_R) - O(log R). Hence the limit exists and equals Bárány's constant for the unit disc. My tentative value is (3π/2)(ζ(3)/ζ(2))^{1/3} ≈ 4.24. I got it by calibrating against the square result exp(3(ζ(3)/ζ(2))^{1/3} n^{2/3}) for [0,n]^2, with A*(unit square) = 4 and A*(unit disc) = 2π. A web extract gives the formula 3(ζ(3)/(4ζ(2)))^{1/3} A(K), which disagrees with my square calibration by a normalisation factor of the affine perimeter. Check the constant against Bárány's paper.",
+      "status_check": "prior.py (arXiv number and two phrasings): no hits; GitHub was partly rate-limited and Zenodo/Palomar/Semantic Scholar were blocked. Web searches ('number of classes of convex lattice polygons in a disc limit', Bárány affine perimeter limit shape): no paper addresses κ(R). I saw only search extracts of Bárány's work, not the papers themselves.",
+      "tractability": 7,
+      "interest": 3,
+      "lean_difficulty": 9
+    },
+    {
+      "source_id": "2305.09432",
+      "label": "Conjecture 5 (= Conjecture 5.13 of arXiv 2504.02650)",
+      "title": "Using SAT to study plane Hamiltonian substructures in simple drawings",
+      "url": "https://arxiv.org/abs/2305.09432",
+      "statement": "A simple drawing of K_n puts the vertices at distinct points of the plane and draws each edge as a Jordan arc between its endpoints. Any two edges meet in at most one point, which is either a common endpoint or a proper crossing; adjacent edges do not cross. Each triangle (3-cycle) is drawn as a closed curve with two sides. A side S of a triangle is convex if every edge joining two vertices in the closure of S lies in the closure of S. The drawing is convex if every triangle has a convex side. It is h-convex if one can choose a convex side S_T for each triangle T so that S_{T'} ⊆ S_T whenever T' has all its vertices in the closure of S_T. An edge is uncrossed if no other edge crosses it. Conjecture: for every n >= 11 there is an h-convex drawing of K_n in which every edge is crossed.",
+      "known": "SAT shows that every convex drawing with n <= 10 has an uncrossed edge. h-convex drawings with all edges crossed were found for n = 11..21; n = 22 timed out after 8 CPU days. Kynčl and Valtr (Discrete Math. 309 (2009) 1917–1923) showed that such h-convex drawings exist for all sufficiently large n. The open part is the gap between 22 and their threshold.",
+      "why": "This is an existence statement, so one explicit construction for every n >= 22 would settle it. First attack: make the Kynčl–Valtr threshold explicit, or adapt their construction so it works from about n = 22. A second route is a vertex-insertion or blow-up step that keeps h-convexity and the all-edges-crossed property; the SAT examples for 11..21 (supplement of the rotsys-sat repository) can guide it. SAT with symmetry assumptions (rotationally symmetric rotation systems) could cover 22..N.",
+      "status_check": "prior.py: no tracker or issue hits. Two GitHub repositories under 'mathdiscoveries' name this paper, but by their titles they concern a different statement (minimum tours / Laman graphs). Web search: the 2025 follow-up 2504.02650 (Bergold–Scheucher) still states it as open, and I found nothing later.",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 9
+    },
+    {
+      "source_id": "2305.09432",
+      "label": "Conjecture 4 (= Conjecture 5.7 of arXiv 2504.02650)",
+      "title": "Using SAT to study plane Hamiltonian substructures in simple drawings",
+      "url": "https://arxiv.org/abs/2305.09432",
+      "statement": "Simple and convex drawings of K_n are defined as in the previous entry. A set of edges is plane if no two of them cross. Conjecture: for every plane matching M in a convex drawing of K_n there is a Hamiltonian cycle C that is plane and has no edge crossing an edge of M. Edges of M may lie on C.",
+      "known": "Verified by SAT for all convex drawings with n <= 11 (about 12 CPU days). The conjecture is false for general simple drawings and for strongly c-monotone drawings (counterexample on 8 vertices). For straight-line drawings and perfect matchings it is the Hoffmann–Tóth theorem. Rafla's conjecture for convex drawings (the case M empty) was proved in 2403.12898.",
+      "why": "The 2024 proof of Rafla's conjecture for convex drawings (2403.12898) and the star-avoiding Hamiltonian cycle of Theorem 1.1 here are both constructive inductions on convex drawings. Adapting them to avoid a matching instead of a star might work. A counterexample search at n = 12 is out of reach on this machine.",
+      "status_check": "prior.py: nothing. Web search ('convex drawing plane matching Hamiltonian cycle not crossing'): it is still listed as open in 2504.02650 (2025), and I found no proof.",
+      "tractability": 2,
+      "interest": 5,
+      "lean_difficulty": 9
+    }
+  ]
+}
