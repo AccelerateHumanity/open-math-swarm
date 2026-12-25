@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.27793",
+   "label": "Question 7.1",
+   "title": "Extremal K_t-intersecting graph families for large t",
+   "url": "https://arxiv.org/abs/2611.27793",
+   "statement": "For a connected graph H, is it true that the maximum density of an H-intersecting family of graphs on vertex set [n] for every n >= |V(H)| is precisely 2^{-e(H)}, if and only if H is vertex-transitive? (A family F of graphs on [n] is H-intersecting if for all G1, G2 in F the graph G1 ∩ G2 contains a subgraph isomorphic to H; its density is |F|/2^{C(n,2)}.)",
+   "known": "Paper: true for H=K_t with t large (K_3, K_4 known earlier). Fails for stars, P_4 (17/128 > 1/8) and K_{s,t} with t large in s. The authors write that the characterization is 'likely far from correct, yet, somewhat surprisingly, we know of no counterexample in either direction', and single out H=C_4 and connected non-vertex-transitive H as interesting.",
+   "why": "I believe I have a short counterexample to the 'if' direction. Let H be the complement in K_n of the square C_n^2 of the n-cycle (n >= 33); H is a circulant, so vertex-transitive, and connected, with e(H)=C(n,2)-2n. Let F be all graphs on [n] whose complement is a matching. For G1,G2 in F the complement of G1∩G2 is a union of two matchings, i.e. disjoint paths and even cycles; placing the components on consecutive intervals of Z_n embeds it in C_n^2 (a cycle on l consecutive points: 1,3,5,...,6,4,2). So G1∩G2 contains a copy of H. |F| is the number I(n) of matchings of K_n (involution numbers), and I(n) > 4^n = 2^{2n} from n=33 on (ratio 1.89 at n=33), so the density exceeds 2^{-e(H)}. The embedding was tested on 300 random pairs of matchings for each n=5..40 and the count checked exactly. To do: independent check, Lean, and strengthen the result: smaller or sparser vertex-transitive H, H=C_4, and the 'only if' direction (a connected non-vertex-transitive H with density exactly 2^{-e(H)}), which stays open.",
+   "status_check": "cloud/prior.py: no tracker mentions the paper; Zenodo, Palomar and Semantic Scholar blocked (not searched); some GitHub queries hit rate limits. GitHub issue search for 'H-intersecting vertex-transitive' and 'graph-intersecting family density': nothing. WebSearch with two phrasings: only the paper itself and older papers (1609.01884, 2510.18064, 2501.02894; extracts only). No answer found.",
+   "tractability": 9.5,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2611.21670",
+   "label": "Conjecture 7.6 (implies Conjecture 7.2)",
+   "title": "Resistance-regular graphs need not be regular",
+   "url": "https://arxiv.org/abs/2611.21670",
+   "statement": "Let G be a finite connected simple graph with Laplacian L=D-A and Moore-Penrose inverse L†. G is resistance-regular if all diagonal entries of L† are equal (equivalently, the sum of effective resistances r_{vu} over u does not depend on v). Conjecture 7.6: Let G be a connected resistance-regular graph and let u, v ∈ V. If d_u < d_v, then S_2(u) < S_2(v), where S_2(v)=sum_u r_{vu}^2; equivalently, ((L†)^2)_{uu} < ((L†)^2)_{vv}. It implies Conjecture 7.2: if the multiset {{r_{vu} : u ∈ V}} is the same for every vertex v of a connected graph G, then G is regular.",
+   "known": "Checked in exact arithmetic for all examples in the paper (138 catalogue graphs and 3654 members of a four-parameter family); non-regular resistance-regular graphs have at least 13 vertices. Proved when L has exactly 3 distinct nonzero eigenvalues, with 4 under a degree condition, and for the paper's explicit families. False for positive edge weights (Example 7.8, five vertices). Under the hypothesis of 7.2 the degrees differ by at most 1.",
+   "why": "Look for a counterexample to 7.6. The diagonals of L, L†, (L†)^2 at v are averages of x, 1/x, 1/x^2 over the local spectral measure at v, and general measures with larger mean of x, equal mean of 1/x and SMALLER mean of 1/x^2 are easy to write down: low-degree class = concentrated spectrum plus a small mass near 0, high-degree class = spread over larger values. First attack: graphs with two or three equal vertex classes that are Cayley over the same group (or built from commuting product/hierarchical schemes, so all eigenvalues are explicit rationals with many integer parameters), sparse regular connections between classes, then a Diophantine search for equality of the first moment and the reversed sign of the second. A plain join of two equal-size regular graphs cannot work by my rough estimate (the equality of first moments fails), so the cross density must be small. The authors' two-orbit searches found graphs of about 32 vertices; larger sizes with structured spectra look unexplored. A counterexample is a finite check over the rationals.",
+   "status_check": "cloud/prior.py: no tracker mentions the paper; Zenodo, Palomar and Semantic Scholar blocked (not searched); some GitHub queries hit rate limits. The prior.py query on 'resistance-regular' found only an open preregistration in the-omega-institute/trureturing (#31473) on a different question of the paper (three Laplacian eigenvalues); I saw its title only. The files of that repository do not mention this paper. WebSearch: only the paper and MathWorld (extract), which reports no resolution. The authors announce further work on 7.6.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2612.02209",
+   "label": "Problem 1.3 (Bucić, Frederickson, Müyesser, Pokrovskiy, Yepremyan)",
+   "title": "Graham's rearrangement conjecture in finite groups",
+   "url": "https://arxiv.org/abs/2612.02209",
+   "statement": "Let H be a digraph in which every vertex has in-degree and out-degree d, with a proper edge-coloring using d colors (so at every vertex each color occurs on exactly one incoming and exactly one outgoing arc). Does H contain a rainbow directed path of length d-1, i.e. a directed path with d-1 arcs and d distinct vertices whose arcs have pairwise distinct colors?",
+   "known": "Would imply that every finite subset of nonidentity elements of every finite group can be ordered with distinct partial products. Known: rainbow path of length d-o(d) (Wilson); canonically colored Cayley digraphs of abelian groups with d large; this paper settles the rearrangement statement for all large subsets of finite groups. Undirected analogue is a question of Schrijver, verified for d <= 10 according to a search extract. The case d=5 has a claimed Lean proof in the repository the-omega-institute/trureturing (its problem file says degree six and higher are outside the result).",
+   "why": "A counterexample would be a small finite object, and d >= 6 seems untested. First attack: SAT or local search for d=6,7,8 on few vertices (n=d+1 means a decomposition of the complete digraph into d fixed-point-free permutations; then n=d+2,...), using non-group Latin squares and symmetric hosts, where short rainbow paths are most constrained. In parallel a proof for d=6 by the finite-certificate method used for d=5: a maximal rainbow path forces the arcs of unused colors to stay inside its vertex set. Honest view: likely true for general d and hard; d=6 is a realistic partial result.",
+   "status_check": "cloud/prior.py: no tracker mentions the paper; Zenodo, Palomar and Semantic Scholar blocked (not searched); some GitHub queries hit rate limits. GitHub issue search: nothing. Cloned the-omega-institute/trureturing and read its problem file for d=5. WebSearch: the November paper arXiv:2610.34424 still lists the question as open (extract only); no counterexample or proof found.",
+   "tractability": 2.5,
+   "interest": 8,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.38352",
+   "label": "Concluding question after Problem 20",
+   "title": "Sublinear Bounds for Hat Guessing Numbers on Bipartite Graphs and Directed Blow-ups",
+   "url": "https://arxiv.org/abs/2611.38352",
+   "statement": "HG(G) is the largest q such that players on the vertices of G, each wearing a hat with one of q colours and seeing exactly the hats of their neighbours, have deterministic simultaneous guessing strategies which guarantee for every hat assignment that at least one player guesses his own colour. Can we show that HG(K_{n,n,n}) = o(n), where K_{n,n,n} is the complete tripartite graph with parts of size n?",
+   "known": "HG(K_{n,n,n}) >= n^{2/3-o(1)} (Alon, Ben-Eliezer, Shangguan, Tamo). The paper proves HG(K_{n,n}) <= (1+o(1)) n/log log n and sublinear bounds for blow-ups of directed cycles, and says its argument does not apply here because each player sees two parts.",
+   "why": "First attack: extend the probabilistic blocking-set argument by choosing a small random family of colourings for one part, then for the second part conditioned on it, so that every guessing function of the third part misses some colour on the whole product; since the bipartite bound has room, an iterated version with much smaller families for the first part may still beat n. Not tested by me; the double dependence of the first two parts on each other is the real obstacle.",
+   "status_check": "cloud/prior.py: no tracker mentions the paper; Zenodo, Palomar and Semantic Scholar blocked (not searched); some GitHub queries hit rate limits. GitHub: only formal-conjectures #10778/#10779 on the bipartite conjecture HG(K_{n,n}) <= n; nothing on the tripartite graph. WebSearch: only the known lower bound and this paper; no upper bound for K_{n,n,n} found.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "40 abstracts; ran the statement extraction on all 40 papers and read all its output; opened the text of 8 papers at the relevant passages (2611.27793, 2611.21670, 2612.03860, 2612.03131, 2610.23130, 2611.38352, 2612.15150, 2612.02209), no full paper. Dropped as settled: 2612.03131 Question 6.1 (Lean repository shubhamphal/arxiv-2612-03131 claims a full proof) and 2612.03860 Conjectures 7.1/7.2 (the-omega-institute/trureturing claims a Lean proof of 7.2); I read their descriptions, did not check the proofs. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub searches were rate-limited, so repeat prior.py before starting."
+}

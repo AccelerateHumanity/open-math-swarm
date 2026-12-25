@@ -1,0 +1,57 @@
+{
+ "read": "40 abstracts of batch h026; paper.py --statements run on all 40 papers (5 groups of 8-9); full text opened for 2611.21142, 2510.02008 (Davis-Farnsworth), 2201.08490 (GJM, statements only), 2611.01282, 2607.19029, 2611.03057, 2611.11972, 2607.23455/2609.09917 (statements), 2611.20024, 2611.21013, 2611.01793, 2611.23168, 2611.07617, 2611.13604, 2610.41569. Could not open: zenodo, Palomar registry, Semantic Scholar (blocked); GitHub API search hit rate limits for several queries; arxiv.org pages only as search extracts.",
+ "candidates": [
+  {
+   "source_id": "2611.21142",
+   "label": "Remark 4.6 (open ellipse inclusion; Gullerud-Johnson-Mbirika Conj. 5.4/5.5 and Davis-Farnsworth Conj. 1.1)",
+   "title": "Cassini ovals, translated polynomials, and the arithmetic of their discriminants and resultants",
+   "url": "https://arxiv.org/abs/2611.21142",
+   "statement": "Let f_n(λ) = det(A(P_n) − λI) be the characteristic polynomial of the adjacency matrix of the path P_n on n vertices (f_0 = 1, f_1 = −λ, f_n = −λ f_{n−1} − f_{n−2}; equivalently f_n(λ) = U_n(−λ/2) with U_n the Chebyshev polynomial of the second kind), and let F_k be the Fibonacci numbers (F_1 = F_2 = 1). Claim: for every n ≥ 1, every complex solution λ of f_n(λ) = F_{n+1} satisfies (Re λ)^2/5 + (Im λ)^2 ≤ 1, i.e. lies in the closed ellipse with foci ±2 and semi-axes √5 and 1. (Since U_n(i/2) = i^n F_{n+1}, this is the case a = 2, κ = 1, ω = i^{−n} of the ellipse inclusion for the zeros of U_n(z/a) − ω U_n(iκ/a), |ω| = 1, which Oyengo states as open.)",
+   "known": "GJM (2201.08490) conjectured the roots lie on an ellipse, |Im λ| ≤ 1, real parts unbounded. Davis-Farnsworth (2510.02008, Thm 3.5) proved the ellipse inclusion for n ≡ 0 (mod 4) via Oyengo's ω = 1 theorem. Oyengo (2611.21142, Cor. 4.5) proved |λ^2 − 4| ≤ 5 for all n (Cassini oval, hence |Re λ| ≤ 3, |Im λ| ≤ 5/4) and says closing the gap to the ellipse remains open. My own check: for n odd the claim follows in a few lines: with −λ = 2cos θ, θ = s+it, |U_n|^2 = (sin^2((n+1)s)+sinh^2((n+1)t))/(sin^2 s+sinh^2 t) ≥ sinh^2((n+1)t)/cosh^2 t, which is increasing in |t| and equals F_{n+1}^2 at e^{t} = golden ratio (the ellipse) when n+1 is even. So only n ≡ 2 (mod 4) (equation U_n(z/2) = −U_n(i/2)) is really open. Numerics (numpy roots, n ≤ 40): max of x^2/5+y^2 − 1 over roots is −1.5e-3 at n=22, −3.1e-4 at n=38 for n ≡ 2 mod 4; never positive.",
+   "why": "Small, concrete analytic statement with one remaining residue class. Attack: on the level curve |Im θ| = t0 of the ellipse, apply argument principle / Rouché to sin((n+1)θ) + F_{n+1} sin θ (n even) on the strip, or adapt Oyengo's real-ω interlacing argument to ω = −1 (zeros as images of rotated roots of unity shifted by half a step). Also a literal disproof of GJM's 'roots lie on an ellipse' (exactly) for some small n is easy and could be added.",
+   "status_check": "prior.py (arXiv 2611.21142 + words 'Gullerud Johnson Mbirika conjecture', 'translated Chebyshev polynomial zeros ellipse Fibonacci'): only a tracker listing the paper (omr/results), GitHub queries rate-limited. Two web searches (conjecture + ellipse + proof 2026) found only GJM 2201.08490 and Davis-Farnsworth 2510.02008; no full proof.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.01282",
+   "label": "Conjecture 1 (m = 8 case)",
+   "title": "Small-LCM Distinct Covering Systems via Segmented Local Search",
+   "url": "https://arxiv.org/abs/2611.01282",
+   "statement": "A distinct covering system is a finite family of congruences x ≡ a_i (mod d_i) with pairwise distinct moduli d_i ≥ 2 whose union is Z; L_min(m) is the least lcm(d_1,...,d_k) over distinct covering systems with minimum modulus m. Conjecture: L_min(8) = 20160 (also L_min(9) = 75600, L_min(10) = 302400, L_min(11) = 3326400). By the paper's filters, the m = 8 case is equivalent to: for L = 10080 and for L = 15120 there is no choice of one residue class a_d mod d for each divisor d ≥ 8 of L covering Z/LZ.",
+   "known": "Covers with these LCMs are constructed and independently verified (also formalised in Lean by open-math-agents). L_min(7) = 10080 proved in 2607.19029 with Gurobi. For m = 8 reciprocal-sum and partial-sum filters plus Gurobi exclude all L < 20160 except 10080 and 15120. Local search at 15120 leaves >= 68 points uncovered (paper), Kaistarrr/arxiv-conjecture-checks found no cover at 10080/15120 in ~1 CPU-hour each.",
+   "why": "Two concrete finite instances. Either a cover at 15120 (counterexample) or an exclusion via a stronger partial-sum/LP bound on a subset of moduli, CRT layer decomposition (15120 = 2^4·3^3·5·7), or SAT/ILP with symmetry breaking. Exclusions are hard; honest low tractability.",
+   "status_check": "prior.py: open-math-agents PRs only formalise Theorem 1 (the constructions), not Conjecture 1 (statement file says the conjecture is not asserted); Kaistarrr repo audit: no cover found. Web search: no paper claiming L_min(8). Note: already returned by an earlier scout (run r09, catalogue 2611.01282-01).",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.11972",
+   "label": "Conjecture 1.2",
+   "title": "An Analytic Evaluation of Euler Sharp Sums",
+   "url": "https://arxiv.org/abs/2611.11972",
+   "statement": "For an index k = (k_1,...,k_r) of positive integers, some of them barred (barred entry = sign −1), the Euler sum is ζ(k;ε) = Σ_{0<n_1<...<n_r} ε_1^{n_1}···ε_r^{n_r}/(n_1^{k_1}···n_r^{k_r}), and the Euler sharp sum is ζ^♯(k_1,...,k_r) = Σ 2^{dep(q)} ζ(q), the sum over all q = (k_1 ∘ ··· ∘ k_r) with each ∘ either ',' or '⊕' (merging adjacent entries by adding weights, signs multiplying). Call a value unramified if it is a Q-linear combination of multiple zeta values. Conjecture: if b is odd and a, c ≤ 2, then ζ^♯({2}^a, {1}^b, {2̄}^c) is unramified.",
+   "known": "a = c = 1 (i.e. ζ^♯(2,{1}^{d−3},2̄), d even) is Theorem 1.1, with an explicit MZV formula, proving the even-d case of Xu-Zhao Conj. 7.7 (2607.23455); motivic version unramified for even d was shown by Xu-Zhao. Other (a,c) supported only by numerics (GP-Pari); authors say their method fails.",
+   "why": "Glanois' motivic descent criterion (coaction computations) handled the a=c=1 family motivically; the same computation for (a,c) ∈ {(1,2),(2,1),(2,2),(0,·)} may go through; also numeric PSLQ to find the explicit formulas first. Lean essentially out of reach (needs MZV theory).",
+   "status_check": "prior.py (2611.11972, 'Euler sharp sum unramified'): nothing (some GitHub queries rate-limited). Web search found only the paper and Xu-Zhao background (2309.06925, 2607.23455, 2609.09917); no proof. Range of a (whether a = 0 allowed) ambiguous in the source.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2611.01793",
+   "label": "Theorem 1.1 / Theorem 2.5 (bound 10^22 left unsharpened)",
+   "title": "Groups of Prime Units",
+   "url": "https://arxiv.org/abs/2611.01793",
+   "statement": "A group of prime units modulo n is a subgroup of (Z/nZ)^× all of whose nonidentity elements have standard representative in {1,...,n−1} that is prime. It is compact if it contains every prime unit p with √n < p < n − √n and also n − 1 when n − 1 is prime. Determine all compact groups: claim that they occur exactly for n ∈ {2,3,4,5,6,8,10,12,18,24,30} (orders 1,2,2,1,2,4,1,4,6,8,8).",
+   "known": "Paper proves no compact group for n ≥ 10^22 (so order < 10^22) and lists the 9 complete groups (n ≤ 30). My brute-force check: for 2 ≤ n ≤ 3000 the compact ones are exactly the 11 moduli above.",
+   "why": "Elementary sharpening: for odd n take a prime p in (√n, √(2n)) with p ∤ n, then p^2 − n is even and > 2, so composite; for even n with n ≡ 1 mod 3 any such p gives 3 | p^2 − n; remaining classes need two primes p, q in (1.1√n, 1.2√n) in prescribed classes mod a small prime ℓ ∤ n, available from explicit PNT in APs (Bennett-Martin-O'Bryant-Rechnitzer) above a modest bound, then a direct computation below it. Not stated as a question in the paper, so interest modest.",
+   "status_check": "Web search on the title and author: only the paper itself. prior.py not run separately for this paper because of GitHub rate limits; no tracker entry seen.",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 5
+  }
+ ]
+}

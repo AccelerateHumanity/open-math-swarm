@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.13728",
+   "label": "Open case m = 4 of the Recht-Re inequality (Introduction)",
+   "title": "A Rank-One Counterexample to a Four-Matrix Operator-Norm Conjecture",
+   "url": "https://arxiv.org/abs/2612.13728",
+   "statement": "Let n >= 4 and let A_1,...,A_n be real symmetric positive semidefinite matrices of the same size. Then, with the operator norm, || (1/(n(n-1)(n-2)(n-3))) sum over pairwise distinct j_1,j_2,j_3,j_4 in {1,...,n} of A_{j_1}A_{j_2}A_{j_3}A_{j_4} || <= || (1/n) sum_{i=1}^n A_i ||^4.",
+   "known": "True for n = 4 and n = 5 (Lai and Lim, noncommutative Positivstellensatz and semidefinite programming). The analogue is true for product length 1, 2, 3 and all n, and false for length 5 with n = 5. Lai and Lim suspect that length 4 holds for all n >= 4. The paper refutes Zhang's stronger four-matrix estimate, so that route is closed.",
+   "why": "Only n >= 6 is left. Of the two Loewner inequalities, the lower one has much room: our optimisation gives at most 0.54 of the bound for n = 6 (d = 3, 4) and 0.40 for n = 7 (d = 3). So the task is the upper bound, a sum-of-squares identity of degree 4. The symmetric group acts on the words of length at most 2, so the semidefinite program has bounded block sizes independent of n; compute it for n = 4 to 10, guess the rational dependence on n, and prove it symbolically. One can first write the distinct-index sum by inclusion-exclusion in S = sum A_i, sum A_i^2, sum A_i X A_i and so on.",
+   "status_check": "The paper, submitted to arXiv in December 2026, calls the general m = 4 case still open. WebSearch found no later result. prior.py: only formal disproofs of the full conjecture (by title). GitHub issue search was rate limited for part of the queries (repeat them); Zenodo, Palomar and Semantic Scholar are blocked on this machine. ",
+   "tractability": 5,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.13590",
+   "label": "Conjecture 1.1",
+   "title": "Linear Stability in the Finite-Dimensional P_lambda Problem near lambda=1",
+   "url": "https://arxiv.org/abs/2612.13590",
+   "statement": "For an n-dimensional real normed space V with n >= 2 put S(V) = min over n-tuples of unit vectors v_1,...,v_n in V of max_{i<j} max{ ||v_i+v_j||, ||v_i-v_j|| } (linear independence is not required). Conjecture: every finite-dimensional real normed space V of dimension at least two satisfies S(V) <= sqrt(2).",
+   "known": "n=2 is the classical bound for Schaeffer's constant. The paper proves S(V) <= 21/11 for n-dimensional subspaces of l_infinity^N (John's decomposition plus a selection lemma). Equality for Euclidean spaces. Makeev: in dimension 3 there are three unit vectors whose pairwise sums and differences all have one common norm (value not controlled). The paper disproves Makeev's stronger wish that the common value can be sqrt(2) for every n >= 3, with spaces for which S(V) <= sqrt(2) still holds. The conjecture would improve the paper's stability theorem to d(V,l_infinity^n) <= (sqrt2-1)lambda/(sqrt2-lambda).",
+   "why": "Own idea, checked only by hand: the conjecture holds to first order near Euclidean space. For ||x|| = |x|(1+eps h(x/|x|)), take the orthonormal frame maximising sum h(e_i); comparing it with the frame turned by 45 degrees in the plane of e_i,e_j gives h((e_i+e_j)/sqrt2)+h((e_i-e_j)/sqrt2) <= h(e_i)+h(e_j), and an O(eps) tilt equalises the sum and the difference, so S <= sqrt2 + O(eps^2). First attack: make this variational argument global (extremise a product of norms over frames orthonormal for a suitable ellipsoid, then use a fixed point or degree argument to balance ||v_i+v_j|| and ||v_i-v_j||; there are n(n-1)/2 such equations). Second attack: hunt for a counterexample among polytopal norms in dimensions 3 to 6; a counterexample is a finite certificate. A quick random search in dimensions 3 and 4 gave typical values 1.26 to 1.42; the few larger values came from nearly degenerate norms on which the optimiser had not converged (one was a parallelotope, where S=1), so it is no evidence against the statement.",
+   "status_check": "prior.py (trackers, GitHub, local arXiv copy): nothing. WebSearch for unit vectors with small pairwise sums and differences, Schaeffer constant, Makeev: only the paper itself. The paper is from 8 December 2026. GitHub issue search was rate limited for part of the queries (repeat them); Zenodo, Palomar and Semantic Scholar are blocked on this machine. ",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2006.01510",
+   "label": "Conjecture in Section 6: upper half of the Recht-Re inequality, (2)",
+   "title": "Recht-Re Noncommutative Arithmetic-Geometric Mean Conjecture is False",
+   "url": "https://arxiv.org/abs/2006.01510",
+   "statement": "Let 1 <= m <= n and let A_1,...,A_n be real symmetric positive semidefinite d x d matrices (any d) with A_1 + ... + A_n <= n I in the Loewner order. Then the sum over all m-tuples (j_1,...,j_m) of pairwise distinct indices in {1,...,n} satisfies sum A_{j_1} A_{j_2} ... A_{j_m} <= (n!/(n-m)!) I in the Loewner order.",
+   "known": "True for m <= 3 (Recht-Re, Zhang, Israel-Krahmer-Ward, Lai-Lim) and for (m,n) = (4,4), (4,5) by a sum-of-squares computation of Lai and Lim. The lower half (sum >= -(n!/(n-m)!) I) is false for m = n = 5, which refuted the original conjecture; Lai and Lim conjecture that the upper half holds for all m <= n.",
+   "why": "It is the surviving part of a well-known machine-learning conjecture, and it is sharp (all A_i equal). Our quick optimisation (d = 2 for m = n = 4, 6, 7; d = 3, 4 for m = n = 5; d = 3 for m = n = 6) always gave the maximum 1.0000 times the bound and no violation. First attack: with sum A_i = n I, look for a recursion in m or a convexity argument on E_S = sum over orders of products over S; a symmetry-reduced semidefinite program (S_n acts on the words) for m = 4, 5, 6 may show a certificate with a pattern in n. Counterexample search should go to m = n = 7 to 9 with d = 3 to 5, which is cheap with the subset recursion E_S = sum_j A_j E_{S minus j}.",
+   "status_check": "WebSearch: only the 2020 paper and older ones; no proof or refutation of the upper half. prior.py for the batch paper 2612.13728 finds two Lean repositories (lean4human) that, by title, formalise the disproof of the full inequality (one of them for equal count and order); we did not open them, and they should be opened to make sure that they do not treat the upper half. GitHub issue search was rate limited for part of the queries (repeat them); Zenodo, Palomar and Semantic Scholar are blocked on this machine. ",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2610.12499",
+   "label": "Borcea variance conjecture (1.1), strongest open case q = 1",
+   "title": "A proof of Borcea's quadratic variance conjecture",
+   "url": "https://arxiv.org/abs/2610.12499",
+   "statement": "For a complex polynomial p(z) = c prod_{i=1}^n (z - z_i) of degree n >= 2 with c nonzero (zeros listed with multiplicity) put sigma_1(p) = min_{b in C} (1/n) sum_{i=1}^n |z_i - b|. Conjecture (Borcea): for every zero a of p there is a zero zeta of p' with |a - zeta| <= sigma_1(p). (More generally with sigma_q(p) = min_b ((1/n) sum |z_i - b|^q)^{1/q}, open for every 1 <= q < 2; sigma_q is nondecreasing in q, so q = 1 is the strongest case.)",
+   "known": "q >= 2 for all degrees (arXiv:2610.02035 and arXiv:2610.12499, computer-assisted for moderate degrees); q = infinity is Sendov's conjecture, proved in 2026. For q = 1: n <= 3 (Khavinson, Pereira, Putinar, Saff, Shimorin, arXiv:1010.5167). False for q < 1.",
+   "why": "For q = 1 there are two different extremal families, z^n - 1 and z(z-1)^{n-1}, the second one only at q = 1. So q = 1 is much tighter than q = 2, and nobody seems to have reported a serious search; intermediate or perturbed configurations deserve one. Our short random optimisation over zeros with multiplicities reached ratio 1.0000 for n = 4 and 7 and never exceeded 1, but it converged badly for larger n, so the range is essentially unexplored. First attack: optimise from perturbations of both families and from two- and three-cluster configurations for n = 4 to 40 with high-precision roots, and compute the second-order expansion at z(z-1)^{n-1}. If it survives, run the certificate method of the two papers for q slightly below 2. A counterexample for q = 1 is a finite exact check.",
+   "status_check": "WebSearch (three phrasings): MathWorld's entry, citing Zhang 2026, says the case p = 1 remains open; no later proof or counterexample found. prior.py shows an open issue of 2 December 2026 that lists it as an open prize problem (TheJustinSunPrize/awards 5662; only its title was visible to us), and a claimed refutation of a different statement of the 2011 paper (its Conjecture 4 on univalence, by z - z^4). GitHub issue search was rate limited for part of the queries (repeat them); Zenodo, Palomar and Semantic Scholar are blocked on this machine. ",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.19126",
+   "label": "Conjecture 1.2 (Tang-Zhang), endpoint lambda = 1",
+   "title": "Beyond Sendov's conjecture: the quadratic Tang-Zhang inequality",
+   "url": "https://arxiv.org/abs/2609.19126",
+   "statement": "Let p be a complex polynomial of degree n >= 2 with all its zeros in the closed unit disk, and let zeta_1,...,zeta_{n-1} be its critical points, counted with multiplicity. For every zero a of p, sum_{j=1}^{n-1} 1/|a - zeta_j| >= n - 1, where a term with zero denominator is interpreted as +infinity. (The conjecture is stated for all exponents lambda >= 1, i.e. sum 1/|a - zeta_j|^lambda >= n - 1; lambda = 1 implies all others and 1 <= lambda < 2 is open.)",
+   "known": "lambda >= 2 for all n (arXiv:2609.19126, with a certificate of 6593 rectangles and a Lean 4 formalization). For |a| = 1 and every lambda >= 1 it follows from the identity sum 1/(a - zeta_j) = 2 sum_{z_i != a} 1/(a - z_i) for a simple zero a, since Re(a/(a - z)) >= 1/2 for |z| <= 1. The original source is Tang and Zhang, arXiv:2508.10341, Conjecture 1.10; the batch paper 2610.12499 quotes it.",
+   "why": "The method for lambda = 2 is new and explicit, and its two integral identities do not depend on lambda; one needs a replacement for the second-moment bound, for instance first moments of |q_j| with q_j = 1/(a - zeta_j) together with |prod (1 - t q_j)| <= exp-type or power-mean bounds. First attack: rerun the certificate at lambda = 1.9, 1.5 to see where it breaks. In parallel search for a counterexample with a slightly inside the circle: a hill climb of ours over degrees 2 to 24 ended near |a| = 1 with a mean of 1.000 (up to 1.008 at the largest degrees, where it had not converged) and no violation.",
+   "status_check": "WebSearch with several phrasings: the quadratic case and Sendov/Schmeisser type results only, nothing on lambda = 1. The paper on Schmeisser's conjecture (2611.19084) and the later Schoenberg-type paper (2611.31058) do not settle it in the passages found by text search. One GitHub issue search returned nothing relevant. GitHub issue search was rate limited for part of the queries (repeat them); Zenodo, Palomar and Semantic Scholar are blocked on this machine. ",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "Read all 40 abstracts of the batch and ran the statement extraction on all 40 papers plus 7 related ones; opened the text of about 12 papers at the relevant passages. Not opened (blocked): Zenodo, Palomar, Semantic Scholar, MathOverflow; MathWorld and Tao's blog seen only as search extracts or citations. GitHub issue search partly rate limited. Dropped: conjectures of Tang-Zhang on Schoenberg-type sums (2611.31058 says it confirms them), the real and complex Lebesgue numerical-index conjecture (disproved), Segre-number conjectures and model-theoretic questions (too much theory)."
+}
