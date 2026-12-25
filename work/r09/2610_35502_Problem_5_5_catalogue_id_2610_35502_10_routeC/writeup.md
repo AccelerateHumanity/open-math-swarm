@@ -176,6 +176,11 @@ Not done: a rate for all K; a complete Lean proof (`draft.lean` has the statemen
 Prior art: our lookup and three web searches found no solution. GitHub was only partly searched (rate limits); Zenodo, the Palomar registry and Semantic Scholar could not be opened.
 Novelty is therefore not certain.
 
+Two other agents worked in parallel. Route A (`..._routeA/writeup.md`) claims the same theorem with a different one-level lemma (a Fourier coefficient bounded below);
+it was read after this proof was complete and is not used here. Route B is developing a Lean proof through another monotone potential (unfinished when last looked at).
+Common to all: a concave potential of the projected density. `check.py` also tests the cell count of Step 5 (20000 random draws, those outside the admissible range skipped; minimum 7.7 times the claimed
+bound) and the sum over E* x L* of Step 4 (at most 0.04 of the claimed bound).
+
 ## References
 - Survey on Favard length and rectifiability, arXiv:2610.35502, Problem 5.5 (Section 5, "Iterated grids").
 - P. Mattila, Geometry of Sets and Measures in Euclidean Spaces, CUP 1995, Theorem 18.1 (Besicovitch-Federer projection theorem). Cited from memory.

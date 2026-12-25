@@ -95,6 +95,7 @@ lemma sparse {F T0 L : Finset ℕ} {k l ν : ℕ} (h : Blk F T0 L k l ν) (U : F
     have b1 := Nat.div_add_mod (U.min' hne) w
     have b2 := h.h4 _ (h.h1 _ (hU hmem))
     rw [← hwd] at b2
+    rw [← hm] at b1
     have hν : l ^ 2 ≤ ν ^ 2 := Nat.pow_le_pow_left h.h5 2
     have hh := hd A hA _ hmem
     have : A / w - m ≤ 2 * ν ^ 2 / w := by
@@ -131,8 +132,8 @@ lemma sparse {F T0 L : Finset ℕ} {k l ν : ℕ} (h : Blk F T0 L k l ν) (U : F
 lemma chain_card (n n' : ℕ → ℕ) (hn : Monotone n) (hn' : Monotone n') (D : Finset ℕ)
     (hD : ∀ i ∈ D, n i + n' i = i) : D.card ≤ (D.image n).card + (D.image n').card := by
   induction D using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hs ih =>
+  | empty => simp
+  | insert a s hs ih =>
     have ih := ih fun i hi => hD i (Finset.mem_insert_of_mem hi)
     have ha : a ∉ s := fun h => lt_irrefl _ (hs a h)
     rw [Finset.card_insert_of_notMem ha, Finset.image_insert, Finset.image_insert]
@@ -171,8 +172,8 @@ lemma tent_far (δ x : ℝ) (hδ : 0 ≤ δ) (hx : 0 < tent δ x) : |x| ≤ δ :
   revert hx
   unfold tent pp
   rcases lt_abs.1 h with h | h
-  · rw [max_eq_left, max_eq_left, max_eq_left] <;> linarith
-  · rw [max_eq_right, max_eq_right, max_eq_right] <;> linarith
+  · rw [max_eq_left, max_eq_left, max_eq_left] <;> intros <;> linarith
+  · rw [max_eq_right, max_eq_right, max_eq_right] <;> intros <;> linarith
 
 /-- second difference -/
 noncomputable def T2 (c s δ : ℝ) (F : Finset ℕ) (y : ℝ) : ℝ :=
@@ -204,7 +205,7 @@ lemma T2_pos {c s δ : ℝ} (hδ : 0 ≤ δ) {F : Finset ℕ} {y : ℝ} (h : 0 <
     by_contra h2
     have := tent_far δ _ hδ (not_le.1 h2)
     have h3 := hh p hp true
-    simp only [if_true] at h3
+    simp only [ite_true] at h3
     rw [show y - vl c s p - (c + s) = y - vl c s p - c - s by ring] at h3; linarith
   linarith [tent_nonneg δ (y - vl c s p - c) hδ, tent_nonneg δ (y - vl c s p - s) hδ]
 

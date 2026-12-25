@@ -79,3 +79,19 @@ sum s h(x_i)/5 <= 6d, and mu(A') <= 5 * 4.16*10^6 M eta * 6d < d/2.
 By Step 3 the measure 2 mu|_A satisfies 2 mu|_A(S) <= diam S whenever diam S <= delta/2 (apply it to A' = A cap S). By the definition of Hausdorff measure,
 2 mu|_A <= H^1. Evaluating on A gives 2 mu(A) <= mu(A), so mu(A)=0, a contradiction. QED
 
+## Status and remarks
+
+- This argument was found independently of the routeC agent, which proves the same theorem with the same main idea and has a Lean proof accepted by the checker
+  (id own_arXiv_2610_35502_Problem_5_6_4be0c9c1). For that reason this folder's verdict is "duplicate".
+- `draft.lean` compiles without sorry. It contains Steps 2 and 3 with these constants (`annulus`, `slab_mass`, `small_piece`). It does not contain
+  a formal statement of the problem, nor Steps 1 and 4 or the Lipschitz graph step; those are proved only on paper here.
+- "Purely 1-unrectifiable" may be read with Lipschitz graphs (Definition 2.2 of the survey, stated there for the plane) or with rectifiable curves. The proof uses only
+  Lipschitz graphs over the line spanned by w (case h = 0), so it covers both readings.
+- The proof is written for this curve only. Other non-degenerate curves were not checked.
+- Prior art: web searches found no earlier solution; arXiv:2311.14667 (January 2024) lists the restricted Besicovitch-Federer theorem in R^3 as open. The GitHub issue search was rate
+  limited, and Zenodo, the Palomar registry and Semantic Scholar could not be reached, so novelty is not established.
+
+## References
+
+arXiv:2610.35502 (Problem 5.6, Definition 2.2); arXiv:2311.14667 (closing remarks); arXiv:2208.06896 (dim > 1 case, abstract and introduction read); P. Mattila, Geometry of Sets and
+Measures in Euclidean Spaces, Chapters 15 and 18 (classical proof, cited from memory).

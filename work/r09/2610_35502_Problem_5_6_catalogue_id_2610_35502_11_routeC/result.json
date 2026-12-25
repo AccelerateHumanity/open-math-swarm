@@ -1,0 +1,21 @@
+{
+ "statement": "Let gamma(theta)=(cos 2 pi theta, sin 2 pi theta, 1)/sqrt2 and rho_theta(x)=x.gamma(theta). If E in R^3 is compact, purely 1-unrectifiable (H^1(E cap Gamma)=0 for every rotated Lipschitz graph Gamma, the survey's Definition 2.2 carried to R^3) and 0<H^1(E)<infinity, then H^1(rho_theta(E))=0 for H^1-a.e. theta in [0,1).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer to Problem 5.6 is yes. Suppose not. Then for some M there is a positive-measure set of pairs (x,theta) for which strips |rho_theta(y-x)|<q have H^1|_E-mass <= Mq for all q, and no other y in E within 1/(M+1) of x satisfies rho_theta(y-x)=0. By Fubini and Lebesgue density choose theta0, s and A in E with H^1(A)>0 such that for x in A the bad theta fill only a fraction eta of the interval of length ~s around theta0. Apply the Lorentz boost at theta0 of parameter s (coordinates scaled by s^-2, s^-1, 1). Every vector in a fixed-aperture cone around the boosted spacelike plane is orthogonal to some gamma(theta) with |theta-theta0|<=s. For y in E near x this theta is a bad parameter. Covering the bad set by Vitali intervals and using the strip bound at nearby good parameters shows that the cone at x with boosted radius h has mass <= C M eta s^2 h. The usual cone lemma (pure unrectifiability plus Vitali) then gives mass <= C M eta s^2 delta for boosted balls of radius delta. The boost is 2s^-2-Lipschitz, so H^1(U cap A) <= C M eta diam U <= diam(U)/2 for all small U, hence 2H^1(A) <= H^1(A), a contradiction. The gain s^2 from the strip bound cancels the loss s^-2 of the boost, so the light-cone degeneracy costs nothing. The proof is for this specific curve only. The full argument is formalized in Lean and accepted by the checker. The prior-art check is incomplete: GitHub issue search was rate limited, Zenodo, Palomar and Semantic Scholar were unreachable, and related papers were only keyword-searched. The routeB agent found independently a proof with the same main idea.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_35502_Problem_5_6_4be0c9c1",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_6_catalogue_id_2610_35502_11_routeC/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_6_catalogue_id_2610_35502_11_routeC/writeup.md",
+ "references": [
+  "arXiv:2610.35502, Problem 5.6 and Definition 2.2",
+  "arXiv:1302.6550 (Fassler-Orponen; keyword-searched)",
+  "arXiv:1104.3453 (keyword-searched)",
+  "arXiv:2511.12636 (keyword-searched)",
+  "arXiv:2606.00381 (keyword-searched)",
+  "arXiv:2608.10253 (keyword-searched)"
+ ],
+ "next_step": "Independent review of the Lean statement against the paper; extend to general non-degenerate curves and to Problem 5.7."
+}

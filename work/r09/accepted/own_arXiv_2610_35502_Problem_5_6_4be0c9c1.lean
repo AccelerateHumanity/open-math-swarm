@@ -815,6 +815,31 @@ def Z (E : Set E3) (M : ℕ) : Set (E3 × ℝ) :=
     ∀ k : ℕ, ¬ ∃ y ∈ E, 1 / ((k : ℝ) + 1) ≤ dist y p.1 ∧ dist y p.1 ≤ 1 / ((M : ℝ) + 1) ∧
       R p.2 (y - p.1) = 0}
 
+lemma closedC (E : Set E3) (a b : ℝ) :
+    IsClosed {z : E × (E3 × ℝ) | a ≤ dist (z.1 : E3) z.2.1 ∧
+      dist (z.1 : E3) z.2.1 ≤ b ∧ R z.2.2 ((z.1 : E3) - z.2.1) = 0} := by
+  have c1 : Continuous fun z : E × (E3 × ℝ) => (z.1 : E3) :=
+    continuous_subtype_val.comp continuous_fst
+  have c2 : Continuous fun z : E × (E3 × ℝ) => z.2.1 := continuous_fst.comp continuous_snd
+  have c3 : Continuous fun z : E × (E3 × ℝ) => z.2.2 := continuous_snd.comp continuous_snd
+  have hdc : Continuous fun z : E × (E3 × ℝ) => dist (z.1 : E3) z.2.1 := c1.dist c2
+  have hp : Continuous fun z : E × (E3 × ℝ) => (z.2.2, (z.1 : E3) - z.2.1) :=
+    c3.prodMk (c1.sub c2)
+  have hR : Continuous fun z : E × (E3 × ℝ) => R z.2.2 ((z.1 : E3) - z.2.1) := by
+    have := Continuous.comp (g := fun p : ℝ × E3 => R p.1 p.2) R_cont hp
+    simpa only [Function.comp_def] using this
+  have e := ((isClosed_Ici (a := a)).preimage hdc).inter
+    (((isClosed_Iic (a := b)).preimage hdc).inter ((isClosed_singleton (x := (0:ℝ))).preimage hR))
+  have e2 : {z : E × (E3 × ℝ) | a ≤ dist (z.1 : E3) z.2.1 ∧
+      dist (z.1 : E3) z.2.1 ≤ b ∧ R z.2.2 ((z.1 : E3) - z.2.1) = 0} =
+      (fun z : E × (E3 × ℝ) => dist (z.1 : E3) z.2.1) ⁻¹' Ici a ∩
+      ((fun z : E × (E3 × ℝ) => dist (z.1 : E3) z.2.1) ⁻¹' Iic b ∩
+      (fun z : E × (E3 × ℝ) => R z.2.2 ((z.1 : E3) - z.2.1)) ⁻¹' {0}) := by
+    ext z
+    simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_Ici, mem_Iic, mem_singleton_iff]
+  rw [e2]
+  exact e
+
 lemma Z_meas (E : Set E3) (hE : IsCompact E) (hEfin : μH[1] E < ∞) (M : ℕ) :
     MeasurableSet (Z E M) := by
   have : IsFiniteMeasure ((μH[1] : Measure E3).restrict E) := ⟨by simpa using hEfin⟩
@@ -836,12 +861,7 @@ lemma Z_meas (E : Set E3) (hE : IsCompact E) (hEfin : μH[1] E < ∞) (M : ℕ) 
     exact measurableSet_le (measurable_measure_prodMk_left hS) measurable_const
   · refine MeasurableSet.iInter fun k => MeasurableSet.compl ?_
     apply IsClosed.measurableSet
-    have hC : IsClosed {z : E × (E3 × ℝ) | 1 / ((k : ℝ) + 1) ≤ dist (z.1 : E3) z.2.1 ∧
-        dist (z.1 : E3) z.2.1 ≤ 1 / ((M : ℝ) + 1) ∧ R z.2.2 ((z.1 : E3) - z.2.1) = 0} := by
-      refine (isClosed_le continuous_const (by fun_prop)).inter
-        ((isClosed_le (by fun_prop) continuous_const).inter (isClosed_eq ?_ continuous_const))
-      exact R_cont.comp (by fun_prop : Continuous fun z : E × (E3 × ℝ) =>
-        (z.2.2, (z.1 : E3) - z.2.1))
+    have hC := closedC E (1 / ((k : ℝ) + 1)) (1 / ((M : ℝ) + 1))
     convert isClosedMap_snd_of_compactSpace _ hC using 1
     ext p
     constructor

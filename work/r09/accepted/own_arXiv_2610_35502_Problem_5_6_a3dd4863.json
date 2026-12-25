@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2610_35502_Problem_5_6_a3dd4863",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.35502, Problem 5.6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_35502_Problem_5_6_a3dd4863 (49s)\nwarning: Swarm/Cown_arXiv_2610_35502_Problem_5_6_a3dd4863.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_35502_Problem_5_6_a3dd4863:irArts\nwarning: Swarm/Cown_arXiv_2610_35502_Problem_5_6_a3dd4863.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (E : Set Swarm.R3),\\n  IsCompact E →\\n    Swarm.PurelyUnrectifiable E →\\n      ENNReal.instPartialOrder.lt 0\\n          (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) E) →\\n        ENNReal.instPartialOrder.lt (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) E)\\n            ENNReal.instTop.top →\\n          Filter.Eventually\\n            (fun θ =>\\n              Eq\\n                (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1)\\n                  (Set.image (Swarm.rho θ) E))\\n                0)\\n            (MeasureTheory.ae ((MeasureTheory.Measure.hausdorffMeasure 1).restrict (Set.Ico 0 1)))\",\"Swarm.R3 : Type := EuclideanSpace Real (Fin 3)\",\"Swarm.PurelyUnrectifiable : Set Swarm.R3 → Prop := fun E =>\\n  ∀ (Γ : Set Swarm.R3),\\n    Swarm.IsLipschitzGraph Γ →\\n      Eq (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) (Set.instMin.min E Γ)) 0\",\"Swarm.IsLipschitzGraph : Set Swarm.R3 → Prop := fun Γ =>\\n  Exists fun v =>\\n    And (Eq ((PiLp.instNorm 2 fun x => Real).norm v) 1)\\n      (Exists fun K =>\\n        Exists fun g =>\\n          And (LipschitzWith K g)\\n            (And (∀ (t : Real), Eq ((PiLp.innerProductSpace fun x => Real).inner Real (g t) v) t) (Eq Γ (Set.range g))))\",\"Swarm.gam._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.PurelyUnrectifiable._proof_1 : BorelSpace (PiLp 2 fun x => Real) := (no value)\",\"Swarm.rho : Real → Swarm.R3 → Real := fun θ x => (PiLp.innerProductSpace fun x => Real).inner Real x (Swarm.gam θ)\",\"Swarm.gam : Real → Swarm.R3 := fun θ =>\\n  instHSMul.hSMul (instHDiv.hDiv 1 (Real.sqrt 2))\\n    {\\n      ofLp :=\\n        Matrix.vecCons (Real.cos (instHMul.hMul (instHMul.hMul 2 Real.pi) θ))\\n          (Matrix.vecCons (Real.sin (instHMul.hMul (instHMul.hMul 2 Real.pi) θ)) (Matrix.vecCons 1 Matrix.vecEmpty)) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (E : Set Swarm.R3),\n  IsCompact E →\n    Swarm.PurelyUnrectifiable E →\n      ENNReal.instPartialOrder.lt 0\n          (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) E) →\n        ENNReal.instPartialOrder.lt (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) E)\n            ENNReal.instTop.top →\n          Filter.Eventually\n            (fun θ =>\n              Eq\n                (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1)\n                  (Set.image (Swarm.rho θ) E))\n                0)\n            (MeasureTheory.ae ((MeasureTheory.Measure.hausdorffMeasure 1).restrict (Set.Ico 0 1)))",
+   "Swarm.R3 : Type := EuclideanSpace Real (Fin 3)",
+   "Swarm.PurelyUnrectifiable : Set Swarm.R3 → Prop := fun E =>\n  ∀ (Γ : Set Swarm.R3),\n    Swarm.IsLipschitzGraph Γ →\n      Eq (MeasureTheory.Measure.instFunLike.coe (MeasureTheory.Measure.hausdorffMeasure 1) (Set.instMin.min E Γ)) 0",
+   "Swarm.IsLipschitzGraph : Set Swarm.R3 → Prop := fun Γ =>\n  Exists fun v =>\n    And (Eq ((PiLp.instNorm 2 fun x => Real).norm v) 1)\n      (Exists fun K =>\n        Exists fun g =>\n          And (LipschitzWith K g)\n            (And (∀ (t : Real), Eq ((PiLp.innerProductSpace fun x => Real).inner Real (g t) v) t) (Eq Γ (Set.range g))))",
+   "Swarm.gam._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.PurelyUnrectifiable._proof_1 : BorelSpace (PiLp 2 fun x => Real) := (no value)",
+   "Swarm.rho : Real → Swarm.R3 → Real := fun θ x => (PiLp.innerProductSpace fun x => Real).inner Real x (Swarm.gam θ)",
+   "Swarm.gam : Real → Swarm.R3 := fun θ =>\n  instHSMul.hSMul (instHDiv.hDiv 1 (Real.sqrt 2))\n    {\n      ofLp :=\n        Matrix.vecCons (Real.cos (instHMul.hMul (instHMul.hMul 2 Real.pi) θ))\n          (Matrix.vecCons (Real.sin (instHMul.hMul (instHMul.hMul 2 Real.pi) θ)) (Matrix.vecCons 1 Matrix.vecEmpty)) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
