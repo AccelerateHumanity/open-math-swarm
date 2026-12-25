@@ -1,0 +1,12 @@
+{"statement": "arXiv:2611.21947, Problem 52, first question: there is a sequence k_n -> infinity such that for every alpha > 0 there is D with: for all n and all convex bodies C in R^n with d_BM(C,B) >= alpha*n, some affine map A : R^n -> R^{k_n} has A(C) a convex body and d_BM(A(C), T^{k_n}) <= D. The second question (k_n = Omega(n)) is not addressed.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The first question has a positive answer, proved in Lean (checker PASS) with k_n = floor(n^{1/4}). With alpha replaced by min(alpha,1), c = alpha^2/4 and D = max(13/c, 2(18/c^2+1)^2). The Lean proof is self-contained and differs from the earlier hand proof. (1) A minimal circumscribed ellipsoid (compactness) and a one-parameter ellipsoid perturbation give h*g >= 1/n for the two support values in every direction. (2) If p+(p-x)/s is in C for all x in C, s >= 1, then d_BM(C,B) <= sqrt(ns), using the inner centre (1+s)/(2s) p as in Lemma 4.1 of arXiv:2607.27041. (3) So for s = alpha^2 n/2 there is no such p; Helly and separation in a product give at most n+1 affine g_i >= 0 on C and points x_i in C with sum g_i = 1 and sum g_i(x_i) > 1+s. (4) At least cn indices have g_i(x_i) >= c; a greedy independent set gives k+1 of them with off-diagonal values <= c/(4k). (5) Inverting the diagonally dominant matrix gives an affine A with T in A(C) in t+(13/c)T. (6) Bounded k is handled by step 1 on a coordinate projection, with distance <= 2(k+1)^2.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2611_21947_Problem_52_first_ques_aafa24db",
+ "lean_path": "work/p06/2611_21947_Problem_52_first_question_catalogue_2611_21947_52/solution.lean",
+ "writeup_path": "work/p06/2611_21947_Problem_52_first_question_catalogue_2611_21947_52/writeup.md",
+ "references": ["arXiv:2611.21947, Definition 1, Theorem 53, Problem 52", "arXiv:2607.27041, Lemma 4.1 (only the section on the distance to the ball was read)"],
+ "next_step": "Independent comparison of the Lean Statement with the paper; the second question, k_n = Omega(n), remains open."}

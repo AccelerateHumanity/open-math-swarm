@@ -8,3 +8,7 @@
 - Workflow tool: available. Eight agents run at once; the limit is the one set in cloud/papers.js (`agents`, default 8).
 - Pushing to cloud/p06 works.
 - No changes to the scripts so far.
+
+## Early stop
+The run was stopped at 09:07 UTC on request relayed from another session (usage cost), while five attacks and one
+review were still open. Everything finished until then is saved.

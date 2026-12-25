@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_52_first_ques_aafa24db",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 52 (first question)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_52_first_ques_aafa24db (78s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_52_first_ques_aafa24db.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_52_first_ques_aafa24db:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_52_first_ques_aafa24db.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun k =>\\n  And (Filter.Tendsto k Filter.atTop Filter.atTop)\\n    (∀ (α : Real),\\n      Real.instLT.lt 0 α →\\n        Exists fun D =>\\n          ∀ (n : Nat) (C : Set (EuclideanSpace Real (Fin n))),\\n            Swarm.IsConvexBody C →\\n              ENNReal.instLE.le (ENNReal.ofReal (instHMul.hMul α n.cast)) (Swarm.dBM C (Swarm.ball n)) →\\n                Exists fun A =>\\n                  And\\n                    (Swarm.IsConvexBody\\n                      (Set.image\\n                        ((AffineMap.instFunLike Real (EuclideanSpace Real (Fin n))\\n                              (EuclideanSpace Real (Fin (k n)))).coe\\n                          A)\\n                        C))\\n                    (ENNReal.instLE.le\\n                      (Swarm.dBM\\n                        (Set.image\\n                          ((AffineMap.instFunLike Real (EuclideanSpace Real (Fin n))\\n                                (EuclideanSpace Real (Fin (k n)))).coe\\n                            A)\\n                          C)\\n                        (Swarm.simplexT (k n)))\\n                      (ENNReal.ofReal D)))\",\"Swarm.IsConvexBody : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Prop := fun {n} K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)\",\"Swarm.dBM : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Set (EuclideanSpace Real (Fin n)) → ENNReal := fun {n} K L => iInf fun μ => iInf fun x => ENNReal.ofReal μ\",\"Swarm.BMLe : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Set (EuclideanSpace Real (Fin n)) → Real → Prop := fun {n} K L μ =>\\n  And (Real.instLT.lt 0 μ)\\n    (Exists fun a =>\\n      Exists fun t =>\\n        And (Set.instLE.le L (Set.image (EquivLike.toFunLike.coe a) K))\\n          (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) K)\\n            (Set.image (fun x => instHAdd.hAdd t (instHSMul.hSMul μ x)) L)))\",\"Swarm.ball : (n : Nat) → Set (EuclideanSpace Real (Fin n)) := fun n => Metric.closedBall 0 1\",\"Swarm.simplexT : (k : Nat) → Set (EuclideanSpace Real (Fin k)) := fun k =>\\n  {\\n    Mem := fun y =>\\n      And (∀ (i : Fin k), Real.instLE.le 0 (y.ofLp i)) (Real.instLE.le (Finset.univ.sum fun i => y.ofLp i) 1) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun k =>\n  And (Filter.Tendsto k Filter.atTop Filter.atTop)\n    (∀ (α : Real),\n      Real.instLT.lt 0 α →\n        Exists fun D =>\n          ∀ (n : Nat) (C : Set (EuclideanSpace Real (Fin n))),\n            Swarm.IsConvexBody C →\n              ENNReal.instLE.le (ENNReal.ofReal (instHMul.hMul α n.cast)) (Swarm.dBM C (Swarm.ball n)) →\n                Exists fun A =>\n                  And\n                    (Swarm.IsConvexBody\n                      (Set.image\n                        ((AffineMap.instFunLike Real (EuclideanSpace Real (Fin n))\n                              (EuclideanSpace Real (Fin (k n)))).coe\n                          A)\n                        C))\n                    (ENNReal.instLE.le\n                      (Swarm.dBM\n                        (Set.image\n                          ((AffineMap.instFunLike Real (EuclideanSpace Real (Fin n))\n                                (EuclideanSpace Real (Fin (k n)))).coe\n                            A)\n                          C)\n                        (Swarm.simplexT (k n)))\n                      (ENNReal.ofReal D)))",
+   "Swarm.IsConvexBody : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Prop := fun {n} K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)",
+   "Swarm.dBM : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Set (EuclideanSpace Real (Fin n)) → ENNReal := fun {n} K L => iInf fun μ => iInf fun x => ENNReal.ofReal μ",
+   "Swarm.BMLe : {n : Nat} → Set (EuclideanSpace Real (Fin n)) → Set (EuclideanSpace Real (Fin n)) → Real → Prop := fun {n} K L μ =>\n  And (Real.instLT.lt 0 μ)\n    (Exists fun a =>\n      Exists fun t =>\n        And (Set.instLE.le L (Set.image (EquivLike.toFunLike.coe a) K))\n          (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) K)\n            (Set.image (fun x => instHAdd.hAdd t (instHSMul.hSMul μ x)) L)))",
+   "Swarm.ball : (n : Nat) → Set (EuclideanSpace Real (Fin n)) := fun n => Metric.closedBall 0 1",
+   "Swarm.simplexT : (k : Nat) → Set (EuclideanSpace Real (Fin k)) := fun k =>\n  {\n    Mem := fun y =>\n      And (∀ (i : Fin k), Real.instLE.le 0 (y.ofLp i)) (Real.instLE.le (Finset.univ.sum fun i => y.ofLp i) 1) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

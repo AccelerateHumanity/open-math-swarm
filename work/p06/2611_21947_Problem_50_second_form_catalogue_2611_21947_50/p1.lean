@@ -5,6 +5,37 @@ namespace Swarm
 open Set
 open scoped MatrixOrder ComplexOrder
 
+/-- The Euclidean space `E^n`. -/
+abbrev E (n : ℕ) := EuclideanSpace ℝ (Fin n)
+
+/-- The Banach-Mazur distance, formula (1) of the paper:
+`d_BM(C, D) = inf {l : D ⊆ a(C) ⊆ h_l(D)}`, where `a` runs over the (invertible) affine
+transformations and `h_l` over the homotheties of positive ratio `l` (with any centre `p`). -/
+noncomputable def dBM {n : ℕ} (C D : Set (E n)) : ℝ :=
+  sInf {l : ℝ | 0 < l ∧ ∃ (a : E n ≃ᵃ[ℝ] E n) (p : E n),
+    D ⊆ a '' C ∧ a '' C ⊆ AffineMap.homothety p l '' D}
+
+/-- `K` is centrally symmetric: it is symmetric about some point `c`. -/
+def CentrallySymmetric {n : ℕ} (K : Set (E n)) : Prop :=
+  ∃ c : E n, ∀ x ∈ K, (2 : ℝ) • c - x ∈ K
+
+/-- The unit ball `B_1^n` of the `ℓ_1` norm (for `n = 3` the octahedron). -/
+def octahedron (n : ℕ) : Set (E n) := {x | ∑ i, |x i| ≤ 1}
+
+/-- The unit ball `B_∞^n` of the `ℓ_∞` norm, `max_i |x_i| ≤ 1` (for `n = 3` the cube). -/
+def cube (n : ℕ) : Set (E n) := {x | ∀ i, |x i| ≤ 1}
+
+/-- Problem 50 of M. Lassak and S. J. Szarek, "Banach-Mazur distance and related methods of comparing
+convex bodies", arXiv:2611.21947, in its first (strongest) form, read as an assertion: there is a
+constant `C` such that for every `ε ≥ 0` and every centrally symmetric convex body `K` of `E^3`
+(compact, convex, nonempty interior) with `d_BM(K, B) ≥ √3 - ε`, where `B` is the Euclidean unit ball,
+`min {d_BM(K, B_1^3), d_BM(K, B_∞^3)} - 1 ≤ C ε`. -/
+def Statement : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ ε : ℝ, 0 ≤ ε → ∀ K : Set (E 3),
+    Convex ℝ K → IsCompact K → (interior K).Nonempty → CentrallySymmetric K →
+      √3 - ε ≤ dBM K (Metric.closedBall (0 : E 3) 1) →
+        min (dBM K (octahedron 3)) (dBM K (cube 3)) - 1 ≤ C * ε
+
 /-- coordinates of `E^3` (auxiliary, for the proof) -/
 abbrev V := Fin 3 → ℝ
 

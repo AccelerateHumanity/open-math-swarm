@@ -45,11 +45,14 @@ lemma pol_body {K : Set V} (hK : Body K) : Body (pol K) where
       have h2 := ip_cs x y
       have h3 : ip x x * ip y y ≤ 1 := by
         have h4 := ip_self_nonneg y
-        have h5 : ip y y * (ip m m + 1) < 1 := by rwa [← lt_div_iff₀ (by positivity), one_div]
+        have h5 : ip y y * (ip m m + 1) < 1 := by rwa [← lt_div_iff₀ (by linarith), one_div]
         nlinarith
       exact (abs_le.1 ((sq_le_one_iff_abs_le_one _).1 (h2.trans h3))).2
     refine interior_maximal hsub (isOpen_lt (by unfold ip; fun_prop) continuous_const) ?_
-    simp only [mem_ofPred_eq, ip, Pi.zero_apply]; simp; positivity
+    simp only [mem_ofPred_eq, ip, Pi.zero_apply]
+    simp only [ip] at h0
+    simp only [mul_zero, add_zero]
+    exact inv_pos.2 (by linarith)
 
 lemma pol_pol {K : Set V} (hK : Body K) : pol (pol K) = K := by
   apply Subset.antisymm
@@ -152,8 +155,8 @@ lemma adjoint (T : V ≃ₗ[ℝ] V) : ∃ S : V ≃ₗ[ℝ] V, ∀ x y, ip (T x)
     rw [hy] at this
     simpa [ip] using this.symm
   refine ⟨LinearEquiv.ofBijective S0 ⟨hi, LinearMap.injective_iff_surjective.1 hi⟩, fun x y => ?_⟩
-  have := h (T x) y
-  simpa using this
+  have h3 : ip (T x) (S0 y) = ip x y := by simpa using h (T x) y
+  exact h3
 
 lemma adm_pol {K D : Set V} {l : ℝ} (hl : 0 < l) (h : Adm K D l) : Adm (pol K) (pol D) l := by
   obtain ⟨T, h1, h2⟩ := h
@@ -280,12 +283,19 @@ lemma mem_of_Q {L : Set V} (hL : Body L) (hO : Oct ⊆ L) {a : V} (ha : a ∈ L)
       have x0 := hx0 0
       have x1 := hx0 1
       have x2 := hx0 2
-      rcases le_total (x 0) (x 1) with h | h <;> rcases le_total (x 0) (x 2) with h' | h' <;>
-        rcases le_total (x 1) (x 2) with h'' | h''
-      all_goals first
-        | exact ⟨x 0, x0, by intro i; fin_cases i <;> simp <;> linarith, by linarith⟩
-        | exact ⟨x 1, x1, by intro i; fin_cases i <;> simp <;> linarith, by linarith⟩
-        | exact ⟨x 2, x2, by intro i; fin_cases i <;> simp <;> linarith, by linarith⟩
+      have c0 : x 0 ≤ x 1 → x 0 ≤ x 2 → ∀ i, x 0 ≤ x i := by
+        intro h h' i; fin_cases i <;> simp <;> linarith
+      have c1 : x 1 ≤ x 0 → x 1 ≤ x 2 → ∀ i, x 1 ≤ x i := by
+        intro h h' i; fin_cases i <;> simp <;> linarith
+      have c2 : x 2 ≤ x 0 → x 2 ≤ x 1 → ∀ i, x 2 ≤ x i := by
+        intro h h' i; fin_cases i <;> simp <;> linarith
+      rcases le_total (x 0) (x 1) with h | h
+      · rcases le_total (x 0) (x 2) with h' | h'
+        · exact ⟨x 0, x0, c0 h h', by linarith⟩
+        · exact ⟨x 2, x2, c2 h' (h'.trans h), by linarith⟩
+      · rcases le_total (x 1) (x 2) with h' | h'
+        · exact ⟨x 1, x1, c1 h h', by linarith⟩
+        · exact ⟨x 2, x2, c2 (h'.trans h) h', by linarith⟩
     have hz : (0 : V) ∈ L := interior_subset hL.int
     have hma : ∀ i, 0 ≤ x i - m * a i := fun i => by nlinarith [hm i, ha0 i, ha1 i]
     have hh0 := hma 0
@@ -354,7 +364,7 @@ lemma sign_map (a : V) : ∃ S : V ≃ₗ[ℝ] V, (∀ i, 0 ≤ S a i) ∧ ∀ x
       map_smul' := fun c x => by ext i; simp; ring }
   have hff : f ∘ₗ f = LinearMap.id := by
     ext1 x; ext i; simp [f, ← mul_assoc, hs]
-  refine ⟨LinearEquiv.ofLinear f f hff hff, fun i => ?_, fun x i => ?_⟩
+  refine ⟨LinearEquiv.ofLinearMap f f hff hff, fun i => ?_, fun x i => ?_⟩
   · change 0 ≤ s i * a i
     simp only [s]; split_ifs with h
     · linarith

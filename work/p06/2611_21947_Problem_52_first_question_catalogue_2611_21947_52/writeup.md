@@ -96,14 +96,40 @@ So z := q_0 + Mb and z + ρe_j = q_0 + M(b + ρv_j) all lie in q_0 + M(T) = conv
 - Theorem 53 is used as the paper states it. The optimal containment criterion is a standard published result (Brandenberg–König 2013, Thm 2.3). It can also be proved directly by a separation argument: if 0 were not in the convex hull of the compact set of normalized contact normals, moving the center slightly would decrease s.
 
 ## What remains uncertain or open
-- I did not run an end-to-end computation on a concrete body C (computing the contact data). The steps are elementary, but this has not been checked by anyone else.
+- The first question is now verified in Lean (see below), so it does not depend on the cited theorems. The explicit constants 16/α² and 64/α⁴ and the range k <= α² sqrt(n)/8 come only from the hand proof above; the Lean file has other constants and k_n = floor(n^{1/4}).
 - The second question (k_n = Omega(n)) is untouched. In this extraction the Caro–Wei step is the bottleneck: it can only guarantee a nearly diagonal block of size about sqrt(|J|).
-- Prior art: our prior.py lookup found nothing (GitHub was partly rate-limited; Zenodo, Palomar and Semantic Scholar were blocked and not searched). Web searches found no result on this question. I have not read arXiv:2607.27041 in full.
+- Prior art: our prior.py lookup found nothing (GitHub was partly rate-limited; Zenodo, Palomar and Semantic Scholar were blocked and not searched). Web searches found no result on this question. Of arXiv:2607.27041 only the section on the distance to the ball was read, plus a keyword search of the rest.
 
 ## Lean
-`draft.lean` contains the formal statement (it compiles; the proof is `sorry`). A formal proof would need John's theorem, Theorem 53 and the optimal containment criterion, none of which is in Mathlib.
+`solution.lean` proves the first question completely; the checker printed PASS with id
+`own_arXiv_2611_21947_Problem_52_first_ques_aafa24db` (axioms: propext, Classical.choice, Quot.sound).
+The Banach-Mazur distance is defined there as an infimum in [0, ∞], so an empty infimum is ∞ and the bounds are not vacuous.
+
+The formal proof is self-contained and differs from the argument above in several steps. With α replaced by min(α,1),
+put c = α²/4 and k_n = floor(sqrt(floor(sqrt n))).
+
+1. **Löwner position, without John's decomposition.** Take an affine a with a(C) ⊂ B and |det| maximal (compactness).
+   For a unit vector u with -g <= <u,x> <= h on K = a(C), add ε(h-t)(t+g) >= 0, t = <u,x>, to 1 - |x|² >= 0. This gives an
+   ellipsoid containing K, and comparing volumes as ε -> 0 gives hg >= 1/n.
+2. **d_BM(C,B) <= sqrt(ns)** if some p has p + (p-x)/s in C for all x in C, s >= 1. This is Theorem 53. With p' = a(p),
+   γ = <u,p'> and ρ = (1+s)/(2s), the inclusion gives g <= sh - (1+s)γ, hence 1/n <= hg <= s(h-ργ)². So the ball
+   of radius 1/sqrt(ns) about ρp' lies in K. The centre ρp' is the one used in Lemma 4.1 of arXiv:2607.27041.
+3. **Contact data by Helly's theorem.** For s = 2cn = α²n/2, step 2 excludes such a p, so the compact convex sets sC + x
+   (x in C) have no common point. By Helly, at most n+1 of them, for points x_i, have none. Separating their product
+   from the diagonal and normalising gives affine g_i >= 0 on C with Σ g_i = 1 and Σ g_i(x_i) > 1+s. No weights λ_i and no
+   Minkowski centre are needed.
+4. **Counting.** At least cn indices have g_i(x_i) >= c. A greedy independent set replaces Caro-Wei and gives k+1 indices
+   with g_l(x_j) <= c/(4k) for l ≠ j, provided k⁴ <= n and k >= 18/c².
+5. **Inverse map.** One of the k+1 points serves as the apex q_0. Let M have columns q_j - q_0. A direct a priori estimate for
+   Mw = y - q_0 (no Neumann series) shows that A = M^{-1}(q - q_0) satisfies T ⊂ A(C) ⊂ t + (13/c)T. So the distance is
+   at most 13/c = 52/α².
+6. **Small k.** If k < 18/c², step 1 applied to a coordinate projection of C gives (1/(k+1))B ⊂ K' ⊂ B, hence distance at
+   most 2(k+1)². So D = max(13/c, 2(18/c²+1)²) works.
+
+`draft.lean` is the earlier statement-only draft.
 
 ## References
+- R. Brandenberg, B. González Merino, F. Grundbacher, arXiv:2607.27041, Lemma 4.1.
 - arXiv:2611.21947, Theorem 53, Problem 52.
 - R. Brandenberg, B. González Merino, F. Grundbacher (ref. [45] of the survey): d_BM(K,B) <= sqrt(n · as(K)).
 - R. Brandenberg, S. König, No dimension-independent core-sets in containment under homothetics, Discrete Comput. Geom. 49 (2013).
