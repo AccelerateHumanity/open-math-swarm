@@ -13,7 +13,9 @@ export const meta = {
 // args: { root: this repository, lab: the folder of cloud/setup.sh, name: 'p01', catalog: ['cloud/batches/c000.json', ...],
 //         batches: ['cloud/batches/e000.json', ...] (papers whose abstract mentions a conjecture), targets: [candidate, ...], agents: how many run at once,
 //         deep: true (three agents per conjecture at the same time, each on its own route), deepFrom: 7 (the same, only for conjectures
-//         of at least this interest), min and minInterest: what a scouted conjecture needs before anybody works on it }
+//         of at least this interest), min and minInterest: what a scouted conjecture needs before anybody works on it,
+//         focus: 3 (for a few well-known conjectures: eight agents on different routes, then a meeting that pools what they
+//         learned and picks the next directions, up to this many rounds) }
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const ROOT = A.root || '/home/user/open-math-swarm'
 const LAB = A.lab || '/root/lab'
@@ -167,7 +169,36 @@ const ROUTES = [
   ['B', 'ROUTE B: look for a proof. Find out exactly where the known partial proofs stop and why, look for newer theorems that supply the missing step, and test every lemma on small cases before you rely on it.'],
   ['C', 'ROUTE C: come at it from outside. Restate the problem in another language (linear programming duality, probability, algebra, topology, a computer-checkable finite reduction, SAT), look for a neighbouring problem that has been solved, and see what carries over. Follow whichever of proof and counterexample looks more likely.'],
 ]
-const routeNote = (t) => t + '\nTwo other agents work on the same conjecture at the same time on other routes, in folders whose names end in routeA, routeB and routeC. Look into their folders now and then and use what helps, after checking it. Only an accepted Lean proof there makes your work a duplicate.'
+const routeNote = (t) => t + '\nOther agents work on the same conjecture at the same time on other routes, in folders with the same name up to _route. Look into their folders now and then and use what helps, after checking it. Only an accepted Lean proof there makes your work a duplicate.'
+// Focus mode: the first round of routes for a well-known conjecture. Later rounds get their routes from the meeting.
+const FIRST = ROUTES.map((r) => r[1]).concat([
+  'ROUTE D: exhaust the small cases. Reduce them by symmetry, enumerate or solve them exactly (nauty, SAT, MILP, exact arithmetic) well past the published range, and keep a table of extremal objects and near misses in your folder for the others. If the table suggests a stronger or cleaner statement, say it and test it.',
+  'ROUTE E: read around it. Find every paper that proves a case or a variant, write down which hypothesis each proof really uses, and look for newer theorems (last ten years, other fields too) whose combination gives the missing case.',
+  'ROUTE F: hunt structured counterexamples. Products, blow-ups, twisted or glued copies, algebraic and number-theoretic families, extremal objects of neighbouring problems: anything a plain search over small cases cannot reach. Score each family by how close it comes and push the best one with optimization.',
+  'ROUTE G: prove a strictly weaker or a cleaner stronger statement completely (one more case, a better range, an extra hypothesis that is almost free). Then find out exactly what stops the argument from giving everything.',
+  'ROUTE H: read the exact wording like a lawyer and like a referee. Which conventions, degenerate or boundary cases does it allow, are the published partial proofs right, does the literature state it in versions that are not equivalent? Report which version specialists mean, and attack that one.',
+])
+const MEETING = {
+  type: 'object',
+  properties: {
+    state: { type: 'string', description: 'what is now established (with the file that proves it), what was tried and why it failed, near misses, and the exact step that is missing; at most 6000 characters' },
+    directions: { type: 'array', maxItems: 8, items: { type: 'object', properties: { title: { type: 'string' }, brief: { type: 'string', description: 'what to do, starting from which file or lemma, and what would count as success' } }, required: ['title', 'brief'] } },
+  },
+  required: ['state', 'directions'],
+}
+const meetingPrompt = (c, k, rs) => `You chair the meeting after round ${k} of an attack on one open conjecture in "open-math-swarm". ${rs.length} agents worked on it on different routes. Pool what they learned and choose the directions of the next round.
+
+SOURCE: ${c.title}, ${c.url} (${c.source_id}), ${c.label}
+STATEMENT: ${c.statement}
+
+What they reported:
+${rs.map((x) => '- ' + slug(x.d) + ': ' + x.a.value.verdict + ', confidence ' + x.a.value.confidence + '. ' + x.a.value.summary + (x.a.value.next_step ? ' NEXT: ' + x.a.value.next_step : '')).join('\n')}
+
+Read their write-ups under ${OUT}/ (folders named as above). Recheck every lemma and number that you pass on: later agents build on them, so a wrong one costs a whole round. Look for combinations nobody saw: a lemma of one route that closes the gap of another, a near miss that a small change turns into a counterexample, a pattern in the tables.
+Return 4 to 8 directions, the most promising ones first; give the best idea two directions with different means. Drop routes that are dead and say why. If the conjecture now looks true, put most agents on the proof, and the other way round. Return no directions only if there is really nothing left to try.
+Save the state also to ${OUT}/${slug(c)}_state${k}.md.
+
+${HOUSE}`
 const attackPrompt = (c, angle) => `You are a research mathematician and Lean 4 expert in "open-math-swarm", working on one open conjecture from the literature.
 
 SOURCE: ${c.title}, ${c.url} (${c.source_id}), ${c.label}
@@ -254,15 +285,35 @@ const reviewAccepted = async (c, r, first) => {
 }
 
 const seen = new Set()
+const best = (rs) => {
+  const full = (x) => ['claimed_proof', 'claimed_disproof'].includes(x.a.value.verdict) && x.a.value.complete_argument
+  const rank = (x) => x.a.value.lean_status === 'accepted' ? 4 : full(x) ? 3 : x.a.value.verdict === 'already_solved' ? 2 : x.a.value.verdict === 'partial' ? 1 : 0
+  return rs.sort((x, y) => rank(y) - rank(x) || y.a.value.confidence - x.a.value.confidence)
+}
 const deep = async (c) => {
   const rs = (await Promise.all(ROUTES.map(async ([x, t]) => {
     const d = { ...c, route: x }
     const a = await run(80 + Math.min(10, c.interest), attackPrompt(d, routeNote(t)), { label: 'attack' + x + ':' + slug(c), phase: 'Attack', schema: RESULT }, null, d)
     return a && { d, a }
   }))).filter(Boolean)
-  const full = (x) => ['claimed_proof', 'claimed_disproof'].includes(x.a.value.verdict) && x.a.value.complete_argument
-  const rank = (x) => x.a.value.lean_status === 'accepted' ? 4 : full(x) ? 3 : x.a.value.verdict === 'already_solved' ? 2 : x.a.value.verdict === 'partial' ? 1 : 0
-  return rs.sort((x, y) => rank(y) - rank(x) || y.a.value.confidence - x.a.value.confidence)
+  return best(rs)
+}
+const focus = async (c) => {
+  let routes = FIRST, state = '', all = []
+  for (let k = 1; k <= A.focus; k++) {
+    const rs = (await Promise.all(routes.map(async (t, j) => {
+      const d = { ...c, route: k + 'ABCDEFGH'[j] }
+      const a = await run(88 + k, attackPrompt(d, routeNote(t) + (state ? '\nThis is round ' + k + '. STATE OF THE ATTACK after round ' + (k - 1) + ', build on it:\n' + state : '')), { label: 'round' + k + 'ABCDEFGH'[j] + ':' + slug(d), phase: 'Attack', schema: RESULT }, null, d)
+      return a && { d, a }
+    }))).filter(Boolean)
+    all = all.concat(rs)
+    log('Round ' + k + ' on ' + c.source_id + ' ' + c.label + ': ' + rs.map((x) => x.a.value.verdict + (x.a.value.lean_status === 'accepted' ? ' (Lean)' : '')).join(', '))
+    if (k === A.focus || !rs.length || rs.some((x) => x.a.value.lean_status === 'accepted' || x.a.value.verdict === 'already_solved' || (['claimed_proof', 'claimed_disproof'].includes(x.a.value.verdict) && x.a.value.complete_argument && x.a.value.confidence >= 0.8))) break
+    const m = await get(97, meetingPrompt(c, k, rs), { label: 'meeting' + k + ':' + slug(c), phase: 'Attack', schema: MEETING }, null, c)
+    if (!m || !(m.directions || []).length) break
+    state = m.state; routes = m.directions.slice(0, 8).map((d) => 'DIRECTION FOR THIS ROUND: ' + d.title + '. ' + d.brief)
+  }
+  return best(all)
 }
 const settle = async (c) => {
   const key = clean(c.source_id) + '|' + clean(c.label).toLowerCase()
@@ -270,7 +321,7 @@ const settle = async (c) => {
   seen.add(key)
   const score = Math.min(9, c.tractability) * 8 + Math.min(10, c.interest)
   let a = null
-  if (isDeep(c)) { const rs = await deep(c); if (rs.length) { c = rs[0].d; a = rs[0].a } }
+  if (A.focus || isDeep(c)) { const rs = await (A.focus ? focus(c) : deep(c)); if (rs.length) { c = rs[0].d; a = rs[0].a } }
   else a = await run(score, attackPrompt(c, ANGLES[0]), { label: 'attack:' + slug(c), phase: 'Attack', schema: RESULT }, null, c)
   if (!a) { log('not completed: ' + slug(c)); return { cand: c, failed: true } }
   let r = a.value
