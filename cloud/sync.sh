@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Save a slice's working notes to its own branch every few minutes. Usage: cloud/sync.sh NAME [once]
+set -u
+cd "$(dirname "$0")/.."
+NAME="$1"
+mkdir -p "work/$NAME"
+[ -f "work/$NAME/README.md" ] || cat > "work/$NAME/README.md" <<'TXT'
+# Unreviewed working notes
+
+Written by AI agents while working on open problems. **Nothing here is a claim.** Checked and
+reviewed results are only in `results/` on the main branch.
+TXT
+push() {
+  git add -A "work/$NAME"
+  git diff --cached --quiet || git commit -q -m "Working notes for $NAME (unreviewed)"
+  git push -q origin "HEAD:refs/heads/cloud/$NAME" 2>&1 | tail -2
+}
+if [ "${2:-}" = once ]; then push; exit; fi
+while true; do push; sleep 480; done
