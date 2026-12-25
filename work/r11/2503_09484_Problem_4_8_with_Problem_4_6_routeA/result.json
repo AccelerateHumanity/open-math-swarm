@@ -1,0 +1,19 @@
+{
+ "statement": "Problem 4.8 of arXiv:2503.09484: every CPET tree with maximum degree 4 has an odd number of vertices. Problem 4.6: every CPET tree with maximum degree 4 has a degree-4 vertex adjacent to at least two leaves; moreover it has exactly one degree-4 vertex.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The spider S(16,12,2,1) on 32 vertices has a connected partition of every type (all 8349 partitions of 32), maximum degree 4, an even number of vertices, and a centre adjacent to exactly one leaf. This refutes Problem 4.8 and the first question of Problem 4.6. Idea: a spider has a connected partition of type lambda iff, after removing one part (the block of the centre), the other parts fit into bins of capacities 16,12,2,1; checked by verify.py and, by a different search, in the Lean kernel. Lean disproofs accepted for 4.8 (solution.lean) and for 4.6 through its first question (solution46.lean, id own_arXiv_2503_09484_Problem_4_6_60eb25af). By computer (not in Lean): 32 is the smallest even order, and S(15,12,2,1), n=31, is the smallest counterexample to the first question of 4.6. The second question of 4.6 taken alone (exactly one degree-4 vertex) is not settled here. Prior art caveat: the older literature on arbitrarily vertex decomposable trees overlaps; search extracts of slides by M. Wozniak suggest that 4-spiders with legs 1,2,.. and one tree with two degree-4 vertices were known, which would already answer 4.6; the slides could not be opened. No earlier statement about even order was found.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2503_09484_Problem_4_8_2daac3dd",
+ "lean_path": "work/r11/2503_09484_Problem_4_8_with_Problem_4_6_routeA/solution.lean",
+ "writeup_path": "work/r11/2503_09484_Problem_4_8_with_Problem_4_6_routeA/writeup.md",
+ "references": [
+  "arXiv:2503.09484",
+  "arXiv:2409.12934",
+  "D. Barth, H. Fournier, A degree bound on decomposable trees, Discrete Math. 2006 (extract only)",
+  "M. Wozniak, Arbitrarily vertex decomposable graphs, slides (extract only)"
+ ],
+ "next_step": "Read the Wozniak slides and the avd-tree papers for earlier 4-spiders with one leaf at the centre and for the known tree with two degree-4 vertices; verify that tree to answer the second question of 4.6."
+}
