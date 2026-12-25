@@ -31,7 +31,7 @@ lemma tens_one {N : ℕ} {m : Type*} [DecidableEq m] :
   by_cases h : v = w
   · simp [h]
   · obtain ⟨i, hi⟩ := Function.ne_iff.mp h
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 lemma tens_diag {N : ℕ} {m : Type*} [DecidableEq m] (d : Fin N → m → ℂ) :
@@ -41,7 +41,7 @@ lemma tens_diag {N : ℕ} {m : Type*} [DecidableEq m] (d : Fin N → m → ℂ) 
   by_cases h : v = w
   · simp [h]
   · obtain ⟨i, hi⟩ := Function.ne_iff.mp h
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
 
 section
@@ -112,7 +112,8 @@ lemma lower_supp {τ : Fin N → κ} {l : κ → Fin n → ℕ} {t : (Fin N → 
     rw [tens_mul]
     congr 1; funext i
     rw [← Matrix.mul_assoc, LDL.lower_conj_diag]
-  rw [h1, ← Matrix.mulVec_mulVec, ht _ ?_, Matrix.mulVec_smul, Pi.smul_apply]
+  rw [h1, ← Matrix.mulVec_mulVec, ht (fun k => LDL.diag (hP k) * (LDL.lower (hP k))ᴴ) ?_,
+    Matrix.mulVec_smul, Pi.smul_apply]
   · have : (tens (fun i => LDL.lower (hP (τ i))) *ᵥ t) w = 0 := by
       rw [Matrix.mulVec, dotProduct]
       refine Finset.sum_eq_zero fun w' _ => ?_
@@ -139,7 +140,7 @@ lemma poly_zero (t : (Fin N → Fin n) → ℂ) (w : Fin N → Fin n)
     intro z
     simp [p, Polynomial.eval_finsetSum, Polynomial.eval_prod, Matrix.mulVec, dotProduct, tens, mul_comm z]
   have : p = 0 := Polynomial.eq_zero_of_infinite_isRoot p
-    (hS.mono fun z hz => by simp only [Set.mem_setOf_eq, Polynomial.IsRoot]; rw [hp, h z hz])
+    (hS.mono fun z hz => by simp only [Set.mem_ofPred_eq, Polynomial.IsRoot]; rw [hp, h z hz])
   rw [← hp, this, Polynomial.eval_zero]
 
 lemma posDef_shift (H : Matrix (Fin n) (Fin n) ℂ) (hH : H.IsHermitian) :
@@ -232,6 +233,3 @@ lemma iso_inv {τ : Fin N → κ} {l : κ → Fin n → ℕ} {x : (Fin N → Fin
   | zero => simp
   | add x y _ _ hx hy => rw [Matrix.mulVec_add]; exact add_mem hx hy
   | smul a x _ hx => rw [Matrix.mulVec_smul]; exact Submodule.smul_mem _ _ hx
-
-end
-end Swarm

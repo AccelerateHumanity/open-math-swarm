@@ -1,0 +1,48 @@
+import Mathlib
+
+/-!
+# The homogeneous solution group of `M_{A_n}` is `A_n` for all `n ≥ 8`
+
+Source: J. van Dobben de Bruyn, D. E. Roberson, S. Schmidt, *Asymmetric graphs with quantum
+symmetry*, arXiv:2311.04889, Definitions 3.1 and 6.1 and Remark 6.9.
+-/
+
+namespace Swarm
+
+/-- The defining relators of the homogeneous solution group `Γ(M, 0)` of the linear system `M x = 0`
+over `ℤ/2` (Definition 3.1 of the paper with `b = 0`, i.e. with `γ = 1`), where the rows (equations)
+are indexed by `E` and the columns (variables) by `V`:
+(1) `x_i ^ 2 = 1` for all `i`;
+(2) `x_i x_j = x_j x_i` whenever `x_i` and `x_j` occur in a common equation;
+(3) for every equation `k` the product of all `x_i` with `M k i = 1` is `1`
+(the factors commute by (2); the product is written in every possible order). -/
+def solutionRels {E V : Type*} (M : Matrix E V (ZMod 2)) : Set (FreeGroup V) :=
+  {r | ∃ i, r = FreeGroup.of i ^ 2} ∪
+  {r | ∃ i j k, M k i = 1 ∧ M k j = 1 ∧ r = ⁅FreeGroup.of i, FreeGroup.of j⁆} ∪
+  {r | ∃ k, ∃ l : List V, l.Nodup ∧ (∀ i, i ∈ l ↔ M k i = 1) ∧ r = (l.map FreeGroup.of).prod}
+
+/-- The homogeneous solution group `Γ(M, 0)` of the linear system `M x = 0` over `ℤ/2`. -/
+abbrev SolutionGroup {E V : Type*} (M : Matrix E V (ZMod 2)) : Type _ :=
+  PresentedGroup (solutionRels M)
+
+/-- `O₂(H)`: the elements of order `2` of a group `H`. -/
+abbrev O2 (H : Type*) [Group H] : Type _ := {h : H // orderOf h = 2}
+
+/-- `T₂(H)`: the sets `{h₁, h₂, h₃}` of elements of order `2` of `H` that commute pairwise and
+multiply to the identity (Definition 6.1). -/
+def T2 (H : Type*) [Group H] : Set (Set (O2 H)) :=
+  {s | ∃ h₁ h₂ h₃ : O2 H, s = {h₁, h₂, h₃} ∧ Commute (h₁ : H) h₂ ∧ Commute (h₁ : H) h₃ ∧
+    Commute (h₂ : H) h₃ ∧ (h₁ : H) * h₂ * h₃ = 1}
+
+open Classical in
+/-- The matrix `M_H` of the linear system `x_{h₁} + x_{h₂} + x_{h₃} ≡ 0 (mod 2)`, one equation for
+every `{h₁, h₂, h₃} ∈ T₂(H)` (Definition 6.1). -/
+noncomputable def matrixM (H : Type*) [Group H] : Matrix (T2 H) (O2 H) (ZMod 2) :=
+  fun s h => if h ∈ (s : Set (O2 H)) then 1 else 0
+
+/-- Remark 6.9 of arXiv:2311.04889: "we suspect that `Γ(M_{A_n}, 0) ≅ A_n` for all `n ≥ 8`",
+where `A_n` is the alternating group on `n` points. -/
+def Statement : Prop :=
+  ∀ n : ℕ, 8 ≤ n →
+    Nonempty (SolutionGroup (matrixM (alternatingGroup (Fin n))) ≃* alternatingGroup (Fin n))
+
