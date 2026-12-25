@@ -1,0 +1,15 @@
+{
+ "statement": "arXiv:2501.12378v2, Conjecture 20: the smallest nonzero eigenvalue of the Hodge Laplacian of the Khovanov complex of the twisted unknot diagram TU_n, over all bidegrees, is attained in homological degree 0 and q-degree 3-n (all n >= 1). Proved in the sharper form: that minimum equals 2-2cos(pi/(n+2)).",
+ "verdict": "claimed_proof",
+ "confidence": 0.94,
+ "complete_argument": true,
+ "summary": "N=n+1. Basis vectors are words of intervals labelled 1 or X; the number of X is conserved. Let r=N-#X, k=homological degree, s=r-k=number of 1-intervals. Delta >= M, the comparison matrix with the diagonal of Delta and -1 at each off-diagonal move, so a positive phi with M phi >= mu phi gives Delta >= mu. Each d_k occurs in Delta^k and Delta^(k+1), so for r>=2 only three cases are needed. (A) k=0: phi = sum of sin(pi p/(n+2)) over positions p from the first to the last 1; for r=2 it is, up to signs (-1)^(a+b), an exact eigenvector with eigenvalue 2-2cos(pi/(n+2)). (B) s=1, k>=1: mark a site in each 1-interval, which gives a line of K=N+s-1 cells, and average the sum of sin(pi e/(N+1)) over occupied cells e. (C) s>=2, k>=2: average over markings the pair sum of sin(theta e)sin(theta(f+1)), e<f, theta=pi/(N+s+1); an exact generator formula and a one-block trigonometric lemma give the rate 2(2-2cos theta), plus 1 for each adjacent pair of 1-intervals. If s<=N/3 this exceeds the target; if s>N/3 multiply by 1+1/(4N) on words without adjacent 1-intervals; if 2s+k>=N+2 adjacent 1-intervals are forced and the bound 1 suffices. The same eigenvalue also occurs in degree 1, via d. Proof by hand, not refereed; supersolution inequalities checked numerically in every sector used for n<=10. Not formalised: draft.lean has the statement only. Prior art: two web searches and the local trackers found no proof; GitHub search was rate-limited and Zenodo, Palomar and the citation service were unreachable.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p13/2501_12378_Conjecture_20/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2501_12378_Conjecture_20/writeup.md",
+ "references": [
+  "arXiv:2501.12378v2, Section 6.4, Proposition 19, Conjecture 20, Table 1"
+ ],
+ "next_step": "Independent line-by-line check of Lemma 3 and Lemma 5 in writeup.md, then the Lean proof from draft.lean: comparison lemma, move rule (Lemma 1), generator formula (Lemma 3), block lemma (Lemma 5). Repeat the GitHub and citation prior-art search when available."
+}

@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2512_17114_Question_4_3_Clebsch_df954181",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2512.17114, Question 4.3 (Clebsch case)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181 (67s)\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean:14:15: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean:14:17: Variable name `y` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _y\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean:15:19: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean:1605:67: `ENat.coe_ne_top` has been deprecated: Use `ENat.natCast_ne_top` instead\n\nHint: Replace the deprecated name:\n  E̵N̵a̵t̵.̵c̵o̵e̵_̵n̵e̵_̵t̵o̵p̵E̲N̲a̲t̲.̲n̲a̲t̲C̲a̲s̲t̲_̲n̲e̲_̲t̲o̲p̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181:irArts\nwarning: Swarm/Cown_arXiv_2512_17114_Question_4_3_Clebsch_df954181.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (c : (Fin 4 → Bool) → Nat),\\n  Exists fun B =>\\n    And (Swarm.IsModel2 (Swarm.inflation (SimpleGraph.instCompl.compl Swarm.clebsch) c) B)\\n      (Eq B.card.cast (Swarm.inflation (SimpleGraph.instCompl.compl Swarm.clebsch) c).chromaticNumber)\",\"Swarm.IsModel2 : {W : Type u_1} → [DecidableEq W] → SimpleGraph W → Finset (Finset W) → Prop := fun {W} [DecidableEq W] G B =>\\n  And\\n    (∀ (b : Finset W),\\n      SetLike.instMembership.mem B b →\\n        Or (Exists fun p => Eq b (Finset.instSingleton.singleton p))\\n          (Exists fun p =>\\n            Exists fun q => And (G.Adj p q) (Eq b (Finset.instInsert.insert p (Finset.instSingleton.singleton q)))))\\n    (∀ (b : Finset W),\\n      SetLike.instMembership.mem B b →\\n        ∀ (b' : Finset W),\\n          SetLike.instMembership.mem B b' →\\n            Ne b b' →\\n              And (Disjoint b b')\\n                (Exists fun p =>\\n                  And (SetLike.instMembership.mem b p)\\n                    (Exists fun q => And (SetLike.instMembership.mem b' q) (G.Adj p q))))\",\"Swarm.inflation : {V : Type u_1} → SimpleGraph V → (c : V → Nat) → SimpleGraph ((v : V) × Fin (c v)) := fun {V} H c => { Adj := fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)), symm := ⋯, loopless := ⋯ }\",\"Swarm.inflation._proof_1 : ∀ {V : Type u_1} (H : SimpleGraph V) (c : V → Nat),\\n  Std.Symm fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)) := (no value)\",\"Swarm.inflation._proof_2 : ∀ {V : Type u_1} (H : SimpleGraph V) (c : V → Nat),\\n  Std.Irrefl fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)) := (no value)\",\"Swarm.clebsch : SimpleGraph (Fin 4 → Bool) := { Adj := fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4), symm := Swarm.clebsch._proof_1,\\n  loopless := Swarm.clebsch._proof_2 }\",\"Swarm.clebsch._proof_1 : Std.Symm fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4) := (no value)\",\"Swarm.clebsch._proof_2 : Std.Irrefl fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (c : (Fin 4 → Bool) → Nat),\n  Exists fun B =>\n    And (Swarm.IsModel2 (Swarm.inflation (SimpleGraph.instCompl.compl Swarm.clebsch) c) B)\n      (Eq B.card.cast (Swarm.inflation (SimpleGraph.instCompl.compl Swarm.clebsch) c).chromaticNumber)",
+   "Swarm.IsModel2 : {W : Type u_1} → [DecidableEq W] → SimpleGraph W → Finset (Finset W) → Prop := fun {W} [DecidableEq W] G B =>\n  And\n    (∀ (b : Finset W),\n      SetLike.instMembership.mem B b →\n        Or (Exists fun p => Eq b (Finset.instSingleton.singleton p))\n          (Exists fun p =>\n            Exists fun q => And (G.Adj p q) (Eq b (Finset.instInsert.insert p (Finset.instSingleton.singleton q)))))\n    (∀ (b : Finset W),\n      SetLike.instMembership.mem B b →\n        ∀ (b' : Finset W),\n          SetLike.instMembership.mem B b' →\n            Ne b b' →\n              And (Disjoint b b')\n                (Exists fun p =>\n                  And (SetLike.instMembership.mem b p)\n                    (Exists fun q => And (SetLike.instMembership.mem b' q) (G.Adj p q))))",
+   "Swarm.inflation : {V : Type u_1} → SimpleGraph V → (c : V → Nat) → SimpleGraph ((v : V) × Fin (c v)) := fun {V} H c => { Adj := fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)), symm := ⋯, loopless := ⋯ }",
+   "Swarm.inflation._proof_1 : ∀ {V : Type u_1} (H : SimpleGraph V) (c : V → Nat),\n  Std.Symm fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)) := (no value)",
+   "Swarm.inflation._proof_2 : ∀ {V : Type u_1} (H : SimpleGraph V) (c : V → Nat),\n  Std.Irrefl fun p q => And (Ne p q) (Or (Eq p.fst q.fst) (H.Adj p.fst q.fst)) := (no value)",
+   "Swarm.clebsch : SimpleGraph (Fin 4 → Bool) := { Adj := fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4), symm := Swarm.clebsch._proof_1,\n  loopless := Swarm.clebsch._proof_2 }",
+   "Swarm.clebsch._proof_1 : Std.Symm fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4) := (no value)",
+   "Swarm.clebsch._proof_2 : Std.Irrefl fun x y => Or (Eq (hammingDist x y) 1) (Eq (hammingDist x y) 4) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

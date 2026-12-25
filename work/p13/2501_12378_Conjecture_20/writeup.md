@@ -6,7 +6,7 @@
 
 > **Theorem.** Let n >= 1. The smallest nonzero eigenvalue of the Hodge Laplacian of the Khovanov complex of TU_n, over all bidegrees, is 2 - 2cos(pi/(n+2)), and it is attained in bidegree (0, 3-n).
 
-The proof is by hand; it has not been refereed or formalised. "Occurs in" is read as "is attained in". The minimum is not attained only there: d is an isometry up to scale on the eigenvector, so for n >= 2 the same eigenvalue occurs in homological degree 1, same q-degree. This is unavoidable for any Hodge Laplacian.
+The proof is by hand; it has not been refereed or formalised. "Occurs in" is read as "is attained in". The minimum is not attained only there: d is an isometry up to scale on the eigenvector, so the same eigenvalue also occurs in homological degree 1, same q-degree. This is unavoidable for any Hodge Laplacian.
 
 ## 0. Setting
 
@@ -154,7 +154,7 @@ P_e >= lam A² Phi_n,  Phi_n = (n-2){ (n(n+5)/12)[2(n-4) - 4 lam (n-3)] + n(1-4 
 
 *n >= 7.* Drop the first term, and extend the second to all i. With sum i²(E²-i²) <= 4E⁵/15, sum i²(E²-i²)² <= 16E⁷/105 and lam E² <= theta²E² <= pi²/4, P_o >= -lam delta² E⁵ (4pi/15 + pi⁴/630) >= -lam delta² E⁵ (0.838 + 0.155). So (A/sin theta E)² P_o >= -lam A² E³, because delta E = sin theta E. And Phi_n >= E³: for n >= 7, 2(n-4)-4lam(n-3) >= 1.391n - 6.173 >= 0.509n, so Phi_n >= 0.0424 n²(n-2)(n+5), which is at least 124 > 64 = E³ at n = 7, and n²(n-2)(n+5)/(n+1)³ is increasing.
 
-*n = 5, 6.* The displayed bound divided by E² is checked against Phi_n directly: `verify.py`, part 3, prints both numbers (n = 5: E = 3, w = 5/3, 4/3, 0; n = 6: E = 7/2). Hence (*) holds. ∎
+*n = 5, 6.* The displayed bound divided by E² is checked against Phi_n directly: with lam <= lam(pi/8) it is >= -5.62 against Phi_5 >= 21.6 (E = 3, w = 5/3, 4/3, 0), and >= -13.62 against Phi_6 >= 65.1 (E = 7/2); `verify.py`, part 3, prints these numbers. Hence (*) holds. ∎
 
 **Proposition 6.** Let s >= 2, k >= 2, theta = pi/(N+s+1) and theta <= pi/8. For phi_G = sum over markings of sum_{ {e,f} in P } G(e,f) > 0,
 
@@ -193,12 +193,13 @@ They support the argument; the only place where the proof uses numbers from them
 * `cand.py`: the rule of Lemma 1 equals |Delta| computed from the matrices of d, for all sectors with 2 <= n <= 6.
 * `lemma.py`: Lemma 5 for all blocks with K < 60 (smallest ratio R_q/(lam·sum G): 2.50 for q = 2, 4.005 for q >= 3; needed: 2), and Lemma 3 with random G.
 * `verify.py 11`: M phi >= lam* phi for the actual functions phi of cases (A), (B), (C') in every sector used, N <= 11 (n <= 10), and all the intermediate bounds in Lemma 5.
+* `check_statement.py`: literal transcription of the definitions in `draft.lean`; gap and bidegree agree with Table 1 for n <= 5.
 * `comp.py`, `spectra.py`: direct spectra for small n; the minima agree with Table 1 of the paper.
 * `lp.py`, `lp2.py`, `cand2.py`, `pair.py`: exploratory scripts that led to the functions above.
 
 ## 8. What was not checked
 
-* No Lean proof. `draft.lean`, if present, contains only a formal statement.
+* No Lean proof. `draft.lean` contains the formal statement only; it compiles.
 * Prior art: two web searches and a local tracker lookup found no proof. GitHub search was refused (rate limit), and Zenodo, the Palomar registry and the citation service were not reachable, so novelty is not certain. An open-problem page (emergentmind.com) was seen only as a search extract.
 
 ## References

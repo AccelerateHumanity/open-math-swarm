@@ -1597,20 +1597,23 @@ theorem code_adj : ∀ x y : Fin 4 → Bool,
     (x = y ∨ (x ≠ y ∧ ¬ (hammingDist x y = 1 ∨ hammingDist x y = 4))) ↔
       A (code x) (code y) = false := by decide +kernel
 
-theorem solution : Statement := by
-  intro c
-  have hG : ∀ p q : (Σ v, Fin (c v)), (inflation clebschᶜ c).Adj p q ↔
-      p ≠ q ∧ A (code p.1) (code q.1) = false := by
-    intro p q
-    rw [← code_adj p.1 q.1]
-    simp only [inflation, clebsch, SimpleGraph.compl_adj]
-  obtain ⟨B, hB, hcol⟩ := exists_model_colorable (inflation clebschᶜ c)
-    (fun X => half_model _ (fun p => code p.1) hG _ X rfl)
+theorem exact_model {W : Type*} [Fintype W] [DecidableEq W] (G : SimpleGraph W) (π : W → Fin 16)
+    (hG : ∀ p q, G.Adj p q ↔ p ≠ q ∧ A (π p) (π q) = false) :
+    ∃ B : Finset (Finset W), IsModel2 G B ∧ (B.card : ℕ∞) = G.chromaticNumber := by
+  obtain ⟨B, hB, hcol⟩ := exists_model_colorable G (fun X => half_model G π hG X.card X rfl)
   have h1 := hcol.chromaticNumber_le
   obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.1 (ne_top_of_le_ne_top (ENat.coe_ne_top _) h1)
   rw [← hn] at h1 ⊢
   obtain ⟨B', hB', hc'⟩ := Finset.exists_subset_card_eq (Nat.cast_le.1 h1)
   exact ⟨B', ⟨fun b hb => hB.1 b (hB' hb), fun b hb b' hb' => hB.2 b (hB' hb) b' (hB' hb')⟩,
     by rw [hc']⟩
+
+theorem inflation_adj (c : (Fin 4 → Bool) → ℕ) (p q : Σ v, Fin (c v)) :
+    (inflation clebschᶜ c).Adj p q ↔ p ≠ q ∧ A (code p.1) (code q.1) = false := by
+  rw [← code_adj p.1 q.1]
+  simp only [inflation, clebsch, SimpleGraph.compl_adj]
+
+theorem solution : Statement := fun c =>
+  exact_model (inflation clebschᶜ c) (fun p => code p.1) (inflation_adj c)
 
 end Swarm
