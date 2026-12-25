@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2512.17114",
+   "label": "Question 4.3 (Clebsch case)",
+   "title": "Verifying Hadwiger's Conjecture for Examples of Graphs with alpha(G) = 2",
+   "url": "https://arxiv.org/abs/2512.17114",
+   "statement": "Paper: 'Let G be the complement of the Clebsch graph, the complement of the Mesner graph, or the complement of the Gewirtz graph. Does any inflation of G satisfy SHC_{alpha=2}?' Self-contained Clebsch case: let C be the graph on {0,1}^4 in which two vectors are adjacent iff they differ in exactly 1 or in all 4 coordinates, and let H be its complement. For integers c_x >= 0 let G be obtained from H by replacing each vertex x by a clique C_x of size c_x, with C_x and C_y completely joined if xy is an edge of H and no edges between them otherwise. Is it true that every such G contains chi(G) pairwise disjoint nonempty vertex sets, each a single vertex or the two ends of an edge of G, such that there is an edge of G between any two of the sets?",
+   "known": "The paper proves the weaker Hadwiger bound had(G) >= chi(G) for all these inflations (Lemma 3.14, via fractional clique covers) but not the version with branch sets of size at most 2. It proves the stronger connected-dominating-matching property (CDM) for inflations of complements of graphs of girth at least 5. Theorem 2.10: CDM implies the size-2 version. Our quick test: a MILP found a connected dominating matching for the uniform weights 1, 2, 5 and for all 87 random weight vectors tried (weights up to 30, some zero).",
+   "why": "Finite combinatorial type: a connected dominating matching M (edges of M pairwise joined; every vertex outside M adjacent to every edge of M) in an inflation is a nonnegative integer weighting of the edge types of a 16-vertex graph, in which certain vertices must be saturated. For the three uniform weights a solution with 4 edge types covering 8 vertices was found. Attack: enumerate the possible supports up to the automorphism group (order 1920), show by LP/Farkas or by a minimum-weight argument that every weight vector with connected support admits one, then deduce the statement from the argument of Theorem 2.10. An infeasible weight vector from the MILP would only refute CDM, and would then have to be tested for the size-2 statement. The Gewirtz (56) and Mesner (77) cases are larger.",
+   "status_check": "prior.py: no tracker entry; one GitHub issue naming the paper (todayinai 158, about prime-order vertex-transitive graphs, seen by title only); several GitHub queries were rate limited. WebSearch, 3 phrasings: nothing on Clebsch inflations with branch sets of size 2. IMPORTANT: arXiv 2611.38718 (read) cites 'OpenAI, A counterexample to Hadwiger's conjecture, 2026' for independence number 2, so the general conjectures behind this question appear to be false; that source was not opened. 2609.35361 (read in part) refutes only the dominating version. The question for these specific graphs is not touched by what we read.",
+   "tractability": 5.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2512.24221",
+   "label": "Conjecture 1 (and the more general Conjecture 2)",
+   "title": "Grundy Values of Node-Kayles on Level-Regular Trees",
+   "url": "https://arxiv.org/abs/2512.24221",
+   "statement": "Node-Kayles: two players alternately choose a vertex of a finite graph and delete it together with all its neighbours; a player who cannot move loses. Let G(X) be the Sprague-Grundy value of the graph X. T(a_1,...,a_d) is the rooted tree in which every vertex at level i-1 has exactly a_i children (i = 1,...,d; the root is at level 0). Conjecture 1: for all a_1,...,a_{i-1} and a_{i+1},...,a_d, the sequence n -> G(T(a_1,...,a_{i-1},n,a_{i+1},...,a_d)) is eventually periodic with period 2. Conjecture 2: let H be a level-regular rooted tree with root v; then for every graph X and every vertex u of X, the sequence k -> G(X_u<H;k>) is eventually periodic with period 2, where X_u<H;k> is X together with k disjoint copies of H, each joined to u by an edge from its root.",
+   "known": "Conjecture 1 is proved for d <= 2 and for the last level i = d; for a_1 = 1 the value is 1 whenever the second parameter is even; also G(T) <= d+1. The authors give computations. Our quick test of Conjecture 2: all rooted trees X with at most 7 vertices (u the root) and nine trees H of at most 7 vertices, k up to 10-30: always period 2, preperiod at most 4.",
+   "why": "Values are bounded for fixed X and H, because isomorphic copies give equal options, so only the periodicity is at stake. Two copies of H at u nearly cancel by a mirror strategy: compare X_u<H;k+2> with X_u<H;k> and answer a move at a root in one component by a move at a root of the same type in the other. The difficulty is an opponent who uses up one type of remnant in the smaller component. First attack: induction over the finitely many remnants of H with an invariant 'equal parity, and equal or both large, for each remnant type'. Also search with larger H and with X that already carries many remnants. Conjecture 1 alone, where H and X are symmetric, may be easier.",
+   "status_check": "prior.py: one tracker entry, open-math-agents PR 156458, marked 'proof, outcome misstated'. We opened its Lean statement: it covers only Theorems 2.1 and 2.2 (depth at most two), not the conjectures. GitHub searches were rate limited. WebSearch, 2 phrasings: only the paper itself. An extract attributes to arXiv v1 (title 'Node-Kayles on Trees') proofs of eventual periodicity for some families; the paper's current version v2 states the conjectures as open.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2512.17342",
+   "label": "Problem 2.6",
+   "title": "Nowhere-zero flow reconfiguration",
+   "url": "https://arxiv.org/abs/2512.17342",
+   "statement": "Paper: 'Let G be a graph and k be an integer. Prove that if F(G,Z_k) is connected, then F(G,k) is also connected.' Definitions: G is a finite loopless multigraph with a fixed orientation. A k-flow is an integer flow f (inflow = outflow at each vertex) with |f(e)| < k; nowhere-zero means f(e) is nonzero for every edge e. F(G,Z_k) has the nowhere-zero Z_k-valued flows as vertices, and F(G,k) the nowhere-zero integer k-flows; in both, two flows are adjacent iff the set of edges on which they differ is the edge set of a cycle (connected 2-regular subgraph) of G. The empty graph counts as connected.",
+   "known": "The converse holds (Observation 2.5). Restated as Conjecture A in arXiv 2606.24685. arXiv 2610.40863 (Goel) shows that all integer lifts of one Z_k-flow lie in one component of F(G,k) and that steps of value +1, -1, +2, -2 lift; since every nonzero step in Z_4 and Z_5 is of this form, this appears to settle k = 4 and k = 5 (our reading), leaving k >= 6. For even graphs and k >= 4 both reconfiguration graphs are connected (same paper). Our small test (k = 6: 18 multigraphs, k = 7: 13 multigraphs, at most 7 vertices and 10 edges) found no counterexample.",
+   "why": "For k = 6 only steps of value 3 around a cycle need care. Attack: either replace a step of value 3 by a detour of steps of value 1 and 2 using an auxiliary flow, or find a graph where F(G,Z_6) is connected only through such steps and the integer lifts separate. The search is a finite union-find computation per graph; good inputs are sparse cubic graphs with long cycles, where single steps fail to lift.",
+   "status_check": "prior.py: no tracker entry; GitHub searches rate limited. WebSearch, 4 phrasings: 2610.40863 v2 (12 Nov 2026, read in part) still calls the general case open. A page on alphaxiv dated 20 Dec 2026, 'Sharp length thresholds for lifting modular flow steps', seen only as an extract, treats single steps and reportedly leaves longer detours open. Goel's expanded version on Zenodo could not be opened and may contain more: check it first.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2508.19617",
+   "label": "Conjecture 28",
+   "title": "Fractional domatic number and minimum degree",
+   "url": "https://arxiv.org/abs/2508.19617",
+   "statement": "For a finite graph G let FDOM(G) be the maximum of the sum of y_D over all dominating sets D of G, subject to y_D >= 0 and, for each vertex v, the sum of y_D over the D containing v being at most 1. Conjecture 28: for every integer k >= 1, if 3k-1 <= g <= 3k+1, then the infimum of FDOM(G) over all planar graphs G of minimum degree 2 and girth at least g equals (3k+1)/(k+1) (the value of the cycle on 3k+1 vertices).",
+   "known": "Proved for g <= 10, that is k <= 3 (values 2, 7/3, 5/2). For large girth the paper proves a lower bound tending to 3. First open case k = 4: girth at least 11 should give at least 13/5. Our quick LP test for girth at least 11: theta graphs with three paths of length at most 12 (shortest cycle 11 to 17) have FDOM at least 2.714, and a few subdivided multitriangles, multi-edges and subdivisions of K_4 at least 2.75, so nothing came near 13/5.",
+   "why": "FDOM of a sparse planar graph is a linear program that column generation solves in seconds for about 40 vertices, so a counterexample hunt over subdivisions of small planar multigraphs is cheap for k = 4, 5, 6. For large k a proof could come from reducible configurations with long suspended paths, since a path of length at least 4 can be shortened by 3 with controlled loss. The case k = 4 by discharging is probably more than a day of work.",
+   "status_check": "prior.py: no hit in the tracker copy or the local arXiv copy; the GitHub searches were rate limited. WebSearch, 2 phrasings: only the paper and the follow-up arXiv 2606.02030 (on domatic-bounded classes, extract only), which does not mention this conjecture.",
+   "tractability": 2.5,
+   "interest": 4,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "24 abstracts read; 17 papers fetched and searched for conjectures and questions, about 6 of them read more closely, plus 5 later papers fetched for status checks. Dropped as settled: the link-irregular tournament conjecture of 2512.20494 (arXiv 2610.24631 claims all n >= 9, found by title and extract, and open-math-agents has merged entries on the paper; we also have a two-line proof: ordered sums of strong link-irregular tournaments on 6 to 11 vertices), Conjecture 3.8 of 2512.19395 (arXiv 2601.10163, extract only), several questions of 2512.15516 (notes added in the paper), Conjecture 1.12 (CDM) of 2512.17114 (a counterexample to Hadwiger's conjecture for independence number 2 is cited in arXiv 2611.38718). Not reachable: Zenodo, Palomar, Semantic Scholar; many GitHub API searches were rate limited, so GitHub coverage is incomplete."
+}

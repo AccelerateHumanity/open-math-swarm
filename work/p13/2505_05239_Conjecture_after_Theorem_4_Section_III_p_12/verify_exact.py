@@ -20,7 +20,7 @@ def log_bounds(y):
         while True:
             s = down(s + down(t / (2 * N + 1)))
             t = up(t * z2); N += 1
-            if t < F(1, 1 << 130): break
+            if t < F(1, 1 << 100): break
         lo = 2 * s
         tail = up(t / ((2 * N + 1) * (1 - z2)))
         hi = 2 * up(s + tail) + F(2*(N+5), P)  # generous allowance for rounding of partial sums

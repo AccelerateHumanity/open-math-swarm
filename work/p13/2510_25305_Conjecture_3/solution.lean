@@ -41,6 +41,7 @@ section Counting
 variable {X Y ι : Type*} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]
   [Nonempty Y] [DecidableEq ι]
 
+omit [Fintype X] [Fintype Y] in
 lemma exists_map (A g : Finset X) (B h : Finset Y) (hg : g ⊆ A) (hh : h ⊆ B)
     (hAB : #A = #B) (hgh : #g = #h) :
     ∃ f : X → Y, Set.InjOn f A ∧ (∀ x ∈ A, f x ∈ B) ∧ ∀ y ∈ h, ∃ x ∈ g, f x = y := by
@@ -308,10 +309,10 @@ lemma harmonic_le_tsum {m : ℕ} (hm : 0 < m) : ∀ s ≤ m,
         exact_mod_cast hs
       linarith
     have key : E1 = 1 + (ENNReal.ofReal p * E0 + ENNReal.ofReal (1 - p) * E1) := by
-      conv_lhs => rw [hE1, tsum_eq_zero_add' ENNReal.summable]
+      conv_lhs => rw [hE1, tsum_eq_zero_add' CompleteLattice.summable]
       congr 1
       · simp [miss, hits]
-      · rw [hE0, hE1, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_add]
+      · rw [hE0, hE1, ← ENNReal.tsum_mul_left, ← ENNReal.tsum_mul_left, ← tsum_add]
         refine tsum_congr fun k => ?_
         have a0 := miss_nonneg hm k s (by omega)
         have a1 := miss_nonneg hm k (s + 1) hs
@@ -348,20 +349,21 @@ lemma cover_count {n ℓ : ℕ} (hℓ : 1 ≤ ℓ) {F : Finset (Finset (Fin n))}
     (hF : IsUniformRegular n ℓ F) (hm : 0 < n / ℓ) (k : ℕ) :
     #{z : Fin k → Finset (Fin n) | (∀ i, z i ∈ F) ∧ ∀ v, ∃ i, v ∈ z i} * (n / ℓ) ^ k ≤
       hits (n / ℓ) k (n / ℓ) * #F ^ k := by
-  classical
   obtain ⟨d, hd⟩ := hF.regular
   set m := n / ℓ with hmdef
   have hmn : m * ℓ ≤ n := Nat.div_mul_le_self n ℓ
   have hN : 0 < #F := card_pos.2 hF.nonempty
-  haveI : NeZero m := ⟨hm.ne'⟩
-  haveI : NeZero #F := ⟨hN.ne'⟩
+  have : NeZero m := ⟨hm.ne'⟩
+  have : NeZero #F := ⟨hN.ne'⟩
   -- double counting
   have hdc : n * d = #F * ℓ := by
     have h := sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow (s := (univ : Finset (Fin n)))
       (t := F) (fun v S => v ∈ S)
     simp only [bipartiteAbove, bipartiteBelow] at h
     rw [sum_congr rfl (fun v _ => hd v)] at h
-    rw [sum_congr rfl (fun S hS => by rw [filter_univ_mem, hF.card_edge S hS])] at h
+    have h' : ∑ S ∈ F, #{v : Fin n | v ∈ S} = ∑ S ∈ F, ℓ :=
+      sum_congr rfl (fun S hS => by rw [filter_univ_mem, hF.card_edge S hS])
+    rw [h'] at h
     simpa using h
   have hdm : d * m ≤ #F := by
     have : (d * m) * ℓ ≤ #F * ℓ := by
@@ -432,9 +434,18 @@ lemma cover_count {n ℓ : ℕ} (hℓ : 1 ≤ ℓ) {F : Finset (Finset (Fin n))}
       exact Prod.ext (congrFun h.1 i) (congrFun h.2 i)
   have h3 := card_hits_le m k univ
   rw [card_univ, Fintype.card_fin] at h3
-  exact h1.trans (main.trans (h2.trans (Nat.mul_le_mul_right _ h3)))
+  refine h1.trans (main.trans (le_trans (le_of_eq ?_) (h2.trans (Nat.mul_le_mul_right _ h3))))
+  congr!
 
 /-! ### From counting to the product measure -/
+
+/-- Sanity check: for a nonempty edge set the draws form a genuine probability space. -/
+lemma isProbabilityMeasure_drawMeasure {n : ℕ} {F : Finset (Finset (Fin n))} (hF : F.Nonempty) :
+    IsProbabilityMeasure (drawMeasure F) := by
+  have : IsProbabilityMeasure (uniformOn (F : Set (Finset (Fin n)))) :=
+    isProbabilityMeasure_uniformOn F.finite_toSet (by simpa using hF)
+  unfold drawMeasure
+  infer_instance
 
 /-- The event that the first `k` draws cover `[n]`. -/
 def covered (n k : ℕ) : Set (ℕ → Finset (Fin n)) := {ω | ∀ v : Fin n, ∃ i < k, v ∈ ω i}
@@ -451,7 +462,7 @@ lemma measure_covered_le {n : ℕ} {F : Finset (Finset (Fin n))} (hF : F.Nonempt
       #{z : Fin k → Finset (Fin n) | (∀ i, z i ∈ F) ∧ ∀ v, ∃ i, v ∈ z i} *
         ((#F : ℝ≥0∞)⁻¹) ^ k := by
   classical
-  haveI : IsProbabilityMeasure (uniformOn (F : Set (Finset (Fin n)))) :=
+  have : IsProbabilityMeasure (uniformOn (F : Set (Finset (Fin n)))) :=
     isProbabilityMeasure_uniformOn F.finite_toSet (by simpa using hF)
   let t : (Fin k → Finset (Fin n)) → ℕ → Set (Finset (Fin n)) :=
     fun z i => if h : i < k then {z ⟨i, h⟩} else Set.univ
@@ -501,9 +512,9 @@ lemma measure_covered_le {n : ℕ} {F : Finset (Finset (Fin n))} (hF : F.Nonempt
 lemma tail_bound {n ℓ : ℕ} (hℓ : 1 ≤ ℓ) {F : Finset (Finset (Fin n))}
     (hF : IsUniformRegular n ℓ F) (hm : 0 < n / ℓ) (k : ℕ) :
     ENNReal.ofReal (miss (n / ℓ) k (n / ℓ)) ≤ drawMeasure F (covered n k)ᶜ := by
-  haveI : IsProbabilityMeasure (uniformOn (F : Set (Finset (Fin n)))) :=
+  have : IsProbabilityMeasure (uniformOn (F : Set (Finset (Fin n)))) :=
     isProbabilityMeasure_uniformOn F.finite_toSet (by simpa using hF.nonempty)
-  haveI : IsProbabilityMeasure (drawMeasure F) := by unfold drawMeasure; infer_instance
+  have : IsProbabilityMeasure (drawMeasure F) := by unfold drawMeasure; infer_instance
   rw [prob_compl_eq_one_sub (measurableSet_covered n k), miss,
     ENNReal.ofReal_sub _ (by positivity), ENNReal.ofReal_one]
   refine tsub_le_tsub_left ((measure_covered_le hF.nonempty k).trans ?_) 1
@@ -550,7 +561,7 @@ theorem solution : Statement := by
   rcases Nat.eq_zero_or_pos (n / ℓ) with hm | hm
   · simp [hm]
   calc _ ≤ ∑' k, ENNReal.ofReal (miss (n / ℓ) k (n / ℓ)) := harmonic_le_tsum hm _ le_rfl
-    _ ≤ ∑' k, drawMeasure F (covered n k)ᶜ := ENNReal.tsum_le_tsum (tail_bound hℓ hF hm)
+    _ ≤ ∑' k, drawMeasure F (covered n k)ᶜ := tsum_le_tsum (tail_bound hℓ hF hm)
     _ = ∑' k, ∫⁻ ω, (covered n k)ᶜ.indicator (fun _ => (1 : ℝ≥0∞)) ω ∂(drawMeasure F) := by
         refine tsum_congr fun k => ?_
         rw [lintegral_indicator (measurableSet_covered n k).compl]

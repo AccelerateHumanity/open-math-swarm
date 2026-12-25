@@ -1,0 +1,83 @@
+{
+ "read": "24 abstracts (whole batch); 16 papers of the batch fetched and their conjecture/question passages read (not the full papers), plus passages of later papers for status checks. Dropped as settled: 2512.12418 Conj. 3.6 (evolution algebras solvable iff no idempotents): search extracts report 3-dimensional counterexamples (arXiv 2609.25023, 2609.32784, not opened); 2505.03976 Conj. B (Robinson): a public Lean disproof exists (lefttosolve2/open-math-agents PR 240582, group of order 11664; file read in part, not compiled); 2504.04478 path-graph conjecture: 2608.26591 states that it resolves it; 2512.10812 Conj. 6.1-6.3: proved in 2609.26752. Not reachable: Zenodo, Palomar registry, Semantic Scholar. Much of the GitHub search was rate-limited, so rerun prior.py before starting work.",
+ "candidates": [
+  {
+   "source_id": "2502.12712",
+   "label": "Conjecture 5.4",
+   "title": "On conductor submonoids of factorial monoids",
+   "url": "https://arxiv.org/abs/2502.12712",
+   "statement": "Let F be a factorial monoid and let H ⊂ F be a conductor submonoid. If F_red is finitely generated, then c_mon(H) < ∞. Definitions: a submonoid H of F with H ≠ H^× is a conductor submonoid if H \\ H^× is an s-ideal of F, i.e. (H \\ H^×)F = H \\ H^×. Z(a) is the set of factorizations of a into atoms (up to units and order), |z| the length of z; d(z,z') = max(|z/gcd(z,z')|, |z'/gcd(z,z')|). c_mon(H) is the least N in N_0 ∪ {∞} such that for every a in H any two z,z' in Z(a) are joined by a chain z=z_0,...,z_k=z' in Z(a) with all d(z_{i-1},z_i) ≤ N and lengths |z_i| monotone. Core case F = N^s: for a nonempty upward-closed set I ⊂ N^s \\ {0} and H = {0} ∪ I with atom set A = I \\ (I+I), there is N such that any two multisets of k atoms with the same sum are joined by a chain of k-element multisets of atoms with that sum, consecutive ones differing in at most N atoms.",
+   "known": "The paper proves c(H) ≤ 3 and adjacent catenary degree in {0,3}, so only the equal catenary degree c_eq(H) is left; c_eq(H) can be arbitrarily large as H varies (Cor. 5.3). c_mon is finite when H is finitely generated, but here H need not be, and it is infinite for some C-monoids. Our own small random test (ideals in N^2, up to 5 atoms, sums up to 13) saw only values up to 3.",
+   "why": "By Dickson's lemma A is a finite union of translated coordinate cubes a_i + N^{J_i}. Free unit vectors can be moved between atoms of the same cube by steps of distance 2, so a factorization is coded by finitely many counts, and one can try to connect two codes by the finite Graver basis of the kernel. The only obstacle is the side condition that a free direction needs a carrier atom; either one more finiteness argument settles it or the obstacle gives a counterexample already in N^2 or N^3, which a computer search over small ideals can look for. Units of F appear harmless because I is F^×-invariant (not checked in detail).",
+   "status_check": "prior.py: trackers, GitHub repositories and the local recent-arXiv copy give nothing. Two web searches (monotone/equal catenary degree, conductor submonoid, authors) found only the paper itself (v2). GitHub issue/PR search was rate-limited (no answer); Zenodo, Palomar and Semantic Scholar are blocked here.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2502.21184",
+   "label": "Conjecture 2.42 (weaker consequence of Conjecture 2.41)",
+   "title": "Bubble sort and Howe duality for staircase matrices",
+   "url": "https://arxiv.org/abs/2502.21184",
+   "statement": "The Möbius function μ^{D_S(λ)} on the poset D_S(λ) takes values in the set {−1, 0, 1}. Definitions: S is a finite poset with an injective order-reversing map v: S → {1<...<m} such that v(s)<v(t)<v(r) and s ≻ r imply t ≻ r (so the Hasse diagram is a forest). λ is a partition, possibly with repeated parts. D_S(λ) is the set of rearrangements d=(d_1,...,d_m) of λ (padded by zeros) with d_l = 0 for l not in v(S) and d_{v(s)} ≥ d_{v(t)} whenever s ≻ t. It is ordered by the Bruhat order induced from the orbit S_m λ, whose minimum is the decreasing rearrangement: a ≤ b iff for each k the decreasingly sorted prefix (a_1..a_k) is entrywise ≥ the sorted prefix (b_1..b_k).",
+   "known": "For λ with distinct parts the poset is graded and EL-shellable and the claim is a theorem. With repeated parts the poset need not be graded; the authors verified 'several specific cases'. Our quick script computed the Möbius values with v bijective, all forests and all λ with positive parts for m ≤ 6 (about 2 million intervals): all in {−1,0,1}.",
+   "why": "D_S(λ) is the image of a monotone, idempotent, non-increasing bubble-sort map on an interval of the parabolic Bruhat order, whose Möbius function is known to be 0 or ±1. Try Crapo's closure-operator formula, or a Quillen-fibre comparison with the regular case λ+δ, which is EL-shellable and subthin. The paper remarks that non-surjective v reduces to the bijective case; zero parts of λ were not in our computation.",
+   "status_check": "prior.py: no tracker entry, no GitHub issue/PR or repository naming the paper. Two web searches (shellable, Möbius, S-dominant, authors, 2026) found nothing beyond the paper; still stated as a conjecture in v5. GitHub word search was rate-limited; Zenodo, Palomar, Semantic Scholar are blocked here.",
+   "tractability": 5.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2609.26752",
+   "label": "Conjecture 6.1",
+   "title": "The Betti numbers and Golodness of numerical semigroup rings of Sally type",
+   "url": "https://arxiv.org/abs/2609.26752",
+   "statement": "Let 4 ≤ n < m−1, S = Γ_m(n,n+1), and R = K[S]. Let Q be a polynomial ring in m−2 variables and I_S ⊂ Q be the defining ideal of S. Then the Betti numbers of Q/I_S are β_0 = 1 and β_d = d·C(m−2,d+1) − 2·C(m−3,d−1) + (n−1)·C(m−n,d−n+2) − (n−3)·C(m−n−1,d−n+1) for d ≥ 1. Here Γ_m(n,n+1) is the numerical semigroup generated by {m,m+1,...,2m−1} \\ {m+n,m+n+1}, K is a field and K[S] = Q/I_S its semigroup ring.",
+   "known": "Checked by the authors with Macaulay2 for small m and n. They call it stronger than Conjecture 6.4 of arXiv:2512.10812 (a paper of this batch), which says that the first n−3 Betti numbers do not depend on n. The same paper proves analogous formulas for Γ_m(n) and Γ_m(2,n), settling Conjectures 6.1 to 6.3 of 2512.10812; Γ_m(3,4) is done in 2512.10812.",
+   "why": "The proof for Γ_m(2,n) (Betti numbers of the Apéry toric ideal, then cancellation in the specialised resolution) should extend; the authors say the conjecture is based on techniques from the proof of their Lemma 3.10. Alternative: Hochster's formula with simplicial complexes on the degrees of S. First extend the computer check to larger m and several characteristics.",
+   "status_check": "Open in v1 of 22 September 2026. Web searches on Sally type semigroups, Betti numbers and the authors found no later solution. prior.py: no tracker entry, no GitHub issue/PR for the content words, nothing in the local arXiv copy; the GitHub search by arXiv number was rate-limited and Zenodo, Palomar, Semantic Scholar are blocked here.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2502.21020",
+   "label": "Problem 10",
+   "title": "On Long-Term Problems in Multiplicative Ideal Theory and Factorization Theory",
+   "url": "https://arxiv.org/abs/2502.21020",
+   "statement": "An ideal generated by a regular sequence has finite projective dimension. A regular sequence is analytically independent. Is it true that an ideal generated by an analytically independent set has finite projective dimension? (A set {d_0,...,d_n} in a Noetherian local domain (D,m) is analytically independent if, whenever F(d_0,...,d_n)=0 for a homogeneous polynomial F in D[X_0,...,X_n], all coefficients of F lie in m.)",
+   "known": "Stated in a survey with no partial result. We believe the answer is no, by a short argument that nobody has refereed: let D be the localization of k[s^4,s^3t,st^3,t^4] at its maximal homogeneous ideal and I=(s^4,t^4). These form a system of parameters, hence are analytically independent. The syzygy module of I is isomorphic to J=(s^4 : t^4), which contains s^4 and s^6t^2 and needs at least two generators, so it is not free and pd I ≥ 2; depth D = 1 then gives pd I = ∞ by Auslander-Buchsbaum.",
+   "why": "A two-dimensional non-Cohen-Macaulay local domain already gives a negative answer (also by the new intersection theorem). Work left: write the elementary proof carefully; in Lean, state it for this ring or for a more convenient one.",
+   "status_check": "prior.py: no tracker entry, nothing in the local arXiv copy. One web search for the problem found only the survey (v3, to appear in Contemporary Mathematics). The question is easy for specialists and may be regarded as folklore. GitHub search was rate-limited; Zenodo, Palomar, Semantic Scholar are blocked here.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2502.21184",
+   "label": "Conjecture 2.41",
+   "title": "Bubble sort and Howe duality for staircase matrices",
+   "url": "https://arxiv.org/abs/2502.21184",
+   "statement": "For any partition λ with repeating elements, the poset D_S(λ) is shellable. Here S is a finite poset with an injective order-reversing map v: S → {1<...<m} such that v(s)<v(t)<v(r) and s ≻ r imply t ≻ r; D_S(λ) is the set of rearrangements d of λ (padded by zeros to length m) with d_l=0 for l not in v(S) and d_{v(s)} ≥ d_{v(t)} whenever s ≻ t, ordered by the Bruhat order on S_m λ (minimum = decreasing rearrangement; a ≤ b iff every decreasingly sorted prefix of a is entrywise ≥ that of b). The poset can be non-graded, so we read shellable in the non-pure sense of Björner and Wachs: the maximal chains can be ordered F_1,...,F_t so that for each j ≥ 2 the intersection of F_j with the union of the earlier simplices is pure of dimension dim F_j − 1.",
+   "known": "True for λ with distinct parts (EL-shellable). Verified by the authors in several specific cases. Includes double-coset posets of type A such as the non-graded S_2\\S_4/S_2. The paper says it implies Conjecture 2.42, for which we found no violation for m ≤ 6.",
+   "why": "Finite and cheap to test: compute homology or sequential Cohen-Macaulayness of all intervals and whole posets for m ≤ 6 or 7 to hunt for a counterexample. For a proof, label covers (known explicitly: minimal disorders) by the transposed pair or values and test CL/EL-labellings by computer first.",
+   "status_check": "Same searches as for Conjecture 2.42: nothing found that settles it. A search hit on Bruhat posets of compositions (EL-shellable C_λ) seems to be a different poset; seen only as an extract.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2502.21020",
+   "label": "Problem 6",
+   "title": "On Long-Term Problems in Multiplicative Ideal Theory and Factorization Theory",
+   "url": "https://arxiv.org/abs/2502.21020",
+   "statement": "Let K be a field. Let X, Y be indeterminates. Consider the valuation domain V = K(X)[Y]_{(Y)}. Let M be the maximal ideal of V. Let D = K + M. Then D is a one-dimensional local domain which is integrally closed and not Prüfer. Can we prove that D is not the integral closure of a coherent domain? (A domain is coherent if the intersection of any two finitely generated ideals is finitely generated.)",
+   "known": "Test case of Vasconcelos' question whether the integral closure of a one-dimensional coherent domain is Prüfer (Problem 5 there). Theorem 6.1 quoted there: in such a D the intersection of two incomparable principal ideals is never finitely generated. A Noetherian domain cannot work, by Krull-Akizuki.",
+   "why": "Very concrete ring. If R is coherent with integral closure D, every extension of R by finitely many elements of D is a finite torsion-free extension and again coherent, so any finite set of elements such as Y, XY may be assumed to lie in R; then compare the finitely generated ideals (R : (1,X,...,X^n)) by their leading coefficients in K(X). We did not get a contradiction from this in a first try.",
+   "status_check": "prior.py: no tracker entry, nothing in the local arXiv copy. One web search on the survey and this problem found no solution. GitHub search was rate-limited; Zenodo, Palomar, Semantic Scholar are blocked here.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2510_25305_Conjecture_3_80707fcc",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.25305, Conjecture 3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_25305_Conjecture_3_80707fcc (10s)\nwarning: Swarm/Cown_arXiv_2510_25305_Conjecture_3_80707fcc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_25305_Conjecture_3_80707fcc:irArts\nwarning: Swarm/Cown_arXiv_2510_25305_Conjecture_3_80707fcc.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n ℓ : Nat),\\n  instLENat.le 1 ℓ →\\n    ∀ (F : Finset (Finset (Fin n))),\\n      Swarm.IsUniformRegular n ℓ F →\\n        ENNReal.instLE.le (ENNReal.ofReal (instHMul.hMul (instHDiv.hDiv n ℓ).cast (harmonic (instHDiv.hDiv n ℓ)).cast))\\n          (Swarm.expectedCoverTime F)\",\"Swarm.IsUniformRegular : (n : Nat) → Nat → Finset (Finset (Fin n)) → Prop := (no value)\",\"Swarm.expectedCoverTime : {n : Nat} → Finset (Finset (Fin n)) → ENNReal := fun {n} F => MeasureTheory.lintegral (Swarm.drawMeasure F) fun ω => (Swarm.coverTime ω).toENNReal\",\"Swarm.drawMeasure : {n : Nat} → Finset (Finset (Fin n)) → MeasureTheory.Measure (Nat → Finset (Fin n)) := fun {n} F => MeasureTheory.Measure.infinitePi fun x => ProbabilityTheory.uniformOn (Finset.instSetLike.coe F)\",\"Swarm.coverTime : {n : Nat} → (Nat → Finset (Fin n)) → ENat := fun {n} ω => iInf fun t => iInf fun x => t.cast\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n ℓ : Nat),\n  instLENat.le 1 ℓ →\n    ∀ (F : Finset (Finset (Fin n))),\n      Swarm.IsUniformRegular n ℓ F →\n        ENNReal.instLE.le (ENNReal.ofReal (instHMul.hMul (instHDiv.hDiv n ℓ).cast (harmonic (instHDiv.hDiv n ℓ)).cast))\n          (Swarm.expectedCoverTime F)",
+   "Swarm.IsUniformRegular : (n : Nat) → Nat → Finset (Finset (Fin n)) → Prop := (no value)",
+   "Swarm.expectedCoverTime : {n : Nat} → Finset (Finset (Fin n)) → ENNReal := fun {n} F => MeasureTheory.lintegral (Swarm.drawMeasure F) fun ω => (Swarm.coverTime ω).toENNReal",
+   "Swarm.drawMeasure : {n : Nat} → Finset (Finset (Fin n)) → MeasureTheory.Measure (Nat → Finset (Fin n)) := fun {n} F => MeasureTheory.Measure.infinitePi fun x => ProbabilityTheory.uniformOn (Finset.instSetLike.coe F)",
+   "Swarm.coverTime : {n : Nat} → (Nat → Finset (Fin n)) → ENat := fun {n} ω => iInf fun t => iInf fun x => t.cast"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,70 @@
+{
+  "read": "24 abstracts read (batch e018, mostly math.NT). Searched 15 papers for their conjectures: 2506.10838, 2506.13337, 2507.16135, 2508.08335, 2506.03620, 2505.09645, 2506.01870, 2505.23497, 2508.16885, 2505.03384, 2506.06463, 2507.03784, 2506.17031, 2504.09429, 2505.17474. Read the relevant sections of 9 of them in full text. Could not open arxiv.org, OEIS, zenodo, Semantic Scholar or the Palomar registry. GitHub search in prior.py hit rate limits for part of the queries.",
+  "candidates": [
+    {
+      "source_id": "2506.10838",
+      "label": "Conjecture 6.2 (and companion Conjecture 6.1)",
+      "title": "Three integers arising from Bezout's identity and resultants of integer polynomials",
+      "url": "https://arxiv.org/abs/2506.10838",
+      "statement": "Let f,g in Z[x] be coprime (no common root) with deg f = m >= 1 and deg g = n >= 1. Let p,q in Q[x] be the unique polynomials with p f + q g = 1, deg p < n, deg q < m. B(f,g) is the lcm of the denominators of the coefficients of p and q (in lowest terms). r(f,g) is the least positive integer in the ideal f Z[x] + g Z[x]. R(f,g) = |Res(f,g)|. For H >= 1 let S_{m,n}(H) be the set of pairs (f,g) with deg f = m, deg g = n, positive leading coefficients, f and g coprime, and all coefficients of absolute value <= H. Let rho_Br(m,n) = lim_{H->oo} #{(f,g) in S_{m,n}(H) : B(f,g) = r(f,g)} / #S_{m,n}(H). Conjecture 6.2: for all positive integers m,n, 6/pi^2 < rho_Br(m,n) < 1. (Conjecture 6.1: with rho_BR defined the same way using the condition B(f,g) = R(f,g), for all (m,n) != (1,1) we have 0 < rho_BR(m,n) < 6/pi^2.) Implicit in both: the limit exists.",
+      "known": "The paper proves r | B and r | R. If d = gcd(L(f),L(g)) > 1 then B != R (Cor 3.2). B divides d^k r for some k (Thm 4.1), so B = r when d = 1 (Cor 4.2). B = R iff R = r (Cor 4.4). rho_BR(1,1) = 6/pi^2 exactly. Prop 6.3 gives a density-1/256 family of linear pairs where B, R, r are all different, so rho_Br(1,1) < 1 if the limit exists. Mathematica tables for (m,n) up to (3,3) with H <= 6 show about 92-99% for B = r and 37-79% for B = R. Nothing else is proved.",
+      "why": "Conjecture 6.2 looks like a standard local-density argument. By Thm 4.1, whether B = r can only fail at primes p dividing d. The set of pairs with some prime p > M dividing both leading coefficients has density at most sum_{p>M} 1/p^2. At each fixed p, the condition v_p(B) = v_p(r) is locally constant in the p-adic coefficients off the measure-zero set {Res = 0}. An Ekedahl-type sieve should therefore give that the limit exists and equals a product of local p-adic measures. Strictness then needs two explicit families. One family of positive density has d > 1 and B = r, which gives > 6/pi^2; d = 1 alone already gives exactly 6/pi^2. The other has B != r, which gives < 1; generalize Prop 6.3, e.g. f = 4a x^m + ..., g = 2u x^n + .... Conjecture 6.1 is harder because R = r involves every prime dividing Res, so the tail needs squarefree-type control of the resultant, which is Poonen/Bhargava territory. The case m = 1 may still be feasible because Res is linear in the coefficients of g.",
+      "status_check": "prior.py found nothing in the trackers or GitHub for 'Bezout resultant density' or 'reduced resultant'. Web searches on the title, authors and 'Bezout denominator density conjecture' found only the paper (v3, 2026) and an AI-written literature review. No proof was found.",
+      "tractability": 5,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2507.16135",
+      "label": "Open question in Section 3 (after Theorem 3.1)",
+      "title": "A further investigation on covering systems with odd moduli",
+      "url": "https://arxiv.org/abs/2507.16135",
+      "statement": "Does there exist a covering system of the integers (a finite set of congruences r_i mod m_i such that every integer satisfies at least one) that contains the three congruences 4 (mod 9), 5 (mod 9) and r (mod 9) for some r in {0,1,2,3,6,7,8}, and whose other moduli are odd, pairwise distinct, greater than 1 and different from 9? (If it exists, the set of sums of three cubes has an odd covering, i.e. a covering by congruences with distinct odd moduli > 1.)",
+      "known": "The authors build a covering in which modulus 9 is used three times with residues 0, 3, 6 mod 9 and all other moduli are distinct odd numbers (Thm 2.5, so t_9 <= 3). That residue pattern cannot be turned into {4,5,r} by translation. The authors state explicitly that the {4,5,r} case is unknown. Related bounds: t_3 <= 2, t_5 <= 3, t_7 <= 4. Erdos's odd covering problem (no repeated moduli) is open; if an odd covering exists, the lcm of its moduli is divisible by 9 or 15.",
+      "why": "This is a finite search problem with a clear target. Using 0 (mod 3) once and the three classes mod 9 leaves exactly three classes mod 9 to cover: {1,7,2,8} minus r. That is density 1/3, the same as in the t_3 <= 2 constructions, but split across two classes mod 3. Attack: take the Filaseta-Harvey / Harrington tree constructions for t_3 <= 2 and t_9 <= 3, and adapt them by an ILP/SAT search over moduli dividing 3^a 5^b 7^c 11 13 ... with distinct-moduli constraints, e.g. with Harrington's tree-diagram method. A positive answer is a certificate that is easy to check, and checking it in Lean is decide-style (finite lcm). A negative answer is probably out of reach.",
+      "status_check": "prior.py found nothing in the trackers for 2507.16135, but GitHub search was rate-limited for 'covering system odd moduli'. Web search for 'odd covering repeated modulus 9 sums of three cubes' found only the paper and the background references (Balister et al.; Filaseta-Harvey). There is a 2026 paper 'On the moduli of distinct covering systems' (2611.15110) that I could not open. It probably does not address this question, but I did not verify that.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2506.13337",
+      "label": "Conjecture 4 for the 4-rusty numbers a = (1,4) (Final remark question)",
+      "title": "Anti-recurrence sequences",
+      "url": "https://arxiv.org/abs/2506.13337",
+      "statement": "Let a = (a_1,...,a_k) be a vector of positive integers with k >= 2, and let tau = a_1 + ... + a_k. There are unique complementary increasing sequences (A_n)_{n>=1}, (B_n)_{n>=1} of positive integers (every positive integer is in exactly one of them) such that A_n = sum_{j=1}^k a_j B_{(n-1)k+j}. Equivalently, the B's are taken block by block as the next k smallest integers not yet used, and A_n is the value of the linear form on the n-th block. Conjecture 4: A_n - kappa n is tau-automatic, where kappa = k tau + 1. Specific open case: for a = (1,4) (the '4-rusty numbers' 9, 19, 29, 39, 54, 64, ...; kappa = 11, tau = 5), is A_n - 11 n a 5-automatic sequence? More generally, does Conjecture 4 hold for all a that are not A1-bounded (A_1 > (k-1) tau + 2)?",
+      "known": "Proved for a = (1,1) (Zaslavsky), (1,1,1) and (1,1,1,1) (Bosma et al., Walnut), (1,2) and (2,1) (Walnut, this paper), all anti-k-bonacci a = (1,...,1) (Thm 8), and all A1-bounded a (Thm 12). For a = (1,3) a guessed 4-DFAO is given and can be checked the same way. For a = (1,4) the subsequence A_{5n+1} agrees with 9 + 55n only until n = 348. The authors call proving or disproving the conjecture for the rusty numbers 'a challenge'.",
+      "why": "My own quick computation for a = (1,4), up to n = 3*10^6: d_n = A_{n+1} - 11n takes values in [-6, 1]. The number of distinct prefixes of 5-kernel subsequences was 60-81, and it still grows slowly with prefix length. So either the sequence is automatic with a moderate automaton (one could guess it with Walnut's guessing method and verify it in Walnut as for (1,2)), or it is not automatic and the kernel analysis would show where it breaks. Attack: guess a minimal 5-DFAO from 10^7 terms, then verify in Walnut that it satisfies the mex/complementarity characterization. If guessing fails, look for a proof of non-automaticity through an unbounded kernel.",
+      "status_check": "prior.py found nothing in the trackers (GitHub rate-limited). Web searches for 'rusty numbers anti-recurrence', 'Clergyman's conjecture' and the authors found the paper, its Integers 26 (2026) A24 journal version (single author Fokkink, with different theorem numbering) and Bosma et al. 2503.04122. None settles (1,4) or the general case. I could not read the journal version in full.",
+      "tractability": 4,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2506.03620",
+      "label": "Conjectures 1.4 and 1.5",
+      "title": "Primes of the form ax+by",
+      "url": "https://arxiv.org/abs/2506.03620",
+      "statement": "For coprime positive integers a,b let T(a,b) = {ax+by : x,y in Z_{>=0}}, s(a,b) = ab-a-b, and let pi(a,b) be the number of primes p <= s(a,b) with p in T(a,b). Let pi(x) be the prime-counting function. Conjecture 1.4: for all 3 <= a < b with gcd(a,b) = 1, pi(a,b) >= (13/66) pi(s(a,b)), with equality if and only if (a,b) = (3,166). Conjecture 1.5: for all 3 <= a < b with gcd(a,b) = 1, pi(a,b) <= (1/2) pi(s(a,b)), with equality if and only if (a,b) = (3,5).",
+      "known": "Proved: pi(a,b) > 0.005 s/log s for all such a,b (Thm 1.2). For fixed a and b -> oo, pi(a,b) = (1/2 - 1/(2(a-1)) + o(1)) pi(s) (Thm 1.1). Ding-Zhai-Zhao proved pi(a,b) ~ pi(s)/2 as a -> oo, and Dai-Ding-Wang proved pi(a,b) > 0. The conjectures rest on the authors' numerical calculations. My own check confirmed both for all 3 <= a <= 60, a < b <= 3000. For a up to 2000 and b in (a, a+40), the largest ratio found was 0.4815 (excluding (3,5)); the ratio approaches 1/2 from below.",
+      "why": "Conjecture 1.5 might be provable through the involution n <-> s-n, which swaps T(a,b) with its complement in [0,s]. Primes in T tend to be the larger ones, so they are fewer than half. Making this explicit for all a,b needs explicit prime counts in arithmetic progressions (Bennett-Martin-O'Bryant-Rechnitzer) plus a large finite computation. Conjecture 1.4 needs the a = 3 family to be handled explicitly (the limit is 1/4) and uniform bounds elsewhere. Effort is high and the outcome uncertain; a counterexample is unlikely given the trend.",
+      "status_check": "prior.py found nothing in the trackers. Web search found the follow-ups 2506.03625 (Chen-Zhu, primes not in the semigroup; proves only a = 2 and checks a <= 8 for different conjectures) and 2510.01781 (Ding-Komatsu-Liu, generalizes Chen-Zhu to intervals and mentions Conjecture 1.4). From the search extracts I could not tell whether 2510.01781 proves Conjecture 1.4. This needs checking before anyone works on it.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2505.09645",
+      "label": "Conjecture 6.1 (principal-pair form of Kalmynin-Kosenko Conjecture 2)",
+      "title": "On the Orthorecursive Expansion of Unity",
+      "url": "https://arxiv.org/abs/2505.09645",
+      "statement": "Define rationals c_0 = 1 and, for N >= 1, c_N by the condition sum_{k=0}^{N} c_k/(N+k+1) = 0. Let g*(z) = -z * integral_0^1 (2/(1+t)) t^{-z-1} dt (meromorphically continued), and let rho_1 = alpha_1 + i tau_1, with alpha_1 ~ 1.34652 and tau_1 ~ 1.05516, be its zero with the smallest positive real part. Conjecture: there exist a nonzero kappa in C and sigma > alpha_1 such that c_n = 2 Re(kappa n^{-1-rho_1}) + O(n^{-1-sigma}). Equivalently, c_n = A n^{-1-alpha_1} sin(tau_1 log n + phi) + O(n^{-1-sigma}) with A != 0.",
+      "known": "Kalmynin-Kosenko proved c_n = O(n^{-3/2}) and C_N = O(N^{-1/2}). Cloitre proved C_N = O(N^{-alpha_1+eps}) and c_n = O(n^{-2}) through a Volterra-Mellin transfer theorem. He also proved that g* has no zeros with Re z <= 1, exactly one conjugate pair in 1 < Re z < 3/2, and that the second pair has Re > alpha_1 + 1.",
+      "why": "The zero-free region and the spectral gap to the second pair are already proved. The obstacle is turning the Tauberian upper bound into an asymptotic with a power-saving error term, which may need smoothness of the resolvent beyond what the paper uses. This is an analytic problem and not very Lean-friendly.",
+      "status_check": "prior.py found nothing in the trackers or GitHub for 'orthorecursive expansion'. The web search found v2 (March 2026) and a September 2026 review (2609.09366, Cloitre's 'Regular Arithmetic Functions'), and neither reports a proof of the oscillatory asymptotic.",
+      "tractability": 2,
+      "interest": 3,
+      "lean_difficulty": 9
+    }
+  ]
+}
