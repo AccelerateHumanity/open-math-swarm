@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2604_22135_Conjecture_2_f616f99f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2604.22135, Conjecture 2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2604_22135_Conjecture_2_f616f99f (9.2s)\nwarning: Swarm/Cown_arXiv_2604_22135_Conjecture_2_f616f99f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2604_22135_Conjecture_2_f616f99f.lean:203:25: `ENNReal.tsum_add` has been deprecated: Use `tsum_add` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [T2Space α] [ContinuousAdd α],\n    ∑' (a : ι), (f a + g a) = ∑' (a : ι), f a + ∑' (a : ι), g a\ninstead of\n  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, ∑' (a : α), (f a + g a) = ∑' (a : α), f a + ∑' (a : α), g a\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_add` to `tsum_add x`).\nwarning: Swarm/Cown_arXiv_2604_22135_Conjecture_2_f616f99f.lean:1198:48: `if_false` has been deprecated: Use `ite_false` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲\nwarning: Swarm/Cown_arXiv_2604_22135_Conjecture_2_f616f99f.lean:1367:33: `if_true` has been deprecated: Use `ite_true` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2604_22135_Conjecture_2_f616f99f:irArts\nwarning: Swarm/Cown_arXiv_2604_22135_Conjecture_2_f616f99f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun α =>\\n  And\\n    (∀ (m : Nat),\\n      instLENat.le 1 m →\\n        Filter.Tendsto (fun n => instHPow.hPow (Swarm.A m n).cast (instHDiv.hDiv 1 n.cast)) Filter.atTop (nhds (α m)))\\n    (And (Eq (α 1) 1)\\n      (And (∀ (m : Nat), instLENat.le 1 m → Real.instLT.lt (α m) (α (instHAdd.hAdd m 1)))\\n        (And (∀ (m : Nat), instLENat.le 1 m → Real.instLT.lt (α m) 4) (Filter.Tendsto α Filter.atTop (nhds 4)))))\",\"Swarm.A : Nat → Nat → Nat := fun m n => Nat.card (Subtype fun π => And (Swarm.Avoids132 π) (Swarm.AdjBounded m π))\",\"Swarm.Avoids132 : {n : Nat} → Equiv.Perm (Fin n) → Prop := fun {n} π =>\\n  Not\\n    (Exists fun i =>\\n      Exists fun j =>\\n        Exists fun k =>\\n          And (instLTFin.lt i j)\\n            (And (instLTFin.lt j k)\\n              (And (instLTFin.lt (EquivLike.toFunLike.coe π i) (EquivLike.toFunLike.coe π k))\\n                (instLTFin.lt (EquivLike.toFunLike.coe π k) (EquivLike.toFunLike.coe π j)))))\",\"Swarm.AdjBounded : {n : Nat} → Nat → Equiv.Perm (Fin n) → Prop := fun {n} m π =>\\n  ∀ (i : Nat) (h : instLTNat.lt (instHAdd.hAdd i 1) n),\\n    Int.instLEInt.le\\n      (abs\\n        (instHSub.hSub (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i 1, h⟩).val.cast\\n          (EquivLike.toFunLike.coe π ⟨i, ⋯⟩).val.cast))\\n      m.cast\",\"Swarm.AdjBounded._proof_2 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → instLTNat.lt i n := (no value)\",\"Swarm.AdjBounded._proof_1 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → Not (instLTNat.lt i n) → False := (no value)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun α =>\n  And\n    (∀ (m : Nat),\n      instLENat.le 1 m →\n        Filter.Tendsto (fun n => instHPow.hPow (Swarm.A m n).cast (instHDiv.hDiv 1 n.cast)) Filter.atTop (nhds (α m)))\n    (And (Eq (α 1) 1)\n      (And (∀ (m : Nat), instLENat.le 1 m → Real.instLT.lt (α m) (α (instHAdd.hAdd m 1)))\n        (And (∀ (m : Nat), instLENat.le 1 m → Real.instLT.lt (α m) 4) (Filter.Tendsto α Filter.atTop (nhds 4)))))",
+   "Swarm.A : Nat → Nat → Nat := fun m n => Nat.card (Subtype fun π => And (Swarm.Avoids132 π) (Swarm.AdjBounded m π))",
+   "Swarm.Avoids132 : {n : Nat} → Equiv.Perm (Fin n) → Prop := fun {n} π =>\n  Not\n    (Exists fun i =>\n      Exists fun j =>\n        Exists fun k =>\n          And (instLTFin.lt i j)\n            (And (instLTFin.lt j k)\n              (And (instLTFin.lt (EquivLike.toFunLike.coe π i) (EquivLike.toFunLike.coe π k))\n                (instLTFin.lt (EquivLike.toFunLike.coe π k) (EquivLike.toFunLike.coe π j)))))",
+   "Swarm.AdjBounded : {n : Nat} → Nat → Equiv.Perm (Fin n) → Prop := fun {n} m π =>\n  ∀ (i : Nat) (h : instLTNat.lt (instHAdd.hAdd i 1) n),\n    Int.instLEInt.le\n      (abs\n        (instHSub.hSub (EquivLike.toFunLike.coe π ⟨instHAdd.hAdd i 1, h⟩).val.cast\n          (EquivLike.toFunLike.coe π ⟨i, ⋯⟩).val.cast))\n      m.cast",
+   "Swarm.AdjBounded._proof_2 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → instLTNat.lt i n := (no value)",
+   "Swarm.AdjBounded._proof_1 : ∀ {n : Nat} (i : Nat), instLTNat.lt (instHAdd.hAdd i 1) n → Not (instLTNat.lt i n) → False := (no value)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

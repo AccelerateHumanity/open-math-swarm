@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2606.31064, Conjecture 1.4 (Jia-Fan-Liu): for integers 1<=a<=b, r>=1 and a graph G of order n>=a+r+1, if lambda(G)>=lambda(I_r v (K_{a-1} v (K_{n-a-r} u K_1))) then G is fractional ID-[a,b]-factor-critical unless G is isomorphic to I_r v (K_{a-1} v (K_{n-a-r} u K_1)).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False as printed, by a small-order effect at a=b=1. For every r>=1 and n=r+3 take G=I_r v P_3. It properly contains H=I_r v (K_2 u K_1) as a spanning subgraph, so lambda(G)>lambda(H) and G is not isomorphic to H, while G-I_r=P_3 has no fractional perfect matching. The smallest case is G=K_4-e, r=1, n=4 (lambda 2.5616 against 2.1701 for the paw); this case is checked in Lean. The write-up also proves (by hand, not in Lean) that for a=b=1 the conjecture holds exactly when n is not r+3 or r+5; at n=r+5 the counterexample is I_r v (K_2 v 3K_1). The proof reduces to edge-maximal graphs I_r v K_s v ((s+1)K_1 u K_k) and compares Perron vectors. A numerical scan with n-r<=7 and twelve values of r up to 100 found no counterexample with b>=2. NOT settled: the conjecture for b>=2 with b<=2r+1, small n for larger b, and any version requiring n large. The original LAA paper could not be opened, so a hypothesis omitted in the restatement cannot be excluded. Zenodo, the Palomar registry and Semantic Scholar could not be searched.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2606_31064_Conjecture_1_4_bc3bf3be",
+ "lean_mode": "disproof",
+ "lean_path": "work/p07/2606_31064_Conjecture_1_4_Jia_Fan_Liu_LAA_732_2026_catalogue_id_2606_31064_01/solution.lean",
+ "writeup_path": "work/p07/2606_31064_Conjecture_1_4_Jia_Fan_Liu_LAA_732_2026_catalogue_id_2606_31064_01/writeup.md",
+ "references": [
+  "arXiv:2606.31064",
+  "Jia, Fan, Liu, Linear Algebra Appl. 732 (2026) 1-17 (not opened)"
+ ],
+ "next_step": "Check the LAA original for an extra hypothesis; study the corrected conjecture for b>=2, b<=2r+1."
+}

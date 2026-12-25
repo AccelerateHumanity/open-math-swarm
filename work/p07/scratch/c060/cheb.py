@@ -10,7 +10,7 @@ for n in range(5,301):
         tau=np.linspace(ts,1,401)
         def c(j):
             A=1-mu**(p*(j+1)); B=F(j+1,m)-F(1,m); C=mu**(p*(j+1))-mu**p
-            return 2/n*np.sin(np.pi*p/n)*np.imag(A/(B+tau*C))
+            return -2/n*np.sin(np.pi*p/n)*np.imag(A/(B+tau*C))
         # sanity c1 at tau slightly below ts positive
         for j in range(2,n//2+1):
             s=c(j)+c(n-j)

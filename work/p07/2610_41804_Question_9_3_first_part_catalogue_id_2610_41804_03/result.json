@@ -1,0 +1,16 @@
+{
+ "statement": "Question 9.3, first part, of arXiv:2610.41804: for u_0=A(psi) with psi in D^{1,3/2}(H^2) nonzero, of one sign and radial about a point of H^2, u_{n+1}=I(u_n), v_n=u_n/||u_n||_{L^3}, are there C>0 and lambda<1 with ||v_n - v_infty^{(n)}||_{L^3} <= C lambda^n and Q(u_n) - S^T_{3/2,curl} <= C lambda^n (v_infty^{(n)} = limit of the even or odd iterates by parity of n)?",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Answer: yes, for every start covered by Theorem 1.1(c), using that theorem (convergence without rate) as input. The basin question (second part) is not treated. Let psi be the extremal profile, J=int_0^t psi^2 sinh, and T eta=int_t^infty (2J/sinh^2) int_0^s 2 psi eta sinh, the derivative at psi of the double step R. On X=L^3(sinh t dt), R is a bounded quartic polynomial map, T is compact, symmetric and nonnegative for the weight 2 psi sinh, and T psi=4 psi. (1) Minimality gives E(f)=int J_f^3/sinh^2 <= m(f)^2/I_*, with equality at psi; the second-order expansion gives <Th,h> <= <h,h> for h orthogonal to psi. (2) An eigenfunction eta orthogonal to psi with eigenvalue 1 has exactly one zero r_0 (nodal-domain argument). (3) With r=(e^{2t}-1)/2, K=(1+2r)^{-3/2}, Lf=-((r^2/2J)f')'-2rK psi f and W=r psi'+c psi, one has the exact identity LW=r psi^2 K[rK'/K-(3/2)(c-1)]. Here rK'/K=-3r/(1+2r) is strictly decreasing, so c can be chosen to make LW change sign exactly at r_0; then int eta LW is nonzero, but it equals vanishing boundary terms, a contradiction. So the spectral radius mu_2 of T on the complement of psi is <1, with no computer assistance. (4) After normalisation by a linear functional the even iterates contract by any kappa in (mu_2,1) per double step; the odd ones follow from an explicit local Lipschitz bound for I on toroidal fields; the energy error is quadratic at the minimiser. Result: ||v_n-v_infty^{(n)}|| <= C kappa^{n/2} and Q(u_n)-S^T <= C kappa^n. Floating-point checks (not part of the proof) give mu_2 about 0.6700 and the predicted contraction for even and odd iterates, matching the paper's 0.67 per step for the energy. This is a claimed proof checked only by its author agent; no Lean verification.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "next_step": "Independent check of write-up Steps 1-3. In Lean, draft.lean contains only the statement (it compiles with sorry); a full formalization would also need Theorem 1.1(c) and the L^3 curl/gauge theory. A smaller formal target is identity (3.1) and the one-dimensional nondegeneracy.",
+ "references": [
+  "J. Mederski, Critical curl extremals and the hyperbolic plane, arXiv:2610.41804v1 (relevant sections read: 1-4, 6, 7, 8, 9)",
+  "Prior-art lookup (trackers, GitHub, local arXiv copy) and web search found no earlier answer; Zenodo, the Palomar registry and Semantic Scholar could not be opened"
+ ],
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_3_first_part_catalogue_id_2610_41804_03/writeup.md",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_3_first_part_catalogue_id_2610_41804_03/draft.lean"
+}

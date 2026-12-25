@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2606_31064_Conjecture_1_4_bc3bf3be",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2606.31064, Conjecture 1.4"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2606_31064_Conjecture_1_4_bc3bf3be (15s)\nwarning: Swarm/Cown_arXiv_2606_31064_Conjecture_1_4_bc3bf3be.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2606_31064_Conjecture_1_4_bc3bf3be:irArts\nwarning: Swarm/Cown_arXiv_2606_31064_Conjecture_1_4_bc3bf3be.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (a b r n : Nat),\\n  instLENat.le 1 a →\\n    instLENat.le a b →\\n      instLENat.le 1 r →\\n        instLENat.le (instHAdd.hAdd (instHAdd.hAdd a r) 1) n →\\n          ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),\\n            Eq (Fintype.card V) n →\\n              Real.instLE.le (Swarm.lam (Swarm.extremal r (instHSub.hSub a 1) (instHSub.hSub (instHSub.hSub n a) r)))\\n                  (Swarm.lam G) →\\n                Not (Nonempty (G.Iso (Swarm.extremal r (instHSub.hSub a 1) (instHSub.hSub (instHSub.hSub n a) r)))) →\\n                  Swarm.IsFractionalIDFactorCritical G a b r\",\"Swarm.lam : {V : Type} → [Fintype V] → SimpleGraph V → Real := fun {V} [Fintype V] G => Real.instSupSet.sSup (spectrum Real (SimpleGraph.adjMatrix Real G))\",\"Swarm.extremal : (r p q : Nat) → SimpleGraph (Sum (Fin r) (Sum (Fin p) (Sum (Fin q) (Fin 1)))) := fun r p q =>\\n  Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.bot\\n    (Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top\\n      (SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top.sum\\n        SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top))\",\"Swarm.join : {V W : Type} → SimpleGraph V → SimpleGraph W → SimpleGraph (Sum V W) := fun {V W} G H => SimpleGraph.instMax.max (G.sum H) (completeBipartiteGraph V W)\",\"Swarm.IsFractionalIDFactorCritical : {V : Type} → [Fintype V] → SimpleGraph V → Nat → Nat → Nat → Prop := fun {V} [Fintype V] G a b r =>\\n  ∀ (I : Finset V),\\n    G.IsIndepSet (Finset.instSetLike.coe I) →\\n      Eq I.card r →\\n        Swarm.HasFractionalFactor (SimpleGraph.induce { Mem := fun v => Not (SetLike.instMembership.mem I v) } G) a b\",\"Swarm.HasFractionalFactor : {V : Type} → [Fintype V] → SimpleGraph V → Nat → Nat → Prop := fun {V} [Fintype V] H a b =>\\n  Exists fun h =>\\n    And (∀ (e : Sym2 V), Set.instMembership.mem H.edgeSet e → And (Real.instLE.le 0 (h e)) (Real.instLE.le (h e) 1))\\n      (∀ (v : V),\\n        And (Real.instLE.le a.cast ((H.incidenceFinset v).sum fun e => h e))\\n          (Real.instLE.le ((H.incidenceFinset v).sum fun e => h e) b.cast))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (a b r n : Nat),\n  instLENat.le 1 a →\n    instLENat.le a b →\n      instLENat.le 1 r →\n        instLENat.le (instHAdd.hAdd (instHAdd.hAdd a r) 1) n →\n          ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V),\n            Eq (Fintype.card V) n →\n              Real.instLE.le (Swarm.lam (Swarm.extremal r (instHSub.hSub a 1) (instHSub.hSub (instHSub.hSub n a) r)))\n                  (Swarm.lam G) →\n                Not (Nonempty (G.Iso (Swarm.extremal r (instHSub.hSub a 1) (instHSub.hSub (instHSub.hSub n a) r)))) →\n                  Swarm.IsFractionalIDFactorCritical G a b r",
+   "Swarm.lam : {V : Type} → [Fintype V] → SimpleGraph V → Real := fun {V} [Fintype V] G => Real.instSupSet.sSup (spectrum Real (SimpleGraph.adjMatrix Real G))",
+   "Swarm.extremal : (r p q : Nat) → SimpleGraph (Sum (Fin r) (Sum (Fin p) (Sum (Fin q) (Fin 1)))) := fun r p q =>\n  Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.bot\n    (Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top\n      (SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top.sum\n        SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top))",
+   "Swarm.join : {V W : Type} → SimpleGraph V → SimpleGraph W → SimpleGraph (Sum V W) := fun {V W} G H => SimpleGraph.instMax.max (G.sum H) (completeBipartiteGraph V W)",
+   "Swarm.IsFractionalIDFactorCritical : {V : Type} → [Fintype V] → SimpleGraph V → Nat → Nat → Nat → Prop := fun {V} [Fintype V] G a b r =>\n  ∀ (I : Finset V),\n    G.IsIndepSet (Finset.instSetLike.coe I) →\n      Eq I.card r →\n        Swarm.HasFractionalFactor (SimpleGraph.induce { Mem := fun v => Not (SetLike.instMembership.mem I v) } G) a b",
+   "Swarm.HasFractionalFactor : {V : Type} → [Fintype V] → SimpleGraph V → Nat → Nat → Prop := fun {V} [Fintype V] H a b =>\n  Exists fun h =>\n    And (∀ (e : Sym2 V), Set.instMembership.mem H.edgeSet e → And (Real.instLE.le 0 (h e)) (Real.instLE.le (h e) 1))\n      (∀ (v : V),\n        And (Real.instLE.le a.cast ((H.incidenceFinset v).sum fun e => h e))\n          (Real.instLE.le ((H.incidenceFinset v).sum fun e => h e) b.cast))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
