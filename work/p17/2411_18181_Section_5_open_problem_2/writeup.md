@@ -74,6 +74,12 @@ So V = <X>. Conversely, N is definable from each of the seven relations and each
 - `solution.lean` contains the definitions (using Mathlib's `Set.Definable`), the statement as an "if and only if", and the complete proof along the lines above.
 - Prior art: the paper was read in full (one version on arXiv). Web searches and the project's lookup found no later solution. Zenodo, Semantic Scholar and the Palomar registry could not be opened, and the GitHub content search was refused (rate limit). Slides of a talk by the authors ("Definability Lattices for Very Weak Arithmetics", JAF 44, September 2025) were seen only as search extracts, not read. Priority is therefore not certain.
 
+## Correction (December 25, 2026): not first
+
+Announced without proof by the authors of the source paper: A. L. Semenov, S. F. Soprunov, slides of a talk at Weak Arithmetics Days 44, 8 September 2025, slide 'Order of integers', https://jaf.lacl.fr/jaf44/SlidesSemenov.pdf
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - A. L. Semenov, S. F. Soprunov, arXiv:2411.18181.

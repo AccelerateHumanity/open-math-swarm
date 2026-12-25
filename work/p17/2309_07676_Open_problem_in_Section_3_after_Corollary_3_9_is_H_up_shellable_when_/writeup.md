@@ -56,6 +56,12 @@ So 6 vertices is the minimum (by computation). The fewest facets among the 88 is
 - The Rhodes-Silva book was not opened; the definition of shellability comes from arXiv:1510.05113.
 - The smallest number of vertices and the smallest dimension of a BRSC counterexample are not determined, and no positive result is proved.
 
+## Correction (December 25, 2026): follows from known results
+
+A. Ficarra, S. Moradi, arXiv:2410.01666 (October 2024), Corollary 2.9, and R. Ghosh, S. Selvaraja, arXiv:2603.02824, Example 5.5 of v3, give the same example in the language of squarefree powers of edge ideals. https://arxiv.org/abs/2410.01666 , https://arxiv.org/abs/2603.02824
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 1. S. Margolis, J. Rhodes, P. V. Silva, *Topics in Boolean Representable Simplicial Complexes*, arXiv:2309.07676.
