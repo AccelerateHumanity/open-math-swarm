@@ -72,12 +72,23 @@ a critical subgraph.
 - Conjecture 1.3 of the paper was not examined. The paper uses Conjecture 1.2 to reduce it to the even case, and that
   deduction loses its hypothesis.
 - Prior art: GitHub, the web and the authors' data repository (last commit 26 October 2026, order-25 census incomplete)
-  show no earlier counterexample. Zenodo, the Palomar registry and Semantic Scholar could not be opened.
+  show no earlier counterexample. Zenodo and the Palomar registry were searched later (see the note at the end).
 
 ## Files
 
 `solution.lean` (proof), `verify.py` (independent check with a SAT solver and networkx), `gen.py`, `order.py`, `mk.py`,
 `template.lean`, `gen.out` (how the Lean file was produced), `even_search.cpp` (random search).
+
+## Added after a final review (December 25, 2026)
+
+- The conjecture has a further sentence: by Theorem 1.1 it is equivalent to G having exactly three vertices of degree 2 if |V(G)| is odd, and
+  exactly four if it is even. X has 25 vertices and five of degree 2, so that form fails as well.
+- "First odd order after the census" relies on the authors' census up to order 24, which we did not repeat. The authors were already running an
+  order-25 census in October 2026, which would have to list X, so they may know this graph. We found nothing public that says so.
+- The paper's main theorem (1.1) is not affected and allows exactly this kind of graph. Nothing here contradicts Conjecture 1.3.
+- Related work that should be cited: I. Allie, *3-critical subgraphs of snarks* (arXiv:2201.07528) and *Reducible 3-critical graphs*
+  (RAIRO Oper. Res. 57, 2023, 2521-2526; seen in abstract only).
+- Zenodo, DataCite and the Palomar registry have now been searched too, with nothing found. No outside expert has reviewed this.
 
 ## References
 
