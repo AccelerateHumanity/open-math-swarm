@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2503_00189_Section_5_open_questi_a802b844",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2503.00189, Section 5, open question on I_0"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2503_00189_Section_5_open_questi_a802b844 (6.0s)\nwarning: Swarm/Cown_arXiv_2503_00189_Section_5_open_questi_a802b844.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2503_00189_Section_5_open_questi_a802b844.lean:67:0: automatically included section variable(s) unused in theorem `Swarm.good_empty`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2503_00189_Section_5_open_questi_a802b844:irArts\nwarning: Swarm/Cown_arXiv_2503_00189_Section_5_open_questi_a802b844.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [Fintype V] [inst : DecidableEq V] (H : Swarm.TwoOneHypergraph V),\\n  Not (Swarm.ContainsI0 H) → Swarm.ProperlyColorable H 3\",\"Swarm.TwoOneHypergraph : (V : Type) → [DecidableEq V] → Type := (no value)\",\"Swarm.ContainsI0 : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Prop := fun {V} [DecidableEq V] H =>\\n  Exists fun a =>\\n    Exists fun b =>\\n      Exists fun c =>\\n        Exists fun d =>\\n          Exists fun e =>\\n            And (List.cons a (List.cons b (List.cons c (List.cons d (List.cons e List.nil))))).Nodup\\n              (And\\n                (SetLike.instMembership.mem H.edges\\n                  { fst := Finset.instInsert.insert a (Finset.instSingleton.singleton b), snd := e })\\n                (SetLike.instMembership.mem H.edges\\n                  { fst := Finset.instInsert.insert c (Finset.instSingleton.singleton d), snd := e }))\",\"Swarm.TwoOneHypergraph.edges : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Finset (Prod (Finset V) V) := fun V [DecidableEq V] self => self.1\",\"Swarm.ProperlyColorable : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Nat → Prop := fun {V} [DecidableEq V] H k =>\\n  Exists fun f =>\\n    ∀ (e : Prod (Finset V) V),\\n      SetLike.instMembership.mem H.edges e →\\n        Exists fun x =>\\n          And (SetLike.instMembership.mem (Finset.instInsert.insert e.snd e.fst) x)\\n            (Exists fun y => And (SetLike.instMembership.mem (Finset.instInsert.insert e.snd e.fst) y) (Ne (f x) (f y)))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [Fintype V] [inst : DecidableEq V] (H : Swarm.TwoOneHypergraph V),\n  Not (Swarm.ContainsI0 H) → Swarm.ProperlyColorable H 3",
+   "Swarm.TwoOneHypergraph : (V : Type) → [DecidableEq V] → Type := (no value)",
+   "Swarm.ContainsI0 : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Prop := fun {V} [DecidableEq V] H =>\n  Exists fun a =>\n    Exists fun b =>\n      Exists fun c =>\n        Exists fun d =>\n          Exists fun e =>\n            And (List.cons a (List.cons b (List.cons c (List.cons d (List.cons e List.nil))))).Nodup\n              (And\n                (SetLike.instMembership.mem H.edges\n                  { fst := Finset.instInsert.insert a (Finset.instSingleton.singleton b), snd := e })\n                (SetLike.instMembership.mem H.edges\n                  { fst := Finset.instInsert.insert c (Finset.instSingleton.singleton d), snd := e }))",
+   "Swarm.TwoOneHypergraph.edges : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Finset (Prod (Finset V) V) := fun V [DecidableEq V] self => self.1",
+   "Swarm.ProperlyColorable : {V : Type} → [inst : DecidableEq V] → Swarm.TwoOneHypergraph V → Nat → Prop := fun {V} [DecidableEq V] H k =>\n  Exists fun f =>\n    ∀ (e : Prod (Finset V) V),\n      SetLike.instMembership.mem H.edges e →\n        Exists fun x =>\n          And (SetLike.instMembership.mem (Finset.instInsert.insert e.snd e.fst) x)\n            (Exists fun y => And (SetLike.instMembership.mem (Finset.instInsert.insert e.snd e.fst) y) (Ne (f x) (f y)))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

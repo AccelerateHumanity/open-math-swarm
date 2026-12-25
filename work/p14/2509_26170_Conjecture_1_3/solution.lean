@@ -64,7 +64,7 @@ def Coprime (G : LGraph V) (H : LGraph W) : Prop :=
 exactly one of them is bipartite. -/
 def NontrivialPair (G : LGraph V) (H : LGraph W) : Prop :=
   Coprime G H ∧ G.Connected ∧ H.Connected ∧ G.TwinFree ∧ H.TwinFree ∧
-    Xor' G.Bipartite H.Bipartite
+    ((G.Bipartite ∧ ¬ H.Bipartite) ∨ (H.Bipartite ∧ ¬ G.Bipartite))
 
 end LGraph
 
@@ -275,7 +275,8 @@ lemma gam_not_bip : ¬ Gam.Bipartite := by
   generalize c ((true, true), 2) = z
   revert x y z; decide
 
-lemma p4_bip : P4.Bipartite := ⟨side, by decide⟩
+lemma side_ne : ∀ i j, P4.Adj i j → side i ≠ side j := by decide
+lemma p4_bip : P4.Bipartite := ⟨side, side_ne⟩
 lemma p4_twinFree : P4.TwinFree := by unfold TwinFree; decide +kernel
 lemma gam_twinFree : Gam.TwinFree := by unfold TwinFree; decide +kernel
 
@@ -378,10 +379,7 @@ lemma coprime : Coprime Gam P4 := by
     have : P4.Adj (p.toEquiv.symm (b, d)) (p.toEquiv.symm (b, d')) := by
       rw [p.adj_iff, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
       exact ⟨hl _ _, h⟩
-    revert this
-    generalize p.toEquiv.symm (b, d) = i
-    generalize p.toEquiv.symm (b, d') = j
-    revert i j; decide
+    exact side_ne _ _ this
   · obtain ⟨a, b, hne, huniv⟩ := Nat.card_eq_two_iff.1 h2
     have hD2 : ∀ d, d = a ∨ d = b := by
       intro d

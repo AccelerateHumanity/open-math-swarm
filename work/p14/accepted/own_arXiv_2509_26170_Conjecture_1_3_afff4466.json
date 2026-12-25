@@ -1,0 +1,49 @@
+{
+ "id": "own_arXiv_2509_26170_Conjecture_1_3_afff4466",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2509.26170, Conjecture 1.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2509_26170_Conjecture_1_3_afff4466 (7.5s)\nwarning: Swarm/Cown_arXiv_2509_26170_Conjecture_1_3_afff4466.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2509_26170_Conjecture_1_3_afff4466:irArts\nwarning: Swarm/Cown_arXiv_2509_26170_Conjecture_1_3_afff4466.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V W : Type) [Finite V] [Finite W] (G : Swarm.LGraph V) (H : Swarm.LGraph W),\\n  G.NontrivialPair H → G.Loopless → H.Loopless → H.Bipartite → Iff (G.StablePair H) G.Stable\",\"Swarm.LGraph : Type → Type := (no value)\",\"Swarm.LGraph.NontrivialPair : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\\n  And (G.Coprime H)\\n    (And G.Connected\\n      (And H.Connected\\n        (And G.TwinFree (And H.TwinFree (Or (And G.Bipartite (Not H.Bipartite)) (And H.Bipartite (Not G.Bipartite)))))))\",\"Swarm.LGraph.Coprime : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\\n  Not\\n    (Exists fun D =>\\n      Exists fun A =>\\n        Exists fun B =>\\n          Exists fun x =>\\n            Exists fun x =>\\n              Exists fun x =>\\n                Exists fun X =>\\n                  Exists fun G' =>\\n                    Exists fun H' =>\\n                      And (instLTNat.lt 1 (Nat.card D))\\n                        (And (Nonempty (G.Iso (G'.prod X))) (Nonempty (H.Iso (H'.prod X)))))\",\"Swarm.LGraph.Iso : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Type := (no value)\",\"Swarm.LGraph.prod : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Swarm.LGraph (Prod V W) := fun {V W} G H => { Adj := fun x y => And (G.Adj x.fst y.fst) (H.Adj x.snd y.snd), symm := ⋯ }\",\"Swarm.LGraph.mk : {V : Type} → (Adj : V → V → Prop) → (∀ (u v : V), Adj u v → Adj v u) → Swarm.LGraph V := (no value)\",\"Swarm.LGraph.Adj : {V : Type} → Swarm.LGraph V → V → V → Prop := fun V self => self.1\",\"Swarm.LGraph.prod._proof_1 : ∀ {V W : Type} (G : Swarm.LGraph V) (H : Swarm.LGraph W) (x x_1 : Prod V W),\\n  And (G.Adj x.fst x_1.fst) (H.Adj x.snd x_1.snd) → And (G.Adj x_1.fst x.fst) (H.Adj x_1.snd x.snd) := (no value)\",\"Swarm.LGraph.symm : ∀ {V : Type} (self : Swarm.LGraph V) (u v : V), self.Adj u v → self.Adj v u := (no value)\",\"Swarm.LGraph.Connected : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => And (Nonempty V) (∀ (u v : V), Relation.ReflTransGen G.Adj u v)\",\"Swarm.LGraph.TwinFree : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => ∀ (u v : V), (∀ (w : V), Iff (G.Adj u w) (G.Adj v w)) → Eq u v\",\"Swarm.LGraph.Bipartite : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => Exists fun c => ∀ (u v : V), G.Adj u v → Ne (c u) (c v)\",\"Swarm.LGraph.Loopless : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => ∀ (v : V), Not (G.Adj v v)\",\"Swarm.LGraph.StablePair : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\\n  ∀ (t : (G.prod H).Aut),\\n    Exists fun s =>\\n      Exists fun r =>\\n        ∀ (u : V) (i : W),\\n          Eq (EquivLike.toFunLike.coe t.toEquiv { fst := u, snd := i })\\n            { fst := EquivLike.toFunLike.coe s.toEquiv u, snd := EquivLike.toFunLike.coe r.toEquiv i }\",\"Swarm.LGraph.Aut : {V : Type} → Swarm.LGraph V → Type := fun {V} G => G.Iso G\",\"Swarm.LGraph.Iso.toEquiv : {V W : Type} → {G : Swarm.LGraph V} → {H : Swarm.LGraph W} → G.Iso H → Equiv V W := fun V W G H self => self.1\",\"Swarm.LGraph.Stable : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => G.StablePair Swarm.LGraph.K2\",\"Swarm.LGraph.K2 : Swarm.LGraph Bool := { Adj := fun a b => Ne a b, symm := ⋯ }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V W : Type) [Finite V] [Finite W] (G : Swarm.LGraph V) (H : Swarm.LGraph W),\n  G.NontrivialPair H → G.Loopless → H.Loopless → H.Bipartite → Iff (G.StablePair H) G.Stable",
+   "Swarm.LGraph : Type → Type := (no value)",
+   "Swarm.LGraph.NontrivialPair : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\n  And (G.Coprime H)\n    (And G.Connected\n      (And H.Connected\n        (And G.TwinFree (And H.TwinFree (Or (And G.Bipartite (Not H.Bipartite)) (And H.Bipartite (Not G.Bipartite)))))))",
+   "Swarm.LGraph.Coprime : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\n  Not\n    (Exists fun D =>\n      Exists fun A =>\n        Exists fun B =>\n          Exists fun x =>\n            Exists fun x =>\n              Exists fun x =>\n                Exists fun X =>\n                  Exists fun G' =>\n                    Exists fun H' =>\n                      And (instLTNat.lt 1 (Nat.card D))\n                        (And (Nonempty (G.Iso (G'.prod X))) (Nonempty (H.Iso (H'.prod X)))))",
+   "Swarm.LGraph.Iso : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Type := (no value)",
+   "Swarm.LGraph.prod : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Swarm.LGraph (Prod V W) := fun {V W} G H => { Adj := fun x y => And (G.Adj x.fst y.fst) (H.Adj x.snd y.snd), symm := ⋯ }",
+   "Swarm.LGraph.mk : {V : Type} → (Adj : V → V → Prop) → (∀ (u v : V), Adj u v → Adj v u) → Swarm.LGraph V := (no value)",
+   "Swarm.LGraph.Adj : {V : Type} → Swarm.LGraph V → V → V → Prop := fun V self => self.1",
+   "Swarm.LGraph.prod._proof_1 : ∀ {V W : Type} (G : Swarm.LGraph V) (H : Swarm.LGraph W) (x x_1 : Prod V W),\n  And (G.Adj x.fst x_1.fst) (H.Adj x.snd x_1.snd) → And (G.Adj x_1.fst x.fst) (H.Adj x_1.snd x.snd) := (no value)",
+   "Swarm.LGraph.symm : ∀ {V : Type} (self : Swarm.LGraph V) (u v : V), self.Adj u v → self.Adj v u := (no value)",
+   "Swarm.LGraph.Connected : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => And (Nonempty V) (∀ (u v : V), Relation.ReflTransGen G.Adj u v)",
+   "Swarm.LGraph.TwinFree : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => ∀ (u v : V), (∀ (w : V), Iff (G.Adj u w) (G.Adj v w)) → Eq u v",
+   "Swarm.LGraph.Bipartite : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => Exists fun c => ∀ (u v : V), G.Adj u v → Ne (c u) (c v)",
+   "Swarm.LGraph.Loopless : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => ∀ (v : V), Not (G.Adj v v)",
+   "Swarm.LGraph.StablePair : {V W : Type} → Swarm.LGraph V → Swarm.LGraph W → Prop := fun {V W} G H =>\n  ∀ (t : (G.prod H).Aut),\n    Exists fun s =>\n      Exists fun r =>\n        ∀ (u : V) (i : W),\n          Eq (EquivLike.toFunLike.coe t.toEquiv { fst := u, snd := i })\n            { fst := EquivLike.toFunLike.coe s.toEquiv u, snd := EquivLike.toFunLike.coe r.toEquiv i }",
+   "Swarm.LGraph.Aut : {V : Type} → Swarm.LGraph V → Type := fun {V} G => G.Iso G",
+   "Swarm.LGraph.Iso.toEquiv : {V W : Type} → {G : Swarm.LGraph V} → {H : Swarm.LGraph W} → G.Iso H → Equiv V W := fun V W G H self => self.1",
+   "Swarm.LGraph.Stable : {V : Type} → Swarm.LGraph V → Prop := fun {V} G => G.StablePair Swarm.LGraph.K2",
+   "Swarm.LGraph.K2 : Swarm.LGraph Bool := { Adj := fun a b => Ne a b, symm := ⋯ }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

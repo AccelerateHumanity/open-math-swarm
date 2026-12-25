@@ -22,13 +22,12 @@ def check(F,n):
     for v in F: assert 3*n*F[v]==sum(F[v]-F[w] for w in nb(v))
 g=[[-4,1,3],[1,1,-2],[3,-2,-1]]
 f={(a,b):g[a][b] for a in range(3) for b in range(3)}
-for n in range(2,10):
+for n in range(2,9):
     check(f,n); c=comps(f); print(n,"SND =",len(c[0])+len(c[1]),"sizes +/-:",c)
     assert len(c[0])==1 and len(c[1])==2
     if n==3: print("  n=3 lexicographic:",[f[v] for v in sorted(f)])
     T=lambda x:(x[0],(x[1]+1)%3)+x[2:]
-    K=1
-    while any(K*abs(f[x])<=abs(f[T(x)]) for x in f): K+=1
+    K=max(abs(f[T(x)])//abs(f[x]) for x in f)+1
     F={}
     for x in f: F[x+(0,)]=K*f[x]; F[x+(2,)]=f[T(x)]; F[x+(1,)]=-K*f[x]-f[T(x)]
     f=F

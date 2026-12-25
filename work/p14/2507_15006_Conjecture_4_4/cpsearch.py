@@ -21,7 +21,7 @@ def solve(g,m,tl):
 gs=[33,35,36,37,38,39,40,41,43,44,46,47,48,49,51,52,54,55,57,59,60,62,63,65,68,71,76,79]
 for g in gs:
     st=[]
-    for m in range((2*g+2)//3+3, g//2+1, -1):   # |S|=2(m-1)-g>=1 
+    for m in range((2*g-bound(g))//2, g//2+1, -1):   # 2g>=F+t with F=2m-1, t>=bound+1; |S|=2(m-1)-g>=1
         if not 1<=2*(m-1)-g<=m-2: continue
         r=solve(g,m,15)
         if isinstance(r,list):

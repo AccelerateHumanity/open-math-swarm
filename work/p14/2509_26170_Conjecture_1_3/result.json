@@ -1,0 +1,14 @@
+{
+ "statement": "Conjecture 1.3 (arXiv:2509.26170): Let (Γ, Σ) be a nontrivial graph pair without loops, where Σ is bipartite. Then (Γ, Σ) is stable if and only if Γ is stable. (Finite undirected graphs; coprimality is with respect to graphs with loops allowed.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. Let Δ be the graph on {0,1}^2 with (a,b)~(c,d) iff (a,d)≠(0,0) and (c,b)≠(0,0) (Wang-Gao, arXiv:2606.02203, Lemma 5.4), Γ = Δ×K_3 (12 vertices, loopless), Σ = P_4. Instability: P_4 = K_2×L with L an edge plus one loop; on one side of K_2 exchange the first coordinate of Δ with the L-coordinate, on the other side the second one; this is an automorphism of Γ×P_4 that is not componentwise. Stability of Γ: an automorphism of Γ×K_2 gives bijections α,β with u~v iff αu~βv; degrees 2,4,4,8, the K_3-coordinate and the triangles (x,0),(x,1),(x,2) for x=01,10 force α=β. Coprimality: a common factor D of order >1 is non-bipartite, so it has order 2 and is L; if Γ = Γ'×L then (00,0)=(x,a) with a the loopless vertex, and N(x,b)\\N(x,a) contains two adjacent vertices with L-coordinate a, impossible. All steps are proved in Lean; automorphism counts 12, 24, 72 confirmed independently with networkx.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2509_26170_Conjecture_1_3_afff4466",
+ "lean_path": "work/p14/2509_26170_Conjecture_1_3/solution.lean",
+ "writeup_path": "work/p14/2509_26170_Conjecture_1_3/writeup.md",
+ "references": ["arXiv:2509.26170 (Wang, Qin, Xia)", "arXiv:2606.02203 (Wang, Gao)"],
+ "next_step": "Repeat the GitHub prior-art searches when the rate limit allows (most failed); Zenodo, the Palomar registry and Semantic Scholar were blocked and not searched."
+}

@@ -1,0 +1,19 @@
+{
+ "statement": "arXiv:2506.19758, end of Section 6, third question, read as an assertion: for every finite field F_q and every finite-dimensional non-nilpotent Lie algebra L over F_q, the nilpotent graph of L (vertices L \\ nil(L); distinct x,y adjacent iff <x,y> is nilpotent) is bipartite if and only if L is isomorphic to t(2,F_2).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is no. Witness formalized in Lean: W = K + F_2 (direct sum), K = F_2^3 with the cross product. In W, <x,y> is nilpotent iff [x,y]=0, nil(W) is the centre {0}+F_2, and (v,z) is adjacent only to (v,z+1), so the graph is 7 disjoint edges, 2-coloured by z; W has 16 elements, t(2,F_2) has 8. Other counterexamples: r_2(F_2) and K (no edges), r_2(F_3) (4 K_2), sl_2(F_3) (13 K_2). Additional, proved by hand, not in Lean: bipartite forces q<=3, and the solvable non-nilpotent algebras with bipartite graph are exactly r_2(F_2), r_2(F_3), t(2,F_2). By exhaustive computation combined with that theorem, the full list in dimension <=5 over F_2 and <=4 over F_3 is these three plus K, sl_2(F_3), K+F_2. Further non-solvable examples in higher dimension are not excluded. Not checked: the journal version of the source (J. Algebr. Comb. 65, 2 (2027)) could not be opened; Zenodo, Semantic Scholar, Palomar blocked and most GitHub phrase searches rate-limited.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2506_19758_Questions_end_of_Sect_374e4adb",
+ "lean_path": "work/p14/2506_19758_Questions_end_of_Section_6_third_question/solution.lean",
+ "writeup_path": "work/p14/2506_19758_Questions_end_of_Section_6_third_question/writeup.md",
+ "references": [
+  "arXiv:2506.19758",
+  "arXiv:2612.15622",
+  "arXiv:2511.08290",
+  "arXiv:2605.09583"
+ ],
+ "next_step": "Check whether the journal version still asks the question; decide whether non-solvable examples exist in dimension >=6 over F_2 or >=5 over F_3."
+}
