@@ -119,11 +119,13 @@ lemma dens {θ : ℝ} (hθ : Irrational θ) (c a b : ℝ) (hab : a < b) :
 /-- Simultaneous approximation with a positive error in the first coordinate. -/
 lemma simul_pos {α : ℝ} (hα : Irrational α) (β ε : ℝ) (hε : 0 < ε) :
     ∃ n : ℕ, 1 ≤ n ∧ ∃ p q : ℤ, 0 < n * α - p ∧ n * α - p < ε ∧ |n * β - q| < ε := by
-  obtain ⟨n, hn, p, q, hp, hq⟩ := simul α β (ε / 2) (by linarith)
+  obtain ⟨n, hn, p, q, hp, hq⟩ := simul α β (min ε 1 / 2) (by positivity)
+  have hm1 := min_le_left ε 1
+  have hm2 := min_le_right ε 1
   have hne := irr_ne hα hn p
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · obtain ⟨M, hM, r, s, hr, hs⟩ := simul (n * α - p) (n * β - q)
-      (min (ε / 2) (-(n * α - p))) (lt_min (by linarith) (by linarith))
+      (min (min ε 1 / 2) (-(n * α - p))) (lt_min (by positivity) (by linarith))
     have hr1 := lt_of_lt_of_le hr (min_le_left _ _)
     have hr2 := lt_of_lt_of_le hr (min_le_right _ _)
     have hs1 := lt_of_lt_of_le hs (min_le_left _ _)
@@ -133,8 +135,12 @@ lemma simul_pos {α : ℝ} (hα : Irrational α) (β ε : ℝ) (hε : 0 < ε) :
       have hM1 : M = 1 := by omega
       subst hM1
       push_cast at hr1 hr2
-      -- `r` lies strictly between `2 δ` and `0`, and is an integer
-      sorry
+      -- `r` is an integer strictly between `-1` and `0`
+      have r1 : (r : ℝ) < 0 := by linarith [hr2.1]
+      have r2 : (-1 : ℝ) < r := by linarith [hr2.2, hp.1]
+      have r1' : r < 0 := by exact_mod_cast r1
+      have r2' : -1 < r := by exact_mod_cast r2
+      omega
     refine ⟨n * (M - 1), Nat.mul_pos hn (by omega), p * (M - 1) + r, q * (M - 1) + s, ?_, ?_, ?_⟩
     all_goals
       push_cast [Nat.cast_sub (by omega : 1 ≤ M)]
@@ -143,6 +149,49 @@ lemma simul_pos {α : ℝ} (hα : Irrational α) (β ε : ℝ) (hε : 0 < ε) :
     · rw [abs_lt]; constructor <;> linarith [hs1.1, hs1.2]
   · rw [abs_lt] at hp
     exact ⟨n, hn, p, q, hpos, by linarith, by linarith⟩
+
+/-- One step of the walk that jumps from at most `k - 1` to above `k`: the second coordinate wraps
+around and the first does not, so the new point is close to `(k/α, 0)`. -/
+lemma jump {α ε η k v u v' u' d1 d2 : ℝ} {w1 w2 : ℤ} (h1α : 1 < α) (hη1 : 3 * η ≤ ε)
+    (hη2 : (α + 1) * η ≤ 1 / 2) (hη0 : 0 < η) (hd1 : 0 < d1) (hd1' : d1 < η) (hd2 : -η < d2)
+    (hd2' : d2 < η) (v0 : 0 ≤ v) (_v1 : v < 1) (_u0 : 0 ≤ u) (u1 : u < 1) (_v0' : 0 ≤ v')
+    (v1' : v' < 1) (u0' : 0 ≤ u') (_u1' : u' < 1) (ev : v' = v + d1 - w1) (eu : u' = u + d2 - w2)
+    (ha : α * v - u ≤ k - 1) (hb : k < α * v' - u') :
+    0 < v' - k / α ∧ v' - k / α < ε ∧ 0 ≤ u' ∧ u' < ε := by
+  have hα0 : 0 < α := by linarith
+  have hαη : α * d1 ≤ α * η := by gcongr
+  have hη3 : α * η + η ≤ 1 / 2 := by linarith
+  have e0 : α * v' = α * v + α * d1 - α * w1 := by rw [ev]; ring
+  have hw1 : 0 ≤ w1 := by
+    by_contra h
+    have : (w1 : ℝ) ≤ -1 := by exact_mod_cast (by omega : w1 ≤ -1)
+    linarith
+  have hη4 : 0 < α * η := by positivity
+  have hw2 : w2 ≤ 1 := by
+    by_contra h
+    have : (2 : ℝ) ≤ w2 := by exact_mod_cast (by omega : 2 ≤ w2)
+    linarith
+  have hw2' : (w2 : ℝ) ≤ 1 := by exact_mod_cast hw2
+  have hw10 : w1 = 0 := by
+    by_contra h
+    have h1 : (1 : ℝ) ≤ w1 := by exact_mod_cast (by omega : 1 ≤ w1)
+    have h2 : α * 1 ≤ α * w1 := by gcongr
+    linarith
+  have hw21 : w2 = 1 := by
+    by_contra h
+    have h1 : (w2 : ℝ) ≤ 0 := by exact_mod_cast (by omega : w2 ≤ 0)
+    rw [hw10] at e0
+    push_cast at e0
+    linarith
+  subst hw10 hw21
+  push_cast at ev eu e0
+  have e3 : v' - k / α = (α * v' - k) / α := by field_simp
+  have hηα : η ≤ α * η := by nlinarith
+  refine ⟨?_, ?_, u0', by linarith⟩
+  · rw [e3]; apply div_pos _ hα0; linarith
+  · rw [e3, div_lt_iff₀ hα0]
+    have : α * (3 * η) ≤ α * ε := by gcongr
+    linarith
 
 /-- If `f_α` misses `k`, then the orbit `(α n, α² n)` comes arbitrarily close to `(k/α, 0)`
 modulo `1`. -/
@@ -184,8 +233,9 @@ lemma near {α : ℝ} (hα : Irrational α) (h1α : 1 < α) (k : ℤ) (hk1 : 1 �
     rw [e]
     have := Int.fract_lt_one (α ^ 2 * ((n * J : ℕ) : ℝ))
     rw [div_lt_iff₀ hα0] at hm1
-    push_cast
-    nlinarith
+    push_cast at this ⊢
+    intro h
+    linarith
   -- the jump
   obtain ⟨j, hj, hja, hjb⟩ : ∃ j : ℕ, 1 ≤ j ∧ f α (n * j) ≤ k - 1 ∧ ¬ f α (n * (j + 1)) ≤ k - 1 := by
     by_contra hcon
@@ -211,60 +261,17 @@ lemma near {α : ℝ} (hα : Irrational α) (h1α : 1 < α) (k : ℤ) (hk1 : 1 �
       + (n * α ^ 2 - q)
       - ((⌊α ^ 2 * ((n : ℝ) * (j + 1))⌋ - ⌊α ^ 2 * ((n : ℝ) * j)⌋ - q : ℤ) : ℝ) := by
     simp only [Int.fract]; push_cast; ring
-  have hP : (n : ℝ) * α - (⌊α * ((n : ℝ) * (j + 1))⌋ - ⌊α * ((n : ℝ) * j)⌋ : ℤ) = n * α - (⌊α * ((n : ℝ) * (j + 1))⌋ - ⌊α * ((n : ℝ) * j)⌋ : ℤ) := rfl
   generalize ⌊α * ((n : ℝ) * (j + 1))⌋ - ⌊α * ((n : ℝ) * j)⌋ - p = w1 at ev
   generalize ⌊α ^ 2 * ((n : ℝ) * (j + 1))⌋ - ⌊α ^ 2 * ((n : ℝ) * j)⌋ - q = w2 at eu
-  have hαη : α * (n * α - p) ≤ α * η := by gcongr
-  -- first coordinate does not wrap
-  have hw1 : 0 ≤ w1 := by
-    by_contra h
-    have : (w1 : ℝ) ≤ -1 := by exact_mod_cast (by omega : w1 ≤ -1)
-    linarith
-  have hw1' : (0 : ℝ) ≤ w1 := by exact_mod_cast hw1
-  have hw2 : w2 ≤ 1 := by
-    by_contra h
-    have : (2 : ℝ) ≤ w2 := by exact_mod_cast (by omega : 2 ≤ w2)
-    nlinarith
-  have hw2' : (w2 : ℝ) ≤ 1 := by exact_mod_cast hw2
-  have hw10 : w1 = 0 := by
-    by_contra h
-    have h1 : (1 : ℝ) ≤ w1 := by exact_mod_cast (by omega : 1 ≤ w1)
-    have h2 : α ≤ α * w1 := by nlinarith
-    rw [ev, eu] at hjb'
-    apply hjb'
-    nlinarith
-  have hw21 : w2 = 1 := by
-    by_contra h
-    have h1 : (w2 : ℝ) ≤ 0 := by exact_mod_cast (by omega : w2 ≤ 0)
-    rw [ev, eu, hw10] at hjb'
-    apply hjb'
-    push_cast
-    nlinarith
-  subst hw10 hw21
-  push_cast at ev eu
+  obtain ⟨a1, a2, a3, a4⟩ := jump h1α hη1 hη2 hη0 hp0 hp1 hq.1 hq.2 v0 v1 u0 u1 v0' v1' u0'
+    u1' ev eu hja (not_le.1 hjb')
   refine ⟨n * (j + 1), Nat.mul_pos hn (by omega), ⌊α * ((n : ℝ) * (j + 1))⌋,
     ⌊α ^ 2 * ((n : ℝ) * (j + 1))⌋, ?_, ?_⟩
   · have e : ((n * (j + 1) : ℕ) : ℝ) * α - ⌊α * ((n : ℝ) * (j + 1))⌋
         = Int.fract (α * ((n : ℝ) * (j + 1))) := by
       simp only [Int.fract]; push_cast; ring
     rw [e]
-    set v := Int.fract (α * ((n : ℝ) * (j + 1)))
-    have a1 : (k : ℝ) < α * v := by linarith
-    have a2 : α * v < k + α * ε := by
-      have : α * v = α * Int.fract (α * ((n : ℝ) * j)) + α * (n * α - p) := by rw [ev]; ring
-      nlinarith
-    have e3 : α * (v - k / α) = α * v - k := by field_simp
-    rw [abs_lt]
-    constructor
-    · have : 0 < v - k / α := by
-        by_contra h
-        have : α * (v - k / α) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hα0.le (by linarith)
-        linarith
-      linarith
-    · by_contra h
-      have : α * ε ≤ α * (v - k / α) := by
-        apply mul_le_mul_of_nonneg_left (by linarith) hα0.le
-      linarith
+    rw [abs_lt]; constructor <;> linarith
   · have e : ((n * (j + 1) : ℕ) : ℝ) * α ^ 2 - ⌊α ^ 2 * ((n : ℝ) * (j + 1))⌋
         = Int.fract (α ^ 2 * ((n : ℝ) * (j + 1))) := by
       simp only [Int.fract]; push_cast; ring
@@ -302,9 +309,9 @@ lemma main {α : ℝ} (hα : Irrational α) (h1α : 1 < α) (k : ℤ) (hk1 : 1 �
     obtain ⟨h2, h3⟩ := h2
     have h0 : 0 < ((k : ℝ) - 1 + u) / α := div_pos (by linarith) hα0
     set x := α + j * ((k : ℝ) / α) - m with hx
+    have hx0 : 0 < x := lt_trans h0 h1
     rw [div_lt_iff₀ hα0] at h1
     rw [lt_div_iff₀ hα0] at h3
-    have hx0 : 0 < x := by linarith
     obtain ⟨μ, hμ0, m1, m2, m3, m4, m5, m6⟩ : ∃ μ : ℝ, 0 < μ ∧ μ ≤ x ∧ μ ≤ 1 - x ∧ μ ≤ u ∧
         μ ≤ 1 - u ∧ μ ≤ α * x - u - (k - 1) ∧ μ ≤ k - (α * x - u) := by
       refine ⟨min x (min (1 - x) (min u (min (1 - u) (min (α * x - u - (k - 1))
@@ -334,15 +341,21 @@ lemma main {α : ℝ} (hα : Irrational α) (h1α : 1 < α) (k : ℤ) (hk1 : 1 �
     -- the total error
     have key : α * |e1| + |e2| < μ := by
       rcases le_total |e1| |e2| with h | h
-      · nlinarith
-      · nlinarith
+      · have : α * |e1| ≤ α * |e2| := by gcongr
+        linarith
+      · linarith
     have k1 : α * e1 ≤ α * |e1| := by gcongr
     have k2 : -(α * |e1|) ≤ α * e1 := by nlinarith
     refine hcon (1 + n * j) (by omega) (f_eq_of α (1 + n * j) k (j * p + m) (A + j * q) (x + e1)
       (u + e2) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
     · push_cast; rw [he1, hd1, hx]; ring
     · push_cast; rw [he2, hd2]; linear_combination eu
-    all_goals nlinarith
+    · linarith
+    · linarith
+    · linarith
+    · linarith
+    · rw [mul_add]; linarith
+    · rw [mul_add]; linarith
 
 theorem solution : Statement := by
   intro α hα hirr k hk

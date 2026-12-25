@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2511.08665",
+   "label": "Question 4.3.6",
+   "title": "Distinguishability and linear independence for H-chromatic symmetric functions",
+   "url": "https://arxiv.org/abs/2511.08665",
+   "statement": "Graphs are finite and may have loops (each vertex carries at most one loop). For graphs G, H with |V(G)| = n, a homomorphism f: G -> H is a vertex map sending edges to edges (so two adjacent vertices may get the same image only if that image has a loop); its type is the partition of n formed by the nonzero sizes of the fibres f^{-1}(v). X_G^H is the symmetric function sum over partitions lambda of n of d_lambda(G,H) * c_{lambda,|V(H)|} * m_lambda, where d_lambda counts the homomorphisms of type lambda, m_lambda is the monomial symmetric function and c_{lambda,N} = r_1(lambda)! r_2(lambda)! ... (N - l(lambda))! > 0, with r_i(lambda) the number of parts equal to i. Question 4.3.6 (verbatim): Does there exist a choice of n-vertex graphs G and {H_lambda | lambda |- n} such that the X_G^{H_lambda}'s span Lambda^n for n = 8 through 11? (In the paper's own examples for n = 4..7 the graphs H_lambda have at most n vertices, some fewer; G has n vertices.)",
+   "known": "The paper proves impossibility for n >= 12 (Proposition 4.3.1) and gives examples for n = 4,5,6,7 (Examples 4.3.2-4.3.5); without loops it is impossible for n >= 4. n = 8..11 was left open 'due to computational constraints'.",
+   "why": "In effect settled during scouting: the answer appears to be YES for all of n = 8, 9, 10, 11, reading H_lambda as having at most n vertices, as in the paper's examples. Reason: ordering by number of parts gives a block-triangular system, so spanning holds iff for each l the matrix (isomorphism class of the l-vertex quotient of G) x (type with l parts) has full column rank. A random search over sparse bipartite G finds solutions at once. Edge lists on vertices 0..n-1, unlisted vertices isolated: n=8: 0-6 1-5 1-6 2-5 3-5 3-6 4-5 4-6; n=9: 0-2 0-3 0-4 0-5 0-6 0-7 1-7; n=10: 0-8 2-8 3-6 3-8 4-7 5-6 5-8; n=11: 1-6 1-8 1-9 2-5 3-7 3-9. A second, separately written program that counts homomorphisms directly into random looped graphs H with at most n vertices reached ranks 22, 30, 42, 56 modulo 10^9+7, i.e. the full number of partitions, which implies full rank over Q. To do: output explicit H_lambda and a certificate, and decide whether to treat the stricter reading where every H_lambda has exactly n vertices (not settled here: padding H to n vertices gave smaller ranks in a limited search).",
+   "status_check": "Web searches with title and content found no later paper that answers it. Local tracker copy: nothing for 2511.08665. GitHub issue and repository searches gave no answer because of rate limits; Zenodo, Palomar registry and Semantic Scholar are blocked here. So GitHub must be searched again before any claim.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2508.04209",
+   "label": "Conjecture 7.1",
+   "title": "Sums of Laplacian eigenvalues and sums of degrees",
+   "url": "https://arxiv.org/abs/2508.04209",
+   "statement": "Let G = (V,E) be a finite simple graph with degrees d_1(G) >= d_2(G) >= ... >= d_{|V|}(G), and let lambda_1(L(G)) >= lambda_2(L(G)) >= ... be the eigenvalues of its Laplacian matrix L(G) = D - A. Then for every 1 <= k <= |V|: sum_{i=1}^k lambda_i(L(G)) <= |E| + k/2 + (1/2) * sum_{i=1}^k min{d_i(G), k}.",
+   "known": "Stronger than Brouwer's conjecture (bound |E| + k(k+1)/2), as the paper notes. The author reports only 'some computer experiments on small graphs'. The paper proves sum <= |E| + k^2. Brouwer's conjecture itself was proved by Kothari and Tudose in June 2026 (arXiv 2606.12197) from the Grone-Merris-Bai theorem.",
+   "why": "The conjecture was posed before the Kothari-Tudose proof, whose short projection method is now available. First attack: with P the projection on the top k eigenvectors, trace(PL) - |E| = sum over edges of (P_ii + P_jj - 2P_ij - 1); try to rerun their Lemmas 5.2-5.5 and keep the degree information lost for vertices of degree below k, or induct by deleting low-degree vertices. In parallel search for counterexamples. My floating-point tests found none: all graphs with at most 7 vertices, all threshold graphs with at most 13 vertices, and 60 seconds of hill climbing on 7 to 14 vertices (minimum slack 0, so the inequality is tight).",
+   "status_check": "Searched the web for the bound, for Lew's conjectures and for refinements of Brouwer's inequality. Opened the texts of 2606.12197, 2607.08452, 2607.07118, 2607.17293, 2605.26707 and 2607.20910 and searched them for this bound: they prove other conjectures of Lew (matching number, vertex cover) or the equality case, and none was seen to state this one. Local tracker copy: nothing; GitHub repositories naming the paper: nothing; GitHub issue search gave no answer (rate limit); Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 4,
+   "interest": 6.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2511.08665",
+   "label": "Conjecture 2.4.11",
+   "title": "Distinguishability and linear independence for H-chromatic symmetric functions",
+   "url": "https://arxiv.org/abs/2511.08665",
+   "statement": "A spider T_lambda, for a partition lambda with at least 3 parts, is the tree formed by paths (legs) with lambda_1, lambda_2, ... vertices, one end of each joined to a common centre. For a tree T on n vertices and a partition mu of n, let d_mu(T) be the number of graph homomorphisms f: T -> T whose nonzero fibre sizes |f^{-1}(v)| form the partition mu; the self-chromatic symmetric function X_T^T is equivalent to the family (d_mu(T))_mu. Conjecture 2.4.11 (verbatim): The self-CSF distinguishes all spiders of sufficiently large size. That is, there is N such that for all n >= N, two non-isomorphic spiders on n vertices have different families (d_mu)_mu.",
+   "known": "All trees on at most 12 vertices are distinguished (computer). The self-CSF determines the number of legs of a spider. Spiders of equal size have different spectral radii (Oliveira, Stevanovic, Trevisan), but the paper shows that the total number of endomorphisms is not monotone in the resulting order.",
+   "why": "Only the total count and a few coefficients were used by the authors. Attack: use coefficients of types with few merged vertices (mu = 2^j 1^{n-2j} and similar), which count ways to fold a leg of length j onto the rest of the tree and should reveal how many legs have length at least j; then recover lambda recursively. Compute d_mu for all spiders up to about 25 vertices first to see which coefficients suffice. This could give the statement for every n, not only large n.",
+   "status_check": "Web searches for the self-CSF of spiders and trees found only the source, the 2020 paper that defines H-chromatic symmetric functions, and results on the ordinary chromatic symmetric function. Local tracker copy: nothing. GitHub searches gave no answer (rate limit); Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 4,
+   "interest": 3.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2510.23903",
+   "label": "Conjecture 1.4",
+   "title": "Lattice point enumeration of polytopes associated to integer compositions",
+   "url": "https://arxiv.org/abs/2510.23903",
+   "statement": "Let sigma = (r_1,...,r_k) be a composition of n (positive integers with sum n) and s_i = r_1 + ... + r_i. Let Q_sigma be the polytope of all x in R^n with x_j >= 0 for all j and x_1 + x_2 + ... + x_{s_i} <= s_i for i = 1,...,k. Its Ehrhart polynomial is the polynomial Ehr(Q_sigma, t) whose value at each natural number m is the number of lattice points of m Q_sigma. Conjecture 1.4: For every composition sigma, all roots of the Ehrhart polynomial of Q_sigma are real and lie in the interval [-1, 0].",
+   "known": "Conjectured by Chapoton (arXiv 2503.04247, Conjecture 2.2) for the larger class of arbor polytopes (rooted trees in place of chains) and checked there for all arbors of size at most 12. The source says that no progress is made on it. Weaker consequences are known: magic positivity and real-rooted h*-polynomials for all preorder polytopes (arXiv 2612.13314). It is false for general preorders (a 3-element example in arXiv 2605.26916).",
+   "why": "The composition case has a one-variable transfer recursion for the number of points with a given coordinate sum, so an interlacing or total-positivity induction over the last block is the natural first attempt. A counterexample to the arbor version with many elements is the other route. My tests found none: all compositions with n <= 9 (exact root counting), 24-element or smaller two-level arbors (root block r, m equal children), and random arbors with 11 to 20 elements.",
+   "status_check": "Read the statement in version 3 of the source, which still lists it as open; one web extract claimed that version 3 proves it, but the text does not. Text search in 2605.26916, 2612.13314 and 2605.08968 found no proof of the statement for compositions or arbors. Local tracker copy: nothing; GitHub gave no answer (rate limit); Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2508.04209",
+   "label": "Conjecture 1.5",
+   "title": "Sums of Laplacian eigenvalues and sums of degrees",
+   "url": "https://arxiv.org/abs/2508.04209",
+   "statement": "Let X be a finite simplicial complex, f_i(X) the number of its i-dimensional faces, and 1 <= r <= dim(X). Let B be the signed incidence matrix (boundary matrix) from r-dimensional faces to (r-1)-dimensional faces and L^+_{r-1}(X) = B B^T, with eigenvalues lambda_1 >= lambda_2 >= .... Then for all 1 <= k <= f_{r-1}(X): sum_{i=1}^k lambda_i(L^+_{r-1}(X)) <= f_r(X) + k(k-1)/2 + r k.",
+   "known": "r = 1 is Brouwer's conjecture, proved in 2026 (arXiv 2606.12197). The source proves the bound f_r(X) + binom((r+1)k, 2) and shows that the conjectured bound cannot be improved. A 2026 paper (arXiv 2607.20910) proves a weaker bound and restates this as open Conjecture 1.5.",
+   "why": "The related Duval-Reiner conjecture was refuted in 2026 by small complexes at the fifth partial sum (arXiv 2607.20910), so a counterexample here is conceivable; a proof could combine the now known graph case with the decomposition of the Laplacian into links used in that paper. My 4-minute hill climb over complexes with r = 2 (at most 8 vertices) and r = 3 (at most 7 vertices) found no violation, only equality. Next: larger vertex sets, and constructions built from the Duval-Reiner counterexamples.",
+   "status_check": "Web searches for the simplicial Brouwer inequality; 2607.20910 (July 2026) lists it as a conjecture attributed to Lew, and no later settlement was found. Local tracker copy: nothing; GitHub issue search gave no answer (rate limit); Zenodo, Palomar and Semantic Scholar blocked.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "All 24 abstracts of the batch. Fetched 17 of the batch papers and searched 16 of them for conjectures and questions (2511.08256 only by text search; the text of 2509.08762 was not looked at); read the relevant passages of about 10, none cover to cover. Also fetched 14 later or related papers for status checks and searched their text. Dropped as settled: the spectral/edge extremal inclusion for color-critical graphs (2508.12855, 2508.12034; refuted according to an extract of 2609.37208 and a tracker entry), the Liu-Miao book conjecture quoted in 2508.12034 (settled according to an extract of 2601.10163), and real-rootedness of h-polynomials of preorders (refuted in 2611.35499). Left out as too hard: circular sorting for odd composite n (2510.18529), vector-stable Kneser graphs (2509.22026, Conjecture 18; no counterexample for n <= 11, k = 3, 4 with entries at most 6), and degree-sum rigidity (2510.25689, Conjecture 1.5). GitHub was rate-limited, so most GitHub searches gave no answer and should be repeated; Zenodo, the Palomar registry and Semantic Scholar were blocked."
+}

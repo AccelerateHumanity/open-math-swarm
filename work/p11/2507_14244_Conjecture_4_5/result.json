@@ -1,0 +1,8 @@
+{"statement":"For every irrational alpha in (0,1), Range(f_alpha) = {0,1}, where f_alpha(n) = floor(alpha^2 n) - floor(alpha floor(alpha n)) for n in N = {1,2,...}.",
+"verdict":"claimed_proof","confidence":0.99,"complete_argument":true,
+"summary":"True. With beta=1/alpha>1, f_alpha takes the value 1 iff there are integers k>=1,m,n with m<beta k, beta^2 k<=n<beta(m+1). If none exist, apply the negation at k=1 and at k=N-1, where N>=2 makes beta N and beta^2 N both within eps of integers p,q. Adding the two inequalities gives q+1>=beta(p+1), so eps(1+beta)>beta-1, a contradiction for small eps. If beta^2 is an integer, k=1 alone suffices. No Kronecker theorem or case split on the rational dependence of 1, alpha, alpha^2 is needed. Accepted by the Lean checker. Prior-art search was incomplete: GitHub issue search was rate-limited, and Zenodo, Palomar and Semantic Scholar were unreachable. The 2026 follow-up paper (rational parameters) was seen only as an extract.",
+"references":["arXiv:2507.14244"],
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2507_14244_Conjecture_4_5_1790e982",
+"lean_path":"/home/user/open-math-swarm/work/p11/2507_14244_Conjecture_4_5/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p11/2507_14244_Conjecture_4_5/writeup.md",
+"next_step":"Repeat the GitHub issue search when the rate limit clears and read the full text of the 2026 follow-up paper; then try Conjectures 4.3 and 4.7 with the same reflection argument."}
