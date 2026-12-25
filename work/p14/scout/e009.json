@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2509.26170",
+   "label": "Conjecture 1.3",
+   "title": "The existence of unexpected automorphisms in direct product graphs",
+   "url": "https://arxiv.org/abs/2509.26170",
+   "statement": "Let (Γ, Σ) be a nontrivial graph pair without loops, where Σ is bipartite. Then (Γ, Σ) is stable if and only if Γ is stable. [Definitions: graphs are finite, undirected, no multiple edges, possibly with loops unless excluded. Γ × Σ is the direct product: vertex set V(Γ)×V(Σ), (u,i) adjacent to (v,j) iff u~v and i~j. (Γ,Σ) is stable if Aut(Γ×Σ) = Aut(Γ)×Aut(Σ) (acting componentwise), otherwise unstable; Γ is stable if (Γ,K_2) is stable. A graph is twin-free if no two vertices have the same neighbourhood. Γ and Σ are coprime if there is no graph Δ of order > 1 (loops allowed) with Γ = Γ'×Δ and Σ = Σ'×Δ. The pair is nontrivial if Γ and Σ are coprime connected twin-free graphs and exactly one of them is bipartite.]",
+   "known": "'Only if' is proved (Theorem 1.4(a)); 'if' is proved under conditions on Cartesian skeletons and when Σ is a cycle. Wang and Gao (arXiv 2606.02203, June 2026) prove it when every direct-prime factor of Γ is loopless, and show it fails if Γ itself may have loops (Lemma 5.4: a 4-vertex graph Δ with 3 loops, stable, with (Δ,P_4) unstable). They leave open loopless Γ with a prime factor that has loops.",
+   "why": "The scout appears to have a COUNTEREXAMPLE, to be verified independently: multiply the looped example by K_3. Let Δ have vertices {0,1}^2 with (a,b)~(c,d) iff (a,d)≠(0,0) and (c,b)≠(0,0) (the graph of Lemma 5.4 in 2606.02203), Γ = Δ×K_3 (12 vertices, loopless because K_3 is), Σ = P_4. An unexpected automorphism of Δ×P_4 times the identity of K_3 is an unexpected automorphism of Γ×P_4. Computed with nauty (dreadnaut): |Aut Γ| = 12, |Aut(Γ×K_2)| = 24 = 12*2, so Γ is stable; |Aut(Γ×P_4)| = 72 > 24 = |Aut Γ|*|Aut P_4|, so (Γ,P_4) is unstable. Γ was checked connected, non-bipartite and twin-free. Coprimality: P_4 = K_2×L with L = one edge plus one loop; Γ is non-bipartite so K_2 and P_4 are not factors; L is not a factor (the degrees leave one 6-vertex candidate cofactor among simple graphs, tested not isomorphic). K_4 and C_5 in place of K_3 give the same behaviour. Remaining work: a hand proof of stability of Γ and coprimality, and Lean. In Lean the unexpected automorphism is explicit; the finite checks are stability of a 12-vertex graph and coprimality.",
+   "status_check": "prior.py: no tracker hit; its few GitHub answers that came through were unrelated. WebSearch (3 phrasings: conjecture+proof/counterexample 2026, the follow-up paper's title, loopless counterexample with P4) found only the follow-up 2606.02203, whose text I read in part: it keeps the general loopless case open and does not mention this product trick. 2608.15281 (extract only) is about another conjecture (Mizzi). Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2510.02008",
+   "label": "Conjecture 1.1, parts (1)-(5) (Conjectures 5.4 and 5.5 of arXiv 2201.08490), and the bound conjectured in Section 2",
+   "title": "A Note on Conjectures of Gullerud, Johnson, and Mbirika",
+   "url": "https://arxiv.org/abs/2510.02008",
+   "statement": "Let f_n(λ) = det(A(P_n) − λ I_n) = Σ_{k=0}^{⌊n/2⌋} (−1)^{n+k} C(n−k,k) λ^{n−2k} be the characteristic polynomial of the path on n vertices, F_0=0, F_1=1 the Fibonacci numbers. Conjecture 1.1. Let R_n be the set of roots of f_n(λ) = F_{n+1}. (1) For each n, the points in R_n lie on an ellipse. (2) The maximum real part of a point in R_n is unbounded as n increases. (3) For all n, the imaginary parts of points in R_n lie within [−1, 1]. (4) If n is even, then R_n contains exactly two distinct real roots. (5) If n is odd, then R_n contains exactly one real root, which is negative. Section 2 (Davis-Farnsworth): for all n, the real parts of points in R_n lie within [−√5, √5].",
+   "known": "Davis and Farnsworth prove for n ≡ 0 (mod 4) that all roots lie inside the ellipse x²/5 + y² = 1, so (2) fails and (3) holds along that subclass; they prove the real-root counts only for constants |c| ≥ Pell number P_{n+1}. Numerics by them for n ≤ 1000. (1) is stated as open.",
+   "why": "All parts look settleable in hours. Put λ = w + 1/w: then f_n(λ) = (−1)^n (w^{n+1} − w^{−n−1})/(w − 1/w), and |w| = φ is exactly the ellipse with semi-axes √5 and 1. On and outside it |w^{m} − w^{−m}|/|w − 1/w| ≥ (φ^m − φ^{−m})/√5 (m = n+1), which equals F_m for n odd, giving containment at once; for n even a slightly finer estimate near w = ±iφ is needed. This proves (3) and the √5 bound and refutes (2) for all n. (4),(5): |f_n| ≤ n+1 on [−2,2], f_n is monotone outside, small n by hand. (1) is false: my floating-point computation finds that the 7 roots for n = 7 lie on no conic (the same for every n from 7 to 16), an exact determinant certificate would finish it. My numerics for n ≤ 29, 42 and 62 agree with (3), (4), (5) and the √5 bound.",
+   "status_check": "prior.py: one tracker entry, 'omr/results: named 2 times in its file list or text'; I could not locate or open that source, so it must be checked before work starts. WebSearch with the content plus proved/disproved found only the two source papers. Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2508.14095",
+   "label": "Conjecture 3.4 (Generalized Binomial Biroot)",
+   "title": "Combinatorial and Gaussian Foundations of Rational Nth Root Approximations: Theorems and Conjectures",
+   "url": "https://arxiv.org/abs/2508.14095",
+   "statement": "For any x > 0, positive integer n, and c > 0, lim_{m→∞} β^n_m(x, c) = x^{1/n}, where β^n_m(x,c) = ( Σ_{k=0}^{⌈m/n⌉} C(m, nk) x^k c^{m−nk} ) / ( Σ_{k=0}^{⌈m/n⌉−1} C(m, nk+1) x^k c^{m−nk−1} ), with C(m,j) = 0 for j > m.",
+   "known": "Proved in the paper for n = 2 (Theorem 3.3); numerical evidence for other n. The author sketches a roots-of-unity proof but does not carry it out.",
+   "why": "Short proof: with y = x^{1/n} and ω over the n-th roots of unity, the numerator is (1/n) Σ_ω (c+ωy)^m and the denominator is (1/(n y)) Σ_ω ω^{−1}(c+ωy)^m. Since c, y > 0, |c+ωy| < c+y for ω ≠ 1, so the ratio tends to y. Easy, hence low interest, but a clean Lean target.",
+   "status_check": "prior.py: no tracker entry. WebSearch for biroot, nth root, binomial, roots of unity filter: only the paper itself (v3, November 2025, still a conjecture). Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 9.8,
+   "interest": 1.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2501.06935",
+   "label": "Conjecture 1 (Section 5)",
+   "title": "Feedback Arc Sets and Feedback Arc Set Decompositions in Weighted and Unweighted Oriented Graphs",
+   "url": "https://arxiv.org/abs/2501.06935",
+   "statement": "fasd(5, 3) = 3. [Definitions: an oriented graph (orgraph) is a digraph without loops, parallel arcs or directed 2-cycles; the degree of a vertex is in-degree plus out-degree; the directed girth is the least length of a directed cycle. A feedback arc set (FAS) is a set F of arcs such that D−F has no directed cycle. For D with a directed cycle, fasd(D) is the maximum number of pairwise disjoint FASs whose union is A(D). fasd(Δ,g) is the minimum of fasd(D) over orgraphs D with maximum degree at most Δ and directed girth at least g. Equivalently: the arcs of every oriented graph with maximum degree at most 5 can be 3-coloured so that every directed cycle contains all three colours.]",
+   "known": "fasd(3,3) = fasd(4,3) = 3 (three vertex orderings such that each arc is backward in exactly one); fasd(Δ,3) = 2 for all Δ ≥ 6; the unweighted consequence fas(5,3) = 1/3 is known (Gutin, Lei, Yeo, Zhou).",
+   "why": "Two-sided: a small counterexample would be one finite digraph, to be sought by SAT with lazily added cycle constraints over orientations of graphs with maximum degree 5 (for instance vertex-deleted or arc-deleted versions of the Δ = 6 examples); if none exists, the inductive ordering proof for degree 4 may extend with a computer-checked local case analysis. I ran no search myself.",
+   "status_check": "prior.py: no tracker entry. WebSearch for fasd(5,3), feedback arc set decomposition and the authors: only the paper (v3) and related papers on feedback arc or vertex sets, seen as extracts; none claims this value. Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 3.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2501.06935",
+   "label": "Problem 1 (Section 5)",
+   "title": "Feedback Arc Sets and Feedback Arc Set Decompositions in Weighted and Unweighted Oriented Graphs",
+   "url": "https://arxiv.org/abs/2501.06935",
+   "statement": "What is fasd(3, 6) and fasd(4, 4)? [fasd(Δ,g) is the minimum, over oriented graphs D with maximum degree (in-degree plus out-degree) at most Δ and directed girth at least g, of the maximum number of parts in a partition of A(D) into feedback arc sets (arc sets meeting every directed cycle). So: can the arcs of every oriented graph with maximum degree at most 3 and directed girth at least 6 be 6-coloured so that every directed cycle contains all 6 colours, and the same with degree 4, girth 4 and 4 colours?]",
+   "known": "fasd(3,6) is 5 or 6 and fasd(4,4) is 3 or 4. fasd(3,g) = g for g = 3,4,5 and fasd(3,g) < g for g ≥ 8. fas(3,6) = 1/6 is proved, so no counting argument on a minimum feedback arc set can refute fasd(3,6) = 6.",
+   "why": "A negative answer needs one finite digraph, and non-colourability is checked by SAT with cycle constraints. Try 2-in 2-out digraphs of directed girth 4 (circulant, Cayley, vertex-transitive, random) for (4,4), and contracted cubic digraphs of girth 6 for (3,6). A positive answer would need a new inductive argument. I ran no search myself.",
+   "status_check": "Same searches as for Conjecture 1 of this paper; nothing found that settles either value. Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 4,
+   "interest": 3.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2501.05968",
+   "label": "Conjecture 1.2",
+   "title": "Oriented discrepancy of Hamilton cycles in oriented graphs satisfying Ore-type condition",
+   "url": "https://arxiv.org/abs/2501.05968",
+   "statement": "Let D be an oriented graph on n ≥ 3 vertices with minimum degree δ. If d(u) + d(v) ≥ n for each pair of non-adjacent vertices u and v, then there exists a Hamilton oriented cycle C in D such that σ_max(C) ≥ max{δ, n − δ}. [d is in-degree plus out-degree; a Hamilton oriented cycle is a Hamilton cycle of the underlying graph; σ_max(C) is the larger of the numbers of its arcs pointing in the two directions around C.]",
+   "known": "True for δ ≥ n/2 (Freschi-Lo) and δ = 2; true if d(u)+d(v) ≥ n+δ−2 for non-adjacent u, v; bound n−δ−2 when a minimum-degree vertex with 3 ≤ δ ≤ n/3 has a tournament as neighbourhood. arXiv 2603.18915 proves an asymptotic form of the companion Conjecture 1.6 (bound σ_2/2 − o(n)), which does not give this bound.",
+   "why": "For δ < n/2 the bound n−δ is strong, so either an 8- or 9-vertex counterexample or an adaptation of the Freschi-Lo rotation argument may exist. I checked by exhaustive computation all orientations of all non-complete Ore graphs (93 underlying graphs) with 4 ≤ n ≤ 7: no counterexample to Conjecture 1.2 or to Conjecture 1.6. Next: n = 8, 9 with small δ, using local search over orientations. The clean small cases make a quick refutation less likely.",
+   "status_check": "prior.py: no tracker entry. WebSearch with the content found only the source (v2, published in AIMS Mathematics 2026) and 2603.18915, whose abstract and introduction I read: Conjecture 1.2 is not settled there. Incomplete: most GitHub issue/PR/repository searches failed on the shared API rate limit, including those for this paper's number, and should be repeated. Not searched (blocked): Zenodo, Palomar registry and Semantic Scholar. No file for this paper in the current tree of lefttosolve2/open-math-agents (cloned and listed).",
+   "tractability": 2.5,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 24 abstracts read. Texts of 18 batch papers fetched, 17 of them searched for conjectures and questions (only the matching passages read, none in full; 2504.04897 was fetched but not opened), plus 3 related papers (2201.08490, 2606.02203, 2603.18915). Dropped as settled in lefttosolve2/open-math-agents, by Lean proof files present there (seen, not compiled): 2506.12424 Conj 1.4 (proved), 2510.17135 Conj 1.3 (proved), 2504.05930 Conj 3.8 (both halves of a reduction proved), 2511.20805 (a disproof file for its formalised conjecture). WebSearch results are extracts only. GitHub search was mostly rate-limited and Zenodo, Palomar and Semantic Scholar were blocked, so the novelty checks are incomplete."
+}

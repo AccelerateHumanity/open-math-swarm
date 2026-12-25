@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2502.14543",
+   "label": "Conjecture 2",
+   "title": "On strong nodal domains for eigenfunctions of Hamming graphs",
+   "url": "https://arxiv.org/abs/2502.14543",
+   "statement": "For any eigenfunction f of H(n,3), n >= 1, with eigenvalue 3n we have SND(f) >= n+1. Definitions: H(n,3) has vertex set Z_3^n, two vertices adjacent iff they differ in exactly one coordinate; the eigenvalue is that of the Laplacian D-A, so f: Z_3^n -> R is nonzero with sum over neighbours w of v of f(w) = -n f(v) (equivalently, f sums to zero on every line in a coordinate direction). SND(f) is the number of connected components of the subgraph induced on {f>0} plus the number of components of the subgraph induced on {f<0}.",
+   "known": "The authors searched numerically n=2,3,4 and found minima 3,4,5. They proved SND=2 is attainable for all other eigenvalues of H(n,3) (1<=i<=n-1) and for all eigenvalues when q>=4.",
+   "why": "It appears to be FALSE already at n=3. While scouting I ran simulated annealing over sums of rank-one tensors and found 3 domains for n=3,4,5 (floating point for n=5 and for the value 3 at n=4). Checked in exact integer arithmetic (eigenvalue equation and component count): for n=3, f on Z_3^3 in lexicographic order = [11,-1,-10,-25,19,6,14,-18,4,-5,4,1,13,-6,-7,-8,2,6,-6,-3,9,12,-13,1,-6,16,-10] has SND 3 < 4; an integer f with SND 4 < 5 was found for n=4. First steps: recheck independently, decide in Lean for n=3, then give counterexamples for all n>=3 (e.g. an inductive construction keeping 3 domains) and decide whether 2 is ever possible, which would settle the authors' remaining case of Problem 3.",
+   "status_check": "Web searches on the conjecture and title: no disproof found. arXiv 2609.21978 (He-Zhao) proves Conjecture 1 of this paper (hypercube) and only quotes the H(n,3) results for i<=n-1 (grepped the text, read the introduction part). No tracker hit in the local copy. GitHub search in prior.py was mostly refused (API rate limit, also on a later direct retry); Zenodo, Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched, so rerun prior.py before starting.",
+   "tractability": 9.7,
+   "interest": 4,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2503.00189",
+   "label": "Section 5, open question on I_0",
+   "title": "Coloring one-headed directed hypergraphs",
+   "url": "https://arxiv.org/abs/2503.00189",
+   "statement": "It is open whether avoiding the hypergraph I_0 guarantees proper 3-colorability. Self-contained: let H be a finite 3-uniform hypergraph in which every hyperedge has exactly one head-vertex and two tail-vertices (written ab -> e; a 2->1 hypergraph). Suppose H does not contain I_0 = {ab -> e, cd -> e} with a,b,c,d,e distinct, i.e. if two hyperedges meet in exactly one vertex, that vertex is a tail-vertex of at least one of them. Does H always have a colouring of its vertices with 3 colours without monochromatic hyperedge?",
+   "known": "The paper proves 4 colours suffice (Theorem 1.8) and gives an example needing 3. Avoiding both I_0 and R_4 gives 2 colours.",
+   "why": "The answer is YES by a theorem the author seems to have overlooked. For a vertex e the tail pairs of hyperedges with head e are pairwise intersecting, so they form a star (common vertex a) or lie in a triangle {a,b,c}. Build a digraph D: out-neighbours of e are {a} in the star case, {a,b,c} in the triangle case, none if e is no head. A majority 3-colouring of D (each vertex shares its colour with at most half of its out-neighbours) gives e a colour different from a, respectively shared with at most one of a,b,c, so no hyperedge with head e is monochromatic. D has out-degree at most 3, and Anastos-Lamaison-Steiner-Szabo, Majority colorings of sparse digraphs (arXiv 1911.01954, Theorem 3), prove that digraphs of maximum out-degree at most 4 are majority 3-choosable. For Lean, a direct proof for out-degree <= 3 is needed: a minimal counterexample argument giving a 6-colouring of the underlying graph (exception K_7, handled separately), then pairing colour classes and their Theorem 11 with lists of size two.",
+   "status_check": "Web searches for I_0-avoiding 2->1 hypergraphs and 3-colourability, for the title and for the related Keszegh paper: only the paper itself and reviews that repeat the question as open. No tracker hit. GitHub search in prior.py was mostly refused (API rate limit, also on a later direct retry); Zenodo, Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched, so rerun prior.py before starting.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2503.09121",
+   "label": "Conjecture 1.10",
+   "title": "On restricted sumsets with bounded degree relations",
+   "url": "https://arxiv.org/abs/2503.09121",
+   "statement": "Suppose Delta >= 1 is an integer, A, B are finite nonempty subsets of Z with |B| <= |A|, and R is a subset of A x B, a binary relation between A and B. If the maximum degree of R on B is at most Delta (for every b in B there are at most Delta elements a in A with (a,b) in R), then |A +_R B| >= |A| + |B| - 1 - floor(5 Delta/2), where A +_R B = {a+b : a in A, b in B, (a,b) not in R}.",
+   "known": "Proved: |A|+|B|-3 Delta (Theorem 1.5(i)), which already equals the conjecture for Delta=1,2; first open case Delta=3. The construction of Theorem 1.9 shows the bound would be tight. With degree bounded on both sides: |A|+|B|-1-2 Delta. An improvement also improves the F_p result, Theorem 1.6(i), directly.",
+   "why": "Purely elementary, and the known proof is half a page: it uses the single staircase A+b_1, a_i+B, A+b_n and averaging. Equivalent form: if S is a set of sums with |S cap (b+A)| <= Delta for all b in B, then |A+B|-|S| >= |A|+|B|-1-floor(5 Delta/2). Attack: use several staircases (different a_i, or three elements b_1,b_2,b_3 as in Bollobas-Leader-Tiba) and average or solve the small LP over which row sees which deleted sum; the extremal example shows which inequalities must be tight. In parallel search for counterexamples with Delta=3,4,5. My quick test found none: Delta=3 exhaustively for A,B in [0,10]; about 22 million random pairs in [0,15] for Delta=3; about 18 million random pairs in [0,17] for Delta=5.",
+   "status_check": "Web searches on the bound, title and author: no proof or counterexample. arXiv 2612.06900 (December 2026, Lev's three conjectures) concerns only the relation a != b (opening pages read, rest grepped). arXiv 2610.25073 (h-fold restricted sumsets) seen only as a search extract. No tracker hit. GitHub search in prior.py was mostly refused (API rate limit, also on a later direct retry); Zenodo, Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched, so rerun prior.py before starting.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2503.00189",
+   "label": "Conjecture 1.3 (Keszegh-Palvolgyi; Conjecture 5 of arXiv 2205.11271)",
+   "title": "Coloring one-headed directed hypergraphs",
+   "url": "https://arxiv.org/abs/2503.00189",
+   "statement": "Let H be a directed hypergraph (the vertex set of each hyperedge is partitioned into a head and a tail) such that each hyperedge has more tail-vertices than head-vertices, and suppose that for every e1, e2 in E(H) with |e1 cap e2| = 1, the common vertex is a head-vertex of at least one of e1, e2. Then there exists a proper 2-coloring of the hypergraph H (no hyperedge is monochromatic; hyperedges have at least two vertices).",
+   "known": "True for 3-uniform hypergraphs and for linear hypergraphs (Keszegh), and when every hyperedge has size at least 3 and exactly one head-vertex (this paper). 'More tail than head' cannot be weakened to 'at least as many'. First open uniform case: 5-uniform with 2 heads and 3 tails.",
+   "why": "Little studied, finite and easy to encode: a SAT or local search for non-2-colourable 5-uniform hypergraphs with 2 heads (or mixed sizes, including 2-edges without heads) on 9 to 14 vertices, starting from known small non-2-colourable hypergraphs and asking for a valid orientation, could refute it. For a proof: minimal counterexamples are critical, so a Hall-type or linear-algebra bound (Seymour: at least as many edges as vertices) could be combined with a count of head incidences. No experiment was run on this one.",
+   "status_check": "Web searches on the statement, 'Property S' and both authors: described as open, no proof or counterexample found. Palvolgyi's note arXiv 2309.04603 disproves a different conjecture (polychromatic colouring), seen as extract. No tracker hit. GitHub search in prior.py was mostly refused (API rate limit, also on a later direct retry); Zenodo, Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched, so rerun prior.py before starting.",
+   "tractability": 2.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2502.09343",
+   "label": "Conjecture 1",
+   "title": "The number of monotone trapezoids with prescribed bottom row",
+   "url": "https://arxiv.org/abs/2502.09343",
+   "statement": "For 0<=h<=n let GT_h(k_1,...,k_n) be the polynomial counting arrays of integers with h+1 rows of lengths n-h,...,n, bottom row (k_1,...,k_n), each entry weakly between its two neighbours in the row below. Let I_{h,n} = {R in Q[X_1,...,X_n] : R(Delta_{k_1},...,Delta_{k_n}) GT_h(k_1,...,k_n) = 0}, Delta the forward difference. Conjecture: the family I_{h,n} of polynomial ideals is the minimal family with the following properties. (1) I_{0,n} = <X_i | i=1..n>. (2) I_{n-1,n} = I_{n,n} = <e_i(X_1..X_n) | i>=1>. (3) The family satisfies all three closure properties: (a) R(X_1..X_{n-1}) in I_{h-1,n-1} implies (prod_{j != i} X_j) R(X_1..X_{i-1},X_{i+1}..X_n) in I_{h,n}; (b) R in I_{h,n-1} implies R(X_1..X_{n-1}) X_n^h and X_1^h R(X_2..X_n) in I_{h,n}; (c) with E = C(h+1,2)-C(h-i+1,2)-C(h+i-n+1,2), where C(m,2)=0 for m<2: R_1 in I_{min(h,i),i} implies (prod_{j=i+1..n}(1+X_j) - 1)^E R_1(X_1..X_i) in I_{h,n}, and R_2 in I_{min(h,n-i),n-i} implies (prod_{j=i+1..n}(1+X_j) - 1)^E R_2(X_{i+1}..X_n) in I_{h,n}. (4) I_{h,n} contains the polynomials of Proposition 27: e_i(X_1+1,..,X_n+1) - e_{n-i}(X_1+1,..,X_n+1) for 0<=i<=n, sum_{i=0..n} (-1)^i e_i(X_1+1,..,X_n+1), X_1^{h+1}, X_n^{h+1}, and X_i^{2h+1} for 2<=i<=n-1.",
+   "known": "The extreme cases h=0, n-1, n hold. The first two closure properties are proved; the third rests on identity (8.2), supported by computer experiments only. The range tested is not stated.",
+   "why": "Each case (h,n) is a finite linear-algebra check: compare the dimension of the span of all differences of GT_h with the codimension of the inductively generated ideal. Running n<=6 or 7 may give a counterexample; if it survives, prove (8.2) first (the authors sketch an induction). My reading of (c) comes from extracted text: check it against page 41 of the PDF. No experiment was run on this one.",
+   "status_check": "Web search with the authors' names and the content: only the paper and reviews of it. No tracker hit. GitHub search in prior.py was mostly refused (API rate limit, also on a later direct retry); Zenodo, Palomar registry and Semantic Scholar are blocked on this machine and were NOT searched, so rerun prior.py before starting.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts read (the whole batch). 17 of its papers fetched and grepped for conjectures and questions; the relevant sections of about 8 read. For the status checks also opened parts of arXiv 2612.06900, 2609.21978, 1911.01954 and 2205.11271, and a public results repository. Dropped as settled: 2508.04602 Conjecture 8.1 (that repository, kolinhuang0427/open-math-results, claims a Lean-checked proof), 2502.14543 Conjecture 1 (proved in arXiv 2609.21978), 2501.18656 final conjecture (claimed in arXiv 2604.26385, seen only as extract). Not reachable: Zenodo, Palomar, Semantic Scholar; GitHub search mostly rate-limited."
+}
