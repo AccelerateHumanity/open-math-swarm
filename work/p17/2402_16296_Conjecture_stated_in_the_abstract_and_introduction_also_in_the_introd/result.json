@@ -1,0 +1,18 @@
+{
+ "statement": "Every framed bicategory C (pseudo double category whose frame functor (L,R): C_1 -> C_0 x C_0 is a bifibration) is of length 1, i.e. every square of its globularly generated piece gamma C is a vertical composite of globular squares and unit squares U_f.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False. Strict counterexample, formalized: objects b,p,q,k with monoids <P,Q> free, N, N, 1; vertical arrows are identities, b->p (1->P), b->q (1->Q) and the arrows to k, acting by restriction functors R_f between categories of M-sets; horizontal arrows are all functors; squares M->N are natural transformations M;R_g => R_f;N. It is framed because every R_f has a right adjoint (coinduction). Squares U_b->U_k are multiplications by elements of the free monoid. Vertical composites of globular and unit squares follow a chain b->k, b->p->k or b->q->k, and give only powers of P or powers of Q (centralizers of P and Q, trivial centre). P and Q both occur, but their horizontal composite PQ, which lies in gamma C, does not. The analogous piece of Mod (K, K[x]/x^2, K[y]/y^2, M_2(K), with E12*E21=E11) proposed in the brief also works; it was checked by hand only. Only length > 1 is proved, not the exact length. Prior art: web searches found no earlier settlement, but GitHub search was rate limited (only one phrase got an answer) and Zenodo, Palomar and Semantic Scholar were unreachable; arXiv:2612.18614 surfaced in a search and could not be read.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2402_16296_Conjecture_in_the_abst_eb5c6b78",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2402_16296_Conjecture_stated_in_the_abstract_and_introduction_also_in_the_introd/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2402_16296_Conjecture_stated_in_the_abstract_and_introduction_also_in_the_introd/writeup.md",
+ "next_step": "Repeat the GitHub, Zenodo, Palomar and citation searches, and look at arXiv:2612.18614, before announcing; have a reviewer compare the Lean definitions with the paper.",
+ "references": [
+  "arXiv:2402.16296",
+  "arXiv:2310.18673",
+  "arXiv:0706.1286"
+ ]
+}

@@ -4,7 +4,7 @@ namespace Swarm
 open FirstOrder Set
 
 /-- A family of relations on `ℤ`: for every arity `n`, a set of `n`-ary relations on `ℤ`. -/
-abbrev RelFamily := ∀ n : ℕ, Set (Set (Fin n → ℤ))
+abbrev RelFamily := (n : ℕ) → Set (Set (Fin n → ℤ))
 
 /-- The relational first-order language with one `n`-ary symbol for every `n`-ary member of `F`
 (equality is part of first-order logic). -/
@@ -103,7 +103,7 @@ lemma df_formula {F W : RelFamily} (h : ∀ n, ∀ R ∈ F n, Df W R) {α : Type
     (φ : (famLang F).BoundedFormula α n) :
     Df W {v : α ⊕ Fin n → ℤ | φ.Realize (v ∘ Sum.inl) (v ∘ Sum.inr)} := by
   induction φ with
-  | falsum => simpa [Language.BoundedFormula.Realize] using Set.definable_empty
+  | falsum => simp [Language.BoundedFormula.Realize]
   | equal t₁ t₂ =>
     obtain ⟨a, rfl⟩ := term_var t₁
     obtain ⟨b, rfl⟩ := term_var t₂
@@ -149,6 +149,14 @@ lemma df_formula {F W : RelFamily} (h : ∀ n, ∀ R ∈ F n, Df W R) {α : Type
       rw [← e (fun _ => w)]
       exact this
 
+lemma realize_zero {F : RelFamily} {α : Type} (φ : (famLang F).Formula α) (v : α → ℤ)
+    (w : Fin 0 → ℤ) : φ.Realize v ↔ Language.BoundedFormula.Realize φ v w := by
+  have h : ∀ w' : Fin 0 → ℤ, Language.BoundedFormula.Realize φ v w' ↔
+      Language.BoundedFormula.Realize φ v w := by
+    intro w'
+    rw [Subsingleton.elim w w']
+  exact h _
+
 lemma df_trans {F W : RelFamily} (h : ∀ n, ∀ R ∈ F n, Df W R) {α : Type} [Finite α]
     {s : Set (α → ℤ)} (hs : Df F s) : Df W s := by
   rw [df_def] at hs
@@ -160,13 +168,9 @@ lemma df_trans {F W : RelFamily} (h : ∀ n, ∀ R ∈ F n, Df W R) {α : Type} 
   constructor
   · intro hv
     refine ⟨Sum.elim v default, ?_, rfl⟩
-    have : ((Sum.elim v default : α ⊕ Fin 0 → ℤ) ∘ Sum.inr) = default := Subsingleton.elim _ _
-    simp only [Set.mem_ofPred_eq, this]
-    exact hv
+    exact (realize_zero φ _ _).1 hv
   · rintro ⟨w, hw, rfl⟩
-    have : (w ∘ Sum.inr : Fin 0 → ℤ) = default := Subsingleton.elim _ _
-    simp only [Set.mem_ofPred_eq, this] at hw
-    exact hw
+    exact (realize_zero φ _ _).2 hw
 
 lemma span_isSpace (F : RelFamily) : IsSpace (span F) := by
   apply le_antisymm
@@ -362,10 +366,5 @@ lemma exists_bd {n : ℕ} {R : Set (Fin n → ℤ)} (h : R ∈ span (single ltRe
     · exact j.elim0
     · exact i.elim0
     · exact i.elim0)
-  have e : ∀ z : Fin n → ℤ, ((Sum.elim z default : Fin n ⊕ Fin 0 → ℤ) ∘ Sum.inr) = default :=
-    fun z => Subsingleton.elim _ _
-  simp only [Set.mem_ofPred_eq, e] at this
-  rw [hφ, hφ]
+  rw [hφ, hφ, realize_zero φ x default, realize_zero φ y default]
   exact this
-
-end Swarm

@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2301_04252_Problem_7_18_04a27b24",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2301.04252, Problem 7.18"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2301_04252_Problem_7_18_04a27b24 (5.6s)\nwarning: Swarm/Cown_arXiv_2301_04252_Problem_7_18_04a27b24.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2301_04252_Problem_7_18_04a27b24:irArts\nwarning: Swarm/Cown_arXiv_2301_04252_Problem_7_18_04a27b24.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Or (∀ (S : Type) [inst : Semigroup S], Swarm.ConjInterOrderTrivial S → Swarm.Stable S)\\n  (∀ (S : Type) [inst : Semigroup S], Swarm.NoBicyclic S → Swarm.ConjInterOrderTrivial S)\",\"Swarm.ConjInterOrderTrivial : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => ∀ (a b : S), Iff (And (Swarm.NatConj a b) (Swarm.MitschLE a b)) (Eq a b)\",\"Swarm.NatConj : {S : Type u_1} → [Semigroup S] → S → S → Prop := fun {S} [Semigroup S] a b =>\\n  Exists fun g =>\\n    Exists fun h =>\\n      And (Eq (instHMul.hMul (WithOne.coe a) g) (instHMul.hMul g (WithOne.coe b)))\\n        (And (Eq (instHMul.hMul (WithOne.coe b) h) (instHMul.hMul h (WithOne.coe a)))\\n          (And (Eq (instHMul.hMul (instHMul.hMul h (WithOne.coe a)) g) (WithOne.coe b))\\n            (Eq (instHMul.hMul (instHMul.hMul g (WithOne.coe b)) h) (WithOne.coe a))))\",\"Swarm.MitschLE : {S : Type u_1} → [Semigroup S] → S → S → Prop := fun {S} [Semigroup S] a b =>\\n  Exists fun s =>\\n    Exists fun t =>\\n      And (Eq (instHMul.hMul s (WithOne.coe a)) (WithOne.coe a))\\n        (And (Eq (instHMul.hMul s (WithOne.coe b)) (WithOne.coe a))\\n          (And (Eq (instHMul.hMul (WithOne.coe a) t) (WithOne.coe a))\\n            (Eq (instHMul.hMul (WithOne.coe b) t) (WithOne.coe a))))\",\"Swarm.Stable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => And (Swarm.LeftStable S) (Swarm.RightStable S)\",\"Swarm.LeftStable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] =>\\n  ∀ (a b : S),\\n    (Exists fun x => Eq (WithOne.coe a) (instHMul.hMul x (instHMul.hMul (WithOne.coe a) (WithOne.coe b)))) →\\n      Exists fun y => Eq (instHMul.hMul (WithOne.coe a) (WithOne.coe b)) (instHMul.hMul y (WithOne.coe a))\",\"Swarm.RightStable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] =>\\n  ∀ (a b : S),\\n    (Exists fun x => Eq (WithOne.coe a) (instHMul.hMul (instHMul.hMul (WithOne.coe b) (WithOne.coe a)) x)) →\\n      Exists fun y => Eq (instHMul.hMul (WithOne.coe b) (WithOne.coe a)) (instHMul.hMul (WithOne.coe a) y)\",\"Swarm.NoBicyclic : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => Not (Exists fun f => Function.Injective (MulHom.funLike.coe f))\",\"Swarm.Bicyclic : Type := PresentedMonoid fun u v => And (Eq u (instHMul.hMul (FreeMonoid.of Bool.true) (FreeMonoid.of Bool.false))) (Eq v 1)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Or (∀ (S : Type) [inst : Semigroup S], Swarm.ConjInterOrderTrivial S → Swarm.Stable S)\n  (∀ (S : Type) [inst : Semigroup S], Swarm.NoBicyclic S → Swarm.ConjInterOrderTrivial S)",
+   "Swarm.ConjInterOrderTrivial : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => ∀ (a b : S), Iff (And (Swarm.NatConj a b) (Swarm.MitschLE a b)) (Eq a b)",
+   "Swarm.NatConj : {S : Type u_1} → [Semigroup S] → S → S → Prop := fun {S} [Semigroup S] a b =>\n  Exists fun g =>\n    Exists fun h =>\n      And (Eq (instHMul.hMul (WithOne.coe a) g) (instHMul.hMul g (WithOne.coe b)))\n        (And (Eq (instHMul.hMul (WithOne.coe b) h) (instHMul.hMul h (WithOne.coe a)))\n          (And (Eq (instHMul.hMul (instHMul.hMul h (WithOne.coe a)) g) (WithOne.coe b))\n            (Eq (instHMul.hMul (instHMul.hMul g (WithOne.coe b)) h) (WithOne.coe a))))",
+   "Swarm.MitschLE : {S : Type u_1} → [Semigroup S] → S → S → Prop := fun {S} [Semigroup S] a b =>\n  Exists fun s =>\n    Exists fun t =>\n      And (Eq (instHMul.hMul s (WithOne.coe a)) (WithOne.coe a))\n        (And (Eq (instHMul.hMul s (WithOne.coe b)) (WithOne.coe a))\n          (And (Eq (instHMul.hMul (WithOne.coe a) t) (WithOne.coe a))\n            (Eq (instHMul.hMul (WithOne.coe b) t) (WithOne.coe a))))",
+   "Swarm.Stable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => And (Swarm.LeftStable S) (Swarm.RightStable S)",
+   "Swarm.LeftStable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] =>\n  ∀ (a b : S),\n    (Exists fun x => Eq (WithOne.coe a) (instHMul.hMul x (instHMul.hMul (WithOne.coe a) (WithOne.coe b)))) →\n      Exists fun y => Eq (instHMul.hMul (WithOne.coe a) (WithOne.coe b)) (instHMul.hMul y (WithOne.coe a))",
+   "Swarm.RightStable : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] =>\n  ∀ (a b : S),\n    (Exists fun x => Eq (WithOne.coe a) (instHMul.hMul (instHMul.hMul (WithOne.coe b) (WithOne.coe a)) x)) →\n      Exists fun y => Eq (instHMul.hMul (WithOne.coe b) (WithOne.coe a)) (instHMul.hMul (WithOne.coe a) y)",
+   "Swarm.NoBicyclic : (S : Type u_1) → [Semigroup S] → Prop := fun S [Semigroup S] => Not (Exists fun f => Function.Injective (MulHom.funLike.coe f))",
+   "Swarm.Bicyclic : Type := PresentedMonoid fun u v => And (Eq u (instHMul.hMul (FreeMonoid.of Bool.true) (FreeMonoid.of Bool.false))) (Eq v 1)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

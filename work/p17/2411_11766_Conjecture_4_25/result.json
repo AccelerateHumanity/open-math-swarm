@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 4.25 (arXiv:2411.11766v2): Los's property for full FOL (Def. 4.22: for every signature, family of internally inhabited structures, ultrafilter, formula-in-context and global element) holds in a locally presentable topos C if and only if C admits a conservative family of logical points (inverse image preserving also the subobject classifier and exponentials) commuting with filtered colimits.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Both implications are false. ONLY IF (the direction the paper leaves open): C = Set^{0->1}. For any finite category D, Set^D has Los's property: limits and colimits are pointwise, and Kripke-Joyal forcing at a stage d quantifies over only finitely many arrows, so the classical induction works stage by stage. But for U = (empty -> 1), a non-iso subterminal, 0^U = 0, so any logical point p has empty^{p*U} = empty, hence p*U nonempty and p* inverts U -> 1; no family of logical points is conservative. IF (called a direct consequence in the paper): C = Set^N. The coordinate projections are a conservative family of logical points preserving all limits and colimits, but with one propositional constant P true in M_i exactly at coordinates n != i and a nonprincipal ultrafilter, no M_i satisfies P while the ultraproduct does. Both parts are proved in the accepted Lean file; solution : not Statement is derived from the ONLY IF part, and existence of filtered products in Set^D is also proved, so it is not vacuous. Corrected versions (finite families, Boolean toposes) are not settled.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2411_11766_Conjecture_4_25_a8697da8",
+ "lean_path": "work/p17/2411_11766_Conjecture_4_25/solution.lean",
+ "writeup_path": "work/p17/2411_11766_Conjecture_4_25/writeup.md",
+ "next_step": "Independent reading of the Lean definitions against the paper; repeat the prior-art search in Zenodo, the Palomar registry, Semantic Scholar and GitHub content search (blocked or rate-limited here). Open: must a Boolean locally presentable topos with Los's property have a conservative family of logical points?",
+ "references": [
+  "M. Aiguier, R. Pascual, arXiv:2411.11766v2, Def. 4.22, Conjecture 4.25",
+  "S. Mac Lane, I. Moerdijk, Sheaves in Geometry and Logic, Section VI.6 (cited through the paper, not opened)"
+ ]
+}
