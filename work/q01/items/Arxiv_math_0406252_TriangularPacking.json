@@ -1,0 +1,24 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/math.0406252/TriangularPacking.lean",
+   "target": "Arxiv.«math.0406252».triangular_packing",
+   "verdict": "solved_in_literature",
+   "tractability": 2,
+   "confidence": 0.85,
+   "summary": "This is the Erdős–Oler conjecture, and I found no formalization flaw. Full proofs are already posted, but none has a reported peer review. (1) iimizu/ai-math-results, release v0.3.0 (1 December 2026), gives a computer-assisted proof that N = m(m+3)/2 unit-separated points need side m for every m ≥ 1; with m = k-1 this is exactly the target. Its README says the reduction to finitely many cases is not independently checked. (2) Wang, Yue and Zeng, arXiv:2612.21789v1 (14 December 2026), also claim a proof; version 2 withdraws it because of the priority of (1), not because of a stated error. (3) A Lean formalization of (2), by drdedge and others in lefttosolve2/open-math-agents, has every step on main except two at 07:56 UTC on 25 December 2026. Proofs of those two are submitted in pull requests 361224 and 361230, both open when last seen at 07:27 UTC. Our contribution is only a conditional Lean lemma (Bridge.lean, compiled with --probe, standard axioms): the unit-disk lower bound used in that project (its statement R1.H3, k ≥ 3) implies the formal target. We did not verify the paper proofs line by line, did not run their programs and did not build the external Lean files. arXiv, Zenodo, Palomar, Semantic Scholar and erdosproblems.com could not be opened; the arXiv paper was seen only through search extracts and quotations.",
+   "references": [
+    "https://github.com/iimizu/ai-math-results/tree/main/results/2026-12-01-erdos-oler (README, HTML audit and main proof text read; supporting lemma files not checked)",
+    "https://arxiv.org/abs/2612.21789 (search extracts only; v2 withdrawn)",
+    "https://github.com/lefttosolve2/open-math-agents/pull/361224",
+    "https://github.com/lefttosolve2/open-math-agents/pull/361230",
+    "https://github.com/drdedge/open-math-agents/pull/9"
+   ],
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q01/lean/Arxiv_math_0406252_TriangularPacking/Bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/TriangularPacking.md",
+   "next_step": "Check whether pull requests 361224 and 361230 in lefttosolve2/open-math-agents have been merged. If so, the Lean proof tree is complete there and, with Bridge.lean, gives the formal target; an independent build of that tree (about 31 MB of source) would be the confirmation."
+  }
+ ]
+}

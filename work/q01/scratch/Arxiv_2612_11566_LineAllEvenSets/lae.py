@@ -59,7 +59,7 @@ def planes_bad(S,L,limit=1):
             bad.append(u)
             if len(bad)>=limit: return bad
     return bad
-def solve(pts,gens=(),maxn=None,allev=False,tl=300,verbose=True):
+def solve(pts,gens=(),maxn=None,allev=False,tl=300,planar=False,forbid=()):
     pts=list(dict.fromkeys(pts)); orb,no=orbits(pts,gens)
     size=[0]*no
     for o in orb: size[o]+=1
@@ -87,6 +87,8 @@ def solve(pts,gens=(),maxn=None,allev=False,tl=300,verbose=True):
         if key in done: continue
         done.add(key); xor0(par)
     s.add_clause([o+1 for o in range(no)])
+    ix={p:i for i,p in enumerate(pts)}
+    for F in forbid: s.add_clause([-(orb[ix[p]]+1) for p in F])
     if maxn:
         lits=[orb[i]+1 for i in range(len(pts))]
         # copies for repeated literals
@@ -101,6 +103,10 @@ def solve(pts,gens=(),maxn=None,allev=False,tl=300,verbose=True):
         if r is None: return 'TIMEOUT',it
         if not r: return 'UNSAT',it
         S=[pts[i] for i in range(len(pts)) if m[orb[i]+1]]
+        if planar:
+            ok,L=checkcounts(S)
+            if ok and len(L)>1: return 'FOUND',S
+            s.add_clause([-(orb[i]+1) if m[orb[i]+1] else orb[i]+1 for i in range(len(pts))]); continue
         # spanning?
         n0=None
         if len(S)>=3:
@@ -111,6 +117,7 @@ def solve(pts,gens=(),maxn=None,allev=False,tl=300,verbose=True):
             if n0 is None: n0=norm((random.randrange(P),random.randrange(P),random.randrange(P)))
             c0=dot(S[0],n0)
             s.add_clause(sorted({orb[i]+1 for i in range(len(pts)) if dot(pts[i],n0)!=c0})); 
+        elif 0: pass
         else:
             ok,L=checkcounts(S); assert ok
             if not allev: return 'FOUND',S
