@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> Conjecture 4.10 (every bounded uniformly separated set is l^1-bounded) was refuted by Eric Hou and Principia Math, 'The l^1-boundedness conjectures of Heil and Yu', preprint dated 31 Aug 2026, github.com/antoshashakov/Principia-Math-Solutions, mathdb/359102 (main theorem): the union of the standard and Fourier bases of C^(4^k) is uniformly separated and not even l^1-frame-bounded. (That preprint words Conjecture 4.10 the other way round, as the existence of such a set; the mathematical content is the same.) The statement and the key inequality were read. The argument in this folder was found independently, but must not be presented as the first.
+
 # Conjecture 4.10 of "ℓ¹-Bounded Sets" is false
 
 **Source.** C. Heil, P.-T. Yu, *ℓ¹-Bounded Sets*, arXiv:2307.05536v1, Conjecture 4.10.
