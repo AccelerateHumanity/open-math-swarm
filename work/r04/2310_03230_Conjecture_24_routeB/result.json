@@ -1,0 +1,7 @@
+{"statement":"Conjecture 24 of arXiv:2310.03230: for n=3 or 6 and a=b=c=omega a primitive n-th root of unity, the contribution of a simple closed loop L is 0 unless L has a signed tiling by stones, bones and snakes, in which case it is (-1)^s I, s the number of stones used. (Convention corrected from Figure 11: directions 60,120,180 degrees carry alpha,beta,gamma, opposite directions the inverses.)",
+"verdict":"duplicate","confidence":0.97,"complete_argument":true,
+"summary":"The disproof duplicates route A, whose Lean disproof was accepted first. New here: an accepted Lean file that also proves the true half: product is I or -I if a signed tiling exists, trace 0 if none, and a signed tiling exists iff the three colour counts have equal parity. The sign rule fails for every loop with a signed tiling, since bone = stone+stone'-stone'' lets one add three stones.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2310_03230_Conjecture_24_de5ec39f",
+"lean_path":"work/r04/2310_03230_Conjecture_24_routeB/solution.lean","writeup_path":"work/r04/2310_03230_Conjecture_24_routeB/writeup.md",
+"next_step":"Merge with route A: cite this file for the Lean proof of the corrected theorem. Open: a formula for the sign; Conjecture 19 of arXiv:2509.21700.",
+"references":["arXiv:2310.03230","arXiv:2509.21700"]}
