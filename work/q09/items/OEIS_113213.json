@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/113213.lean",
+   "target": "OeisA113213.conjecture",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "summary": "No proof, disproof or formalization flaw found. The target says: there is C>0 such that for all large n some m <= C n^3 has 2^n-m and 2^n+m both prime. The file's own lemma pair_iff_sum shows that the first conjunct alone says 2^(n+1) is a sum of two primes for all large n (binary Goldbach along powers of 2), for which I know of no proof; the second conjunct then asks for primes at distance O(n^3) = O((log N)^3) from N=2^n, far beyond the prime-gap bounds I know of, even conditional on RH. The flaw in issue 5690 (a(n)=0 when no pair exists, making the bound vacuous) was repaired by #5750 through the explicit existence clause; the local file equals the current main version, and I see no remaining edge-case flaw. Search: for every n from 1 to 600 the least m was computed (with gmpy2 probable-prime tests for the large cases, not primality certificates); a pair always exists, max m/n^3 is 1/8 at n=2, and for 100<=n<=600 the max is about 0.0113 at n=105 (m=13095). This fits the conjecture but proves nothing asymptotic. Prior art: pull request texts found by GitHub search describe reductions and routine steps (open-math-agents) or an unproved restatement (atlas-lean 15624); none claims a full proof. I read only their descriptions, not their code. Not checked: web search (both queries failed with a tool error, so no literature search was done), OEIS, Zenodo and the Palomar registry (blocked), the text of issue 5690 (rate limit; known only from its title and the fix), yinxu25/lts-watch issue 364 (seen as a title only).",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/issues/5690",
+    "https://github.com/facebookresearch/atlas-lean/pull/15624",
+    "https://github.com/lefttosolve2/open-math-agents/pull/347735",
+    "https://github.com/lefttosolve2/open-math-agents/pull/268124"
+   ],
+   "next_step": "Leave it. Only a literature search (not possible in this run) remains to be done; the statement contains binary Goldbach for large powers of 2."
+  }
+ ]
+}
