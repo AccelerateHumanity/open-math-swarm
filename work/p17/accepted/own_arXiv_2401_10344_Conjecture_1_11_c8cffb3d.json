@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2401_10344_Conjecture_1_11_c8cffb3d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2401.10344, Conjecture 1.11"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2401_10344_Conjecture_1_11_c8cffb3d (23s)\nwarning: Swarm/Cown_arXiv_2401_10344_Conjecture_1_11_c8cffb3d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2401_10344_Conjecture_1_11_c8cffb3d:irArts\nwarning: Swarm/Cown_arXiv_2401_10344_Conjecture_1_11_c8cffb3d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (r k : Nat),\\n  instLENat.le 1 k →\\n    instLENat.le k (instHSub.hSub r 1) →\\n      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : Swarm.RGraph r W),\\n        Swarm.IsConnected H → Iff (Swarm.IsKBridgeless k H) (Swarm.IsKTightFamily k H)\",\"Swarm.RGraph : Nat → Type → Type := (no value)\",\"Swarm.IsConnected : {r : Nat} → {W : Type} → Swarm.RGraph r W → Prop := fun {r} {W} H =>\\n  (SimpleGraph.fromRel fun u v =>\\n      Exists fun e =>\\n        And (SetLike.instMembership.mem H.edges e)\\n          (And (SetLike.instMembership.mem e u) (SetLike.instMembership.mem e v))).Connected\",\"Swarm.RGraph.edges : {r : Nat} → {V : Type} → Swarm.RGraph r V → Finset (Finset V) := fun r V self => self.1\",\"Swarm.IsKBridgeless : {r : Nat} → {W : Type} → [Fintype W] → [DecidableEq W] → Nat → Swarm.RGraph r W → Prop := fun {r} {W} [Fintype W] [DecidableEq W] k H => ∀ (e : Finset W), Not (Swarm.IsKBridge k H e)\",\"Swarm.IsKBridge : {r : Nat} → {W : Type} → [Fintype W] → [DecidableEq W] → Nat → Swarm.RGraph r W → Finset W → Prop := fun {r} {W} [Fintype W] [DecidableEq W] k H e =>\\n  Exists fun A =>\\n    And\\n      (And (SetLike.instMembership.mem H.edges e)\\n        (And (instLENat.le k (Finset.instMin.min e A).card)\\n          (Finset.instMin.min e (Finset.booleanAlgebra.compl A)).Nonempty))\\n      (∀ (e' : Finset W),\\n        SetLike.instMembership.mem H.edges e' →\\n          instLENat.le k (Finset.instMin.min e' A).card →\\n            (Finset.instMin.min e' (Finset.booleanAlgebra.compl A)).Nonempty → Eq e' e)\",\"Swarm.IsKTightFamily : {r : Nat} → {W : Type} → Nat → Swarm.RGraph r W → Prop := fun {r} {W} k H =>\\n  ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : Swarm.RGraph r V),\\n    instLENat.le r (Fintype.card V) → Swarm.IsEdgeMaximalFree H G → Swarm.IsKTight k G\",\"Swarm.IsEdgeMaximalFree : {r : Nat} → {W V : Type} → [DecidableEq V] → Swarm.RGraph r W → Swarm.RGraph r V → Prop := fun {r} {W V} [DecidableEq V] H G =>\\n  And (Not (Swarm.ContainsCopy H G))\\n    (∀ (G' : Swarm.RGraph r V),\\n      Not (Swarm.ContainsCopy H G') →\\n        Finset.instPartialOrder.le G.edges G'.edges → Finset.instPartialOrder.le G'.edges G.edges)\",\"Swarm.ContainsCopy : {r : Nat} → {W V : Type} → [DecidableEq V] → Swarm.RGraph r W → Swarm.RGraph r V → Prop := fun {r} {W V} [DecidableEq V] H G =>\\n  Exists fun φ =>\\n    ∀ (e : Finset W), SetLike.instMembership.mem H.edges e → SetLike.instMembership.mem G.edges (Finset.map φ e)\",\"Swarm.IsKTight : {r : Nat} → {V : Type} → [Fintype V] → [DecidableEq V] → Nat → Swarm.RGraph r V → Prop := fun {r} {V} [Fintype V] [DecidableEq V] k G =>\\n  And G.edges.Nonempty\\n    (∀ (U : Finset V),\\n      Ne U Finset.univ →\\n        (Exists fun e => And (SetLike.instMembership.mem G.edges e) (Finset.instPartialOrder.le e U)) →\\n          Exists fun e =>\\n            And (SetLike.instMembership.mem G.edges e)\\n              (And (instLENat.le k (Finset.instMin.min e U).card)\\n                (instLENat.le (Finset.instMin.min e U).card (instHSub.hSub r 1))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (r k : Nat),\n  instLENat.le 1 k →\n    instLENat.le k (instHSub.hSub r 1) →\n      ∀ (W : Type) [inst : Fintype W] [inst_1 : DecidableEq W] (H : Swarm.RGraph r W),\n        Swarm.IsConnected H → Iff (Swarm.IsKBridgeless k H) (Swarm.IsKTightFamily k H)",
+   "Swarm.RGraph : Nat → Type → Type := (no value)",
+   "Swarm.IsConnected : {r : Nat} → {W : Type} → Swarm.RGraph r W → Prop := fun {r} {W} H =>\n  (SimpleGraph.fromRel fun u v =>\n      Exists fun e =>\n        And (SetLike.instMembership.mem H.edges e)\n          (And (SetLike.instMembership.mem e u) (SetLike.instMembership.mem e v))).Connected",
+   "Swarm.RGraph.edges : {r : Nat} → {V : Type} → Swarm.RGraph r V → Finset (Finset V) := fun r V self => self.1",
+   "Swarm.IsKBridgeless : {r : Nat} → {W : Type} → [Fintype W] → [DecidableEq W] → Nat → Swarm.RGraph r W → Prop := fun {r} {W} [Fintype W] [DecidableEq W] k H => ∀ (e : Finset W), Not (Swarm.IsKBridge k H e)",
+   "Swarm.IsKBridge : {r : Nat} → {W : Type} → [Fintype W] → [DecidableEq W] → Nat → Swarm.RGraph r W → Finset W → Prop := fun {r} {W} [Fintype W] [DecidableEq W] k H e =>\n  Exists fun A =>\n    And\n      (And (SetLike.instMembership.mem H.edges e)\n        (And (instLENat.le k (Finset.instMin.min e A).card)\n          (Finset.instMin.min e (Finset.booleanAlgebra.compl A)).Nonempty))\n      (∀ (e' : Finset W),\n        SetLike.instMembership.mem H.edges e' →\n          instLENat.le k (Finset.instMin.min e' A).card →\n            (Finset.instMin.min e' (Finset.booleanAlgebra.compl A)).Nonempty → Eq e' e)",
+   "Swarm.IsKTightFamily : {r : Nat} → {W : Type} → Nat → Swarm.RGraph r W → Prop := fun {r} {W} k H =>\n  ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (G : Swarm.RGraph r V),\n    instLENat.le r (Fintype.card V) → Swarm.IsEdgeMaximalFree H G → Swarm.IsKTight k G",
+   "Swarm.IsEdgeMaximalFree : {r : Nat} → {W V : Type} → [DecidableEq V] → Swarm.RGraph r W → Swarm.RGraph r V → Prop := fun {r} {W V} [DecidableEq V] H G =>\n  And (Not (Swarm.ContainsCopy H G))\n    (∀ (G' : Swarm.RGraph r V),\n      Not (Swarm.ContainsCopy H G') →\n        Finset.instPartialOrder.le G.edges G'.edges → Finset.instPartialOrder.le G'.edges G.edges)",
+   "Swarm.ContainsCopy : {r : Nat} → {W V : Type} → [DecidableEq V] → Swarm.RGraph r W → Swarm.RGraph r V → Prop := fun {r} {W V} [DecidableEq V] H G =>\n  Exists fun φ =>\n    ∀ (e : Finset W), SetLike.instMembership.mem H.edges e → SetLike.instMembership.mem G.edges (Finset.map φ e)",
+   "Swarm.IsKTight : {r : Nat} → {V : Type} → [Fintype V] → [DecidableEq V] → Nat → Swarm.RGraph r V → Prop := fun {r} {V} [Fintype V] [DecidableEq V] k G =>\n  And G.edges.Nonempty\n    (∀ (U : Finset V),\n      Ne U Finset.univ →\n        (Exists fun e => And (SetLike.instMembership.mem G.edges e) (Finset.instPartialOrder.le e U)) →\n          Exists fun e =>\n            And (SetLike.instMembership.mem G.edges e)\n              (And (instLENat.le k (Finset.instMin.min e U).card)\n                (instLENat.le (Finset.instMin.min e U).card (instHSub.hSub r 1))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2305_02372_Conjecture_1_5_6d4b80b8",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2305.02372, Conjecture 1.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8 (7.4s)\nwarning: Swarm/Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8.lean:75:52: `ENNReal.summable` has been deprecated: Use `CompleteLattice.summable` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f : ι → α}, Summable f\ninstead of\n  ∀ {α : Type u_1} {f : α → ℝ≥0∞}, Summable f\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.summable` to `CompleteLattice.summable x`).\nwarning: Swarm/Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8.lean:255:13: `ENNReal.sum_le_tsum` has been deprecated: Use `sum_le_tsum` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α]\n    (s : Finset ι), ∑ x ∈ s, f x ≤ ∑' (x : ι), f x\ninstead of\n  ∀ {α : Type u_1} {f : α → ℝ≥0∞} (s : Finset α), ∑ x ∈ s, f x ≤ ∑' (x : α), f x\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_le_tsum` to `sum_le_tsum x`).\nwarning: Swarm/Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8.lean:314:30: `ENNReal.tsum_le_tsum` has been deprecated: Use `tsum_le_tsum` instead\n\nNote: The updated constant has a different type:\n  ∀ {ι : Type u_1} {α : Type u_3} [inst : AddCommMonoid α] [inst_1 : CompleteLattice α] [CanonicallyOrderedAdd α]\n    [inst_3 : TopologicalSpace α] [SupConvergenceClass α] {f g : ι → α} [IsOrderedAddMonoid α] [OrderClosedTopology α],\n    f ≤ g → ∑' (a : ι), f a ≤ ∑' (a : ι), g a\ninstead of\n  ∀ {α : Type u_1} {f g : α → ℝ≥0∞}, (∀ (a : α), f a ≤ g a) → ∑' (a : α), f a ≤ ∑' (a : α), g a\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.tsum_le_tsum` to `tsum_le_tsum x`).\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8:irArts\nwarning: Swarm/Cown_arXiv_2305_02372_Conjecture_1_5_6d4b80b8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat) (p : Nat → Real),\\n  instLENat.le 2 k →\\n    Swarm.IsPermutationOfPowers k p →\\n      ∀ (n : Nat) (a : Fin n → Real),\\n        instLENat.le (instHAdd.hAdd k 2) n →\\n          StrictMono a →\\n            Swarm.IsOptimalSet (Swarm.P k p) n (Finset.image a Finset.univ) →\\n              ∀ (i : Fin n),\\n                instLENat.le (instHAdd.hAdd i.val 1) (instHSub.hSub n 3) → Eq (a i) (instHAdd.hAdd i.val.cast 1)\",\"Swarm.IsPermutationOfPowers : Nat → (Nat → Real) → Prop := fun k p =>\\n  Set.BijOn p (Set.Icc 1 (instHSub.hSub k 1))\\n    (Set.image (fun i => instHPow.hPow (1 / 2) i) (Set.Icc 1 (instHSub.hSub k 1)))\",\"Swarm.P._proof_2 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.IsOptimalSet : MeasureTheory.Measure Real → Nat → Finset Real → Prop := fun μ n A =>\\n  And (And (instLENat.le 1 A.card) (instLENat.le A.card n))\\n    (∀ (B : Finset Real),\\n      instLENat.le 1 B.card → instLENat.le B.card n → ENNReal.instLE.le (Swarm.distortion μ A) (Swarm.distortion μ B))\",\"Swarm.distortion : MeasureTheory.Measure Real → Finset Real → ENNReal := fun μ A =>\\n  MeasureTheory.lintegral μ fun x => iInf fun a => iInf fun h => ENNReal.ofReal (instHPow.hPow (instHSub.hSub x a) 2)\",\"Swarm.P : Nat → (Nat → Real) → MeasureTheory.Measure Real := fun k p =>\\n  instHAdd.hAdd\\n    ((Finset.Icc 1 (instHSub.hSub k 1)).sum fun j =>\\n      instHSMul.hSMul (ENNReal.ofReal (p j)) (MeasureTheory.Measure.dirac j.cast))\\n    (MeasureTheory.Measure.sum fun i =>\\n      instHSMul.hSMul (ENNReal.ofReal (instHPow.hPow (1 / 2) (instHAdd.hAdd k i)))\\n        (MeasureTheory.Measure.dirac (instHAdd.hAdd k i).cast))\",\"Swarm.P._proof_1 : IsScalarTower ENNReal ENNReal ENNReal := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat) (p : Nat → Real),\n  instLENat.le 2 k →\n    Swarm.IsPermutationOfPowers k p →\n      ∀ (n : Nat) (a : Fin n → Real),\n        instLENat.le (instHAdd.hAdd k 2) n →\n          StrictMono a →\n            Swarm.IsOptimalSet (Swarm.P k p) n (Finset.image a Finset.univ) →\n              ∀ (i : Fin n),\n                instLENat.le (instHAdd.hAdd i.val 1) (instHSub.hSub n 3) → Eq (a i) (instHAdd.hAdd i.val.cast 1)",
+   "Swarm.IsPermutationOfPowers : Nat → (Nat → Real) → Prop := fun k p =>\n  Set.BijOn p (Set.Icc 1 (instHSub.hSub k 1))\n    (Set.image (fun i => instHPow.hPow (1 / 2) i) (Set.Icc 1 (instHSub.hSub k 1)))",
+   "Swarm.P._proof_2 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.IsOptimalSet : MeasureTheory.Measure Real → Nat → Finset Real → Prop := fun μ n A =>\n  And (And (instLENat.le 1 A.card) (instLENat.le A.card n))\n    (∀ (B : Finset Real),\n      instLENat.le 1 B.card → instLENat.le B.card n → ENNReal.instLE.le (Swarm.distortion μ A) (Swarm.distortion μ B))",
+   "Swarm.distortion : MeasureTheory.Measure Real → Finset Real → ENNReal := fun μ A =>\n  MeasureTheory.lintegral μ fun x => iInf fun a => iInf fun h => ENNReal.ofReal (instHPow.hPow (instHSub.hSub x a) 2)",
+   "Swarm.P : Nat → (Nat → Real) → MeasureTheory.Measure Real := fun k p =>\n  instHAdd.hAdd\n    ((Finset.Icc 1 (instHSub.hSub k 1)).sum fun j =>\n      instHSMul.hSMul (ENNReal.ofReal (p j)) (MeasureTheory.Measure.dirac j.cast))\n    (MeasureTheory.Measure.sum fun i =>\n      instHSMul.hSMul (ENNReal.ofReal (instHPow.hPow (1 / 2) (instHAdd.hAdd k i)))\n        (MeasureTheory.Measure.dirac (instHAdd.hAdd k i).cast))",
+   "Swarm.P._proof_1 : IsScalarTower ENNReal ENNReal ENNReal := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

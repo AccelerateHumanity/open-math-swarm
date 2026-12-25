@@ -1,0 +1,6 @@
+{"statement":"Conjecture 1.11 (arXiv:2401.10344): for every connected r-graph H and 1<=k<=r-1, H is k-bridgeless iff F(H) is a k-tight family (every edge-maximal H-free r-graph, on at least r vertices, is k-tight).",
+"verdict":"claimed_disproof","confidence":0.98,"complete_argument":true,
+"summary":"False. Counterexample r=4, k=1: H on {0..9} with edges 0134,0234,1234,0125,5689,5789,6789 is connected and 1-bridged (bridge 0125), but every edge-maximal H-free 4-graph on >=4 vertices is 1-tight. If U were uncrossed, add f with 2 vertices on each side (3+1 if the complement of U is one vertex); f would be the only crossing edge of a copy of H, but the only partition of V(H) crossed by exactly one edge is 5|5, split 3|1. General (hand proof, not in Lean): two disjoint K_{r+1}^{(r)} plus an edge split (r-1|1) refutes it for all r>=4, 1<=k<=r-3. Open: k=r-2 (r>=4) and k=r-1 (r>=3).",
+"lean_status":"accepted","lean_id":"own_arXiv_2401_10344_Conjecture_1_11_c8cffb3d","lean_mode":"disproof",
+"lean_path":"work/p17/2401_10344_Conjecture_1_11/solution.lean","writeup_path":"work/p17/2401_10344_Conjecture_1_11/writeup.md",
+"references":["arXiv:2401.10344"],"next_step":"Decide k=r-2 (r>=4) and k=r-1 (r>=3), starting with r=3, k=2."}
