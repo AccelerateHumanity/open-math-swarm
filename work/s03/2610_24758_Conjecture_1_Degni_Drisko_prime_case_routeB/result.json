@@ -1,0 +1,7 @@
+{"statement":"For every prime n, consecutive necklaces of D_n (nonconstant binary necklaces of length n ordered by the binary reflected Gray code rank of their least-rank rotation) have representatives at Hamming distance one.",
+"verdict":"already_solved","confidence":0.95,"complete_argument":false,
+"summary":"Settled publicly on 5 Dec 2026 by github.com/emzeay/degni-drisko-conjecture (commit 5525318), an unrefereed AI-assisted manuscript with a Lean 4 development proving Degni-Drisko Conjecture 3.12 at every length. GrayNecklaces.SingleTrack.ddProperty is exactly this least-rank statement for odd primes (definitions compared by reading); n=2 is trivial. A text search found no sorry, axiom or native_decide. The Lean project was NOT compiled here and the proof was not refereed. Independent test of its key reduction: with M=2^p-1, first occurrences have ranks 2s-1, 2s for signed leaders s (checked for primes 3 to 17), and consecutive leaders s<t satisfy s xor (t-1)=2^e-1, e>=1 (checked for primes 3 to 23); together these give the conjecture. No new theorem. Route A reached the same verdict first.",
+"lean_status":"none",
+"writeup_path":"work/s03/2610_24758_Conjecture_1_Degni_Drisko_prime_case_routeB/writeup.md",
+"next_step":"Build the repository at commit 5525318 in a sandbox and confirm the axiom report; then drop the conjecture from the open list.",
+"references":["https://github.com/emzeay/degni-drisko-conjecture","https://github.com/emzeay/degni-drisko-odd-primes","arXiv:2610.24758","doi:10.37236/926"]}

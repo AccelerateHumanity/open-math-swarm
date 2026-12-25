@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.14131",
+   "label": "Question 5.2",
+   "title": "Orientable matroids representable only in characteristic p",
+   "url": "https://arxiv.org/abs/2612.14131",
+   "statement": "For which finite sets P of primes is some orientable matroid representable in exactly the characteristics in P? (A matroid is orientable if it is the underlying matroid of an oriented matroid, i.e. of a chirotope; 'representable in exactly the characteristics in P' means: for a prime p it is linearly representable over some field of characteristic p if and only if p is in P, and it is not representable over any field of characteristic 0.) Suggested target: every finite nonempty P occurs. Equivalent sufficient form by the paper's Theorem 1.5: for each finite nonempty P find n >= 3 and vectors x^(p) in (K_p^*)^n, K_p a field of characteristic p, for p in P, all having the same family F of zero-sum index sets, F containing a nonempty set, such that no field of any other characteristic (0 included) has a vector of nonzero entries with zero-sum family exactly F.",
+   "known": "The paper proves it for every singleton P={p}, which refuted conjectures of Brylawski and Campbell. Theorem 1.5 (doubling): an s-legged spike with a dependent transversal, representable over some field, gives an orientable 2s-legged spike representable in exactly the same characteristics. Kahn (1982): every finite P is the characteristic set of some matroid, orientability not required.",
+   "why": "Theorem 1.5 removes orientability, leaving a question about 0/1 vectors: choose sets S_1,...,S_m in [n] so that the class of 1_{S_0} in M = Z^n/<1_{S_j}> has order N = product of P, and so that for every S the condition 1_S in pM is the same for all p in P. An identity N x(S_0) = sum c_j x(S_j) then excludes all other characteristics (paper's Proposition 2.13). First attack: SAT or random search for P={2,3} and {2,5}, then a gadget with generic extra legs for general P. The risk is accidental zero sums for small primes such as 2 and 3; a real obstruction there would also be an answer. I have not carried out the construction.",
+   "status_check": "prior.py and GitHub search: open-math-agents PR 335635 (22 Dec 2026, open) only proposes this question as open; I read its file and it contains no solution. the-omega-institute/trureturing settled the rank-3 half of Question 5.1 and has a 12-element example, but its problem list has nothing on Question 5.2. WebSearch found only the source paper. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 5.5,
+   "interest": 6.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2612.15984",
+   "label": "Conjecture 1 (Furedi et al. 1995), odd characteristic",
+   "title": "Proof of the girth conjecture for D(k,q) in characteristic 2",
+   "url": "https://arxiv.org/abs/2612.15984",
+   "statement": "For every integer k >= 2 and prime power q >= 4, the girth of D(k,q) equals g_k, where g_k = k+4 if k is even and g_k = k+5 if k is odd. Here D(k,q) is isomorphic to the bipartite graph with left vertices the vectors (l_0,...,l_k) in F_q^{k+1} with l_1 = l_2 and right vertices the vectors (r_0,...,r_k) in F_q^{k+1} with r_1 = 0, where l and r are adjacent iff for all 2 <= i <= k: l_i + r_i = r_0*l_{i-2} if i = 2,3 (mod 4), and l_i + r_i = l_0*r_{i-2} if i = 0,1 (mod 4). Open for q odd.",
+   "known": "Girth >= g_k always. Equality is proved in characteristic 2 (this paper), and for odd p when g_k/2 divides q-1, is a power of p, or is h*p^r with h | q-1; also for k = 4hp^t-5, k = 2(p^r+1)p^t-4, plus reductions such as g(D(4r+1,q)) = g(D(4r+2,q)). Many values with k <= 100, q <= 97 are tabulated. For each fixed odd p infinitely many k remain open.",
+   "why": "The task is purely algebraic: find a sequence of nonzero elements of F_q whose alternating sums vanish and for which explicit homogeneous polynomials rho_s vanish. The characteristic-2 proof builds such sequences recursively. Attack: solve small cases for q = 5, 7, 9 by computer, guess a recursive family (continued-fraction or Chebyshev-type), then look for a p-ary version of the characteristic-2 recursion. A partial target is q = 9 or one fixed p for all k. A counterexample at small q with k beyond the tabulated values is also conceivable.",
+   "status_check": "WebSearch on the content and on odd characteristic: only partial results (arXiv 2209.01896, 2611.16470, 2612.15984); a search extract mentions a Palomar note by Hughes (2026) on D(9,q) and D(10,q) only, which I could not open. GitHub: no issue names the paper; the content phrases 'girth D(k,q)' and 'Lazebnik Ustimenko' were NOT searched there because of rate limits, so repeat that. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 2.5,
+   "interest": 7.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2612.17292",
+   "label": "Question in Section 6 (Concluding remarks)",
+   "title": "Sparse halves above one third",
+   "url": "https://arxiv.org/abs/2612.17292",
+   "statement": "Does every graph homomorphic to a Vega graph contain a sparse half, i.e. floor(n/2) vertices spanning at most n^2/50 edges, where n is its number of vertices? Vega graphs: for i >= 1 the Andrasfai graph Gamma_i has independent classes R={r_0..r_{i-1}}, B={b_0..b_{i-1}}, G={g_0..g_{i-2}} with r_j b_k an edge iff j<=k, b_k g_l an edge iff k<=l, g_l r_j an edge iff l<j. For i >= 2, Upsilon_i is Gamma_i plus vertices x_j,y_j (j in {r,b,g}) both joined to the whole class of colour j, edges x_j y_k for j != k, and two adjacent vertices x,y with x joined to x_r,x_b,x_g and y joined to y_r,y_b,y_g. The Vega graphs of index i are Upsilon_i, Upsilon_i - y, Upsilon_i - r_0 and Upsilon_i - {y,r_0}.",
+   "known": "True for blow-ups of Vega graphs with minimum degree > n/3 (this paper's Theorem 1.2), and for all graphs homomorphic to an Andrasfai graph (Bedenknecht, Mota, Reiher, Schacht). It is a special case of the Erdos sparse half conjecture for triangle-free graphs.",
+   "why": "For a fixed index i, blow-ups form a finite-dimensional problem: over nonnegative vertex weights summing to 1, bound the minimum over fractional halves of the edge weight by 1/50. Attack: numerical minimax for i = 2, 3, 4 to find near-extremal weightings (balanced C5 blow-ups give equality), then adapt the class-transfer reduction to the Andrasfai case, which was only needed here with the degree condition. First step: check that passing from blow-ups to all homomorphic graphs is only edge deletion plus weights, and handle rounding.",
+   "status_check": "WebSearch on the sparse half conjecture 2026: no full proof found; this paper is the newest partial result. GitHub: no issue names the paper; 'sparse half' and 'Vega graph' were not answered there because of rate limits. Our tracker copy has no hit for 'sparse half'. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 3,
+   "interest": 6.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2511.20246",
+   "label": "Problem 40, bipartite tournaments (restated in 2610.32954, implies an answer to its Question 4.7)",
+   "title": "Acyclic dichromatic number of oriented graphs (batch paper: 2610.32954, Acyclic 2-edge-coloured graphs: polynomial-time linkages and colouring hardness)",
+   "url": "https://arxiv.org/abs/2511.20246",
+   "statement": "What is the complexity of deciding whether a bipartite tournament T (an orientation of a complete bipartite graph) has acyclic dichromatic number at most 2, i.e. whether V(T) can be split into V_1 and V_2 such that T[V_1], T[V_2] and the bipartite digraph formed by all arcs between V_1 and V_2 are all acyclic? Companion, Question 4.7 of 2610.32954: what is the complexity of deciding whether a 2-edge-coloured complete graph has acyclic alternating chromatic number at most 2, i.e. whether its vertices can be split into V_1, V_2 such that G[V_1], G[V_2] and the bipartite graph G[V_1,V_2] contain no cycle whose consecutive edges alternate in colour?",
+   "known": "NP-complete for bipartite digraphs, polynomial for tournaments and for extended tournaments (2511.20246). NP-complete for 2-edge-coloured bipartite graphs and split graphs (2610.32954). NP-completeness for bipartite tournaments would give NP-completeness in Question 4.7.",
+   "why": "In a bipartite tournament acyclicity means no directed 4-cycle, so the question becomes a constraint problem: 2-colour the vertices so that no directed 4-cycle a b c d is monochromatic, and none has its colours alternating as 1212. That is a structured not-all-equal type system. Attack: search small bipartite tournaments by SAT for gadgets that force equal or different colours, then reduce from NAE-3SAT; if no gadget appears, look for a 2-SAT or bounded-depth algorithm as for tournaments.",
+   "status_check": "prior.py for 2610.32954 with the phrases 'bipartite tournament dichromatic' and 'alternating chromatic number': nothing. Two WebSearches: still listed as open in October 2026; the follow-up 2607.14694 proves structural results and, in the passages I grepped, not this question. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 5,
+   "interest": 5.5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.18391",
+   "label": "First open extension after Theorem 1.1 (Section 1.3)",
+   "title": "Color Refinement Distinguishes Connected Rooted Outerplanar Graphs",
+   "url": "https://arxiv.org/abs/2611.18391",
+   "statement": "Does color refinement distinguish connected rooted K_{2,3}-minor-free graphs? That is: let G, H be connected finite simple graphs with no K_{2,3} minor and roots r, s. Colour the root 1 and all other vertices 0, and repeatedly replace the colour of each vertex by the pair (its colour, the multiset of its neighbours' colours) until the partition is stable. If the final colour multisets of (G,r) and (H,s) agree, must there be an isomorphism G -> H taking r to s?",
+   "known": "True for connected rooted outerplanar graphs (the paper's Theorem 1.1, 61 pages). False for rooted K_4-minor-free graphs (treewidth 2). Every block of a K_{2,3}-minor-free graph is outerplanar or K_4. My own quick check with a short script: no counterexample among all 261 connected K_{2,3}-minor-free graphs with at most 7 vertices (1234 rooted graphs).",
+   "why": "Only one new block type, K_4, has to be added to a finished proof. Attack: enumerate to 11-12 vertices, also with small coloured trees attached to block vertices, to look for a counterexample; otherwise replace each K_4 block by a coloured outerplanar gadget and show that the stable colouring detects it, reducing to the outerplanar theorem.",
+   "status_check": "prior.py: no tracker names the paper; the phrase 'K_{2,3}-minor-free' gave two unrelated GitHub hits; the phrase on rooted outerplanar color refinement was not answered (rate limit). WebSearch: listed as open. arXiv 2612.02788 (planar graphs have WL dimension two) concerns 2-WL and does not settle this 1-WL question. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 5.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2612.14131",
+   "label": "Question 5.1, first sentence",
+   "title": "Orientable matroids representable only in characteristic p",
+   "url": "https://arxiv.org/abs/2612.14131",
+   "statement": "What is the smallest number of elements of an orientable matroid that is representable over a finite field but not over any field of characteristic zero? Concrete next step: is there such a matroid with at most 11 elements?",
+   "known": "The paper's smallest example has 13 elements (rank 6). The public repository the-omega-institute/trureturing contains a Lean-checked 12-element rank-6 example needing characteristic 2, and a 19-element rank-3 example needing characteristic 103, which answers the second sentence of Question 5.1. So the minimum is at most 12; I found no stated lower bound for this property.",
+   "why": "A better upper bound is a finite search: take small matroids over GF(4), GF(5), GF(7), GF(8), GF(9) of rank 3 to 5 on 9 to 11 elements, test orientability by SAT and characteristic-zero representability by Groebner bases or integer identities. Relaxing circuit-hyperplanes of real spikes and swirls is a targeted source. Proving the exact minimum needs an exhaustive classification of small matroids and is much harder than improving the bound.",
+   "status_check": "Read in the trureturing repository: its note says the unrestricted minimum in Question 5.1 remains open. WebSearch found nothing further. GitHub: one other hit, on Question 5.2 only. Not searched because blocked on this machine: Zenodo, Palomar registry, Semantic Scholar. ",
+   "tractability": 4,
+   "interest": 5.5,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "Read all 40 abstracts of batch h052 and ran --statements on all 40 papers. Opened parts of the text of about 20 of them, plus 2511.20246, 2607.14694, 2611.16470 and 2612.02788 by grep only; no paper was read in full and no PDF page was viewed. Dropped as already settled in the public repository the-omega-institute/trureturing (its problem notes, and for the first the Lean blueprint page, claim proofs; I did not check them): both parts of Conjecture 6.1 of 2612.16039, the Lin-Fu quadruple conjecture (Conjecture 1.4 there), and the rank-3 half of Question 5.1 of 2612.14131. Left out as too hard or too heavy: the quasi-kernel conjectures, Isbell's Gordon-game conjecture (next prime 29), the general Alon-Shikhelman conjecture. The shared GitHub search limit was exhausted for part of the run, so several content searches got no answer; each status_check says which."
+}
