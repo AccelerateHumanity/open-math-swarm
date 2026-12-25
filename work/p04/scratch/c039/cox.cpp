@@ -59,4 +59,9 @@ int main(int c,char**v){
    auto test=[&](int x,int y){u64 A=inv[x]|inv[y];if(!seen.insert(A).second)return;u64 cl=close(A);cnt++;for(u64 z=cl&~A;z;z&=z-1){int b=__builtin_ctzll(z);if(!inP(A,b)){bad++;if(bad<=4){printf("CEX 4.3 l=%d,%d b=",__builtin_popcountll(inv[x]),__builtin_popcountll(inv[y]));for(double q:R[b])printf("%.3g ",q);printf(" A=");for(int i=0;i<N;i++)if(A>>i&1){printf("(");for(double q:R[i])printf("%.3g ",q);printf(")");}puts("");}break;}}};
    if(!K){for(int x=0;x<M;x++)for(int y=0;y<x;y++)test(x,y);}else for(long k=0;k<K;k++)test(rng()%M,rng()%M);
    printf("%s%d pbr unions tested %ld bad %ld\n",T.c_str(),n,cnt,bad);}
+
+ if(mode=="cone"){ long cnt=0,b1=0,b2=0; for(u64 A=1;A<(1ull<<N);A++)if(close(A)==A){cnt++;u64 I=~0ull;for(int w=0;w<M;w++)if((A&~inv[w])==0)I&=inv[w];
+   u64 g=A;for(bool ch=true;ch;){ch=false;for(u64 x=g;x;x&=x-1){int i=__builtin_ctzll(x);for(u64 y=g;y;y&=y-1){int r=abs(refl[i][__builtin_ctzll(y)])-1;if(!(g>>r&1)){g|=1ull<<r;ch=true;}}}}
+   if(I!=A)b1++; if((I&g)!=A){b2++;if(b2<4){printf("A=");for(int i=0;i<N;i++)if(A>>i&1){printf("(");for(double q:R[i])printf("%.3g ",q);printf(")");}printf(" extra ");for(int i=0;i<N;i++)if((I&g&~A)>>i&1){printf("(");for(double q:R[i])printf("%.3g ",q);printf(")");}puts("");}}}
+   printf("%s%d cone: closed %ld  notconvex %ld  notconvex in generated subsystem %ld\n",T.c_str(),n,cnt,b1,b2);}
 }

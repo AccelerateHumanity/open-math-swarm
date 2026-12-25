@@ -1,0 +1,57 @@
+{
+  "read": "Read all 20 statements of batch c030. Opened 7 papers: 2606.18234, 2605.27233, 2607.07638, 2608.27058, 2606.25866, 2610.19965 (follow-up on zero-sum), 2607.23257 (follow-up on Nahm sums). Read about 8 web-search extracts. Could not open: GitHub search through prior.py (API rate limit, so no GitHub results for 2605.27233 or 2606.18234), Zenodo, Palomar, Semantic Scholar (blocked).",
+  "candidates": [
+    {
+      "source_id": "2605.27233",
+      "label": "Conjecture 5.1 (Taylor-cancellation form), catalogue id 2605.27233-02",
+      "title": "Inhomogeneous Approximation by Sums of Roots",
+      "url": "https://arxiv.org/abs/2605.27233",
+      "statement": "Conjecture 5.1 (Taylor-cancellation form). For every d >= 2 and k >= 1 there exist positive integers A_1,...,A_k, integers u_1,...,u_k, v_1,...,v_k and a nonzero real constant lambda such that, for infinitely many integers M, sum_{i=1}^k A_i ((M+u_i)^d + v_i)^{1/d} = L(M) + lambda M^{-(dk-1)} + O_{d,k}(M^{-dk}), where L(M) is an integer-valued linear polynomial in M. Equivalent algebraic form: with ((M+u)^d+v)^{1/d} = M+u + sum_{n>=d-1} B_n(u,v) M^{-n}, where B_n(u,v) = sum_{m>=1, r>=0, dm-1+r=n} binom(1/d,m) binom(1-dm,r) v^m u^r, one needs sum_i A_i B_n(u_i,v_i) = 0 for d-1 <= n <= dk-2 and sum_i A_i B_{dk-1}(u_i,v_i) != 0.",
+      "known": "The paper proves only d=2, k=2,3,4 (Proposition 5.2, explicit examples). k=1 is trivial. It proves Theorem 1.1 (exponent k/d - eps) with the Subspace Theorem. It claims the conjecture is 'equivalent' to g_{k,d}(N) << N^{-(k-1/d)}, but in fact it only implies that bound.",
+      "why": "The conjecture is FALSE for every d >= 3 and 3 <= k <= d. The smallest case is d=k=3. Proof: put w_i = A_i v_i. For n in [d-1, 2d-2] only m=1 contributes, so the equations say sum_i w_i u_i^r = 0 for r = 0..d-1 (binom(1-d,r) != 0). Let P(x) = prod_i (x-u_i), which has degree k <= d. Reduce x^r modulo P to a polynomial of degree < k <= d; since P(u_i)=0, this gives sum_i w_i u_i^r = 0 for EVERY r >= 0. The equation n = 2d-1 is required because 2d-1 <= dk-2 when k >= 3. It reads (1/d) binom(1-d,d) sum_i w_i u_i^d + binom(1/d,2) sum_i A_i v_i^2 = 0, so sum_i A_i v_i^2 = 0. Since A_i > 0, every v_i = 0. Then each term is exactly A_i(M+u_i), so lambda = 0, a contradiction. I checked the coefficient formula B_n against the sympy series expansion (scratch/c030/taylor.py). The paper's d=2 examples are consistent: they need k = 3,4 > d. Also k=2 works for every d, e.g. (M^d+1)^{1/d} + (M^d-1)^{1/d} = 2M + c M^{1-2d}. Open follow-ups: (a) k > d >= 3, e.g. d=3, k=4 (9 equations, 11 unknowns); (b) d >= 4 with k large, where a count gives d(k-1) equations against 3k-1 unknowns, which suggests failure. Lean: state the algebraic form for d=k=3 with rational binomials and prove its negation (a Vandermonde/polynomial-remainder argument plus a positivity step). That is feasible.",
+      "status_check": "prior.py for 2605.27233 plus 'Taylor-cancellation form', 'inhomogeneous approximation sums of roots' and 'sums of d-th roots near integers': trackers and GitHub repositories returned nothing; GitHub issue search was rate-limited. Two WebSearch phrasings (title plus Korsky; conjecture plus disproved/counterexample) found only the paper itself, Steinerberger's and Iyer's earlier papers, and no disproof.",
+      "tractability": 9,
+      "interest": 4,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2607.07638",
+      "label": "Conjecture 4.2, catalogue id 2607.07638-03",
+      "title": "A new kind of numbers and related congruences",
+      "url": "https://arxiv.org/abs/2607.07638",
+      "statement": "Let S_3^{(3)}(n) = sum_{k1+k2+k3=n, ki>=0} (n!/(k1! k2! k3!))^3 (so 1, 3, 27, 381, 6219, ...; OEIS A141057). Conjecture (Z.-W. Sun): the sequence (S_3^{(3)}(n+1)/S_3^{(3)}(n))_{n>=0} is strictly increasing to the limit 27, and the sequence ( (S_3^{(3)}(n+1))^{1/(n+1)} / (S_3^{(3)}(n))^{1/n} )_{n>=1} is strictly decreasing to the limit 1.",
+      "known": "Posed 'based on our computation'. The paper gives no proof. There are standard methods for such Sun ratio-monotonicity conjectures: Chen-Guo-Wang, Hou-Sun-Wen, Wang-Zhu, which bound ratios by induction from a P-recurrence.",
+      "why": "Checked: both monotonicities hold for n <= 400 (scratch/c030/s33.py). I found (by guessing, checked on 80 terms) an order-3 recurrence: -n^4(21n^2-77n+71) a(n) + 3(189n^6-1071n^5+2361n^4-2640n^3+1656n^2-560n+80) a(n-1) - 3(3n-4)(63n^5-399n^4+1039n^3-1380n^2+920n-240) a(n-2) + 729(n-2)^4(21n^2-35n+15) a(n-3) = 0. First prove the recurrence rigorously (creative telescoping on the double sum). Then follow the standard route: prove 27 - c1/n - c2/n^2 < r_n = a(n+1)/a(n) < 27 - c1/n - c3/n^2 by induction from the recurrence, which gives strict log-convexity. The root-ratio statement then follows from the Chen-Guo-Wang / Hou-Sun-Wen criterion. Because the recurrence has order 3 the induction is less routine, but it is done in many similar papers.",
+      "status_check": "prior.py for 2607.07638: only listing issues (bguanmath daily lists) and one unrelated open-math-agents review issue; the phrase search was rate-limited. WebSearch for the sequence terms and for 'Sun conjecture ... sum of cubes multinomial log-convex' found OEIS A141057 and older ratio-monotonicity papers, with no proof of this statement.",
+      "tractability": 5,
+      "interest": 3,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2606.18234",
+      "label": "Conjecture 1.1(i), catalogue id 2606.18234-01",
+      "title": "On zero-sum problems of new types",
+      "url": "https://arxiv.org/abs/2606.18234",
+      "statement": "Let n > 1 be an integer. For any 2n-1 integers a_1, ..., a_{2n-1}, none divisible by n, there is a subset I of {1,...,2n-1} with |I| in {n, n+1} such that sum_{i in I} a_i is divisible by n but not divisible by n^2.",
+      "known": "Sun proves (Theorem 1.1) that some nonempty I with |I| <= n works. Theorem 1.2 characterises the extremal sequences of length 2n-2 that are coprime to n: (n-1) copies of b and (n-1) copies of -b mod n^2. The follow-up 2610.19965 (Li-Ling-Sun-Zhu) settles parts of Conj 1.1(ii) and disproves Conj 1.2, but does not treat 1.1(i).",
+      "why": "Exhaustive check with no counterexample for n = 2,3,4,5: every multiset of residues mod n^2 that are nonzero mod n, a DP over (size, sum) (scratch/c030/zs1.cpp, zs1b.cpp). A run for n=6 (zs1b 6) could not get a compute slot and has not been done. Attack: follow Sun's proof of Theorem 1.1 (induction on n, Case 1 via a subgroup H, Case 2 via Lemma 2.1 with subset sums of J covering Z_n). Track sizes by combining EGZ (n-term zero-sum mod n) with the extremal structure of Theorem 1.2. If every n-subset with zero sum mod n has sum 0 mod n^2, swapping one element shows strong rigidity mod n^2, and then an (n+1)-subset should work. For prime n the question is closely tied to s(p,1) (Gao et al.).",
+      "status_check": "prior.py: trackers nothing, GitHub rate-limited. WebSearch found the follow-up arXiv 2610.19965, which addresses Conj 1.1(ii) and Conj 1.2 only; I read its introduction and Theorem 1.2 and found no mention of 1.1(i).",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2606.18234",
+      "label": "Conjecture 1.1(ii), remaining moduli, catalogue id 2606.18234-01",
+      "title": "On zero-sum problems of new types",
+      "url": "https://arxiv.org/abs/2606.18234",
+      "statement": "For n > 1 let w_2(n) be the least k such that for any k vectors a_1,...,a_k in Z^2, each not congruent to (0,0) mod n, there is I subset of {1..k} with sum_{i in I} a_i congruent to 0 mod n but not congruent to 0 mod n^2. Conjecture (Sun): w_2(n) = 4n-3 for every n > 1. (The lower bound comes from n-1 copies each of (+-1,0), (0,+-1).)",
+      "known": "Li-Ling-Sun-Zhu, arXiv 2610.19965, Theorem 1.2: w_2(2^k 3^l p) = 4 2^k 3^l p - 3 for p prime, and w_2(dt) <= d w_2(t) + 3(d-1) for d in {2,3}. Open: n with at least two prime factors >= 5 counted with multiplicity (smallest n = 25, then 35, 49, 50, ...).",
+      "why": "My exhaustive search gives w_2(3) = 9 (scratch/c030/zs2.cpp). Their multiplicative step extracts short Type II subsequences. To get w_2(pt) <= p w_2(t) + 3(p-1) for a prime p >= 5 one needs: every sequence of 5p-3 vectors that are nonzero mod p contains a subsequence of at most p terms with sum 0 mod p and nonzero mod p^2. This is the analogue of their Lemma 3.7, which for p=3 holds only from 13 terms on and needs a special argument. First test this lemma for p=5 by computer (SAT or DFS over (Z/25)^2), then try to prove it from the classification of extremal w-bad sequences of length 4p-4.",
+      "status_check": "WebSearch 'Sun zero-sum problems of new types w_2(n)=4n-3' found 2610.19965 (October 2026), which settles the moduli 2^k 3^l p; I read its Theorem 1.2 and the proof of 1.2(ii). I found nothing for general n. GitHub search was rate-limited.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 8
+    }
+  ]
+}

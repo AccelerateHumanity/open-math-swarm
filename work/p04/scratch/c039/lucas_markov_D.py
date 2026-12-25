@@ -70,7 +70,7 @@ def spectrum(a,b):
     S=Counter()
     for X,Y in ((A,A),(B,B),(A,B)):
         for p,x in X.items():
-            for q,y in Y.items(): S[p-q]+=x*y
+            for q,y in Y.items(): S[q-p]+=x*y
     S[0]-=1
     return S
 badD=0;badm=0;c=0
