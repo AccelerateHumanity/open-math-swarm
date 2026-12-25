@@ -63,7 +63,20 @@ Hence at least d!·P forests win against m, whatever the hider reveals. By (1) a
 
 ## What remains uncertain
 
-Prior art. Two rounds of tracker and GitHub lookups (some GitHub queries were rate-limited) and three web searches found no earlier proof. Zenodo, the Palomar registry and Semantic Scholar (citations) could not be opened. The inequalities for v_A are quoted from the paper and were not re-proved.
+Prior art. Two rounds of tracker and GitHub lookups (some GitHub queries were rate-limited) and three web searches found no earlier proof. Zenodo, the Palomar registry and the citation lists were searched later (see the note at the end). The inequalities for v_A are quoted from the paper and were not re-proved.
+
+## Added after a final review (December 25, 2026)
+
+**What was known before.** The formula and the upper bound are due to E. Csóka (arXiv:1505.06984) and D. Pálvölgyi (arXiv:1702.00635).
+Pálvölgyi proved the conjecture when n is large compared with d and k. Jánosik, Miklós, Simon and Zólomy proved it for d = 2 and d = 3
+(Theorems 3.5 and 3.6) and checked a few further cases, and their Observation 3.1 already points to strategies of the kind used here. What is new
+here is the searcher's strategy for d ≥ 4 and every n from d(k-1)+1 on.
+
+**What Lean checks.** Only the value of the discrete game. The continuous half of Conjecture 1.5 uses two published inequalities, and the
+consequences for Conjecture 1.7 and for Csóka's conjecture (integer k only) are derived by hand.
+
+**Search for earlier proofs.** Zenodo, DataCite, the Palomar registry and the citation lists have now been searched too, with nothing found. The
+paper's published title is "Caching and Accumulation Games" (Int. Game Theory Review 27(3), 2025). No outside expert has reviewed this proof.
 
 ## References
 
