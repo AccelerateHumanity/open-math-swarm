@@ -31,7 +31,7 @@ DoGrp:=function(L,name,extra,maxd)
     if PL=fail then PL:=OnePairs(L,mats); fi; PP:=OnePairs(P,mats); PQ:=OnePairs(Q,mats);
     Print("{\"name\":\"",name,"\",\"n\":",Size(L),",\"pi\":",S,",\"ps\":",ps,",\"mp\":",List(mats,m->m.p),",\"md\":",List(mats,m->m.dim),",\"L\":",PL,",\"P\":",PP,",\"Q\":",PQ,"}\n"); fi;
   fi; od; end;
-PrintFormattingStatus("*stdout*",false);
+SetPrintFormattingStatus("*stdout*",false);
 for n in [lo..hi] do if Length(Set(Factors(n)))>1 and SMALL_AVAILABLE(n)<>fail and not n in [256,384,512,768] and not IsPrimePowerInt(n) then
  for i in [1..NrSmallGroups(n)] do L:=SmallGroup(n,i);
   if IsSolvableGroup(L) and not IsNilpotentGroup(L) then
