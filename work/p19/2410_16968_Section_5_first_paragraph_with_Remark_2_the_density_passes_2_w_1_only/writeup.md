@@ -81,6 +81,10 @@ The mathematics is machine-checked. "Passes only once" is read as in Remark 2 of
 
 Novelty is less certain than correctness. Web searches and GitHub code search found no proof for all σ, but GitHub refused every search of issues and pull requests (rate limit), and Zenodo, Semantic Scholar and the Palomar registry could not be opened from this machine.
 
+## Credit (December 25, 2026): two alphabet sizes were done before
+
+For alphabet sizes 2 and 10 the single-threshold law was already proved in Lean by the project google-deepmind/formal-papers-2024 (arxiv/2410.16968, file HorizontalThresholds.lean, committed December 5 to 7, 2026): https://github.com/google-deepmind/formal-papers-2024/tree/main/arxiv/2410.16968 . We do not claim those two cases as new. For general alphabet size we found no earlier source.
+
 ## References
 
 1. S. Golan, A. M. Shur, Expected Density of Random Minimizers, arXiv:2410.16968v2 (2024).
