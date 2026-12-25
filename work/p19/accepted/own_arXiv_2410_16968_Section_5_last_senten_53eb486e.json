@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2410_16968_Section_5_last_senten_53eb486e",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2410.16968, Section 5, last sentence: conjecture for the third range"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2410_16968_Section_5_last_senten_53eb486e (9.4s)\nwarning: Swarm/Cown_arXiv_2410_16968_Section_5_last_senten_53eb486e.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2410_16968_Section_5_last_senten_53eb486e:irArts\nwarning: Swarm/Cown_arXiv_2410_16968_Section_5_last_senten_53eb486e.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun C => And (Real.instLT.lt 1 C) (∀ (σ : Nat) [inst : NeZero σ], instLENat.le 2 σ → Swarm.ThirdRange σ C)\",\"Swarm.ThirdRange : (σ : Nat) → [NeZero σ] → Real → Prop := fun σ [NeZero σ] C =>\\n  ∀ (W : Nat → Nat),\\n    (∀ (k : Nat), instLENat.le 2 (W k)) →\\n      Iff\\n        (Filter.Eventually (fun k => Real.instLE.le (Swarm.DR σ k (W k)) (instHDiv.hDiv C (instHPow.hPow σ.cast k)))\\n          Filter.atTop)\\n        (Asymptotics.IsBigO Filter.atTop\\n          (fun k => instHMul.hMul (instHPow.hPow σ.cast k) (instHMul.hMul k.cast (Real.log σ.cast))) fun k =>\\n          (W k).cast)\",\"Swarm.DR : (σ : Nat) → Nat → Nat → [NeZero σ] → Real := fun σ k w [NeZero σ] => instHDiv.hDiv (Finset.univ.sum fun ρ => Swarm.density ρ w) (Fintype.card (Swarm.Order σ k)).cast\",\"Swarm.Order : Nat → Nat → Type := fun σ k => Equiv (Fin k → Fin σ) (Fin (instHPow.hPow σ k))\",\"Swarm.density : {σ k : Nat} → [NeZero σ] → Swarm.Order σ k → Nat → Real := fun {σ k} [NeZero σ] ρ w => Filter.atTop.limUnder fun n => Swarm.expDensity ρ w n\",\"Swarm.expDensity : {σ k : Nat} → [NeZero σ] → Swarm.Order σ k → Nat → Nat → Real := fun {σ k} [NeZero σ] ρ w n =>\\n  instHDiv.hDiv (Finset.univ.sum fun s => instHDiv.hDiv (Swarm.marked ρ w n (Swarm.ext s)).card.cast n.cast)\\n    (instHPow.hPow σ.cast n)\",\"Swarm.marked : {σ k : Nat} → Swarm.Order σ k → Nat → Nat → (Nat → Fin σ) → Finset Nat := fun {σ k} ρ w n u =>\\n  Finset.filter\\n    (fun i =>\\n      Exists fun a =>\\n        And (instLENat.le (instHAdd.hAdd (instHAdd.hAdd a w) k) (instHAdd.hAdd n 1)) (Swarm.Chosen ρ w u a i))\\n    (Finset.range n)\",\"Swarm.Chosen : {σ k : Nat} → Swarm.Order σ k → Nat → (Nat → Fin σ) → Nat → Nat → Prop := fun {σ k} ρ w u a i =>\\n  And (instLENat.le a i)\\n    (And (instLTNat.lt i (instHAdd.hAdd a w))\\n      (And\\n        (∀ (j : Nat),\\n          instLENat.le a j →\\n            instLTNat.lt j i →\\n              instLTFin.lt (EquivLike.toFunLike.coe ρ (Swarm.kmer k u i))\\n                (EquivLike.toFunLike.coe ρ (Swarm.kmer k u j)))\\n        (∀ (j : Nat),\\n          instLENat.le i j →\\n            instLTNat.lt j (instHAdd.hAdd a w) →\\n              instLEFin.le (EquivLike.toFunLike.coe ρ (Swarm.kmer k u i))\\n                (EquivLike.toFunLike.coe ρ (Swarm.kmer k u j)))))\",\"Swarm.kmer : {σ : Nat} → (k : Nat) → (Nat → Fin σ) → Nat → Fin k → Fin σ := fun {σ} k u i j => u (instHAdd.hAdd i j.val)\",\"Swarm.ext : {σ : Nat} → [NeZero σ] → {n : Nat} → (Fin n → Fin σ) → Nat → Fin σ := fun {σ} [NeZero σ] {n} s m => if h : instLTNat.lt m n then s ⟨m, h⟩ else 0\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun C => And (Real.instLT.lt 1 C) (∀ (σ : Nat) [inst : NeZero σ], instLENat.le 2 σ → Swarm.ThirdRange σ C)",
+   "Swarm.ThirdRange : (σ : Nat) → [NeZero σ] → Real → Prop := fun σ [NeZero σ] C =>\n  ∀ (W : Nat → Nat),\n    (∀ (k : Nat), instLENat.le 2 (W k)) →\n      Iff\n        (Filter.Eventually (fun k => Real.instLE.le (Swarm.DR σ k (W k)) (instHDiv.hDiv C (instHPow.hPow σ.cast k)))\n          Filter.atTop)\n        (Asymptotics.IsBigO Filter.atTop\n          (fun k => instHMul.hMul (instHPow.hPow σ.cast k) (instHMul.hMul k.cast (Real.log σ.cast))) fun k =>\n          (W k).cast)",
+   "Swarm.DR : (σ : Nat) → Nat → Nat → [NeZero σ] → Real := fun σ k w [NeZero σ] => instHDiv.hDiv (Finset.univ.sum fun ρ => Swarm.density ρ w) (Fintype.card (Swarm.Order σ k)).cast",
+   "Swarm.Order : Nat → Nat → Type := fun σ k => Equiv (Fin k → Fin σ) (Fin (instHPow.hPow σ k))",
+   "Swarm.density : {σ k : Nat} → [NeZero σ] → Swarm.Order σ k → Nat → Real := fun {σ k} [NeZero σ] ρ w => Filter.atTop.limUnder fun n => Swarm.expDensity ρ w n",
+   "Swarm.expDensity : {σ k : Nat} → [NeZero σ] → Swarm.Order σ k → Nat → Nat → Real := fun {σ k} [NeZero σ] ρ w n =>\n  instHDiv.hDiv (Finset.univ.sum fun s => instHDiv.hDiv (Swarm.marked ρ w n (Swarm.ext s)).card.cast n.cast)\n    (instHPow.hPow σ.cast n)",
+   "Swarm.marked : {σ k : Nat} → Swarm.Order σ k → Nat → Nat → (Nat → Fin σ) → Finset Nat := fun {σ k} ρ w n u =>\n  Finset.filter\n    (fun i =>\n      Exists fun a =>\n        And (instLENat.le (instHAdd.hAdd (instHAdd.hAdd a w) k) (instHAdd.hAdd n 1)) (Swarm.Chosen ρ w u a i))\n    (Finset.range n)",
+   "Swarm.Chosen : {σ k : Nat} → Swarm.Order σ k → Nat → (Nat → Fin σ) → Nat → Nat → Prop := fun {σ k} ρ w u a i =>\n  And (instLENat.le a i)\n    (And (instLTNat.lt i (instHAdd.hAdd a w))\n      (And\n        (∀ (j : Nat),\n          instLENat.le a j →\n            instLTNat.lt j i →\n              instLTFin.lt (EquivLike.toFunLike.coe ρ (Swarm.kmer k u i))\n                (EquivLike.toFunLike.coe ρ (Swarm.kmer k u j)))\n        (∀ (j : Nat),\n          instLENat.le i j →\n            instLTNat.lt j (instHAdd.hAdd a w) →\n              instLEFin.le (EquivLike.toFunLike.coe ρ (Swarm.kmer k u i))\n                (EquivLike.toFunLike.coe ρ (Swarm.kmer k u j)))))",
+   "Swarm.kmer : {σ : Nat} → (k : Nat) → (Nat → Fin σ) → Nat → Fin k → Fin σ := fun {σ} k u i j => u (instHAdd.hAdd i j.val)",
+   "Swarm.ext : {σ : Nat} → [NeZero σ] → {n : Nat} → (Fin n → Fin σ) → Nat → Fin σ := fun {σ} [NeZero σ] {n} s m => if h : instLTNat.lt m n then s ⟨m, h⟩ else 0"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

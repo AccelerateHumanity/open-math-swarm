@@ -375,7 +375,7 @@ lemma sum_fresh_le (k w : ℕ) (u : ℕ → Fin σ) :
 /-- The last `k`-mer is new with probability at most `σ^k/(w+1)`. -/
 lemma E_fresh (k w : ℕ) :
     E (w + k) (fresh (σ := σ) k w) ≤ (σ : ℝ) ^ k / ((w : ℝ) + 1) := by
-  have h1 : ∀ i ∈ range (w + 1), E (w + k) (fresh (σ := σ) k w) ≤ E (w + k) (fresh k i) := by
+  have h1 : ∀ i ∈ range (w + 1), E (w + k) (fresh (σ := σ) k w) ≤ E (w + k) (fresh (σ := σ) k i) := by
     intro i hi
     have hi' : i ≤ w := by simpa [Nat.lt_succ_iff] using hi
     obtain ⟨a, rfl⟩ := Nat.exists_eq_add_of_le' hi'
@@ -423,7 +423,8 @@ end words
 section orders
 
 open Classical in
-lemma card_min_mul {α β : Type*} [Fintype α] [Fintype β] [LinearOrder β]
+lemma card_min_mul {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+    [LinearOrder β]
     (S : Finset α) (x : α) (hx : x ∈ S) :
     ((univ : Finset (α ≃ β)).filter fun ρ => ∀ y ∈ S, ρ x ≤ ρ y).card * S.card
       = Fintype.card (α ≃ β) := by
@@ -482,8 +483,7 @@ lemma game_prob {σ : ℕ} [NeZero σ] (k w : ℕ) (u : ℕ → Fin σ) :
     intro i hi
     have := card_min_mul (β := Fin (σ ^ k)) (kset k w u) (kmer k u i)
       (Finset.mem_image_of_mem _ (Finset.mem_range.2 (by omega)))
-    rw [div_eq_div_iff hN.ne' ht.ne', one_mul]
-    exact_mod_cast this
+    rw [div_eq_div_iff hN.ne' ht.ne', one_mul, ← this, Nat.cast_mul]
   set A := (univ : Finset (Order σ k)).filter
     fun ρ => ∀ y ∈ kset k w u, ρ (kmer k u 0) ≤ ρ y with hA
   set B := (univ : Finset (Order σ k)).filter
@@ -671,7 +671,9 @@ lemma gameInd_dep (ρ : Order σ k) (w : ℕ) : Dep (w + k) (gameInd ρ w) := by
     · rw [a j hj]
     · rw [a j hj.le]
   unfold gameInd
-  simp only [this]
+  by_cases hg : Game ρ w v
+  · rw [ite_eq_left (this.2 hg), ite_eq_left hg]
+  · rw [ite_eq_right (fun h' => hg (this.1 h')), ite_eq_right hg]
 
 lemma expDensity_eq (hk : 0 < k) (ρ : Order σ k) {w : ℕ} (hw : 0 < w) (n m : ℕ)
     (hn : n + 1 = m + w + k) :
@@ -782,7 +784,7 @@ theorem not_thirdRange (σ : ℕ) [NeZero σ] (hσ : 2 ≤ σ) (C : ℝ) (hC : 1
   have hNpos : ∀ k, 1 ≤ σ ^ k := fun k => Nat.one_le_pow _ _ (by omega)
   have hW := (h (fun k => K * σ ^ k + k + K * σ ^ k) (fun k => by
     have := Nat.mul_le_mul hKpos (hNpos k)
-    simp only
+    change 2 ≤ K * σ ^ k + k + K * σ ^ k
     omega)).1 (by
       filter_upwards [eventually_gt_atTop 0] with k hk
       refine (DR_linear hk hKpos).trans ?_
@@ -815,7 +817,6 @@ theorem not_thirdRange (σ : ℕ) [NeZero σ] (hσ : 2 ≤ σ) (C : ℝ) (hC : 1
 
 theorem solution : ¬ Statement := by
   rintro ⟨C, hC, h⟩
-  haveI : NeZero 2 := ⟨by norm_num⟩
   exact not_thirdRange 2 le_rfl C hC (h 2 le_rfl)
 
 end Swarm

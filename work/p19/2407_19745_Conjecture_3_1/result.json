@@ -1,0 +1,18 @@
+{
+ "statement": "Let F_k be the set of permutations in S_n with exactly k fixed points, 0<=k<=n-2. Then Aut(Cay(S_n,F_k)) is isomorphic to [R(S_n) x| Inn(S_n)] x| Z_2 for all n>2, Z_2=<h>, h: g->g^{-1}; edges {g,sg}, s in F_k.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False for every n>=4 at k=n-3 (smallest case n=4, k=1). F_{n-3} is the set of 3-cycles, all even, so edges join permutations of equal sign. For a,b,c,d in A_n the map x->axb on even x, x->cxd on odd x is a graph automorphism, and distinct quadruples give distinct maps because only the identity commutes with A_n for n>=4. Hence |Aut|>=(n!/2)^4>2(n!)^2, while the claimed group has order at most 2(n!)^2. Lean proves this for all n>=4. For n>=5 the exact order is 2(n!)^4, using Huang-Huang's theorem on the complete alternating group graph. Second, connected counterexample (paper proof plus nauty, not in Lean): n=6, k=2, where an outer automorphism of S_6 preserves F_2 (4-cycles and double transpositions) but is not in the claimed group; the order is 2073600 against 1036800. Computation for all 3<=n<=6 finds no other exceptions. Prior art: none found; Zenodo, Palomar, Semantic Scholar, MathSciNet and MathOverflow could not be searched, and some GitHub queries were rate-limited.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2407_19745_Conjecture_3_1_b80205e0",
+ "lean_path": "work/p19/2407_19745_Conjecture_3_1/solution.lean",
+ "writeup_path": "work/p19/2407_19745_Conjecture_3_1/writeup.md",
+ "references": [
+  "arXiv:2407.19745",
+  "arXiv:1605.06664 (Huang, Huang)",
+  "arXiv:1405.6462 (Ku, Lau, Wong)"
+ ],
+ "next_step": "Prove the corrected conjecture: the formula holds for all n>2 and 0<=k<=n-2 except k=n-3 (n>=4) and (n,k)=(6,2)."
+}
