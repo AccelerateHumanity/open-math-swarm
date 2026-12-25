@@ -1,0 +1,1 @@
+for n in 4 5 6 7 8 9 10 11 12 13; do hi=$((n+2)); [ $n -le 11 ] && hi=$((n+4)); [ $n -le 9 ] && hi=$((n+7)); [ $n -ge 13 ] && hi=$((n+1)); nauty-geng -cq -D6 $n $((n-1)):$hi; done | /root/lab/tmp/weg 3.2

@@ -1,0 +1,57 @@
+{
+ "read": "21 catalogue statements read in full (7 papers). 9 papers opened: 2606.18234, 2604.02239, 2609.32450, 2609.09366 (Ch. 2, 6, 7, App. G, K), 2610.19965, 2604.05403, 2606.14310, 2607.07145, 2607.08369. Also checked the open-math-results tracker clone and the atlas-lean PR 25528. Dropped as settled: 2604.02239 conj1/conj2 (all of Conjecture 8.1/8.2 proved in arXiv:2604.05403, Sun-Yao); 2609.32450 Conjecture 5.1 (claimed proved by AI project kolinhuang0427/open-math-results, audited PASS); 2606.18234 s_2(n)=4n+1 (disproved in arXiv:2610.19965 and atlas-lean PR 25528). Dropped as out of reach in a day: the remaining Jacquet-Rallis, q-MZV, AZV, random multiplicative function and Hecke L-moment statements.",
+ "candidates": [
+  {
+   "source_id": "2609.09366",
+   "label": "Conjecture 7.12 (homogeneity principle; catalogue 2609.09366-03, conj:homogeneity)",
+   "title": "Regular Arithmetic Functions, Volume I. Theory, Applications, Examples",
+   "url": "https://arxiv.org/abs/2609.09366",
+   "statement": "Let G(n,k) (1<=k<=n) be a real triangular kernel with G(n,n) != 0. For real beta define a_k by sum_{k=1}^n a_k G(n,k) = n^{-beta} (n>=1), and A(n)=sum_{k<=n} a_k. beta is transparent if A(n) = Xi n^{-beta} + o(n^{-beta}) for some constant Xi. tau(G) = sup{a : every beta<a is transparent}. G is a regular arithmetic function (RAF) if tau(G) is finite and A(n) = O(n^{-tau(G)+eps}) for every beta >= tau(G) and every eps>0; then alpha(G)=tau(G). The transform is G*(z) = lim_n (-z/n) sum_k G(n,k)(k/n)^{-z-1} for Re z<0 (Definition 6.1). Conjecture 7.12 (paper's words): Let G be a RAF with constant transform G*(z)=c != 0 for all z. Consider the homogeneous equation sum_{k=1}^n a_k G(n,k)=0 for n>=2 with a_1=1. If the homogeneous partial sums satisfy A_0(n) ~ C_0 n^{-gamma} for some gamma>0 and C_0 != 0, then alpha(G)=gamma.",
+   "known": "Stated as open in the paper. It holds for the rational kernels of Appendices H and K (gamma=2=alpha). Without the RAF hypothesis it is false (Theorem 6.5). Theorem K.1 proves that K(n,k)=(n^2+k)/(n^2+n) has alpha=2 through the exact identity A(n) = n^{-beta} + AA(n-1)/(n(n+1)), AA = sum of A(j). Prop. K.2 gives the homogeneous solution h_K ~ C_0 n^{-2}.",
+   "why": "Counterexample found and checked numerically. Let G'(n,k)=K(n,k) for k>=2 and G'(n,1) = -sum_{k=2}^n d_k K(n,k), with d_k = k^{-3}-(k-1)^{-3} and G'(1,1)=1. Then the homogeneous partial sums are exactly A_0(n)=n^{-3}, so gamma=3 and C_0=1. Column 1 satisfies |G'(n,1)| <= 1, and changing it shifts the Riemann sum by O(n^{Re z}), so G'*=K*=1. By linearity, A'[r] = A^K[r] - r(1) h_K + r(1) n^{-3}. Hence: for beta<2, A' = n^{-beta}+o(n^{-beta}) (transparent); for beta>=2, A' = O(n^{-2}); for beta>2, n^2 A' -> S_inf(beta) - S_inf(delta_1) > 0, because A^K is monotone in the forcing (all terms positive in (K.1)). So no beta>2 is transparent, G' is a RAF and alpha(G')=2 != 3=gamma. mpmath (60 digits, n<=700) confirms: A_0 n^3 = 1; n^beta A -> 1 at beta=1; n^2 A -> about 0.69 at beta=2.3 and 0.33 at beta=2.8. Same trick works for any gamma>2. Script: work/p09/scratch/c044/raf2.py.",
+   "status_check": "prior.py --arxiv 2609.09366: no tracker entries; the 7 GitHub hits are unrelated OEIS/Hanna issues. Search for repositories naming the paper: nothing. WebSearch (Cloitre regular arithmetic functions, good variation, conjecture counterexample): only the book and its earlier papers (1605.02727, 2407.18859), no disproof. GitHub keyword search, Zenodo and Semantic Scholar could not be reached (rate limit or blocked). Read v2 only; a later version could not be checked.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2609.09366",
+   "label": "Conjecture 2.12 (membership conjecture for functions of good variation; catalogue 2609.09366-01, conj:fgv_membership)",
+   "title": "Regular Arithmetic Functions, Volume I. Theory, Applications, Examples",
+   "url": "https://arxiv.org/abs/2609.09366",
+   "statement": "A recurrence-admissible profile is g:(0,1]->R, finite everywhere, with g(1) != 0. For real beta define a_k by sum_{k=1}^n a_k g(k/n) = n^{-beta} (n>=1), A(n)=sum_{k<=n}a_k. beta is transparent if A(n)=Xi_g(beta) n^{-beta}+o(n^{-beta}). tau(g)=sup{a: every beta<a is transparent}. g is a function of good variation if tau(g) is finite and A(n)=O(n^{-tau(g)+eps}) for all beta>=tau(g), eps>0 (Definition 2.5). Conjecture 2.12: Let g:(0,1]->(0,infinity) be a nonconstant recurrence-admissible profile. Suppose that either (i) g is bounded and Riemann integrable on (0,1], or (ii) g is Riemann integrable on [delta,1] for every delta>0 and is slowly varying at the origin, i.e. u -> g(1/u) is slowly varying at infinity. Then g is a function of good variation: the threshold tau(g) is finite and the partial sums are absorbed above it.",
+   "known": "Proved for affine profiles c1 x + c0 (c0,c1>0) and for gallery entries. Positivity is needed (diagonal profile, Example 2.11). Constant profiles have tau=+infinity and are excluded only by the word 'nonconstant'.",
+   "why": "As written, the statement is false. Take g = 1 on (0,1) and g(1) = d with d>1/2, d != 1. This profile is positive, bounded, Riemann integrable and nonconstant. The equation becomes A(n-1) + d(A(n)-A(n-1)) = n^{-beta}, so A(n) = sum_j rho^{n-j} j^{-beta}/d with rho=(d-1)/d and |rho|<1. Hence n^beta A(n) -> 1 for every real beta, so tau(g)=+infinity and g is not an FGV. This is confirmed numerically (raf.py). The caveat is that the profile is a.e. constant, so the author may say it is outside the intended scope. A repaired statement ('not a.e. constant') stays open. A Mellin-type test with a smooth positive profile whose transform has no zeros (compound-Poisson CDF in u=-log x) still gave a finite threshold between 1 and 2. Affine profiles with a large diagonal jump behave like FGVs. Attack on the repaired version: look for profiles with transform equal to the exponential of an entire function, so it has no zeros.",
+   "status_check": "Same searches as for Conjecture 7.12 in this paper. No disproof found; the book itself calls it open.",
+   "tractability": 8,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2606.18234",
+   "label": "Conjecture 1.2, s_1 part (catalogue 2606.18234-02, Conj1.2)",
+   "title": "On zero-sum problems of new types",
+   "url": "https://arxiv.org/abs/2606.18234",
+   "statement": "For integers n>1, s_1(n) is the least k such that any k integers a_1,...,a_k not divisible by n contain n of them, indexed by I with |I|=n, with sum_{i in I} a_i divisible by n but not divisible by n^2. Conjecture (Sun, Conj. 1.2, first half): s_1(n)=2n+1 for every integer n>2. (The second half, s_2(n)=4n+1, is false.)",
+   "known": "Sun proves s_1(n) >= 2n+1 (n>2) and s_1(n) <= 4n-3 for n>=4 (from Reiher). For primes, s_1(p)=s(p,1) of Gao-Hui-Jiang-Li-Wang, who conjectured 2p+1; Gao et al. proved s(p,1) <= 3p-2. Theorem 1.5/1.6 settle the cases where some class mod n has >= n elements. Li-Ling-Sun-Zhu (arXiv:2610.19965) disproved s_2(n)=4n+1 (s_2(n) >= 6n-5) and proved w_2(n)=4n-3 for n=2^k 3^l p, but did not treat s_1.",
+   "why": "Exhaustive DFS over multisets mod n^2 (s1.cpp; 'good' is monotone, so only bad multisets are expanded) confirms s_1(n)=2n+1 for n=3,4,5,6: the largest bad multiset has size 2n, for example 1^(n-1) 2^(n-1) plus two more elements. The same search confirms Sun's Conj. 1.1(i) for n<=6. Pushing to n=7,8 needs symmetry reduction by units mod n^2. Attack: Theorem 1.5 handles a class of multiplicity >= n. In the remaining case every class has at most n-1 elements, and one can try a Cauchy-Davenport / DeVos-Goddyn-Mohar argument on the n-fold restricted sumset in Z_{n^2}, lifting the EGZ structure. The prime case is the known Gao et al. problem, so this is hard.",
+   "status_check": "prior.py: GitHub found atlas-lean PR 25528 (disproof of the s_2 part only, formalizing 2610.19965). Opened 2610.19965: s_1 is not addressed. WebSearch: no proof of s(p,1)=2p+1. GitHub search was rate-limited for the phrase 's_1(n)=2n+1'.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.09366",
+   "label": "Conjecture G.7 (catalogue 2609.09366-08, conj:G_index_revised)",
+   "title": "Regular Arithmetic Functions, Volume I. Theory, Applications, Examples",
+   "url": "https://arxiv.org/abs/2609.09366",
+   "statement": "Fix real beta. Define a_1=1 and A(n)=sum_{k<=n} a_k (A(0)=0) by 2p a_{2p} + A(p-1) = d_beta(2p), (2p+1) a_{2p+1} + A(p) + (p/2) a_p = d_beta(2p+1), with d_beta(n)=n^{1-beta}-(n-1)^{1-beta}. Let P(z)=z-(1-z/4)2^z and g*(beta)=P(beta)/(beta-1) (the transform of the two-branch profile of Appendix G). Conjecture: (i) for every beta<2, A(n)=n^{-beta}/g*(beta)+o(n^{-beta}); (ii) at beta=2, A(n) = -(1/(2-2 log 2)) n^{-2} log n + O(n^{-2}); (iii) for every beta>2, A(n)=O_beta(n^{-2}).",
+   "known": "eta(g)=2 and tau(g)<=2 are proved. The conjecture is reduced to Green-kernel estimates (Open Problem G.8), and a conditional theorem gives O(n^{-2+eps}). There are numerics to n=4*10^6; the oscillations come from the zeros 2 +- i t_k.",
+   "why": "The recurrence is a 2-adic (binary-splitting) functional equation for F_beta(z). A Mellin-transform / Flajolet-style analysis of the Dirichlet series of a_n could give (i)-(iii) directly. The difficulty is the infinitely many zeros on Re z=2, which need uniform bounds on 1/P along vertical lines. Not tested here.",
+   "status_check": "Same searches as for the other conjectures in this paper; nothing found.",
+   "tractability": 2,
+   "interest": 2,
+   "lean_difficulty": 8
+  }
+ ]
+}

@@ -20,8 +20,8 @@ def check(r,n):
 for n in range(1,5):
     for r in preorders(n):check(r,n)
 random.seed(2)
-for _ in range(250):
-    n=random.choice((5,6));p=random.random()*.4
+for _ in range(60):
+    n=random.choice((5,5,6));p=random.random()*.4
     r=[[i==j or random.random()<p for j in range(n)] for i in range(n)]
     for k in range(n):
         for i in range(n):

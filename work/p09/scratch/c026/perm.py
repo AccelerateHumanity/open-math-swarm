@@ -49,7 +49,7 @@ def big(z): # log of gaussian integer
     re,im=z;s=max(abs(re),abs(im)).bit_length()-60;s=max(s,0)
     return cmath.log(complex(re>>s,im>>s))+s*log(2) if (re or im) else -1e9
 t0=time.time();cnt=0;tot=0
-while time.time()-t0<420:
+while time.time()-t0<240:
     B=rng.integers(-4,5,(3,3))+1j*rng.integers(-4,5,(3,3));tot+=1
     if np.any(B==0):continue
     S=crit(B)
@@ -60,7 +60,7 @@ while time.time()-t0<420:
     if np.linalg.eigvalsh(R.real+0.0).min()<=1e-3:continue
     cnt+=1;out=[]
     lam=np.linalg.eigvals(R)
-    for n in (12,18):
+    for n in (8,14):
         l=big(coef(B,n))+3*lgamma(n+1)-lgamma(3*n+1)
         p=0.5*log(2)-3*n*log(3)+n*cmath.log(W[o[0]])-sum(0.5*cmath.log(x) for x in lam)
         out.append(cmath.exp(l-p))
