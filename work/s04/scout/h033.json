@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.29878",
+   "label": "Conjecture 8.5",
+   "title": "On unitary vertex operator algebras",
+   "url": "https://arxiv.org/abs/2610.29878",
+   "statement": "Let g be a simple Lie algebra and s a non-zero sl2-subalgebra of g. Then W_k(g,s) is unitary for infinitely many k if and only if s is a principal subalgebra. [Definitions: s=span{e,x,f}, [e,f]=x, [x,e]=e, [x,f]=-f; W^k(g,s) is the universal affine W-algebra (quantum Hamiltonian reduction of V^k(g)) for k != -h^vee, W_k(g,s) its unique simple quotient. A conformal vertex algebra V is unitary if there is a conjugate-linear involution phi of V fixing the conformal vector L whose normalized phi-invariant Hermitian form is positive definite.]",
+   "known": "The 'if' part is Theorem 1.2 of the paper; 'only if' is proved when the centralizer of s is non-zero (Theorem 8.1). Open exactly for distinguished non-principal s: types B_n (n>=4), C_n (n>=3), D_n (n>=4), E6, E7, E8, F4, G2. The authors have no information there because the weight-one space is zero.",
+   "why": "I think it is FALSE; this is a heuristic, not a proof. Take s distinguished and k -> -infinity (so c -> +infinity). With hbar=1/k, W^k(g,s) tends to generalized free fields whose two-point functions are given by a form on g^f that depends only on the sl2-spin j and the Killing form. Choose the real structure from a compact form of g containing su(2) in s, twisted by the inner automorphism from s: each multiplicity space is then definite with a sign depending only on j. These signs are the correct ones for all j>=1, because the same universal computation applies to principal sl_n, which is unitary for large c. Only j=0 (currents) has the wrong sign, and j=0 does not occur for distinguished s. So at each conformal weight the form is positive for k << 0. If W^k(g,s) is simple for all real k<-h^vee, the form never degenerates there, and continuity gives unitarity for ALL k<-h^vee. V^k(g) is simple for k+h^vee<0 (Gorelik-Kac), so what remains is simplicity of W^k=H_f(V^k): exactness of H_f on KL_k plus compatibility with duality, for even s. First test: G2 with s=G2(a1) (strong generators of weights 2,2,2,3) or sp_6 with partition (4,2): compute the weight 2, 3, 4 Gram matrices for k<-h^vee. The step most likely to fail is the simplicity or uniformity in the weight.",
+   "status_check": "Two web searches (unitary W-algebras, distinguished/non-principal, large central charge, negative level, G2 subregular): only the source paper and older papers on minimal W-algebras; nothing settles it. Local tracker and recent-arXiv lookup: nothing. GitHub part of prior.py was rate-limited for this item; Zenodo, Palomar and Semantic Scholar are blocked on this machine; arXiv listing pages could not be opened, so a later arXiv version was not checked.",
+   "tractability": 5.5,
+   "interest": 8,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2610.32673",
+   "label": "Open question in the introduction (after Theorem 1.6)",
+   "title": "The Lie algebra structure of HH^1(B) for blocks with a normal defect group",
+   "url": "https://arxiv.org/abs/2610.32673",
+   "statement": "Let k be an algebraically closed field of prime characteristic p. Is the Lie algebra HH^1(kS_n) solvable for every finite symmetric group S_n? [HH^1(A)=Der(A)/IDer(A), derivations of the algebra A modulo inner derivations, with the commutator bracket. Equivalently: is HH^1(B) solvable for every block B of every kS_n?]",
+   "known": "True for blocks with abelian defect groups (Theorem 1.7 of the paper; defect p^2 earlier). The paper reports no computation. My own quick program (centralizer decomposition HH^1(kG)=sum over classes of Hom(C_G(x),k), explicit bracket, Jacobi identity tested on random triples) found it solvable for p=2, n=2,4,5,6,7,8 (derived series dimensions for n=8: 38,30,16,2,0) and p=3, n=3,6,7,8,9 (n=9: 15,12,3,0). These include non-abelian defect. The program has not been independently checked.",
+   "why": "The bracket is completely explicit: a basis is indexed by a partition of n together with a part size m divisible by p (rotation homomorphism), and for p=2 also a repeated part size (sign homomorphism). All computed derived lengths are at most 5. Computation can go further (n=9,10 for p=2, n=10..12 for p=3) in compiled code, and by derived equivalence only finitely many blocks per weight matter, so weight w is covered by small n. For a proof look for a filtration of the class/homomorphism basis (by p-part of cycle lengths or number of moved points, as in the Farahat-Higman ring) on which brackets are triangular; p odd first, where only the rotation homomorphisms occur.",
+   "status_check": "Two web searches: the October 2026 source still lists it as open; arXiv 2503.16697 gives criteria for abelian defect only; a text search of 2611.12844 (blocks of finite simple groups) showed nothing on it for symmetric groups. arXiv 2512.14555 (HH^1 of p-groups, p odd) was seen only as a search extract. Local lookup: nothing. GitHub part of prior.py was rate-limited for this item; Zenodo, Palomar and Semantic Scholar are blocked on this machine; arXiv listing pages could not be opened, so a later arXiv version was not checked.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.26556",
+   "label": "Remark 3.4 (conjecture)",
+   "title": "Commutative Counterexamples to Arveson's Hyperrigidity Conjecture",
+   "url": "https://arxiv.org/abs/2610.26556",
+   "statement": "The problem of finding the least dimension d of a compact convex set K in R^d for which A(K) contradicts Arveson's hyperrigidity conjecture remains open. We conjecture that the least such affine dimension is 4. [A(K) is the operator system of continuous affine functions on K inside C(X), X the closure of the extreme points of K. K contradicts the conjecture if every irreducible representation of C(X) is a boundary representation, that is every point of X is an extreme point of K (X = ext K is closed), but A(K) is not hyperrigid, that is there are a Hilbert space H, a unital *-representation pi: C(X)->B(H) and a unital completely positive map phi: C(X)->B(H) with phi=pi on A(K) and phi != pi.]",
+   "known": "A(K) is hyperrigid for all compact convex K in R^2 (Scherer, arXiv 2411.11709). A counterexample is proved in dimension 129; the authors say that 57 can be reached by changing the parameters, and that AI agents proposed an unverified one in dimension 11. Hence 3 <= d <= 129.",
+   "why": "Two separate targets: (a) hyperrigidity for every compact convex K in R^3 with closed extreme boundary, which would already prove d >= 4; (b) an explicit example in low dimension. Any verified example below 57 is progress. Try (a) by extending the planar proof: localize at a point of ext K and cut with supporting planes, reducing to boundary arcs and faces. For (b), optimize the paper's abstract dilation theorem (Theorem 3.2) using a sphere or curve with prescribed flatness instead of coordinates that are used only once. The authors already spent over 40 hours of agent time on (b), so (a) is less explored.",
+   "status_check": "Web search on hyperrigidity, dimension 3 and 4: the source paper is the latest statement. Scherer's example built from the unit ball of R^4 (Bull. LMS 2025) is, from the extract, a non-commutative operator system and does not answer this. arXiv 2609.38539 (UCP extension in dimension three), whose abstract, introduction and relevant corollaries I read, gives a three-dimensional operator system in a matrix amplification: non-commutative, so it does not settle the statement about A(K). prior.py: no hit on trackers or on the GitHub queries that answered; Zenodo, Palomar and Semantic Scholar are blocked.",
+   "tractability": 2.5,
+   "interest": 7.5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2611.21667",
+   "label": "Conjecture 5.5.4",
+   "title": "Michelson and Logarithmic Operator Contrasts: Spectral Geometry, Tracial Extensions, and Random Products",
+   "url": "https://arxiv.org/abs/2611.21667",
+   "statement": "Let mu be compactly supported in (0,infinity) and not a point mass. Let m be its mean and v = Var(mu)/m^2, let m' and v' be the same quantities for the image mu^{-1} of mu under x -> 1/x. Let A_N = X_N...X_1 be a product of free identically distributed invertible elements of a tracial von Neumann algebra (M,tau) with |X_i|^2 distributed as mu, so |A_N|^2 has distribution mu^{boxtimes N}. For every s>0, with Y_N=|A_N|^2/m^N and Y_N'=|A_N^{-1}|^2/m'^N, ln tau(Y_N^s) = (s-1) ln(v s N) - ln Gamma(s+1) + o(1), and the same for Y_N' with v' in place of v. Consequently, for every p in (0,infinity), C_p(A_N) = N C_2(X) + (1/2 - 1/p) ln N + kappa_p + o(1), where C_p(A) = (1/(2p)) ln( tau(|A|^p) tau(|A^{-1}|^p) ) and kappa_p is the constant obtained by inserting the first formula with s=p/2.",
+   "known": "Proved for integer s (p an even integer) by Lagrange inversion; for other p only bounds up to O(1) for p>=2 and a two-sided bound with a logarithmic gap for p<2. Numerical evidence in Section 5.8.",
+   "why": "Looks provable directly. For 0<s<1 write tau(Y^s) = (sin(pi s)/pi) * integral_0^inf t^{-s-1} (-psi(-t)) dt with psi the moment series, and substitute u=-psi(-t), t = (u/(1-u)) S(-u)^N with S the normalized S-transform. Integration by parts gives tau(Y^s) = (sin(pi s)/(pi s)) * integral_0^1 u^{-s}(1-u)^s S(-u)^{-sN} du. Since S(-u)=1+vu+O(u^2) and S is decreasing, Laplace's method gives (vsN)^{s-1}/Gamma(s+1), exactly the conjecture. For non-integer s>1 take the Hadamard finite part (analytic continuation in s) of the same integral. Numerical check for mu=(delta_0.5+delta_1.5)/2, s=1/2: the integral equals the direct moment at N=1 (0.965926), and its ratio to the conjectured value is 0.930, 0.990, 0.9986 at N=50, 400, 3000. The s>1 case is only a sketch.",
+   "status_check": "Web search for real or fractional moments of free multiplicative convolution powers: found tail results (arXiv 2105.07836) and limit theorems, seen only as extracts, none stating this asymptotic. Local lookup: nothing. GitHub part of prior.py was rate-limited for this item; Zenodo, Palomar and Semantic Scholar are blocked on this machine; arXiv listing pages could not be opened, so a later arXiv version was not checked.",
+   "tractability": 9,
+   "interest": 4.5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "40 abstracts read; the conjecture/question extraction was run on all 40 papers and read; relevant passages of the text opened for 5 (2610.26556, 2610.29878, 2610.32673, 2610.37207, 2611.21667), no paper read in full. Dropped: Conjecture 3.3 of 2610.37207 (nilpotent Kac polynomial), because the paper announces a proof in a forthcoming joint paper with L. Hennecart; Question 8.1 and Conjecture B.5 of 2611.14580 (Goldbach rings), because they are of Goldbach strength; Conjecture 6.8 of 2610.11652, because it is tied to the Stark conjecture. Most of the batch is operator algebras and representation theory whose papers settle their conjecture and leave none open."
+}
