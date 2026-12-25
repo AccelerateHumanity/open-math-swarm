@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "Wikipedia/SzymanskiConjecture.lean",
+   "target": "SzymanskiConjecture.szymanski_conjecture",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Not settled here; the formal statement is faithful (no flaw found), and the sources we could reach show no earlier resolution. Supporting C++ computations found no counterexample. All 175036 affine permutations x->Ax+t of Q_5 (A in GL_5(F_2) up to coordinate permutation, t mod im(A+I); count confirmed independently by Burnside) are routable. So are all antipode∘transposition and antipode∘3-cycle in Q_5 and Q_6, and about 104000 random or adversarial permutations of Q_5. We do not claim these as new partial results: Boppana-Raghavendra (1990) already treat linear-complement permutations, and the public project 1337isnot1337/solved-conjectures claims routing of every permutation differing from the antipode on at most 4 starts, in all dimensions, plus almost-all routing (proofs not checked by us). That project also says the conjecture remains open. Routings were verified in the program but not saved; nothing is in Lean. Not opened: the cited journal papers, Boppana-Raghavendra, Zenodo, Palomar, Semantic Scholar, and GitHub PR Okidoki9903/unsolved-science#1747 (title only).",
+   "references": [
+    "Baudon, Fertin, Havel, Discrete Appl. Math. 113 (2001) 43-58 (not opened)",
+    "Lubiw, Inform. Process. Lett. 35 (1990) 57-61 (not opened)",
+    "https://en.wikipedia.org/wiki/Szymanski%27s_conjecture (search extract)",
+    "Boppana, Raghavendra, Optimal self-routing of linear-complement permutations in hypercubes, DMCC5 (1990) (search extract only)",
+    "https://github.com/1337isnot1337/solved-conjectures/issues/1479 (repository files under results/szymanski-almost-all read in part)"
+   ],
+   "next_step": "Full n=5 needs a structural reduction; a counterexample search should use exact infeasibility (SAT/LP) on permutations the router cannot solve, none of which were found.",
+   "writeup_path": "/home/user/open-math-swarm/work/q03/triage/Wikipedia/SzymanskiConjecture.md"
+  }
+ ]
+}
