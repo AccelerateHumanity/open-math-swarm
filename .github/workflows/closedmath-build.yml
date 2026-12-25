@@ -1,0 +1,49 @@
+name: closedmath-build
+# Builds proofs in the layout of https://github.com/Javiops/open-lemma with that repository's own rules and checker.
+on:
+  push:
+    branches: ['cm/**']
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      mods: ${{ steps.l.outputs.mods }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - id: l
+        run: echo "mods=$(ls lean/Problems | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  build:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        m: ${{ fromJson(needs.list.outputs.mods) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: ours, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {repository: Javiops/open-lemma, path: cm, fetch-depth: 0, persist-credentials: false}
+      - name: Rules
+        working-directory: cm
+        run: |
+          B=$(git rev-parse HEAD)
+          cp -r "../ours/lean/Problems/${{ matrix.m }}" lean/Problems/
+          git add -A && git -c user.name=ci -c user.email=ci@example.invalid commit -qm x
+          IS_FORK=true python3 scripts/ci_guard.py "$B"
+      - name: Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: cm/lean
+        run: lake exe cache get
+      - working-directory: cm/lean
+        run: |
+          lake build check
+          lake build "Problems.${{ matrix.m }}.Solution"
+          lake exe check "Problems.${{ matrix.m }}"
+          lake env leanchecker "Problems.${{ matrix.m }}.Solution"
