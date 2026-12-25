@@ -505,7 +505,10 @@ theorem rv_apply (k : Fin 240) (c : Fin 8) : rv k c = v k c := by simp [rv]
 
 theorem single_eq (i : Fin 8) : Finsupp.single i (1 : ℝ) = rv (ι i) := by
   ext c
-  rw [rv_apply, v_ι, Finsupp.single_apply]; split <;> simp
+  rw [rv_apply, v_ι]
+  by_cases h : c = i
+  · subst h; simp
+  · simp [h, Finsupp.single_apply, Ne.symm h]
 
 theorem ρ_rv (w : W8) (k : Fin 240) : ρ w (rv k) = rv (φ w k) := by
   ext c
