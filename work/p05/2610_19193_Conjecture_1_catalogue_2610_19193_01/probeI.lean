@@ -148,5 +148,30 @@ theorem blaZ (n a b c d e f : ℤ) (hn : 10 ^ 6 ≤ n) (ha : 0 < a) (hab : a < b
       ((N - b) - 3 / 5 * N) * ((e - d) - 5 / 21 * N) * M +
       ((b - a) - (s - 1) / 15 * N) * ((f - d) - (5 + 5 * s) / 42 * N) * M +
       ((c - b) - (1 + s) / 15 * N) * ((f - e) - (5 * s - 5) / 42 * N) * M = 0 := by ring
+  obtain ⟨x0, y0⟩ := v0 (by linarith)
+  obtain ⟨x1, y1⟩ := v1 (by linarith)
+  obtain ⟨x2, y2⟩ := v2 (by linarith)
+  obtain ⟨x4, y4⟩ := v4 (by linarith)
+  have da := dev_small hnR (by linarith : (1:ℝ) / 7 ≤ (7 + s) / 14) rfl x1
+  have df := dev_small hnR (by linarith : (1:ℝ) / 7 ≤ (7 - s) / 15) rfl y1
+  have dc := dev_small hnR (by linarith : (1:ℝ) / 7 ≤ (7 - s) / 14) rfl x2
+  have dd := dev_small hnR (by linarith : (1:ℝ) / 7 ≤ (8 + s) / 15) rfl y0
+  have db := dev_small hnR (by norm_num : (1:ℝ) / 7 ≤ 5 / 21) rfl x4
+  have de := dev_small hnR (by norm_num : (1:ℝ) / 7 ≤ 3 / 5) rfl y4
+  rw [abs_lt] at da df dc dd db de
+  have r1 : 5 * b - 2 * n = 0 := int_zero _ (by
+    push_cast; rw [← hN, abs_lt]; constructor <;> linarith [db.1, db.2])
+  have r2 : 21 * (e - d) - 5 * n = 0 := int_zero _ (by
+    push_cast; rw [← hN, abs_lt]; constructor <;> linarith [de.1, de.2])
+  have r3 : 21 * d - 15 * a - n = 0 := int_zero _ (by
+    push_cast; rw [← hN, abs_lt]; constructor <;> linarith [da.1, da.2, dd.1, dd.2])
+  have r4 : 14 * f + 15 * a - 14 * n = 0 := int_zero _ (by
+    push_cast; rw [← hN, abs_lt]; constructor <;> linarith [da.1, da.2, df.1, df.2])
+  -- the lattice of integer points
+  obtain ⟨q, hq⟩ : ∃ q, n = 105 * q := ⟨n / 105, by omega⟩
+  obtain ⟨t, ht⟩ : ∃ t, a = 14 * t := ⟨a / 14, by omega⟩
+  have hb : b = 42 * q := by omega
+  have hd2 : d = 10 * t + 5 * q := by omega
+  have hf : f = 105 * q - 15 * t := by omega
   sorry
 end Swarm

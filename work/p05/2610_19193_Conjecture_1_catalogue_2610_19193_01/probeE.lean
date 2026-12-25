@@ -1029,13 +1029,32 @@ theorem int_zero (z : ℤ) (h : |(z : ℝ)| < 1) : z = 0 := by
   have : |z| < 1 := by exact_mod_cast h
   exact Int.abs_lt_one_iff.1 this
 
-set_option maxHeartbeats 1000000 in
+/-- the integer points on the rational plane through the exact solution -/
+theorem lattice {n a b d e f A5 A1 : ℤ} (hn : 0 < n) (r1 : 5 * b - 2 * n = 0)
+    (r2 : 21 * (e - d) - 5 * n = 0) (r3 : 21 * d - 15 * a - n = 0)
+    (r4 : 14 * f + 15 * a - 14 * n = 0) (h5 : A5 = (b - a) * (f - d)) (h1 : A1 = a * f)
+    (n1 : A5 ≤ A1 + 279) (n2 : A1 ≤ A5 + 279) : False := by
+  obtain ⟨q, hq⟩ : ∃ q, n = 105 * q := ⟨3 * b - 5 * (e - d), by linarith⟩
+  obtain ⟨t, ht⟩ : ∃ t, a = 14 * t := ⟨105 * q - f - a, by linarith⟩
+  have hb : b = 42 * q := by linarith
+  have hd2 : d = 10 * t + 5 * q := by linarith
+  have hf : f = 105 * q - 15 * t := by linarith
+  have hq0 : 0 < q := by linarith
+  have E : A5 - A1 = 280 * (15 * q ^ 2 - 14 * q * t + 2 * t ^ 2) := by
+    rw [h5, h1, hb, hd2, hf, ht]; ring
+  have E0 : 15 * q ^ 2 - 14 * q * t + 2 * t ^ 2 = 0 := by
+    generalize 15 * q ^ 2 - 14 * q * t + 2 * t ^ 2 = z at E ⊢
+    omega
+  exact sq19 (2 * t - 7 * q) q hq0 (by linear_combination 2 * E0)
+
+set_option maxHeartbeats 400000 in
 theorem blaZ (n a b c d e f : ℤ) (hn : 10 ^ 6 ≤ n) (ha : 0 < a) (hab : a < b) (hbc : b < c)
     (hcn : c < n) (hd : 0 < d) (hde : d < e) (hef : e < f) (hfn : f < n) (A : Fin 7 → ℤ)
     (hA0 : A 0 = (n - a) * d) (hA1 : A 1 = a * f) (hA2 : A 2 = c * (n - f))
     (hA3 : A 3 = (n - c) * (n - e)) (hA4 : A 4 = (n - b) * (e - d))
     (hA5 : A 5 = (b - a) * (f - d)) (hA6 : A 6 = (c - b) * (f - e))
     (hnear : ∀ i j, A i ≤ A j + 279) : False := by
+  have hn0 : 0 < n := by linarith
   obtain ⟨s, hs0, hs⟩ : ∃ s : ℝ, 0 ≤ s ∧ s ^ 2 = 19 := ⟨√19, Real.sqrt_nonneg _, Real.sq_sqrt (by norm_num)⟩
   have s1 : 4.35 < s := by nlinarith
   have s2 : s < 4.36 := by nlinarith
@@ -1126,20 +1145,7 @@ theorem blaZ (n a b c d e f : ℤ) (hn : 10 ^ 6 ≤ n) (ha : 0 < a) (hab : a < b
     push_cast; rw [← hN, abs_lt]; constructor <;> linarith [da.1, da.2, dd.1, dd.2])
   have r4 : 14 * f + 15 * a - 14 * n = 0 := int_zero _ (by
     push_cast; rw [← hN, abs_lt]; constructor <;> linarith [da.1, da.2, df.1, df.2])
-  -- the lattice of integer points
-  obtain ⟨q, hq⟩ : ∃ q, n = 105 * q := ⟨n / 105, by omega⟩
-  obtain ⟨t, ht⟩ : ∃ t, a = 14 * t := ⟨a / 14, by omega⟩
-  have hb : b = 42 * q := by omega
-  have hd2 : d = 10 * t + 5 * q := by omega
-  have hf : f = 105 * q - 15 * t := by omega
-  have E : A 5 - A 1 = 280 * (15 * q ^ 2 - 14 * q * t + 2 * t ^ 2) := by
-    have h1 : A 1 = a * f := by exact_mod_cast hA1'
-    rw [hA5, h1, hb, hd2, hf, ht]; ring
-  have E0 : 15 * q ^ 2 - 14 * q * t + 2 * t ^ 2 = 0 := by
-    have h1 := hnear 5 1
-    have h2 := hnear 1 5
-    omega
-  exact sq19 (2 * t - 7 * q) q (by omega) (by linear_combination 2 * E0)
+  exact lattice hn0 r1 r2 r3 r4 hA5 (by exact_mod_cast hA1') (hnear 5 1) (hnear 1 5)
 
 theorem bla_false {n : ℕ} (hn : 10 ^ 6 ≤ n) {R : Fin 7 → Rect} (hN : Nice R) {V : ℕ → ℝ}
     (V0 : V 0 = 0) (V1 : V 1 = n) {P : List SR} (hP : PV R V P) (fx fy sw : Bool)

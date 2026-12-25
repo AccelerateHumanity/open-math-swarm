@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2604.02964, Conjecture 7.7: for u,v independent uniform, as n->infinity, (a) in B_n (Boolean) E[FS(u,v)] = n+3+o(1); (b) in CoGr_n E[FS(u,v)] = n+sqrt(n/pi)+O(1); (c) in Av_n(321) E[FS(u,v)] = n+c sqrt(n)+O(1) for some c in [0.92,0.94]. FS(u,v) = max_{1<=i<=1+max(FS(u),FS(v))}(Lambda_i(u)+Lambda_i(v)+i-1). The Lean Statement is part (a) alone.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Part (a) is false, so the conjecture as a conjunction is false: liminf(E[FS]-n) <= 5/2 for Boolean permutations. B_{n+1} is the disjoint union of B_n, s_n B_n and {c s_n : c in B_n, c(n)!=n}, which gives a two-state recursion for the non-record indicators. FS(u,v) <= n+W_n, with W the walk of increments chi_j(u)+chi_j(v)-1 reflected at 0. An explicit nonnegative test function G(p,q,r), quadratic in r with coefficients in Q(sqrt5), satisfies (sum of G over successors) <= phi^4 G - W_n + 5/2 for each pair. Since |B_n|^2 is at least a constant times phi^{4n}, E[FS]-n >= 5/2+delta for all large n would make sum(G)/phi^{4n} negative, a contradiction. This is checked in Lean, with FS(u,v) defined by the Hardt-Wallach formula (1.2) and not by structure constants. Numerically (not proved) E[FS]-n tends to about 1.68225. Part (b) is true: a paper proof, not formalized, reduces it to the maximum of a simple random walk of 2n steps, with O(1) errors. Part (c) is not settled. GitHub issue search was rate-limited and Zenodo, Palomar and Semantic Scholar were unreachable, so prior art there was not searched.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0",
+ "lean_mode": "disproof",
+ "lean_path": "work/p05/2604_02964_Conjecture_7_7_record_dense_regime_catalogue_2604_02964_01/solution.lean",
+ "writeup_path": "work/p05/2604_02964_Conjecture_7_7_record_dense_regime_catalogue_2604_02964_01/writeup.md",
+ "references": [
+  "arXiv:2604.02964",
+  "arXiv:2412.06976",
+  "https://github.com/rhodges-math/schubert-forward-stability"
+ ],
+ "next_step": "Part (c): try a determinant formula for the count of pairs with bounded maximum, as a four-path nonintersecting system, to get c = 3 sqrt(2 pi)/8 and test the O(1) error. Repeat the GitHub issue search when the rate limit clears."
+}

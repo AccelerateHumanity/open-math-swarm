@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2604.02964, Conjecture 7.7(a)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0 (28s)\nwarning: Swarm/Cown_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0:irArts\nwarning: Swarm/Cown_arXiv_2604_02964_Conjecture_7_7_a_ddeaeea0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Filter.Tendsto (fun n => instHSub.hSub (Swarm.meanFS n) (instHAdd.hAdd n.cast 3)) Filter.atTop (nhds 0)\",\"Swarm.meanFS : Nat → Real := fun n =>\\n  instHDiv.hDiv (finsum fun p => finsum fun h => (Swarm.FS p.fst p.snd).cast)\\n    (Set.instSProd.sprod (Swarm.boolean n) (Swarm.boolean n)).ncard.cast\",\"Swarm.boolean : Nat → Set (Equiv.Perm Nat) := fun n =>\\n  {\\n    Mem := fun w =>\\n      And (Set.instMembership.mem (Swarm.symm n) w)\\n        (Exists fun l =>\\n          And l.Nodup\\n            (And\\n              (∀ (i : Nat), List.instMembership.mem l i → And (instLENat.le 1 i) (instLENat.le (instHAdd.hAdd i 1) n))\\n              (Eq (List.map Swarm.simple l).prod w))) }\",\"Swarm.symm : Nat → Set (Equiv.Perm Nat) := fun n => { Mem := fun w => ∀ (k : Nat), Or (instLTNat.lt k 1) (instLTNat.lt n k) → Eq (EquivLike.toFunLike.coe w k) k }\",\"Swarm.simple : Nat → Equiv.Perm Nat := fun i => Equiv.swap i (instHAdd.hAdd i 1)\",\"Swarm.FS : Equiv.Perm Nat → Equiv.Perm Nat → Nat := fun u v =>\\n  (Finset.Icc 1 (instHAdd.hAdd 1 (Nat.instMax.max (Swarm.FS₁ u) (Swarm.FS₁ v)))).sup fun i =>\\n    instHSub.hSub (instHAdd.hAdd (instHAdd.hAdd (Swarm.Lam i u) (Swarm.Lam i v)) i) 1\",\"Swarm.FS₁ : Equiv.Perm Nat → Nat := fun w => Nat.instInfSet.sInf { Mem := fun n => And (instLENat.le 1 n) (Set.instMembership.mem (Swarm.symm n) w) }\",\"Swarm.Lam : Nat → Equiv.Perm Nat → Nat := fun i w =>\\n  {\\n      Mem := fun j =>\\n        And (instLENat.le i j)\\n          (Exists fun j' =>\\n            And (instLENat.le 1 j')\\n              (And (instLTNat.lt j' j) (GT.gt (EquivLike.toFunLike.coe w j') (EquivLike.toFunLike.coe w j)))) }.ncard\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Filter.Tendsto (fun n => instHSub.hSub (Swarm.meanFS n) (instHAdd.hAdd n.cast 3)) Filter.atTop (nhds 0)",
+   "Swarm.meanFS : Nat → Real := fun n =>\n  instHDiv.hDiv (finsum fun p => finsum fun h => (Swarm.FS p.fst p.snd).cast)\n    (Set.instSProd.sprod (Swarm.boolean n) (Swarm.boolean n)).ncard.cast",
+   "Swarm.boolean : Nat → Set (Equiv.Perm Nat) := fun n =>\n  {\n    Mem := fun w =>\n      And (Set.instMembership.mem (Swarm.symm n) w)\n        (Exists fun l =>\n          And l.Nodup\n            (And\n              (∀ (i : Nat), List.instMembership.mem l i → And (instLENat.le 1 i) (instLENat.le (instHAdd.hAdd i 1) n))\n              (Eq (List.map Swarm.simple l).prod w))) }",
+   "Swarm.symm : Nat → Set (Equiv.Perm Nat) := fun n => { Mem := fun w => ∀ (k : Nat), Or (instLTNat.lt k 1) (instLTNat.lt n k) → Eq (EquivLike.toFunLike.coe w k) k }",
+   "Swarm.simple : Nat → Equiv.Perm Nat := fun i => Equiv.swap i (instHAdd.hAdd i 1)",
+   "Swarm.FS : Equiv.Perm Nat → Equiv.Perm Nat → Nat := fun u v =>\n  (Finset.Icc 1 (instHAdd.hAdd 1 (Nat.instMax.max (Swarm.FS₁ u) (Swarm.FS₁ v)))).sup fun i =>\n    instHSub.hSub (instHAdd.hAdd (instHAdd.hAdd (Swarm.Lam i u) (Swarm.Lam i v)) i) 1",
+   "Swarm.FS₁ : Equiv.Perm Nat → Nat := fun w => Nat.instInfSet.sInf { Mem := fun n => And (instLENat.le 1 n) (Set.instMembership.mem (Swarm.symm n) w) }",
+   "Swarm.Lam : Nat → Equiv.Perm Nat → Nat := fun i w =>\n  {\n      Mem := fun j =>\n        And (instLENat.le i j)\n          (Exists fun j' =>\n            And (instLENat.le 1 j')\n              (And (instLTNat.lt j' j) (GT.gt (EquivLike.toFunLike.coe w j') (EquivLike.toFunLike.coe w j)))) }.ncard",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

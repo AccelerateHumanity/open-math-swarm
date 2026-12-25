@@ -2,7 +2,6 @@ import Mathlib
 
 namespace Swarm
 
-open Classical in
 /-- A rotation system `π` of a graph `G`: for every vertex `v` a cyclic permutation of the edges
 incident with `v`. An edge incident with `v` is represented by the dart (oriented edge) leaving `v`
 along it, so `π` is a permutation of the darts whose cycles are exactly the sets of all darts
@@ -169,7 +168,7 @@ lemma rot_surjective : Function.Surjective rot := by
     obtain ⟨t, ht⟩ := this (by
       intro u hu
       rw [hfu u hu]
-      refine ⟨fun h => dart_ne (π (dt v u hu)) (h.trans (show v = (π (dt v u hu)).fst from (tail _).symm)), fun h => ?_⟩
+      refine ⟨fun h => dart_ne (π (dt v u hu)) (h.trans (tail (dt v u hu)).symm), fun h => ?_⟩
       exact nofix (dt v u hu) (SimpleGraph.Dart.ext _ _ (Prod.ext (tail _) h))) (by
       intro u u' hu hu' h
       rw [hfu u hu, hfu u' hu'] at h
@@ -316,6 +315,7 @@ lemma go_false (r l a b x) : ∀ n y, go r l a b x n y = some false →
     intro y h
     rw [go] at h
     split_ifs at h with h1 h2
+    · simp at h
     · refine ⟨1, one_pos, h2, fun k hk => ?_⟩
       obtain rfl : k = 0 := by omega
       exact h1
@@ -536,8 +536,9 @@ lemma K_edges : K.edgeSet.ncard = 6 := by
 
 lemma K_cubic (v : Fin 4) : (K.neighborSet v).ncard = 3 := by
   have : K.neighborSet v = ((Finset.univ.filter fun u => v ≠ u : Finset (Fin 4)) : Set (Fin 4)) := by
-    ext u; simp
+    ext u; simp [eq_comm]
   rw [this, Set.ncard_coe_finset]
+  clear this
   revert v; decide
 
 lemma K_bridgeless : ∀ e ∈ K.edgeSet, ¬ K.IsBridge e := by
@@ -552,7 +553,7 @@ lemma K_bridgeless : ∀ e ∈ K.edgeSet, ¬ K.IsBridge e := by
   have h1 : (K \ SimpleGraph.fromEdgeSet {s(a, b)}).Adj a c := by
     simp [hca, hcb, hca.symm, hab]
   have h2 : (K \ SimpleGraph.fromEdgeSet {s(a, b)}).Adj c b := by
-    simp [hca, hcb, hab]
+    simp [hca, hcb]
   exact h1.reachable.trans h2.reachable
 
 /-- Conjecture 1 is false: it fails for `K₄`, where the expected number of bad singular edges is
