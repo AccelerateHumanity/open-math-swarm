@@ -1,0 +1,44 @@
+{
+ "candidates": [
+  {
+   "source_id": "2312.17438",
+   "label": "Open problem 4 in Section 2.4 (the remaining case of Open Problem 25 / Proposition 27)",
+   "title": "On Wigdersons' approach to the uncertainty principle",
+   "url": "https://arxiv.org/abs/2312.17438",
+   "statement": "For f on R^n put V(f) = int_{R^n} |x|^2 |f(x)|^2 dx (|x| Euclidean). Open Problem 25: Let n >= 2 and q in [1, infinity). Do there exist constants beta_{n,q} > 0 and C_{n,q} > 0 (depending only on n and q) such that ||f||_1/||f||_q <= C_{n,q} (V(f)/||f||_q^2)^{beta_{n,q}} for all f in L^1(R^n) cap L^infinity(R^n) \\ {0}? The paper answers no except in one range; its open problem 4 reads: 'In Proposition 27 we were unable to determine whether (52) holds for n > 2 and 2n/(n+2) < q <= 2. This case remains an open problem.' ((52) is the displayed inequality.)",
+   "known": "Proposition 27 of the paper: no such constants if n = 2, or if n > 2 and q is not in (2n/(n+2), 2]. For n = 1 the inequality is true for q in (1, infinity) (Wigderson-Wigderson).",
+   "why": "The scout found what looks like a complete short disproof (hand-checked, not independently reviewed). Take f_R(x) = (1+|x|)^{-n} for |x| < R and 0 otherwise. For n > 2, V(f_R) <= c int_0^infinity r^{n+1}(1+r)^{-2n} dr < infinity uniformly in R, because the integrand decays like r^{1-n}. ||f_R||_q >= ||f_1||_q > 0 for R >= 1, so the right side is bounded for every beta and C, and ||f_R||_q is bounded above since q > 2n/(n+2) > 1. But ||f_R||_1 grows like log R. So the left side is unbounded and the answer is no for all n > 2, q > 1. A Lean proof needs only radial integrals or crude dyadic-shell bounds.",
+   "status_check": "prior.py: no tracker mentions the paper. Web searches (title, exponent, authors, counterexample) found the paper, its journal version (J. Math. Pures Appl. 198 (2025) 103689, not opened), Tang 2312.15544 and 2504.04345 (extracts only, not opened); no answer to this case was seen. Read: arXiv v2. The journal version may have closed the gap: check it first. GitHub issue search (direct and through prior.py) was rate-limited on every try, so other repositories were NOT searched; Zenodo, Palomar and citation lists are blocked on this machine and were not searched.",
+   "tractability": 9.5,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2311.13071",
+   "label": "Conjecture 4.2",
+   "title": "Tail Asymptotics of the Signature of various stochastic processes and its connection to the Quadratic Variation",
+   "url": "https://arxiv.org/abs/2311.13071",
+   "statement": "For a path X in R^d with Stratonovich signature terms X^n_{s,t} in (R^d)^{tensor n} and an admissible sequence of tensor norms ||.||_n (submultiplicative for tensor products, invariant under permuting factors; e.g. projective norms, or the l2 norm of the coordinates), put L^X_{s,t} = limsup_n ||(n/2)! X^n_{s,t}||_n^{2/n}. Conjecture 4.2: Let (B_t) be a d-dimensional Brownian motion and V an invertible d x d matrix. Then for X = VB we have L^{X,Strat}_{s,t} = |det V| kappa_d (t-s), where kappa_d only depends on the dimension d and choice of tensor norms.",
+   "known": "V = identity: Boedihardjo-Geng, L = kappa_d (t-s) almost surely, with kappa_d <= d^2 and, for projective norms built on l^p, p in [1,2], kappa_d >= (d-1)/2. The authors' support is simulation for d = 2.",
+   "why": "It appears false in every dimension d >= 2 (scout's argument, not independently reviewed). d >= 3: take V = cI. Then X^n = c^n B^n, so L scales by c^2, while |det V| = |c|^d; contradiction whenever 0 < kappa_d < infinity. d = 2: take V = diag(K,1/K), det V = 1, and develop into 2x2 matrices by e1 -> diag(1,-1), e2 -> [[0,1],[1,0]], a map of norm 1 from l2. Expanding the development in the signature gives L >= its Lyapunov exponent, which the angle diffusion gives explicitly as (int sqrt(q))/(int 1/sqrt(q)) over [0,2 pi], q(a) = K^2 sin^2 a + K^{-2} cos^2 a. This is 1 for K = 1, 2.55 for K = 3 (simulation: 2.48 +- 0.05), 16.7 for K = 10, exceeding kappa_2 <= 4, and it grows like K^2/log K. Natural follow-up: find the right replacement for |det V|.",
+   "status_check": "prior.py lists one hit, lefttosolve2/open-math-agents pull request 205604 ('proof, outcome misstated'); its Lean file was read and proves only identities for scaled Hermite polynomials, not this conjecture. Web searches (determinant, correlated Brownian motion, Lyapunov, author name) found no later treatment. GitHub issue search (direct and through prior.py) was rate-limited on every try, so other repositories were NOT searched; Zenodo, Palomar and citation lists are blocked on this machine and were not searched.",
+   "tractability": 9,
+   "interest": 3.5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2310.07564",
+   "label": "Conjecture 2.9",
+   "title": "G Method in Action: Pivot+ Algorithm for Self-avoiding Walk",
+   "url": "https://arxiv.org/abs/2310.07564",
+   "statement": "Omega_N is the set of N-step self-avoiding walks on Z^d from 0 (N >= 2), pi the uniform distribution on it, O_d the group of signed permutation matrices. Pivot chain: from omega choose k uniformly in {0,...,N-1} and T uniformly in O_d, apply T to the part of omega after omega_k with omega_k as origin; move there if the result is self-avoiding, otherwise stay. q_n is its law at time n from a fixed omega. Pivot+ chain: at step 1 jump to a uniformly chosen one of the 2d straight walks; at every later step do the same move with k uniform in {1,...,N-1}. p_n is its law at time n from the same omega. Conjecture 2.9: 'The pivot+ algorithm/chain is faster than the pivot algorithm/chain, i.e., ||p_n - pi||_1 <= ||q_n - pi||_1, for all n >= n_0, where n_0 >= 1 (does n_0 depend on N? can we replace \"for all n >= n_0, where n_0 >= 1\" with \"for all n >= 2\"?).' Here ||.||_1 is the l1 norm.",
+   "known": "The paper proves only convergence of both chains to pi. Scout's floating-point computation with full transition matrices, all starting walks, n <= 80, for d = 2, N = 2..6 and d = 3, N = 2..4: the inequality holds for every start from some n on (last failures: n = 4, 4, 9, 9 for d = 2, N = 3, 4, 5, 6; n = 7 and 15 for d = 3, N = 3, 4), but it fails at n = 2 for N >= 3. For d = 2, N = 4 it fails at n = 2 and n = 3 for every starting walk (n = 3: 1.1067 against at most 1.0770).",
+   "why": "The 'for all n >= 2' question already has the answer no by a 100-state example that can be done in exact rationals. For the main statement: averaging over O_d commutes with the chain, contracts l1, and turns the pivot matrix into (I+(N-1)P+)/N, where P+ is the pivot+ matrix. All matrices are symmetric and positive semidefinite, so an eigenvalue mu < 1 of P+ becomes (1+(N-1)mu)/N > mu. That should prove the conjecture when omega is straight. Remaining gap: a start omega at which the slow symmetric eigenvectors vanish; either bound the return probabilities there or search for a counterexample. n_0 grows with N in the data. An honest Lean target is the finite refutation of the n >= 2 version plus the straight-start theorem.",
+   "status_check": "prior.py lists one hit, lefttosolve2/open-math-agents pull request 126308 ('proof, outcome misstated'); its Lean file was read and proves only the counting Theorems 2.6 and 2.7, not this conjecture. Web search with title, author and conjecture wording found nothing later. Read: arXiv v3. GitHub issue search (direct and through prior.py) was rate-limited on every try, so other repositories were NOT searched; Zenodo, Palomar and citation lists are blocked on this machine and were not searched.",
+   "tractability": 6.5,
+   "interest": 3,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 18 abstracts read. Text of 17 papers fetched and searched for conjectures, questions and problems; the relevant statements were read in 10 of them (none read in full). 2310.11455 was downloaded but not examined. The batch is almost entirely probability and functional analysis. Dropped as settled: 2310.18957 Conjecture 3.1 (proved by Ozawa, arXiv 2507.04899, proof read) and Conjecture 4.10 (follows from Theorem 1.1 of Tselishchev, arXiv 2508.02802, which claims the stronger rescaling conjecture; introduction read, proof not checked). The remaining papers have vague, heavy or famous problems. Not searched: GitHub issues (rate-limited throughout), Zenodo, Palomar registry, Semantic Scholar (blocked). The disproof sketches are the scout's own and still need independent review."
+}

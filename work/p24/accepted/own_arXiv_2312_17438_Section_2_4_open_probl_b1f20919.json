@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2312_17438_Section_2_4_open_probl_b1f20919",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2312.17438, Section 2.4 open problem 4 (remaining case of Open Problem 25)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2312_17438_Section_2_4_open_probl_b1f20919 (6.1s)\nwarning: Swarm/Cown_arXiv_2312_17438_Section_2_4_open_probl_b1f20919.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2312_17438_Section_2_4_open_probl_b1f20919:irArts\nwarning: Swarm/Cown_arXiv_2312_17438_Section_2_4_open_probl_b1f20919.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLTNat.lt 2 n →\\n    ∀ (q : Real),\\n      Real.instLT.lt (instHDiv.hDiv (instHMul.hMul 2 n.cast) (instHAdd.hAdd n.cast 2)) q →\\n        Real.instLE.le q 2 →\\n          Not\\n            (Exists fun β =>\\n              Exists fun C =>\\n                And (Real.instLT.lt 0 β)\\n                  (And (Real.instLT.lt 0 C)\\n                    (∀ (f : EuclideanSpace Real (Fin n) → Complex),\\n                      MeasureTheory.MemLp f 1 measureSpaceOfInnerProductSpace.volume →\\n                        MeasureTheory.MemLp f ENNReal.instTop.top measureSpaceOfInnerProductSpace.volume →\\n                          Not ((MeasureTheory.ae measureSpaceOfInnerProductSpace.volume).EventuallyEq f 0) →\\n                            Swarm.Ineq52 q β C f)))\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.variance._proof_1 : ∀ {n : Nat}, Module.Finite Real (WithLp 2 (Fin n → Real)) := (no value)\",\"Swarm.variance._proof_2 : ∀ {n : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)\",\"Swarm.Statement._proof_2 : ∀ (n : Nat),\\n  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure (EuclideanSpace Real (Fin n))) (EuclideanSpace Real (Fin n)) := (no value)\",\"Swarm.Ineq52 : {n : Nat} → Real → Real → Real → (EuclideanSpace Real (Fin n) → Complex) → Prop := fun {n} q β C f =>\\n  ENNReal.instLE.le\\n    (instHDiv.hDiv (MeasureTheory.eLpNorm f 1 measureSpaceOfInnerProductSpace.volume)\\n      (MeasureTheory.eLpNorm f (ENNReal.ofReal q) measureSpaceOfInnerProductSpace.volume))\\n    (instHMul.hMul (ENNReal.ofReal C)\\n      (instHPow.hPow\\n        (instHDiv.hDiv (Swarm.variance f)\\n          (instHPow.hPow (MeasureTheory.eLpNorm f (ENNReal.ofReal q) measureSpaceOfInnerProductSpace.volume) 2))\\n        β))\",\"Swarm.variance : {n : Nat} → (EuclideanSpace Real (Fin n) → Complex) → ENNReal := fun {n} f =>\\n  MeasureTheory.lintegral measureSpaceOfInnerProductSpace.volume fun x =>\\n    instHMul.hMul (instHPow.hPow (SeminormedAddGroup.toESeminormedAddMonoid.eNorm x) 2)\\n      (instHPow.hPow (SeminormedAddGroup.toESeminormedAddMonoid.eNorm (f x)) 2)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLTNat.lt 2 n →\n    ∀ (q : Real),\n      Real.instLT.lt (instHDiv.hDiv (instHMul.hMul 2 n.cast) (instHAdd.hAdd n.cast 2)) q →\n        Real.instLE.le q 2 →\n          Not\n            (Exists fun β =>\n              Exists fun C =>\n                And (Real.instLT.lt 0 β)\n                  (And (Real.instLT.lt 0 C)\n                    (∀ (f : EuclideanSpace Real (Fin n) → Complex),\n                      MeasureTheory.MemLp f 1 measureSpaceOfInnerProductSpace.volume →\n                        MeasureTheory.MemLp f ENNReal.instTop.top measureSpaceOfInnerProductSpace.volume →\n                          Not ((MeasureTheory.ae measureSpaceOfInnerProductSpace.volume).EventuallyEq f 0) →\n                            Swarm.Ineq52 q β C f)))",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.variance._proof_1 : ∀ {n : Nat}, Module.Finite Real (WithLp 2 (Fin n → Real)) := (no value)",
+   "Swarm.variance._proof_2 : ∀ {n : Nat}, BorelSpace (PiLp 2 fun x => Real) := (no value)",
+   "Swarm.Statement._proof_2 : ∀ (n : Nat),\n  MeasureTheory.OuterMeasureClass (MeasureTheory.Measure (EuclideanSpace Real (Fin n))) (EuclideanSpace Real (Fin n)) := (no value)",
+   "Swarm.Ineq52 : {n : Nat} → Real → Real → Real → (EuclideanSpace Real (Fin n) → Complex) → Prop := fun {n} q β C f =>\n  ENNReal.instLE.le\n    (instHDiv.hDiv (MeasureTheory.eLpNorm f 1 measureSpaceOfInnerProductSpace.volume)\n      (MeasureTheory.eLpNorm f (ENNReal.ofReal q) measureSpaceOfInnerProductSpace.volume))\n    (instHMul.hMul (ENNReal.ofReal C)\n      (instHPow.hPow\n        (instHDiv.hDiv (Swarm.variance f)\n          (instHPow.hPow (MeasureTheory.eLpNorm f (ENNReal.ofReal q) measureSpaceOfInnerProductSpace.volume) 2))\n        β))",
+   "Swarm.variance : {n : Nat} → (EuclideanSpace Real (Fin n) → Complex) → ENNReal := fun {n} f =>\n  MeasureTheory.lintegral measureSpaceOfInnerProductSpace.volume fun x =>\n    instHMul.hMul (instHPow.hPow (SeminormedAddGroup.toESeminormedAddMonoid.eNorm x) 2)\n      (instHPow.hPow (SeminormedAddGroup.toESeminormedAddMonoid.eNorm (f x)) 2)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

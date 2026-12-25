@@ -7,3 +7,4 @@
 - Reachable: github.com, storage.googleapis.com (arXiv's bulk copy), pypi.org.
 - Checker test: `checker/run_tests.py` reports all 9 cases as expected (2 min 7 s). It needs `$HOME/.elan/bin` on the PATH; `cloud/leancheck.py` adds that itself.
 - Pushing to `cloud/p24` works.
+- Agents at once: 8, the limit set in `cloud/papers.js`.

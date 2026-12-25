@@ -10,7 +10,7 @@
 
 > **Theorem.** lim_{R→∞} R^{-2/3} log κ(R) = 6π (ζ(3)/(4ζ(2)))^{1/3} = 10.6956...
 
-**What is new here, and what is not.** The hard input, the asymptotics of the number N(K) of convex lattice polygons in a large convex set in terms of the largest affine perimeter, is due to Bárány (*Affine perimeter and limit shape*, 1997; the square: *The limit shape of convex lattice polygons*, 1995; also Vershik and Sinai 1994). The passage from N(B_R) to κ(R) is a short observation (Step 3). We could see only search extracts of the 1997 paper, so nothing below relies on it: a complete elementary proof is given, by the standard generating function (Gibbs measure) method. The constant agrees with the formula 3(ζ(3)/(4ζ(2)))^{1/3} A(K) quoted for Bárány's theorem, with A(unit disc) = 2π.
+**What is new here, and what is not.** The hard part is known. For every planar convex body K the number N(nK) of convex lattice polygons in nK satisfies n^{-2/3} log N(nK) → 3(ζ(3)/(4ζ(2)))^{1/3} A(K), where A(K) is the largest affine perimeter of a convex set in K: I. Bárány, *Random points, convex bodies, lattices*, arXiv:math/0304462, Theorem 3.1, which refers to his papers of 1995 and 1997 and to Vershik and Sinai (1994). For the unit disc A = 2π, which gives exactly the constant above for all polygons in B_R. The only addition here is the short observation that a class has at most polynomially many members of the relevant kind (end of Step 3), so that κ(R) has the same limit. **The result is an easy corollary of Bárány's theorem.** For convenience the write-up gives a self-contained proof of the asymptotics as well, by the standard generating function (Gibbs measure) method.
 
 ## Notation
 
@@ -44,7 +44,7 @@ For μ in Λ let F(μ) = C sin θ / ((μ·e)(μ·e')).
 
 ## Step 2. Upper bound: limsup R^{-2/3} log κ(R) ≤ c*
 
-Obviously κ(R) ≤ N(R), the number of convex lattice polygons in B_R. Let P be one, regarded as its convex hull. For each i let p_i be the counterclockwise last vertex of P on the support line ℓ_i with outer normal u_i. The edges of P from p_i to p_{i+1} have outer normals in the angular interval (iθ, (i+1)θ], so their directions lie in the half-open cone of V_i, and p_{i+1} − p_i = R(x_i e_i + y_i e_{i+1}) with x_i, y_i ≥ 0. The p_i and the M edge multisets S_i in V_i, |S_i⟩ = p_{i+1} − p_i, determine P.
+Obviously κ(R) ≤ N(R), the number of convex lattice polygons in B_R. Let P be one, regarded as its convex hull. For each i let p_i be the counterclockwise last vertex of P on the support line ℓ_i with outer normal u_i. The edges of P from p_i to p_{i+1} have outer normals in the angular interval (iθ, (i+1)θ], so their directions lie in the half-open cone of V_i, and p_{i+1} − p_i = R(x_i e_i + y_i e_{i+1}) with x_i, y_i ≥ 0. The p_i and the M edge multisets S_i in V_i, σ(S_i) = p_{i+1} − p_i, determine P.
 
 Let q_i = p_i + R x_i e_i, the intersection of ℓ_i and ℓ_{i+1}. The circumscribed polygon with the support lines ℓ_i has perimeter Σ|p_i q_i| + |q_i p_{i+1}| = R Σ(x_i + y_i). If h_i is the support number of ℓ_i, its i-th side has length (h_{i−1} + h_{i+1} − 2h_i cos θ)/sin θ, so the perimeter equals 2 tan(θ/2) Σ h_i ≤ 2MR tan(π/M), as h_i ≤ R. Hence
 
@@ -91,7 +91,7 @@ Let η → 0 (M, ε fixed), then ε → 0 and M → ∞. Then x = (1−ε) sin(�
 
 ## What remains uncertain
 
-* We did not have access to the text of Bárány's 1997 paper, only to search extracts; its attribution and the form of its constant are quoted from these. The proof does not depend on it.
+* The papers of 1994, 1995 and 1997 behind Bárány's theorem were not opened; the theorem is quoted from arXiv:math/0304462, whose text was read.
 * A search (web, GitHub trackers) found no treatment of κ(R) after the source paper; Zenodo, Semantic Scholar and the Palomar registry could not be searched from this machine, and the GitHub search was partly rate-limited.
 * The proof has not been formalized; `draft.lean` contains the statement only, with the proof left open.
 
@@ -101,3 +101,4 @@ Let η → 0 (M, ε fixed), then ε → 0 and M → ∞. Then x = (1−ε) sin(�
 2. I. Bárány, *Affine perimeter and limit shape*, J. reine angew. Math. 484 (1997) (not opened; extracts only).
 3. I. Bárány, *The limit shape of convex lattice polygons*, Discrete Comput. Geom. 13 (1995) (not opened; extracts only).
 4. J. Bureaux, N. Enriquez, *Convex lattice polygonal lines with a constrained number of vertices*, arXiv:1606.05062 (Section 2 and Theorem 1 with its remarks read).
+5. I. Bárány, *Random points, convex bodies, lattices*, arXiv:math/0304462 (Theorem 3.1 read; found by the referee).

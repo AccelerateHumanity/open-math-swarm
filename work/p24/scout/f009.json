@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2410.17681",
+   "label": "Conjecture 3",
+   "title": "A partial converse to the Riemann--Lebesgue lemma for Bessel--Fourier series of order zero",
+   "url": "https://arxiv.org/abs/2410.17681",
+   "statement": "Setting: J_0 is the Bessel function of the first kind of order zero, 0<j_1<j_2<... are its positive zeros, and for f in L^1([0,1], x dx) the order-0 Bessel-Fourier coefficients are f_m = (2/J_1(j_m)^2) * int_0^1 f(x) J_0(j_m x) x dx, m>=1. Conjecture 3: The function in Conjecture 2 can be chosen such that f_{2m} = 0 and f_{2m+1} >= sqrt(j_m) a_m for all m in N, or with f_{2m} >= sqrt(j_m) a_m and f_{2m+1} = 0 for all m in N. (Conjecture 2: given any non-negative sequence a_m -> 0, there is an L^1(x dx) function f whose Bessel-Fourier coefficients of order 0, f_m, satisfy 0 <= a_m <= f_m/sqrt(j_m) -> 0 as m -> infinity.)",
+   "known": "Theorem 1.4 of the paper: an analogue for exponents alpha<1/2 with weight x^{alpha+1}. The author says Conjecture 3 is 'less certain' and uses it with a_m = 1/log m to build an L^1 function on the disc with divergent Bessel-Fourier series (Proposition 6.1).",
+   "why": "It looks FALSE, with a short disproof (my sketch, not yet written out in full). Test f against phi_M(x) = sum_{m<=M} (-1)^m m^{-1/2} J_0(j_m x). Numerically |phi_M| <= 1 on [0,1] for every M <= 3000 (grid of about 2500 points clustered at both ends). If f_{2m}=0 and f_{2m+1} >= sqrt(j_m) a_m, orthogonality gives |int f phi_M x dx| = sum over odd m<=M of m^{-1/2} f_m J_1(j_m)^2/2, which is comparable to sum a_m/m because J_1(j_m)^2 ~ 2/(pi j_m). This is bounded by sup|phi_M| * ||f||, so sum a_m/m < infinity is forced, and a_m = 1/log m is a counterexample; the case of vanishing odd coefficients is identical. To do: prove the uniform bound on phi_M (asymptotics of J_0 and of j_m, bounded conjugate-type sums sum sin(m t)/m near x=1, alternating sum near x=0). The needed Bessel facts would have to be built in Lean.",
+   "status_check": "prior.py, GitHub pull-request search and web search (paper title, author, content). Only Conjecture 1 of the same paper (positivity of the kernel K^alpha_M) is settled: it was refuted at alpha=1/2, M=2 (trureturing PR 23282, open-math-agents proofs/arxiv-2410.17681.lean, lean4human). I read the open-math-agents statement and the start of its proof, and the trureturing library note: they treat Conjecture 1 only. Nothing found on Conjectures 2 or 3. Zenodo, the Palomar registry, Semantic Scholar and arxiv.org itself were not reachable; several GitHub searches were rate limited.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2410.17681",
+   "label": "Conjecture 2",
+   "title": "A partial converse to the Riemann--Lebesgue lemma for Bessel--Fourier series of order zero",
+   "url": "https://arxiv.org/abs/2410.17681",
+   "statement": "Setting: J_0 is the Bessel function of the first kind of order zero, 0<j_1<j_2<... are its positive zeros, and for f in L^1([0,1], x dx) the order-0 Bessel-Fourier coefficients are f_m = (2/J_1(j_m)^2) * int_0^1 f(x) J_0(j_m x) x dx, m>=1. Conjecture 2: Given any non-negative sequence a_m -> 0, there is an L^1(x dx) function f whose Bessel-Fourier coefficients of order 0, f_m, satisfy 0 <= a_m <= f_m/sqrt(j_m) -> 0 as m -> infinity.",
+   "known": "The paper proves a version for exponents 0<=alpha<1/2 with x^{alpha+1} f integrable (Theorem 1.4), and a stronger one conditional on its Conjecture 1. Conjecture 1 is now known to be false at alpha=1/2, so that route is closed as stated.",
+   "why": "It looks TRUE by an explicit choice that avoids the Fejer kernel (sketch only): f(x) = x^{-3/2} w(x) with w increasing, slowly varying, w(0+)=0. Then f is in L^1(x dx), and f_m = (2/(J_1(j_m)^2 j_m^{1/2})) int_0^{j_m} y^{-1/2} w(y/j_m) J_0(y) dy, about pi*c*sqrt(j_m)*w(1/j_m) with c = int_0^infinity y^{-1/2} J_0 = 2^{-1/2} Gamma(1/4)/Gamma(3/4) > 0. Every null sequence has a slowly varying null majorant, so w can be chosen to dominate a_m. Numerical check with w(x)=1/log(e^2/x) for m=1,2,3,10,100,1000: the integral is positive and at least 1.19 times w(1/j_m). To do: a uniform lower bound for all m (alternating decreasing lobes) and the construction of w.",
+   "status_check": "prior.py, GitHub pull-request search and web search (paper title, author, content). Only Conjecture 1 of the same paper (positivity of the kernel K^alpha_M) is settled: it was refuted at alpha=1/2, M=2 (trureturing PR 23282, open-math-agents proofs/arxiv-2410.17681.lean, lean4human). I read the open-math-agents statement and the start of its proof, and the trureturing library note: they treat Conjecture 1 only. Nothing found on Conjectures 2 or 3. Zenodo, the Palomar registry, Semantic Scholar and arxiv.org itself were not reachable; several GitHub searches were rate limited.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2412.15611",
+   "label": "Conjecture 3.1",
+   "title": "Mathematical and physical billiard in pyramids",
+   "url": "https://arxiv.org/abs/2412.15611",
+   "statement": "Let ABC be an acute triangle in the plane z=0 with A=(0,0), B on the positive x-axis and C in the upper half-plane; let D lie at height h>0 above the point O of that plane. A 4-cycle with order ABC->ACD->ABD->BCD->ABC is a closed billiard trajectory in the tetrahedron ABCD with exactly these four successive reflections, each in the interior of the named face. O is in the alpha-set if for some a>=0 the 4-cycle exists exactly for h>a; in the beta-set if it exists exactly for a<h<b with 0<=a<b<infinity; in the gamma-set if it exists for no h>0. Let C'=A+B-C, let G, G' be the feet of the perpendiculars from A to BC and BC', and F, F' the feet of the perpendiculars from B to AC and AC' (the lines FF' and GG' are parallel). Let M = FF' meet AB, N = GG' meet AB, K = GG' meet CC'; P, Q, R are the directions of the rays going upwards along CC' (from K), GG' (from K) and FF' (from F). Conjecture 3.1 (the map of cycles in the upper half-plane, with Figure 3): 'The infinite polygonal domain QNMR minus the segment [G,K] and the ray FR is the alpha-set. The union of open triangles AFM and BGN and the open infinite sector with vertex K, bounded by rays KP and KQ, is the beta-set. All other points of the upper half-plane belong to the gamma-set.' (Definitions of the points are completed from the text and Figures 2 and 3. The figure has C closer to A than to B; otherwise the sector lies on the FF' side, by the symmetry exchanging A and B.)",
+   "known": "Only computer experiments by the authors; Proposition 2.1 (at most one 4-cycle per order) is proved. My test: 26 random acute triangles, 4399 random points O, 220 heights each: 4393 agree with the predicted set, and in the other 6 (predicted beta) a finer grid of heights finds a short interval of h, as predicted. Boundary points were not tested.",
+   "why": "The cycle lies on the axis of the product of the four reflections, so its existence for given (O,h) is an explicit list of polynomial sign conditions in O and h^2. Compute the four hitting points symbolically, factor the inequalities, and read off for which O they hold for large h (alpha), for an interval (beta) or never. The boundary lines should appear as leading coefficients in h. The conventions on the boundary ([G,K], ray FR, segment on AB) need care and could make the literal statement fail in a small way.",
+   "status_check": "prior.py, GitHub search and web searches (title, authors, '4-cycles pyramid', 'map of cycles'). Conjecture 4.1 of the same paper (at most 3-k four-cycles for k obtuse dihedral angles) has a merged Lean proof in lefttosolve2/open-math-agents (proofs/arxiv-2412.15611.lean), so it is not proposed here; the statement file there covers only Conjecture 4.1. Nothing found on Conjecture 3.1. Zenodo, the Palomar registry, Semantic Scholar and arxiv.org itself were not reachable; several GitHub searches were rate limited.",
+   "tractability": 7,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2410.02032",
+   "label": "Conjecture 2",
+   "title": "On the Factor Complexity Associated with a Family of Multidimensional Continued Fraction Algorithms",
+   "url": "https://arxiv.org/abs/2410.02032",
+   "statement": "Let Delta = {(x,y,z): x,y,z>=0, x+y+z=1}. The Gauss map of the TRIP map T(e,13,e) is T_G(x,y,z) = ((x-kz)/(y+z), ((k+1)z-x)/(y+z), y/(y+z)) with k = floor(x/z), defined for z>0; the coding sequence (k_0,k_1,k_2,...) of a point lists the values of k along its orbit. Condition (I'): k_{2m}=0 for all except finitely many m. Condition (II'): k_{2m+1}=0 for all except finitely many m. Conjecture 2: There is a subset of Delta of full Lebesgue measure on which condition (I') or condition (II') is satisfied.",
+   "known": "Proposition 20 of the paper: (I) holds on A={z>=x+y}, (II) holds on B={y>=z}, and T_G(A)=B, T_G(B) is contained in A. So it is enough that almost every orbit enters A or B, i.e. that the set of points staying for ever in C={y<z<x+y} is null. The authors checked 10^9 random integer points. My run with 2*10^6 random points: the fraction still in C after n steps is 0.250, 0.0162, 0.0046, 0.0011 for n=0,10,20,39, about n^{-2}.",
+   "why": "A null-set statement for a self-projective, gasket-like limit set, for which standard methods exist (as for the Rauzy gasket). First attack: accelerate at the parabolic fixed point (0,1/2,1/2) of the branch k=0, bound the ratios of the column sums of the matrix products along infinitely many good times (bounded distortion), and show that a fixed proportion of each cylinder falls into A or B. Also check whether the surviving set is projectively a known gasket, which would finish the proof by citation.",
+   "status_check": "prior.py, clones of open-math-agents and open-math-results, web searches. Conjecture 1 of the paper (complexity <= 3n for (e,23,e)) is settled in both repositories, so it is not proposed. Nothing found on Conjecture 2; arXiv v2 (dated July 2026 according to a tracker) still states it as open. The journal version (Comb. Number Theory 15 (2026) 239-292) could not be opened. Zenodo, the Palomar registry, Semantic Scholar and arxiv.org itself were not reachable; several GitHub searches were rate limited.",
+   "tractability": 6,
+   "interest": 4,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2404.05469",
+   "label": "Section 5, open question (truncated Kadec example, Figure 1)",
+   "title": "Concerning the stability of exponential systems and Fourier matrices",
+   "url": "https://arxiv.org/abs/2404.05469",
+   "statement": "For odd N=2m+1 let eps_N be the N-periodic sequence with eps_N(k) = -(1/4) sign(k) for k in {-m,...,m} (sign(0)=0), and let F'_N = [exp(2 pi i j (k+eps_N(k))/N)]_{0<=j,k<N}. Does the condition number of F'_N tend to infinity as N -> infinity? (The paper calls its experiment inconclusive: 'while the condition number appears to grow in N, it is not clear whether it tends to infinity'. It serves the question whether one can find a sequence of N going to infinity and explicit perturbations eps_N of the frequencies of the N x N discrete Fourier matrix such that ||eps_N||_infinity -> 1/4 and the condition numbers tend to infinity.)",
+   "known": "Computed by the authors up to N=20000 (values from about 5 to 9.5). My values: 4.93, 5.50, 6.07, 6.64 for N=101, 201, 401, 801, i.e. about +0.57 per doubling, which suggests logarithmic growth. For sup-norm at most a fixed alpha<1/4 the condition number is bounded (discrete Kadec theorem, Yu-Townsend).",
+   "why": "A short limiting argument seems to settle it (sketch): for a fixed finitely supported vector c, ||F'_N c||^2/N is a Riemann sum converging to the squared L^2(0,1) norm of sum c_k exp(2 pi i (k - sign(k)/4) x). If the condition numbers were bounded along a subsequence, the smallest singular value of F'_N/sqrt(N) would be bounded below there (all columns have norm sqrt(N)), so the limit system would be a Riesz sequence; it is complete by Levinson's theorem, hence would be a Riesz basis, contradicting the classical Ingham-Levinson-Kadec example cited in the paper. A stronger goal is the exact growth rate, probably log N.",
+   "status_check": "prior.py: no tracker and no GitHub hit. Web searches found arXiv:2608.21960 (Chen, Lin, Zhang): its Theorem 1.5 gives, for the perturbation +L/-L with 1/4<=L<1/2, a lower bound of order N^{4L-1}/(1-2L) on the condition number. If its constant is uniform in L, letting L -> 1/4 slowly already answers the paper's general question; at L=1/4 exactly it only gives a constant, so divergence of this specific F'_N is not covered by it. I read the statements there, not the proofs. Zenodo, the Palomar registry, Semantic Scholar and arxiv.org itself were not reachable; several GitHub searches were rate limited.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts (whole batch). 16 papers of the batch fetched and searched for their conjectures and questions (relevant sections read, not whole papers); 4 later or related papers consulted (2609.11186, 2610.23785, 2202.04722, 2608.21960). Dropped as already settled or claimed elsewhere: Gini means Conjectures 1 and 2 (2408.07658), Riesz capacity two-point and simplex conjectures (2410.14809), TRIP map Conjecture 1 (2410.02032), pyramid Conjecture 4.1 (2412.15611), Bessel kernel Conjecture 1 (2410.17681), Hornich-Hlawka Problems 2, 3 and 5 (2407.03278); Problem 1 there has an unopened 2026 entry on prove2.me with a matching title."
+}
