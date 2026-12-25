@@ -37,7 +37,7 @@ jobs:
           IS_FORK=true python3 scripts/ci_guard.py "$B"
       - name: Lean
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          curl --retry 6 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - working-directory: cm/lean
         run: lake exe cache get
