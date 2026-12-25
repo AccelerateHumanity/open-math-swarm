@@ -1,0 +1,12 @@
+{
+ "statement": "arXiv:2502.12712 Conjecture 5.4: for a conductor submonoid H of a factorial monoid F with F_red finitely generated (F = F^x x F(P), |P| = s finite), c_mon(H) < infinity. Equivalently (paper: c_mon = sup(c_eq, c_adj), c_adj in {0,3}), c_eq(H) < infinity; this reduces to the core case H_0 = {0} u I in (N_0^s,+) with I upward closed.",
+ "verdict": "partial",
+ "confidence": 0.8,
+ "complete_argument": false,
+ "summary": "Proved the conjecture for |P| <= 2, plus a general reduction and criterion. (1) Units: c_eq(H) <= max(2, c_eq(H_0)). (2) Code factorizations by counts of atom types pi(u) = min(u,T). Codes are lattice points of a fiber of a fixed matrix with slack E, subject to the carrier condition supp E within cover(n). Codes realize factorizations with distance <= |dn^+| + s, and factorizations with equal code are 2-connected. (3) Graver walk: if J_B(x) = {j : E_j >= B} lies in cover(n'), then a conformal Graver walk that applies a bounded starting set S_0 first (moves adding n'-carriers, plus all moves touching small-excess coordinates) stays valid, with steps <= sBG. (4) The only remaining case is the crossing one: j in J_B(x) not covered by n', and j' in J_B(x') not covered by n. For s=2, a rounding/mixing lemma (half of each factorization, at most 3 fractional coordinates, B = 24T, k >= 6) gives a valid code covering both coordinates. Hence c_eq(H_0) <= max(5, 2BG+2). For s >= 3 the case stays open: it needs exactness in uncovered coordinates.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p13/2502_12712_Conjecture_5_4/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2502_12712_Conjecture_5_4/writeup.md",
+ "next_step": "Extend the mixing lemma to s >= 3: handle exactness in coordinates not covered by either factorization, probably using that j-carrier profiles are the atoms of the projected ideal I^(j). Alternatively, search N^3/N^4 for a crossing configuration with no bounded bridge. Formalize the s=2 proof; it needs Graver/Dickson machinery.",
+ "references": ["arXiv:2502.12712 (Geroldinger, Yan, Zhong), Thm 5.1, Cor 5.3, Lemma 3.4", "Graver bases: Sturmfels, Groebner Bases and Convex Polytopes (1996); De Loera-Hemmecke-Koeppe (2013)"]
+}

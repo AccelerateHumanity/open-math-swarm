@@ -76,7 +76,7 @@ def rec(ctx,t):
     if kind=='gt': a[0]=-1
     neg=[-x for x in a]; neg[0]-=1
     l,s1=rec([a]+ctx,t[2]); r,s2=rec([neg]+ctx,t[3])
-    s=f".sp ({pn(a)})\n({l})\n({r})"
+    s=f".sp ({pn(a)})\n ({l})\n ({r})"
     if s1+s2>=12 or s.count('.sp')>=12:
         defs.append(s); return f"T{len(defs)}",1
     return s,s1+s2
