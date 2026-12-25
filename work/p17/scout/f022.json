@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2401.10344",
+   "label": "Conjecture 1.11",
+   "title": "Principal eigenvectors and principal ratios in hypergraph Turán problems",
+   "url": "https://arxiv.org/abs/2401.10344",
+   "statement": "An r-graph is an r-uniform hypergraph. For 1<=k<=r-1, a k-bridge of an r-graph H is an edge e for which there is a partition V(H)=A⊔B such that e is the unique edge with |e∩A|>=k and e∩B≠∅; H is k-bridged if it has a k-bridge and k-bridgeless otherwise. An r-graph G with at least one edge is k-tight if for every proper subset U of V(G) that contains an edge of G there is an edge e of G with k<=|e∩U|<=r-1. F(H) is the family of r-graphs containing no copy of H (as a subgraph); it is a k-tight family if every edge-maximal G in F(H) (no edge can be added on the same vertex set without creating H) is k-tight. CONJECTURE: Let H be a connected r-graph and 1<=k<=r-1. Then H is k-bridgeless if and only if F(H) is a k-tight family.",
+   "known": "The paper proves 'k-bridgeless implies k-tight family' (Theorem 1.10), the whole equivalence for r=2 (Corollary 1.12), and the converse when H has an edge splitting along every partition of r with largest part between k and r-1 (Theorem 7.1). (Edgeless G on fewer than r vertices are excluded by convention.)",
+   "why": "It looks false, and I have a hand argument (not independently checked). Take r=4, k=1, H = two disjoint copies of K_5^(4) on {1..5} and {6..10} plus the edge e={1,2,3,6}. H is connected and e is a 1-bridge. The only partition of V(H) crossed by exactly one edge is the 5|5 one, and there e splits 3|1. Let G be edge-maximal H-free on at least 4 vertices (G then has an edge) and suppose U is a proper subset containing an edge with no edge of G crossing between U and its complement; |U|>=4. If |V\\U|>=2, add f with 2 vertices on each side: a copy of H in G+f must use f, and f is its only edge crossing (U, complement), so f would split 3|1, a contradiction. If V\\U={y}, add f = y plus 3 vertices of U: the copy would have a one-vertex side, not 5|5, a contradiction. So every edge-maximal G is 1-tight although H is 1-bridged. First step: recheck and formalise this; then ask for the corrected statement and for r=3.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). prior.py for 2401.10344: nothing in the trackers, no GitHub issue naming the paper. Web searches (conjecture wording with counterexample, k-tight, k-bridgeless, authors' names) found only the paper itself and unrelated saturation papers. Only arXiv v1 exists in the bulk copy.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2402.17962",
+   "label": "Conjecture 20",
+   "title": "On the Treewidth of Token and Johnson Graphs",
+   "url": "https://arxiv.org/abs/2402.17962",
+   "statement": "For a graph G on n vertices, the k-token graph F_k(G) has the k-subsets of V(G) as vertices, two of them adjacent when their symmetric difference is an edge of G. CONJECTURE: If 2<=k<=n-2 is a fixed integer and G is a tree on n vertices, then tw(F_k(G)) ∈ Θ(n^{k-1}). (That is, for each fixed k>=2 there are constants c,C>0 and n_0 with c n^{k-1} <= tw(F_k(T)) <= C n^{k-1} for every tree T on n>=n_0 vertices.)",
+   "known": "Proved in the paper for stars and paths (Theorems 1 and 2), via brambles and algebraic connectivity; exact values for k=2 for stars and paths.",
+   "why": "Both bounds seem to follow from standard tools (sketch, not checked in detail). Upper bound: take the centroid v of the largest tree component still holding a token; the configurations with a token on v number O(size^{k-1}) and separate F_k; the recursion runs on products of token graphs of smaller trees, and since at most k components hold tokens the sizes halve every k steps, giving a geometric sum O(n^{k-1}). Lower bound: split T into k edge-disjoint subtrees T_1..T_k with at least c(k)n vertices each (they meet in single vertices only); configurations with one token in each T_i form almost the product of the T_i; for a balanced separator S, a Loomis-Whitney argument on the fibres 'move token i along T_i' forces |S| >= c' n^{k-1}.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). prior.py: one tracker entry, Open Math Agents PR 61123 / issue 144420. I read its Lean statement in the repository: it concerns only Conjecture 21 (Johnson graphs), which is refuted there by J(8,4); Conjecture 20 is not touched. Web searches for treewidth of token graphs of trees found nothing beyond the paper.",
+   "tractability": 8,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2403.01001",
+   "label": "Section 5, open question 1",
+   "title": "Extending Graph Burning to Hypergraphs",
+   "url": "https://arxiv.org/abs/2403.01001",
+   "statement": "Hypergraph burning: in each round r=1,2,..., first the fire spreads to every vertex v for which there is a non-singleton edge {v,u_1,...,u_m} with all u_i on fire at the end of round r-1, and the arsonist also sets fire to one chosen vertex (the source of the round). A burning sequence is a sequence of sources after which all vertices are on fire at the end of the last round; it is optimal if its length is minimum, b(H). A lazy burning set is a set of vertices which, set on fire at once, eventually burns the whole hypergraph by this rule; b_L(H) is the minimum size of one. QUESTION: Given an optimal burning sequence S=(x_1,...,x_{b(H)}), does there always exist a subset of {x_1,...,x_{b(H)}} that is a minimum lazy burning set?",
+   "known": "True for graphs (paper). No example or search is reported.",
+   "why": "My quick random search found a counterexample at once, confirmed by a second small script: V={0,1,2,3,4}, edges {0,1,2},{0,1,4},{2,4},{1,2,4}. Here b=3 and (0,1,3) is an optimal burning sequence without redundant sources, but the only minimum lazy burning sets are {2,3} and {3,4}. An example without isolated vertices: edges {0,2,3},{1,2,3},{2,4},{1,2,4},{1,3,4}, optimal sequence (1,3,0), b_L=1, where the one-element lazy burning sets are [[2], [4]]. Finite check, decidable in Lean. A stronger target: how large can the gap be, and does it fail for connected uniform hypergraphs?",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). prior.py for 2403.01001: no tracker entry and no GitHub issue naming the paper. Web searches and a keyword search of the follow-ups 2412.04389 and 2408.06283 show no answer to this question. The first author's thesis (Memorial University 16214) was not opened.",
+   "tractability": 9.8,
+   "interest": 2,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2403.01001",
+   "label": "Section 5, question on weak induced subhypergraphs",
+   "title": "Extending Graph Burning to Hypergraphs",
+   "url": "https://arxiv.org/abs/2403.01001",
+   "statement": "With b (burning number) and b_L (lazy burning number: least size of a vertex set from which fire burns everything, where v catches fire as soon as some non-singleton edge containing v has all its other vertices on fire) as in the paper, the weak induced subhypergraph of H on a nonempty U⊆V(H) has vertex set U and edges e∩U for e∈E(H), e∩U≠∅. QUESTION: does there exist a hypergraph H with weak induced subhypergraph G such that G contains no singleton edges, b(G) > b(H), and b_L(G) > b_L(H)? Can these differences be arbitrarily large?",
+   "known": "The paper has examples with arbitrarily large differences when G has singleton edges, and proves b_L(G)<=b_L(H) and b(G)<=b(H) when G has no singleton edges and |E(G)|=|E(H)| (Lemmas 4.3, 4.4). The question is what happens when some edges of H miss U.",
+   "why": "The answer seems to be no, by a short argument: let S be a minimum lazy burning set of H. If G has no singleton edge then every edge e with e∩U≠∅ has |e∩U|>=2. When a vertex v∈U burns in H through e, all of e\\{v} burned before, so (e∩U)\\{v} is nonempty and burned before, and v also burns in G through e∩U. By induction S∩U burns all of U (and S∩U is nonempty, since the first burning vertex of U cannot arise by propagation). Hence b_L(G)<=b_L(H). A random search over 400000 hypergraphs with at most 6 vertices found no example. Easy to formalise.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). Same searches as for question 1 of this paper: no answer found in the two follow-up papers I searched by keyword, nor in trackers or web extracts.",
+   "tractability": 9.7,
+   "interest": 1.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2403.01001",
+   "label": "Section 5, remark on Lemma 3.3",
+   "title": "Extending Graph Burning to Hypergraphs",
+   "url": "https://arxiv.org/abs/2403.01001",
+   "statement": "If H is a disconnected hypergraph with connected components G_1,...,G_k, at most one of which is an isolated vertex, then b(H) <= b(G_1)+...+b(G_k)-k+1, where b is the burning number (each round fire spreads from the previous round's fire to every vertex that is the last unburned vertex of a non-singleton edge, and one further vertex is set on fire; b is the least number of rounds needed to burn everything). The paper: 'It seems like the bound from Lemma 3.3 also applies to disconnected hypergraphs with up to one isolated vertex, although a proof for this eludes us.'",
+   "known": "Proved in the paper when no component is an isolated vertex (Lemma 3.3).",
+   "why": "It is false already for graphs: H = path P_4 plus one isolated vertex. b(P_4)=2, b(K_1)=1, k=2, so the bound is 2; but after two rounds from one source at most 3 vertices of the path plus one new source burn, so at most 4 of the 5 vertices, and b(H)=3 (confirmed by a small program). One finite check in Lean.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). Same searches as for question 1 of this paper: nothing found.",
+   "tractability": 9.9,
+   "interest": 1.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2402.03150",
+   "label": "Conjecture 5.3",
+   "title": "On Kleitman's Conjecture",
+   "url": "https://arxiv.org/abs/2402.03150",
+   "statement": "Identify subsets A of [n] with points of the cube. For k∈[n] a function φ_k assigns a real number to every A⊆[n]\\{k} (the edge A — A∪{k}). For φ=(φ_1,...,φ_n) put (δφ)(A)=Σ_{k∈A} φ_k(A\\{k}) - Σ_{k∉A} φ_k(A). f̂(∅) is the mean of f over all subsets. f:2^[n]→{-1,1} is monotone if A⊆B implies f(A)<=f(B), and intersecting if any two sets A,B with f(A)=f(B)=1 have nonempty intersection. g is polar if there is φ with δφ=g-ĝ(∅) and φ_k(∅)=min φ_k for all k. CONJECTURE: Let f:2^[m]→{-1,1} and g_1,...,g_m:2^[n]→{-1,1} be monotone and polar such that ĝ_i(∅)<=0 for all i, <g_i,g_j>=ĝ_i(∅)ĝ_j(∅) for all i≠j (inner product = average of the product over the cube), and f is intersecting. Then the composition (f∘g)(A)=f(g_1(A),...,g_m(A)) is polar.",
+   "known": "Proved in the paper when all ĝ_i(∅)=0, without assuming f intersecting (Theorem 4.5). The author notes it would follow from his Conjecture 5.2. My linear-programming test: no counterexample among 4245 compositions with m<=4, inner functions of at most 4 essential variables with disjoint supports, and at most 8 variables in total.",
+   "why": "For monotone functions zero correlation forces disjoint sets of essential variables (equality case of Harris), so f∘g is a read-once composition and the problem reduces to gluing the cochains of the g_i along a cochain of f, as in Theorem 4.5, with an extra bias term of a fixed sign. Kleitman's conjecture for maximal intersecting families was proved in 2026 preprints, whose explicit weights may supply the cochain of f under product measures. For a disproof: larger linear programs with very biased g_i.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). prior.py: no tracker entry (GitHub issue search refused by the rate limit). Web search shows Chvátal's and Kleitman's conjectures claimed proved in 2026 (arXiv 2606.32024, 2609.19123, 2609.28404); a keyword search of these texts finds no mention of polarity, and only 2609.19123 cites this paper. They may imply this statement; read them first. Text used: v5 of the paper.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2402.03150",
+   "label": "Conjecture 5.4",
+   "title": "On Kleitman's Conjecture",
+   "url": "https://arxiv.org/abs/2402.03150",
+   "statement": "Identify subsets A of [n] with points of the cube. For k∈[n] a function φ_k assigns a real number to every A⊆[n]\\{k} (the edge A — A∪{k}). For φ=(φ_1,...,φ_n) put (δφ)(A)=Σ_{k∈A} φ_k(A\\{k}) - Σ_{k∉A} φ_k(A). f̂(∅) is the mean of f over all subsets. f:2^[n]→{-1,1} is monotone if A⊆B implies f(A)<=f(B), and intersecting if any two sets A,B with f(A)=f(B)=1 have nonempty intersection. CONJECTURE: Let f:2^[n]→{-1,1} be monotone and intersecting. Then there exists φ with δφ=f-f̂(∅) such that for every k∈[n] and every A⊆[n]\\{k} with f(A)=-1 and f(A∪{k})=1 one has φ_k(A)=max φ_k (the maximum over all subsets of [n]\\{k}).",
+   "known": "No partial result is stated in the paper. My linear-programming test: true for all intersecting monotone f with n<=5 (up to symmetry), and for about 10500 random ones with n=6 and 3900 with n=7.",
+   "why": "A clean feasibility problem, whose dual is an inequality for signed measures on the edges of the cube. A proof would need an explicit flow (the natural solution φ_k=∂_k of the inverse Laplacian of f fails); a disproof could come from complete enumeration at n=6 (a few thousand classes) and structured families (projective planes, compositions) for n=7 to 9. Small cases hold, so a counterexample is not near.",
+   "status_check": "Not searchable from this machine: Semantic Scholar, Zenodo, Palomar registry; part of the GitHub issue search was refused (rate limit). Same checks as for Conjecture 5.3: the 2026 proofs of Chvátal's and Kleitman's conjectures do not mention this statement in a keyword search; I did not read those papers in full.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts read; 21 papers fetched, their conjectures and questions searched by keyword and the relevant parts read (none read in full); about 10 looked at closely. Dropped as already settled: 2401.12883 Conj. 6.1 (counterexample in 2505.05807), 2401.08271 Conj. 2 (tracker: 2403.20049), 2402.01006 Conj. 4 and Problem 42 (GitHub), 2402.17962 Conj. 21 (tracker), 2402.15372 Conj. 6.1 (tracker), 2402.15621 / 2403.02287 Conj. 1 (2505.10501)."
+}

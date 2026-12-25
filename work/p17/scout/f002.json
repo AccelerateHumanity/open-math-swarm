@@ -1,0 +1,44 @@
+{
+  "read": "Read all 24 abstracts in batch f002. Opened 15 papers through paper.py (2411.08139, 2405.05267, 2412.03500, 2412.03507, 2408.06817, 2409.07008, 2403.14434, 2408.09776, 2405.03347, 2406.17593, 2402.08331, 2412.17196, 2405.14454, 2405.07681, 2410.06745). Read the relevant sections of 7 of them closely. Sources I could not open: Semantic Scholar, Zenodo and the Palomar registry (blocked by the proxy), and GitHub issue search (rate-limited during prior.py). For the journal version of 2403.14434 (J. Aust. Math. Soc. 2025) I saw only search extracts.",
+  "candidates": [
+    {
+      "source_id": "2411.08139",
+      "label": "Conjecture 2",
+      "title": "Visualizing the Sum-Product Conjecture",
+      "url": "https://arxiv.org/abs/2411.08139",
+      "statement": "Let A be a set of n >= 2 positive integers, A+A = {a+b : a,b in A}, AA = {ab : a,b in A}. Then |A+A| + |AA| >= |A|^((1+sqrt 5)/2).",
+      "known": "The author (K. O'Bryant) bases this on a dataset of sets with n <= 32. His smallest value of log_n(|A+A|+|AA|) at n = 32 is about 1.645 (Psi_729 with {50,54,60} added: 104 sums, 194 products), and the paper says it falls as n grows. MY OWN QUICK CHECK FINDS IT FALSE. Take A = the first 60 7-smooth numbers (1,2,3,...,162). Then |A+A| = 296, |AA| = 444, and the sum 740 is less than 60^phi = 753.54. Other cases: the first 100 7-smooth numbers (max 450) give 789 + 819 = 1608 < 100^phi = 1722.1, and the first 110 give 955 + 916 = 1871 < 2009.3. The ratio log(S+P)/log n is below phi for every n from about 55 to 190 (Python, exact set counts). A side note on Conjecture 1 of the same paper: as printed, |A+A||AA|^2 >= n(n+1)/2 * (2n+1)^2, it is false for every geometric progression, which gives n(n+1)/2 * (2n-1)^2. With the typo corrected to (2n-1)^2 it held in my exhaustive search for n <= 5 (elements <= 60, 48, 36) and for n = 6 (elements <= 30), but it is asymptotically beyond current sum-product technology.",
+      "why": "It is already settled by a finite counterexample, so all that remains is to confirm it independently and check it in Lean. The statement is decidable: two finset cardinalities (296 and 444 for the 60-element set, or 955 and 916 for n = 110, which leaves more margin) plus one real inequality n^phi > S+P. The inequality reduces to a rational-exponent bound: phi > 1.6137 with 60^1.6137 > 740, or for n = 100, phi > 1.61 and 10^322 > 1608^100.",
+      "status_check": "prior.py --arxiv 2411.08139 with phrases 'sum-product golden ratio', 'A+A AA golden ratio', 'visualizing sum-product conjecture': the trackers and the repository search found nothing (GitHub issue search was rate-limited; Zenodo and Palomar blocked). Two WebSearch queries (title + golden ratio + counterexample; |A+A|+|AA| golden ratio smooth numbers) found no counterexample. They did surface Bloom-Sawin-Schildkraut-Zhelezov arXiv:2605.28781, 'The sum-product conjecture is false for real numbers'. That paper is about reals in number fields of unbounded degree, and the extracts say the integer case stays open, so it does not address this explicit small-n bound for integers. I saw only extracts of it.",
+      "tractability": 10,
+      "interest": 4,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2403.14434",
+      "label": "Problem 6",
+      "title": "Maillet's property and Mahler's Conjecture on Liouville numbers fail for matrices",
+      "url": "https://arxiv.org/abs/2403.14434",
+      "statement": "Definitions, for real n x n matrices with n >= 2, where polynomials are in non-commuting variables with integer coefficients. (I) A is transcendental: P(A) != 0 for every nonzero P in Z[X]. (II) A is not weakly algebraic. Here A is weakly algebraic if there are l >= 0 and P in Z<X_0,...,X_l> with P(A,B_1,...,B_l) = 0 for all real n x n matrices B_1,...,B_l, but P(C_0,...,C_l) != 0 for some C_0,...,C_l. (III) A = B + C for some B, C that are weakly algebraically independent: whenever P in Z<X,Y> satisfies P(B,C) = 0, then P vanishes on all pairs of real n x n matrices. The paper proves (II) => (III) => (I). Problem 6: when n >= 2, is (I) <=> (III), or even (I) <=> (II) <=> (III)?",
+      "known": "Theorem 4.1 of the paper proves (II) => (III) => (I). The paper also notes that full equivalence holds iff 'weakly algebraic' coincides with 'algebraic'. MY OBSERVATION: the answer is no for every n >= 2. Let A = lambda*I with lambda transcendental, for example Liouville's constant. Then (I) holds, since P(lambda I) = P(lambda) I != 0. A is weakly algebraic via P(X_0,X_1) = X_0 X_1 - X_1 X_0, which vanishes whenever X_0 is scalar but not identically, so (II) fails. (III) also fails: if lambda I = B + C, then C = lambda I - B commutes with B, so XY - YX vanishes at (B,C) but not on all pairs. So (I) does not imply (III), and (I) does not imply (II).",
+      "why": "The counterexample above takes a few lines. It formalizes with FreeAlgebra Z (Fin 2) evaluated in Matrix (Fin n) (Fin n) R, together with Liouville.transcendental from Mathlib.",
+      "status_check": "prior.py --arxiv 2403.14434 with 'Liouville matrices Maillet' and 'weakly algebraic matrix' found nothing (GitHub issue search was rate-limited). WebSearch on the title and on 'weakly algebraic' Liouville matrices: no follow-up. The paper appeared in J. Aust. Math. Soc. (2025), and I could not read that version. A referee may have changed Definition 5 or Problem 6 there (for example by excluding scalar matrices), so check the journal text first.",
+      "tractability": 9,
+      "interest": 2,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2405.05267",
+      "label": "Conjecture 25",
+      "title": "v-Palindromes: An Analogy to the Palindromes",
+      "url": "https://arxiv.org/abs/2405.05267",
+      "statement": "For a positive integer n with prime factorization n = p_1^{e_1}...p_s^{e_s} q_1...q_t (e_i >= 2, all primes distinct), let v(n) = sum_i (p_i + e_i) + sum_j q_j. Let r(n) be the integer obtained by reversing the base-ten digits of n. Conjecture: the only positive integer n with n != r(n) and n = v(r(n)) is 49 (r(49) = 94 = 2*47, v(94) = 49).",
+      "known": "Proposed by commentators in an earlier note and restated as Conjecture 25 in the paper; nothing proved. MY OWN CHECK (C program with a sieve) finds no other solution for n < 10^9. Note that v(m) <= m always, so n cannot end in 0. Heuristically there are finitely many solutions, but a proof would require controlling digit reversal against factorization.",
+      "why": "A counterexample search can be pushed beyond 10^9: the cost is linear in N, and memory can be handled with segmented sieving. A proof looks out of reach, so this is mainly a counterexample hunt with low odds.",
+      "status_check": "prior.py --arxiv 2405.05267: nothing. WebSearch ('v-palindrome conjecture 49', 'v-palindromes exist in every base'): only the papers of Tsai and coauthors, and the 2023 characterization of prime v-palindromes (Boran-Choi-Miller-Purice-Tsai, arXiv 2307.00770), which concerns Conjecture 23, not 25. No resolution found.",
+      "tractability": 1,
+      "interest": 2,
+      "lean_difficulty": 3
+    }
+  ]
+}
