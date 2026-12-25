@@ -4,3 +4,6 @@
 - Workflow tool: available; workflow script cloud/papers.js, 10 agents allowed at once
 - Papers: cloud/paper.py works (arXiv bulk copy)
 - Pushing: works, branch cloud/s06
+- Setup took about 3.5 minutes (18:16 to 18:20 UTC), with the prebuilt files from this repository's release
+- Checker tests: all 9 cases as expected, 2 minutes (three cases at once)
+- Blocked hosts seen so far: cache.mathlib.org, zenodo.org, api.semanticscholar.org, data.palomar-registry.org
