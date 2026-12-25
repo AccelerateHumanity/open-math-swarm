@@ -1,0 +1,73 @@
+name: warm-cache
+
+# Builds the Formal Conjectures support libraries once and saves the Lake workspace,
+# so that each lean-check run only compiles the problem modules and candidates it needs.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FC_SHA: 5f2098d5aa4410777edbbc2d49b5b8671eec7835
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          path: swarm
+          persist-credentials: false
+
+      - name: Checkout Formal Conjectures (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_SHA }}
+          path: fc
+          persist-credentials: false
+
+      - name: Install elan
+        run: |
+          set -o pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Lake workspace
+        id: restore
+        uses: actions/cache/restore@v4
+        with:
+          path: fc/.lake
+          key: fc-lake-v1-${{ env.FC_SHA }}
+
+      - name: Add Swarm library and checker
+        run: python3 swarm/checker/setup_fc.py fc swarm
+
+      - name: Get Mathlib cache
+        working-directory: fc
+        run: lake exe cache get
+
+      - name: Build support libraries
+        working-directory: fc
+        run: lake build FormalConjecturesForMathlib FormalConjecturesUtil
+
+      - name: Smoke-test the checker
+        working-directory: fc
+        continue-on-error: true
+        run: |
+          printf 'import FormalConjectures.ErdosProblems.«1»\nnamespace Swarm\ntheorem solution : type_of%% @Erdos1.erdos_1.variants.weaker := Erdos1.erdos_1.variants.weaker\nend Swarm\n' > Swarm/Smoke.lean
+          lake build Swarm.Smoke
+          lake env lean --run SwarmChecker/Checker.lean Swarm.Smoke Erdos1.erdos_1.variants.weaker proof - /tmp/smoke.json
+          cat /tmp/smoke.json
+          rm -f Swarm/Smoke.lean
+
+      - name: Save Lake workspace
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: fc/.lake
+          key: fc-lake-v1-${{ env.FC_SHA }}
