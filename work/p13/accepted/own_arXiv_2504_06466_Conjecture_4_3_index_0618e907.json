@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2504_06466_Conjecture_4_3_index_0618e907",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2504.06466, Conjecture 4.3 (index shift of the printed formula corrected: s_{n+1} in place of s_n; the printed form is refuted in the same file)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2504_06466_Conjecture_4_3_index_0618e907 (12s)\nwarning: Swarm/Cown_arXiv_2504_06466_Conjecture_4_3_index_0618e907.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2504_06466_Conjecture_4_3_index_0618e907:irArts\nwarning: Swarm/Cown_arXiv_2504_06466_Conjecture_4_3_index_0618e907.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat),\\n  HasSum (fun n => instHMul.hMul (instHPow.hPow (1 / 2) (instHAdd.hAdd n 1)) (Swarm.prodCoeff n m))\\n    (Swarm.s (instHAdd.hAdd m 1)).cast\",\"Swarm.PrintedStatement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.prodCoeff : Nat → Nat → Real := fun n m =>\\n  LinearMap.instFunLike.coe (PowerSeries.coeff m)\\n    ((Finset.Icc 1 n).prod fun i =>\\n      instHAdd.hAdd 1 (instHMul.hMul PowerSeries.X (instHPow.hPow (instHAdd.hAdd 1 PowerSeries.X) i)))\",\"Swarm.s : Nat → Nat := fun n => { Mem := fun w => And (Swarm.IsFubini w) (Swarm.IsFlattened w) }.ncard\",\"Swarm.IsFubini : {n : Nat} → (Fin n → Nat) → Prop := fun {n} w =>\\n  And (∀ (i : Fin n), SetLike.instMembership.mem (Finset.Icc 1 n) (w i))\\n    (∀ (i : Fin n), Eq (w i) (instHAdd.hAdd 1 (Finset.filter (fun j => instLTNat.lt (w j) (w i)) Finset.univ).card))\",\"Swarm.IsFlattened : {n : Nat} → (Fin n → Nat) → Prop := fun {n} w => ∀ (i j : Fin n), instLTFin.lt i j → Swarm.IsRunStart w i → Swarm.IsRunStart w j → instLTNat.lt (w i) (w j)\",\"Swarm.IsRunStart : {n : Nat} → (Fin n → Nat) → Fin n → Prop := fun {n} w i => ∀ (j : Fin n), Eq (instHAdd.hAdd j.val 1) i.val → Not (instLTNat.lt (w j) (w i))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat),\n  HasSum (fun n => instHMul.hMul (instHPow.hPow (1 / 2) (instHAdd.hAdd n 1)) (Swarm.prodCoeff n m))\n    (Swarm.s (instHAdd.hAdd m 1)).cast",
+   "Swarm.PrintedStatement._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.prodCoeff : Nat → Nat → Real := fun n m =>\n  LinearMap.instFunLike.coe (PowerSeries.coeff m)\n    ((Finset.Icc 1 n).prod fun i =>\n      instHAdd.hAdd 1 (instHMul.hMul PowerSeries.X (instHPow.hPow (instHAdd.hAdd 1 PowerSeries.X) i)))",
+   "Swarm.s : Nat → Nat := fun n => { Mem := fun w => And (Swarm.IsFubini w) (Swarm.IsFlattened w) }.ncard",
+   "Swarm.IsFubini : {n : Nat} → (Fin n → Nat) → Prop := fun {n} w =>\n  And (∀ (i : Fin n), SetLike.instMembership.mem (Finset.Icc 1 n) (w i))\n    (∀ (i : Fin n), Eq (w i) (instHAdd.hAdd 1 (Finset.filter (fun j => instLTNat.lt (w j) (w i)) Finset.univ).card))",
+   "Swarm.IsFlattened : {n : Nat} → (Fin n → Nat) → Prop := fun {n} w => ∀ (i j : Fin n), instLTFin.lt i j → Swarm.IsRunStart w i → Swarm.IsRunStart w j → instLTNat.lt (w i) (w j)",
+   "Swarm.IsRunStart : {n : Nat} → (Fin n → Nat) → Fin n → Prop := fun {n} w i => ∀ (j : Fin n), Eq (instHAdd.hAdd j.val 1) i.val → Not (instLTNat.lt (w j) (w i))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -59,10 +59,11 @@ for i,(s,_) in enumerate(TR.CL): TR.INC[i,s]=True
 print('atoms',len(TR.allconds),flush=True)
 # symmetry of the Groetzsch graph: automorphisms preserving S5 setwise
 sym=[g for g in auts if {g[x] for x in S5}==set(S5)]
-five=[x for x in R if x!=9]
+five=[x for x in R if x!=10]
 fix=[g for g in sym if g[4]==4]; g=[g for g in fix if any(g[x]!=x for x in V)][0]
 mv=[(x,g[x]) for x in five if x<g[x]]; print('stabiliser reflection',g,mv)
-rows=[(4,x) for x in five[1:]]+[mv[0]]
+rows=[(4,x) for x in five[1:]]+[mv[0]]; print(rows)
+assert all(any(g[4]==x for g in sym) for x in five)
 if __name__=='__main__':
     sys.setrecursionlimit(10000); TR.BEAM=int(sys.argv[3]); TR.rnd=random.Random(int(sys.argv[1]))
     A=np.array([TR.vec([(x,1),(y,-1)]) for x,y in rows]); b=np.zeros(len(rows))

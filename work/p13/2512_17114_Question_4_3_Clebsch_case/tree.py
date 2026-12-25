@@ -124,7 +124,7 @@ if __name__=="__main__":
     sys.setrecursionlimit(10000)
     A=np.zeros((0,n)); b=np.zeros(0)
     if '--sym' in sys.argv:   # five-fold symmetry: r0-type vertex maximal among the five
-        five=[x for x in R if x!=9]
+        five=[x for x in R if x!=10]
         for x in five[1:]:
             A=np.vstack([A,vec([(five[0],1),(x,-1)])]); b=np.append(b,0)
     x0=feas_point(A,b).x

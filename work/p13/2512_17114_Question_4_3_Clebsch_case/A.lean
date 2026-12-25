@@ -70,7 +70,7 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
   classical
   obtain ⟨B, hB, hmax⟩ := Finset.exists_max_image
     ((Finset.univ : Finset (Finset (Finset W))).filter (fun B => IsModel2 G B)) Finset.card
-    ⟨∅, by simp [IsModel2]⟩
+    ⟨∅, Finset.mem_filter.2 ⟨Finset.mem_univ _, by constructor <;> intro b hb <;> simp at hb⟩⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hB hmax
   refine ⟨B, hB, ?_⟩
   obtain ⟨B1, hB1, -, hc1⟩ := H Finset.univ
@@ -88,8 +88,8 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
       (auxG G d).Adj x.1 y.1 → K.Adj x y := by
     intro x y hxy
     have hx := x.2; have hy := y.2
-    simp only [Subgraph.deleteVerts_verts, Subgraph.verts_top, Set.mem_diff, Set.mem_univ, true_and] at hx hy
-    simp [hK, Subgraph.deleteVerts_adj, hx, hy, hxy]
+    simp only [Subgraph.deleteVerts_verts, Subgraph.verts_top, Set.mem_sdiff, Set.mem_univ, true_and] at hx hy
+    simp [hK, hx, hy, hxy]
   have hmem : ∀ x : W ⊕ Fin d, x ∉ u → x ∈ ((⊤ : (auxG G d).Subgraph).deleteVerts u).verts := by
     intro x hx; simp [hx]
   have hnot : ∀ x : ((⊤ : (auxG G d).Subgraph).deleteVerts u).verts, x.1 ∉ u := by
@@ -123,7 +123,7 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
     rw [h3] at h2
     exact (Nat.not_odd_iff_even.2 (even_two_mul _)) h2
   · push Not at hD
-    haveI : Fintype K.ConnectedComponent := Fintype.ofFinite _
+    have : Fintype K.ConnectedComponent := Fintype.ofFinite _
     -- vertices of `W` in a component
     let X : K.ConnectedComponent → Finset W := fun k =>
       Finset.univ.filter (fun p => ∃ hp : (Sum.inl p : W ⊕ Fin d) ∉ u,
@@ -145,11 +145,20 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
         rw [← Sum.inl_injective h1, ← Sum.inl_injective h2]; exact hpq
     have hXcard : ∀ k, (X k).card = k.supp.ncard := by
       intro k
-      rw [← Set.ncard_coe_finset]
-      symm
-      apply Set.ncard_congr' 
-      refine ⟨fun v => ⟨(v.1.1).elim id (fun j => absurd (hD j) ?_), ?_⟩, fun p => ⟨⟨Sum.inl p.1, hmem _ ?_⟩, ?_⟩, ?_, ?_⟩
-      all_goals sorry
+      rw [← Set.ncard_coe_finset, ← Set.ncard_image_of_injective _ (Sum.inl_injective (β := Fin d)),
+        ← Set.ncard_image_of_injective _ (Subtype.val_injective)]
+      congr 1
+      ext x
+      constructor
+      · rintro ⟨p, hp, rfl⟩
+        have hp' := (Finset.mem_filter.1 (Finset.mem_coe.1 hp)).2
+        obtain ⟨hp1, hp2⟩ := hp'
+        exact ⟨⟨Sum.inl p, hmem _ hp1⟩, hp2, rfl⟩
+      · rintro ⟨⟨x, hx⟩, hxk, rfl⟩
+        have hxu := hnot ⟨x, hx⟩
+        rcases x with p | j
+        · exact ⟨p, Finset.mem_coe.2 (Finset.mem_filter.2 ⟨Finset.mem_univ _, hxu, hxk⟩), rfl⟩
+        · exact absurd (hD j) hxu
     choose Bk hBk hBkX hBkc using fun k => H (X k)
     let BB : Finset (Finset W) := Finset.univ.biUnion Bk
     have hne : ∀ k, ∀ b ∈ Bk k, b.Nonempty := by
@@ -178,7 +187,7 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
     have hBBc : BB.card = ∑ k, (Bk k).card := by
       apply Finset.card_biUnion
       intro k _ k' _ hkk
-      rw [Finset.disjoint_left]
+      refine Finset.disjoint_left.2 ?_
       intro b hb hb'
       have := (hcross k k' hkk b hb b hb').1
       rw [disjoint_self] at this
@@ -190,7 +199,7 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
         · congr 1
           ext p; simp [X]
         · intro k _ k' _ hkk
-          rw [Finset.disjoint_left]
+          refine Finset.disjoint_left.2 ?_
           intro p hp hp'
           exact G.loopless.irrefl p (hXdisj k k' hkk p hp p hp')
       have h2 : (Finset.univ.filter (fun p => (Sum.inl p : W ⊕ Fin d) ∉ u)).card = uᶜ.ncard := by
@@ -204,7 +213,7 @@ theorem exists_model_colorable {W : Type*} [Fintype W] [DecidableEq W] (G : Simp
       rw [Nat.card_eq_fintype_card, Fintype.card_sum, Fintype.card_fin] at h3
       omega
     have hsum2 : ∑ k, (X k).card + K.oddComponents.ncard ≤ ∑ k, 2 * (Bk k).card := by
-      have : K.oddComponents.ncard = ∑ k, if Odd k.supp.ncard then 1 else 0 := by
+      have : K.oddComponents.ncard = ∑ k : K.ConnectedComponent, if Odd k.supp.ncard then 1 else 0 := by
         rw [Finset.sum_boole, ← Set.ncard_coe_finset]
         simp [oddComponents]
       rw [this, ← Finset.sum_add_distrib]

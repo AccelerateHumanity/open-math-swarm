@@ -73,16 +73,18 @@ Result: no failures (verify_exact_200.txt). The smallest ratio (KM lower bound)/
 
 Float sanity checks (check_lemmas.py, q < 400) confirm each step of the reduction: L < 1/Σ, the identity for q^{\underline{j+1}}/q^{j+1}, Σ ≥ (m+1)T_{j−1}, (★) for q ≥ 50, and the j = 0 inequality. For k up to 2000 at q = 2k−3 the ratio KM/L stays about 2.2.
 
-## Lean
-The file `draft.lean` compiles (probe). It contains:
-* the definitions `plotkinBound`, `kmTerm` and `kornerMartonBound` (a `Finset.inf'` over j ∈ range(k−1));
-* the faithful `Statement`, quantified over prime powers q ≥ 2k−3 and k ≥ 3;
-* the reduction of `solution` to two lemmas, `large_q` (q ≥ 50, Steps 0–2) and `small_q` (q < 50, the finite check).
+## Lean (accepted, id own_arXiv_2505_05239_Conjecture_after_Theor_a07999e5)
+`solution.lean` proves `Statement` with no sorry and only the standard axioms. The formal proof uses a sharper, uniform hand argument that covers **every** integer q >= 2k-3, k >= 3, so the finite computer check of Step 3 is no longer needed.
 
-Both lemmas are still `sorry`. `small_q` needs about 3000 certified logarithm inequalities, which is impractical without native_decide. A Lean proof would need a sharper hand argument that lowers the threshold, or a reflective log-bound tactic.
+Uniform argument (T_i, S, Σ = Σ_{i=0}^{k-2} T_i as above, r = (q-1)/q):
+* (A) 1/L = 1 + (q/(q-1))S > 1 + S = Σ (S > 0).
+* (B) j = t+1 >= 1, m = k-2-t >= 1. q^{\underline{t+2}}/q^{t+2} = r^{t+1}/T_t and Σ >= T_t + m T_{t+1}, with T_{t+1} = T_t F, F = (q-1)/(q-2-t). So KM_j/L > r^{t+1}(1 + mF) ℓ, ℓ = log_q((q-j)/m). Bernoulli gives r^{t+1} >= s := 1-(t+1)/q, and s > 1/2 (since 2(t+1) <= 2k-4 < q), sF >= 1 (equivalent to t+1 >= 0). Hence KM_j/L > (m+s) ℓ.
+  - If q > k, put c = q-k+1 >= 2; then c >= m, q <= 2c+1 and (q-j)/m = (c+m)/m. Lemma: ((c+m)/m)^{2m+1} >= (2c+1)^2 (m = 1: c(c^2-c-1) >= 0; m >= 2: with y = c/m >= 1, (1+y)^m >= 1+my+m(m-1)/2 y^2 >= 1+3c/2, and 2(1+3c/2)^2 >= (1+2c)^2). So (2m+1)ℓ >= 2, i.e. (m+1/2)ℓ >= 1.
+  - If q = k, then q = k = 3, j = 1, m = 1, s = 2/3: (5/3) log_3 2 >= 1 since 2^5 >= 3^3.
+* (C) j = 0: Σ >= 1 + (k-2)T_1 >= k-1 and KM_0 = log_q(q/(k-1)). With n = k-1, q >= 2n-1: (q/n)^n >= q except for (q,k) = (3,3), (5,4) (n = 2: q >= 4; n = 3: q >= 6; n >= 4: q/n >= 7/4 and (7/4)^{n-1} >= n). The two exceptions: Σ >= 3 and (3/2)^3 >= 3; Σ >= 11/3 and (5/3)^11 >= 5^3.
 
 ## Uncertainty
-* The proof for q ≥ 50 was checked line by line and numerically. The finite range rests on my own rigorous-arithmetic Python script, not on a formal proof.
+* The whole statement (all k >= 3, all prime powers, indeed all integers q >= 2k-3) is now machine-checked in Lean; the earlier q >= 50 / computer-check route is superseded.
 * Prior art: the WebSearch found only the paper and its precursor, with no proof since. The cloud/prior.py lookup did not complete in this run (it was killed or timed out). The brief reports that it found no hit.
 * Not opened (blocked): arxiv.org web pages (the paper was read from the bulk copy), Semantic Scholar, Zenodo.
 

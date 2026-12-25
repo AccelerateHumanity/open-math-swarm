@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2505_05239_Conjecture_after_Theor_a07999e5",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2505.05239, Conjecture after Theorem 4 (Section III)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5 (50s)\nwarning: Swarm/Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5.lean:162:42: Variable name `hy` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hy\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5.lean:346:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5.lean:346:68: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5:irArts\nwarning: Swarm/Cown_arXiv_2505_05239_Conjecture_after_Theor_a07999e5.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k q : Nat) (hk : instLENat.le 3 k),\\n  IsPrimePow q →\\n    instLENat.le (instHSub.hSub (instHMul.hMul 2 k) 3) q →\\n      Real.instLT.lt (Swarm.plotkinBound q k) (Swarm.kornerMartonBound q k ⋯)\",\"Swarm.plotkinBound : Nat → Nat → Real := fun q k =>\\n  Real.instInv.inv\\n    (instHAdd.hAdd 1\\n      (instHMul.hMul (instHDiv.hDiv q.cast (instHSub.hSub q.cast 1))\\n        ((Finset.Icc 1 (instHSub.hSub k 2)).sum fun i =>\\n          instHDiv.hDiv (instHPow.hPow (instHSub.hSub q.cast 1) i) ((instHSub.hSub q 2).descFactorial i).cast)))\",\"Swarm.kornerMartonBound : Nat → (k : Nat) → instLENat.le 2 k → Real := fun q k hk => (Finset.range (instHSub.hSub k 1)).inf' ⋯ fun j => Swarm.kmTerm q k j\",\"Swarm.kornerMartonBound._proof_2 : ∀ (k : Nat), instLENat.le 2 k → (Finset.range (instHSub.hSub k 1)).Nonempty := (no value)\",\"Swarm.kornerMartonBound._proof_1 : ∀ (k : Nat), instLENat.le 2 k → Eq (instHSub.hSub k 1) 0 → False := (no value)\",\"Swarm.kmTerm : Nat → Nat → Nat → Real := fun q k j =>\\n  instHMul.hMul (instHDiv.hDiv (q.descFactorial (instHAdd.hAdd j 1)).cast (instHPow.hPow q.cast (instHAdd.hAdd j 1)))\\n    (Real.logb q.cast (instHDiv.hDiv (instHSub.hSub q.cast j.cast) (instHSub.hSub (instHSub.hSub k.cast j.cast) 1)))\",\"Swarm.Statement._proof_2 : ∀ (k : Nat), instLENat.le 3 k → instLENat.le 2 k := (no value)\",\"Swarm.Statement._proof_1 : ∀ (k : Nat), instLENat.le 3 k → Not (instLENat.le 2 k) → False := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k q : Nat) (hk : instLENat.le 3 k),\n  IsPrimePow q →\n    instLENat.le (instHSub.hSub (instHMul.hMul 2 k) 3) q →\n      Real.instLT.lt (Swarm.plotkinBound q k) (Swarm.kornerMartonBound q k ⋯)",
+   "Swarm.plotkinBound : Nat → Nat → Real := fun q k =>\n  Real.instInv.inv\n    (instHAdd.hAdd 1\n      (instHMul.hMul (instHDiv.hDiv q.cast (instHSub.hSub q.cast 1))\n        ((Finset.Icc 1 (instHSub.hSub k 2)).sum fun i =>\n          instHDiv.hDiv (instHPow.hPow (instHSub.hSub q.cast 1) i) ((instHSub.hSub q 2).descFactorial i).cast)))",
+   "Swarm.kornerMartonBound : Nat → (k : Nat) → instLENat.le 2 k → Real := fun q k hk => (Finset.range (instHSub.hSub k 1)).inf' ⋯ fun j => Swarm.kmTerm q k j",
+   "Swarm.kornerMartonBound._proof_2 : ∀ (k : Nat), instLENat.le 2 k → (Finset.range (instHSub.hSub k 1)).Nonempty := (no value)",
+   "Swarm.kornerMartonBound._proof_1 : ∀ (k : Nat), instLENat.le 2 k → Eq (instHSub.hSub k 1) 0 → False := (no value)",
+   "Swarm.kmTerm : Nat → Nat → Nat → Real := fun q k j =>\n  instHMul.hMul (instHDiv.hDiv (q.descFactorial (instHAdd.hAdd j 1)).cast (instHPow.hPow q.cast (instHAdd.hAdd j 1)))\n    (Real.logb q.cast (instHDiv.hDiv (instHSub.hSub q.cast j.cast) (instHSub.hSub (instHSub.hSub k.cast j.cast) 1)))",
+   "Swarm.Statement._proof_2 : ∀ (k : Nat), instLENat.le 3 k → instLENat.le 2 k := (no value)",
+   "Swarm.Statement._proof_1 : ∀ (k : Nat), instLENat.le 3 k → Not (instLENat.le 2 k) → False := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
