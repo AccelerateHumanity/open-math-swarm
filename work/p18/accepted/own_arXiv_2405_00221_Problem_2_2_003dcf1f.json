@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2405_00221_Problem_2_2_003dcf1f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2405.00221, Problem 2.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2405_00221_Problem_2_2_003dcf1f (10s)\nwarning: Swarm/Cown_arXiv_2405_00221_Problem_2_2_003dcf1f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2405_00221_Problem_2_2_003dcf1f:irArts\nwarning: Swarm/Cown_arXiv_2405_00221_Problem_2_2_003dcf1f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat),\\n  instLENat.le 1 k →\\n    ∀ (c : Fin k → Real),\\n      (∀ (j : Fin k), Set.instMembership.mem (Set.Icc 0 1) (c j)) →\\n        IsLeast\\n          {\\n            Mem := fun x =>\\n              Exists fun A =>\\n                And (∀ (j : Fin k), And (A j).Nonempty (And (IsCompact (A j)) (Eq (Swarm.schneiderIndex (A j)) (c j))))\\n                  (Eq x (Swarm.schneiderIndex (Finset.univ.sum fun j => A j))) }\\n          (Swarm.candidate k c)\",\"Swarm.schneiderIndex : Set Real → Real := fun A =>\\n  Real.instInfSet.sInf\\n    {\\n      Mem := fun t =>\\n        And (Real.instLE.le 0 t)\\n          (Convex Real\\n            (instHAdd.hAdd A (instHSMul.hSMul t ((ClosureOperator.instFunLike (Set Real)).coe (convexHull Real) A)))) }\",\"Swarm.candidate : (k : Nat) → (Fin k → Real) → Real := fun k c =>\\n  Real.instMax.max 0\\n    (iInf fun σ =>\\n      instHDiv.hDiv\\n        (instHSub.hSub 1\\n          (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow 2 j.val) (Swarm.r (c (EquivLike.toFunLike.coe σ j)))))\\n        (instHAdd.hAdd (instHSub.hSub (instHPow.hPow 2 k) 1)\\n          (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow 2 j.val) (Swarm.r (c (EquivLike.toFunLike.coe σ j))))))\",\"Swarm.candidate._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.r : Real → Real := fun c => instHDiv.hDiv (instHSub.hSub 1 c) (instHAdd.hAdd 1 c)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat),\n  instLENat.le 1 k →\n    ∀ (c : Fin k → Real),\n      (∀ (j : Fin k), Set.instMembership.mem (Set.Icc 0 1) (c j)) →\n        IsLeast\n          {\n            Mem := fun x =>\n              Exists fun A =>\n                And (∀ (j : Fin k), And (A j).Nonempty (And (IsCompact (A j)) (Eq (Swarm.schneiderIndex (A j)) (c j))))\n                  (Eq x (Swarm.schneiderIndex (Finset.univ.sum fun j => A j))) }\n          (Swarm.candidate k c)",
+   "Swarm.schneiderIndex : Set Real → Real := fun A =>\n  Real.instInfSet.sInf\n    {\n      Mem := fun t =>\n        And (Real.instLE.le 0 t)\n          (Convex Real\n            (instHAdd.hAdd A (instHSMul.hSMul t ((ClosureOperator.instFunLike (Set Real)).coe (convexHull Real) A)))) }",
+   "Swarm.candidate : (k : Nat) → (Fin k → Real) → Real := fun k c =>\n  Real.instMax.max 0\n    (iInf fun σ =>\n      instHDiv.hDiv\n        (instHSub.hSub 1\n          (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow 2 j.val) (Swarm.r (c (EquivLike.toFunLike.coe σ j)))))\n        (instHAdd.hAdd (instHSub.hSub (instHPow.hPow 2 k) 1)\n          (Finset.univ.sum fun j => instHMul.hMul (instHPow.hPow 2 j.val) (Swarm.r (c (EquivLike.toFunLike.coe σ j))))))",
+   "Swarm.candidate._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.r : Real → Real := fun c => instHDiv.hDiv (instHSub.hSub 1 c) (instHAdd.hAdd 1 c)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

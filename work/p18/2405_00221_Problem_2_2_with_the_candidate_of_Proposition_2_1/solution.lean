@@ -236,7 +236,6 @@ lemma covering {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ι → Set ℝ) (
     · intro s hs; simpa using Finset.mem_powerset.1 hs
     · intro s hs; simpa using Finset.mem_powerset.1 hs
     · intro s hs
-      simp only
       rw [Finset.sdiff_sdiff_eq_self (Finset.mem_powerset.1 hs)]
   have hpair : ∀ s ∈ T.powerset, len s + len (T \ s) =
       2 * ((1 + t) * ∑ j, (M j - m j) - ∑ j ∈ T, ((M j - m j) + (q j - p j)) / 2) := by
@@ -277,7 +276,7 @@ lemma covering_index {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ι → Set 
     have : ∀ s : Finset ι, IsCompact (∑ j ∈ s, A j) := by
       intro s
       induction s using Finset.induction_on with
-      | empty => simpa using (isCompact_singleton (x := (0 : ℝ)))
+      | empty => simp
       | insert a s ha ih => rw [Finset.sum_insert ha]; exact (hc a).add ih
     exact this _
   have hBn : (∑ j, A j).Nonempty :=
@@ -383,7 +382,7 @@ lemma tail_two_pow : ∀ (k : ℕ) (i : Fin k),
         rw [Finset.sum_mul]
         exact Finset.sum_congr rfl fun x _ => by split_ifs <;> simp
       rw [e, this]
-      simp [Fin.le_zero_iff, Fin.succ_ne_zero]
+      simp [Fin.succ_ne_zero]
       ring
 
 lemma card_tail (k : ℕ) (i : Fin k) :
@@ -515,7 +514,7 @@ lemma blocks_greatest {N : ℕ} {s L : ℝ} (hN : 2 ≤ N) (hs : 0 < s) (hL : 0 
 
 lemma blocks_compact (N : ℕ) (s L : ℝ) : IsCompact (blocks N s L) := by
   have : blocks N s L = ⋃ i ∈ Finset.range N, Set.Icc ((i : ℝ) * s) (i * s + L) := by
-    ext x; simp [blocks]
+    ext x; simp only [blocks, Set.mem_iUnion, Finset.mem_range, Set.mem_Icc, exists_prop]; rfl
   rw [this]
   exact (Finset.range N).isCompact_biUnion fun i _ => isCompact_Icc
 
@@ -601,8 +600,8 @@ lemma blocks_add (N : ℕ) (L l : ℝ) (hL : 0 ≤ L) (hl : 0 ≤ l) :
     refine ⟨i + e * N, ?_, ?_, ?_⟩
     · have : e * N ≤ 1 * N := Nat.mul_le_mul_right _ (by omega)
       omega
-    · push_cast; simp only; linarith
-    · push_cast; simp only; linarith
+    · push_cast; linarith
+    · push_cast; linarith
   · rintro ⟨i, hi, h1, h2⟩
     have : ∃ i' e : ℕ, i' < N ∧ e < 2 ∧ i = i' + e * N := by
       by_cases h : i < N
@@ -627,7 +626,7 @@ lemma blocks_sum : ∀ (k : ℕ) (ρ : Fin k → ℝ), (∀ j, 0 ≤ ρ j) →
     intro ρ _
     ext x
     simp only [Finset.univ_eq_empty, Finset.sum_empty, Set.mem_zero, blocks, pow_zero,
-      Nat.lt_one_iff, Set.mem_setOf_eq, exists_eq_left]
+      Nat.lt_one_iff, Set.mem_ofPred_eq, exists_eq_left]
     constructor
     · rintro rfl; simp
     · rintro ⟨a, b⟩; simp at a b; linarith

@@ -571,7 +571,7 @@ lemma formNorm_le (u : (⊤ : Submodule ℂ (Lp ℂ 2 ν))) : formNorm a u ≤ 2
   have h1 : (a u u).re ≤ ‖(u : Lp ℂ 2 ν)‖ * ‖A u‖ :=
     (Complex.re_le_norm _).trans (norm_inner_le_norm (𝕜 := ℂ) (u : Lp ℂ 2 ν) (A u))
   have h2 : ‖A u‖ ≤ 3 * ‖(u : Lp ℂ 2 ν)‖ := by
-    simpa using op_norm_le de_bound (u : Lp ℂ 2 ν)
+    exact (op_norm_le de_bound (u : Lp ℂ 2 ν)).trans (le_of_eq (by ring))
   nlinarith
 
 lemma a_closed : IsClosedSectorial a := by

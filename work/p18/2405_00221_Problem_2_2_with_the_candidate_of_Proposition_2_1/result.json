@@ -1,0 +1,18 @@
+{
+ "statement": "For every k >= 1 and all c_1,...,c_k in [0,1], the minimum of c(A_1+...+A_k) over non-empty compact A_j in R with c(A_j)=c_j exists and equals max(0, min over permutations s of (1 - S_s)/(2^k - 1 + S_s)), S_s = sum_{j=1}^k 2^{j-1} r(c_{s(j)}), r(c)=(1-c)/(1+c). (The paper poses 'find F_1' and calls the right side 'a possible candidate'; it proves k=2 and the upper bound.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The candidate is the exact minimum for every k. Let d_j = diam A_j, u_j = (1+c_j)d_j/2, D = sum d_j, E = (1+c(sum))D. Covering: for each T, replace sets outside T by intervals and the others by their hull minus a largest gap; 2^|T| intervals lengthened by the largest gap G of the sum cover [0,E], with total length 2^|T|(E - sum_T u_j), so sum_T u_j <= (1-2^{-|T|})E. Since d_j = (1+r_j)u_j, order r_1<=...<=r_k and apply Abel summation to the tail sets {i..k}: 2^k D <= E(2^k-1+S), S = sum 2^{j-1} r_j, hence c(sum) >= (1-S)/(2^k-1+S). D=0 is trivial. Attainment is the paper's example of Proposition 2.1. So Proposition 2.2 (c*(A) = ceil(log2(1/(1-c(A)))) for c(A)<1) becomes unconditional. Lean checker printed PASS on the full statement (IsLeast). Not searched: Zenodo, Palomar, Semantic Scholar, and GitHub issues by arXiv number (rate limit).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2405_00221_Problem_2_2_003dcf1f",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2405_00221_Problem_2_2_with_the_candidate_of_Proposition_2_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2405_00221_Problem_2_2_with_the_candidate_of_Proposition_2_1/writeup.md",
+ "references": [
+  "M. Meyer, arXiv:2405.00221, J. Inequal. Appl. 2025, Paper No. 103",
+  "M. Meyer, arXiv:2610.26744 (checked: does not treat the problem)",
+  "R. Schneider, A measure of convexity for compact sets, Pacific J. Math. 58 (1975) 617-625 (cited via the source)"
+ ],
+ "next_step": "Before publishing, rerun the GitHub issue search for 2405.00221 when the rate limit allows, and check Zenodo, Palomar and Semantic Scholar from another machine."
+}
