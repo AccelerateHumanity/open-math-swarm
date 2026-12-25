@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/19_78.lean",
+   "target": "Kourovka.«19.78».kourovka_19_78",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "summary": "Not resolved. The formal statement faithfully encodes Serre's question and no edge case trivialises it (simple abelian groups are finite; SL(2,Q) itself fails because of its centre). Only elementary necessary conditions were derived, probably folklore and not Lean-checked: an infinite simple H in SL(2,Q) contains neither -I nor any trace-0 element, is not finitely generated, is Zariski dense, and is dense in SL(2,R) and in SL(2,Q_p) for every prime p. Proofs are in the write-up. Building H as a direct limit by adjoining generic solutions of normal-closure equations stalls because Q is countable. No earlier resolution was found in the sources reached. GitHub issue/PR search (rate limited), Zenodo, Palomar and Semantic Scholar could not be searched; arXiv 1802.09258 and Cantat's note were seen only as search extracts.",
+   "lean_status": "none",
+   "references": [
+    "Kourovka Notebook, arXiv:1401.0300v51, Problems 19.78 and 15.57 (read)",
+    "arXiv:1802.09258, Question 1.1 (search extract only)",
+    "S. Cantat, Four Questions, One Partial Answer, Question A (search extract only)",
+    "arXiv:2308.07785 (keyword scan only)"
+   ],
+   "next_step": "Rerun the GitHub, Zenodo and Palomar prior-art searches when available; otherwise leave as a hard open problem.",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/Kourovka/19_78.md"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1220.lean",
+   "target": "Erdos1220.erdos_1220",
+   "verdict": "solved_in_literature",
+   "tractability": 0,
+   "confidence": 0.93,
+   "summary": "The formal statement matches the source question lambda -> (lambda, aleph_1)^2; I found no formalization flaw. It is independent of ZFC, so neither a Lean proof nor a Lean disproof can be expected. (1) Not provable: Shelah and Stanley (APAL 36, 1987, section 3) force a counterexample; Ji Ho Bae's Lean 4 project jbaelaw/erdos1220-lean (PALOMAR-2026-09-26-000001) states and proves that ZFC does not entail the first-order form, with a faithfulness theorem to the Mathlib-level statement. (2) Not refutable: under GCH the answer is yes, as Erdos and Hajnal noted according to the docstring. The write-up gives a complete proof for every strong limit lambda: a pressing-down argument gives theta -> (theta, aleph_1)^2 for regular aleph_0-inaccessible theta, then blocks of size (2^rho_i)^+ are canonized and the lemma is applied to cf(lambda). Passing from ZFC to Lean's stronger theory (universes) is a standard meta-argument, not checked in Lean. I read the statements and README of the Lean project but did not build it or review its proof. Not opened: the Shelah-Stanley paper, ErHa71, erdosproblems.com/1220, the Palomar entry; Komjath's survey was seen only in a search extract. GitHub keyword searches were cut off by rate limits.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/ErdosProblems/1220.md",
+   "references": [
+    "Shelah, Stanley, A theorem and some consistency results in partition calculus, Ann. Pure Appl. Logic 36 (1987), 119-152",
+    "https://github.com/jbaelaw/erdos1220-lean",
+    "https://palomar-registry.org/entry?id=PALOMAR-2026-09-26-000001&version=1",
+    "https://github.com/google-deepmind/formal-conjectures/pull/6631",
+    "Komjath, The Erdos-Hajnal problem list, Bull. Symb. Log. (2025), 418-461, Problem 4"
+   ],
+   "next_step": "Do not attempt an unconditional Lean proof or disproof. Optionally, formalize the conditional theorem for strong limit lambda from the write-up as a companion result."
+  }
+ ]
+}

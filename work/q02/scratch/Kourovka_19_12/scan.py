@@ -15,22 +15,31 @@ def mulmod(A,B,p):
     return (shl((shl(hi)+mid)%p)+lo)%p
 def vm(A,b,p): # elementwise product mod p
     s=18; return ((((A*(b>>s))%p)<<s)%p + A*(b&((1<<s)-1))%p)%p
+def limbs(A): return [((A>>(16*i))&65535).astype(float) for i in range(8)]
+def mulbig(A,B,p): # object arrays, p<2^120
+    n=(p.bit_length()+15)//16
+    LA=limbs(A)[:n] if n<=8 else None; LB=limbs(B)[:n]
+    R=0
+    for i in range(n):
+        for j in range(n): R=R+(np.rint(LA[i]@LB[j]).astype(np.int64).astype(object)<<(16*(i+j)))
+    return R%p
 f=sys.stdin
 while True:
     h=f.readline()
     if not h: break
     if not h.startswith('T '): continue
-    _,name,k,p=h.split();k=int(k);p=int(p); assert p<2**36
+    _,name,k,p=h.split();k=int(k);p=int(p);big=p>=2**36; dt=object if big else np.int64; assert p<2**120
     f.readline()
     inv=np.array(f.readline().split(),dtype=int)
-    X=np.array([f.readline().split() for _ in range(k)],dtype=np.int64)
+    X=np.array([[int(a) for a in f.readline().split()] for _ in range(k)],dtype=object if big else np.int64)
+    if big: X=np.array([[int(a) for a in r] for r in X],dtype=object)
     deg=[pow(int(x),-1,p) for x in X[:,0]]
     Xi=X[:,inv]
     todo=[c for c in range(k) if (X[:,c]==0).any()]
     bad=[];nd=0;mind=k
     for c in todo:
-        w=np.array([int(a)*d%p for a,d in zip(X[:,c],deg)],dtype=np.int64)[:,None]
-        A=mulmod(X.T.copy(),vm(Xi,w,p),p)!=0
+        w=np.array([int(a)*d%p for a,d in zip(X[:,c],deg)],dtype=dt)[:,None]
+        A=((mulbig(X.T,Xi*w%p,p) if big else mulmod(X.T.copy(),vm(Xi,w,p),p))!=0).astype(bool)
         if A[np.arange(k),np.arange(k)].all(): continue
         nd+=1
         m=mbm(csr_matrix(A.astype(np.int8)),perm_type='column')

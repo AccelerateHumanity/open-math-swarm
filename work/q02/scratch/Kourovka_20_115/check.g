@@ -1,4 +1,4 @@
-if LoadPackage("ctbllib")<>true then Print("NOCTBLLIB\n"); QUIT; fi;
+LoadPackage("ctbllib");;
 names:=AllCharacterTableNames(IsDuplicateTable,false);;
 Print("version ",InstalledPackageVersion("ctbllib")," tables ",Length(names),"\n");
 cnt:=0;; ch:=0;; bad:=0;; skipped:=[];; nonsol:=0;;
@@ -18,7 +18,7 @@ for nm in names do
   fi; od;
  od;
  if cnt mod 500=0 then Print(cnt,"\n"); fi;
- Unbind(t); CallFuncList(function() end,[]);
+ 
 od;
 Print("DONE tables ",cnt," nonsolvable ",nonsol," chars ",ch," bad ",bad," skipped ",skipped,"\n");
 QUIT;

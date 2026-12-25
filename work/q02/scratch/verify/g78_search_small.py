@@ -31,5 +31,9 @@ while time.time()-T0<float(sys.argv[2]):
         B=list(A); i=rng.integers(len(A)); B[i]=mv(A[i],.3*.985**it+.01)
         g=rat(val(B,G))
         if g<=f:A,f=B,g
-    r=val(A,H); out.append((rat(r),r[0],[(o[0],round(o[3],2)) for o in A]))
+    r=val(A,H); q=np.array([0.,0.])
+    if rat(r)<1.004:
+        for _ in range(40): q+=np.array(val(A,Ro.random(250000,random_state=int(rng.integers(1<<30))).as_matrix()))/40
+        x=[[an(o[1]@o[2]) if o[0] else an((np.trace(o[1])-1)/2)] for o in A]; print("RECHECK 1e7 samples: small-sample",rat(r),"large-sample",q[1]/(4*q[0]*(1-q[0])),"mu",q[0],[(o[0],round(o[3],4)) for o in A],np.round(np.ravel(x),3),flush=True)
+    out.append((rat(r),r[0],[(o[0],round(o[3],2)) for o in A]))
 out.sort(key=lambda z:z[0]); print(len(out)); [print(o) for o in out[:6]]
