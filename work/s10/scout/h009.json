@@ -1,0 +1,44 @@
+{
+  "read": "40 abstracts read; paper.py --statements run on all 40 papers (4 runs of 10); opened full text of 2611.37797, 2610.00946, 2611.28840, 2612.03970, 2612.06900, 2612.16111, 2612.09660, 2611.36931 (partial reads of the relevant sections).",
+  "candidates": [
+    {
+      "source_id": "2611.37797",
+      "label": "Question 1 (Section 4)",
+      "title": "On the inverse Galois problem for domination polynomials",
+      "url": "https://arxiv.org/abs/2611.37797",
+      "statement": "For a finite simple graph G on vertex set V, the domination polynomial is D(G,x) = sum over all dominating sets S of G of x^{|S|} (S is dominating if every vertex lies in S or has a neighbour in S). Its Galois group is the Galois group over Q of the splitting field of D(G,x). Question: is (Z/2Z)^r realizable as the Galois group of D(G,x) for some finite simple graph G, for every r >= 1? Can it always be realized by a connected graph G?",
+      "known": "The paper realizes (Z/2Z)^r for r <= 4, connected (Z/2Z)^4 via a connected-product principle (irrelevant edges between domination-covered vertices; D multiplies over disjoint unions). Complete graphs K_n give (Z/nZ)^x, so they cannot reach arbitrary rank. In the chromatic setting every rank is known. An AI swarm (FlareZ123/sniper, problems/domination-galois-realization, not peer reviewed) claims connected ranks 5 and 6 on 20 and 24 vertices using two 8-vertex private-leaf gadgets with fields Q(sqrt5, sqrt-11) and Q(sqrt-3, sqrt-7). It says rank 7 and arbitrary rank are open. It also claims two obstructions: (a) a real-rooted classification (Oboudi's conjecture: real-rooted domination polynomials have splitting field Q or Q(sqrt5)), so totally real multiquadratic fields of rank >= 2 are impossible; (b) every nonreal multiquadratic domination splitting field contains one of a finite list of imaginary quadratic fields (|disc| < 544 for imaginary quadratic full fields).",
+      "why": "Either answer is interesting. A negative answer (bounded rank) would contrast sharply with the chromatic case. The claimed trace and Northcott obstructions already force every high-rank field to be nonreal and to contain one of a few small imaginary quadratic fields. Push that to a rank bound: show that the independent square classes (discriminants of quadratic factors) of D(G,x) come from a controlled finite set, for example through the weighted private-leaf inequality. For the positive direction, search systematically for families of gadgets (graphs with private leaves and universal or domination-covered vertices) whose domination polynomial is x^a (x+2)^b (x^2+3x+1)^c times one quadratic with a parametrized discriminant d(n), taking infinitely many square classes. Glue them with irrelevant edges as in the paper's Proposition 4.6.",
+      "status_check": "prior.py with --arxiv 2611.37797 and phrases on domination polynomial Galois groups: hits were the sniper swarm issues and README (rank 6 partial, arbitrary rank stated open as of its 19 Dec 2026 commit), trureturing issues on other cases (cyclic cubic factor, A4 quartic factor, rank five), and a lean4human repo for the Z/3 case. WebSearch with several phrasings found nothing that settles Question 1. Zenodo, Palomar and Semantic Scholar could not be reached (blocked).",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2611.37797",
+      "label": "Question 5 (Section 6), domination half",
+      "title": "On the inverse Galois problem for domination polynomials",
+      "url": "https://arxiv.org/abs/2611.37797",
+      "statement": "With D(G,x) = sum over dominating sets S of a finite simple graph G of x^{|S|}, and Gal(D(G,x)) the Galois group over Q of its splitting field: does the cyclic group Z/8Z occur as Gal(D(G,x)) for some connected graph G? Does the quaternion group Q8 occur as Gal(D(G,x)) for some connected graph G? (The paper's Question 5 also asks this for chromatic polynomials; the paper calls Z/8Z and Q8 the smallest even-order groups whose domination realizability is open.)",
+      "known": "The paper realizes every even-order group of order < 6 (and more) by domination polynomials. For chromatic polynomials, C8 and Q8 are claimed by the sniper AI swarm (explicit huge clique-plus-star graphs), so only the domination half remains. The same swarm claims (not peer reviewed): neither C8 nor Q8 is the full domination Galois group of any graph on at most 10 vertices (all 78,253 order-ten octic candidates checked), and no connected cograph on at most 16 vertices realizes them.",
+      "why": "This is a pure search problem with an explicit exclusion range (n <= 10 for all graphs, cographs to 16). A day of search over structured families on 11 to 20 vertices could find a witness: graphs with private leaves whose residual factor after stripping x, x+2, x^2+3x+1 is an octic, or connected products of two gadgets with splitting fields inside a C8 or Q8 extension. The splitting field must be nonreal (an odd-order-free but non-real-rooted case), and for Q8 it must contain the fields of a known Q8 polynomial. Certify with an exact Galois group computation (resolvents, or Magma/PARI in the swarm).",
+      "status_check": "prior.py (arXiv number and phrases 'domination polynomial Galois group Q8'): no settlement found. The sniper README says 'Existence above ten remains open'. WebSearch: nothing. Zenodo, Palomar and Semantic Scholar were not reachable.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2610.00946",
+      "label": "Remark 3.6",
+      "title": "Baire-category transfer between Engel and Pierce expansions",
+      "url": "https://arxiv.org/abs/2610.00946",
+      "statement": "Every x in (0,1] has a unique modified Engel expansion x = sum_{n>=1} 1/((m_1-1)(m_2-1)...(m_{n-1}-1) m_n) with integers 2 <= m_1 < m_2 < ... . Equivalently, m_1 is the unique integer with 1/m_1 < x <= 1/(m_1-1), and the digits of x after m_1 are the digits of the tail value y = (m_1-1)(m_1 x - 1)/m_1, which lies in (0, 1/m_1]. Let B = { x in (0,1] : m_{n+1}(x) = m_n(x) + 1 for all sufficiently large n } (the right endpoints of the cylinders J(u) = {x : m_j(x) = u_j, j <= k}). B is a subset of Q ∩ (0,1]. Open question (Remark 3.6): is B = Q ∩ (0,1]? Equivalently, does the orbit of every rational x in (0,1] under x -> (m-1)(m x - 1)/m (with m = floor(1/x)+1) eventually reach a unit fraction 1/j? Equivalently again: is every point of IS_P^- \\ {1} a discontinuity of Moroz's map F from modified Engel to Pierce expansions?",
+      "known": "The paper proves that the discontinuities of F are exactly B \\ {1} and that B is countable and dense. It leaves open whether B is all of Q ∩ (0,1]. My own quick computation (not in the paper): among reduced a/b with b <= 400, only 3,642 of 48,677 orbits reach a unit fraction before the denominator exceeds 10^200. The terminating count grows like D^1.3. Orbits of 2/5 (digits 3, 8, 18, 22, 27, 457, 5954, ...), 4/7 and 5/7 show numerators that grow without visible pattern. So the expected answer is NO, which would make B a proper subset of the rationals.",
+      "why": "A NO answer needs a single rational, e.g. 2/5, provably outside B, or a counting argument: show that the right endpoints s(u)+R(u)/u_k with reduced denominator <= D number o(D^2) (data suggest about D^1.3). That would follow from a lower bound on the reduced denominator of the endpoint in terms of the word u, using x = 1/m + y/(m-1) and gcd bookkeeping (gcd(m-1,b) = gcd(m-1,a-r), r = ma-b). Shallit (Fibonacci Quart. 1993) proved non-termination for 2/(2r+1) under a different 'modified Engel-type' expansion by finding closed forms; a similar closed-form family may exist here. A brute-force search (b <= 3000, 25 steps) found no orbit with bounded numerators, so the counting route looks better. Risk: this resembles the greedy odd Egyptian fraction termination problem, which is notoriously hard for individual rationals.",
+      "status_check": "prior.py --arxiv 2610.00946 plus 'Moroz Perron expansions': nothing. WebSearch on Moroz positive/alternating Perron expansions and on rationals with eventually consecutive digits found only background (Moroz's papers, Shallit's 1993 note on a different expansion). The sniper and open-math-results repositories do not mention this paper. Zenodo and Semantic Scholar were blocked.",
+      "tractability": 2,
+      "interest": 4,
+      "lean_difficulty": 4
+    }
+  ]
+}

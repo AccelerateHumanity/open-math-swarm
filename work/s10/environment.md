@@ -6,3 +6,4 @@
 - Workflow tool: available; `cloud/papers.js` started with `agents: 10`.
 - Pushing to `cloud/s10` works.
 - Checker test: `run_tests.py` reports every case as expected (needs `~/.elan/bin` on PATH; the first call without it failed at once).
+- 15 minutes in: 5 agents at once (one scout per batch, the only jobs that exist in this phase); load 3 to 4, 1.7 GB of memory used, so the machine is not the limit yet.
