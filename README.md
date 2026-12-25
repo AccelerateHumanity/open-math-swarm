@@ -5,6 +5,10 @@ The problems come from [Formal Conjectures](https://github.com/google-deepmind/f
 DeepMind's database of formally stated open problems (Erdős problems, OEIS conjectures, the Kourovka
 notebook, Ben Green's open problems and more), and from conjectures in recent arXiv papers.
 
+**Best result so far:** a proof of Conjecture 1.5 on [caching games](https://arxiv.org/abs/2310.13777), a search game with hidden treasures
+([proof and Lean file](https://github.com/AccelerateHumanity/open-math-swarm/tree/cloud/p20/work/p20/2310_13777_Conjecture_1_5_implies_Conjecture_1_7)).
+We found no earlier proof and have asked the authors of the conjecture; their answer is pending.
+
 **Status: stopped on December 25, 2026, one day after the start.** Entries in the table below passed all the checks listed
 under it. [Candidates from the paper sessions](results/CANDIDATES.md) are listed separately: 177 more statements with accepted
 Lean proofs or disproofs, whose literature search is unfinished. Nothing here is peer reviewed. **No entry so far claims to be the first
