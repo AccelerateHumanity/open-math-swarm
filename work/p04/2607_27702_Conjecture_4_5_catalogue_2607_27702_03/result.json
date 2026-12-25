@@ -1,0 +1,12 @@
+{
+  "statement": "arXiv:2607.27702 Conjecture 4.5: there is an explicit B(k) with F_{<=k}M_Z contained in sum_{|lambda|<=B(k)} Z g(lambda) for all k; the authors suggest B(k)=floor(k/2)+floor(k/6) (4.16). Worked on: whether (4.16) is a valid choice, and the minimal B(k) for k=18..24.",
+  "verdict": "partial",
+  "confidence": 0.95,
+  "complete_argument": true,
+  "summary": "The suggested explicit bound (4.16) B(k)=floor(k/2)+floor(k/6) is false: for (k,n)=(18,12),(20,13),(22,14) there is an integral quasimodular form of weight <=k not in sum_{|lambda|<=n} Z g(lambda). Each case has an independently checked certificate (pure Python, exact arithmetic). f is an integer combination of products A_mu with |mu|<=n+1 and equals a Q-combination of E-monomials of weight <=k to O(q^{N+1}); the truncation is injective on F_{<=2n+2}M (full-rank check), so f is in F_{<=k}M_Z. A rational functional y on the coefficients is integral on all A_mu with |mu|<=n but y(f) has denominator 3. Here L_n = span of A_mu, since s_lambda and e_mu are both Z-bases of Lambda_Z. PARI lattice computations reproduce the paper's table for k<=16 and give minimal B(18,20,22,24)=13,14,15,17. Conjecture 4.5 itself (existence of some explicit B, essentially Main Conjecture D) remains open.",
+  "lean_status": "draft",
+  "lean_path": "/home/user/open-math-swarm/work/p04/2607_27702_Conjecture_4_5_catalogue_2607_27702_03/draft.lean",
+  "writeup_path": "/home/user/open-math-swarm/work/p04/2607_27702_Conjecture_4_5_catalogue_2607_27702_03/writeup.md",
+  "next_step": "Look for a conceptual 3-adic explanation of the extra obstruction at k=18 and a corrected conjectural formula, extending B_min beyond k=24 with a p-local saturation method. A Lean proof of the k=18 failure needs a much smaller certificate.",
+  "references": ["arXiv:2607.27702 (Bachmann-Yu), Conjecture 4.5, (4.16), Section 4.3 table"]
+}

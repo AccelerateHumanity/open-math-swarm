@@ -23,7 +23,7 @@ int main(int argc,char**argv){
     for(int l=1;4*l<=k;l++){size_t s=(size_t)l*(8*l+3); auto&r=row[4*l]; for(size_t i=0;i<r.size();i++) B[s+i]+=r[i];}
     double eps=(4.0*k+20)*ldexp(1.0,-53); double f=(1+eps)/(1-eps);
     double worst=0; size_t wd=0; int fail=0;
-    for(size_t d=0;d<=D;d++) if(B[d]>0){ double r=B[d]/A[d]; if(!(A[d]>=B[d]*f)) fail=1; if(r>worst){worst=r;wd=d;} }
+    for(size_t d=0;d<=D;d++){ if(!isfinite(A[d])||!isfinite(B[d])) fail=1; if(B[d]>0){ double r=B[d]/A[d]; if(!(A[d]>=B[d]*f)) fail=1; if(r>worst){worst=r;wd=d;} } }
     printf("k=%d D=%zu maxratio=%.6f at d=%zu %s\n",k,D,worst,wd,fail?"FAIL":"ok"); fflush(stdout);
   }
 }

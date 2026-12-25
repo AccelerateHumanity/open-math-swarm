@@ -4,6 +4,48 @@ open Finset Classical
 
 set_option linter.unusedSectionVars false
 
+/-- `HasWalk D l u v`: there is a directed walk with exactly `l` arcs from `u` to `v`. -/
+def HasWalk {V : Type*} (D : Digraph V) : ℕ → V → V → Prop
+  | 0, u, v => u = v
+  | l + 1, u, v => ∃ w, HasWalk D l u w ∧ D.Adj w v
+
+/-- A digraph is strong if there is a directed walk from every vertex to every vertex. -/
+def Strong {V : Type*} (D : Digraph V) : Prop := ∀ u v, ∃ l, HasWalk D l u v
+
+/-- The directed distance: the least length of a directed walk from `u` to `v`. -/
+noncomputable def ddist {V : Type*} (D : Digraph V) (u v : V) : ℕ := sInf {l | HasWalk D l u v}
+
+/-- Out-degree. -/
+noncomputable def outDeg {V : Type*} (D : Digraph V) (v : V) : ℕ := Set.ncard {w | D.Adj v w}
+
+/-- In-degree. -/
+noncomputable def inDeg {V : Type*} (D : Digraph V) (v : V) : ℕ := Set.ncard {w | D.Adj w v}
+
+/-- A (loopless) digraph is Eulerian if it is strong and every vertex has equal in- and
+out-degree. Multiple arcs cannot occur in Mathlib's `Digraph`; opposite arcs may. -/
+def Eulerian {V : Type*} (D : Digraph V) : Prop :=
+  (∀ v, ¬ D.Adj v v) ∧ Strong D ∧ ∀ v, outDeg D v = inDeg D v
+
+/-- The minimum degree `min_v min (deg⁺ v) (deg⁻ v)`. -/
+noncomputable def minDeg {V : Type*} (D : Digraph V) : ℕ := ⨅ v, min (outDeg D v) (inDeg D v)
+
+/-- The eccentricity `max_x d(v,x)`. -/
+noncomputable def ecc {V : Type*} [Fintype V] (D : Digraph V) (v : V) : ℕ :=
+  univ.sup fun x => ddist D v x
+
+/-- The average eccentricity. -/
+noncomputable def avec {V : Type*} [Fintype V] (D : Digraph V) : ℝ :=
+  (∑ v, (ecc D v : ℝ)) / Fintype.card V
+
+/-- Conjecture 4.1 of F. J. Osaye, "On the average eccentricity of Eulerian and bipartite Eulerian
+digraphs" (arXiv:2611.12951): there is an absolute constant `c` such that every Eulerian digraph
+`D` of order `n` and minimum degree `δ` satisfies `avec(D) ≤ 3n/(δ+2) + c`. -/
+def Statement : Prop :=
+  ∃ c : ℝ, ∀ (V : Type) [Fintype V] [Nonempty V] (D : Digraph V), Eulerian D →
+    avec D ≤ 3 * (Fintype.card V : ℝ) / ((minDeg D : ℝ) + 2) + c
+
+/-! ### Counting at distance layers -/
+
 /-- Abstract distance data of an Eulerian digraph: arc relation `r`, distance `d`,
 all degrees at least `N - 1`. The axioms are invariant under reversing all arcs. -/
 structure DD {V : Type*} [Fintype V] (r : V → V → Prop) (d : V → V → ℕ) (N : ℕ) : Prop where
@@ -704,7 +746,7 @@ lemma DD.mass_mid (h : DD r d N) {Bad : V → V → Prop} (ho : Ori r Bad)
     simp only [hBB, mem_insert, mem_singleton] at hp
     rcases hp with rfl | rfl | rfl <;> assumption
   have hnZ : ∀ y, y ∉ Z ↔ ∃ p ∈ BB, y ∈ p.2 := by
-    intro y; rw [hZ, nmc]; simp [hBB, or_assoc]
+    intro y; rw [hZ, nmc]; simp [hBB]
   have midZ : ∀ y, Mid r Bad y → y ∈ Z := by
     intro y hy; by_contra hc
     obtain ⟨p, hp, hyp⟩ := (hnZ y).1 hc
@@ -923,7 +965,7 @@ lemma DD.common (h : DD r d N) (hN : 2 ≤ N) {k t : ℕ} {v y : V} (hv : d v y 
     have g1 := g _ _ m1 b1
     have g2 := g _ _ m2 b2
     have hn3 : (3 * #(comp r K w) + 3 * #(comp r K w') : ℤ) ≤ 3 * Fintype.card V := by
-      have := hc ▸ hc'; push_cast [← this]; omega
+      rw [hc] at hc'; omega
     nlinarith
   -- the branches
   have he : IsB r Bad (∅, ∅) := Or.inl rfl
@@ -1132,7 +1174,8 @@ lemma DD.good (h : DD r d N) (hN : 2 ≤ N) {k t : ℕ} {v y : V} (hv : d v y = 
     rcases mem_union.1 hx with hx | hx <;> exact (mem_filter.1 hx).2
   have mA := g _ _ _ _ (h.mass_side pA hu0 hy1A (le_refl _))
   have mA' : ((q1:ℤ) - 3) * N ≤ 3 * #A := by
-    have := card_filter_le A (fun x => d u0 x ≤ d u0 y1); push_cast at mA; omega
+    have := card_filter_le A (fun x => d u0 x ≤ d u0 y1)
+    push_cast at mA; simp only [← hq1d] at mA this; omega
   have mB' : ((qB:ℤ) - 3) * N ≤ 3 * #B := by
     rcases B.eq_empty_or_nonempty with e | hne
     · have e' : qB = 0 := by rw [hqB, e]; simp
@@ -1222,5 +1265,270 @@ lemma DD.good (h : DD r d N) (hN : 2 ≤ N) {k t : ℕ} {v y : V} (hv : d v y = 
       have := mul_le_mul_of_nonneg_right hk1' (show (0:ℤ) ≤ N by omega)
       push_cast at hmx' ⊢
       nlinarith
+
+/-! ### Summation -/
+
+lemma sum_lin (a N : ℝ) (H : ℕ) : ∑ t ∈ Icc 1 H, (a - 2 * t * N) = H * a - N * (H * (H + 1)) := by
+  induction H with
+  | zero => simp
+  | succ H ih => rw [sum_Icc_succ_top (by omega), ih]; push_cast; ring
+
+lemma arith3 {k D : ℝ} (hD2 : D ≤ 2 * k) (hk : 0 ≤ k) :
+    (k * (3 + 1) - D) * (D - 1000 * (3 + 1)) ≤
+      (D / 2 * (k * (3 - 1) + D - 3 * D / 2) - 30 * 3 ^ 2 * k) * (3 + 1) := by
+  have e : (D / 2 * (k * (3 - 1) + D - 3 * D / 2) - 30 * 3 ^ 2 * k) * (3 + 1) -
+      (k * (3 + 1) - D) * (D - 1000 * (3 + 1)) = 14920 * k - 4000 * D := by ring
+  linarith
+
+lemma arith4 {N k D : ℝ} (h : 4 ≤ N) (hD : 1000 * N ≤ D) (hDk : D ≤ k + 5 * N) :
+    (k * (N + 1) - D) * (D - 1000 * (N + 1)) ≤
+      (D / 2 * (k * (N - 1) + D - N * D / 2) - 30 * N ^ 2 * k) * (N + 1) := by
+  have hk : 995 * N ≤ k := by linarith
+  have hN1 : 0 ≤ N + 1 := by linarith
+  have hN0 : 0 ≤ N := by linarith
+  have hk0 : 0 ≤ k := by linarith
+  have hD0 : 0 ≤ D := by linarith
+  have key : 0 ≤ D * ((k * (N + 1) * (N - 3) / 2 - D * ((N - 2) * (N + 1) / 4 - 1)) -
+      (k * N * (N + 1) / 20 - 5 / 4 * N ^ 2 * (N + 1))) := by
+    apply mul_nonneg hD0
+    have c0 : 0 ≤ (N - 2) * (N + 1) / 4 - 1 := by nlinarith
+    have c1 := mul_nonneg (sub_nonneg.2 hDk) c0
+    have c2 : 0 ≤ k * (N * (N - 4)) := mul_nonneg hk0 (mul_nonneg hN0 (by linarith))
+    have c3 : 0 ≤ N * (N + 1) := mul_nonneg hN0 hN1
+    have e : (k * (N + 1) * (N - 3) / 2 - D * ((N - 2) * (N + 1) / 4 - 1)) -
+      (k * N * (N + 1) / 20 - 5 / 4 * N ^ 2 * (N + 1)) =
+      (k + 5 * N - D) * ((N - 2) * (N + 1) / 4 - 1) + k * (N * (N - 4)) / 5 +
+        5 / 2 * (N * (N + 1)) + 5 * N := by ring
+    rw [e]; linarith
+  have k2 : 0 ≤ (D - 1000 * N) * (N * (N + 1) * (k / 20 - 5 / 4 * N)) :=
+    mul_nonneg (by linarith) (mul_nonneg (mul_nonneg hN0 hN1) (by linarith))
+  have k3 : 0 ≤ N ^ 2 * (N + 1) * (20 * k - 1250 * N) :=
+    mul_nonneg (mul_nonneg (sq_nonneg _) hN1) (by linarith)
+  have k4 : 0 ≤ (k * (N + 1) - D) * (1000 * (N + 1)) := by
+    apply mul_nonneg _ (by linarith)
+    have := mul_nonneg hk0 (show 0 ≤ N - 1 by linarith)
+    linarith
+  linarith
+
+lemma arith {N k D H S : ℝ} (hN : N = 3 ∨ 4 ≤ N) (hD : 1000 * N ≤ D) (hDk : D ≤ k + 5 * N)
+    (h1 : H ≤ (D - 24 * N) / 2) (h2 : (D - 24 * N) / 2 ≤ H + 1)
+    (hS : H * (k * (N - 1) + D - 13 * N) - N * (H * (H + 1)) ≤ 3 * S) :
+    (k * (N + 1) - D) * (D - 1000 * (N + 1)) ≤ 3 * S * (N + 1) := by
+  have hN3 : 3 ≤ N := by rcases hN with h | h <;> linarith
+  have hk : 995 * N ≤ k := by linarith
+  have hN0 : 0 ≤ N := by linarith
+  have hk0 : 0 ≤ k := by linarith
+  set Q := k * (N - 1) + D - 13 * N - N * D / 2 with hQ
+  have hQ0 : 0 ≤ Q := by
+    have := mul_le_mul_of_nonneg_right (show D - 5 * N ≤ k by linarith) (show 0 ≤ N - 1 by linarith)
+    have := mul_nonneg hN0 (show 0 ≤ D - 1000 * N by linarith)
+    nlinarith
+  have hD2 : D ≤ 2 * k := by linarith
+  have hNk : 0 ≤ N * k := mul_nonneg hN0 hk0
+  have hQ1 : Q ≤ 2 * k * N := by
+    have := mul_nonneg hN0 (show 0 ≤ D by linarith)
+    nlinarith
+  have hH0 : 0 ≤ H := by linarith
+  have s1 : H * Q ≤ 3 * S := by
+    have : N * (H * (H + 1)) ≤ N * (H * (D / 2)) := by
+      apply mul_le_mul_of_nonneg_left _ hN0
+      apply mul_le_mul_of_nonneg_left _ hH0
+      linarith
+    have e : H * Q = H * (k * (N - 1) + D - 13 * N) - N * (H * (D / 2)) := by rw [hQ]; ring
+    linarith
+  have s2 : D / 2 * Q - 25 * N ^ 2 * k ≤ 3 * S := by
+    have a1 : (D / 2 - 25 / 2 * N) * Q ≤ H * Q := mul_le_mul_of_nonneg_right (by linarith) hQ0
+    have a2 : 25 / 2 * N * Q ≤ 25 / 2 * N * (2 * k * N) := mul_le_mul_of_nonneg_left hQ1 (by linarith)
+    linarith
+  have s3 : D / 2 * (k * (N - 1) + D - N * D / 2) - 30 * N ^ 2 * k ≤ 3 * S := by
+    have e : D / 2 * Q = D / 2 * (k * (N - 1) + D - N * D / 2) - 13 / 2 * N * D := by rw [hQ]; ring
+    have : 13 / 2 * N * D ≤ 13 / 2 * N * (2 * k) := mul_le_mul_of_nonneg_left hD2 (by linarith)
+    have := mul_le_mul_of_nonneg_right hN3 hNk
+    linarith
+  have s4 := mul_le_mul_of_nonneg_right s3 (show 0 ≤ N + 1 by linarith)
+  refine le_trans ?_ s4
+  rcases hN with h | h
+  · rw [h]; exact arith3 hD2 hk0
+  · exact arith4 h hD hDk
+
+theorem DD.main (h : DD r d N) (hN : 3 ≤ N) {k : ℕ} {v y : V} (hv : d v y = k) (e : V → ℕ)
+    (hek : ∀ w, e w ≤ k)
+    (hex : ∀ w, ∃ z, e w ≤ d w z) :
+    (∑ w, (e w : ℝ)) ≤ Fintype.card V * (3 * Fintype.card V / (N + 1) + 1000) := by
+  set n : ℝ := (Fintype.card V : ℝ) with hn
+  have hN' : (3:ℝ) ≤ N := by exact_mod_cast hN
+  have hn0 : 0 ≤ n := by positivity
+  set D : ℝ := k * (N + 1) - 3 * n with hD
+  by_cases hc : D < 1000 * N
+  · have hk : (k:ℝ) ≤ 3 * n / (N + 1) + 1000 := by
+      rw [← sub_le_iff_le_add, le_div_iff₀ (by linarith)]
+      nlinarith
+    calc (∑ w, (e w : ℝ)) ≤ ∑ w : V, (3 * n / (N + 1) + 1000) :=
+          sum_le_sum fun w _ => (show (e w : ℝ) ≤ k by exact_mod_cast hek w).trans hk
+      _ = _ := by rw [sum_const, card_univ, nsmul_eq_mul]
+  push Not at hc
+  have hbas : ((k:ℝ) - 5) * N ≤ 3 * n := by
+    have b := h.basic hv
+    have b' : (((k - 5 : ℕ):ℝ)) * N ≤ 3 * n := by rw [hn]; exact_mod_cast b
+    have : (k:ℝ) - 5 ≤ ((k - 5 : ℕ):ℝ) := by
+      rw [sub_le_iff_le_add]; exact_mod_cast (by omega : k ≤ k - 5 + 5)
+    nlinarith
+  have hDk : D ≤ k + 5 * N := by rw [hD]; nlinarith
+  set H : ℕ := ⌊(D - 24 * N) / 2⌋₊ with hH
+  have hpos : 0 ≤ (D - 24 * N) / 2 := by linarith
+  have h1 : (H:ℝ) ≤ (D - 24 * N) / 2 := Nat.floor_le hpos
+  have h2 : (D - 24 * N) / 2 ≤ H + 1 := (Nat.lt_floor_add_one _).le
+  have hG : ∀ t ∈ Icc 1 H, ((k:ℝ) * (N - 1) + D - 13 * N) - 2 * t * N ≤
+      3 * (#{w | ∀ z, d w z + t ≤ k} : ℝ) := by
+    intro t ht
+    rw [mem_Icc] at ht
+    have ht2 : (t:ℝ) ≤ H := by exact_mod_cast ht.2
+    have hz : (2 * t : ℤ) ≤ (k * (N + 1) - 3 * Fintype.card V) - 24 * N := by
+      have : (2 * t : ℝ) ≤ (k * (N + 1) - 3 * Fintype.card V) - 24 * N := by
+        rw [← hn, ← hD]; linarith
+      exact_mod_cast this
+    have := h.good (by omega) hv ht.1 hz
+    have : ((k:ℝ) * (N - 1) + (k * (N + 1) - 3 * Fintype.card V) - 2 * t * N - 13 * N) ≤
+      3 * (#{w | ∀ z, d w z + t ≤ k} : ℝ) := by exact_mod_cast this
+    rw [← hn, ← hD] at this
+    linarith
+  have hcount : ∑ t ∈ Icc 1 H, #{w | ∀ z, d w z + t ≤ k} ≤ ∑ w, (k - e w) := by
+    simp only [card_filter]
+    rw [sum_comm]
+    refine sum_le_sum fun w _ => ?_
+    rw [← card_filter]
+    calc _ ≤ #(Icc 1 (k - e w)) := by
+          apply card_le_card
+          intro t ht
+          rw [mem_filter, mem_Icc] at ht
+          rw [mem_Icc]
+          refine ⟨ht.1.1, ?_⟩
+          obtain ⟨z, hz⟩ : ∃ z, e w ≤ d w z := hex w
+          have := ht.2 z; omega
+      _ = _ := by rw [Nat.card_Icc]; omega
+  have hS : H * (k * (N - 1) + D - 13 * N) - N * (H * (H + 1)) ≤ 3 * ∑ w, ((k:ℝ) - e w) := by
+    rw [← sum_lin]
+    calc _ ≤ ∑ t ∈ Icc 1 H, 3 * (#{w | ∀ z, d w z + t ≤ k} : ℝ) := sum_le_sum hG
+      _ = 3 * ((∑ t ∈ Icc 1 H, #{w | ∀ z, d w z + t ≤ k} : ℕ) : ℝ) := by
+          rw [← mul_sum]; push_cast; rfl
+      _ ≤ 3 * ((∑ w, (k - e w) : ℕ) : ℝ) := by
+          have : ((∑ t ∈ Icc 1 H, #{w | ∀ z, d w z + t ≤ k} : ℕ) : ℝ) ≤ ((∑ w, (k - e w) : ℕ) : ℝ) := by
+            exact_mod_cast hcount
+          linarith
+      _ = _ := by
+          push_cast
+          congr 1
+          exact sum_congr rfl fun w _ => by rw [Nat.cast_sub (hek w)]
+  have hNN : (N:ℝ) = 3 ∨ (4:ℝ) ≤ N := by
+    rcases Nat.lt_or_ge N 4 with c | c
+    · left; exact_mod_cast (by omega : N = 3)
+    · right; exact_mod_cast c
+  have fin := arith hNN hc hDk h1 h2 hS
+  rw [sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul, ← hn] at fin
+  have e3 : (k:ℝ) * (N + 1) - D = 3 * n := by rw [hD]; ring
+  rw [e3] at fin
+  have hp : (0:ℝ) < N + 1 := by linarith
+  have e4 : n * (3 * n / (N + 1) + 1000) = (3 * n * n + 1000 * n * (N + 1)) / (N + 1) := by
+    field_simp
+  rw [e4, le_div_iff₀ hp]
+  nlinarith
+
+/-! ### From the abstract data to digraphs -/
+
+lemma ddist_spec {D : Digraph V} (hs : Strong D) (u v : V) : HasWalk D (ddist D u v) u v :=
+  Nat.sInf_mem (s := {l | HasWalk D l u v}) (hs u v)
+
+lemma ddist_le {D : Digraph V} {u v : V} {l : ℕ} (h : HasWalk D l u v) : ddist D u v ≤ l :=
+  Nat.sInf_le (s := {l | HasWalk D l u v}) h
+
+lemma HasWalk.trans {D : Digraph V} {u v : V} {a : ℕ} (h : HasWalk D a u v) :
+    ∀ (b : ℕ) (w : V), HasWalk D b v w → HasWalk D (a + b) u w := by
+  intro b
+  induction b with
+  | zero => intro w h'; have e : v = w := h'; subst e; exact h
+  | succ b ih => intro w ⟨z, h1, h2⟩; exact ⟨z, ih z h1, h2⟩
+
+lemma HasWalk.head {D : Digraph V} {u : V} : ∀ (b : ℕ) (w : V), HasWalk D (b + 1) u w →
+    ∃ z, D.Adj u z ∧ HasWalk D b z w := by
+  intro b
+  induction b with
+  | zero => rintro w ⟨z, h1, h2⟩; have e : u = z := h1; subst e; exact ⟨w, h2, rfl⟩
+  | succ b ih =>
+    rintro w ⟨z, h1, h2⟩
+    obtain ⟨y, h3, h4⟩ := ih z h1
+    exact ⟨y, h3, z, h4, h2⟩
+
+lemma ddist_tri {D : Digraph V} (hs : Strong D) (x y z : V) :
+    ddist D x z ≤ ddist D x y + ddist D y z :=
+  ddist_le ((ddist_spec hs x y).trans _ _ (ddist_spec hs y z))
+
+lemma ddist_step {D : Digraph V} {x y : V} (h : D.Adj x y) : ddist D x y ≤ 1 :=
+  ddist_le ⟨x, rfl, h⟩
+
+lemma dd_of {D : Digraph V} (hE : Eulerian D) :
+    DD D.Adj (ddist D) (minDeg D + 1) := by
+  obtain ⟨hl, hs, hb⟩ := hE
+  have o : ∀ x, outDeg D x = #{y | D.Adj x y} := fun x => by
+    unfold outDeg; rw [← Set.ncard_coe_finset]; congr 1; ext y; simp
+  have i : ∀ x, inDeg D x = #{y | D.Adj y x} := fun x => by
+    unfold inDeg; rw [← Set.ncard_coe_finset]; congr 1; ext y; simp
+  refine ⟨hl, fun x => Nat.le_zero.1 (ddist_le (l := 0) rfl), ddist_tri hs,
+    fun _ _ => ddist_step, fun x y s e => ?_, fun x y s e => ?_, fun x y e => ?_, fun x => ?_,
+    fun x => ?_⟩
+  · have := ddist_spec hs x y
+    rw [e] at this
+    obtain ⟨z, h1, h2⟩ := this
+    refine ⟨z, ?_, h2⟩
+    have := ddist_le h1; have := ddist_tri hs x z y; have := ddist_step h2; omega
+  · have := ddist_spec hs x y
+    rw [e] at this
+    obtain ⟨z, h1, h2⟩ := this.head
+    refine ⟨z, h1, ?_⟩
+    have := ddist_le h2; have := ddist_tri hs x z y; have := ddist_step h1; omega
+  · have := ddist_spec hs x y
+    rw [e] at this; exact this
+  · rw [← o]
+    have : minDeg D ≤ min (outDeg D x) (inDeg D x) := ciInf_le (OrderBot.bddBelow _) x
+    omega
+  · rw [← o, ← i]; exact hb x
+
+theorem solution : Statement := by
+  refine ⟨1000, ?_⟩
+  intro V _ _ D hE
+  have h := dd_of hE
+  have hn : (0:ℝ) < Fintype.card V := by exact_mod_cast Fintype.card_pos
+  obtain ⟨v, -, hv⟩ := exists_max_image (univ : Finset V) (ecc D) univ_nonempty
+  have hex : ∀ w, ∃ z, ecc D w = ddist D w z := fun w => by
+    obtain ⟨z, -, hz⟩ := exists_mem_eq_sup univ univ_nonempty (fun x => ddist D w x)
+    exact ⟨z, hz⟩
+  unfold avec
+  rw [div_le_iff₀ hn]
+  by_cases hd : 2 ≤ minDeg D
+  · obtain ⟨y, hy⟩ := hex v
+    have := h.main (by omega) hy.symm (ecc D) (fun w => hv w (mem_univ w))
+      (fun w => by obtain ⟨z, hz⟩ := hex w; exact ⟨z, hz.le⟩)
+    push_cast at this
+    rw [show (minDeg D : ℝ) + 1 + 1 = minDeg D + 2 by ring] at this
+    linarith
+  · have hb : ∀ w, (ecc D w : ℝ) ≤ Fintype.card V := by
+      intro w
+      obtain ⟨z, hz⟩ := hex w
+      have : #(range (ecc D w + 1)) ≤ #((univ : Finset V).image (ddist D w)) := by
+        apply card_le_card
+        intro s hs
+        rw [mem_range] at hs
+        obtain ⟨x, hx, -⟩ := h.onpath w _ z rfl s (by omega)
+        exact mem_image.2 ⟨x, mem_univ x, hx⟩
+      have h2 := card_image_le (s := (univ : Finset V)) (f := ddist D w)
+      rw [card_range] at this
+      rw [card_univ] at h2
+      exact_mod_cast (by omega : ecc D w ≤ Fintype.card V)
+    have hd' : (minDeg D : ℝ) ≤ 1 := by exact_mod_cast (by omega : minDeg D ≤ 1)
+    have hd0 : (0:ℝ) ≤ minDeg D := by positivity
+    have h3 : (Fintype.card V : ℝ) ≤ 3 * Fintype.card V / (minDeg D + 2) := by
+      rw [le_div_iff₀ (by linarith)]; nlinarith
+    calc (∑ w, (ecc D w : ℝ)) ≤ ∑ w : V, (Fintype.card V : ℝ) := sum_le_sum fun w _ => hb w
+      _ = Fintype.card V * Fintype.card V := by rw [sum_const, card_univ, nsmul_eq_mul]
+      _ ≤ _ := by apply mul_le_mul_of_nonneg_right _ hn.le; linarith
 
 end Swarm

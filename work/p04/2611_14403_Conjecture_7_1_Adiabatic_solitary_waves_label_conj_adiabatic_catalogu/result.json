@@ -1,0 +1,11 @@
+{
+ "statement": "Conjecture 7.1 of arXiv:2611.14403: theta=1, a>0, N>=1, 1<p<p_s(a)=1+4/(N+4a). For every omega>0 there is a solution u of i u_t+Delta u+i a(1+t)^{-1}u=-|u|^{p-1}u (radial data if N>=2) with v=(1+t)^a u and lim inf_gamma ||v(t)-e^{i gamma}v_app(t)||_{L^2}=0; in particular u does not scatter in L^2; consequently scattering and non-scattering solutions coexist for p_ns(a)<p<p_s(a), and p_s(a) is the sharp threshold for scattering of all solutions.",
+ "verdict": "claimed_proof",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "Proved by hand, in a stronger form: ||v(t)-v_app(t)||_{L^2}=O((1+t)^{-(1-2beta)}) with no phase infimum. In the paper's reduced variables i Z_s+Delta Z+|Z|^{p-1}Z+c s^{-2}|y|^2 Z=0: (1) radial approximate solutions A=R+sum s^{-j}(a_j+i b_j) of any order J, error O(s^{-J-1}), solvability fixed by phase corrections theta_j using <L_+^{-1}R,R> != 0; (2) solve backward from A(s_n), with w=A+delta and <delta,iA>=0; (3) F=S(A+delta)-S(A)-<S'(A),delta> has derivative (|q'|/2)||y delta||^2 plus terms O(s^{-3}d^2+s^{-K}d+s^{-2K}), so the only weighted term has the good sign backward; (4) coercivity bounds d^2 by F+(q/2)||y delta||^2 plus mass terms, and |d/ds ||y delta|||<=C_1 d+..., so if d<=s^{-k} the weighted term is at most C s^{-2k}/(k-1)^2 with C independent of the order J; k large closes the bootstrap uniformly in n; (5) compactness in L^2 and L^2 well-posedness give the solution. Sharpness: for p>p_s(a) scattering is Theorem 1.3 of the paper; its extra condition a(p-1)>1/2 for N=1 is removed by an L^4 L^infty Strichartz argument. Existence of non-trivial scattering solutions in the gap is taken from the paper's citation of Bamri-Tayachi, which was not opened. Numerical checks of the profile, the identity for F' and backward stability agree. Not refereed, not formalised.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "work/p04/2611_14403_Conjecture_7_1_Adiabatic_solitary_waves_label_conj_adiabatic_catalogu/draft.lean",
+ "writeup_path": "work/p04/2611_14403_Conjecture_7_1_Adiabatic_solitary_waves_label_conj_adiabatic_catalogu/writeup.md"
+}

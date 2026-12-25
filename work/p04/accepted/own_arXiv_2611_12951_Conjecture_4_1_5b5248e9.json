@@ -1,0 +1,44 @@
+{
+ "id": "own_arXiv_2611_12951_Conjecture_4_1_5b5248e9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.12951, Conjecture 4.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_12951_Conjecture_4_1_5b5248e9 (28s)\nwarning: Swarm/Cown_arXiv_2611_12951_Conjecture_4_1_5b5248e9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_12951_Conjecture_4_1_5b5248e9.lean:3:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.\nInstead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.\nFor theorem statements, either add missing decidability assumptions or use `open Classical in`.\n\nNote: This linter can be disabled with `set_option linter.style.openClassical false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_12951_Conjecture_4_1_5b5248e9:irArts\nwarning: Swarm/Cown_arXiv_2611_12951_Conjecture_4_1_5b5248e9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun c =>\\n  ∀ (V : Type) [inst : Fintype V] [Nonempty V] (D : Digraph V),\\n    Swarm.Eulerian D →\\n      Real.instLE.le (Swarm.avec D)\\n        (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul 3 (Fintype.card V).cast) (instHAdd.hAdd (Swarm.minDeg D).cast 2))\\n          c)\",\"Swarm.Eulerian : {V : Type u_1} → Digraph V → Prop := fun {V} D =>\\n  And (∀ (v : V), Not (D.Adj v v)) (And (Swarm.Strong D) (∀ (v : V), Eq (Swarm.outDeg D v) (Swarm.inDeg D v)))\",\"Swarm.Strong : {V : Type u_1} → Digraph V → Prop := fun {V} D => ∀ (u v : V), Exists fun l => Swarm.HasWalk D l u v\",\"Swarm.HasWalk : {V : Type u_1} → Digraph V → Nat → V → V → Prop := fun {V} D x x_1 x_2 => Nat.brecOn (motive := fun x => V → V → Prop) x (Swarm.HasWalk._f D) x_1 x_2\",\"Swarm.HasWalk._f : {V : Type u_1} → Digraph V → (x : Nat) → Nat.below (motive := fun x => V → V → Prop) x → V → V → Prop := fun {V} D x f x_1 x_2 =>\\n  Swarm.HasWalk.match_1 (fun x x_3 x_4 => Nat.below (motive := fun x => V → V → Prop) x → Prop) x x_1 x_2\\n    (fun u v x => Eq u v) (fun l u v x => Exists fun w => And (x.1 u w) (D.Adj w v)) f\",\"Swarm.HasWalk.match_1 : {V : Type u_2} →\\n  (motive : Nat → V → V → Sort u_1) →\\n    (x : Nat) →\\n      (x_1 x_2 : V) → ((u v : V) → motive 0 u v) → ((l : Nat) → (u v : V) → motive l.succ u v) → motive x x_1 x_2 := fun {V} motive x x_1 x_2 h_1 h_2 => Nat.casesOn x (h_1 x_1 x_2) fun n => h_2 n x_1 x_2\",\"Swarm.outDeg : {V : Type u_1} → Digraph V → V → Nat := fun {V} D v => { Mem := fun w => D.Adj v w }.ncard\",\"Swarm.inDeg : {V : Type u_1} → Digraph V → V → Nat := fun {V} D v => { Mem := fun w => D.Adj w v }.ncard\",\"Swarm.avec : {V : Type u_1} → [Fintype V] → Digraph V → Real := fun {V} [Fintype V] D => instHDiv.hDiv (Finset.univ.sum fun v => (Swarm.ecc D v).cast) (Fintype.card V).cast\",\"Swarm.ecc : {V : Type u_1} → [Fintype V] → Digraph V → V → Nat := fun {V} [Fintype V] D v => Finset.univ.sup fun x => Swarm.ddist D v x\",\"Swarm.ddist : {V : Type u_1} → Digraph V → V → V → Nat := fun {V} D u v => Nat.instInfSet.sInf { Mem := fun l => Swarm.HasWalk D l u v }\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.minDeg : {V : Type u_1} → Digraph V → Nat := fun {V} D => iInf fun v => instMinNat.min (Swarm.outDeg D v) (Swarm.inDeg D v)\",\"Swarm.Statement._proof_2 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun c =>\n  ∀ (V : Type) [inst : Fintype V] [Nonempty V] (D : Digraph V),\n    Swarm.Eulerian D →\n      Real.instLE.le (Swarm.avec D)\n        (instHAdd.hAdd (instHDiv.hDiv (instHMul.hMul 3 (Fintype.card V).cast) (instHAdd.hAdd (Swarm.minDeg D).cast 2))\n          c)",
+   "Swarm.Eulerian : {V : Type u_1} → Digraph V → Prop := fun {V} D =>\n  And (∀ (v : V), Not (D.Adj v v)) (And (Swarm.Strong D) (∀ (v : V), Eq (Swarm.outDeg D v) (Swarm.inDeg D v)))",
+   "Swarm.Strong : {V : Type u_1} → Digraph V → Prop := fun {V} D => ∀ (u v : V), Exists fun l => Swarm.HasWalk D l u v",
+   "Swarm.HasWalk : {V : Type u_1} → Digraph V → Nat → V → V → Prop := fun {V} D x x_1 x_2 => Nat.brecOn (motive := fun x => V → V → Prop) x (Swarm.HasWalk._f D) x_1 x_2",
+   "Swarm.HasWalk._f : {V : Type u_1} → Digraph V → (x : Nat) → Nat.below (motive := fun x => V → V → Prop) x → V → V → Prop := fun {V} D x f x_1 x_2 =>\n  Swarm.HasWalk.match_1 (fun x x_3 x_4 => Nat.below (motive := fun x => V → V → Prop) x → Prop) x x_1 x_2\n    (fun u v x => Eq u v) (fun l u v x => Exists fun w => And (x.1 u w) (D.Adj w v)) f",
+   "Swarm.HasWalk.match_1 : {V : Type u_2} →\n  (motive : Nat → V → V → Sort u_1) →\n    (x : Nat) →\n      (x_1 x_2 : V) → ((u v : V) → motive 0 u v) → ((l : Nat) → (u v : V) → motive l.succ u v) → motive x x_1 x_2 := fun {V} motive x x_1 x_2 h_1 h_2 => Nat.casesOn x (h_1 x_1 x_2) fun n => h_2 n x_1 x_2",
+   "Swarm.outDeg : {V : Type u_1} → Digraph V → V → Nat := fun {V} D v => { Mem := fun w => D.Adj v w }.ncard",
+   "Swarm.inDeg : {V : Type u_1} → Digraph V → V → Nat := fun {V} D v => { Mem := fun w => D.Adj w v }.ncard",
+   "Swarm.avec : {V : Type u_1} → [Fintype V] → Digraph V → Real := fun {V} [Fintype V] D => instHDiv.hDiv (Finset.univ.sum fun v => (Swarm.ecc D v).cast) (Fintype.card V).cast",
+   "Swarm.ecc : {V : Type u_1} → [Fintype V] → Digraph V → V → Nat := fun {V} [Fintype V] D v => Finset.univ.sup fun x => Swarm.ddist D v x",
+   "Swarm.ddist : {V : Type u_1} → Digraph V → V → V → Nat := fun {V} D u v => Nat.instInfSet.sInf { Mem := fun l => Swarm.HasWalk D l u v }",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.minDeg : {V : Type u_1} → Digraph V → Nat := fun {V} D => iInf fun v => instMinNat.min (Swarm.outDeg D v) (Swarm.inDeg D v)",
+   "Swarm.Statement._proof_2 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
