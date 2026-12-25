@@ -295,11 +295,11 @@ lemma wit_spec : ∀ g, wit g * g = rep (cls g) * wit g :=
 lemma cls_rep : ∀ j, cls (rep j) = j := by decide +kernel
 lemma cls_inv : ∀ g : G, cls g⁻¹ = ic (cls g) :=
   forall_G (by decide +kernel)
-lemma cls_zero' : ∀ g : G, cls g ≠ 0 ∨ g = ⟨0, 0, 0, 0⟩ :=
+lemma cls_zero' : ∀ g : G, (cls g != 0 || decide (g = 1)) = true :=
   forall_G (by decide +kernel)
 lemma cls_one : cls 1 = 0 := by decide +kernel
 lemma cls_zero (g : G) : cls g = 0 ↔ g = 1 :=
-  ⟨fun h => (cls_zero' g).resolve_left (fun h' => h' h), fun h => h ▸ cls_one⟩
+  ⟨fun h => by simpa [h] using cls_zero' g, fun h => h ▸ cls_one⟩
 
 /-- elements whose conjugation action preserves the class number -/
 def good (k : G) : Prop := ∀ g, cls (k * g) = cls (g * k)
