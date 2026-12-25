@@ -1,0 +1,70 @@
+{
+ "read": "19 catalogue statements read; 10 papers opened (2609.10148, 2606.27961, 2609.31489, 2611.37797, 2608.14453, 2610.35027, 2611.01282, 2607.27702, 2609.31910, 2609.04980) plus 2012.15193 for prior work. I did not open Zenodo, Semantic Scholar or the Palomar registry: they are blocked on this machine. GitHub search hit rate limits for several prior.py queries.",
+ "candidates": [
+  {
+   "source_id": "2609.10148",
+   "label": "Conjecture 4.5 (dichotomy), which implies Conjecture 4.1 [catalogue 2609.10148-03, -02]",
+   "title": "Inverse theorems and non-arithmetic critical pairs for restricted sumsets in Z_p",
+   "url": "https://arxiv.org/abs/2609.10148",
+   "statement": "Let p be a prime and A,B nonempty subsets of Z_p with |A|=k, |B|=l and k != l. The restricted sumset is A^+B = {a+b : a in A, b in B, a != b}. The pair (A,B) is critical if |A^+B| = k+l-2 <= p-2, i.e. equality holds in the Alon-Nathanson-Ruzsa bound. Conjecture 4.5 (dichotomy): if (A,B) is a critical pair with l >= 3, k >= l+3 and k+l <= p, then |A+B| is either k+l-1 or p. Equivalently, a critical pair with A+B != Z_p has exactly one isolated point. Conjecture 4.1 is the weaker statement: if moreover k+2l <= p+1, then A and B are arithmetic progressions with a common difference and B is the first l or the last l terms of A.",
+   "known": "The paper proves the case |A+B| = k+l-1 (Theorem 5.2, via Vosper). It proves that |A+B| = p-1 forces k+2l = p+1, B a subset of A, and B free of 3-term APs (Theorems 3.5 and 4.8), and settles that case for l = 3 (Theorem 4.9). It shows the four forms of 4.1 are equivalent (Prop. 4.2). Its exhaustive check covers p <= 13. The Liu-Qian Conjecture 1.7 was refuted in the same paper.",
+   "why": "Our exhaustive C++ check, with B normalised to contain 0 and 1 and all l, finds no counterexample to Conjecture 4.5 for p = 13, 17 and 19. For p = 23 we checked l = 3 and 4. The structure is rigid: every critical pair has either |A+B| = k+l-1 or A+B = Z_p. The counts of the full-sumset pairs do not depend on p: 6, 18, 40, 75, 126, 196 for (k,l) = (p-3,3), (p-4,4), (p-5,5), ... at k+l = p. So a complete classification looks within reach. First attack: by Prop. 4.4, a counterexample needs 2 <= |E| <= p-k-l isolated points of A cap B. Combine the isolation conditions A cap (2x-B) = {x} for x in E with Kneser or Vosper-type stability (Hamidoune's isoperimetric method) applied to A+(B minus E), whose sumset is small. Proving 4.1 alone only needs the open band k+l <= |A+B| <= p-2 excluded.",
+   "status_check": "prior.py on arXiv number, 'critical pairs restricted sumsets' and 'restricted sumset dichotomy': the only hits are open-math-agents PRs. Their tracker label 'disproof, outcome known' matches the paper's own refutation of Liu-Qian, not Conjecture 4.1 or 4.5. One aliromman PR concerns a different conjecture (Bajnok). A web search found the related arXiv 2609.14544 on the boundary |A|+|B| = p, which is a different regime. I found no proof of 4.1 or 4.5. I did not open the open-math-agents PRs, so their content is unverified.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.37797",
+   "label": "Conjecture 5.2 (Oboudi 2016, Conj. 1) [catalogue 2611.37797-01]",
+   "title": "On the inverse Galois problem for domination polynomials",
+   "url": "https://arxiv.org/abs/2611.37797",
+   "statement": "For a finite simple graph H, S is dominating if every vertex outside S has a neighbour in S, and D(H,x) = sum over dominating sets S of x^{|S|}. For a graph G with vertices v_1..v_r and integers m_i >= 1, the sunlike graph G(v_1^{m_1},...,v_r^{m_r}) is obtained by attaching m_i new pendant vertices to v_i, for every i. Then D = prod_i D(K_{1,m_i},x). tK_1 denotes t isolated vertices. Conjecture: if all roots of D(H,x) are real, then H is isomorphic to G(v_1^{m_1},...,v_r^{m_r}) disjoint union tK_1 for some graph G, some t >= 0, and m_i in {1,2} for all i.",
+   "known": "The converse holds. Oboudi showed D(G,x) has at least delta(G)-1 non-real roots, so a real-rooted H has a leaf. The paper proves the conjecture would rule out odd-order Galois groups for domination polynomials. A Z/3 Galois group would disprove it. Alikhani-Peng/MAGMA checked all connected graphs on <= 6 vertices for odd Galois groups.",
+   "why": "We checked every connected graph on <= 10 vertices (11.7M graphs at n = 10, nauty geng) and every tree on <= 20 vertices. We used a Newton-inequality prefilter, then an exact real-root count with sympy on each distinct polynomial. Every real-rooted domination polynomial came from a sunlike graph, so we found no counterexample. A disproof would need a larger structured family: trees or unicyclic graphs with a few non-support internal vertices, or n = 11-12 connected graphs restricted to having a leaf. The search is cheap with the tree DP. For a proof, try interlacing via the recurrence D(G) = x D(G/v) + D(G-v) + ... and induct on a vertex that is neither a leaf nor a support vertex.",
+   "status_check": "prior.py hit GitHub rate limits for the content words. The catalogue lists two closed FlareZ123/sniper issues ('complete real-rooted domination conjecture and odd Galois obstruction'), and I could not open them. Two web searches, one standard and one extended, found no proof or counterexample. Related work found: 2012.15193 (closure of real domination roots) and 2608.00109 (integer root -4 at order 33), neither of which settles this. Status: apparently open, but check the FlareZ123 issues.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.01282",
+   "label": "Conjecture 1 (m = 8 case) [catalogue 2611.01282-01]",
+   "title": "Small-LCM Distinct Covering Systems via Segmented Local Search",
+   "url": "https://arxiv.org/abs/2611.01282",
+   "statement": "A distinct covering system is a finite set of congruences x = a_i (mod d_i) with pairwise distinct moduli 1 < d_1 < ... < d_k covering every integer. L_min(m) is the least lcm of such a system with minimum modulus exactly m. Conjecture: L_min(8) = 20160, L_min(9) = 75600, L_min(10) = 302400, L_min(11) = 3326400. The m = 8 case reduces to showing there is no covering of Z/LZ by one residue class for each divisor d >= 8 of L, for L = 10080 and L = 15120.",
+   "known": "The constructions give the upper bounds. Reciprocal-sum and partial-sum filters plus Gurobi exclusions leave L_min(8) in {10080, 15120, 20160}. L_min(7) = 10080 was proved by Klein et al. (arXiv 2607.19029).",
+   "why": "This is a finite question with two instances, each with 65 or so moduli. Either a covering at 10080 or 15120, which would disprove the conjecture, or an exact infeasibility proof settles m = 8. First attack: a CP-SAT/SAT model with symmetry breaking (translations, and the automorphisms x -> ux of Z/L). Branch on residues of the small moduli 8, 9, 10, 12, ... and propagate density bounds on the uncovered set, as in Klein's L_min(7) proof. Reuse their m = 7 exclusion code if available. Not run here.",
+   "status_check": "prior.py: tracker 'proof, outcome known' (open-math-agents PR 16381) and several open PRs from 2026-12-18 (R1.H3, R1.H4) attack sub-hypotheses. These look like formalisations of the upper bounds or sub-steps. I did not open them, so they need checking. A web search was not done separately.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2608.14453",
+   "label": "Conjecture 3.9 [catalogue 2608.14453-01]",
+   "title": "New Congruences Involving p-adic dual sequences",
+   "url": "https://arxiv.org/abs/2608.14453",
+   "statement": "Let T_n(b,c) be the coefficient of x^n in (x^2+bx+c)^n. Let p > 3 be prime, n in {+-156816, +-1584, +-784, +-144, +-48, +-9}, and n not = 0, +-16 (mod p). Then sum_{k=0}^{p-1} binom(2k,k)^2 T_{2k}(n,64) / ((n+16)^{2k} 16^k) = ((-n(n+16))/p) * sum_{k=0}^{p-1} binom(2k,k)^2 binom(4k,2k) / n^{2k} (mod p^2).",
+   "known": "The paper's (3.10) reduces the left side mod p^2 to (-1/p) sum binom(2k,k) P_k/(2(n+16))^k, where P_k are the Catalan-Larcombe-French numbers. The conjecture is motivated by Z.-W. Sun's 2015 Conjecture 3.1.",
+   "why": "We checked it numerically for all primes 5 <= p < 60 and all 12 values of n, with no failures. Attack: prove a general congruence mod p^2 between sum binom(2k,k) P_k x^k and sum binom(2k,k)^2 binom(4k,2k) y^k on the Ramanujan-type moduli. Use the known hypergeometric transformation between the CLF generating function and 3F2(1/4,1/2,3/4) (Almkvist-van Straten-Zudilin), truncated p-adically via the paper's 'dual sequence' lemma, or via the Z.-W. Sun / Guo-Zudilin technique. kolinhuang0427/open-math-results proved the paper's Remark 3.1 (a CLF mod p^3 congruence). Their method may transfer.",
+   "status_check": "prior.py: only kolinhuang0427/open-math-results names the paper. We cloned it: its target is Remark 3.1, not Conjecture 3.9. I found no other hits, though the GitHub content queries were rate-limited.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2606.27961",
+   "label": "Conjecture 6.2 (and 8.2 for rank r) [catalogue 2606.27961-01, -02]",
+   "title": "Transversal Difference Numbers in Finite Abelian Quotients",
+   "url": "https://arxiv.org/abs/2606.27961",
+   "statement": "Let p be an odd prime, G = (Z/p^2Z)^2 and H = pG. A transversal T for G/H contains exactly one element of each coset, and delta(G,H) = min_T |T-T|. Conjecture 6.2: delta(G,H) = (2p-1)^2. Equivalently, for every f: F_p^2 -> F_p^2, |T_f - T_f| >= (2p-1)^2, where T_f = {[x] + p[f(x)]}. Conjecture 8.2: delta((Z/p^2)^r, p(Z/p^2)^r) = (2p-1)^r for all r >= 1.",
+   "known": "r = 1 is proved. For r = 2 the paper proves >= 3p^2-p-1 and checks p = 3, 5 by computer; p = 7 was not completed. Random liftings and fixed polynomial liftings satisfy the bound for large p.",
+   "why": "Simulated annealing over f found nothing below the box value for p = 3, 5, 7 with r = 2, or for p = 3, 5 with r = 3. In every run the best was exactly (2p-1)^r, so a counterexample looks unlikely. First attack: compression or shifting in one coordinate, replacing each fibre by an interval-type lift, to reduce to the product case, with r = 1 as the base. Alternatively, a SAT/ILP exact check for p = 7, r = 2 and p = 3, r = 3 using GL_2 symmetry and the paper's cycle/curl constraints.",
+   "status_check": "Web search: only the paper itself. prior.py was rate-limited; the catalogue shows open-math-agents tracker 'proof, outcome open' and merged sub-hypothesis PRs. I found no full solution.",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ]
+}
