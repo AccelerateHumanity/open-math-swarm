@@ -1,0 +1,40 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/839.lean",
+   "target": "Erdos839.erdos_839.parts.i",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "No proof or disproof found. The formal statement (every strictly increasing a: N -> N with a_n >= 1 and no a_i equal to a sum over a block Icc j k with k<i has limsup a_n/n = top in ENNReal) appears faithful to the source: j=k is automatic from strict monotonicity, blocks are nonempty, and the n=0 or small-n junk values do not affect the limit at infinity. Part ii implies part i: if a_n <= C n eventually, the reciprocal sum is at least (1/C) log x - O(1), so the logarithmic density is not 0. Prior art: the sources I could reach show no resolution, and work dated up to 21 December 2026 says both questions are open. Reported there, none checked by me: an infinite valid sequence with a_n <= n exp(C sqrt(log log n)) (F. Moreno Ruiz, building on DotCSV); lower density and upper logarithmic density at most 9/14 (DotCSV; Yu) and at most 0.632851 (Yu, search extract only); part ii is equivalent to h(N)=o(log N), where h(N) is the maximal reciprocal sum of a valid finite set in [1,N] (J. Alcantara). Heuristic only, not a proof: the near-extremal construction colours Z/P so that no colour class has a nontrivial solution of a perturbed form of p*t+x=(p+1)*y. With P growing like a power of log x, Roth-type theorems force the number of colours to grow, so that method does not give positive density by itself; this does not prove the conjecture. Not covered: GitHub issue and pull-request search was rate-limited on every attempt, and the Zenodo and Palomar sites are blocked, so prior art there was seen only through web-search extracts. No search for counterexamples was run and no Lean was written.",
+   "references": [
+    "https://www.erdosproblems.com/839 (not openable here; search extracts of mirrors only)",
+    "https://github.com/f3rnandomoreno/erdos-839-consecutive-sums (cloned; about two thirds of uniform.tex read, proof not checked; AI-assisted, unrefereed, 21 Dec 2026)",
+    "https://github.com/juanfran/erdos-839-consecutive-sums (cloned; README and start of proof.md read, not checked; unrefereed, 20 Dec 2026)",
+    "https://github.com/dotcsv/ErdosProblems/tree/main/problems/839 (cloned; README and theorem statements read, proofs not checked)",
+    "https://github.com/dotcsv/ErdosProblems/issues/1 (search extract only)",
+    "Yi Yu, https://zenodo.org/records/25100983 and related records (search extracts only; zenodo.org is blocked here)"
+   ],
+   "next_step": "Repeat the GitHub issue/PR search when the rate limit clears and check the Zenodo and erdosproblems.com pages. Mathematically, test whether a Roth-type density-increment argument can replace the colouring heuristic for general sequences."
+  },
+  {
+   "file": "ErdosProblems/839.lean",
+   "target": "Erdos839.erdos_839.parts.ii",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "lean_status": "none",
+   "summary": "No proof or disproof found. The formal statement (every strictly increasing a: N -> N with a_n >= 1 and no a_i equal to a sum over a block Icc j k with k<i has Set.HasLogDensity (Set.range a) 0) appears faithful to the source: j=k is automatic from strict monotonicity, blocks are nonempty, and the n=0 or small-n junk values do not affect the limit at infinity. Part ii implies part i by partial summation. Prior art: the sources I could reach show no resolution, and work dated up to 21 December 2026 says both questions are open. Reported there, none checked by me: an infinite valid sequence with a_n <= n exp(C sqrt(log log n)) (F. Moreno Ruiz, building on DotCSV); lower density and upper logarithmic density at most 9/14 (DotCSV; Yu) and at most 0.632851 (Yu, search extract only); part ii is equivalent to h(N)=o(log N), where h(N) is the maximal reciprocal sum of a valid finite set in [1,N] (J. Alcantara). Heuristic only, not a proof: the near-extremal construction colours Z/P so that no colour class has a nontrivial solution of a perturbed form of p*t+x=(p+1)*y. With P growing like a power of log x, Roth-type theorems force the number of colours to grow, so that method does not give positive density by itself; this does not prove the conjecture. Not covered: GitHub issue and pull-request search was rate-limited on every attempt, and the Zenodo and Palomar sites are blocked, so prior art there was seen only through web-search extracts. No search for counterexamples was run and no Lean was written.",
+   "references": [
+    "https://www.erdosproblems.com/839 (not openable here; search extracts of mirrors only)",
+    "https://github.com/f3rnandomoreno/erdos-839-consecutive-sums (cloned; about two thirds of uniform.tex read, proof not checked; AI-assisted, unrefereed, 21 Dec 2026)",
+    "https://github.com/juanfran/erdos-839-consecutive-sums (cloned; README and start of proof.md read, not checked; unrefereed, 20 Dec 2026)",
+    "https://github.com/dotcsv/ErdosProblems/tree/main/problems/839 (cloned; README and theorem statements read, proofs not checked)",
+    "https://github.com/dotcsv/ErdosProblems/issues/1 (search extract only)",
+    "Yi Yu, https://zenodo.org/records/25100983 and related records (search extracts only; zenodo.org is blocked here)"
+   ],
+   "next_step": "Repeat the GitHub issue/PR search when the rate limit clears and check the Zenodo and erdosproblems.com pages. Mathematically, test whether a Roth-type density-increment argument can replace the colouring heuristic for general sequences."
+  }
+ ]
+}

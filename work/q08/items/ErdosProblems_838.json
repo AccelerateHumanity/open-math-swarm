@@ -1,0 +1,40 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/838.lean",
+   "target": "Erdos838.erdos_838.parts.ii",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.92,
+   "lean_status": "none",
+   "summary": "A resolution is claimed: Howe, Huffman, Kohlmeyer and Kruer (12 Dec 2026), Theorem 1, prove lim log2 f(n)/(log2 n)^2 = c* with 1/8 <= c* <= 1, so the natural-log limit exists and equals c*/ln 2. Qin Zhao posted a Lean 4 formalization (~32,000 lines) whose definitions and statement of parts.ii agree with this file. By reading, we found no sorry, axiom, native_decide or metaprogramming, and the final assembly in Main.lean has no unproved hypothesis. NOT compiled by us (third-party code is not run here): that it builds with standard axioms is its author's statement. The manuscript is unrefereed; we read it once without noticing an error, not as a line-by-line check. Not reachable: erdosproblems.com, Zenodo, Palomar, and the bodies of the two award PRs (only their git diffs were read).",
+   "references": [
+    "Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer, The minimum number of convex subsets of a planar point set, unpublished manuscript v1, 12 Dec 2026: https://github.com/Ghuffy1/erdos-838 (commit 8021eda)",
+    "Qin Zhao, Lean 4 formalization: https://github.com/Drag0ndddd1118/jsp-000694-formalization (audited statically at 870cceb)",
+    "https://github.com/TheJustinSunPrize/awards/pull/5771",
+    "https://github.com/TheJustinSunPrize/awards/pull/5904",
+    "https://github.com/google-deepmind/formal-conjectures/pull/5984 (statement only, sorry)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/ErdosProblems/838.md",
+   "next_step": "Have someone build the Lean repository in an isolated sandbox and print the axioms; then port to the formal-conjectures statement with credit to the authors."
+  },
+  {
+   "file": "ErdosProblems/838.lean",
+   "target": "Erdos838.erdos_838.parts.i",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.7,
+   "lean_status": "none",
+   "summary": "Same sources: ln f(n) ~ (c*/ln 2)(ln n)^2 with 1/8 <= c* <= 1. The Lean formalization proves parts.i with answer(n) = c (log n)^2, where c is Classical.choose of the limit in parts.ii. Caveat: c* is not evaluated; the manuscript only expresses it as a supremum of finitely computable quantities (eq. 8.1). Whether this is an acceptable 'answer' is a judgement call, hence the lower confidence. The formal statement alone does not constrain this: answer := fun n => Real.log (f n) satisfies it by reflexivity. NOT compiled by us (third-party code is not run here): that it builds with standard axioms is its author's statement. The manuscript is unrefereed; we read it once without noticing an error, not as a line-by-line check. Not reachable: erdosproblems.com, Zenodo, Palomar, and the bodies of the two award PRs (only their git diffs were read).",
+   "references": [
+    "Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer, The minimum number of convex subsets of a planar point set, unpublished manuscript v1, 12 Dec 2026: https://github.com/Ghuffy1/erdos-838 (commit 8021eda)",
+    "Qin Zhao, Lean 4 formalization: https://github.com/Drag0ndddd1118/jsp-000694-formalization (audited statically at 870cceb)",
+    "https://github.com/TheJustinSunPrize/awards/pull/5771",
+    "https://github.com/TheJustinSunPrize/awards/pull/5904",
+    "https://github.com/google-deepmind/formal-conjectures/pull/5984 (statement only, sorry)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q08/triage/ErdosProblems/838.md",
+   "next_step": "Maintainers to decide whether a leading-order formula with an unevaluated constant settles part i; the value of c* appears open in the sources we could reach."
+  }
+ ]
+}
