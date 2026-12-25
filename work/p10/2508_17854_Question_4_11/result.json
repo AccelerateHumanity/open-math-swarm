@@ -1,0 +1,17 @@
+{
+ "statement": "Question 4.11 (arXiv:2508.17854v3): Let K be a pure n-simplicial complex with p vertices. Suppose that for some 1<=k<=n-1, alpha_k(K)=(p-n)C(n,k)+C(n,k+1) and alpha_n(K)=p-n, and that K has no (m,n)-circuit sequences for some 0<=m<=n-1. Does it follow that K is an (n-1,n)-tree? (Open for n>=3; the case k=n-1, hence n=2, is Theorem 4.10.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is no for every n>=3. Explicit counterexample for n=3, k=1, m=2 (checked in Lean): facets xyap, xybp, xybq, xyqc, xabc, yabc, xuvw on 10 vertices. It has 7=10-3 facets and 24=7*3+3 edges; triangles are shared only in a path of four facets and one further pair, so there is no (2,3)-circuit sequence; xuvw shares no triangle, so K is not a (2,3)-tree. The write-up also proves by hand (not in Lean) a full characterisation: for fixed n>=2, 1<=k<=n-1, 0<=m<=n-1 the implication holds for all K if and only if k>=m. For k>=m and m<=n-2 the hypotheses force a single n-simplex, by counting in the facet/m-simplex incidence forest; k=m=n-1 is Theorem 4.10. For k<m there are infinitely many counterexamples: facets are graphs of polynomials of degree <=k+1 over F_q on n+1 points (pairwise sharing at most k+1<=m vertices, with each transversal (k+1)-set covered once per leading-coefficient class), plus pendant facets glued along at most k vertices; the two counting equations are solvable for all large primes q. The construction was tested by script for five pairs (n,k) and the positive half exhaustively on small vertex sets.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2508_17854_Question_4_11_7b3513dd",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2508_17854_Question_4_11/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2508_17854_Question_4_11/writeup.md",
+ "references": [
+  "G. Kottari, N. Sahni, Structural Characterisations of (n-1,n)-Trees, arXiv:2508.17854v3",
+  "A. K. Dewdney, Higher-dimensional tree structures, J. Combin. Theory Ser. B 17 (1974) 160-169 (cited through the source, not consulted)"
+ ],
+ "next_step": "Independent reading of Sections 2 and 3 of the write-up (hand proof of the k>=m characterisation, not in Lean). Prior art: web search and GitHub searches for the arXiv number found nothing; the GitHub issue search by content was rate-limited, and Zenodo, Semantic Scholar and the Palomar registry could not be opened."
+}

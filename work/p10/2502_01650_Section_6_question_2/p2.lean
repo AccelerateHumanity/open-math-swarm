@@ -17,15 +17,17 @@ theorem inv_mem_of_finite {J P : Type} [Group P] [Finite P] (S : Submonoid (J �
 
 /-- The families `κ` of permutations of the small cubes `Q_M`, such that from every configuration
 one can reach another one, not changing the cells in `U` on the way, for which the restriction along
-each `p j` is changed by `κ j`. -/
+each `p j` is changed by `κ j`; legal configurations stay legal. -/
 def ClsM {L M J : Type} (p : J → M → L) (U : Set (Cell L)) :
     Submonoid (J → Equiv.Perm (Cell M)) where
-  carrier := {κ | ∀ f, ∃ g, Run U f g ∧ ∀ j, pull (p j) g = act (κ j) (pull (p j) f)}
-  one_mem' f := ⟨f, Run.refl _ _, fun j => by simp⟩
+  carrier := {κ | ∀ f, ∃ g, Run U f g ∧ (∀ j, pull (p j) g = act (κ j) (pull (p j) f)) ∧
+    (IsLegal f → IsLegal g)}
+  one_mem' f := ⟨f, Run.refl _ _, fun j => by simp, id⟩
   mul_mem' {a b} ha hb f := by
-    obtain ⟨g, h1, h2⟩ := hb f
-    obtain ⟨h, h3, h4⟩ := ha g
-    exact ⟨h, h1.trans h3, fun j => by rw [h4, h2, Pi.mul_apply, act_mul]⟩
+    obtain ⟨g, h1, h2, l1⟩ := hb f
+    obtain ⟨h, h3, h4, l2⟩ := ha g
+    exact ⟨h, h1.trans h3, fun j => by rw [h4, h2, Pi.mul_apply, act_mul],
+      fun hl => l2 (l1 hl)⟩
 
 /-- `ClsM` as a subgroup. -/
 def Cls {L M J : Type} [Fintype M] (p : J → M → L) (U : Set (Cell L)) :
@@ -36,7 +38,8 @@ def Cls {L M J : Type} [Fintype M] (p : J → M → L) (U : Set (Cell L)) :
 theorem turn_mem_cls {L M J : Type} [Countable L] [Fintype M] (p : J → M → L)
     {U : Set (Cell L)} (i : Axis) (Y : Set (Layer L)) (hU : ∀ c ∈ U, c.coord i ∉ Y) :
     (fun j => turn i (Layer.map (p j) ⁻¹' Y)) ∈ Cls p U :=
-  fun f => ⟨act (turn i Y) f, (run_turn i Y f).mono (fun c hc => hU c hc), fun _ => pull_turn _ _ _ _⟩
+  fun f => ⟨act (turn i Y) f, (run_turn i Y f).mono (fun c hc => hU c hc), fun _ => pull_turn _ _ _ _,
+    fun hl _ => hl _⟩
 
 open Classical in
 /-- The family with value `r` on `E` and `1` elsewhere. -/

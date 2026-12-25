@@ -37,7 +37,7 @@ theorem sc_center {L : Type} {c d : Cell L} (h : SameCluster c d) : IsCenter c �
     obtain ⟨i, a, rfl⟩ := h
     intro hc
     have := ih hc
-    rename_i b _ _
+    rename_i b _
     by_cases h : b.coord i ∈ ({a} : Set (Layer L))
     · rw [quarterTurn, turn_apply_mem h]
       have hn : ∀ x : Layer L, x.neg = .center ↔ x = .center := by
@@ -51,7 +51,7 @@ theorem sc_map {M L : Type} (e : M → L) {c d : Cell M} (h : SameCluster c d) :
   | refl => exact Relation.ReflTransGen.refl
   | tail _ h ih =>
     obtain ⟨i, a, rfl⟩ := h
-    rename_i b _ _
+    rename_i b _
     refine sc_trans ih ?_
     by_cases h : b.coord i = a
     · have h2 : (quarterTurn i a b).map e = quarterTurn i (a.map e) (b.map e) := by
@@ -61,7 +61,7 @@ theorem sc_map {M L : Type} (e : M → L) {c d : Cell M} (h : SameCluster c d) :
     · rw [quarterTurn, turn_apply_not_mem (by simpa using h)]
       exact Relation.ReflTransGen.refl
 
-theorem sc_of_map {M L : Type} {e : M → L} (he : Function.Injective e) {c : Cell M} {d : Cell L}
+theorem sc_of_map {M L : Type} {e : M → L} {c : Cell M} {d : Cell L}
     (h : SameCluster (c.map e) d) : ∃ d', d = d'.map e ∧ SameCluster c d' := by
   induction h with
   | refl => exact ⟨c, rfl, Relation.ReflTransGen.refl⟩
@@ -86,7 +86,7 @@ theorem count_pull {M L : Type} {e : M → L} (he : Function.Injective e) (f : C
   constructor
   · rintro ⟨d', ⟨h1, h2⟩, rfl⟩; exact ⟨sc_map e h1, h2⟩
   · rintro ⟨h1, h2⟩
-    obtain ⟨d', rfl, h3⟩ := sc_of_map he h1
+    obtain ⟨d', rfl, h3⟩ := sc_of_map h1
     exact ⟨d', ⟨h3, h2⟩, rfl⟩
 
 theorem sc_lab_one {c d : Cell (Fin 1)} (h : SameCluster c d) : lab d.1 = lab c.1 := by
@@ -94,7 +94,7 @@ theorem sc_lab_one {c d : Cell (Fin 1)} (h : SameCluster c d) : lab d.1 = lab c.
   | refl => rfl
   | tail _ h ih =>
     obtain ⟨i, a, rfl⟩ := h
-    rename_i b _ _
+    rename_i b _
     rw [← ih, quarterTurn_val (i, a) b, lab_st_one _ _ b.2]
 
 theorem sc_lab_two {c d : Cell (Fin 2)} (h : SameCluster c d) : lab d.1 = lab c.1 := by
@@ -102,7 +102,7 @@ theorem sc_lab_two {c d : Cell (Fin 2)} (h : SameCluster c d) : lab d.1 = lab c.
   | refl => rfl
   | tail _ h ih =>
     obtain ⟨i, a, rfl⟩ := h
-    rename_i b _ _
+    rename_i b _
     rw [← ih, quarterTurn_val (i, a) b, lab_st_two _ _ b.2]
 
 theorem sc_wp {M : Type} (w : List (Axis × Layer M)) (c : Cell M) : SameCluster c (wp w c) := by
@@ -114,8 +114,9 @@ theorem sc_of_lab_two {c d : Cell (Fin 2)} (hc : ¬ IsCenter c) (hd : ¬ IsCente
     (h : lab d.1 = lab c.1) : SameCluster c d := by
   obtain ⟨h1, w, -, hw⟩ := reach_words c.1 c.2 hc
   obtain ⟨-, w', -, hw'⟩ := reach_words d.1 d.2 hd
+  rw [h] at hw'
   have e1 : wp w ⟨_, h1⟩ = c := Subtype.ext (by rw [wp_val]; exact hw)
-  have e2 : wp w' ⟨_, h1⟩ = d := Subtype.ext (by rw [wp_val, ← h]; exact hw')
+  have e2 : wp w' ⟨_, h1⟩ = d := Subtype.ext (by rw [wp_val]; exact hw')
   exact sc_trans (sc_symm (e1 ▸ sc_wp w _)) (e2 ▸ sc_wp w' _)
 
 theorem solved_count_two (c : Cell (Fin 2)) (hc : ¬ IsCenter c) (γ : Color) :
@@ -207,8 +208,10 @@ theorem balance {M : Type} [Finite (Cell M)] (R : Subgroup (Equiv.Perm (Cell M))
       rintro rfl; rw [hq2] at hr2; exact hγδ (by simpa using hr2)
     have hσ : cyc3 p q r ∈ R := hcyc p q r hpm hq1 hr1 hpq hrq.symm hr3.symm
     set τ := cyc3 p q r with hτ
-    have hτa : ∀ a, τ a = if a = p then q else if a = q then r else if a = r then p else a :=
-      cyc3_apply hpq hrq.symm hr3.symm
+    have hτa : ∀ a, τ a = if a = p then q else if a = q then r else if a = r then p else a := by
+      intro a
+      have := cyc3_apply hpq hrq.symm hr3.symm a
+      convert this
     have hτsc : ∀ d, SameCluster d (τ d) := by
       intro d
       rw [hτa]
@@ -220,11 +223,10 @@ theorem balance {M : Type} [Finite (Cell M)] (R : Subgroup (Equiv.Perm (Cell M))
     have hval : ∀ a, act τ⁻¹ f a = f (τ a) := fun a => by simp [act]
     have hinvsc : ∀ d, SameCluster d (τ⁻¹ d) := fun d => by
       have := hτsc (τ⁻¹ d)
-      rw [Equiv.Perm.apply_inv_self] at this
+      rw [show τ (τ⁻¹ d) = d by simp] at this
       exact sc_symm this
-    obtain ⟨σ, hσR, hσ2⟩ := ih (act τ⁻¹ f) ?_ ?_ ?_ ?_
-    · exact ⟨σ * τ⁻¹, R.mul_mem hσR (R.inv_mem hσ), by rw [act_mul, hσ2]⟩
-    · have hss : {x | act τ⁻¹ f x ≠ g x} ⊂ {x | f x ≠ g x} := by
+    have k1 : {x | act τ⁻¹ f x ≠ g x}.ncard ≤ n := by
+      have hss : {x | act τ⁻¹ f x ≠ g x} ⊂ {x | f x ≠ g x} := by
         rw [Set.ssubset_iff_of_subset]
         · refine ⟨p, hp, ?_⟩
           simp only [Set.mem_ofPred_eq, not_not]
@@ -232,20 +234,28 @@ theorem balance {M : Type} [Finite (Cell M)] (R : Subgroup (Equiv.Perm (Cell M))
         · intro x hx
           simp only [Set.mem_ofPred_eq] at hx ⊢
           rw [hval, hτa] at hx
-          split_ifs at hx with h1 h2 h3
-          · subst h1; exact hp
-          · subst h2; rw [hq2]; exact hq3.symm
-          · subst h3; rw [hδ] at hx; rwa [hr2]
-          · exact hx
+          by_cases h1 : x = p
+          · rw [h1]; exact hp
+          by_cases h2 : x = q
+          · rw [h2, hq2]; exact hq3.symm
+          by_cases h3 : x = r
+          · rw [h3, hr2, ← hδ]
+            simpa only [h1, h2, h3, hr3, hrq, ite_true, ite_false] using hx
+          · simpa only [h1, h2, h3, ite_false] using hx
       have := Set.ncard_lt_ncard hss (Set.toFinite _)
       omega
-    · intro c; rw [hval]; exact hfl _
-    · intro x hx γ'; rw [act_count _ hinvsc]; exact hfc x hx γ'
-    · intro x hx
+    have k2 : IsLegal (act τ⁻¹ f) := fun c => by rw [hval]; exact hfl _
+    have k3 : ∀ x, mov x → ∀ γ,
+        {d | SameCluster x d ∧ act τ⁻¹ f d = some γ}.ncard = 4 := by
+      intro x hx γ'; rw [act_count _ hinvsc]; exact hfc x hx γ'
+    have k4 : ∀ x, ¬ mov x → act τ⁻¹ f x = g x := by
+      intro x hx
       have h1 : x ≠ p := fun h => hx (h ▸ hpm)
       have h2 : x ≠ q := fun h => hx (h ▸ hmov _ _ hq1 hpm)
       have h3 : x ≠ r := fun h => hx (h ▸ hmov _ _ hr1 hpm)
       rw [hval, hτa]; simp only [h1, h2, h3, ite_false]; exact hag x hx
+    obtain ⟨σ, hσR, hσ2⟩ := ih (act τ⁻¹ f) k1 k2 k3 k4
+    exact ⟨σ * τ⁻¹, R.mul_mem hσR (R.inv_mem hσ), by rw [act_mul]; exact hσ2⟩
 
 instance {M : Type} [Finite M] : Finite (Layer M) := by
   classical

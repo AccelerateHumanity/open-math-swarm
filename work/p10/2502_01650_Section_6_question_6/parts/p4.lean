@@ -104,7 +104,7 @@ theorem state_one (π : Equiv.Perm LocCell) (hπ : ∀ q, ori (π q) = ori q) (x
   obtain ⟨u, hu, hu8⟩ := Finset.exists_subset_card_eq (s := cl false) (n := 8)
     (by rw [card_cl]; norm_num)
   obtain ⟨d, k1, k2, -⟩ := coloring_cl_one false u hu hu8
-  refine ⟨fun q => (fun o => if o = true then c else d) (ori q) q, assemble _ ?_ ?_, ?_⟩
+  refine ⟨fun q => (fun o => if o = true then c else d) (ori q) q, assemble (fun o => if o = true then c else d) ?_ ?_, ?_⟩
   · intro o γ; cases o
     · simpa using k1 γ
     · simpa using h1 γ
@@ -188,7 +188,7 @@ theorem state_two (π : Equiv.Perm LocCell) (hπ : ∀ q, ori (π q) = ori q) :
   have o1 : ∀ q ∈ Xw w, ori q = true := fun q hq => by
     simp only [Xw, Finset.mem_filter, Finset.mem_univ, true_and] at hq
     exact hq.1
-  refine ⟨fun q => (fun o => if o = true then c else d) (ori q) q, assemble _ ?_ ?_, w, V, hV3,
+  refine ⟨fun q => (fun o => if o = true then c else d) (ori q) q, assemble (fun o => if o = true then c else d) ?_ ?_, w, V, hV3,
     ?_, ?_⟩
   · intro o γ; cases o
     · simpa using k1 γ

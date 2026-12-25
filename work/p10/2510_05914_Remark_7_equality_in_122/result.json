@@ -1,0 +1,19 @@
+{
+ "statement": "Forest fire field of arXiv:2510.05914 with gamma=1: X(0,0)=1, X=0 for negative indices, and given F_n the X^{n+1}_j (0<=j<=n+1) are independent with P(X^{n+1}_j=1)=0, alpha, beta, 1 according as (X^n_{j-1},X^n_j)=(0,0),(1,0),(0,1),(1,1). Let Y_n=sum_j X^n_j. If 0<alpha,beta<=1 and alpha+beta>1, then lim P(Y_n=0)=(1-alpha)(1-beta)/(alpha beta). (The brief had alpha,beta<1; Remark 7 does not exclude 1, and those cases are included.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true, with an elementary proof that was accepted by the Lean checker. With gamma=1 the burnt sites of each level form an interval and only its two end sites are random. Let p_n=P(Y_n=0), H_n(t)=E[t^{Y_n};Y_n>=1], r=(1-alpha)(1-beta)/(alpha beta). Then p_{n+1}+H_{n+1}(t)=p_n+phi(t)H_n(t), where phi(t)=(1-beta+beta t)(1-alpha+alpha t)/t=1-alpha beta(1-t)(t-r)/t. For r<t<=1 this gives p_n<=t, so p_n<=r. For r<t<1, H_n(t)<=t phi(t)^n; if r>0, p_n+H_n(r)=r for all n. Hence r-t phi(t)^n<=P(Y_n=0)<=r, so convergence is exponential. NOVELTY CAVEAT: this is compact directed percolation. The symmetric case is known (percolation probability (2p-1)/p^2, attributed to Essam in search extracts), and the asymmetric formula may well be in Essam 1989, Essam-TanlaKishani 1994 or Kearney 2002, which could not be opened; no explicit statement of it was found in extracts. GitHub issue/PR search was always rate-limited (the repository search answered once: nothing); Zenodo, Palomar and Semantic Scholar are blocked and were not searched. Side remarks, not formalized: for gamma=1, Y_n/n converges a.s. to (alpha+beta-1)*1{survival}; inequality (134) of the paper is false as printed for n=2 (alpha=beta=3/5: E[Y_2]=1.368<1.4), because (138) fails when Y_{n-1}=0.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2510_05914_Remark_7_equality_in_f4aee548",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2510_05914_Remark_7_equality_in_122/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2510_05914_Remark_7_equality_in_122/writeup.md",
+ "references": [
+  "V. G. Papanicolaou, A Probabilistic Model for Forest Fires, arXiv:2510.05914v3 (read)",
+  "J. W. Essam, Directed compact percolation: cluster size and hyperscaling, J. Phys. A 22 (1989) 4927 (search extracts only)",
+  "J. W. Essam, D. TanlaKishani, Directed compact percolation near a wall: I. Biased growth, J. Phys. A (1994) (title only)",
+  "M. J. Kearney, Staircase polygons, scaling functions and asymmetric compact directed percolation, J. Phys. A (2002) (extract only)"
+ ],
+ "next_step": "Before publishing, have someone with journal access check whether Essam 1989, Essam-TanlaKishani 1994 or Kearney 2002 states the asymmetric formula, and repeat the GitHub issue search when the rate limit allows."
+}

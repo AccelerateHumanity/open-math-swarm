@@ -1,0 +1,16 @@
+{
+ "statement": "Question (arXiv:2508.18957, Section 7, third question after Problem 7.1), asserted affirmatively: there is an integer k such that every finite simple 2-edge-coloured graph in which every vertex has red and blue degree at least k has a majority 3-partition (for each colour, each vertex has at least as many edges of that colour leaving its class as inside it).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The answer is no. Put p=q=2k+1, w=2k+2, s=2k+3. Take 3s-2 base vertices and for each s-subset S a gadget of independent sets P,Q,W of sizes p,q,w: P-Q, P-W, W-S complete red; Q-W, P-S, Q-S complete blue. All colour degrees are >= k. By pigeonhole some S lies in one class, and then no gadget vertex is in that class. Of the two other classes let m contain most of P (p odd). The red neighbours of Q are exactly P, so Q lies in the other class j; the blue neighbours of W are exactly Q, so W lies in m; a P-vertex in m would have w red neighbours inside and only q<w outside, so P misses m, a contradiction. Correction to the brief: for p=q=1 this is the paper's 147-vertex graph minus one red edge per gadget, not exactly that graph.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2508_18957_Section_7_third_quest_735fad05",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2508_18957_Section_7_third_bullet_after_Problem_7_1_large_minimum_colour_degree/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2508_18957_Section_7_third_bullet_after_Problem_7_1_large_minimum_colour_degree/writeup.md",
+ "references": [
+  "J. Bang-Jensen, F. Pirot, A. Yeo, Vertex-partitions of 2-edge-colored graphs, arXiv:2508.18957"
+ ],
+ "next_step": "Before publishing, repeat the prior-art search where it was incomplete: some GitHub queries were rate-limited, and Zenodo, Palomar and citation lists could not be opened."
+}

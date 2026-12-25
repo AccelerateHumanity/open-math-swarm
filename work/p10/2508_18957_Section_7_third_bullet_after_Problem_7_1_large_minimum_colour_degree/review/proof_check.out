@@ -1,0 +1,14 @@
+A k=0: |V|=147 |E|=595 min red deg=1 min blue deg=1 max deg=60
+A k=1: |V|=12883 |E|=106821 min red deg=3 min blue deg=3 max deg=4950
+B k=0 (p,q,w,s)=(1, 1, 2, 3): count vectors allowed = 0
+B k=1 (p,q,w,s)=(3, 3, 4, 5): count vectors allowed = 0
+B k=2 (p,q,w,s)=(5, 5, 6, 7): count vectors allowed = 0
+B k=3 (p,q,w,s)=(7, 7, 8, 9): count vectors allowed = 0
+B k=4 (p,q,w,s)=(9, 9, 10, 11): count vectors allowed = 0
+B k=5 (p,q,w,s)=(11, 11, 12, 13): count vectors allowed = 0
+B k=6 (p,q,w,s)=(13, 13, 14, 15): count vectors allowed = 0
+D S split s-1,1,0, k=0..3: [8, 41, 118, 257]
+D w=q instead of q+1, k=0..3: [2, 4, 6, 8]
+D p even (2k+2), w=q+1, k=0..3: [0, 0, 0, 0]
+C k=0 whole graph (vertices, satisfiable): (147, False)
+D k=0 with only 6 base vertices: (86, True)
