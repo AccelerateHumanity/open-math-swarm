@@ -18,3 +18,8 @@
 
 - Eight agents really run at once: the limit is the Workflow tool's cap (8 per workflow). Load about 6 on 4 CPUs,
   1 GB of 15 GB memory in use. Shared limits: the CPUs (Lean and computations) and GitHub's search rate limit.
+
+## Stopped early
+
+- The workflow was stopped about 1 h 30 min after it started, at a request (relayed by another session) to save usage.
+  39 of 40 problem files have a triage result; the solve and referee steps were partly done.
