@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2407.20048, Conjecture 5.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe (19s)\nwarning: Swarm/Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe.lean:408:12: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Swarm/Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe.lean:410:12: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Swarm/Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe.lean:412:12: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe:irArts\nwarning: Swarm/Cown_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (a : Int) (m n : Nat), instLTNat.lt 1 m → instLTNat.lt 1 n → Swarm.Table a m n\",\"Swarm.Table : Int → Nat → Nat → Prop := fun a m n =>\\n  And (Eq (Swarm.order a m) 1 → Eq (Swarm.order a n) 1 → Eq (Swarm.order a (m.lcm n)) 1)\\n    (And (Eq (Swarm.order a m) 1 → Eq (Swarm.order a n) 2 → Eq (Swarm.order a (m.lcm n)) 2)\\n      (And (Eq (Swarm.order a m) 2 → Eq (Swarm.order a n) 1 → Eq (Swarm.order a (m.lcm n)) 2)\\n        (Eq (Swarm.order a m) 2 → Eq (Swarm.order a n) 2 → Eq (Swarm.order a (m.lcm n)) 2)))\",\"Swarm.order : Int → Nat → Nat := fun a m => (Finset.filter (fun n => Int.instDvd.dvd m.cast (Swarm.U a n)) (Finset.range (Swarm.period a m))).card\",\"Swarm.U : Int → Nat → Int := fun a x => Nat.brecOn x (Swarm.U._f a)\",\"Swarm.U._f : Int → (x : Nat) → Nat.below x → Int := fun a x f =>\\n  Swarm.U.match_1 (fun x => Nat.below x → Int) x (fun _ x => 0) (fun _ x => 1)\\n    (fun n x => instHSub.hSub (instHMul.hMul a x.1) x.2.1) f\",\"Swarm.U.match_1 : (motive : Nat → Sort u_1) →\\n  (x : Nat) → (Unit → motive 0) → (Unit → motive 1) → ((n : Nat) → motive n.succ.succ) → motive x := fun motive x h_1 h_2 h_3 => Nat.casesOn x (h_1 Unit.unit) fun n => Nat.casesOn n (h_2 Unit.unit) fun n => h_3 n\",\"Swarm.period : Int → Nat → Nat := fun a m =>\\n  Nat.instInfSet.sInf\\n    {\\n      Mem := fun p =>\\n        And (instLTNat.lt 0 p)\\n          (∀ (n : Nat), Int.instDvd.dvd m.cast (instHSub.hSub (Swarm.U a (instHAdd.hAdd n p)) (Swarm.U a n))) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (a : Int) (m n : Nat), instLTNat.lt 1 m → instLTNat.lt 1 n → Swarm.Table a m n",
+   "Swarm.Table : Int → Nat → Nat → Prop := fun a m n =>\n  And (Eq (Swarm.order a m) 1 → Eq (Swarm.order a n) 1 → Eq (Swarm.order a (m.lcm n)) 1)\n    (And (Eq (Swarm.order a m) 1 → Eq (Swarm.order a n) 2 → Eq (Swarm.order a (m.lcm n)) 2)\n      (And (Eq (Swarm.order a m) 2 → Eq (Swarm.order a n) 1 → Eq (Swarm.order a (m.lcm n)) 2)\n        (Eq (Swarm.order a m) 2 → Eq (Swarm.order a n) 2 → Eq (Swarm.order a (m.lcm n)) 2)))",
+   "Swarm.order : Int → Nat → Nat := fun a m => (Finset.filter (fun n => Int.instDvd.dvd m.cast (Swarm.U a n)) (Finset.range (Swarm.period a m))).card",
+   "Swarm.U : Int → Nat → Int := fun a x => Nat.brecOn x (Swarm.U._f a)",
+   "Swarm.U._f : Int → (x : Nat) → Nat.below x → Int := fun a x f =>\n  Swarm.U.match_1 (fun x => Nat.below x → Int) x (fun _ x => 0) (fun _ x => 1)\n    (fun n x => instHSub.hSub (instHMul.hMul a x.1) x.2.1) f",
+   "Swarm.U.match_1 : (motive : Nat → Sort u_1) →\n  (x : Nat) → (Unit → motive 0) → (Unit → motive 1) → ((n : Nat) → motive n.succ.succ) → motive x := fun motive x h_1 h_2 h_3 => Nat.casesOn x (h_1 Unit.unit) fun n => Nat.casesOn n (h_2 Unit.unit) fun n => h_3 n",
+   "Swarm.period : Int → Nat → Nat := fun a m =>\n  Nat.instInfSet.sInf\n    {\n      Mem := fun p =>\n        And (instLTNat.lt 0 p)\n          (∀ (n : Nat), Int.instDvd.dvd m.cast (instHSub.hSub (Swarm.U a (instHAdd.hAdd n p)) (Swarm.U a n))) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

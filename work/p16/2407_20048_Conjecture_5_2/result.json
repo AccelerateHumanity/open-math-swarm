@@ -1,0 +1,8 @@
+{"statement":"Conjecture 5.2 (Table 8), as printed with no restriction on a: for U_0=0, U_1=1, U_n=a U_{n-1}-U_{n-2} and all integers m,n>1, omega(lcm[m,n])=1 if omega(m)=omega(n)=1, and omega(lcm[m,n])=2 otherwise, where omega(m) is the number of zeros mod m in one period.",
+"verdict":"claimed_disproof","confidence":0.95,"complete_argument":true,
+"summary":"False as printed: for every even a other than 0 and 2, m=2 and n=|a-1| have orders 1 and 2 but lcm 2n has order 1 (e.g. a=4, m=2, n=3). True if a is odd or m,n are both odd (the hypotheses of Theorem 4.27, which the conjecture refers to). Hence the table holds for all m,n>1 iff a is odd, a=0 or a=2. Key lemma: if a or m is odd, omega(m)=1 iff pi(m) is odd; and pi(lcm)=lcm of the periods. All parts are proved in the Lean file. The prior-art lookup was not successfully repeated; the journal version was not read.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2407_20048_Conjecture_5_2_a5c9cdfe",
+"lean_path":"/home/user/open-math-swarm/work/p16/2407_20048_Conjecture_5_2/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p16/2407_20048_Conjecture_5_2/writeup.md",
+"references":["arXiv:2407.20048"],
+"next_step":"Repeat the prior-art search and compare with the journal version (Fibonacci Quarterly 63, 2025) before publishing."}

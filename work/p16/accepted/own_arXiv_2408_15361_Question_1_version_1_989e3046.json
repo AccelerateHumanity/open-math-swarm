@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2408_15361_Question_1_version_1_989e3046",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2408.15361, Question 1, version (1), Section 2.6.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2408_15361_Question_1_version_1_989e3046 (30s)\nwarning: Swarm/Cown_arXiv_2408_15361_Question_1_version_1_989e3046.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2408_15361_Question_1_version_1_989e3046:irArts\nwarning: Swarm/Cown_arXiv_2408_15361_Question_1_version_1_989e3046.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (A : Set Int), A.Finite → ∀ (T : Set (Set Int)), Swarm.IsTiling A T → Swarm.PropertyS T\",\"Swarm.IsTiling : Set Int → Set (Set Int) → Prop := fun A T => And (∀ (C : Set Int), Set.instMembership.mem T C → Swarm.IsCopy A C) (Swarm.Tiles T Set.univ)\",\"Swarm.IsCopy : Set Int → Set Int → Prop := fun A C => Exists fun t => Or (Eq C (Swarm.translate A t)) (Eq C (Swarm.translate (Swarm.reflect A) t))\",\"Swarm.translate : Set Int → Int → Set Int := fun S t => { Mem := fun x => Set.instMembership.mem S (instHSub.hSub x t) }\",\"Swarm.reflect : Set Int → Set Int := fun S => { Mem := fun x => Set.instMembership.mem S (Int.instNegInt.neg x) }\",\"Swarm.Tiles : Set (Set Int) → Set Int → Prop := fun T X =>\\n  And (∀ (C : Set Int), Set.instMembership.mem T C → Set.instLE.le C X)\\n    (∀ (x : Int),\\n      Set.instMembership.mem X x → ExistsUnique fun C => And (Set.instMembership.mem T C) (Set.instMembership.mem C x))\",\"Swarm.PropertyS : Set (Set Int) → Prop := fun T =>\\n  Exists fun A' =>\\n    Exists fun B' =>\\n      And A'.Finite\\n        (And (Swarm.TranslationTiling A' B')\\n          (∀ (b : Int),\\n            Set.instMembership.mem B' b →\\n              Exists fun T' => And (Set.instLE.le T' T) (Swarm.Tiles T' (Swarm.translate A' b))))\",\"Swarm.TranslationTiling : Set Int → Set Int → Prop := fun A' B' =>\\n  ∀ (x : Int),\\n    ExistsUnique fun p =>\\n      And (Set.instMembership.mem A' p.fst) (And (Set.instMembership.mem B' p.snd) (Eq (instHAdd.hAdd p.fst p.snd) x))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (A : Set Int), A.Finite → ∀ (T : Set (Set Int)), Swarm.IsTiling A T → Swarm.PropertyS T",
+   "Swarm.IsTiling : Set Int → Set (Set Int) → Prop := fun A T => And (∀ (C : Set Int), Set.instMembership.mem T C → Swarm.IsCopy A C) (Swarm.Tiles T Set.univ)",
+   "Swarm.IsCopy : Set Int → Set Int → Prop := fun A C => Exists fun t => Or (Eq C (Swarm.translate A t)) (Eq C (Swarm.translate (Swarm.reflect A) t))",
+   "Swarm.translate : Set Int → Int → Set Int := fun S t => { Mem := fun x => Set.instMembership.mem S (instHSub.hSub x t) }",
+   "Swarm.reflect : Set Int → Set Int := fun S => { Mem := fun x => Set.instMembership.mem S (Int.instNegInt.neg x) }",
+   "Swarm.Tiles : Set (Set Int) → Set Int → Prop := fun T X =>\n  And (∀ (C : Set Int), Set.instMembership.mem T C → Set.instLE.le C X)\n    (∀ (x : Int),\n      Set.instMembership.mem X x → ExistsUnique fun C => And (Set.instMembership.mem T C) (Set.instMembership.mem C x))",
+   "Swarm.PropertyS : Set (Set Int) → Prop := fun T =>\n  Exists fun A' =>\n    Exists fun B' =>\n      And A'.Finite\n        (And (Swarm.TranslationTiling A' B')\n          (∀ (b : Int),\n            Set.instMembership.mem B' b →\n              Exists fun T' => And (Set.instLE.le T' T) (Swarm.Tiles T' (Swarm.translate A' b))))",
+   "Swarm.TranslationTiling : Set Int → Set Int → Prop := fun A' B' =>\n  ∀ (x : Int),\n    ExistsUnique fun p =>\n      And (Set.instMembership.mem A' p.fst) (And (Set.instMembership.mem B' p.snd) (Eq (instHAdd.hAdd p.fst p.snd) x))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

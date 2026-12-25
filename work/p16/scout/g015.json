@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2312.16052",
+   "label": "Conjecture 1 (Section on Table 5, equation (24), version 4)",
+   "title": "Pattern Avoidance for Fibonacci Sequences using k-Regular Words",
+   "url": "https://arxiv.org/abs/2312.16052",
+   "statement": "An r-regular word over [n]={1,...,n} is a word of length rn in which every letter of [n] occurs exactly r times. A word avoids a pattern p if no (not necessarily consecutive) subsequence is order-isomorphic to p, equal letters corresponding to equal letters. Av^r_n(p,q) is the set of r-regular words over [n] avoiding p and q. Conjecture 1: the number of r-regular words over [n] that avoid 123 and 121, or 132 and 212, is |Av^r_n(123,121)| = |Av^r_n(132,212)| = sum_{i=0}^{n} [1/(n-i+1)] * binom(n,i) * binom(n+(r-1)i-1, n-i). (Here n>=1, r>=1.)",
+   "known": "Based on computer generation of words by the authors; the other 7 of the 9 classes (one pattern of S_3, one multiset pattern with two equal letters) are already enumerated. For r=1 the sum gives the Catalan numbers. My own brute force agrees for both pattern pairs: r=1,2 with n<=5 and r=3,4 with n<=4 (r=2: 1,3,10,37,146).",
+   "why": "Two concrete enumerations with an explicit formula of Lagrange-inversion shape. First attack: decompose by the position of the copies of the largest or smallest letter, obtain an algebraic equation for the generating function, and extract coefficients by Lagrange inversion; or give a bijection to Dyck-like paths with n up-steps. 132 with 212 should decompose around the copies of the maximum as for 132-avoiders; 123 with 121 needs a generating tree or a scanning-element argument. In Lean the bijection or recurrence is the main cost.",
+   "status_check": "Read version 4 (text of the paper): stated as open there. prior.py: open-math-agents has a formal proof under this arXiv number, but I read its statement and it is the paper's own first theorem (four patterns 121,123,132,213), not Conjecture 1. Three web searches with the patterns, authors and OEIS numbers found no proof. GitHub code and issue search was rate-limited on several attempts, and Zenodo, Palomar, Semantic Scholar, OEIS and MathOverflow could not be opened, so this check is partial.",
+   "tractability": 8,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2309.14170",
+   "label": "Question 2",
+   "title": "Finite regular semigroups with permutations that map elements to inverses",
+   "url": "https://arxiv.org/abs/2309.14170",
+   "statement": "Let T_n be the semigroup of all maps from {1,...,n} to itself under composition. An inverse of a in T_n is an element b with aba=a and bab=b. An involution matching is a map phi: T_n -> T_n with phi(phi(a))=a and phi(a) an inverse of a, for every a. Question 2: Does T_n have an involution matching (for every n)?",
+   "known": "T_n has a permutation matching (a bijection sending each element to an inverse; Higgins 2014). For n>=8 none can use only strong inverses. The semigroups of orientation-preserving maps and all orthodox or E-solid semigroups with a permutation matching have involution matchings. My own matching computation finds an involution matching inside every class (fixed kernel type s, all images of size |s|) for n<=6, except kernel type (1,2,3) for n=6, which I skipped for size; so T_n has one for n<=5.",
+   "why": "Reduction: for a fixed kernel type, let R be the relation 'image I is a transversal of the kernel partition K'. R is biregular, with degrees d and e. On pairs (K,I) join (K,I) and (K',I') when K~I' and K'~I. This graph is regular of degree de, with loops exactly at idempotent pairs, and one needs a matching covering every non-loop vertex. By Tutte-Berge it is enough that each odd vertex set without loops sends out at least de edges. First attempt that edge-cut bound for any biregular relation (which would settle T_n); as a second route use the S_n symmetry for an explicit pairing.",
+   "status_check": "Listed as open in the paper (published 2024 in Semigroup Forum). Higgins's October 2026 preprint 2610.01912 answers only Question 1 (permutation matching of the order-preserving maps O_n), which I therefore dropped; I looked through its text and found no treatment of T_n's involution question. Three web searches found nothing newer. prior.py trackers: nothing. GitHub code and issue search was rate-limited on several attempts, and Zenodo, Palomar, Semantic Scholar, OEIS and MathOverflow could not be opened, so this check is partial.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2310.02839",
+   "label": "Conjecture 5.6, case k=2",
+   "title": "On a Traveling Salesman Problem for Points in the Unit Cube",
+   "url": "https://arxiv.org/abs/2310.02839",
+   "statement": "For every finite set X of n>=2 points in the unit square [0,1]^2 there is an ordering x_1,...,x_n of X with sum_{i=1}^{n-1} |x_i - x_{i+1}|^2 <= 3, where |.| is the Euclidean distance. (The paper states it as s_2^{HP} = sqrt(3), where s_k^{HP} is the supremum over finite X in [0,1]^k of the minimum over Hamiltonian paths of (sum |e|^k)^{1/k}. The full conjecture also says s_k^{HP} = (2^{k-1}-1)^{1/k} * sqrt(2) for k=3,4,5,6 and s_k^{HP} = sqrt(k) for k>=7.)",
+   "known": "The four corners show that 3 is needed. Newman's theorem gives a closed tour with sum of squares at most 4, hence the path bound 4. The paper proves the bound 3 when X misses one of the four triangles cut out by the diagonals (Lemma 6.6). For large k, Gordeev (2603.22010) proves s_k^{HP} = sqrt(k)(1+o(1)). My own annealing on a 13x13 grid for n=3,...,8 never exceeded 3; for k=7 and sets of 0/1 vectors with n<=10 the best value found was 896, below the conjectured 7^{3.5}=907.49.",
+   "why": "Elementary plane geometry with a one-parameter gap (3 versus 4). By Lemma 6.6 only sets that meet all four central triangles remain. First attack: strengthen the induction 'a right triangle has a path between its acute corners with sum of squares at most the square of the hypotenuse', cut the square by perpendicular lines through a chosen point, and drop or reroute one connection. A wider numeric search should come first. The cases k>=3 look much harder; the values at k=7 are close enough for a search over non-0/1 point sets to be worthwhile.",
+   "status_check": "Read the closing section of Gordeev's preprint 2603.22010 (March 2026) and searched its text for paths: its path result is asymptotic in k; no exact value for k=2 seen. Three web searches (Newman, sum of squares 3, Hamiltonian path in the unit square) found no proof. prior.py trackers and GitHub repository search: nothing. GitHub code and issue search was rate-limited on several attempts, and Zenodo, Palomar, Semantic Scholar, OEIS and MathOverflow could not be opened, so this check is partial.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2305.00279",
+   "label": "Conjecture 1",
+   "title": "Integral Cayley graphs of symmetric groups on transpositions",
+   "url": "https://arxiv.org/abs/2305.00279",
+   "statement": "Let T be a set of transpositions in S_n and let G_T be the graph on {1,...,n} in which ij is an edge iff (i,j) is in T. Conjecture 1: Cay(S_n,T) is integral (all eigenvalues of its adjacency matrix are integers) if and only if, for some positive integer k, G_T is a generalized complete multipartite graph of type k. Definitions: for a graph G, G^# is G without its isolated vertices. For graphs G_1,...,G_k (k>=2) on the same vertex set, WJ(G_1,...,G_k) is the set of graphs G for which there are subgraphs H_i of G_i with E(H_i)=E(G_i), pairwise disjoint vertex sets, and G^# equal to the join H_1*...*H_k. G is of type 1 if G is in WJ(G_1,...,G_k) with every G_i a disjoint union of complete multipartite graphs; for m>=2, G is of type m if G is in WJ(G_1,...,G_k) with every G_i a disjoint union of generalized complete multipartite graphs of type at most m-1. Only the 'only if' direction is open.",
+   "known": "The 'if' direction is proved in the paper. 'Only if' is proved there for trees, cycles, connected cubic graphs, k-cyclic graphs with k<=3, and is reduced at complete cut vertices; integrality of Cay(S_n,T) forces the Laplacian spectrum of G_T to be integral. My own check: no connected graph on 4 to 8 vertices with connected complement gives an integral Cayley graph; those with integral Laplacian (4 on 6 vertices, 7 on 8) all fail already on the permutation module of unordered pairs.",
+   "why": "The check suggests the sharper claim that integrality on points and on unordered pairs already forces G to be a cograph, i.e. a graph built from points by disjoint unions and joins. First attack: if an operator B has integer spectrum, then (B-k)(B-k-1) is positive semidefinite for every integer k; apply this to well-chosen functions on pairs supported near an induced path P_4. Also extend the search to 9 and 10 vertices. Before use, compare the definition with cographs in degenerate cases: a disconnected graph such as 2K_2 counts as a weak join only if one H_i may be the graph with no vertices, so fix that convention first (with it, the definition appears to describe exactly the cographs).",
+   "status_check": "Two web searches found no resolution. The open-math-agents repository (clone dated 2026-12-25) has formal proofs of the 'if' direction and of a cut-vertex obstruction, and leaves the remaining necessity direction (its H4) open: other people are working on it now. GitHub code and issue search was rate-limited on several attempts, and Zenodo, Palomar, Semantic Scholar, OEIS and MathOverflow could not be opened, so this check is partial.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2309.14170",
+   "label": "Question 4 (equivalent to Question 3)",
+   "title": "Finite regular semigroups with permutations that map elements to inverses",
+   "url": "https://arxiv.org/abs/2309.14170",
+   "statement": "Does there exist a 0-rectangular band S that has a permutation matching but no involution matching? Equivalent matrix form: let A be an m x n 0/1 matrix with no zero row or column, and call (r,c) and (r',c') mutually inverse if A(r,c')=1 and A(r',c)=1. If there is a bijection of the mn cells sending each cell to a mutually inverse cell, must there be such a bijection that is its own inverse? (By Proposition 2.1 of the paper this is equivalent to Question 3: does every finite regular semigroup with a permutation matching possess an involution matching?)",
+   "known": "True if m divides n (Proposition 2.3), and for orthodox and E-solid semigroups. It would follow from Petrov's 'colour alignment' problem: m girls hold n balls each, m balls of each of n colours, each ball may be exchanged at most once; can every girl end with all n colours? The paper reports claimed proofs of that when n = 0, +1, -1, +2, -2 mod m (MathOverflow 325477). My own random search over about 2600 inclusion-minimal matrices with a permutation matching (m=7,8, n=m+3 or m+4) found no counterexample.",
+   "why": "A bijection exists iff any t rows together meet at least tn/m columns, so both sides are clean and finite. A counterexample is a small matrix, checkable by a Tutte barrier; a proof would be a Tutte-Berge argument on the graph of mutually inverse cells. First attack: directed local search for matrices with a large deficiency, enumeration of the minimal (forest-supported) matrices for m=7, n=10, and in parallel the edge-cut bound for biregular matrices described for Question 2.",
+   "status_check": "Open in the 2024 publication; 2610.01912 (October 2026) does not settle it as far as its text shows; two web searches found nothing. The MathOverflow thread could not be opened, so a later answer there would be missed. GitHub code and issue search was rate-limited on several attempts, and Zenodo, Palomar, Semantic Scholar, OEIS and MathOverflow could not be opened, so this check is partial.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 4
+  }
+ ],
+ "read": "24 abstracts (all of the batch); 18 of its papers fetched and searched for their conjectures and questions (relevant sections read, not whole papers), plus 3 later papers (2610.01912, 2608.29757, 2603.22010). Dropped as settled: Question 1 of 2309.14170 (by 2610.01912) and Conjecture 38 of 2305.12007 (by 2608.29757). Dropped as doubtful: Conjecture 4.9 of 2311.07995, since a search extract of Cameron's blog says it is known for all but finitely many n. Not openable: arXiv pages, OEIS, MathOverflow, Zenodo, Palomar, Semantic Scholar; GitHub search was mostly rate-limited."
+}
