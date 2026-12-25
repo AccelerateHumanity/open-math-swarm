@@ -1,0 +1,14 @@
+{
+ "statement": "Conjecture 4.5 of arXiv:2310.02499 (M. Ren): a set S of patterns (pattern 1 excluded) is uncovered if and only if f_n(S) = O(t_{n+1}(S)), where f_n(S), t_n(S) count rooted labeled forests, resp. trees, on [n] avoiding S, and S is covered if some pattern in S begins with its smallest element and some pattern in S begins with its largest element.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. Counterexample: S = {132,213,231,312,321}, all patterns of length 3 except 123. It is covered (132 begins with its smallest, 312 with its largest element) and irredundant (no pattern contains another), yet f_n(S) <= e^6 t_{n+1}(S) for every n, and in fact f_n/t_{n+1} tends to exp(int_0^1 (e^u-1)/u du) = 3.7356. Proof: avoiding S means every ancestor chain u,v,w has u<v<w, so in a tree with root u the labels below u are leaves attached to u and the labels above u form an increasing structure; hence t_n = 0!+1!+...+(n-1)! and t_{n+1} >= n!. Splitting off the component of a fixed label gives, for b_n=f_n/n!, (m+1)b_{m+1} = sum_{k<=m}(1+eps_k)b_{m-k} with eps_k=(0!+...+(k-1)!)/k! <= 3/(k+1). So sum b_n x^n = exp(sum eps_k x^{k+1}/(k+1))/(1-x), whose coefficients are at most exp(sum eps_k/(k+1)) <= e^6. Brute force for n<=7 matches. The disproof is checked in Lean, including irredundancy; the exact formula for t_n and the limit 3.7356 are proved on paper only. The direction 'uncovered implies f_n <= t_{n+1}' (in the paper) stands. Read literally the conjecture already fails for {21,132}, where 132 is redundant; the set above also refutes the intended version. The brief's heuristic direction (ratio unbounded for every covered S) is therefore wrong, although the paper shows it for {132,231,321}. No earlier settlement found; several GitHub searches by wording were rate limited, and Zenodo, Palomar, Semantic Scholar and citation lists could not be opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2310_02499_Conjecture_4_5_f775ddd9",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_5/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p18/2310_02499_Conjecture_4_5/writeup.md",
+ "references": ["M. Ren, Stanley-Wilf Limits for Patterns in Rooted Labeled Forests, arXiv:2310.02499", "https://github.com/lefttosolve2/open-math-agents/pull/248808 (Conjecture 4.6 of the same paper, a different statement)"],
+ "next_step": "Independent review of the Lean statement; repeat the rate-limited GitHub searches before publishing. Open: characterise the covered irredundant S with f_n = O(t_{n+1})."
+}

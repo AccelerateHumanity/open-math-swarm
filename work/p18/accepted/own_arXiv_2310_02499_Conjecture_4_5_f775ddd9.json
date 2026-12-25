@@ -1,0 +1,42 @@
+{
+ "id": "own_arXiv_2310_02499_Conjecture_4_5_f775ddd9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2310.02499, Conjecture 4.5"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2310_02499_Conjecture_4_5_f775ddd9 (17s)\nwarning: Swarm/Cown_arXiv_2310_02499_Conjecture_4_5_f775ddd9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2310_02499_Conjecture_4_5_f775ddd9:irArts\nwarning: Swarm/Cown_arXiv_2310_02499_Conjecture_4_5_f775ddd9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (S : Set Swarm.Pattern),\\n  (∀ (p : Swarm.Pattern), Set.instMembership.mem S p → instLENat.le 2 p.fst) →\\n    Iff (Not (Swarm.Covered S))\\n      (Asymptotics.IsBigO Filter.atTop (fun n => (Swarm.numForests n S).cast) fun n =>\\n        (Swarm.numTrees (instHAdd.hAdd n 1) S).cast)\",\"Swarm.Pattern : Type := (k : Nat) × Equiv.Perm (Fin k)\",\"Swarm.Covered : Set Swarm.Pattern → Prop := fun S =>\\n  And (Exists fun p => And (Set.instMembership.mem S p) (Swarm.BeginsWithMin p))\\n    (Exists fun p => And (Set.instMembership.mem S p) (Swarm.BeginsWithMax p))\",\"Swarm.BeginsWithMin : Swarm.Pattern → Prop := fun p =>\\n  Exists fun i =>\\n    And (Eq i.val 0)\\n      (∀ (j : Fin p.fst), instLEFin.le (EquivLike.toFunLike.coe p.snd i) (EquivLike.toFunLike.coe p.snd j))\",\"Swarm.BeginsWithMax : Swarm.Pattern → Prop := fun p =>\\n  Exists fun i =>\\n    And (Eq i.val 0)\\n      (∀ (j : Fin p.fst), instLEFin.le (EquivLike.toFunLike.coe p.snd j) (EquivLike.toFunLike.coe p.snd i))\",\"Swarm.numForests : Nat → Set Swarm.Pattern → Nat := fun n S => Nat.card (Subtype fun F => ∀ (p : Swarm.Pattern), Set.instMembership.mem S p → Not (F.Contains p))\",\"Swarm.RootedForest : Nat → Type := (no value)\",\"Swarm.RootedForest.Contains : {n : Nat} → Swarm.RootedForest n → Swarm.Pattern → Prop := fun {n} F p =>\\n  Exists fun v =>\\n    And (∀ (i j : Fin p.fst), Eq (instHAdd.hAdd i.val 1) j.val → F.Ancestor (v i) (v j))\\n      (∀ (i j : Fin p.fst),\\n        Iff (instLTFin.lt (v i) (v j))\\n          (instLTFin.lt (EquivLike.toFunLike.coe p.snd i) (EquivLike.toFunLike.coe p.snd j)))\",\"Swarm.RootedForest.Ancestor : {n : Nat} → Swarm.RootedForest n → Fin n → Fin n → Prop := fun {n} F u v => Relation.TransGen (fun u w => Eq (F.parent w) (Option.some u)) u v\",\"Swarm.RootedForest.parent : {n : Nat} → Swarm.RootedForest n → Fin n → Option (Fin n) := fun n self => self.1\",\"Swarm.numTrees : Nat → Set Swarm.Pattern → Nat := fun n S =>\\n  Nat.card (Subtype fun F => And F.IsTree (∀ (p : Swarm.Pattern), Set.instMembership.mem S p → Not (F.Contains p)))\",\"Swarm.RootedForest.IsTree : {n : Nat} → Swarm.RootedForest n → Prop := fun {n} F => ExistsUnique fun v => Eq (F.parent v) Option.none\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (S : Set Swarm.Pattern),\n  (∀ (p : Swarm.Pattern), Set.instMembership.mem S p → instLENat.le 2 p.fst) →\n    Iff (Not (Swarm.Covered S))\n      (Asymptotics.IsBigO Filter.atTop (fun n => (Swarm.numForests n S).cast) fun n =>\n        (Swarm.numTrees (instHAdd.hAdd n 1) S).cast)",
+   "Swarm.Pattern : Type := (k : Nat) × Equiv.Perm (Fin k)",
+   "Swarm.Covered : Set Swarm.Pattern → Prop := fun S =>\n  And (Exists fun p => And (Set.instMembership.mem S p) (Swarm.BeginsWithMin p))\n    (Exists fun p => And (Set.instMembership.mem S p) (Swarm.BeginsWithMax p))",
+   "Swarm.BeginsWithMin : Swarm.Pattern → Prop := fun p =>\n  Exists fun i =>\n    And (Eq i.val 0)\n      (∀ (j : Fin p.fst), instLEFin.le (EquivLike.toFunLike.coe p.snd i) (EquivLike.toFunLike.coe p.snd j))",
+   "Swarm.BeginsWithMax : Swarm.Pattern → Prop := fun p =>\n  Exists fun i =>\n    And (Eq i.val 0)\n      (∀ (j : Fin p.fst), instLEFin.le (EquivLike.toFunLike.coe p.snd j) (EquivLike.toFunLike.coe p.snd i))",
+   "Swarm.numForests : Nat → Set Swarm.Pattern → Nat := fun n S => Nat.card (Subtype fun F => ∀ (p : Swarm.Pattern), Set.instMembership.mem S p → Not (F.Contains p))",
+   "Swarm.RootedForest : Nat → Type := (no value)",
+   "Swarm.RootedForest.Contains : {n : Nat} → Swarm.RootedForest n → Swarm.Pattern → Prop := fun {n} F p =>\n  Exists fun v =>\n    And (∀ (i j : Fin p.fst), Eq (instHAdd.hAdd i.val 1) j.val → F.Ancestor (v i) (v j))\n      (∀ (i j : Fin p.fst),\n        Iff (instLTFin.lt (v i) (v j))\n          (instLTFin.lt (EquivLike.toFunLike.coe p.snd i) (EquivLike.toFunLike.coe p.snd j)))",
+   "Swarm.RootedForest.Ancestor : {n : Nat} → Swarm.RootedForest n → Fin n → Fin n → Prop := fun {n} F u v => Relation.TransGen (fun u w => Eq (F.parent w) (Option.some u)) u v",
+   "Swarm.RootedForest.parent : {n : Nat} → Swarm.RootedForest n → Fin n → Option (Fin n) := fun n self => self.1",
+   "Swarm.numTrees : Nat → Set Swarm.Pattern → Nat := fun n S =>\n  Nat.card (Subtype fun F => And F.IsTree (∀ (p : Swarm.Pattern), Set.instMembership.mem S p → Not (F.Contains p)))",
+   "Swarm.RootedForest.IsTree : {n : Nat} → Swarm.RootedForest n → Prop := fun {n} F => ExistsUnique fun v => Eq (F.parent v) Option.none"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
