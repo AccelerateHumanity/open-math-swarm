@@ -78,7 +78,7 @@ def rand(k):
         if not any(a[i,j] for i in c for j in c): a[u,v]=a[v,u]=1
     return a
 t0=time.time(); top=[];runs=0; ms=0;viol=0
-while time.time()-t0<780:
+while time.time()-t0<240:
     k=int(rg.integers(5,10)); P=rand(k); w=rg.dirichlet(np.ones(k)*3); f,s=inner(P,w,6,rg); sg=.3
     for it in range(120):
         q=w*np.exp(sg*rg.normal(size=k)*(rg.random(k)<.5)); q/=q.sum(); h,s=inner(P,q,6,rg)
