@@ -157,7 +157,7 @@ lemma link (hG : G.Connected) (h1 : 0 < cnt G 2 5) (h2 : 0 < cnt G 3 3) :
       | (exfalso; omega)
       | (have := cnt_pos G d.adj e hd2; omega)
 end
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 1000000 in
 /-- The purely arithmetical core. `a = x₂₅`, `b = x₃₃`; all other edge types are listed. -/
 lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
     (h2 : 2 * n2 = 2 * p + q + r + a) (h3 : 3 * n3 = q + 2 * b + s + t)
@@ -178,26 +178,26 @@ lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
   -- the key quadratic inequality
   have key : 2 * (a * b) > (108 * p + 32 * q + 6 * r + 14 * s + 50 * t + 72 * u + 150 * v + 270 * w) * a
       + (100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w) * b := by
-    have e2 : n2 = (2 * p + q + r + a) / 2 := by omega
-    have H : 60 * ((n2 + n3 + n4 + n5) *
-      (4 * p + 6 * q + 8 * r + 10 * a + 9 * b + 12 * s + 15 * t + 16 * u + 20 * v + 25 * w)
-      - (p + q + r + a + b + s + t + u + v + w) * (4 * n2 + 9 * n3 + 16 * n4 + 25 * n5)) < 0 := by
-      linarith
+    have hrem : 0 ≤ 20*(p*q) + 60*(p*r) + 200*(p*s) + 308*(p*t) + 360*(p*u) + 528*(p*v) + 756*(p*w) + 10*(q*r) + 90*(q*s) + 162*(q*t) + 200*(q*u) + 322*(q*v) + 494*(q*w) + 40*(r*s) + 91*(r*t) + 120*(r*u) + 216*(r*v) + 357*(r*w) + 9*(s*t) + 20*(s*u) + 64*(s*v) + 143*(s*w) + 2*(t*u) + 25*(t*v) + 80*(t*w) + 12*(u*v) + 54*(u*w) + 15*(v*w) := by positivity
     have N : 60 * (n2 + n3 + n4 + n5) = 30 * (2 * p + q + r + a) + 20 * (q + 2 * b + s + t)
       + 15 * (r + s + 2 * u + v) + 12 * (a + t + v + 2 * w) := by linarith
     have M : 4 * n2 + 9 * n3 + 16 * n4 + 25 * n5 = 4 * p + 5 * q + 6 * r + 7 * a + 6 * b + 7 * s
       + 8 * t + 8 * u + 9 * v + 10 * w := by linarith
-    have H2 : (60 * (n2 + n3 + n4 + n5)) *
+    have H : (60 * (n2 + n3 + n4 + n5)) *
       (4 * p + 6 * q + 8 * r + 10 * a + 9 * b + 12 * s + 15 * t + 16 * u + 20 * v + 25 * w)
       - 60 * ((p + q + r + a + b + s + t + u + v + w) * (4 * n2 + 9 * n3 + 16 * n4 + 25 * n5)) < 0 := by
-      linarith
-    rw [N, M] at H2
-    linarith [mul_nonneg hp hp, mul_nonneg hq hq, mul_nonneg hp hq, mul_nonneg hp hr, mul_nonneg hp hs, mul_nonneg hp ht,
-      mul_nonneg hp hu, mul_nonneg hp hv, mul_nonneg hp hw, mul_nonneg hq hr, mul_nonneg hq hs,
-      mul_nonneg hq ht, mul_nonneg hq hu, mul_nonneg hq hv, mul_nonneg hq hw, mul_nonneg hr hs,
-      mul_nonneg hr ht, mul_nonneg hr hu, mul_nonneg hr hv, mul_nonneg hr hw, mul_nonneg hs ht,
-      mul_nonneg hs hu, mul_nonneg hs hv, mul_nonneg hs hw, mul_nonneg ht hu, mul_nonneg ht hv,
-      mul_nonneg ht hw, mul_nonneg hu hv, mul_nonneg hu hw, mul_nonneg hv hw]
+      rw [mul_assoc]; exact sub_neg.2 (mul_lt_mul_of_pos_left hcon (by norm_num))
+    rw [N, M] at H
+    have I : (30 * (2 * p + q + r + a) + 20 * (q + 2 * b + s + t)
+      + 15 * (r + s + 2 * u + v) + 12 * (a + t + v + 2 * w)) *
+      (4 * p + 6 * q + 8 * r + 10 * a + 9 * b + 12 * s + 15 * t + 16 * u + 20 * v + 25 * w)
+      - 60 * ((p + q + r + a + b + s + t + u + v + w) * (4 * p + 5 * q + 6 * r + 7 * a + 6 * b + 7 * s
+      + 8 * t + 8 * u + 9 * v + 10 * w)) =
+      ((108 * p + 32 * q + 6 * r + 14 * s + 50 * t + 72 * u + 150 * v + 270 * w) * a
+      + (100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w) * b)
+      - 2 * (a * b) + (20*(p*q) + 60*(p*r) + 200*(p*s) + 308*(p*t) + 360*(p*u) + 528*(p*v) + 756*(p*w) + 10*(q*r) + 90*(q*s) + 162*(q*t) + 200*(q*u) + 322*(q*v) + 494*(q*w) + 40*(r*s) + 91*(r*t) + 120*(r*u) + 216*(r*v) + 357*(r*w) + 9*(s*t) + 20*(s*u) + 64*(s*v) + 143*(s*w) + 2*(t*u) + 25*(t*v) + 80*(t*w) + 12*(u*v) + 54*(u*w) + 15*(v*w)) := by ring
+    rw [I] at H
+    linarith only [H, hrem]
   obtain ⟨P, hP⟩ : ∃ P, P = 108 * p + 32 * q + 6 * r + 14 * s + 50 * t + 72 * u + 150 * v + 270 * w :=
     ⟨_, rfl⟩
   obtain ⟨R, hR⟩ : ∃ R, R = 100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w :=
@@ -231,7 +231,6 @@ lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
     subst hP' hR'
     have : a ≤ 64 := by omega
     interval_cases a <;> omega
-
 
 /-- Neighbourhoods of the 46-vertex example, as bit masks: `u` is adjacent to `v` iff bit `u` of entry `v` is set. -/
 def masks : List ℕ := [62, 65, 129, 257, 513, 1025, 30722, 233476, 3932168, 6373392, 9046048, 1088, 192, 16777280, 576, 16777344, 640, 1152, 16777472, 1280, 33554688, 768, 16777728, 16778240, 12886016, 202375168, 838860800, 3254779904, 12952010752, 9730785280, 17850957824, 51673825280, 206426865664, 69524783104, 278099132416, 826781204480, 1112396529664, 3302829850624, 4449586118656, 13228499271680, 17798344474624, 52913997086720, 36009005809664, 53326313947136, 12094627905536, 15393162788864]

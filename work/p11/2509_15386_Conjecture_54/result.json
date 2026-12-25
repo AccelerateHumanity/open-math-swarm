@@ -1,0 +1,14 @@
+{
+ "statement": "For every complete multipartite graph G = K_{n_1,...,n_m} with n_1 >= ... >= n_m >= 1 and m >= 2, the global coalition number is GC(G) = max{ t + sum_{i=1}^t (n_i - t + 1) : 1 <= t <= m, t <= n_m } (arXiv:2509.15386v4, Conjecture 54).",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The conjecture is true, but a complete prose proof was public before this work: GitHub issue the-omega-institute/trureturing#45332 (opened 2026-12-18 by ElonSG, updated 2026-12-20; upper bound credited there to GPT Pro, checked by a Codex session; Lean verification listed as pending). The brief had seen only its title. I read it in full and found it correct; it uses the same star-forest argument as the brief, so no priority should be claimed. Argument: globally dominating = meeting every part; the partner graph has a spanning star forest with t stars, t <= n_m; if J is the set of parts missed by the chosen centres and q = |J|, counting distinct vertices in the parts of J gives |pi| <= (2-q)t + sum_J n_j, which is at most the formula at q (q >= 2), at 1 (q = t = 1) or at 2 (q = 1, t >= 2). The lower bound is Proposition 6. New here: a Lean 4 proof of the full statement (both bounds), accepted by the checker with standard axioms only; I found no earlier formal proof, within the search limits. An integer-programming check agrees in 294 cases. Not searchable: Zenodo, Palomar registry, Semantic Scholar; some GitHub searches were rate-limited. Correction to the brief: the trureturing default branch does contain a coalition file, but it concerns Problem 58, not Conjecture 54.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2509_15386_Conjecture_54_1b6ef82d",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2509_15386_Conjecture_54/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2509_15386_Conjecture_54/writeup.md",
+ "references": ["arXiv:2509.15386v4, Conjecture 54, Proposition 6, Theorem 7", "https://github.com/the-omega-institute/trureturing/issues/45332"],
+ "next_step": "If published, present it only as a formal verification of a known proof, crediting issue #45332; recheck that issue first for a Lean proof added since 2026-12-25."
+}
