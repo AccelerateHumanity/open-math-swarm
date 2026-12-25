@@ -17,3 +17,4 @@
   probe had grown past 11 GB and left the machine under 3 GB; it was stopped by hand. Full checks are unchanged.
 - Flaw in `cloud/papers.js`: the second attempt on a conjecture is told to return `duplicate` when a results file
   exists, and the first attempt always leaves one. Affected second attempts are rerun from a corrected copy.
+- The run was stopped early on request, after about 1 h 35 min, to save usage. Open items were not completed.

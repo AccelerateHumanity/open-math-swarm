@@ -96,10 +96,14 @@ by Step 3. So limsup_n [F_n-F]_{t,p}^p <= 2^{p+1} eps for every eps > 0. QED
 
 ## Status
 
-Complete proof, written by an AI agent; not refereed. Prior art: web searches, our lookup of public trackers; no result for p != 2 found. Not searched: GitHub issues and pull requests by paper number (rate limit), Zenodo, the Palomar registry, citing papers (hosts blocked). The survey of Bourdaud and Sickel was not opened. The folder for Problem 1 of the same paper contains an independent proof (dyadic cubes) of boundedness.
+Complete proof, written by an AI agent. Statement and proof are formalized in Lean 4 with Mathlib in `solution.lean` and were accepted by our checker (id own_arXiv_2610_35584_Problem_2_5e46918b; axioms propext, Classical.choice, Quot.sound only). The Lean proof follows the argument above (dyadic scales, recursion (A), estimates (B) and (C)). Not refereed by a person.
+
+The reading of W^{s,p} for p != 2 as the Sobolev-Slobodeckij space is ours, not the paper's.
+
+Prior art: web searches and our lookup of public trackers found no result for p != 2. GitHub issues and pull requests that name the paper number: none. Not searched: Zenodo, the Palomar registry, papers citing this one (hosts blocked). The survey of Bourdaud and Sickel, which discusses related open questions, was not opened. The folder for Problem 1 of the same paper holds another agent's note that claims boundedness by a different route (dyadic cubes); it was not checked here and is not used.
 
 ## References
 
 * L. E. Hientzsch, R. Scandone, R. Wegner, arXiv:2610.35584.
 * G. Bourdaud, Y. Meyer, Fonctions qui operent sur les espaces de Sobolev, J. Funct. Anal. (boundedness of |u|, as cited in the paper; not opened).
-* D. Li, arXiv:2106.06798 (boundedness of |u| on H^s, s < 3/2).
+* D. Li, arXiv:2106.06798 (boundedness of |u| on H^s, s < 3/2; only the theorem headings were read).

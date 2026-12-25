@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2610.35584, Problem 2: for d>=1, s>=1, p in [1,infinity] (W^{s,p} = Sobolev space for integer s, Sobolev-Slobodeckij space for non-integer s, W^{0,p}=L^p), determine when psi -> conj(psi) grad psi/|psi| (0 on {psi=0}) maps W^{s,p}(R^d;C) continuously into W^{s-1,p}(R^d;C^d). Answer proved: if and only if p < infinity and s < 1 + 1/p.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The map is continuous exactly for p<infinity and s<1+1/p, in every dimension; statement and proof are accepted by the Lean checker. Sufficiency: let G=grad psi, a=(s-1)p<1, U(u)=int_{|psi|<=u|G|}|G|^p. Averaging over translations by |h|<L=2^{q-1}u, using psi(x+h)=psi(x)+G(x)h+remainder, with the remainder bounded by differences of G along the segment, and the fact that an affine function is small only on a thin slab, gives U(u) <= C_q (normalized oscillation of G at scales <= L) + C 2^{-q} U(2^q u). Weighted with 2^{ka} at u=2^{-k} the last term contracts because a<1. So the tails sum_{k>=K} 2^{ka}U(2^{-k}) are small uniformly along a convergent sequence, and they control the fine-scale part of the Slobodeckij seminorm of conj(P)G. For |h|>=delta, L^p convergence suffices; that is the case s=1, by dominated convergence and G=0 a.e. on {psi=0}, which also follows from the recursion. Necessity: psi=x_1 chi gives sign(x_1) e_1 near 0, not in W^{s-1,p} if p<infinity and s>=1+1/p; for p=infinity psi+chi/n -> psi, but the images differ by 2 in L^infinity. The proof also covers p=1 and implies continuity of psi -> |psi| on W^{s,p} in this range (this corollary is not in the Lean file).",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_35584_Problem_2_5e46918b",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_2_prb_2_Closed_Math_2610_35584_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p03/2610_35584_Problem_2_prb_2_Closed_Math_2610_35584_02/writeup.md",
+ "next_step": "Have a reviewer compare the Lean definitions (weak gradient, Slobodeckij seminorm, sobolevNorm, sequential continuity) with the paper; the reading of W^{s,p} for p != 2 is ours. Prior art: no GitHub issue or pull request names 2610.35584. Not searched: Zenodo, Palomar, citing papers (hosts blocked); the Bourdaud-Sickel survey was not opened.",
+ "references": [
+  "arXiv:2610.35584 (Hientzsch, Scandone, Wegner), Problem 2 and Theorem 1.1",
+  "G. Bourdaud, Y. Meyer, Fonctions qui operent sur les espaces de Sobolev, J. Funct. Anal. (as cited in the paper, not opened)",
+  "D. Li, arXiv:2106.06798 (only theorem headings read)"
+ ]
+}

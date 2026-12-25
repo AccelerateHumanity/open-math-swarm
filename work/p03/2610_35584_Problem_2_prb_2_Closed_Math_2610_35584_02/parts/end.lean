@@ -1,3 +1,0 @@
-
-end Core
-end Swarm

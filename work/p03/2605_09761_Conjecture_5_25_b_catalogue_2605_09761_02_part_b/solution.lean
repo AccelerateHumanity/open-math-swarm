@@ -95,7 +95,7 @@ inductive CType
 namespace CType
 
 /-- The rank (number of generators). -/
-def rank : CType → ℕ
+@[reducible] def rank : CType → ℕ
   | A n => n | B n => n | D n => n | E6 => 6 | E7 => 7 | E8 => 8 | F4 => 4 | H3 => 3 | H4 => 4
   | I2 _ => 2
 
@@ -185,7 +185,7 @@ inductive Listed : ∀ {T' T : CType}, Hom T' T → Prop
   /-- Theorem 3.46(a), (3.13): `B_n → A_{2n}`. -/
   | unfoldAeven (n : ℕ) (hn : 2 ≤ n) (f : Hom (.B n) (.A (2 * n)))
       (hf : Assign f fun i ↦ {i, 2 * n + 1 - i}) : Listed f
-  /-- Theorem 3.46(a), (3.14): `B_n → D_{n+1}`. -/
+  /-- Theorem 3.46(a), (3.14): `B_n → D_{n+1}` (for `n = 2` the codomain `D₃` is `A₃`). -/
   | unfoldD (n : ℕ) (hn : 2 ≤ n) (f : Hom (.B n) (.D (n + 1)))
       (hf : Assign f fun i ↦ if i = n then {n, n + 1} else {i}) : Listed f
   /-- Theorem 3.46(b): `F₄ → E₆` (the labels of `E₆` are Bourbaki's). -/
@@ -310,7 +310,7 @@ theorem exists_word (x : Hecke M) : ∃ w : List B, (w.map (s M)).prod = x := by
     refine ⟨a.toList, ?_⟩
     induction a using FreeMonoid.inductionOn' with
     | one => rfl
-    | mul_of b a ih =>
+    | of_mul b a ih =>
       rw [FreeMonoid.toList_of_mul, List.map_cons, List.prod_cons, ih, map_mul]
       rfl
 
@@ -563,27 +563,36 @@ theorem exists_dihedral (N : ℕ) (i j : B) (hij : i ≠ j) (h : N + 1 ≤ M i j
       · subst e; rfl
       have h1 := M.off_diagonal a b e
       obtain ⟨n, hn⟩ : ∃ n, M a b = n + 2 := ⟨M a b - 2, by omega⟩
-      by_cases ai : a = i <;> by_cases aj : a = j <;> by_cases bi : b = i <;> by_cases bj : b = j
-      all_goals first
-        | exact absurd (ai.trans bi.symm) e
-        | exact absurd (aj.trans bj.symm) e
-        | exact absurd (ai.symm.trans aj) hij
-        | exact absurd (bi.symm.trans bj) hij
-        | skip
-      · subst ai bj; simp only [if_true, ite_eq_right bi]; exact big _ h
-      · simp only [ai, bi, bj, if_true, if_false, hn]
-        rw [(alt_one_right _ (dn_idem N 0) (n + 1)).1, (alt_one_right _ (dn_idem N 0) n).2]
-      · subst aj bi
-        simp only [if_true, ite_eq_right ai]
-        rw [M.symmetric]
-        exact (big _ h).symm
-      · simp only [ai, aj, bi, bj, if_true, if_false, hn]
-        rw [(alt_one_right _ (dn_idem N 1) (n + 1)).1, (alt_one_right _ (dn_idem N 1) n).2]
-      · simp only [ai, aj, bi, if_true, if_false, hn]
-        rw [(alt_one_right _ (dn_idem N 0) (n + 1)).1, (alt_one_right _ (dn_idem N 0) n).2]
-      · simp only [ai, aj, bi, bj, if_true, if_false, hn]
-        rw [(alt_one_right _ (dn_idem N 1) (n + 1)).1, (alt_one_right _ (dn_idem N 1) n).2]
-      · simp only [ai, aj, bi, bj, if_false])
+      have hb1 : a = i → b = j → N + 1 ≤ n + 2 := by
+        rintro rfl rfl; rwa [← hn]
+      have hb2 : a = j → b = i → N + 1 ≤ n + 2 := by
+        rintro rfl rfl; rwa [← hn, M.symmetric]
+      rw [hn]
+      have r0 := alt_one_right _ (dn_idem N 0)
+      have r1 := alt_one_right _ (dn_idem N 1)
+      have hji : j ≠ i := hij.symm
+      by_cases ai : a = i
+      · have aj : a ≠ j := fun h ↦ hij (ai.symm.trans h)
+        have bi : b ≠ i := fun h ↦ e (ai.trans h.symm)
+        by_cases bj : b = j
+        · simp only [ai, bj, hji, ↓reduceIte]
+          exact big _ (hb1 ai bj)
+        · simp only [ai, bi, bj, ↓reduceIte]
+          rw [(r0 (n + 1)).1, (r0 n).2]
+      · by_cases aj : a = j
+        · by_cases bi : b = i
+          · simp only [aj, bi, hji, ↓reduceIte]
+            exact (big _ (hb2 aj bi)).symm
+          · have bj : b ≠ j := fun h ↦ e (aj.trans h.symm)
+            simp only [aj, bi, bj, hji, ↓reduceIte]
+            rw [(r1 (n + 1)).1, (r1 n).2]
+        · by_cases bi : b = i
+          · simp only [ai, aj, bi, ↓reduceIte]
+            rw [(r0 (n + 1)).1, (r0 n).2]
+          · by_cases bj : b = j
+            · simp only [ai, aj, bj, hji, ↓reduceIte]
+              rw [(r1 (n + 1)).1, (r1 n).2]
+            · simp only [ai, aj, bi, bj, ↓reduceIte])
   exact ⟨f, by simp [hf], by simp [hf, hij.symm]⟩
 
 theorem ne_of_ge {i j : B} {n : ℕ} (hn : 2 ≤ n) (h : n ≤ M i j) : i ≠ j := by
@@ -635,6 +644,9 @@ end basics
 
 /-! ## Facts on the types -/
 
+/-- The entries of a Coxeter matrix as a function. -/
+def ent {n : ℕ} (M : CoxeterMatrix (Fin n)) (a b : Fin n) : ℕ := M a b
+
 theorem A_apply (n : ℕ) (i j : Fin n) : (CType.A n).mat i j =
     if i = j then 1 else if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2 := rfl
 
@@ -645,8 +657,8 @@ theorem rank2 {T : CType} (hT : T.Valid) (h : T.rank = 2) :
 theorem rank2_ge {T : CType} (hT : T.Valid) (h : T.rank = 2) (i j : Fin T.rank) (hij : i ≠ j) :
     3 ≤ T.mat i j := by
   rcases rank2 hT h with rfl | rfl | ⟨m, hm, rfl⟩
-  · exact (by decide : ∀ i j : Fin 2, i ≠ j → 3 ≤ (CType.A 2).mat i j) i j hij
-  · exact (by decide : ∀ i j : Fin 2, i ≠ j → 3 ≤ (CType.B 2).mat i j) i j hij
+  · exact (by decide : ∀ i j : Fin 2, i ≠ j → 3 ≤ ent (CType.A 2).mat i j) i j hij
+  · exact (by decide : ∀ i j : Fin 2, i ≠ j → 3 ≤ ent (CType.B 2).mat i j) i j hij
   · change 3 ≤ if i = j then 1 else (m - 2) + 2
     rw [ite_eq_right hij]; omega
 
@@ -659,7 +671,7 @@ theorem iso_A4 {X : CType} (hX : X.Valid) (h4 : X.rank = 4) (g : Hom X (.A 4))
     apply no_braid3 hij
     apply hg.1
     rw [map_alt, map_alt, hs, hs]
-    have hb : ∀ a b : Fin 4, (CType.A 4).mat a b ≠ 0 ∧ (CType.A 4).mat a b ≤ 3 := by decide
+    have hb : ∀ a b : Fin 4, ent (CType.A 4).mat a b ≠ 0 ∧ ent (CType.A 4).mat a b ≤ 3 := by decide
     exact braid3_of_le (hb _ _).1 (hb _ _).2
   cases X with
   | A n => obtain rfl : n = 4 := h4; rfl
@@ -673,8 +685,8 @@ theorem iso_A4 {X : CType} (hX : X.Valid) (h4 : X.rank = 4) (g : Hom X (.A 4))
       apply noncomm hij
       apply hg.1
       rw [map_mul, map_mul, hs, hs]
-      have hb : ∀ a b : Fin 4, (CType.A 4).mat a b ≠ 3 →
-          (CType.A 4).mat a b ≠ 0 ∧ (CType.A 4).mat a b ≤ 2 := by decide
+      have hb : ∀ a b : Fin 4, ent (CType.A 4).mat a b ≠ 3 →
+          ent (CType.A 4).mat a b ≠ 0 ∧ ent (CType.A 4).mat a b ≤ 2 := by decide
       exact comm_of_le (hb _ _ hc).1 (hb _ _ hc).2
     have a := key (1 : Fin 4) (0 : Fin 4) (by decide)
     have b := key (1 : Fin 4) (2 : Fin 4) (by decide)
@@ -682,8 +694,8 @@ theorem iso_A4 {X : CType} (hX : X.Valid) (h4 : X.rank = 4) (g : Hom X (.A 4))
     have i1 := hπ.1.ne (show (0 : Fin 4) ≠ (2 : Fin 4) by decide)
     have i2 := hπ.1.ne (show (0 : Fin 4) ≠ (3 : Fin 4) by decide)
     have i3 := hπ.1.ne (show (2 : Fin 4) ≠ (3 : Fin 4) by decide)
-    have fin : ∀ x y z w : Fin 4, (CType.A 4).mat x y = 3 → (CType.A 4).mat x z = 3 →
-        (CType.A 4).mat x w = 3 → y ≠ z → y ≠ w → z ≠ w → False := by decide
+    have fin : ∀ x y z w : Fin 4, ent (CType.A 4).mat x y = 3 → ent (CType.A 4).mat x z = 3 →
+        ent (CType.A 4).mat x w = 3 → y ≠ z → y ≠ w → z ≠ w → False := by decide
     exact fin _ _ _ _ a b c i1 i2 i3
   | F4 => exact absurd (by decide) (h3 (1 : Fin 4) (2 : Fin 4))
   | H4 => exact absurd (by decide) (h3 (2 : Fin 4) (3 : Fin 4))
@@ -701,8 +713,8 @@ theorem IsB2.rank {T : CType} (h : IsB2 T) : T.rank = 2 := by
 
 theorem IsB2.mat {T : CType} (h : IsB2 T) (i j : Fin T.rank) (hij : i ≠ j) : T.mat i j = 4 := by
   rcases h with rfl | rfl
-  · exact (by decide : ∀ i j : Fin 2, i ≠ j → (CType.B 2).mat i j = 4) i j hij
-  · exact (by decide : ∀ i j : Fin 2, i ≠ j → (CType.I2 4).mat i j = 4) i j hij
+  · exact (by decide : ∀ i j : Fin 2, i ≠ j → ent (CType.B 2).mat i j = 4) i j hij
+  · exact (by decide : ∀ i j : Fin 2, i ≠ j → ent (CType.I2 4).mat i j = 4) i j hij
 
 theorem iso_B2 {T X : CType} (hT : IsB2 T) (hX : X.Valid) (h2 : X.rank = 2) (g : Hom T X)
     (hg : Function.Bijective g) : IsB2 X := by
@@ -729,7 +741,7 @@ theorem iso_B2 {T X : CType} (hT : IsB2 T) (hX : X.Valid) (h2 : X.rank = 2) (g :
   generalize π i = a at *
   generalize π j = b at *
   rcases rank2 hX h2 with rfl | rfl | ⟨m, hm, rfl⟩
-  · exact absurd ge ((by decide : ∀ a b : Fin 2, ¬ 4 ≤ (CType.A 2).mat a b) a b)
+  · exact absurd ge ((by decide : ∀ a b : Fin 2, ¬ 4 ≤ ent (CType.A 2).mat a b) a b)
   · left; rfl
   · right
     change 4 ≤ (if a = b then 1 else (m - 2) + 2) at ge
@@ -795,7 +807,7 @@ theorem bij_rank2 {T' T : CType} (h' : T'.rank = 2) (h : T.rank = 2) (f : Hom T'
 
 theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) : Inv f := by
   cases h with
-  | psi r n l hr hn hl hf =>
+  | psi r n l hr hn hl f hf =>
     refine ⟨hn.le, fun e ↦ absurd e hn.ne, ?_, ?_⟩
     · rintro e (h3 : r = 3)
       obtain rfl : n = 4 := by injection e
@@ -811,14 +823,14 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
     · rintro h2 -
       have : r = 2 := h2.rank
       omega
-  | theta r m μ hr hm hμ hf => exact Inv.of_lt f hm (by simp)
-  | eta r n ν hr hn hν hf => exact Inv.of_lt f (show r < n + 1 by omega) (by simp)
-  | unfoldAodd n hn hf =>
+  | theta r m μ hr hm hμ f hf => exact Inv.of_lt f hm (by simp)
+  | eta r n ν hr hn hν f hf => exact Inv.of_lt f (show r < n + 1 by omega) (by simp)
+  | unfoldAodd n hn f hf =>
     have hlt : n < 2 * n - 1 := by omega
     refine Inv.of_lt f hlt fun e ↦ ?_
     have : 2 * n - 1 = 4 := by injection e
     omega
-  | unfoldAeven n hn hf =>
+  | unfoldAeven n hn f hf =>
     have hlt : n < 2 * n := by omega
     refine ⟨hlt.le, fun e ↦ absurd e hlt.ne, ?_, ?_⟩
     · intro e
@@ -833,11 +845,11 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
       rw [show bra f i = _ from (hf i).1]
       have hi : (i : ℕ) < 2 := i.2
       have hb : (b : ℕ) < 4 := b.2
-      simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff, Outer]
+      simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff, Outer]
       omega
-  | unfoldD n hn hf => exact Inv.of_lt f (Nat.lt_succ_self n) (by simp)
-  | F4E6 hf => exact Inv.of_lt f (by decide) (by simp)
-  | I2odd m hm hf =>
+  | unfoldD n hn f hf => exact Inv.of_lt f (Nat.lt_succ_self n) (by simp)
+  | F4E6 f hf => exact Inv.of_lt f (by decide) (by simp)
+  | I2odd m hm f hf =>
     refine ⟨show 2 ≤ 2 * m by omega, ?_, fun _ ↦ show 2 ≠ 3 by decide, ?_⟩
     · intro e _
       have e : 2 = 2 * m := e
@@ -863,7 +875,7 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
       · cases h
       · have : 2 * m + 1 = 4 := by injection h
         omega
-  | I2even m hm T hT' hh K hne hdisj hun htd hf =>
+  | I2even m hm T hT' hh K hne hdisj hun htd f hf =>
     have hr : 2 ≤ T.rank := by
       cases T <;> simp_all [CType.rank, CType.Valid, CType.coxeterNumber] <;> omega
     refine ⟨hr, ?_, fun _ ↦ show 2 ≠ 3 by decide, ?_⟩
@@ -883,7 +895,8 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
         · simpa [hab] using Set.disjoint_left.1 hdisj ha
         · simpa using hb
       refine bij_rank2 (T' := .I2 (2 * m)) (T := T) rfl e f (0 : Fin 2) (1 : Fin 2)
-        (by decide) a b hab (longest_single (hf 0) hKa) (longest_single (hf 1) hKb) ?_
+        (show (0 : Fin 2) ≠ 1 by decide) a b hab (longest_single (hf 0) hKa)
+        (longest_single (hf 1) hKb) ?_
       have e1 : (CType.I2 (2 * m)).mat (0 : Fin 2) (1 : Fin 2) = 2 * m := by
         change 2 * m - 2 + 2 = 2 * m
         omega
@@ -892,7 +905,7 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
       · have : 2 + 1 = 2 * m := hh
         omega
       · rw [← hh]
-        exact ((by decide : ∀ i j : Fin 2, i ≠ j → (CType.B 2).mat i j = 4) a b hab).symm
+        exact ((by decide : ∀ i j : Fin 2, i ≠ j → ent (CType.B 2).mat i j = 4) a b hab).symm
       · have : k = 2 * m := hh
         change 2 * m = if a = b then 1 else (k - 2) + 2
         rw [ite_eq_right hab]
@@ -900,10 +913,10 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
     · rintro - rfl
       have : 4 + 1 = 2 * m := hh
       omega
-  | I2F4 hf => exact Inv.of_lt f (by decide) (by simp)
-  | H3D6 hf => exact Inv.of_lt f (by decide) (by simp)
-  | H4E8 hf => exact Inv.of_lt f (by decide) (by simp)
-  | prop58 n k l hn hl hl' hk hk' hf =>
+  | I2F4 f hf => exact Inv.of_lt f (by decide) (by simp)
+  | H3D6 f hf => exact Inv.of_lt f (by decide) (by simp)
+  | H4E8 f hf => exact Inv.of_lt f (by decide) (by simp)
+  | prop58 n k l hn hl hl' hk hk' f hf =>
     refine ⟨hn, ?_, fun e ↦ by simp at e, fun _ e ↦ by simp at e⟩
     intro e _
     obtain rfl : 2 = n := e
@@ -924,7 +937,7 @@ theorem inv_listed {T' T : CType} {f : Hom T' T} (h : Listed f) (hT : T.Valid) :
       change ((a : ℕ) + 1 ∈ Set.Icc 2 2 ↔ (a : ℕ) = 1)
       rw [Set.mem_Icc]
       omega
-  | prop518 n k hn hk hk' hf => exact Inv.of_lt f (show 2 < n + 1 by omega) (by simp)
+  | prop518 n k hn hk hk' f hf => exact Inv.of_lt f (show 2 < n + 1 by omega) (by simp)
 
 theorem inv_prop53 (n : ℕ) (l : ℕ → ℕ) (hn : 2 ≤ n) (hl : PartA 3 (n + 1) l)
     (f : Hom (.A 2) (.A n)) (hf : Assign f (Jset l 3)) : Inv f := by
@@ -952,7 +965,6 @@ theorem inv_prop53 (n : ℕ) (l : ℕ → ℕ) (hn : 2 ≤ n) (hl : PartA 3 (n +
       rw [Set.mem_singleton_iff, Fin.ext_iff]
       change ((a : ℕ) + 1 ∈ Jset l 3 2 ↔ (a : ℕ) = 1)
       simp [Jset, aSum, q1, q2, q3, Finset.sum_Icc_succ_top]
-      omega
   · rintro (h | h) - <;> cases h
 
 theorem rank_eq_of_bij {T' T : CType} {f : Hom T' T} (h : Function.Bijective f) :
@@ -974,6 +986,12 @@ theorem mem_bra_comp {T' X T : CType} (g : Hom X T) (f : Hom T' X) (i : Fin T'.r
     (b : Fin T.rank) : b ∈ bra (g.comp f) i ↔ ∃ a ∈ bra f i, b ∈ bra g a :=
   supp_map g _ b
 
+/-- `Outer` as a Boolean function. -/
+def outB (x : Fin 4) : Bool := x == 0 || x == 3
+
+theorem outB_iff (x : Fin 4) : outB x = true ↔ ((x : ℕ) = 0 ∨ (x : ℕ) = 3) := by
+  revert x; decide
+
 theorem outer_perm (g : Hom (.A 4) (.A 4)) (hg : Function.Bijective g) :
     ∃ π : Fin 4 → Fin 4, (∀ i, bra g i = {π i}) ∧ Function.Bijective π ∧
       ∀ i, Outer (π i : ℕ) ↔ Outer (i : ℕ) := by
@@ -985,19 +1003,20 @@ theorem outer_perm (g : Hom (.A 4) (.A 4)) (hg : Function.Bijective g) :
     apply noncomm hij.ge
     apply hg.1
     rw [map_mul, map_mul, hs, hs]
-    have hb : ∀ a b : Fin 4, (CType.A 4).mat a b ≠ 3 →
-        (CType.A 4).mat a b ≠ 0 ∧ (CType.A 4).mat a b ≤ 2 := by decide
+    have hb : ∀ a b : Fin 4, ent (CType.A 4).mat a b ≠ 3 →
+        ent (CType.A 4).mat a b ≠ 0 ∧ ent (CType.A 4).mat a b ≤ 2 := by decide
     exact comm_of_le (hb _ _ hc).1 (hb _ _ hc).2
   have a := key 0 1 (by decide)
   have b := key 1 2 (by decide)
   have c := key 2 3 (by decide)
   have i1 := hπ.1.ne (show (0 : Fin 4) ≠ (2 : Fin 4) by decide)
   have i2 := hπ.1.ne (show (1 : Fin 4) ≠ (3 : Fin 4) by decide)
-  have fin : ∀ x y z w : Fin 4, (CType.A 4).mat x y = 3 → (CType.A 4).mat y z = 3 →
-      (CType.A 4).mat z w = 3 → x ≠ z → y ≠ w →
-      ((x : ℕ) = 0 ∨ (x : ℕ) = 3) ∧ ¬ ((y : ℕ) = 0 ∨ (y : ℕ) = 3) ∧
-        ¬ ((z : ℕ) = 0 ∨ (z : ℕ) = 3) ∧ ((w : ℕ) = 0 ∨ (w : ℕ) = 3) := by decide
+  have fin : ∀ x y z w : Fin 4, ent (CType.A 4).mat x y = 3 → ent (CType.A 4).mat y z = 3 →
+      ent (CType.A 4).mat z w = 3 → x ≠ z → y ≠ w →
+      outB x = true ∧ outB y = false ∧ outB z = false ∧ outB w = true := by decide
   obtain ⟨h0, h1, h2, h3⟩ := fin _ _ _ _ a b c i1 i2
+  rw [outB_iff] at h0 h3
+  rw [← Bool.not_eq_true, outB_iff] at h1 h2
   intro i
   unfold Outer
   fin_cases i
@@ -1056,9 +1075,11 @@ theorem inv_comp {T' X T : CType} (hX : X.Valid) {g : Hom X T} {f : Hom T' X} (i
           · simp only [one_ne_zero, not_false_eq_true, iff_true]; omega
       rcases ig.std hBX rfl with h | h <;> rcases h0 with h' | h'
       · left; intro i b; rw [hb, h, h']
-      · right; intro i b; rw [hb, h, h']; tauto
       · right; intro i b; rw [hb, h, h']
-      · left; intro i b; rw [hb, h, h']; tauto
+        by_cases c : (i : ℕ) = 0 <;> by_cases d : Outer (b : ℕ) <;> simp [c, d]
+      · right; intro i b; rw [hb, h, h']
+      · left; intro i b; rw [hb, h, h']
+        by_cases c : (i : ℕ) = 0 <;> by_cases d : Outer (b : ℕ) <;> simp [c, d]
     · have bg := ig.bij hx (by omega)
       obtain rfl := iso_A4 hX hx g bg
       obtain ⟨π, hg, hπ, ho⟩ := outer_perm g bg
@@ -1120,7 +1141,7 @@ theorem inv_decoration {T' T : CType} (hT : T.Valid) {f g : Hom T' T} (jf : Inv 
     exact bf
   · rintro hB rfl
     have hstd := jf.std hB rfl
-    have nb : ∀ b : Fin 4, ∃ c : Fin 4, (CType.A 4).mat b c = 3 ∧
+    have nb : ∀ b : Fin 4, ∃ c : Fin 4, ent (CType.A 4).mat b c = 3 ∧
         (((c : ℕ) = 0 ∨ (c : ℕ) = 3) ↔ ¬ ((b : ℕ) = 0 ∨ (b : ℕ) = 3)) := by decide
     have hempty : ∀ i, K i = ∅ := by
       intro i
@@ -1138,12 +1159,12 @@ theorem inv_decoration {T' T : CType} (hT : T.Valid) {f g : Hom T' T} (jf : Inv 
         rcases hstd with h | h
         · rw [h] at h1 ⊢; unfold Outer at *; tauto
         · rw [h] at h1 ⊢; unfold Outer at *; tauto
-      have := ho i b hb c hci
+      have h5 : (CType.A 4).mat b c = 2 := ho i b hb c hci
+      have h6 : (CType.A 4).mat b c = 3 := hc
       omega
     have : ∀ i, bra g i = bra f i := fun i ↦ by
       rw [show bra g i = _ from (hg i).1, hempty, Set.union_empty]
-    unfold Std
-    simpa only [this] using hstd
+    exact hstd.imp (fun h i b ↦ by rw [this]; exact h i b) (fun h i b ↦ by rw [this]; exact h i b)
 
 theorem inv_undecoration {T' T : CType} {f g : Hom T' T} (jg : Inv g)
     (h : IsDecoration f g) : Inv f := by
@@ -1187,8 +1208,8 @@ theorem inv_undecoration {T' T : CType} {f g : Hom T' T} (jg : Inv g)
         omega
       rcases hstd with h | h <;> rw [h] at h1 h3 <;> tauto
     have : ∀ i, bra g i = bra f i := fun i ↦ by rw [hbr, hempty, Set.union_empty]
-    unfold Std at *
-    simpa only [this] using hstd
+    exact hstd.imp (fun h i b ↦ by rw [← this]; exact h i b)
+      (fun h i b ↦ by rw [← this]; exact h i b)
 
 theorem inv_generated {T' T : CType} {f : Hom T' T} (h : GeneratedPlus f) : T.Valid → Inv f := by
   induction h with
@@ -1203,11 +1224,11 @@ theorem inv_generated {T' T : CType} {f : Hom T' T} (h : GeneratedPlus f) : T.Va
 /-! ## The counterexample -/
 
 /-- The element of the Hecke monoid of type `A₄` given by a word. -/
-def W (w : List (Fin 4)) : Hecke (CType.A 4).mat := (w.map (s (CType.A 4).mat)).prod
+def W (w : List (Fin 4)) : Hecke (CoxeterMatrix.A 4) := (w.map (s (CoxeterMatrix.A 4))).prod
 
 theorem W_append (v w : List (Fin 4)) : W (v ++ w) = W v * W w := by simp [W]
 
-theorem W_cons (a : Fin 4) (w : List (Fin 4)) : W (a :: w) = s (CType.A 4).mat a * W w := by
+theorem W_cons (a : Fin 4) (w : List (Fin 4)) : W (a :: w) = s (CoxeterMatrix.A 4) a * W w := by
   simp [W]
 
 /-- One rewriting move at position `p`: delete a repeated letter, swap two commuting letters, or
@@ -1215,7 +1236,7 @@ apply a braid move of length three. -/
 def step : ℕ → List (Fin 4) → List (Fin 4)
   | 0, a :: b :: t =>
     if a = b then b :: t
-    else if (CType.A 4).mat a b = 2 then b :: a :: t
+    else if (CoxeterMatrix.A 4) a b = 2 then b :: a :: t
     else match t with
       | c :: t' => if a = c then b :: a :: b :: t' else a :: b :: c :: t'
       | [] => [a, b]
@@ -1242,7 +1263,8 @@ theorem W_step (p : ℕ) (w : List (Fin 4)) : W (step p w) = W w := by
           dsimp only
           split_ifs with h3
           · subst h3
-            have hb : ∀ a b : Fin 4, (CType.A 4).mat a b ≠ 0 ∧ (CType.A 4).mat a b ≤ 3 := by decide
+            have hb : ∀ a b : Fin 4, ent (CoxeterMatrix.A 4) a b ≠ 0 ∧
+                ent (CoxeterMatrix.A 4) a b ≤ 3 := by decide
             have := braid3_of_le (hb a b).1 (hb a b).2
             simp only [alt, mul_one] at this
             simp only [W_cons, ← mul_assoc] at this ⊢
@@ -1280,8 +1302,9 @@ theorem rel01 : alt 4 (W (img 0)) (W (img 1)) = alt 4 (W (img 1)) (W (img 0)) :=
   exact congrArg W (by decide)
 
 /-- The homomorphism `B₂ → A₄` with `s₁ ↦ w₀^{2,3}`, `s₂ ↦ w₀^{1,2,4}`. -/
-theorem exists_phi : ∃ f : Hom (.B 2) (.A 4), ∀ i : Fin 2, f (s (CType.B 2).mat i) = W (img i) := by
-  refine exists_hom (M := (CType.B 2).mat) (fun i : Fin 2 ↦ W (img i)) ?_ ?_
+theorem exists_phi : ∃ f : Hecke (CoxeterMatrix.B 2) →* Hecke (CoxeterMatrix.A 4),
+    ∀ i : Fin 2, f (s (CoxeterMatrix.B 2) i) = W (img i) := by
+  refine exists_hom (M := (CoxeterMatrix.B 2)) (fun i : Fin 2 ↦ W (img i)) ?_ ?_
   · intro i
     rcases (by decide : ∀ i : Fin 2, i = 0 ∨ i = 1) i with rfl | rfl
     · exact rel0
@@ -1299,29 +1322,40 @@ def srt (i : Fin 4) : Function.End (Fin 5 → Bool) := fun v k ↦
   if k = i.castSucc then v i.castSucc && v i.succ
   else if k = i.succ then v i.castSucc || v i.succ else v k
 
-theorem exists_sort : ∃ r : Hecke (CType.A 4).mat →* Function.End (Fin 5 → Bool),
-    ∀ i : Fin 4, r (s (CType.A 4).mat i) = srt i := by
-  refine exists_hom (M := (CType.A 4).mat) srt ?_ ?_
+/-- The alternating product of `m` sorting operators, as a function. -/
+def altSrt (m : ℕ) (i j : Fin 4) (v : Fin 5 → Bool) (k : Fin 5) : Bool :=
+  alt m (srt i) (srt j) v k
+
+theorem altSrt_idem : ∀ (i : Fin 4) (v : Fin 5 → Bool) (k : Fin 5),
+    altSrt 2 i i v k = altSrt 1 i i v k := by
+  decide +kernel
+
+theorem altSrt_braid : ∀ (i j : Fin 4) (v : Fin 5 → Bool) (k : Fin 5),
+    altSrt (ent (CoxeterMatrix.A 4) i j) i j v k =
+      altSrt (ent (CoxeterMatrix.A 4) i j) j i v k := by
+  decide +kernel
+
+theorem exists_sort : ∃ r : Hecke (CoxeterMatrix.A 4) →* Function.End (Fin 5 → Bool),
+    ∀ i : Fin 4, r (s (CoxeterMatrix.A 4) i) = srt i := by
+  refine exists_hom (M := (CoxeterMatrix.A 4)) srt ?_ ?_
   · intro i
-    funext v
-    revert i v
-    decide
+    funext v k
+    exact altSrt_idem i v k
   · intro i j _
-    funext v
-    revert i j v
-    decide
+    funext v k
+    exact altSrt_braid i j v k
 
 /-- The eight words representing the elements of the Hecke monoid of type `B₂`. -/
 def words : List (List (Fin 2)) :=
   [[], [0], [1], [0, 1], [1, 0], [0, 1, 0], [1, 0, 1], [0, 1, 0, 1]]
 
-theorem mem_words (x : Hecke (CType.B 2).mat) :
-    ∃ w ∈ words, x = (w.map (s (CType.B 2).mat)).prod := by
-  have i0 := s_idem (M := (CType.B 2).mat) (0 : Fin 2)
-  have i1 := s_idem (M := (CType.B 2).mat) (1 : Fin 2)
-  have br : alt 4 (s (CType.B 2).mat (0 : Fin 2)) (s (CType.B 2).mat (1 : Fin 2)) =
-      alt 4 (s (CType.B 2).mat (1 : Fin 2)) (s (CType.B 2).mat (0 : Fin 2)) :=
-    s_braid (M := (CType.B 2).mat) (0 : Fin 2) (1 : Fin 2) (by decide)
+theorem mem_words (x : Hecke (CoxeterMatrix.B 2)) :
+    ∃ w ∈ words, x = (w.map (s (CoxeterMatrix.B 2))).prod := by
+  have i0 := s_idem (M := (CoxeterMatrix.B 2)) (0 : Fin 2)
+  have i1 := s_idem (M := (CoxeterMatrix.B 2)) (1 : Fin 2)
+  have br : alt 4 (s (CoxeterMatrix.B 2) (0 : Fin 2)) (s (CoxeterMatrix.B 2) (1 : Fin 2)) =
+      alt 4 (s (CoxeterMatrix.B 2) (1 : Fin 2)) (s (CoxeterMatrix.B 2) (0 : Fin 2)) :=
+    s_braid (M := (CoxeterMatrix.B 2)) (0 : Fin 2) (1 : Fin 2) (by decide)
   simp only [alt, mul_one] at br
   induction x using ind with
   | h1 => exact ⟨[], by decide, rfl⟩
@@ -1358,17 +1392,17 @@ def run (w : List (Fin 2)) (v : Fin 5 → Bool) : Fin 5 → Bool :=
 theorem run_inj : ∀ v ∈ words, ∀ w ∈ words, (∀ x, run v x = run w x) → v = w := by
   decide
 
-theorem phi_injective (f : Hom (.B 2) (.A 4))
-    (hf : ∀ i : Fin 2, f (s (CType.B 2).mat i) = W (img i)) : Function.Injective f := by
+theorem phi_injective (f : Hecke (CoxeterMatrix.B 2) →* Hecke (CoxeterMatrix.A 4))
+    (hf : ∀ i : Fin 2, f (s (CoxeterMatrix.B 2) i) = W (img i)) : Function.Injective f := by
   obtain ⟨r, hr⟩ := exists_sort
   have hW : ∀ (u : List (Fin 4)) x, r (W u) x = u.foldr (fun i v ↦ srt i v) x := by
     intro u x
     induction u with
-    | nil => simp [W]; rfl
+    | nil => change r 1 x = x; rw [map_one]; rfl
     | cons a u ih =>
       rw [W_cons, map_mul, hr, List.foldr_cons, ← ih]
       rfl
-  have key : ∀ w : List (Fin 2), f ((w.map (s (CType.B 2).mat)).prod) = W (w.flatMap img) := by
+  have key : ∀ w : List (Fin 2), f ((w.map (s (CoxeterMatrix.B 2))).prod) = W (w.flatMap img) := by
     intro w
     induction w with
     | nil => simp [W]
@@ -1382,17 +1416,19 @@ theorem phi_injective (f : Hom (.B 2) (.A 4))
   unfold run
   rw [← hW, ← hW, hxy]
 
-theorem bra_phi (f : Hom (.B 2) (.A 4)) (hf : ∀ i : Fin 2, f (s (CType.B 2).mat i) = W (img i))
-    (i : Fin 2) (b : Fin 4) : b ∈ bra (M' := (CType.B 2).mat) f i ↔ b ∈ img i := by
+theorem bra_phi (f : Hecke (CoxeterMatrix.B 2) →* Hecke (CoxeterMatrix.A 4))
+    (hf : ∀ i : Fin 2, f (s (CoxeterMatrix.B 2) i) = W (img i))
+    (i : Fin 2) (b : Fin 4) : b ∈ bra (M' := (CoxeterMatrix.B 2)) f i ↔ b ∈ img i := by
   unfold bra
   rw [hf]
-  exact mem_supp_word (M := (CType.A 4).mat) (img i) b
+  exact mem_supp_word (M := (CoxeterMatrix.A 4)) (img i) b
 
 /-- The counterexample, in the strong form: there is an injective fully supported homomorphism from
 type `B₂` to type `A₄` that does not even belong to the larger class `GeneratedPlus`. -/
 theorem counterexample : ∃ f : Hom (.B 2) (.A 4),
     Function.Injective f ∧ FullySupported f ∧ ¬ GeneratedPlus f := by
-  obtain ⟨f, hf⟩ := exists_phi
+  obtain ⟨f, hf⟩ : ∃ f : Hom (.B 2) (.A 4), ∀ i : Fin 2, f (s (CoxeterMatrix.B 2) i) = W (img i) :=
+    exists_phi
   refine ⟨f, phi_injective f hf, ?_, fun h ↦ ?_⟩
   · refine Set.eq_univ_of_forall fun b ↦ Set.mem_iUnion.2 ?_
     obtain ⟨i, hi⟩ := (by decide : ∀ b : Fin 4, ∃ i : Fin 2, b ∈ img i) b
