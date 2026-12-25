@@ -1,0 +1,44 @@
+{
+  "read": "24 abstracts read; 12 papers opened (2507.14244, 2511.08400, 2508.09319, 2507.09012, 2509.00236, 2503.18574, 2503.22421, 2504.00116, 2504.06941, 2502.04261, 2503.23286, 2501.01713), 8 of them read closely. Could not open: Zenodo, Palomar registry and Semantic Scholar (blocked); the GitHub issue search inside prior.py hit the rate limit; the two lefttosolve2 tracker PRs were not reachable (403). The 2026 follow-up paper (awutm-2026-0006) was seen only as a search extract.",
+  "candidates": [
+    {
+      "source_id": "2507.14244",
+      "label": "Conjecture 4.5",
+      "title": "Floor, ceiling and the space between (A. Benyi, B. Curgus)",
+      "url": "https://arxiv.org/abs/2507.14244",
+      "statement": "For alpha > 0 define f_alpha : N -> Z by f_alpha(n) = floor(alpha^2 n) - floor(alpha * floor(alpha n)) (N = positive integers). Conjecture: for every irrational alpha in (0,1), Range(f_alpha) = {0,1}. Since f_alpha(1) = 0 and Range(f_alpha) is a subset of {0,1} for alpha in (0,1) (Cor. 2.2), this is equivalent to: for every irrational alpha in (0,1) there is n in N with f_alpha(n) = 1, i.e. {alpha^2 n} < alpha {alpha n} ({x} = fractional part).",
+      "known": "Range is in {0,1} and contains 0 (Cor. 2.2). The authors prove it for alpha in a right neighbourhood [sqrt(k/n), sqrt(k/n)+eps_{k,n}) of each irrational square root of a rational (Prop. 4.6), and give Mathematica plots of the sets A_m = {alpha : f_alpha(m)=1}. The rational case is settled (Prop. 3.4; and a 2026 follow-up paper does all rational alpha).",
+      "why": "Looks provable outright. Writing u = {alpha^2 n}, v = {alpha n} gives f_alpha(n) = ceil(alpha v - u), so we need a point of the orbit (alpha n, alpha^2 n) mod 1 strictly below the line u = alpha v. (i) If 1, alpha, alpha^2 are linearly independent over Q, 2-D Kronecker/Weyl puts orbit points in that open triangle. (ii) If alpha^2 is rational, take n a multiple of its denominator: u = 0 < alpha v. (iii) If alpha^2 = r + s alpha with r, s rational and s != 0, the orbit closure is a finite union of cosets of the line {(x, s x)}. For s < 0, s < alpha, or s = p/q with p >= 2 the identity component already meets the triangle. The remaining case s = 1/q >= alpha needs a nonzero residue class: for example alpha^2 = alpha - 1/5 with n = 5k + c gives v in [c/5, c/(5(1-alpha))). My exact-integer search over quadratic irrationals (a +- sqrt d)/b with b <= 8 and d < 40 found f = 1 every time (some small alpha only at n around 3500). A strong team can write the case analysis in a few hours. Lean needs 2-D Kronecker, which Mathlib lacks; case (iii) needs only 1-D density.",
+      "status_check": "prior.py: no tracker or repository hits for 2507.14244; its GitHub issue search was rate-limited and not answered. WebSearch (title + authors + 'proved'; the formula; 'golden ratio range'): the only later work found is the 2026 follow-up 'Exact ranges of certain generalized polynomials with rational parameters' (Ann. West Univ. Timisoara). Its abstract covers rational alpha only and proves Conj. 3.17. I found no work on the irrational conjectures. I saw only abstracts and extracts of the follow-up, not its full text.",
+      "tractability": 8,
+      "interest": 3,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2507.14244",
+      "label": "Conjecture 4.3",
+      "title": "Floor, ceiling and the space between (A. Benyi, B. Curgus)",
+      "url": "https://arxiv.org/abs/2507.14244",
+      "statement": "With f_alpha(n) = floor(alpha^2 n) - floor(alpha * floor(alpha n)) for n in N = {1,2,...}: for every positive irrational alpha, {1, 2, ..., floor(alpha)} is a subset of Range(f_alpha). (Range(f_alpha) is a subset of {0, ..., ceil(alpha)} by Prop. 2.1. If the conjecture holds, Range(f_alpha) is one of {1..floor a}, {0..floor a}, {1..ceil a}, {0..ceil a}.)",
+      "known": "Proved for the 'generalized golden ratios' alpha(t) (roots of x^2 = x + t, t in N), where Range = {1..floor alpha} (Prop. 4.1). For p*alpha(t) only the inclusion Range in {1..floor} is proved (Prop. 4.2). Examples are computed: pi and e give the full range {0..ceil}, and sqrt 2 gives {1,2}. The authors checked it in Mathematica.",
+      "why": "Same reduction: f_alpha(n) = ceil(alpha v - u) with v = {alpha n}, u = {alpha^2 n}. To get value k in [1, floor alpha], an orbit point must lie in the open strip k-1 < alpha v - u < k, which meets the unit square in a set of positive area. Generic alpha (1, alpha, alpha^2 independent over Q): Weyl/Kronecker finishes it. alpha^2 rational: take n = q m + c and use the 1-D density of {alpha n}. Quadratic alpha (alpha^2 = r + s alpha): the orbit closure is a finite union of cosets of a line of rational slope; use n = D k with D large, so the line winds many times, and check that it crosses each strip. My exact search over quadratic irrationals (a +- sqrt d)/b, b <= 8, d < 40, alpha <= 6, n < 3000 found no missing value.",
+      "status_check": "Same searches as for Conj. 4.5: no proof or counterexample found. The 2026 follow-up covers rational parameters only (abstract seen).",
+      "tractability": 7,
+      "interest": 3,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2507.14244",
+      "label": "Conjecture 4.7",
+      "title": "Floor, ceiling and the space between (A. Benyi, B. Curgus)",
+      "url": "https://arxiv.org/abs/2507.14244",
+      "statement": "With f_alpha(n) = floor(alpha^2 n) - floor(alpha * floor(alpha n)) for n in N = {1,2,...}: for every positive irrational alpha, Range(f_alpha) = {1} if and only if alpha = (1+sqrt 5)/2.",
+      "known": "The 'if' direction is proved (Prop. 4.1: Range(f_phi) = {1}). The 'only if' direction is open and supported by experiments. Alpha in (0,1) is excluded because f_alpha(1) = 0.",
+      "why": "Range = {1} means 0 < alpha {alpha n} - {alpha^2 n} <= 1 for all n. When 1, alpha, alpha^2 are independent, Kronecker gives 0 in the range. When alpha^2 is rational, n = qk + 1 with {alpha n} small gives 0. So only quadratic alpha remain, alpha^2 = r + s alpha. There the orbit closure is an explicit finite union of line segments, and the condition becomes finitely many linear inequalities in (r, s); one should show they force r = s = 1. My exact search over (a +- sqrt d)/b with b <= 8, d < 40, alpha <= 6 found only phi with range {1}. This may be the most interesting of the three, since it characterises phi.",
+      "status_check": "Same searches as above; the authors' Mathematica page lists it as a conjecture; no later proof found.",
+      "tractability": 6,
+      "interest": 4,
+      "lean_difficulty": 7
+    }
+  ]
+}

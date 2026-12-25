@@ -1,0 +1,70 @@
+{
+  "read": "24 abstracts read; 15 papers opened (2507.10294, 2509.18788, 2508.18478, 2502.15852, 2512.02734, 2504.20539, 2510.20013, 2510.23249, 2503.11734, 2601.00119, 2506.13103, 2505.22556, 2503.23420, 2507.22011, 2503.20035), plus these follow-ups: 2502.06447, 2601.04965, 2601.19195, 2602.07844, 2606.11194, 2602.07920, 2602.12928, 2512.03884. Could not open lefttosolve.com or the lefttosolve2/open-math-agents repository (no access, and the GitHub rate limit was hit). Zenodo, Palomar and Semantic Scholar are blocked. Dropped: the 2507.10294 conjectures (eigenvalue conjectures proved by Tripathi in 2602.07920, and the strategy conjecture already refuted there at n=24, j=10, which I confirmed by computer); Randomstrasse101 Conjecture 13 (refuted by Buhai, as the manuscript's own Updates section says); 2503.11734 Conjecture 7 (a Left to Solve PR claims a proof); the labeled coupon collector paper (it proves its conjectures).",
+  "candidates": [
+    {
+      "source_id": "2512.02734",
+      "label": "Conjecture 3.1",
+      "title": "Sum of Squares Decompositions for Structured Biquadratic Forms",
+      "url": "https://arxiv.org/abs/2512.02734",
+      "statement": "A real m x n biquadratic tensor A=(a_{ijkl}) (i,k in [m], j,l in [n]) is symmetric if a_{ijkl}=a_{kjil}=a_{klij}. Its form is P(x,y)=sum a_{ijkl} x_i y_j x_k y_l. A is SOS if P is a finite sum of squares of bilinear forms in (x,y). The diagonal entries are the a_{ijij}; the other entries are off-diagonal. A is a Z-biquadratic tensor if all off-diagonal entries are <= 0. Write A = alpha*I - B, where I_{ijkl}=1 if i=k and j=l and 0 otherwise, and B is entrywise nonnegative. A is an M-biquadratic tensor if alpha >= lambda_max(B), the largest M-eigenvalue of B (for symmetric nonnegative B this is max of B(x,y) over |x|=|y|=1). Conjecture 3.1: every symmetric M-biquadratic tensor is SOS.",
+      "known": "The authors give no evidence and say the conjecture 'might be provable with substantial work'. Proposition 5.3 of the defining paper (Qi-Cui, arXiv 2502.06447) says a Z-biquadratic tensor is M exactly when it is PSD. So the conjecture says: every PSD symmetric Z-biquadratic tensor is SOS.",
+      "why": "This looks false via Choi's 1975 form, which the authors cite only as a non-symmetric counterexample to PSD => SOS. C(x,y) = x1^2y1^2+x2^2y2^2+x3^2y3^2 - 2(x1x2y1y2+x2x3y2y3+x3x1y3y1) + 2(x1^2y2^2+x2^2y3^2+x3^2y1^2) is PSD and not SOS. Its unique symmetric tensor has diagonal entries in {0,1,2}. Its only nonzero off-diagonal entries are a_{iikk}=a_{kkii}=a_{ikki}=a_{kiik} = -1/2 (i != k). So it is a symmetric Z-tensor. Since it is PSD, it is an M-tensor (Prop. 5.3 of 2502.06447, or directly: alpha - lambda_max(B) = min of C on the unit sphere pair >= 0). Yet it is not SOS. I checked by script that the tensor has the symmetry, that all off-diagonal entries are <= 0, that the tensor reproduces C, and that C >= 0 on 2*10^5 random points. The team only needs to write this up, and to formalize PSD (via Choi's elementary proof) and non-SOS (via a monomial-support argument) in Lean.",
+      "status_check": "prior.py --arxiv 2512.02734 with phrasings 'M-biquadratic tensor SOS', 'B0-biquadratic tensor', 'biquadratic M-tensor SOS': no tracker hits; some GitHub queries were rate-limited. WebSearch for M-biquadratic SOS counterexample/disproved found only the paper itself and the follow-ups 2601.04965, 2601.19195, 2602.07844, 2606.11194. I opened those and none mentions Conjecture 3.1 or Choi's form being an M-tensor.",
+      "tractability": 9,
+      "interest": 4,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2512.02734",
+      "label": "Conjecture 4.7",
+      "title": "Sum of Squares Decompositions for Structured Biquadratic Forms",
+      "url": "https://arxiv.org/abs/2512.02734",
+      "statement": "A biquadratic form P(x,y) with x,y in R^3 is symmetric if it is invariant under every permutation of (x1,x2,x3) and, separately, every permutation of (y1,y2,y3). Equivalently, up to a positive scalar it is P = sum_{i,j} x_i^2 y_j^2 + a sum_{i!=k} sum_j x_i x_k y_j^2 + b sum_i sum_{j!=l} x_i^2 y_j y_l + c sum_{i!=k} sum_{j!=l} x_i y_j x_k y_l (or zero). Conjecture 4.7: every 3x3 symmetric PSD biquadratic form is a sum of at most five squares of bilinear forms in (x,y).",
+      "known": "In the same paper, Thm 4.3/4.5: for m=n=3 the PSD set is the tetrahedron 1-b+2(a-c)>=0, 1-a+2(b-c)>=0, 1-a-b+c>=0, 1+2a+2b+4c>=0. Its vertices are (1,1,1), (-1/2,-1/2,1/4), (-1/2,1,-1/2), (1,-1/2,-1/2), and the vertex forms have SOS rank 1, 4, 2, 2 respectively. Every such form is SOS, and (sum x^2)(sum y^2) has rank 4. Separately, BSR(3,3)=6 for general (non-symmetric) forms (2601.04965, 2602.07844).",
+      "why": "My quick numerical test points to a counterexample. Levenberg-Marquardt fits of sum_{p<=r} f_p^2 to P at random points of the tetrahedron reach residual ~1e-12 with r=6 at every point. With r=5, 80 random restarts stall at residual 0.074 for (a,b,c)=(0.1157,0.3097,-0.4206), 0.0105 for (0.5979,0.6755,0.3118) and 0.005 for (0.7096,0.2365,0.1552). Other points (e.g. (0.0944,0.1097,0.5366) and the centroid) succeed with 5. This is not a proof. To make it rigorous, show that every PSD Gram matrix of P has rank >= 6. The Gram matrices form an affine slice of 9x9 symmetric matrices, of dimension 9. One route is a dual or algebraic certificate. Another is to pick a point on a facet or edge, where zeros of P force kernel vectors into every Gram matrix, and use the S3 x S3 isotypic decomposition 1+2+2+4 of R^3 (x) R^3. Then apply the orthogonality method of 2601.04965. If instead the conjecture is true, a parametric 5-square decomposition would be needed.",
+      "status_check": "prior.py: no hits for 2512.02734 or 'symmetric biquadratic form five squares'. WebSearch ('3x3 symmetric PSD biquadratic form sum of at most five squares', with Qi/Cui/Xu 2026) found only the conjecture and the general-form results BSR(3,3)=6 (2602.07844). I opened 2601.04965, whose six-square example P' is a non-symmetric 'simple' form. 2606.11194 is about 5x4 forms. Nothing settles the symmetric case.",
+      "tractability": 5,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2512.02734",
+      "label": "Conjecture 3.2",
+      "title": "Sum of Squares Decompositions for Structured Biquadratic Forms",
+      "url": "https://arxiv.org/abs/2512.02734",
+      "statement": "Let A=(a_{ijkl}) be a symmetric m x n biquadratic tensor (a_{ijkl}=a_{kjil}=a_{klij}). Put abar_{ijkl}=a_{ijkl} if (i,j)!=(k,l) and abar_{ijij}=0. A is a B0-biquadratic tensor if (3) for all i,j: (1/2) sum_{i2} ( sum_{j2} a_{i j i2 j2} + sum_{j1} a_{i j1 i2 j} ) >= 0, and (4) for all i,i2 in [m], j,j1,j2 in [n]: (1/(2mn)) sum_{i2'} ( sum_{j2'} a_{i j i2' j2'} + sum_{j1'} a_{i j1' i2' j} ) >= max{ abar_{i j i2 j2}, abar_{i j1 i2 j} }. Conjecture 3.2: every symmetric B0-biquadratic tensor is SOS, i.e. its form sum a_{ijkl} x_i y_j x_k y_l is a sum of squares of bilinear forms.",
+      "known": "The authors call it 'very unlikely to be provable with current knowledge'. B0 => PSD is Cor. 5.6 of Qi-Cui 2502.06447. Thm 2.1 of 2512.02734: diagonally dominated symmetric biquadratic tensors are SOS.",
+      "why": "It may follow from results the authors overlooked. Thm 5.5 of 2502.06447 decomposes a symmetric B0 tensor as B = M + sum_k h_k I^{J_k}, with h_k>0, M a diagonally dominated symmetric M-tensor, and I^J the partially all-one tensor. The form of I^J is (sum_{i in Jx} x_i)^2 (sum_{j in Jy} y_j)^2, a square of a bilinear form. M is SOS by Thm 2.1, so B would be SOS. Caveat: the proof of Thm 5.5 defines J_1 as a set of index pairs, but I^J needs a product set Jx x Jy. That step needs checking, and fixing if wrong. For a symmetric tensor, condition (4) reduces to the condition (21) used there. If the gap cannot be fixed, search for a counterexample by SDP over small m,n (2x2, 3x2, 3x3), noting that Choi-type forms are not B0.",
+      "status_check": "prior.py (2512.02734, 'B0-biquadratic tensor'): nothing. WebSearch for B0-biquadratic SOS disproved/counterexample found nothing beyond the paper. The later papers by the same authors (2601.04965, 2601.19195, 2602.07844) do not revisit it.",
+      "tractability": 6,
+      "interest": 3,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2509.18788",
+      "label": "Conjecture 7.1",
+      "title": "The bunkbed problem and the random cluster model",
+      "url": "https://arxiv.org/abs/2509.18788",
+      "statement": "For a finite graph G=(V,E) and lambda>0, the arboreal gas measure mu = mu^F_{G,lambda} is the probability measure on spanning forests F (acyclic edge subsets) of G with mu(F) proportional to lambda^{|F|}. Write u<->w for the event that u and w lie in the same tree of F. Conjecture 7.1: for every finite graph G, every lambda>0 and all vertices u,v,w: mu(u<->w and w<->v) >= mu(u<->w) mu(w<->v).",
+      "known": "The paper notes it holds trivially for lambda very large. The weaker single-post inequality mu(u<->v) >= mu(u<->w)mu(w<->v) is proved for outerplanar graphs (Thm 5.3), and the authors say it is open in general. The analogue for percolation is Harris's inequality. Arboreal gas edges are believed to be negatively correlated (Kahn-Grimmett-Winkler).",
+      "why": "Elementary to state and checkable by exhaustive search. I enumerated all forests on 300 random graphs with 4-7 vertices and <=13 edges, at lambda in {0.05,0.3,1,3,10}. The minimum of LHS-RHS was 0 up to rounding, with no violation. A longer search (all graphs up to 8-9 vertices, exact rational functions in lambda, lambda -> 0 asymptotics, gadget constructions as in the Hollom/Gladkov-Pak-Zimin bunkbed counterexample) could find a counterexample. A proof seems hard.",
+      "status_check": "prior.py: a Left to Solve entry for arXiv 2509.18788 marked 'disproof, outcome pending' (2026-12-24, https://lefttosolve.com/r/125640). I could not open it, so I do not know which statement of the paper it targets; it might be this one or Conjecture 1.7. WebSearch with arboreal gas/bunkbed/correlation phrasings found no resolution.",
+      "tractability": 2,
+      "interest": 6,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2509.18788",
+      "label": "Conjecture 1.7",
+      "title": "The bunkbed problem and the random cluster model",
+      "url": "https://arxiv.org/abs/2509.18788",
+      "statement": "For a finite graph G=(V,E), the bunkbed graph G~ has vertex set {v1 : v in V} union {v2 : v in V} and edge set {(v1,v2) : v in V} union {(u_i,v_i) : (u,v) in E, i in {1,2}}. Let mu^F_{G~,lambda} be the arboreal gas on G~: mu(F) proportional to lambda^{|F|} over spanning forests F of G~. Conjecture 1.7: for every finite G, every lambda>0 and all u,v in V: mu^F_{G~,lambda}(u1<->v1) >= mu^F_{G~,lambda}(u1<->v2).",
+      "known": "The paper proves it for complete and complete bipartite graphs (for all random cluster measures), for all graphs as lambda -> infinity (via effective resistances), and for outerplanar graphs with at most two posts in a post-variant. The random-cluster version is false for 0.56<q<1.43, and percolation (q=1) is false by Gladkov-Pak-Zimin. The arboreal gas is the q->0 limit.",
+      "why": "A counterexample might come from adapting Hollom's hypergraph gadget, as the authors did for q in (0.56,1.43). The post-variant Conjecture 2.7 (which implies it) is easy to test exhaustively on small graphs. A minimal counterexample must satisfy the structural restrictions of Thm 2.8.",
+      "status_check": "Same Left to Solve 'disproof, outcome pending' entry for 2509.18788, which I could not open. WebSearch found no resolution.",
+      "tractability": 2,
+      "interest": 6,
+      "lean_difficulty": 6
+    }
+  ]
+}
