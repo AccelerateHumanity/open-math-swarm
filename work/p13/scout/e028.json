@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2504.06466",
+   "label": "Conjecture 4.3",
+   "title": "Enumerating Flat Fubini Rankings",
+   "url": "https://arxiv.org/abs/2504.06466",
+   "statement": "A Fubini ranking of length n is a tuple w in [n]^n in which every entry w_i equals 1 + #{j : w_j < w_i}. A run (of ascents) of w is a maximal block of consecutive strictly increasing entries. w is flattened if the first entries of its runs, read from left to right, are strictly increasing. Let s_n be the number of flattened Fubini rankings of length n (s_0 = 1). Then, as formal power series, sum_{n>=0} s_n x^n = sum_{n>=0} 2^{-(n+1)} * prod_{i=1}^{n} (1 + x(1+x)^i) (OEIS A338793).",
+   "known": "Stated from computer experiments, no method given. I recomputed s_1..s_10 = 1,1,3,9,35,157,799,4525,28131,189961 and all ten agree with the series. The paper proves only which multiplicity vectors occur (Theorem 4.2).",
+   "why": "A flattened word is a sequence of runs, i.e. strictly increasing sets with strictly increasing minima, where also max(R_i) >= min(R_{i+1}). Drop the last condition and insert the values in increasing order: a new value joins any subset of the i existing runs and may also open a new one, which gives exactly the factors (1+x)^i and x(1+x)^i of the product. The weights 2^{-(n+1)} should come from summing over empty value classes, and the max/min condition from inclusion-exclusion over places where two runs merge. I have not carried this out. First attack: prove a refined identity with a variable marking runs.",
+   "status_check": "prior.py: no tracker entry and no arXiv neighbour. GitHub part of prior.py was mostly rate-limited; Zenodo, Palomar and Semantic Scholar are blocked here, so not searched. Two web searches (flattened Fubini rankings with A338793, A112487, second-order Eulerian) found only the source and arXiv:2603.00693, whose text has no hit for this paper or A338793.",
+   "tractability": 8,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2504.06466",
+   "label": "Conjecture 4.4 (indices corrected)",
+   "title": "Enumerating Flat Fubini Rankings",
+   "url": "https://arxiv.org/abs/2504.06466",
+   "statement": "A Fubini ranking of length n is a tuple w in [n]^n in which every entry w_i equals 1 + #{j : w_j < w_i}. A run (of ascents) of w is a maximal block of consecutive strictly increasing entries. w is flattened if the first entries of its runs, read from left to right, are strictly increasing. Let s(n,k) be the number of flattened Fubini rankings of length n with exactly k runs, and let E2(j,i) be the second-order Eulerian numbers as in OEIS A340556 (rows 1; 0,1; 0,1,2; 0,1,8,6; 0,1,22,58,24). As printed: s(2j+1, j-1) = sum_{i=0}^{j-1} E2(2j+1, i) 2^i. The printed indices contradict the paper's own Table 2; the version matching the table and the cited sequence A112487 (2, 10, 82, 938, ...) is: for all j >= 1, s(2j+1, j+1) = sum_{i=0}^{j} E2(j,i) 2^i.",
+   "known": "Corrected version checked by me for j = 1,2,3,4 (2, 10, 82, 938) by direct count. The printed version is false already at j = 2, where s(5,1) = 1.",
+   "why": "This is the extreme number of runs for odd length, so the words are very rigid (almost all runs have length 2). A two-term recurrence for the extreme count, compared with E2(j,i) = i E2(j-1,i) + (2j-i) E2(j-1,i-1), or a bijection with Stirling permutations carrying 2-coloured descents, should do. It may also be the extreme coefficient of the run-refined form of Conjecture 4.3. Any write-up must say that the printed indices were repaired.",
+   "status_check": "Same searches as for Conjecture 4.3; a search extract of OEIS A340556 cites this conjecture and shows no proof (OEIS itself could not be opened). GitHub part of prior.py was mostly rate-limited; Zenodo, Palomar and Semantic Scholar are blocked here, so not searched. ",
+   "tractability": 7,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2503.16403",
+   "label": "Conjecture 7.1",
+   "title": "Skew shapes, Ehrhart positivity and beyond",
+   "url": "https://arxiv.org/abs/2503.16403",
+   "statement": "For a finite poset P let Omega(P;t) be its order polynomial: for every positive integer t, Omega(P;t) is the number of order-preserving maps from P to {1,...,t}. If the largest antichain of P has exactly two elements, then all coefficients of Omega(P;t) are nonnegative.",
+   "known": "The authors checked chains of sizes m, n <= 5. By their Theorem 3.4 (positivity passes from linear coefficients to all coefficients in a class closed under order ideals and filters) it is enough that the linear coefficient is >= 0. They prove it for width-two posets that are also cell posets of skew shapes. My quick runs found no negative linear coefficient: all width-at-most-two posets with both chains <= 6 (long double), and 88111 random ones with chains 4 to 22 (exact arithmetic). The value gets as small as 2e-14, so a counterexample is unlikely but large sizes matter.",
+   "why": "Only one number has to be shown nonnegative: c1 = sum_k (-1)^(k-1) e_k/k, where e_k counts strict chains of length k from bottom to top in the lattice of ideals, a planar region between two lattice paths. The tiny values for nearly disjoint chains suggest a manifestly positive formula, such as an integral or a sum of reciprocal binomials. First attack: guess that formula for one removed corner, then two, and prove it by adding a cell; also try the determinant and linear-term argument the paper uses for skew shapes.",
+   "status_check": "prior.py: no tracker entry; three GitHub items name the paper. The repository 1337isnot1337/solved-conjectures settles the cylindric Conjecture 7.9 under two conventions, and its FORMALIZATION.md says it does not check the width-two and shifted conjectures. The other two hits (a PerAlexandersson/RealRooted issue on transportation h*-polynomials, a PR named mo-317210) were seen by title only, their bodies could not be opened. Two web searches found no proof or counterexample; the text of arXiv:2605.22673 and 2607.11225 has no hit for width two.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2503.18793",
+   "label": "Problem 2",
+   "title": "On S-packing Coloring of Bounded Degree Graphs",
+   "url": "https://arxiv.org/abs/2503.18793",
+   "statement": "Let k >= 3 and let G be a finite graph of maximum degree at most k in which every vertex of degree k has at most k-1 neighbours of degree k. Prove or disprove: V(G) can be partitioned into k-1 independent sets and two further sets A, B such that any two distinct vertices of A are at distance greater than 2 in G, and likewise for B (i.e. G is (1^{k-1},2,2)-packing colorable).",
+   "known": "The paper proves (1^{k-1},2^{k-1}) for this class when k >= 4, (1^{k-1},2) when every degree-k vertex has at most k-2 neighbours of degree k, and (1^{k-1},2^k) for all graphs of maximum degree k. No computer search is reported.",
+   "why": "Both outcomes can be attacked. Brooks gives a k-colouring; one must choose it so that one class has a bipartite distance-2 graph, and a non-regular component offers a root to orient the argument (this works by hand for graphs built from disjoint copies of K_k joined by a matching). To disprove: SAT search for k = 4 over small non-regular graphs of maximum degree 4. The companion Conjecture 6.1 (every graph of maximum degree k is (1^{k-1},2^{k-1},3)-packing colorable) and Problems 1 and 3 can be run with the same code.",
+   "status_check": "prior.py: no tracker entry, no arXiv neighbour. GitHub part of prior.py was mostly rate-limited; Zenodo, Palomar and Semantic Scholar are blocked here, so not searched. Two web searches found the source, a Halin graph paper (arXiv:2512.22809, extract only) and arXiv:2603.25113 (theorems and conjectures read; subcubic graphs under girth conditions only). No solution found.",
+   "tractability": 3.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2504.01295",
+   "label": "Conjecture 6.3",
+   "title": "A Spectral Lower Bound on Chromatic Numbers using p-Energy",
+   "url": "https://arxiv.org/abs/2504.01295",
+   "statement": "Let G be a finite simple graph with at least one edge, with adjacency eigenvalues l_1 >= ... >= l_n. For p >= 2 put E+ = sum over l_i > 0 of l_i^p and E- = sum over l_i < 0 of |l_i|^p. The vector chromatic number chi_v(G) is the least real c >= 2 for which there are unit vectors u_v (v in V(G)) with <u_v,u_w> <= -1/(c-1) for every edge vw. Then for all real p >= 2: chi_v(G) >= 1 + max(E+/E-, E-/E+)^(1/(p-1)).",
+   "known": "True for p = 2 (Coutinho, Spier, Zhang) and in the limit p = infinity (Bilu; Galtman). The paper proves the bound with the larger projective rank in place of chi_v. Checked on all graphs with at most 9 vertices and named graphs with at most 100 vertices. For p in [0, 1.154] it fails for C5.",
+   "why": "Both endpoints are known. The Schur product of A with the Gram matrix of the u_v links the positive and negative parts of A, so a Schatten-norm (Hoelder or majorization) version of the p = 2 proof is the first attack. Numerically: optimise p in (2, 4) over small weighted or vertex-transitive graphs, since a weighted counterexample could be blown up to a graph.",
+   "status_check": "prior.py: no tracker entry, no arXiv neighbour. GitHub part of prior.py was mostly rate-limited; Zenodo, Palomar and Semantic Scholar are blocked here, so not searched. One web search found only the source and papers on other p-energy questions; no proof or counterexample. The first author group is active on the topic, so check again before starting.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2503.16403",
+   "label": "Conjecture 7.10",
+   "title": "Skew shapes, Ehrhart positivity and beyond",
+   "url": "https://arxiv.org/abs/2503.16403",
+   "statement": "Let lambda_1 > ... > lambda_l > 0 and mu_1 > mu_2 > ... be strict partitions with mu_i <= lambda_i for all i. The shifted diagram of lambda is the set of cells (i,j) with i <= j <= i + lambda_i - 1. Let Q be the set of cells in the diagram of lambda but not of mu, ordered as the cell poset generated by horizontal and vertical neighbours. Let Omega(Q;t) be the polynomial that counts, for each positive integer t, the order-preserving maps from Q to {1,...,t}. Then all coefficients of Omega(Q;t) are nonnegative.",
+   "known": "Checked by the authors for all shifted skew shapes with at most 15 cells. The straight case (mu empty) is proved in arXiv:2611.19371, Theorem 6.16. By the paper's Theorem 3.4 only the linear coefficient has to be shown nonnegative. My quick exact test of 39731 random shapes with up to 42 cells found no negative linear coefficient.",
+   "why": "Reduces to one coefficient, and the unshifted skew case and the straight shifted case are both proved. First attack: extract the linear term from a Pfaffian or lattice-path formula for shifted skew plane partitions. A counterexample looks unlikely.",
+   "status_check": "Text of arXiv:2611.19371 proves only the straight case; arXiv:2604.08394 calls the skew case unproved; solved-conjectures on GitHub covers only the cylindric Conjecture 7.9. Two web searches found nothing more.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "All 24 abstracts of the batch. Fetched the text of 20 of its papers and read the conjecture passages; read about 11 more closely, plus the relevant passages of about 9 later papers. Dropped as settled: 2503.22067 Conj. 15 and 16 (proved in 2507.09187), 2504.01364 Conj. 10 (fails, 2607.00770 and a tracker), 2503.19696 Conj. 6.3 and 2504.21628 Conj. 1 (tracker lists a proof and a disproof, not opened), 2504.17567 (tracker lists a disproof, statement not identified), 2503.17676 question 3 (answered by Liu and Wu, per the paper). Not openable: OEIS, Zenodo, Palomar registry, Semantic Scholar; GitHub search was mostly rate-limited, so repeat prior.py before work starts."
+}

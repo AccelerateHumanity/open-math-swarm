@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2502_21020_Problem_10_98162438",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2502.21020, Problem 10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2502_21020_Problem_10_98162438 (24s)\nwarning: Swarm/Cown_arXiv_2502_21020_Problem_10_98162438.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2502_21020_Problem_10_98162438.lean:103:0: automatically included section variable(s) unused in theorem `Swarm.not_free_of_relations`:\n  [IsDomain R]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [IsDomain R] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2502_21020_Problem_10_98162438:irArts\nwarning: Swarm/Cown_arXiv_2502_21020_Problem_10_98162438.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (D : Type) [inst : CommRing D] [IsDomain D] [IsNoetherianRing D] [inst_3 : IsLocalRing D] (n : Nat)\\n  (d : Fin (instHAdd.hAdd n 1) → D),\\n  Swarm.AnalyticallyIndependent d →\\n    Ne\\n      (CategoryTheory.projectiveDimension\\n        (ModuleCat.of D (Subtype fun x => SetLike.instMembership.mem (Ideal.span (Set.range d)) x)))\\n      WithBot.instTop.top\",\"Swarm.AnalyticallyIndependent : {D : Type} → [inst : CommRing D] → [IsLocalRing D] → {n : Nat} → (Fin n → D) → Prop := fun {D} [CommRing D] [IsLocalRing D] {n} d =>\\n  ∀ (F : MvPolynomial (Fin n) D) (k : Nat),\\n    F.IsHomogeneous k →\\n      Eq (RingHom.instFunLike.coe (MvPolynomial.eval d) F) 0 →\\n        ∀ (s : Finsupp (Fin n) Nat),\\n          SetLike.instMembership.mem (IsLocalRing.maximalIdeal D) (Finsupp.instFunLike.coe F.coeff s)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (D : Type) [inst : CommRing D] [IsDomain D] [IsNoetherianRing D] [inst_3 : IsLocalRing D] (n : Nat)\n  (d : Fin (instHAdd.hAdd n 1) → D),\n  Swarm.AnalyticallyIndependent d →\n    Ne\n      (CategoryTheory.projectiveDimension\n        (ModuleCat.of D (Subtype fun x => SetLike.instMembership.mem (Ideal.span (Set.range d)) x)))\n      WithBot.instTop.top",
+   "Swarm.AnalyticallyIndependent : {D : Type} → [inst : CommRing D] → [IsLocalRing D] → {n : Nat} → (Fin n → D) → Prop := fun {D} [CommRing D] [IsLocalRing D] {n} d =>\n  ∀ (F : MvPolynomial (Fin n) D) (k : Nat),\n    F.IsHomogeneous k →\n      Eq (RingHom.instFunLike.coe (MvPolynomial.eval d) F) 0 →\n        ∀ (s : Finsupp (Fin n) Nat),\n          SetLike.instMembership.mem (IsLocalRing.maximalIdeal D) (Finsupp.instFunLike.coe F.coeff s)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

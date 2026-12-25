@@ -1,0 +1,340 @@
+import Mathlib
+
+namespace Swarm
+
+open CategoryTheory IsLocalRing
+
+/-- (Ratliff.) Elements `d_0, ..., d_{n-1}` of a local ring `(D, m)` are *analytically independent*
+if, whenever `F(d_0, ..., d_{n-1}) = 0` for a homogeneous polynomial `F` over `D`, all
+coefficients of `F` lie in `m`. -/
+def AnalyticallyIndependent {D : Type} [CommRing D] [IsLocalRing D] {n : ℕ} (d : Fin n → D) :
+    Prop :=
+  ∀ (F : MvPolynomial (Fin n) D) (k : ℕ), F.IsHomogeneous k → MvPolynomial.eval d F = 0 →
+    ∀ s : Fin n →₀ ℕ, F.coeff s ∈ maximalIdeal D
+
+/-- Problem 10 of Geroldinger, Kim, Loper, "On Long-Term Problems in Multiplicative Ideal Theory
+and Factorization Theory" (arXiv:2502.21020): in a Noetherian local domain, every ideal generated
+by an analytically independent set `{d_0, ..., d_n}` has finite projective dimension. -/
+def Statement : Prop :=
+  ∀ (D : Type) [CommRing D] [IsDomain D] [IsNoetherianRing D] [IsLocalRing D]
+    (n : ℕ) (d : Fin (n + 1) → D), AnalyticallyIndependent d →
+      projectiveDimension (ModuleCat.of D (Ideal.span (Set.range d))) ≠ ⊤
+
+section General
+
+variable {R : Type} [CommRing R] [IsDomain R] [IsNoetherianRing R] [IsLocalRing R]
+
+/-- Over a local domain with `m w ⊆ (a)`, `w ∉ (a)`, a finite torsion-free module with a free
+first syzygy is free. -/
+lemma free_of_free_ker {a w : R} (ha : a ≠ 0) (hw : ¬ a ∣ w)
+    (h : ∀ c ∈ maximalIdeal R, a ∣ c * w)
+    {M : Type} [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M] {r : ℕ}
+    (f : (Fin r → R) →ₗ[R] M) (hf : Function.Surjective f)
+    [Module.Free R (LinearMap.ker f)] : Module.Free R M := by
+  refine Module.free_of_lTensor_residueField_injective (LinearMap.ker f).subtype f hf
+    (LinearMap.exact_subtype_ker_map f) ?_
+  rw [injective_iff_map_eq_zero]
+  intro t ht
+  obtain ⟨x, rfl⟩ := TensorProduct.mk_surjective R (LinearMap.ker f) (ResidueField R)
+    Ideal.Quotient.mk_surjective t
+  have h1 : (x : Fin r → R) ∈ maximalIdeal R • (⊤ : Submodule R (Fin r → R)) := by
+    rw [← LinearMap.ker_tensorProductMk]
+    exact ht
+  have h2 : ∀ i, (x : Fin r → R) i ∈ maximalIdeal R := by
+    intro i
+    have := Submodule.mem_map_of_mem (f := LinearMap.proj (R := R) (φ := fun _ => R) i) h1
+    rw [Submodule.map_smul''] at this
+    have h3 := Submodule.smul_mono (le_refl (maximalIdeal R)) le_top this
+    simpa using h3
+  choose g hg using fun i => h _ (h2 i)
+  have h3 : w • (x : Fin r → R) = a • g := by
+    ext i
+    simp only [Pi.smul_apply, smul_eq_mul]
+    rw [← hg i, mul_comm]
+  have h4 : f g = 0 := by
+    have : a • f g = 0 := by
+      rw [← map_smul, ← h3, map_smul, LinearMap.mem_ker.1 x.2, smul_zero]
+    exact (smul_eq_zero.1 this).resolve_left ha
+  have h5 : w • x = a • (⟨g, h4⟩ : LinearMap.ker f) := Subtype.ext h3
+  let b := Module.Free.chooseBasis R (LinearMap.ker f)
+  have h6 : ∀ i, b.repr x i ∈ maximalIdeal R := by
+    intro i
+    by_contra hu
+    rw [mem_maximalIdeal, mem_nonunits_iff, not_not] at hu
+    have h7 := congrArg (fun y => b.repr y i) h5
+    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at h7
+    exact hw ((hu.dvd_mul_right).1 ⟨_, h7⟩)
+  have h8 : x ∈ maximalIdeal R • (⊤ : Submodule R (LinearMap.ker f)) := by
+    rw [← b.sum_repr x]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (h6 i) trivial
+  rw [← LinearMap.ker_tensorProductMk] at h8
+  exact h8
+
+/-- Over such a domain, finite torsion-free modules of finite projective dimension are free. -/
+lemma free_of_projDim {a w : R} (ha : a ≠ 0) (hw : ¬ a ∣ w)
+    (h : ∀ c ∈ maximalIdeal R, a ∣ c * w) (n : ℕ) :
+    ∀ (M : Type) [AddCommGroup M] [Module R M] [Module.IsTorsionFree R M] [Module.Finite R M],
+      HasProjectiveDimensionLE (ModuleCat.of R M) n → Module.Free R M := by
+  induction n with
+  | zero =>
+    intro M _ _ _ _ hM
+    have h1 : Projective (ModuleCat.of R M) := (projective_iff_hasProjectiveDimensionLE_zero _).2 hM
+    have : Module.Projective R M := (IsProjective.iff_projective (R := R) M).2 h1
+    exact Module.free_of_flat_of_isLocalRing
+  | succ n ih =>
+    intro M _ _ _ _ hM
+    obtain ⟨r, f, hf⟩ := Module.Finite.exists_fin' R M
+    let S : ShortComplex (ModuleCat.{0} R) :=
+      ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker f).subtype) (ModuleCat.ofHom f)
+        (by ext x; exact x.2)
+    have hS : S.ShortExact :=
+      { exact := (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact S).2
+          (LinearMap.exact_subtype_ker_map f)
+        mono_f := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective
+        epi_g := (ModuleCat.epi_iff_surjective _).2 hf }
+    have hp : Projective S.X₂ := (IsProjective.iff_projective (R := R) (Fin r → R)).1 inferInstance
+    have h1 : HasProjectiveDimensionLE (ModuleCat.of R (LinearMap.ker f)) n :=
+      (hS.hasProjectiveDimensionLT_X₃_iff n hp).1 hM
+    have := ih (LinearMap.ker f) h1
+    exact free_of_free_ker ha hw h f hf
+
+/-- An ideal containing two elements whose linear relations all have coefficients in `m`, and
+generated by them, is not free. -/
+lemma not_free_of_relations (x y : R)
+    (hxy : ∀ u v : R, u * x = v * y → u ∈ maximalIdeal R ∧ v ∈ maximalIdeal R)
+    (I : Ideal R) (hI : I = Ideal.span {x, y}) : ¬ Module.Free R I := by
+  intro hfree
+  let b := Module.Free.chooseBasis R I
+  have hx : x ∈ I := hI ▸ Ideal.subset_span (by simp)
+  have hy : y ∈ I := hI ▸ Ideal.subset_span (by simp)
+  have hx0 : x ≠ 0 := by
+    rintro rfl
+    exact (Ideal.ne_top_iff_one _).1 (maximalIdeal.isMaximal R).ne_top (hxy 1 0 (by simp)).1
+  have key : ∀ i, b.repr ⟨x, hx⟩ i ∈ maximalIdeal R ∧ b.repr ⟨y, hy⟩ i ∈ maximalIdeal R := by
+    intro i
+    have h1 : y • (⟨x, hx⟩ : I) = x • (⟨y, hy⟩ : I) := Subtype.ext (mul_comm y x)
+    have h2 := congrArg (fun z => b.repr z i) h1
+    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at h2
+    have h3 := hxy (b.repr ⟨y, hy⟩ i) (b.repr ⟨x, hx⟩ i) (by rw [mul_comm, ← h2, mul_comm])
+    exact ⟨h3.2, h3.1⟩
+  have hmem : ∀ z : I, (∀ i, b.repr z i ∈ maximalIdeal R) → (z : R) ∈ maximalIdeal R • I := by
+    intro z hz
+    rw [← b.sum_repr z]
+    simp only [AddSubmonoidClass.coe_finsetSum, Submodule.coe_smul]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem_smul (hz i) (b i).2
+  have hle : I ≤ maximalIdeal R • I := by
+    conv_lhs => rw [hI]
+    rw [Ideal.span_le]
+    rintro z (rfl | hz)
+    · exact hmem ⟨_, hx⟩ fun i => (key i).1
+    · rw [Set.mem_singleton_iff] at hz
+      subst hz
+      exact hmem ⟨_, hy⟩ fun i => (key i).2
+  have : I = ⊥ := Submodule.eq_bot_of_le_smul_of_le_jacobson (maximalIdeal R) I
+    (IsNoetherian.noetherian I) hle (by rw [← Ideal.jacobson_bot]; exact IsLocalRing.maximalIdeal_le_jacobson _)
+  exact hx0 (by simpa [this] using hx)
+
+end General
+
+/-- The power series ring `A = ℚ⟦z, y⟧`, with `z = X 0` and `y = X 1`. -/
+abbrev A : Type := MvPowerSeries (Fin 2) ℚ
+
+/-- The variable `z`. -/
+noncomputable abbrev z : A := MvPowerSeries.X 0
+
+/-- The variable `y`. -/
+noncomputable abbrev y : A := MvPowerSeries.X 1
+
+/-- `S = A[ω]/(ω² - z)`, which is `ℚ⟦ω, y⟧`. -/
+abbrev S : Type := QuadraticAlgebra A z 0
+
+/-- The constant coefficient on `A`. -/
+noncomputable abbrev cc : A →+* ℚ := MvPowerSeries.constantCoeff
+
+/-- `D = A + m_A ω`, i.e. the power series in `ω, y` without the monomial `ω`. -/
+noncomputable def D : Subalgebra A S where
+  carrier := {p | cc p.im = 0}
+  mul_mem' := by
+    intro p q hp hq
+    simp only [Set.mem_ofPred_eq] at *
+    simp [hp, hq]
+  add_mem' := by
+    intro p q hp hq
+    simp only [Set.mem_ofPred_eq] at *
+    simp [hp, hq]
+  algebraMap_mem' := by
+    intro r
+    simp
+
+lemma mem_D (p : S) : p ∈ D ↔ cc p.im = 0 := Iff.rfl
+
+lemma X_ne (i : Fin 2) : (MvPowerSeries.X i : A) ≠ 0 := by
+  intro h
+  have := congrArg (MvPowerSeries.coeff (Finsupp.single i 1)) h
+  simp [MvPowerSeries.coeff_X] at this
+
+lemma sq_eq (r s : A) (h : r * r = z * (s * s)) : r = 0 ∧ s = 0 := by
+  classical
+  by_cases hs : s = 0
+  · subst hs
+    simpa using h
+  exfalso
+  have hr : r ≠ 0 := by
+    rintro rfl
+    have : z * (s * s) ≠ 0 := mul_ne_zero (X_ne 0) (mul_ne_zero hs hs)
+    exact this (by simpa using h.symm)
+  have hz : MvPowerSeries.order z = 1 := by
+    rw [z, MvPowerSeries.X, MvPowerSeries.order_monomial_of_ne_zero one_ne_zero]
+    simp
+  have e := congrArg MvPowerSeries.order h
+  rw [MvPowerSeries.order_mul, MvPowerSeries.order_mul, MvPowerSeries.order_mul, hz,
+    ← MvPowerSeries.ne_zero_iff_order_finite.1 hr,
+    ← MvPowerSeries.ne_zero_iff_order_finite.1 hs] at e
+  norm_cast at e
+  omega
+
+instance : IsDomain S := by
+  have key : ∀ p : S, QuadraticAlgebra.norm p = 0 → p = 0 := by
+    intro p hp
+    rw [QuadraticAlgebra.norm_def] at hp
+    obtain ⟨h1, h2⟩ := sq_eq p.re p.im (by linear_combination hp)
+    exact QuadraticAlgebra.ext h1 h2
+  have : NoZeroDivisors S := ⟨by
+    intro p q h
+    have h1 : QuadraticAlgebra.norm p * QuadraticAlgebra.norm q = 0 := by
+      rw [← map_mul, h, QuadraticAlgebra.norm_zero]
+    exact (mul_eq_zero.1 h1).imp (key p) (key q)⟩
+  exact NoZeroDivisors.to_isDomain S
+
+instance : IsNoetherianRing D := by
+  have : IsNoetherian A S := inferInstance
+  have : IsNoetherian A D := isNoetherian_submodule' (Subalgebra.toSubmodule D)
+  exact isNoetherian_of_tower A this
+
+/-- The residue map `D → ℚ`. -/
+noncomputable def res : D →+* ℚ where
+  toFun p := cc (p : S).re
+  map_one' := by simp [QuadraticAlgebra.re_one]
+  map_zero' := by simp
+  map_mul' p q := by simp
+  map_add' p q := by simp
+
+lemma isUnit_of_res (p : D) (h : res p ≠ 0) : IsUnit p := by
+  have hp : cc (p : S).im = 0 := p.2
+  have h0 : cc (p : S).re ≠ 0 := h
+  have hn : cc ((p : S).re * (p : S).re - z * ((p : S).im * (p : S).im)) ≠ 0 := by
+    simpa using h0
+  obtain ⟨u, hu⟩ := (MvPowerSeries.isUnit_iff_constantCoeff.2 (isUnit_iff_ne_zero.2 hn)).exists_right_inv
+  refine IsUnit.of_mul_eq_one
+    (⟨⟨(p : S).re * u, -(p : S).im * u⟩, by rw [mem_D]; simp [hp]⟩ : D) ?_
+  apply Subtype.ext
+  apply QuadraticAlgebra.ext
+  · simp only [MulMemClass.coe_mul, QuadraticAlgebra.re_mul, OneMemClass.coe_one,
+      QuadraticAlgebra.re_one]
+    linear_combination hu
+  · simp only [MulMemClass.coe_mul, QuadraticAlgebra.im_mul, OneMemClass.coe_one,
+      QuadraticAlgebra.im_one]
+    ring
+
+instance : IsLocalHom res := ⟨fun p h => isUnit_of_res p h.ne_zero⟩
+
+instance : IsLocalRing D := RingHom.domain_isLocalRing res
+
+lemma mem_max (p : D) : p ∈ maximalIdeal D ↔ cc (p : S).re = 0 := by
+  rw [mem_maximalIdeal, mem_nonunits_iff, ← isUnit_map_iff res, isUnit_iff_ne_zero, not_not]
+  rfl
+
+/-- The two elements `z = ω²` and `y` of `D`. -/
+noncomputable def d : Fin 2 → D := fun i => algebraMap A D (MvPowerSeries.X i)
+
+lemma re_eval (F : MvPolynomial (Fin 2) D) :
+    ((MvPolynomial.eval d F : D) : S).re =
+      ∑ s ∈ F.support, ((F.coeff s : D) : S).re * MvPowerSeries.monomial s (1 : ℚ) := by
+  have h1 : ∀ s : Fin 2 →₀ ℕ, (∏ i, d i ^ s i) = algebraMap A D (MvPowerSeries.monomial s 1) := by
+    intro s
+    rw [MvPowerSeries.monomial_one_eq, Finsupp.prod_fintype _ _ (by simp)]
+    simp [d]
+  rw [MvPolynomial.eval_eq']
+  simp only [h1]
+  have h2 : ∀ q : D, (q : S).re = (QuadraticAlgebra.reₗ (a := z) (b := 0)) (D.val q) :=
+    fun _ => rfl
+  rw [h2, map_sum, map_sum]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  rw [← h2]
+  simp
+
+lemma d_indep : AnalyticallyIndependent d := by
+  intro F k hF h0 s
+  rw [mem_max]
+  by_cases hs : F.coeff s = 0
+  · simp [hs]
+  have h1 := re_eval F
+  rw [h0] at h1
+  have h2 := congrArg (MvPowerSeries.coeff s) h1
+  rw [map_sum, Finset.sum_eq_single s] at h2
+  · rw [MvPowerSeries.coeff_mul_monomial] at h2
+    simpa using h2.symm
+  · intro t ht hts
+    rw [MvPowerSeries.coeff_mul_monomial, ite_eq_right]
+    intro hle
+    apply hts
+    have d1 := hF (MvPolynomial.mem_support_iff.1 ht)
+    have d2 := hF hs
+    have e0 := hle 0
+    have e1 := hle 1
+    simp only [Finsupp.weight_apply, Finsupp.sum_fintype, Fin.sum_univ_two, Pi.one_apply,
+      smul_eq_mul, mul_one, implies_true] at d1 d2
+    ext i
+    fin_cases i <;> simp <;> omega
+  · intro h
+    exact absurd (MvPolynomial.mem_support_iff.2 hs) h
+
+/-- The element `y ω` of `D`. -/
+noncomputable def w : D := ⟨⟨0, y⟩, by rw [mem_D]; simp⟩
+
+theorem solution : ¬ Statement := by
+  intro H
+  have h1 := H D 1 d d_indep
+  rw [projectiveDimension_ne_top_iff] at h1
+  obtain ⟨n, hn⟩ := h1
+  have ha : d 1 ≠ 0 := by
+    intro h
+    have := congrArg (fun p : D => (p : S).re) h
+    exact X_ne 1 this
+  have hw : ¬ d 1 ∣ w := by
+    rintro ⟨p, hp⟩
+    have h2 := congrArg (fun p : D => (p : S).im) hp
+    have h3 : y = y * (p : S).im := by simpa [d, w] using h2
+    have h4 : (p : S).im = 1 :=
+      (mul_left_cancel₀ (X_ne 1)
+        (by rw [mul_one]; exact h3)).symm
+    have h5 : cc (p : S).im = 0 := p.2
+    simp [h4] at h5
+  have hm : ∀ c ∈ maximalIdeal D, d 1 ∣ c * w := by
+    intro c hc
+    rw [mem_max] at hc
+    refine ⟨⟨⟨z * (c : S).im, (c : S).re⟩, hc⟩, ?_⟩
+    apply Subtype.ext
+    apply QuadraticAlgebra.ext
+    · simp [d, w]; ring
+    · simp [d, w]; ring
+  have hfree := free_of_projDim ha hw hm n (Ideal.span (Set.range d)) hn
+  refine not_free_of_relations (d 0) (d 1) ?_ _ ?_ hfree
+  · intro u v huv
+    let F : MvPolynomial (Fin 2) D :=
+      MvPolynomial.C u * MvPolynomial.X 0 - MvPolynomial.C v * MvPolynomial.X 1
+    have hF : F.IsHomogeneous 1 := by
+      refine MvPolynomial.IsHomogeneous.sub ?_ ?_
+      · simpa using (MvPolynomial.isHomogeneous_C (Fin 2) u).mul (MvPolynomial.isHomogeneous_X D 0)
+      · simpa using (MvPolynomial.isHomogeneous_C (Fin 2) v).mul (MvPolynomial.isHomogeneous_X D 1)
+    have h0 : MvPolynomial.eval d F = 0 := by simp [F, huv]
+    have c0 := d_indep F 1 hF h0 (Finsupp.single 0 1)
+    have c1 := d_indep F 1 hF h0 (Finsupp.single 1 1)
+    simp [F, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X, Finsupp.single_left_inj] at c0 c1
+    simp only [mem_maximalIdeal, mem_nonunits_iff]
+    exact ⟨c0, c1⟩
+  · congr 1
+    ext t
+    simp [Fin.exists_fin_two, eq_comm]
+
+end Swarm

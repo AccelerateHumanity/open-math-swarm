@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2510.08384v2, Conjecture 5.2: for one-row (m x 1) swatches L1, L2 in T^2 x I whose links H u f(L1), H u f(L2) in S^3 are three-component hyperbolic links, if H u f(L1 *_m L2) is hyperbolic then its hyperbolic volume is the sum of the volumes of H u f(L1) and H u f(L2).",
+ "verdict": "claimed_proof",
+ "confidence": 0.92,
+ "complete_argument": true,
+ "summary": "NO LEAN PROOF of the conjecture was obtained; nothing was submitted to the checker. The verdict rests on the written argument, which relies on a cited theorem: a one-row swatch meets the meridional annulus once, so S = A \\ K is a thrice-punctured sphere, incompressible by homology, and *_m is the gluing in Adams 1985, Theorem 4.5, which gives additivity of volume. I re-read the argument and found no wrong step. I added why the glued metric is complete, and made one dependence explicit: Definitions 2.5(3) and 2.6 do not repeat the 'avoiding the edges' condition of 2.5(1); if a longitude could cross the vertical edge the proof would not apply. Adams' paper itself was not opened; its theorem is quoted from arXiv:2311.13540. Lean: partial.lean compiles, with sorry only for the conjecture itself. Proved there: (1) thricePunctured_unique: a, b in SL(2,C) of trace 2 with tr(ab) = 2 or -2 and no common nonzero fixed vector are simultaneously conjugate to [1 1; 0 1], [1 0; -4 1], the algebraic part of Adams' totally geodesic theorem; (2) Statement.volume_unique: the formal statement implies independence of the volume from the hyperbolic structure for the glued cusped manifolds, so any proof must contain a volume form of Mostow-Prasad rigidity. Missing in Mathlib: loop theorem, geodesic isotopy of thrice-punctured spheres, cut and paste along geodesic boundary, Mostow-Prasad rigidity; the installed Tau Ceti library has Mostow rigidity only as an unproved Prop for closed manifolds. The formal statement covers all one-row motifs, a larger class than the paper's swatches, and is not a word-by-word transcription.",
+ "lean_status": "draft",
+ "lean_path": "work/p13/2510_08384_Conjecture_5_2/partial.lean",
+ "writeup_path": "work/p13/2510_08384_Conjecture_5_2/writeup.md",
+ "next_step": "Open Adams 1985 and check Theorem 4.5 against the quoted form; ask the authors to confirm that every longitude avoids the vertical edge. A Lean proof needs a formalized Mostow-Prasad theorem for finite-volume cusped 3-manifolds and basic 3-manifold topology first.",
+ "references": [
+  "arXiv:2510.08384",
+  "C. C. Adams, Thrice-punctured spheres in hyperbolic 3-manifolds, Trans. Amer. Math. Soc. 287 (1985), 645-656 (not opened)",
+  "arXiv:2311.13540",
+  "arXiv:1912.13299"
+ ]
+}

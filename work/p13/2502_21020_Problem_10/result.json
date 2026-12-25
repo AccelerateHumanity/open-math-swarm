@@ -1,0 +1,7 @@
+{"statement":"Problem 10 of arXiv:2502.21020v3: for every Noetherian local domain (D,m) and every analytically independent set {d_0,...,d_n} in D (homogeneous F in D[X] with F(d)=0 has all coefficients in m), the ideal (d_0,...,d_n) has finite projective dimension.",
+"verdict":"claimed_disproof","confidence":0.98,"complete_argument":true,
+"summary":"False. Lemma: if a Noetherian local domain D has a!=0, w not in aD, mw in aD (depth 1), every f.g. torsion-free module of finite projective dimension is free (induct on pd; if the syzygy K in a free G is free, then K cap mG = mK, so G/K is free). Two analytically independent elements x,y never generate a free ideal: all their coordinates lie in m, so I=mI. Example: A=k[[z,y]], S=A[w']/(w'^2-z), D=A+m_A w' (power series in w',y without the monomial w'), I=(z,y), with a=y, w=y w'. z,y are analytically independent by comparing coefficients, so pd I is infinite. Fully formalized with k=Q. Easy for specialists and possibly folklore; the scout's example k[s^4,s^3t,st^3,t^4] also works by the same lemma.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2502_21020_Problem_10_98162438",
+"lean_path":"work/p13/2502_21020_Problem_10/solution.lean","writeup_path":"work/p13/2502_21020_Problem_10/writeup.md",
+"references":["arXiv:2502.21020v3, Section 8, Problem 10"],
+"next_step":"Repeat the GitHub issue search (rate-limited here) and check Zenodo, Palomar and Semantic Scholar (blocked here) for prior answers; present as an easy, possibly folklore, negative answer."}

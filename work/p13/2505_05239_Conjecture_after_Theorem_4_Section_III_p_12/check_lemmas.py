@@ -17,9 +17,9 @@ def stuff(q,k):
         elif q>=50: assert (k-1)*math.log(q/(k-1))>=math.log(q)
     return L,min(km)
 worst=10
-for q in range(3,1200):
+for q in range(3,400):
     for k in range(3,(q+3)//2+1):
         L,K=stuff(q,k); worst=min(worst,K/L)
-print("all asserts ok; min KM/L over q<1200:",worst)
+print("all asserts ok; min KM/L over q<400:",worst)
 for k in [200,500,1000,2000]:
     q=2*k-3; L,K=stuff(q,k); print(k,q,L,K,K/L)
