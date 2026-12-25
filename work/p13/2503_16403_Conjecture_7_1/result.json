@@ -1,0 +1,16 @@
+{
+ "statement": "If the largest antichain of a finite poset P has exactly two elements, then all coefficients of its order polynomial Omega(P;t) are nonnegative (arXiv:2503.16403v3, Conjecture 7.1).",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is false and this was already published by others. Li and Rahmani (GitHub brandonlign/width-two): chains A_1<...<A_22 and B_1<...<B_21 with A_1<B_17 and A_13<B_18 give linear coefficient -2098/3179576907. Correia (Zenodo 25343714): chains a_1<...<a_21 and b_1<...<b_22 with b_1<a_16 and b_15<a_17 give -3005753/608359048206. Mogensen (Zenodo 24663472) reports a 56-element example, which I did not check. I recomputed the first two with my own exact code in two ways (alternating sum over strict chains of ideals; interpolation of the counts of order-preserving maps) and got exactly the published values; degree 1 is the only negative degree. I read part of the Li-Rahmani LaTeX source; the two Zenodo records were seen only as search extracts because the site is blocked. The length assignment 21/22 for Correia's chains is my reading of the extract, confirmed by the matching value. Priority among the three was not determined. No novelty is claimed.",
+ "references": [
+  "Ferroni, Morales, Panova, arXiv:2503.16403v3, Conjecture 7.1",
+  "B. Li, R. A. Rahmani, Signs and roots of order polynomials of width-two posets, https://github.com/brandonlign/width-two (commit caf15a3)",
+  "T. Correia, Order Polynomial Positivity for Width-Two Posets, Shifted Skew Shapes, and Periodic Skew Diagrams, https://zenodo.org/records/25343714 (extract only)",
+  "I. Mogensen, A width-two poset with a negative order-polynomial coefficient, doi:10.5281/zenodo.24663472 (extract only)"
+ ],
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2503_16403_Conjecture_7_1/writeup.md",
+ "next_step": "Mark as settled elsewhere. According to its search extract, Correia's record also claims to settle Conjectures 7.9 and 7.10 of the same paper; check it before anyone works on those."
+}

@@ -82,12 +82,20 @@ Since (n−1)(1+z) − (n−3)z = n−1+2z, the n-dependent parts agree. Expandi
 * The graded Betti numbers are explicit: β_{p,p+2} = (n−1)C(m−n−2,p−n+2) + 2C(m−n−2,p−n+1), and β_{p,p+1} = β_p − β_{p,p+2}. In particular β_{p,p+2} = 0 for p ≤ n−3, which explains the n-independence of β_1,…,β_{n−3} (Conjecture 6.4 of 2512.10812).
 
 ## Computer checks (all in this folder)
-* `check_betti.py`: Betti numbers from the squarefree divisor complexes Δ_s = {F : s − ΣF ∈ S} (Bruns–Herzog), so independent of Steps 1–5. All 20 pairs 6 ≤ m ≤ 9, 4 ≤ n ≤ m−2 agree with the conjecture in characteristics 2, 3 and 32003.
+* `check_betti.py`: Betti numbers from the squarefree divisor complexes Δ_s = {F : s − ΣF ∈ S} (Bruns–Herzog), so independent of Steps 1–5. All 10 pairs 6 ≤ m ≤ 9, 4 ≤ n ≤ m−2 agree with the conjecture in characteristics 2, 3 and 32003.
 * `koszul_check.py`: direct sparse rank of ∂ for 𝒜. It checks the closed form of β_{p,p+2} and the conjecture for all 36 pairs with m ≤ 13, in characteristics 2, 3 and 1000003. All agree.
 * `pencil.py`: E_q(N) for N ≤ 10 (and N ≤ 9 mod 2 and mod 3) equals (0,…,0,N,2), as Step 4 says.
 
 ## Lean
-`draft.lean` contains a faithful statement that compiles with sorry. It uses Mathlib's `Tor` in `ModuleCat Q` and `Module.length`: β_d := length_Q Tor_d^Q(Q/I_S, Q/(x)), I_S := ker(x_i ↦ t^{s_i}). The proof is not formalized. It would need Koszul resolutions, the regular-element reduction and Tor computations, which Mathlib lacks.
+`solution.lean` is a complete formal proof, accepted by the checker (id `own_arXiv_2609_26752_Conjecture_6_1_113909be`; axioms propext, Classical.choice, Quot.sound only). `draft.lean` is the earlier statement-only draft.
+
+*Statement.* S = `AddSubmonoid.closure` of {m,…,2m−1} minus {m+n, m+n+1}. Q is the polynomial ring on the minimal generators of S, defined as the nonzero elements that are not a sum of two nonzero elements (`ncard_minGens` proves there are m−2). I_S = ker(x_s ↦ t^s). β_d is the length over Q of Mathlib's `Tor_d^Q(Q/I_S, Q/(x))`, which equals its K-dimension because the variables act as zero. K is any field in any universe, and binomials with a negative lower index are 0.
+
+*Proof.* It follows Steps 1–5, with these differences:
+* The Koszul complex is built by hand on functions of finite sets. Its exactness over the polynomial ring uses the K-linear homotopy that divides a monomial by its smallest variable.
+* Step 1 (reduction mod t^m) is done directly on Koszul homology.
+* Step 2 is a rank count for the matrix of ∂ and its transpose.
+* Steps 3 and 4 are done together in coordinates. For a p-subset F of A, let Z be the set of elements of {1,…,N} missing from F. The equations say: α(F) = 0 if c, c+1 ∉ F (including c = N); β(F) = 0 if c, c+1 ∉ F with c < N; and α(F) = β(F − (c+1) + c) if c ∉ F, c+1 ∈ F. Applying the last relation twice moves two consecutive missing elements a < b to a+1, b−1 without changing β. So β(F) = 0 when |Z| ≥ 2, and then α(F) = 0 too. The free parameters are α, β for Z = ∅ and β for |Z| = 1, which gives 2·C(k,p−N) + N·C(k,p−N+1).
 
 ## Uncertainty
-The proof is elementary and I checked each step by hand and by computer. The standard facts it uses are: reduction modulo a regular variable, Tor = Koszul homology for standard graded algebras, and Betti numbers via the Hilbert series.
+The proof is checked in Lean, so what is left to compare is the formal statement with the paper. The informal proof above was also checked by hand and by computer. The standard facts it uses are: reduction modulo a regular variable, Tor = Koszul homology for standard graded algebras, and Betti numbers via the Hilbert series.

@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 2.41 of arXiv:2502.21184v5: for every finite poset S with injective order-reversing v: S -> {1<...<m} such that v(s)<v(t)<v(r), s>r imply t>r, and every partition lambda with repeating elements, the poset D_S(lambda) of S-dominant rearrangements of lambda (padded by zeros, zero outside v(S), d_{v(s)}>=d_{v(t)} for s>t) with the induced strong Bruhat order is shellable (non-pure sense of Bjorner-Wachs, since the poset may be non-graded).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False. Take S={s1..s5}, v(s_i)=i, only relations s2>s3>s4, lambda=(3,3,2,1,1). D_S(lambda) is the double coset poset (S1xS3xS1)\\S5/(S2xS1xS2) with 8 elements 0=33211, A=33112, C=32113, G=23113, B=23311, D=13321, E=13312, 1=13213 and covers 0<A, 0<B, A<C, A<E, C<G, B<D, B<G, D<E, G<1, E<1. Its maximal chains are 0ACG1, 0BDE1, 0AE1, 0BG1. Each of the two 5-element chains shares at most 3 elements with every other maximal chain, so in a shelling neither could come after another facet (a common face with 4 elements would be needed); both would have to be first, a contradiction. Without 0,1 the complex is two disjoint triangles joined by two edges, so it is not even sequentially Cohen-Macaulay. The same happens for (S2xS1xS2)\\S5/(S1xS3xS1), lambda=(3,2,2,2,1). By exhaustive computation #S<=4 has no counterexample and these two are the only ones for #S=5 with v surjective. Conjecture 2.42 (Moebius values in {-1,0,1}) is not refuted: here mu(0,1)=-1. The paper does not define shellable for non-graded posets; the weakest usual notion is used, so EL-, CL- and pure shellability fail too. Zenodo, Palomar registry and Semantic Scholar could not be opened for the prior-art check.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2502_21184_Conjecture_2_41_cf26bbff",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p13/2502_21184_Conjecture_2_41/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2502_21184_Conjecture_2_41/writeup.md",
+ "references": [
+  "arXiv:2502.21184v5 (Khoroshkin, Makedonskyi), Definitions 2.1, 2.3, Example 2.40, Conjectures 2.41, 2.42",
+  "A. Bjorner, M. Wachs, Shellable nonpure complexes and posets I, Trans. AMS 348 (1996)"
+ ],
+ "next_step": "Conjecture 2.42 needs an argument that does not go through shellability; one could also classify the pairs (S, lambda) for which D_S(lambda) is shellable."
+}

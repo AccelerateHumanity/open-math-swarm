@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2502_21184_Conjecture_2_41_cf26bbff",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2502.21184, Conjecture 2.41"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2502_21184_Conjecture_2_41_cf26bbff (10s)\nwarning: Swarm/Cown_arXiv_2502_21184_Conjecture_2_41_cf26bbff.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2502_21184_Conjecture_2_41_cf26bbff:irArts\nwarning: Swarm/Cown_arXiv_2502_21184_Conjecture_2_41_cf26bbff.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (S : Type) [Finite S] [inst : PartialOrder S] (m : Nat) (v : S → Fin m),\\n  Swarm.IsArborescent v → ∀ (n : Nat) (lam : n.Partition), Not lam.parts.Nodup → Swarm.Shellable Swarm.DS.le\",\"Swarm.IsArborescent : {S : Type} → [PartialOrder S] → {m : Nat} → (S → Fin m) → Prop := (no value)\",\"Swarm.Shellable : {P : Type} → (P → P → Prop) → Prop := fun {P} r =>\\n  Exists fun L =>\\n    And L.Nodup\\n      (And (∀ (F : Finset P), Iff (List.instMembership.mem L F) (IsMaxChain r (Finset.instSetLike.coe F)))\\n        (∀ (j : Fin L.length),\\n          instLTNat.lt 0 j.val →\\n            ∀ (G : Finset P),\\n              Maximal\\n                  (fun G =>\\n                    And (Finset.instPartialOrder.le G (L.get j))\\n                      (Exists fun i => And (instLTFin.lt i j) (Finset.instPartialOrder.le G (L.get i))))\\n                  G →\\n                Eq (instHAdd.hAdd G.card 1) (L.get j).card))\",\"Swarm.DS : {S : Type} → [PartialOrder S] → {m n : Nat} → (S → Fin m) → n.Partition → Type := fun {S} [PartialOrder S] {m n} v lam => Subtype fun d => And (Swarm.IsRearrangement lam d) (Swarm.IsDominant v d)\",\"Swarm.IsRearrangement : {m n : Nat} → n.Partition → (Fin m → Nat) → Prop := fun {m n} lam d => Eq (Multiset.filter (fun x => Ne x 0) (Multiset.map d Finset.univ.val)) lam.parts\",\"Swarm.IsDominant : {S : Type} → [PartialOrder S] → {m : Nat} → (S → Fin m) → (Fin m → Nat) → Prop := fun {S} [inst : PartialOrder S] {m} v d =>\\n  And (∀ (l : Fin m), Not (Set.instMembership.mem (Set.range v) l) → Eq (d l) 0)\\n    (∀ (s t : S), inst.lt t s → instLENat.le (d (v t)) (d (v s)))\",\"Swarm.DS.le : {S : Type} →\\n  [inst : PartialOrder S] → {m n : Nat} → {v : S → Fin m} → {lam : n.Partition} → Swarm.DS v lam → Swarm.DS v lam → Prop := fun {S} [PartialOrder S] {m n} {v} {lam} a b => Swarm.BruhatLE a.val b.val\",\"Swarm.BruhatLE : {m : Nat} → (Fin m → Nat) → (Fin m → Nat) → Prop := fun {m} a b => Relation.ReflTransGen Swarm.BruhatStep a b\",\"Swarm.BruhatStep : {m : Nat} → (Fin m → Nat) → (Fin m → Nat) → Prop := fun {m} a b =>\\n  Exists fun i =>\\n    Exists fun j =>\\n      And (instLTFin.lt i j)\\n        (And (instLTNat.lt (a j) (a i)) (Eq b (Function.comp a (EquivLike.toFunLike.coe (Equiv.swap i j)))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (S : Type) [Finite S] [inst : PartialOrder S] (m : Nat) (v : S → Fin m),\n  Swarm.IsArborescent v → ∀ (n : Nat) (lam : n.Partition), Not lam.parts.Nodup → Swarm.Shellable Swarm.DS.le",
+   "Swarm.IsArborescent : {S : Type} → [PartialOrder S] → {m : Nat} → (S → Fin m) → Prop := (no value)",
+   "Swarm.Shellable : {P : Type} → (P → P → Prop) → Prop := fun {P} r =>\n  Exists fun L =>\n    And L.Nodup\n      (And (∀ (F : Finset P), Iff (List.instMembership.mem L F) (IsMaxChain r (Finset.instSetLike.coe F)))\n        (∀ (j : Fin L.length),\n          instLTNat.lt 0 j.val →\n            ∀ (G : Finset P),\n              Maximal\n                  (fun G =>\n                    And (Finset.instPartialOrder.le G (L.get j))\n                      (Exists fun i => And (instLTFin.lt i j) (Finset.instPartialOrder.le G (L.get i))))\n                  G →\n                Eq (instHAdd.hAdd G.card 1) (L.get j).card))",
+   "Swarm.DS : {S : Type} → [PartialOrder S] → {m n : Nat} → (S → Fin m) → n.Partition → Type := fun {S} [PartialOrder S] {m n} v lam => Subtype fun d => And (Swarm.IsRearrangement lam d) (Swarm.IsDominant v d)",
+   "Swarm.IsRearrangement : {m n : Nat} → n.Partition → (Fin m → Nat) → Prop := fun {m n} lam d => Eq (Multiset.filter (fun x => Ne x 0) (Multiset.map d Finset.univ.val)) lam.parts",
+   "Swarm.IsDominant : {S : Type} → [PartialOrder S] → {m : Nat} → (S → Fin m) → (Fin m → Nat) → Prop := fun {S} [inst : PartialOrder S] {m} v d =>\n  And (∀ (l : Fin m), Not (Set.instMembership.mem (Set.range v) l) → Eq (d l) 0)\n    (∀ (s t : S), inst.lt t s → instLENat.le (d (v t)) (d (v s)))",
+   "Swarm.DS.le : {S : Type} →\n  [inst : PartialOrder S] → {m n : Nat} → {v : S → Fin m} → {lam : n.Partition} → Swarm.DS v lam → Swarm.DS v lam → Prop := fun {S} [PartialOrder S] {m n} {v} {lam} a b => Swarm.BruhatLE a.val b.val",
+   "Swarm.BruhatLE : {m : Nat} → (Fin m → Nat) → (Fin m → Nat) → Prop := fun {m} a b => Relation.ReflTransGen Swarm.BruhatStep a b",
+   "Swarm.BruhatStep : {m : Nat} → (Fin m → Nat) → (Fin m → Nat) → Prop := fun {m} a b =>\n  Exists fun i =>\n    Exists fun j =>\n      And (instLTFin.lt i j)\n        (And (instLTNat.lt (a j) (a i)) (Eq b (Function.comp a (EquivLike.toFunLike.coe (Equiv.swap i j)))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 6.1 of arXiv:2609.26752: let 4 <= n < m-1, S = Gamma_m(n,n+1) = <{m,...,2m-1} \\ {m+n,m+n+1}>, K any field, Q the polynomial ring on the m-2 minimal generators of S, I_S the kernel of x_s -> t^s. Then beta_0(Q/I_S) = 1 and for d >= 1, beta_d = d*C(m-2,d+1) - 2*C(m-3,d-1) + (n-1)*C(m-n,d-n+2) - (n-3)*C(m-n-1,d-n+1) (binomials with negative lower index are 0).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Proved for every field and formalized completely in Lean 4 with Mathlib; the checker printed PASS (standard axioms only). In the Lean statement beta_d is the length over Q of Mathlib's Tor_d^Q(Q/I_S, Q/(x)), Q is the polynomial ring on the minimal generators of S (a separate lemma proves there are m-2), and K ranges over fields in any universe. Proof: (1) an explicit Koszul complex, exact by a K-linear homotopy dividing a monomial by its smallest variable, identifies Tor with Koszul homology. (2) t^m is a nonzerodivisor on K[S], so this is the Koszul homology of the Apery quotient K[S]/(t^m), of Hilbert function (1,m-3,2). (3) Rank counting with the transposed matrix gives beta_{d+1} + C(e,d+2) + 2C(e,d) = e*C(e,d+1) + c_d + c_{d+1}, with e = m-3 and c_p = beta_{p,p+2} the dimension of the space of pairs (alpha,beta) solving the pencil equations. (4) In coordinates, with N = n-1 and k = m-n-2, a solution vanishes on every set missing at least two of the elements 1..N, and the free parameters give c_p = 2C(k,p-N) + N*C(k,p-N+1) in every characteristic. (5) A binomial identity gives the stated formula. No gap was found in the colleague's written argument; the Lean proof replaces its pencil lemma and exterior-algebra splitting by the coordinate version in (4).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2609_26752_Conjecture_6_1_113909be",
+ "lean_path": "/home/user/open-math-swarm/work/p13/2609_26752_Conjecture_6_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p13/2609_26752_Conjecture_6_1/writeup.md",
+ "next_step": "Independent word-by-word comparison of the Lean Statement with page 26 and Definition 2.2 of the paper. The prior-art search was the colleague's and was not repeated here; Zenodo, Palomar and Semantic Scholar were not reachable.",
+ "references": [
+  "arXiv:2609.26752 (Conjecture 6.1, p. 26; Definition 2.2; Section 2.1)",
+  "arXiv:2512.10812 (Conjecture 6.4, as cited in 2609.26752; not opened in this session)"
+ ]
+}
