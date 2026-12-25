@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2512.08681",
+   "label": "Question 9.6",
+   "title": "Resolvable Triple Arrays",
+   "url": "https://arxiv.org/abs/2512.08681",
+   "statement": "Can the transpose of a quad array also be a quad array? Definitions: an (r x c, v)-triple array is an r x c array on v symbols, no symbol repeated in a row or column, each symbol occurring e = rc/v times, any row and column sharing e symbols, any two rows sharing lambda_rr = c(e-1)/(r-1) symbols, any two columns sharing lambda_cc = r(e-1)/(c-1) symbols. It is a quad array if moreover any two distinct rows and a column share a constant number lambda_rrc of common symbols; double counting gives lambda_rrc = e(e-1)/(r-1). Arithmetic form suggested by the authors: show there are no integers r, c > e >= 2 with e | rc, (r-1) | c(e-1), (c-1) | r(e-1), (r-1) | e(e-1) and (c-1) | e(e-1).",
+   "known": "The authors checked by exhaustive generation that no parameter set is admissible in both orientations for e <= 10^5. Lemma 5.5 proves the analogue for resolvable triple arrays. I re-checked e < 3000 with my own script: no solution.",
+   "why": "I believe I have a complete short proof of the arithmetic form (needs independent checking). Put A=r-1, C=c-1, g=gcd(c,e), h=gcd(r,e). From A | c(e-1) and A | e(e-1): A | (e-1)g, say kA=(e-1)g with k>=1. Since A>=e, k<g. Modulo h: A = -1 and e = 0, so k = g (mod h); with 1<=k<g this gives g-k>=h, so g>h. By symmetry h>g, a contradiction. So the answer is no for all nontrivial parameters (e<r and e<c; e=r or e=c are the degenerate cases). First step: check this and formalise it.",
+   "status_check": "Our copy of the public trackers has no entry for 2512.08681. WebSearch on quad arrays / triple arrays / transpose / follow-ups found only the paper itself (published in Electronic J. Combin. 33(2) P2.35, 2026; I read arXiv v2, not the journal version, which should be compared) and 2609.23584 on near triple arrays (title seen only). GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 9.5,
+   "interest": 3.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2509.19162",
+   "label": "Conjecture 13 (1), (2), (3), (6)",
+   "title": "CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs (Brief version)",
+   "url": "https://arxiv.org/abs/2509.19162",
+   "statement": "Let n>=2 and consider binary words of length n with floor(n/2) zeros and ceil(n/2) ones, starting from the sorted word 0...01...1. A reversal reverses a contiguous factor; a transposon move exchanges two adjacent contiguous nonempty factors (w = x u v y -> x v u y). Conjecture: for both generating sets the number a(n,k) of words at distance k from the sorted word is the same, namely binom(m,k)^2 for n=2m and binom(m,k)*binom(m+1,k) for n=2m+1, 0<=k<=m; hence the largest distance ('God's number') is floor(n/2); there is a single farthest word for n even and (n+1)/2 of them for n odd. (Parts (4)-(9) concern mode, mean, skewness, kurtosis and the Gaussian limit of this distribution and follow from the formula or are approximate.)",
+   "known": "Stated as a guess from computed data. My own breadth-first search confirms the formula for both generating sets for all n from 2 to 10.",
+   "why": "Likely easy: the distance should be the number of factors '10' in the word. Border the word by 0 on the left and 1 on the right; a reversal alters only two adjacencies and a transposon move three, and the number of letter changes in the bordered word is always odd, so the number of '10' factors changes by at most 1; one suitable move always removes one. Words with k factors '10' are counted by compositions, giving binom(m,k)*binom(n-m,k). Could be classical in the literature on sorting binary strings (Christie-Irving), so novelty is the main risk.",
+   "status_check": "Trackers list this paper for other statements: Left to Solve PR 70278 (I read the start of the file: permutations of 61 points and a transposition, i.e. a diameter-bound conjecture, not this one), a disproof of Conjecture 9 in kolinhuang0427/open-math-results, and VibeMathed on the directed L/X diameter. A grep of the target folder of the second for 'Conjecture 13' found nothing. WebSearch for the count and the coset conjecture found no proof; the search extract says Christie and Irving (SIAM J. Discrete Math. 2001) already prove diameter floor(n/2) for reversals and transpositions of binary strings, so part (2) at least may be known. GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2512.22805",
+   "label": "Problem 5.5",
+   "title": "Proper conflict-free choosability of planar graphs",
+   "url": "https://arxiv.org/abs/2512.22805",
+   "statement": "Is every finite simple graph G proper conflict-free (2*degree+1)-choosable? That is: if every vertex v has a list L(v) of at least 2d(v)+1 colours, is there a proper colouring phi with phi(v) in L(v) for all v such that for every non-isolated vertex v some colour appears exactly once on the open neighbourhood N(v)?",
+   "known": "Cranston and Liu: a greedy algorithm gives a proper conflict-free (2Delta+1)-colouring. d-degenerate graphs are (degree+d+1)-choosable (Kashima, Skrekovski, Xu). The paper asks the list/degree version as a question.",
+   "why": "A direct greedy argument appears to settle it. Colour vertices in any order, keeping for every vertex u with a coloured neighbour one colour c*(u) that appears exactly once among the coloured neighbours of u. When colouring v avoid, for each neighbour u, the colour of u (if coloured) and c*(u) (if defined): at most 2d(v) colours. Then the colouring stays proper, each c*(u) stays unique, and if u had no coloured neighbour before, the new colour becomes c*(u). Very easy, therefore of low interest; good for a quick Lean proof.",
+   "status_check": "The trackers have no entry for 2512.22805. WebSearch on (2 degree+1)-choosability found no statement that it is settled; I searched the text of 2601.15611, 2509.12560, 2508.20521 and 2610.41668 for it by pattern and found nothing (not read in full). GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 9.5,
+   "interest": 1.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2506.23355",
+   "label": "Question 6.6",
+   "title": "Ordered set partition posets",
+   "url": "https://arxiv.org/abs/2506.23355",
+   "statement": "Let d>=1 and n = 1 (mod d). Let P(n,d) be the poset of ordered set partitions (B_1,...,B_l) of {1,...,n} all of whose block sizes are congruent to 1 modulo d, ordered by refinement (w <= w' if w' is obtained by merging runs of consecutive blocks of w), with a unique minimal element adjoined below everything; the maximum is the one-block partition. Is P(n,d) shellable?",
+   "known": "The poset is graded; its Moebius function is given by k-Catalan numbers. The natural lexicographic order is not a recursive atom ordering (fails for n=7, d=2). For d=1 the poset is the face lattice of the permutohedron, which is CL-shellable. My computation for d=2, n=7 (5040, 4200 and 546 elements by level): the proper part is connected, H_1 over F_2 is 0 and H_2 has dimension 17345, consistent with shellability.",
+   "why": "Attack: look for a different atom order (e.g. a linear extension of weak order combined with a non-lexicographic choice inside merged blocks), found by computer for (n,d)=(5,2),(7,2),(7,3), or use CC/EC-shellability on the dual; the intervals above an atom are the easy k-Catalan posets of compositions. For a negative answer test homology for n=9, d=2 and of the intervals. The known shellability of the unordered 1 mod d partition poset is a guide.",
+   "status_check": "The trackers have no entry for 2506.23355; no mention either in local clones of kolinhuang0427/open-math-results and the-omega-institute/trureturing. WebSearch for the title, shellability and recursive atom ordering found no answer; I read v3 of the paper, where the question is still posed. GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2509.01428",
+   "label": "Section 4 conjecture",
+   "title": "Large induced subgraphs with prescribed degree parity",
+   "url": "https://arxiv.org/abs/2509.01428",
+   "statement": "For a finite graph G and a labelling l: V(G) -> {0,1}, let h_l(G) be the maximum size of a vertex set W such that every v in W has degree in G[W] congruent to l(v) modulo 2. Let f_o(G)=h_l(G) for the constant labelling l=1 and f_oe(G)=min over all l of h_l(G). Conjecture: f_oe(G) >= f_o(G)/2 for every graph G.",
+   "known": "Proved for trees and complete multipartite graphs. Best general bound seen: f_oe(G) > 2n/21 for graphs without isolated vertices (2607.16424). My own search found no counterexample among all graphs on at most 6 vertices and a random quarter of those on 7; equality is frequent.",
+   "why": "First run all graphs on 8-10 vertices and structured graphs (joins, Paley graphs, cographs, bipartite graphs where f_o is large): tightness is so common that a counterexample is plausible. For a proof work inside an optimal odd induced subgraph H: the system (I+A)x = l+1 over F_2 for splitting V(H) into two parts of prescribed parity is solvable up to its kernel, and one part then has at least half the vertices; the unsolvable case is the point to attack.",
+   "status_check": "No tracker entry for 2509.01428. WebSearch found later papers 2607.16424, 2608.02339, 2604.19727; 2607.16424 (July 2026, I searched its text) still calls the inequality a conjecture whose proof would be useful, and in 2608.02339 a pattern search found no claim to settle it. GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2509.19162",
+   "label": "Conjecture 8, undirected cases",
+   "title": "CayleyPy Growth: Efficient growth computations and hundreds of new conjectures on Cayley graphs (Brief version)",
+   "url": "https://arxiv.org/abs/2509.19162",
+   "statement": "Let U(n,Z/mZ) be the group of n x n upper unitriangular matrices over Z/mZ. For every n>=2 there is m_0(n) such that for all m>=m_0(n) the diameter of the Cayley graph of U(n,Z/mZ) equals (n-1)*floor(m/2), both for the generators I +- E_{i,i+1} (1<=i<n) and for the generators I +- E_{i,j} (1<=i<j<=n).",
+   "known": "Lower bound: abelianisation. Authors' data for the simple-root generators: n=3 for 8<=m<=50 and n=4 for 12<=m<=31. My computation for all positive roots: n=3 agrees for all m tested from 4 to 20; n=4 agrees for m=12, 15, 20 but not for m=7, 8, 9 (diameters 10, 13, 13).",
+   "why": "Only the upper bound is needed. Start with n=3 for all m, then all positive roots for n=4. Write the target with |a_i|<=m/2 simple steps; if all |a_i| are large, the higher entries are corrected at no cost by reordering the simple steps; if some a_i is small, it leaves about m/2 spare moves. General n by induction on the last column, with 'm sufficiently large' to absorb bounded losses; the delicate case is all a_i extremal, where no move is spare. The oriented positive-root formula (n-1)m-2 in the same conjecture is false for the trivial case n=2 (diameter m-1), but agreed with my data for n=3 (m=3..9,12,15,20), n=4 (m=3..9,12,15,20) and n=5 (m=5).",
+   "status_check": "Trackers list this paper for other statements only as far as I could see (Conjecture 9 disproved in kolinhuang0427/open-math-results; PR 70278 at Left to Solve concerns permutations; VibeMathed on the L/X diameter). WebSearch for the exact diameter formula found only the conjecture. GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 3.5,
+   "interest": 4.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2508.07293",
+   "label": "Conjecture 2.1 (originally 2507.10826, Conjecture 4.4)",
+   "title": "IP Models for Minimum Zero Forcing Sets, Forts, and Related Graph Parameters",
+   "url": "https://arxiv.org/abs/2508.07293",
+   "statement": "Zero forcing on a graph: a set of vertices is filled; in each time step every filled vertex with exactly one unfilled neighbour forces that neighbour to become filled, all forces happening simultaneously. A zero forcing set eventually fills the graph; pt(G) and PT(G) are the minimum and maximum number of time steps over all zero forcing sets of minimum size. Conjecture: for the hypercube Q_d with d>=2, pt(Q_d)=1 and PT(Q_d)=2^(d-2), and every integer between pt and PT is realised by some minimum zero forcing set.",
+   "known": "Checked with integer programming for 2<=d<=5. The minimum size of a zero forcing set of Q_d is 2^(d-1).",
+   "why": "The value pt=1 is immediate from a subcube Q_{d-1}. Try to refute PT(Q_6)=16 by local search over zero forcing sets of size 32 (only four dimensions were checked), and extract a doubling construction for the lower bound; the upper bound 2^(d-2) needs an argument that on average at least two forces happen in each step.",
+   "status_check": "No tracker entry for 2508.07293. WebSearch found no proof or counterexample, only the two source papers (2507.10826 seen as an extract only). The other two conjectures quoted in this paper are gone: forts of trees (2605.07298, extract) and Z*(G)<=M(G) (2612.08785, extract). GitHub issue/PR search gave no answer (rate limited throughout, retried for about 9 minutes); Zenodo, Palomar and the citation lookup are blocked on this machine, so those were not searched. The GitHub check must be repeated before announcing anything.",
+   "tractability": 3.5,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "Read all 24 abstracts of the batch; opened 17 papers (searched for their conjectures and read the relevant passages, none read cover to cover), plus pattern searches in 6 later papers. Dropped as already settled: 2507.14473 Conj. 1 (Lean disproof in Left to Solve PR 57012), 2512.15486 Conj. 1 (2610.27133, seen as an extract), 2509.19162 Conj. 9, 2511.14526 Conj. 1.2 (2606.19573, extract), 2508.07293 Conj. 2.3 and 2.5. GitHub issue search was rate limited throughout, so prior-art checks there are incomplete."
+}

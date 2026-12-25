@@ -71,7 +71,7 @@ random integer points.
 
 The form, its nonnegativity and the fact that it is not SOS are Choi's; the paper itself cites this form. What is
 added is the observation that its tensor is an M-tensor. We found no earlier published disproof, but Zenodo, the Palomar
-registry and citation indexes could not be searched, and the journal version (doi:10.1007/s42967-026-00586-7) was not
+registry and citation indexes could not be searched, most GitHub issue queries were refused by a rate limit, and the journal version (doi:10.1007/s42967-026-00586-7) was not
 read; its text may differ from the arXiv version. Choi's paper and Calderon's were not opened; the proofs above do not depend on them.
 
 ## References

@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2502.00777",
+   "label": "Conjecture 1.3",
+   "title": "A note on involution prefixes in Coxeter groups",
+   "url": "https://arxiv.org/abs/2502.00777",
+   "statement": "Paper's wording: 'Suppose Conjecture 1.2 holds, and let W be a finite Coxeter group. For each w in W, the involution length of w is at most the rank of W.' Definitions: (W,R) Coxeter system with length l; u is a prefix of w if w=uv with l(w)=l(u)+l(v). Conjecture 1.2 (Ancestor Conjecture): for every finite Coxeter group W and every w != 1 the set of involutions that are prefixes of w has a unique element a(w) of maximal length. The ancestor decomposition is w=a_1...a_k with a_i=a(a_i...a_k), and k is the involution length of w (0 for w=1).",
+   "known": "The paper proves it for Coxeter elements and says that Magma verified 1.2 and 1.3 for all irreducible W of order below 100,000, naming F4 and E6. My computation contradicts that claim for 1.3. Conjecture 1.2 itself now has a Lean proof (see status), so the hypothesis of 1.3 holds.",
+   "why": "FALSE by a small explicit example, apparently. In F4 with diagram 0-1=2-3 (m(1,2)=4) take w=s0 s2 s1 s3 s2 s1 s0, length 7. Its ancestor decomposition is (s0 s2)(s1 s3)(s2)(s1)(s0), so its involution length is 5 > 4. The word is fully commutative, so prefixes are order ideals of its heap and this can be checked by hand. Two separate programs of mine (C++ on orbit vectors, Python with matrices and brute force over all prefixes) agree: F4 has 50 elements of involution length 5. The C++ program alone gives maximum 8 for E6 and 9 for E7; for A_n (n<=10), B_n (n<=8), D_n (n<=8) the bound held. First step: write out the hand proof and formalise it, using a faithful F4 matrix or permutation model. Because this contradicts the paper's stated Magma check, re-read the definitions once more before announcing. Natural follow-up: prove the bound for types A, B, D, or find the true maximum for F4 and E_n.",
+   "status_check": "prior.py found pull request 164394 of lefttosolve2/open-math-agents. I fetched it: the file proofs/arxiv-2502.00777.lean (also in main) proves only Conjecture 1.2, uniqueness of the maximal involution prefix in finite Coxeter groups; there is no 'sorry' in it, but I did not compile it. Conjecture 1.3 is not mentioned there. arXiv:2606.21104 proves the ancestor property for fully commutative elements and arXiv:2504.15994 restates 1.2; a search of their texts for 'ancestor' showed nothing on 1.3. Web searches for a counterexample in F4/E6 found none. GitHub issue search was rate limited; Zenodo, Palomar and citation lookups blocked.",
+   "tractability": 9.7,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2511.04411",
+   "label": "Section 7, open issue 5 (Optimal Clique Number Bound)",
+   "title": "The Difference Subgroup Graph of a Finite Group",
+   "url": "https://arxiv.org/abs/2511.04411",
+   "statement": "For a finite group G let D(G) be the graph whose vertices are the non-trivial proper subgroups of G, with distinct H, K adjacent iff <H,K> = G and HK != G (HK the set product). Let omega be the clique number. Claim: omega(D(G)) <= 15 implies that G is solvable.",
+   "known": "The paper proves that omega(D(G)) <= 7 implies G solvable (Remark 6.1) and omega(D(G)) <= 4 implies G supersolvable.",
+   "why": "Appears TRUE, with a short proof, and sharp. D(G/N) is an induced subgraph of D(G). A nonsolvable G has a maximal subgroup M with G/core(M) nonsolvable (the intersection of the cores is the nilpotent Frattini subgroup), so G may be taken primitive and nonsolvable. The conjugates of a non-normal maximal subgroup form a clique of size equal to its index, so only groups with all such indices at most 15 remain. Going through the primitive nonsolvable groups of degree 5 to 15 (from memory of the list, to be rechecked) leaves A5, S5, L2(7), A6, S6. My clique search gives omega 21 for A5, 16 for S5 (so 15 is best possible) and 22 for L2(7); for A6 and S6 an order count makes the 10 conjugates of index 10 and 15 of index 15 a clique of size 25. Remaining work: recheck the list of primitive groups and the three clique computations. The Lean part is heavier, because it needs the classification of primitive groups of degree at most 15 or a way round it.",
+   "status_check": "Searched Dec 2026: cloud/prior.py (local trackers: nothing for 2511.04411; its GitHub issue search was rate limited, Zenodo, Palomar and citation lookups blocked), file list of lefttosolve2/open-math-agents main branch (no file for this paper), two web searches on title, authors and content: only the paper itself. Nothing settles the statement.",
+   "tractability": 9.3,
+   "interest": 3,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2507.13203",
+   "label": "Question 5.2",
+   "title": "On finite extensions of lamplighter groups",
+   "url": "https://arxiv.org/abs/2507.13203",
+   "statement": "For a group H and I subset H with I=I^{-1}, 1 not in I, let G(H,I)=< a,H,z | a^2=z^2=[a,z]=[h,z]=1 (h in H), [a,hah^{-1}]=z if h in I and 1 if h not in I >. If H is residually finite and I is a union of cosets of a finite-index normal subgroup K, with image J in H/K, then G(H/K,J) is a finite quotient of G(H,I) in which z is non-trivial. Question 5.2: 'Is G(H/K,J) the smallest quotient witnessing z != 1?'",
+   "known": "Proposition 5.1 of the paper: G(H,I) is residually finite iff H is and I is a union of cosets of a finite-index subgroup.",
+   "why": "The answer appears to be NO even when K is as large as possible. Take H=Z, I={n : n = 1 or 5 mod 6}, K=6Z (the exact period), J={1,5}. In G(Z/6,J), of order 768, write a_i=t^i a t^{-i}. The elements u=a_0a_2a_4 and v=a_1a_3a_5 are commuting involutions swapped by t and central in the subgroup generated by the a_i, and N={1,u,v,uv} is normal and does not contain z. So z survives in a quotient of order 192. I checked this with a small program (associativity sampled, normality of N checked in full). First step: write it up and formalise with 'decide' or an explicit model. The question is a passing remark, so its interest is low; the better follow-up is to determine the smallest quotient through the radical of the circulant form of J over F_2.",
+   "status_check": "prior.py: no tracker hit for 2507.13203 (GitHub searches rate limited; Zenodo, Palomar and citations blocked). No file for the paper in lefttosolve2/open-math-agents main. Two web searches on the paper and its co-word-problem conjecture found only the paper and background; I made no separate web search for Question 5.2.",
+   "tractability": 9.5,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2511.04411",
+   "label": "Section 7, open issue 1 (Connectivity of D*(G))",
+   "title": "The Difference Subgroup Graph of a Finite Group",
+   "url": "https://arxiv.org/abs/2511.04411",
+   "statement": "For a finite group G let D(G) be the graph whose vertices are the non-trivial proper subgroups of G, with distinct H, K adjacent iff <H,K> = G and HK != G (HK the set product). Let D*(G) be D(G) with its isolated vertices removed. Claim: if G is a finite non-nilpotent group, then D*(G) is connected.",
+   "known": "D(G) is connected iff G is simple (Theorem 2.1 of the paper; it overlooks cyclic groups of order p^2). Non-nilpotency is needed: SmallGroup(32,49) has disconnected D*. I tested 49 randomly generated non-nilpotent groups of order at most 200 (subgroups of S6 to S9): all connected.",
+   "why": "A non-normal maximal subgroup M and its conjugates form a clique, and any H not inside a conjugate M' satisfies <H,M'>=G, so H is adjacent to M' unless HM'=G. It remains to join an arbitrary edge H-K to this clique, and the cliques of different maximal classes to each other; a minimal counterexample with quotients looks natural. In parallel, search SmallGroups with GAP, above all direct and subdirect products of a 2-group with disconnected D* and a small non-nilpotent group (GAP is not on this machine).",
+   "status_check": "Searched Dec 2026: cloud/prior.py (local trackers: nothing for 2511.04411; its GitHub issue search was rate limited, Zenodo, Palomar and citation lookups blocked), file list of lefttosolve2/open-math-agents main branch (no file for this paper), two web searches on title, authors and content: only the paper itself. Nothing settles the statement.",
+   "tractability": 5,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2511.04411",
+   "label": "Section 7, open issue 2 (Girth in Nilpotent Groups)",
+   "title": "The Difference Subgroup Graph of a Finite Group",
+   "url": "https://arxiv.org/abs/2511.04411",
+   "statement": "For a finite group G let D(G) be the graph whose vertices are the non-trivial proper subgroups of G, with distinct H, K adjacent iff <H,K> = G and HK != G (HK the set product). Claim: if G is a p-group, where p is an odd prime, and D(G) has at least one edge, then D(G) has girth 3 (contains a triangle).",
+   "known": "The paper proves girth 3 for non-nilpotent G (Theorem 2.2). I tested 11 non-abelian 3-groups of order 27, 81 and 243 with at least one edge: all have triangles.",
+   "why": "D(G/N) is induced in D(G), so in a minimal counterexample every proper quotient has an edgeless graph, and for an edge H-K and any minimal normal N one gets HKN=G and N meets HK trivially. That is a strong restriction on G. Look for a third 'diagonal' subgroup, as <xy> does for <x>,<y> in the extraspecial group of order 27. A GAP run over 3-groups of order up to 3^6 or 3^7 and 5-groups up to 5^5 could expose a counterexample first.",
+   "status_check": "Searched Dec 2026: cloud/prior.py (local trackers: nothing for 2511.04411; its GitHub issue search was rate limited, Zenodo, Palomar and citation lookups blocked), file list of lefttosolve2/open-math-agents main branch (no file for this paper), two web searches on title, authors and content: only the paper itself. Nothing settles the statement.",
+   "tractability": 4.5,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2507.13203",
+   "label": "Conjecture 5.4",
+   "title": "On finite extensions of lamplighter groups",
+   "url": "https://arxiv.org/abs/2507.13203",
+   "statement": "Let I be a symmetric subset of Z not containing 0 and G_I=< a,t,z | a^2=z^2=[a,z]=[t,z]=1, [a,t^n a t^{-n}]=z if n in I and 1 if n not in I >. Conjecture 5.4: the co-word problem coWP(G_I) (the set of words over a, t, t^{-1}, z that do not represent 1) is a context-free language if and only if I is periodic (I+p=I for some p>0).",
+   "known": "Proposition 5.3: if I is periodic then coWP(G_I) is context-free (G_I even embeds in Thompson's group V); if coWP(G_I) is context-free then I is eventually periodic. The gap is the eventually periodic, non-periodic sets, for example I={1,-1}.",
+   "why": "Start with I={1,-1}. Either intersect coWP with a bounded language t^+ a t^- a ... and use Ginsburg's criterion that bounded context-free languages correspond to finite unions of stratified linear sets, or look for a pushdown automaton or an embedding in V, which would refute the conjecture. The simplest four-block commutator family gives no contradiction for finite I, so longer words are needed.",
+   "status_check": "prior.py: no tracker hit (GitHub searches rate limited; Zenodo, Palomar and citations blocked). No file for the paper in lefttosolve2/open-math-agents main. Two web searches (coWP, lamplighter, eventually periodic, Thompson's V) found only the paper and general work on co-context-free groups. arXiv 2601.13058 and 2608.01168 appeared as extracts only and were not opened; check them.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "24 abstracts read. 18 papers fetched from the batch and searched for conjectures and questions; only the relevant sections were read, none in full. 4 related papers (2606.21104, 2504.15994, 2611.05068, 2612.08994) searched the same way. Dropped as already settled: Conjecture 1.2 of 2502.00777 and Conjecture 4.8 of 2504.18108 (Lean files in lefttosolve2/open-math-agents, no 'sorry', not compiled by me), and Conjecture 1 of 2510.18073 (claimed proved in arXiv 2611.05068). Also dropped: the odd-order Conjecture C of 2505.21222, reported settled by arXiv 2609.28403 (extract only). Not available: Zenodo, Palomar, citation lookup, and most GitHub issue searches (rate limit)."
+}
