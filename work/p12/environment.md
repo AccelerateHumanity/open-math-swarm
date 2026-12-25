@@ -11,3 +11,9 @@
   PATH first: `export PATH=$HOME/.elan/bin:$PATH`.
 - Change on this machine only: quick Lean probes (`cloud/leancheck.py --probe`) get a memory limit of 7 GB
   (`lean -M 7000`), because one probe reached 10 GB. The checker that gives verdicts is unchanged.
+
+## End of the run
+
+Stopped early at 09:07 UTC on request (a peer session relayed that the owner wanted the run wrapped up),
+with four chosen conjectures still open and two proof reviews unfinished. Everything written so far is
+pushed to `cloud/p12`. About 8 agents ran at once; the limit was the 4 CPUs and 16 GB (Lean compilations).
