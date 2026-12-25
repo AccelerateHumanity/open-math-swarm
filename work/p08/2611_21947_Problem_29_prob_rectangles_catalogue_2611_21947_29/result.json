@@ -1,0 +1,6 @@
+{"statement": "arXiv:2611.21947 Problem 29: is d^class_BM(C,K^n) <= n for every n and every convex body C in E^n (K^n = rectangular parallelotopes, any orientation; homothety of positive ratio)?",
+ "verdict": "claimed_disproof", "confidence": 0.97, "complete_argument": true,
+ "lean_status": "accepted", "lean_id": "own_arXiv_2611_21947_prob_rectangles_4c51cbe6", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p08/2611_21947_Problem_29_prob_rectangles_catalogue_2611_21947_29/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p08/2611_21947_Problem_29_prob_rectangles_catalogue_2611_21947_29/writeup.md",
+ "summary": "No: the tetrahedron T=conv{(0,0,0),(2,2,1),(0,-1,-1),(1,0,0)} has d^class_BM(T,K^3)>3 (numerically 53/17). For a box with orthonormal frame b and half-sides r_i, P in T gives sum r_i G(b_i)<=1 (G = sum of |q_j.v| over barycentric gradients), T in h_l(P) gives W(b_i)<=2 l r_i, so l>=F(b)=sum W G/2. Identity |v|^2=sum (q_j.v)(v.V_j - mid) gives W G>=2|v|^2 with equality only on the 3 double-normal lines (2,-1,-1),(0,2,-3),(2,3,2), which contain no orthogonal triple; compactness of frames gives min F>3. Formalized and accepted in Lean."}

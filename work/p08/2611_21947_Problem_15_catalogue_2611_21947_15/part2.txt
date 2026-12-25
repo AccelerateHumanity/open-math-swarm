@@ -157,7 +157,7 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
         have := mul_right_cancel₀ hp.ne' e1
         rw [this]; exact abs_nonneg _
     have hs0 : s ≠ 0 := by rcases hs with h | h <;> rw [h] <;> norm_num
-    unfold act
+    rw [act_spec]
     simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
     refine ⟨hne, ?_⟩
     rcases lt_or_gt_of_ne (mul_ne_zero ha hs0) with h | h
@@ -168,21 +168,20 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
       have := nonneg_of_mul_nonneg_right (hq k) h
       exact_mod_cast this
   have act_ne : ∀ j i, act (r i) j = true → r i ≠ 0 := by
-    intro j i h; unfold act at h
+    intro j i h; rw [act_spec] at h
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h; exact h.1
   have zero_of : ∀ j i k, cv (r i) j k = false → |a j i| * |g i k| = 0 := by
     intro j i k h
     by_cases ha : a j i = 0
     · simp [ha]
     · have h5 := act_of j i ha
-      unfold cv at h
-      rw [h5] at h
+      rw [cv_spec, h5] at h
       simp only [Bool.true_and, decide_eq_false_iff_not, not_not] at h
       rw [((r1 i (act_ne j i h5)).2.1 k).1 h]; simp
   have hcover : Cover r := by
     intro j k
     by_contra hcon
-    push_neg at hcon
+    push Not at hcon
     have : ∑ i, |a j i| * |g i k| = 0 := Finset.sum_eq_zero (fun i _ =>
       zero_of j i k (by simpa using hcon i))
     rw [f4] at this; norm_num at this
@@ -366,18 +365,18 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
       rcases mul_eq_zero.1 this with h | h
       · left; linarith
       · right; linarith
+    have hδa : ∀ z, |δ * z| = |z| := by
+      intro z; rw [abs_mul]; rcases hδ1 with h | h <;> rw [h] <;> simp
     rw [u1, u2] at em
     have H := h1' i3
     rw [klm (fun q => |g i3 q|)] at H
-    simp only at H
     have hb1 : |cf i1| ≤ |cf i3| * (|g i3 l| + |g i3 m|) := by
       have t : cf i1 * g i1 l * 2 = - (cf i3 * g i3 l) + δ * (cf i3 * g i3 m) := by
         rcases hδ1 with h | h <;> rw [h] at em ⊢ <;> linarith
       have t2 : |cf i1 * g i1 l * 2| ≤ |cf i3| * |g i3 l| + |cf i3| * |g i3 m| := by
         rw [t]
         refine (abs_add_le _ _).trans ?_
-        rw [abs_neg, abs_mul, abs_mul, abs_mul]
-        rcases hδ1 with h | h <;> rw [h] <;> simp
+        rw [abs_neg, hδa, abs_mul, abs_mul]
       rw [abs_mul, abs_mul, half i1 z1 s1] at t2
       norm_num at t2; linarith
     have hb2 : |cf i2| ≤ |cf i3| * (|g i3 l| + |g i3 m|) := by
@@ -386,15 +385,14 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
       have t2 : |cf i2 * g i2 l * 2| ≤ |cf i3| * |g i3 l| + |cf i3| * |g i3 m| := by
         rw [t]
         refine (abs_sub _ _).trans ?_
-        rw [abs_neg, abs_mul, abs_mul, abs_mul]
-        rcases hδ1 with h | h <;> rw [h] <;> simp
+        rw [abs_neg, hδa, abs_mul, abs_mul]
       rw [abs_mul, abs_mul, half i2 z2 s2] at t2
       norm_num at t2; linarith
     have hmax : (2 : ℝ) ≤ |cf i3| * (|g i3 l| + |g i3 m|) := by
       by_cases h : i1 = 3
       · have : i2 ≠ 3 := fun h' => n3 (h'.trans h.symm)
-        have c := cf_abs i2; rw [if_neg this] at c; linarith
-      · have c := cf_abs i1; rw [if_neg h] at c; linarith
+        have c := cf_abs i2; rw [ite_eq_right this] at c; linarith
+      · have c := cf_abs i1; rw [ite_eq_right h] at c; linarith
     nlinarith [cf_ge i0, cf_le i3, abs_nonneg (cf i3)]
   · -- 4-cycle of edge points
     obtain ⟨k, l, hkl, i1, z1, i2, n2, z2, i3, n31, n32, z3, i4, n41, n42, n43, z4, d1, d2, d3⟩ := h
@@ -403,10 +401,10 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
     have q3 := dbl_eq _ _ _ _ n41 d3
     have E1 : |g i1 l| = |g i2 l| := by
       have : 1 / |g i1 l| = 1 / |g i2 l| := by linarith [q1.2.2, q2.2.2]
-      exact (one_div_eq_one_div_iff q1.1.ne' q2.1.ne').1 this
+      exact inv_injective (by simpa [one_div] using this)
     have E2 : |g i3 k| = |g i4 k| := by
       have : 1 / |g i3 k| = 1 / |g i4 k| := by linarith [q1.2.2, q3.2.2]
-      exact (one_div_eq_one_div_iff q1.2.1.ne' q3.2.1.ne').1 this
+      exact inv_injective (by simpa [one_div] using this)
     have e : ∀ k, cf i1 * g i1 k + cf i2 * g i2 k + cf i3 * g i3 k + cf i4 * g i4 k = 0 := by
       intro k; rw [← hc k]
       exact (sum4 (fun i => cf i * g i k) i1 i2 i3 i4 n2 n31 n32 n41 n42 n43).symm
@@ -421,10 +419,10 @@ theorem core (g : Fin 4 → Fin 3 → ℝ) (a : Fin 4 → Fin 4 → ℝ)
       (i1 = 3 ∧ i2 ≠ 3) ∨ (i1 ≠ 3 ∧ i2 = 3) ∨ (i3 = 3 ∧ i4 ≠ 3) ∨ (i3 ≠ 3 ∧ i4 = 3) := by decide
     rw [cf_abs, cf_abs] at B1 B2
     rcases hd i1 i2 i3 i4 n2 n31 n32 n41 n42 n43 with h | h | h | h
-    · rw [if_pos h.1, if_neg h.2] at B1; norm_num at B1
-    · rw [if_neg h.1, if_pos h.2] at B1; norm_num at B1
-    · rw [if_pos h.1, if_neg h.2] at B2; norm_num at B2
-    · rw [if_neg h.1, if_pos h.2] at B2; norm_num at B2
+    · rw [ite_eq_left h.1, ite_eq_right h.2] at B1; norm_num at B1
+    · rw [ite_eq_right h.1, ite_eq_left h.2] at B1; norm_num at B1
+    · rw [ite_eq_left h.1, ite_eq_right h.2] at B2; norm_num at B2
+    · rw [ite_eq_right h.1, ite_eq_left h.2] at B2; norm_num at B2
   · -- triangle of edge points
     obtain ⟨i1, z1, i2, n2, z2, i3, n31, n32, z3, d1, d2, d3⟩ := h
     obtain ⟨a1, a2, a3⟩ := dbl_eq _ _ _ _ n2 d1

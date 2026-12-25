@@ -29,6 +29,7 @@ lemma two_rows {a b r x x' y y' z z' : ℝ} (hb : b ≠ 0) (_ha : a ≠ 0) (hab 
     exact pow_eq_zero_iff (by norm_num) |>.1 this
   exact ⟨key _ _ h1 h5, key _ _ h4 h6⟩
 
+set_option maxHeartbeats 2000000 in
 /-- The algebraic core: a weighted sum of four fourth powers with distinct weights is not
 even in a coordinate. -/
 lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
@@ -154,7 +155,7 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     have a2 : x2 * p ^ 3 = 0 := by
       rw [hp]; linear_combination (-1 / 2) * T y1 z1 (y1 + y2) (z1 + z2) y1 z1
     have a3 : x3 * p ^ 3 = 0 := by
-      rw [hp]; linear_combination (1 / 3) * T y1 z1 y2 z2 y1 z1
+      rw [hp]; linear_combination (-1 / 3) * T y1 z1 y2 z2 y1 z1
     have r3 := pow_ne_zero 3 r0
     have b1 := (mul_eq_zero.1 a1).resolve_right r3
     have b2 := (mul_eq_zero.1 a2).resolve_right r3
@@ -166,24 +167,27 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     have e1 : x1 = -1 * x2 := by linarith
     have hx : x2 ≠ 0 := by rintro rfl; exact hD' (by rw [e1, e3]; ring)
     rw [e4] at h1 h4 h5 h6; rw [e3] at h1 h4 h5 h6
-    obtain ⟨u, v⟩ := two_rows (a := 1) (b := 2) (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) e1 (by linarith [h1]) (by linarith [h4]) (by linarith [h5]) (by linarith [h6])
+    obtain ⟨u, v⟩ := two_rows (a := 1) (b := 2) (r := -1) (x := x1) (x' := x2)
+      (y := y1) (y' := y2) (z := z1) (z' := z2) (by norm_num) (by norm_num) (by norm_num) hx
+      (by norm_num) e1 (by linear_combination h1) (by linear_combination h4) (by linear_combination h5) (by linear_combination h6)
     refine V2 ⟨?_, ?_⟩ <;> simp only [hp, hr, u, v] <;> ring
   have N13 : ¬ (x2 = 0 ∧ x1 + x2 + x3 = 0) := by
     rintro ⟨e3, e4⟩
     have e1 : x1 = -1 * x3 := by linarith
     have hx : x3 ≠ 0 := by rintro rfl; exact hD' (by rw [e1, e3]; ring)
     rw [e4] at h1 h4 h5 h6; rw [e3] at h1 h4 h5 h6
-    obtain ⟨u, v⟩ := two_rows (a := 1) (b := 3) (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) e1 (by linarith [h1]) (by linarith [h4]) (by linarith [h5]) (by linarith [h6])
+    obtain ⟨u, v⟩ := two_rows (a := 1) (b := 3) (r := -1) (x := x1) (x' := x3)
+      (y := y1) (y' := y3) (z := z1) (z' := z3) (by norm_num) (by norm_num) (by norm_num) hx
+      (by norm_num) e1 (by linear_combination h1) (by linear_combination h4) (by linear_combination h5) (by linear_combination h6)
     refine V3 ⟨?_, ?_⟩ <;> simp only [hq, hr, u, v] <;> ring
   have N23 : ¬ (x1 = 0 ∧ x1 + x2 + x3 = 0) := by
     rintro ⟨e3, e4⟩
     have e1 : x2 = -1 * x3 := by linarith
     have hx : x3 ≠ 0 := by rintro rfl; exact hD' (by rw [e1, e3]; ring)
     rw [e4] at h1 h4 h5 h6; rw [e3] at h1 h4 h5 h6
-    obtain ⟨u, v⟩ := two_rows (a := 2) (b := 3) (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) e1 (by linarith [h1]) (by linarith [h4]) (by linarith [h5]) (by linarith [h6])
+    obtain ⟨u, v⟩ := two_rows (a := 2) (b := 3) (r := -1) (x := x2) (x' := x3)
+      (y := y2) (y' := y3) (z := z2) (z' := z3) (by norm_num) (by norm_num) (by norm_num) hx
+      (by norm_num) e1 (by linear_combination h1) (by linear_combination h4) (by linear_combination h5) (by linear_combination h6)
     refine V3 ⟨?_, ?_⟩ <;> simp only [hq, hr, u, v] <;> ring
   have N14 : ¬ (x2 = 0 ∧ x3 = 0) := by
     rintro ⟨e2, e3⟩
@@ -192,8 +196,8 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     obtain ⟨u, v⟩ := two_rows (a := 4) (b := 1) (r := 1) (x := x1 + 0 + 0) (x' := x1)
       (y := y1 + y2 + y3) (z := z1 + z2 + z3) (y' := y1) (z' := z1)
       (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) (by ring) (by linarith [h1]) (by linarith [h4]) (by linarith [h5])
-      (by linarith [h6])
+      (by norm_num) (by ring) (by linear_combination h1) (by linear_combination h4) (by linear_combination h5)
+      (by linear_combination h6)
     refine V1 ⟨?_, ?_⟩ <;> simp only [hp, hq, u, v] <;> ring
   have N24 : ¬ (x1 = 0 ∧ x3 = 0) := by
     rintro ⟨e2, e3⟩
@@ -202,8 +206,8 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     obtain ⟨u, v⟩ := two_rows (a := 4) (b := 2) (r := 1) (x := 0 + x2 + 0) (x' := x2)
       (y := y1 + y2 + y3) (z := z1 + z2 + z3) (y' := y2) (z' := z2)
       (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) (by ring) (by linarith [h1]) (by linarith [h4]) (by linarith [h5])
-      (by linarith [h6])
+      (by norm_num) (by ring) (by linear_combination h1) (by linear_combination h4) (by linear_combination h5)
+      (by linear_combination h6)
     refine V2 ⟨?_, ?_⟩ <;> simp only [hp, hr, u, v] <;> ring
   have N34 : ¬ (x1 = 0 ∧ x2 = 0) := by
     rintro ⟨e2, e3⟩
@@ -212,8 +216,8 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
     obtain ⟨u, v⟩ := two_rows (a := 4) (b := 3) (r := 1) (x := 0 + 0 + x3) (x' := x3)
       (y := y1 + y2 + y3) (z := z1 + z2 + z3) (y' := y3) (z' := z3)
       (by norm_num) (by norm_num) (by norm_num) hx
-      (by norm_num) (by ring) (by linarith [h1]) (by linarith [h4]) (by linarith [h5])
-      (by linarith [h6])
+      (by norm_num) (by ring) (by linear_combination h1) (by linear_combination h4) (by linear_combination h5)
+      (by linear_combination h6)
     refine V3 ⟨?_, ?_⟩ <;> simp only [hq, hr, u, v] <;> ring
   -- two disjoint parallel pairs
   have M12 : ¬ (p = 0 ∧ q + r = 0) := by
@@ -294,7 +298,35 @@ lemma core {x1 x2 x3 y1 y2 y3 z1 z2 z3 : ℝ}
   have K6 : r = 0 → q + r = 0 → False := fun a b => V3 ⟨by linarith, a⟩
   have K7 : p + q = 0 → q + r = 0 → False := fun a b => V4 ⟨a, by linarith⟩
   have K8 : r - p = 0 → q + r = 0 → False := fun a b => V4 ⟨by linarith, a⟩
-  clear hD hD' h1 h2 h3 h4 h5 h6 T Iy Iz hp hq hr
-  tauto
+  by_cases c1 : p = 0
+  · have hq0 : q ≠ 0 := fun h => V1 ⟨c1, h⟩
+    have hr0 : r ≠ 0 := fun h => V2 ⟨c1, h⟩
+    have h34 : q + r ≠ 0 := fun h => M12 ⟨c1, h⟩
+    have a3 : x3 = 0 := by simpa [hq0, hr0, h34] using P3
+    have a4 : x1 + x2 + x3 = 0 := (P4.resolve_right fun h => h.elim (K2 c1) fun h =>
+      h.elim (K1 c1) h34)
+    exact N12 ⟨a3, a4⟩
+  by_cases c2 : q = 0
+  · have hr0 : r ≠ 0 := fun h => V3 ⟨c2, h⟩
+    have h24 : r - p ≠ 0 := fun h => M13 ⟨c2, h⟩
+    have a3 : x2 = 0 := by simpa [c1, hr0, h24] using P2
+    have a4 : x1 + x2 + x3 = 0 := (P4.resolve_right fun h => h.elim (K3 c2) fun h =>
+      h.elim h24 (K4 c2))
+    exact N13 ⟨a3, a4⟩
+  by_cases c3 : r = 0
+  · have h14 : p + q ≠ 0 := fun h => M23 ⟨c3, h⟩
+    have a3 : x1 = 0 := by simpa [c1, c2, h14] using P1
+    have a4 : x1 + x2 + x3 = 0 := (P4.resolve_right fun h => h.elim h14 fun h =>
+      h.elim (K5 c3) (K6 c3))
+    exact N23 ⟨a3, a4⟩
+  by_cases c4 : p + q = 0
+  · have h24 : r - p ≠ 0 := fun h => V4 ⟨c4, h⟩
+    have h34 : q + r ≠ 0 := K7 c4
+    exact N14 ⟨by simpa [c1, c3, h24] using P2, by simpa [c2, c3, h34] using P3⟩
+  have a1 : x1 = 0 := by simpa [c1, c2, c4] using P1
+  by_cases c5 : r - p = 0
+  · have h34 : q + r ≠ 0 := K8 c5
+    exact N24 ⟨a1, by simpa [c2, c3, h34] using P3⟩
+  exact N34 ⟨a1, by simpa [c1, c3, c5] using P2⟩
 
 end Swarm
