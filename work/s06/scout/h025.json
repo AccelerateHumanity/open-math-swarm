@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.20186",
+   "label": "Conjecture 0.3 (Codimension 2 Dichotomy)",
+   "title": "Curves in P^3 are Complete Intersections or Golod",
+   "url": "https://arxiv.org/abs/2611.20186",
+   "statement": "Let S be a regular local ring and let I in S be an unmixed ideal of codimension 2 (every associated prime of S/I has height 2). If I is not a complete intersection, then S/I is Golod; similarly when S is a positively graded polynomial ring over a field and I is homogeneous. (R=S/I with maximal ideal n and residue field k, dim S = e = embdim R, is Golod if the Poincare series satisfies sum_p dim_k Tor^R_p(k,k) t^p = (1+t)^e/(1+t-t*sum_p dim_k Tor^S_p(R,k) t^p); equivalently all products and Massey operations on the Koszul homology of R vanish.)",
+   "known": "Proved by the author (D. Eisenbud) for pd_S(S/I) <= 3; perfect codimension 2 ideals are classical; unmixed monomial ideals of codimension 2 in any projective dimension are known. First open case: dim S = 5, pd = 4 (surfaces in P^4). The proof starts from a non-zero product in Tor^S(R,k) and produces an associated prime of codimension 3 by a generalised Krull principal ideal theorem (Evans-Griffith type).",
+   "why": "Main conjecture of its paper, seven weeks old. Proof attempt: extend the order-ideal argument to Tor_i x Tor_j for pd 4 (Tor_1.Tor_3, Tor_2.Tor_2 and the triple Massey product of Tor_1). Counterexample attempt: unmixed ideals are the links (f,g):K of arbitrary height 2 ideals K, and ideals with an N-type resolution 0 -> free -> E -> I -> 0 with E reflexive; run many of them in 5 or 6 variables over small fields (also char 2 and 3) and test the products Tor_i.Tor_j by linear algebra. Finding one non-zero product refutes it.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub issue search for 'unmixed codimension two Golod' and 'Golod complete intersection': nothing; two web searches (Eisenbud, Golod, unmixed codimension 2, dichotomy, Tor algebra) found no proof or counterexample, only the survey arXiv:2605.19973 with the monomial case (seen as extract).",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.34517",
+   "label": "Conjecture 6.4",
+   "title": "Generators and Lefschetz properties of general hyperplane arrangement apolar algebras",
+   "url": "https://arxiv.org/abs/2610.34517",
+   "statement": "Let n <= d <= 2n-2 and let k be an infinite (or sufficiently large) field of characteristic zero or greater than d. Let l_1,...,l_d be linear forms in k[x_1,...,x_n] such that any n of them are linearly independent (a combinatorially general arrangement), F = l_1...l_d, T = k[a_1,...,a_n] acting on k[x_1,...,x_n] by differentiation, and A_F = T/Ann(F). Then A_F has the Strong Lefschetz Property: there is a in T_1 such that multiplication by a^(j-i): (A_F)_i -> (A_F)_j has maximal rank for all 0 <= i < j <= d.",
+   "known": "The paper proves the Weak Lefschetz Property and describes the weak Lefschetz elements, and the Hilbert function: C(n-1+k,k) for k <= d-n+1, C(d,k) for d-n+1 <= k <= n-1, symmetric above. SLP was checked by the authors on random examples. Our own quick test over the prime field of 2^31-1 with tens of thousands of structured small-integer uniform arrangements for (n,d)=(4,6), 7075 for (5,7), 880 for (5,8), 83 for (6,9) found no failure.",
+   "why": "By Gorenstein symmetry and the injectivity results in the paper only A_i -> A_(d-i) with 2 <= i <= d-n+1 is left. Dividing by l_j(a) this says: for some a the form e_(2i)(y_1,...,y_d), y_j = l_j/l_j(a), has a nondegenerate middle catalecticant on T_i, a full space of polynomials. First attack: let a tend to the point where n-1 of the hyperplanes meet and compute the leading term of the determinant, with induction on n and d by deletion and restriction. i=1 follows from e_2 = ((sum y)^2 - sum y^2)/2.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub content search refused by rate limit, to be repeated; two web searches with title, authors and content found only the paper itself. The GitHub issue trureturing 26857 that cites the paper is about a different question (skew lines on quadrics).",
+   "tractability": 5,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.34517",
+   "label": "Conjecture 6.1",
+   "title": "Generators and Lefschetz properties of general hyperplane arrangement apolar algebras",
+   "url": "https://arxiv.org/abs/2610.34517",
+   "statement": "Let d >= 2n, let k be an infinite (or sufficiently large) field of characteristic 0 or greater than d, and let F = l_1...l_d be the product of d general linear forms in n variables. Then the space spanned by all partial derivatives of F of order j has dimension min( C(n-1+j, j), C(n-1+d-j, d-j) ) for every 0 <= j <= d, i.e. the apolar algebra T/Ann(F) is compressed. (General: for the l_i in a non-empty Zariski open set.)",
+   "known": "The formula is proved for n <= d <= 2n-1 with another shape below 2n-1. The authors tested n = 3, 6 <= d <= 28. False for some special arrangements with any n forms independent, e.g. xyz(x^3+y^3+z^3-3xyz). Our quick random test modulo 2^31-1 confirms the middle rank for n=4, d=8,10,12,14 and n=5, d=10,12.",
+   "why": "It is enough to give one product of linear forms (repetitions and degenerations allowed, by semicontinuity) with a nondegenerate middle catalecticant for each n and even d; the odd case follows from d+1. Attacks: induction on d by adding two forms and on n by restriction; highly symmetric or multi-arrangements where the catalecticant is block diagonal; a perturbation l_i = x_n + eps*m_i with leading term analysis. This is the statement that products of general linear forms have as many partial derivatives as general forms, which also interests algebraic complexity.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub content search refused by rate limit, to be repeated; web search on products of linear forms, partial derivatives and compressed apolar algebras found DiPasquale-Flores-Peterson arXiv:2002.04818 (bounds on the initial degree; extract only) and no proof.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.15483",
+   "label": "Conjecture 1.7",
+   "title": "Newforms as test vectors for representations of Saito-Kurokawa type",
+   "url": "https://arxiv.org/abs/2611.15483",
+   "statement": "Let P_r(X) in Z[1/2][X] be the r-th Legendre polynomial and define Q_r by P_r(x) = Q_r(x^2) for r even and P_r(x) = x*Q_r(x^2) for r odd. Then for every odd prime p there exists a quadratic nonresidue c modulo p such that Q_r(c) is not 0 mod p for every 0 <= r <= (p-1)/2.",
+   "known": "First stated in arXiv:2507.14616, repeated here because it gives one torus with all correlation coefficients p-adic units in every rank; the case q = p^f with f > 1 is a theorem. We found no range of verification in either paper. Our own check: true for all p < 3000, and for 200 < p < 3000 at least 47 percent of all nonresidues work, so a counterexample is unlikely.",
+   "why": "Very elementary statement used by two papers. A proof needs an upper bound for the number of nonresidues that are a root of some Q_r; the plain degree count (about p^2/16) is too weak. Ideas: use the three-term recurrence as a walk on the projective line over F_p and the symmetry P_r = P_(p-1-r) mod p; choose a special c, for example with x = (z+1/z)/2 and z a root of unity of small order in F_(p^2), where P_r becomes a short hypergeometric sum; or a second-moment count of common roots.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub: nothing names the paper, nothing for 'Legendre polynomial modulo p nonvanishing' (a second phrasing was refused by rate limit); web search found arXiv:2507.14616 (we read the statements it lists) and other papers on Legendre polynomials modulo p, none seen to settle this.",
+   "tractability": 2.5,
+   "interest": 7,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.19424",
+   "label": "Question 4.14",
+   "title": "On the Waldschmidt constant of monomial ideals",
+   "url": "https://arxiv.org/abs/2611.19424",
+   "statement": "Let I in K[x_1,...,x_n] be a monomial ideal of big-height e (the largest height of an associated prime), alpha(J) the least degree of a non-zero element of J, I^(m) the m-th symbolic power and hat-alpha(I) = lim alpha(I^(m))/m the Waldschmidt constant. Is hat-alpha(I) >= (alpha(I)+e-1)/(e+1) always satisfied?",
+   "known": "The conjecture of Cooper, Embree, Ha and Hoefel (2017) with e in the denominator holds for squarefree ideals and is refuted in this paper for others. The paper proves the bound (alpha(I)+w0)/(e+1), w0 the least positive exponent of a variable in a minimal generator, hence the question when w0 >= e-1.",
+   "why": "We have a counterexample. Take k=4, N=11, variables x_1..x_N and one more variable z_m for each multiset m of size k on {1..N} with multiplicities m_j; let q_m = (x_j^(m_j+1) for j=1..N, z_m) and I the intersection of all q_m. The primes are pairwise incomparable, so e = N+1 = 12 and hat-alpha(I) is the minimum of the sum of all coordinates subject to sum_j x_j/(m_j+1) + z_m >= 1 for all m. The point x_j = 1/(N-k/2), z = 0 is feasible because m/(m+1) <= m/2, so hat-alpha(I) <= 11/9. A monomial of degree <= k is not in I (choose a multiset m that contains its x-part and whose z_m does not divide it), so alpha(I) >= 5, and 11/9 < 16/13. Checked with exact arithmetic. With k > 2c and N large the same family refutes the bound with e+c in the denominator for every constant c. Left to do: write-up, Lean, perhaps the best true bound.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub content search refused by rate limit, to be repeated; web search found only the paper and arXiv:2512.22940 (classes where the original conjecture holds; extract only).",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.21901",
+   "label": "Question 7.16",
+   "title": "Gorenstein linkage of ideals and doubly layered filtrations of MCM modules",
+   "url": "https://arxiv.org/abs/2611.21901",
+   "statement": "Let S be a polynomial ring over a field. Does there exist a Cohen-Macaulay monomial ideal I of S (S/I Cohen-Macaulay) with exactly eight or nine associated primes that is not clean? (S/I is clean if it has a filtration by graded submodules 0 = M_0 < ... < M_r = S/I with M_i/M_(i-1) isomorphic to a shift of S/P_i, P_i in Ass(S/I). For squarefree I this says that the simplicial complex is shellable.)",
+   "known": "The author states without proof that Cohen-Macaulay monomial ideals with at most seven associated primes are clean, and that there are non-clean ones of height three with ten associated primes (the six-vertex projective plane, 10 facets, is one natural example). Clean if dim S/I <= 2 or at most 5 generators.",
+   "why": "Squarefree part: is there a Cohen-Macaulay non-shellable complex with 8 or 9 facets? This is a finite question after bounding the dimension: enumerate facet-ridge structures of 8 or 9 facets, minimal in the sense that no facet can be removed by a shelling step. Non-squarefree part: polarisations with many facets lying over only 8 or 9 supports give much more room for a counterexample, so search exponents 1 to 3 on 8 or 9 supports.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; GitHub search for 'glicci': nothing; other phrasings refused by rate limit, to be repeated; web search on small non-shellable Cohen-Macaulay complexes and clean monomial ideals gave no answer to the question with 8 or 9.",
+   "tractability": 4.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.31549",
+   "label": "Question 10.1",
+   "title": "A Hereditarily Atomic Domain without ACCP",
+   "url": "https://arxiv.org/abs/2611.31549",
+   "statement": "Does every hereditarily atomic domain of positive characteristic satisfy ACCP? (An integral domain is atomic if every non-zero non-unit is a finite product of irreducible elements, hereditarily atomic if each of its subrings is atomic; ACCP: every ascending chain of principal ideals becomes stationary.)",
+   "known": "Coykendall, Gotti and Hasenauer conjectured that every hereditarily atomic domain satisfies ACCP; this paper refutes it in characteristic zero with a domain with fraction field Q(t) and a Lean proof. Subrings of F_p(t) are Noetherian, so a counterexample needs another fraction field. The paper shows that a counterexample R has subrings R^p of infinite additive index that fail ACCP.",
+   "why": "What is left of a conjecture that several papers mention. Attack for a proof: use the Frobenius chain R > R^p > R^(p^2) ... and subrings generated by an infinite strictly ascending chain of principal ideals to build a non-atomic subring. Attack for a counterexample: an overring of integer-valued polynomials over F_p[s] in place of Z, with the control of small subrings as the difficulty. The author's AI-assisted search took six months for characteristic zero, so this is hard.",
+   "status_check": "cloud/prior.py: no hit in the public trackers and the local arXiv copy; Zenodo, Palomar and Semantic Scholar blocked, not searched; Hits: Left to Solve pull request 60097 and Papers With Lean, both listed for the paper itself (characteristic zero), and facebookresearch/atlas-lean pull request 50293 'Classify hereditary atomicity in one-variable Laurent polynomial rings' (closed, 2026-12-13), by its title a special case. None could be opened (rate limit), so open 50293 first. Web search found no answer in positive characteristic.",
+   "tractability": 2,
+   "interest": 6,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 40 abstracts; paper.py --statements run on all 40 papers and its output read; relevant passages of the text of 7 papers opened (2611.20186, 2610.34517, 2611.15483, 2611.19424, 2611.21901, 2611.31549, 2611.22634). No paper was read completely."
+}
