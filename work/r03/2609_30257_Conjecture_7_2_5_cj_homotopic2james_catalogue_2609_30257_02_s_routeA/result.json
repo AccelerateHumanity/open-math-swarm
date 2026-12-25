@@ -1,0 +1,15 @@
+{
+ "statement": "Conjecture 7.2.5 of arXiv:2609.30257: Q_infty is isomorphic to Omega Sigma CP^infty as a group object in the weak homotopy category (well-pointed spaces of the homotopy type of CW complexes, pointed maps up to weak homotopy tested on finite CW complexes). In particular the two spaces are homotopy equivalent.",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "The conjecture is true, so route A (counterexample) cannot succeed; a complete proof is in the write-up. It is unrefereed and not formalized. For a weak H-group Y, F_k(K)=[Sigma^k K,Y] is a group-valued functor on finite pointed complexes. Lemma 1, by one induction on the number of simplices for all k at once: (a) an element of F_k of a union of coordinate faces X^I of X^m is determined by its restrictions to the faces; (b) F_k(X^m)->F_k(fat wedge) is onto, by the explicit lift L_j=L_{j-1} p_j^*((L_{j-1}|D_j)^{-1} e_j); (c) F_k(X^{smash m})->F_k(X^m) has trivial kernel, by the Puppe sequence and (b) for F_{k+1}. Lemma 2: [J_mX x J_kX,Y]->[X^m x X^k,Y] is injective, by the James filtration and (c). Lemma 3: any f:X->Y extends (up to weak homotopy) to a weakly multiplicative g:JX->Y; the m-fold product of f agrees up to homotopy on the fat wedge with the map already built on J_{m-1}X by (a), the homotopy extension property glues, and Lemma 2 gives compatibility over CP^n in CP^{n+1} and multiplicativity. Apply this to the slither embeddings CP^n=X_{0^{n-1}}->Q_infty: g_* sends the free generators beta_i of H_*(JCP^infty) to R_{0^{i-1}}=H_i, the free generators of NSym, so it is an isomorphism. Both spaces are simply connected, so Whitehead's theorem makes g a homotopy equivalence, and James's theorem identifies JCP^infty with Omega Sigma CP^infty as H-spaces. The proof relies on the source paper's theorems about Q_infty (group object, simply connected, homology NSym as a ring, homotopy uniqueness of slither embeddings), which were not re-derived.",
+ "writeup_path": "/home/user/open-math-swarm/work/r03/2609_30257_Conjecture_7_2_5_cj_homotopic2james_catalogue_2609_30257_02_s_routeA/writeup.md",
+ "lean_status": "none",
+ "references": [
+  "arXiv:2609.30257 (Gonzales, Le, Lowen), Sections 4.3 and 7, read in the relevant parts",
+  "I. M. James, Reduced product spaces, Ann. of Math. 62 (1955), classical, cited from memory",
+  "A. Baker, B. Richter, Quasisymmetric functions from a topological point of view, Math. Scand. 103 (2008), cited through the source"
+ ],
+ "next_step": "Independent refereeing of Lemmas 1-3 and comparison with routes B and C. Lean: Lemma 1 could be formalized abstractly for group-valued functors, but the full statement needs X_s, Q_infty and the James construction, which would have to be built first. Prior art not covered: Zenodo, Palomar and Semantic Scholar were blocked, and Open Math Agents pull requests 209708, 144460, 188590, 188653, 203028 were not opened; the merged statement there and pull requests 168777 and 208739 concern Proposition 2.4.1."
+}
