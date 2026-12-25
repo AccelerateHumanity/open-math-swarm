@@ -1,0 +1,166 @@
+section C
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- Cauchy-Schwarz on `[0,h] ⊆ [0,1]`. -/
+lemma cs_interval (φ : ℝ → ℂ) (hφ : Continuous φ) {h : ℝ} (h0 : 0 < h) (h1 : h ≤ 1) :
+    ‖∫ t in (0:ℝ)..h, φ t‖ₑ ^ 2 ≤ ∫⁻ t in Icc (0:ℝ) 1, ‖φ t‖ₑ ^ 2 := by
+  have hm : Measurable (fun t => ‖φ t‖ₑ) := hφ.eNorm.measurable
+  have e1 : ‖∫ t in (0:ℝ)..h, φ t‖ₑ ≤ ∫⁻ t in Icc (0:ℝ) 1, ‖φ t‖ₑ := by
+    rw [intervalIntegral.integral_of_le h0.le]
+    refine (eNorm_integral_le_lintegral_eNorm _).trans
+      (lintegral_mono_set (Ioc_subset_Icc_self.trans (Icc_subset_Icc_right h1)))
+  have e2 := ENNReal.lintegral_mul_le_Lp_mul_Lq (volume.restrict (Icc (0:ℝ) 1))
+    Real.HolderConjugate.two_two hm.aemeasurable (aemeasurable_const (b := (1:ℝ≥0∞)))
+  simp only [Pi.mul_apply, mul_one, ENNReal.one_rpow, lintegral_const, Measure.restrict_apply_univ,
+    Real.volume_Icc, sub_zero, ENNReal.ofReal_one] at e2
+  have e3 := e1.trans e2
+  calc _ ≤ ((∫⁻ t in Icc (0:ℝ) 1, ‖φ t‖ₑ ^ (2:ℝ)) ^ (1/2:ℝ)) ^ 2 := by gcongr
+    _ = _ := by
+      rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
+      norm_num
+
+lemma exists_unit (S : H →L[ℂ] H) :
+    ∃ h : ℝ, 0 < h ∧ h ≤ 1 ∧ IsUnit (∫ t in (0:ℝ)..h, exp ((t : ℂ) • S)) := by
+  have hc : Continuous (fun t : ℝ => exp ((t : ℂ) • S)) :=
+    (cont_exp S).comp Complex.continuous_ofReal
+  have h0 : exp (((0:ℝ) : ℂ) • S) = 1 := by simp
+  obtain ⟨δ, hδ, hd⟩ := Metric.continuousAt_iff.1 (hc.continuousAt (x := 0)) (1/2) (by norm_num)
+  let h : ℝ := min 1 (δ/2)
+  have hh : 0 < h := lt_min one_pos (by linarith)
+  refine ⟨h, hh, min_le_left _ _, ?_⟩
+  set T := ∫ t in (0:ℝ)..h, exp ((t : ℂ) • S) with hT
+  have e1 : T - (h : ℝ) • (1 : H →L[ℂ] H) = ∫ t in (0:ℝ)..h, (exp ((t : ℂ) • S) - 1) := by
+    rw [intervalIntegral.integral_sub (hc.intervalIntegrable _ _)
+      (continuous_const.intervalIntegrable _ _), intervalIntegral.integral_const, sub_zero]
+  have e2 : ‖T - (h : ℝ) • (1 : H →L[ℂ] H)‖ ≤ 1/2 * |h - 0| := by
+    rw [e1]
+    refine intervalIntegral.norm_integral_le_of_norm_le_const fun t ht => ?_
+    rw [uIoc_of_le hh.le] at ht
+    have hlt : dist t 0 < δ := by
+      rw [Real.dist_0_eq_abs, abs_of_pos ht.1]
+      have := min_le_right 1 (δ/2)
+      linarith [ht.2]
+    have := hd hlt
+    rw [h0, dist_eq_norm] at this
+    exact this.le
+  rw [sub_zero, abs_of_pos hh] at e2
+  have e3 : ‖1 - (h⁻¹ : ℝ) • T‖ < 1 := by
+    have : 1 - (h⁻¹ : ℝ) • T = -((h⁻¹ : ℝ) • (T - (h : ℝ) • (1 : H →L[ℂ] H))) := by
+      rw [smul_sub, smul_smul, inv_mul_cancel₀ hh.ne', one_smul]; abel
+    rw [this, norm_neg, norm_smul, Real.norm_of_nonneg (by positivity)]
+    calc h⁻¹ * _ ≤ h⁻¹ * (1/2 * h) := by gcongr
+      _ = 1/2 := by field_simp
+      _ < 1 := by norm_num
+  have e4 : IsUnit ((h⁻¹ : ℝ) • T) := by
+    have := isUnit_one_sub_of_norm_lt_one e3
+    rwa [sub_sub_cancel] at this
+  have e5 : T = (algebraMap ℝ (H →L[ℂ] H) h) * ((h⁻¹ : ℝ) • T) := by
+    rw [← Algebra.smul_def, smul_smul, mul_inv_cancel₀ hh.ne', one_smul]
+  rw [e5]
+  exact ((isUnit_iff_ne_zero.2 hh.ne').map (algebraMap ℝ (H →L[ℂ] H))).mul e4
+
+/-- If the orbit system is Bessel on `[0,1]` then `G` is Bessel. -/
+lemma bessel (S : H →L[ℂ] H) (G : Set H) {M : ℝ} (hM : 0 ≤ M)
+    (hB : ∀ f, ∑' g : G, ∫⁻ t in Icc (0:ℝ) 1, ‖⟪(g : H), exp ((t : ℂ) • S) f⟫_ℂ‖ₑ ^ 2 ≤
+      ENNReal.ofReal (M * ‖f‖ ^ 2)) :
+    ∃ b : ℝ, 0 ≤ b ∧ ∀ f, ∑' g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 ≤ ENNReal.ofReal (b * ‖f‖ ^ 2) := by
+  obtain ⟨h, h0, h1, hu⟩ := exists_unit S
+  obtain ⟨U, hU⟩ := hu
+  have hc : Continuous (fun t : ℝ => exp ((t : ℂ) • S)) :=
+    (cont_exp S).comp Complex.continuous_ofReal
+  refine ⟨M * ‖((U⁻¹ : (H →L[ℂ] H)ˣ) : H →L[ℂ] H)‖ ^ 2, by positivity, fun f => ?_⟩
+  set y := ((U⁻¹ : (H →L[ℂ] H)ˣ) : H →L[ℂ] H) f with hy
+  have hf : f = ∫ t in (0:ℝ)..h, exp ((t : ℂ) • S) y := by
+    rw [← ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable _ _), ← hU, hy,
+      ← mul_apply_eq_comp, Units.mul_inv]
+    rfl
+  have hg : ∀ g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 ≤
+      ∫⁻ t in Icc (0:ℝ) 1, ‖⟪(g : H), exp ((t : ℂ) • S) y⟫_ℂ‖ₑ ^ 2 := by
+    intro g
+    have hcy : Continuous (fun t : ℝ => exp ((t : ℂ) • S) y) := hc.clm_apply continuous_const
+    have : ⟪(g : H), f⟫_ℂ = ∫ t in (0:ℝ)..h, ⟪(g : H), exp ((t : ℂ) • S) y⟫_ℂ := by
+      conv_lhs => rw [hf]
+      exact ((innerSL ℂ (g : H)).intervalIntegral_comp_comm (hcy.intervalIntegrable _ _)).symm
+    rw [this]
+    exact cs_interval _ (continuous_const.inner hcy) h0 h1
+  refine (tsum_le_tsum hg).trans ((hB y).trans (ENNReal.ofReal_le_ofReal ?_))
+  rw [mul_assoc, ← mul_pow]
+  gcongr
+  exact ContinuousLinearMap.le_opNorm _ _
+
+/-- The analysis operator of a Bessel system. -/
+lemma exists_analysis (G : Set H) {b : ℝ} (hb : 0 ≤ b)
+    (h : ∀ f, ∑' g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 ≤ ENNReal.ofReal (b * ‖f‖ ^ 2)) :
+    ∃ C : H →L[ℂ] lp (fun _ : G => ℂ) 2, ∀ f, ‖C f‖ₑ ^ 2 = ∑' g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 := by
+  have h2 : (0:ℝ) < (2:ℝ≥0∞).toReal := by norm_num
+  have heq : ∀ f, ∀ g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 = ENNReal.ofReal (‖⟪(g : H), f⟫_ℂ‖ ^ 2) :=
+    fun f g => by rw [← ofReal_norm, ENNReal.ofReal_pow (norm_nonneg _)]
+  have hs : ∀ f, Summable (fun g : G => ‖⟪(g : H), f⟫_ℂ‖ ^ 2) := by
+    intro f
+    have h3 := ne_top_of_le_ne_top ENNReal.ofReal_ne_top (h f)
+    simp only [heq] at h3
+    have h4 := ENNReal.summable_toReal h3
+    refine h4.congr fun g => ?_
+    rw [ENNReal.toReal_ofReal (by positivity)]
+  have hmem : ∀ f, Memℓp (fun g : G => ⟪(g : H), f⟫_ℂ) 2 := fun f =>
+    memℓp_gen (by simpa using hs f)
+  let C₀ : H →ₗ[ℂ] lp (fun _ : G => ℂ) 2 :=
+    { toFun := fun f => ⟨fun g => ⟪(g : H), f⟫_ℂ, hmem f⟩
+      map_add' := fun x y => by ext g; simp [inner_add_right]
+      map_smul' := fun c x => by ext g; simp [inner_smul_right] }
+  have hn : ∀ f, ‖C₀ f‖ ^ 2 = ∑' g : G, ‖⟪(g : H), f⟫_ℂ‖ ^ 2 := by
+    intro f
+    have := lp.norm_rpow_eq_tsum h2 (C₀ f)
+    simpa [C₀] using this
+  have he : ∀ f, ‖C₀ f‖ₑ ^ 2 = ∑' g : G, ‖⟪(g : H), f⟫_ℂ‖ₑ ^ 2 := by
+    intro f
+    rw [← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _), hn,
+      ENNReal.ofReal_tsum_of_nonneg (fun _ => by positivity) (hs f)]
+    exact tsum_congr fun g => (heq f g).symm
+  refine ⟨C₀.mkContinuous (Real.sqrt b) fun f => ?_, he⟩
+  refine le_of_sq_le_sq ?_ (by positivity)
+  rw [mul_pow, Real.sq_sqrt hb]
+  have h5 := h f
+  rw [← he, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _)] at h5
+  exact (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h5
+
+/-- The main theorem; reductivity and separability are not needed. -/
+theorem main (A : H →L[ℂ] H) (hu : IsUnit A) (hA : IsStarNormal A) (G : Set H)
+    (hG : G.Countable) (h1 : IsSemiContFrame A G 1) (L : ℝ) (hL : 0 < L) :
+    IsSemiContFrame A G L := by
+  have := hG.to_subtype
+  obtain ⟨B, hB⟩ := exists_log A hA hu
+  let S : H →L[ℂ] H := star B
+  have hinner : ∀ (f g : H) (t : ℝ),
+      ‖⟪f, opPow A t g⟫_ℂ‖ₑ = ‖⟪g, exp ((t : ℂ) • S) f⟫_ℂ‖ₑ := by
+    intro f g t
+    rw [(isPower_opPow A hA hu t).unique hA (hB t)]
+    have hst : exp ((t : ℂ) • S) = star (exp ((t : ℂ) • B)) := by
+      rw [star_exp, star_smul]; simp [S]
+    rw [hst, ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right,
+      ← ofReal_norm, ← ofReal_norm, norm_inner_symm]
+  obtain ⟨m, M, hm, hmM, hfr⟩ := h1
+  simp only [hinner] at hfr
+  obtain ⟨b, hb, hbes⟩ := bessel S G (hm.le.trans hmM) (fun f => (hfr f).2)
+  obtain ⟨C, hC⟩ := exists_analysis G hb hbes
+  have hen : ∀ (L : ℝ) (f : H), ∑' g : G, ∫⁻ t in Icc (0:ℝ) L,
+      ‖⟪(g : H), exp ((t : ℂ) • S) f⟫_ℂ‖ₑ ^ 2 = energy C S L f := by
+    intro L f
+    have hcy : Continuous (fun t : ℝ => exp ((t : ℂ) • S) f) :=
+      ((cont_exp S).comp Complex.continuous_ofReal).clm_apply continuous_const
+    unfold energy
+    simp only [hC]
+    refine (lintegral_tsum fun g => ?_).symm
+    exact ((continuous_const.inner hcy).eNorm.measurable.pow_const 2).aemeasurable
+  obtain ⟨c, hc, hlow⟩ := energy_lower C S hL hm (fun f => by rw [← hen]; exact (hfr f).1)
+  obtain ⟨M', hM', hup⟩ := energy_upper C S L
+  refine ⟨c, max c M', hc, le_max_left _ _, fun f => ?_⟩
+  simp only [hinner, hen]
+  refine ⟨hlow f, (hup f).trans (ENNReal.ofReal_le_ofReal ?_)⟩
+  gcongr
+  exact le_max_right _ _
+end C
+
+theorem solution : Statement := by
+  intro H _ _ _ _ A hu hA _ G hG
+  exact ⟨fun h L hL => main A hu hA G hG h L hL, fun h => h 1 one_pos⟩

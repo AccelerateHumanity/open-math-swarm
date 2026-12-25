@@ -1,0 +1,29 @@
+section Stmt
+variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+
+/-- `A` is reductive: every closed `A`-invariant subspace `V` is reducing, i.e. `Vᗮ` is
+`A`-invariant too (equivalently, `V` is invariant under the adjoint of `A`). -/
+def IsReductive (A : H →L[ℂ] H) : Prop :=
+  ∀ V : Submodule ℂ H, IsClosed (V : Set H) → (∀ x ∈ V, A x ∈ V) → ∀ x ∈ Vᗮ, A x ∈ Vᗮ
+
+/-- `{A^t g : g ∈ G, t ∈ [0,L]}` is a semi-continuous frame for `H`: there are `0 < m ≤ M < ∞`
+with `m ‖f‖² ≤ ∑_{g ∈ G} ∫_0^L |⟨f, A^t g⟩|² dt ≤ M ‖f‖²` for all `f`. The sum and the integrals
+are taken in `[0,∞]`, so no convergence is presupposed. -/
+def IsSemiContFrame (A : H →L[ℂ] H) (G : Set H) (L : ℝ) : Prop :=
+  ∃ m M : ℝ, 0 < m ∧ m ≤ M ∧ ∀ f : H,
+    ENNReal.ofReal (m * ‖f‖ ^ 2) ≤
+        ∑' g : G, ∫⁻ t in Icc (0:ℝ) L, ‖⟪f, opPow A t (g : H)⟫_ℂ‖ₑ ^ 2 ∧
+      ∑' g : G, ∫⁻ t in Icc (0:ℝ) L, ‖⟪f, opPow A t (g : H)⟫_ℂ‖ₑ ^ 2 ≤
+        ENNReal.ofReal (M * ‖f‖ ^ 2)
+end Stmt
+
+/-- Conjecture 2 of "Dynamical Sampling: A Survey" (arXiv:2511.10769), which is Conjecture 5.6 of
+Aldroubi, Huang, Petrosyan (arXiv:1801.10103). Let `A` be an invertible, normal and reductive
+bounded operator on a separable complex Hilbert space `H`, and let `G ⊆ H` be countable. Then
+`{A^t g}_{g ∈ G, t ∈ [0,1]}` is a semi-continuous frame for `H` if and only if
+`{A^t g}_{g ∈ G, t ∈ [0,L]}` is a semi-continuous frame for `H` for every finite `L > 0`. -/
+def Statement.{u} : Prop :=
+  ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    [TopologicalSpace.SeparableSpace H] (A : H →L[ℂ] H),
+    IsUnit A → IsStarNormal A → IsReductive A → ∀ G : Set H, G.Countable →
+      (IsSemiContFrame A G 1 ↔ ∀ L : ℝ, 0 < L → IsSemiContFrame A G L)

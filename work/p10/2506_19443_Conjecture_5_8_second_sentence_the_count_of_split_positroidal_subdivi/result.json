@@ -1,0 +1,17 @@
+{
+ "statement": "For all k >= 2 and n > k, the number of split positroidal subdivisions (exactly two maximal cells, both positroid polytopes) of the hypersimplex Delta(k,n) is (k-1)/2 * n * (n-k-1).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Every two-cell subdivision is cut by x(A)=mu (elementary proof). If both cells are positroids, the three-term Pluecker relation forces A to be a cyclic interval; conversely, truncated Vandermonde matrices realize both cells for a cyclic interval. The pairs (A,mu) number (k-1)n(n-k-1) and are identified in pairs with (A^c,k-mu). Only the second sentence of Conjecture 5.8 is proved.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2506_19443_Conjecture_5_8_second_4ee09556",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2506.19443",
+  "Herrmann-Joswig, Splitting polytopes (2008) (not opened)",
+  "arXiv:1910.11522"
+ ]
+}

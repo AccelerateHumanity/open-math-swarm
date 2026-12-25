@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2506_19443_Conjecture_5_8_second_4ee09556",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2506.19443, Conjecture 5.8 (second sentence)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2506_19443_Conjecture_5_8_second_4ee09556 (63s)\nwarning: Swarm/Cown_arXiv_2506_19443_Conjecture_5_8_second_4ee09556.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2506_19443_Conjecture_5_8_second_4ee09556:irArts\nwarning: Swarm/Cown_arXiv_2506_19443_Conjecture_5_8_second_4ee09556.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k n : Nat),\\n  instLENat.le 2 k →\\n    instLTNat.lt k n →\\n      And (Swarm.splitPositroidal k n).Finite\\n        (Eq (Swarm.splitPositroidal k n).ncard.cast\\n          (instHMul.hMul (instHMul.hMul (instHDiv.hDiv (instHSub.hSub k.cast 1) 2) n.cast)\\n            (instHSub.hSub (instHSub.hSub n.cast k.cast) 1)))\",\"Swarm.splitPositroidal : Nat → (n : Nat) → Set (Set (Set (Fin n → Real))) := fun k n => { Mem := fun S => And (Swarm.IsSubdivision k n S) (And (Swarm.IsPositroidal k n S) (Eq S.ncard 2)) }\",\"Swarm.IsSubdivision : Nat → (n : Nat) → Set (Set (Fin n → Real)) → Prop := (no value)\",\"Swarm.IsPositroidal : Nat → (n : Nat) → Set (Set (Fin n → Real)) → Prop := fun k n S =>\\n  ∀ (P : Set (Fin n → Real)),\\n    Set.instMembership.mem S P → Exists fun B => And (Swarm.IsPositroid k B) (Eq P (Swarm.matroidPolytope B))\",\"Swarm.IsPositroid : Nat → {n : Nat} → Set (Finset (Fin n)) → Prop := fun k {n} B =>\\n  And B.Nonempty\\n    (Exists fun V =>\\n      And (∀ (I : Finset (Fin n)) (h : Eq I.card k), Real.instLE.le 0 (Swarm.maxMinor V I h))\\n        (∀ (I : Finset (Fin n)), Iff (Set.instMembership.mem B I) (Exists fun h => Ne (Swarm.maxMinor V I h) 0)))\",\"Swarm.maxMinor : {k n : Nat} → Matrix (Fin k) (Fin n) Real → (I : Finset (Fin n)) → Eq I.card k → Real := fun {k n} V I h => (V.submatrix id ((instFunLikeOrderEmbedding (Fin k) (Fin n)).coe (I.orderEmbOfFin h))).det\",\"Swarm.matroidPolytope : {n : Nat} → Set (Finset (Fin n)) → Set (Fin n → Real) := fun {n} B => (ClosureOperator.instFunLike (Set (Fin n → Real))).coe (convexHull Real) (Set.image Swarm.vert B)\",\"Swarm.vert : {n : Nat} → Finset (Fin n) → Fin n → Real := fun {n} I i => ite (SetLike.instMembership.mem I i) 1 0\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k n : Nat),\n  instLENat.le 2 k →\n    instLTNat.lt k n →\n      And (Swarm.splitPositroidal k n).Finite\n        (Eq (Swarm.splitPositroidal k n).ncard.cast\n          (instHMul.hMul (instHMul.hMul (instHDiv.hDiv (instHSub.hSub k.cast 1) 2) n.cast)\n            (instHSub.hSub (instHSub.hSub n.cast k.cast) 1)))",
+   "Swarm.splitPositroidal : Nat → (n : Nat) → Set (Set (Set (Fin n → Real))) := fun k n => { Mem := fun S => And (Swarm.IsSubdivision k n S) (And (Swarm.IsPositroidal k n S) (Eq S.ncard 2)) }",
+   "Swarm.IsSubdivision : Nat → (n : Nat) → Set (Set (Fin n → Real)) → Prop := (no value)",
+   "Swarm.IsPositroidal : Nat → (n : Nat) → Set (Set (Fin n → Real)) → Prop := fun k n S =>\n  ∀ (P : Set (Fin n → Real)),\n    Set.instMembership.mem S P → Exists fun B => And (Swarm.IsPositroid k B) (Eq P (Swarm.matroidPolytope B))",
+   "Swarm.IsPositroid : Nat → {n : Nat} → Set (Finset (Fin n)) → Prop := fun k {n} B =>\n  And B.Nonempty\n    (Exists fun V =>\n      And (∀ (I : Finset (Fin n)) (h : Eq I.card k), Real.instLE.le 0 (Swarm.maxMinor V I h))\n        (∀ (I : Finset (Fin n)), Iff (Set.instMembership.mem B I) (Exists fun h => Ne (Swarm.maxMinor V I h) 0)))",
+   "Swarm.maxMinor : {k n : Nat} → Matrix (Fin k) (Fin n) Real → (I : Finset (Fin n)) → Eq I.card k → Real := fun {k n} V I h => (V.submatrix id ((instFunLikeOrderEmbedding (Fin k) (Fin n)).coe (I.orderEmbOfFin h))).det",
+   "Swarm.matroidPolytope : {n : Nat} → Set (Finset (Fin n)) → Set (Fin n → Real) := fun {n} B => (ClosureOperator.instFunLike (Set (Fin n → Real))).coe (convexHull Real) (Set.image Swarm.vert B)",
+   "Swarm.vert : {n : Nat} → Finset (Fin n) → Fin n → Real := fun {n} I i => ite (SetLike.instMembership.mem I i) 1 0"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

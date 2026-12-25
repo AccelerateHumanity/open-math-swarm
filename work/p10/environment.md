@@ -8,3 +8,4 @@
 - Workflow tool available: `cloud/papers.js` with 8 batches; 8 agents run at once (the limit set in the script).
 - Pushing to `cloud/p10` works.
 - No changes to the scripts in `cloud/`.
+- The run was stopped at 09:02 UTC at the project owner's request (relayed by another session) to save usage; items still open then are listed in the final report.

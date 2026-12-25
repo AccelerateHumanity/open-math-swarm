@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2507.16622, Conjecture 3.4: for n >= 4 the 3-partite Turan graph T(n,3) is the unique graph of order n with mobile general position number two and maximum size. (The paper prints n >= 3; at n = 3 this fails trivially, since T(3,3) = K_3 carries three robots.) No connectivity assumption is needed.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Proved for all n >= 4, with the full proof accepted in Lean. (1) A graph with an edge has Mob_gp >= (number of components)+1, so disconnected graphs containing an edge have Mob_gp >= 3. (2) Local lemma: let G be connected with Mob_gp(G) = 2 and W a K4. Some vertex v is not reached by three robots starting in W. Following a shortest path from W to v and comparing distances to the four clique vertices shows that v has no neighbour in W, and that some a' in W is not adjacent to any outside vertex having at least 3 neighbours in W. Hence the set X of outside vertices with 3 neighbours in W is independent and complete to W-a', and none has 4. (3) Induction on edges: with m = n-4 and x = |X|, at most 2m+x edges (2(m-1)+x because of v) leave W. If 3x <= 2m-1 delete W; otherwise delete a vertex of X, whose degree is at most m+3-x. This gives e <= t(n,3)+1 for all graphs with the local property and e <= t(n,3)-1 when such a v exists. So a graph with Mob_gp = 2 containing a K4 has fewer edges than T(n,3); K4-free graphs are covered by Turan's theorem with uniqueness. Mob_gp(T(n,3)) = 2 for n >= 4 is proved directly. Computer check: all graphs of order 4 to 7, and the local lemma on 2210 blocked K4s in random graphs. Prior-art search found no solution; Zenodo, Palomar and Semantic Scholar could not be opened.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2507_16622_Conjecture_3_4_3d4f247c",
+ "lean_mode": "proof",
+ "lean_path": "work/p10/2507_16622_Conjecture_3_4/solution.lean",
+ "writeup_path": "work/p10/2507_16622_Conjecture_3_4/writeup.md",
+ "references": [
+  "arXiv:2507.16622",
+  "arXiv:2209.12631 (seen in search extracts only)",
+  "Mathlib.Combinatorics.SimpleGraph.Extremal.Turan"
+ ],
+ "next_step": "Independent reading of Statement against the paper; repeat the novelty search on Zenodo, Palomar and citation lists."
+}

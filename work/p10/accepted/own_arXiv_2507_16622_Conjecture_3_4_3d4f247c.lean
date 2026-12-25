@@ -5,7 +5,7 @@ namespace Swarm
 /-!
 # The maximum size of a graph with mobile general position number two
 
-Conjecture 3.4 of E. Shallcross, J. Tuite, A. Evans, A. Krishnakumar,
+Conjecture 3.4 of E. Shallcross, J. Tuite, A. Evans, A. Krishnakumar, S. Boshar,
 "Solution to some conjectures on mobile position problems", arXiv:2507.16622.
 
 `T(n,3)` is Mathlib's `SimpleGraph.turanGraph n 3`. The paper writes `n ≥ 3`, but for `n = 3` the

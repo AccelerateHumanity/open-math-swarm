@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_2512_10442_Question_5_11_66b8fc40",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2512.10442, Question 5.11"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_10442_Question_5_11_66b8fc40 (89s)\nwarning: Swarm/Cown_arXiv_2512_10442_Question_5_11_66b8fc40.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_10442_Question_5_11_66b8fc40:irArts\nwarning: Swarm/Cown_arXiv_2512_10442_Question_5_11_66b8fc40.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (𝕜 : Type) [inst : RCLike 𝕜], Swarm.StatementOver 𝕜\",\"Swarm.StatementOver : (𝕜 : Type) → [RCLike 𝕜] → Prop := fun 𝕜 [RCLike 𝕜] =>\\n  ∀ (X Y : Type) [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X] [FiniteDimensional 𝕜 X]\\n    [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace 𝕜 Y] [CompleteSpace Y] [UniformConvexSpace Y],\\n    Swarm.HasBPBp 𝕜 X Y\",\"Swarm.HasBPBp : (𝕜 : Type u_1) →\\n  [inst : RCLike 𝕜] →\\n    (X : Type u_2) →\\n      (Y : Type u_3) →\\n        [inst_1 : NormedAddCommGroup X] → [NormedSpace 𝕜 X] → [inst_3 : NormedAddCommGroup Y] → [NormedSpace 𝕜 Y] → Prop := fun 𝕜 [RCLike 𝕜] X Y [inst_1 : NormedAddCommGroup X] [NormedSpace 𝕜 X] [inst_3 : NormedAddCommGroup Y]\\n    [NormedSpace 𝕜 Y] =>\\n  ∀ (ε : Real),\\n    Real.instLT.lt 0 ε →\\n      Exists fun η =>\\n        And (Real.instLT.lt 0 η)\\n          (And (Real.instLT.lt η ε)\\n            (∀ (T : ContinuousLinearMap (RingHom.id 𝕜) X Y),\\n              Eq (ContinuousLinearMap.hasOpNorm.norm T) 1 →\\n                ∀ (x : X),\\n                  Eq (inst_1.norm x) 1 →\\n                    Real.instLT.lt (instHSub.hSub 1 η) (inst_3.norm (ContinuousLinearMap.funLike.coe T x)) →\\n                      Exists fun S =>\\n                        Exists fun x₀ =>\\n                          And (Eq (inst_1.norm x₀) 1)\\n                            (And (Eq (ContinuousLinearMap.hasOpNorm.norm S) 1)\\n                              (And (Eq (inst_3.norm (ContinuousLinearMap.funLike.coe S x₀)) 1)\\n                                (And (Real.instLT.lt (ContinuousLinearMap.hasOpNorm.norm (instHSub.hSub S T)) ε)\\n                                  (Real.instLT.lt (inst_1.norm (instHSub.hSub x x₀)) ε))))))\",\"Swarm.HasBPBp._proof_1 : ∀ (Y : Type u_1) [inst : NormedAddCommGroup Y], IsTopologicalAddGroup Y := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (𝕜 : Type) [inst : RCLike 𝕜], Swarm.StatementOver 𝕜",
+   "Swarm.StatementOver : (𝕜 : Type) → [RCLike 𝕜] → Prop := fun 𝕜 [RCLike 𝕜] =>\n  ∀ (X Y : Type) [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X] [FiniteDimensional 𝕜 X]\n    [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace 𝕜 Y] [CompleteSpace Y] [UniformConvexSpace Y],\n    Swarm.HasBPBp 𝕜 X Y",
+   "Swarm.HasBPBp : (𝕜 : Type u_1) →\n  [inst : RCLike 𝕜] →\n    (X : Type u_2) →\n      (Y : Type u_3) →\n        [inst_1 : NormedAddCommGroup X] → [NormedSpace 𝕜 X] → [inst_3 : NormedAddCommGroup Y] → [NormedSpace 𝕜 Y] → Prop := fun 𝕜 [RCLike 𝕜] X Y [inst_1 : NormedAddCommGroup X] [NormedSpace 𝕜 X] [inst_3 : NormedAddCommGroup Y]\n    [NormedSpace 𝕜 Y] =>\n  ∀ (ε : Real),\n    Real.instLT.lt 0 ε →\n      Exists fun η =>\n        And (Real.instLT.lt 0 η)\n          (And (Real.instLT.lt η ε)\n            (∀ (T : ContinuousLinearMap (RingHom.id 𝕜) X Y),\n              Eq (ContinuousLinearMap.hasOpNorm.norm T) 1 →\n                ∀ (x : X),\n                  Eq (inst_1.norm x) 1 →\n                    Real.instLT.lt (instHSub.hSub 1 η) (inst_3.norm (ContinuousLinearMap.funLike.coe T x)) →\n                      Exists fun S =>\n                        Exists fun x₀ =>\n                          And (Eq (inst_1.norm x₀) 1)\n                            (And (Eq (ContinuousLinearMap.hasOpNorm.norm S) 1)\n                              (And (Eq (inst_3.norm (ContinuousLinearMap.funLike.coe S x₀)) 1)\n                                (And (Real.instLT.lt (ContinuousLinearMap.hasOpNorm.norm (instHSub.hSub S T)) ε)\n                                  (Real.instLT.lt (inst_1.norm (instHSub.hSub x x₀)) ε))))))",
+   "Swarm.HasBPBp._proof_1 : ∀ (Y : Type u_1) [inst : NormedAddCommGroup Y], IsTopologicalAddGroup Y := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
