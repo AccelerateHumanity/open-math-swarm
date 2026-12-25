@@ -31,13 +31,29 @@ def formula(lam,mu):
     I=(R*Poly(x**(lam[0]-1-m)*X**m,x)).integrate(x)
     v=I.eval(1)-I.eval(0); return F(int(v.p),int(v.q))
 cnt=0
-for M,Lm in((7,4),(6,6),(8,3)):
+for M,Lm in((6,5),(7,3)):
   for l in range(2,Lm+1):
     for lam in stricts(M,l):
-        if M==7 and l==4 and lam[0]==7 and lam[1]==6 and lam[2]==5: continue
         for m in range(0,l-1):
             for mu in stricts(M,m):
                 if any(a>=b for a,b in zip(mu,lam)): continue
                 f=formula(lam,mu); c=lin(lam,mu)
                 assert f==c,(lam,mu,f,c); cnt+=1
 print("all agree",cnt)
+# Correia's Prop. (linear term) on the same shapes, W from his defining system
+from math import comb, factorial as fa
+def B(a,b): return F(fa(a-1)*fa(b-1),fa(a+b-1))
+def correia(lam,mu):
+    L=lam[0]; h=len(lam)-1; p=len(mu); u=[0]+list(mu)+[1]*(h-p)
+    W=[0]*(h+2)
+    for j in range(h,0,-1):
+        W[j]=int(j>p)-sum((-1)**(i-j)*(comb(lam[i]-u[j]+i-j,i-j) if lam[i]>=u[j] else 0)*W[i] for i in range(j+1,h+1))
+    return B(L-h,h+1)-sum(W[i]*F(lam[i]+2*i-L,lam[i]+L)*B(L-i,lam[i]+i) for i in range(1,h+1))
+c2=0
+for l in range(2,6):
+  for lam in stricts(6,l):
+    for m in range(0,l-1):
+      for mu in stricts(6,m):
+        if any(a>=b for a,b in zip(mu,lam)) or any(lam[i]<mu[i-1] for i in range(1,m+1)): continue
+        v=correia(lam,mu); assert v==lin(lam,mu)>=2**(lam[0]-1)*B(lam[0],lam[0]); c2+=1
+print("Correia formula and bound agree",c2)

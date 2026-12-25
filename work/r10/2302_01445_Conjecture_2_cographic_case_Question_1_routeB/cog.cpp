@@ -27,7 +27,9 @@ bool dfs(int k){ // positions 0..k-1 filled
   if(k>0){U p=(1u<<seqv[k-1])|(1u<<i); for(size_t b=0;b<bonds.size();b++) if(!sat[b]&&(bonds[b]&p)==p){sat[b]=1;newly.push_back(b);} }
   for(size_t b=0;b<bonds.size()&&ok;b++) if(!sat[b]){ U rem=bonds[b]&~used; if(!rem){ok=false;break;}
      // if exactly one unplaced element and last placed not in bond: the unplaced one can only pair with future elements, all of which outside bond except none -> fail
-     if((rem&(rem-1))==0 && !(bonds[b]>>i&1)) ok=false; }
+     U Am=(1u<<r)-1, Bm=Am<<r; U nextSide = (side==0)?Bm:Am; // side of position k+1
+     bool poss = ((rem&Am)&&(rem&Bm)) || ((bonds[b]>>i&1) && (rem&nextSide));
+     if(!poss) ok=false; }
   if(ok&&dfs(k+1)) {used&=~(1u<<i); for(int b:newly)sat[b]=0; return true;}
   used&=~(1u<<i); for(int b:newly)sat[b]=0;
  }
@@ -45,7 +47,7 @@ int fnd(int s,int x){while(fa[s][x]!=x)x=fa[s][x];return x;}
 vector<int> side_;
 void rec(int i,int ca,int cb){
  int m=GE.size(); if(i==m){ E.clear(); for(int j=0;j<m;j++)if(side_[j]==0)E.push_back(GE[j]); for(int j=0;j<m;j++)if(side_[j]==1)E.push_back(GE[j]);
-   ndec++; if(!check()){nbad++;report();} return;}
+   ndec++; if(getenv("COUNTONLY")) return; if(!check()){nbad++;report();} else if(getenv("PRINT")&&ndec%997==1){ printf("SOL %d",n); for(int j=0;j<2*r;j++)printf(" %d-%d",E[seqv[j]].first,E[seqv[j]].second); puts("");} return;}
  for(int s=0;s<2;s++){ if(i==0&&s==1)continue; if(s==0&&ca==n-1)continue; if(s==1&&cb==n-1)continue;
    int u=fnd(s,GE[i].first),v=fnd(s,GE[i].second); if(u==v)continue;
    fa[s][u]=v; side_[i]=s; rec(i+1,ca+(s==0),cb+(s==1)); fa[s][u]=u; }

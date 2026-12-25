@@ -1,0 +1,15 @@
+{
+ "statement": "For strict partitions mu contained in lambda, with Q the cell poset of the shifted skew shape lambda/mu, |lambda/mu|! * Omega(Q;t) has nonnegative integer coefficients (arXiv:2503.16403v3, Conjecture 7.10).",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": false,
+ "summary": "Already proved by Tomas Correia, 'Order Polynomial Positivity for Width-Two Posets, Shifted Skew Shapes, and Periodic Skew Diagrams', v1.0, 17 December 2026, doi:10.5281/zenodo.25343714 (unrefereed preprint), theorem 'Proof of Conjecture 7.10 for shifted skew shapes'. For connected shapes meeting the diagonal, with outer parts L=x_0>...>x_h, he derives c_1 = B(L-h,h+1) - sum W_i C_i(x_i) from nonintersecting paths and an exterior-algebra expansion, then bounds c_1 >= 2^(L-1) B(L,L) > 0 by comparison with the full staircase; shapes missing the diagonal are ordinary skew shapes, and ideal splitting gives the other coefficients. We read the LaTeX source in the public supplement repository, re-derived each step of the shifted section and found no gap. Our independent exact check: 7314 pairs (lambda,mu) with at most 10 cells and |lambda|<=17 have nonnegative coefficients; formula and bound hold for all 1332 connected ones, with equality only at full staircases. The Zenodo page itself could not be opened; no Lean formalization was found in the repository folder. The proof is Correia's, not ours.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r10/2503_16403_Conjecture_7_10_routeB/writeup.md",
+ "references": [
+  "T. Correia, doi:10.5281/zenodo.25343714 (17 Dec 2026); source at github.com/Toolbloxindex/solved-problems/tree/main/research/width2-shifted-cylindric-order-positivity, commit 1f43f2f",
+  "arXiv:2503.16403v3, Conjecture 7.10, Theorem 3.4",
+  "arXiv:2611.19371 (straight shifted case)"
+ ],
+ "next_step": "Record as solved by Correia; stop routes A and C. A Lean formalization of his proof would be the only remaining contribution, credited to him."
+}

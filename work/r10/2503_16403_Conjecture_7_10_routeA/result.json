@@ -1,0 +1,7 @@
+{"statement":"For strict partitions mu contained in lambda, the cell poset Q of the shifted skew shape lambda/mu satisfies |lambda/mu|! * Omega(Q;t) in Z_{>=0}[t] (arXiv:2503.16403v3, Conjecture 7.10).",
+"verdict":"already_solved","confidence":0.97,"complete_argument":false,
+"summary":"Proved by Tomas Correia, v1.0 of 17 December 2026, doi 10.5281/zenodo.25343714 (LaTeX read in github.com/Toolbloxindex/solved-problems, commit 1f43f2f; Zenodo page not accessible here; unrefereed). For connected shapes meeting the diagonal with first part L it shows c_1 >= 2^(L-1) B(L,L) > 0; Theorem 3.4 of the source then gives all coefficients. The section was read step by step without finding a gap. Independent checks: formula and bound agree with exact values for all 2353 connected diagonal shapes with lambda_1 <= 7, and with a separately derived Pfaffian formula on 2000 random shapes up to 230 cells. An exhaustive search over lambda_1 <= 13 (up to 91 cells) found no negative linear coefficient. The preprint was located through route B.",
+"lean_status":"none",
+"references":["T. Correia, doi:10.5281/zenodo.25343714","arXiv:2503.16403v3","arXiv:2611.19371"],
+"writeup_path":"work/r10/2503_16403_Conjecture_7_10_routeA/writeup.md",
+"next_step":"Drop as an open problem on all routes. Optional: formalize Correia's proof in Lean, with attribution."}
