@@ -1,0 +1,17 @@
+{
+ "statement": "Matic-Radoicic-Stefanica, arXiv:2504.08938v4, Conjecture 1.4: for 0<a<b, d>=3 and all integers k>=2, the maximum U_k and minimum L_k of the k-th order environment derivative of first-passage time divided by (b-a) (over n, k-sets S of edges, and environments) are U_k = C(k-2, ceil((k-2)/2)) and L_k = -C(k-2, ceil((k-2)/2)).",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": false,
+ "summary": "The conjecture is already proved, for all k>=2, d>=3 and 0<a<b, in the Left to Solve repository: proofs/arxiv-2504.08938.lean (PR 248500, listed as merged, 2026-12-10), adapted from PR 166284 (2026-12-01) by yohann-bearzi, whose header credits the Lean proof to yohann-bearzi using Claude Opus 5.5. The scout's brief missed it: it only cites the earlier partial reduction, PR 175412. What was checked here: I read the target statement (box [-2n,2n]^d, simple nearest-neighbour paths, alternating sum over subsets of S, IsGreatest and IsLeast equal to +-C(k-2, floor((k-1)/2)), which is the same number as ceil((k-2)/2)). It matches the conjecture, except that both endpoints range over all distinct pairs of box vertices; its upper bound therefore covers the paper's endpoints, and the paper's Proposition 3.2 already gives attainment in its own setting. The file's final theorem has the type of that statement; a text search found no sorry, axiom or native_decide. I did not compile the file, nor read every Lean line. I did re-derive the upper-bound argument by hand from its header and found it correct. Argument: (1) Pivot: with all of S at weight a, let z be the endpoint of an S-edge nearest the source x, at distance rho, and e=zq that edge. With D the distance when e has weight b, f(T+e)-f(T)=max(0, D(x,y)-(rho+a+D(q,y))) lies in [0,b-a], so it is the integral over s in (0,b-a) of the indicator of U_s: rho+a+s+D(q,y)<D(x,y). (2) Competition: U_s says source q (delayed) beats source x to y. On every subcube of positive dimension it is monotone in some coordinate, namely a free edge whose endpoint is reached first by one of the sources when all free edges are at a. (3) For nested families P_0 containing P_1 ... containing P_(l-1) on an (n+1)-set, each with this hereditary property, |sum (-1)^i alt(P_i)| <= W(n,l), the number of n-step +-1 walks from l staying positive: split on the monotone coordinate of P_0 to get chains of lengths l+1 and l-1. With l=1 and n=k-2 this is C(k-2, floor((k-2)/2)). (4) Attainment: two lanes along the sides of a square. Not searched (host blocked or rate limited): Zenodo, Palomar registry, Semantic Scholar, and some GitHub phrase searches. No new mathematics is claimed and no Lean file was submitted.",
+ "lean_status": "none",
+ "references": [
+  "arXiv:2504.08938v4, Conjecture 1.4 (I. Matic, R. Radoicic, D. Stefanica)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/248500 (proofs/arxiv-2504.08938.lean, full proof)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/166284 (yohann-bearzi, the original proof it is adapted from)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/252557 (R1.H3, all upper bounds, projected from the full proof)",
+  "https://github.com/lefttosolve2/open-math-agents/pull/175412 (earlier partial reduction)",
+  "Repository commit read: 696f9bfd0fd3073ad28d44f2f6c343d3992266cb"
+ ],
+ "next_step": "Drop this target and mark it solved in the tracker. If independent confirmation is wanted, compile the merged file in a sandbox."
+}

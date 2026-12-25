@@ -1,0 +1,8 @@
+{"statement":"Let (x_n) be a basis (dense span, biorthogonal functionals, both bounded) of a real or complex Banach space X. Q1: if (x_n) is Cesaro quasi-greedy or de la Vallee-Poussin quasi-greedy, is it quasi-greedy? Q2: if it is 1-CQG, is it C-quasi-greedy for some C >= 1? Answer proved: yes to both.",
+"verdict":"claimed_proof","confidence":0.98,"complete_argument":true,
+"summary":"Both questions have the answer yes: VPQG with constant K implies C-quasi-greedy with C depending only on K and alpha=sup|x_n| sup|x_n*|; K-CQG implies 3K-VPQG. Steps: flat top parts and near unconditionality; truncation quasi-greediness by induction on m; then flattening x to y so that the second half of the greedy set comes first in a greedy ordering of y. See writeup.md.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2504_13350_Question_1_and_Questi_67986a7c",
+"lean_path":"work/p12/2504_13350_Question_1_and_Question_2/solution.lean",
+"writeup_path":"work/p12/2504_13350_Question_1_and_Question_2/writeup.md",
+"references":["arXiv:2504.13350v2"],
+"next_step":"Repeat the prior-art search on Zenodo, Palomar, Semantic Scholar and GitHub issues before publishing; compare the Lean Statement with the paper."}
