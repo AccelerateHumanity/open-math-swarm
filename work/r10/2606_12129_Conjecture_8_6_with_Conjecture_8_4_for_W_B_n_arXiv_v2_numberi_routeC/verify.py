@@ -132,6 +132,53 @@ def main():
             if not ok: break
         if ok and all(tuple(f[t] for t in itertools.combinations(q,3)) in patA for q in signed((1,2,3,4))): sol.append((ch,f,gg))
     print('(C) number of [4]-data:',len(sol))
-    for s in sol: print(s[0],s[2])
+    check_C(dat,names,sol)
     return dat,sol
-if __name__=='__main__': main()
+def check_C(dat,names,sol):
+    """Lemma 6 (table of B_3 data) and Lemma 7 (statements about [4]-data) of the write-up"""
+    B2={k:tuple(sorted((p,q) for p,q in k if (p,q) not in G('B',2).weak)) for k in names}
+    block=[k for k,v in B2.items() if v==(((-2,1),(-1,2)),((1,-2),(2,-1)))][0]
+    split=[k for k,v in B2.items() if v==(((-1,-2),(1,-2)),((-1,2),(1,2)))][0]
+    bl,sp=names[block],names[split]
+    val=lambda f,ts:[f[t] for t in ts]
+    def cls(f,g,T=(1,2,3)):
+        a,b,c=T; p=(g[(a,c)],g[(b,c)]); assert p in((bl,bl),(sp,bl),(sp,sp))
+        t={(bl,bl):0,(sp,bl):1,(sp,sp):2}[p]
+        pos=[(a,b,c)]; neg=[(-c,-b,-a)]
+        if t==0:
+            assert g[(a,b)]==bl
+            chi=f[(-c,-b,-a)]; o={'H':'L','L':'H'}[chi]
+            assert f=={**f,(a,b,c):o,(-a,b,c):f[(-a,b,c)]}
+            return 0,chi
+        if t==1:
+            assert g[(a,b)]==sp; chi=f[(-b,a,c)]; 
+            assert val(f,[(a,b,c),(-a,b,c)])==['L']*2 and val(f,[(-c,-b,a),(-c,-b,-a)])==['H']*2
+            assert val(f,[(-b,a,c),(-b,-a,c),(-c,a,b),(-c,-a,b)])==[chi]*4
+            return 1,chi
+        assert val(f,[(a,b,c),(-a,b,c),(-b,a,c),(-b,-a,c)])==['H']*4 and val(f,[(-c,a,b),(-c,-a,b),(-c,-b,a),(-c,-b,-a)])==['L']*4
+        return 2,None
+    tab=[]
+    for f,g in dat: tab.append((cls(f,{k:names[v] for k,v in g.items()}),tuple(sorted(f.items())),tuple(sorted((k,names[v]) for k,v in g.items()))))
+    # (class,chi) determines f; for class 0,1 also g
+    d={}
+    for c,f,g in tab: assert d.setdefault(c,f)==f
+    assert len({(c,g) for c,f,g in tab if c[0]<2})==4 and sum(c[0]==2 for c,_,_ in tab)==4
+    for ch,f,g in sol:
+        mu=[a for a in(1,2,3) if g[(a,4)]==sp]; assert mu==list(range(1,len(mu)+1)); mu=len(mu)
+        assert all(g[(a,4)]==bl for a in range(mu+1,4))
+        chis=set()
+        for T in itertools.combinations(range(1,5),3):
+            sm=sum(a<=mu for a in T)
+            if sm==3: continue
+            t,chi=cls(f,g,T); assert t==sm
+            if sm==1: chis.add(chi)
+        assert len(chis)<=1
+        large=[a for a in range(1,5) if a>mu]
+    print('Lemmas 6 and 7 verified')
+def crosscheck_B4():
+    g=G('B',4); S=solve(g); print('B4 (independent check, not used):',len(S)); assert len(S)==25
+    ds=set()
+    for E in S:
+        f,gg=datum(E,4); ds.add((tuple(sorted(f.items())),tuple(sorted((k,tuple(sorted(v))) for k,v in gg.items()))))
+    assert len(ds)==25; print('B4: data independent of position, 25 distinct data')
+if __name__=='__main__': main(); crosscheck_B4()
