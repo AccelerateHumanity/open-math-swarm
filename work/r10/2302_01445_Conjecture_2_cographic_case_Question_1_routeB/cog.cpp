@@ -34,7 +34,8 @@ bool dfs(int k){ // positions 0..k-1 filled
   used&=~(1u<<i); for(int b:newly)sat[b]=0;
  }
  return false;}
-bool check(){ computeBonds(); sat.assign(bonds.size(),0); used=0; return dfs(0);}
+bool useCached=false; vector<U> bondsG; int permv[64];
+bool check(){ if(useCached){ bonds.clear(); for(U m:bondsG){U t=0; for(int j=0;j<2*r;j++) if(m>>j&1) t|=1u<<permv[j]; bonds.push_back(t);} } else computeBonds(); sat.assign(bonds.size(),0); used=0; return dfs(0);}
 string canon(int v,int p,vector<vector<int>>&adj){vector<string>c;for(int w:adj[v])if(w!=p)c.push_back(canon(w,v,adj));sort(c.begin(),c.end());string s="(";for(auto&x:c)s+=x;return s+")";}
 string treeCanon(vector<pair<int,int>>&ed,int n){vector<vector<int>>adj(n);for(auto&e:ed){adj[e.first].push_back(e.second);adj[e.second].push_back(e.first);}
  string best="~";for(int v=0;v<n;v++){string s=canon(v,-1,adj);if(s<best)best=s;}return best;}
@@ -46,15 +47,15 @@ int fa[2][32];
 int fnd(int s,int x){while(fa[s][x]!=x)x=fa[s][x];return x;}
 vector<int> side_;
 void rec(int i,int ca,int cb){
- int m=GE.size(); if(i==m){ E.clear(); for(int j=0;j<m;j++)if(side_[j]==0)E.push_back(GE[j]); for(int j=0;j<m;j++)if(side_[j]==1)E.push_back(GE[j]);
+ int m=GE.size(); if(i==m){ E.clear(); for(int j=0;j<m;j++)if(side_[j]==0){permv[j]=E.size();E.push_back(GE[j]);} for(int j=0;j<m;j++)if(side_[j]==1){permv[j]=E.size();E.push_back(GE[j]);}
    ndec++; if(getenv("COUNTONLY")) return; if(!check()){nbad++;report();} else if(getenv("PRINT")&&ndec%997==1){ printf("SOL %d",n); for(int j=0;j<2*r;j++)printf(" %d-%d",E[seqv[j]].first,E[seqv[j]].second); puts("");} return;}
  for(int s=0;s<2;s++){ if(i==0&&s==1)continue; if(s==0&&ca==n-1)continue; if(s==1&&cb==n-1)continue;
    int u=fnd(s,GE[i].first),v=fnd(s,GE[i].second); if(u==v)continue;
    fa[s][u]=v; side_[i]=s; rec(i+1,ca+(s==0),cb+(s==1)); fa[s][u]=u; }
 }
-int mainG6(){ char buf[256]; while(scanf("%255s",buf)==1){ string s=buf; int nn=s[0]-63; n=nn;r=n-1; GE.clear(); int k=0;
+int mainG6(){ char buf[256]; long long lo=0,hi=1LL<<60,idx=0; if(getenv("LO"))lo=atoll(getenv("LO")); if(getenv("HI"))hi=atoll(getenv("HI")); while(scanf("%255s",buf)==1){ idx++; if(idx<=lo||idx>hi) continue; string s=buf; int nn=s[0]-63; n=nn;r=n-1; GE.clear(); int k=0;
   for(int j=1;j<nn;j++)for(int i=0;i<j;i++){ int byte=s[1+k/6]-63; int bit=(byte>>(5-k%6))&1; if(bit)GE.push_back({i,j}); k++;}
-  for(int s2=0;s2<2;s2++)for(int x=0;x<n;x++)fa[s2][x]=x; side_.assign(GE.size(),0); ngr++; long long d0=ndec; rec(0,0,0);
+  for(int s2=0;s2<2;s2++)for(int x=0;x<n;x++)fa[s2][x]=x; side_.assign(GE.size(),0); ngr++; E=GE; computeBonds(); bondsG=bonds; useCached=true; long long d0=ndec; rec(0,0,0);
   if(ndec==d0) fprintf(stderr,"graph %s has no decomposition\n",buf);
  } printf("graphs %lld decompositions %lld bad %lld nodes %lld\n",ngr,ndec,nbad,nodes); return 0;}
 int main(int argc,char**argv){ string mode=argv[1]; if(mode=="g6") return mainG6(); n=atoi(argv[2]); r=n-1;
