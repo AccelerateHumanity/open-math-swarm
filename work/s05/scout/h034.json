@@ -1,0 +1,44 @@
+{
+ "read": "40 abstracts; --statements run on all 40 papers; opened text of 2612.09467, 2612.11267, 2612.10414, 2612.12178, 2612.12797, 2610.34808, 2612.14536",
+ "candidates": [
+  {
+   "source_id": "2612.09467",
+   "label": "Question 4.1",
+   "title": "Pre-period independence of periodic integer continued fraction expansions of sqrt(m)",
+   "url": "https://arxiv.org/abs/2612.09467",
+   "statement": "Notation: [c1,...,cn] = c1 + 1/(c2 + 1/(... + 1/cn)) with 1/0 = inf, 1/inf = 0, a + inf = inf; an infinite periodic integer continued fraction [b1,...,bN, overline(a1,...,al)] (all entries in Z) is the limit of its truncations. Such an expansion of sqrt(m) is of (N,l)-type, and non-degenerate if b2...bN a1...al != 0 (b1 may be 0). For m a positive non-square integer, M_{N,l} = {sqrt m : sqrt m has an (N,l)-type PICF expansion}, M*_{N,l} = {sqrt m : sqrt m has a non-degenerate (N,l)-type PICF expansion}. Question: is M_{1,l} = M*_{1,l} for every l >= 1? Equivalently, if sqrt m has an (N,l)-type periodic integer continued fraction expansion for some N, does it have a non-degenerate (1,l)-type one? (Affirmative answer gives M*_{1,l} = M*_{N,l} for all N, l.)",
+   "known": "Proved for l <= 3 (Theorem 1.4); M_{1,l} = M_{N,l} for all N, l (Theorem 1.2). The paper's proof shows m is in M_{1,l} iff some (u,v), v != 0, with u^2 - m v^2 = (-1)^l has u/v with an integer CF of length <= l (Farey-graph distance from inf <= l). Our quick brute-force check (all entries |a_i| <= B, b1 then forced by E11 = E22): no m with an (1,l) expansion but no non-degenerate one for l=4, m <= 300 (B=70); l=5, m <= 200 (B=25); l=6, m <= 120 (B=22). Smaller B left apparent gaps (e.g. l=5: 74, 130, 185 at B=14) that disappear at larger B, so non-degenerate expansions may need larger entries.",
+   "why": "The obstruction is only that zero partial quotients appear when a Farey path from inf to u/v is turned into the period (Lemma 2.5 builds c_l = c0 + (u - gamma)/v, which may be 0, and short geodesics may need padding). Attack: pad a geodesic ICF of u/v to length l without zeros using [..,c] = [..,c-1,1] = [..,c+1,-1] and the freedom to choose among geodesics, other Pell solutions (u,v), and the sign; control the last quotient c_l by modular freedom. Computation up to large m and l = 4..8 first to look for a counterexample, then a uniform construction. Statable in Lean with matrices M(c) = [[c,1],[1,0]] and the Brock-Elkies-Jordan convergence criterion (or directly with limits of convergents).",
+   "status_check": "prior.py (arXiv number + 3 phrasings): no tracker or GitHub hit (GitHub search hit a rate limit for some phrasings; Zenodo, Palomar and Semantic Scholar blocked, not searched). WebSearch 'non-degenerate periodic integer continued fraction expansion sqrt(m) pre-period Yoshizaki': only the paper itself and Kanamura-Yoshizaki 2208.08347. Paper posted 6 Dec 2026. Nothing found that settles it.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2612.11267",
+   "label": "McCranie's conjecture (OEIS A056777, Stephan's list), stated as open in the introduction",
+   "title": "Simultaneous jumps of the totient and sum-of-divisors functions at squarefree integers",
+   "url": "https://arxiv.org/abs/2612.11267",
+   "statement": "Let phi be Euler's totient function and sigma the sum-of-divisors function. Conjecture (McCranie, 2000): every composite positive integer n with phi(n+12) = phi(n) + 12 and sigma(n+12) = sigma(n) + 12 is of the form n = p(p+8) where p, p+2, p+6, p+8 are all prime.",
+   "known": "Verified for n <= 10^12 (Roy Choudhury and Wei, arXiv 2606.10331), proved when n and n+12 are squarefree semiprimes (same authors), and when n and n+12 are both squarefree (this paper, Corollary 2; Theorem 1 handles every h not divisible by 8). The remaining case: n or n+12 is not squarefree.",
+   "why": "The squarefree proof uses phi(n)+sigma(n) and sigma(n)-phi(n) as sums over even and odd subsets of the prime factors. For the non-squarefree case, write n = A*s, n+12 = B*t with A, B the squareful parts; then gcd(n, n+12) | 12 means a square factor p^2 of one of them comes with p^2 | n only, and the two equations give sigma(n)-phi(n) = sigma(n+12)-phi(n+12), which is big (about 2n/p) when p^2 | n. Try to show this forces both sides to have a small prime factor and then a finite case analysis. Alternatively, a targeted search beyond 10^12 in families n = p^2 q, n = p^2 q r, etc. for a counterexample. Hard; honest low tractability.",
+   "status_check": "prior.py (arXiv number, 'McCranie conjecture', 'A056777', 'totient sum of divisors jump'): nothing. WebSearch 'McCranie conjecture phi(n+12)=phi(n)+12 sigma(n+12)=sigma(n)+12 A056777 proof': only 2606.10331 (partial) and this paper; both say the general conjecture is open. OEIS page itself could not be opened (blocked); saw only a search extract.",
+   "tractability": 2,
+   "interest": 6,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2612.12797",
+   "label": "Conjecture 13",
+   "title": "On the non-triviality of the Minkowski spectrum over function fields",
+   "url": "https://arxiv.org/abs/2612.12797",
+   "statement": "Let K~ = F_q((x^{-1})) with |f| = q^{deg f}, R = F_q[x]. A unimodular lattice is Lambda = g R^d with g in GL_d(K~), |det g| = 1. Minkowski function: mu(Lambda) = sup_{z in K~^d} inf_{lambda in Lambda} prod_{i=1}^d |z_i - lambda_i|; Minkowski spectrum S_{d,q} = {mu(Lambda) : Lambda unimodular in K~^d}. It is known that mu(Lambda) <= q^{-d}. Conjecture 13: for every prime power q and every d >= 2, if q^{-(d+k)} is in S_{d,q} for some integer k >= 0, then q^{-(d+j)} is in S_{d,q} for every integer 0 <= j <= k.",
+   "known": "S_{2,q} = {q^{-2}} (Soffer Aranov). This paper refutes Soffer Aranov's Conjecture 1.36 (S_{d,q} = {q^{-d}}) for d >= max(3,q), computes mu for lattices with basis [[I, x^{-m} 1],[0,1]] giving values q^{-(d + sum_j floor((d-1)/q^j))}, shows at least floor((d-1)/q)+1 values, and gives an ad hoc example for d=3, q=4 (value 4^{-4}). Problem 14 (sup of k) is also left open.",
+   "why": "The explicit families already realise values q^{-(d+k)} with k given by digit-type sums; a counterexample would need a lattice attaining q^{-(d+k)} while q^{-(d+j)} is missed. Small cases (q=2,3, d=3,4) reduce to finite linear algebra over F_q on truncated Laurent coefficients as in Section 5, so an exhaustive computer search of lattices of the form [[I, theta],[0,1]] with theta of bounded precision could find a gap, or show which values occur. Low tractability; Lean formalisation would be heavy.",
+   "status_check": "prior.py (arXiv number, 'Minkowski spectrum function fields'): nothing. WebSearch 'Minkowski spectrum function fields multiplicative covering radius unimodular lattices conjecture Soffer Aranov': only Soffer Aranov 2308.03071, the 2024 CNT paper on counterexamples to uniqueness of the maximiser (a different statement), 2503.11987 (periodic lattices) and this paper; nothing on Conjecture 13. Search extracts only; full texts not opened.",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 9
+  }
+ ]
+}

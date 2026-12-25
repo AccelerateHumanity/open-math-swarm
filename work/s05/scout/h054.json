@@ -1,0 +1,109 @@
+{
+ "read": "39 abstracts read; paper.py --statements run on all 39 papers; full text opened for 2611.04486, 2611.08869, 2611.39974, 2610.16060, 2611.36033, 2610.35794, 2611.25892, 2611.26446, plus 2509.14184, 2602.08871, 1805.09394, 2607.06396 for context. Could not open: arxiv.org/oeis/Zenodo/Semantic Scholar/Palomar (blocked); GitHub search in prior.py hit rate limits for most queries.",
+ "candidates": [
+  {
+   "source_id": "2610.16060",
+   "label": "Open question from [KMZ18], restated in Sec. 1.1 (\"tantalizing open question\")",
+   "title": "Online Submodular Welfare Maximization: Computation is not the Bottleneck",
+   "url": "https://arxiv.org/abs/2610.16060",
+   "statement": "Online submodular welfare maximization (OSW): there are n agents, each with a monotone submodular valuation f_i : 2^M -> R_{>=0} with f_i(empty)=0, known to the algorithm. The items of a finite set M arrive one by one and each must be given to an agent irrevocably on arrival. Greedy gives each arriving item to an agent with the largest marginal gain f_i(S_i + j) - f_i(S_i), where S_i is i's current bundle. In the random-order model the adversary picks the instance and the items arrive in a uniformly random order. Question (Korula-Mirrokni-Zadimoghaddam): is greedy (1-1/e)-competitive in random order? That is, is E_order[welfare of greedy] >= (1-1/e) * max over partitions (S_1..S_n) of sum_i f_i(S_i) for every instance (ties may be broken adversarially; the question is open for this version)?",
+   "known": "Greedy is 0.5052-competitive (KMZ18) and 0.5096-competitive (Buchbinder-Feldman-Filmus-Garg 2020) in random order. 2610.16060 shows no algorithm beats 1-1/e under known i.i.d. arrivals, so a yes answer would make greedy optimal in random order. BFFG20 proved an upper bound of 0.576 for greedy in a more general partition-matroid setting (sets of items arrive), which does not apply to plain OSW. KMZ18's Conjecture would have given 0.567, but it was refuted (Rubinstein, and with AI in arXiv 2602.03837); the refutation does not settle the question itself.",
+   "why": "A no-answer needs only one finite instance: with m items one computes the exact expected greedy welfare as an average over m! orders (or by dynamic programming over item subsets, because greedy's state depends only on which items arrived and how they were assigned). Try coverage valuations and budget-additive valuations on 2 to 4 agents and 6 to 10 items, use local search or a gradient-free optimizer on the weights, and transfer the BFFG partition-matroid 0.576 example to plain OSW by splitting each arriving set into items. The certificate of an instance with ratio below 0.632 is a rational computation that Lean can check by evaluation.",
+   "status_check": "WebSearch for random-order greedy OSW with 1-1/e, counterexample, upper bound: the only items found were KMZ18, BFFG20 (0.5096 lower bound, 0.576 upper bound for the partition-matroid generalization), the 2602.03837 refutation of KMZ's auxiliary conjecture, and 2610.16060 calling it open (Oct 2026). prior.py: no tracker hit; its GitHub searches were rate-limited.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.39974",
+   "label": "Conjecture of Cai, Gao, Ramakrishnan, Wang (EC'26), first open problem of Sec. 10",
+   "title": "Beating Metric Distortion 3 by Randomizing over Two Candidates",
+   "url": "https://arxiv.org/abs/2611.39974",
+   "statement": "Metric voting: voters V and candidates C are points of an unknown metric d, and each voter reports a ranking of C by increasing distance. The social cost of a candidate c is SC(c) = sum_{v in V} d(v,c). A rule that maps each profile of rankings to a lottery over candidates has distortion sup over profiles and consistent metrics of E[SC(output)] / min_c SC(c). Conjecture: there are a rule that always picks two candidates a, b (depending only on the rankings) and elects each with probability 1/2, and an absolute constant eps > 0, such that the rule has distortion at most 3 - eps.",
+   "known": "Deterministic rules cannot beat 3. Cai et al. proved that a uniform lottery over some constant number k of candidates works, and Jia-Peng got k = 164. 2611.39974 proves that two candidates with unequal probabilities give 3 - eps* (eps* is astronomically small) and says the uniform version remains open. Peters: any two-candidate lottery has distortion at least 7/3 on some elections.",
+   "why": "Either direction would be notable. Disproof route: for small elections (3 to 5 candidates, voter types weighted), the worst-case distortion of the best uniform pair is a max-min over finitely many LPs (for fixed rankings, the worst metric is an LP). A family of elections where every uniform pair has distortion tending to 3 would refute it, and LP search over weighted profiles can look for such a trend. Proof route: try to round the paper's weighted lottery to a uniform one in the regime where it is unbalanced.",
+   "status_check": "WebSearch (uniform two-candidate lottery, metric distortion, bounded randomness, k=2): no proof or disproof found; 2611.39974 (Nov 2026) states it is open. prior.py: no tracker hit; atlas-lean has only unrelated deterministic-distortion lemmas.",
+   "tractability": 2,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.04486",
+   "label": "Open problem, end of Sec. 1: chi(G_{n,3}) for n >= 5",
+   "title": "Balanced Fair Division and Generalized Kneser Graphs",
+   "url": "https://arxiv.org/abs/2611.04486",
+   "statement": "Let G_{n,r} = KG(2n,n,r) be the graph whose vertices are the n-element subsets of {1,...,2n}, two distinct sets adjacent when their intersection has fewer than r elements. Question: what is the chromatic number chi(G_{n,3}) for n >= 5? It is known that 10 <= chi(G_{n,3}) <= 14 for every n >= 4, with chi(G_{4,3}) = 14. The first open case is n = 5: KG(10,5,3), with 252 vertices, each of degree 126.",
+   "known": "The paper proves chi(G_{n,2}) = 6 for n >= 2 (Jafari-Alipour conjecture) and chi(G_{n,3}) >= 10 for n >= 4 by a topological argument. The upper bound 14 comes from the Fano plane (Balogh-Cherkashin-Kiselev 2019). The box-complex index gives only 9. Through the paper's correspondence, chi(G_{n,3}) is exactly the number of agents for which balanced EF2 is guaranteed.",
+   "why": "n = 5 is a finite question: whether KG(10,5,3) can be colored with 13 (or 12, 11, 10) colors. A color class is a family of 5-subsets of [10] that pairwise share at least 3 elements, and by Ahlswede-Khachatrian such a family has at most 26 sets. Attack: a SAT solver with symmetry breaking over S_10, or an ILP over the maximal 3-intersecting families (column generation). A 13-coloring would give a new upper bound; proving 14 would settle n = 5. A quick Python tabu run here found no 13-coloring in 20k steps (best 33 conflicts), which weakly suggests the value is 14.",
+   "status_check": "WebSearch for chi of KG(2n,n,3) and the bounds 10 and 14: only BCK19 (Fano bound, which it calls 'not optimal') and Daneshpajouh's bounds. prior.py rate-limited, no tracker hit. The paper (Nov 2026) states it is open.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.08869",
+   "label": "Open problem, end of Appendix B",
+   "title": "As Easy as Rank One: Optimal Algorithms for Matroid Secretary and Single-Sample Matroid Prophet",
+   "url": "https://arxiv.org/abs/2611.08869",
+   "statement": "For n >= 2 and 1 <= s < n let c_n(s) = (s/n) * sum_{t=s+1}^{n} 1/(t-1), the success probability of the classical secretary cutoff rule. Let M be a matroid on n >= 2 elements, known in advance, with at least one nonloop. The elements get arbitrary distinct values and arrive in uniformly random order, and an ordinal algorithm sees only the relative order of the arrived values and accepts or rejects each one irrevocably, keeping the accepted set independent. Question: is there always an ordinal algorithm that, for every value assignment, accepts every element of the max-weight basis Greedy(V) with probability at least max_s c_n(s)? Equivalently, is rho(M) <= rho(U_{1,n})?",
+   "known": "Theorem 7.2 proves it for all linear (representable) matroids. Floating-point LP computations for the weaker expected-value ordinal ratio cover all 1655 solved positive-rank 8-element matroids, including 43 of the 44 nonrepresentable ones. The per-element version rho has not been computed for nonrepresentable matroids. Truncation monotonicity, a related stronger statement, fails for K_{2,N}.",
+   "why": "The only matroids not covered are nonrepresentable ones, the smallest being the Vamos matroid and the other 8-element nonrepresentable matroids. The paper gives an explicit finite LP (with symmetry and class aggregation) whose value is rho(M). Solving it exactly in rational arithmetic for the Vamos matroid either finds a counterexample (rho(V8) > rho(U_{1,8})) or supports a proof that extends the subspace invariant of Theorem 7.2 from linear subspaces to flats of arbitrary matroids.",
+   "status_check": "WebSearch on the rank-one comparison, ordinal matroid secretary, nonrepresentable and Vamos: found only the 2609.* strong-conjecture preprints (Singla; Berczi et al. on linear matroids; Huang), none of which states this finite-n comparison for all matroids. prior.py lists VibeMathed's 'matroid secretary conjecture (candidate)', which is the asymptotic conjecture, not this question.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.36033",
+   "label": "Conjectures in Sec. 4.5/5: lambda_3 = lambda_alt and lambda_4 = max{lambda_2, lambda_alt}",
+   "title": "Equilibrium Thresholds in the Repeated Prisoner's Dilemma with State Costs",
+   "url": "https://arxiv.org/abs/2611.36033",
+   "statement": "Prisoner's Dilemma with payoffs T > R > P > S and 2R > T + S, in the regular regime 2P <= R + S. Strategies are Moore machines (finite state set Q, initial state, output map Q -> {C,D}, transition map Q x {C,D} -> Q). pi_i is the limit-of-means payoff on the eventual joint cycle and U_i = pi_i - lambda|M_i| for a cost lambda >= 0 per state. Nash equilibrium: no player gains by switching machines at the start. Semi-perfect equilibrium (SPE): no player gains by switching machines at any period t along the play, the opponent continuing from its current state. Define lambda_2 = sup{lambda : some NE yields payoff (R,R)} = max_{N>=1} (N(R-P)-(T-R))/(N(N+1)), lambda_3 = sup{lambda : some SPE yields a payoff other than (P,P)}, lambda_4 = sup{lambda : some NE yields a payoff other than (P,P)}, and lambda_alt = min{(T-R)/2, (T+S)/2 - P} = (T-R)/2 in this regime. Conjecture: lambda_3 = lambda_alt and lambda_4 = max{lambda_2, lambda_alt}.",
+   "known": "Proved: lambda_alt <= lambda_3 <= (T+S)/2 - P and max{lambda_2, lambda_alt} <= lambda_4 <= R - P. Machine sizes in an NE are equal and at most 1 + (T-P)/lambda. Exhaustive search over machine pairs with at most 2 states, plus seeded searches up to 3 states, for 5 payoff parametrizations, supports the conjecture.",
+   "why": "Lemma 4 bounds the machine size by 1 + (T-P)/lambda, so for fixed rational payoffs and lambda just above the conjectured threshold the search is finite: enumerate machine pairs of equal size n (n <= about 1 + 2(T-P)/(T-R)) and check NE/SPE exactly with the max-cycle-mean best response (Lemma 1). That either finds a counterexample (a machine pair with an asymmetric (C,D)/(D,C) cycle, or a mixed cooperation and exploitation cycle, surviving a higher cost) or suggests the general proof: from Rubinstein's structure the SPE cycle lies on the (C,D)/(D,C) diagonal, and the deviation to M_C or M_D forces lambda <= (T-R)/2.",
+   "status_check": "WebSearch on state costs, finite automata, the repeated Prisoner's Dilemma and the alternator: only the paper itself (Nov 2026) and the classical literature (Rubinstein 1986, Abreu-Rubinstein 1988). prior.py: nothing.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2611.25892",
+   "label": "Open question, Sec. 6: minimum number of chores for TEF1 nonexistence with three agents",
+   "title": "Closing Gaps in Temporal Fair Division for Chores",
+   "url": "https://arxiv.org/abs/2611.25892",
+   "statement": "Chores c_1,...,c_m arrive in this order, and each agent i in {1,2,3} has an additive cost c_i(.) >= 0, all known in advance. Each chore is assigned to an agent irrevocably on arrival, producing bundles A_1^t, A_2^t, A_3^t after t arrivals. The allocation is TEF1 if for every t, and all agents i != j with A_i^t nonempty, there is a chore x in A_i^t with c_i(A_i^t minus x) <= c_i(A_j^t). The paper exhibits a three-agent instance with m = 9 chores that admits no TEF1 allocation. Question: what is the smallest m for which some three-agent chore instance admits no TEF1 allocation? (Same question for unbounded optimal TEF1 factor alpha, where alpha-TEF1 is c_i(A_i^t minus x) <= alpha * c_i(A_j^t).)",
+   "known": "Nine chores suffice for both nonexistence and unbounded factor (Theorem 3.1, Tables 2 and 3). Two agents always admit TEF1 (Elkind et al. 2025). For goods with three agents, a separate result (Teh 2026b, about EF1 and Pareto optimality) found exact minima of a similar kind. No lower bound beyond trivial ones is stated.",
+   "why": "For fixed m <= 8 the question is: do there exist costs such that each of the 3^m assignment sequences violates TEF1 at some prefix? For costs that are powers of a large h (as in the paper's proof), the problem reduces to finite exponent patterns, so a SAT or exhaustive search over exponent matrices, as in Table 5, decides whether 7 or 8 chores suffice. To show 9 is minimal one needs a proof that every 8-chore instance has a TEF1 allocation, which could come from a CEGAR loop with LP feasibility checks.",
+   "status_check": "WebSearch on temporal EF1 for chores, nine chores and the minimum number: only the paper (Nov 2026) and earlier Elkind et al. work; no minimality result. prior.py: nothing for the arXiv number; word searches were rate-limited.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.35794",
+   "label": "Sec. 4 questions and Conjecture 4 (H-coloring NP-complete for every connected cubic H)",
+   "title": "Computational complexity of the H-coloring problem in cubic graphs",
+   "url": "https://arxiv.org/abs/2610.35794",
+   "statement": "For cubic graphs G, H (parallel edges allowed, no loops), an H-coloring of G is a map f: E(G) -> E(H) such that for every vertex v of G there is a vertex x of H with f(partial_G(v)) = partial_H(x), where partial(v) is the set of edges at v. H-coloring is the decision problem: given a connected cubic graph G, does G admit an H-coloring? Conjecture 4: H-coloring is NP-complete for every fixed connected cubic graph H. The specific questions are whether it is NP-complete for H = S_10 (the 10-vertex Sylvester graph), S_12, P_10 (the Petersen graph) and P_12 (Petersen with one vertex expanded into a triangle).",
+   "known": "S_6-coloring (equivalently S_4-coloring) is NP-complete (this paper, disproving the Hakobyan-Mkrtchyan conjecture). K_4-coloring is 3-edge-colorability, which is NP-complete (Holyer). The S_10 and S_12 conjectures (every cubic graph admits an S_10-coloring) were disproved by Wolf (arXiv 2509.14184), and the Petersen coloring conjecture was disproved (Goedgebeur et al.), so these problems are nontrivial.",
+   "why": "The S_6 proof reduces from 3-edge-colorability using gadgets K and K' that force colors. For P_10 one can try a similar reduction: the known non-P_10-colorable bridgeless cubic graphs give gadgets that force a pattern, and computer search over small cubic graphs with prescribed boundary colorings can find gadgets for S_10 and P_10.",
+   "status_check": "WebSearch on H-coloring of cubic graphs, NP-completeness, Petersen and Sylvester: found 2610.35794 itself, 2509.14184 (counterexample to the S10 and S12 conjectures), and 2607.06396 (partial S10 results); nothing on the complexity of P_10- or S_10-coloring. prior.py: rate-limited, no tracker hit.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.26446",
+   "label": "Conjecture 1.1 (von zur Gathen-Roche) and the Sec. 1.3 question",
+   "title": "Degree Lower Bounds for Symmetric Boolean Functions: Breaking the Prime-Gap Barrier",
+   "url": "https://arxiv.org/abs/2611.26446",
+   "statement": "For a nonconstant symmetric Boolean function F: {0,1}^n -> {0,1}, let deg F be the degree of its unique multilinear real polynomial, and let Delta(n) = n - min deg F over nonconstant symmetric F on n variables. Conjecture (von zur Gathen-Roche 1997): Delta(n) <= 3 for every n >= 1. Secondary question: is Delta(n) = 3 only for n = 4t^2 - 1 (t >= 2) and n = f_{2i+2} f_{2i+3} + 1 (i >= 2, i not congruent to 1 mod 3), where f_j are the Fibonacci numbers?",
+   "known": "Delta(n) = O(n^{1/3} (log n)^{2/3}) (this paper). Verified Delta(n) <= 3 for n <= 8192, with Delta(n) = 3 exactly on the two families in that range. The prime-gap method gives full degree when n+1 is prime.",
+   "why": "This is a named, long-standing conjecture. The new idea is the paper's linear-recurrence and Hankel-determinant structure, which may bound the deficit by a constant if the condition Z_k^2 = 1 is used outside the central interval, as the authors suggest. Extending the computation beyond 8192 is cheap per n (Delta(n) >= r means r vanishing binomial moment conditions on a +-1 word of length n+1), but a counterexample is unlikely. Honest tractability is low.",
+   "status_check": "WebSearch was not run separately for this item. The paper (Nov 2026) calls it the principal open problem. prior.py was not run for it because of GitHub rate limits.",
+   "tractability": 1,
+   "interest": 7,
+   "lean_difficulty": 6
+  }
+ ]
+}
