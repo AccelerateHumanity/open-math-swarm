@@ -31,6 +31,12 @@
 
 Web searches (several phrasings, title, authors) and a local index of recent arXiv papers and public trackers showed no earlier answer. Zenodo, the Palomar registry and Semantic Scholar could not be opened, and GitHub issue searches were cut off by rate limits in this session. The argument is short, so it may well have been noticed before. The mathematics itself is not in doubt.
 
+## Correction (December 25, 2026): not first
+
+Zixuan He, 'An unbounded obstruction to star-and-matching ascending decompositions', Zenodo, 1 December 2026, https://doi.org/10.5281/zenodo.24700605 , answers the question in the same way (we read the abstract, which contains the whole construction).
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - K. Katsamaktsis, S. Letzter, A. Pokrovskiy, B. Sudakov, Ascending Subgraph Decomposition, arXiv:2308.11613.
