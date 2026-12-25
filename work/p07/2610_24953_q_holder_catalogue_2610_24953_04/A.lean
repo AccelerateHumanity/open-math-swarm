@@ -52,20 +52,19 @@ lemma Good.even (h : Good f) (x : ℝ) : G f (-x) = G f x := by
   have : ∀ x, HasDerivAt (fun x => G f (-x) - G f x) 0 x := by
     intro x
     have h1 := (h.hG (-x)).scomp x (hasDerivAt_neg x)
-    have h2 := h1.sub (h.hG x)
-    convert h2 using 1
-    simp [h.odd]
+    have h2 : HasDerivAt (fun x => G f (-x) - G f x) (-1 • f (-x) - f x) x := h1.sub (h.hG x)
+    rw [h.odd] at h2; simpa using h2
   have h3 := is_const_of_deriv_eq_zero (fun x => (this x).differentiableAt)
     (fun x => (this x).deriv) x 0
-  simp at h3; linarith
+  simp only [neg_zero, sub_self] at h3; linarith
 
 lemma Good.Gper (h : Good f) (x : ℝ) : G f (x + (2 * π + 1/5)) = G f x := by
   have : ∀ x, HasDerivAt (fun x => G f (x + (2 * π + 1/5)) - G f x) 0 x := by
     intro x
     have h1 := (h.hG (x + (2 * π + 1/5))).comp_add_const x (2 * π + 1/5)
-    have h2 := h1.sub (h.hG x)
-    convert h2 using 1
-    simp [h.per]
+    have h2 : HasDerivAt (fun x => G f (x + (2 * π + 1/5)) - G f x)
+        (f (x + (2 * π + 1/5)) - f x) x := h1.sub (h.hG x)
+    rwa [h.per, sub_self] at h2
   have h3 := is_const_of_deriv_eq_zero (fun x => (this x).differentiableAt)
     (fun x => (this x).deriv) x (-(π + 1/10))
   have h4 := h.even (π + 1/10)
@@ -74,7 +73,7 @@ lemma Good.Gper (h : Good f) (x : ℝ) : G f (x + (2 * π + 1/5)) = G f x := by
 
 lemma Good.S (h : Good f) (x : ℝ) {r : ℝ} (hr : r ≠ 0) :
     avg f x r = (G f (x + r) - G f (x - r)) / (2 * r) := by
-  unfold avg; rw [if_neg hr, h.int]; field_simp
+  unfold avg; rw [ite_eq_right hr, h.int]; field_simp
 
 /-- monotonicity on an interval from a derivative bound -/
 lemma mono_of {E e : ℝ → ℝ} {a b : ℝ} (hE : ∀ x, HasDerivAt E (e x) x)
@@ -118,7 +117,7 @@ lemma Good.Gge (h : Good f) {x y : ℝ} (hx : -(1/100) ≤ x) (hxy : x ≤ y)
     (a := -(1/100)) (b := 2 * π + 1/5 - 1/100)
     (fun z => (h.hG z).add ((hasDerivAt_cos (z - 1/10)).comp_sub_const z (1/10)))
     (fun z h1 h2 => by linarith [h.ge_sin h1 h2]) hx hxy hy'
-  simp only at this; linarith
+  linarith
 
 /-- region formulas -/
 lemma Good.regA (h : Good f) {y r : ℝ} (h1 : 1/100 ≤ y - r) (h2 : 1/100 ≤ y + r)
@@ -127,7 +126,7 @@ lemma Good.regA (h : Good f) {y r : ℝ} (h1 : 1/100 ≤ y - r) (h2 : 1/100 ≤ 
     f (y + r) + f (y - r) = 2 * sin (y - 1/10) * cos r := by
   rw [h.Gsn h1 h1' h2 h2', h.sn _ h1 h1', h.sn _ h2 h2',
     show y - r - 1/10 = (y - 1/10) - r by ring, show y + r - 1/10 = (y - 1/10) + r by ring,
-    cos_sub, cos_add, sin_add, sin_sub]
+    cos_sub (y - 1/10), cos_add (y - 1/10), sin_add (y - 1/10), sin_sub (y - 1/10)]
   constructor <;> ring
 
 lemma Good.regB (h : Good f) {y r : ℝ} (h1 : 1/100 ≤ r - y) (h2 : 1/100 ≤ y + r)
@@ -137,7 +136,7 @@ lemma Good.regB (h : Good f) {y r : ℝ} (h1 : 1/100 ≤ r - y) (h2 : 1/100 ≤ 
   rw [show y - r = -(r - y) by ring, h.even, h.odd,
     h.Gsn h1 h1' h2 h2', h.sn _ h1 h1', h.sn _ h2 h2',
     show r - y - 1/10 = (r - 1/10) - y by ring, show y + r - 1/10 = (r - 1/10) + y by ring,
-    cos_sub, cos_add, sin_add, sin_sub]
+    cos_sub (r - 1/10), cos_add (r - 1/10), sin_add (r - 1/10), sin_sub (r - 1/10)]
   constructor <;> ring
 
 lemma Good.regC (h : Good f) {y r : ℝ} (h1 : 1/100 ≤ r - y)
@@ -163,7 +162,6 @@ def Crit : Set ℝ := {r | 0 < r ∧ r < 2 * π + 1/5 ∧
 
 lemma crit_fin (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) :
     {r : ℝ | 0 < r ∧ r < 2 * π + 1/5 ∧ r * cos (r - a) = sin (r - a)}.Finite := by
-  have key : StrictMono (fun r : ℝ => r - arctan r) ∨ True := Or.inr trivial
   have inj : ∀ r s : ℝ, 0 < r → r < s → r - arctan r < s - arctan s := by
     intro r s hr hrs
     have hm : StrictMonoOn (fun r : ℝ => r - arctan r) (Ici 0) := by
@@ -193,8 +191,8 @@ lemma crit_fin (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) :
       rw [← h2, hc] at this; norm_num at this
     -- shift into the principal branch
     obtain ⟨k, hk⟩ : ∃ k : ℤ, r - a - k * π ∈ Ioo (-(π/2)) (π/2) := by
-      have hx := sub_floor_div_mul_nonneg (r - a + π/2) pi_pos
-      have hx' := sub_floor_div_mul_lt (r - a + π/2) pi_pos
+      have hx := (le_div_iff₀ pi_pos).1 (Int.floor_le ((r - a + π/2) / π))
+      have hx' := (div_lt_iff₀ pi_pos).1 (Int.lt_floor_add_one ((r - a + π/2) / π))
       refine ⟨⌊(r - a + π/2) / π⌋, lt_of_le_of_ne (by linarith) ?_, by linarith⟩
       intro he
       apply hc
@@ -204,7 +202,7 @@ lemma crit_fin (a : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 1) :
       rw [tan_sub_int_mul_pi, tan_eq_sin_div_cos, ← h2]; field_simp
     have hat : arctan r = r - a - k * π := by
       rw [← ht, arctan_tan hk.1 hk.2, ht]
-    simp only [mem_iUnion, mem_Icc, mem_setOf_eq, exists_prop]
+    simp only [mem_iUnion, mem_Icc, mem_ofPred_eq, exists_prop]
     have p1 := pi_lo
     have p2 := pi_hi
     refine ⟨k, ⟨?_, ?_⟩, h0, by linarith⟩
@@ -273,5 +271,3 @@ lemma Good.Gbd (h : Good f) {a b : ℝ} (ha : |a| ≤ 23/100) (hb : |b| ≤ 23/1
   rcases le_total a b with hh | hh
   · rw [uIcc_of_le hh] at hx; constructor <;> linarith [hx.1, hx.2, ha.1, hb.2]
   · rw [uIcc_of_ge hh] at hx; constructor <;> linarith [hx.1, hx.2, ha.2, hb.1]
-
-end Swarm

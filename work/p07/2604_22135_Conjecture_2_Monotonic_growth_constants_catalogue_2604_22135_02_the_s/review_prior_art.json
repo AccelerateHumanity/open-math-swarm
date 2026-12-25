@@ -1,0 +1,11 @@
+{
+ "verdict": "problem",
+ "label": "resolves_known_problem",
+ "already_known": "yes",
+ "findings": "Conjecture 2 is fully proved in A. C. Li, Strict Growth and Descent Thresholds for Bounded-Gap 132-Avoiders, https://doi.org/10.5281/zenodo.22648521 (first public version 8 September 2026 according to its README), Lean 4 formalization: https://github.com/crabsatellite/bounded-gap-growth. Its Lean theorem paperUnweighted_adjacent_growth_strict gives a_m < a_(m+1) for the root limits of the number of 132-avoiding permutations with adjacent differences at most m; existence, the bound 4 and the limit 4 are due to Mayama and Akita, arXiv:2605.23519. The statement was read; that project was not rebuilt here.",
+ "suggested_fix": "Describe our result only as an independent second proof. This overrides any 'resolves_open_problem' label in the other reviews.",
+ "references": [
+  "A. C. Li, Strict Growth and Descent Thresholds for Bounded-Gap 132-Avoiders, https://doi.org/10.5281/zenodo.22648521 (first public version 8 September 2026 according to its README), Lean 4 formalization: https://github.com/crabsatellite/bounded-gap-growth",
+  "arXiv:2605.23519"
+ ]
+}

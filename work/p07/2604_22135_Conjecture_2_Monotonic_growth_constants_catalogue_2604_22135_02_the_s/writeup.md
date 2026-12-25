@@ -5,10 +5,10 @@
 **Statement.** Let A_n^(m) be the number of permutations π of length n that avoid 132 and satisfy |π_{i+1} − π_i| ≤ m for all i.
 For fixed m ≥ 1 the limit α_m = lim (A_n^(m))^{1/n} exists, 1 = α_1 < α_2 < α_3 < ⋯ < 4, and α_m → 4.
 
-**Verdict.** True. Proof below; the whole conjecture is also proved in Lean 4 (`solution.lean`, checker id `own_arXiv_2604_22135_Conjecture_2_f616f99f`).
+**Verdict.** True, and already proved earlier by others, see "What was known". Proof below; the whole conjecture is also proved in Lean 4 (`solution.lean`, checker id `own_arXiv_2604_22135_Conjecture_2_f616f99f`).
 
 **What was known.** Mayama and Akita (arXiv:2605.23519, Theorems 4.12 and 4.14) proved that α_m exists, α_m ≤ α_{m+1}, α_m < 4 and α_m → 4.
-The strict inequality α_m < α_{m+1} is what we did not find in the literature. The proof below is self-contained and reproves the known parts in a different way.
+**Already settled (found after this proof was finished).** The strict inequality α_m < α_{m+1}, and with it all of Conjecture 2, was proved before by A. C. Li, Strict Growth and Descent Thresholds for Bounded-Gap 132-Avoiders, https://doi.org/10.5281/zenodo.22648521 (first public version 8 September 2026 according to its README), Lean 4 formalization: https://github.com/crabsatellite/bounded-gap-growth. Its theorem `paperUnweighted_adjacent_growth_strict` states the strict inequality for the same permutations; we read the statement and the README but did not rebuild that project, and Zenodo could not be opened here. **Credit for settling the conjecture belongs to that paper (strictness) and to Mayama and Akita (the rest).** The proof here was found independently and is a second proof. The proof below is self-contained and reproves the known parts in a different way.
 
 ## 1. A recursion
 

@@ -14,7 +14,7 @@ def paper(m,n):
         if any(q[i]<q[k] and q[k]<q[j] for i in range(1,n+1) for j in range(i+1,n+1) for k in range(j+1,n+1)): continue
         c+=1
     return c
-N=9
+N=8
 T={m:[lean(m,n) for n in range(N+1)] for m in range(0,6)}
 for m in T: print(m,T[m])
 assert all(paper(m,n)==T[m][n] for m in range(1,6) for n in range(1,8))
