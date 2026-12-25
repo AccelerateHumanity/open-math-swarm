@@ -25,7 +25,7 @@ def rmin(m):
     r=0
     while r*(r+1)//2<m: r+=1
     return r
-def cert(n,E):
+def cert1(n,E):
     """canonical form of a cubic graph: per component, the least BFS code over all starts
     (root and ordered first arc) where neighbours are explored by a refined colour, all ties branched"""
     adj=[[] for _ in range(n)]
@@ -56,6 +56,13 @@ def cert(n,E):
         for v in cells[x]:
             d=[2*y for y in c]; d[v]-=1; st.append(d)
     return best
+def cert(n,E):
+    """sorted list of the canonical forms of the components"""
+    G=nx.Graph(list(E)); out=[]
+    for comp in nx.connected_components(G):
+        ix={v:i for i,v in enumerate(sorted(comp))}
+        out.append((len(ix),cert1(len(ix),[(ix[u],ix[v]) for u,v in E if u in ix])))
+    return tuple(sorted(out))
 def regular(n,D):
     """all D-regular graphs on n vertices up to isomorphism: closure under 2-switches
     (the realisations of a degree sequence are connected under 2-switches)"""

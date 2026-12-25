@@ -53,6 +53,8 @@ vector<Cfg> raw(const Cfg&c,int op){vector<Cfg> out;int n=c.cl.size();
     for(size_t j=0;j<c.s.size();j++)if(c.s[j].t)for(int p=1;p<4;p++)for(int q=1;q<4;q++)if((p+q)%3==c.s[j].t%3)out.push_back(ins(c,j,u,p,q));}
   return out;}
 string show(const Cfg&c){string t;for(int z:c.cl)t+=char('0'+z);t+=" ";for(auto&e:c.s)t+=to_string(e.u)+":"+to_string(e.t)+" ";return t;}
+// first child without a new cut (type 1 -> 0, or label closed) costs no depth
+bool fr(const Cfg&c,int op){return op>=100||c.s[op%50].t==1;}
 struct Info{bool sol;int fail=-1,ok=1000,op=-1;};unordered_map<string,Info> M;int LIM;
 bool prove(const Cfg&c,int depth){
   if(!simple(c))return true;
@@ -66,8 +68,8 @@ bool prove(const Cfg&c,int depth){
   if(single>=0)ops.push_back({0,100+single});
   else{for(size_t i=0;i<c.s.size();i++)if(c.s[i].t){ops.push_back({cost(i),(int)i});ops.push_back({cost(50+i),(int)i+50});}for(int u=0;u<n;u++)if(!c.cl[u])ops.push_back({cost(100+u),100+u});}
   sort(ops.begin(),ops.end());int tried=0;
-  for(auto&o:ops){if(single<0&&o.first&&depth==1)break;if(++tried>LIM)break;bool all=true;int nd=single>=0?depth:depth-1; // revealing a second visit is free
-    for(auto&x:raw(c,o.second))if(!prove(x,nd)){all=false;break;}
+  for(auto&o:ops){if(++tried>LIM)break;bool all=true;int nd=single>=0?depth:depth-1; // revealing a second visit is free
+    {auto ch=raw(c,o.second);for(size_t i=0;i<ch.size();i++)if(!prove(ch[i],i==0&&fr(c,o.second)?depth:nd)){all=false;break;}}
     if(all){auto&I=M[k];I.ok=depth;return true;}}
   M[k].fail=depth;return false;}
 struct T{int kind;vector<int> col;int op;vector<T> ch;long size=1;};
@@ -81,21 +83,22 @@ long size_(const Cfg&c,int depth){
   if(!simple(c))return 1;string k0=canon(c);auto&I=M.at(k0);if(I.sol)return 1;
   string k=k0+"@"+to_string(depth);auto it=SZ.find(k);if(it!=SZ.end())return it->second.first;
   bool single;long best=-1;auto ops=opsOf(c,single);int nd=single?depth:depth-1;
-  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(auto&x:ch)if(!known(x,nd)){ok=false;break;}if(!ok)continue;
-    long t=1;for(auto&x:ch){long z=size_(x,nd);if(z<0){t=-1;break;}t+=z;}if(t>=0&&(best<0||t<best))best=t;}
+  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(size_t i=0;i<ch.size();i++)if(!known(ch[i],i==0&&fr(c,op)?depth:nd)){ok=false;break;}if(!ok)continue;
+    long t=1;for(size_t i=0;i<ch.size();i++){long z=size_(ch[i],i==0&&fr(c,op)?depth:nd);if(z<0){t=-1;break;}t+=z;}if(t>=0&&(best<0||t<best))best=t;}
   SZ[k]={best,0};return best;}
 bool build(const Cfg&c,int depth,T&t){
   if(!simple(c)){t=T{1,{},0,{}};return true;}
   vector<int> col;if(solveC(c,&col)){t=T{0,col,0,{}};return true;}
   long want=size_(c,depth);if(want<0)return false;bool single;auto ops=opsOf(c,single);int nd=single?depth:depth-1;
-  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(auto&x:ch)if(!known(x,nd)){ok=false;break;}if(!ok)continue;
-    long s=1;for(auto&x:ch)s+=size_(x,nd);if(s!=want)continue;
-    t=T{2,{},op,{}};for(auto&x:ch){T z;if(!build(x,nd,z))return false;t.size+=z.size;t.ch.push_back(z);}return true;}
+  for(int op:ops){auto ch=raw(c,op);bool ok=true;for(size_t i=0;i<ch.size();i++)if(!known(ch[i],i==0&&fr(c,op)?depth:nd)){ok=false;break;}if(!ok)continue;
+    long s=1;for(size_t i=0;i<ch.size();i++)s+=size_(ch[i],i==0&&fr(c,op)?depth:nd);if(s!=want)continue;
+    t=T{2,{},op,{}};for(size_t i=0;i<ch.size();i++){T z;if(!build(ch[i],i==0&&fr(c,op)?depth:nd,z))return false;t.size+=z.size;t.ch.push_back(z);}return true;}
   return false;}
 void pr(FILE*f,const T&t){if(t.kind==0){fprintf(f,"c[");for(size_t i=0;i<t.col.size();i++)fprintf(f,"%s%d",i?",":"",t.col[i]);fprintf(f,"]");}
   else if(t.kind==1)fprintf(f,"b");else{fprintf(f,"e%d(",t.op);for(size_t i=0;i<t.ch.size();i++){if(i)fprintf(f," ");pr(f,t.ch[i]);}fprintf(f,")");}}
 int main(int argc,char**argv){int D=atoi(argv[1]);LIM=atoi(argv[2]);FILE*f=argc>3?fopen(argv[3],"w"):nullptr;
-  for(int t=1;t<4;t++){Cfg c{{0},{{0,t}}};bool done=false;
+  vector<Cfg> S;if(argc>4){S={Cfg{{1},{{0,2}}},Cfg{{0},{{0,1},{0,1}}},Cfg{{0},{{0,2},{0,3}}}};}else for(int t=1;t<4;t++)S.push_back(Cfg{{0},{{0,t}}});
+  for(auto&c:S){bool done=false;
     for(int d=0;d<=D&&!done;d++){done=prove(c,d);printf("%s depth %d: %d  configs %zu\n",show(c).c_str(),d,done,M.size());fflush(stdout);
       if(done&&f){printf("  size %ld\n",size_(c,d));fflush(stdout);T z;bool r=build(c,d,z);printf("  built %d size %ld\n",r,z.size);fflush(stdout);fprintf(f,"%s| ",show(c).c_str());pr(f,z);fprintf(f,"\n");}}}
 }

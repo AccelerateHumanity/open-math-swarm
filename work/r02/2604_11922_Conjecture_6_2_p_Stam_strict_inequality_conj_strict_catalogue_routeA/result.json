@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 6.2 of arXiv:2604.11922: for every p in (1,2), n>=3 and monic real-rooted f,g of degree n (simple roots, so that Phi is defined), g_p(f,g)=Phi_{n,p}(f[+]_n g)^{-1/(p-1)}-Phi_{n,p}(f)^{-1/(p-1)}-Phi_{n,p}(g)^{-1/(p-1)}>0.",
+ "verdict": "partial",
+ "confidence": 0.93,
+ "complete_argument": false,
+ "lean_status": "none",
+ "summary": "The conjecture stays open in general; no counterexample was found. Proved (pen and paper, checked numerically, not in Lean): (1) For all n and all p in (1,2), g_p(f,g)>0 whenever h=f[+]g has roots symmetric about their centre; this covers f and g both symmetric, and g(x)=(-1)^n f(c-x) with f arbitrary. Idea: with z=|s(h)|^{p-1}sgn s(h) and J=[A B] the root Jacobian, Riesz-Thorin interpolation between l^inf (A,B doubly stochastic) and l^2 (J contracts mean-zero vectors) gives |J^T z|_q<|z|_q, because the analytic family |s|^{pw/2}sgn s stays antisymmetric and so mean-zero; strictness comes from strictly positive Jacobian entries; Hoelder with s=Au=Bv finishes. (2) n=3: g_p>0 for all p in (1,2) and all simple f,g; in fact |s|_p^{-2} is superadditive. With roots 2sqrt(a/3)cos(x/3+2 pi i/3), |s|_p^{-2}=(a/3)R(cos x), and R is strictly concave, shown by touching functions sin^2x/cos^2(2x/3-beta) and the inequality 18cT+12T^2<5. (3) The matrix inequality (B) proposed in the brief as a reduction, and its one-matrix form (A), are false: explicit 25x25 doubly stochastic block matrix J=A=B at p=6/5 gives left side 1.0105>1, so a general proof must use more about the Jacobians. (4) Search up to n=20, p from 1.02 to 1.99, minimising the scale-free deficit E=(H-F-G)(F+G)/(FG): always positive, best value at f=g symmetric in the runs whose roots were printed; if that were proved, (1) would give the conjecture. The proofs use the contraction, positivity and score-transport theorems quoted from arXiv:2602.15822 and 2609.10367.",
+ "next_step": "Prove that for fixed n,p the scale-free deficit E is minimised at a pair with symmetric output (then Theorem 1 finishes), or bound the mean-zero defect of |s|^{p/2}sgn(s)e^{iy log|s|} using the strict contraction of J^T off the radial direction. Have a second reader check Theorems 1 and 2; both look suitable for Lean if the cited facts are supplied.",
+ "references": [
+  "arXiv:2604.11922",
+  "arXiv:2602.15822",
+  "arXiv:2609.10367",
+  "github.com/the-omega-institute/trureturing PR 6314 (title and brief only, not opened)"
+ ],
+ "writeup_path": "/home/user/open-math-swarm/work/r02/2604_11922_Conjecture_6_2_p_Stam_strict_inequality_conj_strict_catalogue_routeA/writeup.md"
+}
