@@ -1,0 +1,15 @@
+{
+ "statement": "For every finite non-empty set S of positive integers, every heap h >= 0, i in {1,2} and X in {AvF, FvA}: o^i_AvA(h) <= o^i_X(h), with outcomes as in Definition 2 (arXiv:2510.24280v2, Section 6, Problem 6, answered in the affirmative).",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Already refuted by others: the answer to Problem 6 is no, for both AvF and FvA. The public repository the-omega-institute/trureturing contains a Lean 4 disproof, D5/S0/Certificates/SelfInterestConventionDeviationGain.lean (theorem both_deviations_refute_no_positive_discrepancy), present in its history on 10 September 2026. Witness S={7,12,13,38,50}: at h=122 AvF=(64,57), AvA=(64,58), so the second player gains; at h=172 FvA=(107,64), AvA=(108,64), so the first player gains. I read the file (its recurrence matches Definition 2; no sorry, no added axiom) but did not compile it, and reproduced all four values with an independent program. The scout's example S={3,5,17,25}, h=166 is also correct but not a new answer. Smaller examples from my search: S={4,7,18,34} refutes both halves (h=85: AvF=(43,41), AvA=(43,42); h=119: FvA=(75,43), AvA=(76,43)). No violation for |S|=2 (max S<=150) or |S|=3 (max S<=110), gcd 1, heaps to 1500; that is evidence only. No Lean file of mine was submitted.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2510_24280_Problem_6/writeup.md",
+ "next_step": "Nothing needed for Problem 6. Possible separate question: does the statement hold for |S| = 3? Not proved, and I know of no counterexample.",
+ "references": [
+  "https://github.com/the-omega-institute/trureturing (D5/S0/Certificates/SelfInterestConventionDeviationGain.lean, commit fdea015; present at commit 4343864, 10 Sep 2026)",
+  "https://github.com/the-omega-institute/trureturing/pull/8538 (Conjecture 4; its notes say Problem 6 is settled by the file above)",
+  "arXiv:2510.24280v2"
+ ]
+}

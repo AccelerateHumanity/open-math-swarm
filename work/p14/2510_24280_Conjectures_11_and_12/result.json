@@ -1,0 +1,6 @@
+{"statement":"S={s2,s1}, s2<s1, outcomes as in Definition 2 of arXiv:2510.24280v2. Conj. 11: if s1/s2=(k+1)/k for some k>=1 then o_FvF(h)=o_AvA(h) for all h. Conj. 12: if s1<2 s2 and s1/s2 is not of that form, a heap with o_FvF(h)!=o_AvA(h) exists and the smallest is (n+2)s2+n s1, where (n+1)/n>s1/s2>(n+2)/(n+1).",
+"verdict":"already_solved","confidence":0.98,"complete_argument":true,
+"summary":"Both conjectures are proved as stated in Lean in open pull request 27888 of lefttosolve2/open-math-agents (28 Nov 2026, commits by rahul-mahadik). We read both statements and both proofs in full and found no gap; we did not compile them. An independent script confirms the closed forms and the first discrepancy for all s2<=40. No new result of ours. See writeup.md.",
+"lean_status":"none","writeup_path":"/home/user/open-math-swarm/work/p14/2510_24280_Conjectures_11_and_12/writeup.md",
+"references":["https://github.com/lefttosolve2/open-math-agents/pull/27888 (commit bf2b5e07ab7e293697c03b623a41570ec34f9005, research/subtraction-conjectures-11-12)","arXiv:2510.24280v2"],
+"next_step":"None needed; credit pull request 27888. Optionally have a Lean specialist compile it in isolation."}

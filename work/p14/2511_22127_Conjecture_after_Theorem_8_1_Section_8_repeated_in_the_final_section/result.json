@@ -1,0 +1,16 @@
+{
+ "statement": "Let A be a semi-Heyting algebra (bounded lattice with x∧(x→y)=x∧y, x∧(y→z)=x∧((x∧y)→(x∧z)), x→x=1), x*:=x→0. If A satisfies (AT1): (x*→x)*=1, then A satisfies x*→y* = y*→x*.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True, without the Stone identity. x* is the pseudocomplement; (AT1) at x=1 gives 0→1=0. Let a=x*, b=y*, c=a→b, u=b∧a*. By SH3 u∧c=u∧(0→u)=u∧(0→1)=0, so b∧c≤a**=a. With c∧a=a∧b this gives c∧b=c∧a, so c∧(b→a)=c∧((c∧b)→(c∧a))=c, i.e. a→b≤b→a; symmetry gives equality. Lean proof accepted. Enumeration on 7 lattices (22 AT1 algebras, incl. non-Stone) agrees.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2511_22127_Conjecture_after_Theor_99a2b666",
+ "lean_mode": "proof",
+ "lean_path": "work/p14/2511_22127_Conjecture_after_Theorem_8_1_Section_8_repeated_in_the_final_section/solution.lean",
+ "writeup_path": "work/p14/2511_22127_Conjecture_after_Theorem_8_1_Section_8_repeated_in_the_final_section/writeup.md",
+ "references": [
+  "J. M. Cornejo, H. P. Sankappanavar, Connexive logics and connexive semi-Heyting algebras, arXiv:2511.22127v1"
+ ],
+ "next_step": "Rerun prior.py when the GitHub rate limit clears (issue search by arXiv number gave no answer); Zenodo, Palomar and Semantic Scholar were not searched (blocked)."
+}
