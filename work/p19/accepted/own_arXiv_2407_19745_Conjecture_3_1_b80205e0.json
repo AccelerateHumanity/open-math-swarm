@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2407_19745_Conjecture_3_1_b80205e0",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2407.19745, Conjecture 3.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2407_19745_Conjecture_3_1_b80205e0 (6.9s)\nwarning: Swarm/Cown_arXiv_2407_19745_Conjecture_3_1_b80205e0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2407_19745_Conjecture_3_1_b80205e0:irArts\nwarning: Swarm/Cown_arXiv_2407_19745_Conjecture_3_1_b80205e0.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n k : Nat),\\n  instLTNat.lt 2 n →\\n    instLENat.le k (instHSub.hSub n 2) →\\n      Nonempty\\n        (MulEquiv ((Swarm.Cay (Swarm.F n k)).Iso (Swarm.Cay (Swarm.F n k)))\\n          (Subtype fun x => SetLike.instMembership.mem (Swarm.RInnZ2 (Equiv.Perm (Fin n))) x))\",\"Swarm.Cay : {G : Type u_1} → [Group G] → Set G → SimpleGraph G := fun {G} [Group G] S =>\\n  SimpleGraph.fromRel fun g h => Exists fun s => And (Set.instMembership.mem S s) (Eq h (instHMul.hMul s g))\",\"Swarm.F : (n : Nat) → Nat → Set (Equiv.Perm (Fin n)) := fun n k => { Mem := fun s => Eq (Finset.filter (fun i => Eq (EquivLike.toFunLike.coe s i) i) Finset.univ).card k }\",\"Swarm.RInnZ2 : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => SemilatticeSup.toMax.max (SemilatticeSup.toMax.max (Swarm.R G) (Swarm.Inn G)) (Swarm.Z2 G)\",\"Swarm.R : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => (MulAction.toPermHom (MulOpposite G) G).range\",\"Swarm.Inn : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => ((MulAut.toPerm G).comp MulAut.conj).range\",\"Swarm.Z2 : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => Subgroup.zpowers (Equiv.inv G)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n k : Nat),\n  instLTNat.lt 2 n →\n    instLENat.le k (instHSub.hSub n 2) →\n      Nonempty\n        (MulEquiv ((Swarm.Cay (Swarm.F n k)).Iso (Swarm.Cay (Swarm.F n k)))\n          (Subtype fun x => SetLike.instMembership.mem (Swarm.RInnZ2 (Equiv.Perm (Fin n))) x))",
+   "Swarm.Cay : {G : Type u_1} → [Group G] → Set G → SimpleGraph G := fun {G} [Group G] S =>\n  SimpleGraph.fromRel fun g h => Exists fun s => And (Set.instMembership.mem S s) (Eq h (instHMul.hMul s g))",
+   "Swarm.F : (n : Nat) → Nat → Set (Equiv.Perm (Fin n)) := fun n k => { Mem := fun s => Eq (Finset.filter (fun i => Eq (EquivLike.toFunLike.coe s i) i) Finset.univ).card k }",
+   "Swarm.RInnZ2 : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => SemilatticeSup.toMax.max (SemilatticeSup.toMax.max (Swarm.R G) (Swarm.Inn G)) (Swarm.Z2 G)",
+   "Swarm.R : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => (MulAction.toPermHom (MulOpposite G) G).range",
+   "Swarm.Inn : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => ((MulAut.toPerm G).comp MulAut.conj).range",
+   "Swarm.Z2 : (G : Type u_1) → [Group G] → Subgroup (Equiv.Perm G) := fun G [Group G] => Subgroup.zpowers (Equiv.inv G)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

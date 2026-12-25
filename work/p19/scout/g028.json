@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2311.12318",
+   "label": "Conjecture 3",
+   "title": "A note on cube-free problems",
+   "url": "https://arxiv.org/abs/2311.12318",
+   "statement": "Let A be a {x, 2x, ..., (d-1)x}-free subset of Z_N where d | N (that is, there is no x in Z_N with x, 2x, ..., (d-1)x all in A). Then |A| <= (d-1)N/d.",
+   "known": "The paper proves it when d is the smallest prime factor of N and when N is a prime power (d=3 is easy). It is used there only as a route to Conjecture 2.",
+   "why": "FALSE: this scout found a counterexample. d=5, N=40: remove H={0,4,8,12,20,28,36} from Z_40. Every progression {x,2x,3x,4x} mod 40 meets H (checked for all x), so A=Z_40\\H has 33 > 32 elements. The construction: delete the x with v_2(x) = 2 mod 4 (more generally v_2+3v_3 = 2 mod 4; N=17280 gives density 0.8428 > 0.8). The same colouring by a homomorphism to Z_{d-1} gives limiting densities above (d-1)/d for every d=5..15 (floating-point computation). For d=4 it fails to give a counterexample; best 2,3-valuation patterns up to 2^9*3^9 stay just above N/4 removed (0.250013). To do: write up, prove the claim for infinitely many or all d>=5, decide d=4.",
+   "status_check": "No solution found. prior.py lists open-math-agents PRs 15717, 11077, 32129, 194094 for this paper; I read the statement file and the proof in 15717: they treat only the known case d=3 and say Conjecture 2 is not asserted; 11077 and 194094 concern the same statement file, 32129 was judged by its title. Web searches for a counterexample found nothing. The published version (Electron. J. Combin. 33(1) P1.16) could not be opened; check whether it still contains Conjecture 3. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 9.8,
+   "interest": 4,
+   "lean_difficulty": 1.5
+  },
+  {
+   "source_id": "2311.12318",
+   "label": "Conjecture 2",
+   "title": "A note on cube-free problems",
+   "url": "https://arxiv.org/abs/2311.12318",
+   "statement": "For a multiset S={a_1,...,a_d} in Z_N let Sigma*S be the set of all sums of a_i over nonempty I in [d]. A subset A of Z_N is d-cube-free if it contains no Sigma*S with S a multiset of size d. Conjecture: if A is d-cube-free and d | N, then |A| <= (d-1)N/d.",
+   "known": "Proved in the paper for d=3, for d the smallest prime factor of N, and for N a prime power; the bound is attained by {a : a not divisible by d}. The paper derives it from Conjecture 3, which is false (see that entry), so this route is closed. Own exact search: holds for d=4, N<=48; d=5, N<=40; d=6, N<=36; d=7, N<=35.",
+   "why": "If x,2x,...,(d-1)x all lie in A, translates of the complement by 0,x,...,(d-1)x cover Z_N and the bound follows; so only sets free of these progressions matter, and those now need the other cubes. First attack: use multisets with few distinct subset sums (x repeated, plus elements of high or low valuation), and in parallel exact search for d=4..8 and N with many small prime factors, starting from the sets that refute Conjecture 3.",
+   "status_check": "Open as far as found: the open-math-agents statement file for this paper explicitly leaves Conjecture 2 out and proves only d=3. arXiv 2611.23559 (seen as search extract only) treats 3-cube-free sets in Z_{2^n}, a different question. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 4.5,
+   "interest": 5,
+   "lean_difficulty": 3.5
+  },
+  {
+   "source_id": "2311.18227",
+   "label": "Conjecture 1",
+   "title": "A positional statistic for 1324-avoiding permutations",
+   "url": "https://arxiv.org/abs/2311.18227",
+   "statement": "For a,k>=1 let S_{n,k}^{a<n}(1324) be the set of 1324-avoiding permutations s of [n] with s^{-1}(n)-s^{-1}(a)=k and with every b in {1,...,a-1} to the right of n. Put T_{a,k}(x)=sum_{n>=k+1} |S_{n,k}^{a<n}(1324)| x^n, T_{1,0}(x)=x, T_{a,0}(x)=|S_{a-1}(1324)| x^a for a>=2, and f(x)=T_{1,1}(x)/x. Conjecture: for k>=a, sum_{j=0}^{k} (-1)^j C(k,j) f(x)^j T_{a,k-j}(x) = 0. Equivalently T_{a,k} = sum_{j=0}^{a-1} C(k,j) f^{k-j} sum_{i=0}^{j} (-1)^i C(j,i) f^i T_{a,j-i}.",
+   "known": "The paper proves a=1 and a=2 by a bijection with k-tuples of 'primitives' (1 immediately left of n) and sketches the interpretation for a=3; the final remarks speak of a=3 as true. Own check: true for a=3,4 and all k up to n=11. (Definition of f inferred from the paper's a=1 case and confirmed by the check.)",
+   "why": "The formula says: such a permutation is a k-tuple of primitives, at most a-1 of them marked. The proof for a=2 should extend: cut at the k gaps between a and n; each of the a-1 small entries to the right of n can spoil at most one factor. First attack: show that the product of the paper extends to the entries below a, and induct on the number of unmarked factors.",
+   "status_check": "No tracker entry and no GitHub repository naming the paper; web searches found only the paper, its DMTCS version and a 2026 follow-up by the same group on other pattern classes (arXiv 2603.25528, extract only). Talk slides (extract) still list a>=3 as open. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 6,
+   "interest": 4.5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2312.07716",
+   "label": "Conjecture 3.1",
+   "title": "Permutations avoiding bipartite partially ordered patterns have a regular insertion encoding",
+   "url": "https://arxiv.org/abs/2312.07716",
+   "statement": "A zig-zag poset of size n is a poset on the labels {1,...,n} whose Hasse diagram is a path l_1,l_2,...,l_n with relations alternating (l_1<l_2>l_3<... or l_1>l_2<l_3>...). Av(P) is the class of permutations avoiding P, i.e. with no indices i_1<...<i_n such that pi(i_l)<pi(i_m) whenever l<m in P; its basis is the set of inverses of the linear extensions of P. Two classes are symmetrically equivalent if a composition of reverse, complement and inverse maps one to the other. Conjecture: if two zig-zag classes Av(P), Av(Q) are symmetrically equivalent, then Q is obtained from P by complementing the labels (i -> n+1-i), by reversing all relations, or by both (or Q=P).",
+   "known": "The paper computed all zig-zag classes of size 5 and 6. Own check for n=3,4,5: the inverse of a zig-zag basis is again a zig-zag basis in 4 of 6, 2 of 24 and 0 of 120 cases, always consistent with the conjecture.",
+   "why": "Reverse and complement correspond exactly to the two allowed operations, so only the inverse must be handled. It seems that for n>=5 the set of linear extensions of a zig-zag, inverted, is never the basis of a zig-zag. First attack: read the relations of P off the basis (pairs of positions always in the same order) and show that the inverted set has too few forced relations for n>=5; finite check for n<=5.",
+   "status_check": "No tracker entry for the paper; web searches found only the paper and its journal version (Electron. J. Combin. 31(3) P3.3), nothing on this conjecture. The GitHub searches for this number were refused by the rate limit: repeat them. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 7.5,
+   "interest": 2,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2312.10914",
+   "label": "Conjecture 3.1",
+   "title": "A Note on Graph Burning of Path Forests",
+   "url": "https://arxiv.org/abs/2312.10914",
+   "statement": "An n-tuple (l_1,...,l_n) of positive integers with sum m^2 is well-burnable if the set {1,3,5,...,2m-1} can be partitioned into sets S_1,...,S_n such that the sum of S_i is l_i for every i. Let L_n be the smallest integer such that every n-tuple whose sum is a perfect square and whose smallest entry is at least L_n is well-burnable. Conjecture: L_n <= 12n for all n>=2.",
+   "known": "L_n exists (Tan-Teh 2023); L_2=3, L_3=18, L_4=26, L_5=36, L_6=46, L_7=56 by computer. The paper proves L_n >= M_n+1, where for n>=3 M_n is the largest odd number <= 12n-2*sqrt(18n-12)-6, so the bound would be asymptotically sharp.",
+   "why": "Purely elementary partition of odd numbers with prescribed sums. First attack: use the largest odd numbers greedily on the largest entries, reduce to entries of size about 2 to 4 times m, then settle these by sums of three or four odd numbers with an exchange argument; computer base cases. A weaker constant or 'all large n' would already be progress. Lean statement is short.",
+   "status_check": "prior.py: no tracker entry, no GitHub issue or repository names the paper; web searches found only the paper (DMTCS 26:3) and classical results on partitions with prescribed sums. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 3.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2312.10914",
+   "label": "Conjecture 2.7",
+   "title": "A Note on Graph Burning of Path Forests",
+   "url": "https://arxiv.org/abs/2312.10914",
+   "statement": "Let l_1<=...<=l_n be positive integers with sum m^2. The tuple is deficient if {1,3,...,2m-1} cannot be partitioned into S_1,...,S_n with sum of S_i equal to l_i. For 1<=l<=m^2 let B_m(l) be the least t with the parity of l such that l <= 2mt-t^2 (the sum of the t largest elements); the tuple is impossibly burnable if sum_i B_m(l_i) > m. Let L_n be the smallest integer such that every n-tuple with perfect-square sum and all entries >= L_n is not deficient. Conjecture: for n>=4, every deficient n-tuple with l_1 >= L_{n-1} is impossibly burnable.",
+   "known": "Verified in the paper for n=4,5,6,7 (608 deficient tuples for n=5, 5185 for n=6); fails for n=3 with (3,3,3). The threshold is nearly tight for n=7: (45,45,45,45,72,74,74) is deficient, not impossibly burnable, and L_6=46. It would give L_n=M_n+1 exactly.",
+   "why": "First open case n=8 with l_1>=L_7=56: a C++ search around near-extremal tuples (many equal small entries, m between about 22 and 32) could find a counterexample or confirm it. The authors used Matlab and stopped at n=7; they expect the true threshold to fall below L_{n-1} for larger n, which speaks for truth.",
+   "status_check": "Same searches as for Conjecture 3.1 of this paper: nothing found. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 3,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2311.13377",
+   "label": "Conjecture 3 (inequality)",
+   "title": "Moon-type theorems on circuits in strongly connected tournaments of order N and diameter D",
+   "url": "https://arxiv.org/abs/2311.13377",
+   "statement": "Let T be a strongly connected tournament of order n>=4 with diameter d>=3 (diameter: the largest directed distance between two vertices), and let c_l(T) be the number of directed cycles of length l in T. If 2h <= n-d+1, then c_{n-h}(T) >= C(n-d+1, h). (The source adds a description of the equality case for sufficiently large n.)",
+   "known": "True for h=1; the source says it holds for d=n-3, h=2, and for the class H_{d,n}. Own check: all tournaments with n<=7, and simulated annealing for n=8 to 11, found no violation.",
+   "why": "There are at least n-d+1 non-critical vertices (known). First attack: show that at least C(n-d+1,h) sets of h vertices can be deleted keeping the tournament strong, by induction on h, then use that every strong tournament is Hamiltonian.",
+   "status_check": "The related Conjecture 1 of the same paper is already DISPROVED (github.com/aliromman/math PR 91, November 2026; own search confirms with n=9, d=5, l=4: 9 cycles against 10). Its audit entry, which I read, concerns Conjecture 1 only; nothing found on Conjecture 3. Not searchable from this machine: Zenodo, Semantic Scholar citations, Palomar registry; several GitHub word searches hit the rate limit.",
+   "tractability": 4,
+   "interest": 3.5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts, all of the batch; 18 papers fetched and searched for their conjectures, 7 of them read in the relevant sections. Dropped as settled: 2401.00347 Conj. 2 (Lean proof in open-math-agents PR 44152), 2311.13377 Conj. 1 (aliromman/math PR 91), 2312.00922 Conj. 21 (confirmed in 2025 papers according to search extracts), 2312.16235 (tracker lists a disproof, not opened), 2312.13083 (later inverse-problem papers, extracts only). 2309.03735 Conj. 4.2 (looms) dropped: r=4 reported as proved, rest actively pursued. Not reachable: arxiv.org pages, Zenodo, Semantic Scholar, Palomar; GitHub word searches partly rate-limited."
+}

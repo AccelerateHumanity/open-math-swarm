@@ -1,0 +1,22 @@
+{
+ "statement": "For every integer n >= 2, q_n := inf over integers t >= 1 of P[Bin(tn-1, 1/n) < t] equals (1-1/n)^(n-1), i.e. the infimum is attained at t = 1 (arXiv:2312.01874, Remark 2).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "True; in fact a_t = P[Bin(tn-1,1/n) < t] is nondecreasing in t (strictly for n >= 3, constant 1/2 for n = 2). Put m = n-1, F_t(p) = P[Bin(tn-1,p) < t]. Then F_t'(p) = -D_t f(p)^(t-1) (1-p)^(m-1) with f(p) = p(1-p)^m, which peaks at 1/n. Pairs x <= 1/n <= y with f(x) = f(y) are parametrized by r in [0,1]: with T = 1+...+r^(m-1), S = T + r^m, take x = r^m/S, y = 1/S. For K_t(r) = (1-a)F_t(y) - a(1-F_t(x)) one gets K_t(0) = 0, K_t(1) = a_t - a and K_t' = D_t s^(t-1) W (S' - a n T), where s = f(x(r)) is nondecreasing, W >= 0 is independent of t, and S'/T is nondecreasing. Taking a = a_t, Rolle gives a zero c of the bracket, its only sign change; then J = D_t K_{t'} - D_{t'} s(c)^(t'-t) K_t has J' >= 0, so 0 = J(0) <= J(1) = D_t(a_{t'} - a_t). Lean checker printed PASS for the conjecture; the file also proves monotonicity (A_mono); strictness is only in the write-up. Novelty caveat: K. Alam's 1979 Clemson report on the incomplete beta function (DTIC ADA083529) could not be opened; extracts describe a related monotonicity in n with thresholds in p, and if they include p = 1/n the inequality would follow from it. Alm's 2010 report and the journal version of the source were also not accessible, and several GitHub queries were rate-limited.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2312_01874_Conjecture_in_Remark_2_96eba16e",
+ "lean_path": "/home/user/open-math-swarm/work/p19/2312_01874_Conjecture_in_Remark_2_Section_4_3_on_q_n/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p19/2312_01874_Conjecture_in_Remark_2_Section_4_3_on_q_n/writeup.md",
+ "next_step": "Open Alam's 1979 report (DTIC ADA083529), Alm's report U.U.D.M. 2010:12 and the journal version of the source, to check whether the inequality was already known, before claiming novelty.",
+ "references": [
+  "arXiv:2312.01874 (source, Remark 2 and Proposition 6)",
+  "arXiv:2005.08204, Corollaries 7 and 8 (related, does not imply the result)",
+  "arXiv:2406.02894, Theorem 4.3 (related)",
+  "arXiv:2308.05435, Theorem 3 (related)",
+  "K. Hornik, Entropy 26 (2024) 938 (extract only)",
+  "K. Alam, A note on the incomplete beta function, Clemson Univ. technical report, 1979, DTIC ADA083529 (extract only)",
+  "S. E. Alm, U.U.D.M. Report 2010:12 (not opened)"
+ ]
+}

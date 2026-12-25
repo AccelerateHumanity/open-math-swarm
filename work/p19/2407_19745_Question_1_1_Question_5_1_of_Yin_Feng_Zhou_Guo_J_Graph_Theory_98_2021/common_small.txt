@@ -1,0 +1,83 @@
+n3 k2 r2 OK   1st 2 d1 cp1  2nd 1 d2 cp2
+n3 k3 r2 BAD  1st 3 d3 c3p  2nd 0 d2 c2p  [min-dist value 0, mult 1]
+n3 k3 r3 BAD  1st 1 d3 c3p  2nd 0 d2 c2p  [min-dist value 0, mult 1]
+n4 k2 r2 OK   1st 5 d1 cp1  2nd 4 d2 cp11
+n4 k3 r2 BAD  1st 6 d3 c3p  2nd 4 d3 cp3  [min-dist value 4, mult 3]
+n4 k3 r3 OK   1st 8 d1 cp1  2nd 5 d2 cp2
+n4 k4 r2 BAD  1st 3 d3 c3p  2nd 2 d4 c22p  [min-dist value 0, mult 2]
+n4 k4 r3 BAD  1st 8 d4 c22p  2nd 4 d3 c3p  [min-dist value 0, mult 2]
+n4 k4 r4 BAD  1st 4 d4 c22p  2nd 4 d2 c2p  [min-dist value 4, mult 2]
+n5 k2 r2 OK   1st 10 d1 cp1  2nd 8 d2 cp11
+n5 k3 r2 OK   1st 10 d1 cp1  2nd 9 d3 c3p
+n5 k3 r3 OK   1st 25 d1 cp1  2nd 20 d2 cp11
+n5 k4 r2 BAD  1st 6 d3 c3p  2nd 6 d1 cp1  [min-dist value 6, mult 2]
+n5 k4 r3 BAD  1st 24 d4 c22p  2nd 24 d1 cp1  [min-dist value 24, mult 2]
+n5 k4 r4 OK   1st 42 d1 cp1  2nd 31 d2 cp2
+n5 k5 r2 BAD  1st 3 d3 c3p  2nd 2 d4 c22p  [min-dist value 0, mult 4]
+n5 k5 r3 BAD  1st 8 d4 c22p  2nd 7 d3 c3p  [min-dist value 0, mult 3]
+n5 k5 r4 BAD  1st 20 d5 c5p  2nd 20 d4 c22p  [min-dist value 12, mult 2]
+n5 k5 r5 OK   1st 24 d2 c2p  2nd 19 d3 c3p
+n6 k2 r2 OK   1st 17 d1 cp1  2nd 14 d2 cp11
+n6 k3 r2 OK   1st 20 d1 cp1  2nd 14 d2 cp11
+n6 k3 r3 OK   1st 58 d1 cp1  2nd 48 d2 cp11
+n6 k4 r2 OK   1st 15 d1 cp1  2nd 12 d2 cp11
+n6 k4 r3 OK   1st 75 d1 cp1  2nd 56 d4 c22p
+n6 k4 r4 OK   1st 149 d1 cp1  2nd 124 d2 cp11
+n6 k5 r2 OK   1st 8 d1 cp1  2nd 6 d3 c3p
+n6 k5 r3 OK   1st 48 d1 cp1  2nd 28 d3 cp3
+n6 k5 r4 OK   1st 168 d1 cp1  2nd 108 d4 c22p
+n6 k5 r5 OK   1st 256 d1 cp1  2nd 203 d2 cp2
+n6 k6 r2 BAD  1st 3 d3 c3p  2nd 2 d4 c22p  [min-dist value 0, mult 8]
+n6 k6 r3 BAD  1st 10 d3 c3p  2nd 8 d4 c22p  [min-dist value 0, mult 6]
+n6 k6 r4 BAD  1st 38 d4 c22p  2nd 36 d6 c33p  [min-dist value 24, mult 2]
+n6 k6 r5 BAD  1st 114 d6 c33p  2nd 104 d4 c22p  [min-dist value 96, mult 6]
+n6 k6 r6 OK   1st 168 d2 c2p  2nd 137 d3 c3p
+n7 k2 r2 OK   1st 26 d1 cp1  2nd 22 d2 cp11
+n7 k3 r2 OK   1st 34 d1 cp1  2nd 22 d2 cp11
+n7 k3 r3 OK   1st 113 d1 cp1  2nd 96 d2 cp11
+n7 k4 r2 OK   1st 30 d1 cp1  2nd 20 d2 cp11
+n7 k4 r3 OK   1st 174 d1 cp1  2nd 122 d2 cp11
+n7 k4 r4 OK   1st 394 d1 cp1  2nd 336 d2 cp11
+n7 k5 r2 OK   1st 20 d1 cp1  2nd 16 d2 cp11
+n7 k5 r3 OK   1st 150 d1 cp1  2nd 102 d2 cp11
+n7 k5 r4 OK   1st 596 d1 cp1  2nd 436 d2 cp11
+n7 k5 r5 OK   1st 1033 d1 cp1  2nd 884 d2 cp11
+n7 k6 r2 OK   1st 10 d1 cp1  2nd 6 d3 c3p
+n7 k6 r3 OK   1st 80 d1 cp1  2nd 40 d3 cp3
+n7 k6 r4 OK   1st 420 d1 cp1  2nd 230 d2 cp2
+n7 k6 r5 OK   1st 1280 d1 cp1  2nd 865 d2 cp2
+n7 k6 r6 OK   1st 1810 d1 cp1  2nd 1501 d2 cp2
+n7 k7 r2 BAD  1st 3 d3 c3p  2nd 2 d4 c22p  [min-dist value 0, mult 12]
+n7 k7 r3 BAD  1st 13 d3 c3p  2nd 8 d4 c22p  [min-dist value 0, mult 10]
+n7 k7 r4 BAD  1st 66 d3 c3p  2nd 58 d4 c22p  [min-dist value 40, mult 1]
+n7 k7 r5 BAD  1st 268 d4 c22p  2nd 246 d3 c3p  [min-dist value 240, mult 2]
+n7 k7 r6 OK   1st 840 d2 c2p  2nd 707 d3 c3p
+n7 k7 r7 OK   1st 1280 d2 c2p  2nd 1077 d3 c3p
+n8 k2 r2 OK   1st 37 d1 cp1  2nd 32 d2 cp11
+n8 k3 r2 OK   1st 52 d1 cp1  2nd 32 d2 cp11
+n8 k3 r3 OK   1st 196 d1 cp1  2nd 170 d2 cp11
+n8 k4 r2 OK   1st 51 d1 cp1  2nd 30 d2 cp11
+n8 k4 r3 OK   1st 339 d1 cp1  2nd 234 d2 cp11
+n8 k4 r4 OK   1st 867 d1 cp1  2nd 754 d2 cp11
+n8 k5 r2 OK   1st 40 d1 cp1  2nd 26 d2 cp11
+n8 k5 r3 OK   1st 348 d1 cp1  2nd 222 d2 cp11
+n8 k5 r4 OK   1st 1576 d1 cp1  2nd 1150 d2 cp11
+n8 k5 r5 OK   1st 3074 d1 cp1  2nd 2680 d2 cp11
+n8 k6 r2 OK   1st 25 d1 cp1  2nd 20 d2 cp11
+n8 k6 r3 OK   1st 250 d1 cp1  2nd 164 d2 cp11
+n8 k6 r4 OK   1st 1490 d1 cp1  2nd 1000 d2 cp11
+n8 k6 r5 OK   1st 5165 d1 cp1  2nd 3898 d2 cp11
+n8 k6 r6 OK   1st 8189 d1 cp1  2nd 7156 d2 cp11
+n8 k7 r2 OK   1st 12 d1 cp1  2nd 6 d3 c3p
+n8 k7 r3 OK   1st 120 d1 cp1  2nd 55 d2 cp2
+n8 k7 r4 OK   1st 840 d1 cp1  2nd 420 d2 cp2
+n8 k7 r5 OK   1st 3840 d1 cp1  2nd 2295 d2 cp2
+n8 k7 r6 OK   1st 10860 d1 cp1  2nd 7814 d2 cp2
+n8 k7 r7 OK   1st 14568 d1 cp1  2nd 12449 d2 cp2
+n8 k8 r2 BAD  1st 3 d3 c3p  2nd 2 d4 c22p  [min-dist value 0, mult 19]
+n8 k8 r3 BAD  1st 16 d3 c3p  2nd 8 d4 c22p  [min-dist value 0, mult 17]
+n8 k8 r4 BAD  1st 105 d3 c3p  2nd 80 d4 c22p  [min-dist value 60, mult 1]
+n8 k8 r5 BAD  1st 520 d3 c3p  2nd 512 d4 c22p  [min-dist value 480, mult 1]
+n8 k8 r6 OK   1st 2520 d2 c2p  2nd 2165 d3 c3p
+n8 k8 r7 OK   1st 7680 d2 c2p  2nd 6312 d3 c3p
+n8 k8 r8 OK   1st 10860 d2 c2p  2nd 9359 d3 c3p
