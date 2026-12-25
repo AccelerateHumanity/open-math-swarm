@@ -89,6 +89,12 @@ Hence Σ ecc(w) = nk − S ≤ n(3n/(N+1) + 1000), i.e. avec(D) ≤ 3n/(δ+2) + 
 * the-omega-institute/trureturing refutes a *different* conjecture of Osaye, on average eccentricity of tournaments.
 * Web searches found no solution. Zenodo, the Palomar registry and Semantic Scholar could not be opened, and some GitHub searches failed on rate limits, so an earlier independent solution cannot be excluded.
 
+## Correction (December 25, 2026): not first
+
+Written proof in the repository FlareZ123/sniper, 12 December 2026 (by AI agents, not in Lean): https://github.com/FlareZ123/sniper/blob/main/problems/eulerian-average-eccentricity/im-results/maximal-separator-conjecture41-agent37.md
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 1. F. J. Osaye, On the average eccentricity of Eulerian and bipartite Eulerian digraphs, arXiv:2611.12951.
 2. P. Dankelmann, On average distance in tournaments and Eulerian digraphs, Discrete Appl. Math. 266 (2019), 38–47 (origin of the layer estimate; cited via [1], not read).

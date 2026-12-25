@@ -92,6 +92,12 @@ Nothing in the argument, which is machine-checked. The remaining risks are wheth
 
 **Prior art.** Three web searches found no solution. The tracker lookup shows one entry (Left to Solve, open-math-agents PR 52956); this agent did not open that PR, and relies on an earlier note that a pull request there formalises only the paper's own bounds. GitHub issue search was mostly blocked by rate limits. Zenodo, the Palomar registry and Semantic Scholar could not be reached.
 
+## Correction (December 25, 2026): not first
+
+Written proof in the repository FlareZ123/sniper, 12 December 2026 (by AI agents, not in Lean): https://github.com/FlareZ123/sniper/blob/main/problems/eulerian-average-eccentricity/im-results/directional-separator-conjecture51-agent37.md
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 
 - arXiv:2611.12951 (read in full, text version).
