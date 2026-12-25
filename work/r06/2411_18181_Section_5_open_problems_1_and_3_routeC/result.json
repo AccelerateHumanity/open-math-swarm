@@ -1,0 +1,19 @@
+{
+ "statement": "Every reduct (definability space) of (Z,<) either defines |x-y|=1 or is definable in (Z,x+1); in the latter case, if it does not define |x-y|=1, it is one of: equality, y=x+n, |x-y|=n, n-codirection. This is the scout's meaningful reading of problem 3 (literally, y=x+2 is already a trivial example of a non-comparable element). Consequences: the spaces not comparable to the 1-neighborhood are exactly y=x+n and n-codirection with n>=2 (problem 3); the spaces above n-codirection are exactly k-codirection and y=x+k for k|n, together with separation, betweenness, cycle, order (problem 1, using the paper's Main Theorem).",
+ "verdict": "claimed_proof",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "Work with G = automorphism group of the reduct on the saturated model M=QxZ. (1) Algebraic closure in the reduct is trivial (acl of a finite set is the union of the acl of its points) and acl(x)=x+nZ for a fixed n>=0. (2) An index and bounded-displacement argument shows that elements of G act on these classes as x->+-x+c. (3) If all parameter-definable subsets of M are finite or cofinite, G is transitive on tuples of points in different classes; analysing the symmetric groups of sign vectors in F_2^m gives G = the group of equality, +n, n-codirection or distance n. (4) Otherwise some definable set D has a jump at a vertical v. n=0 is impossible: D and its k-th translate along v differ in at least k points, all algebraic over at most 2r parameters. For n>=1 such sets separate verticals, so G permutes verticals. If the end-preserving group on v were larger than the translations, it would contain k: x->x+n*a_(x mod n) with sum a=0 and a not constant; then k^j(D) has a long interval far from all its parameters where membership depends on the residue mod n, contradicting quantifier elimination for (Z,<). So G preserves |x-y|=1. Finite sanity checks passed (400 of 400 random orientation-dependent ternary relations on Z/17..Z/20). Not independently reviewed and not proved in Lean: the draft holds only the compiled statement, a plan and a sorry. Not searched because blocked: Zenodo, Palomar registry, Semantic Scholar; one GitHub search was rate-limited. arXiv 1503.08572 and 2610.21967 were read only in part. Problem 2 of the paper stays open.",
+ "references": [
+  "arXiv:2411.18181 (Semenov, Soprunov), text read in full",
+  "Semenov, Soprunov, Izv. Math. 85:6 (2021) 1257-1269, not opened",
+  "arXiv:1503.08572 (Bodirsky, Martin, Mottet), read in part",
+  "arXiv:2610.21967, read in part",
+  "P. J. Cameron, Math. Z. 148 (1976), cited from memory"
+ ],
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r06/2411_18181_Section_5_open_problems_1_and_3_routeC/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r06/2411_18181_Section_5_open_problems_1_and_3_routeC/writeup.md",
+ "next_step": "Independent check of the write-up (above all Lemma 1, Lemma 3 and the step 'K' is trivial'), then Lean: quantifier elimination and saturation for Q x Z, homogeneity of the reduct, then the permutation-group argument."
+}
