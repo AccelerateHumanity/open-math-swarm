@@ -63,7 +63,7 @@ lemma GI_clique {T : Finset V} (hT : T.card ≤ Fintype.card κ) (hκ : 0 < Fint
     · exact hzero x y (fun h => absurd h hx) hxy
 
 /-- the rank-one stress `(x, y) ↦ l x * l y` -/
-def sq (l : V → ℚ) : Sym2 V → ℚ := Sym2.lift ⟨fun x y => l x * l y, fun x y => mul_comm _ _⟩
+def sq (l : V → ℚ) : Sym2 V → ℚ := Sym2.lift ⟨fun x y => l x * l y, fun _ _ => mul_comm _ _⟩
 
 lemma sq_mk (l : V → ℚ) (x y : V) : sq l s(x, y) = l x * l y := rfl
 
@@ -248,10 +248,10 @@ lemma GI.one_ext {F : Set (Sym2 V)} {x a b z : V}
           · by_cases hyb : y = b
             · subst hyb
               by_cases hia : i = a
-              · subst hia; simp [hab, hab.symm]; ring
+              · subst hia; simp [hab.symm]; ring
               · by_cases hib : i = y
                 · subst hib; simp [hab, hab.symm]; ring
-                · simp [hia, hib, hab, hab.symm]
+                · simp [hia, hib, hab.symm]
             · simp [hya, hyb]
         refine Eq.trans ?_ h1
         rw [Finset.sum_congr rfl h3, Finset.sum_add_distrib, Finset.sum_add_distrib,

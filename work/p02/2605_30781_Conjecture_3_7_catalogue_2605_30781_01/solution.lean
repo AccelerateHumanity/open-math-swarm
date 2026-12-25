@@ -666,11 +666,46 @@ lemma desc0 : Desc (col n m) I0 (graphComplex (dumbbell n m)) := by
       · intro _; simp
     · obtain ⟨u, v, huv, rfl⟩ := Finset.card_eq_two.1 h
       rw [← adj_iff huv]
-      simp [h, SimpleGraph.isClique_pair, huv]
+      simp [h, huv]
   · have := card_eq_ty (col n m) F
     unfold I0; constructor
     · intro h; exact absurd h.1 hF
     · intro h; omega
+
+/-- Check of the model: the facets of the dumbbell complex are exactly its edges, as in the paper. -/
+theorem facet_dumbbell_iff (hn : 2 ≤ n) (hm : 2 ≤ m) (F : Finset (Fin n ⊕ Fin m)) :
+    IsFacet (graphComplex (dumbbell n m)) F ↔ ∃ u v, (dumbbell n m).Adj u v ∧ F = {u, v} := by
+  have pair : ∀ u v, (dumbbell n m).Adj u v →
+      ({u, v} : Finset _) ∈ graphComplex (dumbbell n m) := fun u v h =>
+    ⟨Finset.card_le_two, by simp [h]⟩
+  have nb : ∀ u, ∃ v, (dumbbell n m).Adj u v := by
+    rintro (i | j)
+    · by_cases hi : i.val = 0
+      · exact ⟨.inl ⟨1, by omega⟩, by simp [dumbbell, SimpleGraph.fromRel_adj, Fin.ext_iff, hi]⟩
+      · refine ⟨.inl ⟨0, by omega⟩, ?_⟩
+        simp [dumbbell, SimpleGraph.fromRel_adj, Fin.ext_iff, hi]
+    · by_cases hj : j.val = 0
+      · exact ⟨.inr ⟨1, by omega⟩, by simp [dumbbell, SimpleGraph.fromRel_adj, Fin.ext_iff, hj]⟩
+      · refine ⟨.inr ⟨0, by omega⟩, ?_⟩
+        simp [dumbbell, SimpleGraph.fromRel_adj, Fin.ext_iff, hj]
+  constructor
+  · intro hF
+    have h1 : F.card ≤ 2 := hF.1.1
+    have h : F.card = 0 ∨ F.card = 1 ∨ F.card = 2 := by omega
+    rcases h with h | h | h
+    · obtain ⟨v, hv⟩ := nb (.inl ⟨0, by omega⟩)
+      have := Finset.card_le_card (hF.2 (pair _ _ hv) (by rw [Finset.card_eq_zero.1 h]; simp))
+      rw [Finset.card_pair hv.ne] at this; omega
+    · obtain ⟨u, rfl⟩ := Finset.card_eq_one.1 h
+      obtain ⟨v, hv⟩ := nb u
+      have := Finset.card_le_card (hF.2 (pair _ _ hv) (by simp))
+      rw [Finset.card_pair hv.ne] at this; omega
+    · obtain ⟨u, v, huv, rfl⟩ := Finset.card_eq_two.1 h
+      exact ⟨u, v, hF.1.2 (by simp) (by simp) huv, rfl⟩
+  · rintro ⟨u, v, h, rfl⟩
+    refine ⟨pair u v h, fun H hH hle => ?_⟩
+    have h2 : H.card ≤ 2 := hH.1
+    rw [Finset.eq_of_subset_of_card_le hle (by rw [Finset.card_pair h.ne]; exact h2)]
 
 /-- Closed form of all iterates in one period. -/
 lemma orbit (hn : 2 ≤ n) (hm : 2 ≤ m) (h : 5 ≤ n + m) :
@@ -759,7 +794,7 @@ lemma not_iso_one {Δ : SComplex (Fin n ⊕ Fin m)} (h : 3 ≤ n ∨ 3 ≤ m)
     refine side hd (fun e => hxy (π.symm.injective e)) ((hπ _).2 ?_)
     rw [Finset.map_insert, Finset.map_singleton]
     simp only [Equiv.coe_toEmbedding, Equiv.apply_symm_apply]
-    exact ⟨Finset.card_le_two, by simp [SimpleGraph.isClique_pair, hxy, ha]⟩
+    exact ⟨Finset.card_le_two, by simp [hxy, ha]⟩
   have k1 := key u v huv a1
   have k2 := key u w huw a2
   have k3 := key v w hvw a3

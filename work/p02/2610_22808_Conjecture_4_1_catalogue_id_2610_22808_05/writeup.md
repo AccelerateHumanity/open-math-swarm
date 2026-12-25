@@ -86,10 +86,11 @@ Only "all degrees ≥ 2" was used; it follows from "connected, order ≥ 3, no p
 ## Prior art
 
 Web searches (content, paper title, Haslegrave's theorem and copies of graphs) showed no resolution. The project's tracker lookup had no mention of the paper.
-GitHub search was rate-limited in both attempts; Zenodo, the Palomar registry and Semantic Scholar could not be reached. These were NOT searched.
+GitHub was searched only in part because of rate limits: no repository names the paper, and the six issues or pull requests found for
+"local antimagic" concern, by their titles, other conjectures (total labellings, the leaf conjecture, regular disconnected graphs); they were not opened, and the search of issues for the paper's number got no answer. Zenodo, the Palomar registry and Semantic Scholar could not be reached. These were NOT searched.
 
 ## References
 
 1. G.C. Lau, W.C. Shiu, arXiv:2610.22808 (read: definitions, introduction, Section 4).
 2. J. Haslegrave, Proof of a local antimagic conjecture, DMTCS 20(1) (2018) #18, arXiv:1705.09957 (extract only).
-3. M. Bača, A. Semaničová-Feňovčíková, T.-M. Wang, Local antimagic chromatic number for copies of graphs, Mathematics 9 (2021) 1230 (extract only).
+3. M. Bača, A. Semaničová-Feňovčíková, Wang, Local antimagic chromatic number for copies of graphs, Mathematics 9 (2021) 1230 (extract only).
