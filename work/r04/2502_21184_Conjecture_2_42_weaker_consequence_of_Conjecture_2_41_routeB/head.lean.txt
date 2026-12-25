@@ -374,10 +374,80 @@ def cl (c : ℕ) : List ℕ → ℕ
 def sig (l : List ℕ) : List ℕ :=
   [1, 2, 3, 4, 5, 6, 7, 8].flatMap fun n => [2, 3, 4, 5, 6].map fun c => cl c (l.take n)
 
-/-- entrywise `≥` for lists -/
-def geb : List ℕ → List ℕ → Bool
-  | x :: l, y :: l' => bif Nat.ble y x then geb l l' else false
-  | _, _ => true
+/-- a list of small numbers packed into one number, five bits each -/
+def pk : List ℕ → ℕ
+  | [] => 0
+  | d :: l => d + 32 * pk l
+
+/-- the number with guard bit `16` in each of `n` blocks of five bits -/
+def guard : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => 16 + 32 * guard n
+
+lemma pk_le_guard : ∀ l : List ℕ, (∀ d ∈ l, d < 16) → pk l ≤ guard l.length
+  | [], _ => le_rfl
+  | d :: l, h => by
+    have h1 := h d List.mem_cons_self
+    have h2 := pk_le_guard l (fun e he => h e (List.mem_cons_of_mem _ he))
+    simp only [pk, guard, List.length_cons]
+    omega
+
+lemma land_split (u U H : ℕ) (hu : u < 32) :
+    Nat.land (u + 32 * U) (16 + 32 * H) = 16 + 32 * H ↔ 16 ≤ u ∧ Nat.land U H = H := by
+  change (u + 32 * U) &&& (16 + 32 * H) = 16 + 32 * H ↔ 16 ≤ u ∧ U &&& H = H
+  have hd := Nat.and_div_two_pow (a := u + 32 * U) (b := 16 + 32 * H) (n := 5)
+  have hm := Nat.and_mod_two_pow (a := u + 32 * U) (b := 16 + 32 * H) (n := 5)
+  have e1 : (u + 32 * U) / 2 ^ 5 = U := by omega
+  have e2 : (16 + 32 * H) / 2 ^ 5 = H := by omega
+  have e3 : (u + 32 * U) % 2 ^ 5 = u := by omega
+  have e4 : (16 + 32 * H) % 2 ^ 5 = 16 := by omega
+  rw [e1, e2] at hd
+  rw [e3, e4] at hm
+  have key : ∀ u < 32, (u &&& 16 = 16 ↔ 16 ≤ u) := by decide +kernel
+  rw [← key u hu]
+  constructor
+  · intro h
+    rw [h] at hd hm
+    constructor <;> omega
+  · rintro ⟨h1, h2⟩
+    rw [h1] at hm
+    rw [h2] at hd
+    omega
+
+lemma guard_test : ∀ l l' : List ℕ, l.length = l'.length → (∀ d ∈ l, d < 16) →
+    (∀ d ∈ l', d < 16) → (Nat.land (pk l + guard l.length - pk l') (guard l.length)
+      = guard l.length ↔ List.Forall₂ (fun x y => y ≤ x) l l')
+  | [], [], _, _, _ => by simp [pk, guard]
+  | [], _ :: _, h, _, _ => by simp at h
+  | _ :: _, [], h, _, _ => by simp at h
+  | x :: l, y :: l', h, h1, h2 => by
+    have hl : l.length = l'.length := by simpa using h
+    have hx := h1 x List.mem_cons_self
+    have hy := h2 y List.mem_cons_self
+    have h1' : ∀ d ∈ l, d < 16 := fun e he => h1 e (List.mem_cons_of_mem _ he)
+    have h2' : ∀ d ∈ l', d < 16 := fun e he => h2 e (List.mem_cons_of_mem _ he)
+    have ih := guard_test l l' hl h1' h2'
+    have hle := pk_le_guard l' h2'
+    rw [← hl] at hle
+    rw [List.forall₂_cons, ← ih]
+    simp only [pk, guard, List.length_cons]
+    have e : x + 32 * pk l + (16 + 32 * guard l.length) - (y + 32 * pk l')
+        = (x + 16 - y) + 32 * (pk l + guard l.length - pk l') := by omega
+    rw [e, land_split _ _ _ (by omega)]
+    constructor
+    · rintro ⟨h3, h4⟩; exact ⟨by omega, h4⟩
+    · rintro ⟨h3, h4⟩; exact ⟨by omega, h4⟩
+
+/-- the guard for the 40 counts in `sig` -/
+def G40 : ℕ := --G40--
+
+/-- entrywise comparison of packed lists of 40 counts -/
+def geb (p q : ℕ) : Bool := Nat.beq (Nat.land (Nat.sub (Nat.add p G40) q) G40) G40
+
+/-- number of entries of `L` that are below `q` -/
+def nb (q : ℕ) : List ℕ → ℕ
+  | [] => 0
+  | p :: l => bif geb p q then Nat.succ (nb q l) else nb q l
 
 /-- the bottom of the interval -/
 def aL : List ℕ := [5, 6, 3, 3, 2, 4, 5, 1, 2]
@@ -398,15 +468,10 @@ def enum : ℕ → List (List ℕ)
   | n + 1 => (enum n).flatMap fun p =>
       ([1, 2, 3, 4, 5, 6].map fun v => p ++ [v]).filter ok
 
-/-- partial sum of the certificate below `s` -/
-def below (s : List ℕ) : List (List ℕ × List ℕ × ℤ) → ℤ
-  | [] => 0
-  | x :: l => if x.2.2 = 0 then below s l else
-      bif geb x.2.1 s then x.2.2 + below s l else below s l
-
+--POSNEG--
 lemma enum_eq : enum 9 = T.map Prod.fst := by decide +kernel
 
-lemma T_sig : ∀ x ∈ T, x.2.1 = sig x.1 := by decide +kernel
+lemma T_sig : ∀ x ∈ T, x.2.1 = pk (sig x.1) := by decide +kernel
 
 lemma T_nodup : (T.map Prod.fst).Nodup := by
   have h : ((T.map Prod.fst).map (fun l => l.foldl (fun s d => 10 * s + d) 0)).Pairwise (· < ·) := by
@@ -419,25 +484,35 @@ lemma T_good : ∀ x ∈ T, x.1.length = 9 ∧ (x.1 : Multiset ℕ) = lam.parts 
   decide +kernel
 
 --SUMS--
-lemma T_ge : ∀ x ∈ T, geb (sig aL) x.2.1 = true := by decide +kernel
+lemma T_ge : ∀ x ∈ T, geb (pk (sig aL)) x.2.1 = true := by decide +kernel
 
 lemma T_a : aL ∈ T.map Prod.fst := by decide +kernel
 
-lemma T_b : (bL, sig bL, (-2 : ℤ)) ∈ T := by decide +kernel
+lemma T_b : (bL, pk (sig bL), (-2 : ℤ)) ∈ T := by decide +kernel
 
 attribute [irreducible] T
 
-lemma below_eq (s : List ℕ) (L : List (List ℕ × List ℕ × ℤ)) :
-    below s L = (L.map fun x => if geb x.2.1 s = true then x.2.2 else 0).sum := by
+lemma nb_append (q : ℕ) (L L' : List ℕ) : nb q (L ++ L') = nb q L + nb q L' := by
   induction L with
-  | nil => rfl
+  | nil => simp [nb]
+  | cons p l ih =>
+    cases h : geb p q <;> simp only [List.cons_append, nb, h, ih, cond_true, cond_false] <;> omega
+
+lemma nb_replicate (q p k : ℕ) : nb q (List.replicate k p) = if geb p q = true then k else 0 := by
+  induction k with
+  | zero => simp [nb]
+  | succ k ih =>
+    cases h : geb p q <;> simp [List.replicate_succ, nb, h, ih]
+
+lemma below_eq (q : ℕ) (L : List (List ℕ × ℕ × ℤ)) :
+    (L.map fun x => if geb x.2.1 q = true then x.2.2 else 0).sum
+      = (nb q (L.flatMap fun x => List.replicate x.2.2.toNat x.2.1) : ℤ)
+        - nb q (L.flatMap fun x => List.replicate (-x.2.2).toNat x.2.1) := by
+  induction L with
+  | nil => simp [nb]
   | cons x l ih =>
-    simp only [below, List.map_cons, List.sum_cons, ih]
-    by_cases h0 : x.2.2 = 0
-    · simp [h0]
-    · by_cases h1 : geb x.2.1 s = true
-      · simp [h0, h1]
-      · simp [h0, h1]
+    simp only [List.map_cons, List.sum_cons, List.flatMap_cons, nb_append, nb_replicate, ih]
+    split_ifs <;> push_cast <;> omega
 
 lemma cl_eq {m : ℕ} (d : Fin m → ℕ) (n c : ℕ) : cl c ((List.ofFn d).take n) = cnt d n c := by
   induction m generalizing n with
@@ -511,48 +586,47 @@ lemma cnt_full (x y : Q) (n c : ℕ) (hn : 9 ≤ n) : cnt x.1 n c = cnt y.1 n c 
   rw [e, e]
   exact h'
 
-lemma geb_sig (l l' : List ℕ) (h : ∀ n c, 1 ≤ n → n ≤ 8 → cl c (l'.take n) ≤ cl c (l.take n)) :
-    geb (sig l) (sig l') = true := by
-  have h' : ∀ n c, 1 ≤ n → n ≤ 8 → Nat.ble (cl c (l'.take n)) (cl c (l.take n)) = true :=
-    fun n c h1 h2 => ble_iff.2 (h n c h1 h2)
-  simp only [sig, List.flatMap_cons, List.flatMap_nil, List.map_cons, List.map_nil,
-    List.cons_append, List.nil_append, List.append_nil, geb,
-    h' 1 _ (by omega) (by omega), h' 2 _ (by omega) (by omega), h' 3 _ (by omega) (by omega),
-    h' 4 _ (by omega) (by omega), h' 5 _ (by omega) (by omega), h' 6 _ (by omega) (by omega),
-    h' 7 _ (by omega) (by omega), h' 8 _ (by omega) (by omega), Bool.cond_true]
-
-lemma geb_map {α : Type} (f g : α → ℕ) (L : List α)
-    (h : geb (L.map f) (L.map g) = true) : ∀ a ∈ L, g a ≤ f a := by
-  induction L with
-  | nil => simp
-  | cons b l ih =>
-    simp only [List.map_cons, geb] at h
-    cases hb : Nat.ble (g b) (f b) with
-    | false => rw [hb] at h; simp at h
-    | true =>
-      rw [hb] at h
-      intro a ha
-      rcases List.mem_cons.1 ha with rfl | ha
-      · exact ble_iff.1 hb
-      · exact ih h a ha
-
 /-- the pairs (prefix length, threshold) used in `sig` -/
 def cells : List (ℕ × ℕ) :=
   [1, 2, 3, 4, 5, 6, 7, 8].flatMap fun n => [2, 3, 4, 5, 6].map fun c => (n, c)
 
 lemma sig_cells (l : List ℕ) : sig l = cells.map fun p => cl p.2 (l.take p.1) := rfl
 
+lemma sig_length (l : List ℕ) : (sig l).length = 40 := rfl
+
+lemma guard_eq : guard 40 = G40 := by decide +kernel
+
+lemma sig_lt (x : Q) : ∀ d ∈ sig (List.ofFn x.1), d < 16 := by
+  intro d hd
+  rw [sig_cells] at hd
+  obtain ⟨p, _, rfl⟩ := List.mem_map.1 hd
+  rw [cl_eq]
+  have : cnt x.1 p.1 p.2 ≤ ∑ _k : Fin 9, 1 := by
+    apply Finset.sum_le_sum
+    intro k _
+    split_ifs <;> omega
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at this
+  omega
+
+lemma geb_iff (x y : Q) :
+    geb (pk (sig (List.ofFn x.1))) (pk (sig (List.ofFn y.1))) = true ↔
+      ∀ p ∈ cells, cl p.2 ((List.ofFn y.1).take p.1) ≤ cl p.2 ((List.ofFn x.1).take p.1) := by
+  have h := guard_test (sig (List.ofFn x.1)) (sig (List.ofFn y.1)) rfl (sig_lt x) (sig_lt y)
+  rw [sig_length, guard_eq] at h
+  have e : geb (pk (sig (List.ofFn x.1))) (pk (sig (List.ofFn y.1))) = true ↔
+      Nat.land (pk (sig (List.ofFn x.1)) + G40 - pk (sig (List.ofFn y.1))) G40 = G40 :=
+    ⟨fun h => Nat.eq_of_beq_eq_true h, fun h => by unfold geb; exact Nat.beq_eq ▸ h⟩
+  rw [e, h, sig_cells, sig_cells, List.forall₂_map_left_iff, List.forall₂_map_right_iff,
+    List.forall₂_same]
+
 lemma le_iff (x y : Q) :
-    x ≤ y ↔ geb (sig (List.ofFn x.1)) (sig (List.ofFn y.1)) = true := by
+    x ≤ y ↔ geb (pk (sig (List.ofFn x.1))) (pk (sig (List.ofFn y.1))) = true := by
+  rw [geb_iff]
   constructor
-  · intro h
-    apply geb_sig
-    intro n c _ _
+  · intro h p _
     rw [cl_eq, cl_eq]
-    exact cnt_le h n c
-  · intro h
-    rw [sig_cells, sig_cells] at h
-    have h1 := geb_map _ _ _ h
+    exact cnt_le h _ _
+  · intro h1
     apply le_of_cnt _ _ rfl (mult_eq ((Q_map x).trans (Q_map y).symm))
     intro n c
     by_cases hn : 9 ≤ n
@@ -580,7 +654,7 @@ lemma le_iff (x y : Q) :
       simp only [cl_eq] at this
       exact this
 
-lemma T_mem_DS (x : List ℕ × List ℕ × ℤ) (hx : x ∈ T) :
+lemma T_mem_DS (x : List ℕ × ℕ × ℤ) (hx : x ∈ T) :
     IsRearrangement lam (toF x.1) ∧ IsDominant Pt.pos (toF x.1) := by
   obtain ⟨h1, h2, h3⟩ := T_good x hx
   refine ⟨(rearr_iff _).2 ?_, (dom_iff _).2 h3⟩
@@ -592,7 +666,7 @@ def el (i : Fin T.length) : Q := ⟨toF (T.get i).1, T_mem_DS _ (List.get_mem T 
 lemma ofFn_el (i : Fin T.length) : List.ofFn (el i).1 = (T.get i).1 :=
   ofFn_toF (T_good _ (List.get_mem T i)).1
 
-lemma sig_el (i : Fin T.length) : sig (List.ofFn (el i).1) = (T.get i).2.1 := by
+lemma sig_el (i : Fin T.length) : pk (sig (List.ofFn (el i).1)) = (T.get i).2.1 := by
   rw [ofFn_el, T_sig _ (List.get_mem T i)]
 
 lemma el_inj : Function.Injective el := by
@@ -697,22 +771,24 @@ lemma mu_value : ∃ a b : Q,
         exact ⟨hge i, (Finset.mem_filter.1 hi).2⟩
     rw [hI, Finset.sum_map, Finset.sum_filter]
     have h3 : ∀ i, (if el i ≤ el j then g ((⟨el, el_inj⟩ : Fin T.length ↪ Q) i) else 0)
-        = (fun x : List ℕ × List ℕ × ℤ =>
+        = (fun x : List ℕ × ℕ × ℤ =>
             if geb x.2.1 (T.get j).2.1 = true then x.2.2 else 0) (T.get i) := by
       intro i
       have : (el i ≤ el j) ↔ geb (T.get i).2.1 (T.get j).2.1 = true := by
         rw [le_iff, sig_el, sig_el]
       simp only [Function.Embedding.coeFn_mk, hg, this]
     rw [Finset.sum_congr rfl (fun i _ => h3 i)]
-    have h4 := Fin.sum_univ_fun_getElem T (fun x : List ℕ × List ℕ × ℤ =>
+    have h4 := Fin.sum_univ_fun_getElem T (fun x : List ℕ × ℕ × ℤ =>
             if geb x.2.1 (T.get j).2.1 = true then x.2.2 else 0)
     refine Eq.trans h4 ?_
-    rw [← below_eq, T_sum _ (List.get_mem T j)]
+    rw [below_eq, ← Tp_eq, ← Tn_eq, T_sum _ (List.get_mem T j)]
     have h5 : ((T.get j).1 = aL) ↔ el ia = el j := by
       constructor
       · intro h; apply Q_ext; rw [ha, ofFn_el, h]
       · intro h; rw [← ofFn_el, ← h, ha]
-    simp only [h5]
+    by_cases h6 : el ia = el j
+    · rw [ite_eq_left (h5.2 h6), ite_eq_left h6]; push_cast; ring
+    · rw [ite_eq_right (fun h => h6 (h5.1 h)), ite_eq_right h6]; push_cast; ring
   have h := mu_eq_of_cert (el ia) (el ib) g hcert (el ib) (hge ib) le_rfl
   rw [hg, hib] at h
   convert h

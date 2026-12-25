@@ -9,7 +9,7 @@ def mx(B,p,n,X=None):
     v=(np.abs(X@B.T)**p).sum(1)**(1/p); return v,X
 import time
 t0=time.time(); best={}
-while time.time()-t0<700:
+while time.time()-t0<400:
     p=rng.choice([1.5,1.6,1.75,1.9,1.97]); d=rng.integers(2,5); N=d+rng.integers(0,4); r=2*p/(2-p)
     B=rng.normal(size=(N,d)); X=None; lr=.1; cur=9
     for it in range(250):

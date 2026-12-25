@@ -1,0 +1,11 @@
+{
+ "statement": "arXiv:2410.15118v2, Conjecture 3.3(b) (equivalent to (a),(c)): for 1<p<2, r=2p/(2-p), every real or complex matrix B satisfies ||B: l_2->l_p|| >= ||B||_{S_r}, the operator norm being taken over the respective scalar field.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "No counterexample found; conjecture proved over COMPLEX scalars for all 1<p<2 and all matrices (route C recorded the same theorem first; this proof was found separately, same skeleton, different entropy step). Real scalars with 4/3<p<2 stay open (route C proves real p<=4/3; I read that proof and found no error). Proof: B psd, T=B^{2/(2-p)}, y=T^{p/2}e, e iid uniform on the unit circle, S=Tr B^r=E|y|^2, By=Te. Key: E||Te||_p^p>=Tr T^p, row by row from E|1+Z|^p>=(1+x)^{p-1} (Z Steinhaus sum, x=E|Z|^2) and Holder (T^p)_ii<=T_ii^{2-p}((T^2)_ii)^{p-1}. By convexity in p this reduces to E t log t<=2(1+x)log(1+x), t=|1+Z|^2: for x<=3/2 use (t+1/2)log t<=(3/2)(t-1)+(t-1)^2/4, E log t>=0, E(t-1)^2<=2x+2x^2; for x>=3/2 use Jensen and E t^2<=1+4x+2x^2<=(1+x)^3. Then ||B||^p S^{p/2}>=S. Search: descents over real and complex B up to 20 rows, p up to 1.99, and 748 structured real cases with p up to 1.999: the ratio is never below 1 beyond rounding. Eighteen apparent real counterexamples at p=1.999 were artefacts of an unconverged inner maximisation and vanished with BFGS.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r04/2410_15118_Conjecture_3_3_b_equivalent_to_a_and_c_routeA/writeup.md",
+ "next_step": "Real scalars, 4/3<p<2: find correlated sign vectors replacing the independent phases (independent signs fail). The complex theorem could be formalized separately, but it is not the full conjecture.",
+ "references": ["S. J. Szarek, P. Wolff, Radii of Euclidean sections of l_p-balls, arXiv:2410.15118v2, Conjecture 3.3"]
+}

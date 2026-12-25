@@ -3,9 +3,9 @@
 import numpy as np, itertools, sys, time
 from search import val, run
 rng=np.random.default_rng(int(sys.argv[1])); T=float(sys.argv[2]); t0=time.time()
-def V(B,p,K=3000):
+def V(B,p,K=400):
     X=rng.standard_normal((B.shape[1],K));X/=np.linalg.norm(X,axis=0)
-    return val(B/np.linalg.norm(B),X,p,2000)[1].max()
+    return val(B/np.linalg.norm(B),X,p,300)[1].max()
 def spec(S,name,out):
     w,U=np.linalg.eigh(S); 
     lev=np.unique(np.round(w,8))

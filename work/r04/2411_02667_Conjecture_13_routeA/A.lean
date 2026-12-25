@@ -185,8 +185,9 @@ lemma trickle {n : Type*} [Fintype n] [DecidableEq n] (M : n → n → ℝ) (hM 
       · rw [hz a h, h]; ring
       · have h3 : s2 a = w a / lam a := by simp [hs2, h]
         have h4 := hconst a a0 h ha0
-        simp only at h4
-        rw [← h4, h3]; ring
+        have := (hl a).ne'
+        have h5 : c a / lam a = c a0 / lam a0 := h4
+        rw [← h5, h3]; field_simp
     rw [this, hc', mul_zero]
   · push Not at hex
     exact Finset.sum_eq_zero fun a _ => by rw [hz a (hex a)]; ring

@@ -1,0 +1,261 @@
+
+lemma con_comm (B : Finset (ι → ℕ)) (i j : ι) : con (con B i) j = con (con B j) i := by
+  ext m; simp only [mem_con]; rw [add_right_comm]
+
+lemma con_deg {B : Finset (ι → ℕ)} {d : ℝ} (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) (k : ι) :
+    ∀ m ∈ con B k, ∑ i, (m i : ℝ) = d - 1 := by
+  intro m hm
+  have := hB _ (mem_con.1 hm)
+  simp only [Pi.add_apply, Nat.cast_add, Finset.sum_add_distrib] at this
+  have h2 : ∑ i, (((Pi.single k 1 : ι → ℕ) i : ℕ) : ℝ) = 1 := by
+    simp [Pi.single_apply]
+  linarith
+
+lemma V_empty (x : ι → ℝ) (r : ℕ) (S : Finset ι) : V x r S ∅ = 0 := by simp [V]
+lemma con_empty (i : ι) : con (∅ : Finset (ι → ℕ)) i = ∅ := by ext m; simp [mem_con]
+
+lemma V_emptyS (x : ι → ℝ) (r : ℕ) (B : Finset (ι → ℕ)) : V x r ∅ B = 0 := by
+  refine Finset.sum_eq_zero fun m _ => ?_
+  have : mono x ∅ m = monomial 0 (∏ i, (x i ^ (m i) / ((m i).factorial : ℝ))) := by
+    simp only [mono, fac, Finset.notMem_empty, if_false, Finset.card_empty, pow_zero, one_mul]
+    rw [monomial_zero_left, map_prod]
+  rw [this, L_mon, if_neg (by omega)]
+
+/-- directional derivative -/
+noncomputable def D (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (p : ι → ℝ) (q : ℝ) : ℝ :=
+  ∑ i, p i * V x r S (con B i) + q * V x (r+1) S B
+
+/-- second directional derivative -/
+noncomputable def Q (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ))
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) : ℝ :=
+  ∑ i, p i * D x r S (con B i) p' q' + q * D x (r+1) S B p' q'
+
+lemma Q_symm (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ))
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) : Q x r S B p q p' q' = Q x r S B p' q' p q := by
+  have h : ∀ (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ), Q x r S B p q p' q' =
+      ∑ i, ∑ j, p i * p' j * V x r S (con (con B i) j) +
+      q' * ∑ i, p i * V x (r+1) S (con B i) + q * ∑ i, p' i * V x (r+1) S (con B i)
+       + q * q' * V x (r+1+1) S B := by
+    intro p q p' q'
+    simp only [Q, D, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+    have h1 : ∀ i j, p i * (p' j * V x r S (con (con B i) j)) = p i * p' j * V x r S (con (con B i) j) :=
+      fun i j => by ring
+    have h2 : ∀ i, p i * (q' * V x (r+1) S (con B i)) = q' * (p i * V x (r+1) S (con B i)) :=
+      fun i => by ring
+    simp only [h1, h2]; ring
+  rw [h, h, Finset.sum_comm]
+  have : ∀ i j, p j * p' i * V x r S (con (con B j) i) = p' i * p j * V x r S (con (con B i) j) := by
+    intro i j; rw [con_comm B j i]; ring
+  simp only [this]; ring
+
+lemma D_lin (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (a b : ℝ)
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    D x r S B (fun i => a * p i + b * p' i) (a * q + b * q') = a * D x r S B p q + b * D x r S B p' q' := by
+  simp only [D, mul_add, Finset.mul_sum, add_mul, Finset.sum_add_distrib, mul_assoc]; ring
+
+lemma Q_lin (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (a b : ℝ)
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) (p1 : ι → ℝ) (q1 : ℝ) :
+    Q x r S B (fun i => a * p i + b * p' i) (a * q + b * q') p1 q1
+      = a * Q x r S B p q p1 q1 + b * Q x r S B p' q' p1 q1 := by
+  simp only [Q, mul_add, Finset.mul_sum, add_mul, Finset.sum_add_distrib, mul_assoc]; ring
+
+lemma Q_quad (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (a b : ℝ)
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    Q x r S B (fun i => a * p i + b * p' i) (a * q + b * q')
+      (fun i => a * p i + b * p' i) (a * q + b * q')
+      = a^2 * Q x r S B p q p q + 2 * a * b * Q x r S B p q p' q' + b^2 * Q x r S B p' q' p' q' := by
+  rw [Q_lin, Q_symm x r S B p q, Q_symm x r S B p' q', Q_lin, Q_lin, Q_symm x r S B p' q' p q]; ring
+
+lemma D_split (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (i : ι) (hi : i ∈ S)
+    (p : ι → ℝ) (q : ℝ) :
+    D x (r+1) S B p q = D x r S (con B i) p q + D x r (S.erase i) B p q := by
+  simp only [D]
+  rw [V_split x (r+1) S B i hi]
+  have : ∀ j, p j * V x (r+1) S (con B j) =
+      p j * V x r S (con (con B i) j) + p j * V x r (S.erase i) (con B j) := by
+    intro j; rw [V_split x r S (con B j) i hi, con_comm B j i]; ring
+  simp only [this, Finset.sum_add_distrib]; ring
+
+lemma Q_split (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (i : ι) (hi : i ∈ S)
+    (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    Q x (r+1) S B p q p' q' = Q x r S (con B i) p q p' q' + Q x r (S.erase i) B p q p' q' := by
+  simp only [Q]
+  rw [D_split x (r+1) S B i hi]
+  have : ∀ j, p j * D x (r+1) S (con B j) p' q' =
+      p j * D x r S (con (con B i) j) p' q' + p j * D x r (S.erase i) (con B j) p' q' := by
+    intro j; rw [D_split x r S (con B j) i hi, con_comm B j i]; ring
+  simp only [this, Finset.sum_add_distrib]; ring
+
+lemma D_ell (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℝ)
+    (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) :
+    D x r S B x 1 = (d + S.card - 1 - r) * V x r S B := by
+  rw [← V_euler x r S B d hB, D, one_mul]
+
+lemma D_avg (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℝ)
+    (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) (p : ι → ℝ) (q : ℝ) :
+    ∑ k, x k * D x r S (con B k) p q + D x (r+1) S B p q = (d + S.card - 2 - r) * D x r S B p q := by
+  have h := Q_symm x r S B x 1 p q
+  simp only [Q, one_mul] at h
+  rw [h, D_ell x (r+1) S B d hB]
+  have : ∀ i, p i * D x r S (con B i) x 1 = (d + S.card - 2 - r) * (p i * V x r S (con B i)) := by
+    intro i; rw [D_ell x r S _ _ (con_deg hB i)]; ring
+  simp only [this, D, ← Finset.mul_sum]; push_cast; ring
+
+lemma Q_ell (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℝ)
+    (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) (p : ι → ℝ) (q : ℝ) :
+    Q x r S B x 1 p q = (d + S.card - 2 - r) * D x r S B p q := by
+  rw [← D_avg x r S B d hB, Q, one_mul]
+
+lemma Q_avg (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℝ)
+    (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    ∑ k, x k * Q x r S (con B k) p q p' q' + Q x (r+1) S B p q p' q'
+      = (d + S.card - 3 - r) * Q x r S B p q p' q' := by
+  have h1 : ∀ i, p i * (∑ k, x k * D x r S (con (con B k) i) p' q' + D x (r+1) S (con B i) p' q')
+      = (d + S.card - 3 - r) * (p i * D x r S (con B i) p' q') := by
+    intro i
+    have := D_avg x r S (con B i) _ (con_deg hB i) p' q'
+    simp only [fun k => con_comm B k i]
+    rw [this]; ring
+  have h2 := D_avg x (r+1) S B d hB p' q'
+  have h3 : (d + S.card - 3 - r) * Q x r S B p q p' q' =
+      ∑ i, p i * (∑ k, x k * D x r S (con (con B k) i) p' q' + D x (r+1) S (con B i) p' q')
+      + q * (∑ k, x k * D x (r+1) S (con B k) p' q' + D x (r+1+1) S B p' q') := by
+    simp only [h1]; rw [h2, Q, ← Finset.mul_sum]; push_cast; ring
+  rw [h3]
+  simp only [Q, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  have e1 : ∀ i k, x k * (p i * D x r S (con (con B k) i) p' q') =
+      p i * (x k * D x r S (con (con B k) i) p' q') := fun i k => by ring
+  have e2 : ∀ k, x k * (q * D x (r+1) S (con B k) p' q') = q * (x k * D x (r+1) S (con B k) p' q') :=
+    fun k => by ring
+  simp only [e1, e2]; ring
+
+lemma D_emptyB (x : ι → ℝ) (r : ℕ) (S : Finset ι) (p : ι → ℝ) (q : ℝ) : D x r S ∅ p q = 0 := by
+  simp [D, con_empty, V_empty]
+lemma D_emptyS (x : ι → ℝ) (r : ℕ) (B : Finset (ι → ℕ)) (p : ι → ℝ) (q : ℝ) : D x r ∅ B p q = 0 := by
+  simp [D, V_emptyS]
+lemma Q_emptyB (x : ι → ℝ) (r : ℕ) (S : Finset ι) (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    Q x r S ∅ p q p' q' = 0 := by simp [Q, con_empty, D_emptyB]
+lemma Q_emptyS (x : ι → ℝ) (r : ℕ) (B : Finset (ι → ℕ)) (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ) :
+    Q x r ∅ B p q p' q' = 0 := by simp [Q, D_emptyS]
+
+/-- Lorentzian signature, as a reverse Cauchy-Schwarz inequality -/
+def Hyp (x : ι → ℝ) (S : Finset ι) (B : Finset (ι → ℕ)) : Prop :=
+  ∀ p q p' q', 0 ≤ Q x 0 S B p q p q →
+    Q x 0 S B p q p q * Q x 0 S B p' q' p' q' ≤ (Q x 0 S B p q p' q')^2
+
+/-- the exchange property of M-convex sets -/
+def EX (B : Finset (ι → ℕ)) : Prop :=
+  ∀ m ∈ B, ∀ m' ∈ B, ∀ j, m j < m' j → ∃ k, m' k < m k ∧ ∃ n ∈ B, n + Pi.single k 1 = m + Pi.single j 1
+
+lemma EX.con {B : Finset (ι → ℕ)} (h : EX B) (i : ι) : EX (con B i) := by
+  intro m hm m' hm' j hj
+  rw [mem_con] at hm hm'
+  obtain ⟨k, hk, n, hn, e⟩ := h _ hm _ hm' j (by simpa using hj)
+  have hk' : m' k < m k := by simpa using hk
+  have hkj : k ≠ j := by rintro rfl; omega
+  refine ⟨k, hk', n - Pi.single i 1, ?_, ?_⟩
+  · have : 0 < n i := by
+      have := congrFun e i
+      simp only [Pi.add_apply, Pi.single_eq_same] at this
+      by_cases h1 : i = k
+      · subst h1; simp at this; omega
+      · have h2 : (Pi.single k 1 : ι → ℕ) i = 0 := by simp [h1]
+        omega
+    rw [mem_con, sub_add_single this]; exact hn
+  · have : 0 < n i := by
+      have := congrFun e i
+      simp only [Pi.add_apply, Pi.single_eq_same] at this
+      by_cases h1 : i = k
+      · subst h1; simp at this; omega
+      · have h2 : (Pi.single k 1 : ι → ℕ) i = 0 := by simp [h1]
+        omega
+    have h3 := sub_add_single this
+    have h4 : n - Pi.single i 1 + Pi.single k 1 + Pi.single i 1 = m + Pi.single j 1 + Pi.single i 1 := by
+      rw [add_right_comm, h3, e, add_right_comm]
+    exact add_right_cancel h4
+
+lemma rcs {A B C a b : ℝ} (hA : 0 ≤ A) (h : a^2*C + 2*a*b*B + b^2*A ≤ 0) (h0 : a = 0 → A ≤ 0) :
+    A * C ≤ B^2 := by
+  rcases hA.eq_or_lt with h1 | h1
+  · rw [← h1]; nlinarith [sq_nonneg B]
+  have ha : a ≠ 0 := fun h2 => absurd (h0 h2) (not_le.2 h1)
+  have ha2 : 0 < a^2 := by positivity
+  have h3 : a^2 * (A*C) ≤ a^2 * B^2 := by nlinarith [sq_nonneg (A*b + a*B), mul_nonneg hA (neg_nonneg.2 h)]
+  exact le_of_mul_le_mul_left h3 ha2
+
+/-- a linear functional with negative semidefinite kernel gives the signature condition -/
+lemma hyp_of_fun (x : ι → ℝ) (S : Finset ι) (B : Finset (ι → ℕ)) (F : (ι → ℝ) → ℝ → ℝ)
+    (hF : ∀ (a b : ℝ) p q p' q', F (fun i => a * p i + b * p' i) (a * q + b * q') = a * F p q + b * F p' q')
+    (h : ∀ p q, F p q = 0 → Q x 0 S B p q p q ≤ 0) : Hyp x S B := by
+  intro p q p' q' h0
+  have h1 := h _ _ (show F (fun i => F p q * p' i + (-F p' q') * p i) (F p q * q' + (-F p' q') * q) = 0 by
+    rw [hF]; ring)
+  rw [Q_quad, Q_symm x 0 S B p' q' p q] at h1
+  exact rcs h0 h1 (fun h2 => h p q h2)
+
+lemma hyp_low (x : ι → ℝ) (S : Finset ι) (B : Finset (ι → ℕ)) (hB : ∀ i j, con (con B i) j = ∅) :
+    Hyp x S B := by
+  intro p q p' q' _
+  have h : ∀ (p : ι → ℝ) (q : ℝ) (p' : ι → ℝ) (q' : ℝ), Q x 0 S B p q p' q' =
+      q' * ∑ i, p i * V x 1 S (con B i) + q * ∑ i, p' i * V x 1 S (con B i)
+       + q * q' * V x 2 S B := by
+    intro p q p' q'
+    simp only [Q, D, hB, V_empty, mul_zero, Finset.sum_const_zero, zero_add, mul_add, Finset.mul_sum]
+    have h2 : ∀ i, p i * (q' * V x 1 S (con B i)) = q' * (p i * V x 1 S (con B i)) :=
+      fun i => by ring
+    simp only [h2]; ring
+  rw [h, h, h]
+  nlinarith [sq_nonneg (q' * ∑ i, p i * V x 1 S (con B i) - q * ∑ i, p' i * V x 1 S (con B i))]
+
+lemma psd_of_rel (K : ι → ι → ℝ) (h01 : ∀ i j, K i j = 0 ∨ K i j = 1) (hs : ∀ i j, K i j = K j i)
+    (ht : ∀ i j k, K i j = 1 → K j k = 1 → K i k = 1) (p : ι → ℝ) :
+    0 ≤ ∑ i, ∑ j, K i j * p i * p j := by
+  set n : ι → ℝ := fun k => ∑ i, K k i with hn
+  have hK0 : ∀ i j, 0 ≤ K i j := fun i j => by rcases h01 i j with h | h <;> simp [h]
+  have hnn : ∀ i j, K i j = 1 → n i = n j := by
+    intro i j h
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rcases h01 j k with h1 | h1
+    · rcases h01 i k with h2 | h2
+      · rw [h1, h2]
+      · have := ht j i k (by rw [hs]; exact h) h2; rw [this] at h1; norm_num at h1
+    · rw [h1, ht i j k h h1]
+  have hnpos : ∀ i j, K i j = 1 → 0 < n i := fun i j h =>
+    lt_of_lt_of_le (by rw [h]; exact one_pos) (Finset.single_le_sum (f := fun k => K i k)
+      (fun k _ => hK0 i k) (mem_univ j))
+  have key : ∑ i, ∑ j, K i j * p i * p j = ∑ k, (1 / n k) * (∑ i, K k i * p i)^2 := by
+    have e1 : ∀ k, (1 / n k) * (∑ i, K k i * p i)^2 = ∑ i, ∑ j, (1 / n k * K k i * K k j) * (p i * p j) := by
+      intro k
+      rw [sq, Finset.sum_mul_sum, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [Finset.mul_sum]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    simp only [e1]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← Finset.sum_mul, mul_assoc]
+    congr 1
+    rcases h01 i j with h | h
+    · rw [h]; symm
+      refine Finset.sum_eq_zero fun k _ => ?_
+      rcases h01 k i with h1 | h1
+      · rw [h1]; ring
+      · rcases h01 k j with h2 | h2
+        · rw [h2]; ring
+        · have := ht i k j (by rw [hs]; exact h1) h2; rw [this] at h; norm_num at h
+    · have e2 : ∀ k, 1 / n k * K k i * K k j = 1 / n i * K i k := by
+        intro k
+        rcases h01 k i with h1 | h1
+        · rw [hs i k, h1]; ring
+        · rw [hs i k, h1, ht k i j h1 h, hnn k i h1]; ring
+      simp only [e2]
+      rw [← Finset.mul_sum, h]
+      have := (hnpos i j h).ne'
+      change 1 = 1 / n i * n i
+      field_simp
+  rw [key]
+  refine Finset.sum_nonneg fun k _ => mul_nonneg ?_ (sq_nonneg _)
+  exact one_div_nonneg.2 (Finset.sum_nonneg fun i _ => hK0 k i)

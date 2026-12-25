@@ -70,7 +70,7 @@ lemma NN.P {x : ℝ} (hx : 0 ≤ x) (a : ℕ) : NN (Swarm.P x a) :=
 
 lemma P_ne {x : ℝ} (a : ℕ) : P x a ≠ 0 := by
   intro h
-  have := congrArg (fun p => coeff p a) h
+  have := congrArg (fun p => Polynomial.coeff p a) h
   simp [P, Polynomial.finsetSum_coeff, coeff_X_pow] at this
 
 noncomputable def L (r : ℕ) : ℝ[X] →ₗ[ℝ] ℝ :=
@@ -154,23 +154,28 @@ lemma mono_lower (x : ι → ℝ) (S : Finset ι) (m : ι → ℕ) (i : ι) :
     mono x S (m - Pi.single i 1) = X ^ S.card *
       ((if i ∈ S then P (x i) (m i - 1) else C (x i ^ (m i - 1) / ((m i - 1).factorial : ℝ)))
         * ∏ j ∈ univ.erase i, fac x S m j) := by
-  rw [mono, prod_split _ i]
-  congr 2
-  · simp [fac]
-  · refine Finset.prod_congr rfl fun j hj => ?_
-    have : j ≠ i := (Finset.mem_erase.1 hj).1
-    simp [fac, Pi.single_apply, this]
+  have h1 : fac x S (m - Pi.single i 1) i =
+      (if i ∈ S then P (x i) (m i - 1) else C (x i ^ (m i - 1) / ((m i - 1).factorial : ℝ))) := by
+    simp only [fac, Pi.sub_apply, Pi.single_eq_same]
+  have h2 : ∏ j ∈ univ.erase i, fac x S (m - Pi.single i 1) j =
+      ∏ j ∈ univ.erase i, fac x S m j := by
+    refine Finset.prod_congr rfl fun j hj => ?_
+    have h3 : j ≠ i := (Finset.mem_erase.1 hj).1
+    have h4 : (m - Pi.single i 1) j = m j := by simp [h3]
+    simp only [fac, h4]
+  rw [mono, prod_split _ i, h1, h2]
 
 lemma mono_split (x : ι → ℝ) (S : Finset ι) (m : ι → ℕ) (i : ι) (hi : i ∈ S) :
     mono x S m = X * low x S m i + X * mono x (S.erase i) m := by
   have e1 : mono x (S.erase i) m = X ^ (S.card - 1) *
       (C (x i ^ (m i) / ((m i).factorial : ℝ)) * ∏ j ∈ univ.erase i, fac x S m j) := by
-    rw [mono, prod_split _ i, card_erase_of_mem hi]
-    congr 2
-    · simp [fac]
-    · refine Finset.prod_congr rfl fun j hj => ?_
-      have : j ≠ i := (Finset.mem_erase.1 hj).1
-      simp [fac, this]
+    have h1 : fac x (S.erase i) m i = C (x i ^ (m i) / ((m i).factorial : ℝ)) := by
+      simp only [fac, Finset.notMem_erase, if_false]
+    have h2 : ∏ j ∈ univ.erase i, fac x (S.erase i) m j = ∏ j ∈ univ.erase i, fac x S m j := by
+      refine Finset.prod_congr rfl fun j hj => ?_
+      have h3 : j ≠ i := (Finset.mem_erase.1 hj).1
+      simp only [fac, Finset.mem_erase, h3, ne_eq, not_false_eq_true, true_and]
+    rw [mono, prod_split _ i, card_erase_of_mem hi, h1, h2]
   have hc : S.card = S.card - 1 + 1 := by have := Finset.card_pos.2 ⟨i, hi⟩; omega
   rw [e1, low, mono_lower, mono, prod_split _ i]
   simp only [if_pos hi]
@@ -260,16 +265,16 @@ lemma V_split (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [mono_split x S m i hi, map_add, L_X, L_X]
 
-lemma V_euler (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℕ)
-    (hB : ∀ m ∈ B, ∑ i, m i = d) :
-    ∑ i, x i * V x r S (con B i) + V x (r+1) S B = ((d:ℝ) + S.card - 1 - r) * V x r S B := by
+lemma V_euler (x : ι → ℝ) (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℝ)
+    (hB : ∀ m ∈ B, ∑ i, (m i : ℝ) = d) :
+    ∑ i, x i * V x r S (con B i) + V x (r+1) S B = (d + S.card - 1 - r) * V x r S B := by
   simp only [V_con, Finset.mul_sum]
   rw [Finset.sum_comm, V, V, ← Finset.sum_add_distrib, Finset.mul_sum]
   refine Finset.sum_congr rfl fun m hm => ?_
   have h := congrArg (L r) (mono_euler x S m)
   rw [map_add, map_sum, L_eul, ← smul_eq_C_mul, map_smul] at h
   simp only [← smul_eq_C_mul, map_smul, smul_eq_mul] at h
-  have h2 : ∑ i, (m i : ℝ) = d := by rw [← hB m hm]; push_cast; rfl
+  have h2 : ∑ i, (m i : ℝ) = d := hB m hm
   rw [h2] at h
   linear_combination h
 
