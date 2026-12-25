@@ -36,7 +36,12 @@ if ! lean --version >/dev/null 2>&1; then
 fi
 say "Lean: $(lean --version)"
 say "downloading Mathlib's prebuilt files"
-lake exe cache get
+# The cache tool keeps trying thousands of files when its host is blocked, so ask the host first.
+if curl -sS -o /dev/null -m 15 https://cache.mathlib.org/ 2>/dev/null; then
+  lake exe cache get
+else
+  say "cache.mathlib.org is blocked: compiling Mathlib from source instead (hours, not minutes)"
+fi
 say "building the shared helper library"
 lake build FormalConjecturesUtil
 say "ready: $LAB/fc ($(nproc) CPUs, $(free -g | awk '/Mem/{print $2}') GB RAM, $(df -h --output=avail "$LAB" | tail -1 | tr -d ' ') disk free)"

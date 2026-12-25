@@ -43,7 +43,10 @@ def ask(svc, key, fn):
         slot(svc)
         try:
             v = fn(); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8"); os.replace(t, p); return v
-        except Exception as e: err = e; time.sleep(4 * (i + 1))
+        except Exception as e:
+            err = e
+            if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
+            time.sleep(4 * (i + 1))
     return {"error": repr(err)[:200]}
 
 
@@ -75,7 +78,7 @@ def gh(kind, q, n=15):
     return json.loads(r.stdout)["items"]
 
 
-issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for x in gh("issues", q)])
+issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
 repos = lambda q: ask("github", "r" + q, lambda: [{"where": x["full_name"], "date": x["created_at"][:10], "title": (x["description"] or "")[:200], "url": x["html_url"]} for x in gh("repositories", q, 8)])
 zen = lambda q: ask("zenodo", q, lambda: [{"date": h["metadata"].get("publication_date"), "title": h["metadata"]["title"][:220], "url": h["links"].get("self_html")} for h in web("https://zenodo.org/api/records?" + urllib.parse.urlencode({"q": q, "size": 8, "sort": "bestmatch"}))["hits"]["hits"]])
 
