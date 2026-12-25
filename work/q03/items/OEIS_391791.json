@@ -1,0 +1,5 @@
+{"problems":[{"file":"OEIS/391791.lean","target":"OeisA391791.optimal_opening","verdict":"partial","tractability":2,"confidence":0.95,"lean_status":"none",
+"summary":"The general statement remains open. Exact integer dynamic programming over (remaining set, |difference|) shows openingScore n ((n+3)/2) = a n for every 10 <= n <= 26, with a unique optimal opening each time; a(25) = 4164198462, a(26) = 8991285493. This is a computation outside Lean, not a proof for all n. For even n the runner-up (n+3)/2+1 is very close (margin/2^n = .0039, .0078, .0037, .0024 at n = 20, 22, 24, 26), so a failure at larger even n cannot be excluded; non-converged lower-bound heuristics at n = 28, 30, 34 are inconclusive. No formalization flaw found. Not accessible: the OEIS entry, Zenodo, Palomar registry; GitHub issue search was rate limited.",
+"references":["https://oeis.org/A391791 (not opened)"],
+"next_step":"Decide n = 28, 30, 32 exactly with an out-of-core DP or rigorous upper bounds for the conjectured opening; study the drift of the optimal opening for large n.",
+"writeup_path":"/home/user/open-math-swarm/work/q03/triage/OEIS/391791.md"}]}
