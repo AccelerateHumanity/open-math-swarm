@@ -21,16 +21,6 @@ def fullC (P : List SR) : Bool :=
     (Nat.beq a.2.2.1 b.1 && (Nat.beq a.2.1 b.2.1 && Nat.beq a.2.2.2 b.2.2.2)) ||
     (Nat.beq a.2.2.2 b.2.1 && (Nat.beq a.1 b.1 && Nat.beq a.2.2.1 b.2.2.1))
 
-/-- four rectangles form the arms of a pinwheel (either orientation) -/
-def pinC (P : List SR) : Bool :=
-  P.any fun a => P.any fun b =>
-    (Nat.beq a.2.2.1 b.1 && (Nat.beq a.2.1 b.2.1 &&
-      P.any fun c => Nat.beq c.2.2.1 b.2.2.1 && (Nat.beq c.2.1 b.2.2.2 &&
-        rmem P (a.1, a.2.2.2, c.1, c.2.2.2)))) ||
-    (Nat.beq a.1 b.2.2.1 && (Nat.beq a.2.1 b.2.1 &&
-      P.any fun c => Nat.beq c.1 b.1 && (Nat.beq c.2.1 b.2.2.2 &&
-        rmem P (c.2.2.1, a.2.2.2, a.2.2.1, c.2.2.2))))
-
 /-- a rectangle covers everything -/
 def wholeC (P : List SR) : Bool := rmem P (0, 0, 1, 1)
 
@@ -49,6 +39,40 @@ def unmk (fx fy sw : Bool) (a : SR) : SR :=
   else
     (bif fx then a.2.2.1 else a.1, bif fy then a.2.2.2 else a.2.1,
       bif fx then a.1 else a.2.2.1, bif fy then a.2.1 else a.2.2.2)
+
+/-- four rectangles form the arms of a pinwheel, up to the reflection `fx` -/
+def pinC (P : List SR) (fx : Bool) : Bool :=
+  P.any fun A =>
+    let x0 := (unmk fx false false A).1
+    let y0 := (unmk fx false false A).2.1
+    let x2 := (unmk fx false false A).2.2.1
+    let y1 := (unmk fx false false A).2.2.2
+    rmem P (mk fx false false x0 y0 x2 y1) &&
+    P.any fun C =>
+      let x1 := (unmk fx false false C).1
+      let y2 := (unmk fx false false C).2.1
+      let x3 := (unmk fx false false C).2.2.1
+      let y3 := (unmk fx false false C).2.2.2
+      rmem P (mk fx false false x2 y0 x3 y2) && (rmem P (mk fx false false x0 y1 x1 y3) &&
+        rmem P (mk fx false false x1 y2 x3 y3))
+
+/-- the layout with a reflection symmetry, up to the symmetry `(fx, false, sw)` -/
+def symC (P : List SR) (fx sw : Bool) : Bool :=
+  let zx := bif fx then 1 else 0
+  let ox := bif fx then 0 else 1
+  P.any fun A =>
+    let p := (unmk fx false sw A).2.2.1
+    let y2 := (unmk fx false sw A).2.2.2
+    rmem P (mk fx false sw zx 0 p y2) &&
+    P.any fun B =>
+      let y4 := (unmk fx false sw B).2.2.2
+      rmem P (mk fx false sw p 0 ox y4) &&
+      P.any fun C =>
+        let m := (unmk fx false sw C).1
+        let q := (unmk fx false sw C).2.2.1
+        let y5 := (unmk fx false sw C).2.2.2
+        rmem P (mk fx false sw m y4 q y5) && (rmem P (mk fx false sw zx y5 q 1) &&
+          (rmem P (mk fx false sw q y4 ox 1) && rmem P (mk fx false sw m y2 p y4)))
 
 /-- the seven rectangles form the Blanche Descartes layout, up to the symmetry `(fx, fy, sw)` -/
 def blaC (P : List SR) (fx fy sw : Bool) : Bool :=
@@ -73,11 +97,12 @@ def blaC (P : List SR) (fx fy sw : Bool) : Bool :=
 
 /-- the layout is one of the recognised ones -/
 def leafC (P : List SR) : Bool :=
-  fullC P || (pinC P || (wholeC P ||
+  fullC P || (wholeC P || (pinC P false || (pinC P true ||
+    ((symC P false false || (symC P true false || (symC P false true || symC P true true))) ||
     ((blaC P false false false || (blaC P true false false || (blaC P false true false ||
       blaC P true true false))) ||
     (blaC P false false true || (blaC P true false true || (blaC P false true true ||
-      blaC P true true true))))))
+      blaC P true true true))))))))
 
 /-- `ltC t F a b`: the strict inequality `a < b` follows from the list `F` by at most `t` steps -/
 def ltC : ℕ → List (ℕ × ℕ) → ℕ → ℕ → Bool
@@ -101,33 +126,40 @@ and height), `F` known strict inequalities. -/
 def run : ℕ → ℕ → ℕ → ℕ → List SR → List (ℕ × ℕ) → ℕ → ℕ → ℕ → List (ℕ × ℕ) →
     List (ℕ × ℕ) → Bool
   | 0, _, _, _, _, _, _, _, _, _, _ => false
-  | t + 1, 0, r, k, P, L, xl, xr, y, R, F =>
-    fullC P ||
-    match L with
-    | [] => run t 1 r k P [] xl xr y R F
-    | (s, z) :: L' =>
-      bif ltC 9 F y z then run t 1 r k P ((s, z) :: L') xl xr y R F
-      else bif ltC 9 F z y then run t 0 r k P L' s xl z ((xr, y) :: R) F
-      else run t 0 r k (sbR y z P) (sbP y z L') s xr z (sbP y z R) (sbP y z F) &&
-        (run t 0 r k P L' s xl z ((xr, y) :: R) ((z, y) :: F) &&
-          run t 1 r k P ((s, z) :: L') xl xr y R ((y, z) :: F))
-  | t + 1, 1, r, k, P, L, xl, xr, y, R, F =>
-    match R with
-    | [] => run t 2 r k P L xl xr y [] F
-    | (s, z) :: R' =>
-      bif ltC 9 F y z then run t 2 r k P L xl xr y ((s, z) :: R') F
-      else bif ltC 9 F z y then run t 0 r k P ((xl, y) :: L) xr s z R' F
-      else run t 0 r k (sbR y z P) (sbP y z L) xl s z (sbP y z R') (sbP y z F) &&
-        (run t 0 r k P ((xl, y) :: L) xr s z R' ((z, y) :: F) &&
-          run t 2 r k P L xl xr y ((s, z) :: R') ((y, z) :: F))
-  | t + 1, 2, r, k, P, L, xl, xr, y, R, F =>
-    match L, R with
-    | [], [] => leafC (sbR y 1 P) && run t 3 r k P [] xl xr y [] F
-    | L, R => run t 3 r k P L xl xr y R F
-  | _ + 1, _, 0, _, _, _, _, _, _, _, _ => true
-  | t + 1, _, r + 1, k, P, L, xl, xr, y, R, F =>
-    run t 0 r (k + 1) ((xl, y, xr, k) :: P) L xl xr k R ((y, k) :: F) &&
-      run t 3 r (k + 2) ((xl, y, k + 1, k) :: P) ((xl, k) :: L) (k + 1) xr y R ((y, k) :: F)
+  | t + 1, m, r, k, P, L, xl, xr, y, R, F =>
+    match m with
+    | 0 =>
+      fullC P ||
+      match L with
+      | [] => run t 1 r k P [] xl xr y R F
+      | (s, z) :: L' =>
+        bif ltC 9 F y z then run t 1 r k P ((s, z) :: L') xl xr y R F
+        else bif ltC 9 F z y then run t 0 r k P L' s xl z ((xr, y) :: R) F
+        else run t 0 r k (sbR y z P) (sbP y z L') s xr z (sbP y z R) (sbP y z F) &&
+          (run t 0 r k P L' s xl z ((xr, y) :: R) ((z, y) :: F) &&
+            run t 1 r k P ((s, z) :: L') xl xr y R ((y, z) :: F))
+    | 1 =>
+      match R with
+      | [] => run t 2 r k P L xl xr y [] F
+      | (s, z) :: R' =>
+        bif ltC 9 F y z then run t 2 r k P L xl xr y ((s, z) :: R') F
+        else bif ltC 9 F z y then run t 0 r k P ((xl, y) :: L) xr s z R' F
+        else run t 0 r k (sbR y z P) (sbP y z L) xl s z (sbP y z R') (sbP y z F) &&
+          (run t 0 r k P ((xl, y) :: L) xr s z R' ((z, y) :: F) &&
+            run t 2 r k P L xl xr y ((s, z) :: R') ((y, z) :: F))
+    | 2 =>
+      match L with
+      | [] =>
+        match R with
+        | [] => leafC (sbR y 1 P) && run t 3 r k P [] xl xr y [] F
+        | q :: R' => run t 3 r k P [] xl xr y (q :: R') F
+      | q :: L' => run t 3 r k P (q :: L') xl xr y R F
+    | _ =>
+      match r with
+      | 0 => true
+      | r + 1 =>
+        run t 0 r (k + 1) ((xl, y, xr, k) :: P) L xl xr k R ((y, k) :: F) &&
+          run t 3 r (k + 2) ((xl, y, k + 1, k) :: P) ((xl, k) :: L) (k + 1) xr y R ((y, k) :: F)
 
 theorem run_ok : run 60 3 7 2 [] [] 0 1 0 [] [] = true := by decide +kernel
 #print axioms run_ok
