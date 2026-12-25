@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2610_17267_Conjecture_7_2_745e0185",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.17267, Conjecture 7.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_17267_Conjecture_7_2_745e0185 (7.6s)\nwarning: Swarm/Cown_arXiv_2610_17267_Conjecture_7_2_745e0185.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_17267_Conjecture_7_2_745e0185:irArts\nwarning: Swarm/Cown_arXiv_2610_17267_Conjecture_7_2_745e0185.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (a b : Nat),\\n  instLENat.le 2 a →\\n    instLENat.le 2 b →\\n      a.Coprime b →\\n        And\\n          (Exists fun n =>\\n            And (Set.instMembership.mem (Swarm.NonRep a b) n) (Int.instLEInt.le (instHMul.hMul 4 (Swarm.frob a b)) n))\\n          (∀ (g : Int), IsGreatest (Swarm.NonRep a b) g → Int.instLEInt.le (instHMul.hMul 4 (Swarm.frob a b)) g)\",\"Swarm.NonRep : Nat → Nat → Set Int := fun a b =>\\n  {\\n    Mem := fun n =>\\n      Not\\n        (Exists fun x =>\\n          Exists fun y =>\\n            And (x.Coprime y) (Eq n (instHAdd.hAdd (instHMul.hMul a.cast x.cast) (instHMul.hMul b.cast y.cast)))) }\",\"Swarm.frob : Nat → Nat → Int := fun a b => instHSub.hSub (instHSub.hSub (instHMul.hMul a.cast b.cast) a.cast) b.cast\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (a b : Nat),\n  instLENat.le 2 a →\n    instLENat.le 2 b →\n      a.Coprime b →\n        And\n          (Exists fun n =>\n            And (Set.instMembership.mem (Swarm.NonRep a b) n) (Int.instLEInt.le (instHMul.hMul 4 (Swarm.frob a b)) n))\n          (∀ (g : Int), IsGreatest (Swarm.NonRep a b) g → Int.instLEInt.le (instHMul.hMul 4 (Swarm.frob a b)) g)",
+   "Swarm.NonRep : Nat → Nat → Set Int := fun a b =>\n  {\n    Mem := fun n =>\n      Not\n        (Exists fun x =>\n          Exists fun y =>\n            And (x.Coprime y) (Eq n (instHAdd.hAdd (instHMul.hMul a.cast x.cast) (instHMul.hMul b.cast y.cast)))) }",
+   "Swarm.frob : Nat → Nat → Int := fun a b => instHSub.hSub (instHSub.hSub (instHMul.hMul a.cast b.cast) a.cast) b.cast"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

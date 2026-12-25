@@ -1,0 +1,20 @@
+{
+ "statement": "Let k be an arbitrary field and Lambda = kQ/I (I admissible) a representation-finite bound path algebra of rank n. Then (1) chi(Lambda-mod) >= n and (2) chi(Lambda-mod) = n iff Lambda is special biserial (i.e. has a presentation satisfying BHK Definition 3.1; read literally for one fixed (Q,I), part (2) fails trivially, e.g. for the relation beta alpha = beta rho alpha).",
+ "verdict": "claimed_proof",
+ "confidence": 0.9,
+ "complete_argument": true,
+ "summary": "Conjecture A holds over every field, by reduction to Enomoto's theorem over algebraically closed fields (arXiv:2610.00413, Thm 6.8, used as a black box). Step 1 (new): End(X)/rad = k for every indecomposable X over a representation-finite split algebra. Pass to the algebra B graded by radical layers (Iyama's Radical Layers and realization theorems, valid for Artin algebras; written out by Chen-Guo). A truncation C of the category of graded B-modules is split, directed and of finite global dimension. The graded lift of X has all graded dimensions divisible by t = dim End(X)/rad, has no self-extensions, and has endomorphism algebra of dimension t, so the integral Euler form gives t = t^2<v,v>, hence t = 1. Step 2: indecomposables, almost split sequences and Hom dimensions are then preserved under base change to the algebraic closure K, so Lambda^K is representation-finite with the same magnitude and rank. Step 3: special biserial descends from K to k: in a representation-finite special biserial algebra every representative of an arrow class is u beta' v with units u, v, and replacing each arrow alpha over k by (1-z)alpha for suitable z in the radical makes all required products of two arrows vanish. The proof also depends on cited results of Iyama and Gordon-Green and on standard facts about string algebras.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p05/2607_07555_Conjecture_A_over_a_non_algebraically_closed_field_catalogue_2607_075/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p05/2607_07555_Conjecture_A_over_a_non_algebraically_closed_field_catalogue_2607_075/writeup.md",
+ "next_step": "Independent expert check of Theorem 1 (use of Iyama's realization theorem and graded truncation) and Theorem 3. A Lean proof would need almost split sequences, radical layers, base change and Enomoto's theorem; only the statement is drafted.",
+ "references": [
+  "arXiv:2607.07555",
+  "arXiv:2610.00413",
+  "arXiv:math/0307392 (Iyama, Trans. AMS 357, 2005), Sections 2.5 and 3.3",
+  "arXiv:2610.14638 (Chen-Guo), proof of Theorem 1.1, Steps 1-2",
+  "Igusa-Todorov, Radical layers of representable functors, J. Algebra 89 (1984) (cited, not opened)",
+  "Gordon-Green, Graded Artin algebras, J. Algebra 76 (1982) (cited via Enomoto, not opened)",
+  "Butler-Ringel, Comm. Algebra 15 (1987) (cited, not opened)"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "statement": "For every m>=1 and every pi in S_m there is rho in S_{m-1} such that J_rho(pi)=(2pi_1-1,2rho_1,2pi_2-1,...,2rho_{m-1},2pi_m-1) avoids Box(2143) (no 2143 occurrence whose open bounding box contains no other point). arXiv:2609.13764v1, Conjecture 7.4.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "Conjecture not settled. Proved (call pi solvable if a rho exists): (1) solvable permutations are closed under direct and skew sums (put the even value 2m_1, resp. 2m_2, at the junction), so all separable permutations are solvable; (2) inflating any entry of a solvable permutation by 12 or by 1(+)tau(+)1 with tau solvable keeps it solvable (the block solution starts with its min and ends with its max, which obstruct any box using two block letters); (3) if pi avoids Box(2143) then pi(+)1 and 1(+)pi are solvable with rho=pi, by the paper's doubling Prop. 7.6. Hence a minimum-length counterexample is sum- and skew-indecomposable and has no adjacent entries v,v+1. Computed, not proved: every pi with m<=11 is solvable (paper: m<=8). Several natural constructions are ruled out on small cases. Unproved lead: for all pi with m<=7 every rho minimising the sum of (position gap)*(value gap) over Box(12) occurrences avoids Box(2143); single-swap descent alone does not prove this.",
+ "lean_status": "draft",
+ "lean_path": "work/p05/2609_13764_Conjecture_7_4_catalogue_2609_13764_01/draft.lean",
+ "writeup_path": "work/p05/2609_13764_Conjecture_7_4_catalogue_2609_13764_01/writeup.md",
+ "references": [
+  "arXiv:2609.13764v1",
+  "github.com/the-omega-institute/trureturing issues 8478 (open, same conjecture; its five comments not read), 8661, 20341",
+  "github.com/lefttosolve2/open-math-agents proofs/arxiv-2609.13764.lean (Conjecture 7.5 only; not re-checked)"
+ ],
+ "next_step": "Look for a proof that minimisers of the area potential avoid Box(2143), using multi-point exchanges rather than one swap; it suffices to treat sum/skew-indecomposable pi without adjacent v,v+1. draft.lean holds the statement only (no proof); Theorems 1-3 could be formalised as lemmas."
+}

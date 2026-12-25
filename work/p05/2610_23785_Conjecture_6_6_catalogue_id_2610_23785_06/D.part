@@ -1,0 +1,242 @@
+/-! ### the pointwise inequality -/
+
+/-- the Hlawka slack -/
+def PP (A B C d1 d2 d3 : ℝ) : ℝ :=
+  d1 * (2 * A - d2 - d3) + d2 * (2 * B - d1 - d3) + d3 * (2 * C - d1 - d2)
+
+lemma P_bounds {A B C d1 d2 d3 : ℝ} (hA : 1/6 ≤ A) (hBA : B ≤ A) (hCB : C ≤ B) (hC : 0 < C)
+    (h1 : 0 ≤ d1) (h2 : 0 ≤ d2) (h3 : 0 ≤ d3) (h12 : d1 + d2 ≤ 2 * C) (h13 : d1 + d3 ≤ 2 * B)
+    (h23 : d2 + d3 ≤ 2 * A) (hg : d1 + d2 + d3 ≤ B + C) :
+    0 ≤ PP A B C d1 d2 d3 ∧ d1 ≤ 18 * PP A B C d1 d2 d3 ∧ d2 * B ≤ 3 * PP A B C d1 d2 d3 ∧
+    d2 * (d1 + d2 + d3) ≤ 3 * PP A B C d1 d2 d3 ∧ d3 * C ≤ 3 * PP A B C d1 d2 d3 := by
+  have p1 : 0 ≤ d1 * (2 * A - d2 - d3) := mul_nonneg h1 (by linarith)
+  have p2 : 0 ≤ d2 * (2 * B - d1 - d3) := mul_nonneg h2 (by linarith)
+  have p3 : 0 ≤ d3 * (2 * C - d1 - d2) := mul_nonneg h3 (by linarith)
+  obtain ⟨g, hgd⟩ : ∃ g, g = d1 + d2 + d3 := ⟨_, rfl⟩
+  have hB : 0 < B := by linarith
+  have g0 : 0 ≤ g := by linarith
+  have cases : (g ≤ 2 * C ∧ g ^ 2 ≤ 3 * PP A B C d1 d2 d3) ∨
+      (2 * C ≤ g ∧ 2 * (g * C) ≤ 3 * PP A B C d1 d2 d3) := by
+    rcases le_total g (2 * C) with h | h
+    · left; refine ⟨h, ?_⟩
+      have q1 : d1 * d1 ≤ d1 * (2 * A - d2 - d3) := mul_le_mul_of_nonneg_left (by linarith) h1
+      have q2 : d2 * d2 ≤ d2 * (2 * B - d1 - d3) := mul_le_mul_of_nonneg_left (by linarith) h2
+      have q3 : d3 * d3 ≤ d3 * (2 * C - d1 - d2) := mul_le_mul_of_nonneg_left (by linarith) h3
+      unfold PP; rw [hgd]
+      nlinarith [sq_nonneg (d1 - d2), sq_nonneg (d1 - d3), sq_nonneg (d2 - d3)]
+    · right; refine ⟨h, ?_⟩
+      have q1 : d1 * (g - 2 * C + d1) ≤ d1 * (2 * A - d2 - d3) :=
+        mul_le_mul_of_nonneg_left (by linarith) h1
+      have q2 : d2 * (g - 2 * C + d2) ≤ d2 * (2 * B - d1 - d3) :=
+        mul_le_mul_of_nonneg_left (by linarith) h2
+      obtain ⟨t, ht⟩ : ∃ t, t = d1 + d2 := ⟨_, rfl⟩
+      have e3 : d3 * (2 * C - d1 - d2) = (g - t) * (2 * C - t) := by rw [hgd, ht]; ring
+      have q4 : t ^ 2 / 2 ≤ d1 ^ 2 + d2 ^ 2 := by rw [ht]; nlinarith [sq_nonneg (d1 - d2)]
+      have q5 : t * (g - 2 * C) + t ^ 2 / 2 + (g - t) * (2 * C - t) ≤ PP A B C d1 d2 d3 := by
+        unfold PP; rw [e3]
+        have : t * (g - 2 * C) = d1 * (g - 2 * C) + d2 * (g - 2 * C) := by rw [ht]; ring
+        nlinarith
+      nlinarith [sq_nonneg (3 * t - 4 * C), mul_nonneg hC.le (sub_nonneg.mpr h)]
+  have hP : 0 ≤ PP A B C d1 d2 d3 := by unfold PP; linarith
+  refine ⟨hP, ?_, ?_, ?_, ?_⟩
+  · rcases le_total g (1/6) with h | h
+    · have : d1 * (1/6) ≤ d1 * (2 * A - d2 - d3) := mul_le_mul_of_nonneg_left (by linarith) h1
+      unfold PP; linarith
+    · rcases cases with ⟨_, c⟩ | ⟨_, c⟩
+      · nlinarith
+      · nlinarith
+  · rcases le_total g B with h | h
+    · have : d2 * B ≤ d2 * (2 * B - d1 - d3) := mul_le_mul_of_nonneg_left (by linarith) h2
+      unfold PP; linarith
+    · rcases cases with ⟨_, c⟩ | ⟨_, c⟩
+      · have : d2 * B ≤ g * g := mul_le_mul (by linarith) h hB.le g0
+        linarith
+      · have : d2 * B ≤ (2 * C) * g := mul_le_mul (by linarith) h hB.le (by linarith)
+        linarith
+  · rw [← hgd]
+    rcases cases with ⟨_, c⟩ | ⟨_, c⟩
+    · have : d2 * g ≤ g * g := mul_le_mul_of_nonneg_right (by linarith) g0
+      linarith
+    · have : d2 * g ≤ (2 * C) * g := mul_le_mul_of_nonneg_right (by linarith) g0
+      linarith
+  · rcases cases with ⟨_, c⟩ | ⟨_, c⟩
+    · rcases le_total g C with h | h
+      · have : d3 * C ≤ d3 * (2 * C - d1 - d2) := mul_le_mul_of_nonneg_left (by linarith) h3
+        unfold PP; linarith
+      · have : d3 * C ≤ g * g := mul_le_mul (by linarith) h hC.le g0
+        linarith
+    · have : d3 * C ≤ g * C := mul_le_mul_of_nonneg_right (by linarith) hC.le
+      have : 0 ≤ g * C := by positivity
+      linarith
+
+/-- one step of the comparison -/
+lemma step {r X Y d w p δ1 δ2 T ι : ℝ} (h1 : 1 < r) (h2 : r ≤ 2) (hd : 0 ≤ d) (hX : 1/4 ≤ X - d)
+    (hX1 : X ≤ 1) (hY : 0 < Y) (hYd : 0 ≤ Y - d) (hY1 : Y ≤ 1) (hw : |w| ≤ 3/4) (hp : |p| ≤ Y)
+    (e1 : |w - p| ≤ δ1) (e2 : |X - Y| ≤ δ2)
+    (hι : (ι = 1 ∧ Y / 4 ≤ Y - d) ∨ (ι = 0 ∧ d ≤ T))
+    (hT0 : 0 ≤ T) (hT : (4 * δ1 + 18 * δ2) * d ≤ T) :
+    (ι * (Y - d) * |p / (Y - d)| ^ r - Y * |p / Y| ^ r - 8 * T ≤
+      (X - d) * |w / (X - d)| ^ r - X * |w / X| ^ r) ∧
+    ((Y - d) ^ 2 * |p / (Y - d)| ^ r - Y ^ 2 * |p / Y| ^ r - (2 - r) * (16 * T) ≤
+      (X - d) ^ 2 * |w / (X - d)| ^ r - X ^ 2 * |w / X| ^ r) := by
+  have hδ2 : 0 ≤ δ2 := (abs_nonneg _).trans e2
+  have hδ1 : 0 ≤ δ1 := (abs_nonneg _).trans e1
+  have hr : 0 ≤ 2 - r := by linarith
+  rcases hι with ⟨rfl, hg⟩ | ⟨rfl, hb⟩
+  · have hYd' : 0 < Y - d := by linarith
+    have hp' : |p| ≤ 4 * (Y - d) := by linarith
+    have a := dd1 h1 h2 hd hX hYd' hw hp' e1 e2
+    have b := dd2 h1 h2 hd hX hYd' hY1 hw hp' e1 e2
+    have hdd : 0 ≤ δ2 * d := mul_nonneg hδ2 hd
+    have hdd1 : 0 ≤ δ1 * d := mul_nonneg hδ1 hd
+    constructor
+    · rw [one_mul]; linarith
+    · have : (2 - r) * (16 * δ2 + 8 * (4 * δ1 + 16 * δ2)) * d ≤ (2 - r) * (16 * T) := by
+        rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (by linarith) hr
+      linarith
+  · have a := G1_anti (r := r) (p := w) h1 (by linarith : 0 < X - d) (by linarith : X - d ≤ X)
+    have b := G2_mono (r := r) (p := p) h2 hYd (by linarith : Y - d ≤ Y)
+    have c := crude2 h1 h2 hd hX hX1 hw
+    have n : 0 ≤ Y * |p / Y| ^ r := by positivity
+    constructor
+    · rw [zero_mul, zero_mul]; linarith
+    · have : (2 - r) * (16 * d) ≤ (2 - r) * (16 * T) :=
+        mul_le_mul_of_nonneg_left (by linarith) hr
+      linarith
+
+/-- normalised pointwise inequality -/
+lemma key_norm {e A B C d1 d2 d3 a b c ι1 ι2 ι3 : ℝ} (he : 0 ≤ e) (he1 : e ≤ 1/1000000000)
+    (hA : 1/6 ≤ A) (hBA : B ≤ A) (hCB : C ≤ B) (hC : 0 < C)
+    (h1 : 0 ≤ d1) (h2 : 0 ≤ d2) (h3 : 0 ≤ d3) (h12 : d1 + d2 ≤ 2 * C) (h13 : d1 + d3 ≤ 2 * B)
+    (h23 : d2 + d3 ≤ 2 * A) (hDA : A ≤ A + B + C - d3 - d2 - d1)
+    (hS : (A + B + C - d3 - d2 - d1) + A + B + C = 1)
+    (hK1 : 0 ≤ B + C - d1) (hK2 : 0 ≤ A + C - d2) (hK3 : 0 ≤ A + B - d3)
+    (hι1 : (ι1 = 1 ∧ (B + C) / 4 ≤ B + C - d1) ∨ (ι1 = 0 ∧ B + C - d1 < (B + C) / 4))
+    (hι2 : (ι2 = 1 ∧ (A + C) / 4 ≤ A + C - d2) ∨ (ι2 = 0 ∧ A + C - d2 < (A + C) / 4))
+    (hι3 : (ι3 = 1 ∧ (A + B) / 4 ≤ A + B - d3) ∨ (ι3 = 0 ∧ A + B - d3 < (A + B) / 4))
+    (ha : a ∈ Set.Icc (-1) 1) (hb : b ∈ Set.Icc (-1) 1) (hc : c ∈ Set.Icc (-1) 1)
+    (hmax : |a| = 1 ∨ |b| = 1 ∨ |c| = 1) :
+    ((B + C - d1) ^ 2 + 1/30000 * (ι1 * (B + C - d1))) *
+        |(B * b + C * c) / (B + C - d1)| ^ (2 - e) +
+    ((A + C - d2) ^ 2 + 1/30000 * (ι2 * (A + C - d2))) *
+        |(A * a + C * c) / (A + C - d2)| ^ (2 - e) +
+    ((A + B - d3) ^ 2 + 1/30000 * (ι3 * (A + B - d3))) *
+        |(A * a + B * b) / (A + B - d3)| ^ (2 - e) ≤
+    ((A + B + C - d3 - d2 - d1) ^ 2 + 1/30000 * (A + B + C - d3 - d2 - d1)
+        + PP A B C d1 d2 d3 / 8) *
+        |(A * a + B * b + C * c) / (A + B + C - d3 - d2 - d1)| ^ (2 - e) +
+    (A ^ 2 + 1/30000 * A + PP A B C d1 d2 d3 / 8) * |a| ^ (2 - e) +
+    (B ^ 2 + 1/30000 * B + PP A B C d1 d2 d3 / 8) * |b| ^ (2 - e) +
+    (C ^ 2 + 1/30000 * C + PP A B C d1 d2 d3 / 8) * |c| ^ (2 - e) := by
+  have hB : 0 < B := by linarith
+  have hA0 : 0 < A := by linarith
+  have hAB : 0 < A + B := by linarith
+  have hAC : 0 < A + C := by linarith
+  have hBC : 0 < B + C := by linarith
+  have hr1 : 1 < 2 - e := by linarith
+  have hr2 : 2 - e ≤ 2 := by linarith
+  obtain ⟨P0, P1, P2, P3, P4⟩ := P_bounds hA hBA hCB hC h1 h2 h3 h12 h13 h23 (by linarith)
+  obtain ⟨P, hP⟩ : ∃ P, P = PP A B C d1 d2 d3 := ⟨_, rfl⟩
+  rw [← hP] at P0 P1 P2 P3 P4 ⊢
+  have aa : |a| ≤ 1 := abs_le.mpr ha
+  have ab : |b| ≤ 1 := abs_le.mpr hb
+  have ac : |c| ≤ 1 := abs_le.mpr hc
+  have wA : |A * a| ≤ A := by rw [abs_mul, abs_of_pos hA0]; nlinarith
+  have wB : |B * b| ≤ B := by rw [abs_mul, abs_of_pos hB]; nlinarith
+  have wC : |C * c| ≤ C := by rw [abs_mul, abs_of_pos hC]; nlinarith
+  have p1 : |B * b + C * c| ≤ B + C := (abs_add_le _ _).trans (by linarith)
+  have p2 : |A * a + C * c| ≤ A + C := (abs_add_le _ _).trans (by linarith)
+  have p3 : |A * a + B * b| ≤ A + B := (abs_add_le _ _).trans (by linarith)
+  have pw : |A * a + B * b + C * c| ≤ 3/4 := (abs_add_le _ _).trans (by linarith)
+  -- step 3
+  have s3 := step (X := A + B + C) (Y := A + B) (d := d3) (w := A * a + B * b + C * c)
+    (p := A * a + B * b) (δ1 := C) (δ2 := C) (T := 66 * P) (ι := ι3) hr1 hr2 h3 (by linarith)
+    (by linarith) hAB hK3 (by linarith) pw p3
+    (by rw [show A * a + B * b + C * c - (A * a + B * b) = C * c by ring]; exact wC)
+    (by rw [show A + B + C - (A + B) = C by ring, abs_of_pos hC])
+    (by
+      rcases hι3 with h | ⟨h, h'⟩
+      · exact Or.inl h
+      · refine Or.inr ⟨h, ?_⟩
+        have : 1/8 ≤ C := by linarith
+        nlinarith)
+    (by linarith) (by linarith)
+  have s2 := step (X := A + B + C - d3) (Y := A + C) (d := d2) (w := A * a + B * b + C * c)
+    (p := A * a + C * c) (δ1 := B) (δ2 := B + (d1 + d2 + d3)) (T := 120 * P) (ι := ι2)
+    hr1 hr2 h2 (by linarith)
+    (by linarith) hAC hK2 (by linarith) pw p2
+    (by rw [show A * a + B * b + C * c - (A * a + C * c) = B * b by ring]; exact wB)
+    (by rw [show A + B + C - d3 - (A + C) = B - d3 by ring, abs_le]; constructor <;> linarith)
+    (by
+      rcases hι2 with h | ⟨h, h'⟩
+      · exact Or.inl h
+      · refine Or.inr ⟨h, ?_⟩
+        have : 1/8 ≤ d2 := by linarith
+        have : 1/8 * d2 ≤ (d1 + d2 + d3) * d2 := mul_le_mul_of_nonneg_right (by linarith) h2
+        linarith)
+    (by linarith) (by linarith)
+  -- step 1, crude
+  have c1 : ι1 * (B + C - d1) * |(B * b + C * c) / (B + C - d1)| ^ (2 - e)
+      - (B + C) * |(B * b + C * c) / (B + C)| ^ (2 - e) ≤ 16 * d1 := by
+    rcases hι1 with ⟨rfl, h⟩ | ⟨rfl, h⟩
+    · rw [one_mul]; exact crude1 hr1 hr2 h1 (by linarith) (by linarith)
+    · have : 0 ≤ (B + C) * |(B * b + C * c) / (B + C)| ^ (2 - e) := by positivity
+      rw [zero_mul, zero_mul]; linarith
+  have c2 := G1_anti (r := 2 - e) (p := A * a + B * b + C * c) hr1
+    (by linarith : 0 < A + B + C - d3 - d2 - d1) (by linarith :
+      A + B + C - d3 - d2 - d1 ≤ A + B + C - d3 - d2)
+  have c3 := G2_mono (r := 2 - e) (p := B * b + C * c) hr2 hK1 (by linarith : B + C - d1 ≤ B + C)
+  have c4 := crude2 (X := A + B + C - d3 - d2) (w := A * a + B * b + C * c) hr1 hr2 h1
+    (by linarith) (by linarith) pw
+  have c4' : (2 - (2 - e)) * 16 * d1 ≤ e * (288 * P) := by
+    have := mul_le_mul_of_nonneg_left P1 he
+    linarith
+  have j := J0_lower (a := a) (b := b) (c := c) he (by linarith) hBA hCB hC (by linarith) ha hb hc
+    (by rcases hmax with h | h | h
+        · left; rw [h]; norm_num
+        · exact Or.inr (Or.inl h)
+        · exact Or.inr (Or.inr h))
+  have q := pop_lower (a := a) (b := b) (c := c) he (by linarith) hA hBA hCB hC (by linarith)
+    ha hb hc
+  have T0 : 0 ≤ Th B C a b c := by unfold Th; positivity
+  have na : 0 ≤ |a| ^ (2 - e) := Real.rpow_nonneg (abs_nonneg _) _
+  have nb : 0 ≤ |b| ^ (2 - e) := Real.rpow_nonneg (abs_nonneg _) _
+  have nc : 0 ≤ |c| ^ (2 - e) := Real.rpow_nonneg (abs_nonneg _) _
+  have nw : 0 ≤ |(A * a + B * b + C * c) / (A + B + C - d3 - d2 - d1)| ^ (2 - e) :=
+    Real.rpow_nonneg (abs_nonneg _) _
+  have sum1 : 1 ≤ |(A * a + B * b + C * c) / (A + B + C - d3 - d2 - d1)| ^ (2 - e)
+      + |a| ^ (2 - e) + |b| ^ (2 - e) + |c| ^ (2 - e) := by
+    rcases hmax with h | h | h <;> rw [h, Real.one_rpow] <;> linarith
+  have final1 := mul_le_mul_of_nonneg_left sum1 P0
+  have eT : e * Th B C a b c ≤ 1/1000000000 * Th B C a b c := mul_le_mul_of_nonneg_right he1 T0
+  have eP : e * P ≤ 1/1000000000 * P := mul_le_mul_of_nonneg_right he1 P0
+  have s31 := s3.1
+  have s32 := s3.2
+  have s21 := s2.1
+  have s22 := s2.2
+  clear s3 s2
+  unfold J0 at j
+  unfold pop at q
+  simp only at j q
+  generalize |(A * a + B * b + C * c) / (A + B + C - d3 - d2 - d1)| ^ (2 - e) = z0 at *
+  generalize |(A * a + B * b + C * c) / (A + B + C - d3 - d2)| ^ (2 - e) = z1 at *
+  generalize |(A * a + B * b + C * c) / (A + B + C - d3)| ^ (2 - e) = z2 at *
+  generalize |(A * a + B * b + C * c) / (A + B + C)| ^ (2 - e) = z3 at *
+  generalize |(B * b + C * c) / (B + C - d1)| ^ (2 - e) = y1 at *
+  generalize |(A * a + C * c) / (A + C - d2)| ^ (2 - e) = y2 at *
+  generalize |(A * a + B * b) / (A + B - d3)| ^ (2 - e) = y3 at *
+  generalize |(B * b + C * c) / (B + C)| ^ (2 - e) = x1 at *
+  generalize |(A * a + C * c) / (A + C)| ^ (2 - e) = x2 at *
+  generalize |(A * a + B * b) / (A + B)| ^ (2 - e) = x3 at *
+  generalize |a| ^ (2 - e) = fa at *
+  generalize |b| ^ (2 - e) = fb at *
+  generalize |c| ^ (2 - e) = fc at *
+  generalize Th B C a b c = θ at *
+  have R1 : ι1 * (B + C - d1) * y1 + ι2 * (A + C - d2) * y2 + ι3 * (A + B - d3) * y3 ≤
+      (A + B + C - d3 - d2 - d1) * z0 + A * fa + B * fb + C * fc + 1776 * P := by linarith
+  have R2 : (B + C - d1) ^ 2 * y1 + (A + C - d2) ^ 2 * y2 + (A + B - d3) ^ 2 * y3 ≤
+      (A + B + C - d3 - d2 - d1) ^ 2 * z0 + A ^ 2 * fa + B ^ 2 * fb + C ^ 2 * fc
+        + 192 * (e * θ) + 4000 * (e * P) - 1/30000 * 0 := by linarith
+  sorry
+
+end Swarm

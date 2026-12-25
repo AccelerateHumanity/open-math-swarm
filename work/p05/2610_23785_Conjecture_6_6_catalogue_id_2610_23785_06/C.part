@@ -14,6 +14,9 @@ lemma J0_sq {A B C : ℝ} (a b c : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) :
     J0 (fun x => x ^ 2) A B C a b c = 0 := by
   unfold J0; field_simp; ring
 
+lemma abs_sub_tri (x y : ℝ) : |x - y| ≤ |x| + |y| := by
+  rw [sub_eq_add_neg, ← abs_neg y]; exact abs_add_le _ _
+
 lemma mean3_mem {l u A B C x y z : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C)
     (hx : x ∈ Set.Icc l u) (hy : y ∈ Set.Icc l u) (hz : z ∈ Set.Icc l u) :
     (A * x + B * y + C * z) / (A + B + C) ∈ Set.Icc l u := by
@@ -31,15 +34,15 @@ lemma J0_case1 {χ : ℝ → ℝ} {κ A B C a b c : ℝ} (hκ : 0 ≤ κ) (hBA :
     -(11 * κ * (B * C * ((a - b) ^ 2 + (a - c) ^ 2))) ≤ J0 χ A B C a b c := by
   have hB : 0 < B := by linarith
   have hA : 0 < A := by linarith
-  set N := max |b - a| |c - a| with hN
-  have hN0 : 0 ≤ N := (abs_nonneg _).trans (le_max_left _ _)
-  have nb : |b - a| ≤ N := le_max_left _ _
-  have nc : |c - a| ≤ N := le_max_right _ _
+  obtain ⟨N, hN⟩ : ∃ N, N = max |b - a| |c - a| := ⟨_, rfl⟩
+  have hN0 : 0 ≤ N := hN ▸ (abs_nonneg _).trans (le_max_left _ _)
+  have nb : |b - a| ≤ N := hN ▸ le_max_left _ _
+  have nc : |c - a| ≤ N := hN ▸ le_max_right _ _
   have hN2 : N ^ 2 ≤ (a - b) ^ 2 + (a - c) ^ 2 := by
     rcases max_choice |b - a| |c - a| with h | h <;> rw [hN, h, sq_abs] <;>
       nlinarith [sq_nonneg (a - b), sq_nonneg (a - c)]
   have hbc : |b - c| ≤ 2 * N := by
-    rw [show b - c = (b - a) - (c - a) by ring]; exact (abs_sub_le_add _ _).trans (by linarith)
+    rw [show b - c = (b - a) - (c - a) by ring]; exact (abs_sub_tri _ _).trans (by linarith)
   obtain ⟨nb1, nb2⟩ := abs_le.mp nb
   obtain ⟨nc1, nc2⟩ := abs_le.mp nc
   have mbc := avg_mem hB hC hb hc
@@ -47,10 +50,14 @@ lemma J0_case1 {χ : ℝ → ℝ} {κ A B C a b c : ℝ} (hκ : 0 ≤ κ) (hBA :
   have mab := avg_mem hA hB ha hb
   have mM := mean3_mem hA hB hC ha hb hc
   have haa : |a - a| ≤ 0 := by simp
-  set U1 := (B * b + C * c) / (B + C) with hU1
-  set U2 := (A * a + C * c) / (A + C) with hU2
-  set U3 := (A * a + B * b) / (A + B) with hU3
-  set M := (A * a + B * b + C * c) / (A + B + C) with hM
+  obtain ⟨U1, hU1⟩ : ∃ x, x = (B * b + C * c) / (B + C) := ⟨_, rfl⟩
+  rw [← hU1] at mbc
+  obtain ⟨U2, hU2⟩ : ∃ x, x = (A * a + C * c) / (A + C) := ⟨_, rfl⟩
+  rw [← hU2] at mac
+  obtain ⟨U3, hU3⟩ : ∃ x, x = (A * a + B * b) / (A + B) := ⟨_, rfl⟩
+  rw [← hU3] at mab
+  obtain ⟨M, hM⟩ : ∃ x, x = (A * a + B * b + C * c) / (A + B + C) := ⟨_, rfl⟩
+  rw [← hM] at mM
   have d1 : |U1 - a| ≤ N := by
     rw [show U1 - a = (B * (b - a) + C * (c - a)) / (B + C) by rw [hU1]; field_simp; ring,
       abs_div, abs_of_pos (by linarith : 0 < B + C), div_le_iff₀ (by linarith), abs_le]
@@ -101,7 +108,7 @@ lemma J0_case1 {χ : ℝ → ℝ} {κ A B C a b c : ℝ} (hκ : 0 ≤ κ) (hBA :
     calc C * |A * (c - a) + B * (c - b)| * (A + B) ≤ C * ((A + B) * (2 * N)) * (A + B) := by gcongr
       _ ≤ 2 * C * N * ((A + B + C) * (A + B)) := by
         have : 0 ≤ C * N * (A + B) * C := by positivity
-        nlinarith
+        linarith
   have y5 := (abs_le.mp (hl M mM U3 mab (2 * B * N / (A + B)) (by rwa [le_div_iff₀ hAB])
     (by rw [le_div_iff₀ hAB]; nlinarith [mul_nonneg hB.le hN0]))).1
   have y6 : 0 ≤ χ M := hp M mM
@@ -109,14 +116,14 @@ lemma J0_case1 {χ : ℝ → ℝ} {κ A B C a b c : ℝ} (hκ : 0 ≤ κ) (hBA :
   have z1 : -(κ * (2 * B * C * N ^ 2)) ≤ B ^ 2 * (χ b - χ U1) := by
     have : κ * |b - U1| * N * B ^ 2 ≤ κ * (2 * B * C * N ^ 2) := by
       have := mul_le_mul_of_nonneg_left x1 (by positivity : 0 ≤ κ * N * B)
-      nlinarith
-    nlinarith [sq_nonneg B, mul_le_mul_of_nonneg_left y1 (sq_nonneg B)]
+      linarith
+    linarith [mul_le_mul_of_nonneg_left y1 (sq_nonneg B)]
   have z2 : -(κ * (2 * B * C * N ^ 2)) ≤ C ^ 2 * (χ c - χ U1) := by
     have : κ * |c - U1| * N * C ^ 2 ≤ κ * (2 * B * C * N ^ 2) := by
       calc κ * |c - U1| * N * C ^ 2 ≤ κ * (2 * N) * N * C ^ 2 := by gcongr
         _ = κ * (2 * C * C * N ^ 2) := by ring
         _ ≤ _ := by gcongr
-    nlinarith [mul_le_mul_of_nonneg_left y2 (sq_nonneg C)]
+    linarith [mul_le_mul_of_nonneg_left y2 (sq_nonneg C)]
   have z3 : 2 * B * C * χ U1 ≤ κ * (2 * B * C * N ^ 2) := by
     have : χ U1 ≤ κ * N * N := by
       rw [h0, sub_zero] at y3
@@ -135,9 +142,9 @@ lemma J0_case1 {χ : ℝ → ℝ} {κ A B C a b c : ℝ} (hκ : 0 ≤ κ) (hBA :
       calc _ = κ * (|M - U3| * (A + B)) * (2 * B * N) := by field_simp
         _ ≤ κ * (2 * C * N) * (2 * B * N) := by gcongr
         _ = _ := by ring
-    nlinarith [mul_le_mul_of_nonneg_left y5 (sq_nonneg (A+B))]
+    linarith [mul_le_mul_of_nonneg_left y5 (sq_nonneg (A+B))]
   have z6 : 0 ≤ ((A + B + C) ^ 2 - (A + B) ^ 2) * χ M :=
-    mul_nonneg (by nlinarith) y6
+    mul_nonneg (sub_nonneg.mpr (pow_le_pow_left₀ (by linarith) (by linarith) 2)) y6
   have e : J0 χ A B C a b c = B ^ 2 * (χ b - χ U1) + C ^ 2 * (χ c - χ U1) - 2 * B * C * χ U1
       - (A + C) ^ 2 * χ U2 + (A + B) ^ 2 * (χ M - χ U3)
       + ((A + B + C) ^ 2 - (A + B) ^ 2) * χ M := by
@@ -166,10 +173,14 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
   have mM := mean3_mem hA hB hC ha hb hc
   have two : ∀ x ∈ Set.Icc (-1:ℝ) 1, ∀ y ∈ Set.Icc (-1:ℝ) 1, |x - y| ≤ 2 := by
     intro x hx y hy; rw [abs_le]; constructor <;> linarith [hx.1, hx.2, hy.1, hy.2]
-  set U1 := (B * b + C * c) / (B + C) with hU1
-  set U2 := (A * a + C * c) / (A + C) with hU2
-  set U3 := (A * a + B * b) / (A + B) with hU3
-  set M := (A * a + B * b + C * c) / (A + B + C) with hM
+  obtain ⟨U1, hU1⟩ : ∃ x, x = (B * b + C * c) / (B + C) := ⟨_, rfl⟩
+  rw [← hU1] at mbc
+  obtain ⟨U2, hU2⟩ : ∃ x, x = (A * a + C * c) / (A + C) := ⟨_, rfl⟩
+  rw [← hU2] at mac
+  obtain ⟨U3, hU3⟩ : ∃ x, x = (A * a + B * b) / (A + B) := ⟨_, rfl⟩
+  rw [← hU3] at mab
+  obtain ⟨M, hM⟩ : ∃ x, x = (A * a + B * b + C * c) / (A + B + C) := ⟨_, rfl⟩
+  rw [← hM] at mM
   have hBCp : 0 < B * C := mul_pos hB hC
   have T1 : B * C / 4 ≤ Th B C a b c := by
     unfold Th
@@ -192,13 +203,13 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
       calc _ = l * B * (|b - U1| * B) := by ring
         _ ≤ l * B * (2 * C) := by gcongr
         _ = _ := by ring
-    nlinarith [mul_le_mul_of_nonneg_left y1 (sq_nonneg B)]
+    linarith [mul_le_mul_of_nonneg_left y1 (sq_nonneg B)]
   have z2 : -(l * (2 * (B * C))) ≤ C ^ 2 * (χ c - χ U1) := by
     have : l * |c - U1| * C ^ 2 ≤ l * (2 * (B * C)) := by
       calc _ ≤ l * 2 * C ^ 2 := by gcongr; exact two c hc U1 mbc
         _ = l * (2 * (C * C)) := by ring
         _ ≤ _ := by gcongr
-    nlinarith [mul_le_mul_of_nonneg_left y2 (sq_nonneg C)]
+    linarith [mul_le_mul_of_nonneg_left y2 (sq_nonneg C)]
   have z3 : 2 * B * C * χ U1 ≤ l * (4 * (B * C)) := by
     rw [h0, sub_zero] at y3
     have : χ U1 ≤ l * 2 := y3.trans (by gcongr; exact two U1 mbc a ha)
@@ -212,8 +223,8 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
   have dac := two c hc a ha
   rcases le_or_gt 0 ((b - a) * (c - a)) with hsg | hsg
   · -- same side: superadditivity
-    set P := a + B * (b - a) / (A + B + C) with hP
-    set Q := a + C * (c - a) / (A + B + C) with hQ
+    obtain ⟨P, hP⟩ : ∃ x, x = a + B * (b - a) / (A + B + C) := ⟨_, rfl⟩
+    obtain ⟨Q, hQ⟩ : ∃ x, x = a + C * (c - a) / (A + B + C) := ⟨_, rfl⟩
     have hPm : P = ((A + C) * a + B * b) / ((A + C) + B) := by rw [hP]; field_simp; ring
     have hQm : Q = ((A + B) * a + C * c) / ((A + B) + C) := by rw [hQ]; field_simp; ring
     have mP : P ∈ Set.Icc (-1:ℝ) 1 := by rw [hPm]; exact avg_mem hAC hB ha hb
@@ -255,14 +266,14 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
         abs_of_pos (by positivity : 0 < (A + B + C) * (A + B)), abs_mul, abs_of_pos hBCp,
         div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) hS]
       have := mul_le_mul_of_nonneg_left dab (by positivity : 0 ≤ B * C * ((A + B) * (A + B + C)))
-      nlinarith
+      linarith
     have dQ : |Q - U2| * (A + C) ≤ 2 * (B * C) / (A + B + C) := by
       rw [show Q - U2 = -(B * C * (c - a) / ((A + B + C) * (A + C))) by
           rw [hQ, hU2]; field_simp; ring, abs_neg, abs_div,
         abs_of_pos (by positivity : 0 < (A + B + C) * (A + C)), abs_mul, abs_of_pos hBCp,
         div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) hS]
       have := mul_le_mul_of_nonneg_left dac (by positivity : 0 ≤ B * C * ((A + C) * (A + B + C)))
-      nlinarith
+      linarith
     have w1 := (abs_le.mp (hl P mP U3 mab)).1
     have w2 := (abs_le.mp (hl Q mQ U2 mac)).1
     have v1 : -(l * (2 * (B * C))) ≤ (A + B) ^ 2 * (χ P - χ U3) := by
@@ -273,7 +284,7 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
           _ ≤ l * (2 * (B * C)) * 1 := by
             gcongr; rw [div_le_one hS]; linarith
           _ = _ := mul_one _
-      nlinarith [mul_le_mul_of_nonneg_left w1 (sq_nonneg (A + B))]
+      linarith [mul_le_mul_of_nonneg_left w1 (sq_nonneg (A + B))]
     have v2 : -(l * (2 * (B * C))) ≤ (A + C) ^ 2 * (χ Q - χ U2) := by
       have : l * |Q - U2| * (A + C) ^ 2 ≤ l * (2 * (B * C)) := by
         calc _ = l * (A + C) * (|Q - U2| * (A + C)) := by ring
@@ -282,13 +293,11 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
           _ ≤ l * (2 * (B * C)) * 1 := by
             gcongr; rw [div_le_one hS]; linarith
           _ = _ := mul_one _
-      nlinarith [mul_le_mul_of_nonneg_left w2 (sq_nonneg (A + C))]
+      linarith [mul_le_mul_of_nonneg_left w2 (sq_nonneg (A + C))]
     have q1 : (A + B) ^ 2 * χ P ≤ (A + B + C) ^ 2 * χ P := by
-      have := hp P mP
-      gcongr; linarith
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (by linarith) 2) (hp P mP)
     have q2 : (A + C) ^ 2 * χ Q ≤ (A + B + C) ^ 2 * χ Q := by
-      have := hp Q mQ
-      gcongr; linarith
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (by linarith) 2) (hp Q mQ)
     have q3 := mul_le_mul_of_nonneg_left sup (sq_nonneg (A + B + C))
     have T2 := mul_le_mul_of_nonneg_left T1 hl0
     rw [e]; linarith
@@ -296,9 +305,9 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
     have hbcf : 1/2 ≤ |b - c| := by
       have e1 : |b - c| = |b - a| + |c - a| := by
         rcases le_total 0 (b - a) with h1 | h1
-        · have h2 : c - a < 0 := by by_contra h; push_neg at h; nlinarith
+        · have h2 : c - a < 0 := by by_contra h; rw [not_lt] at h; nlinarith
           rw [abs_of_nonneg h1, abs_of_neg h2, abs_of_nonneg (by linarith)]; ring
-        · have h2 : 0 < c - a := by by_contra h; push_neg at h; nlinarith
+        · have h2 : 0 < c - a := by by_contra h; rw [not_lt] at h; nlinarith
           rw [abs_of_nonpos h1, abs_of_pos h2, abs_of_nonpos (by linarith)]; ring
       have := abs_nonneg (b - a); have := abs_nonneg (c - a)
       rcases hfar with h | h <;> linarith
@@ -313,25 +322,25 @@ lemma J0_case2 {χ : ℝ → ℝ} {l A B C a b c : ℝ} (hl0 : 0 ≤ l) (hBA : B
     have dM : |M - U3| * (A + B + C) ≤ 2 * C := by
       rw [show M - U3 = C * (c - U3) / (A + B + C) by rw [hM, hU3]; field_simp; ring,
         abs_div, abs_of_pos hS, div_mul_cancel₀ _ hS.ne', abs_mul, abs_of_pos hC]
-      nlinarith [mul_le_mul_of_nonneg_left (two c hc U3 mab) hC.le]
+      linarith [mul_le_mul_of_nonneg_left (two c hc U3 mab) hC.le]
     have dU : |U2 - a| * (A + C) ≤ 2 * C := by
       rw [show U2 - a = C * (c - a) / (A + C) by rw [hU2]; field_simp; ring,
         abs_div, abs_of_pos hAC, div_mul_cancel₀ _ hAC.ne', abs_mul, abs_of_pos hC]
-      nlinarith [mul_le_mul_of_nonneg_left dac hC.le]
+      linarith [mul_le_mul_of_nonneg_left dac hC.le]
     have v1 : -(l * (2 * C)) ≤ (A + B) ^ 2 * (χ M - χ U3) := by
       have : l * |M - U3| * (A + B) ^ 2 ≤ l * (2 * C) := by
         calc _ ≤ l * |M - U3| * ((A + B + C) * 1) := by
-              gcongr; nlinarith
+              gcongr; rw [sq]; exact mul_le_mul (by linarith) (by linarith) hAB.le hS.le
           _ = l * (|M - U3| * (A + B + C)) := by ring
           _ ≤ _ := by gcongr
-      nlinarith [mul_le_mul_of_nonneg_left w1 (sq_nonneg (A + B))]
+      linarith [mul_le_mul_of_nonneg_left w1 (sq_nonneg (A + B))]
     have v2 : (A + C) ^ 2 * χ U2 ≤ l * (2 * C) := by
       calc _ ≤ (A + C) ^ 2 * (l * |U2 - a|) := by gcongr
         _ = l * (A + C) * (|U2 - a| * (A + C)) := by ring
         _ ≤ l * 1 * (2 * C) := by gcongr; linarith
         _ = _ := by ring
     have q1 : (A + B) ^ 2 * χ M ≤ (A + B + C) ^ 2 * χ M := by
-      gcongr; linarith
+      exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by linarith) (by linarith) 2) y6
     have T2 := mul_le_mul_of_nonneg_left T1 hl0
     have T4 := mul_le_mul_of_nonneg_left T3 hl0
     have T5 : 0 ≤ l * Th B C a b c := mul_nonneg hl0 (by linarith)
@@ -373,18 +382,18 @@ lemma J0_lower {e A B C a b c : ℝ} (he : 0 ≤ e) (he1 : e ≤ 1/10) (hBA : B 
     · obtain ⟨x, hx, hxe⟩ := exists_hasDerivAt_eq_slope χ (fun x => kd e x - kd e a) h
         (fun v _ => (hder v).continuousAt.continuousWithinAt) (fun x _ => hder x)
       have m := kd_mono he he1 ha ⟨by linarith [hx.1, ha.1], by linarith [hx.2, hu.2]⟩ hx.1.le
-      have : 0 ≤ (χ u - χ a) / (u - a) := by rw [← hxe]; simp only; linarith
+      have : 0 ≤ (χ u - χ a) / (u - a) := by rw [← hxe]; linarith
       rw [h0, sub_zero] at this
-      by_contra hn; push_neg at hn
+      by_contra hn; rw [not_le] at hn
       exact absurd this (not_le.mpr (div_neg_of_neg_of_pos hn (by linarith)))
     · rw [← h, h0]
     · obtain ⟨x, hx, hxe⟩ := exists_hasDerivAt_eq_slope χ (fun x => kd e x - kd e a) h
         (fun v _ => (hder v).continuousAt.continuousWithinAt) (fun x _ => hder x)
       have m := kd_mono he he1 (a := x) (b := a) ⟨by linarith [hx.1, hu.1], by linarith [hx.2, ha.2]⟩
         ha hx.2.le
-      have : (χ a - χ u) / (a - u) ≤ 0 := by rw [← hxe]; simp only; linarith
+      have : (χ a - χ u) / (a - u) ≤ 0 := by rw [← hxe]; linarith
       rw [h0, zero_sub] at this
-      by_contra hn; push_neg at hn
+      by_contra hn; rw [not_le] at hn
       exact absurd this (not_le.mpr (div_pos (by linarith) (by linarith)))
   rcases le_or_gt (1/2) |a| with haa | haa
   · have := J0_case1 (χ := χ) (κ := 16 * e) (by linarith) hBA hCB hC hs ha hb hc h0 hp ?_
@@ -417,11 +426,10 @@ lemma J0_lower {e A B C a b c : ℝ} (he : 0 ≤ e) (he1 : e ≤ 1/10) (hBA : B 
       · simpa [Real.norm_eq_abs] using this
       · intro x hx
         rw [Real.norm_eq_abs]
-        refine (abs_sub_le_add _ _).trans ?_
+        refine (abs_sub_tri _ _).trans ?_
         linarith [kd_abs he he1 (habs hx), kd_abs he he1 (habs ha)]
     · rcases hmax with h | h | h
       · linarith
       · left; have := abs_sub_abs_le_abs_sub b a; linarith
       · right; have := abs_sub_abs_le_abs_sub c a; linarith
 
-end Swarm

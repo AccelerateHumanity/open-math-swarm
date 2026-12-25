@@ -92,3 +92,42 @@ pairs found during the search approach 5 without exceeding it:
 * G. N. Jaffe, arXiv:2610.17267.
 * H.-J. Kanold, Über eine zahlentheoretische Funktion von Jacobsthal, Math. Ann. 170 (1967), 314–326,
   Satz 4. Seen only through citations in search extracts, e.g. Costello–Watts arXiv:1306.1064.
+
+## Lean formalization (accepted): solution.lean, checker id own_arXiv_2610_17267_Conjecture_7_3_f73059f3
+
+The checker printed PASS for `theorem solution : ¬ Statement` (axioms: propext, Classical.choice, Quot.sound).
+No sorry is left. The upper bound g(a,5) ≤ 148826202 is now proved in Lean. It no longer relies on
+Kanold's bound or on the 10^10-case brute force. The formal argument is:
+
+1. **Sieve (Legendre, proved by induction on the prime set).** Let S be a finite set of primes and pick
+   one residue class c_p mod p for each p ∈ S. Then for every L,
+   |#{k < L : k ≢ c_p (mod p) for all p ∈ S} − L·∏_{p∈S}(1 − 1/p)| ≤ 2^{|S|} − 1.
+   Induction step: the k < L in the class c_p mod p form an arithmetic progression e + p·j, with
+   j < L' and |L' − L/p| ≤ 1. On it the other classes are again single classes in j (p is invertible
+   mod q). So the count for S ∪ {p} is the count for S on [0,L) minus the count for S on [0,L'),
+   and E_{S∪{p}} = 2E_S + 1.
+2. **Lemma 1 (as above), for general coprime a, b.** For t < T the solutions are
+   x_t = x₀ + bt, y_t = y₀ − at, and n < (T+1)ab. A common prime of x_t, y_t divides n and forces t
+   into one class mod p. With ∏(1 − 1/p) ≥ 1/(ω+1) (since the i-th smallest prime is ≥ i+1), n is
+   representable as soon as T ≥ (ω+1)·2^ω + 2, where ω = ω(n). This holds once
+   n ≥ ab·((ω+1)2^ω + 2).
+3. **Tail.** n ≥ ∏_{p|n} p ≥ (ω+1)!. If K ≥ 1 and ab((K+1)2^K + 2) ≤ (K+1)!, the same inequality holds
+   for every ω ≥ K (induction). So every n ≥ ab((K+1)2^K + 2) is representable. With K = 15 for
+   (a,5) this gives n ≥ 5085450470100. With K = 16 for (a,23) it gives n ≥ 49710177953436, which
+   also proves that g(a,23) is finite, so the `sSup` used for g is the true maximum.
+4. **Middle range 148826203 ≤ n < 5085450470100: an explicit case tree with 41 nodes.**
+   * If 5 ∤ n, then x ≡ 2n (mod 5) and gcd(x, n) = 1 imply that n = ax + 5y with gcd(x, y) = 1.
+   * If n = 5m, then x = 5x', y = m − ax', gcd(x', m) = 1 and 5 ∤ y are enough.
+   * A node fixes n mod 5 (or m mod 5), a squarefree P known to divide n, and a lower bound lo.
+     From these it computes the least admissible n in the node and the smallest candidate x coprime
+     to P. Either gcd(x, n) = 1, and then n is representable, or some prime q | x divides n, and
+     then we pass to the child node with P·q.
+   * Every branch ends because the least admissible n reaches the tail bound, or because the residue
+     class is empty. For example, for n ≡ 1 (mod 5) the chain is x = 2, 7, 17, 37, 47, 67, 97, 107, 127.
+   * `gen_nodes.py` generates the nodes and `dfs_sim.py` simulates the search. Each node is a separate
+     Lean lemma whose arithmetic is checked by norm_num, decide and omega.
+5. 148826202 and 895859370 are non-representable (kernel `decide`), and c(a,5) = 23. Hence
+   g(a,23)/g(a,5) ≥ 895859370/148826202 > 6 > 5.
+
+So g(a,5) = 148826202 exactly is now machine-checked. The earlier brute-force range check and
+Kanold's bound are no longer needed for the result. They stay above as independent corroboration.

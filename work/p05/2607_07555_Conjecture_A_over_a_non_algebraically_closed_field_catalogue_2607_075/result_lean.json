@@ -1,0 +1,21 @@
+{
+ "statement": "Let k be an arbitrary field and Lambda = kQ/I (I admissible) a representation-finite bound path algebra of rank n = |Q_0|. Then (1) chi(Lambda-mod) >= n, and (2) chi(Lambda-mod) = n iff Lambda is special biserial, i.e. has some presentation satisfying BHK Definition 3.1. The Lean Statement also asserts that the Hom-dimension matrix is invertible.",
+ "verdict": "claimed_proof",
+ "confidence": 0.88,
+ "complete_argument": true,
+ "summary": "NOT formally proved: the checker was not passed and nothing was submitted to it; draft_v2.lean has a sorry at the main theorem. The verdict refers to the written proof, which is conditional on published or preprint results it cites, chiefly Enomoto's Theorem 6.8 (arXiv:2610.00413). I reread that proof step by step and found no gap: End(X)/rad = k via radical layers, directed interval algebra and integral Euler form (t = t^2<v,v>); base change to the algebraic closure; descent of special biserial presentations by alpha -> (1-z_alpha)alpha. I compared the quoted statements of Iyama (2.5, 3.3), Chen-Guo (Steps 1-2) and Enomoto (Prop. 5.4) with their texts and they match. Proved in Lean with standard axioms only: the arithmetic t = t^2 q => t = 1; Presentation.modify (the changed arrows still present the algebra, same quiver); specialBiserial_of_corrections (last step of Theorem 3(iii), whose hypotheses, supplied on paper by parts (i), (ii) and descent, are assumed). Why no PASS: Mathlib lacks almost split sequences, radical layers and the realization theorem, their base change, and string algebras. Enomoto's theorem has a public Lean formalization, but its import closure is 1,089 modules, about 284,000 lines (11.9 MB), on Lean 4.33.1, against a single-file checker on Lean 4.36; I read its statement, did not build it, and it covers only algebraically closed fields.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p05/2607_07555_Conjecture_A_over_a_non_algebraically_closed_field_catalogue_2607_075/draft_v2.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p05/2607_07555_Conjecture_A_over_a_non_algebraically_closed_field_catalogue_2607_075/writeup.md",
+ "next_step": "Expert review of Theorems 1 and 3. For Lean, build a multi-file project that depends on Enomoto's repository and formalize there, in order: Theorem 3 (i)-(ii), Theorem 2, Theorem 1. The single-file checker would need to allow such a dependency.",
+ "references": [
+  "arXiv:2607.07555",
+  "arXiv:2610.00413 (Theorem 6.8, Prop. 5.4)",
+  "https://github.com/haruhisa-enomoto/magnitude-conjecture (commit 127bbee; statement read, not built)",
+  "arXiv:math/0307392 (Iyama, 2.5 and 3.3)",
+  "arXiv:2610.14638 (Chen-Guo, proof of Theorem 1.1, Steps 1-2)",
+  "Igusa-Todorov, J. Algebra 89 (1984) (cited, not opened)",
+  "Gordon-Green, J. Algebra 76 (1982) (cited via Enomoto, not opened)",
+  "Butler-Ringel, Comm. Algebra 15 (1987) (cited, not opened)"
+ ]
+}

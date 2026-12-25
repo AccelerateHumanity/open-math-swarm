@@ -65,7 +65,7 @@ q = 16a² + 784ab + 9618b² = 16(a + 49b/2)² + 14b² > 0.
 
 * `verify.py` recomputes E^{(5)} for the column (1^5) from the definition (characters, Kostka numbers, immanants), compares
   it with Σ p_α, checks the formulas for A, B, C, D for 3 ≤ n ≤ 10, and prints the exact thresholds.
-* `solution.lean` proves `¬ Statement`. Definitions: Schur polynomials through Kostka numbers and monomial symmetric
+* `solution.lean` (accepted by the checker, id own_arXiv_2604_06615_Conjecture_5_3_1a6d5b79; axioms propext, Classical.choice, Quot.sound) proves `¬ Statement`. Definitions: Schur polynomials through Kostka numbers and monomial symmetric
   polynomials (equation (2.2) of the paper), irreducible characters as traces on the Specht modules ℝ[S_n]c_ν
   (Fulton–Harris, Theorem 4.3), E^θ through the expansion (1.3), Lorentzian through eigenvalues as in Section 5 of the paper.
   The existence of the expansion (1.3) for the example is proved there too, so the refutation is not vacuous.
@@ -77,7 +77,7 @@ q = 16a² + 784ab + 9618b² = 16(a + 49b/2)² + 14b² > 0.
   number of variables was used in that check.
 * The bound (*) concerns the derivative ∂_1^{n−2} only. Whether the conjecture holds for a small fixed number of variables
   (for instance N ≤ 9), or for border strips with at most 4 rows, is not settled here.
-* Prior art: no earlier solution was found through our trackers, GitHub search (one query was rate-limited) and web search.
+* Prior art: no earlier solution was found through our trackers, GitHub search (one of the queries was rate-limited) and web search.
   Zenodo, Semantic Scholar and the Palomar registry could not be opened.
 
 ## References

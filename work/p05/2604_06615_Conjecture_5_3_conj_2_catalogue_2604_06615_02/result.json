@@ -1,0 +1,20 @@
+{
+ "statement": "arXiv:2604.06615v2, Conjecture 5.3: for a border strip lambda/mu and a partition theta of the same size d, N(E^theta_{lambda/mu}) is Lorentzian (in every finite number N of variables; the paper fixes no number). E^theta(y) is the coefficient of s_theta(x) in F(x,y)=sum_{nu|-n} s_nu(y) Imm_nu H(lambda,mu)(x), n = number of rows.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False for every border strip with n>=5 rows and theta=(d). Setting x=(1,0,0,...) gives E^{(d)}=sum over compositions alpha of n of p_alpha. Its coefficients are A=c(n)=2^{n-1}, B=c(n-1,1)=2^{n-3}(n+2), C=c(n-2,2)=2^{n-6}(n^2+9n+4), D=c(n-2,1,1)=2^{n-5}n(n+5). The quadratic form d_1^{n-2}N(E) is positive definite on span(e_1, e_2+...+e_N) iff N-1 > (n^2+n-4)/(2(n-4)), hence it then has two positive eigenvalues. Smallest N at this derivative: 15,11,10,10,10,10 for n=5..10; with N=n variables it fails for all n>=10, including the 10-box column, so it also fails if the number of variables is n. Smallest instance lambda=(1^5), theta=(5), N=15: form 16a^2+784ab+9618b^2=16(a+49b/2)^2+14b^2. Lean checks this instance with Specht-module characters and SSYT Schur polynomials, and proves that the E-family exists. Not settled: a small fixed number of variables (N<=9), or strips with at most 4 rows. The paper reports a check up to 10 boxes without saying how many variables were used.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2604_06615_Conjecture_5_3_1a6d5b79",
+ "lean_path": "work/p05/2604_06615_Conjecture_5_3_conj_2_catalogue_2604_06615_02/solution.lean",
+ "writeup_path": "work/p05/2604_06615_Conjecture_5_3_conj_2_catalogue_2604_06615_02/writeup.md",
+ "next_step": "Optional: decide whether the conjecture survives for N<=9 variables or for at most 4 rows; tell the author about the counterexample.",
+ "references": [
+  "arXiv:2604.06615v2 (read)",
+  "Braenden-Huh, Lorentzian polynomials, Ann. of Math. 192 (2020) (cited through the paper)",
+  "Fulton-Harris, Representation Theory, Theorem 4.3 (from memory)",
+  "arXiv:2608.12266 (text searched only: no mention of immanants or border strips)",
+  "Not accessible: Zenodo, Semantic Scholar, Palomar registry"
+ ]
+}
