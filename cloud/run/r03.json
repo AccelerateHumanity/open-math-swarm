@@ -95,6 +95,19 @@
    "lean_difficulty": 8
   },
   {
+   "source_id": "2408.09152",
+   "label": "Conjecture 4.1",
+   "title": "Ultra log-concavity and real-rootedness of dependence polynomials",
+   "url": "https://arxiv.org/abs/2408.09152",
+   "statement": "For every graph G, D(G, x) is ultra log-concave. Definitions: G is a finite simple graph on n vertices; a set of vertices is dependent if the subgraph it induces has at least one edge; d_k is the number of dependent sets of size k; D(G,x) = sum_{k=0}^{n} d_k x^k. Ultra log-concave means d_k^2 >= (1+1/k)(1+1/(n-k)) d_{k-1} d_{k+1} for all 1 <= k <= n-1. Equivalently, with p_k = d_k / binom(n,k) (the probability that a random k-set of vertices contains an edge), p_k^2 >= p_{k-1} p_{k+1}.",
+   "known": "Horrocks (2002): D(G,x) is log-concave for every G. The paper proves ultra log-concavity when G is (K_2 u 2K_1)-free or has an independent set of size n-2, by reducing to a quadratic form in local counts t_1,...,t_8 where only the coefficient of t_1 t_8 is positive. No range checked by computer is reported in the part read. Our own short randomized hill climbing on graphs with 7, 9, 11 and 13 vertices (about one minute each, heuristic, not exhaustive) found no violation; the closest cases were a single edge plus isolated vertices.",
+   "why": "Elementary and finite: one inequality between counts of k-sets. With q_k = 1-p_k the density of independent k-sets, it says q_{k-1}+q_{k+1}-2q_k >= q_{k-1}q_{k+1}-q_k^2, a slightly weakened convexity statement for independent-set densities. First attack: combine the Moon-Moser inequality for consecutive ratios q_{k+1}/q_k with a lower bound on q_{k-1}, or adapt Horrocks's injection/averaging over pairs (A,B) with |A union B| fixed, or find a sum-of-squares certificate for the paper's quadratic form. In parallel, exhaust all graphs up to 10 or 11 vertices and search blow-ups for a counterexample. The Moon-Moser step alone does not finish the proof (we tried it on paper).",
+   "status_check": "Searched 2026-12-25. cloud/prior.py --arxiv 2408.09152 with phrases on ultra log-concavity of dependence polynomials and on log-concavity of 2-matroids: no tracker entry, one hit, issue 22811 of the-omega-institute/trureturing (open, 2026-10-27), whose title preregisters an attempt on Conjecture 4.1. The issue text could not be opened (API access refused); a shallow clone of that repository contained no file naming 2408.09152, so no result was found there. Some of the GitHub, Zenodo, Palomar and citation lookups may be incomplete: GitHub rate-limited part of the queries, and Zenodo, Palomar and Semantic Scholar are blocked here. Two WebSearch queries (content, authors, counterexample/proved) returned only the paper itself (now Electron. J. Combin. 33, P4.9, 2026) and no solution.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
    "source_id": "2607.06817",
    "label": "Conjecture 4.7 (catalogue 2607.06817-04)",
    "title": "Computation of small reflective and dihedral Ramsey numbers",

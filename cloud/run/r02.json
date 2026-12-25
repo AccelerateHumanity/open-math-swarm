@@ -17,6 +17,19 @@
    "lean_difficulty": 8
   },
   {
+   "source_id": "2604.11922",
+   "label": "Conjecture 5.2 (catalogue 2604.11922-03, conj:pstam_holds; with it Conjecture 5.1)",
+   "title": "Spectral Structure in Finite Free Information Inequalities and p-Stam Phase Transitions",
+   "url": "https://arxiv.org/abs/2604.11922",
+   "statement": "For all n >= 3 and p in (1,2], the p-Stam inequality (7) holds for all monic real-rooted pairs (f,g) of degree n. [(7): Phi_{n,p}(f [+]_n g)^{-1/(p-1)} >= Phi_{n,p}(f)^{-1/(p-1)} + Phi_{n,p}(g)^{-1/(p-1)}, where Phi_{n,p}(f)=sum_i |sum_{j != i} 1/(a_i-a_j)|^p for f with roots a_1,...,a_n, and [+]_n is the finite free additive convolution: if f=sum_k (-1)^k a_k x^{n-k}, g=sum_k (-1)^k b_k x^{n-k}, then f [+]_n g = sum_k (-1)^k x^{n-k} sum_{i+j=k} (n-i)!(n-j)!/(n!(n-k)!) a_i b_j.]",
+   "known": "p=2 is the finite free Stam inequality of Garza-Vargas, Srivastava and Stier (arXiv 2602.15822). The paper proves failure at the Hermite pair for all p>2, so 5.2 implies the phase transition 5.1. For p<2 it has only optimisation runs, with positive minima close to the numerical error.",
+   "why": "Promising interpolation proof. With c the roots of f [+]_n g, let A=dc/da and B=dc/db. These are doubly stochastic, the scores satisfy V(c)=A V(a)=B V(b), and |A^T u|_2^2+|B^T u|_2^2<=|u|_2^2 for mean-zero u. By duality (q=p/(p-1)>=2) the p-Stam inequality follows from E_q(A^T u)+E_q(B^T u)<=E_q(u), where E_q(u)=min_c |u-c1|_q^q. This is the known inequality at q=2 and the trivial oscillation bound at q=infinity, so it is a Riesz-Thorin type statement on l^q modulo constants; the constants are the only obstacle (try |x|^q as an integral of squared distances to intervals, with adapted clip levels). Tests here: on random pairs with n=3..6 and q=2.2,3,5,12, with random and partly optimised u, E_q always held (smallest relative margin 0.0014), and the l2 contraction held to rounding error. A 60-digit multi-scale search over (f,g), n=3..6, p=1.05,1.3,1.6,1.9, found no violation; the deficit tends to 0 only when one input is negligible. Double-precision runs gave small negative values at n=5 that this search did not reproduce.",
+   "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. The spectrum conjecture 4.1 of the paper is settled (arXiv 2609.10367, Appendix A, as reported in Open Math Agents issue 182830). A text search of 2609.10367 shows it treats p=2 and mentions the p-Stam conjectures only as earlier work. GitHub answered 'finite free Stam' with p=2 formalisations only; the 'p-Stam' query was refused by the rate limit. Web searches found no proof or counterexample for 1<p<2.",
+   "tractability": 5,
+   "interest": 5.5,
+   "lean_difficulty": 8
+  },
+  {
    "source_id": "2308.12268",
    "label": "Conjecture 1.20",
    "title": "Extremal, enumerative and probabilistic results on ordered hypergraph matchings",

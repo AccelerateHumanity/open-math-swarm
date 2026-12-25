@@ -119,6 +119,19 @@
    "tractability": 3.5,
    "interest": 5,
    "lean_difficulty": 8
+  },
+  {
+   "source_id": "2605.26916",
+   "label": "Conjecture 4.9 (catalogue 2605.26916-06, conj:zeta)",
+   "title": "Polytopes and posets associated to preorders",
+   "url": "https://arxiv.org/abs/2605.26916",
+   "statement": "Let tau be a preorder (reflexive, transitive relation) on a finite set E, |E| = n. An order ideal of tau is a subset I of E such that b in I and a <= b imply a in I. The preorder polytope Q_tau is the set of x in R^E with x_e >= 0 for all e and sum_{e in I} x_e <= |I| for every order ideal I. Let P_tau = Q_tau ∩ Z^E, ordered componentwise and graded by rank(a) = sum_e a_e. For a finite graded poset P with rank function rho, the q-zeta polynomial Z_q(P,t) in Q(q)[t] is the unique polynomial with Z_q(P,[m]_q) = sum over multichains p_1 <= ... <= p_{m-1} in P of q^{rho(p_1)+...+rho(p_{m-1})} for every integer m >= 2, where [m]_q = (q^m-1)/(q-1). For a in P_tau let cov(a) be the number of elements of P_tau covered by a, and let Max(P_tau) be the set of maximal elements. Conjecture: for every preorder tau of size n, Z_q(P_tau, [-1]_q) = (-1)^n sum_{a in Max(P_tau)} q^{-cov(a)}, where [-1]_q = -1/q. In particular Z(P_tau,-1) = (-1)^n #Max(P_tau).",
+   "known": "The authors check it by computer for all preorders of size <= 6. Remark 4.11 proves the q = 1 case for chain preorders. Remark 4.10 derives the q = 1 case from Conjecture 4.4, and Conjecture 4.4 has since been proved (Thawinrak, arXiv:2612.13314, Theorem 2), so the q = 1 case now holds for every preorder. The q-refinement is open.",
+   "why": "Our check (work/p01/scratch/c045/qzeta.py) confirms the identity for all 33 preorder posets with n <= 3. It fails for general discrete polymatroids, for example the sum of one simplex Delta^0_{12}. So a proof must use the preorder structure: Thawinrak proved that preorder polytopes are exactly the polymatroids whose support enumerator is palindromic. First attack: rewrite Z_q at [-1]_q as a rank-weighted Mobius / Euler-characteristic sum, using Chapoton's q-zeta theory (arXiv:2402.11979): a q-analogue of Z(P,-1) = (-1)^d chi of an order-complex-type quantity. Then use the EL-labelling of Proposition 4.5, or the shellability of P_tau (Question 4.6, claimed by lean4human and trureturing), to read the q-weight off the descents of the last step of maximal chains. Alternatively, lift Thawinrak's parking-function bijection to a q-statistic (cov = number of coordinates that can be decreased).",
+   "status_check": "prior.py: the preorder-polytope hits (trureturing #39310 on 4.2, #8328 on 5.3, #25966 on 5.2, the lean4human shellability and Cohen-Macaulay PRs, solved-conjectures #423 on 6.2) are all about other conjectures of the paper. Grep of the cloned trureturing and solved-conjectures repositories for 'q-zeta', 'Conjecture 4.9' and 'cov(a)': nothing. WebSearch for 'q-zeta polynomial preorder maximal elements covered proof': nothing. The Thawinrak papers 2612.13314 and 2611.35499 do not mention 4.9.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
   }
  ]
 }

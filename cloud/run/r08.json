@@ -121,6 +121,19 @@
    "lean_difficulty": 8
   },
   {
+   "source_id": "2502.21294",
+   "label": "Conjecture 2",
+   "title": "Extremal Betti Numbers and Persistence in Flag Complexes",
+   "url": "https://arxiv.org/abs/2502.21294",
+   "statement": "An edgewise filtration of K_n is a sequence G_1, G_2, ..., G_N of graphs on n fixed vertices, N = n(n-1)/2, G_i having i edges, each contained in the next, G_N = K_n. Its total persistence in degree 1 is the sum over i of b1(G_i) = dim H_1 of the flag (clique) complex of G_i. Conjecture 2: the extremal filtrations of Theorem 31 (build the balanced complete bipartite graph with parts V1, V2 so that every step has maximal b1; then grow a clique in V1 and one in V2 to about 3/4 of each part; then enlarge the two cliques alternately by one vertex) achieve the maximal total persistence over any edgewise filtration of K_n. Equivalently, by Theorem 31, some maximiser passes through the balanced complete bipartite graph.",
+   "known": "Theorem 31 proves it among filtrations that pass through the Turan graph T(n,2). My exact dynamic programme over all graphs up to isomorphism confirms it for 5 <= n <= 9 (maxima 5, 16, 37, 74, 134).",
+   "why": "The first half is pointwise optimal, so one must only bound the second half: for m > n^2/4 edges, bound b1 along a chain. Candidate first step: show that filtrations through an unbalanced complete bipartite graph lose at least as much before the Turan time as they can gain after it (a finite optimisation), then reduce general chains to that case by a compression. A counterexample is conceivable for n where rounding favours unbalanced parts; compute the unbalanced family for n up to several hundred first.",
+   "status_check": "prior.py --arxiv 2502.21294: one tracker hit, Open Math Agents pull 73930; its Lean statement file is the known Theorem 10 (the Turan bound for a single graph), not this conjecture. WebSearch by content, title and authors found only the paper itself (SoCG 2025). GitHub issue search was rate-limited; Zenodo, Palomar and Semantic Scholar are blocked, so not searched.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
    "source_id": "2603.29973",
    "label": "Conjecture 5.13 [catalogue 2603.29973-43]",
    "title": "Various conjectural series identities",
