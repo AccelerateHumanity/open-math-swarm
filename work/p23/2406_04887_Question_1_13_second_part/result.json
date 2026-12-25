@@ -1,0 +1,19 @@
+{
+ "statement": "Question 1.13 of arXiv:2406.04887: which n-vertex (finite, loopless, digons allowed) digraphs have the largest kernel-perfect number kp(D), and can it be linear in n? Answer proved: the maximum M(n) is attained by a tournament, (log 2/4) n/log n <= M(n) <= 4 n/log n for all n >= 2, so it is not linear.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Reduction: complete D to a tournament T (keep single arcs, orient digons and non-adjacent pairs by a fixed order). A kernel-perfect set of T is transitive, so every nonempty subset U has w with all other vertices of U pointing to w in T; then every arc w->u of D inside U is answered by u->w, which gives kernels greedily, so the set is kernel-perfect in D and kp(D) <= kp(T). Hence M(n) is the largest dichromatic number of an n-vertex tournament. Upper bound: any 2^k vertices contain a kernel-perfect set of size k+1 (halving argument); remove such sets greedily. Lower bound: counting gives a tournament with no transitive set of 2 floor(log2 n)+3 vertices. The order n/log n for tournaments is classical (Erdos-Moser); the new step is the short reduction. With known results on smallest k-dichromatic tournaments, M(n)=1,2,3,4 for n=1-2, 3-6, 7-10, 11-18 and M(19)=5. The exact M(n) for large n and a description of all extremal digraphs remain open. Not searched: Zenodo, Semantic Scholar, Palomar registry (blocked); one GitHub keyword search was rate-limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2406_04887_Question_1_13_04b62fa7",
+ "lean_mode": "proof",
+ "lean_path": "work/p23/2406_04887_Question_1_13_second_part/solution.lean",
+ "writeup_path": "work/p23/2406_04887_Question_1_13_second_part/writeup.md",
+ "next_step": "Independent review of the Lean statement against Question 1.13; optionally notify the authors.",
+ "references": [
+  "arXiv:2406.04887",
+  "arXiv:2210.09936",
+  "P. Erdos, L. Moser, On the representation of directed graphs as unions of orderings, 1964 (cited via arXiv:2210.09936, not opened)",
+  "V. Neumann-Lara, 1994 (cited via arXiv:2210.09936, not opened)"
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2308_12406_Open_Question_4_first_8b88afe3",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2308.12406, Open Question 4 (first part)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2308_12406_Open_Question_4_first_8b88afe3 (4.7s)\nwarning: Swarm/Cown_arXiv_2308_12406_Open_Question_4_first_8b88afe3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2308_12406_Open_Question_4_first_8b88afe3:irArts\nwarning: Swarm/Cown_arXiv_2308_12406_Open_Question_4_first_8b88afe3.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (q : Nat),\\n  IsPrimePow q →\\n    ∀ (K : Type) [inst : Field K] [inst_1 : Fintype K],\\n      Eq (Fintype.card K) (instHPow.hPow q 2) →\\n        ∀ (θ : K),\\n          Eq (orderOf θ) (instHSub.hSub (instHPow.hPow q 2) 1) →\\n            Exists fun a =>\\n              And (Set.instMembership.mem (Swarm.boseCh2 K q θ) a)\\n                (Exists fun b =>\\n                  And (Set.instMembership.mem (Swarm.boseCh2 K q θ) b)\\n                    ((instHSub.hSub a b).val.Coprime (instHSub.hSub (instHPow.hPow q 2) 1)))\",\"Swarm.boseCh2 : (K : Type) → [Field K] → (q : Nat) → K → Set (ZMod (instHSub.hSub (instHPow.hPow q 2) 1)) := fun K [Field K] q θ =>\\n  {\\n    Mem := fun a =>\\n      Eq (instHPow.hPow (instHSub.hSub (instHPow.hPow θ a.val) θ) q) (instHSub.hSub (instHPow.hPow θ a.val) θ) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (q : Nat),\n  IsPrimePow q →\n    ∀ (K : Type) [inst : Field K] [inst_1 : Fintype K],\n      Eq (Fintype.card K) (instHPow.hPow q 2) →\n        ∀ (θ : K),\n          Eq (orderOf θ) (instHSub.hSub (instHPow.hPow q 2) 1) →\n            Exists fun a =>\n              And (Set.instMembership.mem (Swarm.boseCh2 K q θ) a)\n                (Exists fun b =>\n                  And (Set.instMembership.mem (Swarm.boseCh2 K q θ) b)\n                    ((instHSub.hSub a b).val.Coprime (instHSub.hSub (instHPow.hPow q 2) 1)))",
+   "Swarm.boseCh2 : (K : Type) → [Field K] → (q : Nat) → K → Set (ZMod (instHSub.hSub (instHPow.hPow q 2) 1)) := fun K [Field K] q θ =>\n  {\n    Mem := fun a =>\n      Eq (instHPow.hPow (instHSub.hSub (instHPow.hPow θ a.val) θ) q) (instHSub.hSub (instHPow.hPow θ a.val) θ) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

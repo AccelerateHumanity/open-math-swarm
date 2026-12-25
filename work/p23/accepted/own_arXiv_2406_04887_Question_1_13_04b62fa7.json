@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2406_04887_Question_1_13_04b62fa7",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2406.04887, Question 1.13"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2406_04887_Question_1_13_04b62fa7 (6.6s)\nwarning: Swarm/Cown_arXiv_2406_04887_Question_1_13_04b62fa7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2406_04887_Question_1_13_04b62fa7.lean:309:31: `dif_pos` has been deprecated: Use `dite_eq_left` instead\n\nHint: Replace the deprecated name:\n  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\nwarning: Swarm/Cown_arXiv_2406_04887_Question_1_13_04b62fa7.lean:484:10: `if_pos` has been deprecated: Use `ite_eq_left` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2406_04887_Question_1_13_04b62fa7:irArts\nwarning: Swarm/Cown_arXiv_2406_04887_Question_1_13_04b62fa7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And\\n  (∀ (n : Nat) (D : Digraph (Fin n)),\\n    Swarm.Loopless D → Exists fun T => And (Swarm.IsTournament T) (instLENat.le (Swarm.kp D) (Swarm.kp T)))\\n  (And\\n    (Exists fun c =>\\n      Exists fun C =>\\n        And (Real.instLT.lt 0 c)\\n          (And (Real.instLT.lt 0 C)\\n            (∀ (n : Nat),\\n              instLENat.le 2 n →\\n                And\\n                  (∀ (D : Digraph (Fin n)),\\n                    Swarm.Loopless D →\\n                      Real.instLE.le (Swarm.kp D).cast (instHMul.hMul C (instHDiv.hDiv n.cast (Real.log n.cast))))\\n                  (Exists fun D =>\\n                    And (Swarm.Loopless D)\\n                      (Real.instLE.le (instHMul.hMul c (instHDiv.hDiv n.cast (Real.log n.cast))) (Swarm.kp D).cast)))))\\n    (∀ (ε : Real),\\n      Real.instLT.lt 0 ε →\\n        Exists fun n₀ =>\\n          ∀ (n : Nat),\\n            instLENat.le n₀ n →\\n              ∀ (D : Digraph (Fin n)), Swarm.Loopless D → Real.instLE.le (Swarm.kp D).cast (instHMul.hMul ε n.cast)))\",\"Swarm.Loopless : {V : Type u_1} → Digraph V → Prop := fun {V} D => ∀ (v : V), Not (D.Adj v v)\",\"Swarm.IsTournament : {V : Type u_1} → Digraph V → Prop := fun {V} D => And (Swarm.Loopless D) (∀ (u v : V), Ne u v → Iff (D.Adj u v) (Not (D.Adj v u)))\",\"Swarm.kp : {V : Type u_1} → Digraph V → Nat := fun {V} D => Nat.instInfSet.sInf { Mem := fun k => Swarm.HasKPPartition D k }\",\"Swarm.HasKPPartition : {V : Type u_1} → Digraph V → Nat → Prop := fun {V} D k => Exists fun f => ∀ (i : Fin k), Swarm.KernelPerfect D { Mem := fun v => Eq (f v) i }\",\"Swarm.KernelPerfect : {V : Type u_1} → Digraph V → Set V → Prop := fun {V} D S => ∀ (T : Set V), Set.instLE.le T S → Exists fun K => Swarm.IsKernelOf D T K\",\"Swarm.IsKernelOf : {V : Type u_1} → Digraph V → Set V → Set V → Prop := fun {V} D S K =>\\n  And (Set.instLE.le K S)\\n    (And (∀ (u : V), Set.instMembership.mem K u → ∀ (v : V), Set.instMembership.mem K v → Not (D.Adj u v))\\n      (∀ (v : V),\\n        Set.instMembership.mem S v →\\n          Not (Set.instMembership.mem K v) → Exists fun u => And (Set.instMembership.mem K u) (D.Adj v u)))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And\n  (∀ (n : Nat) (D : Digraph (Fin n)),\n    Swarm.Loopless D → Exists fun T => And (Swarm.IsTournament T) (instLENat.le (Swarm.kp D) (Swarm.kp T)))\n  (And\n    (Exists fun c =>\n      Exists fun C =>\n        And (Real.instLT.lt 0 c)\n          (And (Real.instLT.lt 0 C)\n            (∀ (n : Nat),\n              instLENat.le 2 n →\n                And\n                  (∀ (D : Digraph (Fin n)),\n                    Swarm.Loopless D →\n                      Real.instLE.le (Swarm.kp D).cast (instHMul.hMul C (instHDiv.hDiv n.cast (Real.log n.cast))))\n                  (Exists fun D =>\n                    And (Swarm.Loopless D)\n                      (Real.instLE.le (instHMul.hMul c (instHDiv.hDiv n.cast (Real.log n.cast))) (Swarm.kp D).cast)))))\n    (∀ (ε : Real),\n      Real.instLT.lt 0 ε →\n        Exists fun n₀ =>\n          ∀ (n : Nat),\n            instLENat.le n₀ n →\n              ∀ (D : Digraph (Fin n)), Swarm.Loopless D → Real.instLE.le (Swarm.kp D).cast (instHMul.hMul ε n.cast)))",
+   "Swarm.Loopless : {V : Type u_1} → Digraph V → Prop := fun {V} D => ∀ (v : V), Not (D.Adj v v)",
+   "Swarm.IsTournament : {V : Type u_1} → Digraph V → Prop := fun {V} D => And (Swarm.Loopless D) (∀ (u v : V), Ne u v → Iff (D.Adj u v) (Not (D.Adj v u)))",
+   "Swarm.kp : {V : Type u_1} → Digraph V → Nat := fun {V} D => Nat.instInfSet.sInf { Mem := fun k => Swarm.HasKPPartition D k }",
+   "Swarm.HasKPPartition : {V : Type u_1} → Digraph V → Nat → Prop := fun {V} D k => Exists fun f => ∀ (i : Fin k), Swarm.KernelPerfect D { Mem := fun v => Eq (f v) i }",
+   "Swarm.KernelPerfect : {V : Type u_1} → Digraph V → Set V → Prop := fun {V} D S => ∀ (T : Set V), Set.instLE.le T S → Exists fun K => Swarm.IsKernelOf D T K",
+   "Swarm.IsKernelOf : {V : Type u_1} → Digraph V → Set V → Set V → Prop := fun {V} D S K =>\n  And (Set.instLE.le K S)\n    (And (∀ (u : V), Set.instMembership.mem K u → ∀ (v : V), Set.instMembership.mem K v → Not (D.Adj u v))\n      (∀ (v : V),\n        Set.instMembership.mem S v →\n          Not (Set.instMembership.mem K v) → Exists fun u => And (Set.instMembership.mem K u) (D.Adj v u)))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

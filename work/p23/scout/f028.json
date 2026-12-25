@@ -1,0 +1,70 @@
+{
+  "read": "24 abstracts read; 18 papers opened (2405.14041, 2406.01418, 2406.04887, 2406.10814, 2406.10927, 2406.13790, 2406.18437, 2406.19278, 2406.19562, 2406.19715, 2406.20048, 2407.04570, 2407.08237, 2407.08870, 2407.17826, 2407.18205, 2407.20370, plus the follow-up 2609.24747). Dropped as settled: the hat-chain e-positivity conjecture of 2406.01418 (Tom-Vailaya), POP Conjecture 5.1 of 2405.14041 (Wang-Yan, arXiv 2503.22098), Boros-Moll Conjecture 4.4 of 2406.13790 (Gu-Liu-Xie, arXiv 2610.25381, abstract seen only). Dropped as famous or hard: the planar-monomial digit conjecture of 2407.04570. Could not open: arxiv.org abs pages, Semantic Scholar, Zenodo, Palomar. GitHub search in prior.py was mostly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2406.04887",
+      "label": "Question 1.13 (second part)",
+      "title": "A variable version of the quasi-kernel conjecture",
+      "url": "https://arxiv.org/abs/2406.04887",
+      "statement": "A digraph D is kernel-perfect if every induced subdigraph of D has a kernel (an independent set K such that every vertex outside K has an arc to K). The kernel-perfect number kp(D) is the smallest k such that V(D) can be partitioned into k sets each inducing a kernel-perfect subdigraph. Question: which digraphs have the largest kp(D)? Can kp(D) be linear in n = |V(D)|? Expected answer: no. The maximum of kp(D) over n-vertex digraphs is Theta(n / log n).",
+      "known": "The authors note only that the iterated blow-up of C3 has kp = Theta(n^{log_3 1.5}). They also note kp <= dichromatic number <= chromatic number.",
+      "why": "Very likely an easy answer the authors missed. Upper bound: greedily pick v and keep whichever of V minus the in-only neighbours or V minus the out-only neighbours of v is larger. This builds a set of size >= log2 m on which all non-symmetric arcs go forward in a linear order. By Duchet's theorem (every directed cycle has a symmetric arc implies kernel-perfect), or by a direct greedy kernel construction, such a set is kernel-perfect. Repeating gives kp = O(n/log n). Lower bound: for tournaments, kernel-perfect is the same as transitive, and a random tournament has no transitive subtournament on more than 2 log2 n + 1 vertices (Erdos-Moser), so kp >= n/(2 log2 n + 1). The proof is short; for Lean, the direct kernel construction avoids citing Duchet.",
+      "status_check": "Web search for 'kernel-perfect number' with linear, random tournament and n/log n found only the paper itself and unrelated quasi-kernel papers. prior.py found no tracker or GitHub hits for 2406.04887 (the keyword searches were rate-limited).",
+      "tractability": 9,
+      "interest": 4,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2406.18437",
+      "label": "Conjecture 1.7",
+      "title": "Towards odd-sunflowers: temperate families and lightnings",
+      "url": "https://arxiv.org/abs/2406.18437",
+      "statement": "A family F of subsets of [n] is temperate if each A in F contains at most |A| members of F as a proper subset. It is intersecting if any two members meet. Conjecture: for even n = 2k (k >= 2), the maximum size of an intersecting temperate family on [n] is (1/2)C(2k,k) + C(2k,k+1) + C(2k-1,k+2). This size is attained by the 'lightning': all k-subsets containing 1, all (k+1)-subsets, and all (k+2)-subsets not containing 1.",
+      "known": "Odd n is solved: the maximum is C(2k-1,k)+C(2k-1,k+1). K. Williams (arXiv 2609.24747, Sept 2026) proves the conjecture only for families contained in layers k, k+1 and k+2, and shows the lightning is the unique maximiser there. No computer check is reported. The LYM-type bound sum 1/C(n,|A|) <= 2 together with the complementary-pair bound gives only (1/2)C(2k,k)+C(2k,k+1)+(1/2)C(2k,k+2), which is weaker.",
+      "why": "Small cases are easy to compute: n=4 by brute force (predicted 8), n=6 by ILP/SAT with 64 binary variables (predicted 30), n=8 by ILP with 256 variables (predicted 112). A counterexample would settle it at once. For a proof, the open step is to push a general family into layers k..k+2 (a compression or 'bubbling-up' lemma, Lemma 3.2 in the paper) and then apply Williams' result.",
+      "status_check": "Web search found the paper and Williams' 2026 partial result (opened and read: it explicitly says it partially resolves the conjecture). prior.py found no tracker hits; its GitHub keyword search was rate-limited.",
+      "tractability": 4,
+      "interest": 5,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2406.19278",
+      "label": "Open Problem 22 (and the 'single graph' question after it)",
+      "title": "The n/2-bound for locating-dominating sets in subcubic graphs",
+      "url": "https://arxiv.org/abs/2406.19278",
+      "statement": "A set S of vertices of a graph G is locating-dominating if every vertex outside S has a neighbour in S, and any two vertices u,v outside S have N(u) intersected with S different from N(v) intersected with S. gamma_LD(G) is the minimum size of such a set. G is twin-free if no two distinct vertices have N(u)=N(v) or N[u]=N[v]. It is known that gamma_LD(G) <= n/2 for every twin-free cubic graph of order n. Open Problem 22: does there exist an infinite family of connected twin-free cubic graphs with gamma_LD(G) = n/2? The authors add that even a single connected twin-free cubic graph on at least 10 vertices with gamma_LD = n/2 would be interesting. Open Problem 23: if there is none, what is the asymptotically tight upper bound for gamma_LD over connected twin-free cubic graphs on at least 10 vertices?",
+      "known": "The only known tight connected twin-free cubic examples have 6 and 8 vertices. The authors checked every connected twin-free cubic graph on 10 vertices and found no tight example.",
+      "why": "This is a direct computer search. Generate the connected cubic graphs on 12 to 22 vertices (85, 509, 4060, 41301, 510489, ... graphs; nauty geng or genreg), filter out twins, and compute gamma_LD by SAT/ILP. Each instance is tiny. A tight graph on 12 or more vertices answers the 'single graph' question and may suggest an infinite family. If none turns up, that is evidence for a bound like n/2 - c, and a discharging proof could follow.",
+      "status_check": "Web searches for tight twin-free cubic constructions found only the paper and Foucaud-Henning 2014/2016; no later solution was seen. prior.py: no tracker hits; its GitHub keyword search was rate-limited.",
+      "tractability": 4,
+      "interest": 5,
+      "lean_difficulty": 3
+    },
+    {
+      "source_id": "2407.17826",
+      "label": "Conjecture 5.1",
+      "title": "Sign patterns of principal minors of real symmetric matrices",
+      "url": "https://arxiv.org/abs/2407.17826",
+      "statement": "Let Sigma be a real symmetric 5x5 matrix and write Sigma[K] for the principal minor on the index set K. Suppose the signs of the order-1 and order-3 principal minors are: Sigma[1]<0, Sigma[2]<0, Sigma[3]>0, Sigma[4]>0, Sigma[5]>0; Sigma[123]<0, Sigma[124]<0, Sigma[125]>0, Sigma[134]>0, Sigma[135]>0, Sigma[145]<0, Sigma[234]>0, Sigma[235]<0, Sigma[245]>0, Sigma[345]>0. Then det Sigma < 0. Equivalently, the sign pattern s_* (all order-2 minors negative, all order-4 minors positive, det positive, with the order-1 and order-3 signs above) is not the principal-minor sign pattern of any real symmetric matrix. Signs were read from Figure 2 of v4 (orange = +, blue = -).",
+      "known": "All 434 hyperoctahedral orbits of sign patterns for n=5 except this one were shown representable by random rational search. Flipping only the sign of det gives a representable pattern, and an explicit matrix is given. SCIP failed numerically and Mathematica CAD did not terminate. The diagonal can be fixed to (-1,-1,1,1,1), which leaves 10 variables. A Positivstellensatz certificate is equivalent to the conjecture.",
+      "why": "This is a single concrete semialgebraic feasibility problem in 10 variables of degree at most 5. Attacks: (a) a smarter reduction (scaling, Schur complement on the 1-2 block, signs of off-diagonal entries) followed by CAD in fewer variables; (b) an SOS/Positivstellensatz search for -q*det = p + h^2 using an SDP solver, then exact rationalisation; (c) a large-scale non-convex search (for example det maximisation under the constraints) for a counterexample. A rational counterexample would be checkable at once in Lean.",
+      "status_check": "Web search ('sign patterns principal minors ... 5x5 non-representable ... resolved') found only the paper (v4, Jan 2025). prior.py found no tracker or GitHub hits naming the paper; one keyword search was rate-limited. The atlas-lean PR found by prior.py is about a different statement.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 5
+    },
+    {
+      "source_id": "2407.08237",
+      "label": "Question 6.1",
+      "title": "Associated Mersenne graphs",
+      "url": "https://arxiv.org/abs/2407.08237",
+      "statement": "A binary word of length n is run-constrained-circularly if, read cyclically, every run of 1s is immediately followed by a strictly longer run of 0s (so 0^n is allowed and 1^n is not). The associated Mersenne graph M_n has these words as vertices, with two words adjacent when their Hamming distance is 1. Question: which M_n are Hamiltonian, and which have a Hamiltonian path?",
+      "known": "|V(M_n)| is the associated Mersenne number (A001350). The authors guess Hamiltonicity is unlikely because of the many degree-2 vertices. My quick check (n <= 18): M_3 and M_4 have 3 and 4 leaves, so no Hamiltonian path; for n >= 5 there are no leaves and exactly n degree-2 vertices. The bipartition (parity of weight) is balanced for n=12 and differs by at most 1 for n = 7, 9, 10, 11, 13, 14, 17, so parity does not rule out a Hamiltonian cycle (n=12) or path in those cases. It differs by 3 or 4 for n = 8, 15, 16, 18, which rules out a Hamiltonian path.",
+      "why": "Exact search for Hamiltonian cycles and paths for n up to about 20 (a few thousand vertices; SAT or a specialised solver) gives the conjectural pattern. Then either a parity-of-weight imbalance formula for general n combined with local obstructions at the degree-2 vertices, or an inductive Gray-code construction like the Baril-Kirgizov-Vajnovszki path for Fibonacci-run graphs. The related Fibonacci-run cycle conjecture has been open since 2021, so a full answer may be hard; the negative cases may be easy.",
+      "status_check": "Web search found no work on Hamiltonicity of associated Mersenne graphs; the Fibonacci-run Hamiltonian-path result (arXiv 2010.09505) exists, and its cycle conjecture appears open. prior.py was not run for this paper because of the GitHub rate limit.",
+      "tractability": 3,
+      "interest": 3,
+      "lean_difficulty": 5
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2307_06325_Conjecture_4_15_and_Co_099cb784",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2307.06325, Conjecture 4.15 and Conjecture 4.16"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_06325_Conjecture_4_15_and_Co_099cb784 (4.0s)\nwarning: Swarm/Cown_arXiv_2307_06325_Conjecture_4_15_and_Co_099cb784.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_06325_Conjecture_4_15_and_Co_099cb784:irArts\nwarning: Swarm/Cown_arXiv_2307_06325_Conjecture_4_15_and_Co_099cb784.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And Swarm.Conj415 Swarm.Conj416\",\"Swarm.Conj415 : Prop := ∀ (p : Nat),\\n  Nat.Prime p →\\n    instLTNat.lt 3 p →\\n      Not (Exists fun k => Eq p (mersenne k)) → Swarm.HasPeriod (Swarm.derivSeq p) (instHMul.hMul p (instHSub.hSub p 1))\",\"Swarm.HasPeriod : {α : Type u_1} → (Nat → α) → Nat → Prop := fun {α} a T => And (Swarm.IsPeriod a T) (∀ (T' : Nat), Swarm.IsPeriod a T' → instLENat.le T T')\",\"Swarm.IsPeriod : {α : Type u_1} → (Nat → α) → Nat → Prop := fun {α} a T => And (instLTNat.lt 0 T) (∀ (n : Nat), instLENat.le 1 n → Eq (a (instHAdd.hAdd n T)) (a n))\",\"Swarm.derivSeq : (p : Nat) → Nat → ZMod p := fun p n =>\\n  Polynomial.eval ((ZMod.instInv p).inv 4) (LinearMap.instFunLike.coe Polynomial.derivative (Swarm.revDickson2 p n))\",\"Swarm.derivSeq._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)\",\"Swarm.revDickson2 : (p : Nat) → Nat → Polynomial (ZMod p) := fun p x => Nat.brecOn x (Swarm.revDickson2._f p)\",\"Swarm.revDickson2._f : (p x : Nat) → Nat.below x → Polynomial (ZMod p) := fun p x f =>\\n  Swarm.revDickson2.match_1 (fun x => Nat.below x → Polynomial (ZMod p)) x (fun _ x => 1) (fun _ x => 1)\\n    (fun n x => instHSub.hSub x.1 (instHMul.hMul Polynomial.X x.2.1)) f\",\"Swarm.revDickson2.match_1 : (motive : Nat → Sort u_1) →\\n  (x : Nat) → (Unit → motive 0) → (Unit → motive 1) → ((n : Nat) → motive n.succ.succ) → motive x := fun motive x h_1 h_2 h_3 => Nat.casesOn x (h_1 Unit.unit) fun n => Nat.casesOn n (h_2 Unit.unit) fun n => h_3 n\",\"Swarm.Conj416 : Prop := ∀ (p : Nat),\\n  Nat.Prime p →\\n    instLTNat.lt 3 p →\\n      (Exists fun k => Eq p (mersenne k)) →\\n        Swarm.HasPeriod (Swarm.derivSeq p) (instHDiv.hDiv (instHMul.hMul p (instHSub.hSub p 1)) 2)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And Swarm.Conj415 Swarm.Conj416",
+   "Swarm.Conj415 : Prop := ∀ (p : Nat),\n  Nat.Prime p →\n    instLTNat.lt 3 p →\n      Not (Exists fun k => Eq p (mersenne k)) → Swarm.HasPeriod (Swarm.derivSeq p) (instHMul.hMul p (instHSub.hSub p 1))",
+   "Swarm.HasPeriod : {α : Type u_1} → (Nat → α) → Nat → Prop := fun {α} a T => And (Swarm.IsPeriod a T) (∀ (T' : Nat), Swarm.IsPeriod a T' → instLENat.le T T')",
+   "Swarm.IsPeriod : {α : Type u_1} → (Nat → α) → Nat → Prop := fun {α} a T => And (instLTNat.lt 0 T) (∀ (n : Nat), instLENat.le 1 n → Eq (a (instHAdd.hAdd n T)) (a n))",
+   "Swarm.derivSeq : (p : Nat) → Nat → ZMod p := fun p n =>\n  Polynomial.eval ((ZMod.instInv p).inv 4) (LinearMap.instFunLike.coe Polynomial.derivative (Swarm.revDickson2 p n))",
+   "Swarm.derivSeq._proof_1 : (instHAdd.hAdd 3 1).AtLeastTwo := (no value)",
+   "Swarm.revDickson2 : (p : Nat) → Nat → Polynomial (ZMod p) := fun p x => Nat.brecOn x (Swarm.revDickson2._f p)",
+   "Swarm.revDickson2._f : (p x : Nat) → Nat.below x → Polynomial (ZMod p) := fun p x f =>\n  Swarm.revDickson2.match_1 (fun x => Nat.below x → Polynomial (ZMod p)) x (fun _ x => 1) (fun _ x => 1)\n    (fun n x => instHSub.hSub x.1 (instHMul.hMul Polynomial.X x.2.1)) f",
+   "Swarm.revDickson2.match_1 : (motive : Nat → Sort u_1) →\n  (x : Nat) → (Unit → motive 0) → (Unit → motive 1) → ((n : Nat) → motive n.succ.succ) → motive x := fun motive x h_1 h_2 h_3 => Nat.casesOn x (h_1 Unit.unit) fun n => Nat.casesOn n (h_2 Unit.unit) fun n => h_3 n",
+   "Swarm.Conj416 : Prop := ∀ (p : Nat),\n  Nat.Prime p →\n    instLTNat.lt 3 p →\n      (Exists fun k => Eq p (mersenne k)) →\n        Swarm.HasPeriod (Swarm.derivSeq p) (instHDiv.hDiv (instHMul.hMul p (instHSub.hSub p 1)) 2)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

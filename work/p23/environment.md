@@ -9,3 +9,4 @@
 - Pushing to `cloud/p23` works.
 - `checker/run_tests.py` needs `$HOME/.elan/bin` on the PATH; without it, it stops with "No such file or directory: 'lake'".
 - Checker test: all nine cases as expected (2 minutes, with the workflow running).
+- Agents at once: 8, the limit set in `cloud/papers.js`. After ten minutes the load average was about 2.6 on 4 CPUs, and memory was not a limit.
