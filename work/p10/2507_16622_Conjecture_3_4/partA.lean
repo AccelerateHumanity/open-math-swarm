@@ -74,6 +74,7 @@ theorem dist_getVert {u v : V} (p : G.Walk u v) (hp : p.length = G.dist u v) {i 
   obtain ⟨q2, h2⟩ := key (j - i) i (by omega)
   obtain ⟨q3, h3⟩ := key (p.length - j) j (by omega)
   have le2 := SimpleGraph.dist_le q2
+  rw [h2] at le2
   rw [show i + (j - i) = j by omega] at le2
   obtain ⟨q2', h2'⟩ : ∃ q : G.Walk (p.getVert i) (p.getVert j), q.length = G.dist _ _ := by
     apply SimpleGraph.Reachable.exists_walk_length_eq_dist
@@ -102,9 +103,7 @@ theorem genPos_triple {x y z : V} (h1 : G.dist x y + G.dist x z ≠ G.dist y z)
     intro w hw
     rw [← hf, mem_filter] at hw
     obtain ⟨i, hi, hi'⟩ := SimpleGraph.Walk.mem_support_iff_exists_getVert.1 hw.2
-    first
-    | exact ⟨i, hi', hi⟩
-    | exact ⟨i, hi, hi'⟩
+    exact ⟨i, hi', hi⟩
   obtain ⟨i, hi, rfl⟩ := hm x (by simp)
   obtain ⟨j, hj, rfl⟩ := hm y (by simp)
   obtain ⟨k, hk, rfl⟩ := hm z (by simp)
@@ -222,9 +221,9 @@ theorem exists_sys [Fintype V] (hc : G.Connected) (hm : mob G = 2) {a b c d : V}
       Relation.ReflTransGen (LegalMove G) {a, b, c} {x, y, z}
   refine ⟨v, T, ⟨?_, ?_, ?_, ?_⟩, ⟨ab, ac, ad, bc, bd, cd, ab.ne, ac.ne, bc.ne, hg, .refl⟩⟩
   · rintro x y z ⟨h1, h2, h3, h4, h5⟩
-    refine ⟨h1.symm, h3, h2, ?_, ?_⟩ <;> rwa [Finset.insert_comm]
+    refine ⟨h1.symm, h3, h2, ?_, ?_⟩ <;> rwa [Finset.insert_comm y x]
   · rintro x y z ⟨h1, h2, h3, h4, h5⟩
-    refine ⟨h2, h1, h3.symm, ?_, ?_⟩ <;> rwa [Finset.pair_comm]
+    refine ⟨h2, h1, h3.symm, ?_, ?_⟩ <;> rwa [Finset.pair_comm z y]
   · rintro x y z x' ⟨h1, h2, h3, h4, h5⟩ hadj e1 e2 e3 e4 e5
     have n1 : x' ≠ y := by rintro rfl; simp at e1
     have n2 : x' ≠ z := by rintro rfl; simp at e2

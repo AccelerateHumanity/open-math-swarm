@@ -1,0 +1,44 @@
+{
+ "candidates": [
+  {
+   "source_id": "2511.10769",
+   "label": "Conjecture 2",
+   "title": "Dynamical Sampling: A Survey",
+   "url": "https://arxiv.org/abs/2511.10769",
+   "statement": "Exact text: 'Conjecture 2. The conclusion of Theorem 2.13 remains true when A is normal and reductive.' Self-contained: let H be a separable complex Hilbert space, A in B(H) invertible, normal and reductive (every closed A-invariant subspace is A*-invariant), G a countable subset of H, and A^t (t>=0) defined by the Borel functional calculus (principal branch of z^t). For L>0 call {A^t g : g in G, t in [0,L]} a semi-continuous frame if there are 0<m<=M<infinity with m||f||^2 <= sum_{g in G} int_0^L |<f,A^t g>|^2 dt <= M||f||^2 for all f in H. Then {A^t g}_{g in G, t in [0,1]} is a semi-continuous frame for H if and only if {A^t g}_{g in G, t in [0,L]} is a semi-continuous frame for H for every finite L>0.",
+   "known": "Theorem 2.13 of the survey (from Aldroubi-Huang-Petrosyan, arXiv:1801.10103): true for A invertible and self-adjoint. The survey repeats in Section 5 that the normal reductive case remains a conjecture.",
+   "why": "Only L<1 needs work. Proof sketch, not checked by a second person: A invertible normal gives A^t=e^{tB} with B bounded. For f in H put F(z)=(<e^{zB*}f,g>)_g, an l^2(G)-valued entire function. The upper frame bound and boundedness of e^{zB*} on compact sets give a uniform L^2 bound for F on horizontal segments of a disk, hence sup of ||F|| on a disk <= C||f|| by subharmonicity. If int_0^L ||F||^2 <= eps ||f||^2, a two-constants (harmonic measure / quantitative uniqueness) estimate gives int_0^1 ||F||^2 <= C' eps^theta ||f||^2, contradicting the lower bound on [0,1] for small eps. This seems to need neither normality nor reductivity, only a bounded logarithm. A soft alternative is a normal-families argument with vector-valued holomorphic functions.",
+   "status_check": "prior.py: no tracker entry; Zenodo, Palomar, Semantic Scholar blocked. GitHub issue and pull-request search for 2511.10769 and for 'dynamical sampling' with 'conjecture reductive': 0 hits. Web searches found only the 2019 source paper and the survey. A text search of arXiv 2607.18491, 2608.11877, 2612.13990 and 2605.29671 for 'reductive' and 'semi-continuous' found nothing. Note: Conjecture 1 of the same survey (Muntz-Szasz) IS settled negatively by arXiv 2605.29671. The later journal version of the survey was not seen.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2509.11852",
+   "label": "Question 4.13",
+   "title": "Dynamical properties of weighted shifts on sequence spaces",
+   "url": "https://arxiv.org/abs/2509.11852",
+   "statement": "Exact text: 'Does the periodic shadowing property for weighted backward (equiv. forward) shifts on l_p(Z) (1<=p<infinity) coincide with the periodic shadowing property on c_0(Z)?' Definitions: for a bounded weight sequence w=(w_n)_{n in Z} with inf|w_n|>0, B_w e_n = w_n e_{n-1}. A sequence (x_i)_{i in Z} is a delta-pseudotrajectory of T if ||T x_i - x_{i+1}||<delta for all i. T has the periodic shadowing property if for every eps>0 there is delta>0 such that every periodic delta-pseudotrajectory is eps-shadowed by a periodic point x, i.e. ||T^i x - x_i||<eps for all i. The question: for every such w and every 1<=p<infinity, does B_w have the property on l_p(Z) if and only if it has it on c_0(Z)? The authors say this is equivalent to asking whether their weight condition (iii) of Theorem 4.11 is sufficient on l_p.",
+   "known": "Theorem 4.11: if B_w has a nonzero periodic point, periodic shadowing equals shadowing, whose characterisation is the same on l_p and c_0. Otherwise a weight condition (iii) is necessary on l_p; Theorem 4.12: it is also sufficient on c_0. The authors would find a negative answer surprising.",
+   "why": "Expected answer yes; sketch, not independently checked. Take w>0. By homogeneity (iii) says there is C such that for every l either P(l)=sum_{j>=0} w(l+1)...w(l+j)<=C or F(l)=sum_{j>=0} 1/(w(l)...w(l-j))<=C (up to indexing). If P(l)<=C and a later index m>l has P(m)>C, then F(m)<=C bounds w(l+1)...w(m) below by about 1/C, so P(m)<=C^2. Hence P<=C^2 on the whole half-line right of l, which forces products w(l+1)...w(l+j)<=K r^j with uniform K and r<1; symmetrically for F to the left. For a pseudotrajectory from 0 to 0, bound the coordinates of the first kind by the forward sum and the others by the backward sum: the operator norms are summable geometric series, on every l_p. The case where periodic points exist on c_0 but not on l_p must be treated separately. This should fit in two or three pages.",
+   "status_check": "prior.py: no tracker entry; Zenodo, Palomar, Semantic Scholar blocked. GitHub issue and pull-request search for 2509.11852: 0 hits; 'periodic shadowing': no relevant hit. Three web searches found no answer. A text search of arXiv 2611.24907 (Shadowing Property for Linear Operators on Banach Spaces) for 'periodic shadowing', 'Hevessy' and the arXiv number found nothing. Version v2 of the paper still states the question.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2512.17285",
+   "label": "Problem 17",
+   "title": "Achievement sets -- current results and open problems",
+   "url": "https://arxiv.org/abs/2512.17285",
+   "statement": "Exact text: 'Let E(x_n) be such that E(x_n)+E(x_n) is a Cantor set. Is it true that dim_H(E(x_n)) >= (1/2) dim_H(E(x_n)+E(x_n))?' Here for an absolutely convergent real series sum x_n, E(x_n)={sum_{n in A} x_n : A subset of N} is its set of subsums, E+E={a+b : a,b in E}, and dim_H is Hausdorff dimension.",
+   "known": "The survey attributes the question to P. Miska and answers a companion question. For fast convergent series (x_n > sum_{i>n} x_i) whose doubled sequence is semi-fast convergent, the dimension formulas in the survey give the ratio log 2/log 3 > 1/2.",
+   "why": "Always N(E+E,r) <= C N(E,r)^2 for covering numbers, so lower box dim(E+E) <= 2 lower box dim(E). The answer is yes if every achievement set has equal Hausdorff and lower box dimension. This is plausible because E=F_n+E_n, so every ball of radius about r_n=sum_{i>n}|x_i| centred in E contains a translate of the tail set E_n. First attack: Frostman measure from separated prefix sums with sparse scales. The obstacle is uneven clustering of prefix sums at intermediate scales; if the equality fails there, build block sequences with strongly non-uniform overlaps to get a counterexample.",
+   "status_check": "Risky source: more than ten other problems of this survey were claimed settled in 2026 on GitHub (unsolved-science PRs 411, 2170, 2651, 2674; trureturing; sniper), including Problems 5, 9, 13, 14, 16, 19, 20, 22-24, 32, 34. A text search of the four unsolved-science submissions finds no mention of Problem 17 or Miska; GitHub phrase search for 'Problem 17' is useless (it ignores the phrase), and the sniper repository was not read, so check it before starting. Web search found nothing. Zenodo, Palomar, Semantic Scholar blocked; the journal version (Real Anal. Exchange 2026) was not seen.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "24 abstracts; keyword-searched 15 papers of the batch and read the problem sections of about 8 of them (2 problem surveys nearly in full); keyword-searched 8 further papers for the status checks. Dropped as already settled: Nikolov's snake-polynomial conjecture (2504.04845, Conj. 7.1), the repeated-integrals conjecture (2512.02151, Conj. 1.2), Conjecture 1 of 2511.10769, Problems 9, 13, 14, 16 of 2512.17285, and the Gurland series question (2512.07028; tracker entry seen, not opened)."
+}

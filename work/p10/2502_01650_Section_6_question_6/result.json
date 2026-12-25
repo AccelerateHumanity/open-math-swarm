@@ -1,0 +1,17 @@
+{
+ "statement": "Question (6) of Section 6 of arXiv:2502.01650, last alternative: is there an accessible configuration of the countable (odd) edgeless cube Q_L which requires omega^2 many moves to solve? Precisely proved: for every countably infinite L there is an accessible configuration f of Q_L such that the least ordinal theta for which a sequence of basic twists of length theta leads from f to the solved configuration is omega^2.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Answer: yes, so Corollary 17 is optimal and omega^2 is attained by one configuration. f is solved on the centre, cross and diagonal clusters; on the 48 cells P(a,c) with coordinates +-a, +-c (a<c) it is a colouring P(a,c) from the finite family F of balanced colourings invariant under the half-turn R^2 of one face, chosen so that every finite pattern (P(a,c)) for a in K occurs for infinitely many c. ACCESSIBLE AND SOLVABLE IN omega^2: conjugates of the commutator [y_c x_n y_c^-1, R^2] are 3-cycles inside one cluster and are trivial when the row-n letters or the row-c letters are deleted; so stage n (length omega*m) corrects all P(n,c), c>n, in parallel, and the limit at omega^2 exists because only R^2 touches finished cells. LOWER BOUND: a solution shorter than omega^2 may be taken of length omega*n. Partition the rows by which slices are twisted infinitely often in which block; one class A is again rich. Before the first block where rows of A are twisted infinitely often, rows of A move in parallel, so by a diagonal argument one a in A sees every s in F as s composed with one fixed permutation, for arbitrarily large c in A. In that block the limit on P(a,c) must be invariant under the half-turns (or quarter-turns) of the infinitely used slices of both a and c and faces, while only row-c slices and these infinitely used motions are still available; a finite colour-counting lemma gives an s in F for which this is impossible. If there is no such block, all s in F would be carried to the solved colouring by one permutation, which is absurd. Everything, including the omega^2 solution of f, is formalized in Lean without assuming the paper's Theorem 16. By-product: configurations solved on the centre, cross and diagonal clusters, balanced on the others and invariant under the half-turn of one face are accessible. Searches found no prior answer, but Zenodo, Palomar and Semantic Scholar could not be opened, and the author's 2025 slides were seen only as a search extract.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2502_01650_Section_6_question_6_cff29b95",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2502_01650_Section_6_question_6/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2502_01650_Section_6_question_6/writeup.md",
+ "references": [
+  "J. E. Tisdell, Solving infinitary Rubik's cubes, arXiv:2502.01650v1 (2025)",
+  "E. D. Demaine et al., Algorithms for solving Rubik's cubes, arXiv:1106.5736 (background, not read for this work)"
+ ],
+ "next_step": "Independent reading of the Lean definitions against Section 2 of the paper; ask the author whether the answer is already known; optionally write out the even cube."
+}
