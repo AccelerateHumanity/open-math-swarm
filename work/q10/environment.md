@@ -9,3 +9,12 @@
 - Consequence: Zenodo, the Palomar registry and citation lists were not searched directly, so the literature
   searches of this slice are weaker than intended.
 - Order: the workflow was started before setup and the checker tests had finished.
+- Checker tests (after setup): all 9 cases as expected, 2 min 41 s while eight agents were working.
+- GitHub search from `cloud/prior.py` hit GitHub's rate limits within the first minutes (secondary rate limit and
+  hourly limit for the account), so some lookups returned "no answer". The answers are cached for 12 hours, and the
+  local trackers (`cloud/known.json.gz`) are not affected.
+
+## After ten minutes
+
+- Eight agents really run at once: the limit is the Workflow tool's cap (8 per workflow). Load about 6 on 4 CPUs,
+  1 GB of 15 GB memory in use. Shared limits: the CPUs (Lean and computations) and GitHub's search rate limit.

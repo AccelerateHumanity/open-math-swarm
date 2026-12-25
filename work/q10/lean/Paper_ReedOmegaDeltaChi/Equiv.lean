@@ -42,7 +42,7 @@ theorem infinite_of_finite
       rw [hv]
       refine le_trans ?_ (le_iSup (fun v => G.edegree v) v.1)
       show _ ≤ (G.neighborSet v.1).encard
-      rw [← SimpleGraph.card_neighborSet_eq_degree, ← Set.coe_fintypeCard,
+      rw [← SimpleGraph.card_neighborSet_eq_degree, Set.coe_fintypeCard,
         ← Function.Injective.encard_image Subtype.val_injective]
       apply Set.encard_le_encard
       rintro _ ⟨w, hw, rfl⟩

@@ -1,0 +1,23 @@
+{
+ "problems": [
+  {
+   "file": "Paper/RingelConjecture.lean",
+   "target": "RingelConjecture.ringel_conjecture",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "summary": "No progress on the statement, which is a faithful form of the full Ringel conjecture (n=0 trivial, edge counts match). Known: all sufficiently large n (Montgomery-Pokrovskiy-Sudakov; Keevash-Staden), and trees on at most 35 vertices via graceful labelings (Fang). Prior-art finding the earlier look missed: arXiv:2409.01981v2 (Chalise-Clark-Gnang) claims exactly this statement (Corollary 1.2, x=1), and arXiv:2202.03178v3 (Gnang) claims the graceful tree conjecture, which implies it. I read both composition-lemma proofs (Lemma 4.3 and Lemma 25). Both say that on Phi the values of R = v*sum_s Q^[s] equal those of R_Q = sum_s sum_sigma v_sigma Q^[s](sigma) L_sigma(x_Q^[s]), with Lagrange factors only for the variables of Q^[s]. This is false in general, since the restricted factor is 1 at every sigma agreeing with the point on those variables. Explicit instance for Lemma 4.3: n=4, g=(0,0,1,1), ge=(0,0,0,0), at sigma=(0,1,2,3): R=149299200 but R_Q=168350400 (two separate programs agree). The final contradiction depends on this step, so the written proofs do not establish the result. This refutes neither the lemma nor the conjecture, and a repair is not excluded. github.com/walidelkersh/Ringel covers large n only and is unfinished by its README. Not searched: Zenodo, Palomar; GitHub issue/PR search was mostly rate limited. Keevash-Staden seen only in search extracts.",
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/RingelConjecture.md",
+   "references": [
+    "arXiv:2001.02665",
+    "arXiv:2004.09947",
+    "arXiv:1003.3045",
+    "arXiv:2409.01981v2",
+    "arXiv:2202.03178v3",
+    "https://github.com/walidelkersh/Ringel"
+   ],
+   "next_step": "Repeat the GitHub, Zenodo and Palomar searches where they are reachable. A proof would need an explicit small threshold for n or a new idea on graceful/rho-labelings."
+  }
+ ]
+}

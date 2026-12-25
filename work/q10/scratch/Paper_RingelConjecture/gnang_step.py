@@ -52,4 +52,4 @@ def run(f):
     bad=[s for s in Phi if true[s]!=red[s]]
     print("f=",f,"g=",g,"|Phi|=",len(Phi),"points where the two differ:",len(bad))
     if bad: print("   example sigma",bad[0],"true",true[bad[0]],"reduced",red[bad[0]])
-run([0,0,1,2]); run([0,0,0,1]); run([0,0,1,2,3]); run([0,0,0,1,1]); run([0,0,0,0,2])
+for f in ([0,0,1,2],[0,0,0,2],[0,0,1,2,3],[0,0,0,0,3],[0,0,1,2,2]): run(f)

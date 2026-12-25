@@ -1,0 +1,60 @@
+{
+ "problems": [
+  {
+   "file": "Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+   "target": "Bugeaud01.problem_10_1",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Formal statement checked: it asks for some alpha with |alpha|>1, transcendental, and xi>0 such that ||xi alpha^n|| -> 0, where distToNearestInt x = |x - round x|. This is faithful to Hardy's 1919 question. Negative alpha adds nothing, since ||-y|| = ||y||. Hardy settled the algebraic case (alpha must be Pisot and xi in Q(alpha)). The transcendental case is still open according to Philippon-Rath (arXiv 1904.00590, search extract only) and arXiv 2511.21324v3 (search extract only). fc-main has no commits changing this file's tags.",
+   "references": [
+    "Hardy 1919",
+    "Bugeaud 2012, Ch. 10",
+    "arXiv:1904.00590"
+   ],
+   "next_step": "None realistic."
+  },
+  {
+   "file": "Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+   "target": "Bugeaud01.problem_10_2",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Faithful: not (||e^n|| -> 0 along the naturals). Proving it would rule out alpha=e, xi=1 in Hardy's problem. Neither 10.3 nor Waldschmidt's conjecture implies it, since both lower bounds tend to 0. It is therefore independent of them, and the sources reached show no resolution.",
+   "references": [
+    "Bugeaud 2012, Problem 10.2"
+   ],
+   "next_step": "None realistic."
+  },
+  {
+   "file": "Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+   "target": "Bugeaud01.problem_10_3",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Faithful to Mahler's question (1953): ||e^n|| > e^{-cn} for all n >= 1. The best known bounds are of the form n^{-Cn}: Mahler had exponent 40, and Mignotte and Wielonsky lowered the constant, to about 19.18 per the Wielonsky paper (search extract only). The sources reached (web search, fc-main git history) show no resolution.",
+   "references": [
+    "Mahler 1953",
+    "Waldschmidt 2000 arXiv math/0001155",
+    "Wielonsky (univ-amu 9.pdf)"
+   ],
+   "next_step": "None realistic."
+  },
+  {
+   "file": "Books/BugeaudDistributionModuloOne/IntDistanceDistribution.lean",
+   "target": "Bugeaud01.waldschmidt",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Faithful: there is c>0 with n^{-c} < ||e^n|| for all n >= 2. The range n >= 2 is necessary, because at n = 1 we have 1^{-c} = 1 > 1/2 >= ||e||. This is stronger than 10.3, as the file's test lemma shows. It is open, and the sources reached show no resolution.",
+   "references": [
+    "Waldschmidt, Cetraro lectures 2003"
+   ],
+   "next_step": "None realistic."
+  }
+ ]
+}
