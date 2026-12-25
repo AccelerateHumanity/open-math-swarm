@@ -1,4 +1,4 @@
-# The Keough–Shane conjecture on dominating sets in a graph and its complement: proof for every order
+# The Keough–Shane conjecture on dominating sets in a graph and its complement: already settled; a second proof
 
 **Source.** L. Keough, D. Shane, *Toward a Nordhaus–Gaddum inequality for the number of dominating sets*, Involve 12 (2019), arXiv:1808.05576, Conjecture 1.2; restated as Conjecture 1.2 in T. N. Sanh, arXiv:2607.25188.
 
@@ -6,16 +6,16 @@
 
     ∂(G) + ∂(G') <= 2 (2^⌊n/2⌋ − 1)(2^⌈n/2⌉ − 1) + 2.
 
-**Verdict.** True for all n. The proof is below; `solution.lean` is a formal proof accepted by the project's Lean checker (axioms: propext, Classical.choice, Quot.sound only).
-The uniqueness of the extremal graphs is **not** proved here.
+**Verdict.** Already solved. The conjecture is true for all n, and a complete Lean proof for all n was published by Open Math Agents in late November 2026, before this work. **No priority is claimed here.** This file records an independent second proof by a different method (induction on n), also checked in Lean (`solution.lean`; axioms propext, Classical.choice, Quot.sound only). The uniqueness of the extremal graphs is not proved here.
 
 ## Earlier work
 
 - Keough–Shane: weaker bound for all n, degree condition for an extremal graph, computer check of the conjecture for n <= 10.
 - Sanh (arXiv:2607.25188): bipartite graphs, all n.
-- Repository mxym/math, `research/nordhaus-gaddum-domination-counts` (pull request 137, merged 19 November 2026): a proof for all n >= 160, with the equality cases. It states that 11 <= n <= 159 stays open. It is a self-described AI-assisted note without external review; we read its text but did not verify it. The proof below was found before we saw that note, uses a different method (induction on n), and does not depend on it.
+- Repository mxym/math, `research/nordhaus-gaddum-domination-counts` (pull request 137, merged 19 November 2026): n >= 160, with the equality cases.
+- **Open Math Agents, entry `arxiv-1808.05576`** (github.com/lefttosolve2/open-math-agents, files `statements/arxiv-1808.05576.lean` and `proofs/arxiv-1808.05576.lean`): the full statement for every n and every graph on Fin n. Pull requests 12925 (merged 27 November 2026), 19775 and 46888 "shorter proof" (28 November), 130738 (30 November). The statement file credits @pyaf for the formal statement. We did not establish the login of the prover, because access to the pull request pages was refused. The method, from the file's own description: split over disjoint unions; for a graph connected together with its complement, take an induced path on 4 vertices (Seinsche) and count failures by their trace on 5 or 6 vertices.
 
-What appears to be new is therefore the range 11 <= n <= 159 for general graphs, and one short uniform proof for all n.
+We read the statement and parts of that proof file (it contains no `sorry` or new axiom by text search), but did not recompile it. We found it only after finishing the proof below, because the first lookup used the number of Sanh's paper and not that of the original paper.
 
 ## Reformulation
 
@@ -109,7 +109,8 @@ This completes the proof. ∎
 ## What was not done
 
 - Equality cases are not determined for general n.
-- arXiv, Zenodo, Semantic Scholar and the Palomar registry could not be searched directly from this machine, and some GitHub searches were refused by rate limits. Novelty is therefore stated only relative to the sources listed above.
+- arXiv, Zenodo, Semantic Scholar and the Palomar registry could not be searched directly from this machine, and some GitHub searches were refused by rate limits.
+- The Open Math Agents proof was not recompiled.
 
 ## References
 
@@ -117,3 +118,4 @@ This completes the proof. ∎
 2. T. N. Sanh, arXiv:2607.25188 (2026).
 3. S. Wagner, A note on the number of dominating sets of a graph, Util. Math. 92 (2013) 25–31 (cited through 1).
 4. github.com/mxym/math, research/nordhaus-gaddum-domination-counts (19 November 2026), n >= 160.
+5. github.com/lefttosolve2/open-math-agents, entry arxiv-1808.05576 (27–30 November 2026), all n.

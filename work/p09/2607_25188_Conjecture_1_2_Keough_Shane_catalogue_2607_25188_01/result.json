@@ -1,0 +1,19 @@
+{
+ "statement": "For every finite simple graph G on n vertices, d(G) + d(G') <= 2(2^floor(n/2) - 1)(2^ceil(n/2) - 1) + 2, where d counts dominating sets and G' is the complement (Keough-Shane, arXiv:1808.05576, Conjecture 1.2; restated in arXiv:2607.25188).",
+ "verdict": "already_solved",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "ALREADY SOLVED, true for all n: Open Math Agents entry arxiv-1808.05576 (github.com/lefttosolve2/open-math-agents, PRs 12925, 19775, 46888, 130738, merged 27-30 Nov 2026) has a full Lean proof of the same statement for every n and every graph on Fin n. I read its statement and parts of the proof file (no sorry or axiom by text search) but did not recompile it, and could not establish the prover's login (PR pages refused; the statement is credited to @pyaf). Earlier, mxym/math PR 137 (19 Nov 2026) proved n >= 160 with equality cases. The scout's check and my first lookup missed the OMA entry because they used the number of Sanh's paper, not 1808.05576. I found it only after completing an independent second proof, accepted by our checker; no priority is claimed. Idea: with W(G) = number of sets inside some open neighbourhood of G, plus the same for G', the claim is W >= T(n) = 2*2^floor(n/2) + 2*2^ceil(n/2) - 4. Deleting v gives W(G) >= W(G-v) + A(v) + B(v), where A, B count sets S not containing v with S+v inside a neighbourhood in G, G'. Since T(2m)-T(2m-1)=2^m and T(2m+1)-T(2m)=2^(m+1), it suffices to find one v with A+B at least this increment. Key lemma: if d(x)>d(y), some v is adjacent to x and not to y. This leaves degrees m (n=2m) or m, m+1 (n=2m+1), where a case analysis finds v except for K_{m,m}, K_{m,m+1}, K_3, C_5 (and complements), which are checked directly. Equality cases for general n are not proved.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2607_25188_Conjecture_1_2_0e705ba8",
+ "lean_mode": "proof",
+ "lean_path": "work/p09/2607_25188_Conjecture_1_2_Keough_Shane_catalogue_2607_25188_01/solution.lean",
+ "writeup_path": "work/p09/2607_25188_Conjecture_1_2_Keough_Shane_catalogue_2607_25188_01/writeup.md",
+ "references": [
+  "L. Keough, D. Shane, arXiv:1808.05576, Involve 12 (2019)",
+  "T. N. Sanh, arXiv:2607.25188 (2026)",
+  "github.com/lefttosolve2/open-math-agents, proofs/arxiv-1808.05576.lean, PRs 12925, 19775, 46888, 130738 (27-30 Nov 2026)",
+  "github.com/mxym/math PR 137, research/nordhaus-gaddum-domination-counts (19 Nov 2026)"
+ ],
+ "next_step": "List as already solved with credit to Open Math Agents; label our accepted Lean file as an independent second proof, not a new result. Look up the original paper's arXiv number as well as the restating paper's in future prior-art checks."
+}
