@@ -45,6 +45,7 @@ def ask(svc, key, fn):
             v = fn(); t = p.with_suffix(f".{os.getpid()}.tmp"); t.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8"); os.replace(t, p); return v
         except Exception as e:
             err = e
+            if "NOT SEARCHED" in str(e): return {"error": str(e)[:200]}
             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
             time.sleep(4 * (i + 1))
     return {"error": repr(err)[:200]}
@@ -68,14 +69,44 @@ def gql(kind, q, n):
     return [{"repository_url": "repos/" + x["repository"]["nameWithOwner"], "number": x["number"], "title": x["title"], "html_url": x["url"], "created_at": x["createdAt"], "state": x["state"].lower(), **({"pull_request": {"merged_at": x["createdAt"] if x.get("merged") else None}} if x["__typename"] == "PullRequest" else {})} for x in N]
 
 
+START = time.time()
+NO_GQL = CACHE / "graphql_refused"  # set once this machine has refused GraphQL: then only the REST search (30 a minute) is left
+
+
+def rest(kind, q, n):
+    """REST search: one request at a time for the whole machine, 3 s apart, with a shared pause after a refusal.
+    One run of this script waits at most 95 s in all, then reports NOT SEARCHED."""
+    cool, end, err = CACHE / "ghrest.next", START + float(os.environ.get("PRIOR_WAIT", 95)), "GitHub search is over its request limit; try again later"
+    while time.time() < end:
+        with open(CACHE / "ghrest.lock", "a+b") as f:
+            try: f.seek(0); lock(f)
+            except OSError: time.sleep(0.5); continue
+            try:
+                wait = (float(cool.read_text()) if cool.exists() else 0) - time.time()
+                if wait <= 0:
+                    r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
+                    err = r.stderr.decode("utf-8", "replace")[:200]; limited = r.returncode and "rate limit" in err
+                    nxt = time.time() + (1.5 if not limited else 75)
+                    if limited and "secondary" not in err:  # the quota refills at a known moment: ask for it (that call is free)
+                        t = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.search.reset"], capture_output=True, timeout=60).stdout.strip()
+                        if t.isdigit(): nxt = min(nxt, float(t) + 1)
+                    cool.write_text(str(max(nxt, time.time() + 1.5)))
+                    if not r.returncode: return json.loads(r.stdout)["items"]
+                    if not limited: break
+            finally:
+                f.seek(0); unlock(f)
+        time.sleep(max(0.2, min(wait, 1)))
+    raise RuntimeError("NOT SEARCHED: " + err)
+
+
 def gh(kind, q, n=15):
+    if shutil.which("gh") and NO_GQL.exists(): return rest(kind, q, n)
     if shutil.which("gh"):
         try: return gql(kind, q, n)
-        except Exception: pass  # not signed in on this machine: use the public search below
+        except Exception as e:
+            if "not available" in str(e): NO_GQL.touch()
+        return rest(kind, q, n)  # not signed in on this machine: use the public search below
     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
-    r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
-    if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
-    return json.loads(r.stdout)["items"]
 
 
 issues = lambda q: ask("github", "i" + q, lambda: [{"where": x["repository_url"].split("repos/")[1], "n": x["number"], "kind": "PR" if "pull_request" in x else "issue", "state": "merged" if (x.get("pull_request") or {}).get("merged_at") else x["state"], "date": x["created_at"][:10], "title": x["title"][:160], "url": x["html_url"]} for k in ("is:issue", "is:pull-request") for x in gh("issues", q + " " + k)])
@@ -132,6 +163,14 @@ def trackers(kind, key):
     return []
 
 
+def fc_prs(name):
+    """Pull requests of Formal Conjectures that touch the file (local index made from git; needs no search quota)."""
+    p = CACHE.parent / "fc_prs_by_namespace.json"
+    if not p.exists(): return
+    f, rows = json.loads(p.read_text(encoding="utf-8")).get(name.split(".")[0], [None, []])
+    if f: show(f"Pull requests of google-deepmind/formal-conjectures that touch {f} (local copy: git -C {p.parent}/fc-main show COMMIT; look for proofs or links to proofs)", [{"pr": x} for x in rows])
+
+
 def show(name, rows):
     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
     print(f"## {name}: {len(rows) or 'nothing'}")
@@ -142,7 +181,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--arxiv", default=""); ap.add_argument("--words", nargs="*", default=[]); ap.add_argument("--name", default="", help="name of the Lean statement, e.g. Erdos123.erdos_123"); a = ap.parse_args()
     num = re.sub(r"v\d+$", "", a.arxiv.replace("arXiv:", "").strip()); words = [w for w in a.words if w.strip()][:4]
     if not (num or words or a.name): ap.error("give --arxiv, --name and/or --words")
-    if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
+    if a.name: n = a.name.replace("«", "").replace("»", ""); fc_prs(n); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
     if num:
         show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
