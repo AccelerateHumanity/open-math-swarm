@@ -104,7 +104,8 @@ lemma top_fuel (c : ℕ) : ∀ f v, v ≤ f → top c (f + 1) v = top c f v := b
             simp [top]
   | succ f ih =>
     intro v hv
-    rw [top, top]
+    change (if v = 0 ∨ c.testBit v = true then v else top c (f + 1) (par v)) =
+      (if v = 0 ∨ c.testBit v = true then v else top c f (par v))
     split_ifs with h
     · rfl
     · have := par_lt (v := v) (by tauto)
@@ -116,14 +117,14 @@ def comp (c : ℕ) (v : Fin 25) : Fin 25 := ⟨top c 25 v, (top_le _ _ _).trans_
 lemma comp_step (c : ℕ) (v : Fin 25) : comp c v = v ∨
     ∃ w : Fin 25, w < v ∧ T.Adj v w ∧ comp c w = comp c v := by
   by_cases h : v.1 = 0 ∨ c.testBit v = true
-  · left; apply Fin.ext; change top c 25 v = v; rw [top, if_pos h]
+  · left; apply Fin.ext; change top c 25 v = v; rw [top, ite_eq_left h]
   · right
     have h0 : v.1 ≠ 0 := by tauto
     have hp := par_lt h0
     refine ⟨⟨par v, hp.trans v.2⟩, hp, adj_par h0 rfl, ?_⟩
     apply Fin.ext
     change top c 25 (par v) = top c 25 v
-    conv_rhs => rw [top, if_neg h]
+    conv_rhs => rw [top, ite_eq_right h]
     exact top_fuel c 24 _ (by omega)
 
 /-- The component with top vertex `r`. -/
@@ -153,7 +154,7 @@ lemma block_connected (c : ℕ) (r : Fin 25) (hr : comp c r = r) :
       · have hwm : w ∈ (block c r : Set (Fin 25)) := (hmem w).2 (hc.trans hv')
         refine SimpleGraph.Reachable.trans (SimpleGraph.Adj.reachable ?_) (ih w.1 hw w.2 hwm)
         exact ha
-  haveI : Nonempty (block c r : Set (Fin 25)) := ⟨⟨r, (hmem r).2 hr⟩⟩
+  have : Nonempty (block c r : Set (Fin 25)) := ⟨⟨r, (hmem r).2 hr⟩⟩
   exact ⟨fun u v => (h u.1.1 u.1.2 u.2).trans (h v.1.1 v.1.2 v.2).symm⟩
 
 /-- The top vertices. -/
@@ -232,6 +233,7 @@ lemma cutPartition_type (c : ℕ) :
       (List.finRange 25).filter fun r => comp c r = r := by
     apply List.filter_congr
     intro r _
+    rw [Bool.eq_iff_iff]
     simp [comp, Fin.ext_iff]
   rw [h3]
   apply List.map_congr_left
@@ -240,9 +242,6 @@ lemma cutPartition_type (c : ℕ) :
   simp only [Function.comp]
   rw [h4, List.map_map, List.count, List.countP_map, List.countP_eq_length_filter]
   congr 1
-  apply List.filter_congr
-  intro v _
-  simp [comp, Fin.ext_iff]
 
 /-- The partitions of `n` with parts at most `m`, as nonincreasing lists (first argument: fuel). -/
 def allParts : ℕ → ℕ → ℕ → List (List ℕ)
@@ -270,6 +269,7 @@ lemma mem_allParts : ∀ (l : List ℕ) (f m : ℕ), l.sum ≤ f → (∀ x ∈ 
     rw [show i + l.sum - i = l.sum by omega]
     exact ih f (i + 1) (by omega) (fun x hx => ⟨(hm x (by simp [hx])).1, hs.1 x hx⟩) hs.2
 
+set_option maxRecDepth 100000 in
 /-- One set of cut edges for each of the `1958` partitions of `25`, in the order of `allParts`. -/
 def certs : List ℕ := [
   33554430, 16777214, 12582910, 11534334, 11272190, 11206654, 11190270, 11188222, 11187710,
@@ -441,7 +441,7 @@ lemma T_CPET : IsCPET T := by
   intro l
   have hl : l.parts.sum = 25 := l.parts_sum.trans (Fintype.card_fin 25)
   have hsum : (l.parts.sort (· ≥ ·)).sum = 25 := by
-    rw [← hl, ← Multiset.sum_coe, Multiset.sort_eq]
+    rw [← Multiset.sum_coe, Multiset.sort_eq]; exact hl
   have hmem : l.parts.sort (· ≥ ·) ∈ allParts 25 25 25 := by
     have := mem_allParts (l.parts.sort (· ≥ ·)) 25 25 hsum.le (fun x hx => by
       rw [Multiset.mem_sort] at hx

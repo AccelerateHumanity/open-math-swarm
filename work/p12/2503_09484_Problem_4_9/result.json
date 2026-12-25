@@ -1,0 +1,14 @@
+{
+ "statement": "Problem 4.9 of arXiv:2503.09484v2: Is it true that [e_(3,2^((n-3)/2))] X_T < 0 for any CPET tree T (a connected partition of every type) with maximum degree 4 and an odd number n of vertices?",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "No. Let T be the path p1...p20 with one extra leaf at p11 and two extra leaves at p12 (n=23, max degree 4). T has a connected partition of all 1255 types: in the vertex order p1..p11,a,p12,b,c,p13..p20 a consecutive block is connected if it is a singleton or does not start at a, b or c, and every partition of 23 can be arranged accordingly (finite check, run by the Lean kernel and separately by brute force over 2^22 edge subsets). Its coefficient of e_(3,2^10) is +5. Reason: evaluating X_T at (eps,1,-1-eps) with eps^2=0 kills e_1, e_j (j>=4) and e_3^2, leaving only this coefficient. This gives, for every tree on n=2k+3 vertices, [e_(3,2^k)]X_T = (-1)^k (f(B)-f(A)), where A, B are the bipartition classes with |A| even, |B| odd, and f(S)=|S| - sum of 2^deg(v) over v in S with all components of T-v of even size. Here f(B)=-5 and f(A)=-10. X_T still has 15 negative e-coefficients, so the conjecture that trees with max degree >=4 are not e-positive is not contradicted.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2503_09484_Problem_4_9_83e0fb0b",
+ "lean_path": "work/p12/2503_09484_Problem_4_9/solution.lean",
+ "writeup_path": "work/p12/2503_09484_Problem_4_9/writeup.md",
+ "references": ["arXiv:2503.09484v2 (read)", "arXiv:2409.12934 (search extracts only)"],
+ "next_step": "Repeat the prior-art search: GitHub issue search by paper number never completed (rate limit); Zenodo, Palomar and Semantic Scholar were not reachable and not searched."
+}

@@ -1,0 +1,16 @@
+{
+ "statement": "Z.-W. Sun, arXiv:2505.02767, Conjecture 1.1(i), second assertion: for each integer m>=2 the sequence (sum_{k=0}^n C(n+k,k)^m q^k)_{n>=0} is q-log-convex, i.e. all coefficients of P_{n-1}P_{n+1}-P_n^2 are >=0 for every n>=1.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False for every m>=4. The q^2 coefficient of P_22 P_24 - P_23^2 is 276^m+325^m-2*300^m+575^m-576^m, which is -2999950 at m=4 and negative for all m>=4 by an elementary induction (formalized in Lean). Also, for each fixed m>=4 the q^2 coefficient is m((2m-1)/2^(m-1)-1)n^(2m-2)+lower order, so it is negative for all large n; for m=4 it is negative for all n>=23 (these two facts are proved on paper only). The cases m=2 and m=3 stay open (no failure for n<=250), as do the C(n,k)^3 assertion and part (ii). Prior art: tracker PR 66605 was read and concerns Theorem 1.1(i), not this conjecture; web searches found nothing; GitHub issue search (rate limit), Zenodo, Palomar and Semantic Scholar could not be searched.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2505_02767_Conjecture_1_1_i_sec_997f9164",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2505_02767_Conjecture_1_1_i_second_part/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2505_02767_Conjecture_1_1_i_second_part/writeup.md",
+ "next_step": "Repeat the GitHub issue search when the rate limit clears. Remaining mathematics: prove or refute m=2 and m=3.",
+ "references": [
+  "Z.-W. Sun, A family of polynomials and related congruences and series, arXiv:2505.02767v4"
+ ]
+}

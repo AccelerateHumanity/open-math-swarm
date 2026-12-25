@@ -1,0 +1,14 @@
+{
+ "statement": "Question 2 of arXiv:2505.24657, read as an assertion: for every compact metric space X and all continuous f_n : X -> X (n >= 1), if (X, f_{1,oo}) is strongly transitive (every nonempty open U has M with union_{i=1}^M f_1^i(U) = X), then it is syndetically transitive (N(U,V) = {n >= 1 : f_1^n(U) meets V} has bounded gaps for all nonempty open U, V).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The answer is no. (A) X={0,1}, f_1=f_2=swap, f_n=id for n>=3: f_1^1(U) and f_1^2(U) cover X, but N({0},{1})={1}. All maps are homeomorphisms and the tails converge collectively to id. (B) X=R/Z, f_n = rotation by 1/n: f_1^n is rotation by the harmonic number H_n, which diverges with steps tending to 0, so finitely many images of any arc cover X; for balls of radius 1/8 round 0 and 1/2 the hitting times have unbounded gaps. Positive theorem, also proved in the Lean file: if X has no isolated points and the tails converge collectively to the iterates of a map, strong transitivity does imply syndetical transitivity, without assuming surjectivity or feeble openness. Side remark, by hand only: example (A) contradicts Theorem 19 of the paper as printed.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2505_24657_Question_2_1e76e749",
+ "lean_mode": "disproof",
+ "lean_path": "work/p12/2505_24657_Question_2/solution.lean",
+ "writeup_path": "work/p12/2505_24657_Question_2/writeup.md",
+ "next_step": "Repeat prior.py before publishing: GitHub searches were mostly rate-limited, and Zenodo, the Palomar registry and Semantic Scholar were unreachable.",
+ "references": ["arXiv:2505.24657", "arXiv:2509.06416", "arXiv:2501.11359", "arXiv:2410.13614", "arXiv:2305.15995", "G. Liu, T. Lu, X. Yang, W. Anwar, J. Math. Phys. 61 (2020) 112701 (cited by the paper for the autonomous case; not read)"]
+}
