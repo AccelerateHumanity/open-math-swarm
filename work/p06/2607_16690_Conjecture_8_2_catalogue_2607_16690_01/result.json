@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2607.16690, Conjecture 8.2: if lambda is a nonempty odd partition whose largest part occurs exactly r times and pi = phi(lambda), then r = r_pi, where r_pi is the representative in {1,...,m_j} of pi_j mod m_j = pi_j - pi_{j+1} at the lecture hall position j (smallest j with ceil(pi_j/m_j)+j-1 = l_h(pi) and r_j maximal).",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True; proved and accepted in Lean. Write pi_j=(l_j-j)m_j+r_j with 1<=r_j<=m_j; the claim plus Theorem 1.8 says (N,r), for largest part 2N-1 of multiplicity r, is the lexicographic maximum of the (l_j,r_j). For each odd t let D be the set of block tops and b_t=2#{x in D: x>t}+[t in D]; b_1=b_o. Read backwards in time, b_t rises by steps 0 or 1, giving run lengths N(i), and the multiplicity of t is a queue filled in odd runs and emptied in even runs, with d(i) idle times. Passing from t to t+2 changes the tail counts by P'(i)=P(i+1)+d(i). Using only (b) d(i)>0 implies N(i)-d(i)>=N(i-1), and (c) N(i+1)-d(i+1)<=N(i) if i=1 or d(i-1)>0 (i odd), one shows that the lexicographic maximum of the candidates drops by exactly (1,0) from level t to t+2. At the level of the largest part there is a single run of length r, with candidate (1,r); going down N-1 levels gives (N,r). This also reproves l_h(pi)=(largest part+1)/2. The step lemma and the theorem were also checked numerically on 151071 cases. No earlier proof was found; Zenodo, Palomar, Semantic Scholar and the arXiv site could not be searched.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2607_16690_Conjecture_8_2_8e516b9b",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2607_16690_Conjecture_8_2_catalogue_2607_16690_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2607_16690_Conjecture_8_2_catalogue_2607_16690_01/writeup.md",
+ "references": [
+  "A.Y.Z. Wang, L. Zhang, Euler's partition theorem and lecture hall partition theorem, arXiv:2607.16690",
+  "M. Bousquet-Melou, K. Eriksson, Lecture hall partitions, Ramanujan J. 1 (1997), 101-110 (cited from the paper, not read)"
+ ],
+ "next_step": "Independent review of the Lean Statement against Sections 1, 2, 4 and 8.3 of the paper."
+}

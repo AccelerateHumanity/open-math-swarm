@@ -1,0 +1,46 @@
+{
+ "id": "own_arXiv_2607_16690_Conjecture_8_2_8e516b9b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2607.16690, Conjecture 8.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2607_16690_Conjecture_8_2_8e516b9b (31s)\nwarning: Swarm/Cown_arXiv_2607_16690_Conjecture_8_2_8e516b9b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2607_16690_Conjecture_8_2_8e516b9b.lean:21:5: Variable name `h` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2607_16690_Conjecture_8_2_8e516b9b:irArts\nwarning: Swarm/Cown_arXiv_2607_16690_Conjecture_8_2_8e516b9b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLTNat.lt 0 n →\\n    ∀ (p : n.Partition),\\n      SetLike.instMembership.mem (Nat.Partition.odds n) p →\\n        ∀ (r : Nat), Eq (Multiset.count p.parts.sup p.parts) r → Eq r (Swarm.rPi (Swarm.phi p.parts))\",\"Swarm.rPi : List Nat → Nat := fun π =>\\n  ite (Eq (instHMod.hMod (Swarm.part π (Swarm.lectureHallPosition π)) (Swarm.diff π (Swarm.lectureHallPosition π))) 0)\\n    (Swarm.diff π (Swarm.lectureHallPosition π))\\n    (instHMod.hMod (Swarm.part π (Swarm.lectureHallPosition π)) (Swarm.diff π (Swarm.lectureHallPosition π)))\",\"Swarm.part : List Nat → Nat → Nat := fun π i => π.getD (instHSub.hSub i 1) 0\",\"Swarm.lectureHallPosition : List Nat → Nat := fun π =>\\n  Nat.instInfSet.sInf\\n    {\\n      Mem := fun j =>\\n        And (Swarm.Attains π j) (∀ (i : Nat), Swarm.Attains π i → Int.instLEInt.le (Swarm.rem π i) (Swarm.rem π j)) }\",\"Swarm.Attains : List Nat → Nat → Prop := fun π j =>\\n  And (instLENat.le 1 j)\\n    (And (instLENat.le j π.length)\\n      (Eq (instHSub.hSub (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (Swarm.part π j).cast (Swarm.diff π j).cast)) j) 1)\\n        (Swarm.lectureHallLength π)))\",\"Swarm.diff : List Nat → Nat → Nat := fun π i => instHSub.hSub (Swarm.part π i) (Swarm.part π (instHAdd.hAdd i 1))\",\"Swarm.lectureHallLength : List Nat → Nat := fun π =>\\n  Nat.instInfSet.sInf\\n    {\\n      Mem := fun N =>\\n        And (instLENat.le π.length N)\\n          (∀ (i : Nat),\\n            instLENat.le 1 i →\\n              instLTNat.lt i N →\\n                Rat.instLE.le (instHDiv.hDiv (Swarm.part π (instHAdd.hAdd i 1)).cast (instHSub.hSub N i).cast)\\n                  (instHDiv.hDiv (Swarm.part π i).cast (instHAdd.hAdd (instHSub.hSub N i) 1).cast)) }\",\"Swarm.rem : List Nat → Nat → Int := fun π i =>\\n  instHSub.hSub (Swarm.part π i).cast\\n    (instHMul.hMul (instHSub.hSub (Swarm.lectureHallLength π).cast i.cast) (Swarm.diff π i).cast)\",\"Swarm.phi : Multiset Nat → List Nat := fun s =>\\n  List.map\\n    (fun i =>\\n      { Mem := fun u => instLENat.le (instHAdd.hAdd i 1) (Swarm.blockOddIndex (Nat.iterate Swarm.tau u s)) }.ncard)\\n    (List.range (Swarm.blockOddIndex s))\",\"Swarm.blockOddIndex : Multiset Nat → Nat := fun s => (Multiset.map Swarm.weight (Swarm.blocks s)).sum\",\"Swarm.weight : Multiset Nat → Nat := fun B => ite (∀ (x : Nat), Multiset.instMembership.mem B x → Eq x 1) 1 2\",\"Swarm.blocks : Multiset Nat → Multiset (Multiset Nat) := WellFounded.Nat.fix (fun x => x.card) fun s a =>\\n  if h : Eq s 0 then 0\\n  else\\n    Multiset.cons (Multiset.filter (fun x => Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup)) s)\\n      (a (Multiset.filter (fun x => Not (Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup))) s) ⋯)\",\"Swarm.blocks._proof_1 : ∀ (s : Multiset Nat),\\n  Not (Eq s 0) →\\n    InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => x.card)\\n      (Multiset.filter (fun x => Not (Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup))) s) s := (no value)\",\"Swarm.sup_mem_self : ∀ (s : Multiset Nat), Ne s 0 → Multiset.instMembership.mem s s.sup := (no value)\",\"Swarm.tau : Multiset Nat → Multiset Nat := fun s => (Multiset.map Swarm.tauBlock (Swarm.blocks s)).sum\",\"Swarm.tauBlock : Multiset Nat → Multiset Nat := fun B =>\\n  ite (∀ (x : Nat), Multiset.instMembership.mem B x → Eq x 1) (B.erase 1)\\n    (Multiset.cons (instHSub.hSub B.sup 2) (B.erase B.sup))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLTNat.lt 0 n →\n    ∀ (p : n.Partition),\n      SetLike.instMembership.mem (Nat.Partition.odds n) p →\n        ∀ (r : Nat), Eq (Multiset.count p.parts.sup p.parts) r → Eq r (Swarm.rPi (Swarm.phi p.parts))",
+   "Swarm.rPi : List Nat → Nat := fun π =>\n  ite (Eq (instHMod.hMod (Swarm.part π (Swarm.lectureHallPosition π)) (Swarm.diff π (Swarm.lectureHallPosition π))) 0)\n    (Swarm.diff π (Swarm.lectureHallPosition π))\n    (instHMod.hMod (Swarm.part π (Swarm.lectureHallPosition π)) (Swarm.diff π (Swarm.lectureHallPosition π)))",
+   "Swarm.part : List Nat → Nat → Nat := fun π i => π.getD (instHSub.hSub i 1) 0",
+   "Swarm.lectureHallPosition : List Nat → Nat := fun π =>\n  Nat.instInfSet.sInf\n    {\n      Mem := fun j =>\n        And (Swarm.Attains π j) (∀ (i : Nat), Swarm.Attains π i → Int.instLEInt.le (Swarm.rem π i) (Swarm.rem π j)) }",
+   "Swarm.Attains : List Nat → Nat → Prop := fun π j =>\n  And (instLENat.le 1 j)\n    (And (instLENat.le j π.length)\n      (Eq (instHSub.hSub (instHAdd.hAdd (Nat.ceil (instHDiv.hDiv (Swarm.part π j).cast (Swarm.diff π j).cast)) j) 1)\n        (Swarm.lectureHallLength π)))",
+   "Swarm.diff : List Nat → Nat → Nat := fun π i => instHSub.hSub (Swarm.part π i) (Swarm.part π (instHAdd.hAdd i 1))",
+   "Swarm.lectureHallLength : List Nat → Nat := fun π =>\n  Nat.instInfSet.sInf\n    {\n      Mem := fun N =>\n        And (instLENat.le π.length N)\n          (∀ (i : Nat),\n            instLENat.le 1 i →\n              instLTNat.lt i N →\n                Rat.instLE.le (instHDiv.hDiv (Swarm.part π (instHAdd.hAdd i 1)).cast (instHSub.hSub N i).cast)\n                  (instHDiv.hDiv (Swarm.part π i).cast (instHAdd.hAdd (instHSub.hSub N i) 1).cast)) }",
+   "Swarm.rem : List Nat → Nat → Int := fun π i =>\n  instHSub.hSub (Swarm.part π i).cast\n    (instHMul.hMul (instHSub.hSub (Swarm.lectureHallLength π).cast i.cast) (Swarm.diff π i).cast)",
+   "Swarm.phi : Multiset Nat → List Nat := fun s =>\n  List.map\n    (fun i =>\n      { Mem := fun u => instLENat.le (instHAdd.hAdd i 1) (Swarm.blockOddIndex (Nat.iterate Swarm.tau u s)) }.ncard)\n    (List.range (Swarm.blockOddIndex s))",
+   "Swarm.blockOddIndex : Multiset Nat → Nat := fun s => (Multiset.map Swarm.weight (Swarm.blocks s)).sum",
+   "Swarm.weight : Multiset Nat → Nat := fun B => ite (∀ (x : Nat), Multiset.instMembership.mem B x → Eq x 1) 1 2",
+   "Swarm.blocks : Multiset Nat → Multiset (Multiset Nat) := WellFounded.Nat.fix (fun x => x.card) fun s a =>\n  if h : Eq s 0 then 0\n  else\n    Multiset.cons (Multiset.filter (fun x => Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup)) s)\n      (a (Multiset.filter (fun x => Not (Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup))) s) ⋯)",
+   "Swarm.blocks._proof_1 : ∀ (s : Multiset Nat),\n  Not (Eq s 0) →\n    InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => x.card)\n      (Multiset.filter (fun x => Not (Or (Eq x s.sup) (Eq (instHAdd.hAdd x 2) s.sup))) s) s := (no value)",
+   "Swarm.sup_mem_self : ∀ (s : Multiset Nat), Ne s 0 → Multiset.instMembership.mem s s.sup := (no value)",
+   "Swarm.tau : Multiset Nat → Multiset Nat := fun s => (Multiset.map Swarm.tauBlock (Swarm.blocks s)).sum",
+   "Swarm.tauBlock : Multiset Nat → Multiset Nat := fun B =>\n  ite (∀ (x : Nat), Multiset.instMembership.mem B x → Eq x 1) (B.erase 1)\n    (Multiset.cons (instHSub.hSub B.sup 2) (B.erase B.sup))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -65,8 +65,8 @@ lemma Frame.orth {ι : Type} [Fintype ι] {w : ι → ℝ} {u : ι → V} {c : �
     intro i
     rw [ip_add, ip_add]
     have hm := hm i
-    rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 (ha i) with x | x <;> rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 (hb i) with y | y <;>
-      rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 (hd i) with z | z <;> simp [x, y, z] at hm ⊢ <;> norm_num at hm
+    rcases sq_eq_one_iff.1 (ha i) with x | x <;> rcases sq_eq_one_iff.1 (hb i) with y | y <;>
+      rcases sq_eq_one_iff.1 (hd i) with z | z <;> simp [x, y, z] at hm ⊢ <;> norm_num at hm
   rw [Finset.sum_eq_zero (fun i _ => this i)] at h1
   rcases mul_eq_zero.1 h1.symm with h | h
   · linarith
@@ -165,13 +165,14 @@ lemma equality {K : Set V} (hK : Body K) {ι κ : Type} [Fintype ι] [Fintype κ
     obtain ⟨a, a1, a2, a3, ha⟩ := hall (-1) 1 1 mone one one
     obtain ⟨b, b1, b2, b3, hb⟩ := hall 1 (-1) 1 one mone one
     obtain ⟨c, c1, c2, c3, hc⟩ := hall 1 1 (-1) one one mone
-    have hsum : p + p = a + b + c := by
+    have hsum : p = a + b + c := by
       apply eq_of_ip hD <;> simp only [add_ip, p1, p2, p3, a1, a2, a3, b1, b2, b3, c1, c2, c3] <;> norm_num
-    have hsum' : ∀ x, ip p x + ip p x = ip a x + ip b x + ip c x := by
-      intro x; rw [← add_ip, hsum, add_ip, add_ip]
+    have hsum' : ∀ x, ip p x = ip a x + ip b x + ip c x := by
+      intro x; rw [hsum, add_ip, add_ip]
     let T := rows ((1/2 : ℝ) • (p + -a)) ((1/2 : ℝ) • (p + -b)) ((1/2 : ℝ) • (p + -c))
     have hT : ∀ x, T x = ![1/2 * (ip p x - ip a x), 1/2 * (ip p x - ip b x), 1/2 * (ip p x - ip c x)] := by
       intro x; simp [T, rows, smul_ip, add_ip, neg_ip, sub_eq_add_neg]
+      refine ⟨by ring, by ring, by ring⟩
     have hsub : Oct ⊆ T '' K := by
       apply oct_sub (hK.conv.linear_image T)
       · rintro _ ⟨x, hx, rfl⟩; exact ⟨-x, hK.symm x hx, by simp⟩
@@ -208,7 +209,8 @@ lemma equality {K : Set V} (hK : Body K) {ι κ : Type} [Fintype ι] [Fintype κ
       positivity
     have usupp : ∀ i (r : ℝ), r ^ 2 = 1 → ∀ x ∈ K, |ip (r • u i) x| ≤ 1 := by
       intro i r hr x hx
-      rw [smul_ip, abs_mul, (sq_eq_one_iff_eq_one_or_eq_neg_one.1 hr).elim (fun h => by simp [h]) (fun h => by simp [h]) , one_mul]
+      have hr' : |r| = 1 := by rcases sq_eq_one_iff.1 hr with h | h <;> simp [h]
+      rw [smul_ip, abs_mul, hr', one_mul]
       exact hus i x hx
     have hm : ∀ i, ¬ (ip (u i) b1 = ip (u i) b2 ∧ ip (u i) b1 = ip (u i) b3) := by
       rintro i ⟨h12, h13⟩
@@ -244,9 +246,9 @@ lemma equality {K : Set V} (hK : Body K) {ι κ : Type} [Fintype ι] [Fintype κ
       have key : ip (u i) c = r ∧ ip (u i) a = -r := by
         have hm := hm i
         rw [← hr] at hi hm
-        rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 (ha i) with x | x <;> rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 hr1 with y | y <;>
-          rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 (hc i) with z | z <;> rw [x, y, z] at hm <;> rw [y, z] at hi <;>
-          rw [x, y, z] <;> norm_num at hm hi ⊢
+        rcases sq_eq_one_iff.1 (ha i) with x | x <;> rcases sq_eq_one_iff.1 hr1 with y | y <;>
+          rcases sq_eq_one_iff.1 (hc i) with z | z <;> rw [x, y, z] at hm <;> rw [y, z] at hi <;>
+          first | (exfalso; norm_num at hm; done) | (exfalso; norm_num at hi; done) | (rw [x, y, z]; norm_num)
       refine ⟨r • u i, ?_, ?_, ?_, ?_, usupp i r hr1, fun j => ?_⟩
       · rw [smul_ip, key.2]; linear_combination -hr1
       · rw [smul_ip, ← hr]; linear_combination hr1
@@ -308,7 +310,7 @@ lemma equality {K : Set V} (hK : Body K) {ι κ : Type} [Fintype ι] [Fintype κ
         have e2 : ip q (z j) = t * b := by linear_combination (-b) * ht - b * h1 - ip q (z j) * hb
         have e3 : ip r (z j) = t * c := by linear_combination (-c) * ht - c * h2 - ip r (z j) * hc
         have : t • z j ∈ K := by
-          rcases sq_eq_one_iff_eq_one_or_eq_neg_one.1 ht1 with h | h
+          rcases sq_eq_one_iff.1 ht1 with h | h
           · rw [h, one_smul]; exact hz j
           · rw [h, neg_smul, one_smul]; exact hK.symm _ (hz j)
         refine ⟨t • z j, this, ?_⟩

@@ -33,7 +33,7 @@ lemma ip_eq_dot (a b : V) : ip a b = a ⬝ᵥ b := by simp [ip, dotProduct, Fin.
 
 lemma posDef_mk (H : Matrix (Fin 3) (Fin 3) ℝ) (hs : H.IsSymm) (h : ∀ x : V, x ≠ 0 → 0 < ip x (H.mulVec x)) :
     H.PosDef := by
-  refine Matrix.PosDef.of_dotProduct_mulVec_pos (by simpa [Matrix.IsHermitian] using hs) fun x hx => ?_
+  refine Matrix.PosDef.of_dotProduct_mulVec_pos (by have h' := hs.eq; simpa [Matrix.IsHermitian] using h') fun x hx => ?_
   have := h x hx
   rw [ip_eq_dot] at this
   simpa using this

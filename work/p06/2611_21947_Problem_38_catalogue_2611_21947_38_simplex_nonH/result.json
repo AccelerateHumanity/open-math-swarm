@@ -1,0 +1,14 @@
+{
+ "statement": "Problem 38 of arXiv:2611.21947: for M a parallelotope or cross-polytope and T an n-simplex, derive reasonable estimates for d^ctr_BM(T,M) and d^cen_BM(T,M) in the dimensions n for which n+1 is not a Hadamard number, possibly appealing to the ubiquity of Hadamard numbers.",
+ "verdict": "claimed_proof",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "For every n>=1, with N=n+1: n <= d^ctr(T,M) <= d^cen(T,M) <= n+2-N/h for every Hadamard number h with N/2<=h<N. Hence d^cen < n+1 always, and d^cen-n -> 0 through all n. Construction: one cluster of h vertices forming a regular simplex and r further clusters of 1 or 2 vertices placed by a Sylvester matrix of order r. The limit uses the Hadamard numbers 2^a 12^b. With the cited gap results the error is O(n^{-20/23}) (not formalized). The question is open-ended, so 'settled' is a matter of judgement.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2611_21947_Problem_38_eab5eaf0",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2611_21947_Problem_38_catalogue_2611_21947_38_simplex_nonH/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2611_21947_Problem_38_catalogue_2611_21947_38_simplex_nonH/writeup.md",
+ "references": ["arXiv:2611.21947", "arXiv:2402.11611", "arXiv:1709.06068", "arXiv:2401.15381", "arXiv:2511.14653", "arXiv:1211.3248"],
+ "next_step": "Retry the rate-limited GitHub searches and open pull request 329898 of open-math-agents; consider Problem 25 (n=5 and n=9 look like counterexamples)."
+}
