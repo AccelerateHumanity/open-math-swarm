@@ -72,5 +72,11 @@ Part 1 of the paper (arXiv:2507.10279) was not opened; the proof does not depend
 In the Lean file the time coordinate has index 0, a geometry is given as its set of basic relations, and `Statement` says
 that none of the four inclusions is proper.
 
+## Correction (December 25, 2026): follows from known results
+
+Short deduction from Theorem 5.1.2 of J. X. Madarász, M. Stannett, G. Székely, https://arxiv.org/abs/2507.10279 , and classical results on subgroups of linear groups (O. King, J. Algebra 96 (1985), 178-193, and 132 (1990), 198-204; N. A. Vavilov, 1985). We found no paper that states the answer.
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 - arXiv:2507.10289 (source); arXiv:2507.10279 (Part 1, cited by the source, not opened).

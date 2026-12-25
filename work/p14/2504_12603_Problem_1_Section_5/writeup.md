@@ -53,6 +53,12 @@ Enumerate all pairs t = (p,d) ∈ R² × R² in order type c. At stage t the set
 - Problems 2 and 3 of the paper are not addressed.
 - Prior art: web searches found only the paper itself. Zenodo, Semantic Scholar and the Palomar registry could not be opened, and the GitHub issue search was rate limited, so novelty is not certain.
 
+## Correction (December 25, 2026): follows from known results
+
+One line from Theorem 2.2 of M. Bienias, S. Głąb, R. Rałowski, S. Żeberski, 'Two point sets with additional properties', Czechoslovak Math. J. 63 (2013), 1019-1037, https://doi.org/10.1007/s10587-013-0069-2 (a two-point set that is a Hamel basis)
+
+Our file is a Lean-checked proof of this, not a new result in substance.
+
 ## References
 
 - C.-H. Pan, arXiv:2504.12603; Fund. Math. 271 (2025).
