@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2301_10578_Conjecture_13_baf6411f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2301.10578, Conjecture 13"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2301_10578_Conjecture_13_baf6411f (9.1s)\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean:553:15: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean:553:17: Variable name `y` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _y\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean:554:19: Variable name `x` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _x\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean:556:76: Variable name `h2` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h2\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2301_10578_Conjecture_13_baf6411f:irArts\nwarning: Swarm/Cown_arXiv_2301_10578_Conjecture_13_baf6411f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (P : List Nat → Prop),\\n  Swarm.Honest P →\\n    Exists fun t => ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V), Swarm.TwoConnected G → Swarm.PcLe P G t\",\"Swarm.Honest : (List Nat → Prop) → Prop := (no value)\",\"Swarm.TwoConnected : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\\n  And (instLENat.le 3 (Fintype.card V))\\n    (And G.Connected (∀ (x : V), (SimpleGraph.induce { Mem := fun y => Ne y x } G).Connected))\",\"Swarm.PcLe : {V : Type} → (List Nat → Prop) → SimpleGraph V → Nat → Prop := fun {V} P G t => Exists fun c => And (instLENat.le (Set.image c G.edgeSet).ncard t) (Swarm.PConnected P G c)\",\"Swarm.PConnected : {V : Type} → (List Nat → Prop) → SimpleGraph V → (Sym2 V → Nat) → Prop := fun {V} P G c =>\\n  ∀ (u v : V), Ne u v → Exists fun p => And p.IsPath (Or (P (List.map c p.edges)) (P (List.map c p.edges).reverse))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (P : List Nat → Prop),\n  Swarm.Honest P →\n    Exists fun t => ∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V), Swarm.TwoConnected G → Swarm.PcLe P G t",
+   "Swarm.Honest : (List Nat → Prop) → Prop := (no value)",
+   "Swarm.TwoConnected : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\n  And (instLENat.le 3 (Fintype.card V))\n    (And G.Connected (∀ (x : V), (SimpleGraph.induce { Mem := fun y => Ne y x } G).Connected))",
+   "Swarm.PcLe : {V : Type} → (List Nat → Prop) → SimpleGraph V → Nat → Prop := fun {V} P G t => Exists fun c => And (instLENat.le (Set.image c G.edgeSet).ncard t) (Swarm.PConnected P G c)",
+   "Swarm.PConnected : {V : Type} → (List Nat → Prop) → SimpleGraph V → (Sym2 V → Nat) → Prop := fun {V} P G c =>\n  ∀ (u v : V), Ne u v → Exists fun p => And p.IsPath (Or (P (List.map c p.edges)) (P (List.map c p.edges).reverse))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

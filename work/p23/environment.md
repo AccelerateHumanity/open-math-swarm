@@ -10,3 +10,4 @@
 - `checker/run_tests.py` needs `$HOME/.elan/bin` on the PATH; without it, it stops with "No such file or directory: 'lake'".
 - Checker test: all nine cases as expected (2 minutes, with the workflow running).
 - Agents at once: 8, the limit set in `cloud/papers.js`. After ten minutes the load average was about 2.6 on 4 CPUs, and memory was not a limit.
+- The run was stopped early, about 35 minutes in, at the project owner's request to save usage. Six attacks and two reviews were still running.

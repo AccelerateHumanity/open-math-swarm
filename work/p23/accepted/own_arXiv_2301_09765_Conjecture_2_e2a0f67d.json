@@ -1,0 +1,31 @@
+{
+ "id": "own_arXiv_2301_09765_Conjecture_2_e2a0f67d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2301.09765, Conjecture 2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d (8.3s)\nwarning: Swarm/Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d.lean:104:31: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\nwarning: Swarm/Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d.lean:107:31: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d:irArts\nwarning: Swarm/Cown_arXiv_2301_09765_Conjecture_2_e2a0f67d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat) (r s : Int),\\n  Eq\\n    ((Finset.range (instHAdd.hAdd n 1)).sum fun k =>\\n      instHMul.hMul\\n        (Ring.choose (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 2 n.cast) (instHMul.hMul 2 k.cast)) s)\\n          (instHSub.hSub n k))\\n        (Ring.choose (instHAdd.hAdd (instHMul.hMul 2 k.cast) r) k))\\n    ((Finset.range (instHAdd.hAdd (instHDiv.hDiv n 2) 1)).sum fun k =>\\n      Ring.choose (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 n.cast) 2) r) s)\\n        (instHSub.hSub n (instHMul.hMul 2 k)))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat) (r s : Int),\n  Eq\n    ((Finset.range (instHAdd.hAdd n 1)).sum fun k =>\n      instHMul.hMul\n        (Ring.choose (instHAdd.hAdd (instHSub.hSub (instHMul.hMul 2 n.cast) (instHMul.hMul 2 k.cast)) s)\n          (instHSub.hSub n k))\n        (Ring.choose (instHAdd.hAdd (instHMul.hMul 2 k.cast) r) k))\n    ((Finset.range (instHAdd.hAdd (instHDiv.hDiv n 2) 1)).sum fun k =>\n      Ring.choose (instHAdd.hAdd (instHAdd.hAdd (instHAdd.hAdd (instHMul.hMul 2 n.cast) 2) r) s)\n        (instHSub.hSub n (instHMul.hMul 2 k)))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
