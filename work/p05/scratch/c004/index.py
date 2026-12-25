@@ -52,7 +52,7 @@ def singular(B,seq,perm,char=0):
     s+="ideal K=kbase(I);matrix A[D][D];int i,j;poly q;for(i=1;i<=D;i++){q=reduce(T*K[i],I);for(j=1;j<=D;j++){A[i,j]=coeffs_(q,K[j]);}}\n"
     s+="ring S=0,x,dp;matrix A=imap(R,A);\"DET\",det(A);poly c=det(x*freemodule(D)-A);\"CP\";c;}\nquit;\n"
     s="proc coeffs_(poly q,poly m){poly r=q;while(r!=0){if(leadmonom(r)==m){return(leadcoef(r));}r=r-lead(r);}return(0);}\n"+s
-    try:o=subprocess.run(["Singular","-q"],input=s,capture_output=True,text=True,timeout=45).stdout
+    try:o=subprocess.run(["Singular","-q"],input=s,capture_output=True,text=True,timeout=15).stdout
     except subprocess.TimeoutExpired:return "timeout"
     return o
 if __name__=="__main__":

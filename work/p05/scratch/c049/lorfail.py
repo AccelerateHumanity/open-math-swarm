@@ -12,10 +12,13 @@ def hess_count(coef,n,N,beta):
     # all eigenvalues real; number of positive roots = sign changes (Descartes exact for real-rooted)
     s=[x for x in p if x!=0]; ch=sum(1 for a,b2 in zip(s,s[1:]) if (a>0)!=(b2>0))
     return ch,Q
-for n in range(4,13):
-    gamma=(1,)*n; coef=Epoly((n,),gamma)
-    res=[]
-    for N in range(2,n+3):
-        worst=max(hess_count(coef,n,N,beta)[0] for beta in partitions(n-2) if len(beta)<=N)
-        res.append((N,worst))
-    print(n,res,flush=True)
+def main():
+  for n in range(4,13):
+      gamma=(1,)*n; coef=Epoly((n,),gamma)
+      res=[]
+      for N in range(2,n+3):
+          worst=max(hess_count(coef,n,N,beta)[0] for beta in partitions(n-2) if len(beta)<=N)
+          res.append((N,worst))
+      print(n,res,flush=True)
+
+if __name__=="__main__": main()
