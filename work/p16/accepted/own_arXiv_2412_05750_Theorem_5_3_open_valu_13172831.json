@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2412_05750_Theorem_5_3_open_valu_13172831",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2412.05750, Theorem 5.3 (open values v = 47, 49, 59 of Conjecture 1.3)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831 (103s)\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean:131:25: This simp argument is unused:\n  h2\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [h1, ite_true, ite_false] at ha ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean:131:39: This simp argument is unused:\n  ite_false\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [h1, h2, ite_true] at ha ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean:136:23: This simp argument is unused:\n  h1\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [h2, ite_true, ite_false] at ha ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean:136:41: This simp argument is unused:\n  ite_false\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [h1, h2, ite_true] at ha ⊢\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831:irArts\nwarning: Swarm/Cown_arXiv_2412_05750_Theorem_5_3_open_valu_13172831.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (v : Nat),\\n  SetLike.instMembership.mem\\n      (Finset.instInsert.insert 47 (Finset.instInsert.insert 49 (Finset.instSingleton.singleton 59))) v →\\n    ∀ (L : Multiset Nat),\\n      Eq L.card (instHSub.hSub v 1) →\\n        Eq L.toFinset (Finset.instInsert.insert 1 (Finset.instInsert.insert 6 (Finset.instSingleton.singleton 18))) →\\n          Swarm.Realizable v L\",\"Swarm.Realizable : Nat → Multiset Nat → Prop := fun v L =>\\n  Exists fun p =>\\n    And (∀ (i : Nat), instLTNat.lt i v → instLTNat.lt (p i) v)\\n      (And (Set.InjOn p (Set.Iio v))\\n        (Eq\\n          (Multiset.map (fun i => Swarm.edgeLength v (p i) (p (instHAdd.hAdd i 1)))\\n            (Multiset.range (instHSub.hSub v 1)))\\n          L))\",\"Swarm.edgeLength : Nat → Nat → Nat → Nat := fun v x y => instMinNat.min (x.dist y) (instHSub.hSub v (x.dist y))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (v : Nat),\n  SetLike.instMembership.mem\n      (Finset.instInsert.insert 47 (Finset.instInsert.insert 49 (Finset.instSingleton.singleton 59))) v →\n    ∀ (L : Multiset Nat),\n      Eq L.card (instHSub.hSub v 1) →\n        Eq L.toFinset (Finset.instInsert.insert 1 (Finset.instInsert.insert 6 (Finset.instSingleton.singleton 18))) →\n          Swarm.Realizable v L",
+   "Swarm.Realizable : Nat → Multiset Nat → Prop := fun v L =>\n  Exists fun p =>\n    And (∀ (i : Nat), instLTNat.lt i v → instLTNat.lt (p i) v)\n      (And (Set.InjOn p (Set.Iio v))\n        (Eq\n          (Multiset.map (fun i => Swarm.edgeLength v (p i) (p (instHAdd.hAdd i 1)))\n            (Multiset.range (instHSub.hSub v 1)))\n          L))",
+   "Swarm.edgeLength : Nat → Nat → Nat → Nat := fun v x y => instMinNat.min (x.dist y) (instHSub.hSub v (x.dist y))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

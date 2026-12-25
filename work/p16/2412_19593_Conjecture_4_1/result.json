@@ -1,0 +1,19 @@
+{
+ "statement": "Conjecture 4.1 of arXiv:2412.19593v1: for every finite Weyl group W != W(F_4), all k>=3 and h>=1, B_{k,h}(q)=sum_{w in W} q^{L_{k,h}(w)} is unimodal; for W=W(F_4) it is unimodal for all k>=4 and h>=1. Here L_{k,h}(w)=#{alpha in Phi+ : w^{-1}(alpha) in Phi-, ht(alpha)=h mod k}.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The conjecture is false. For W=W(G_2), k=3, h=2 one gets B(q)=5+2q+5q^2. Hand proof: the inversion sets are the initial and final segments of the root order with heights 1,4,3,5,2,1; only the 4th and 5th roots have height = 2 mod 3; initial segments of length 0..6 give 0,0,0,0,1,2,2 and final segments of length 1..5 give 0,1,2,2,2. The disproof is accepted by the Lean checker (general statement over Mathlib root systems; G_2 constructed and shown irreducible). By computer only (not Lean): all k,h for all irreducible types of rank <=9 and A_10. Exceptions occur exactly in G_2, B_3, C_3, B_4, C_4, D_4, B_5, D_6, D_7, F_4 (seven classes with k>=4, so the F_4 half fails too), E_6, E_7, E_8 (k=10,h=9); none in type A. The authors' public data contradict the conjecture: their file for B_3, k=3, h=1 lists 1,16,14,16,1. Their repository has only k=2,3 data, and its type B and D formulas are wrong for some k=3 cases, reproduced by our script. Prior art: GitHub issue the-omega-institute/trureturing#29508 (2026-11-12) already names the G_2, k=3, h=2 witness as an unverified lead, so the witness is not first noted here; we found no published resolution. The two comments on that issue could not be read, GitHub search was cut short by rate limits, and Zenodo, Semantic Scholar and Palomar were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2412_19593_Conjecture_4_1_9cc976bb",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2412_19593_Conjecture_4_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2412_19593_Conjecture_4_1/writeup.md",
+ "next_step": "Before publishing, read the two comments on trureturing issue 29508 and credit that issue for naming the witness; tell the authors about the type B and D formulas. Open: are there finitely many irreducible exceptions?",
+ "references": [
+  "arXiv:2412.19593v1",
+  "https://github.com/jfromentin/coxmodlen (commit 7bd8f71)",
+  "https://github.com/the-omega-institute/trureturing/issues/29508",
+  "https://github.com/Okidoki9903/unsolved-science/pull/2108 (other parts of the same paper)"
+ ]
+}

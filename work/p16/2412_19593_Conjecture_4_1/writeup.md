@@ -11,7 +11,7 @@ is unimodal. For W = W(F_4), the polynomial B_{k,h}(q) is unimodal when k ≥ 4 
 L_{k,h}(w) = #{α ∈ Φ(w) : ht(α) ≡ h mod k}; B_{k,h}(q) = Σ_{w∈W} q^{L_{k,h}(w)}. A polynomial is
 unimodal if its coefficients weakly increase up to some index and weakly decrease from there on.
 
-**Verdict.** False. The smallest counterexample is W = W(G_2), k = 3, h = 2:
+**Verdict.** False. The smallest irreducible counterexample is W = W(G_2), k = 3, h = 2:
 
   B_{3,2}(q) = 5 + 2q + 5q².
 
@@ -78,9 +78,11 @@ simple root is last, in type B_n the short one.
 | E_6 | (5,4), (7,3), (7,4) | 719 5928 13017 12512 13017 5928 719 |
 | E_7 | (6,5) | 9332 90541 191544 339204 559572 522654 559572 339204 191544 90541 9332 |
 | E_7 | (11,6) | 40264 331968 728952 700672 728952 331968 40264 |
+| E_8 | (10,9) | 2239680 21729840 45970560 81408960 134297280 125436960 134297280 81408960 45970560 21729840 2239680 |
 
-No exception was found in A_2,...,A_10, B_2, B_6,...,B_9, C_5,...,C_8, D_5, D_8.
-SCANLINE
+No exception was found in A_2,...,A_10, B_2, B_6,...,B_9, C_5,...,C_9, D_5, D_8, D_9.
+So the table is complete for irreducible W of rank at most 9, as far as `scan.cpp` is correct
+(for A_1 there is nothing to check). The E_8 run visited all 696729600 elements.
 
 - `check_small.py` recomputes the lists for G_2, B_3, C_3, D_4, B_4, C_4 and B_5 from explicit
   coordinates (signed permutations; the dihedral action for G_2), without using `scan.cpp`. They agree.

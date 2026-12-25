@@ -1,0 +1,32 @@
+{
+ "id": "own_arXiv_2305_07620_Conjecture_33_00e0e290",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2305.07620, Conjecture 33"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2305_07620_Conjecture_33_00e0e290 (21s)\nwarning: Swarm/Cown_arXiv_2305_07620_Conjecture_33_00e0e290.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2305_07620_Conjecture_33_00e0e290:irArts\nwarning: Swarm/Cown_arXiv_2305_07620_Conjecture_33_00e0e290.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat) (a b : Fin m → Nat),\\n  (∀ (k : Fin m), instLTNat.lt 0 (a k)) →\\n    (∀ (k : Fin m), instLTNat.lt 0 (b k)) →\\n      Monotone a →\\n        Monotone b →\\n          (Exists fun f =>\\n              And (∀ (i : Nat), Int.instLEInt.le 0 (Finsupp.instFunLike.coe f.coeff i))\\n                (Eq (instHMul.hMul f (Finset.univ.prod fun k => Swarm.qInt (b k)))\\n                  (Finset.univ.prod fun k => Swarm.qInt (a k)))) →\\n            ∀ (l : Fin m),\\n              And\\n                (instLENat.le ((Finset.filter (fun x => instLEFin.le x l) Finset.univ).sum fun k => b k)\\n                  ((Finset.filter (fun x => instLEFin.le x l) Finset.univ).sum fun k => a k))\\n                (instLENat.le ((Finset.filter (fun x => instLEFin.le l x) Finset.univ).sum fun k => b k)\\n                  ((Finset.filter (fun x => instLEFin.le l x) Finset.univ).sum fun k => a k))\",\"Swarm.qInt : Nat → Polynomial Int := fun n => (Finset.range n).sum fun i => instHPow.hPow Polynomial.X i\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat) (a b : Fin m → Nat),\n  (∀ (k : Fin m), instLTNat.lt 0 (a k)) →\n    (∀ (k : Fin m), instLTNat.lt 0 (b k)) →\n      Monotone a →\n        Monotone b →\n          (Exists fun f =>\n              And (∀ (i : Nat), Int.instLEInt.le 0 (Finsupp.instFunLike.coe f.coeff i))\n                (Eq (instHMul.hMul f (Finset.univ.prod fun k => Swarm.qInt (b k)))\n                  (Finset.univ.prod fun k => Swarm.qInt (a k)))) →\n            ∀ (l : Fin m),\n              And\n                (instLENat.le ((Finset.filter (fun x => instLEFin.le x l) Finset.univ).sum fun k => b k)\n                  ((Finset.filter (fun x => instLEFin.le x l) Finset.univ).sum fun k => a k))\n                (instLENat.le ((Finset.filter (fun x => instLEFin.le l x) Finset.univ).sum fun k => b k)\n                  ((Finset.filter (fun x => instLEFin.le l x) Finset.univ).sum fun k => a k))",
+   "Swarm.qInt : Nat → Polynomial Int := fun n => (Finset.range n).sum fun i => instHPow.hPow Polynomial.X i"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

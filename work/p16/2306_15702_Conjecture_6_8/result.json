@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 6.8 (arXiv:2306.15702): every NT-balanced graph (N_0(u,v)=0 for all u,v) is ultra NT-balanced (N_a(u,v)=0 for all integers a and all u,v); finite simple graphs, connected so that distances are defined.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "False. Counterexample: Cayley graph of S_3 x Z_4 with connection set {(r,0),(r^-1,0),(s,1),(s,3),(t,2)}, 24 vertices, 5-regular, diameter 4. It is NT-balanced, but for u=(id,0), v=(r,2) the values d(x,u)-d(x,v) = -3..3 occur 2,1,7,4,6,3,1 times, so n_2(u,v)=20, n_2(v,u)=21. Lean accepted. Clique blow-ups give infinitely many counterexamples. By computation, no counterexample has at most 10 vertices, and 24 is the least order among Cayley graphs.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2306_15702_Conjecture_6_8_b7e01985",
+ "lean_path": "work/p16/2306_15702_Conjecture_6_8/solution.lean",
+ "writeup_path": "work/p16/2306_15702_Conjecture_6_8/writeup.md",
+ "next_step": "Optional: least order over all graphs (between 11 and 24).",
+ "references": [
+  "arXiv:2306.15702"
+ ]
+}

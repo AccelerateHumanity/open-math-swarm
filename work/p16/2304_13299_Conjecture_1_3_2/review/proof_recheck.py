@@ -50,3 +50,15 @@ while True:
     if c==comp: break
     comp=c
 print("connected",len(comp)==9)
+# hand-checkable reason for all subset constraints: x is the average of three spanning-forest indicators
+base={(0,4),(1,5),(2,6),(2,7),(3,8)}
+Fs=[base|{(0,6),(1,7),(0,8)},base|{(0,6),(1,7),(6,8)},base|{(4,7),(1,8)}]
+for f in Fs:
+    p=list(range(9))
+    def r(a):
+        while p[a]!=a: a=p[a]
+        return a
+    for a,b in f:
+        assert r(a)!=r(b); p[r(a)]=r(b)
+assert all(F(sum(e in f for f in Fs),3)==x[e] for e in E)
+print("x = average of 3 forests: ok")
