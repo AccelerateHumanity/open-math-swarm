@@ -1,0 +1,13 @@
+{
+ "statement": "Problem 4.8 of arXiv:2503.09484: every CPET tree with maximum degree 4 has an odd number of vertices. Problem 4.6: every such tree has a degree-4 vertex adjacent to at least two leaves, and exactly one degree-4 vertex.",
+ "verdict": "duplicate",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "Both disproved by the spider S(16,12,2,1) on 32 vertices; route A holds accepted Lean disproofs (own_arXiv_2503_09484_Problem_4_8_2daac3dd, own_arXiv_2503_09484_Problem_4_6_60eb25af). Route B found the same tree independently and confirmed all 8349 types with two programs. Uniqueness of the degree-4 vertex, taken alone, stays open.",
+ "lean_status": "none",
+ "references": [
+  "arXiv:2503.09484",
+  "arXiv:2409.12934"
+ ],
+ "next_step": "Decide whether a CPET tree with two degree-4 vertices exists (route C has a search program)."
+}

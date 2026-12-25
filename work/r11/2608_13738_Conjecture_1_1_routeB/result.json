@@ -1,0 +1,19 @@
+{
+ "statement": "For every nonconvex compact A in R^2, d((A+A)/2) <= d(A)/2, where d(S) = sup_{x in conv S} inf_{s in S} |x-s| (Euclidean norm), i.e. the Hausdorff distance from S to conv S.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Translate x in conv A to 0 and put D=d(A). Among triples (v1,v2,v3) in A^3 with 0 in their hull, 0=sum l_i v_i, take one maximizing G=v1.v2+v2.v3+v3.v1 (compactness, Caratheodory). If some l_i>=1/2, then -v_i is in conv A, so some e in A has |v_i+e|<=D. Otherwise z=v1+v2+v3=sum(1-2l_i)v_i is in conv A; take e in A with |z-e|<=D. If some |z-v_i|<=|z-e|, the other two vertices have sum z-v_i, of norm <=D. If e is strictly closer to z than all v_i, exchange e for some v_i keeping 0 in the hull; G changes by (e-v_i).(z-v_i) > |e-v_i|^2/2 >= 0, contradicting maximality. So two points of A always have sum within D of 2x. The Lean proof was accepted. Route C has an independent, essentially identical Lean proof, accepted shortly after this one. The write-up also proves on paper (not formalized), by the same argument, d(A(n)) <= (1-1/n) d(A) for compact A in R^n, n>=2, the bound van Hintum asked about in arXiv:2606.10815. Prior-art limits: some GitHub queries were rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2608_13738_Conjecture_1_1_a9fbaecc",
+ "lean_path": "work/r11/2608_13738_Conjecture_1_1_routeB/solution.lean",
+ "writeup_path": "work/r11/2608_13738_Conjecture_1_1_routeB/writeup.md",
+ "next_step": "Formalize the R^n theorem d(A(n)) <= (1-1/n) d(A) (section 2 of the write-up) after a separate prior-art check, and rerun the rate-limited GitHub queries.",
+ "references": [
+  "arXiv:2608.13738",
+  "arXiv:2606.10815",
+  "arXiv:2407.07033",
+  "arXiv:2611.32879"
+ ]
+}

@@ -1,0 +1,7 @@
+{"statement":"For every nonconvex compact set A in R^2, d((A+A)/2) <= d(A)/2, where d(S) = d_H(S, conv S) = sup_{x in conv S} inf_{s in S} |x-s| (Euclidean norm).",
+"verdict":"duplicate","confidence":0.99,"complete_argument":true,
+"summary":"The conjecture is true, but route B's Lean proof (own_arXiv_2608_13738_Conjecture_1_1_a9fbaecc) was accepted 91 seconds before this one, with essentially the same argument, so this is a duplicate. Proof: put x=0 and r=d(A); among triples a,b,c of A with 0 in conv(a,b,c) take one maximizing a.b+b.c+a.c. If a weight, say that of a, exceeds 1/2, then -a is in conv A and some e in A has |a+e|<=r. Otherwise z=a+b+c is in conv A; take e in A with |z-e|<=r. Some vertex, say a, can be exchanged for e keeping 0 in the hull, so maximality gives (b+c).(e-a)<=0 and |b+c|^2 <= |(b+c)-(e-a)|^2 = |z-e|^2 <= r^2. In both cases 2x is within r of A+A. This route's own Lean proof was also accepted.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2608_13738_Conjecture_1_1_df735a2d",
+"lean_path":"work/r11/2608_13738_Conjecture_1_1_routeC/solution.lean","writeup_path":"work/r11/2608_13738_Conjecture_1_1_routeC/writeup.md",
+"next_step":"Publish one of the accepted proofs. Route B's write-up also has a paper proof of d(A(n)) <= (1-1/n) d(A) in R^n (van Hintum's question); it was read here and no gap was found, and it is worth formalizing.",
+"references":["arXiv:2608.13738","arXiv:2606.10815","arXiv:2611.32879"]}

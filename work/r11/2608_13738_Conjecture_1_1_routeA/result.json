@@ -1,0 +1,7 @@
+{"statement":"For every nonconvex compact set A in R^2, d((A+A)/2) <= d(A)/2, where d(S) = d_H(S, conv S) = sup_{x in conv S} inf_{s in S} |x-s| (Euclidean norm).",
+"verdict":"duplicate","confidence":0.99,"complete_argument":true,
+"summary":"The conjecture is true, but route B's Lean proof (own_arXiv_2608_13738_Conjecture_1_1_a9fbaecc) was accepted before this one, with essentially the same argument, so this is a duplicate. Proof: put w=2x, D=d(A), and suppose |a+b-w|>D for all a,b in A; then w-v is never in conv A for v in A. Among triples of A with weights in [0,1] of sum 2 representing w, minimize f=sum|v_i|^2-|z|^2, z=v1+v2+v3-w. Then z is in conv A, some t in A has |t-z|<=D, and every |v_i-z|>D. Moving the weights along the affine dependency of v1,v2,v3,t gives either w-v in conv A for some v in A (excluded) or an admissible triple with some u=v_i replaced by t, and f changes by |t-z|^2-|u-z|^2-|t-u|^2<0, a contradiction. This route's own Lean proof was also accepted.",
+"lean_status":"accepted","lean_mode":"proof","lean_id":"own_arXiv_2608_13738_Conjecture_1_1_ef4eb02d",
+"lean_path":"work/r11/2608_13738_Conjecture_1_1_routeA/solution.lean","writeup_path":"work/r11/2608_13738_Conjecture_1_1_routeA/writeup.md",
+"next_step":"Publish one of the accepted proofs. Route B's write-up also has a paper proof of d(A(n)) <= (1-1/n) d(A) in R^n (van Hintum's question), not formalized; it should be checked and formalized. Rerun the GitHub prior-art queries that were refused by the rate limit.",
+"references":["arXiv:2608.13738","arXiv:2606.10815"]}

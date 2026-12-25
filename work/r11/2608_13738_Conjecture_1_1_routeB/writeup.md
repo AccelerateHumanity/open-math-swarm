@@ -51,10 +51,13 @@ For n = 2 this is section 1. No sharpness is claimed for n >= 3. The theorem has
 
 ## 4. Prior art and what was not searched
 
-Meyer: d((A+A)/2) < d(A)/sqrt 2 in the plane. Van Hintum: factor 5/6 for n = 2. Web searches and the local tracker copy showed no proof of the conjecture. Some GitHub queries were refused by the rate limit, and Zenodo, Palomar and Semantic Scholar were not reachable, so these were not (fully) searched. Two other agents of this project worked on the statement in parallel (folders routeA and routeC); this proof was found and formalized independently of them.
+Meyer: d((A+A)/2) < d(A)/sqrt 2 in the plane. Van Hintum: factor 5/6 for n = 2. Web searches and the local tracker copy showed no proof of the conjecture. Some GitHub queries were refused by the rate limit, and Zenodo, Palomar and Semantic Scholar were not reachable, so these were not (fully) searched. Two other agents of this project worked on the statement in parallel (folders routeA and routeC); route C independently found essentially the same proof and its Lean file was accepted shortly after this one. This proof and its first Lean draft were written before either folder was opened.
+
+arXiv:2611.32879 (Fradelizi, Manui, Meyer, Szusterman, Zvavitch, November 2026) cites the source; its planar Theorem 4 is about L_p-sums with p > 1 and does not cover the Minkowski sum. Only its opening pages (up to Theorem 5) were read, and the rest was searched for names.
 
 ## References
 
 1. M. Meyer, arXiv:2608.13738.
 2. P. van Hintum, arXiv:2606.10815.
 3. M. Meyer, The Dyn-Farkhi conjecture and the convex hull of a sumset in two dimensions, Proc. AMS 153 (2025), arXiv:2407.07033 (cited through [1]; not read).
+4. M. Fradelizi, A. Manui, M. Meyer, M. Szusterman, A. Zvavitch, Convexification effects of L_p-sums, arXiv:2611.32879.
