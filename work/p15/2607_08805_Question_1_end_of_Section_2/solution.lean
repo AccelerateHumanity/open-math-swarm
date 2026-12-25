@@ -57,11 +57,11 @@ lemma exists_subfactor {n : ℕ} [NeZero n] {A B₀ : Finset (ZMod n)} (hA : A.N
     have hzB : z ∉ B := fun hh => hz z hh (by simpa using h0)
     have := hmax (insert z B) ⟨hB.1.trans (Finset.subset_insert _ _), by
       intro x hx y hy hxy
-      rcases Finset.mem_insert.1 hx with rfl | hx <;> rcases Finset.mem_insert.1 hy with rfl | hy
-      · rfl
-      · exact absurd hxy (hz y hy)
-      · exact absurd (by simpa using neg_mem_diff hxy) (hz x hx)
-      · exact hB.2 x hx y hy hxy⟩
+      rcases Finset.mem_insert.1 hx with h1 | h1 <;> rcases Finset.mem_insert.1 hy with h2 | h2
+      · rw [h1, h2]
+      · rw [h1] at hxy; exact absurd hxy (hz y h2)
+      · rw [h2] at hxy; exact absurd (by simpa using neg_mem_diff hxy) (hz x h1)
+      · exact hB.2 x h1 y h2 hxy⟩
     rw [Finset.card_insert_of_notMem hzB] at this
     omega
   refine ⟨B, hB.1, hB.2, ?_, ?_⟩
@@ -228,15 +228,15 @@ lemma chk_sound {n : ℕ} [NeZero n] (g h a : ZMod n) (p q : Pt) (nz z : Pt → 
   refine exchange (S := S.toFinset.image (val g h)) (R := R.toFinset.image (val g h))
     (T := T.toFinset.image (val g h)) ⟨a, by simp⟩ ?_ ?_ ?_ ?_ ?_
   · intro x hx y hy hxy
-    obtain ⟨x, hx, rfl⟩ := (mem_un _ _ _).1 hx
-    obtain ⟨y, hy, rfl⟩ := (mem_un _ _ _).1 hy
+    obtain ⟨x', hx', rfl⟩ := (mem_un _ _ _).1 hx
+    obtain ⟨y', hy', rfl⟩ := (mem_un _ _ _).1 hy
     obtain ⟨e, he, h⟩ := (mem_dif _ _ _ _ _ _).1 hxy
-    rw [iX x hx y hy e he h]
+    rw [iX x' hx' y' hy' e he h]
   · intro x hx y hy hxy
-    obtain ⟨x, hx, rfl⟩ := (mem_un _ _ _).1 hx
-    obtain ⟨y, hy, rfl⟩ := (mem_un _ _ _).1 hy
+    obtain ⟨x', hx', rfl⟩ := (mem_un _ _ _).1 hx
+    obtain ⟨y', hy', rfl⟩ := (mem_un _ _ _).1 hy
     obtain ⟨e, he, h⟩ := (mem_dif _ _ _ _ _ _).1 hxy
-    rw [iY x hx y hy e he h]
+    rw [iY x' hx' y' hy' e he h]
   · rw [Finset.disjoint_left]
     intro v hv hv'
     obtain ⟨x, hx, rfl⟩ := (mem_im _ _).1 hv
@@ -759,7 +759,7 @@ lemma safe_sound {n : ℕ} (hn : 28 < n) {g h : ZMod n} (hg : IsUnit g) {K : Lis
         simp only [val]; push_cast; ring
       rw [this, hv, h0]; ring
     have h4 := (hg.mul_left_eq_zero).1 h3
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd'] at h4
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h4
     have h5 := Nat.le_of_dvd (Int.natAbs_pos.2 h1) (Int.natCast_dvd.1 h4)
     omega
   · subst h1; exact hK _ hk h0
@@ -791,7 +791,7 @@ lemma chkAll_sound {n : ℕ} [NeZero n] (hn : 28 < n) {g h : ZMod n} (hg : IsUni
 
 lemma unstable_large {n : ℕ} [NeZero n] (hn : 28 < n) {p q : ZMod n} (hp : IsUnit p) (hq : q ≠ 0)
     (hpq : p ≠ q) (a : ZMod n) : ¬ IndexStable ({a, a + p, a + q} : Finset (ZMod n)) := by
-  haveI : Fact (1 < n) := ⟨by omega⟩
+  have : Fact (1 < n) := ⟨by omega⟩
   refine chkAll_sound hn hp a cert _ ?_ cert_ok
   intro k hk
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hk
@@ -815,11 +815,11 @@ lemma chkSmall_sound {n : ℕ} [NeZero n] {u : ZMod n} (hu : IsUnit u) (a : ZMod
     simp only [decide_eq_true_eq] at hw
     simp only [val, mul_zero, add_zero] at h0
     have h4 := (hu.mul_left_eq_zero).1 h0
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd'] at h4
+    rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h4
     exact hw (Int.emod_eq_zero_of_dvd h4)
   · intro w hw
     simp only [Bool.and_eq_true, beq_iff_eq, decide_eq_true_eq] at hw
-    have h4 := (ZMod.intCast_zmod_eq_zero_iff_dvd' w.1 n).2 (Int.dvd_of_emod_eq_zero hw.2)
+    have h4 := (ZMod.intCast_zmod_eq_zero_iff_dvd w.1 n).2 (Int.dvd_of_emod_eq_zero hw.2)
     simp [val, h4]
 
 /-- Every `{0, 1, t}` with `2 ≤ t < n` has a valid entry in the table. -/
@@ -833,7 +833,7 @@ lemma smallAll_ok : ∀ n ∈ [12, 16, 18, 20, 21, 22, 24, 25, 26, 27, 28], smal
 lemma unstable_small {n : ℕ} [NeZero n] (hn : 11 < n) (h : smallAll n = true) {p q : ZMod n}
     (hp : IsUnit p) (hq : q ≠ 0) (hpq : p ≠ q) (a : ZMod n) :
     ¬ IndexStable ({a, a + p, a + q} : Finset (ZMod n)) := by
-  haveI : Fact (1 < n) := ⟨by omega⟩
+  have : Fact (1 < n) := ⟨by omega⟩
   obtain ⟨t, rfl⟩ : ∃ t : ZMod n, q = t * p := by
     obtain ⟨u, rfl⟩ := hp
     exact ⟨q * (u⁻¹ : (ZMod n)ˣ), by simp⟩
@@ -868,13 +868,13 @@ lemma count {n : ℕ} [NeZero n] (R : Finset (ZMod n × ZMod n))
   · rintro ⟨a, r⟩ hx
     have hr := (Finset.mem_product.1 hx).2
     obtain ⟨h1, h2, h3⟩ := hR r hr
-    simp only [hUdef, Set.mem_toFinset, Set.mem_setOf_eq]
+    simp only [hUdef, Set.mem_toFinset, Set.mem_ofPred_eq]
     refine ⟨Finset.card_eq_three.2 ⟨_, _, _, ?_, ?_, ?_, rfl⟩, hU r hr a⟩
     · simpa using h1
     · simpa using h2
     · simpa using h3
   · intro A hA
-    simp only [hUdef, Set.mem_toFinset, Set.mem_setOf_eq] at hA
+    simp only [hUdef, Set.mem_toFinset, Set.mem_ofPred_eq] at hA
     obtain ⟨x, y, z, -, -, -, rfl⟩ := Finset.card_eq_three.1 hA.1
     refine (Finset.card_le_card (t := {(x, y - x, z - x), (x, z - x, y - x), (y, x - y, z - y),
       (y, z - y, x - y), (z, x - z, y - z), (z, y - z, x - z)}) ?_).trans Finset.card_le_six
@@ -902,7 +902,7 @@ lemma card_unit_pairs {n : ℕ} [NeZero n] (hn : 11 < n) (R : Finset (ZMod n × 
     (hR : ∀ p q : ZMod n, IsUnit p → q ≠ 0 → p ≠ q → (p, q) ∈ R) :
     Nat.totient n * (n - 2) ≤ R.card := by
   classical
-  haveI : Fact (1 < n) := ⟨by omega⟩
+  have : Fact (1 < n) := ⟨by omega⟩
   have h1 : ((Finset.univ : Finset (ZMod n)ˣ) ×ˢ ((Finset.univ : Finset (ZMod n)) \ {0, 1})).card =
       Nat.totient n * (n - 2) := by
     rw [Finset.card_product, Finset.card_univ, ZMod.card_units_eq_totient,
@@ -942,7 +942,7 @@ lemma of_units {n : ℕ} [NeZero n] (hn : 11 < n)
     ((n : ℚ) * (Nat.totient n : ℚ) * ((n : ℚ) - 2)) / 6 ≤
       (({A : Finset (ZMod n) | A.card = 3 ∧ ¬ IndexStable A}.ncard : ℕ) : ℚ) := by
   classical
-  haveI : Fact (1 < n) := ⟨by omega⟩
+  have : Fact (1 < n) := ⟨by omega⟩
   let R : Finset (ZMod n × ZMod n) :=
     Finset.univ.filter fun r => IsUnit r.1 ∧ r.2 ≠ 0 ∧ r.1 ≠ r.2
   refine final hn _ R.card (card_unit_pairs hn R ?_) (count R ?_ ?_)
@@ -968,6 +968,14 @@ lemma of_table {n : ℕ} [NeZero n] (hn : 11 < n) (h1 : ∀ c ∈ small n, chkSm
   obtain ⟨c, hc, rfl⟩ := hr
   simpa using chkSmall_sound (isUnit_one) a c (h1 c hc)
 
+lemma fourteen : ((14 : ℕ) : ℚ) * (Nat.totient 14 : ℚ) * (((14 : ℕ) : ℚ) - 2) / 6 ≤
+    (({A : Finset (ZMod 14) | A.card = 3 ∧ ¬ IndexStable A}.ncard : ℕ) : ℚ) :=
+  of_table (by norm_num) (by decide +kernel) _ rfl (by decide +kernel) (by decide +kernel)
+
+lemma fifteen : ((15 : ℕ) : ℚ) * (Nat.totient 15 : ℚ) * (((15 : ℕ) : ℚ) - 2) / 6 ≤
+    (({A : Finset (ZMod 15) | A.card = 3 ∧ ¬ IndexStable A}.ncard : ℕ) : ℚ) :=
+  of_table (by norm_num) (by decide +kernel) _ rfl (by decide +kernel) (by decide +kernel)
+
 theorem solution : Statement := by
   intro n _ hn hp
   by_cases h28 : 28 < n
@@ -982,7 +990,7 @@ theorem solution : Statement := by
         have h23 : n ≠ 23 := by rintro rfl; exact hp (by norm_num)
         omega
       rcases this with rfl | rfl
-      · exact of_table hn (by decide +kernel) _ rfl (by decide +kernel) (by decide +kernel)
-      · exact of_table hn (by decide +kernel) _ rfl (by decide +kernel) (by decide +kernel)
+      · convert fourteen
+      · convert fifteen
 
 end Swarm
