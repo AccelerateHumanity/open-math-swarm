@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2412_09161_Question_8_2_a6e6e789",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2412.09161, Question 8.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2412_09161_Question_8_2_a6e6e789 (45s)\nwarning: Swarm/Cown_arXiv_2412_09161_Question_8_2_a6e6e789.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2412_09161_Question_8_2_a6e6e789:irArts\nwarning: Swarm/Cown_arXiv_2412_09161_Question_8_2_a6e6e789.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Swarm.HasPentagulation 13 27\",\"Swarm.HasPentagulation : Nat → Nat → Prop := fun n p =>\\n  Exists fun N =>\\n    Exists fun G =>\\n      Exists fun σ =>\\n        And (Swarm.ThreeConnected G)\\n          (And (Swarm.IsPlaneEmbedding σ)\\n            (Exists fun f₀ =>\\n              And (Eq f₀.length n)\\n                (And (∀ (f : Swarm.Face σ), Ne f f₀ → Eq f.length 5) (Eq (Nat.card (Subtype fun f => Ne f f₀)) p))))\",\"Swarm.ThreeConnected : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\\n  And (instLTNat.lt 3 (Fintype.card V))\\n    (∀ (S : Finset V),\\n      instLENat.le S.card 2 → (SimpleGraph.induce { Mem := fun v => Not (SetLike.instMembership.mem S v) } G).Connected)\",\"Swarm.IsPlaneEmbedding : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Prop := fun {V} {G} σ =>\\n  And G.Connected\\n    (And (Swarm.IsRotation σ)\\n      (Eq (instHAdd.hAdd (Nat.card V) (Nat.card (Swarm.Face σ))) (instHAdd.hAdd (Nat.card G.edgeSet.Elem) 2)))\",\"Swarm.IsRotation : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Prop := fun {V} {G} σ => ∀ (d e : G.Dart), Iff (σ.SameCycle d e) (Eq d.fst e.fst)\",\"Swarm.Face : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Type := fun {V} {G} σ => Quotient (Equiv.Perm.SameCycle.setoid (Swarm.facePerm σ))\",\"Swarm.facePerm : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Equiv.Perm G.Dart := fun {V} {G} σ => Equiv.trans (Function.Involutive.toPerm SimpleGraph.Dart.symm ⋯) σ\",\"Swarm.Face.length : {V : Type} → {G : SimpleGraph V} → {σ : Equiv.Perm G.Dart} → Swarm.Face σ → Nat := fun {V} {G} {σ} f => Nat.card (Subtype fun d => Eq (Quotient.mk (Equiv.Perm.SameCycle.setoid (Swarm.facePerm σ)) d) f)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Swarm.HasPentagulation 13 27",
+   "Swarm.HasPentagulation : Nat → Nat → Prop := fun n p =>\n  Exists fun N =>\n    Exists fun G =>\n      Exists fun σ =>\n        And (Swarm.ThreeConnected G)\n          (And (Swarm.IsPlaneEmbedding σ)\n            (Exists fun f₀ =>\n              And (Eq f₀.length n)\n                (And (∀ (f : Swarm.Face σ), Ne f f₀ → Eq f.length 5) (Eq (Nat.card (Subtype fun f => Ne f f₀)) p))))",
+   "Swarm.ThreeConnected : {V : Type} → [Fintype V] → SimpleGraph V → Prop := fun {V} [Fintype V] G =>\n  And (instLTNat.lt 3 (Fintype.card V))\n    (∀ (S : Finset V),\n      instLENat.le S.card 2 → (SimpleGraph.induce { Mem := fun v => Not (SetLike.instMembership.mem S v) } G).Connected)",
+   "Swarm.IsPlaneEmbedding : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Prop := fun {V} {G} σ =>\n  And G.Connected\n    (And (Swarm.IsRotation σ)\n      (Eq (instHAdd.hAdd (Nat.card V) (Nat.card (Swarm.Face σ))) (instHAdd.hAdd (Nat.card G.edgeSet.Elem) 2)))",
+   "Swarm.IsRotation : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Prop := fun {V} {G} σ => ∀ (d e : G.Dart), Iff (σ.SameCycle d e) (Eq d.fst e.fst)",
+   "Swarm.Face : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Type := fun {V} {G} σ => Quotient (Equiv.Perm.SameCycle.setoid (Swarm.facePerm σ))",
+   "Swarm.facePerm : {V : Type} → {G : SimpleGraph V} → Equiv.Perm G.Dart → Equiv.Perm G.Dart := fun {V} {G} σ => Equiv.trans (Function.Involutive.toPerm SimpleGraph.Dart.symm ⋯) σ",
+   "Swarm.Face.length : {V : Type} → {G : SimpleGraph V} → {σ : Equiv.Perm G.Dart} → Swarm.Face σ → Nat := fun {V} {G} {σ} f => Nat.card (Subtype fun d => Eq (Quotient.mk (Equiv.Perm.SameCycle.setoid (Swarm.facePerm σ)) d) f)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

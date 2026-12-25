@@ -1,0 +1,17 @@
+{
+ "statement": "Tang, arXiv:2306.15702, Conjecture 4.6: the maximum of espr(G) over all bipartite n-vertex graphs G is n^4/8 - O(n^2), where espr(G) = sum over edges uv, sum over x not in {u,v} of n_G(x,u)+n_G(x,v), and n_G(u,v) = #{z : d(z,u) < d(z,v)}. Proved in the strong form n^4/8 - n^2 <= max <= n^4/8 for every n >= 1, both over connected bipartite graphs and over all bipartite graphs (distance infinity between components).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "True. For every bipartite G, espr(G) <= n^4/8 - 2|E| (Lean proves <= n^4/8); K_{floor(n/2),ceil(n/2)} has espr = 2q(q-1), q = floor(n^2/4), which is >= n^4/8 - n^2. Idea: fix the counted vertex y and sum over edges uv. Everything except same-side vertices u with no common neighbour with y ('far') sums to 2E^2-2E+n^2E-n*sum deg^2, which is the diameter-3 bound. With c_y the number of non-neighbours of y on the other side, the far terms are at most (9a^2/(16b)+a/4)*sum_{y in A} c_y^2 plus the symmetric term for B. This uses deg(u) <= c_y for far u, antisymmetry inside the set of far vertices with positive excess, and cancellation of c_y^2-c_u^2 because 'far' is symmetric. Cauchy-Schwarz and an explicit polynomial inequality then give n^4/8. All steps were tested on all connected bipartite graphs with n <= 7 and 4000 random ones with n = 8 to 22. Not searchable: Zenodo, Palomar registry, Semantic Scholar; two GitHub searches were rate-limited. No earlier solution was found.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2306_15702_Conjecture_4_6_c0d9122e",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2306_15702_Conjecture_4_6/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2306_15702_Conjecture_4_6/writeup.md",
+ "references": [
+  "L. Tang, Extremal Bounds on Peripherality Measures, arXiv:2306.15702",
+  "J. Geneson, S. Tsai, Peripherality in networks: theory and applications, arXiv:2110.04464 (cited via the paper, not read)"
+ ],
+ "next_step": "Independent review of the Lean statement against the paper. Optional: show that the maximum is exactly 2q(q-1) with q = floor(n^2/4) for all n (true for 3 <= n <= 7 by exhaustive search over connected graphs)."
+}

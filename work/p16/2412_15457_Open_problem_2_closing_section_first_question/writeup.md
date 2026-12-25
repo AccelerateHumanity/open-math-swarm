@@ -45,7 +45,7 @@ The proof is constructive and gives a polynomial-time algorithm (inclusion-wise 
 
 ## Prior work
 
-The question is repeated as open in arXiv:2511.18263 (closing section, "Properly Colored Arborescence Conjecture" for the stronger form). Searches of GitHub, local tracker copies and the web on 2026-12-25 found no earlier answer. An open pull request in google-deepmind/formal-conjectures (no. 11378) states only the rainbow conjecture. Zenodo, the Palomar registry and Semantic Scholar could not be searched from this machine.
+The question is repeated as open in arXiv:2511.18263 (Remark 3.6 and closing section; the stronger form is called there the Properly Colored Arborescence Conjecture). Searches of GitHub, local tracker copies and the web on 2026-12-25 found no earlier answer. An open pull request in google-deepmind/formal-conjectures (no. 11378) states only the rainbow conjecture. Zenodo, the Palomar registry and Semantic Scholar could not be searched from this machine, and GitHub issue search answered for the phrases "rainbow arborescence" and "properly out-colored arborescence" and for the arXiv number, but was rate-limited for "properly colored (spanning) arborescence" and "out-colored arborescence".
 
 ## References
 

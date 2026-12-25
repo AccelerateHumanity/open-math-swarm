@@ -1,0 +1,19 @@
+{
+ "statement": "If A_1,...,A_{n-1} are spanning arborescences on the same n vertices (arcs of A_i have colour i, parallel arcs of different colours kept, roots may differ), then their union contains a spanning arborescence in which any two arcs leaving the same vertex have distinct colours. (arXiv:2412.15457v2, Section 6, open problem 2, first question; answered yes.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Induction on |S|, for |K|>=|S|-1 colours on vertex set S. Take a maximal properly out-coloured arborescence F, vertex set T, root r; R=S\\T nonempty. The set U of colours unused by F has |U|>=|R|, and by maximality no arc of a colour in U goes from T to R, so each A_c (c in U) has its root in R and restricts to a spanning arborescence of R. Pick i in U and by induction a properly out-coloured spanning arborescence F' of R using colours of U\\{i}. The path of A_i from its root to r enters T once, by an arc y->x_1, and then stays in T: x_1->...->x_m=r. Take F', these colour-i arcs including y->x_1, and all arcs of F whose head is not an x_j. This is a spanning arborescence rooted at the root of F', and it is properly out-coloured because colour i occurs in neither F nor F' and forms a path. The stronger question (all arcs at a vertex distinct) and the rainbow conjecture are not settled. The construction was also tested on 60000 random instances (n<=12).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2412_15457_Open_problem_2_closin_8a174374",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2412_15457_Open_problem_2_closing_section_first_question/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2412_15457_Open_problem_2_closing_section_first_question/writeup.md",
+ "references": [
+  "arXiv:2412.15457v2",
+  "arXiv:2511.18263v1",
+  "arXiv:2511.04953",
+  "google-deepmind/formal-conjectures PR 11378 (states only the rainbow conjecture)"
+ ],
+ "next_step": "Independent review of the Lean statement; repeat the prior-art search on Zenodo, Palomar and Semantic Scholar, which are blocked here. Then try the stronger question (incoming and outgoing arcs all of distinct colours)."
+}
