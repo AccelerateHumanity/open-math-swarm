@@ -3,7 +3,7 @@ isW:=function(G) local a,c,H; a:=Index(G,DerivedSubgroup(G));
  for H in MaximalSubgroupClassReps(G) do if Index(H,DerivedSubgroup(H))>a then return false;fi;od;
  for c in ConjugacyClassesSubgroups(G) do H:=Representative(c);
   if Size(H)>a and Index(H,DerivedSubgroup(H))>a then return false;fi;od; return true;end;
-for q in [[2,3],[2,4],[2,5],[2,6],[3,3],[3,4],[3,5],[3,6],[5,3],[5,4],[5,5]] do
+for q in [[2,3],[2,4],[2,5],[2,6],[3,3],[3,4],[3,5],[3,6],[5,3],[5,4]] do
  n:=q[1]^q[2]; L:=Filtered([1..NumberSmallGroups(n)],i->not IsAbelian(SmallGroup(n,i)) and isW(SmallGroup(n,i)));
  # class-3 rigidity check: gamma_3 of order p => C' = G' cap Z, C=C_G(G')
  bad:=0; c3:=0; e3:=[];
@@ -23,5 +23,5 @@ cm:=[[q,u,w],[w,u,z],[e,f,z]];;
 g:=[u,q,e,f,w,z];;
 for i in [1..6] do for j in [i+1..6] do t:=First(cm,c->Set([c[1],c[2]])=Set([g[i],g[j]])); if t=fail then Add(r,Comm(g[i],g[j])); else Add(r,Comm(t[1],t[2])*t[3]^-1);fi;od;od;
 G:=PcGroupFpGroup(F/r);
-Print("example ",Size(G)," class ",NilpotencyClassOfGroup(G)," exp ",Exponent(G)," weakly max ",isW(G)," id ",IdGroup(G),"\n");
+Print("example ",Size(G)," class ",NilpotencyClassOfGroup(G)," exp ",Exponent(G)," weakly max ",isW(G)," dl ",DerivedLength(G),"\n");
 QUIT;
