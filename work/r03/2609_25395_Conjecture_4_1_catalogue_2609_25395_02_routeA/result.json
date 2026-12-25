@@ -1,0 +1,19 @@
+{
+ "statement": "For every Coxeter system (W,S) and every set A of reflections (identified with positive roots), the Bruhat preclosure br(A) is contained in the 2-closure cl(A). (arXiv:2609.25395, Conjecture 4.1; no finiteness assumption.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False for infinite W. Take W=<a,b,c|a^2,b^2,c^2,(ac)^2>=(C2xC2)*C2, d=ac, g=dbdb, A={c, a, dbd, gcg^-1, gag^-1}, with roots (0,0,1),(1,0,0),(2,1,2),(20,12,21),(21,12,20). The product of these five in this order is t=dbdbdbd, the reflection in the root (12,7,12), and the partial products have lengths 1<2<3<10<11 (free-product normal forms), so t is in br(A). A is 2-closed: for u!=v in A and a root pu+qv, p,q>=0, put k=2(u,v) and D=gcd of the 2x2 minors; m=Dp and n=Dq are integers with m^2+n^2+kmn=D^2<k+2, so mn=0. Hence cl(A)=A, which does not contain t. The negation is accepted in Lean. The finite case, which is the paper's application, is NOT refuted. Partial result there, proved in the write-up but not in Lean: for finite simply-laced W the inclusion holds for every root with some simple coefficient 1, hence in types A, D, E6, E7 and for all roots of E8 except possibly the highest. Not searchable: Zenodo, Semantic Scholar, Palomar registry; one GitHub query was rate limited.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2609_25395_Conjecture_4_1_9ea4ee39",
+ "lean_path": "/home/user/open-math-swarm/work/r03/2609_25395_Conjecture_4_1_catalogue_2609_25395_02_routeA/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r03/2609_25395_Conjecture_4_1_catalogue_2609_25395_02_routeA/writeup.md",
+ "next_step": "Finite case: treat the highest root of E8, then the non-simply-laced finite types; formalize the coefficient-1 proposition.",
+ "references": [
+  "arXiv:2609.25395",
+  "arXiv:2512.08711",
+  "arXiv:2609.27253",
+  "M. Dyer, On the weak order of Coxeter groups, Canad. J. Math. 71 (2019) 299-336"
+ ]
+}

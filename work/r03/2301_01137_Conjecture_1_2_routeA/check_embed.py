@@ -6,8 +6,8 @@ Infeasible for the relaxation => F is not a subgraph of G*.
 Arguments: N (3 or 7), p (number of extra classes), mode."""
 import sys, itertools
 from ortools.sat.python import cp_model
-def run(N,p,mode='good',tl=1500):
-    r=2+3+(N+1)+(N+2)+(N+1)+p-1
+def run(N,p,mode='good',tl=1500,extra_part=0):
+    r=2+3+(N+1)+(N+2)+(N+1)+p-1+extra_part
     code=[c for c in itertools.product((0,1),repeat=N) if all(sum(c[i] for i in range(N) if (i+1)>>t&1)%2==0 for t in range({3:2,7:3}[N]))]
     loc=[(j,s) for j in range(r) for s in ((0,1) if j<N else (0,))]
     M=cp_model.CpModel()
@@ -102,8 +102,19 @@ def run(N,p,mode='good',tl=1500):
         for i in range(3):
             K=base+[(3,(A3,j)) for j in range(N)]+[(5,('C',i,j)) for j in range(N)]
             for j in range(r): M.AddAtMostOne(v for c in K for v in at(c,j))
-    # symmetry breaking for parts is not used, only for the two sides via the code group (none)
+    # symmetry breaking: parts >= N are interchangeable (for N=3 the first three as well), so the mutually
+    # complete core classes may be assumed to be in increasing order there
+    K=base+[(3,('U',j)) for j in range(N)]+[(5,('C',0,j)) for j in range(N)]
+    pos={}
+    for c in K:
+        pos[c]=M.NewIntVar(0,r-1,''); M.Add(pos[c]==sum(l[0]*x[c,l] for l in loc))
+        pos[c,'r']=M.NewBoolVar(''); M.Add(sum(x[c,l] for l in loc if l[0]<N)==pos[c,'r'])
+    M.AddAllDifferent([pos[c] for c in K])
+    for c,d in itertools.combinations(K,2):
+        M.Add(pos[c]<pos[d]).OnlyEnforceIf([pos[c,'r'].Not(),pos[d,'r'].Not()])
+        if N==3: M.Add(pos[c]<pos[d]).OnlyEnforceIf([pos[c,'r'],pos[d,'r']])
+    if mode!='good': M.AddHint(pos[K[0]],0)
     so=cp_model.CpSolver();so.parameters.max_time_in_seconds=tl;so.parameters.num_workers=2
     st=so.StatusName(so.Solve(M)); print('N',N,'p',p,'r',r,st,round(so.WallTime(),1),flush=True)
     return st
-if __name__=='__main__': run(int(sys.argv[1]),int(sys.argv[2]),tl=float(sys.argv[3]))
+if __name__=='__main__': run(int(sys.argv[1]),int(sys.argv[2]),tl=float(sys.argv[3]),extra_part=int(sys.argv[4]) if len(sys.argv)>4 else 0)

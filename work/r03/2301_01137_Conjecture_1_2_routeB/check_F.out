@@ -1,0 +1,20 @@
+k 7 selector False off-colourings True
+G0 (expect False) False
+G0 + uv (expect False) False
+G0 + uw (expect False) False
+G0 + vw (expect False) False
+must embed: G0+triangle uvw    (True, 5)
+must embed: +1 internal edge in a 4th part (True, 3)
+must embed: u sees two cells of part 0 (True, 3)
+must embed: u,v same cell in part 0 (True, 5)
+must embed: a typical vertex of own degree 3 (True, 4)
+k 8 selector False off-colourings True
+G0 (expect False) False
+G0 + uv (expect False) False
+G0 + uw (expect False) False
+G0 + vw (expect False) False
+must embed: G0+triangle uvw    (True, 5)
+must embed: +1 internal edge in a 4th part (True, 3)
+must embed: u sees two cells of part 0 (True, 3)
+must embed: u,v same cell in part 0 (True, 5)
+must embed: a typical vertex of own degree 3 (True, 4)

@@ -90,8 +90,12 @@ def host(k,extra=(),mod=None):
             elif p[0]==c: return False
         return S is None or len(S)>0
     return V+P,ad,common,P
-def embeds(k,extra=(),mod=None):
+def solve_site(k,site,pi,extra=(),mod=None):
+    """Can site `site` be switched on, when Z_j has colour pi[j-1]?  site=0: only the classes, no defect vertices:
+    then the solver is asked for a colouring in which NO or TWO selectors Q_i share the colour of Z_1."""
     C,CE,D,AT,DE=build(k); V,ad,common,P=host(k,extra,mod)
+    D=[x for x in D if x[0]==site]; Ds=set(D)
+    AT=[(x,q) for x,q in AT if x in Ds]; DE=[(x,y) for x,y in DE if x in Ds]
     s=Cadical153(); n=0; c={}; d={}
     for q in C:
         for j in range(k): n+=1;c[q,j]=n
@@ -99,14 +103,18 @@ def embeds(k,extra=(),mod=None):
         for i,j in itertools.combinations(range(k),2): s.add_clause([-c[q,i],-c[q,j]])
     for a,b in CE:
         for j in range(k): s.add_clause([-c[a,j],-c[b,j]])
+    for j in range(1,k+1): s.add_clause([c[('Z',j),pi[j-1]]])
+    s.add_clause([c[('Q',site),pi[0]]])
     for x in D:
         for h in V: n+=1;d[x,h]=n
         s.add_clause([d[x,h] for h in V])
         for h,g in itertools.combinations(V,2): s.add_clause([-d[x,h],-d[x,g]])
-    for h in V:   # injective
+    for h in V:
         for x,y in itertools.combinations(D,2): s.add_clause([-d[x,h],-d[y,h]])
     for x,y in DE:
-        for h in V: s.add_clause([-d[x,h]]+[d[y,g] for g in V if g!=h and ad(h,g)])
+        for h in V:
+            s.add_clause([-d[x,h]]+[d[y,g] for g in V if g!=h and ad(h,g)])
+            s.add_clause([-d[y,h]]+[d[x,g] for g in V if g!=h and ad(h,g)])
     grp={}
     for x,q in AT: grp.setdefault(q,[]).append(x)
     for q,g in grp.items():
@@ -118,18 +126,68 @@ def embeds(k,extra=(),mod=None):
             for h,h2 in itertools.combinations(P,2):
                 for j in range(k):
                     if not common([h,h2],j): s.add_clause([-d[x,h],-d[y,h2],-c[q,j]])
-    r=s.solve()
-    site=None
-    if r:
-        M=set(l for l in s.get_model() if l>0)
-        cz=[j for j in range(k) if c[('Z',1),j] in M][0]
-        site=[i for i in range(1,7) if c[('Q',i),cz] in M]
-    return r,site
+    return s.solve()
+def selector_ok(k):
+    """exactly one Q_i has the colour of Z_1 (Z_j -> j)"""
+    C,CE,D,AT,DE=build(k); s=Cadical153(); q=[('Z',j) for j in range(1,k+1)]+[('Q',i) for i in range(1,7)]
+    c={(a,j):1+k*t+j for t,a in enumerate(q) for j in range(k)}
+    for a in q: s.add_clause([c[a,j] for j in range(k)])
+    for a,b in CE:
+        if a in q and b in q:
+            for j in range(k): s.add_clause([-c[a,j],-c[b,j]])
+    for j in range(1,k+1):
+        s.add_clause([c[('Z',j),j-1]])
+        for l in range(k):
+            if l!=j-1: s.add_clause([-c[('Z',j),l]])
+    s.add_clause([-c[('Q',i),0] for i in range(1,7)])
+    return not s.solve()      # none on is impossible; two on impossible since the Q_i are pairwise joined
+def off_ok(k):
+    """every site has a proper colouring of its defect vertices when it is off (explicit colouring)"""
+    C,CE,D,AT,DE=build(k)
+    for on in range(1,7):
+        col={}
+        for q in C:
+            t=q[0]
+            if t=='Z' and len(q)==2: col[q]=q[1]
+            elif t=='Z': col[q]=q[2]
+        order=[i for i in range(1,7) if i!=on]
+        col[('Q',on)]=1
+        for i,cc in zip(order,range(2,7)): col[('Q',i)]=cc
+        for q in C:
+            t=q[0]
+            if t=='R2': col[q]=2 if q[1]==on else 1
+            if t=='R': col[q]=q[2] if q[1]==on else 1
+            if t=='S': col[q]=1 if q[1]==on else 2
+        assert all(col[a]!=col[b] for a,b in CE)
+        phi={}
+        for x in D:
+            i=x[0]
+            if i==1: phi[x]=x[2] if x[1]=='x' else (2 if x[2]==1 else 1)
+            if i==2: phi[x]=1 if x[1]=='c' else 2
+            if i==3: phi[x]={'x':2,'y':3,'a':4}[x[1]]
+            if i==4: phi[x]={'x':2,'y':2,'a':3,'c':3}[x[1]]
+            if i==5: phi[x]={'x':2,'y':3,'a':1,'b':1}[x[1]]
+            if i==6: phi[x]=x[1]+1
+        assert all(phi[x]!=phi[y] for x,y in DE if x[0]!=on)
+        assert all(phi[x]!=col[q] for x,q in AT if x[0]!=on)
+    return True
+def patterns(k):
+    for S in itertools.combinations(range(k),3):
+        pi=[None]*k
+        for a,b in zip(S,range(3)): pi[a]=b
+        r=iter(range(3,k))
+        yield [p if p is not None else next(r) for p in pi]
+def embeds(k,extra=(),mod=None,allp=False):
+    for i in (3,4,5,6,2,1):
+        for pi in (itertools.permutations(range(k)) if allp else patterns(k)):
+            if solve_site(k,i,list(pi),extra,mod): return True,i
+    return False
 if __name__=='__main__':
     k=int(sys.argv[1]) if len(sys.argv)>1 else 7
     uv=frozenset('uv');uw=frozenset('uw');vw=frozenset('vw')
     pr=lambda *a:print(*a,flush=True)
-    pr('k',k,'G0 (expect False)',embeds(k))
+    pr('k',k,'selector',selector_ok(k),'off-colourings',off_ok(k))
+    pr('G0 (expect False)',embeds(k))
     for e in (uv,uw,vw): pr('G0 +',''.join(sorted(e)),'(expect False)',embeds(k,{e}))
     pr('must embed: G0+triangle uvw   ',embeds(k,{uv,uw,vw}))
     def m1(see,adj): adj.add(frozenset(((3,0),(3,1))))
