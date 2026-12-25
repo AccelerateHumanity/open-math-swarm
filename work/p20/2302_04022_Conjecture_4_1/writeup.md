@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> Conjecture 4.1 was proved for all odd n >= 7 by Tyler B. Hughes (AI-assisted), repository mathdiscoveries/cayley-graphs-second-eigenvalue, registered as PALOMAR-2026-11-28-000083. The README of the repository was read (commit 4823cfe); its proofs were not rebuilt here. For general n its Lean theorems start from the published character formulas; the Lean file in this folder computes the characters it needs. The argument in this folder was found independently, but must not be presented as the first.
+
 # Conjecture 4.1 of arXiv:2302.04022 is true
 
 **Source.** Y. Li, B. Xia, S. Zhou, *The second largest eigenvalue of normal Cayley graphs on symmetric

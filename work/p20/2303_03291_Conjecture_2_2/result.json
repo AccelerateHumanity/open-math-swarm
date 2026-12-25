@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2303.03291, Conjecture 2.2: for p prime, start with (1^p) and cross the walls r/s of the p-th Farey sequence in increasing order by mu -> (M_s(mu))^t (M_s first, then transpose; the brief had the order reversed). Then the partition is (1^p) just left and (p) just right of each m/p, and between m/p and (m+1)/p it is given by the paper's algorithm: ((g-1)^x,y) right of the closest wall f/g, then (a^c,b^d) -> ((a-b)^{c(k+1)+dk}, l^{c+d}) with b=k(a-b)+l, appearing at denominator a+d, disappearing at denominator c+d+a-b, constant in between, ending at (1^p).",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The conjecture is true. (1) If the largest hook of (a^c,b^d) is < e, then M_e is the transpose, so the wall does nothing. (2) For e=a-b+c+d the e-rim is one full segment ending in the last row, and induction on b with Mullineux symbols gives (M_e(a^c,b^d))^t=((a-b)^{c(k+1)+dk},l^{c+d}); the case (p,1,p-g+1,0) is the first step. (3) With pr=m(a+d)+d and pr'=m(a-b+c+d)+c+d, the fractions r/(a+d) and r'/(a-b+c+d) have determinant (ac+bd)/p=1, so any wall between them has denominator >= the sum, which exceeds the largest hook, and (1) applies. When b=0, primality gives a=1, i.e. (1^p), and (m+1)/p is the next wall. Induct on m. Formalized in Lean, including uniqueness of the partition with a given Mullineux symbol. Checked by an independent good-node program for all primes p<=101. Prior art: web and GitHub searches found no proof; Zenodo, Palomar registry and Semantic Scholar were not reachable.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2303_03291_Conjecture_2_2_2e0abe68",
+ "lean_path": "work/p20/2303_03291_Conjecture_2_2/solution.lean",
+ "writeup_path": "work/p20/2303_03291_Conjecture_2_2/writeup.md",
+ "references": [
+  "arXiv:2303.03291",
+  "arXiv:1711.05006",
+  "arXiv:1809.07206"
+ ],
+ "next_step": "Independent review of the Lean statement against the paper; citation search in Semantic Scholar, MathSciNet and zenodo.org from a machine that reaches them."
+}

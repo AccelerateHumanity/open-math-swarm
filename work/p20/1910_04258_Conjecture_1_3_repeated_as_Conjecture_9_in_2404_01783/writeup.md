@@ -1,3 +1,5 @@
+> **Already announced elsewhere** (12 Nov 2026, Zenodo record 24169702); see "Prior art" below.
+
 # Real-rootedness of the positive and negative Eulerian polynomials
 
 **Source.** J. Fulman, G. B. Kim, S. Lee, T. K. Petersen, *On the joint distribution of descents and signs of
@@ -123,7 +125,9 @@ checks them in exact rational arithmetic. (The authors had already verified `n <
 
 ## Prior art and what remains uncertain
 
-Web searches by title, authors and content found no proof; arXiv:2404.01783 still calls it a conjecture. Not searched, because
+**Correction (found in a second search).** PRIORITY: an earlier proof is announced in D. Bhattacharjee, 'Parity Families of Lattice Paths and Real-Rooted Signed Eulerian Polynomials', Zenodo record 24169702, v3.0.0, 12 Nov 2026 (preprint, with a Lean certificate according to its abstract). Only search extracts were seen; Zenodo is blocked here, so its proof was not checked. The proof in this folder was found independently, but must not be presented as the first.
+
+The first round of web searches by title, authors and content had found no proof; arXiv:2404.01783 still calls it a conjecture. Not searched, because
 the hosts are blocked here: Zenodo, the Palomar registry, Semantic Scholar citations. One GitHub query (issues naming the paper) failed on
 a rate limit. An earlier or simultaneous proof elsewhere can therefore not be excluded. The mathematics is machine-checked.
 

@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> Conjecture 10.7 is the subject of 'Nilpotency bounds for somewhere-to-below shuffle commutators at every Hecke parameter', Zenodo record 24859603, Dec 2026, a companion of record 24859684; its abstract says that the vanishing holds for every parameter because the underlying identity is polynomial, so it very probably proves the conjecture. Only search extracts were seen; Zenodo is blocked here, so the proof was not checked. The argument in this folder was found independently, but must not be presented as the first.
+
 # Conjecture 10.7 of arXiv:2309.05340 (Hecke algebra version of commutator nilpotency)
 
 **Source.** D. Grinberg, *Commutator nilpotency for somewhere-to-below shuffles*, arXiv:2309.05340v2, Conjecture 10.7.

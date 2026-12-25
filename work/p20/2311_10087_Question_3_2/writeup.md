@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> Beker's Question 3.2 was answered (yes) by the GitHub user xiao-qiu-qiu, repository bernoulli-concentration-lean, release v1.0.0, commit 0267e9a of 16 Dec 2026, with a manuscript and a Lean 4 proof. The Lean statement `beker_question_3_2` was read and says the same; no sorry or axiom was found in its sources; the proof was not rebuilt here. The argument in this folder was found independently, but must not be presented as the first.
+
 # Random subsets of [n] have quadratically many consecutive sums
 
 **Source.** A. Beker, *On a problem of Erdős and Graham about consecutive sums in strictly increasing sequences*, arXiv:2311.10087v1, Question 3.2.

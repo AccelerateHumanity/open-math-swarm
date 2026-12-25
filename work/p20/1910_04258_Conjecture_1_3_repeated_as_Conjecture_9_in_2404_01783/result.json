@@ -1,1 +1,18 @@
-{"statement":"For w in S_n let des(w) = #{i<n : w(i)>w(i+1)}, and let A_n^+(t), A_n^-(t) be the sums of t^(des(w)+1) over even and odd permutations of S_n. Then A_n^+(t) has only real roots for n>=1 and A_n^-(t) has only real roots for n>=2 (Conjecture 1.3 of arXiv:1910.04258).","verdict":"claimed_proof","confidence":0.99,"complete_argument":true,"summary":"True for all n; see writeup.md. Sign changes of the generating series at explicit points: power series dominated by one term for 4j^2<=n, Lipschitz pole expansion dominated by two poles for larger j, reciprocity and a root count; n<50 by exact kernel arithmetic.","lean_status":"accepted","lean_id":"own_arXiv_1910_04258_Conjecture_1_3_c05d8785","lean_mode":"proof","lean_path":"/home/user/open-math-swarm/work/p20/1910_04258_Conjecture_1_3_repeated_as_Conjecture_9_in_2404_01783/solution.lean","writeup_path":"/home/user/open-math-swarm/work/p20/1910_04258_Conjecture_1_3_repeated_as_Conjecture_9_in_2404_01783/writeup.md","references":["arXiv:1910.04258","arXiv:2404.01783"],"next_step":"Independent reading; re-run the prior-art lookup on Zenodo, Palomar, Semantic Scholar and GitHub issues; the type B analogue (Section 5 of the source) may yield to the same method."}
+{
+ "statement": "For w in S_n let des(w) = #{i<n : w(i)>w(i+1)}, and let A_n^+(t), A_n^-(t) be the sums of t^(des(w)+1) over even and odd permutations of S_n. Then A_n^+(t) has only real roots for n>=1 and A_n^-(t) has only real roots for n>=2 (Conjecture 1.3 of arXiv:1910.04258).",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "PRIORITY: an earlier proof is announced in D. Bhattacharjee, 'Parity Families of Lattice Paths and Real-Rooted Signed Eulerian Polynomials', Zenodo record 24169702, v3.0.0, 12 Nov 2026 (preprint, with a Lean certificate according to its abstract). Only search extracts were seen; Zenodo is blocked here, so its proof was not checked. The proof in this folder was found independently, but must not be presented as the first. True for all n; see writeup.md. Sign changes of the generating series at explicit points: power series dominated by one term for 4j^2<=n, Lipschitz pole expansion dominated by two poles for larger j, reciprocity and a root count; n<50 by exact kernel arithmetic.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_1910_04258_Conjecture_1_3_c05d8785",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p20/1910_04258_Conjecture_1_3_repeated_as_Conjecture_9_in_2404_01783/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/1910_04258_Conjecture_1_3_repeated_as_Conjecture_9_in_2404_01783/writeup.md",
+ "references": [
+  "arXiv:1910.04258",
+  "arXiv:2404.01783",
+  "D. Bhattacharjee, Zenodo record 24169702, 12 Nov 2026 (search extracts only)"
+ ],
+ "next_step": "Independent reading; re-run the prior-art lookup on Zenodo, Palomar, Semantic Scholar and GitHub issues; the type B analogue (Section 5 of the source) may yield to the same method."
+}

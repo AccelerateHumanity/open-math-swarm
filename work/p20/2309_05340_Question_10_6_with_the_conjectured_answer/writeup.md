@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> Question 10.6 is answered in Z. He, 'Exact nilpotency index of somewhere-to-below shuffle commutators', Zenodo record 24859684, 5 Dec 2026, with the same formula 1+min{j-i, ceil((n-j)/2)}. Only search extracts were seen; Zenodo is blocked here, so the proof was not checked. The argument in this folder was found independently, but must not be presented as the first.
+
 # Optimal exponents for commutators of somewhere-to-below shuffles
 
 **Source.** D. Grinberg, *Commutator nilpotency for somewhere-to-below shuffles*, arXiv:2309.05340v2, Question 10.6 and the conjectured answer stated with it.

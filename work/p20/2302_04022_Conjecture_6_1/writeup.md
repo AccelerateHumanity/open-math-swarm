@@ -1,3 +1,6 @@
+> **Already settled elsewhere** (found in a second search; this replaces any statement below that no earlier solution is known).
+> The strict Conjecture 6.1 was refuted by Tyler B. Hughes (AI-assisted), repository mathdiscoveries/cayley-graphs-second-eigenvalue, registered as PALOMAR-2026-11-28-000083, with the same counterexample n=23, I={19,22,23} and the same infinite family. The README of the repository was read (commit 4823cfe); its proofs were not rebuilt here. For general n its Lean theorems start from the published character formulas; the Lean file in this folder computes the characters it needs. The argument in this folder was found independently, but must not be presented as the first.
+
 # Conjecture 6.1 of Li, Xia and Zhou is false as stated
 
 **Source.** Y. Li, B. Xia, S. Zhou, *The second largest eigenvalue of normal Cayley graphs on symmetric
