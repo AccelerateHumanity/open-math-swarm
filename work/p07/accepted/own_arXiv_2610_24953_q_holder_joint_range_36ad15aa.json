@@ -1,0 +1,34 @@
+{
+ "id": "own_arXiv_2610_24953_q_holder_joint_range_36ad15aa",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2610.24953, q:holder joint range"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_24953_q_holder_joint_range_36ad15aa (96s)\nwarning: Swarm/Cown_arXiv_2610_24953_q_holder_joint_range_36ad15aa.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_24953_q_holder_joint_range_36ad15aa:irArts\nwarning: Swarm/Cown_arXiv_2610_24953_q_holder_joint_range_36ad15aa.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun α =>\\n  And (NNReal.instPartialOrder.lt 0 α)\\n    (And (NNReal.instPartialOrder.le α 1)\\n      (∀ (f : Real → Real),\\n        (Exists fun C => HolderWith C α f) →\\n          (Exists fun P => And (Real.instLT.lt 0 P) (Function.Periodic f P)) →\\n            (Set.instMax.max (Set.range (Swarm.freq f))\\n                  (Set.range (Swarm.freq fun x => Real.instNeg.neg (f x)))).Finite →\\n              Exists fun a =>\\n                Exists fun b =>\\n                  Exists fun c =>\\n                    Exists fun d =>\\n                      ∀ (x : Real),\\n                        Eq (f x) (instHAdd.hAdd a (instHMul.hMul b (Real.sin (instHAdd.hAdd (instHMul.hMul c x) d))))))\",\"Swarm.freq : (Real → Real) → Real → Real := fun f x =>\\n  Real.instInfSet.sInf\\n    { Mem := fun r => And (Real.instLE.le 0 r) (Eq (Swarm.avg f x r) (iSup fun s => Swarm.avg f x s.val)) }\",\"Swarm.avg : (Real → Real) → Real → Real → Real := fun f x r =>\\n  ite (Eq r 0) (f x)\\n    (instHMul.hMul (instHDiv.hDiv 1 (instHMul.hMul 2 r))\\n      (intervalIntegral (fun t => f t) (instHSub.hSub x r) (instHAdd.hAdd x r) Real.measureSpace.volume))\",\"Swarm.avg._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun α =>\n  And (NNReal.instPartialOrder.lt 0 α)\n    (And (NNReal.instPartialOrder.le α 1)\n      (∀ (f : Real → Real),\n        (Exists fun C => HolderWith C α f) →\n          (Exists fun P => And (Real.instLT.lt 0 P) (Function.Periodic f P)) →\n            (Set.instMax.max (Set.range (Swarm.freq f))\n                  (Set.range (Swarm.freq fun x => Real.instNeg.neg (f x)))).Finite →\n              Exists fun a =>\n                Exists fun b =>\n                  Exists fun c =>\n                    Exists fun d =>\n                      ∀ (x : Real),\n                        Eq (f x) (instHAdd.hAdd a (instHMul.hMul b (Real.sin (instHAdd.hAdd (instHMul.hMul c x) d))))))",
+   "Swarm.freq : (Real → Real) → Real → Real := fun f x =>\n  Real.instInfSet.sInf\n    { Mem := fun r => And (Real.instLE.le 0 r) (Eq (Swarm.avg f x r) (iSup fun s => Swarm.avg f x s.val)) }",
+   "Swarm.avg : (Real → Real) → Real → Real → Real := fun f x r =>\n  ite (Eq r 0) (f x)\n    (instHMul.hMul (instHDiv.hDiv 1 (instHMul.hMul 2 r))\n      (intervalIntegral (fun t => f t) (instHSub.hSub x r) (instHAdd.hAdd x r) Real.measureSpace.volume))",
+   "Swarm.avg._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

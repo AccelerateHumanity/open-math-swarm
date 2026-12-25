@@ -8,7 +8,7 @@
 
 where v_∞^{(n)} is the limit of the even or of the odd iterates according to the parity of n?
 
-**Verdict: yes** (claimed proof; not peer reviewed, not formalized). The second part of Question 9.3 (basin of attraction of the two-cycle, for general u_0) is *not* treated.
+**Verdict: yes** (claimed proof; not peer reviewed; only Steps 1–3 are formalized, see Section 6). The second part of Question 9.3 (basin of attraction of the two-cycle, for general u_0) is *not* treated.
 
 **Theorem.** There is a universal number μ₂ ∈ [0,1), the second eigenvalue of the operator T below, such that for every κ ∈ (μ₂,1) and every start as above there is C with
 ‖v_n − v_∞^{(n)}‖_{L³} ≤ C κ^{n/2} and Q(u_n) − S^T_{3/2,curl} ≤ C κⁿ for all n ≥ 0.
@@ -123,6 +123,18 @@ Both parities together: ‖v_n − v_∞^{(n)}‖_{L³} ≤ C κ^{n/2}.
 * The proof relies on Theorem 1.1(c) and the other cited statements of a recent preprint, which were read but not independently refereed. No independent expert has checked this write-up.
 * Not covered: the basin of attraction for general u_0 (second part of Question 9.3), a proved numerical value of μ₂, and a proof that the rate is optimal.
 * Prior art: the project's lookup (trackers, GitHub, local copy of recent arXiv papers) and web searches found no earlier answer. Zenodo, the Palomar registry and Semantic Scholar could not be opened. The comparison-function argument of Step 3 is a standard type of argument for uniqueness and nondegeneracy of radial solutions; only its use here is claimed as new, as far as we could search.
-* `draft.lean` states the result in Lean; its proof is `sorry`. Nothing here has been verified by Lean.
+* `draft.lean` states the result in Lean; its proof is `sorry`. The full answer has not been verified by Lean; see Section 6 for the part that has.
+
+## 6. What Lean has checked
+
+`nondegenerate_partial.lean` compiles without `sorry` and uses only the axioms propext, Classical.choice and Quot.sound. It does not answer Question 9.3 and was not submitted as a solution. Its main theorem, `nondegenerate_of_minimizer`, is Steps 1–3 in the variable r (σ(r) = r(1+2r)^{-3/2}, so sinh t dt = σ dr and dt/sinh² t = dr/r²):
+
+> Let ψ > 0 be continuous on (0,∞), O(1/(1+r)), with ψ' = −J_ψ²/r², and let ψ minimize ∫r|χ'|^{3/2}dr / (∫|χ|³σ)^{1/2} among nonnegative differentiable χ = O(1/(1+r)) of finite energy. If x is continuous, O(1/(1+r)), x' = −(2J_ψ/r²)∫_0^r 2ψxσ and ∫ψ²xσ = 0, then x = 0 on (0,∞).
+
+The class O(1/(1+r)) loses nothing: ψ_* ≍ e^{-2t}, and an eigenfunction in X is bounded, so j is bounded and x' = O(r^{-2}). These two remarks and the passage from t to r are not in the Lean file.
+
+The Lean proof differs from the text in two places. Step 2 evaluates ⟨Tζ,ζ⟩ − ⟨ζ,ζ⟩ exactly as d²∫_a^b 4J/r² + c²∫_b^∞ 4J/r², with d = (α−β)j(a), c = αj(a) + β(j(b)−j(a)) and j(r) = ∫_0^r ψησ; hence no equality case of a quadratic form is needed. Step 3 uses that ηF[W_c] − W_cF[η] is monotone with limit 0 at both ends, so no improper integral is needed.
+
+Not formalized: Theorem 1.1 of the paper (symmetrization, existence and uniqueness of the profile on H², and convergence without rate), the L³ gauge theory and the curl reduction, the compactness of T, and Step 4.
 
 **Reference.** J. Mederski, *Critical curl extremals and the hyperbolic plane*, arXiv:2610.41804v1. (It cites Dutta–Sandeep and Kawano–Yanagida–Yotsutani for existence, symmetry and uniqueness of ψ_*; those papers were not opened.)

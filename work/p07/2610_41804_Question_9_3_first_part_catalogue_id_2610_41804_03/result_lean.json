@@ -1,0 +1,16 @@
+{
+ "statement": "Question 9.3, first part, of arXiv:2610.41804: for u_0=A(psi) with psi in D^{1,3/2}(H^2) nonzero, of one sign and radial about a point of H^2, u_{n+1}=I(u_n), v_n=u_n/||u_n||_{L^3}, are there C>0 and lambda<1 with ||v_n - v_infty^{(n)}||_{L^3} <= C lambda^n and Q(u_n) - S^T_{3/2,curl} <= C lambda^n (v_infty^{(n)} = limit of the even or odd iterates by parity of n)?",
+ "verdict": "partial",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "The conjecture is NOT proved in Lean; nothing was submitted to the checker, so there is no PASS and no lean_id. 'partial' refers to the formalization: the written proof (answer: yes, given Theorem 1.1(c) of the paper) was re-read and no gap was found; it still relies on the paper's Theorem 1.1. Formalized without sorry, standard axioms only, in nondegenerate_partial.lean (about 1200 lines, compiled with --probe): the new key ingredient, Steps 1-3 of the write-up. In the variable r=(e^{2t}-1)/2 with sigma=r(1+2r)^{-3/2} and J=int_0^r psi^2 sigma: if psi>0, psi=O(1/(1+r)), psi'=-J^2/r^2, and psi minimizes int r|chi'|^{3/2}/(int|chi|^3 sigma)^{1/2} among nonnegative differentiable decaying radial chi of finite energy, then every x=O(1/(1+r)) with x'=-(2J/r^2) int_0^r 2 psi x sigma and int psi^2 x sigma=0 vanishes, i.e. the linearized double step T has no eigenvalue 1 orthogonal to psi. Lean covers: minimality => E(f) m(psi)<=m(f)^2; its second-order expansion <Th,h><=<h,h>; at most one zero of x, via an exact evaluation of the quadratic form on a two-piece test function; and the comparison function r psi'+c psi, via a monotone Wronskian-type quantity with limit 0 at both ends. Missing in Lean: Theorem 1.1 (symmetrization, existence and uniqueness of the profile on H^2, convergence without rate), L^3 gauge theory for weak curl and the reduction to H^2, compactness of T, and Step 4 (gap to rate). Assuming Theorem 1.1 as a hypothesis was rejected, since that would change the statement. draft.lean contains the full curl-level statement; it was compared with the paper and compiles, with sorry as its proof.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_3_first_part_catalogue_id_2610_41804_03/draft.lean",
+ "next_step": "In Lean, next: compactness of T on L^3(sigma dr) and Step 4 for the scalar iteration R, given convergence without rate. The full statement also needs Theorem 1.1 of the paper, above all symmetrization on H^2 and uniqueness of the profile. Independently: an outside expert should read the write-up.",
+ "references": [
+  "J. Mederski, Critical curl extremals and the hyperbolic plane, arXiv:2610.41804v1 (read here: statements in Section 1, Sections 2 and 6, proof of Theorem 1.1(c), Question 9.3)",
+  "Partial formalization: /home/user/open-math-swarm/work/p07/2610_41804_Question_9_3_first_part_catalogue_id_2610_41804_03/nondegenerate_partial.lean"
+ ],
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_41804_Question_9_3_first_part_catalogue_id_2610_41804_03/writeup.md"
+}

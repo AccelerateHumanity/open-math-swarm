@@ -65,13 +65,15 @@ def host(F,f,H,h,x):
             if (typ(s),typ(t)) in H and adj(s,t): G[i,j]=1
     return V,idx,G
 C3={(0,1),(1,2),(2,0)}
+import os
 pats={'P3':([(0,1),(1,2)],3),'outstar2':([(0,1),(0,2)],3),'C3':([(0,1),(1,2),(2,0)],3),'TT3':([(0,1),(1,2),(0,2)],3),
 'P4':([(0,1),(1,2),(2,3)],4),'antiP4':([(0,1),(2,1),(2,3)],4),'altC4':([(0,1),(2,1),(2,3),(0,3)],4),
 'C4':([(0,1),(1,2),(2,3),(3,0)],4),'star12':([(0,1),(0,2),(3,0)],4),'paw':([(0,1),(1,2),(2,0),(2,3)],4),'outstar3':([(0,1),(0,2),(0,3)],4)}
+ONLY=os.environ.get('ONLY')
 for nm,(F,f) in pats.items():
+    if ONLY and nm!=ONLY: continue
     H,h=minimalH(F,f); 
     if any(datum(F,f,H,h,g) is None for g in range(h)): H,h=C3,3
-    if f==4 and P*b*h>900 : pass
     V,idx,G=host(F,f,H,h,[1]*h)
     assert not (G&G.T).any()
     t=rooted_inj(F,f,G)

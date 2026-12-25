@@ -52,7 +52,7 @@ lemma Good.even (h : Good f) (x : ℝ) : G f (-x) = G f x := by
   have : ∀ x, HasDerivAt (fun x => G f (-x) - G f x) 0 x := by
     intro x
     have h1 := (h.hG (-x)).scomp x (hasDerivAt_neg x)
-    have h2 : HasDerivAt (fun x => G f (-x) - G f x) (-1 • f (-x) - f x) x := h1.sub (h.hG x)
+    have h2 : HasDerivAt (fun x => G f (-x) - G f x) ((-1:ℝ) • f (-x) - f x) x := h1.sub (h.hG x)
     rw [h.odd] at h2; simpa using h2
   have h3 := is_const_of_deriv_eq_zero (fun x => (this x).differentiableAt)
     (fun x => (this x).deriv) x 0

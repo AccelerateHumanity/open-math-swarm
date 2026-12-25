@@ -52,7 +52,7 @@ lemma Good.even (h : Good f) (x : ℝ) : G f (-x) = G f x := by
   have : ∀ x, HasDerivAt (fun x => G f (-x) - G f x) 0 x := by
     intro x
     have h1 := (h.hG (-x)).scomp x (hasDerivAt_neg x)
-    have h2 : HasDerivAt (fun x => G f (-x) - G f x) (-1 • f (-x) - f x) x := h1.sub (h.hG x)
+    have h2 : HasDerivAt (fun x => G f (-x) - G f x) ((-1:ℝ) • f (-x) - f x) x := h1.sub (h.hG x)
     rw [h.odd] at h2; simpa using h2
   have h3 := is_const_of_deriv_eq_zero (fun x => (this x).differentiableAt)
     (fun x => (this x).deriv) x 0
@@ -475,7 +475,9 @@ lemma Good.soc (h : Good f) {y r σ a b : ℝ} (hσ : σ ≠ 0) (hr : 0 < r)
     (e := fun s => σ * ((f (y + s) + f (y - s)) - avg f y r * (2 * 1))) hab ha hb
     (fun s => ((h.hS y s).sub (((hasDerivAt_id s).const_mul 2).const_mul _)).const_mul σ)
     (fun s hs t ht hst => by have := hm hs ht hst; linarith)
-    (by simp only; rw [hf]; ring)
+    (by
+      show σ * ((f (y + r) + f (y - r)) - avg f y r * (2 * 1)) = 0
+      rw [hf]; ring)
   have ht : 0 < t := by linarith
   have e1 : G f (y + t) - G f (y - t) = avg f y t * (2 * t) := by
     rw [h.S y ht.ne']; field_simp
@@ -702,7 +704,7 @@ lemma avg_bdd {B : ℝ} (hB : ∀ x, |f x| ≤ B) (x r : ℝ) (hr : 0 ≤ r) : a
   · have hr' : 0 < r := lt_of_le_of_ne hr (Ne.symm h0)
     have := norm_integral_le_of_norm_le_const (a := x - r) (b := x + r) (f := f) (C := B)
       (fun t _ => by rw [Real.norm_eq_abs]; exact hB t)
-    rw [Real.norm_eq_abs, show x + r - (x - r) = 2 * r by ring, abs_of_pos (by linarith)] at this
+    rw [Real.norm_eq_abs, show x + r - (x - r) = 2 * r by ring, abs_of_pos (show 0 < 2 * r by linarith)] at this
     have h2 := (abs_le.1 this).2
     rw [one_div, inv_mul_le_iff₀ (by linarith)]; linarith
 
@@ -992,7 +994,7 @@ lemma ex_holder (α : ℝ≥0) (h0 : 0 < α) (h1 : α ≤ 1) : ∃ C : ℝ≥0, 
   refine ⟨72, ?_⟩
   intro x y
   rw [edist_dist, edist_dist, ← ENNReal.ofReal_coe_nnreal,
-    ENNReal.ofReal_rpow_of_nonneg dist_nonneg α.2, ← ENNReal.ofReal_mul (by positivity)]
+    ENNReal.ofReal_rpow_of_nonneg dist_nonneg α.coe_nonneg, ← ENNReal.ofReal_mul (by positivity)]
   apply ENNReal.ofReal_le_ofReal
   have hl : dist (ex x) (ex y) ≤ 9 * dist x y := by
     rw [Real.dist_eq, Real.dist_eq]

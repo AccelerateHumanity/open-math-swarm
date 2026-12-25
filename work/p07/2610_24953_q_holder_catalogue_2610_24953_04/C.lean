@@ -27,7 +27,7 @@ lemma avg_bdd {B : ℝ} (hB : ∀ x, |f x| ≤ B) (x r : ℝ) (hr : 0 ≤ r) : a
   · have hr' : 0 < r := lt_of_le_of_ne hr (Ne.symm h0)
     have := norm_integral_le_of_norm_le_const (a := x - r) (b := x + r) (f := f) (C := B)
       (fun t _ => by rw [Real.norm_eq_abs]; exact hB t)
-    rw [Real.norm_eq_abs, show x + r - (x - r) = 2 * r by ring, abs_of_pos (by linarith)] at this
+    rw [Real.norm_eq_abs, show x + r - (x - r) = 2 * r by ring, abs_of_pos (show 0 < 2 * r by linarith)] at this
     have h2 := (abs_le.1 this).2
     rw [one_div, inv_mul_le_iff₀ (by linarith)]; linarith
 
@@ -317,7 +317,7 @@ lemma ex_holder (α : ℝ≥0) (h0 : 0 < α) (h1 : α ≤ 1) : ∃ C : ℝ≥0, 
   refine ⟨72, ?_⟩
   intro x y
   rw [edist_dist, edist_dist, ← ENNReal.ofReal_coe_nnreal,
-    ENNReal.ofReal_rpow_of_nonneg dist_nonneg α.2, ← ENNReal.ofReal_mul (by positivity)]
+    ENNReal.ofReal_rpow_of_nonneg dist_nonneg α.coe_nonneg, ← ENNReal.ofReal_mul (by positivity)]
   apply ENNReal.ofReal_le_ofReal
   have hl : dist (ex x) (ex y) ≤ 9 * dist x y := by
     rw [Real.dist_eq, Real.dist_eq]

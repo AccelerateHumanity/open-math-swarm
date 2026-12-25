@@ -202,7 +202,9 @@ lemma Good.soc (h : Good f) {y r σ a b : ℝ} (hσ : σ ≠ 0) (hr : 0 < r)
     (e := fun s => σ * ((f (y + s) + f (y - s)) - avg f y r * (2 * 1))) hab ha hb
     (fun s => ((h.hS y s).sub (((hasDerivAt_id s).const_mul 2).const_mul _)).const_mul σ)
     (fun s hs t ht hst => by have := hm hs ht hst; linarith)
-    (by simp only; rw [hf]; ring)
+    (by
+      show σ * ((f (y + r) + f (y - r)) - avg f y r * (2 * 1)) = 0
+      rw [hf]; ring)
   have ht : 0 < t := by linarith
   have e1 : G f (y + t) - G f (y - t) = avg f y t * (2 * t) := by
     rw [h.S y ht.ne']; field_simp
