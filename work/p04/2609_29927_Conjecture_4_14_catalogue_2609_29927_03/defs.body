@@ -1,0 +1,8 @@
+
+/-- A flat of a matroid is cyclic if it is a union of circuits. -/
+def IsCyclicFlat {α : Type*} (M : Matroid α) (F : Set α) : Prop :=
+  M.IsFlat F ∧ ∀ e ∈ F, ∃ C ⊆ F, M.IsCircuit C ∧ e ∈ C
+
+/-- A matroid is nested if its cyclic flats form a chain under inclusion. -/
+def IsNested {α : Type*} (M : Matroid α) : Prop :=
+  ∀ F G : Set α, IsCyclicFlat M F → IsCyclicFlat M G → F ⊆ G ∨ G ⊆ F

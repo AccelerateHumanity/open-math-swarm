@@ -1,0 +1,17 @@
+{
+ "statement": "Let (W,S) be an arbitrary finite Coxeter system, Phi_w = Phi+ ∩ w(Phi-). For u, w in W the palindromic Bruhat preclosure pbr(Phi_u ∪ Phi_w) is 2-closed (Lim, arXiv:2609.25395v1, Conjecture 4.3). Here pbr(A) is the set of positive roots b with s_b = t_1...t_m, t_r reflections of roots in A, t_r = t_{m+1-r}, and strictly increasing prefix lengths.",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Proved, with pbr(C)=cl(C)=Phi_{u∨w} for C=Phi_u ∪ Phi_w. The proof goes through the classification and is not type-uniform; H3, H4 and F4 are settled by computer. Reduction to irreducible W is immediate.\nKey lemma (crystallographic types): if a in C, b' in pbr(C), (a,b')<0 and Phi_{s_a} ∩ Phi_{s_b'} is empty, then s_a(b') is in pbr(C).\nA, D, E: Lim's Theorem 1.5, reproved.\nI2(m): if C contains both simple roots, every reflection is a reduced palindromic alternating word; otherwise a 2-coclosed C is an initial segment of the angular order, hence closed.\nB_n, any 2-coclosed C (roots e_a, e_b±e_a for a<b): write a→b if e_b-e_a is in C, and ⇝ for the reflexive transitive closure. Let S consist of: e_b-e_a with a⇝b, a≠b; e_b with c⇝b for some e_c in C; e_a+e_b with either c⇝a, d⇝b, e_c+e_d in C, or c⇝a, c⇝b, e_c in C. The key lemma gives S ⊆ pbr(C). S is 2-closed because coclosedness gives (e_c+e_d in C ⇒ e_c or e_d in C) and (e_d in C, c<d ⇒ e_d-e_c or e_d+e_c in C). Exact check on all coclosed C in B2 and B3 and 314 random ones in B4.\nH3, F4, H4: let J(w) be the set of a in Phi_w for which {h ≤_R w : a not in Phi_h} has a greatest element. For w=u∨v one has J(w) ⊆ Phi_u ∪ Phi_v (Gao-Peng-Xu, Remark 3.4). An exact computation over Z[phi] shows Phi_w ⊆ pbr(J(w)) for every w (432000 pairs (w,b) in H4, no failure), and each palindrome found is re-verified from the definition.\nLean: only the statement compiles (proof is sorry). Prior art: nothing found, but Zenodo, Semantic Scholar and the Palomar registry could not be searched and one GitHub query was refused by a rate limit.",
+ "writeup_path": "/home/user/open-math-swarm/work/p04/2609_25395_Conjecture_4_3_catalogue_2609_25395_04/writeup.md",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/p04/2609_25395_Conjecture_4_3_catalogue_2609_25395_04/draft.lean",
+ "references": [
+  "arXiv:2609.25395v1 (M. Y. Lim)",
+  "arXiv:2609.27253v2 (Y. Gao, Y. Peng, H. Xu)",
+  "M. Dyer, On the weak order of Coxeter groups, Canad. J. Math. 71 (2019), cited through the two papers above",
+  "arXiv:2512.08711 (A. Dermenjian), cited through the two papers above"
+ ],
+ "next_step": "Look for a type-uniform proof of Phi_w ⊆ pbr(J(w)) for all w: that would remove the classification, which Mathlib appears to lack, and make a Lean proof realistic. Meanwhile the type B core could be formalized separately. Repeat the GitHub query for 'palindromic Bruhat preclosure' that was rate limited."
+}

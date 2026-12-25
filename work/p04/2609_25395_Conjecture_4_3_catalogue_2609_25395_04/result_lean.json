@@ -1,0 +1,16 @@
+{
+ "statement": "Let (W,S) be a finite Coxeter system, Phi_w = Phi+ ∩ w(Phi-). For all u, w in W the palindromic Bruhat preclosure pbr(Phi_u ∪ Phi_w) is 2-closed (Lim, arXiv:2609.25395v1, Conjecture 4.3).",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "No Lean proof of the conjecture was obtained: draft.lean compiles but theorem solution is sorry, and nothing was submitted for a PASS. The written proof (which uses the classification and a computer check of H3, F4, H4) was re-read; no gap was found, and its programs were re-run with 0 failures. The verdict and complete_argument refer to this written, computer-assisted proof only, not to Lean. The Lean statement was compared with the paper's definitions, and basic facts (A ⊆ pbr(A), monotonicity, simple roots positive, alpha_i in Phi_{s_i}) are proved. Obstacles: Mathlib has no geometric representation of Coxeter groups with the positivity theorem, no classification of finite Coxeter graphs, no weak-order joins, and the H4 step needs about 270000 palindromes checked without native_decide. An attempt at a type-free proof gives four reductions (common left factor, smaller joins, right descents, planes), written with proofs in Section 7 of the write-up; they leave 1 element w in B3, 5 in H3, 3 in D4, 8 in B4, 51 in F4, none in A5. In A3, B3, H3, A4, B4, D4, F4 (floating point) palindromes with all crossed roots in Phi_w always exist, for C the union over canonical joinands; H4 was not tested for this.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "work/p04/2609_25395_Conjecture_4_3_catalogue_2609_25395_04/draft.lean",
+ "writeup_path": "work/p04/2609_25395_Conjecture_4_3_catalogue_2609_25395_04/writeup.md",
+ "next_step": "Prove that strong palindromes (all crossed roots in Phi_w) exist in the residual cases without types; then only the geometric representation and weak-order joins must be formalized. Otherwise formalize the positivity theorem first, then the simply-laced case, then graph exclusion, B_n and kernel computations for H3, F4, H4.",
+ "references": [
+  "arXiv:2609.25395v1 (statement, introduction and Definitions 3.1-3.2 read)",
+  "arXiv:2609.27253v2 (cited through the write-up, not re-read)"
+ ]
+}

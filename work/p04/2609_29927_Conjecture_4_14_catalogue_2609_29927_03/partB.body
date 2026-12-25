@@ -1,0 +1,440 @@
+
+section Straightening
+
+variable {d : ℕ}
+
+lemma isComp_append {α : Type*} [DecidableEq α] {S : Finset α} {L M : List (Finset α)} :
+    IsComp S (L ++ M) ↔ IsComp (un L) L ∧ IsComp (un M) M ∧ Disjoint (un L) (un M) ∧
+      un L ∪ un M = S := by
+  unfold IsComp
+  rw [List.pairwise_append, un_append]
+  have h : (∀ a ∈ L, ∀ b ∈ M, Disjoint a b) ↔ Disjoint (un L) (un M) := by
+    rw [disjoint_comm, disjoint_un]
+    refine forall₂_congr fun a _ => ?_
+    rw [disjoint_comm, disjoint_un]
+  rw [h]
+  constructor
+  · rintro ⟨h1, ⟨h2, h3, h4⟩, h5⟩
+    exact ⟨⟨fun B hB => h1 B (by simp [hB]), h2, rfl⟩, ⟨fun B hB => h1 B (by simp [hB]), h3, rfl⟩,
+      h4, h5⟩
+  · rintro ⟨⟨h1, h2, -⟩, ⟨h3, h4, -⟩, h5, h6⟩
+    refine ⟨fun B hB => ?_, ⟨h2, h4, h5⟩, h6⟩
+    rcases List.mem_append.1 hB with h | h
+    · exact h1 B h
+    · exact h3 B h
+
+/-- Position of the largest element. -/
+def mxv (B : Finset (Fin d)) : ℕ := B.sup fun x => x.val
+/-- Reversed position of the smallest element. -/
+def mnv (B : Finset (Fin d)) : ℕ := B.sup fun x => d - 1 - x.val
+/-- Spread of a block, up to a constant. -/
+def sp (B : Finset (Fin d)) : ℕ := mxv B + mnv B
+/-- Sum of the spreads of the blocks. -/
+def spl (L : List (Finset (Fin d))) : ℕ := (L.map sp).sum
+/-- Sum of the largest elements weighted by position. -/
+def psi : ℕ → List (Finset (Fin d)) → ℕ
+  | _, [] => 0
+  | n, B :: L => n * mxv B + psi (n + 1) L
+
+lemma psi_append (n : ℕ) (L M : List (Finset (Fin d))) :
+    psi n (L ++ M) = psi n L + psi (n + L.length) M := by
+  induction L generalizing n with
+  | nil => simp [psi]
+  | cons B L ih => 
+    have h : n + 1 + L.length = n + (L.length + 1) := by omega
+    simp only [List.cons_append, psi, ih, List.length_cons, h, add_assoc]
+
+lemma le_mxv {B : Finset (Fin d)} {x : Fin d} (h : x ∈ B) : x.val ≤ mxv B :=
+  le_sup (f := fun x : Fin d => x.val) h
+lemma le_mnv {B : Finset (Fin d)} {x : Fin d} (h : x ∈ B) : d - 1 - x.val ≤ mnv B :=
+  le_sup (f := fun x : Fin d => d - 1 - x.val) h
+lemma exists_mxv {B : Finset (Fin d)} (h : B.Nonempty) : ∃ x ∈ B, mxv B = x.val :=
+  exists_mem_eq_sup B h _
+lemma exists_mnv {B : Finset (Fin d)} (h : B.Nonempty) : ∃ x ∈ B, mnv B = d - 1 - x.val :=
+  exists_mem_eq_sup B h _
+
+/-- Splitting `X ∪ Y` (all of `X` above all of `Y`) in another way that separates `min X` from
+`max Y` increases the total spread, unless it is the same splitting. -/
+lemma two_blocks {X Y A C : Finset (Fin d)} (hX : X.Nonempty) (hY : Y.Nonempty)
+    (hXY : ∀ x ∈ X, ∀ y ∈ Y, y < x) (hu : A ∪ C = X ∪ Y)
+    {i j : Fin d} (hi : i ∈ X) (hi' : ∀ x ∈ X, i ≤ x) (hj : j ∈ Y) (hj' : ∀ y ∈ Y, y ≤ j)
+    (hiA : i ∈ A) (hjA : j ∈ C) :
+    sp X + sp Y < sp A + sp C ∨ (A = X ∧ C = Y) := by
+  classical
+  by_cases hc : ∃ a ∈ A, ∃ c ∈ C, a ≤ c
+  · left
+    obtain ⟨a, ha, c, hc, hac⟩ := hc
+    obtain ⟨M, hM, hM'⟩ := exists_mxv hX
+    obtain ⟨m, hm, hm'⟩ := exists_mnv hY
+    obtain ⟨n, hn, hn'⟩ := exists_mnv hX
+    obtain ⟨k, hk, hk'⟩ := exists_mxv hY
+    have h1 := hXY n hn k hk
+    have hMM : M ∈ A ∪ C := by rw [hu]; simp [hM]
+    have hmm : m ∈ A ∪ C := by rw [hu]; simp [hm]
+    have a1 := le_mxv ha
+    have a2 := le_mnv ha
+    have c1 := le_mxv hc
+    have c2 := le_mnv hc
+    have a3 := le_mxv hiA
+    have c3 := le_mnv hjA
+    have hij : j.val < i.val := hXY i hi j hj
+    have l4 := i.isLt
+    have hacv : a.val ≤ c.val := hac
+    have h1v : k.val < n.val := h1
+    have l1 := a.isLt
+    have l2 := c.isLt
+    have l3 := n.isLt
+    unfold sp
+    rcases mem_union.1 hMM with h2 | h2 <;> rcases mem_union.1 hmm with h3 | h3 <;>
+      have e1 := le_mxv h2 <;> have e2 := le_mnv h3 <;> omega
+  · right
+    push Not at hc
+    have hAX : ∀ x ∈ X, x ∈ A := by
+      intro x hx
+      by_contra hxA
+      have : x ∈ A ∪ C := by rw [hu]; simp [hx]
+      have h1 := hc i hiA x ((mem_union.1 this).resolve_left hxA)
+      exact absurd (hi' x hx) (not_le.2 h1)
+    have hCY : ∀ y ∈ Y, y ∈ C := by
+      intro y hy
+      by_contra hyC
+      have : y ∈ A ∪ C := by rw [hu]; simp [hy]
+      have h1 := hc y ((mem_union.1 this).resolve_right hyC) j hjA
+      exact absurd (hj' y hy) (not_le.2 h1)
+    constructor
+    · refine Subset.antisymm (fun a ha => ?_) hAX
+      have : a ∈ X ∪ Y := by rw [← hu]; simp [ha]
+      refine (mem_union.1 this).resolve_right fun h => ?_
+      exact lt_irrefl _ (hc a ha a (hCY a h))
+    · refine Subset.antisymm (fun a ha => ?_) hCY
+      have : a ∈ X ∪ Y := by rw [← hu]; simp [ha]
+      refine (mem_union.1 this).resolve_left fun h => ?_
+      exact lt_irrefl _ (hc a (hAX a h) a ha)
+
+/-- The max-min condition for a list of blocks written with the heaviest block first. -/
+def MM (L : List (Finset (Fin d))) : Prop :=
+  L.IsChain fun X Y => ∃ x ∈ X, ∃ y ∈ Y, x < y
+
+/-- The key that increases in the straightening. -/
+def key (L : List (Finset (Fin d))) : ℕ ×ₗ ℕ ×ₗ ℕ := toLex (L.length, toLex (spl L, psi 0 L))
+
+lemma key_lt {L M : List (Finset (Fin d))} : key L < key M ↔ L.length < M.length ∨
+    L.length = M.length ∧ (spl L < spl M ∨ spl L = spl M ∧ psi 0 L < psi 0 M) := by
+  simp [key, Prod.Lex.toLex_lt_toLex]
+
+variable {ι : Type*} [Fintype ι] {R : ι → Finset (Fin d) → ℕ}
+
+/-- Coefficient of the relation. -/
+def cf (i j : Fin d) (τ : List (Finset (Fin d))) : ℚ :=
+  (if i ∈ τ.headD ∅ then (-1) ^ τ.length else 0) - (if j ∈ τ.headD ∅ then (-1) ^ τ.length else 0)
+
+lemma relation (hR : ∀ t, IsRk (R t)) (a : ι → ℚ) (P Q : List (Finset (Fin d)))
+    (S : Finset (Fin d)) (hS : 2 ≤ S.card) {i j : Fin d} (hi : i ∈ S) (hj : j ∈ S) :
+    ∑ τ ∈ comps S, cf i j τ * ∑ t, a t * G (R t) ∅ (P ++ (τ ++ Q)) = 0 := by
+  simp_rw [mul_sum]
+  rw [sum_comm]
+  refine sum_eq_zero fun t _ => ?_
+  have h1 : ∀ τ ∈ comps S, cf i j τ * (a t * G (R t) ∅ (P ++ (τ ++ Q))) =
+      (a t * G (R t) ∅ P * G (R t) (un P ∪ S) Q) *
+      ((if i ∈ τ.headD ∅ then (-1) ^ τ.length * G (R t) (un P) τ else 0) -
+        (if j ∈ τ.headD ∅ then (-1) ^ τ.length * G (R t) (un P) τ else 0)) := by
+    intro τ hτ
+    rw [G_append, G_append, empty_union, (mem_comps.1 hτ).2.2, cf]
+    split_ifs <;> ring
+  rw [sum_congr rfl h1, ← mul_sum, sum_sub_distrib]
+  have h2 := (hR t).altAt_eq (un P) S hS hi
+  have h3 := (hR t).altAt_eq (un P) S hS hj
+  rw [altAt] at h2 h3
+  rw [h2, h3, sub_self, mul_zero]
+
+theorem straighten (hR : ∀ t, IsRk (R t)) (a : ι → ℚ) (S : Finset (Fin d))
+    (h : ∀ L ∈ comps S, MM L → ∑ t, a t * G (R t) ∅ L = 0) :
+    ∀ L ∈ comps S, ∑ t, a t * G (R t) ∅ L = 0 := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨L0, hL0, hL0'⟩ := hcon
+  obtain ⟨L, hL, hmax⟩ := exists_max_image
+    ((comps S).filter fun L => ∑ t, a t * G (R t) ∅ L ≠ 0) key ⟨L0, mem_filter.2 ⟨hL0, hL0'⟩⟩
+  obtain ⟨hLS, hLne⟩ := mem_filter.1 hL
+  have hnot : ¬ MM L := fun hm => hLne (h L hLS hm)
+  rw [MM, List.isChain_iff_forall_rel_of_append_cons_cons] at hnot
+  push Not at hnot
+  obtain ⟨X, Y, P, Q, rfl, hXY⟩ := hnot
+  have hL1 : P ++ X :: Y :: Q = P ++ ([X, Y] ++ Q) := rfl
+  rw [hL1] at hLS hLne hmax
+  have hc := mem_comps.1 hLS
+  obtain ⟨hcP, hcR, hd1, hu1⟩ := isComp_append.1 hc
+  obtain ⟨hcXY, hcQ, hd2, hu2⟩ := isComp_append.1 hcR
+  have hX : X.Nonempty := hcXY.1 X (by simp)
+  have hY : Y.Nonempty := hcXY.1 Y (by simp)
+  have hdis : Disjoint X Y := by simpa using hcXY.2.1
+  have hlt : ∀ x ∈ X, ∀ y ∈ Y, y < x := fun x hx y hy =>
+    lt_of_le_of_ne (hXY x hx y hy) fun hh => disjoint_left.1 hdis hx (hh ▸ hy)
+  have hunXY : un [X, Y] = X ∪ Y := by simp
+  have hi := min'_mem X hX
+  have hi' : ∀ x ∈ X, X.min' hX ≤ x := fun x hx => min'_le X x hx
+  have hj := max'_mem Y hY
+  have hj' : ∀ y ∈ Y, y ≤ Y.max' hY := fun y hy => le_max' Y y hy
+  set i := X.min' hX
+  set j := Y.max' hY
+  have hij := hlt i hi j hj
+  have hcard : 2 ≤ (X ∪ Y).card := by
+    rw [card_union_of_disjoint hdis]
+    have := card_pos.2 hX; have := card_pos.2 hY; omega
+  have hrel := relation hR a P Q (X ∪ Y) hcard (i := i) (j := j) (by simp [hi]) (by simp [hj])
+  have hmem : [X, Y] ∈ comps (X ∪ Y) := by rw [mem_comps, ← hunXY]; exact hcXY
+  rw [sum_eq_single_of_mem _ hmem] at hrel
+  · have hjX : j ∉ X := fun hh => lt_irrefl _ (hlt j hh j hj)
+    have : cf i j [X, Y] = 1 := by simp [cf, hi, hjX]
+    rw [this, one_mul] at hrel
+    exact hLne hrel
+  · intro τ hτ hne
+    by_cases hcf : cf i j τ = 0
+    · rw [hcf, zero_mul]
+    have hτc := mem_comps.1 hτ
+    have hunτ : un τ = X ∪ Y := hτc.2.2
+    have hnew : P ++ (τ ++ Q) ∈ comps S := by
+      rw [mem_comps, isComp_append, isComp_append, un_append, hunτ]
+      rw [un_append, hunXY] at hd1 hu1
+      rw [hunXY] at hd2
+      exact ⟨hcP, ⟨hτc, hcQ, hd2, rfl⟩, hd1, hu1⟩
+    have hgt : key (P ++ ([X, Y] ++ Q)) < key (P ++ (τ ++ Q)) := by
+      rw [key_lt]
+      match τ, hτc, hunτ, hcf, hne with
+      | [], _, hunτ, _, _ =>
+        exfalso
+        have : i ∈ X ∪ Y := by simp [hi]
+        rw [← hunτ] at this; simp at this
+      | [A], _, hunτ, hcf, _ =>
+        exfalso
+        have hA : A = X ∪ Y := by simpa using hunτ
+        apply hcf
+        simp [cf, hA, hi, hj]
+      | [A, C], hτc, hunτ, hcf, hne =>
+        right
+        refine ⟨by simp, ?_⟩
+        have hAC : A ∪ C = X ∪ Y := by simpa using hunτ
+        have hiAC : i ∈ A ∪ C := by rw [hAC]; simp [hi]
+        have hjAC : j ∈ A ∪ C := by rw [hAC]; simp [hj]
+        by_cases hiA : i ∈ A
+        · have hjA : j ∉ A := by
+            intro hjA; apply hcf; simp [cf, hiA, hjA]
+          rcases two_blocks hX hY hlt hAC hi hi' hj hj' hiA
+            ((mem_union.1 hjAC).resolve_left hjA) with h1 | ⟨rfl, rfl⟩
+          · left; simp only [spl, List.map_append, List.sum_append, List.map_cons, List.map_nil,
+              List.sum_cons, List.sum_nil]; omega
+          · exact absurd rfl hne
+        · have hjA : j ∈ A := by
+            by_contra hjA; apply hcf; simp [cf, hiA, hjA]
+          rcases two_blocks hX hY hlt (by rw [union_comm]; exact hAC) hi hi' hj hj'
+            ((mem_union.1 hiAC).resolve_left hiA) hjA with h1 | ⟨rfl, rfl⟩
+          · left; simp only [spl, List.map_append, List.sum_append, List.map_cons, List.map_nil,
+              List.sum_cons, List.sum_nil]; omega
+          · right
+            constructor
+            · simp only [spl, List.map_append, List.sum_append, List.map_cons, List.map_nil,
+                List.sum_cons, List.sum_nil]; omega
+            · obtain ⟨x, hx, hx'⟩ := exists_mxv hX
+              obtain ⟨y, hy, hy'⟩ := exists_mxv hY
+              have h2 : y.val < x.val := hlt x hx y hy
+              simp only [psi_append, psi, List.length_cons, List.length_nil]
+              rw [hx', hy']
+              nlinarith
+      | A :: B :: C :: τ', _, _, _, _ =>
+        left; simp only [List.length_append, List.length_cons, List.length_nil]; omega
+    have : ∑ t, a t * G (R t) ∅ (P ++ (τ ++ Q)) = 0 := by
+      by_contra hne'
+      exact absurd (hmax _ (mem_filter.2 ⟨hnew, hne'⟩)) (not_le.2 hgt)
+    rw [this, mul_zero]
+
+end Straightening
+
+section FlatChains
+
+variable {α : Type*} [DecidableEq α] {r : Finset α → ℕ}
+
+variable (r) in
+/-- Detector words: every step is a singleton or a loopless minor of rank one. -/
+def PW : Finset α → List (Finset α) → ℚ
+  | _, [] => 1
+  | T, B :: L => (if B.card = 1 ∨ rk1 r T B then 1 else 0) * PW (T ∪ B) L
+
+variable (r) in
+/-- Chain-of-flats words: every step is a loopless minor of rank one. -/
+def QW : Finset α → List (Finset α) → ℚ
+  | _, [] => 1
+  | T, B :: L => (if rk1 r T B then 1 else 0) * QW (T ∪ B) L
+
+lemma IsRk.tv_single (h : IsRk r) (T : Finset α) (i : α) : tv r T {i} := by
+  unfold tv
+  have h1 := h.mono T (insert i T) (subset_insert _ _)
+  have h2 := h.ins i T
+  rw [union_comm, singleton_union]
+  by_cases h3 : r (insert i T) = r T
+  · have : nl r T {i} = ∅ := by
+      ext e; rw [h.nl_iff]; simp only [mem_singleton, notMem_empty, iff_false]
+      rintro ⟨rfl, h4⟩; exact h4 h3
+    rw [this]; simp [h3]
+  · have : nl r T {i} = {i} := by
+      ext e; rw [h.nl_iff]; simp only [mem_singleton]
+      constructor
+      · exact fun h => h.1
+      · rintro rfl; exact ⟨rfl, h3⟩
+    rw [this, card_singleton]; omega
+
+lemma IsRk.detector (h : IsRk r) (T B : Finset α) {b : α} (hb : b ∈ B) :
+    (if B.card = 1 ∨ rk1 r T B then (1 : ℚ) else 0) = (-1) ^ B.card * altAt r T B b := by
+  by_cases h1 : B.card = 1
+  · obtain ⟨c, rfl⟩ := card_eq_one.1 h1
+    obtain rfl : b = c := by simpa using hb
+    have h2 : (({b} : Finset α).powerset.erase ∅) = {{b}} := by
+      ext A; simp only [mem_erase, mem_powerset, subset_singleton_iff, mem_singleton]
+      constructor
+      · rintro ⟨h1, h2 | h2⟩
+        · exact absurd h2 h1
+        · exact h2
+      · rintro rfl; exact ⟨singleton_ne_empty _, Or.inr rfl⟩
+    rw [altAt, sum_comps (singleton_ne_empty b), h2, sum_singleton, Finset.sdiff_self, comps_empty,
+      sum_singleton]
+    simp [G, h.tv_single T b]
+  · have h2 : 2 ≤ B.card := by have := card_pos.2 ⟨b, hb⟩; omega
+    rw [h.altAt_eq T B h2 hb, ← mul_assoc, ← pow_add, ← two_mul, pow_mul]
+    simp [h1]
+
+variable {ι : Type*} [Fintype ι] {R : ι → Finset α → ℕ}
+
+lemma toPW (hR : ∀ t, IsRk (R t)) (a : ι → ℚ) (S : Finset α)
+    (h : ∀ L ∈ comps S, ∑ t, a t * G (R t) ∅ L = 0) (L : List (Finset α)) :
+    ∀ P : List (Finset α), IsComp S (P ++ L) →
+      ∑ t, a t * (G (R t) ∅ P * PW (R t) (un P) L) = 0 := by
+  induction L with
+  | nil =>
+    intro P hP
+    simpa [PW] using h P (mem_comps.2 (by simpa using hP))
+  | cons B L ih =>
+    intro P hP
+    obtain ⟨hcP, hcR, hd1, hu1⟩ := isComp_append.1 hP
+    have hBL : B :: L = [B] ++ L := rfl
+    rw [hBL] at hcR hd1 hu1
+    obtain ⟨hcB, hcL, hd2, hu2⟩ := isComp_append.1 hcR
+    have hB : un [B] = B := by simp
+    obtain ⟨b, hb⟩ := hcB.1 B (by simp)
+    have h1 : ∀ t, a t * (G (R t) ∅ P * PW (R t) (un P) (B :: L)) =
+        ∑ τ ∈ comps B, (if b ∈ τ.headD ∅ then (-1) ^ B.card * (-1) ^ τ.length else 0) *
+          (a t * (G (R t) ∅ (P ++ τ) * PW (R t) (un (P ++ τ)) L)) := by
+      intro t
+      rw [PW, (hR t).detector (un P) B hb, altAt]
+      simp only [mul_sum, sum_mul]
+      refine sum_congr rfl fun τ hτ => ?_
+      rw [G_append, un_append, (mem_comps.1 hτ).2.2, empty_union]
+      split_ifs <;> ring
+    simp_rw [h1]
+    rw [sum_comm]
+    refine sum_eq_zero fun τ hτ => ?_
+    rw [← mul_sum, ih (P ++ τ), mul_zero]
+    have hτc := mem_comps.1 hτ
+    rw [List.append_assoc, isComp_append, isComp_append, un_append, hτc.2.2]
+    rw [un_append, hB] at hd1 hu1
+    rw [hB] at hd2
+    exact ⟨hcP, ⟨hτc, hcL, hd2, rfl⟩, hd1, hu1⟩
+
+lemma IsRk.pw_rank (h : IsRk r) (L : List (Finset α)) : ∀ T, PW r T L ≠ 0 →
+    r (T ∪ un L) ≤ r T + L.length ∧ (r (T ∪ un L) = r T + L.length → PW r T L = QW r T L) := by
+  induction L with
+  | nil => intro T _; simp [PW, QW]
+  | cons B L ih =>
+    intro T hT
+    rw [PW] at hT
+    have h1 := ih (T ∪ B) (right_ne_zero_of_mul hT)
+    have h2 : B.card = 1 ∨ rk1 r T B := by
+      by_contra hh; rw [ite_eq_right hh, zero_mul] at hT; exact hT rfl
+    have h3 : r (T ∪ B) ≤ r T + 1 := by
+      rcases h2 with h2 | h2
+      · have := h.union_le T B; omega
+      · exact h2.2.le
+    rw [un_cons, ← union_assoc, List.length_cons]
+    refine ⟨by omega, fun h4 => ?_⟩
+    have h5 : r (T ∪ B) = r T + 1 := by omega
+    have h6 : rk1 r T B := by
+      rcases h2 with h2 | h2
+      · obtain ⟨c, rfl⟩ := card_eq_one.1 h2
+        refine ⟨fun e he => ?_, h5⟩
+        obtain rfl : e = c := by simpa using he
+        rw [union_comm, singleton_union] at h5; omega
+      · exact h2
+    rw [PW, QW, ite_eq_left h2, ite_eq_left h6, h1.2 (by omega)]
+
+lemma IsRk.qw_rank (_h : IsRk r) (L : List (Finset α)) : ∀ T, QW r T L ≠ 0 →
+    r (T ∪ un L) = r T + L.length := by
+  induction L with
+  | nil => intro T _; simp
+  | cons B L ih =>
+    intro T hT
+    rw [QW] at hT
+    have h1 := ih (T ∪ B) (right_ne_zero_of_mul hT)
+    have h2 : rk1 r T B := by
+      by_contra hh; rw [ite_eq_right hh, zero_mul] at hT; exact hT rfl
+    have := h2.2
+    rw [un_cons, ← union_assoc, List.length_cons]; omega
+
+lemma toQW (hR : ∀ t, IsRk (R t)) (a : ι → ℚ) (S : Finset α)
+    (h : ∀ L ∈ comps S, ∑ t, a t * PW (R t) ∅ L = 0) (n : ℕ)
+    (hn : ∀ t, R t S < n → a t = 0) :
+    ∀ L ∈ comps S, ∑ t, (if R t S = n then a t else 0) * QW (R t) ∅ L = 0 := by
+  intro L hL
+  have hu := (mem_comps.1 hL).2.2
+  by_cases hl : L.length = n
+  · refine Eq.trans ?_ (h L hL)
+    refine sum_congr rfl fun t _ => ?_
+    by_cases hP : PW (R t) ∅ L = 0
+    · rw [hP, mul_zero]
+      split_ifs with h1
+      · by_cases hQ : QW (R t) ∅ L = 0
+        · rw [hQ, mul_zero]
+        · exfalso
+          -- a nonzero chain word is a nonzero detector word
+          have : ∀ (M : List (Finset α)) (T : Finset α), QW (R t) T M ≠ 0 → PW (R t) T M ≠ 0 := by
+            intro M
+            induction M with
+            | nil => intro T _; simp [PW]
+            | cons B M ih =>
+              intro T hT
+              rw [QW] at hT
+              have h2 : rk1 (R t) T B := by
+                by_contra hh; rw [ite_eq_right hh, zero_mul] at hT; exact hT rfl
+              rw [PW, ite_eq_left (Or.inr h2), one_mul]
+              exact ih _ (right_ne_zero_of_mul hT)
+          exact this L ∅ hQ hP
+      · rw [zero_mul]
+    · have h1 := (hR t).pw_rank L ∅ hP
+      rw [empty_union, hu, (hR t).empty, zero_add] at h1
+      by_cases h2 : R t S = n
+      · rw [ite_eq_left h2, h1.2 (by omega)]
+      · rw [ite_eq_right h2, hn t (by omega), zero_mul, zero_mul]
+  · refine sum_eq_zero fun t _ => ?_
+    split_ifs with h1
+    · by_cases hQ : QW (R t) ∅ L = 0
+      · rw [hQ, mul_zero]
+      · have := (hR t).qw_rank L ∅ hQ
+        rw [empty_union, hu, (hR t).empty] at this; omega
+    · rw [zero_mul]
+
+/-- If no nontrivial combination is killed by all chain words, then none is killed by all
+genericity words. -/
+theorem from_chains (hR : ∀ t, IsRk (R t)) (a : ι → ℚ) (S : Finset α)
+    (hind : ∀ b : ι → ℚ, (∀ L ∈ comps S, ∑ t, b t * QW (R t) ∅ L = 0) → ∀ t, b t = 0)
+    (h : ∀ L ∈ comps S, ∑ t, a t * G (R t) ∅ L = 0) : ∀ t, a t = 0 := by
+  have hP : ∀ L ∈ comps S, ∑ t, a t * PW (R t) ∅ L = 0 := by
+    intro L hL
+    simpa [G] using toPW hR a S h L [] (by simpa using mem_comps.1 hL)
+  have key : ∀ n t, R t S = n → a t = 0 := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | _ n ih =>
+      intro t ht
+      have := hind _ (toQW hR a S hP n fun s hs => ih _ hs s rfl) t
+      simpa [ht] using this
+  exact fun t => key _ t rfl
+
+end FlatChains

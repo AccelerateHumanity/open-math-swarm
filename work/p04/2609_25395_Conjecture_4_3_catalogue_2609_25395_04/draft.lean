@@ -52,6 +52,70 @@ def Pbr {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (A : Set (B →₀ ℝ)) 
     (∀ t ∈ L, ∃ α ∈ A, IsReflOf cs α t) ∧
     ∀ r < L.length, cs.length (L.take r).prod < cs.length (L.take (r + 1)).prod}
 
+/-! ### Checks that the definitions behave as intended (all proved) -/
+
+lemma IsReflOf.isReflection {M : CoxeterMatrix B} {cs : CoxeterSystem M W} {α : B →₀ ℝ} {t : W}
+    (h : IsReflOf cs α t) : cs.IsReflection t := by
+  obtain ⟨ω, i, -, rfl⟩ := h
+  exact ⟨cs.wordProd ω, i, rfl⟩
+
+/-- Every positive root has a reflection. -/
+lemma exists_isReflOf {M : CoxeterMatrix B} (cs : CoxeterSystem M W) {α : B →₀ ℝ}
+    (h : α ∈ PosRoot M) : ∃ t, IsReflOf cs α t := by
+  obtain ⟨⟨ω, i, hα⟩, -⟩ := h
+  exact ⟨_, ω, i, hα, rfl⟩
+
+/-- `Φ_w` consists of positive roots. -/
+lemma phi_subset {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (w : W) :
+    Phi cs w ⊆ PosRoot M := fun _ h => h.1
+
+/-- The first inclusion of Theorem 1.4 of the paper: `A ⊆ pbr(A)` (the word of length one). -/
+lemma subset_pbr {M : CoxeterMatrix B} (cs : CoxeterSystem M W) {A : Set (B →₀ ℝ)}
+    (hA : A ⊆ PosRoot M) : A ⊆ Pbr cs A := by
+  intro α hα
+  obtain ⟨t, ht⟩ := exists_isReflOf cs (hA hα)
+  refine ⟨hA hα, [t], by simpa using ht, List.Palindrome.singleton t, ?_, ?_⟩
+  · intro t' ht'
+    rw [List.mem_singleton] at ht'
+    exact ⟨α, hα, ht' ▸ ht⟩
+  · intro r hr
+    obtain rfl : r = 0 := by simpa using hr
+    have := ht.isReflection.odd_length.pos
+    simpa using this
+
+/-- `pbr` is monotone. -/
+lemma pbr_mono {M : CoxeterMatrix B} (cs : CoxeterSystem M W) {A A' : Set (B →₀ ℝ)}
+    (h : A ⊆ A') : Pbr cs A ⊆ Pbr cs A' := by
+  rintro β ⟨hβ, L, h1, h2, h3, h4⟩
+  exact ⟨hβ, L, h1, h2, fun t ht => (h3 t ht).imp fun _ hα => ⟨h hα.1, hα.2⟩, h4⟩
+
+/-- Simple roots are positive roots. -/
+lemma simpleRoot_mem (M : CoxeterMatrix B) (i : B) : simpleRoot i ∈ PosRoot M := by
+  classical
+  refine ⟨⟨[], i, rfl⟩, fun j => ?_⟩
+  simp only [simpleRoot, Finsupp.single_apply]
+  split_ifs <;> norm_num
+
+/-- Simple roots have norm one. -/
+lemma form_simpleRoot_self (M : CoxeterMatrix B) (i : B) :
+    form M (simpleRoot i) (simpleRoot i) = 1 := by
+  simp [form, simpleRoot]
+
+/-- The simple reflection negates its simple root. -/
+lemma sigma_simpleRoot (M : CoxeterMatrix B) (i : B) :
+    sigma M i (simpleRoot i) = -simpleRoot i := by
+  rw [sigma, form_simpleRoot_self, mul_one, two_smul]
+  abel
+
+/-- `Φ_{s_i}` contains `α_i`. -/
+lemma simpleRoot_mem_phi {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (i : B) :
+    simpleRoot i ∈ Phi cs (cs.simple i) := by
+  refine ⟨simpleRoot_mem M i, [i], by simp, ?_⟩
+  have : -(act M [i].reverse (simpleRoot i)) = simpleRoot i := by
+    simp [act, sigma_simpleRoot]
+  rw [this]
+  exact simpleRoot_mem M i
+
 /-- Conjecture 4.3 of M. Y. Lim, "On inversion sets of joins in weak Bruhat order"
 (arXiv:2609.25395): for a finite Coxeter group `W` and `u, w ∈ W`, the palindromic Bruhat
 preclosure of `Φ_u ∪ Φ_w` is 2-closed. -/
