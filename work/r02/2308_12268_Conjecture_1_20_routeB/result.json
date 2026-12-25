@@ -1,0 +1,6 @@
+{"statement":"Conjecture 1.20 of arXiv:2308.12268: for r,n,m>=1 and P an r-partite r-pattern, ex_<(n,P^(m)) = C(n,r) - C((n-r(m-1))^+, r).",
+"verdict":"partial","confidence":0.95,"complete_argument":true,
+"summary":"Proved for all n,m whenever the block signs of P (AB=+, BA=-) have no three consecutive equal signs (so for r=3 only |AB|AB|AB| remains), and the equipartite version of Remark 9.7 when no three consecutive equal signs lie in one part (all P if all a_j<=2). Slice the r-sets into two-parameter families that are stack polyominoes, then bound chain-free sets there via RSK and a Hilbert function count. See writeup.md.",
+"lean_status":"none","writeup_path":"/home/user/open-math-swarm/work/r02/2308_12268_Conjecture_1_20_routeB/writeup.md",
+"next_step":"Case r=3, P=|AB|AB|AB|, m=3: prove that every nonzero polynomial of total degree <=D in x1<x2<x3 has a P-clique of size m in its support on [D+3m].",
+"references":["arXiv:2308.12268","arXiv:math/0604140 (extract only)"]}
