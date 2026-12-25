@@ -1,0 +1,27 @@
+{
+ "id": "Arxiv_2604_22375_VisiblyPushdownGroups_bd21626c",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51727154506",
+ "meta": {
+  "target": "Arxiv.«2604.22375».isRegular_preimage_of_isVPL",
+  "problem": "Arxiv/2604.22375/VisiblyPushdownGroups.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "∀ {G : Type u_1} [inst : Group G] (X : Set G),\n  X.Finite →\n    Eq (Subgroup.closure X) Subgroup.instTop.top →\n      ∀ (S : Set G), (Arxiv.«2604.22375».preimage X S).IsVPL → (Arxiv.«2604.22375».preimage X S).IsRegular",
+  "target": "Arxiv.«2604.22375».isRegular_preimage_of_isVPL",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "∀ {G : Type u_1} [inst : Group G] (X : Set G),\n  X.Finite →\n    Eq (Subgroup.closure X) Subgroup.instTop.top →\n      ∀ (S : Set G), (Arxiv.«2604.22375».preimage X S).IsVPL → (Arxiv.«2604.22375».preimage X S).IsRegular",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

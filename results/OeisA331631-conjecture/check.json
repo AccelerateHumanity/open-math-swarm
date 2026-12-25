@@ -1,0 +1,27 @@
+{
+ "id": "OEIS_331631_193eab3b",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51724331054",
+ "meta": {
+  "target": "OeisA331631.conjecture",
+  "problem": "OEIS/331631.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "Exists fun a =>\n  And (OeisA331631.FollowsRule a) (And (Function.Injective a) (∀ (k : Nat), GT.gt k 0 → Exists fun n => Eq (a n) k))",
+  "target": "OeisA331631.conjecture",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "Exists fun a =>\n  And (OeisA331631.FollowsRule a) (And (Function.Injective a) (∀ (k : Nat), GT.gt k 0 → Exists fun n => Eq (a n) k))",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

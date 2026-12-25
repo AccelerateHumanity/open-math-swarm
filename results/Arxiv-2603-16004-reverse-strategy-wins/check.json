@@ -1,0 +1,27 @@
+{
+ "id": "rxiv_2603_16004_PermutationAvoidanceGame_05ed8f1b",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51729522869",
+ "meta": {
+  "target": "Arxiv.«2603.16004».reverse_strategy_wins",
+  "problem": "Arxiv/2603.16004/PermutationAvoidanceGame.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "∀ (k : Nat),\n  instLENat.le 3 k → Exists fun n₀ => ∀ (n : Nat), GE.ge n n₀ → Arxiv.«2603.16004».ReverseStrategyWins n k Set.univ",
+  "target": "Arxiv.«2603.16004».reverse_strategy_wins",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "∀ (k : Nat),\n  instLENat.le 3 k → Exists fun n₀ => ∀ (n : Nat), GE.ge n n₀ → Arxiv.«2603.16004».ReverseStrategyWins n k Set.univ",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

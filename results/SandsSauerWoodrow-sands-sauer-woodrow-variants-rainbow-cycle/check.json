@@ -1,0 +1,27 @@
+{
+ "id": "Other_SandsSauerWoodrow_3e77d10b",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51723365464",
+ "meta": {
+  "target": "SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle",
+  "problem": "Other/SandsSauerWoodrow.lean",
+  "mode": "disproof"
+ },
+ "checker": {
+  "target_type": "∀ {V C : Type} [Fintype V] [Nonempty V] (G : Digraph V) (c : V → V → C),\n  G.IsTournament →\n    Not\n        (Exists fun n =>\n          Exists fun p =>\n            And (Function.Injective p)\n              (And (∀ (i : Fin (instHAdd.hAdd n 3)), G.Adj (p i) (p (instHAdd.hAdd i 1)))\n                (Function.Injective fun i => c (p i) (p (instHAdd.hAdd i 1))))) →\n      Exists fun v => ∀ (w : V), SandsSauerWoodrow.MonoReachable G c v w",
+  "target": "SandsSauerWoodrow.sands_sauer_woodrow.variants.rainbow_cycle",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "disproof",
+  "log_errors": false,
+  "checked_type": "Not\n  (∀ {V C : Type} [Fintype V] [Nonempty V] (G : Digraph V) (c : V → V → C),\n    G.IsTournament →\n      Not\n          (Exists fun n =>\n            Exists fun p =>\n              And (Function.Injective p)\n                (And (∀ (i : Fin (instHAdd.hAdd n 3)), G.Adj (p i) (p (instHAdd.hAdd i 1)))\n                  (Function.Injective fun i => c (p i) (p (instHAdd.hAdd i 1))))) →\n        Exists fun v => ∀ (w : V), SandsSauerWoodrow.MonoReachable G c v w)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

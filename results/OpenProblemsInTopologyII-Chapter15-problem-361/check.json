@@ -1,0 +1,27 @@
+{
+ "id": "Books_OpenProblemsInTopologyII_Chapter15_c02cc96b",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51729015683",
+ "meta": {
+  "target": "OpenProblemsInTopologyII.Chapter15.problem_361",
+  "problem": "Books/OpenProblemsInTopologyII/Chapter15.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "∀ (X : Type) (x : TopologicalSpace X),\n  PolishSpace X →\n    ∀ (A : Set (ContinuousMap X Real)),\n      Not (IsClosed A) →\n        Exists fun B =>\n          And (Set.instLE.le B A)\n            (Exists fun f => Eq (Set.instSDiff.sdiff (closure B) A) (Set.instSingletonSet.singleton f))",
+  "target": "OpenProblemsInTopologyII.Chapter15.problem_361",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "∀ (X : Type) (x : TopologicalSpace X),\n  PolishSpace X →\n    ∀ (A : Set (ContinuousMap X Real)),\n      Not (IsClosed A) →\n        Exists fun B =>\n          And (Set.instLE.le B A)\n            (Exists fun f => Eq (Set.instSDiff.sdiff (closure B) A) (Set.instSingletonSet.singleton f))",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

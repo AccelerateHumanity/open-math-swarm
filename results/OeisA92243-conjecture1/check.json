@@ -1,0 +1,27 @@
+{
+ "id": "OEIS_92243_b6aa5ebb",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51725849175",
+ "meta": {
+  "target": "OeisA92243.conjecture1",
+  "problem": "OEIS/92243.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "Exists fun n => And (GT.gt n 250000) (GT.gt (OeisA92243.a n) 0)",
+  "target": "OeisA92243.conjecture1",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "Exists fun n => And (GT.gt n 250000) (GT.gt (OeisA92243.a n) 0)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

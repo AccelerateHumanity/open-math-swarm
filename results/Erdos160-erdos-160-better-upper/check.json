@@ -1,0 +1,28 @@
+{
+ "id": "ErdosProblems_160_66801a3b",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51728132243",
+ "meta": {
+  "target": "Erdos160.erdos_160.better_upper",
+  "problem": "ErdosProblems/160.lean",
+  "mode": "answer",
+  "answer_const": "Erdos160.erdos_160.better_upper.answer"
+ },
+ "checker": {
+  "target_type": "And (Asymptotics.IsBigO Filter.atTop (fun n => (Erdos160.erdos_160.h n).cast) Erdos160.erdos_160.better_upper.answer)\n  (Asymptotics.IsLittleO Filter.atTop Erdos160.erdos_160.better_upper.answer fun n => instHPow.hPow n.cast (2 / 3))",
+  "target": "Erdos160.erdos_160.better_upper",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "answer",
+  "log_errors": false,
+  "checked_type": "And (Asymptotics.IsBigO Filter.atTop (fun n => (Erdos160.erdos_160.h n).cast) Swarm.answer)\n  (Asymptotics.IsLittleO Filter.atTop Swarm.answer fun n => instHPow.hPow n.cast (2 / 3))",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": "fun n => instHPow.hPow n.cast (instHDiv.hDiv (Real.log 7) (Real.log 19))"
+ }
+}

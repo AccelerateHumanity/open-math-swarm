@@ -1,0 +1,27 @@
+{
+ "id": "Arxiv_2602_02349_IntegralBoxUniqueness_90a5ac96",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51728517075",
+ "meta": {
+  "target": "Arxiv.«2602.02349».minimum_surface_box_unique",
+  "problem": "Arxiv/2602.02349/IntegralBoxUniqueness.lean",
+  "mode": "disproof"
+ },
+ "checker": {
+  "target_type": "∀ (n : Nat), instLENat.le 1 n → ∀ (k : Nat), instLENat.le 2 k → ExistsUnique fun d => Arxiv.«2602.02349».IsMinimizer d",
+  "target": "Arxiv.«2602.02349».minimum_surface_box_unique",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "disproof",
+  "log_errors": false,
+  "checked_type": "Not\n  (∀ (n : Nat),\n    instLENat.le 1 n → ∀ (k : Nat), instLENat.le 2 k → ExistsUnique fun d => Arxiv.«2602.02349».IsMinimizer d)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

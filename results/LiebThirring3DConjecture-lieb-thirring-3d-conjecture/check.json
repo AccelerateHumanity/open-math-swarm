@@ -1,0 +1,27 @@
+{
+ "id": "Paper_LiebThirring3DConjecture_7564b6ed",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51723108438",
+ "meta": {
+  "target": "LiebThirring3DConjecture.lieb_thirring_3d_conjecture",
+  "problem": "Paper/LiebThirring3DConjecture.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "∀ (N : Nat) (ψ : Fin N → EuclideanSpace Real (Fin 3) → Complex),\n  (∀ (i : Fin N), And (ContDiff Real WithTop.top.top (ψ i)) (HasCompactSupport (ψ i))) →\n    LiebThirring3DConjecture.IsL2Orthonormal ψ →\n      Real.instLE.le\n        (instHMul.hMul LiebThirring3DConjecture.thomasFermiConstant3D\n          (MeasureTheory.integral measureSpaceOfInnerProductSpace.volume fun x =>\n            instHPow.hPow (LiebThirring3DConjecture.totalDensity ψ x) (5 / 3)))\n        (LiebThirring3DConjecture.kineticEnergy ψ)",
+  "target": "LiebThirring3DConjecture.lieb_thirring_3d_conjecture",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "∀ (N : Nat) (ψ : Fin N → EuclideanSpace Real (Fin 3) → Complex),\n  (∀ (i : Fin N), And (ContDiff Real WithTop.top.top (ψ i)) (HasCompactSupport (ψ i))) →\n    LiebThirring3DConjecture.IsL2Orthonormal ψ →\n      Real.instLE.le\n        (instHMul.hMul LiebThirring3DConjecture.thomasFermiConstant3D\n          (MeasureTheory.integral measureSpaceOfInnerProductSpace.volume fun x =>\n            instHPow.hPow (LiebThirring3DConjecture.totalDensity ψ x) (5 / 3)))\n        (LiebThirring3DConjecture.kineticEnergy ψ)",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "ErdosProblems_354_db9de872",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51729300597",
+ "meta": {
+  "target": "Erdos354.erdos_354.parts.ii",
+  "problem": "ErdosProblems/354.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "Exists fun γ =>\n  And (Set.instMembership.mem (Set.Ioo 1 2) γ)\n    (∀ (α : Real),\n      GT.gt α 0 →\n        ∀ (β : Real),\n          GT.gt β 0 → Irrational (instHDiv.hDiv α β) → IsAddCompleteNatSeq' (Erdos354.FloorMultiples.interleave α β γ))",
+  "target": "Erdos354.erdos_354.parts.ii",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "Exists fun γ =>\n  And (Set.instMembership.mem (Set.Ioo 1 2) γ)\n    (∀ (α : Real),\n      GT.gt α 0 →\n        ∀ (β : Real),\n          GT.gt β 0 → Irrational (instHDiv.hDiv α β) → IsAddCompleteNatSeq' (Erdos354.FloorMultiples.interleave α β γ))",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}

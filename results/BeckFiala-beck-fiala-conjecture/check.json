@@ -1,0 +1,27 @@
+{
+ "id": "Wikipedia_BeckFialaConjecture_243734bd",
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok",
+ "run_url": "https://github.com/AccelerateHumanity/open-math-swarm/actions/runs/51725697140",
+ "meta": {
+  "target": "BeckFiala.beck_fiala_conjecture",
+  "problem": "Wikipedia/BeckFialaConjecture.lean",
+  "mode": "proof"
+ },
+ "checker": {
+  "target_type": "Exists fun C =>\n  And (Real.instLT.lt 0 C)\n    (∀ (n m t : Nat) (S : Fin m → Finset (Fin n)),\n      (∀ (j : Fin n), instLENat.le (Finset.filter (fun i => SetLike.instMembership.mem (S i) j) Finset.univ).card t) →\n        Exists fun χ =>\n          And (∀ (j : Fin n), Or (Eq (χ j) 1) (Eq (χ j) (-1)))\n            (∀ (i : Fin m), Real.instLE.le (abs ((S i).sum fun j => χ j)) (instHMul.hMul C t.cast.sqrt)))",
+  "target": "BeckFiala.beck_fiala_conjecture",
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "proof",
+  "log_errors": false,
+  "checked_type": "Exists fun C =>\n  And (Real.instLT.lt 0 C)\n    (∀ (n m t : Nat) (S : Fin m → Finset (Fin n)),\n      (∀ (j : Fin n), instLENat.le (Finset.filter (fun i => SetLike.instMembership.mem (S i) j) Finset.univ).card t) →\n        Exists fun χ =>\n          And (∀ (j : Fin n), Or (Eq (χ j) 1) (Eq (χ j) (-1)))\n            (∀ (i : Fin m), Real.instLE.le (abs ((S i).sum fun j => χ j)) (instHMul.hMul C t.cast.sqrt)))",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ }
+}
