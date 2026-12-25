@@ -1,0 +1,104 @@
+{
+ "problems": [
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_419",
+   "verdict": "misformalized",
+   "tractability": 2,
+   "confidence": 0.85,
+   "summary": "The formal statement ranges over all infinite kappa and does not exclude omega = cf(kappa) < kappa. Given the published ZFC theorem that splendid spaces of every size aleph_n exist, it is equivalent to 'there is no cofinal Kurepa family on a set of size aleph_omega'. Reason: no good space has size aleph_omega (choose x_n outside an open set U_n of size <= aleph_n, with the U_n increasing and covering X; the sequence has no cluster point); compact open sets of a splendid space form a cofinal Kurepa family; such families restrict to smaller sets. So it is false under V=L (a splendid space of size aleph_{omega+1} exists) and true under Chang's conjecture (aleph_{omega+1},aleph_omega)->>(aleph_1,aleph_0). Hence ZFC neither proves nor refutes it, if the large cardinals behind that conjecture are consistent. The ingredients are known (Juhasz-Shelah-Soukup 1988 and others, seen only as search extracts). The equivalence, with the aleph_n theorem as a hypothesis, and the refutation from a splendid space of size >= aleph_omega compile in Lean without sorry; this is a conditional file, not an accepted proof of the target. The book chapter was not read, so whether it excludes this case is unknown.",
+   "lean_status": "draft",
+   "lean_path": "/home/user/open-math-swarm/work/q01/lean/Books_OpenProblemsInTopologyII_Chapter20/problem_419_conditional.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Books/OpenProblemsInTopologyII/Chapter20.md",
+   "references": [
+    "Juhasz, Nagy, Weiss, On countably compact, locally countable spaces, 1979 (search extract only)",
+    "Juhasz, Shelah, Soukup, More on countably compact, locally countable spaces, Israel J. Math. 62 (1988) 302-310 (abstract extract only)",
+    "arXiv:2210.11962 (search extract only)",
+    "arXiv:1705.06195 (search extract only)",
+    "Clontz, Dow, Almost compatible functions and infinite length games (search extract only)"
+   ],
+   "next_step": "Check the wording in the printed chapter, then propose adding 'kappa = aleph_0 or cf(kappa) > omega' to the formal statement."
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_415",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Good space of size continuum. No flaw found in the formal statement. The sources reached show no resolution in ZFC. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_416",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Good spaces of arbitrarily large size. No flaw found. The sources reached show no resolution in ZFC; the known obstruction under Chang's conjecture concerns splendid spaces, not good ones. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_417",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Good space of size cf([aleph_omega]^omega). No flaw found. The 1988 paper obtains, from a supercompact cardinal, a model with no good space of size aleph_{omega+1} (abstract extract only); I could not check the value of this cofinality there, so nothing is concluded. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_418",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Good space that is not splendid. No flaw found. A positive answer would give a separable, first countable, countably compact, noncompact regular space in ZFC, a well-known open problem. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_420",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Existence of a Jakovlev space. No flaw found. Search extracts report constructions under CH, under b = c and by forcing, and say that existence in ZFC is unknown. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_421",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Jakovlev space of size continuum. No flaw found; it implies problem_420, which extracts report as open in ZFC. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_421_succ",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Jakovlev space of size c^+. No flaw found; it implies problem_420 and problem_422. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_422",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "J(c) implies J(c^+). No flaw found and no resolution seen; it would follow from problem_421_succ. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  },
+  {
+   "file": "Books/OpenProblemsInTopologyII/Chapter20.lean",
+   "target": "OpenProblemsInTopologyII.Chapter20.problem_423",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.85,
+   "summary": "Jakovlev spaces of arbitrarily large size. No flaw found; it implies problem_420, which extracts report as open in ZFC. The source chapter, Zenodo and the Palomar registry could not be opened.",
+   "lean_status": "none"
+  }
+ ]
+}
