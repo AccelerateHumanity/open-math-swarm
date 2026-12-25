@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.36394",
+   "label": "Open question in Section 1 (after Proposition 1.10); from Giudici-Potocnik-Verret 2014 and two papers of Luo-Xu",
+   "title": "Realizing graph automorphisms as geometric symmetries of straight line drawings",
+   "url": "https://arxiv.org/abs/2610.36394",
+   "statement": "Is it true that every finite connected semisymmetric graph is a polycirculant? Here a graph is semisymmetric if it is regular and its automorphism group is transitive on edges but not on vertices, and a graph is a polycirculant if it has a non-identity automorphism all of whose cycles on the vertex set have the same length (a semiregular automorphism).",
+   "known": "The paper says: 'Although this question is open'. Regular edge-transitive graphs of valency 3 and 4 have a semiregular automorphism (Giudici-Potocnik-Verret, arXiv 1306.1971); Luo and Xu treat odd prime valency and twice prime valency for semisymmetric graphs (seen only as titles in the reference list). For vertex-transitive graphs the answer is no: arXiv 2607.23423 gives a non-split extension X = 7^6.PSU_3(3), elusive of degree 16464 = 2^4*3*7^3 (every element of prime order fixes a point), with seven self-paired orbital graphs of valency 63 whose automorphism group is exactly X.",
+   "why": "The recent counterexample gives a direct route that neither paper mentions. For a NON-self-paired orbital O of X take the bipartite graph on two copies of the 16464 points with (a,0)~(b,1) iff (a,b) in O. It is 63-regular and X is transitive on its edges. If its full automorphism group is X (acting on each half), it is semisymmetric, and it has no semiregular automorphism because every prime-order element of X fixes a point. The paper reports 14 X-orbitals of valency 63 that are not orbitals of the overgroup D = N(S), only eight of them self-paired, so six non-self-paired ones are available; a bipartite graph with 32928 vertices and about 10^6 edges is within reach of nauty/Traces. More freedom: use two different point stabilisers H, K of equal order (for instance conjugate under D but not under X), and for other groups only ask that each prime-order element is conjugate into H or into K, which is much weaker than elusive. Risk: the authors of 2607.23423 could not compute the automorphism groups of the remaining seven orbital graphs, and a larger automorphism group could contain a semiregular element or swap the halves. Neither GAP nor Sage is installed here.",
+   "status_check": "prior.py for 2610.36394 with 'semisymmetric semiregular automorphism' and 'semisymmetric graph polycirculant': GitHub answered, nothing. Three web searches (question, Luo-Xu title, polycirculant counterexample 2026) found only 2607.23423, whose text does not contain the word semisymmetric, and older partial results. The Luo-Xu papers were not opened. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked here); some GitHub searches got no answer because of the API rate limit, so repeat prior.py before starting.",
+   "tractability": 6,
+   "interest": 8,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.39474",
+   "label": "Conjecture 3 (Yin, An and Wu)",
+   "title": "K_{1,2}-Isolation in Triangle-Free Cubic Graphs",
+   "url": "https://arxiv.org/abs/2611.39474",
+   "statement": "Every finite simple cubic graph G of order n satisfies iota_1(G) <= n/4, where iota_1(G) is the least size of a vertex set S such that the graph obtained by deleting the closed neighbourhood N[S] has maximum degree at most 1.",
+   "known": "Proved for claw-free cubic graphs (Yin-An-Wu 2024), cubic graphs without induced 6-cycles (Bartolo-Borg-Scicluna), bipartite cubic graphs (Boyer-Goddard), and all triangle-free cubic graphs (this paper, starting from a maximum cut). So only cubic graphs that contain a triangle, a claw and an induced 6-cycle remain. My own check with geng and an exact search: no counterexample among all connected cubic graphs with n <= 18. Equality occurs for 1, 5, 13, 12 graphs at n = 4, 8, 12, 16, of which 1, 3, 11, 9 contain a triangle.",
+   "why": "A named conjecture reduced to one remaining case. First attack: take a smallest counterexample, contract a triangle (n drops by 2) or remove a triangle or diamond with its neighbours (n drops by at least 4 at the cost of one chosen vertex) and reduce to the triangle-free theorem, or adapt the maximum-cut proof with a correction for triangles. In parallel test cubic graphs with 20 and 24 vertices containing triangles, and gluings of the equality graphs, for a counterexample. The bound has no slack, so the case analysis can be delicate.",
+   "status_check": "prior.py for the arXiv number with several phrasings: only one hit, an open issue the-omega-institute/trureturing#37348 of 2026-12-01 that by its title registers Problem 19 of the same paper (vertex-critical graphs), not this conjecture; the issue text could not be opened. A text search of that repository found nothing on isolation. One web search found only the partial results above. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked here); some GitHub searches got no answer because of the API rate limit, so repeat prior.py before starting.",
+   "tractability": 5,
+   "interest": 7,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2610.09990",
+   "label": "Conjecture 3",
+   "title": "A relation between Mahler volume and flag number for convex polytopes",
+   "url": "https://arxiv.org/abs/2610.09990",
+   "statement": "Let F(P) be the number of complete flags of a convex polytope P and let K\u00b0 denote the polar body. The paper proves, for every d-dimensional convex polytope P in R^d, (1) vol(P) vol((P-P)\u00b0) <= F(P)/(d!)^2, and, for centrally symmetric P, (2) vol(P) vol(P\u00b0) <= 2^d F(P)/(d!)^2. Conjecture: (i) equality in (2) is attained exactly for the Hanner polytopes; (ii) equality in (1) is attained exactly for the Hanner polytopes and their faces. (Hanner polytopes are the polytopes obtained from segments symmetric about 0 by Cartesian products and free sums, up to linear maps; a face is regarded as a full-dimensional polytope in its affine hull.)",
+   "known": "The inequalities are proved in the paper; with Mahler's bound they give Kalai's flag conjecture F(P) >= 2^d d!. The equality case is left open. My own numerical check of (ii): among all 0/1-polytopes of dimension 3 (12 classes) and 4 (347 classes) the equality cases have exactly the 5 and 13 combinatorial types generated by products and joins from Hanner polytopes and their faces, and no others. For (i): the polytopes conv({1}xStab(G) u -({1}xStab(G))) of graphs with at most 4 vertices give equality only in the expected cases (path P4, 4-cycle and 2K_2 fail).",
+   "why": "The proof of (1) is two pages and its loss is explicit: for every flag the sets D_v Q_v must tile the standard simplex. Looking at the vertices of that simplex should force P to be 2-level (each facet has a parallel supporting face containing all other vertices), and the condition should pass to faces and to facet/opposite-face pairs, giving an induction to a product or a join. If the induction fails, it points to a counterexample among 2-level polytopes of dimension 5 to 7, which are listed and quick to test. Kim's or Hansen's structure results on 2-level polytopes may help. Hard part: deriving the Hanner decomposition from the tiling condition.",
+   "status_check": "prior.py for the arXiv number with 'Hanner polytopes equality', 'flag conjecture': hits are formal-conjectures PR 6926 (Kalai's flag inequality marked solved) and atlas-lean issue 21237, by its title a request about the equality case of the Mahler product, which is a different statement. Web search: equality in the flag conjecture is known for locally anti-blocking polytopes (arXiv 2507.22284); the search extract of MathWorld says the equality classification is not settled by this paper. Secondary sources say OpenAI's Mahler proof claims equality only for Hanner polytopes; that would not decide equality in (1) or (2). Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked here); some GitHub searches got no answer because of the API rate limit, so repeat prior.py before starting.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.38955",
+   "label": "Question 16",
+   "title": "Properly Colored Hamiltonian Paths in Edge-Colored Complete Bipartite Graphs",
+   "url": "https://arxiv.org/abs/2611.38955",
+   "statement": "Does every edge-colored complete balanced bipartite graph K_{n,n} (any number of colors, the coloring need not be proper) with a PC cycle factor contain a PCHP? A subgraph is properly colored (PC) if any two of its edges that share a vertex have different colors; a PC cycle factor is a spanning collection of vertex-disjoint PC cycles; a PCHP is a properly colored Hamiltonian path.",
+   "known": "True for two colors (Buyukcolak) and, by the paper, for colorings in which every monochromatic component is a path, an even cycle, or a complete bipartite graph minus a matching. The analogue for complete graphs is a theorem of Bang-Jensen, Gutin and Yeo. The stronger conjecture of Cheng et al. with a 1-path-cycle factor is false for every n >= 7 (this paper); its counterexamples have no PC cycle factor. My own SAT search (random Hamiltonian paths added as constraints until unsatisfiable): the answer is yes for 3 colors and cycle lengths {4,4},{4,6},{6,6},{4,8},{4,4,4},{4,4,6},{4,10},{6,8},{8,8},{4,4,4,4}, and for 4 colors with {4,4},{4,6},{4,4,4},{6,6},{4,4,6}.",
+   "why": "Small cases are settled in very few steps, which suggests that the statement is true and has a short merging proof: first show that two PC cycles merge into a PC path or cycle on their union, then absorb further cycles as in Bang-Jensen-Gutin-Yeo, choosing the cycle factor with fewest cycles. The path-cycle obstruction in the paper needs an end vertex of a path with only one usable color, which cannot occur in a cycle factor. Should merging fail for three or more cycles, continue the SAT search with n = 9, 10 and patterns such as {4,4,4,6}.",
+   "status_check": "prior.py: one hit, open issue the-omega-institute/trureturing#37737 of 2026-12-01, 'Preregister Buyukcolak-Yetgin Question 16 on properly colored Hamiltonian paths': another AI group has registered the question; I found no solution in a text search of their repository, but could not open the issue itself. omr/results names the paper once; that entry was not opened. One web search found no proof or counterexample. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked here); some GitHub searches got no answer because of the API rate limit, so repeat prior.py before starting.",
+   "tractability": 6,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.28580",
+   "label": "Question 6.1",
+   "title": "The Gerards-Schrijver conjecture on the Edmonds-Johnson property is false",
+   "url": "https://arxiv.org/abs/2611.28580",
+   "statement": "Does a THM matrix have the EJ property if and only if it has no minor equal to A3, A4, A6, A7 or A6+? An integral matrix A is totally half-modular (THM) if S^{-1} is half-integral for every nonsingular square submatrix S. A has the EJ (Edmonds-Johnson) property if for all integral vectors b,c,l,u the polyhedron P={x : b<=Ax<=c, l<=x<=u} satisfies P'=P_I, where P_I=conv(P cap Z^n) and P' is the set of points of P satisfying all inequalities wx<=floor(delta) with w integral and wx<=delta valid for P. Minors are obtained by deleting, permuting or negating rows or columns, dividing by 2 a row with all entries even, and pivoting on an entry equal to 1 (replacing [1,beta;alpha,D] by [-1,beta;alpha,D-alpha beta]). Matrices, rows separated by semicolons: A3=[1 2 0;1 2 2;1 0 2]; A4=[2 1 1 0;2 1 0 1;2 0 1 1]; A6=[0 0 1 -1 0 0;0 1 1 0 2 0;0 1 0 1 0 2;1 0 1 0 2 0;1 0 0 1 0 2]; A7=[0 0 1 -1 2 -2 2;0 1 1 0 2 0 0;0 1 0 1 0 2 0;1 0 1 0 2 0 0;1 0 0 1 0 2 0]; A6+=[0 0 1 1 0 0;0 1 1 0 2 0;0 1 0 1 0 2;1 0 1 0 2 0;1 0 0 1 0 2].",
+   "known": "The original conjecture had only A3 and A4 and is refuted in the paper: A6, A7 and A6+ are minimal obstructions, pairwise inequivalent, found by targeted computer searches. The list A3, A4 suffices for matrices with row l1-norm at most 2, and A3 alone for matrices obtained from {0,1,-1}-matrices with at most two nonzeros per column by doubling columns. The paper does not report an exhaustive search.",
+   "why": "Three sporadic obstructions of a similar shape suggest that the list is still incomplete, and the paper reports only targeted searches. Attack: generate THM matrices up to equivalence with at most 5-6 rows and 6-8 columns, starting from weighted-graph matrices as in the paper and by extending EJ matrices by a row or column; discard those with a listed minor; for the rest look for integral b,c,l,u and a fractional vertex of the {0,1/2}-Chvatal closure by integer programming. One such matrix answers the question no, and its certificate (one polyhedron, one fractional point, a finite orbit of minors) can be checked exactly. A yes answer is out of reach in a day. The parked attempt of another group suggests how to do better: build only A3-free weighted graphs, use a complete EJ test for small matrices, and compile the search.",
+   "status_check": "prior.py for the arXiv number and two phrasings: one hit, kyleglsn22-spec/open-problems-lab PR 57. I read its notes (explorer/edmonds-johnson/question-6-1.md): they verify the counterexamples in Lean and tried Question 6.1 on 2026-11-28 without finding a new obstruction; the attempt is parked, the region searched is small, the detector incomplete, and every failing matrix found contained A3. One web search found only the preprint and older partial results. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked), and one GitHub query hit the rate limit.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2610.11728",
+   "label": "Conjecture 1.2",
+   "title": "Noncrossing combinatorics of quasi-Coxeter elements",
+   "url": "https://arxiv.org/abs/2610.11728",
+   "statement": "The interval [1,w] in the absolute order is EL-shellable for every quasi-Coxeter element w of a finite irreducible Coxeter group W. (The absolute order is u <= v iff l_R(u)+l_R(u^{-1}v)=l_R(v), with l_R the word length in all reflections R; w is quasi-Coxeter if it has a factorization into rank(W) reflections that generate W; a graded poset is EL-shellable if its cover relations can be labelled by a poset, usually integers, so that every interval has a unique rising maximal chain and that chain is lexicographically first.)",
+   "known": "Proved for all types except nine conjugacy classes: E7(a3), E7(a4), E8(a2), ..., E8(a8). For these no total order of the reflections works as labelling (Theorem 5.1). For the analogous classes in H4 the authors found other EL-labellings by computer; the E7 and E8 intervals were beyond their computations.",
+   "why": "A finite problem: nine explicit posets, and the authors blame only their computing limits. First test a necessary condition: EL-shellable implies Cohen-Macaulay, so compute the homology of all intervals up to conjugacy; one interval with homology in the wrong degree refutes the conjecture. If all pass, look for a recursive atom ordering (equivalent to CL-shellability) and then an EL-labelling by SAT or local search using the centralizer of w, starting with E7(a4) and E7(a3). A complete proof needs all nine, including large E8 intervals, hence the low score.",
+   "status_check": "prior.py for the arXiv number: no tracker, issue or repository names it; the content searches got no answer because of the GitHub rate limit. One web search found only the paper itself and older work on Coxeter elements. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked here); some GitHub searches got no answer because of the API rate limit, so repeat prior.py before starting.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "40 abstracts read; the statement extraction of paper.py run on all 40 papers and read; relevant passages of the text of about 17 papers opened (none read in full). Q16 of 2611.38955, Conjecture 3 of 2611.39474 and Conjecture 3 of 2610.09990 were also tested by computer on small cases. Dropped: the LP question of 2612.17085 (arXiv 2602.01471 claims the full Erdos Matching Conjecture, seen only as a search extract, and a GitHub repository works on r=8), and the Pettie-Tardos conjecture on light 0-1 patterns in 2611.23333 (no route within a day)."
+}

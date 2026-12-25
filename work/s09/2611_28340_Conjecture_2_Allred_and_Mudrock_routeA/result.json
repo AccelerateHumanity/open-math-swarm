@@ -1,0 +1,18 @@
+{
+ "statement": "For every finite nonempty simple graph G there is p>=1 such that P_l(K_p v G, m) = P(K_p v G, m) for all m>=1 (arXiv:2611.28340 Conjecture 2 = arXiv:2505.05662 Conjecture 6).",
+ "verdict": "already_solved",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The conjecture is true and was already proved in github.com/3956418278-dotcom/allred-mudrock-lean4, commit e538606, 27 Nov 2026 (author known only by the GitHub account), with a written proof and a Lean formalization. The repository was found by the route B agent; I read its written proof (no gap found) and its main Lean statements (they match), but did not compile its Lean code. So route A has no counterexample to find. Before seeing it I had an independent shorter proof, now fully formalized in draft.lean: it compiles without sorry in probe mode and uses only the standard axioms, but was NOT submitted to the checker because the result is not new. Idea, with m=p+k, A the list of a K_p-vertex and D=sum_v|A\\L(v)|: (1) if (k+1)D<=m, colour symmetry gives P(H,L)>=(1-D/m)(1+1/k)P(H,m)>=P(H,m) for D>=1; (2) otherwise colouring that vertex multiplies P_l/P by at least 1+1/((k+1)(m-1)); (3) P_l>0 for p>=n^2 by Hall, and the harmonic series diverges, so each fixed k is settled; (4) for large k Bonferroni gives P_l/P>=1-C/k^2, which 8C steps repair uniformly.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/s09/2611_28340_Conjecture_2_Allred_and_Mudrock_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/s09/2611_28340_Conjecture_2_Allred_and_Mudrock_routeA/writeup.md",
+ "references": [
+  "https://github.com/3956418278-dotcom/allred-mudrock-lean4 (commit e538606, 27 Nov 2026)",
+  "arXiv:2505.05662",
+  "arXiv:2611.28340",
+  "arXiv:2610.15132"
+ ],
+ "next_step": "Record as already solved, crediting the repository. If an independent verification is wanted, draft.lean can be submitted to leancheck.py as it stands. Zenodo, Palomar and Semantic Scholar could not be searched; Open Math Agents PRs 334332 and 347252 were not opened."
+}

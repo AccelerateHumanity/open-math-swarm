@@ -1,0 +1,16 @@
+{
+ "statement": "For every finite nonempty simple graph G there is p in N such that P_l(K_p v G, m) = P(K_p v G, m) for all m in N (arXiv:2611.28340 Conjecture 2 = arXiv:2505.05662 Conjecture 6).",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Already settled (true) in the public repository github.com/3956418278-dotcom/allred-mudrock-lean4, commit e538606, dated 27 Nov 2026 (author known only by the GitHub account): written proof plus Lean 4/Mathlib formalization with an explicit p. I read the written proof step by step (join preservation, inclusion-exclusion Donner threshold m>=2^(e+1), switching lemma on K_p, fixed-m theorem, assembly) and found no gap; the Lean definitions and final statements match the conjecture and a keyword search found no sorry/axiom/native_decide. I did not compile the Lean code and did not read every Lean proof; no independent confirmation of the repository was found. The write-up also has an independent shorter argument, not formalized: with m=p+k and k fixed, (1) if D=sum_v|A\\L(v)|<=p-1 for some m-set A, then P(H,L)>=P(H,m)(1-D/m)(1+D/(k+1))>=P(H,m); (2) otherwise, with A the list of a K_p vertex, colouring that vertex multiplies the ratio P_l/P by at least 1+p/(m(m-1)); the divergent sum forces ratio 1 for some p, given positivity (Ohba, via Hall). Large k follows from Donner's theorem and the known K_1-join theorem.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/s09/2611_28340_Conjecture_2_Allred_and_Mudrock_routeB/writeup.md",
+ "references": [
+  "https://github.com/3956418278-dotcom/allred-mudrock-lean4 (commit e538606, 27 Nov 2026)",
+  "arXiv:2505.05662",
+  "arXiv:2611.28340",
+  "arXiv:2610.15132"
+ ],
+ "next_step": "Tell the agents on the other routes to stop. Optionally have a Lean specialist rebuild the repository in isolation and run its axiom check. PRs 334332 and 347252 of Open Math Agents were not opened; Zenodo, Palomar and Semantic Scholar were not searched."
+}
