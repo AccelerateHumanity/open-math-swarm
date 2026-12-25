@@ -111,6 +111,12 @@ The tracker and GitHub lookup and three web searches found nothing settling this
 and Semantic Scholar could not be opened. The one matter of interpretation is the meaning of
 "shellable" for non-graded posets, where the weakest usual notion was taken.
 
+## Correction (December 25, 2026): partly known before
+
+Our counterexample poset was already in print: M. B. Can, T. Le, 'Diagonal orbits in a type A double flag variety of complexity one', Order 38 (2021), 97-110, https://arxiv.org/abs/1810.06513 , Figure 1, diagram P.22. That paper does not discuss shellability.
+
+Only the remaining part is without an earlier source that we could find.
+
 ## References
 
 * A. Khoroshkin, I. Makedonskyi, arXiv:2502.21184v5.
