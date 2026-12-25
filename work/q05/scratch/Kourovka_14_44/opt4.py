@@ -21,7 +21,7 @@ for fn in files:
     for sub in itertools.product([0,1],repeat=len(ex)):
         pi=set(d['pi'])|{p for p,s in zip(ex,sub) if s}
         a=[p in pi for p in d['mp']]
-        for k in (1,2,3):
+        for k in ((1,2,3) if m<=22 else (1,2)):
           for c in itertools.combinations(range(m),k):
             if k==3 and len(set(a[i] for i in c))==1: continue
             coef=defaultdict(int)

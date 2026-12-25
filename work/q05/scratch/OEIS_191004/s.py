@@ -1,5 +1,5 @@
 from sympy import jacobi_symbol, primerange, isprime, primefactors
-N=200000
+N=60000
 import sys
 ps=list(primerange(2,N))
 pset=set(ps)
