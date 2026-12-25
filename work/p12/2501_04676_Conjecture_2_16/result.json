@@ -1,0 +1,8 @@
+{"statement":"Conjecture 2.16 of arXiv:2501.04676: if P and P' are both invariant projectors with which x(n+1)=A(n)x(n) on R^d has a slow nonuniform mu-dichotomy, then P(n)P'(n)=P'(n)P(n) for every n in Z; moreover, either (i) for every n in N there is xi != 0 with P(n)xi=xi and P'(n)xi=0, or (ii) P(n)=P'(n) for every n in N.",
+"verdict":"claimed_disproof","confidence":0.99,"complete_argument":true,
+"summary":"Counterexample: d=2, mu(n)=e^n, A(n)=e*I for n<0 and e^{-1}*I for n>=0, so Phi(k,n)=e^{|n|-|k|}I. Every constant idempotent Q gives a slow nonuniform dichotomy (alpha=-1, beta=1, theta=nu=2, K=1+|Q|+|I-Q|). P=[[1,0],[0,0]] and P'=[[1,0],[1,0]] do not commute, and neither (i), in either order, nor (ii) holds for them.",
+"lean_status":"accepted","lean_id":"own_arXiv_2501_04676_Conjecture_2_16_76af8067","lean_mode":"disproof",
+"lean_path":"work/p12/2501_04676_Conjecture_2_16/solution.lean",
+"writeup_path":"work/p12/2501_04676_Conjecture_2_16/writeup.md",
+"references":["arXiv:2501.04676","https://github.com/lefttosolve2/open-math-agents/pull/158288 (Conjecture 2.15 only)"],
+"next_step":"Repeat prior.py before publishing (some GitHub searches were rate-limited)."}

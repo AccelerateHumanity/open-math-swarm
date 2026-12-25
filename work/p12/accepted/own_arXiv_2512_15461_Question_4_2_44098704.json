@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2512_15461_Question_4_2_44098704",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2512.15461, Question 4.2"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_15461_Question_4_2_44098704 (13s)\nwarning: Swarm/Cown_arXiv_2512_15461_Question_4_2_44098704.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_15461_Question_4_2_44098704:irArts\nwarning: Swarm/Cown_arXiv_2512_15461_Question_4_2_44098704.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k n : Nat),\\n  instLENat.le 3 k → instLENat.le (instHMul.hMul 2 k) n → Eq (Swarm.exAll n k) (instHMul.hMul (instHSub.hSub k 1) n)\",\"Swarm.exAll : Nat → Nat → Nat := fun n k =>\\n  Nat.instSupSet.sSup\\n    {\\n      Mem := fun m =>\\n        Exists fun G =>\\n          And (Not (Swarm.HasMatching G k Swarm.Nested))\\n            (And (Not (Swarm.HasMatching G k Swarm.Crossing))\\n              (And (Not (Swarm.HasMatching G k Swarm.Separated)) (Eq G.edgeSet.ncard m))) }\",\"Swarm.HasMatching : {n : Nat} → SimpleGraph (Fin n) → Nat → (Fin n → Fin n → Fin n → Fin n → Prop) → Prop := fun {n} G k R =>\\n  Exists fun x =>\\n    Exists fun y =>\\n      And (∀ (i : Fin k), And (instLTFin.lt (x i) (y i)) (G.Adj (x i) (y i)))\\n        (∀ (i j : Fin k),\\n          Ne i j →\\n            And (Ne (x i) (x j))\\n              (And (Ne (x i) (y j)) (And (Ne (y i) (x j)) (And (Ne (y i) (y j)) (R (x i) (y i) (x j) (y j))))))\",\"Swarm.Nested : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => Or (Set.instLE.le (Set.Icc u v) (Set.Icc x y)) (Set.instLE.le (Set.Icc x y) (Set.Icc u v))\",\"Swarm.Crossing : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => And (Not (Swarm.Separated x y u v)) (Not (Swarm.Nested x y u v))\",\"Swarm.Separated : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => Disjoint (Set.Icc x y) (Set.Icc u v)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k n : Nat),\n  instLENat.le 3 k → instLENat.le (instHMul.hMul 2 k) n → Eq (Swarm.exAll n k) (instHMul.hMul (instHSub.hSub k 1) n)",
+   "Swarm.exAll : Nat → Nat → Nat := fun n k =>\n  Nat.instSupSet.sSup\n    {\n      Mem := fun m =>\n        Exists fun G =>\n          And (Not (Swarm.HasMatching G k Swarm.Nested))\n            (And (Not (Swarm.HasMatching G k Swarm.Crossing))\n              (And (Not (Swarm.HasMatching G k Swarm.Separated)) (Eq G.edgeSet.ncard m))) }",
+   "Swarm.HasMatching : {n : Nat} → SimpleGraph (Fin n) → Nat → (Fin n → Fin n → Fin n → Fin n → Prop) → Prop := fun {n} G k R =>\n  Exists fun x =>\n    Exists fun y =>\n      And (∀ (i : Fin k), And (instLTFin.lt (x i) (y i)) (G.Adj (x i) (y i)))\n        (∀ (i j : Fin k),\n          Ne i j →\n            And (Ne (x i) (x j))\n              (And (Ne (x i) (y j)) (And (Ne (y i) (x j)) (And (Ne (y i) (y j)) (R (x i) (y i) (x j) (y j))))))",
+   "Swarm.Nested : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => Or (Set.instLE.le (Set.Icc u v) (Set.Icc x y)) (Set.instLE.le (Set.Icc x y) (Set.Icc u v))",
+   "Swarm.Crossing : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => And (Not (Swarm.Separated x y u v)) (Not (Swarm.Nested x y u v))",
+   "Swarm.Separated : {n : Nat} → Fin n → Fin n → Fin n → Fin n → Prop := fun {n} x y u v => Disjoint (Set.Icc x y) (Set.Icc u v)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

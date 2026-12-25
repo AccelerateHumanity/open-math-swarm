@@ -542,7 +542,6 @@ lemma edges_ge (n k : ℕ) :
     have h1 : x = x' := by omega
     have h2 : l = l' := by omega
     rw [h1, h2]
-  · exact Set.toFinite _
 
 lemma sep_iff {n : ℕ} {x y u v : Fin n} (h1 : x < y) (h2 : u < v) (h : Separated x y u v) :
     y < u ∨ v < x := by

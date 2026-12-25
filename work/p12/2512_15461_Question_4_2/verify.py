@@ -47,9 +47,23 @@ if __name__=="__main__":
             g=graph(n,k,k%2==0); e=sum(map(sum,g)); t=longest(n,g)
             assert max(t)<=k-1,(n,k,t)
             assert e>(k-1)*n
+            C=lambda m:m*(m-1)//2
+            assert U(n,k)==C(n-k+1)-C(n-2*k+2)+sum(min(n-l,(k-1)*(l+1)) for l in range(1,k))
+            if k%2==0: assert U(n,k)-e<=min(n-2*k+1,2*k-2) and (n<k*k-1 or U(n,k)-e==2*k-4)
             if k%2: assert e==U(n,k),(n,k,e,U(n,k))
             else: gap=max(gap,U(n,k)-e)
             if n>=k*k-1: assert U(n,k)==paper(n,k)==(k-1)*n+k*(k-1)*(k-2)//2
             else: assert U(n,k)<paper(n,k)
             mn=min(mn,e-(k-1)*n)
         print("k",k,"ok; min excess",mn,"max gap to upper bound",gap,flush=True)
+    # {Cross,Sep} only: all k-1 hubs on the left, no deletions; edge count must be U(n,k) for all n>=2k
+    for k in range(3,8):
+        for n in range(2*k,k*k+6):
+            vs=V(n,k); e=0
+            adj=[[0]*(n+1) for _ in range(n+1)]
+            for x in range(1,n+1):
+                for y in range(x+1,n+1):
+                    if any(x<=v<=y for v in vs) and (y-x<k or x<=k-1): adj[x][y]=1;e+=1
+            t=longest(n,adj); ok=max(t[1:])<=k-1 and e==U(n,k)
+            if not ok: print("cross-sep mismatch",n,k,t,e,U(n,k))
+    print("cross-sep check done")

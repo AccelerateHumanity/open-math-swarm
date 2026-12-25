@@ -9,3 +9,5 @@
 - Pushing to the branch `cloud/p12` works.
 - Checker tests: all nine cases as expected (five minutes while eight agents were working). `lake` must be on the
   PATH first: `export PATH=$HOME/.elan/bin:$PATH`.
+- Change on this machine only: quick Lean probes (`cloud/leancheck.py --probe`) get a memory limit of 7 GB
+  (`lean -M 7000`), because one probe reached 10 GB. The checker that gives verdicts is unchanged.

@@ -1,0 +1,17 @@
+{
+ "statement": "Question 4.2 of arXiv:2512.15461, read as a conjecture: for all k>=3 and n>=2k, ex_<(n,{Nest-M_k,Cross-M_k,Sep-M_k}) = (k-1)n.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is no for every k>=3 and every n>=2k, not only for small n. Lean theorem always_larger proves (k-1)n < ex(n,k) in the whole range; solution : not Statement was accepted. Construction: the first floor(k/2) and last k-1-floor(k/2) vertices are hubs; choose k-1 piercing points (v_j=floor(j(n+1)/k) if n<=k^2-1, else k,2k,...,(k-2)k,n+1-k). Take all pairs whose interval contains a piercing point and which have length <=k-1 or use a hub; for even k also delete {c,c+1} with k<=c<=n-k. Separated: at most k-1 edges by piercing. Crossing: edges of a crossing k-matching have length >=k, so each uses a hub. Nested: at most floor(k/2) long and floor((k-1)/2) short edges. Let f(n,k)=C(n-k+1,2)-C(n-2k+2,2)+sum_{l=1}^{k-1} min(n-l,(k-1)(l+1)). Upper bound ex<=f follows from the paper's Corollary 2.7 (Capoyleas-Pach) plus pigeonhole over separated classes of each length. Hence ex=f exactly for odd k and all n>=2k; for even k, f-min(n-2k+1,2k-2)<=ex<=f. For n>=k^2-1, f=(k-1)n+k(k-1)(k-2)/2, so the paper's O(k^3) excess has the right order. E.g. ex(n,3)=2n+3 for n>=8. Also ex_<(n,{Cross-M_k,Sep-M_k})=f(n,k) for k>=3 and all n>=2k. Only the strict inequality is formalized; the exact values and upper bound are proved on paper and the construction is checked by program for k<=8, n<=k^2+5. The exact value for even k stays open. Not reachable: Zenodo, Palomar registry, Semantic Scholar. One GitHub hit (trureturing issue 45595, by title about a different problem, Boskovic-Keszegh Problem 43) could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2512_15461_Question_4_2_44098704",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2512_15461_Question_4_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2512_15461_Question_4_2/writeup.md",
+ "references": [
+  "arXiv:2512.15461v2, Definition 1.3, Theorem 1.6, Corollary 2.7, Theorem 2.9, Question 4.2",
+  "arXiv:2609.14484v2 (related, not used)"
+ ],
+ "next_step": "Determine the exact value for even k (for k=4, n=15..18 it lies between 3n+9, found by annealing, and 3n+12); optionally formalize the upper bound."
+}

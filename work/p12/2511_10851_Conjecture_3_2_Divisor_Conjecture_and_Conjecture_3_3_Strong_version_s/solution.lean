@@ -84,9 +84,11 @@ private lemma card_bigS {m : ℕ} (hm : 1 ≤ m) : (bigS m).card = m ^ 2 := by
     simp only [add_left_inj] at hab
     exact Nat.eq_of_mul_eq_mul_right (pow_pos hm 2) hab
   rw [bigS, Finset.card_image_of_injective _ hinj, Nat.card_Icc]
+  omega
 
 private lemma card_bigT (m : ℕ) : (bigT m).card = m ^ 2 := by
   rw [bigT, Nat.card_Icc]
+  omega
 
 private lemma isAP_bigS (m : ℕ) : IsAP (bigS m) := by
   refine ⟨m ^ 2 + 1, m ^ 2, m ^ 2, ?_⟩
@@ -109,27 +111,32 @@ private lemma isAP_bigT (m : ℕ) : IsAP (bigT m) := by
   refine ⟨1, 1, m ^ 2, ?_⟩
   ext x
   simp only [bigT, Finset.mem_image, Finset.mem_Icc, Finset.mem_range, mul_one]
-  omega
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨x - 1, by omega, by omega⟩
+  · rintro ⟨i, hi, rfl⟩
+    omega
 
 /-- Every `v ∈ {1, …, m ^ 4}` is a positive pairwise difference of `bigS m` and `bigT m`. -/
 private lemma mem_diffSet (m : ℕ) (hm : 1 ≤ m) {v : ℕ} (hv1 : 1 ≤ v) (hv2 : v ≤ m ^ 4) :
     v ∈ diffSet (bigS m) (bigT m) := by
   have hkpos : 0 < m ^ 2 := pow_pos hm 2
   have hk4 : m ^ 4 = m ^ 2 * m ^ 2 := by ring
-  set q := (v - 1) / m ^ 2 with hqdef
-  set r := (v - 1) % m ^ 2 with hrdef
-  have hdm : m ^ 2 * q + r = v - 1 := Nat.div_add_mod (v - 1) (m ^ 2)
-  have hrlt : r < m ^ 2 := Nat.mod_lt _ hkpos
+  obtain ⟨q, r, hrlt, hdm⟩ : ∃ q r, r < m ^ 2 ∧ m ^ 2 * q + r = v - 1 :=
+    ⟨(v - 1) / m ^ 2, (v - 1) % m ^ 2, Nat.mod_lt _ hkpos, Nat.div_add_mod _ _⟩
   have hq_lt : q < m ^ 2 := by
     by_contra h
-    push_neg at h
-    have h2 : m ^ 2 * m ^ 2 ≤ m ^ 2 * q := Nat.mul_le_mul_left _ h
+    have h2 : m ^ 2 * m ^ 2 ≤ m ^ 2 * q := Nat.mul_le_mul_left _ (by omega)
     omega
   have hmul : (q + 1) * m ^ 2 = m ^ 2 * q + m ^ 2 := by ring
-  refine Finset.mem_image.2 ⟨((q + 1) * m ^ 2 + 1, m ^ 2 - r), ?_, by simp only; omega⟩
-  refine Finset.mem_filter.2 ⟨Finset.mem_product.2 ⟨?_, ?_⟩, by simp only; omega⟩
-  · exact Finset.mem_image.2 ⟨q + 1, Finset.mem_Icc.2 ⟨by omega, by omega⟩, rfl⟩
-  · exact Finset.mem_Icc.2 ⟨by omega, by omega⟩
+  have hS : (q + 1) * m ^ 2 + 1 ∈ bigS m :=
+    Finset.mem_image.2 ⟨q + 1, Finset.mem_Icc.2 ⟨by omega, by omega⟩, rfl⟩
+  have hT : m ^ 2 - r ∈ bigT m := Finset.mem_Icc.2 ⟨by omega, by omega⟩
+  have hlt : m ^ 2 - r < (q + 1) * m ^ 2 + 1 := by omega
+  have hval : (q + 1) * m ^ 2 + 1 - (m ^ 2 - r) = v := by omega
+  refine Finset.mem_image.2 ⟨((q + 1) * m ^ 2 + 1, m ^ 2 - r), Finset.mem_filter.2 ⟨?_, ?_⟩, hval⟩
+  · exact Finset.mem_product.2 ⟨hS, hT⟩
+  · simpa using hlt
 
 private lemma divisorProperty_construction (m : ℕ) (hm : 1 ≤ m) :
     DivisorProperty (m ^ 4) (diffSet (bigS m) (bigT m)) := by
@@ -153,7 +160,7 @@ private lemma height_bound {m : ℕ} (hm : 6250 ≤ m) :
       apply pow_le_pow_left₀ (by positivity) h1
     calc ((m : ℝ) / 5 + 1) ^ 5 ≤ (Real.exp ((m : ℝ) / 5)) ^ 5 := h2
       _ = Real.exp (((5 : ℕ) : ℝ) * ((m : ℝ) / 5)) := by rw [Real.exp_nat_mul]
-      _ = Real.exp (m : ℝ) := by norm_num
+      _ = Real.exp (m : ℝ) := by congr 1; push_cast; ring
   refine le_trans ?_ key
   have e0 : (0 : ℝ) ≤ (m : ℝ) / 5 := by linarith
   have e1 : ((m : ℝ) / 5) ^ 5 ≤ ((m : ℝ) / 5 + 1) ^ 5 := by
@@ -202,6 +209,19 @@ private lemma height_construction {m : ℕ} (hm : 6250 ≤ m) :
     refine le_trans ?_ hb
     have htc : (t : ℝ) ≤ ((m : ℝ)) ^ 2 := by exact_mod_cast ht.2
     nlinarith [sq_nonneg ((m : ℝ) ^ 2 - 1), sq_nonneg ((m : ℝ))]
+
+/-- In the construction every pairwise difference `s - t` (`s ∈ S`, `t ∈ T`) is already
+positive, since `min S = m ^ 2 + 1 > m ^ 2 = max T`.  So the conclusion does not depend on
+how one reads "the set of pairwise differences" for a pair of sets that are not separated:
+the construction satisfies also the stricter reading in which *all* differences `s - t` are
+required to be positive integers. -/
+private lemma differences_pos (m : ℕ) : ∀ s ∈ bigS m, ∀ t ∈ bigT m, t < s := by
+  intro s hs t ht
+  simp only [bigS, Finset.mem_image, Finset.mem_Icc] at hs
+  simp only [bigT, Finset.mem_Icc] at ht
+  obtain ⟨i, ⟨hi1, hi2⟩, rfl⟩ := hs
+  have : 1 * m ^ 2 ≤ i * m ^ 2 := Nat.mul_le_mul_right _ hi1
+  omega
 
 theorem solution : Statement := by
   constructor

@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2505_24657_Question_3_part_on_Th_4801b3de",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2505.24657, Question 3 (part on Theorem 18)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2505_24657_Question_3_part_on_Th_4801b3de (7.7s)\nwarning: Swarm/Cown_arXiv_2505_24657_Question_3_part_on_Th_4801b3de.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2505_24657_Question_3_part_on_Th_4801b3de:irArts\nwarning: Swarm/Cown_arXiv_2505_24657_Question_3_part_on_Th_4801b3de.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (X : Type) [inst : MetricSpace X] [CompactSpace X] (f : Nat → X → X),\\n  (∀ (n : Nat), instLENat.le 1 n → Continuous (f n)) →\\n    Swarm.SyndeticallyTransitive f → Not (Swarm.Minimal f) → Swarm.SyndeticallySensitive f\",\"Swarm.SyndeticallyTransitive : {X : Type} → [TopologicalSpace X] → (Nat → X → X) → Prop := fun {X} [TopologicalSpace X] f =>\\n  ∀ (U V : Set X),\\n    IsOpen U →\\n      IsOpen V →\\n        U.Nonempty →\\n          V.Nonempty →\\n            Swarm.Syndetic\\n              { Mem := fun n => And (instLENat.le 1 n) (Set.instMin.min (Set.image (Swarm.iter f n) U) V).Nonempty }\",\"Swarm.Syndetic : Set Nat → Prop := fun A =>\\n  Exists fun M =>\\n    And (instLTNat.lt 0 M)\\n      (∀ (i : Nat),\\n        instLENat.le 1 i →\\n          Exists fun n =>\\n            And (Set.instMembership.mem A n) (And (instLENat.le i n) (instLENat.le n (instHAdd.hAdd i M))))\",\"Swarm.iter : {X : Type} → (Nat → X → X) → Nat → X → X := fun {X} f x => Nat.brecOn (motive := fun x => X → X) x (Swarm.iter._f f)\",\"Swarm.iter._f : {X : Type} → (Nat → X → X) → (x : Nat) → Nat.below (motive := fun x => X → X) x → X → X := fun {X} f x f_1 =>\\n  Swarm.iter.match_1 (fun x => Nat.below (motive := fun x => X → X) x → X → X) x (fun _ x => id)\\n    (fun n x => Function.comp (f (instHAdd.hAdd n 1)) x.1) f_1\",\"Swarm.iter.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n\",\"Swarm.Minimal : {X : Type} → [TopologicalSpace X] → (Nat → X → X) → Prop := fun {X} [TopologicalSpace X] f => ∀ (x : X), Dense (Set.range fun n => Swarm.iter f n x)\",\"Swarm.SyndeticallySensitive : {X : Type} → [MetricSpace X] → (Nat → X → X) → Prop := fun {X} [inst : MetricSpace X] f =>\\n  Exists fun δ =>\\n    And (Real.instLT.lt 0 δ)\\n      (∀ (U : Set X),\\n        IsOpen U →\\n          U.Nonempty →\\n            Swarm.Syndetic\\n              {\\n                Mem := fun n =>\\n                  And (instLENat.le 1 n)\\n                    (Exists fun x =>\\n                      And (Set.instMembership.mem U x)\\n                        (Exists fun y =>\\n                          And (Set.instMembership.mem U y)\\n                            (Real.instLT.lt δ (inst.dist (Swarm.iter f n x) (Swarm.iter f n y))))) })\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (X : Type) [inst : MetricSpace X] [CompactSpace X] (f : Nat → X → X),\n  (∀ (n : Nat), instLENat.le 1 n → Continuous (f n)) →\n    Swarm.SyndeticallyTransitive f → Not (Swarm.Minimal f) → Swarm.SyndeticallySensitive f",
+   "Swarm.SyndeticallyTransitive : {X : Type} → [TopologicalSpace X] → (Nat → X → X) → Prop := fun {X} [TopologicalSpace X] f =>\n  ∀ (U V : Set X),\n    IsOpen U →\n      IsOpen V →\n        U.Nonempty →\n          V.Nonempty →\n            Swarm.Syndetic\n              { Mem := fun n => And (instLENat.le 1 n) (Set.instMin.min (Set.image (Swarm.iter f n) U) V).Nonempty }",
+   "Swarm.Syndetic : Set Nat → Prop := fun A =>\n  Exists fun M =>\n    And (instLTNat.lt 0 M)\n      (∀ (i : Nat),\n        instLENat.le 1 i →\n          Exists fun n =>\n            And (Set.instMembership.mem A n) (And (instLENat.le i n) (instLENat.le n (instHAdd.hAdd i M))))",
+   "Swarm.iter : {X : Type} → (Nat → X → X) → Nat → X → X := fun {X} f x => Nat.brecOn (motive := fun x => X → X) x (Swarm.iter._f f)",
+   "Swarm.iter._f : {X : Type} → (Nat → X → X) → (x : Nat) → Nat.below (motive := fun x => X → X) x → X → X := fun {X} f x f_1 =>\n  Swarm.iter.match_1 (fun x => Nat.below (motive := fun x => X → X) x → X → X) x (fun _ x => id)\n    (fun n x => Function.comp (f (instHAdd.hAdd n 1)) x.1) f_1",
+   "Swarm.iter.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((n : Nat) → motive n.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n",
+   "Swarm.Minimal : {X : Type} → [TopologicalSpace X] → (Nat → X → X) → Prop := fun {X} [TopologicalSpace X] f => ∀ (x : X), Dense (Set.range fun n => Swarm.iter f n x)",
+   "Swarm.SyndeticallySensitive : {X : Type} → [MetricSpace X] → (Nat → X → X) → Prop := fun {X} [inst : MetricSpace X] f =>\n  Exists fun δ =>\n    And (Real.instLT.lt 0 δ)\n      (∀ (U : Set X),\n        IsOpen U →\n          U.Nonempty →\n            Swarm.Syndetic\n              {\n                Mem := fun n =>\n                  And (instLENat.le 1 n)\n                    (Exists fun x =>\n                      And (Set.instMembership.mem U x)\n                        (Exists fun y =>\n                          And (Set.instMembership.mem U y)\n                            (Real.instLT.lt δ (inst.dist (Swarm.iter f n x) (Swarm.iter f n y))))) })"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
