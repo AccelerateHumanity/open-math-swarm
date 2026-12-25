@@ -1,0 +1,7 @@
+{"statement":"Question 4.1 of arXiv:2512.15461, read as an assertion: for all k>=1 and n>=2k, ex_<(n,{Nest-M_k,Cross-M_k}) = ex_<(n, not-Sep-M_k).",
+"verdict":"claimed_disproof","confidence":0.98,"complete_argument":true,
+"summary":"No. k=3, n=6: K_6 minus the edge 25 (14 edges) has no nested and no crossing 3-matching, while the right side is at most 13 (exactly 12). Strict inequality for every k>=3, n>=2k with linear gap (uses Theorem 2.1 in its Table 1 form); for odd k the left side equals 2(k-1)n-(k-1)(2k-1); for even k it is at least (2k-3)n+ceil(n/2)-2(k-1)^2.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2512_15461_Question_4_1_71efcb11",
+"lean_path":"work/p12/2512_15461_Question_4_1/solution.lean","writeup_path":"work/p12/2512_15461_Question_4_1/writeup.md",
+"next_step":"Prove the matching upper bound for even k>=4.",
+"references":["arXiv:2512.15461v2","arXiv:2609.14484v2","V. Dujmovic, D. R. Wood, On Linear Layouts of Graphs, DMTCS 6 (2004) 339-358"]}

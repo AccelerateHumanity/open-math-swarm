@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2512_15461_Question_4_1_71efcb11",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2512.15461, Question 4.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_15461_Question_4_1_71efcb11 (5.4s)\nwarning: Swarm/Cown_arXiv_2512_15461_Question_4_1_71efcb11.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_15461_Question_4_1_71efcb11:irArts\nwarning: Swarm/Cown_arXiv_2512_15461_Question_4_1_71efcb11.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k n : Nat),\\n  instLENat.le 1 k →\\n    instLENat.le (instHMul.hMul 2 k) n →\\n      Eq (Swarm.exOrd n (Set.instMax.max (Swarm.nestM k) (Swarm.crossM k))) (Swarm.exOrd n (Swarm.notSepM k))\",\"Swarm.exOrd : Nat → {m : Nat} → Set (SimpleGraph (Fin m)) → Nat := fun n {m} F =>\\n  Nat.instSupSet.sSup\\n    {\\n      Mem := fun c =>\\n        Exists fun G =>\\n          And (∀ (H : SimpleGraph (Fin m)), Set.instMembership.mem F H → Not (Swarm.ContainsCopy G H))\\n            (Eq G.edgeSet.ncard c) }\",\"Swarm.ContainsCopy : {n m : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin m) → Prop := fun {n m} G H =>\\n  Exists fun f =>\\n    ∀ (a b : Fin m),\\n      H.Adj a b →\\n        G.Adj ((instFunLikeOrderEmbedding (Fin m) (Fin n)).coe f a)\\n          ((instFunLikeOrderEmbedding (Fin m) (Fin n)).coe f b)\",\"Swarm.nestM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k Swarm.Nested\",\"Swarm.matchingsWith : (k : Nat) →\\n  (Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Prop) →\\n    Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k P =>\\n  {\\n    Mem := fun H =>\\n      And (∀ (v : Fin (instHMul.hMul 2 k)), ExistsUnique fun w => H.Adj v w)\\n        (∀ (x y u v : Fin (instHMul.hMul 2 k)),\\n          instLTFin.lt x y → instLTFin.lt u v → H.Adj x y → H.Adj u v → Ne x u → Ne x v → Ne y u → Ne y v → P x y u v) }\",\"Swarm.Nested : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => Or (Set.instLE.le (Set.Icc u v) (Set.Icc x y)) (Set.instLE.le (Set.Icc x y) (Set.Icc u v))\",\"Swarm.crossM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k Swarm.Crossing\",\"Swarm.Crossing : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => And (Not (Swarm.Separated x y u v)) (Not (Swarm.Nested x y u v))\",\"Swarm.Separated : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => Disjoint (Set.Icc x y) (Set.Icc u v)\",\"Swarm.notSepM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k fun x y u v => Not (Swarm.Separated x y u v)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k n : Nat),\n  instLENat.le 1 k →\n    instLENat.le (instHMul.hMul 2 k) n →\n      Eq (Swarm.exOrd n (Set.instMax.max (Swarm.nestM k) (Swarm.crossM k))) (Swarm.exOrd n (Swarm.notSepM k))",
+   "Swarm.exOrd : Nat → {m : Nat} → Set (SimpleGraph (Fin m)) → Nat := fun n {m} F =>\n  Nat.instSupSet.sSup\n    {\n      Mem := fun c =>\n        Exists fun G =>\n          And (∀ (H : SimpleGraph (Fin m)), Set.instMembership.mem F H → Not (Swarm.ContainsCopy G H))\n            (Eq G.edgeSet.ncard c) }",
+   "Swarm.ContainsCopy : {n m : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin m) → Prop := fun {n m} G H =>\n  Exists fun f =>\n    ∀ (a b : Fin m),\n      H.Adj a b →\n        G.Adj ((instFunLikeOrderEmbedding (Fin m) (Fin n)).coe f a)\n          ((instFunLikeOrderEmbedding (Fin m) (Fin n)).coe f b)",
+   "Swarm.nestM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k Swarm.Nested",
+   "Swarm.matchingsWith : (k : Nat) →\n  (Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Fin (instHMul.hMul 2 k) → Prop) →\n    Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k P =>\n  {\n    Mem := fun H =>\n      And (∀ (v : Fin (instHMul.hMul 2 k)), ExistsUnique fun w => H.Adj v w)\n        (∀ (x y u v : Fin (instHMul.hMul 2 k)),\n          instLTFin.lt x y → instLTFin.lt u v → H.Adj x y → H.Adj u v → Ne x u → Ne x v → Ne y u → Ne y v → P x y u v) }",
+   "Swarm.Nested : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => Or (Set.instLE.le (Set.Icc u v) (Set.Icc x y)) (Set.instLE.le (Set.Icc x y) (Set.Icc u v))",
+   "Swarm.crossM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k Swarm.Crossing",
+   "Swarm.Crossing : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => And (Not (Swarm.Separated x y u v)) (Not (Swarm.Nested x y u v))",
+   "Swarm.Separated : {m : Nat} → Fin m → Fin m → Fin m → Fin m → Prop := fun {m} x y u v => Disjoint (Set.Icc x y) (Set.Icc u v)",
+   "Swarm.notSepM : (k : Nat) → Set (SimpleGraph (Fin (instHMul.hMul 2 k))) := fun k => Swarm.matchingsWith k fun x y u v => Not (Swarm.Separated x y u v)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

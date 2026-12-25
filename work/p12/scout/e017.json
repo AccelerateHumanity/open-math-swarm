@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2502.00746",
+   "label": "Question 6 (B. Ricceri)",
+   "title": "The Hartman-Stampacchia Theorem and the Maximum Displacements of Nonvanishing Continuous Vector-Valued Functions",
+   "url": "https://arxiv.org/abs/2502.00746",
+   "statement": "Let E be a (real) normed space and F ⊂ E a linear subspace with dim(F) = ∞. Does there exist a continuous mapping ψ : E → E* and a linear and continuous operator ϕ : E → E* satisfying the conditions (a3) for every y ∈ E there exists x ∈ F satisfying ψ(y)(x) ≠ 0; (b3) for every x ∈ F \\ {0} there exists y ∈ E satisfying ϕ(y)(x) ≠ 0; such that sup_{y∈E} ‖ϕ(y) − ψ(y)‖_{E*} < +∞? (E* is the dual with its norm topology.)",
+   "known": "Theorem 4.6 of the paper: yes when E is a Hilbert space, by a fixed-point-free self-map of the unit ball of F. The paper says: 'The question remains open if E is not a Hilbert space.'",
+   "why": "Scout's sketch (unrefereed) suggests a full answer: YES if F is separable, NO in general. Positive: choose x_n* in the unit ball of F* separating the points of F and biorthogonal y_n in E, y_n* in E*; put ϕ(y)(x) = Σ c_n x_n*(x) y_n*(y) with small c_n > 0 (extend x_n* to E). Then (b3) holds, and y ↦ ϕ(y)|_F is compact, so it misses some g in F*; extend g to E and put ψ = ϕ − g. This never vanishes on F and ϕ − ψ is constant. Negative: E = F = c_0(Γ), Γ uncountable. For a bounded bilinear form B on c_0(Γ), averaging over signs gives Σ|B(e_β,e_γ)|² ≤ ‖B‖² on finite sets, so only countably many pairs are nonzero; for any other γ, ϕ(y)(e_γ)=0 for all y and (b3) fails. First step: write this out and check it; then formalize.",
+   "status_check": "prior.py: no tracker entry, and no GitHub issue or repository naming the paper; the content-word GitHub search was refused. Two kinds of WebSearch phrasing found only the paper itself and no later answer. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2505.24657",
+   "label": "Question 2",
+   "title": "A note on multi-transitivity in non-autonomous discrete systems",
+   "url": "https://arxiv.org/abs/2505.24657",
+   "statement": "For an autonomous discrete dynamical system strong transitivity implies syndetical transitivity. Does the result hold for non-autonomous discrete dynamical systems? Definitions: X is a compact metric space, f_n : X → X continuous (n ≥ 1), f_1^n = f_n∘…∘f_1. (X,f_{1,∞}) is strongly transitive if for every nonempty open U there is M with ⋃_{i=1}^M f_1^i(U) = X; it is syndetically transitive if for all nonempty open U,V the set {n ≥ 1 : f_1^n(U) ∩ V ≠ ∅} has bounded gaps. (The paper writes 'non-empty subset'; open sets are meant.)",
+   "known": "True for a single map (reference [22] of the paper). The author proves many such transfers when f_n → f uniformly and the tails converge collectively, and gives counterexamples to others; this one is left open.",
+   "why": "Scout's counterexample (unrefereed), even with every f_n an isometry and f_n → id uniformly: X = R/Z, f_n = rotation by 1/n. Then f_1^n is rotation by the harmonic number H_n, which tends to infinity with steps tending to 0, so finitely many images of any arc cover the circle; but for two short disjoint arcs the hitting times have gaps growing geometrically, so they are not syndetic. Even smaller: X = {0,1}, f_1 = f_2 = swap, f_n = id for n ≥ 3. The follow-up is whether collective convergence restores the implication. Easy to formalize.",
+   "status_check": "prior.py: no tracker entry and no GitHub issue naming the paper; content searches on GitHub were refused. WebSearch and the texts of the later or related papers 2509.06416 (same author), 2410.13614 and 2501.11359, searched for 'strongly transitive' and 'syndetically transitive', show no answer to this question. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 9.5,
+   "interest": 2.5,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2505.24657",
+   "label": "Question 3 (part on Theorem 18)",
+   "title": "A note on multi-transitivity in non-autonomous discrete systems",
+   "url": "https://arxiv.org/abs/2505.24657",
+   "statement": "If we drop the condition 'uniform convergence' in Theorem 18, does the result still hold in non-autonomous discrete dynamical systems? That is: let X be a compact metric space and f_n : X → X continuous, f_1^n = f_n∘…∘f_1. Suppose that for all nonempty open U,V the set {n : f_1^n(U) ∩ V ≠ ∅} has bounded gaps, and that some orbit {x, f_1^1(x), f_1^2(x), …} is not dense in X. Must there be δ > 0 such that for every nonempty open U the set {n : diam f_1^n(U) > δ} has bounded gaps? (The question also asks whether collective convergence can be dropped in Theorem 17: f_n feebly open, surjective, uniformly convergent to f, totally transitive with dense periodic points ⇒ weakly mixing.)",
+   "known": "Theorem 18: yes if f_n converges uniformly to some map f. The proof uses uniform convergence only to get equicontinuity of finite compositions f_j^i.",
+   "why": "Scout's counterexample for the Theorem 18 part (unrefereed): X = R ∪ {∞} (a circle with the chordal metric), g_n(x) = x + t_n, g_n(∞) = ∞, f_n = g_n∘g_{n−1}^{-1}. Choose t_n periodic along disjoint arithmetic progressions so that each open interval with rational ends contains t_n for a syndetic set of n (t_n = q_j when 2^(j-1) exactly divides n, with (q_j) an enumeration of Q). Then the system is syndetically transitive, ∞ is a fixed point so it is not minimal, and a short bounded interval has all its images short in the chordal metric, so it is not sensitive at all. The Theorem 17 part looks harder and stays for the team.",
+   "status_check": "Same searches as for Question 2 of this paper: no tracker entry; no later paper found that answers it; 2509.06416 opened and searched for the relevant terms only. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 9,
+   "interest": 2.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2501.04676",
+   "label": "Conjecture 2.16",
+   "title": "Discrete μ-dichotomy spectrum: beyond uniformity and new insights",
+   "url": "https://arxiv.org/abs/2501.04676",
+   "statement": "Let A : Z → R^{d×d} and x(n+1) = A(n)x(n), with transition matrix Φ(k,n). An invariant projector is a map P : Z → R^{d×d} of idempotents with A(n)P(n) = P(n+1)A(n) such that A(n) : ker P(n) → ker P(n+1) is an isomorphism for all n; this defines Φ(k,n) on ker P(n) also for k < n. A growth rate is a nondecreasing μ : Z → (0,∞) with μ(0)=1, μ(n)→∞ as n→∞ and μ(n)→0 as n→−∞. The system has a slow nonuniform μ-dichotomy (sNμD) with projector P if there are K ≥ 1, α < 0, β > 0, θ,ν ≥ 0 with ‖Φ(k,n)P(n)‖ ≤ K(μ(k)/μ(n))^α μ(n)^{sgn(n)θ} for k ≥ n and ‖Φ(k,n)(Id−P(n))‖ ≤ K(μ(k)/μ(n))^β μ(n)^{sgn(n)ν} for k ≤ n. Conjecture: if both n ↦ P(n) and n ↦ P̃(n) are invariant projectors with which the system has sNμD, then they commute, i.e. P(n)P̃(n) = P̃(n)P(n) for every n ∈ Z. Moreover, in that case, one of the following holds: (i) for every n ∈ N there is some ξ ∈ R^d \\ {0} such that P(n)ξ = ξ and P̃(n)ξ = 0; (ii) P(n) = P̃(n) for every n ∈ N.",
+   "known": "No case beyond ordinary (non-slow) dichotomies, where the projector is unique. The paper's Example 2.12 gives a scalar system that has sNμD both with projector 1 and with projector 0.",
+   "why": "Appears false for a trivial reason the authors overlooked (scout's sketch, unrefereed): take Example 2.12 times the identity matrix in dimension 2, i.e. A(n) = e·I for n < −1 and A(n) = e^{-1}·I for n ≥ −1, with μ(n)=e^n. Every constant projector P is invariant and, since the scalar system satisfies both estimates, the system has sNμD with every constant P. Two constant non-commuting projectors refute the conjecture. One may then ask for the right replacement of the paper's Lemma 2.17.",
+   "status_check": "The companion Conjecture 2.15 of the paper is NOT open: a Lean disproof is in Left to Solve pull request 158288 (opened; it refutes 'UPP implies USP' and proves the direction 'USP implies UPP' without any commutation hypothesis). I searched that proof file for 'commut' and '2.16' and found no treatment of 2.16. WebSearch found no paper settling 2.16. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 9.5,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2504.13350",
+   "label": "Question 1 (and Question 2)",
+   "title": "Summability Methods for the Greedy Algorithm in Banach spaces",
+   "url": "https://arxiv.org/abs/2504.13350",
+   "statement": "Let X be a real or complex Banach space with a basis (x_n), meaning the span is dense, there are biorthogonal functionals x_n*, and sup‖x_n‖, sup‖x_n*‖ < ∞. A greedy ordering of x is a sequence (k_j) such that for every m the set {k_1,…,k_m} has m elements and |x*_i(x)| ≥ |x*_l(x)| for i in it and l outside it. Put C_n(x) = Σ_{j=1}^n ((n+1−j)/n) x*_{k_j}(x) x_{k_j}. The basis is C-Cesàro quasi-greedy (C-CQG) if ‖C_n(x)‖ ≤ C‖x‖ for all x, n and all greedy orderings, and C-de la Vallée-Poussin quasi-greedy (C-VPQG) if ‖2C_{2n}(x) − C_n(x)‖ ≤ C‖x‖ for all such x, n and orderings. It is C-quasi-greedy if ‖Σ_{j≤m} x*_{k_j}(x) x_{k_j}‖ ≤ C‖x‖ for all x, m and orderings. Question 1: if (x_n) is a CQG or a VPQG basis of X, is it quasi-greedy? Question 2: if it is a 1-CQG basis, is it C-quasi-greedy for some C ≥ 1?",
+   "known": "Proposition 6.2 of the paper: a VPQG basis that is democratic is quasi-greedy (indeed almost greedy); Corollary 6.5 gives a dichotomy for VPQG bases. Quasi-greedy implies CQG.",
+   "why": "A counterexample to Question 1 looks plausible. Split the basis into blocks B_k of equal size N, give the block vectors 2^{-k}1_{B_k} the role of the exponentials e_k, and define the norm as the maximum of an unconditional part and the sup norm on the circle of Σ_k 2^k·avg_{B_k}(a)·e_k. Greedy order then goes block by block, Cesàro greedy sums behave like Fejér means (bounded) and greedy sums like Dirichlet sums (log growth); take a direct sum over larger and larger numbers of blocks. The point to check is vectors with unequal shares in the blocks or intermingled levels, where the unconditional part must absorb the error. If this fails, the obstruction should suggest a proof (averaging over orderings already gives ‖1_B‖ ≤ 2C‖1_A‖-type bounds for B ⊂ A). Small finite-dimensional norms can be tested by linear programming.",
+   "status_check": "prior.py: no tracker entry and no GitHub repository naming the paper; the GitHub issue searches were refused. WebSearch with the authors' names and the content found only the paper and earlier works. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2504.08938",
+   "label": "Conjecture 1.4 (Edge Perturbation Conjecture)",
+   "title": "Fourier levels and almost sure bounds on higher-order derivatives in first-passage percolation",
+   "url": "https://arxiv.org/abs/2504.08938",
+   "statement": "Let 0 < a < b and d ≥ 3. Give each nearest-neighbour edge of the box [−2n,2n]^d in Z^d the weight a or b; for such a configuration ω let f_n(ω) be the least total weight of a path between two fixed vertices (in the paper 0 and nv). For a set S of k edges put ∂_S f_n(ω) = Σ_{T⊆S} (−1)^{k−|T|} f_n(ω_T), where ω_T equals b on T, a on S∖T and ω elsewhere. Let U_k and L_k be the maximum and minimum of ∂_S f_n(ω)/(b−a) over all n, all S with |S| = k and all ω. Conjecture: for all integers k ≥ 2, U_k = C(k−2, ⌈(k−2)/2⌉) and L_k = −C(k−2, ⌈(k−2)/2⌉).",
+   "known": "The paper proves both values for k = 2,3,4, the bounds U_k ≥ C(k−2,⌈(k−2)/2⌉) and L_k ≤ −C(k−2,⌈(k−2)/2⌉) for all k, U_{k+1} ≤ U_k − L_k, L_{k+1} ≥ L_k − U_k, and the upper bound 2^{k−2}. If it holds for an odd k it holds for k+1. A Left to Solve file reduces the general conjecture to remaining cases and treats k = 5, 6 when 2a is an integer multiple of b−a (it takes the order-3 bound and attainment as hypotheses).",
+   "why": "Clean finite combinatorics: f as a function of the k edge states is a shortest-path length, i.e. a min of 'constant + number of visited raised edges'. Arbitrary monotone 1-Lipschitz functions on the cube reach 2^{k−2} (take ⌊|x|/2⌋), so the path-splicing constraint is essential. Scout's experiment: simulated annealing over acyclic networks with k ordered special edges and small integer connection costs gave exactly 3, 6, 10 for k = 5, 6, 7, both signs, never more (short heuristic runs; for k = 8 they did not converge). First attack: k = 7 and 9 with cyclic/undirected order, where an edge can be entered from both ends; in parallel an induction by splicing or a Sperner/symmetric-chain argument.",
+   "status_check": "prior.py found one hit, Left to Solve pull request 175412 (reductions/arxiv-2504.08938.R1.lean). I opened the statement and final theorem: it is a partial reduction, whose hypothesis H3 keeps all other upper bounds, so the general conjecture (k ≥ 7, and k = 5, 6 for general a, b) is not settled there. WebSearch for the conjecture's name with 'proved' and 'counterexample' found only the authors' papers. Not searchable from this machine: Zenodo, Palomar registry, Semantic Scholar; several GitHub issue/repository searches were refused by rate limits, so repeat prior.py before publishing.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts (the whole batch). 12 papers fetched and searched for conjectures and questions; relevant parts of 2501.04676, 2502.00746, 2504.08938, 2504.13350, 2505.24657 read, 2509.08190 and others only around the statements. Three related papers (2509.06416, 2410.13614, 2501.11359) searched by keyword, and two Left to Solve pull requests inspected. No paper was read in full. Left out: 2501.04676 Conjecture 2.15 (already disproved in Lean) and 2509.08190 Conjecture 3.1 (tetrahedron Nieuwland constant; too heavy for a day)."
+}
