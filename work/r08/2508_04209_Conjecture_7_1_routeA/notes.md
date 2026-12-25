@@ -12,3 +12,10 @@ P0 may be ANY subprojection of P (numerically). Idea: M''=a1+a0/2-1 satisfies th
 testing x=phi=diag P1 in routing (cert2.py).
 cert4.py: routing certificate with BEST x (LP) holds numerically for M_alpha = a1+alpha*a0/2-1, alpha=0,1,2. Need explicit x. alpha=2 (K-T's own M): claim becomes
  sum_{i<j}[(a_ij-1-(th_i+th_j)/2)_+ + |x_i-x_j| min(p_j-P_ij,1-p_i+P_ij)] <= k(r+1)/2 (x_i>=x_j).
+c5.cpp: alpha=2, x=phi^2/(2(1-theta)) nearly/perhaps works. Write al=p_i-P_ij=al1+al0, be=p_j-P_ij=be1+be0 (0=P0 part). K-T sum_{i<j} al*be = k(k+1)/2 and
+sum_{i<j} (al1*be+al*be1)/2 = r(k+1)/2, sum_{i<j} theta_ij^2 (1/(1-th_i)+1/(1-th_j))/2 <= m/2; total = target k(r+1)/2.
+Try POINTWISE: (al+be-1-thbar)_+ + y min(be,1-al) <= (al1 be+al be1)/2 + theta_ij^2 avg(1/(1-th)).   (pt.py)
+Better pointwise candidate with exact sum: G=(al1 be+al be1)/2 + (th_ij/2)[(P_ij-phi_i)/(1-th_i)+(P_ij-phi_j)/(1-th_j)].
+(The LP over x in cert4 is trivial by homogeneity: x->0. x only matters as proof help.)
+pt2.py: exact-sum family G=(phi_i p_j+phi_j p_i)/2-(phi_i+phi_j)P_ij+phi_ij^2+(B_i+B_j)phi_ij th_ij+(C_i+C_j)th_ij^2, C(1-th)<=1/2+phi(B-1/2).
+lpf.py: LP over arbitrary vertex functions x,a,b,A,B,C of (phi,theta) deciding if any pointwise certificate of this quadratic type exists.

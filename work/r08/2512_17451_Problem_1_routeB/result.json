@@ -1,0 +1,6 @@
+{"statement":"For the free FK-Ising (q=2) measures nu_beta^V with edge weights exp(beta|i-j|^{-2})-1 and beta_c^V = sup{beta>=0 : nu_beta^V(infinite cluster)=0}, one has beta_c^N = beta_c^Z (alpha=2). The write-up treats every real q>=1.",
+"verdict":"claimed_proof","confidence":0.85,"complete_argument":true,
+"summary":"Hand proof in writeup.md, not formalized and not independently reviewed. For beta>beta_c^Z and arbitrarily small sprinkling, a free box has one component containing almost all of the infinite cluster in its middle; a partition-function comparison transfers this to typical scales of the half-line measure; blocks of one such scale give a coarse inverse-square model with coupling beta*theta^2>1, which percolates on N by renormalization. Uses the published theorem beta*theta^2>=1.",
+"lean_status":"draft","lean_path":"work/r08/2512_17451_Problem_1_routeB/draft.lean","writeup_path":"work/r08/2512_17451_Problem_1_routeB/writeup.md",
+"next_step":"Independent line-by-line review, first of Lemma 2, Proposition 3 and Proposition 6; then a Lean plan starting with the finite Lemmas 5, 7, 8.",
+"references":["arXiv:2512.17451v2","arXiv:2011.04642v2","arXiv:2607.18011v2 (introduction)"]}
