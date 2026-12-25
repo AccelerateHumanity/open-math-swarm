@@ -1,0 +1,19 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/11_17b.lean",
+   "target": "Kourovka.«11.17b».kourovka_11_17b",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "Not settled. The formal statement matches the source; no formalization flaw found. d(G) is the lcm of the cycle lengths of the maps x -> x^-1 y^-1 x y. Random search for cycles found no counterexample: for 79 simple groups (A5-A16, L2(q) for 20 values of q up to 128, L3(q) q<=16, L4(3,4,5), L5(2,3), L6(2), L7(2), U3(q) q<=9, U4(2,3,4), U5(2), U6(2), PSp4(q) q<=9, Sp6(2), PSp6(3), Sp8(2), O8+-(2), O10+-(2), Sz(8), Sz(32), M11, M12, M22, M23, M24, J1) the lcm of the cycle lengths found is divisible by the exponent (exponent taken as the lcm of orders of 20000 random elements, strictly a lower bound; group orders confirmed by Schreier-Sims). Elementary remark proved in the write-up: if q=p^f and q-1 does not divide n+1, then the least p^a >= n divides d(PSL_{n+1}(q)); this is the full p-part of the exponent unless n is a power of p. It does not settle any family. Prior art: the Notebook (v51) lists no solution and web searches showed none, but GitHub issues/PRs (rate limited), Zenodo and the Palomar registry could not be searched.",
+   "next_step": "Repeat the GitHub issue/PR search when the rate limit allows. A full proof appears to need the classification: cycles for anisotropic tori uniformly in q (first case: primes dividing q^2+q+1 in L3(q)) and large sporadics (47 in the Baby Monster and Monster).",
+   "references": [
+    "Kourovka Notebook, Problem 11.17, arXiv:1401.0300 (read in v51)",
+    "N. D. Gupta, H. Heineken, Math. Z. 95 (1967), 276-287 (cited in the Notebook for part a, soluble groups; not opened)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/Kourovka/11_17b.md"
+  }
+ ]
+}

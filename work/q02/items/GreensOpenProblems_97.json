@@ -1,0 +1,53 @@
+{
+ "problems": [
+  {
+   "file": "GreensOpenProblems/97.lean",
+   "target": "Green97.green_97",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/97.md",
+   "references": [
+    "arXiv:2107.13460",
+    "arXiv:2109.08083",
+    "arXiv:2112.03336"
+   ],
+   "summary": "No progress. The formal statement is faithful; the answer placeholder formally admits numQueens itself, which the docstring excludes. Only Q(n)=((1+o(1)) n e^{-alpha})^n is known, and no closed form for alpha was found in the literature reached. An asymptotic for Q(n) needs alpha to precision o(1/n) plus lower-order factors. Sources not opened: Zenodo, Palomar registry, citation lists, OEIS page (search extract only); GitHub issue search was mostly rate-limited, and agentforce314/open-math-lab PRs #3 and #8 were seen by title only (#8 says 'no claim').",
+   "next_step": "None realistic in the short term."
+  },
+  {
+   "file": "GreensOpenProblems/97.lean",
+   "target": "Green97.green_97.variants.alpha",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/97.md",
+   "references": [
+    "arXiv:2107.13460",
+    "arXiv:2109.08083",
+    "arXiv:2112.03336"
+   ],
+   "summary": "No progress. alpha is the value of Simkin's infinite-dimensional entropy optimisation; the sources reached give only numerical enclosures (1.944000752 to 1.944001082). Naming the optimum is not the closed form asked for. Sources not opened: Zenodo, Palomar registry, citation lists, OEIS page (search extract only); GitHub issue search was mostly rate-limited, and agentforce314/open-math-lab PRs #3 and #8 were seen by title only (#8 says 'no claim').",
+   "next_step": "Study the Euler-Lagrange equations of the optimisation problem for an explicit solution."
+  },
+  {
+   "file": "GreensOpenProblems/97.lean",
+   "target": "Green97.green_97.variants.toroidal",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/GreensOpenProblems/97.md",
+   "references": [
+    "arXiv:1510.05987",
+    "arXiv:2109.08083",
+    "arXiv:2611.17197",
+    "OEIS A007705"
+   ],
+   "summary": "Nothing proved. Unproved heuristic prediction: for gcd(n,6)=1, T(n) ~ e^{-3/2} n^3 (n!)^3/n^{2n}. The factor n^2 comes from the linear relations among x, y, x+y, x-y, the factor n from (x+y)^2+(x-y)^2=2x^2+2y^2, and e^{-3/2} from pair correlations (four triples of forms at -1/2 each, one quadruple at +1/2). The same recipe gives the proved Eberhard-Manners-Mrazovic semiqueens formula. Ratio T(n)/prediction, no fitted constant: 1.198, 1.187, 1.062, 1.057 at n=23, 25, 29, 31 (OEIS counts from a search extract); Monte Carlo 1.05+-0.12 at n=35 and 0.87+-0.11 at n=37; small n fluctuate widely (0.38 at n=11, 3.51 at n=13). Consistent with limit 1 but not decisive. We did not find this formula stated in the sources reached. Sources not opened: Zenodo, Palomar registry, citation lists, OEIS page (search extract only); GitHub issue search was mostly rate-limited, and agentforce314/open-math-lab PRs #3 and #8 were seen by title only (#8 says 'no claim').",
+   "next_step": "A proof needs a higher-order (quadratic) version of the Eberhard-Manners-Mrazovic circle method; meanwhile lower-variance estimates of T(n) for n from 35 to 60 would test the constant."
+  }
+ ]
+}

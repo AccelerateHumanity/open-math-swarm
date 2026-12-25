@@ -1,0 +1,20 @@
+{
+ "problems": [
+  {
+   "file": "Kourovka/17_69.lean",
+   "target": "Kourovka.«17.69».kourovka_17_69",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "No proof or counterexample, and no formalization flaw: the statement is faithful to the question. It must hold for every prime p. p=2,3 are elementary and p=5 is due to Jabara (seen only as search extracts). Standard reductions written up: for nontrivial G, a free action on a nonzero abelian group exists iff Z[1/p][G]/(1+g+...+g^(p-1) : g≠1) is nonzero; abelian G is cyclic; a noncyclic G contains an infinite 2-generated subgroup of exponent p that is not residually finite (Zelmanov), which rules out linear and p-adic constructions. Numerical experiment (mod one prime, unreviewed code): using only the norm relations of h, g and h^i g^j, 1 lies in the ideal for p=5 at syllable length 8, but not for p=7 up to length 8, where the corank grows about fivefold per step. This proves nothing about p=7. Not searched: GitHub issues and pull requests (API rate limit), Zenodo and Palomar (blocked). A lean4human GitHub repository on this problem was read and contains only the statement.",
+   "references": [
+    "Kourovka Notebook, arXiv:1401.0300v51, Problem 17.69 (read; no comment on a solution)",
+    "E. Jabara, Fixed point free actions of groups of exponent 5, J. Aust. Math. Soc. 77 (2004) 297-304 (search extract only)",
+    "E. Jabara, Free actions of groups of exponent 5, Algebra and Logic 50 (2011) 466-469 (search extract only)"
+   ],
+   "next_step": "Rerun the GitHub, Zenodo and Palomar search. Mathematically: for p=7 add norm relations of longer words and longer products; for a counterexample, an iterated small-cancellation construction showing the quotient ring is nonzero for a large prime p.",
+   "writeup_path": "/home/user/open-math-swarm/work/q02/triage/no_progress/17_69.md"
+  }
+ ]
+}

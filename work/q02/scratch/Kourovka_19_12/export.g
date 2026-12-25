@@ -1,0 +1,21 @@
+SetPrintFormattingStatus("*stdout*",false);
+LoadPackage("ctbllib",false);
+Exp1:=function(t,name)
+ local irr,N,p,z,g,cache,f,row,k,i,vals;
+ irr:=List(Irr(t),ValuesOfClassFunction); k:=Length(irr);
+ N:=1; for row in irr do for i in row do if not IsInt(i) then N:=Lcm(N,Conductor(i));fi;od;od;
+ p:=N*QuoInt(2^34,N)+1; if p<2^34 then p:=p+N;fi;
+ while not IsPrimeInt(p) or Size(t) mod p=0 do p:=p+N;od;
+ g:=PrimitiveRootMod(p); z:=PowerModInt(g,(p-1)/N,p);
+ cache:=NewDictionary(E(5),true,Cyclotomics);
+ f:=function(x) local n,c,w,s,j,u;
+  if IsInt(x) then return x mod p;fi;
+  u:=LookupDictionary(cache,x); if u<>fail then return u;fi;
+  n:=Conductor(x); c:=CoeffsCyc(x,n); w:=PowerModInt(z,N/n,p); s:=0;
+  for j in [n,n-1..1] do s:=(s*w+c[j]) mod p;od;
+  AddDictionary(cache,x,s); return s; end;
+ Print("T ",ReplacedString(name," ","_")," ",k," ",p,"\n");
+ for i in SizesCentralizers(t) do Print(i mod p," ");od;Print("\n");
+ for i in PowerMap(t,-1) do Print(i-1," ");od;Print("\n");
+ for row in irr do for i in row do Print(f(i)," ");od;Print("\n");od;
+end;
