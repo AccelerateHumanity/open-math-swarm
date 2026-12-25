@@ -1,10 +1,11 @@
 import fam,itertools,sys,random
 import trans2
 from trans2 import *
-trans2.MS[:]=[0,1,20]
+
 n0=int(sys.argv[1]);L=n0//2;seed=int(sys.argv[2]);random.seed(seed)
 base=[a for a,_ in fam.CFG[n0]]
 orders=sorted(set(itertools.permutations(base)))
+from joint import joint
 import time;t0=time.time()
 best=0;cnt=0
 def sv(miss,p1):
@@ -22,6 +23,11 @@ while time.time()-t0<float(sys.argv[3]):
     cnt+=1;ok=[]
     for miss in range(3):
         ok.append([p for p in P if sv(miss,p)])
-        if len([1 for q in ok if not q])>1: break
-    if len([1 for q in ok if q])>1: print(names,ws,ok,flush=True)
+        if not ok[-1]: break
+    if all(ok):
+        got=[]
+        for ps in itertools.product(*ok):
+            r=joint(n0,[(p,a) for p,a in zip(ps,(0,1,0))],20)
+            if isinstance(r,list): got.append(ps)
+        print(names,ws,ok,got,flush=True)
 print('tested',cnt)

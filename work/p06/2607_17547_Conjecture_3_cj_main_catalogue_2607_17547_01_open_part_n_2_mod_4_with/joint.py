@@ -1,6 +1,6 @@
 import sys,itertools,json,fam,trans2
 from trans2 import *
-trans2.MS[:]=[0,1,2,20,21]
+trans2.MS[:]=[0,1,20]
 def joint(n0,ps,T=60):
     N=n0;mx=rowmax(n0,0);sp=specials(n0);m=cp_model.CpModel();X=[]
     for miss,(p,a) in enumerate(ps):

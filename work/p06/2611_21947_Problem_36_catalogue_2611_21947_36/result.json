@@ -1,0 +1,16 @@
+{
+ "statement": "Problem 36 of arXiv:2611.21947: find an upper bound for vr(P,T) when n+1 is not a Hadamard number which nearly matches delta(n)^(-1/n), in the spirit of Theorem 27; at the very least show vr(P,T) ~ delta(n)^(-1/n) (ratio -> 1). T an n-simplex, P an n-parallelotope, delta(n)=(n+1)^((n+1)/2)/(2^n n!).",
+ "verdict": "already_solved",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Settled in substance by Brent-Osborn (2013), in the language of determinants, not volume ratios. By the source's identity (72), vr(P,T)/delta(n)^(-1/n) = R(n+1)^(-1/n), where R(m)=g_m/m^(m/2) and g_m is the maximal +-1 determinant. arXiv:1208.1805, Corollary 13: 0 <= m ln m - 2 ln g_m = O(m^(21/40) ln m), so vr(P,T)=delta(n)^(-1/n)(1+O(n^(-19/40) ln n)). Brent-Osborn-Smith, arXiv:1211.3248, Theorem 4 (partly computer-assisted) gives R(m)>3^(-(d+3)), d the distance from m=n+1 down to the nearest Hadamard order; with the gap bound d=O(m^(1/6)) quoted there from Livinskyi this gives 1+O(n^(-5/6)). Short check of the asymptotic: g_m >= 2^d h^(h/2) with h=m-d a Hadamard order, so m ln m - 2 ln g_m <= d(1+ln m), and Paley orders 2(q+1) with prime gaps give d=O(m^(21/40)). No new mathematics claimed. GitHub content search was rate-limited; Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "none",
+ "writeup_path": "work/p06/2611_21947_Problem_36_catalogue_2611_21947_36/writeup.md",
+ "next_step": "None needed for the mathematics. Optionally formalize the asymptotic claim, labelled as a known result.",
+ "references": [
+  "arXiv:2611.21947, Problem 36, eqs. (69)-(72)",
+  "R. P. Brent, J. H. Osborn, Electron. J. Combin. 20(2) (2013) P15, arXiv:1208.1805, Corollary 13",
+  "R. P. Brent, J. H. Osborn, W. D. Smith, arXiv:1211.3248, Theorem 4 and eq. (2)",
+  "R. P. Brent, J. H. Osborn, W. D. Smith, arXiv:1402.6817"
+ ]
+}

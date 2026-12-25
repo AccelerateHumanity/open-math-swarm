@@ -1,0 +1,4 @@
+{"statement": "arXiv:2611.21947 Problem 52, first question: exists k_n -> infinity such that for every alpha>0 there is D(alpha) with: if C in C^n and d_BM(C,B) >= alpha n then some k_n-dimensional affine image C' of C has d_BM(C',T^{k_n}) <= D(alpha).",
+ "verdict": "claimed_proof", "confidence": 0.8, "complete_argument": true, "lean_status": "draft",
+ "lean_path": "draft.lean", "writeup_path": "writeup.md",
+ "summary": "YES with k_n ~ alpha^2 sqrt(n)/8 (distance <= 16/alpha^2); uniformly k_n=floor(n^{1/4}) with D=64/alpha^4. Proof: as(C)>=alpha^2 n via Thm 53; Minkowski-center contact data gives affine map P into simplex with many points x_j having weight >= alpha^2/2 at vertex j; Caro-Wei gives k~sqrt n of them with off-diagonal weights <= eps/k; inverse of diagonally dominant matrix shows the projection contains z+rho T while lying in T. Second question (k_n=Omega(n)) open."}
