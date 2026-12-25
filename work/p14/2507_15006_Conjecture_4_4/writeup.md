@@ -57,7 +57,7 @@ Consequently 2g - 3t = 4k+1. The conjectured bound is at most (g-1)/2 for every 
 - `enum.cpp` enumerates all numerical semigroups of genus <= 33 (24896206 of genus 33). The conjecture holds for 2 <= g <= 32. At g = 33 exactly one leaf violates it, the one in section 1. The maximal types and their multiplicities agree with Table 5 of the paper.
 - `verify.py`, `verify33.py` compute g, F, t, minimal generators and the leaf property directly from the definitions for both examples, and confirm the family's formulas on every admissible (D,h) with h <= 12 (2157 cases, and 1057 for the variant).
 - `coverage.py` handles 34 <= g < 400 with Theorem 1. `cpsearch.py` (CP-SAT) searches leaves with F = 2m-1 in the genera that remain; every hit is re-verified by brute force.
-- Together these give counterexamples for g = 33 and for all g >= 34 except possibly 35, 36, 39, 40, 43, 46, 47, 48, 51, 52, 54, 55, 59, 60, 63, 71. For these sixteen the solver reports that no counterexample with F = 2m-1 exists (a solver result, not a proof); leaves with F >= 2m were not examined there.
+- Together these give counterexamples for g = 33 and for all g >= 34 except possibly 35, 36, 39, 40, 43, 47, 51. For these seven, two separate CP-SAT models report that no counterexample exists, one of them (`review/small_genera.py`) without assuming F = 2m-1 (a solver result, not a proof). Corrected after review: an earlier version also listed 46, 48, 52, 54, 55, 59, 60, 63, 71; witnesses for these are in `review/cpsearch_rerun.out` and were checked by brute force twice.
 
 ## 5. Lean
 
@@ -65,7 +65,7 @@ Consequently 2g - 3t = 4k+1. The conjectured bound is at most (g-1)/2 for every 
 
 ## 6. What remains uncertain
 
-- The status of the sixteen genera listed above, and the exact maximal type as a function of g.
+- The status of the seven genera listed above, and the exact maximal type as a function of g.
 - Prior art: web searches found no resolution. GitHub phrase searches were refused by rate limits (only the search by arXiv number was answered, with no hit); Zenodo, Semantic Scholar and the Palomar registry could not be opened.
 
 ## References

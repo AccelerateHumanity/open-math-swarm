@@ -16,12 +16,17 @@ for b in range(1,41):
             n+=1
             if z[h]!=o[h][0]-o[h][1]: print("FAIL",a,b,h);sys.exit()
 print("two-action (a<=b<=40, incl. a=b, h<=12b) all agree:",n)
-bad=[]
-for c in range(3,9):
+# Control: Section 5 says three-action games do show discrepancies (Figure 3).
+bad=[];cnt=0
+for c in range(3,29):
   for b in range(2,c):
     for a in range(1,b):
-      o,z=run((a,b,c),200)
-      f=[h for h in range(201) if z[h]!=o[h][0]-o[h][1]]
-      if f: bad.append((a,b,c,f[0]))
-print("three-action discrepancies (sanity, expected by the paper):",len(bad),bad[:5])
-print("violating Conj 16 hypothesis:",[t for t in bad if t[1]<=2*t[0] or t[2]>=t[0]+t[1]])
+      cnt+=1
+      H=12*c
+      o,z=run((a,b,c),H)
+      f=next((h for h in range(H+1) if z[h]!=o[h][0]-o[h][1]),None)
+      if f is not None: bad.append((a,b,c,f,z[f],o[f]))
+print("three-action sets with max<=28, h<=12*max:",cnt,"with a discrepancy:",len(bad),bad[:8])
+print("of these, inside the hypothesis of Conjecture 16:",[t for t in bad if t[1]<=2*t[0] or t[2]>=t[0]+t[1]][:5])
+# Table 1 of the paper: S={3,5}, AvA outcomes
+print("S={3,5} AvA outcomes h=0..20:",run((3,5),20)[0])

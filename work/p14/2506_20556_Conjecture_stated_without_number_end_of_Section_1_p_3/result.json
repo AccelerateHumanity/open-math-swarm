@@ -1,0 +1,17 @@
+{
+ "statement": "For every s>=2 there is n0 such that for all n>=n0 the graph Gamma(n,1,n-s) (flags of type {1,n-s} of [n], adjacent iff opposite) has independence number C(n,s+1)+(1/s)C(s^2,s+1).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "True, with n0=s^2+1. Shift, then peel the smallest point: per-mark links H(a) subset G(a) are cross-intersecting, and a Katona-type shadow lemma for up-shifted t-intersecting families gives |G|+s|H|<=C(n-2,s-1) for n>=s^2+1, hence alpha(n)<=alpha(n-1)+C(n-1,s). For 3s<=n<=s^2 (s>=3) a refined count (sets missing the largest point are 2-intersecting) preserves the bound s*C(n-1,s). Base n=3s-1: Katona circle (Metsch's theorem). Lower bound: star on s^2 points plus peeled points. Fully formalized.",
+ "references": [
+  "arXiv:2506.20556",
+  "arXiv:2105.06764"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2506_20556_Conjecture_at_the_end_5ed96b78",
+ "lean_path": "work/p14/2506_20556_Conjecture_stated_without_number_end_of_Section_1_p_3/solution.lean",
+ "writeup_path": "work/p14/2506_20556_Conjecture_stated_without_number_end_of_Section_1_p_3/writeup.md",
+ "next_step": "Independent review of the Lean statement against the paper; repeat the literature search where Zenodo, Palomar and Semantic Scholar are reachable."
+}
