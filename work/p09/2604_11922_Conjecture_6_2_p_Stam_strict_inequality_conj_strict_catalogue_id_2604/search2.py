@@ -28,7 +28,7 @@ for n in ns:
   W=[[F(n-i)*F(n-k+i)/(F(n)*F(n-k)) for i in range(k+1)] for k in range(n+1)]
   for p in ps:
     for lam in lams:
-        best=(9,None)
+        best=(np.inf,None)
         for t in range(starts):
             x=rng.normal(size=2*n-2)*rng.choice([.2,.7,1.5])
             r=minimize(val,x,args=(n,p,lam,W),method='Nelder-Mead',options=dict(maxiter=2500*n,maxfev=2500*n,xatol=1e-9,fatol=1e-14))

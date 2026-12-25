@@ -1,0 +1,18 @@
+{
+ "statement": "Clarke, arXiv:2610.17988, Conjecture 8.7: let G={1,s} of order two act on Z^{n+1} by integral matrices preserving the height, P an n-dimensional G-invariant lattice polytope at height one, and phi_P[t] = (sum_k chi_{kP} t^k) det(I - t rho). If phi_P is effective, then phi_{mP} is effective for each positive integer m.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "True for all m. Even m was already known (Stapledon Cor. 7.14, as cited in the paper; not opened by us); odd m>=3 is the new part. With A, L the counting series of lattice points and of s-fixed lattice points, h=(1-t)^{p+q}A and f=(1-t)^p(1+t)^q L are the characters of phi_P at 1 and s; parity h_i=f_i mod 2 is automatic, so effective means |f_i|<=h_i. Let D_m take the coefficients at multiples of m, S=1+t+...+t^{m-1}. Then h^{(m)}=D_m(S^{p+q}h). Odd m: f^{(m)}=D_m(S^p (1-t+...+t^{m-1})^q f), dominated coefficientwise by S^{p+q}h. Even m (own proof, using the hypothesis): with H=(1-t^2)^p L >= 0 (Stanley nonnegativity, proved via a generic half-open decomposition) and S'=(1-t^m)/(1-t^2), f^{(m)}=D_m(S'^p H (1+t^m)^q), and 1+t^m <= S(1+t) gives S'^p H (S(1+t))^q = S^{p+q} f <= S^{p+q} h. The full statement for all m, with polytopes, det(I-t rho) and genuine representations, is accepted by the Lean checker without citing any external theorem. Checked numerically on 180 random polytopes, m=2..5. Prior art: none found, but issue 26306 of the-omega-institute/trureturing (open preregistration of this conjecture) and its linked pull requests could not be opened, GitHub search was rate limited for pull requests mentioning that issue, and Zenodo, Palomar and Semantic Scholar are blocked. Question 8.8 is not answered.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_17988_Conjecture_8_7_8e34795c",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p09/2610_17988_Conjecture_8_7_catalogue_2610_17988_03/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p09/2610_17988_Conjecture_8_7_catalogue_2610_17988_03/writeup.md",
+ "next_step": "Before publishing as new, open trureturing issue 26306 and any linked pull request to check priority; have a reviewer compare the Lean Statement with Section 2.1 and Conjecture 8.7.",
+ "references": [
+  "O. Clarke, arXiv:2610.17988v1, Conjecture 8.7",
+  "A. Stapledon, Equivariant Ehrhart theory, Adv. Math. 226 (2011) 3622-3654, Cor. 7.14 (as cited in Clarke; not opened)",
+  "github.com/the-omega-institute/trureturing issue 26306 (title only seen)"
+ ]
+}

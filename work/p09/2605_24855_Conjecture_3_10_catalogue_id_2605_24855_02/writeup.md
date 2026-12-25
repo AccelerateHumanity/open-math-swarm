@@ -54,7 +54,7 @@ sigma and rho vertices. Then 2*sigma*(rho+1) <= L(n-L).
 *Proof.* Let v be a leaf below p in the first class, and let t_j be the size of the subtree at the ancestor of v of depth j. Delete v, add a
 new vertex p* adjacent to the parent of p, and move what is left of the first class from p to p*. All depths are kept and there is still a leaf of depth h
 below p, so the diameter is d. Counting: the deletion changes W by -D_T(v). In T-v the new vertex p* with its class adds D_{T-v}(p) + 2 +
-2 rho + 2(sigma-1) + 2(sigma-1)rho = D_{T-v}(p) + 2 sigma(rho+1) - 2 rho + 2 rho, that is D_{T-v}(p) + 2 sigma (rho+1).
+2 rho + 2(sigma-1) + 2(sigma-1)rho = D_{T-v}(p) + 2 sigma(rho+1).
 [p* is at distance 2 from p, and 2 further than p from the second class; p is 2 further than before from the first class; the two classes
 are 2 further from each other.] Also D_{T-v}(p) = D_T(p) - L and D_T(v) - D_T(p) = sum_{j=k+1..h} (n - 2t_j) = Ln - 2tau, with tau = sum t_j. So the total change is
 
@@ -118,7 +118,7 @@ vertex of the paths to w and to the leaf. In B this is at least k for each of th
 
 With e_B >= e_A+2 and k = h-L: 2(h-L) - e_A(L-1) <= h-1, that is **h-1 <= (e_A+2)(L-1) <= (e+2)(L-1)/2**.
 
-If L = 1 this says h <= 1, impossible for d >= 4 (d = 3: every vertex of depth 1 has only leaves as children, L = 0, impossible as p has children).
+If L = 1 this says h <= 1. But B is not a path, so k >= 1 and L >= 1 give h >= 2, a contradiction.
 So L >= 2. Take two children of p in Lemma 4: 2L <= Q <= q = L + e_B, so L <= e_B and Q <= 2e_B <= 2e. If 2e < n+1, Lemma 4 gives L-1 <= 2e^2/(n+1-2e), and
 
     (*)   h - 1 <= e^2 (e+2) / (n+1-2e).

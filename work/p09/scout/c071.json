@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2607.06817",
+   "label": "Conjecture 4.7 (catalogue 2607.06817-04)",
+   "title": "Computation of small reflective and dihedral Ramsey numbers",
+   "url": "https://arxiv.org/abs/2607.06817",
+   "statement": "Conjecture 4.7. For any a, b >= 3, we have R_ref(P_a^alt, C_b^mon) = floor((a-1)(b-1/2)). Definitions: graphs are simple with vertex set {0,...,n-1} in its natural order. P_a^alt is the path 0, a-1, 1, a-2, 2, a-3, ... on {0,...,a-1}. C_b^mon is the cycle 0,1,...,b-1,0. R_ref(H1,H2) is the least n such that every red/blue colouring of the edges of K_n on {0,...,n-1} has, as an order-preserving (not necessarily induced) subgraph, a red copy of H1 or of its reflection (i -> |H1|-1-i), or a blue copy of H2 or of its reflection. (C_b^mon is its own reflection.)",
+   "known": "The paper gives Kissat values (3 minutes per instance): exact for b=3, a<=8; b=4, a<=6; and part of the rows a=3,4; other cells of its Table 8 are lower bounds. The five dihedral conjectures of the paper (4.4, 4.5, 4.6, 4.8, 4.9) are proved in Kucheriya-Petr-Yan, arXiv:2611.08375, Table 2. That paper says 4.7 is the one left, and that not even a general lower-bound construction is known for 4.7 or for the ordered analogue R_ord(C_a^mon,P_b^alt)=ceil((a-1/2)(b-1)).",
+   "why": "My compact SAT encoding (O(a n^2) clauses for red nested paths, prefix variables for blue monotone paths; scratch/c071/refl.py) goes beyond the paper's table. The formula is confirmed exactly (SAT at formula-1, UNSAT at the formula) for (a,b)=(9,3),(7,4),(5,5),(5,6),(6,5) among others. Colourings on formula-1 vertices exist for b=3 with a<=14, b=4 with a<=10, (7,5),(8,5),(7,6),(8,6),(5,10),(6,8),(4,14); (11,4),(9,5) and the upper bound for (10,3) timed out. No counterexample. These are solver answers without checked proof certificates. First attack: for a=3 and a=4 the value minus 1 is just (a-1)(b-1), and minimum-red solutions are b-1 cyclic intervals that are red cliques of size a-1; the excess floor((a-1)/2)-1 starts at a=5. So mine structured (interval/blow-up) solutions for a=5,6,7, b=3 to get the general lower bound, a publishable partial result. Upper bound: induction b -> b+1 costing a-1 vertices, combining levels of longest blue monotone paths with an edge bound for ordered graphs avoiding P_a^alt and its reflection; start with a=3, where red is a union of vertex-disjoint monotone paths.",
+   "status_check": "prior.py for 2607.06817 and 2604.16188, two web searches, arXiv:2611.08375 opened, repositories kenwu-lab and conjecture-lab cloned and searched (only small exact ordered values). No solution found. Not readable: the-omega-institute/trureturing issue 13747 (preregistration of 2026-10-06 naming exactly this conjecture and ordered 4.13, 4.22): the issue API is closed to this session; its cloned main branch has no file naming the paper. Read that issue before starting. In arXiv:2611.26896 a word search for 'reflective' (3 hits) shows no result on this pair. Zenodo, Palomar and Semantic Scholar are blocked.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2608.08692",
+   "label": "Conjecture 6.21 (catalogue 2608.08692-08, conjecture:e_positive)",
+   "title": "Weighted bond posets and a new chromatic symmetric function",
+   "url": "https://arxiv.org/abs/2608.08692",
+   "statement": "Conjecture 6.21. Let G be a graph with n vertices and k connected components. Then (1) (-1)^{n-k} M_G(x) is e-positive. (2) If H is a subgraph of G with n vertices and k connected components then (-1)^{n-k}(M_G(x) - M_H(x)) is e-positive. Here M_G is multiplicative over connected components and, for connected G on n vertices, M_G(x) = sum over weights nu (finitely supported vectors of nonnegative integers with |nu|=n-1) of mu(0,([n],nu)) x^nu in the multiweighted bond poset: partitions of V into connected blocks B, each with a weight vector of sum |B|-1, where a cover merges two blocks with connected union and adds a unit vector e_i to the sum of their weights. Equivalently M_{K_1}=1 and, for connected G with n>1, sum over partitions pi of V into connected blocks of h_{|pi|-1}(x) * prod_{B in pi} M_{G[B]}(x) = 0.",
+   "known": "The paper proves (1) for chordal graphs through EL-labelings and (2) when G and H have compatible perfect labelings; it checked (1) for all graphs with at most 7 vertices. For disconnected graphs the paper's product argument reduces (2) to the connected case, given (1).",
+   "why": "Part (2) is not reported as tested in the paper. I tested every pair (connected G, G minus a non-bridge edge) with n<=7: 5376 pairs at n=7, no negative coefficient (scratch/c071/ediff.py). Every spanning connected H is reached by such deletions, so (2) holds for connected graphs with n<=7. The specialization e_1=1+t, e_2=t, other e_i=0 gives mu_G(t), and I found it gamma-positive for all connected graphs with 8 and 9 vertices (mu8.cpp), so a cheap counterexample is unlikely. First attack: prove (2) for one edge deletion, which gives (1) by induction down to spanning trees (chordal, known). Look for an e-positive expansion of (-1)^{n-1}(M_G - M_{G-e}) in terms of contractions, using the recurrence above and h/e inversion, with cycles as the first non-chordal family. A full proof in a day is unlikely; cycles or series-parallel graphs are realistic.",
+   "status_check": "prior.py (paper number, 'weighted bond poset', 'Schur-log-concave') and two web searches. trureturing refuted only Conjecture 4.13(2) (real-rootedness of differences, three disjoint triangles against three paths) and answered Question 7.1. The Left to Solve file proves only Proposition 2.3. The authors announce a follow-up [3], 'The mu-polynomials of nestohedra', in preparation. No proof or counterexample of 6.21 found.",
+   "tractability": 2.5,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2608.08692",
+   "label": "Conjecture 4.15 (catalogue 2608.08692-06)",
+   "title": "Weighted bond posets and a new chromatic symmetric function",
+   "url": "https://arxiv.org/abs/2608.08692",
+   "statement": "Conjecture 4.15. For any graph G with n vertices and k connected components, the palindromic polynomial (-1)^{n-k} mu_G(t) - h_{P_G}(t) is unimodal. Here mu_G is multiplicative over components, mu_{K_1}=1, and for connected G with n>1 the sum over partitions pi of V into connected blocks of (1+t+...+t^{|pi|-1}) * prod_{B in pi} mu_{G[B]}(t) is 0. h_{P_G} is the h-polynomial of the graph associahedron of G: multiplicative over components, h=1 for K_1, and for connected G on V it is the sum over proper subsets U of V (the empty set included) of (t-1)^{n-|U|-1} h_{P_{G[U]}}(t).",
+   "known": "Proved in the paper for complete graphs; checked there for n<=7. The paper says that nonnegativity of the coefficients (Conjecture 3.5) will be proved in a follow-up in preparation, and that 4.15 is still open. The stronger log-concavity version is Conjecture 4.16.",
+   "why": "I verified unimodality and log-concavity (4.15 and 4.16) for all 11117 connected graphs with 8 vertices and all 261080 with 9 (mu8.cpp), and log-concavity for many disconnected unions with up to 13 vertices (disc.py). No counterexample, so this needs a proof. First attack: write the difference as a sum of palindromic unimodal polynomials with the same centre. The K_n proof does this with trees; in general one could try products of h-polynomials of nestohedra (for the triangle the difference 1+t+t^2 is the h-polynomial of a simplex). Then unimodality of h-vectors of simple polytopes finishes. Find the decomposition by computer for cycles and for K_4 minus an edge first.",
+   "status_check": "Same searches as for Conjecture 6.21; no settlement of 4.15 found. The follow-up by the authors may contain it.",
+   "tractability": 2.5,
+   "interest": 5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2608.18519",
+   "label": "Conjecture B (catalogue 2608.18519-01, conj:lc)",
+   "title": "The radial derivative on the graded Möbius algebra",
+   "url": "https://arxiv.org/abs/2608.18519",
+   "statement": "Conjecture B (Log-concavity). For every simple matroid M, (h^beta_k)^2 >= h^beta_{k-1} h^beta_{k+1} for 1 <= k <= r-1. Definitions: M has rank r, ground set E and lattice of flats L. On the vector space with basis {g_x : x a flat} put, for a in E, L_a g_y = sum of g_x over flats x covered by y with x v a = y, and D g_y = rk(y) * sum over x covered by y of (m(x,y)/s(x)) g_x, where m(x,y) is the number of a in E not in x with x v a = y and s(x)=|E|-|x|. Let C_0 be the line spanned by g_E, C_{k+1} = D C_k + sum_a L_a C_k, and h^beta_k = dim C_k.",
+   "known": "Version 2 of the paper verifies it for all simple matroids on 8 and 9 elements and proves the first critical inequality for a generalized theta family. The former Conjecture C (front-loading, catalogue 2608.18519-02) is false: nine-element and graphic counterexamples (cited in v2; Chahal-Gupta arXiv:2611.40575) and it is withdrawn. The new Conjecture C says that h^beta_k - h^0_k is unimodal in k, where h^0 is the same dimension without D.",
+   "why": "Whitney-number shape conjectures of this kind failed in 2026 only for large structured matroids, so the census says little. My implementation (mod p, scratch/c071/hbeta.py, hb2.py; reproduces the paper's K_5 vector) found no failure of B or of the new C in direct sums of small matroids or in about 12000 random GF(2), GF(3), GF(5) matroids of rank 4 to 8 on at most 13 elements and their truncations. The smallest ratio h_k^2/(h_{k-1}h_{k+1}) was about 1.61, so random search looks hopeless. First attack: closed forms for structured families (parallel connections of long paths, truncated sums, projective geometries with free extensions) for which h^beta in upper degrees equals or nearly equals the flat counts of Larson-type counterexamples. For the defect, combine pieces whose defects sit in different degrees; it would also be a counterexample to C.",
+   "status_check": "Read v2 and searched arXiv:2611.40575 (it states that none of its examples violates B or the new C). prior.py and one web search found no settlement. The Left to Solve statement file covers only Proposition 2.3. Pull requests 148915 and 248501 there were seen by title only.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2608.11290",
+   "label": "Conjecture 4.6 (catalogue 2608.11290-01)",
+   "title": "Solutions to Five Challenge Problems in Enumerative and Algorithmic Combinatorics, with an Account of the Human-Machine Methodology Employed",
+   "url": "https://arxiv.org/abs/2608.11290",
+   "statement": "Conjecture 4.6. The diagonal families of three-row Chomp are quasi-periodic with bounded discrepancy and rotation numbers in Q(sqrt 2). Concrete form, from the text just before it: positions are row lengths x>=y>=z, and the player who takes the corner cell loses. Let (w_n,w_n,t_n), with w_n>t_n and w_n increasing, be the P-positions with equal first two rows. Then w_n=(1+sqrt2)n+O(1) and t_n=((2+sqrt2)/2)n+O(1). The P-positions (w,t,t) with w=w(t)>t satisfy w(t)=((2+sqrt2)/2)t+O(1).",
+   "known": "The paper has only numerical evidence up to w=600 (247 and 351 cells; error windows below 3 and 2.4). Sheiner (arXiv:2605.23837) proves that the values w_n and the values w(t) partition the positive integers (for w>1).",
+   "why": "I recomputed with the Brouwer et al. recurrence f(q,r) up to q=32000 (scratch/c071/chomp.cpp, chan.py). The error of w_n stays in [-1.51,1.50] for n<=10206, of t_n in [-1.79,0.75], and of w(t) in [-1.25,2.15] for t<=32000. The windows grow extremely slowly (w(t): width 2.82 at t=64, 3.38 at 32000), so neither boundedness nor logarithmic growth is excluded. First attack: by Sheiner's partition the two slopes satisfy one Beatty-type relation, so one more relation, w_n = sqrt2 t_n + O(1), would be enough. Look for an exact local counting identity in the recurrence that gives it with bounded error. Hard: the paper offers no proof even of the slopes. It would also need a precise reading, since 'diagonal families' is not defined beyond the two families.",
+   "status_check": "prior.py and one web search: nothing on the slopes or the discrepancy; Sheiner's paper covers uniqueness only (read in part). The GitHub word searches for Chomp hit the rate limit and gave no answer.",
+   "tractability": 1.5,
+   "interest": 6,
+   "lean_difficulty": 9
+  }
+ ],
+ "read": "Read all 20 statements of the batch (6 papers). Opened the text of 5 of the 6 (2608.18519v2, 2608.08692v2, 2607.06817v2, 2606.21532, 2608.11290), relevant sections only, plus parts of arXiv 2611.08375, 2605.23837, 2612.15764 and word searches in 2611.40575, 2604.16188, 2611.26896. Dropped as settled: 2607.06817 Conjectures 4.4, 4.5, 4.6, 4.8, 4.9 (proved in arXiv:2611.08375, Table 2); front-loading 2608.18519-02 (refuted, withdrawn in v2); 2608.08692-05, whose part (2) is refuted in the-omega-institute/trureturing (part (1) stays open, no attack). Dropped as out of reach: 2606.21532 Conjectures 3.10 and 4.17 and the deficient-sequence version (4.17 contains the 2005 conjecture of Bebeacua et al.; my exact-cover search found no counterexample, complete for {1^a,5} up to a=9, {1^a,4} up to a=10, {2^a,4} and {2^a,3} up to a=7, and in random samples of larger shapes); the equality of m_1(R^2) with Croft's density in 2606.28157 (paper not opened); 2608.08692 Conjecture 3.5 (proof announced by the authors); Conjecture 4.12 (gamma-positivity: part (1) checked by me for n=8,9), Conjecture 4.16 and Conjecture 7.3 (Schur-log-concavity: checked by me also for disconnected unions of components with at most 5 vertices and total degree at most 7), all without a counterexample or a proof idea. No candidate reaches an even chance. Not reachable: Zenodo, Palomar registry, Semantic Scholar, GitHub issue bodies of other repositories; several GitHub searches hit the rate limit."
+}
