@@ -73,7 +73,7 @@ lemma row (i : ℕ) : i * num G i = cnt G i 2 + cnt G i 3 + cnt G i 4 + cnt G i 
   · have : G.degree u = ∑ v, if G.Adj u v then 1 else 0 := by
       rw [← Finset.card_filter, ← G.card_neighborFinset_eq_degree]
       congr 1; ext v; simp
-    simp only [hu, if_true, mul_one, true_and]
+    simp only [hu, ite_true, mul_one, true_and]
     conv_lhs => rw [← hu, this]
     refine sum_congr rfl fun v _ => ?_
     rcases h v with h | h | h | h <;> simp [h]
@@ -128,7 +128,7 @@ lemma exists_of_cnt_pos {i j : ℕ} (hc : 0 < cnt G i j) :
   have : cnt G i j = 0 := by
     unfold cnt
     refine sum_eq_zero fun u _ => sum_eq_zero fun v _ => ?_
-    rw [if_neg]; rintro ⟨h1, h2, h3⟩; exact hne u v h1 h2 h3
+    rw [ite_eq_right]; rintro ⟨h1, h2, h3⟩; exact hne u v h1 h2 h3
   omega
 
 lemma link (hG : G.Connected) (h1 : 0 < cnt G 2 5) (h2 : 0 < cnt G 3 3) :
@@ -144,20 +144,66 @@ lemma link (hG : G.Connected) (h1 : 0 < cnt G 2 5) (h2 : 0 < cnt G 3 3) :
   constructor
   · obtain ⟨d, -, hd1, hd2⟩ := p.exists_boundary_dart {v | G.degree v = 2 ∨ G.degree v = 5}
       (by simp [hx]) (by simp [hy])
-    simp only [Set.mem_setOf_eq] at hd1 hd2
+    simp only [Set.mem_ofPred_eq] at hd1 hd2
     rcases h d.snd with e | e | e | e <;> rcases hd1 with f | f <;>
       first
       | (exfalso; omega)
       | (have := cnt_pos G d.adj f e; omega)
   · obtain ⟨d, -, hd1, hd2⟩ := p.exists_boundary_dart {v | G.degree v ≠ 3}
       (by simp [hx]) (by simp [hy])
-    simp only [Set.mem_setOf_eq, not_not] at hd1 hd2
+    simp only [Set.mem_ofPred_eq, not_not] at hd1 hd2
     rcases h d.fst with e | e | e | e <;>
       first
       | (exfalso; omega)
       | (have := cnt_pos G d.adj e hd2; omega)
 end
-set_option maxHeartbeats 1000000 in
+/-- AM-GM step: here `(2a - 35)(b - 19) > 665`, which the bound on `21a + 20b` forbids. -/
+lemma amgm (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 21 * a + 20 * b ≤ 1350)
+    (k : 38 * a + 35 * b < 2 * (a * b)) : False := by
+  have k' : 665 < (2 * a - 35) * (b - 19) := by linarith
+  rcases le_or_gt (2 * a - 35) 0 with hx | hx
+  · rcases le_or_gt (b - 19) 0 with hy | hy
+    · nlinarith
+    · nlinarith
+  · have hy : 0 < b - 19 := by
+      by_contra hy
+      push Not at hy
+      nlinarith
+    have h1 : 21 * (2 * a - 35) + 40 * (b - 19) ≤ 1205 := by linarith
+    have h0 : 0 ≤ 21 * (2 * a - 35) + 40 * (b - 19) := by linarith
+    nlinarith [sq_nonneg (21 * (2 * a - 35) - 40 * (b - 19)), mul_self_le_mul_self h0 h1]
+
+lemma amgm' (a b : ℤ) (ha : 0 ≤ a) (hb : 0 ≤ b) (h : 21 * a + 20 * b ≤ 1265)
+    (k : 32 * a + 30 * b < 2 * (a * b)) : False := by
+  have k' : 240 < (a - 15) * (b - 16) := by linarith
+  rcases le_or_gt (a - 15) 0 with hx | hx
+  · rcases le_or_gt (b - 16) 0 with hy | hy
+    · nlinarith
+    · nlinarith
+  · have hy : 0 < b - 16 := by
+      by_contra hy
+      push Not at hy
+      nlinarith
+    have h1 : 21 * (a - 15) + 20 * (b - 16) ≤ 630 := by linarith
+    have h0 : 0 ≤ 21 * (a - 15) + 20 * (b - 16) := by linarith
+    nlinarith [sq_nonneg (21 * (a - 15) - 20 * (b - 16)), mul_self_le_mul_self h0 h1]
+
+/-- The cheapest ways to link the degree classes. -/
+lemma trich (n4 p q r s t u v w P R : ℤ) (h4 : 4 * n4 = r + s + 2 * u + v)
+    (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (hs : 0 ≤ s)
+    (ht : 0 ≤ t) (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : 0 ≤ w)
+    (l1 : 0 < q + r + t + v) (l2 : 0 < q + s + t)
+    (hP : P = 108 * p + 32 * q + 6 * r + 14 * s + 50 * t + 72 * u + 150 * v + 270 * w)
+    (hR : R = 100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w) :
+    (38 ≤ P ∧ 35 ≤ R) ∨ (q = 1 ∧ p = 0 ∧ r = 0 ∧ s = 0 ∧ t = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0) ∨
+      (q = 0 ∧ r = 3 ∧ s = 1 ∧ p = 0 ∧ t = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0) := by
+  by_cases e : 1 ≤ p + t + u + v + w
+  · left
+    rcases (by omega : 1 ≤ p ∨ 1 ≤ t ∨ 1 ≤ u ∨ 1 ≤ v ∨ 1 ≤ w) with h | h | h | h | h <;>
+      constructor <;> linarith
+  · obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ : p = 0 ∧ t = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0 := by omega
+    omega
+
 /-- The purely arithmetical core. `a = x₂₅`, `b = x₃₃`; all other edge types are listed. -/
 lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
     (h2 : 2 * n2 = 2 * p + q + r + a) (h3 : 3 * n3 = q + 2 * b + s + t)
@@ -173,8 +219,8 @@ lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
   push Not at hcon
   have hn4 : 0 ≤ n4 := by omega
   -- weighted order
-  have hW : 21 * a + 20 * b + 30 * p + 25 * q + (45 * r + 35 * s + 32 * t + 30 * u + 27 * v + 24 * w) / 2
-      ≤ 1350 := by omega
+  have hW : 42 * a + 40 * b + 60 * p + 50 * q + 45 * r + 35 * s + 32 * t + 30 * u + 27 * v + 24 * w
+      ≤ 2700 := by linarith
   -- the key quadratic inequality
   have key : 2 * (a * b) > (108 * p + 32 * q + 6 * r + 14 * s + 50 * t + 72 * u + 150 * v + 270 * w) * a
       + (100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w) * b := by
@@ -203,34 +249,25 @@ lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
   obtain ⟨R, hR⟩ : ∃ R, R = 100 * p + 30 * q + 5 * r + 15 * s + 48 * t + 70 * u + 143 * v + 256 * w :=
     ⟨_, rfl⟩
   rw [← hP, ← hR] at key
-  have hP0 : 0 ≤ P := by omega
-  have hR0 : 0 ≤ R := by omega
-  have hab : 0 < a * b := by
-    nlinarith [mul_nonneg hP0 ha, mul_nonneg hR0 hb]
+  have hP0 : 0 ≤ P := by rw [hP]; positivity
+  have hR0 : 0 ≤ R := by rw [hR]; positivity
+  have hab : 0 < a * b := by linarith [mul_nonneg hP0 ha, mul_nonneg hR0 hb]
   have ha' : 0 < a := lt_of_le_of_ne ha (by rintro rfl; simp at hab)
   have hb' : 0 < b := lt_of_le_of_ne hb (by rintro rfl; simp at hab)
-  have L1 := l1 ha' hb'
-  have L2 := l2 ha' hb'
-  have hW1 : 21 * a + 20 * b ≤ 1350 := by omega
-  have trich : (38 ≤ P ∧ 35 ≤ R) ∨ (q = 1 ∧ p = 0 ∧ r = 0 ∧ s = 0 ∧ t = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0) ∨
-      (q = 0 ∧ r = 3 ∧ s = 1 ∧ p = 0 ∧ t = 0 ∧ u = 0 ∧ v = 0 ∧ w = 0) := by omega
-  rcases trich with ⟨h1, h2'⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  · have k : 2 * (a * b) > 38 * a + 35 * b := by
-      nlinarith [mul_le_mul_of_nonneg_right h1 ha, mul_le_mul_of_nonneg_right h2' hb]
-    nlinarith [sq_nonneg (21 * a - 20 * b)]
-  · have hP' : P = 32 := by omega
-    have hR' : R = 30 := by omega
-    subst hP' hR'
-    have : n5 ≤ 12 := by omega
-    have : 0 ≤ n5 := by omega
-    have e : a = 5 * n5 := by omega
-    subst e
+  rcases trich n4 p q r s t u v w P R h4 hp hq hr hs ht hu hv hw (l1 ha' hb') (l2 ha' hb') hP hR with
+    ⟨h1, h2'⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  · refine amgm a b ha hb (by linarith) ?_
+    linarith [mul_le_mul_of_nonneg_right h1 ha, mul_le_mul_of_nonneg_right h2' hb]
+  · obtain rfl : P = 32 := by linarith
+    obtain rfl : R = 30 := by linarith
+    clear hP hR hP0 hR0 hcon l1 l2 hab
+    have b1 : n5 ≤ 12 := by omega
+    have b2 : 0 ≤ n5 := by omega
+    obtain rfl : a = 5 * n5 := by omega
     interval_cases n5 <;> omega
-  · have hP' : P = 32 := by omega
-    have hR' : R = 30 := by omega
-    subst hP' hR'
-    have : a ≤ 64 := by omega
-    interval_cases a <;> omega
+  · obtain rfl : P = 32 := by linarith
+    obtain rfl : R = 30 := by linarith
+    exact amgm' a b ha hb (by linarith) (by linarith)
 
 /-- Neighbourhoods of the 46-vertex example, as bit masks: `u` is adjacent to `v` iff bit `u` of entry `v` is set. -/
 def masks : List ℕ := [62, 65, 129, 257, 513, 1025, 30722, 233476, 3932168, 6373392, 9046048, 1088, 192, 16777280, 576, 16777344, 640, 1152, 16777472, 1280, 33554688, 768, 16777728, 16778240, 12886016, 202375168, 838860800, 3254779904, 12952010752, 9730785280, 17850957824, 51673825280, 206426865664, 69524783104, 278099132416, 826781204480, 1112396529664, 3302829850624, 4449586118656, 13228499271680, 17798344474624, 52913997086720, 36009005809664, 53326313947136, 12094627905536, 15393162788864]
@@ -333,22 +370,32 @@ theorem solution : Statement := by
     obtain ⟨b, hb⟩ := cnt_even G 3
     obtain ⟨u, hu⟩ := cnt_even G 4
     obtain ⟨w, hw⟩ := cnt_even G 5
+    rw [cnt_symm G 3 2, hb] at r3
+    rw [cnt_symm G 4 2, cnt_symm G 4 3, hu] at r4
+    rw [cnt_symm G 5 2, cnt_symm G 5 3, cnt_symm G 5 4, hw] at r5
     rw [cnt_symm G 3 2, cnt_symm G 4 2, cnt_symm G 4 3, cnt_symm G 5 2, cnt_symm G 5 3,
-      cnt_symm G 5 4] at *
-    have hm : 0 < #G.edgeFinset := by omega
-    have c := core (num G 2) (num G 3) (num G 4) (num G 5) (cnt G 2 5) b p (cnt G 2 3) (cnt G 2 4)
-      (cnt G 3 4) (cnt G 3 5) u (cnt G 4 5) w (by omega) (by omega) (by omega) (by omega)
-      (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega)
-      (by omega) (by omega) (by intro h1 h2; have := l (by omega) (by omega); omega)
-      (by intro h1 h2; have := l (by omega) (by omega); omega) (by omega)
-    have e1 : (zagreb1 G : ℤ) = 4 * num G 2 + 9 * num G 3 + 16 * num G 4 + 25 * num G 5 := by
+      cnt_symm G 5 4, hp, hb, hu, hw] at z2
+    rw [hp] at r2
+    rw [hb] at l
+    have hm : 0 < #G.edgeFinset := by
+      have := G.sum_degrees_eq_twice_card_edges
+      obtain ⟨v⟩ := hG.nonempty
+      have h1 : G.degree v ≤ ∑ v, G.degree v :=
+        Finset.single_le_sum (f := fun v => G.degree v) (fun _ _ => Nat.zero_le _) (mem_univ v)
+      have h2 := G.minDegree_le_degree v
       omega
+    zify at r2 r3 r4 r5 o z1 z2 de hn
+    have c := core (num G 2) (num G 3) (num G 4) (num G 5) (cnt G 2 5) b p (cnt G 2 3) (cnt G 2 4)
+      (cnt G 3 4) (cnt G 3 5) u (cnt G 4 5) w (by linarith) (by linarith) (by linarith)
+      (by linarith) (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
+      (by positivity) (by positivity) (by positivity) (by positivity) (by positivity)
+      (by intro h1 h2; have := (l (by omega) (by omega)).1; clear * - this; omega)
+      (by intro h1 h2; have := (l (by omega) (by omega)).2; clear * - this; omega) (by linarith)
     have e2 : (zagreb2 G : ℤ) = 4 * p + 6 * cnt G 2 3 + 8 * cnt G 2 4 + 10 * cnt G 2 5 + 9 * b
-      + 12 * cnt G 3 4 + 15 * cnt G 3 5 + 16 * u + 20 * cnt G 4 5 + 25 * w := by omega
+      + 12 * cnt G 3 4 + 15 * cnt G 3 5 + 16 * u + 20 * cnt G 4 5 + 25 * w := by linarith
     have e3 : (#G.edgeFinset : ℤ) = p + cnt G 2 3 + cnt G 2 4 + cnt G 2 5 + b
-      + cnt G 3 4 + cnt G 3 5 + u + cnt G 4 5 + w := by omega
-    have e4 : (Fintype.card V : ℤ) = num G 2 + num G 3 + num G 4 + num G 5 := by omega
-    rw [← e1, ← e2, ← e3, ← e4] at c
+      + cnt G 3 4 + cnt G 3 5 + u + cnt G 4 5 + w := by linarith
+    rw [← z1, ← e2, ← e3, ← o] at c
     rw [div_le_div_iff₀ (by exact_mod_cast hV) (by exact_mod_cast hm)]
     have c' : (#G.edgeFinset * zagreb1 G : ℚ) ≤ Fintype.card V * zagreb2 G := by exact_mod_cast c
     linarith

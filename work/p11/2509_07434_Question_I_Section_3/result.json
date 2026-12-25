@@ -1,0 +1,19 @@
+{
+ "statement": "For finite simple graphs let M1 = sum of d(v)^2 and M2 = sum over edges uv of d(u)d(v). The maximum integer N such that every connected graph with minimum degree 2, maximum degree 5 and order at most N satisfies M1(G)/n(G) <= M2(G)/m(G) is N = 45.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Answer to Question I: 45. With a=x25, b=x33, one has 60(n M2 - m M1) = Pa + Rb - 2ab + (nonnegative terms), P and R being positive combinations of the other edge-type counts. Connectedness forces edges linking the classes {2,5} and {3}: either P>=38 and R>=35, or there is exactly one 2-3 edge and no other type, or exactly three 2-4 edges and one 3-4 edge. The first and third cases contradict n<=45 by AM-GM. In the second, (a-15)(b-16)>240 with a an odd multiple of 5 and b=1 mod 3 gives n>=46. A connected graph of order 46 (18, 21, 7 vertices of degree 2, 3, 5; m=67, M1=436, M2=635) violates the inequality, since 67*436-46*635=2. Both directions are proved in Lean; an independent exact enumeration agrees. Not opened (blocked hosts): the journal version, Hansen-Vukicevic 2007, and the Ghalavand-Klavzar preprint of September 2026.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2509_07434_Question_I_9703a2b3",
+ "lean_path": "work/p11/2509_07434_Question_I_Section_3/solution.lean",
+ "writeup_path": "work/p11/2509_07434_Question_I_Section_3/writeup.md",
+ "next_step": "Before publishing, read the Ghalavand-Klavzar preprint 'On the Classical Zagreb Indices Conjecture of Graphs' (Klavzar's preprint page, M1M2.pdf) and the MATCH version for a possible earlier answer to Question I.",
+ "references": [
+  "arXiv:2509.07434 (MATCH 96 (2026) 441-452)",
+  "P. Hansen, D. Vukicevic, Comparing the Zagreb indices, Croat. Chem. Acta 80 (2007) 165-168 (extract only)",
+  "A. Ghalavand, S. Klavzar, On the Classical Zagreb Indices Conjecture of Graphs, 2026 preprint (extract only)",
+  "arXiv:1104.4262"
+ ]
+}
