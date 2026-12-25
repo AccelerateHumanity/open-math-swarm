@@ -37,8 +37,7 @@ Proof. Delete the end vertices in B from the paths. We get j ≤ k disjoint path
 edge can be added. In (a), 2f ≥ p + n with p + n odd forces 2f ≥ p + n + 1. ∎
 
 **Proposition 3 (k = 1).** If k = 1, a ≥ 2, and Salia's conjecture holds for (A, B), then ℓ ≥ 2τ + 1.
-Proof. If some S with |S| ≥ 2 has def(S) = 1, then Λ(S) ≠ ∅, and f ≥ b + 2 by Lemma 1. Then τ ≤ a - 2. G is connected with a ≥ 2, so
-some vertex of B has two neighbours in A. Here every pair {x,x'} has |Λ| ≥ 1.
+Proof. If some S with |S| ≥ 2 has def(S) = 1, then Λ(S) ≠ ∅, and f ≥ b + 2 by Lemma 1. Then τ ≤ a - 2.
 Add to B one new vertex z adjacent to all of A. The new graph has the double Hall property, so it has a cycle through A.
 If the cycle uses z, delete z: a path covering A with 2a - 2 ≥ 2τ + 2 edges. If not, delete an edge: 2a - 1 edges. Otherwise
 def(S) ≤ 0 for all |S| ≥ 2, G itself has the double Hall property, and a cycle through A minus one edge

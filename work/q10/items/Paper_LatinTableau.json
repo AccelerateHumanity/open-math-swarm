@@ -1,0 +1,24 @@
+{
+ "problems": [
+  {
+   "file": "Paper/LatinTableau.lean",
+   "target": "LatinTableau.SimpleGraph.LatinTableauConjecture",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.93,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/LatinTableau.md",
+   "summary": "The conjecture stays open; the formal statement is faithful. Partial result (written proof, not checked in Lean): let delta be the chromatic difference sequence and D = max(first row, first column). If for some 0<=a<=D both delta_1-delta_a<=1 and delta_{a+1}-delta_D<=1, the diagram is CDS-colorable. The proof works for the line graph of any finite bipartite graph: a maximum a-colorable edge set can be chosen with every degree at least deg(v)-(D-a), by augmenting along alternating trails; then both parts are colored equitably. It fails for three such runs on general bipartite graphs (CDS (5,3,1), Figure 2 of arXiv:2408.04086). It covers 12363 of the 48619 nonempty diagrams in a 9x9 box and has no size limit. It may be known; no source was found. Computation: with Hilton's outline method the conjecture for a diagram becomes a small integer system. No counterexample among all 58,996 diagrams (up to transposition) with exactly 3 distinct row lengths and all block heights and widths <=7 (inside 21x21), nor in random samples of 179,802 (4-6 distinct row lengths, blocks <=30) and 83,718 (6-10 distinct row lengths, blocks <=12), repeats possible; diagrams covered by the theorem were counted without solving. HiGHS falsely reported some feasible systems infeasible; CP-SAT found solutions in each such case. Prior art: Open Math Agents has Lean files for special cases (rectangles, two distinct row lengths, rows at least as long as the number of rows; a pull request says Durfee size two); headers and descriptions read, proofs not checked. A Petkov preprint (lambda_1<=2 lambda_l) was seen only in a search extract. Not reachable: Zenodo, Palomar registry, citation indexes; most GitHub searches were rate limited. PR 11680 formalizes the different wide partition conjecture (description only read).",
+   "next_step": "Treat diagrams whose CDS has three near-constant runs: show, using the Young shape, that maximum k1- and k2-colorable subgraphs can be nested with the needed degree bounds.",
+   "references": [
+    "arXiv:2408.04086 (EJC 32(2) P2.48)",
+    "arXiv:math/0205288",
+    "arXiv:2511.10548",
+    "arXiv:2610.29291",
+    "https://github.com/lefttosolve2/open-math-agents/pull/268283",
+    "https://github.com/lefttosolve2/open-math-agents/pull/305843",
+    "https://github.com/google-deepmind/formal-conjectures/pull/11680"
+   ]
+  }
+ ]
+}

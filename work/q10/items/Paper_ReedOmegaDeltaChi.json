@@ -1,0 +1,42 @@
+{
+ "problems": [
+  {
+   "file": "Paper/ReedOmegaDeltaChi.lean",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q10/lean/Paper_ReedOmegaDeltaChi/Equiv.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/ReedOmegaDeltaChi.md",
+   "references": [
+    "arXiv:2309.10876 (Kang-Rosenfeld; relevant passages read)",
+    "arXiv:1707.07581 (Goedgebeur; relevant passages read)",
+    "arXiv:math/0604499 (Rabern; read)",
+    "arXiv:1611.02063 (Weil; introduction read)"
+   ],
+   "target": "ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture",
+   "summary": "Still open; the statement is faithful. A Lean file, compiled without sorry in probe mode only (no PASS id, since it proves neither target), shows this statement is equivalent to reed_omega_delta_chi_conjecture_for_finite_graphs, by De Bruijn-Erdos compactness. That is a standard argument, not progress on the conjecture; it means only the finite version needs work. Not searched: GitHub issues/PRs (rate-limited on every attempt), Palomar registry, Zenodo, Semantic Scholar, MathOverflow and Open Problem Garden. Web searches showed no resolution.",
+   "next_step": "None separately: a proof or disproof of the finite version transfers through Equiv.lean."
+  },
+  {
+   "file": "Paper/ReedOmegaDeltaChi.lean",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "lean_status": "draft",
+   "lean_mode": "proof",
+   "lean_path": "/home/user/open-math-swarm/work/q10/lean/Paper_ReedOmegaDeltaChi/Equiv.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q10/triage/Paper/ReedOmegaDeltaChi.md",
+   "references": [
+    "arXiv:2309.10876 (Kang-Rosenfeld; relevant passages read)",
+    "arXiv:1707.07581 (Goedgebeur; relevant passages read)",
+    "arXiv:math/0604499 (Rabern; read)",
+    "arXiv:1611.02063 (Weil; introduction read)"
+   ],
+   "target": "ReedOmegaDeltaChi.reed_omega_delta_chi_conjecture_for_finite_graphs",
+   "summary": "Still open; the statement is faithful (chi <= ceil((omega+Delta+1)/2)). The smallest open triangle-free case named by Kang-Rosenfeld is whether every 5-regular triangle-free graph is 4-colourable. Counterexample search found none: all circulant graphs with 11<=n<=33 and degree >=5 that are not covered by Brooks (35,977 graphs), and 11,015,746 random samples, with repetitions, of Cayley graphs of order 16-128 and degree 5-12 (6,250,553 of them degree 5 and triangle-free), all satisfy the bound. The Cayley part is only a sample. The literature gives the triangle-free case up to 24 vertices (Goedgebeur). Not searched: GitHub issues/PRs (rate-limited on every attempt), Palomar registry, Zenodo, Semantic Scholar, MathOverflow and Open Problem Garden. Web searches showed no resolution.",
+   "next_step": "Search non-vertex-transitive 5-regular triangle-free graphs on 25 or more vertices for a 5-chromatic one; repeat the GitHub and Palomar searches when they are reachable."
+  }
+ ]
+}

@@ -60,7 +60,7 @@ while n<N:
     assert f>=b+k
     if any(lam(S) for S in opt):assert f>=b+k+1
     assert l>=2*(a-k)
-    if k==1:assert l>=2*(a-k)+1
+    if k==1 and not any(lam(S) for S in opt):assert l>=2*a-1
     assert l>=2*tau+1,(a,B)
     allbad=f==b+k and all(any(bin(y&S).count('1')==0 for S in opt) for y in B)
     C[(f-b-k, 'k1' if k==1 else 'k2+','undecided' if allbad and k>1 else 'covered', 'odd' if (l+a+b)%2 else 'even')]+=1
