@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2305_08331_Conjecture_1_1ca75271",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2305.08331, Conjecture 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2305_08331_Conjecture_1_1ca75271 (74s)\nwarning: Swarm/Cown_arXiv_2305_08331_Conjecture_1_1ca75271.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2305_08331_Conjecture_1_1ca75271:irArts\nwarning: Swarm/Cown_arXiv_2305_08331_Conjecture_1_1ca75271.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 21 n →\\n    Real.instLE.le (Swarm.exH n (SimpleGraph.cycleGraph 6)).cast (instHMul.hMul (8 / 5) (instHSub.hSub n.cast 1))\",\"Swarm.exH : {W : Type u_1} → Nat → SimpleGraph W → Nat := fun {W} n F =>\\n  Nat.instSupSet.sSup { Mem := fun e => Exists fun H => And (Swarm.IsHalin H) (And (F.Free H) (Eq H.edgeSet.ncard e)) }\",\"Swarm.IsHalin : {V : Type u_1} → SimpleGraph V → Prop := fun {V} H =>\\n  Exists fun T =>\\n    And T.IsTree\\n      (And (∀ (v : V), Or (Eq (T.neighborSet v).ncard 1) (instLENat.le 3 (T.neighborSet v).ncard))\\n        (And (Exists fun v => instLENat.le 3 (T.neighborSet v).ncard)\\n          (And\\n            (Exists fun r =>\\n              Exists fun c =>\\n                And c.IsCycle\\n                  (And (∀ (v : V), Iff (List.instMembership.mem c.support v) (Eq (T.neighborSet v).ncard 1))\\n                    (∀ (a b : V), Iff (H.Adj a b) (Or (T.Adj a b) (List.instMembership.mem c.edges (Sym2.mk a b))))))\\n            (Swarm.IsPlanar H))))\",\"Swarm.IsPlanar : {V : Type u_1} → SimpleGraph V → Prop := fun {V} G =>\\n  Exists fun p =>\\n    Exists fun A =>\\n      And (Function.Injective p)\\n        (And (∀ (u v : V), G.Adj u v → Swarm.IsArc (A (Sym2.mk u v)) (p u) (p v))\\n          (And\\n            (∀ (e : Sym2 V),\\n              Set.instMembership.mem G.edgeSet e →\\n                ∀ (w : V), Set.instMembership.mem (A e) (p w) → SetLike.instMembership.mem e w)\\n            (∀ (e : Sym2 V),\\n              Set.instMembership.mem G.edgeSet e →\\n                ∀ (f : Sym2 V),\\n                  Set.instMembership.mem G.edgeSet f →\\n                    Ne e f →\\n                      ∀ (x : Prod Real Real),\\n                        Set.instMembership.mem (Set.instMin.min (A e) (A f)) x →\\n                          Exists fun w =>\\n                            And (SetLike.instMembership.mem e w) (And (SetLike.instMembership.mem f w) (Eq x (p w))))))\",\"Swarm.IsArc : Set (Prod Real Real) → Prod Real Real → Prod Real Real → Prop := fun S p q =>\\n  Exists fun γ =>\\n    And (ContinuousOn γ (Set.Icc 0 1))\\n      (And (Set.InjOn γ (Set.Icc 0 1)) (And (Eq (γ 0) p) (And (Eq (γ 1) q) (Eq (Set.image γ (Set.Icc 0 1)) S))))\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 7 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_2 : (instHAdd.hAdd 4 1).AtLeastTwo := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 21 n →\n    Real.instLE.le (Swarm.exH n (SimpleGraph.cycleGraph 6)).cast (instHMul.hMul (8 / 5) (instHSub.hSub n.cast 1))",
+   "Swarm.exH : {W : Type u_1} → Nat → SimpleGraph W → Nat := fun {W} n F =>\n  Nat.instSupSet.sSup { Mem := fun e => Exists fun H => And (Swarm.IsHalin H) (And (F.Free H) (Eq H.edgeSet.ncard e)) }",
+   "Swarm.IsHalin : {V : Type u_1} → SimpleGraph V → Prop := fun {V} H =>\n  Exists fun T =>\n    And T.IsTree\n      (And (∀ (v : V), Or (Eq (T.neighborSet v).ncard 1) (instLENat.le 3 (T.neighborSet v).ncard))\n        (And (Exists fun v => instLENat.le 3 (T.neighborSet v).ncard)\n          (And\n            (Exists fun r =>\n              Exists fun c =>\n                And c.IsCycle\n                  (And (∀ (v : V), Iff (List.instMembership.mem c.support v) (Eq (T.neighborSet v).ncard 1))\n                    (∀ (a b : V), Iff (H.Adj a b) (Or (T.Adj a b) (List.instMembership.mem c.edges (Sym2.mk a b))))))\n            (Swarm.IsPlanar H))))",
+   "Swarm.IsPlanar : {V : Type u_1} → SimpleGraph V → Prop := fun {V} G =>\n  Exists fun p =>\n    Exists fun A =>\n      And (Function.Injective p)\n        (And (∀ (u v : V), G.Adj u v → Swarm.IsArc (A (Sym2.mk u v)) (p u) (p v))\n          (And\n            (∀ (e : Sym2 V),\n              Set.instMembership.mem G.edgeSet e →\n                ∀ (w : V), Set.instMembership.mem (A e) (p w) → SetLike.instMembership.mem e w)\n            (∀ (e : Sym2 V),\n              Set.instMembership.mem G.edgeSet e →\n                ∀ (f : Sym2 V),\n                  Set.instMembership.mem G.edgeSet f →\n                    Ne e f →\n                      ∀ (x : Prod Real Real),\n                        Set.instMembership.mem (Set.instMin.min (A e) (A f)) x →\n                          Exists fun w =>\n                            And (SetLike.instMembership.mem e w) (And (SetLike.instMembership.mem f w) (Eq x (p w))))))",
+   "Swarm.IsArc : Set (Prod Real Real) → Prod Real Real → Prod Real Real → Prop := fun S p q =>\n  Exists fun γ =>\n    And (ContinuousOn γ (Set.Icc 0 1))\n      (And (Set.InjOn γ (Set.Icc 0 1)) (And (Eq (γ 0) p) (And (Eq (γ 1) q) (Eq (Set.image γ (Set.Icc 0 1)) S))))",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 7 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_2 : (instHAdd.hAdd 4 1).AtLeastTwo := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,19 @@
+{
+ "statement": "For v in {47,49,59}, every multiset L of size v-1 with support exactly {1,6,18}, i.e. {1^a,6^b,18^c} with a,b,c>=1 and a+b+c=v-1, is the multiset of edge lengths min(|x-y|, v-|x-y|) of a Hamiltonian path of K_v (the three orders left open in Theorem 5.3 of arXiv:2412.05750).",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True. An explicit Hamiltonian path was found for every one of the 3667 triples (a,b,c): 990 for v=47, 1081 for v=49, 1596 for v=59. No reduction from the paper is used. The paths came from a Wang-Landau walk by Posa rotations on Hamiltonian paths of the circulant graph with lengths 1,6,18. All are checked by a separate Python script and by a Lean checker proved sound and evaluated in the kernel (decide +kernel, standard axioms only). Together with Theorem 5.3 of the paper (cited, not re-proved or formalized) the Coprime BHR Conjecture holds for the support {1,6,18}. Prior art: nothing found that settles it; GitHub issue search was partly rate-limited, and Zenodo, Palomar and Semantic Scholar were unreachable.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2412_05750_Theorem_5_3_open_valu_13172831",
+ "lean_path": "/home/user/open-math-swarm/work/p16/2412_05750_Theorem_5_3_the_three_values_left_open_case_of_Conjecture_1_3/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2412_05750_Theorem_5_3_the_three_values_left_open_case_of_Conjecture_1_3/writeup.md",
+ "references": [
+  "arXiv:2412.05750",
+  "arXiv:2502.00164",
+  "arXiv:2507.00059",
+  "google-deepmind/formal-conjectures PR 10006 (statement of the general conjecture only)"
+ ],
+ "next_step": "Run the same search and Lean checker on other supports of size 3 where the paper's theorems leave finitely many v."
+}

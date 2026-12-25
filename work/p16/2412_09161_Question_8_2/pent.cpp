@@ -59,13 +59,20 @@ void apply(const St&t,int hi,const VI&h,const vector<Seg>&segs){
   int tot=0;for(auto&q:s.holes)tot+=smin(s,q);
   if(tot>s.budget)return;
   rec(s);}
-void ext(const St&t,int hi,const VI&h,int i,int left,vector<Seg>&segs){
+void ext(const St&t,int hi,const VI&h,int i,int left,vector<Seg>&segs,int bud){
   int b=h.size();
   if(i==b){if(left==0)apply(t,hi,h,segs);return;}
   if(left==0)return;
   for(int k=1;k<=left;k++)for(int j=i+1;j<=b;j++){
     if((j==b)!=(k==left))continue;
-    segs.push_back({i,j,k});ext(t,hi,h,j,left-k,segs);segs.pop_back();}}
+    int bu=bud;
+    if(k==1&&j==i+1){ if(!segs.empty()&&segs.back().k==1&&segs.back().j==segs.back().i+1&&t.deg[h[i]]<3)continue; }
+    else { // sound early prune: least surplus forced by the new hole and by the arc's two ends
+      int di=t.deg[h[i]],dj=t.deg[h[j%b]],C=k-1+max(0,2-di)+max(0,2-dj);
+      for(int a=i+1;a<j;a++)C+=max(0,3-t.deg[h[a]]);
+      int p=6-(j-i+k)+2*C; bu-=(di>=3)+(dj>=3)+(p>=1?0:(2-p)/2);
+      if(bu<0)continue; }
+    segs.push_back({i,j,k});ext(t,hi,h,j,left-k,segs,bu);segs.pop_back();}}
 void rec(const St&t){nodes++;
   if(t.holes.empty()){ if(t.budget)return; raw++; if(!threeconn(t))return; VI c=canon(t);if(sols.insert(c).second){rep[c]=t.faces;}return;}
   int bh=-1,be=0,bs=INT_MIN;
@@ -75,7 +82,7 @@ void rec(const St&t){nodes++;
       else {int r=0,l=0;while(r<b&&t.deg[h[(e+1+r)%b]]>=3)r++;while(l<b&&t.deg[h[(e+b-l)%b]]>=3)l++;sc=10*min(r+l,6)-b;}
       if(sc>bs){bs=sc;bh=i;be=e;}}}
   VI h=t.holes[bh];rotate(h.begin(),h.begin()+be,h.end());
-  vector<Seg> sg;ext(t,bh,h,1,4,sg);}
+  vector<Seg> sg;{int ot=0;for(int i=0;i<(int)t.holes.size();i++)if(i!=bh)ot+=smin(t,t.holes[i]);ext(t,bh,h,1,4,sg,t.budget-ot);}}
 int main(int c,char**v){n=atoi(v[1]);S=atoi(v[2]);mode=c>3?atoi(v[3]):0;
   St s;s.budget=S;VI h;for(int i=0;i<n;i++)h.push_back(i);s.holes={h};s.deg.assign(n,2);s.adj.assign(n,0);
   for(int i=0;i<n;i++){s.adj[i]|=(unsigned __int128)1<<((i+1)%n);s.adj[i]|=(unsigned __int128)1<<((i+n-1)%n);}

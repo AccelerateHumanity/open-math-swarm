@@ -1,0 +1,8 @@
+{"statement":"arXiv:2305.08331, Conjecture 1: for n >= 21, every n-vertex Halin graph with no 6-cycle as a subgraph has at most (8/5)(n-1) edges.",
+"verdict":"claimed_disproof","confidence":0.99,"complete_argument":true,
+"summary":"False. The Halin graph of the plane tree ((((....)(((..).)(.(..)))(...))((..).)).).. (outer root bracket omitted, dots are leaves) has 32 vertices, 19 leaves, 50 edges > 49.6 and no 6-cycle; checked by direct enumeration and in Lean. A pump adding 12 vertices and 20 edges without changing path-length states shows failure for every n >= 42. By computation (not formalized) 32 is the least counterexample and ex_H(n,C_6) <= (5n-1)/3, so the true slope is 5/3.",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2305_08331_Conjecture_1_1ca75271",
+"lean_path":"/home/user/open-math-swarm/work/p16/2305_08331_Conjecture_1/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p16/2305_08331_Conjecture_1/writeup.md",
+"references":["A. Paulos, On the Halin Turan number of short cycles, arXiv:2305.08331v3"],
+"next_step":"Optional: write a human proof of ex_H(n,C_6) <= (5n-1)/3 and formalize the infinite family."}

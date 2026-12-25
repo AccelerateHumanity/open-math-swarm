@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2412_15457_Open_problem_2_closin_8a174374",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2412.15457, Open problem 2 (closing section), first question"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2412_15457_Open_problem_2_closin_8a174374 (6.0s)\nwarning: Swarm/Cown_arXiv_2412_15457_Open_problem_2_closin_8a174374.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2412_15457_Open_problem_2_closin_8a174374:irArts\nwarning: Swarm/Cown_arXiv_2412_15457_Open_problem_2_closin_8a174374.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [Nonempty V] (G : Set (Prod V (Prod V (Fin (instHSub.hSub (Fintype.card V) 1))))),\\n  (∀ (i : Fin (instHSub.hSub (Fintype.card V) 1)),\\n      Swarm.IsSpanningArborescence { Mem := fun e => And (Set.instMembership.mem G e) (Eq e.snd.snd i) }) →\\n    Exists fun F => And (Set.instLE.le F G) (And (Swarm.IsSpanningArborescence F) (Swarm.IsProperlyOutColored F))\",\"Swarm.IsSpanningArborescence : {V : Type u_1} → {C : Type u_2} → Set (Prod V (Prod V C)) → Prop := fun {V} {C} F =>\\n  Exists fun r =>\\n    And (∀ (e : Prod V (Prod V C)), Set.instMembership.mem F e → Ne e.snd.fst r)\\n      (And\\n        (∀ (e : Prod V (Prod V C)),\\n          Set.instMembership.mem F e →\\n            ∀ (e' : Prod V (Prod V C)), Set.instMembership.mem F e' → Eq e.snd.fst e'.snd.fst → Eq e e')\\n        (∀ (v : V),\\n          Relation.ReflTransGen\\n            (fun u w => Exists fun c => Set.instMembership.mem F { fst := u, snd := { fst := w, snd := c } }) r v))\",\"Swarm.IsProperlyOutColored : {V : Type u_1} → {C : Type u_2} → Set (Prod V (Prod V C)) → Prop := fun {V} {C} F =>\\n  ∀ (e : Prod V (Prod V C)),\\n    Set.instMembership.mem F e →\\n      ∀ (e' : Prod V (Prod V C)), Set.instMembership.mem F e' → Eq e.fst e'.fst → Ne e e' → Ne e.snd.snd e'.snd.snd\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [Nonempty V] (G : Set (Prod V (Prod V (Fin (instHSub.hSub (Fintype.card V) 1))))),\n  (∀ (i : Fin (instHSub.hSub (Fintype.card V) 1)),\n      Swarm.IsSpanningArborescence { Mem := fun e => And (Set.instMembership.mem G e) (Eq e.snd.snd i) }) →\n    Exists fun F => And (Set.instLE.le F G) (And (Swarm.IsSpanningArborescence F) (Swarm.IsProperlyOutColored F))",
+   "Swarm.IsSpanningArborescence : {V : Type u_1} → {C : Type u_2} → Set (Prod V (Prod V C)) → Prop := fun {V} {C} F =>\n  Exists fun r =>\n    And (∀ (e : Prod V (Prod V C)), Set.instMembership.mem F e → Ne e.snd.fst r)\n      (And\n        (∀ (e : Prod V (Prod V C)),\n          Set.instMembership.mem F e →\n            ∀ (e' : Prod V (Prod V C)), Set.instMembership.mem F e' → Eq e.snd.fst e'.snd.fst → Eq e e')\n        (∀ (v : V),\n          Relation.ReflTransGen\n            (fun u w => Exists fun c => Set.instMembership.mem F { fst := u, snd := { fst := w, snd := c } }) r v))",
+   "Swarm.IsProperlyOutColored : {V : Type u_1} → {C : Type u_2} → Set (Prod V (Prod V C)) → Prop := fun {V} {C} F =>\n  ∀ (e : Prod V (Prod V C)),\n    Set.instMembership.mem F e →\n      ∀ (e' : Prod V (Prod V C)), Set.instMembership.mem F e' → Eq e.fst e'.fst → Ne e e' → Ne e.snd.snd e'.snd.snd"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

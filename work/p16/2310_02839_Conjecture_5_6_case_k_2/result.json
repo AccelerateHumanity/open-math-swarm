@@ -1,0 +1,16 @@
+{
+ "statement": "For every finite X in [0,1]^2 with |X|>=2 there is a Hamiltonian path on X with sum of squared Euclidean edge lengths at most 3 (Conjecture 5.6 of arXiv:2310.02839, case k=2).",
+ "verdict": "partial",
+ "confidence": 0.97,
+ "complete_argument": false,
+ "summary": "Conjecture not settled; the general bound 4 is not improved. Proved: (1) f(X) <= f(X u corners), so one may assume X contains all four corners (a corner always sees its two path neighbours at an angle <= 90 degrees, so it can be shortcut). (2) Pinwheel theorem: for 0<=t<=90 deg let T_AB(t) be the right triangle on hypotenuse AB with angle t at A, and take its rotations by 90 degrees; if for some t all non-corner points of X lie in three of these four triangles, then f(X)<=3 (concatenate Newman paths on three sides). t=45 deg is Lemma 6.6 of the paper. (3) Hence the conjecture holds if X has at most 3 non-corner points. These are short consequences of Newman's method and may be known. The full conjecture would imply the bound 3 for the sum of squared MST edges in the unit square, where the best bound found (search extract only) is 3.411. Heuristic search with the corners plus up to 6 points never exceeded 3.",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/p16/2310_02839_Conjecture_5_6_case_k_2/writeup.md",
+ "references": [
+  "arXiv:2310.02839v3",
+  "D. J. Newman, A Problem Seminar, 1982 (cited via the paper)",
+  "arXiv:2603.22010 (extracts only)",
+  "Aichholzer et al., Sum of Squared Edges for MST of a Point Set in a Unit Square (extract only)"
+ ],
+ "next_step": "Prove any explicit bound below 4 by exploiting that Newman's tour visits each triangulation vertex several times when all edges are short; or settle four non-corner points, one in each central triangle; or test the stronger statement that the path can join two adjacent corners."
+}
