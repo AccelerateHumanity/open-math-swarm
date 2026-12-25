@@ -1,0 +1,16 @@
+{
+ "statement": "For every continuous simple closed plane counterclockwise arc-length parametrized curve C of length 1 bounding a convex set in R^2 there is a sequence of billiard tables alpha_i (smooth, length 1, positive curvature, arc-length parametrized) which is Cauchy in the d_B-distance and C^0-converges to C (Question 6.7, answered yes).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Answer: yes, for every such C. C' = e^{i Theta} a.e. with Theta nondecreasing and Theta(q+1)=Theta(q)+2pi. Let E_r(x)=1/2+x/(2pi)+(1/pi)arctan(r sin x/(1-r cos x)), the primitive of the Poisson kernel, and S_r(phi)=int_0^1 E_r(phi-Theta(q))dq. S_r is smooth, increasing, S_r(phi+2pi)=S_r(phi)+1, and int_0^{2pi} e^{i phi}dS_r=0, so S_r is the arc length as a function of tangent angle of a billiard table alpha^r starting at C(0). Linear interpolation of two such functions S gives a smooth homotopy of tables with d_B <= L^1(0,2pi)-distance of the S. For alpha^r, alpha^s this gives d_B <= int_0^{2pi}|E_r-E_s|dx, independent of C, which tends to 0 since E_r -> 1 in L^1(0,2pi) as r -> 1. The inverse functions of S_r converge to Theta at its continuity points, so alpha^r -> C uniformly by dominated convergence. Statement and full proof are formalized and accepted. With the paper's Theorem 3.1 the billiard maps of alpha^r are Hofer-Cauchy for every convex C (not formalized). Prior-art search found no earlier answer; Zenodo, Palomar registry and Semantic Scholar could not be opened and some GitHub queries were rate limited.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2507_04767_Question_6_7_285dbc84",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2507_04767_Question_6_7/writeup.md",
+ "references": [
+  "arXiv:2507.04767v3, Definition 2.2, Theorems 3.1 and 4.2, Question 6.7"
+ ],
+ "next_step": "Independent review of the Lean Statement against the paper (counterclockwise is encoded as: the convex body lies to the left of every existing tangent vector); check citing papers from a machine with access to citation indexes."
+}

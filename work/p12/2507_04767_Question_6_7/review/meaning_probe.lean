@@ -58,49 +58,53 @@ def Statement : Prop :=
       (∀ ε : ℝ≥0∞, 0 < ε → ∃ N, ∀ m ≥ N, ∀ n ≥ N, dB (α m) (α n) < ε) ∧
       TendstoUniformly α C atTop
 
-/-- The unit vector with angle `x`. -/
-noncomputable def e (x : ℝ) : ℂ := Complex.exp (x * Complex.I)
+-- 1. which infinity is used, and what unit speed says
+example : (∞ : WithTop ℕ∞) = ((⊤ : ℕ∞) : WithTop ℕ∞) := rfl
+example (γ : ℝ → ℂ) (h : IsBilliardTable γ) : ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) γ := h.smooth
+example (Γ α β) (h : IsTableHomotopy Γ α β) :
+    ContDiffOn ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) (Function.uncurry Γ) (Icc (0 : ℝ) 1 ×ˢ univ) := h.smooth
+example (γ : ℝ → ℂ) (h : IsConvexCurve γ) (x y : ℝ) (hxy : x ≤ y) :
+    eVariationOn γ (Icc x y) = ENNReal.ofReal (y - x) := by
+  have := h.unitSpeed (mem_univ x) (mem_univ y)
+  simpa using this
 
-lemma e_re (x : ℝ) : (e x).re = Real.cos x := by simp [e, Complex.exp_ofReal_mul_I_re]
-lemma e_im (x : ℝ) : (e x).im = Real.sin x := by simp [e, Complex.exp_ofReal_mul_I_im]
-lemma norm_e (x : ℝ) : ‖e x‖ = 1 := Complex.norm_exp_ofReal_mul_I x
-lemma e_add (x y : ℝ) : e (x + y) = e x * e y := by
-  simp [e, add_mul, Complex.exp_add]
-lemma e_two_pi (x : ℝ) : e (x + 2 * Real.pi) = e x := by
-  apply Complex.ext <;> simp [e_re, e_im]
-lemma e_contDiff : ContDiff ℝ ∞ e := by
-  unfold e
-  exact ((Complex.ofRealCLM.contDiff).mul contDiff_const).cexp
-lemma e_cont : Continuous e := e_contDiff.continuous
-lemma e_hasDeriv (x : ℝ) : HasDerivAt e (Complex.I * e x) x := by
-  have h : HasDerivAt (fun x : ℝ => (x : ℂ) * Complex.I) (1 * Complex.I) x :=
-    (Complex.ofRealCLM.hasDerivAt (x := x)).mul_const _
-  have := h.cexp
-  unfold e
-  convert this using 1
-  ring
+-- 2. a reversed (clockwise) table is not a table
+example (γ : ℝ → ℂ) (h : IsBilliardTable γ) : ¬ IsBilliardTable (fun q => γ (-q)) := by
+  intro h'
+  have a := h.curvature_pos 0
+  have b := h'.curvature_pos 0
+  have e1 : deriv (fun q => γ (-q)) = fun q => -deriv γ (-q) := by
+    ext1 q; exact deriv_comp_neg γ q
+  rw [e1] at b
+  have e2 : deriv (fun q => -deriv γ (-q)) 0 = deriv (deriv γ) 0 := by
+    have := deriv_comp_neg (deriv γ) 0
+    rw [deriv.fun_neg, this]; simp
+  rw [e2] at b
+  simp [cross] at a b
+  linarith
 
-lemma cross_sub_right (z a b : ℂ) : cross z (a - b) = cross z a - cross z b := by
-  simp [cross]; ring
-lemma cross_e_e (a b : ℝ) : cross (e a) (e b) = Real.sin (b - a) := by
-  simp [cross, e_re, e_im, Real.sin_sub]; ring
-lemma cross_cont : Continuous (fun p : ℂ × ℂ => cross p.1 p.2) := by
-  unfold cross; fun_prop
+-- 3. Lemma 5.1 of the paper holds for this dB, so dB is not degenerate
+theorem lemma51 (α β : ℝ → ℂ) (q : ℝ) : ‖β q - α q‖ₑ ≤ dB α β := by
+  unfold dB
+  refine le_iInf₂ fun Γ h => ?_
+  have hs : ContDiffOn ℝ 1 (fun t => Γ t q) (Icc 0 1) := by
+    have h1 : ContDiffOn ℝ 1 (Function.uncurry Γ) (Icc (0 : ℝ) 1 ×ˢ univ) :=
+      h.smooth.of_le (by exact_mod_cast le_top)
+    exact h1.comp (f := fun t : ℝ => (t, q)) (by fun_prop) (fun t ht => ⟨ht, mem_univ _⟩)
+  have hd : ContinuousOn (derivWithin (fun t => Γ t q) (Icc 0 1)) (Icc 0 1) :=
+    hs.continuousOn_derivWithin (uniqueDiffOn_Icc one_pos) le_rfl
+  have hi : IntervalIntegrable (derivWithin (fun t => Γ t q) (Icc 0 1)) volume 0 1 :=
+    (hd.mono (by rw [uIcc_of_le zero_le_one])).intervalIntegrable
+  have hf : ∫ t in (0:ℝ)..1, derivWithin (fun t => Γ t q) (Icc 0 1) t = Γ 1 q - Γ 0 q := by
+    apply integral_eq_sub_of_hasDerivAt_of_le zero_le_one hs.continuousOn _ hi
+    intro t ht
+    exact ((hs.differentiableOn one_ne_zero t ⟨ht.1.le, ht.2.le⟩).hasDerivWithinAt).hasDerivAt
+      (Icc_mem_nhds ht.1 ht.2)
+  rw [← h.start, ← h.finish, ← hf, integral_of_le zero_le_one]
+  refine (enorm_integral_le_lintegral_enorm _).trans ?_
+  unfold homotopyLength
+  refine (lintegral_mono_set Ioc_subset_Icc_self).trans ?_
+  exact lintegral_mono fun s => le_iSup (fun q => ‖derivWithin (fun t => Γ t q) (Icc (0:ℝ) 1) s‖ₑ) q
 
-lemma abs_cross_le (z w : ℂ) : |cross z w| ≤ ‖z‖ * ‖w‖ := by
-  apply abs_le_of_sq_le_sq _ (by positivity)
-  rw [mul_pow, Complex.sq_norm, Complex.sq_norm, Complex.normSq_apply, Complex.normSq_apply]
-  unfold cross
-  nlinarith [sq_nonneg (z.re * w.re + z.im * w.im)]
-
-lemma cross_hasDeriv {f g : ℝ → ℂ} {f' g' : ℂ} {x : ℝ} (hf : HasDerivAt f f' x)
-    (hg : HasDerivAt g g' x) :
-    HasDerivAt (fun t => cross (f t) (g t)) (cross f' (g x) + cross (f x) g') x := by
-  have r1 := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt x hf)
-  have r2 := (Complex.imCLM.hasFDerivAt.comp_hasDerivAt x hf)
-  have r3 := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt x hg)
-  have r4 := (Complex.imCLM.hasFDerivAt.comp_hasDerivAt x hg)
-  have := (r1.mul r4).sub (r2.mul r3)
-  exact this.congr_deriv (by simp [cross]; ring)
-
-attribute [irreducible] e
+#print axioms lemma51
+end Swarm

@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2510_18494_Question_10_81103c90",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.18494, Question 10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_18494_Question_10_81103c90 (18s)\nwarning: Swarm/Cown_arXiv_2510_18494_Question_10_81103c90.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_18494_Question_10_81103c90:irArts\nwarning: Swarm/Cown_arXiv_2510_18494_Question_10_81103c90.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k : Nat) (α : Real),\\n  instLENat.le 1 k →\\n    Iff\\n      (Exists fun V =>\\n        Exists fun x =>\\n          Exists fun G =>\\n            And (instLENat.le 2 (Fintype.card V))\\n              (And G.Connected (And (Eq (Swarm.chiFAT G) k) (Exists fun c => Swarm.IsFAT G k α c))))\\n      (Or (And (Eq k 1) (Eq α 0))\\n        (And (instLENat.le 2 k)\\n          (And (Real.instLT.lt 0 α)\\n            (And (Real.instLE.le α (instHDiv.hDiv 1 (instHSub.hSub k.cast 1))) (Exists fun q => Eq q.cast α)))))\",\"Swarm.chiFAT : {V : Type} → SimpleGraph V → Nat := fun {V} G => Nat.instSupSet.sSup { Mem := fun k => Exists fun α => Exists fun c => Swarm.IsFAT G k α c }\",\"Swarm.IsFAT : {V : Type} → SimpleGraph V → (k : Nat) → Real → (V → Fin k) → Prop := fun {V} G k α c =>\\n  And (Function.Surjective c)\\n    (And (Real.instLE.le 0 α)\\n      (And (Real.instLE.le α 1)\\n        (And (Eq k 1 → Eq α 0)\\n          (∀ (v : V) (i : Fin k),\\n            Eq { Mem := fun w => And (G.Adj v w) (Eq (c w) i) }.ncard.cast\\n              (ite (Eq (c v) i)\\n                (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (instHSub.hSub k.cast 1) α))\\n                  (G.neighborSet v).ncard.cast)\\n                (instHMul.hMul α (G.neighborSet v).ncard.cast))))))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k : Nat) (α : Real),\n  instLENat.le 1 k →\n    Iff\n      (Exists fun V =>\n        Exists fun x =>\n          Exists fun G =>\n            And (instLENat.le 2 (Fintype.card V))\n              (And G.Connected (And (Eq (Swarm.chiFAT G) k) (Exists fun c => Swarm.IsFAT G k α c))))\n      (Or (And (Eq k 1) (Eq α 0))\n        (And (instLENat.le 2 k)\n          (And (Real.instLT.lt 0 α)\n            (And (Real.instLE.le α (instHDiv.hDiv 1 (instHSub.hSub k.cast 1))) (Exists fun q => Eq q.cast α)))))",
+   "Swarm.chiFAT : {V : Type} → SimpleGraph V → Nat := fun {V} G => Nat.instSupSet.sSup { Mem := fun k => Exists fun α => Exists fun c => Swarm.IsFAT G k α c }",
+   "Swarm.IsFAT : {V : Type} → SimpleGraph V → (k : Nat) → Real → (V → Fin k) → Prop := fun {V} G k α c =>\n  And (Function.Surjective c)\n    (And (Real.instLE.le 0 α)\n      (And (Real.instLE.le α 1)\n        (And (Eq k 1 → Eq α 0)\n          (∀ (v : V) (i : Fin k),\n            Eq { Mem := fun w => And (G.Adj v w) (Eq (c w) i) }.ncard.cast\n              (ite (Eq (c v) i)\n                (instHMul.hMul (instHSub.hSub 1 (instHMul.hMul (instHSub.hSub k.cast 1) α))\n                  (G.neighborSet v).ncard.cast)\n                (instHMul.hMul α (G.neighborSet v).ncard.cast))))))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,7 @@
+{"statement": "Problem 4.7 (arXiv:2503.09484v2): Is it true that for any non-spider CPET tree with maximum degree 4 the number of its vertices is a prime number?",
+ "verdict": "claimed_disproof", "confidence": 0.99, "complete_argument": true,
+ "summary": "No. The tree on 25 = 5^2 vertices made of a path p1...p22, two extra leaves at p13 and one extra leaf at p14 has maximum degree 4, two vertices of degree at least 3 (so it is not a spider), and a connected partition of each of the 1958 types. Lean checks one set of cut edges per type. An exhaustive C++ search for 5 <= n <= 25 (not formalised) gives non-spider CPET trees with Delta=4 only at n=17 (2), 19 (2), 23 (3), 25 (10), so 25 is the least order of a counterexample.",
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2503_09484_Problem_4_7_136b155e",
+ "lean_path": "work/p12/2503_09484_Problem_4_7/solution.lean", "writeup_path": "work/p12/2503_09484_Problem_4_7/writeup.md",
+ "references": ["arXiv:2503.09484", "arXiv:2409.12934 (extracts only)"],
+ "next_step": "Independent review of the Lean statement; repeat the prior-art search on Zenodo, Semantic Scholar and Palomar, which were blocked here."}

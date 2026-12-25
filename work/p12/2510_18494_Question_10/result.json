@@ -1,0 +1,20 @@
+{
+ "statement": "For k>=1 and real alpha, a finite simple connected graph with at least 2 vertices, FAT chromatic number exactly k and a FAT k-coloring with parameter alpha exists if and only if (k=1 and alpha=0) or (k>=2, alpha rational, 0<alpha<=1/(k-1)). This answers arXiv:2510.18494, Question 10, completely.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Affirmative for every admissible alpha. Read literally, irrational alpha, and alpha=0 for k>=2, are trivially impossible in a connected graph. Construction: alpha=p/q with (k-1)p<=q (k=1: p=0,q=1), r=q-(k-1)p, P prime >=2q+2, vertex set {1..k} x Z/P, (i,x)~(j,y) iff y-x in {+-1..+-p} for i!=j, or y-x in {+-1..+-r} for i=j. The graph is connected and 2q-regular; the first coordinate is a FAT k-coloring with parameter p/q. Upper bound: in a connected d-regular graph on N vertices a FAT l-coloring with l>=2 has equal classes, so l|N, and l<=d+1. Here l|kP and l<=2q+1<P with P prime, so l|k and l<=k. Prior art: Shaebani arXiv:2512.11153 settles Question 9 (existence without the condition on the FAT chromatic number), not Question 10. Follow-ups 2511.14871, 2606.22374, 2604.21665 were text-searched, not read in full. Exhaustive search confirmed six small cases; the next one, (k,p,q)=(3,1,3), timed out undecided and nothing larger was tried. Not searchable here: Zenodo, Palomar, Semantic Scholar, and several GitHub queries (rate limit). The argument is short, so an unseen independent solution is possible.",
+ "references": [
+  "L. Beers, R. Mulas, Fair and Tolerant (FAT) Graph Colorings, arXiv:2510.18494",
+  "S. Shaebani, Concerning FAT Colorings of Graphs, arXiv:2512.11153",
+  "S. Shaebani, On Fair and Tolerant Colorings of Graphs, arXiv:2511.14871",
+  "S. Shaebani, On the Number of Irreducible FAT Colorings, arXiv:2606.22374",
+  "arXiv:2604.21665"
+ ],
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2510_18494_Question_10_81103c90",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2510_18494_Question_10/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2510_18494_Question_10/writeup.md",
+ "next_step": "Independent review of the Lean statement against the paper; repeat the rate-limited GitHub prior-art queries before publishing."
+}
