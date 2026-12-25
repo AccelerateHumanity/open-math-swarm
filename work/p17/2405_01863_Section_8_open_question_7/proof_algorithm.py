@@ -95,6 +95,10 @@ def path_chord(red,P,D,col):
         for j in range(i+2,L,2):
             if red(P[i],P[j])==col and red(P[j-1],D[-1])==col:
                 return P[:i]+D+P[i:j][::-1]+P[j:]
+    for i in range(0 if col else 1,L,2):   # mirror image
+        for j in range(i+2,L-1,2):
+            if red(P[i],P[j])==col and red(P[i+1],D[0])==col and red(P[j+1],D[-1])==col:
+                return P[:i+1]+P[i+1:j+1][::-1]+D+P[j+1:]
 def two_cycles(red,C1,C2):
     """domination, or a merged cycle"""
     C1,r1,b1,A1,B1=cyc(red,C1);C2,r2,b2,A2,B2=cyc(red,C2)

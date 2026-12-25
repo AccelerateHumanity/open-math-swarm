@@ -1986,6 +1986,7 @@ lemma cyc_ng : ¬ Ng (E (span (single cycRel))) := by
     intro j; fin_cases j <;> simp)
   simp [Spell] at H H'
   simp [cycRel, pt, H, H', sg] at h
+  omega
 
 lemma cyc_pm : ¬ Pm (E (span (single cycRel))) := by
   intro h

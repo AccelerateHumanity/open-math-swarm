@@ -1,0 +1,20 @@
+{
+ "statement": "Question 8.5 of arXiv:2310.06516: for any two non-isomorphic non-abelian finite simple groups G, H of the same order, either os(G) dominates os(H) or os(H) dominates os(G).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "The answer is no: for every n>=3 and every prime p = 1 mod 4, os(PSp(2n,p)) and os(Omega(2n+1,p)) are incomparable (smallest case PSp(6,5), Omega(7,5)). (A) For q = 1 mod 4, PSp(2n,q) has more involutions: the images of g with g^2=-1 alone number |Sp(2n,q)|/(2|GL(n,q)|) ~ (1/2)q^(n^2+n)(1+1/q+...), while Omega(2n+1,q) has (1/2)q^(n^2+n)(1+O(1/q^2)); explicit bounds are given for q>=5. (B) For p>=5, PSp(2n,p) has an element of order p^n+p (order p in Sp(2,p) times a cyclic torus of order p^(n-1)+1), while every element of Omega(2n+1,p) has order at most p^n+1, by Jordan decomposition and the spinor norm of a generator of that torus. (A) and (B) exclude domination in both directions. The GAP character table library confirms n=3, p=5 exactly: 153969376 > 138345376 elements of order <=2, and largest orders 130 and 78. The tables also show PSp(8,3), Omega(9,3) incomparable, and that os(PSp(6,3)) dominates os(Omega(7,3)). Other pairs are not decided. Prior art: nothing found, but Zenodo, the Palomar registry and citation lists were blocked and GitHub issue searches by content were rate limited.",
+ "lean_status": "draft",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2310_06516_Question_8_5/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2310_06516_Question_8_5/writeup.md",
+ "next_step": "Prove the eight remaining sorry lemmas in draft.lean: simplicity (Mathlib has the Iwasawa criterion) and orders of PSp(6,5) and Omega(7,5), the involution bounds, an element of order 130 in PSp(6,5), and element orders <=129 in Omega(7,5). Repeat the GitHub content search when the rate limit allows.",
+ "references": [
+  "arXiv:2310.06516",
+  "arXiv:2411.10797",
+  "arXiv:2610.24950",
+  "arXiv:2611.37698",
+  "GAP Character Table Library (ctbllib)",
+  "H. Zassenhaus, On the spinor norm, Arch. Math. 13 (1962) (cited from memory, not opened)"
+ ]
+}

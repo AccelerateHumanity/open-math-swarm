@@ -44,3 +44,7 @@ if __name__=="__main__":
             assert a<=F(2,2**(t-2)*T)+comb(k,2)*((t+1)*light)**2
             if a<b: break
         print("Theorem A",ts,"W=",W,"many=%s one=%s"%(a,b),"fails:",a<b)
+    a,b=compare(cyc(3,7,2034),(2,2),4,True)
+    print("Lean example (lazy, t=(2,2), y=4)",a,b,"fails:",a<b)
+    for ts in [(3,1),(4,1)]:
+        a,b=compare(cyc(3,1000,10**9),ts,4,True); print("lazy",ts,"y=4",float(a),float(b),"fails:",a<b)

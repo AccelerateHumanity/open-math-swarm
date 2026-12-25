@@ -1,0 +1,40 @@
+{
+ "id": "own_arXiv_2302_14241_Question_3_6_c1c86b0f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2302.14241, Question 3.6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2302_14241_Question_3_6_c1c86b0f (15s)\nwarning: Swarm/Cown_arXiv_2302_14241_Question_3_6_c1c86b0f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2302_14241_Question_3_6_c1c86b0f:irArts\nwarning: Swarm/Cown_arXiv_2302_14241_Question_3_6_c1c86b0f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (P : Matrix V V Real) (π : V → Real),\\n  Swarm.IsTransitionMatrix P →\\n    Swarm.IsStationary P π →\\n      Swarm.IsReversible P π →\\n        Swarm.IsIrreducibleChain P →\\n          Swarm.IsAperiodicChain P →\\n            ∀ (k : Nat),\\n              instLTNat.lt 0 k →\\n                ∀ (t : Fin k → Nat) (y : Real),\\n                  Real.instLT.lt 0 y →\\n                    Real.instLE.le (Swarm.rangeProb P π (Finset.univ.sum fun i => t i) y) (Swarm.unionProb P π k t y)\",\"Swarm.IsTransitionMatrix : {V : Type} → [Fintype V] → Matrix V V Real → Prop := fun {V} [Fintype V] P => And (∀ (x y : V), Real.instLE.le 0 (P x y)) (∀ (x : V), Eq (Finset.univ.sum fun y => P x y) 1)\",\"Swarm.IsStationary : {V : Type} → [Fintype V] → Matrix V V Real → (V → Real) → Prop := fun {V} [Fintype V] P π =>\\n  And (∀ (x : V), Real.instLE.le 0 (π x))\\n    (And (Eq (Finset.univ.sum fun x => π x) 1)\\n      (∀ (y : V), Eq (Finset.univ.sum fun x => instHMul.hMul (π x) (P x y)) (π y)))\",\"Swarm.IsReversible : {V : Type} → Matrix V V Real → (V → Real) → Prop := fun {V} P π => ∀ (x y : V), Eq (instHMul.hMul (π x) (P x y)) (instHMul.hMul (π y) (P y x))\",\"Swarm.IsIrreducibleChain : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → Prop := fun {V} [Fintype V] [DecidableEq V] P => ∀ (x y : V), Exists fun n => Real.instLT.lt 0 (instHPow.hPow P n x y)\",\"Swarm.IsAperiodicChain : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → Prop := fun {V} [Fintype V] [DecidableEq V] P =>\\n  ∀ (x : V) (d : Nat),\\n    (∀ (n : Nat), instLTNat.lt 0 n → Real.instLT.lt 0 (instHPow.hPow P n x x) → Nat.instDvd.dvd d n) → Eq d 1\",\"Swarm.rangeProb : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → (V → Real) → Nat → Real → Real := fun {V} [Fintype V] [DecidableEq V] P π t y =>\\n  Finset.univ.sum fun x => ite (Real.instLE.le y (Finset.image x Finset.univ).card.cast) (Swarm.pathProb P π x) 0\",\"Swarm.pathProb : {V : Type} → Matrix V V Real → (V → Real) → {t : Nat} → (Fin (instHAdd.hAdd t 1) → V) → Real := fun {V} P π {t} x => instHMul.hMul (π (x 0)) (Finset.univ.prod fun s => P (x s.castSucc) (x s.succ))\",\"Swarm.pathProb._proof_1 : ∀ {t : Nat}, NeZero (instHAdd.hAdd t 1) := (no value)\",\"Swarm.unionProb : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → (V → Real) → (k : Nat) → (Fin k → Nat) → Real → Real := fun {V} [Fintype V] [DecidableEq V] P π k t y =>\\n  Finset.univ.sum fun ω =>\\n    ite (Real.instLE.le y (Finset.univ.biUnion fun i => Finset.image (ω i) Finset.univ).card.cast)\\n      (Finset.univ.prod fun i => Swarm.pathProb P π (ω i)) 0\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (V : Type) [inst : Fintype V] [inst_1 : DecidableEq V] (P : Matrix V V Real) (π : V → Real),\n  Swarm.IsTransitionMatrix P →\n    Swarm.IsStationary P π →\n      Swarm.IsReversible P π →\n        Swarm.IsIrreducibleChain P →\n          Swarm.IsAperiodicChain P →\n            ∀ (k : Nat),\n              instLTNat.lt 0 k →\n                ∀ (t : Fin k → Nat) (y : Real),\n                  Real.instLT.lt 0 y →\n                    Real.instLE.le (Swarm.rangeProb P π (Finset.univ.sum fun i => t i) y) (Swarm.unionProb P π k t y)",
+   "Swarm.IsTransitionMatrix : {V : Type} → [Fintype V] → Matrix V V Real → Prop := fun {V} [Fintype V] P => And (∀ (x y : V), Real.instLE.le 0 (P x y)) (∀ (x : V), Eq (Finset.univ.sum fun y => P x y) 1)",
+   "Swarm.IsStationary : {V : Type} → [Fintype V] → Matrix V V Real → (V → Real) → Prop := fun {V} [Fintype V] P π =>\n  And (∀ (x : V), Real.instLE.le 0 (π x))\n    (And (Eq (Finset.univ.sum fun x => π x) 1)\n      (∀ (y : V), Eq (Finset.univ.sum fun x => instHMul.hMul (π x) (P x y)) (π y)))",
+   "Swarm.IsReversible : {V : Type} → Matrix V V Real → (V → Real) → Prop := fun {V} P π => ∀ (x y : V), Eq (instHMul.hMul (π x) (P x y)) (instHMul.hMul (π y) (P y x))",
+   "Swarm.IsIrreducibleChain : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → Prop := fun {V} [Fintype V] [DecidableEq V] P => ∀ (x y : V), Exists fun n => Real.instLT.lt 0 (instHPow.hPow P n x y)",
+   "Swarm.IsAperiodicChain : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → Prop := fun {V} [Fintype V] [DecidableEq V] P =>\n  ∀ (x : V) (d : Nat),\n    (∀ (n : Nat), instLTNat.lt 0 n → Real.instLT.lt 0 (instHPow.hPow P n x x) → Nat.instDvd.dvd d n) → Eq d 1",
+   "Swarm.rangeProb : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → (V → Real) → Nat → Real → Real := fun {V} [Fintype V] [DecidableEq V] P π t y =>\n  Finset.univ.sum fun x => ite (Real.instLE.le y (Finset.image x Finset.univ).card.cast) (Swarm.pathProb P π x) 0",
+   "Swarm.pathProb : {V : Type} → Matrix V V Real → (V → Real) → {t : Nat} → (Fin (instHAdd.hAdd t 1) → V) → Real := fun {V} P π {t} x => instHMul.hMul (π (x 0)) (Finset.univ.prod fun s => P (x s.castSucc) (x s.succ))",
+   "Swarm.pathProb._proof_1 : ∀ {t : Nat}, NeZero (instHAdd.hAdd t 1) := (no value)",
+   "Swarm.unionProb : {V : Type} → [Fintype V] → [DecidableEq V] → Matrix V V Real → (V → Real) → (k : Nat) → (Fin k → Nat) → Real → Real := fun {V} [Fintype V] [DecidableEq V] P π k t y =>\n  Finset.univ.sum fun ω =>\n    ite (Real.instLE.le y (Finset.univ.biUnion fun i => Finset.image (ω i) Finset.univ).card.cast)\n      (Finset.univ.prod fun i => Swarm.pathProb P π (ω i)) 0"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

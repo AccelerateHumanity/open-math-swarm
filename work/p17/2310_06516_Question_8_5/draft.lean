@@ -41,8 +41,8 @@ theorem numLE_eq (G : Type) [Group G] [Fintype G] (m : ℕ) :
   rw [← Multiset.coe_countP, Multiset.sort_eq, Multiset.countP_map, Fintype.card_subtype]
   simp [Finset.card_def, Finset.filter_val]
 
-/-- Two groups of the same order are incomparable as soon as `H` has more elements of order at
-most `2` than `G`... and `H` has an element whose order exceeds all element orders of `G`. -/
+/-- Two groups `G`, `H` of the same order are incomparable if `H` has more elements of order at
+most `2` than `G` and also an element whose order exceeds all element orders of `G`. -/
 theorem incomparable {G H : Type} [Group G] [Fintype G] [Group H] [Fintype H] (M : ℕ)
     (hcard : Fintype.card G = Fintype.card H)
     (hinv : Fintype.card {g : G // orderOf g ≤ 2} < Fintype.card {h : H // orderOf h ≤ 2})

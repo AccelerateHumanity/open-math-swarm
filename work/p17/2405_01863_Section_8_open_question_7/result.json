@@ -1,0 +1,19 @@
+{
+ "statement": "For every 2-colouring of the edges of K_{2n+1} in which every vertex is incident with exactly n edges of each colour, and for any two distinct vertices x,y, there is a Hamilton path with ends x and y whose consecutive edges have different colours (colour of the first edge not prescribed).",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "TRUE; complete elementary proof in writeup.md. (1) Tutte + n-regularity: red has a perfect matching of V-y, blue one of V-x, so there is a cover by an alternating x-y path P (length 2r) and alternating cycles; take one with fewest cycles k (either starting colour), n = r + sum m_i with |C_i| = 2m_i. (2) Of two unmergeable cycles, one dominates the other: one of its two alternate vertex classes is all red, the other all blue to the other cycle; those classes are then a red and a blue clique. (3) Key lemma: a cycle C with classes A,B that cannot be absorbed into P (paths starting in either colour allowed) satisfies: x is red to a whole class, or y is blue to a whole class, or p_1 is blue to all of C, or p_{2r-1} is red to all of C. (4) Same-class chords of C and chords of P give further mergers, so even or odd vertices of P form monochromatic cliques; the resulting degrees exceed n unless k=0. SAT checks using only the surgeries of the proof cover all cover shapes for n=4,6,8 and the lemmas for small sizes; the proof run as an algorithm on random and structured regular colourings never got stuck. Not yet formalised.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2405_01863_Section_8_open_question_7/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2405_01863_Section_8_open_question_7/writeup.md",
+ "next_step": "Lean formalisation of the write-up (draft.lean has the compiled statement with sorry), and opening Bang-Jensen-Manoussakis (JCTB 1995) and Manoussakis (DAM 1995), which were not accessible, to see whether they already imply the result.",
+ "references": [
+  "arXiv:2405.01863, Section 8, question (7) (read)",
+  "Bang-Jensen, Manoussakis, Weakly Hamiltonian-connected vertices in bipartite tournaments, JCTB 63 (1995) (not opened)",
+  "Manoussakis, Alternating paths in edge-colored complete graphs, DAM 1995 (not opened)",
+  "Chou, Manoussakis, Megalakaki, Spyratos, Tuza, Paths through fixed vertices in edge-colored graphs, 1994 (extract only)",
+  "Bang-Jensen, Gutin, Alternating cycles and paths in edge-coloured multigraphs: a survey, Discrete Math. 165/166 (1997) (not opened)"
+ ]
+}

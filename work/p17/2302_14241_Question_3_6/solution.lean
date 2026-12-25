@@ -216,6 +216,8 @@ theorem solution : ¬ Statement := by
     (by norm_num) (fun _ => 2) 4 (by norm_num)
   have hs : ∑ _i : Fin 2, 2 = 4 := by simp
   rw [hs] at h1
-  exact lt_irrefl _ (lt_of_lt_of_le counterexample h1)
+  revert h1
+  rw [imp_false, not_le, range_eq, union_eq]
+  exact compare_aux N2 N1 numerators
 
 end Swarm
