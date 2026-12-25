@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2509.17502",
+   "label": "Conjecture 1.10",
+   "title": "Edge version of the inducibility via the entropy method",
+   "url": "https://arxiv.org/abs/2509.17502",
+   "statement": "Let rho(P_k,m) be the maximum number of induced copies of the path P_k on k vertices in a graph with exactly m edges. Conjecture 1.10: for every odd k >= 5, rho(P_k,m) = (1+o(1)) * 4 * (m/(k+1))^{(k+1)/2} as m tends to infinity.",
+   "known": "The paper proves the lower bound and rho(P_{2l+1},m) <= m^{l+1}/(4 l^l) for l >= 2, and notes that Chao, Cohen Antonir, Li and Yu (2509.24064) disprove the companion Conjecture 1.9 (even k) for k = 4 and 6.",
+   "why": "False for every odd k >= 9 by a simple example. Take the cycle C_{k+1} and replace every second vertex by an independent set of size t; the other (k+1)/2 vertices stay single. Then m = (k+1)t, and deleting any one of the (k+1)/2 single vertices leaves t^{(k+1)/2} induced copies of P_k, so there are at least ((k+1)/2) * (m/(k+1))^{(k+1)/2} copies; (k+1)/2 > 4 as soon as k >= 9. Checked by brute force for k = 9, t = 3: m = 30, 1620 copies, all bigger than the conjectured 4*3^5 = 972 (the count includes further copies). For k = 7 this ties with the conjectured value and k = 5 stays open. Remaining work: Lean, only a lower bound on the number of induced paths in one explicit family (k = 9 suffices).",
+   "status_check": "Read: the remark after Theorem 1.5 in 2509.24064 v1; it refutes the companion conjecture for paths with an even number of vertices only. The Lean statement for this paper in open-math-agents (disproved in its pull request 166571) is Conjecture 1.8 on cycles, not 1.10. A web search on odd paths and edge inducibility found no refutation of Conjecture 1.10; 2607.09624 and 2607.05422 concern other counting problems. The published version (Electronic J. Combin. 33(2) P2.17) was not opened; check whether it still has the conjecture. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2509.15386",
+   "label": "Conjecture 54",
+   "title": "Global coalitions in graphs",
+   "url": "https://arxiv.org/abs/2509.15386",
+   "statement": "Let G be a finite simple graph on at least two vertices. A set S of vertices is a global dominating set if every vertex outside S has a neighbour in S and also a non-neighbour in S (S dominates G and its complement). A gc-partition of G is a partition of V(G) in which no class is a global dominating set, and every class A has another class B such that A union B is a global dominating set. GC(G) is the maximum number of classes of a gc-partition. Conjecture 54: for every complete multipartite graph G = K_{n_1,...,n_m} with n_1 >= ... >= n_m >= 1 and m >= 2, GC(G) = max { t + sum_{i=1}^{t} (n_i - t + 1) : 1 <= t <= m, n_m >= t }.",
+   "known": "The lower bound is Proposition 6; equality is proved for m <= 3 (Theorem 7). It also determines the coalition number of disjoint unions of complete graphs. My brute force over all set partitions agrees for (2,2,2), (3,1,1), (2,2,2,2), (3,3,3), (3,2,2,1), (3,2,2,2), (4,3,2), (3,3,2,2).",
+   "why": "I found a short proof, not yet refereed. A set is globally dominating iff it meets every part. The graph on the classes (edge = global coalition) has no isolated vertex, so it has a spanning star forest with t >= 1 stars with centres H_1..H_t, each with at least one leaf. H_i misses some part j_i, so all leaves of star i meet part j_i; every star meets every part, so t <= n_m. Let J be the set of the j_i and q = |J| <= min(t,m). For j in J, if s_j stars have j_i = j, these have together at most n_j - (t - s_j) leaves. Summing: number of classes <= 2t + sum_{j in J}(n_j - t) = (2-q)t + sum_J n_j. If q >= 2 this is at most (2-q)q + sum_{i<=q} n_i, the value of the formula at t = q. If q = 1 it is at most n_1 + t <= n_1 + n_m, which is the value n_1+1 for t = 1 and at most n_1+n_2 (the formula at t = 2) for t >= 2. Remaining work: write it in Lean, including the easy lower bound.",
+   "status_check": "The conjecture is still in version 4 of the paper. Web searches (global coalition number, coalition number of complete multipartite graphs and of unions of complete graphs) found no proof. GitHub: issue the-omega-institute/trureturing#45332 of 2026-12-18 only preregisters this conjecture (open; I saw only its title, not its text); no branch name of that repository and no file in our clone of its main branch mentions coalitions. Another group may therefore be working on it now. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2509.15386",
+   "label": "Problem 58 (question: is every graph realisable as a global coalition graph?)",
+   "title": "Global coalitions in graphs",
+   "url": "https://arxiv.org/abs/2509.15386",
+   "statement": "Let G be a finite simple graph on at least two vertices. A set S of vertices is a global dominating set if every vertex outside S has a neighbour in S and also a non-neighbour in S (S dominates G and its complement). A gc-partition of G is a partition of V(G) in which no class is a global dominating set, and every class A has another class B such that A union B is a global dominating set. For a gc-partition pi of G the global coalition graph GCG(G,pi) has the classes of pi as vertices, two classes being adjacent iff their union is a global dominating set. Question: is every graph realisable as a global coalition graph? Since every class must have a partner, GCG(G,pi) never has isolated vertices and has at least two vertices, so the exact form to settle is: a finite graph H is isomorphic to some GCG(G,pi) if and only if H has at least two vertices and no isolated vertex.",
+   "known": "Haynes et al. proved the analogue for ordinary coalition graphs (every graph is a coalition graph), and the total-coalition analogue for isolate-free graphs is in arXiv 2301.09979 (both seen only as search extracts). The global version is stated as open.",
+   "why": "A literal 'every graph' is false for a trivial reason (isolated vertices). For isolate-free H on {1..k} I have a construction: take a clique v_1..v_k; for each non-edge {i,j} of H a vertex w adjacent to exactly the v_l with l not in {i,j}, and for each i adjacent to all others in H a vertex w adjacent to exactly the v_l with l != i; put each w into the class of some v_l adjacent to it. G is two disjoint copies of this graph, with class l the union of the two copies' classes l. Each class meets both components, so the complement is always dominated; a union of two classes dominates G iff it is an edge of H, and no single class dominates. Checked by a program for all 814 labelled isolate-free graphs with 2 to 5 vertices. Remaining work: Lean.",
+   "status_check": "Version 4 of the paper still asks it. Web searches for global coalition graph realisability found only the ordinary and total versions. prior.py found nothing on it apart from issue trureturing#45332, whose title concerns Conjecture 54. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 9.5,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2509.07434",
+   "label": "Question I (Section 3)",
+   "title": "On a Conjecture about Comparing the First and Second Zagreb Indices of Graphs",
+   "url": "https://arxiv.org/abs/2509.07434",
+   "statement": "For a finite simple graph G with n vertices, m edges and degrees d(v), let M_1 = sum_v d(v)^2 and M_2 = sum_{uv in E} d(u)d(v). What is the maximum integer n such that every connected graph with minimum degree 2, maximum degree 5 and order at most n satisfies M_1(G)/n(G) <= M_2(G)/m(G)?",
+   "known": "The paper proves the inequality when max degree - min degree <= 3 except for min degree 2 and max degree 5, and gives connected counterexamples of order at least 218 in that class. Hansen and Vukicevic have a connected counterexample with 46 vertices and 110 edges (its degrees are not given in this paper).",
+   "why": "My computation says the answer is 45. The inequality depends only on the numbers of vertices of degree 2,3,4,5 and of edges of each degree type; an exact integer program for every order 6..45 and every possible number of edges, using only the necessary condition that degree classes are linked by an edge, has no violating table (all runs solved to optimality). At order 46 there is one: 18 vertices of degree 2, 21 of degree 3, 7 of degree 5, m = 67, M_1 = 436, M_2 = 635, and 67*436 - 46*635 = 2 > 0; I built an explicit connected simple graph with these numbers. It is a (2,5)-biregular part joined by one edge to a nearly cubic part. Remaining work: a human or Lean proof of the bound for n <= 45 (a finite linear-arithmetic statement in ten edge-type counts).",
+   "status_check": "Web search for the smallest counterexample with degrees 2 to 5 found the paper, its journal version (MATCH 96, 2026, seen only as an extract) and older constructions, no answer to Question I. prior.py: no tracker mentions the paper. Check the full Hansen-Vukicevic paper and the journal version first. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2510.01110",
+   "label": "Conjectures 11 and 12",
+   "title": "Degree sequences realizing labelled perfect matchings",
+   "url": "https://arxiv.org/abs/2510.01110",
+   "statement": "Let n be even and M_n the set of perfect matchings of the complete graph on {1,...,n}. A sequence d_1 >= ... >= d_n >= 1 realizes M in M_n if some simple graph on {1,...,n} with deg(i) = d_i for all i contains M. Write N <= M if every such sequence that realizes M also realizes N. For w<x<y<z, N is a switch of M if N is obtained from M by replacing {wx,yz} by {wy,xz}, or {wy,xz} by {wz,xy}, or {wx,yz} by {wz,xy}. Conjecture 11: if N <= M then there is a sequence N = M_1, M_2, ..., M_k = M in M_n such that M_j is a switch of M_{j+1} for each j < k. Conjecture 12 (implied by 11): the preorder <= on M_n is antisymmetric.",
+   "known": "A switch N of M satisfies N <= M (Lemma 10), and there are a least and a greatest matching (Theorem 9). The paper displays n = 4 and 6. I verified both conjectures for n = 4, 6, 8 by enumerating all graphs containing each matching (105 matchings, 375 sequences for n = 8).",
+   "why": "The switch order looks like a Bruhat-type order on matchings, so it should be described by rank inequalities such as the number of edges of M inside or between initial segments; for each violated inequality one wants one threshold-like degree sequence that realizes M but not N (sequences tight in an Erdos-Gallai inequality are natural). Conjecture 12 needs less: separate any two different matchings. First n = 10 (945 matchings) by a factor algorithm or sampling of tight sequences, which may give a counterexample; then the separating sequences.",
+   "status_check": "Conjecture 13 of the same paper is proved in arXiv 2604.11939, so it is not proposed. I read the Lean file of open-math-agents pull request 60439: its header says it proves Theorem 3 of the paper, not Conjectures 11 or 12. A web search found no proof or counterexample for the poset conjectures. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2509.20763",
+   "label": "Problem 38",
+   "title": "The odd independence number of graphs, I: Foundations and classical classes",
+   "url": "https://arxiv.org/abs/2509.20763",
+   "statement": "An odd independent set of a graph G is an independent set S such that every vertex outside S has either no neighbour or an odd number of neighbours in S; alpha_od(G) is the largest size of such a set. Is it true that alpha_od(G) >= n/7 for every outerplanar graph G on n vertices?",
+   "known": "alpha_od(G) >= n/8 holds since outerplanar graphs have a strong odd colouring with 8 colours; n/7 holds for maximum degree at most 6; the join of P_6 with K_1 has n = 7. My tests: every outerplanar graph on 8 vertices has alpha_od >= 2 (exhaustive), and random outerplanar graphs gave no counterexample (minimum found 2 for n = 9 to 14, 3 for n = 15, 4 for n = 22).",
+   "why": "Only a gap between 8 and 7 remains, and large-degree vertices are the only obstacle. Try a reducible-configuration induction on the weak dual tree with a stronger hypothesis, or a weighted version, or a directed search for a counterexample among glued fans at n = 15 and 22 by dynamic programming on the dual tree.",
+   "status_check": "The Queen-graph conjecture of part II is proved in arXiv 2608.19024, and the grid Conjecture 28 and in substance the hypercube limit of Problem 40 have Lean files on a branch of the-omega-institute/trureturing (I read its descriptions), so I dropped those. That branch, the web searches and prior.py showed nothing on outerplanar graphs. Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine; most GitHub issue searches in this session were refused by the shared rate limit, so repeat prior.py before publishing.",
+   "tractability": 3,
+   "interest": 3,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "All 24 abstracts read; 21 papers fetched and searched for conjectures, about 10 of them read in the relevant sections. Dropped as settled: Queen graph (2608.19024), grid density Conjecture 28 and the hypercube limit (Lean files in the-omega-institute/trureturing), even induced-path Conjecture 1.9 (2509.24064) and cycle Conjecture 1.8 of 2509.17502 (Lean disproof in open-math-agents), h-factor Conjecture 13 (2604.11939). Zenodo, Palomar and Semantic Scholar blocked; GitHub search mostly rate-limited."
+}

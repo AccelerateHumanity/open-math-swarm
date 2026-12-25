@@ -1,0 +1,17 @@
+{
+ "statement": "For all k >= 7 and n >= 1, the maximum number e_{d(k)}(n) of pairs at distance exactly d(k) among n points of the hyperbolic plane with mutual distances >= d(k) (d(k) = edge length of the tiling {3,k}, angle alpha = 2pi/k) equals floor((k/2)n - sqrt((k/2-1)(k/2-3)n^2 + 6(k/2-1)n - k + 3)). Conjecture 2.3 is k = 7: floor((7/2)n - sqrt((5/4)n^2 + 15n - 4)).",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Both conjectures are proved, using the paper's own upper bound (Prop. 6.1 / Thm 2.2; it rests on Boroczky's area inequality, which I did not recheck; Bowen's theorem is an alternative input). Lower bound: let a_0a_1... = 012..., appending 2^{k-3-a_i}3 for each letter read; e(n) = sum of the first n letters, s(n) = kn-2e(n), Q(n) = (k-2)(k-6)n^2+12(k-2)n-4(k-3), D = s^2-Q. A fan-by-fan construction shows n vertices of {3,k} have at least e(n) edges, with distances >= d(k). The floor formula for e(n) is equivalent to 0 <= D(n) < 4s(n)-4. With N(m) = 3+(k-2)m-e(m), J = k-3-a_m, 0 <= j <= J, there are exact identities D(N(m)+j) = D(m)+4j(s(m)+j) and 4s(N(m)+J)-4-D(N(m)+J) = 4s(m+1)-4-D(m+1). So D >= 0 by induction, and 4s-4-D is concave in j on each block and positive at both ends by induction, hence positive throughout. The arithmetic theorem is proved in Lean without sorry for all k >= 7, n >= 1 (arith.lean, compiled with the probe, not submitted). draft.lean states the full geometric conjecture and derives it from two sorry lemmas: spiral realization and Prop. 6.1.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2512_24832_Conjecture_2_3_and_Conjecture_6_2/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2512_24832_Conjecture_2_3_and_Conjecture_6_2/writeup.md",
+ "next_step": "Lean: prove geo_lower (first n spiral vertices of {3,k} in the upper half-plane, with minimum distance d(k)) and geo_upper (Prop. 6.1: planarity, Euler, Gauss-Bonnet, Boroczky's area inequality) in draft.lean; both are substantial. Also repeat the prior-art searches that were rate-limited or blocked (two GitHub queries, Zenodo, Palomar, Semantic Scholar).",
+ "references": [
+  "arXiv:2512.24832 (Sagmeister, Swanepoel), Thm 2.2, Prop. 4.1, Thm 5.1, Prop. 6.1, Conj. 2.3 and 6.2",
+  "L. Bowen, Circle packing in the hyperbolic plane, Math. Phys. Electron. J. 6 (2000), as cited there; not read",
+  "arXiv:2206.14910 (Roldan, Toala-Enriquez), introduction and main theorem read; counts by tiles, no such floor formula seen"
+ ]
+}

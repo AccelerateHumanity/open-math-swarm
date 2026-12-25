@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2512_02734_Conjecture_4_7_b454cd6c",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2512.02734, Conjecture 4.7"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2512_02734_Conjecture_4_7_b454cd6c (9.0s)\nwarning: Swarm/Cown_arXiv_2512_02734_Conjecture_4_7_b454cd6c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2512_02734_Conjecture_4_7_b454cd6c:irArts\nwarning: Swarm/Cown_arXiv_2512_02734_Conjecture_4_7_b454cd6c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (P : (Fin 3 → Real) → (Fin 3 → Real) → Real),\\n  Swarm.IsBiquadraticForm P →\\n    Swarm.IsSymmetricForm P → Swarm.IsPSDForm P → Exists fun r => And (instLENat.le r 5) (Swarm.IsSumOfSquares P r)\",\"Swarm.IsBiquadraticForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P =>\\n  Exists fun a =>\\n    ∀ (x : Fin m → Real) (y : Fin n → Real),\\n      Eq (P x y)\\n        (Finset.univ.sum fun i =>\\n          Finset.univ.sum fun j =>\\n            Finset.univ.sum fun k =>\\n              Finset.univ.sum fun l =>\\n                instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (a i j k l) (x i)) (y j)) (x k)) (y l))\",\"Swarm.IsSymmetricForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P =>\\n  And\\n    (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → Real) (y : Fin n → Real),\\n      Eq (P (fun i => x (EquivLike.toFunLike.coe σ i)) y) (P x y))\\n    (∀ (τ : Equiv.Perm (Fin n)) (x : Fin m → Real) (y : Fin n → Real),\\n      Eq (P x fun j => y (EquivLike.toFunLike.coe τ j)) (P x y))\",\"Swarm.IsPSDForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P => ∀ (x : Fin m → Real) (y : Fin n → Real), Real.instLE.le 0 (P x y)\",\"Swarm.IsSumOfSquares : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Nat → Prop := fun {m n} P r =>\\n  Exists fun f =>\\n    ∀ (x : Fin m → Real) (y : Fin n → Real),\\n      Eq (P x y)\\n        (Finset.univ.sum fun p => instHPow.hPow (LinearMap.instFunLike.coe (LinearMap.instFunLike.coe (f p) x) y) 2)\",\"Swarm.IsSumOfSquares._proof_1 : SMulCommClass Real Real Real := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (P : (Fin 3 → Real) → (Fin 3 → Real) → Real),\n  Swarm.IsBiquadraticForm P →\n    Swarm.IsSymmetricForm P → Swarm.IsPSDForm P → Exists fun r => And (instLENat.le r 5) (Swarm.IsSumOfSquares P r)",
+   "Swarm.IsBiquadraticForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P =>\n  Exists fun a =>\n    ∀ (x : Fin m → Real) (y : Fin n → Real),\n      Eq (P x y)\n        (Finset.univ.sum fun i =>\n          Finset.univ.sum fun j =>\n            Finset.univ.sum fun k =>\n              Finset.univ.sum fun l =>\n                instHMul.hMul (instHMul.hMul (instHMul.hMul (instHMul.hMul (a i j k l) (x i)) (y j)) (x k)) (y l))",
+   "Swarm.IsSymmetricForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P =>\n  And\n    (∀ (σ : Equiv.Perm (Fin m)) (x : Fin m → Real) (y : Fin n → Real),\n      Eq (P (fun i => x (EquivLike.toFunLike.coe σ i)) y) (P x y))\n    (∀ (τ : Equiv.Perm (Fin n)) (x : Fin m → Real) (y : Fin n → Real),\n      Eq (P x fun j => y (EquivLike.toFunLike.coe τ j)) (P x y))",
+   "Swarm.IsPSDForm : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Prop := fun {m n} P => ∀ (x : Fin m → Real) (y : Fin n → Real), Real.instLE.le 0 (P x y)",
+   "Swarm.IsSumOfSquares : {m n : Nat} → ((Fin m → Real) → (Fin n → Real) → Real) → Nat → Prop := fun {m n} P r =>\n  Exists fun f =>\n    ∀ (x : Fin m → Real) (y : Fin n → Real),\n      Eq (P x y)\n        (Finset.univ.sum fun p => instHPow.hPow (LinearMap.instFunLike.coe (LinearMap.instFunLike.coe (f p) x) y) 2)",
+   "Swarm.IsSumOfSquares._proof_1 : SMulCommClass Real Real Real := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

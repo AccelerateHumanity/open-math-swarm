@@ -1,0 +1,1457 @@
+import Mathlib
+
+/-!
+# Clique number of the difference subgroup graph and solvability
+
+Source: A. Das, A. Mandal, L. Sarkar, "The Difference Subgroup Graph of a Finite Group",
+arXiv:2511.04411, Section 7, open issue 5.
+-/
+
+namespace Swarm
+
+open scoped Pointwise
+
+/-- The difference subgroup graph `D(G)` (Definition 1.2 of the paper): its vertices are the
+non-trivial proper subgroups of `G`, and two distinct vertices `H`, `K` are adjacent when
+`⟨H, K⟩ = G` and the product set `HK` is not all of `G`. -/
+def diffGraph (G : Type) [Group G] : SimpleGraph {H : Subgroup G // H ≠ ⊥ ∧ H ≠ ⊤} where
+  Adj H K := H ≠ K ∧ H.1 ⊔ K.1 = ⊤ ∧ (H.1 : Set G) * (K.1 : Set G) ≠ Set.univ
+  symm := ⟨by
+    rintro H K ⟨h1, h2, h3⟩
+    refine ⟨h1.symm, by rwa [sup_comm], fun h => h3 ?_⟩
+    have := congrArg (·⁻¹) h
+    simpa [mul_inv_rev] using this⟩
+  loopless := ⟨fun H h => h.1 rfl⟩
+
+/-- arXiv:2511.04411, Section 7, open issue 5: for a finite group `G`, if the clique number of the
+difference subgroup graph `D(G)` is at most `15`, then `G` is solvable. -/
+def Statement : Prop :=
+  ∀ (G : Type) [Group G] [Finite G], (diffGraph G).cliqueNum ≤ 15 → Group.IsSolvable G
+
+/-! ### Permutations as lists, for kernel computations -/
+
+/-- A permutation of `Fin n` written as the list of its values. -/
+def code {n : ℕ} (t : Equiv.Perm (Fin n)) : List ℕ := List.ofFn fun i => (t i).val
+
+/-- Composition of coded permutations. -/
+def comp (l m : List ℕ) : List ℕ := m.map fun i => l.getD i 0
+
+/-- Inverse of a coded permutation. -/
+def invL (l : List ℕ) : List ℕ := (List.range l.length).map fun i => l.idxOf i
+
+/-- Value of a word in coded generators. -/
+def evL (n : ℕ) (gs : List (List ℕ)) (w : List ℕ) : List ℕ :=
+  w.foldl (fun r a => comp r (gs.getD a (List.range n))) (List.range n)
+
+/-- Value of a word in generators. -/
+def evP {n : ℕ} (gs : List (Equiv.Perm (Fin n))) (w : List ℕ) : Equiv.Perm (Fin n) :=
+  w.foldl (fun r a => r * gs.getD a 1) 1
+
+/-- The coded permutation has order five. -/
+def o5 (n : ℕ) (x : List ℕ) : Bool :=
+  x != List.range n && comp x (comp x (comp x (comp x x))) == List.range n
+
+theorem code_inj {n : ℕ} {t u : Equiv.Perm (Fin n)} (h : code t = code u) : t = u := by
+  have := List.ofFn_injective h
+  ext i
+  exact congrFun this i
+
+theorem code_one {n : ℕ} : code (1 : Equiv.Perm (Fin n)) = List.range n := by
+  apply List.ext_getElem <;> simp [code]
+
+theorem code_mul {n : ℕ} (t u : Equiv.Perm (Fin n)) : code (t * u) = comp (code t) (code u) := by
+  apply List.ext_getElem
+  · simp [code, comp]
+  · intro i h1 h2
+    simp [code, comp]
+
+theorem code_inv {n : ℕ} (t : Equiv.Perm (Fin n)) : code t⁻¹ = invL (code t) := by
+  have hnd : (code t).Nodup := by
+    rw [code, List.nodup_ofFn]
+    exact Fin.val_injective.comp t.injective
+  apply List.ext_getElem
+  · simp [code, invL]
+  · intro i h1 h2
+    have hi : i < n := by simpa [code] using h1
+    have h3 : (t⁻¹ ⟨i, hi⟩).val < (code t).length := by simp [code]
+    have h4 : (code t)[(t⁻¹ ⟨i, hi⟩).val] = i := by simp [code]
+    have h5 := hnd.idxOf_getElem _ h3
+    rw [h4] at h5
+    simp only [invL, List.getElem_map, List.getElem_range]
+    rw [h5]
+    simp [code]
+
+theorem code_evP {n : ℕ} (gs : List (Equiv.Perm (Fin n))) (w : List ℕ) :
+    code (evP gs w) = evL n (gs.map code) w := by
+  have key : ∀ (w : List ℕ) (r : Equiv.Perm (Fin n)),
+      code (w.foldl (fun r a => r * gs.getD a 1) r) =
+      w.foldl (fun r a => comp r ((gs.map code).getD a (List.range n))) (code r) := by
+    intro w
+    induction w with
+    | nil => intro r; rfl
+    | cons a w ih =>
+      intro r
+      simp only [List.foldl_cons]
+      rw [ih, code_mul, ← code_one, List.getD_map]
+  rw [evP, key, code_one, evL]
+
+theorem evP_mem {n : ℕ} (H : Subgroup (Equiv.Perm (Fin n))) (gs : List (Equiv.Perm (Fin n)))
+    (h : ∀ g ∈ gs, g ∈ H) (w : List ℕ) : evP gs w ∈ H := by
+  have key : ∀ (w : List ℕ) (r : Equiv.Perm (Fin n)), r ∈ H →
+      (w.foldl (fun r a => r * gs.getD a 1) r) ∈ H := by
+    intro w
+    induction w with
+    | nil => intro r hr; exact hr
+    | cons a w ih =>
+      intro r hr
+      simp only [List.foldl_cons]
+      refine ih _ (H.mul_mem hr ?_)
+      by_cases ha : a < gs.length
+      · rw [List.getD_eq_getElem _ _ ha]; exact h _ (List.getElem_mem ha)
+      · rw [List.getD_eq_default _ _ (by omega)]; exact H.one_mem
+  exact key w 1 H.one_mem
+
+theorem o5_order {n : ℕ} (t : Equiv.Perm (Fin n)) (h : o5 n (code t) = true) : orderOf t = 5 := by
+  simp only [o5, Bool.and_eq_true, bne_iff_ne, beq_iff_eq, ← code_mul, ← code_one] at h
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  refine orderOf_eq_prime ?_ (fun h1 => h.1 (by rw [h1]))
+  have := code_inj h.2
+  rw [← this]; simp only [pow_succ, pow_zero, one_mul, mul_assoc]
+
+/-- One round of closing a list under right multiplication by two generators. -/
+def growStep (x y : List ℕ) (S : List (List ℕ)) : List (List ℕ) :=
+  (S ++ S.map (comp · x) ++ S.map (comp · y)).eraseDups
+
+/-- A certificate that a subgroup generated by two coded permutations has at most `d` elements. -/
+def smallCert (n d k : ℕ) (x y : List ℕ) : Bool :=
+  let S := (growStep x y)^[k] [List.range n]
+  S.contains (List.range n) && S.all (fun u => S.contains (comp u x) && S.contains (comp u y)) &&
+    Nat.ble S.length d
+
+theorem smallCert_card {n d k : ℕ} (x y : Equiv.Perm (Fin n))
+    (h : smallCert n d k (code x) (code y) = true) :
+    Nat.card (Subgroup.closure {x, y}) ≤ d := by
+  unfold smallCert at h
+  generalize (growStep (code x) (code y))^[k] [List.range n] = S at h
+  simp only [Bool.and_eq_true, List.contains_iff_mem, List.all_eq_true, Nat.ble_eq] at h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  have key : ∀ t ∈ Subgroup.closure ({x, y} : Set (Equiv.Perm (Fin n))), code t ∈ S := by
+    intro t ht
+    rw [← Subgroup.mem_toSubmonoid, Subgroup.closure_toSubmonoid_of_finite] at ht
+    induction ht using Submonoid.closure_induction_right with
+    | one => rw [code_one]; exact h1
+    | mul_right u hu v hv ih =>
+      rw [code_mul]
+      rcases hv with rfl | hv
+      · exact (h2 _ ih).1
+      · rw [Set.mem_singleton_iff] at hv; subst hv; exact (h2 _ ih).2
+  have : Nat.card (Subgroup.closure ({x, y} : Set (Equiv.Perm (Fin n)))) ≤ Nat.card S.toFinset := by
+    refine Nat.card_le_card_of_injective
+      (fun t => (⟨code t.1, by simpa using key t.1 t.2⟩ : S.toFinset)) ?_
+    intro a b hab
+    exact Subtype.ext (code_inj (by simpa using hab))
+  refine this.trans (le_trans ?_ h3)
+  rw [Nat.card_eq_fintype_card, Fintype.card_coe]
+  exact S.toFinset_card_le
+
+/-! ### Small clique number, in a form without graphs -/
+
+/-- Every family of subgroups which pairwise generate `G` and have proper product sets has at most
+fifteen members. -/
+def Small (G : Type) [Group G] : Prop :=
+  ∀ (ι : Type) [Fintype ι] (f : ι → Subgroup G),
+    (∀ i j, i ≠ j → f i ⊔ f j = ⊤ ∧ (f i : Set G) * (f j : Set G) ≠ Set.univ) → Fintype.card ι ≤ 15
+
+/-- A certificate for sixteen pairwise adjacent subgroups of the group generated by `a`, `b`. -/
+def cliqueCert (n : ℕ) (a b : List ℕ) (N : ℕ) (X : List (List ℕ × List ℕ)) (D : List ℕ)
+    (P0 P1 : List (List ℕ)) : Bool :=
+  let Y := X.map fun p => (evL n [a, b] p.1, evL n [a, b] p.2)
+  let g := fun i => Y.getD i ([], [])
+  (List.range 16).all fun i =>
+    smallCert n (D.getD i 0) 8 (g i).1 (g i).2 &&
+    (List.range i).all fun j =>
+      Nat.blt (D.getD i 0 * D.getD j 0) N &&
+      evL n [(g i).1, (g i).2, (g j).1, (g j).2] (P0.getD (i * (i - 1) / 2 + j) []) == a &&
+      evL n [(g i).1, (g i).2, (g j).1, (g j).2] (P1.getD (i * (i - 1) / 2 + j) []) == b
+
+theorem cliqueCert_contra {n N : ℕ} (G : Subgroup (Equiv.Perm (Fin n)))
+    (a b : Equiv.Perm (Fin n)) (hG : G = Subgroup.closure {a, b}) (hN : N ≤ Nat.card G)
+    (X D P0 P1) (hX : X.length = 16)
+    (h : cliqueCert n (code a) (code b) N X D P0 P1 = true) : ¬ Small G := by
+  intro hS
+  have ha : a ∈ G := by rw [hG]; exact Subgroup.subset_closure (by simp)
+  have hb : b ∈ G := by rw [hG]; exact Subgroup.subset_closure (by simp)
+  let g1 : ℕ → Equiv.Perm (Fin n) := fun i => evP [a, b] (X.getD i ([], [])).1
+  let g2 : ℕ → Equiv.Perm (Fin n) := fun i => evP [a, b] (X.getD i ([], [])).2
+  have hab : ∀ g ∈ [a, b], g ∈ G := by simp [ha, hb]
+  have hg1 : ∀ i, g1 i ∈ G := fun i => evP_mem G _ hab _
+  have hg2 : ∀ i, g2 i ∈ G := fun i => evP_mem G _ hab _
+  have hY : ∀ i, i < 16 → (X.map fun p => (evL n [code a, code b] p.1,
+      evL n [code a, code b] p.2)).getD i ([], []) = (code (g1 i), code (g2 i)) := by
+    intro i hi
+    rw [List.getD_eq_getElem _ _ (by simpa [hX] using hi)]
+    simp only [g1, g2, code_evP, List.getElem_map, List.map_cons, List.map_nil]
+    rw [List.getD_eq_getElem _ _ (by omega)]
+  let F : ℕ → Subgroup (Equiv.Perm (Fin n)) := fun i => Subgroup.closure {g1 i, g2 i}
+  have hFG : ∀ i, F i ≤ G := by
+    intro i
+    rw [Subgroup.closure_le]
+    rintro x (rfl | hx)
+    · exact hg1 i
+    · rw [Set.mem_singleton_iff] at hx; subst hx; exact hg2 i
+  simp only [cliqueCert, List.all_eq_true, List.mem_range, Bool.and_eq_true, beq_iff_eq,
+    Nat.blt_eq] at h
+  have main : ∀ i j, i < 16 → j < i → F i ⊔ F j = G ∧ Nat.card (F i) * Nat.card (F j) < N := by
+    intro i j hi hj
+    obtain ⟨h1, h2⟩ := h i hi
+    obtain ⟨⟨h3, h4⟩, h5⟩ := h2 j hj
+    have h1' := (h j (by omega)).1
+    rw [hY i hi] at h1 h4 h5
+    rw [hY j (by omega)] at h1' h4 h5
+    refine ⟨le_antisymm (sup_le (hFG i) (hFG j)) ?_, lt_of_le_of_lt
+      (Nat.mul_le_mul (smallCert_card _ _ h1) (smallCert_card _ _ h1')) h3⟩
+    have hmem : ∀ g ∈ [g1 i, g2 i, g1 j, g2 j], g ∈ F i ⊔ F j := by
+      have e1 : g1 i ∈ F i := Subgroup.subset_closure (by simp)
+      have e2 : g2 i ∈ F i := Subgroup.subset_closure (by simp)
+      have e3 : g1 j ∈ F j := Subgroup.subset_closure (by simp)
+      have e4 : g2 j ∈ F j := Subgroup.subset_closure (by simp)
+      simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+      exact ⟨Subgroup.mem_sup_left e1, Subgroup.mem_sup_left e2, Subgroup.mem_sup_right e3,
+        Subgroup.mem_sup_right e4⟩
+    have ea := code_evP [g1 i, g2 i, g1 j, g2 j] (P0.getD (i * (i - 1) / 2 + j) [])
+    have eb := code_evP [g1 i, g2 i, g1 j, g2 j] (P1.getD (i * (i - 1) / 2 + j) [])
+    simp only [List.map_cons, List.map_nil] at ea eb
+    rw [h4] at ea
+    rw [h5] at eb
+    rw [hG, Subgroup.closure_le]
+    rintro x (rfl | hx)
+    · rw [← code_inj ea]; exact evP_mem _ _ hmem _
+    · rw [Set.mem_singleton_iff] at hx; subst hx; rw [← code_inj eb]; exact evP_mem _ _ hmem _
+  have sym : ∀ i j, i < 16 → j < 16 → i ≠ j →
+      F i ⊔ F j = G ∧ Nat.card (F i) * Nat.card (F j) < N := by
+    intro i j hi hj hij
+    rcases lt_or_gt_of_ne hij with h' | h'
+    · have := main j i hj h'
+      rwa [sup_comm, mul_comm] at this
+    · exact main i j hi h'
+  have := hS (Fin 16) (fun i => (F i.1).subgroupOf G) (by
+    intro i j hij
+    obtain ⟨h1, h2⟩ := sym i.1 j.1 i.2 j.2 (fun h => hij (Fin.ext h))
+    constructor
+    · rw [← Subgroup.subgroupOf_sup (hFG _) (hFG _), h1, Subgroup.subgroupOf_self]
+    · intro hu
+      have h3 := Set.natCard_mul_le (s := ((F i.1).subgroupOf G : Set G))
+        (t := ((F j.1).subgroupOf G : Set G))
+      rw [hu, Nat.card_univ] at h3
+      have c1 : Nat.card ((F i.1).subgroupOf G : Set G) = Nat.card (F i.1) :=
+        Nat.card_congr (Subgroup.subgroupOfEquivOfLe (hFG _)).toEquiv
+      have c2 : Nat.card ((F j.1).subgroupOf G : Set G) = Nat.card (F j.1) :=
+        Nat.card_congr (Subgroup.subgroupOfEquivOfLe (hFG _)).toEquiv
+      rw [c1, c2] at h3
+      omega)
+  simp at this
+/-! ### Certificates (found by computer, checked by the kernel) -/
+
+
+/-- Certificate data. -/
+def A5X : List (List ℕ × List ℕ) := [([0,1,1], [0,0,1,0,1,0]),
+  ([1,0,1], [0,1,1,1,0]),
+  ([1,1,0], [0,1,0,1,0,0]),
+  ([1,0,0,1,1], [0,1,0,1,1,1,0]),
+  ([1,1,0,0,1], [0,1,0,1,1,1,1]),
+  ([0,0,1], [0,1,0,1,1,1,0]),
+  ([0], [1,0,1,0,1,1,1]),
+  ([1,0,0], [0,1,0,1,0,0,1]),
+  ([1,1,1,0,1], [0,1,1,1,0]),
+  ([1,0,1], [1,1,0]),
+  ([0,1,0], [1,1,0,0,1]),
+  ([1,0,1], [0,1,1]),
+  ([0,1,1], [1,1,0,0,1]),
+  ([1,0,1,1,1], [0,1,1,1,0]),
+  ([1,1,0], [1,0,0,1,1]),
+  ([], [1])]
+
+/-- Certificate data. -/
+def A5P0 : List (List ℕ) := [[2,3,0,1], [0,1,2,3], [2,3,0,1], [3,0,1,2], [2,0,3], [3,1,2], [2,0,1,3], [3,0,2],
+  [2,1,3], [0,2,3,1,2], [0,1,2,3], [0,3,1], [2,0,2], [0,0,2,0,0,2,0], [0,2,1,2,1], [0],
+  [0], [0], [0], [0], [0], [2,0,2], [1,3,0], [0,0,3,1],
+  [1,2,1,2,0], [0,3,0,2,0,1], [1,2,0,0], [2], [1,3,1,0], [2,0,1,2,0], [0,2,1,2], [0,0,2,0,2,1],
+  [0,2], [2,1,3], [2], [3,0,3], [1,2,3,0], [3,1,3,1,0], [1,0,3,0,3], [1,0,2],
+  [1,2,1,2,0], [1,2,1], [2], [0,1,2,0], [0,2,2,1], [0,0,3,1], [3,0,3], [1,2,0],
+  [1,3,1,3,0], [0,0,3,0,3,0,3], [0,2,2,1], [2], [1,2,0,0], [2,1], [1,3,0], [3,0,3,0,1],
+  [0,1,3,1,3], [0,2,3,1], [0,2,1,2,1], [2,0,1], [0,2,0,3], [2], [0,1,3], [1,0,2,2],
+  [0,1,0,3,0], [3,0,1], [1,3,1,0,3], [1,2,0], [2,0,2,0,3], [1,0,3], [0,3,0,1,3,0,1], [0,2,1],
+  [2], [0,2,0], [2,1], [1,2,0], [2,0,2,1], [1,2,0], [2,1,2,0], [0,1,2,0,2],
+  [0,1,3,1], [2,0], [1,2,0,2,0,0], [2,1,3], [2], [0,2,3], [0,1,2], [0,0,2,3],
+  [1,2,1], [3,0,0,2], [2,1,2,0], [0,1,2,0,2], [0,2,1], [0,3,1,3,1], [1,0,3,0,1,3,0], [0,1,3],
+  [0,2,0], [2], [1,2,0], [2,0,3,0], [0,2,1], [3,0,2], [0,2,1], [1,3,2,1],
+  [1,2], [2,1,1,1], [1,1,1,2,1,3], [1,1,1,2], [1,1,2,1], [1,2,1,1], [1,2,2], [2],
+  [2,2,1], [1,2,1,3], [1,1,1,3], [1,3,1,1], [3,1,1,1], [1,3,1,1], [2,2,1,3], [1,1,1,2]]
+
+/-- Certificate data. -/
+def A5P1 : List (List ℕ) := [[1,2,0], [3,1], [2,0,3], [1,3], [2,3,1], [0,1,2,0], [0,2,1], [0,1,2,3],
+  [3,0,1], [1,2,0], [1,3], [2,3,1], [2,0,2,0], [2,0,2,0,2], [0,2,0,2], [2,0,2,0],
+  [2,0,2,0,2], [0,2,0,2], [1,0,3], [0,0,2,1], [0,2], [0,2,0,2], [1,2,3], [3,1],
+  [2,0,2,0], [2,0,2,0,2], [3,1,3,1], [0,2], [0,2,1], [0,2,0,2,0,2], [0,2,0,2,0], [0,0,3,0,3],
+  [0,1,2,3], [0,2,1,0], [1,2,0], [0,0,2], [0,2,0,3], [0,1,3], [1,3,0,1], [2,3,1,2],
+  [0,2,1], [1,2,1,2], [2,1,2,1], [1,2,0,1,2], [0,1,3], [2,3,1,2], [0,0,3,1], [1,2,1,3,1],
+  [0,2,3], [3,0], [1,0,3], [1,2,0,2], [0,2,3], [0,3,2], [2,1,3], [0,1,0,3],
+  [3,1,0], [2,3,0,2], [1,2,0], [2,1,3], [0,2,0,3,2], [1,0,3], [0,2,1,2], [2,1,3],
+  [0,1,3,1,3,0], [1,2,3,0], [0,3,1,0], [3,0,2], [1,2,0], [1,2,1,3], [1,0,3], [0,2,1,2],
+  [3,1,0], [0,1,0,3], [2,0,3], [1,3,0], [2,0,1,2,0], [0,1,2,1,2,0], [0,2,0,2,0], [0,0,2,0,0,2],
+  [1,0,3], [3,1,0], [2,1,2,0,3], [2,0,0], [0,2,1], [0,1,2,0], [0,0,2,2], [1,3,0],
+  [0,1,2], [1,3,2], [3,2,0,1], [0,2,1], [2,0,3], [0,1,0,3], [1,3,0,1], [3,1,2],
+  [0,1,2,3], [0,1,2,3], [1,2,1,2], [3,2,0,1], [0,2,1,2,1,0], [0,2,1,0,2], [0,3,1], [0,2,1],
+  [3,0,2], [1], [1], [1], [1], [1], [1], [1],
+  [1], [1], [1], [1], [1], [1], [1], [1]]
+
+/-- Certificate data. -/
+def A5W : List (List ℕ) := [[], [0], [1], [0,0], [0,1], [1,0], [1,1], [0,0,1],
+  [0,1,0], [0,1,1], [1,0,0], [1,0,1], [1,1,0], [1,1,1], [0,0,1,0], [0,0,1,1],
+  [0,1,0,0], [0,1,0,1], [0,1,1,1], [1,0,0,1], [1,0,1,0], [1,0,1,1], [1,1,0,0], [1,1,0,1],
+  [1,1,1,0], [1,1,1,1], [0,0,1,0,0], [0,0,1,0,1], [0,1,0,0,1], [0,1,0,1,0], [0,1,0,1,1], [0,1,1,1,0],
+  [0,1,1,1,1], [1,0,0,1,1], [1,0,1,0,0], [1,0,1,0,1], [1,0,1,1,1], [1,1,0,0,1], [1,1,1,0,1], [1,1,1,1,0],
+  [0,0,1,0,1,0], [0,0,1,0,1,1], [0,1,0,0,1,1], [0,1,0,1,0,0], [0,1,0,1,1,1], [0,1,1,1,0,1], [1,0,1,0,0,1], [1,0,1,0,1,1],
+  [1,0,1,1,1,0], [1,0,1,1,1,1], [1,1,1,1,0,1], [0,0,1,0,1,1,1], [0,1,0,1,0,0,1], [0,1,0,1,1,1,0], [0,1,0,1,1,1,1], [1,0,1,0,0,1,1],
+  [1,0,1,0,1,1,1], [0,0,1,0,1,1,1,0], [0,0,1,0,1,1,1,1], [0,1,0,1,0,0,1,1]]
+
+/-- Certificate data. -/
+def S5X : List (List ℕ × List ℕ) := [([0,1,0,1], [1,0,1,1,1,1]),
+  ([1,0,1,0], [1,1,1,0,1,1]),
+  ([0], [1,1,0,1,0,1,1,1,1]),
+  ([0], [1,0,1,1,1,0,1]),
+  ([0], [1,0,1,0,1,1,0,1,1]),
+  ([], [1,0,1,1,0,1,1,0]),
+  ([], [1,1,0,1,1,0,1,0]),
+  ([], [0,1,1,0,1,0,1,1]),
+  ([], [1,0,1]),
+  ([], [0,1,1,0,1,0]),
+  ([], [0,1,0,1,1,0]),
+  ([], [1,1,0]),
+  ([], [0,1,1]),
+  ([], [1,1,0,1]),
+  ([], [1,0,1,1]),
+  ([], [1])]
+
+/-- Certificate data. -/
+def S5P0 : List (List ℕ) := [[3,0,1,0,3], [0], [0], [0], [0], [0], [0], [0],
+  [0], [0], [1,1,3], [1,2,3,2,3], [2], [2], [2], [1,3,2,3],
+  [2,3,1,3], [2], [2], [2], [1,1,1,3,1,1,1,1,3], [1,1,1], [1,1,1], [2],
+  [2], [2], [1,1,1], [1,1,1], [1,2], [2,1], [2], [2],
+  [2], [1,1,1,3,1,1,1,1,3], [1,1,1,3,1,1,3], [3,3,3], [2,1,1,2,3], [1,3,2,1], [2], [2],
+  [2], [3,3,1,1,1], [1,3,3,3,3,1,3], [3,3,3], [1,3,3,1,3], [1,2,1,1,1,3], [2,3,1,2,1], [2],
+  [2], [2], [1,3,3,1,3], [3,3,1,1,1], [3,3,3], [3,1,3,3,1], [1,1,3,3,3,3,1], [2,1,1,1,2],
+  [1,3,2,1,2], [2], [2], [2], [1,3,3,3,3,1,3], [3,1,3,3,3,3,1], [3,3,3], [3,3,1,1,1],
+  [1,3,3,3,3,1,1], [1,1,1,1,3,3,3,1,1], [3,1,2,3], [2,1,1,1,2], [2], [2], [2], [3,1,3,3,1],
+  [1,3,3,1,3], [3,3,3], [1,1,1,3,3], [1,1,1,1,3,3,1,3,3], [1,1,3,3,3,3,1], [1,3,1,3,1], [1,2,3,1], [2,1,1,3,2],
+  [2], [2], [2], [1,1,1,3,3], [3,1,3,3,1], [3,3,3], [3,1,3,3,3,3,1], [1,3,1,3,1],
+  [1,1,1,1,3,3,1,3,3], [1,1,1,1,3,3,3,1,1], [1,1,3,3,3,3,1], [2,3,1,3], [1,3,2,1,1,1], [2], [2], [2],
+  [3,1,3,3,3,3,1], [1,1,1,3,3], [3,3,3], [1,3,3,3,3,1,3], [1,1,1,1,3,3,3,1,1], [1,3,1,3,1], [1,3,3,3,3,1,1], [1,1,1,1,3,3,1,3,3],
+  [1,1,3,3,3,3,1], [3,1,1,2], [1,3,1,1,2], [2], [2], [2], [1,1,3,3,3,1,1,1], [1,1,3,1,1,3,3],
+  [3,3,3], [1,1,3,3,1,3,1], [3,1,3,3,3,3,1], [1,3,3,3,3,1,3], [1,1,1,3], [3,1,1,1], [1,1,1,3,1,1,1,1], [1,1,1,1,3,1,1,1]]
+
+/-- Certificate data. -/
+def S5P1 : List (List ℕ) := [[2,0,1,3], [2,3,0,1], [0,3,2,1], [2,0,1,2,0], [0,1,3,2], [1,3,0,1,0], [0,1,2,1,1], [0,1,3,2,1],
+  [0,3,0,1,0], [0,3,1,3], [2,1,1,2,1,1], [1,2,1,1,2,1], [1,1,3,1,1,3], [1,2,3,1,1], [3,1], [1,3,1,1,1,3],
+  [1,3,1,3,2], [1,2,3,1,1], [3,2,3,1], [3,1,3,1], [3,1,3,3,3,1,3,3], [1,2,3,1,1], [2,3,2,1], [2,3,1,1,3,1],
+  [1,3,1,3,1,3,1], [1,3,1,3], [3,3,1,1,1,1], [1,3,3,1,1,1], [2,1,1,3,2,3], [3,1,3,1,2], [1,1,2,3,1,3], [1,1,3,1,2],
+  [2,3,2,1,3,3], [1,3,1,1,1,1], [1,1,1,3], [1,1,1,3,3,1,3,1], [1,1,2,1,1,2], [1,2,3,1,1], [3,2,1], [2,1,1,2,3],
+  [1,1,2,1,1,1], [1,1,3,3], [1,1,1,3,3,3,1,1], [1,1,3,3,3,1,1,1], [3,1,3,3], [3,2,1], [3,1,1,2,3], [1,1,1,2,1,1],
+  [3,2,1,1,2], [1,3], [3,1,3,1], [3,3,3,3,1,1], [1,1,1,3,3,3,1,1], [3,3,1,3], [1,1,3,3], [2,1,2,3,1,1],
+  [2,1,3,1,3], [1,2,1,2,1,2], [2,1,3,2,1], [1,1,2,3,1,1], [1,1,1,1,3,1], [1,1,3,1,1,1], [1,1,1,3,1,1], [1,1,3,3,1,3,1,1],
+  [3,1,1,3], [1,3,1,1,1,1], [2,3,1,3,1,2], [2,3,1,2], [1,1,3,1,1], [1,1,2,1,3], [1,1,1,1,3,3], [1,1,3,1],
+  [3,1,1,1], [1,1,3,1,1,1], [1,1,1,1,3,3,1,3], [1,1,1,1,3,1], [3,1,1,3], [1,3,3,1,1,3], [3,1,2], [1,2,1,1,3],
+  [3,1,2], [1,1,3], [3,3,1,1], [3,1,1,1,1,3], [1,3,1,3,3,3], [1,1,1,3], [1,1,3,1], [1,3,3,3,1,3],
+  [1,3,3,3,1,3,3,3], [1,3,1,1], [1,3,3,1,3,1], [3,1,3,1], [1,3,1,3], [1,1,2,3,2,3], [3,1,1], [2,1,2,3],
+  [1,3,3,3,1,3,3,3], [1,1,3,3,1,3], [3,1,1,1], [1,3,1,1], [1,1,1,1,3,3,1,3], [3,1,3,3,3,1], [1,3,1,3,3,1], [1,1,3,1],
+  [1,1,3,1,3,3], [1], [1], [1], [1], [1], [1], [1],
+  [1], [1], [1], [1], [1], [1], [1], [1]]
+
+/-- Certificate data. -/
+def S5W : List (List ℕ) := [[], [0], [1], [0,1], [1,0], [1,1], [0,1,0], [0,1,1],
+  [1,0,1], [1,1,0], [1,1,1], [0,1,0,1], [0,1,1,0], [0,1,1,1], [1,0,1,0], [1,0,1,1],
+  [1,1,0,1], [1,1,1,0], [1,1,1,1], [0,1,0,1,0], [0,1,0,1,1], [0,1,1,0,1], [0,1,1,1,0], [0,1,1,1,1],
+  [1,0,1,0,1], [1,0,1,1,0], [1,0,1,1,1], [1,1,0,1,0], [1,1,0,1,1], [1,1,1,0,1], [1,1,1,1,0], [0,1,0,1,1,0],
+  [0,1,0,1,1,1], [0,1,1,0,1,0], [0,1,1,0,1,1], [0,1,1,1,0,1], [1,0,1,0,1,1], [1,0,1,1,0,1], [1,0,1,1,1,0], [1,0,1,1,1,1],
+  [1,1,0,1,0,1], [1,1,0,1,1,0], [1,1,0,1,1,1], [1,1,1,0,1,0], [1,1,1,0,1,1], [1,1,1,1,0,1], [0,1,0,1,1,0,1], [0,1,0,1,1,1,0],
+  [0,1,0,1,1,1,1], [0,1,1,0,1,0,1], [0,1,1,0,1,1,0], [0,1,1,0,1,1,1], [0,1,1,1,0,1,0], [0,1,1,1,0,1,1], [1,0,1,0,1,1,0], [1,0,1,0,1,1,1],
+  [1,0,1,1,0,1,0], [1,0,1,1,0,1,1], [1,0,1,1,1,0,1], [1,1,0,1,0,1,1], [1,1,0,1,1,0,1], [1,1,0,1,1,1,1], [1,1,1,0,1,0,1], [1,1,1,0,1,1,1],
+  [1,1,1,1,0,1,0], [1,1,1,1,0,1,1], [0,1,0,1,1,0,1,0], [0,1,0,1,1,0,1,1], [0,1,0,1,1,1,0,1], [0,1,1,0,1,0,1,1], [0,1,1,0,1,1,0,1], [0,1,1,0,1,1,1,1],
+  [0,1,1,1,0,1,0,1], [0,1,1,1,0,1,1,1], [1,0,1,0,1,1,0,1], [1,0,1,0,1,1,1,0], [1,0,1,0,1,1,1,1], [1,0,1,1,0,1,0,1], [1,0,1,1,0,1,1,0], [1,0,1,1,0,1,1,1],
+  [1,0,1,1,1,0,1,0], [1,0,1,1,1,0,1,1], [1,1,0,1,0,1,1,1], [1,1,0,1,1,0,1,0], [1,1,1,0,1,0,1,1], [1,1,1,0,1,1,1,1], [1,1,1,1,0,1,0,1], [1,1,1,1,0,1,1,1],
+  [0,1,0,1,1,0,1,0,1], [0,1,0,1,1,0,1,1,0], [0,1,0,1,1,0,1,1,1], [0,1,0,1,1,1,0,1,0], [0,1,1,0,1,0,1,1,1], [0,1,1,0,1,1,0,1,0], [0,1,1,1,0,1,0,1,1], [0,1,1,1,0,1,1,1,1],
+  [1,0,1,0,1,1,0,1,1], [1,0,1,0,1,1,1,0,1], [1,0,1,1,0,1,0,1,1], [1,0,1,1,0,1,1,0,1], [1,0,1,1,0,1,1,1,1], [1,0,1,1,1,0,1,0,1], [1,0,1,1,1,0,1,1,1], [1,1,0,1,0,1,1,1,0],
+  [1,1,0,1,0,1,1,1,1], [1,1,0,1,1,0,1,0,1], [1,1,1,1,0,1,0,1,1], [0,1,0,1,1,0,1,0,1,1], [0,1,0,1,1,0,1,1,0,1], [0,1,0,1,1,0,1,1,1,1], [0,1,0,1,1,1,0,1,0,1], [0,1,1,0,1,0,1,1,1,0],
+  [0,1,1,0,1,0,1,1,1,1], [0,1,1,0,1,1,0,1,0,1], [1,0,1,0,1,1,0,1,1,0], [1,0,1,0,1,1,0,1,1,1], [1,0,1,0,1,1,1,0,1,0], [1,1,0,1,1,0,1,0,1,1], [1,0,1,0,1,1,0,1,1,1,1], [1,0,1,0,1,1,1,0,1,0,1]]
+
+/-- Certificate data. -/
+def L7X : List (List ℕ × List ℕ) := [([], [0]),
+  ([], [0,0,0,0,1,0]),
+  ([], [0,1,0,0,0,0]),
+  ([], [1,0,1]),
+  ([], [0,0,0,1,0,0]),
+  ([], [0,0,1]),
+  ([], [0,0,1,0,0,0]),
+  ([], [1,0,0]),
+  ([1,0], [0,0,0,0,1,0,0,0]),
+  ([1,0,1,0,0], [0,0,0,1,0,1]),
+  ([1,0,1,0,0,0], [0,1,0,0,0,1]),
+  ([1], [0,0,1,0,0,0,0]),
+  ([0,1], [1,0,0,0,0,1,0,0]),
+  ([0,1,0,0,1], [1,0,0,0,1,0]),
+  ([1,0,0,1,0], [0,0,0,1,0,0,0]),
+  ([0,1], [0,0,0,1,0,0,0,0])]
+
+/-- Certificate data. -/
+def L7P0 : List (List ℕ) := [[3], [3], [1,1,1,3,3,3], [3], [1,1,3,1,3,3], [3,3,1,3,1,1], [3], [1,1,3,1,1,1,3],
+  [1,1,3,1,3,3], [1,1,1,3,3,3], [3], [1,1,1,3,1,3], [1,3,1,3,1,3,3], [3,3,1,3,1,3,1], [3,1,3,1,1,1], [3],
+  [3,3,1,3,1,1], [1,3,1,1,3,3,1], [3,3,3,1,1,1], [1,1,3,1,1,1,3], [1,3,3,1,1], [3], [3,3,1,3,1,3,1], [3,1,3,1,1,1],
+  [1,3,1,3,1,3,3], [3,3,1,1,3], [3,1,3,1], [1,1,1,3,1,3], [3], [1,0,3,3,1,0], [0,0,3,1], [0,0,3,0],
+  [1,3,1], [0,0,1,0,3,1], [1,0,1,3,3,0], [0,0,3], [3], [0,1,0,3,3,1], [1,1,3,1], [0,1,3,3,0,1],
+  [1,1,3,0], [1,1,3], [0,3,3,1,0,1], [3,0,3], [2,0], [3], [0,3,0,0], [1,0,0,3,3,0],
+  [1,3,3,3,3], [0,3,1,3,3], [3,3,3,1], [0,1,3,0,1], [3,0,0], [0,0,2,0,3], [2,0], [3],
+  [1,3,0], [1,1,3,1], [0,3,0], [1,3,1,3], [0,3,1,3,3,3], [1,3,1,1], [1,3,3,0,1,3], [0,2],
+  [2,0,3,1], [2,1,3,3], [3], [0,1,3,0,1], [1,3,3,3,3], [0,3,0,0], [1,0,0,3,3,0], [3,0,0],
+  [0,0,3,0,1], [1,0,0,3,1], [1,2,0,1,1], [0,0,3,0,2], [2,0,1], [0,2], [3], [0,3,0,3,1,0],
+  [1,1,3,3,1], [3,3,3,3,1], [1,3,3,1,1], [3,3,0], [1,0,3,0], [1,3,3,3], [1,0,1,3], [3,0,1,2],
+  [1,0,3,2,2], [1,2,0,1], [1,3,0], [3], [1,3,1,3], [0,1,3,0], [3,3,1,3,3], [1,3,1,1],
+  [1,3,0,1,3,0], [1,1,3,1], [0,3,3], [3,1,1], [0,3,1,3], [1,1,2,3], [0,2,3,3,1], [1,0,1,1,2],
+  [0,1,2,3,3], [3], [1,3,0,0], [0,0,3,0,0,3], [0,3,0,0], [0,3,3,1,0,1], [3,0,0], [1,3,1],
+  [0,0,3,0,3,0], [2,3,1,0], [0,0,3,0,2], [1,0,2,1], [0,2], [0,3,1,3,1], [0,0,2,0,0], [3,3,1]]
+
+/-- Certificate data. -/
+def L7P1 : List (List ℕ) := [[1,3,1,1,1,1,3,3,1], [1,1,1,3,3,3,1,1,3], [1,3], [1,3,1], [3,1,3,3,1,3,1], [1,3,1,3,3,1,3], [1,3,3,3,3,1,1,1], [1,1,3,3,3,3,1,1],
+  [1,1,1,1,3], [1,1,3,3,3,3,3,1], [3,3,3,3,3,1], [1,1,1,1,3,1,1], [1,1,1,1,1,3,3,1], [1,3,3,3,3,3], [1,3,1,1,1,1,1], [1,1,1,3,3,3,3,1],
+  [3,1,1,1,1], [1,1,3,3,3,3,1,1], [1,3,3,3,3,3,1,1], [3,3,3,1,1,1], [1,1,3,1], [1,3,3,3,3,3], [1,3,3,1,1,1,1,1], [1,1,3,1,1,1,1],
+  [3,3,3,3,3,1], [3,1,3,3], [1,3,1,3,1,3,1], [1,1,1,1,1,3,1], [3,0,0], [1,0,3,3,1], [1,3,1,3,0], [0,0,3],
+  [0,3,1,3], [0,3,0,3,0], [1,0,1,3,3], [0,0,3,0,0], [0,3,3,3,1], [0,1,1,3,3,3], [0,3,3,1,0,1], [3,0,3,1],
+  [1,0,3,3], [0,1,3,3,3,3], [1,3,0], [3,0,3,3,0], [2,0,2,2], [0,3,0,1,3,3], [3,1,3,3,3], [0,3,3,0,0,3],
+  [0,0,3,3,1,3], [0,1,1,3,0,3], [0,3,1,1,3,3], [3,1,1,0,3], [1,3,0,0,3,3], [0,1,3,0,2], [1,3,0,3], [0],
+  [0], [0], [0], [0], [0], [0], [0], [0],
+  [0], [0], [0,0,3], [1,3,0,1], [0,3,0,0,3], [3,0,0], [1,0,0,3,1,0], [0,0,3,0,0],
+  [0,3,0,1], [0,3,0,3,0], [1,3,2,2,1], [0,3,0,2], [0,0,2,0,1], [2], [3,0,3,1], [0,3,3,0,3],
+  [1,3,3,0], [0,3,3,3,1], [3,3,1,0], [3,0,3,3,0], [0,1,3,0,3], [0,1,3,3,3,3], [2,1,2,0], [0,1,3,3,1,0],
+  [1,3,1,3], [2], [2,0,2,2], [0,3,3,1,1,3], [1,3,1,1,3], [3,0,3,3,0], [0,3,0,3,3], [3,1,0,3],
+  [0,3,0,1,3,3], [3,0,1,3,1], [0,3,3,0,3], [2,1,3], [0,3,1,1,2], [0,2,0,2,1], [2], [1,0,2,3],
+  [3,1,2,0], [0,0,3], [0,3,1,3,1], [0,3,0,0,3], [3,0,0], [3,3,1,0,1], [0,0,3,0,0], [3,1,3,0],
+  [0,3,0,3,0], [0,0,2,3,1,0], [0,3,0,2], [0,0,1,0,2,1], [2], [3,1,3,1], [0,2,0,0], [1,3,0]]
+
+/-- Certificate data. -/
+def chk1W : List (List ℕ) := [[1,1,1,0,0,0,1,0], [1,1,0,1,0,1,1,1], [1,1], [0,0,1,0,0,0,1,0], [0,0,0,1,0,0,1], [0,0,1,1,0,1,0,1], [0,0,0,0,1,0,1], [1,0,0,1,0],
+  [1,0,0,1,0,0], [0,1,1,0,1,1], [0,0,0,1,1,0], [0,0,0,0,0,1,1], [0,1,0,1,1,1,0], [1,1,0,0,1,1,0], [0,0,1,0,1,1], [1,1,1,0,1,0,0],
+  [0,0,0,0,0,1,0,0], [0,0,0,0,1,0,0,1], [1], [0,1,0,0,1,0], [0,1,0,1,0,0], [1,0,0,1,1,0], [1,0,1,0,0,1], [0,0,0,1,1,1,0],
+  [0,0,1,1,0,0,1], [0,1,0,1,0,1,1], [0,1,1,1,0,0,1], [0,0,0,0,0,1,0,1], [0,0,0,0,1,0,0,0], [0,0,1,0,0,0,0,1], [0,1,0,0,0,0,0,0], [0,1,0,0,0,0,1,0],
+  [0,1,0,1,0,0,0,1], [0,1,1,0,1,1,0,0], [1,0,1,0,0,1,0,0], [0,0,0,1,0,0,0,1,0,0,1], [0,1,0,0,0,1,0,0,1], [1,0,1,0,0,0,0,1,0,1], [0,0,0,0,1,1,0,0,0], [0,0,0,0,1,0,0,1,0,0,0,0],
+  [1,0,0,0,0,0,1,0,0,0], [1,1,0,1,1,0,0,1,1], [0,0,1,0,0,0,1,0,0,0]]
+
+/-- Certificate data. -/
+def T24 : List (List ℕ) := [[], [1], [0,1,0,0,0], [0,1,0,0,0,1], [1,0,1,0,0,0], [0,0,0,0,0,1,0], [0,1,0,0,1,0,0], [1,0,1,0,0,0,1],
+  [0,0,0,0,0,1,0,1], [0,0,0,1,0,0,0,0], [0,0,0,1,0,0,1,0], [0,0,1,0,0,0,0,0], [0,0,1,0,0,0,1,0], [0,1,0,0,1,0,0,1], [0,0,0,1,0,0,0,0,1], [0,0,1,0,0,0,1,0,1],
+  [1,0,0,0,1,0,0,0,0], [1,0,0,0,1,0,0,1,0], [1,0,0,1,0,0,0,0,0], [0,0,1,0,0,0,0,1,0,0], [0,1,0,0,0,0,1,0,0,0], [0,0,1,0,0,0,0,1,0,0,1], [1,0,0,1,0,0,0,0,1,0,0], [0,0,0,0,1,0,0,1,0,0,0,0]]
+
+/-- Certificate data. -/
+def chk2W : List (List ℕ) := [[1,3], [0,1,3,0,2], [0,2,2,3,2], [0,0,1,2,2], [1,2,1,2,3], [0,3,1,2,3], [0,2,3,2], [0,0,1,2,3],
+  [0,3,2,2,3], [0,1,2,2,1], [0,0,2,3,2], [0,1,2], [0,0,2]]
+
+/-- The three-cycle `(0 1 2)`. -/
+def a5 : Equiv.Perm (Fin 5) := ⟨![1, 2, 0, 3, 4], ![2, 0, 1, 3, 4], by decide, by decide⟩
+/-- The transposition `(0 1)`. -/
+def t5 : Equiv.Perm (Fin 5) := ⟨![1, 0, 2, 3, 4], ![1, 0, 2, 3, 4], by decide, by decide⟩
+/-- The five-cycle `(0 1 2 3 4)`. -/
+def b5 : Equiv.Perm (Fin 5) := ⟨![1, 2, 3, 4, 0], ![4, 0, 1, 2, 3], by decide, by decide⟩
+/-- The seven-cycle `x ↦ x + 1`. -/
+def c7 : Equiv.Perm (Fin 7) := ⟨![1, 2, 3, 4, 5, 6, 0], ![6, 0, 1, 2, 3, 4, 5], by decide, by decide⟩
+/-- The involution `(1 2)(3 6)`. -/
+def s7 : Equiv.Perm (Fin 7) := ⟨![0, 2, 1, 6, 4, 5, 3], ![0, 2, 1, 6, 4, 5, 3], by decide, by decide⟩
+/-- The conjugate of `s7` by `x ↦ 3 x`. -/
+def s7' : Equiv.Perm (Fin 7) := ⟨![0, 1, 4, 6, 2, 5, 3], ![0, 1, 4, 6, 2, 5, 3], by decide, by decide⟩
+/-- The map `x ↦ 3 x`. -/
+def m7 : Equiv.Perm (Fin 7) := ⟨![0, 3, 6, 2, 5, 1, 4], ![0, 5, 3, 1, 6, 4, 2], by decide, by decide⟩
+
+theorem certA5 : cliqueCert 5 (code a5) (code b5) 60 A5X [4,4,4,4,4,6,6,6,6,6,6,6,6,6,6,5]
+    A5P0 A5P1 = true := by decide +kernel
+theorem certS5 : cliqueCert 5 (code t5) (code b5) 120 S5X [8,8,8,8,8,6,6,6,6,6,6,6,6,6,6,5]
+    S5P0 S5P1 = true := by decide +kernel
+theorem certL7 : cliqueCert 7 (code c7) (code s7) 168 L7X [7,7,7,7,7,7,7,7,12,12,12,12,12,12,12,12]
+    L7P0 L7P1 = true := by decide +kernel
+
+/-- The six multiplications `x ↦ k x`. -/
+def mults : List (List ℕ) := [[0,1,2,3,4,5,6], [0,2,4,6,1,3,5], [0,3,6,2,5,1,4], [0,4,1,5,2,6,3],
+  [0,5,3,1,6,4,2], [0,6,5,4,3,2,1]]
+
+theorem chk1 : ((List.permutations' [1,2,3,4,5,6]).all fun l => mults.contains (0 :: l) ||
+    chk1W.any fun w => (fun x => o5 7 x || x == code s7 || x == code s7')
+      (evL 7 [code c7, 0 :: l] w)) = true := by decide +kernel
+
+theorem chk2 : ((List.permutations' [1,2,3,4,5,6]).all fun l =>
+    (T24.any fun w => evL 7 [code c7, code s7] w == 0 :: l) ||
+    chk2W.any fun w => o5 7 (evL 7 [code c7, code s7, comp (0 :: l) (comp (code c7) (invL (0 :: l))),
+      comp (0 :: l) (comp (code s7) (invL (0 :: l)))] w)) = true := by decide +kernel
+
+theorem chkA5 : ((A5W.map (evL 5 [code a5, code b5])).Nodup ∧ A5W.length = 60) := by decide +kernel
+theorem chkS5 : ((S5W.map (evL 5 [code t5, code b5])).Nodup ∧ S5W.length = 120) := by
+  decide +kernel
+
+/-! ### General facts about `Small` groups -/
+
+theorem small_of_cliqueNum {G : Type} [Group G] [Finite G] (h : (diffGraph G).cliqueNum ≤ 15) :
+    Small G := by
+  intro ι _ f hf
+  classical
+  by_contra hc
+  push Not at hc
+  have hne : ∀ i : ι, ∃ j : ι, i ≠ j := by
+    intro i
+    have : Nontrivial ι := Fintype.one_lt_card_iff_nontrivial.mp (by omega)
+    obtain ⟨j, hj⟩ := exists_ne i
+    exact ⟨j, hj.symm⟩
+  have htop : ∀ i, f i ≠ ⊤ := by
+    intro i hi
+    obtain ⟨j, hj⟩ := hne i
+    refine (hf i j hj).2 (Set.eq_univ_of_forall fun x => ?_)
+    exact Set.mem_mul.mpr ⟨x, by simp [hi], 1, (f j).one_mem, by simp⟩
+  have hbot : ∀ i, f i ≠ ⊥ := by
+    intro i hi
+    obtain ⟨j, hj⟩ := hne i
+    have := (hf i j hj).1
+    rw [hi, bot_sup_eq] at this
+    exact htop j this
+  have hinj : ∀ i j, i ≠ j → f i ≠ f j := by
+    intro i j hij he
+    have := (hf i j hij).1
+    rw [he, sup_idem] at this
+    exact htop j this
+  let e : ι ↪ {H : Subgroup G // H ≠ ⊥ ∧ H ≠ ⊤} :=
+    ⟨fun i => ⟨f i, hbot i, htop i⟩, fun i j hij => by
+      by_contra hne
+      exact hinj i j hne (congrArg Subtype.val hij)⟩
+  have hcl : (diffGraph G).IsClique ((Finset.univ.map e : Finset _) : Set _) := by
+    intro a ha b hb hab
+    simp only [Finset.coe_map, Finset.coe_univ, Set.image_univ, Set.mem_range] at ha hb
+    obtain ⟨i, rfl⟩ := ha
+    obtain ⟨j, rfl⟩ := hb
+    exact ⟨hab, hf i j (fun h => hab (by rw [h]))⟩
+  have := hcl.card_le_cliqueNum
+  rw [Finset.card_map, Finset.card_univ] at this
+  omega
+
+theorem Small.of_surj {G H : Type} [Group G] [Group H] (hS : Small G) (φ : G →* H)
+    (hφ : Function.Surjective φ) : Small H := by
+  intro ι _ f hf
+  refine hS ι (fun i => (f i).comap φ) (fun i j hij => ?_)
+  obtain ⟨h1, h2⟩ := hf i j hij
+  constructor
+  · rw [Subgroup.comap_sup_eq φ _ _ hφ, h1, Subgroup.comap_top]
+  · intro hu
+    apply h2
+    refine Set.eq_univ_of_forall fun y => ?_
+    obtain ⟨x, rfl⟩ := hφ y
+    have hx : x ∈ (((f i).comap φ : Subgroup G) : Set G) * (((f j).comap φ : Subgroup G) : Set G) := by
+      rw [hu]; trivial
+    obtain ⟨a, ha, b, hb, rfl⟩ := Set.mem_mul.mp hx
+    exact Set.mem_mul.mpr ⟨φ a, ha, φ b, hb, (map_mul φ a b).symm⟩
+
+/-- The conjugate `a M a⁻¹`. -/
+def cj {G : Type} [Group G] (a : G) (M : Subgroup G) : Subgroup G :=
+  M.map (MulAut.conj a).toMonoidHom
+
+theorem mem_cj {G : Type} [Group G] (a : G) (M : Subgroup G) (x : G) :
+    x ∈ cj a M ↔ ∃ m ∈ M, a * m * a⁻¹ = x := by
+  simp [cj, Subgroup.mem_map]
+
+theorem cj_coatom {G : Type} [Group G] (a : G) {M : Subgroup G} (hM : IsCoatom M) :
+    IsCoatom (cj a M) := by
+  have := (OrderIso.isCoatom_iff (MulEquiv.mapSubgroup (MulAut.conj a)) M).mpr hM
+  exact this
+
+theorem cj_prod {G : Type} [Group G] (a b : G) {M K : Subgroup G}
+    (h : (cj a M : Set G) * (cj b K : Set G) = Set.univ) :
+    (∀ g, ∃ m ∈ M, ∃ k ∈ K, g = m * (a⁻¹ * b) * k) := by
+  intro g
+  have hx : a * g * b⁻¹ ∈ (cj a M : Set G) * (cj b K : Set G) := by rw [h]; trivial
+  obtain ⟨x, hx, y, hy, hxy⟩ := Set.mem_mul.mp hx
+  obtain ⟨m, hm, rfl⟩ := (mem_cj _ _ _).mp hx
+  obtain ⟨k, hk, rfl⟩ := (mem_cj _ _ _).mp hy
+  refine ⟨m, hm, k, hk, ?_⟩
+  have : g = a⁻¹ * (a * g * b⁻¹) * b := by group
+  rw [this, ← hxy]; group
+
+theorem normalizer_coatom {G : Type} [Group G] {M : Subgroup G} (hM : IsCoatom M)
+    (hn : ¬ M.Normal) : Subgroup.normalizer (M : Set G) = M := by
+  rcases hM.le_iff.mp (Subgroup.le_normalizer (H := M)) with h | h
+  · exact absurd (Subgroup.normalizer_eq_top_iff.mp h) hn
+  · exact h
+
+theorem cj_adj {G : Type} [Group G] {M : Subgroup G} (hM : IsCoatom M)
+    (hn : ¬ M.Normal) (a b : G) (hab : a⁻¹ * b ∉ M) :
+    cj a M ⊔ cj b M = ⊤ ∧ (cj a M : Set G) * (cj b M : Set G) ≠ Set.univ := by
+  constructor
+  · have hne : cj a M ≠ cj b M := by
+      intro he
+      apply hab
+      rw [← normalizer_coatom hM hn, Subgroup.mem_normalizer_iff]
+      intro h
+      constructor
+      · intro hh
+        have : b * h * b⁻¹ ∈ cj a M := by rw [he]; exact (mem_cj _ _ _).mpr ⟨h, hh, rfl⟩
+        obtain ⟨m, hm, hm'⟩ := (mem_cj _ _ _).mp this
+        have : a⁻¹ * b * h * (a⁻¹ * b)⁻¹ = m := by
+          calc a⁻¹ * b * h * (a⁻¹ * b)⁻¹ = a⁻¹ * (b * h * b⁻¹) * a := by group
+            _ = m := by rw [← hm']; group
+        rwa [this]
+      · intro hh
+        have : a * (a⁻¹ * b * h * (a⁻¹ * b)⁻¹) * a⁻¹ ∈ cj b M := by
+          rw [← he]; exact (mem_cj _ _ _).mpr ⟨_, hh, rfl⟩
+        obtain ⟨m, hm, hm'⟩ := (mem_cj _ _ _).mp this
+        have : h = m := by
+          calc h = b⁻¹ * (a * (a⁻¹ * b * h * (a⁻¹ * b)⁻¹) * a⁻¹) * b := by group
+            _ = m := by rw [← hm']; group
+        rwa [this]
+    exact (cj_coatom a hM).sup_eq_top_of_ne (cj_coatom b hM) hne
+  · intro h
+    obtain ⟨m, hm, k, hk, h1⟩ := cj_prod a b h 1
+    apply hab
+    have : a⁻¹ * b = m⁻¹ * k⁻¹ := by
+      calc a⁻¹ * b = m⁻¹ * (m * (a⁻¹ * b) * k) * k⁻¹ := by group
+        _ = m⁻¹ * k⁻¹ := by rw [← h1]; group
+    rw [this]
+    exact M.mul_mem (M.inv_mem hm) (M.inv_mem hk)
+
+theorem out_ne {G : Type} [Group G] {M : Subgroup G} {x y : G ⧸ M} (h : x ≠ y) :
+    x.out⁻¹ * y.out ∉ M := by
+  intro hm
+  apply h
+  rw [← QuotientGroup.out_eq' x, ← QuotientGroup.out_eq' y]
+  exact QuotientGroup.eq.mpr hm
+
+theorem index_le {G : Type} [Group G] [Finite G] (hS : Small G) {M : Subgroup G}
+    (hM : IsCoatom M) (hn : ¬ M.Normal) : M.index ≤ 15 := by
+  have := Fintype.ofFinite (G ⧸ M)
+  rw [Subgroup.index, Nat.card_eq_fintype_card]
+  exact hS (G ⧸ M) (fun x => cj x.out M) (fun i j hij => cj_adj hM hn _ _ (out_ne hij))
+
+theorem prod_of_index {G : Type} [Group G] [Finite G] (hS : Small G) {M K : Subgroup G}
+    (hM : IsCoatom M) (hn : ¬ M.Normal) (hK : IsCoatom K) (hn' : ¬ K.Normal)
+    (hne : M.index ≠ K.index) (hlt : 15 < M.index + K.index) :
+    ∀ g : G, ∃ m ∈ M, ∃ k ∈ K, g = m * k := by
+  by_contra hc
+  have h1 : ∀ a b, (cj a M : Set G) * (cj b K : Set G) ≠ Set.univ := by
+    intro a b h
+    apply hc
+    have h2 := cj_prod a b h
+    obtain ⟨m, hm, k, hk, h3⟩ := h2 1
+    intro g
+    obtain ⟨m', hm', k', hk', h4⟩ := h2 g
+    refine ⟨m' * m⁻¹, M.mul_mem hm' (M.inv_mem hm), k⁻¹ * k', K.mul_mem (K.inv_mem hk) hk', ?_⟩
+    have : a⁻¹ * b = m⁻¹ * k⁻¹ := by
+      calc a⁻¹ * b = m⁻¹ * (m * (a⁻¹ * b) * k) * k⁻¹ := by group
+        _ = m⁻¹ * k⁻¹ := by rw [← h3]; group
+    rw [h4, this]; group
+  have h1' : ∀ a b, (cj b K : Set G) * (cj a M : Set G) ≠ Set.univ := by
+    intro a b h
+    apply h1 a b
+    have := congrArg (·⁻¹) h
+    simpa [mul_inv_rev] using this
+  have h2 : ∀ a b, cj a M ⊔ cj b K = ⊤ := by
+    intro a b
+    refine (cj_coatom a hM).sup_eq_top_of_ne (cj_coatom b hK) (fun he => hne ?_)
+    have e1 : (cj a M).index = M.index :=
+      Subgroup.index_map_equiv M (MulAut.conj a)
+    have e2 : (cj b K).index = K.index :=
+      Subgroup.index_map_equiv K (MulAut.conj b)
+    rw [← e1, ← e2, he]
+  have := Fintype.ofFinite (G ⧸ M)
+  have := Fintype.ofFinite (G ⧸ K)
+  have h3 := hS ((G ⧸ M) ⊕ (G ⧸ K)) (Sum.elim (fun x => cj x.out M) (fun x => cj x.out K)) (by
+    rintro (i | i) (j | j) hij
+    · exact cj_adj hM hn _ _ (out_ne (fun h => hij (by rw [h])))
+    · exact ⟨h2 _ _, h1 _ _⟩
+    · refine ⟨?_, h1' _ _⟩
+      rw [sup_comm]; exact h2 _ _
+    · exact cj_adj hK hn' _ _ (out_ne (fun h => hij (by rw [h]))))
+  rw [Fintype.card_sum, ← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card] at h3
+  change M.index + K.index ≤ 15 at h3
+  omega
+
+/-- If `G = M K` then `|K| = |M ∩ K| [G : M]`. -/
+theorem trans_index {G : Type} [Group G] [Finite G] (M K : Subgroup G)
+    (h : ∀ g : G, ∃ m ∈ M, ∃ k ∈ K, g = m * k) :
+    Nat.card (M.subgroupOf K) * M.index = Nat.card K := by
+  have h1 : (M.subgroupOf K).index = M.index := by
+    have hst : MulAction.stabilizer K ((1 : G) : G ⧸ M) = M.subgroupOf K := by
+      ext k
+      rw [MulAction.mem_stabilizer_iff, Subgroup.mem_subgroupOf]
+      change (((k : G) * 1 : G) : G ⧸ M) = ((1 : G) : G ⧸ M) ↔ _
+      rw [mul_one, QuotientGroup.eq, mul_one, inv_mem_iff]
+    rw [← hst, MulAction.index_stabilizer]
+    have : MulAction.orbit K ((1 : G) : G ⧸ M) = Set.univ := by
+      refine Set.eq_univ_of_forall fun x => ?_
+      obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
+      obtain ⟨m, hm, k, hk, h2⟩ := h g⁻¹
+      refine ⟨⟨k⁻¹, K.inv_mem hk⟩, ?_⟩
+      change ((k⁻¹ * 1 : G) : G ⧸ M) = _
+      rw [QuotientGroup.eq]
+      have : g = k⁻¹ * m⁻¹ := by rw [← inv_inv g, h2]; group
+      rw [this]
+      simpa using hm
+    rw [this, Set.ncard_univ]; rfl
+  rw [← h1, Subgroup.card_mul_index]
+
+/-! ### The smallest nontrivial normal subgroup of a minimal counterexample -/
+
+/-- The situation in a minimal counterexample: `N` is a perfect nontrivial normal subgroup which is
+contained in every nontrivial normal subgroup. -/
+structure Res {G : Type} [Group G] (N : Subgroup G) : Prop where
+  normal : N.Normal
+  perfect : ⁅N, N⁆ = N
+  ne_bot : N ≠ ⊥
+  least : ∀ K : Subgroup G, K.Normal → K ≠ ⊥ → N ≤ K
+
+theorem Res.not_solvable {G : Type} [Group G] {N : Subgroup G} (hN : Res N) :
+    ¬ Group.IsSolvable N := by
+  intro h
+  have h1 : ⁅(⊤ : Subgroup N), (⊤ : Subgroup N)⁆ = (⊤ : Subgroup N) := by
+    apply Subgroup.map_injective N.subtype_injective
+    rw [Subgroup.map_commutator, ← MonoidHom.range_eq_map, Subgroup.range_subtype, hN.perfect]
+  have h2 : ∀ n, Subgroup.derivedSeries N n = (⊤ : Subgroup N) := by
+    intro n
+    induction n with
+    | zero => rfl
+    | succ n ih => rw [Subgroup.derivedSeries_succ, ih, h1]
+  obtain ⟨n, hn⟩ := (Group.isSolvable_def N).mp h
+  rw [h2] at hn
+  apply hN.ne_bot
+  have : (⊤ : Subgroup N).map N.subtype = (⊥ : Subgroup N).map N.subtype := by rw [hn]
+  rwa [← MonoidHom.range_eq_map, Subgroup.range_subtype, Subgroup.map_bot] at this
+
+theorem Res.no_normal_sylow {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : Res N)
+    {p : ℕ} [Fact p.Prime] (hp : p ∣ Nat.card N) (P : Sylow p N) : ¬ (P : Subgroup N).Normal := by
+  intro h
+  have := hN.normal
+  have hc : (P : Subgroup N).Characteristic := P.characteristic_of_normal h
+  have h1 : ((P : Subgroup N).map N.subtype).Normal := inferInstance
+  have hPb : (P : Subgroup N) ≠ ⊥ := P.ne_bot_of_dvd_card hp
+  have h2 := hN.least _ h1 (by
+    rwa [Ne, Subgroup.map_eq_bot_iff_of_injective _ N.subtype_injective])
+  have h3 : (P : Subgroup N) = ⊤ := by
+    rw [eq_top_iff]
+    intro x _
+    obtain ⟨y, hy, hxy⟩ := Subgroup.mem_map.mp (h2 x.2)
+    have : y = x := Subtype.ext hxy
+    rwa [← this]
+  have h4 : IsPGroup p N := by
+    have := P.isPGroup
+    rw [h3] at this
+    exact this.of_equiv Subgroup.topEquiv
+  have h5 : Group.IsNilpotent N := h4.isNilpotent
+  exact hN.not_solvable inferInstance
+
+/-- What is known about the maximal subgroup attached to a prime divisor `p` of `|N|`. -/
+structure Good {G : Type} [Group G] (N : Subgroup G) (p : ℕ) (M : Subgroup G) : Prop where
+  coatom : IsCoatom M
+  not_normal : ¬ M.Normal
+  core : M.normalCore = ⊥
+  prod : ∀ g : G, ∃ m ∈ M, ∃ k ∈ N, g = m * k
+  mod : M.index ≡ 1 [MOD p]
+
+theorem Res.exists_good {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : Res N)
+    {p : ℕ} [Fact p.Prime] (hp : p ∣ Nat.card N) : ∃ M : Subgroup G, Good N p M := by
+  have := hN.normal
+  obtain ⟨P⟩ : Nonempty (Sylow p N) := inferInstance
+  let Q : Subgroup G := (P : Subgroup N).map N.subtype
+  have hQN : Q ≤ N := Subgroup.map_subtype_le _
+  have hfr : Subgroup.normalizer (Q : Set G) ⊔ N = ⊤ := Sylow.normalizer_sup_eq_top P
+  have hne : Subgroup.normalizer (Q : Set G) ≠ ⊤ := by
+    intro h
+    have h1 : Q.Normal := Subgroup.normalizer_eq_top_iff.mp h
+    apply hN.no_normal_sylow hp P
+    have : (P : Subgroup N) = Q.comap N.subtype :=
+      (Subgroup.comap_map_eq_self_of_injective N.subtype_injective _).symm
+    rw [this]; infer_instance
+  obtain ⟨M, hM, hle⟩ := (eq_top_or_exists_le_coatom (Subgroup.normalizer (Q : Set G))).resolve_left hne
+  have hMN : M ⊔ N = ⊤ := top_le_iff.mp (hfr ▸ sup_le_sup_right hle N)
+  have hNM : ¬ N ≤ M := fun h => hM.1 (by rwa [sup_of_le_left h] at hMN)
+  have hcore : M.normalCore = ⊥ := by
+    by_contra hc
+    exact hNM ((hN.least _ inferInstance hc).trans M.normalCore_le)
+  have hnn : ¬ M.Normal := by
+    intro h
+    rw [M.normalCore_eq_self] at hcore
+    apply hne
+    have : Q ≤ M := Subgroup.le_normalizer.trans hle
+    rw [hcore, le_bot_iff] at this
+    exact absurd ((Subgroup.map_eq_bot_iff_of_injective _ N.subtype_injective).mp this)
+      (P.ne_bot_of_dvd_card hp)
+  refine ⟨M, hM, hnn, hcore, ?_, ?_⟩
+  · intro g
+    have hg : g ∈ M ⊔ N := by rw [hMN]; trivial
+    obtain ⟨m, hm, k, hk, h⟩ := Subgroup.mem_sup_of_normal_right.mp hg
+    exact ⟨m, hm, k, hk, h.symm⟩
+  · have hQp : IsPGroup p Q := P.isPGroup.map _
+    have h1 := hQp.card_modEq_card_fixedPoints (G ⧸ M)
+    have h2 : MulAction.fixedPoints Q (G ⧸ M) = {((1 : G) : G ⧸ M)} := by
+      ext x
+      obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
+      rw [MulAction.mem_fixedPoints, Set.mem_singleton_iff]
+      have hfix : ∀ q : Q, (q • (g : G ⧸ M) = g) ↔ g⁻¹ * q * g ∈ M := by
+        intro q
+        change (((q : G) * g : G) : G ⧸ M) = _ ↔ _
+        rw [eq_comm, QuotientGroup.eq, mul_assoc]
+      constructor
+      · intro hx
+        -- both `Q` and `g⁻¹ Q g` are Sylow subgroups of `M ⊓ N`
+        let L : Subgroup G := M ⊓ N
+        have hQL : Q ≤ L := le_inf (Subgroup.le_normalizer.trans hle) hQN
+        let R : Subgroup G := cj g⁻¹ Q
+        have hRL : R ≤ L := by
+          intro y hy
+          obtain ⟨q, hq, rfl⟩ := (mem_cj _ _ _).mp hy
+          refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
+          · have := (hfix ⟨q, hq⟩).mp (hx ⟨q, hq⟩)
+            simpa using this
+          · exact hN.normal.conj_mem _ (hQN hq) _
+        have cQ : Nat.card Q = p ^ (Nat.card N).factorization p := by
+          rw [← P.card_eq_multiplicity]
+          exact (Nat.card_congr ((P : Subgroup N).equivMapOfInjective _ N.subtype_injective).toEquiv).symm
+        have cR : Nat.card R = Nat.card Q :=
+          (Nat.card_congr (Q.equivMapOfInjective _ (MulAut.conj g⁻¹).injective).toEquiv).symm
+        have cL : Nat.card Q = p ^ (Nat.card L).factorization p := by
+          have hpp : p.Prime := Fact.out
+          have d1 : Nat.card Q ∣ Nat.card L := Subgroup.card_dvd_of_le hQL
+          have d2 : Nat.card L ∣ Nat.card N := Subgroup.card_dvd_of_le inf_le_right
+          rw [cQ] at d1 ⊢
+          congr 1
+          apply le_antisymm
+          · exact (hpp.pow_dvd_iff_le_factorization Nat.card_pos.ne').mp d1
+          · exact (Nat.factorization_le_iff_dvd Nat.card_pos.ne' Nat.card_pos.ne').mpr d2 p
+        have sQ : Nat.card (Q.subgroupOf L) = p ^ (Nat.card L).factorization p := by
+          rw [← cL]; exact Nat.card_congr (Subgroup.subgroupOfEquivOfLe hQL).toEquiv
+        have sR : Nat.card (R.subgroupOf L) = p ^ (Nat.card L).factorization p := by
+          rw [← cL, ← cR]; exact Nat.card_congr (Subgroup.subgroupOfEquivOfLe hRL).toEquiv
+        obtain ⟨m, hm⟩ := MulAction.exists_smul_eq L (Sylow.ofCard _ sR) (Sylow.ofCard _ sQ)
+        have hm' : ∀ y : L, (y : G) ∈ R → (m : G) * y * (m : G)⁻¹ ∈ Q := by
+          intro y hy
+          have h3 : MulAut.conj m • y ∈ MulAut.conj m • (Sylow.ofCard _ sR : Sylow p L) :=
+            Subgroup.smul_mem_pointwise_smul y (MulAut.conj m) (R.subgroupOf L)
+              (Subgroup.mem_subgroupOf.mpr hy)
+          have h4 : MulAut.conj m • y ∈ (Sylow.ofCard _ sQ : Sylow p L) := by
+            rw [← hm]; exact h3
+          exact h4
+        have h5 : (m : G) * g⁻¹ ∈ Subgroup.normalizer (Q : Set G) := by
+          refine Subgroup.mem_normalizer_fintype ?_
+          intro q hq
+          have h6 : g⁻¹ * q * g⁻¹⁻¹ ∈ R := (mem_cj _ _ _).mpr ⟨q, hq, rfl⟩
+          have h7 := hm' ⟨_, hRL h6⟩ h6
+          have : (m : G) * g⁻¹ * q * ((m : G) * g⁻¹)⁻¹ =
+            (m : G) * (g⁻¹ * q * g⁻¹⁻¹) * (m : G)⁻¹ := by group
+          rw [this]; exact h7
+        have h8 : g⁻¹ ∈ M := by
+          have := M.mul_mem (M.inv_mem (Subgroup.mem_inf.mp m.2).1) (hle h5)
+          simpa using this
+        rw [QuotientGroup.eq]
+        simpa using h8
+      · intro hx q
+        rw [hfix]
+        rw [QuotientGroup.eq, mul_one] at hx
+        have hqM : (q : G) ∈ M := hle (Subgroup.le_normalizer q.2)
+        exact M.mul_mem (M.mul_mem hx hqM) (by simpa using M.inv_mem hx)
+    rw [h2] at h1
+    simpa [Subgroup.index] using h1
+
+theorem Good.exists_hom {G : Type} [Group G] [Finite G] {N : Subgroup G} {p : ℕ} {M : Subgroup G}
+    (h : Good N p M) {n : ℕ} (hn : M.index = n) :
+    ∃ φ : G →* Equiv.Perm (Fin n), Function.Injective φ := by
+  have e : G ⧸ M ≃ Fin n := Nat.equivFinOfCardPos (by
+    have : (Nat.card (G ⧸ M)) ≠ 0 := Nat.card_pos.ne'
+    exact this) |>.trans (finCongr hn)
+  refine ⟨(e.permCongrHom : _ ≃* _).toMonoidHom.comp (MulAction.toPermHom G (G ⧸ M)), ?_⟩
+  refine e.permCongrHom.injective.comp ?_
+  rw [← MonoidHom.ker_eq_bot_iff, ← Subgroup.normalCore_eq_ker, h.core]
+
+theorem Res.map_alt {G : Type} [Group G] {N : Subgroup G} (hN : Res N) {n : ℕ}
+    (φ : G →* Equiv.Perm (Fin n)) : N.map φ ≤ alternatingGroup (Fin n) := by
+  have h1 : N ≤ (Equiv.Perm.sign.comp φ).ker := by
+    rw [← hN.perfect, Subgroup.commutator_le]
+    intro a _ b _
+    rw [MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_mul_comm, mul_comm]
+  rintro _ ⟨x, hx, rfl⟩
+  exact h1 hx
+
+theorem Res.card_dvd {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : Res N) {n : ℕ}
+    (φ : G →* Equiv.Perm (Fin n)) (hφ : Function.Injective φ) : 2 * Nat.card N ∣ n.factorial := by
+  have h0 : Nat.card (N.map φ) = Nat.card N :=
+    (Nat.card_congr (N.equivMapOfInjective _ hφ).toEquiv).symm
+  have h1 := Subgroup.card_dvd_of_le (hN.map_alt φ)
+  rcases Nat.lt_or_ge n 2 with h | h
+  · exfalso
+    apply hN.ne_bot
+    rw [← Subgroup.card_eq_one, ← h0]
+    have : Subsingleton (Fin n) := by
+      constructor; intro a b; ext; omega
+    have : Subsingleton (Equiv.Perm (Fin n)) := inferInstance
+    rw [Nat.card_eq_one_iff_unique]
+    exact ⟨inferInstance, inferInstance⟩
+  · have : Nontrivial (Fin n) := Fin.nontrivial_iff_two_le.mpr h
+    have h2 := two_mul_nat_card_alternatingGroup (α := Fin n)
+    rw [Nat.card_perm, Nat.card_fin] at h2
+    rw [← h2, ← h0]
+    exact Nat.mul_dvd_mul_left 2 h1
+
+/-! ### Arithmetic of the indices -/
+
+theorem arith (A : ℕ) (hA : A ≠ 1) (f : ℕ → ℕ)
+    (h : ∀ p, p.Prime → p ∣ A → f p ≤ 15 ∧ f p % p = 1 ∧ f p ≠ 1 ∧ f p ∣ A ∧
+      2 * A ∣ (f p).factorial) :
+    (¬ 5 ∣ A ∧ 7 ∣ A ∧ f 7 = 8 ∧ 2 ∣ A ∧ (f 2 = 7 ∨ (3 ∣ A ∧ f 3 = 7))) ∨
+    (5 ∣ A ∧ f 5 = 6 ∧ 3 ∣ A ∧ f 3 = 10 ∧ 2 ∣ A ∧ (f 2 = 5 ∨ f 2 = 9 ∨ f 2 = 15)) := by
+  have p2 : Nat.Prime 2 := by norm_num
+  have p3 : Nat.Prime 3 := by norm_num
+  have p5 : Nat.Prime 5 := by norm_num
+  have p7 : Nat.Prime 7 := by norm_num
+  have p11 : Nat.Prime 11 := by norm_num
+  have p13 : Nat.Prime 13 := by norm_num
+  have big : ∀ p q, p.Prime → p ∣ A → q.Prime → q ∣ A → q ≤ f p := by
+    intro p q hp hpA hq hqA
+    exact (hq.dvd_factorial).mp ((hqA.trans (Dvd.intro_left 2 rfl)).trans (h p hp hpA).2.2.2.2)
+  have dv : ∀ p q n, p.Prime → p ∣ A → f p = n → q ∣ n → q ∣ A := by
+    intro p q n hp hpA hn hq
+    exact hq.trans (hn ▸ (h p hp hpA).2.2.2.1)
+  have h13 : ¬ 13 ∣ A := by
+    intro d
+    obtain ⟨a1, a2, a3, a4, a5⟩ := h 13 p13 d
+    have e : f 13 = 14 := by omega
+    have d7 := dv 13 7 14 p13 d e (by norm_num)
+    obtain ⟨b1, b2, b3, b4, b5⟩ := h 7 p7 d7
+    have b6 := big 7 13 p7 d7 p13 d
+    have e7 : f 7 = 15 := by omega
+    have d5 := dv 7 5 15 p7 d7 e7 (by norm_num)
+    obtain ⟨c1, c2, c3, c4, c5⟩ := h 5 p5 d5
+    have c6 := big 5 13 p5 d5 p13 d
+    omega
+  have h11 : ¬ 11 ∣ A := by
+    intro d
+    obtain ⟨a1, a2, a3, a4, a5⟩ := h 11 p11 d
+    have e : f 11 = 12 := by omega
+    have d3 := dv 11 3 12 p11 d e (by norm_num)
+    obtain ⟨b1, b2, b3, b4, b5⟩ := h 3 p3 d3
+    have b6 := big 3 11 p3 d3 p11 d
+    have e3 : f 3 = 13 := by omega
+    exact h13 (dv 3 13 13 p3 d3 e3 (by norm_num))
+  have f5 : 5 ∣ A → f 5 = 6 := by
+    intro d
+    obtain ⟨a1, a2, a3, a4, a5⟩ := h 5 p5 d
+    have : f 5 ≠ 11 := fun e => h11 (dv 5 11 11 p5 d e (by norm_num))
+    omega
+  have f7 : 7 ∣ A → ¬ 5 ∣ A ∧ f 7 = 8 := by
+    intro d
+    have h5 : ¬ 5 ∣ A := by
+      intro d5
+      have := big 5 7 p5 d5 p7 d
+      have := f5 d5
+      omega
+    refine ⟨h5, ?_⟩
+    obtain ⟨a1, a2, a3, a4, a5⟩ := h 7 p7 d
+    have : f 7 ≠ 15 := fun e => h5 (dv 7 5 15 p7 d e (by norm_num))
+    omega
+  by_cases d7 : 7 ∣ A
+  · left
+    obtain ⟨n5, e7⟩ := f7 d7
+    have d2 := dv 7 2 8 p7 d7 e7 (by norm_num)
+    refine ⟨n5, d7, e7, d2, ?_⟩
+    obtain ⟨a1, a2, a3, a4, a5⟩ := h 2 p2 d2
+    have a6 := big 2 7 p2 d2 p7 d7
+    have n11 : f 2 ≠ 11 := fun e => h11 (dv 2 11 11 p2 d2 e (by norm_num))
+    have n13 : f 2 ≠ 13 := fun e => h13 (dv 2 13 13 p2 d2 e (by norm_num))
+    have n15 : f 2 ≠ 15 := fun e => n5 (dv 2 5 15 p2 d2 e (by norm_num))
+    rcases (by omega : f 2 = 7 ∨ f 2 = 9) with e | e
+    · exact Or.inl e
+    · right
+      have d3 := dv 2 3 9 p2 d2 e (by norm_num)
+      refine ⟨d3, ?_⟩
+      obtain ⟨b1, b2, b3, b4, b5⟩ := h 3 p3 d3
+      have b6 := big 3 7 p3 d3 p7 d7
+      have m10 : f 3 ≠ 10 := fun e => n5 (dv 3 5 10 p3 d3 e (by norm_num))
+      have m13 : f 3 ≠ 13 := fun e => h13 (dv 3 13 13 p3 d3 e (by norm_num))
+      omega
+  · by_cases d5 : 5 ∣ A
+    · right
+      have e5 := f5 d5
+      have d3 := dv 5 3 6 p5 d5 e5 (by norm_num)
+      have d2 := dv 5 2 6 p5 d5 e5 (by norm_num)
+      obtain ⟨b1, b2, b3, b4, b5⟩ := h 3 p3 d3
+      have b6 := big 3 5 p3 d3 p5 d5
+      have m7 : f 3 ≠ 7 := fun e => d7 (dv 3 7 7 p3 d3 e (by norm_num))
+      have m13 : f 3 ≠ 13 := fun e => h13 (dv 3 13 13 p3 d3 e (by norm_num))
+      obtain ⟨a1, a2, a3, a4, a5⟩ := h 2 p2 d2
+      have a6 := big 2 5 p2 d2 p5 d5
+      have n7 : f 2 ≠ 7 := fun e => d7 (dv 2 7 7 p2 d2 e (by norm_num))
+      have n11 : f 2 ≠ 11 := fun e => h11 (dv 2 11 11 p2 d2 e (by norm_num))
+      have n13 : f 2 ≠ 13 := fun e => h13 (dv 2 13 13 p2 d2 e (by norm_num))
+      exact ⟨d5, e5, d3, by omega, d2, by omega⟩
+    · exfalso
+      have k3 : 3 ∣ A → False := by
+        intro d3
+        obtain ⟨b1, b2, b3, b4, b5⟩ := h 3 p3 d3
+        have m7 : f 3 ≠ 7 := fun e => d7 (dv 3 7 7 p3 d3 e (by norm_num))
+        have m10 : f 3 ≠ 10 := fun e => d5 (dv 3 5 10 p3 d3 e (by norm_num))
+        have m13 : f 3 ≠ 13 := fun e => h13 (dv 3 13 13 p3 d3 e (by norm_num))
+        have e3 : f 3 = 4 := by omega
+        have d2 := dv 3 2 4 p3 d3 e3 (by norm_num)
+        obtain ⟨a1, a2, a3, a4, a5⟩ := h 2 p2 d2
+        have n5 : f 2 ≠ 5 := fun e => d5 (dv 2 5 5 p2 d2 e (by norm_num))
+        have n7 : f 2 ≠ 7 := fun e => d7 (dv 2 7 7 p2 d2 e (by norm_num))
+        have n11 : f 2 ≠ 11 := fun e => h11 (dv 2 11 11 p2 d2 e (by norm_num))
+        have n13 : f 2 ≠ 13 := fun e => h13 (dv 2 13 13 p2 d2 e (by norm_num))
+        have n15 : f 2 ≠ 15 := fun e => d5 (dv 2 5 15 p2 d2 e (by norm_num))
+        rw [e3] at b4 b5
+        rcases (by omega : f 2 = 3 ∨ f 2 = 9) with e | e
+        · rw [e] at a5
+          have := (Nat.mul_dvd_mul_left 2 b4).trans a5
+          norm_num [Nat.factorial] at this
+        · rw [e] at a4
+          have := (Nat.mul_dvd_mul_left 2 a4).trans b5
+          norm_num [Nat.factorial] at this
+      have k2 : 2 ∣ A → False := by
+        intro d2
+        obtain ⟨a1, a2, a3, a4, a5⟩ := h 2 p2 d2
+        have n5 : f 2 ≠ 5 := fun e => d5 (dv 2 5 5 p2 d2 e (by norm_num))
+        have n7 : f 2 ≠ 7 := fun e => d7 (dv 2 7 7 p2 d2 e (by norm_num))
+        have n11 : f 2 ≠ 11 := fun e => h11 (dv 2 11 11 p2 d2 e (by norm_num))
+        have n13 : f 2 ≠ 13 := fun e => h13 (dv 2 13 13 p2 d2 e (by norm_num))
+        have n3 : f 2 ≠ 3 := fun e => k3 (dv 2 3 3 p2 d2 e (by norm_num))
+        have n9 : f 2 ≠ 9 := fun e => k3 (dv 2 3 9 p2 d2 e (by norm_num))
+        have n15 : f 2 ≠ 15 := fun e => k3 (dv 2 3 15 p2 d2 e (by norm_num))
+        omega
+      obtain ⟨p, hp, d⟩ := Nat.exists_prime_and_dvd hA
+      obtain ⟨a1, a2, a3, a4, a5⟩ := h p hp d
+      have hp2 := hp.two_le
+      have a6 := big p p hp d hp d
+      have hp15 : p ≤ 15 := by omega
+      interval_cases p
+      all_goals first
+        | exact k2 d
+        | exact k3 d
+        | exact d5 d
+        | exact d7 d
+        | exact h11 d
+        | exact h13 d
+        | exact absurd hp (by norm_num)
+
+/-! ### Degree seven -/
+
+theorem exists_code_cons {t : Equiv.Perm (Fin 7)} (h : t 0 = 0) :
+    ∃ l ∈ List.permutations' [1,2,3,4,5,6], code t = 0 :: l := by
+  have h1 : code t = 0 :: List.ofFn (fun i : Fin 6 => (t i.succ).val) := by
+    rw [code, List.ofFn_succ, h]; rfl
+  refine ⟨_, List.mem_permutations'.mpr ?_, h1⟩
+  have h2 : (code t).Perm (List.range 7) := by
+    have hnd : (code t).Nodup := by
+      rw [code, List.nodup_ofFn]
+      exact Fin.val_injective.comp t.injective
+    refine (List.perm_ext_iff_of_nodup hnd List.nodup_range).mpr (fun a => ?_)
+    rw [code, List.mem_ofFn, List.mem_range]
+    constructor
+    · rintro ⟨i, rfl⟩; exact (t i).2
+    · intro ha; exact ⟨t⁻¹ ⟨a, ha⟩, by simp⟩
+  rw [h1] at h2
+  exact (List.perm_cons 0).mp h2
+
+theorem c7_pow (k : Fin 7) : (c7 ^ k.val) 0 = k := by revert k; decide
+
+theorem no5 {G : Subgroup (Equiv.Perm (Fin 7))} (h : ¬ 5 ∣ Nat.card G) {t : Equiv.Perm (Fin 7)}
+    (ht : t ∈ G) : ¬ o5 7 (code t) = true := by
+  intro h5
+  apply h
+  rw [← o5_order t h5, ← Subgroup.orderOf_mk t ht]
+  exact orderOf_dvd_natCard _
+
+/-- A subgroup of order divisible by `56` and prime to `5` which contains the seven-cycle contains
+one of two involutions. -/
+theorem step1 {H : Subgroup (Equiv.Perm (Fin 7))} (h56 : 56 ∣ Nat.card H) (h5 : ¬ 5 ∣ Nat.card H)
+    (hc : c7 ∈ H) : s7 ∈ H ∨ s7' ∈ H := by
+  have hex : ∃ t ∈ H, t 0 = 0 ∧ code t ∉ mults := by
+    by_contra hcon
+    push Not at hcon
+    let F : H → Fin 7 × mults.toFinset := fun t =>
+      (t.1 0, ⟨code ((c7 ^ (t.1 0).val)⁻¹ * t.1), by
+        rw [List.mem_toFinset]
+        refine hcon _ (H.mul_mem (H.inv_mem (H.pow_mem hc _)) t.2) ?_
+        rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_eq_iff_eq, c7_pow]⟩)
+    have hF : Function.Injective F := by
+      intro a b hab
+      simp only [F, Prod.mk.injEq, Subtype.mk.injEq] at hab
+      obtain ⟨h1, h2⟩ := hab
+      have := code_inj h2
+      rw [h1] at this
+      exact Subtype.ext (mul_left_cancel this)
+    have h1 := Nat.card_le_card_of_injective F hF
+    rw [Nat.card_prod, Nat.card_fin, Nat.card_eq_fintype_card (α := mults.toFinset),
+      Fintype.card_coe] at h1
+    have h2 : mults.toFinset.card ≤ 6 := mults.toFinset_card_le
+    have h3 := Nat.le_of_dvd Nat.card_pos h56
+    omega
+  obtain ⟨t, htH, ht0, htm⟩ := hex
+  obtain ⟨l, hl, hcode⟩ := exists_code_cons ht0
+  have h1 := List.all_eq_true.mp chk1 l hl
+  rw [← hcode, Bool.or_eq_true, List.contains_iff_mem, List.any_eq_true] at h1
+  obtain ⟨w, _, hw⟩ := h1.resolve_left htm
+  have h2 := code_evP [c7, t] w
+  simp only [List.map_cons, List.map_nil] at h2
+  have h3 : evP [c7, t] w ∈ H := evP_mem H _ (by simp [hc, htH]) w
+  simp only [← h2, Bool.or_eq_true, beq_iff_eq] at hw
+  rcases hw with (hw | hw) | hw
+  · exact absurd hw (no5 h5 h3)
+  · left; rw [← code_inj hw]; exact h3
+  · right; rw [← code_inj hw]; exact h3
+
+/-- The degree seven case, after normalisation. -/
+theorem seven_core {G H : Subgroup (Equiv.Perm (Fin 7))} (hHG : H ≤ G)
+    (hn : ∀ g ∈ G, ∀ h ∈ H, g * h * g⁻¹ ∈ H) (h56 : 56 ∣ Nat.card H) (h5 : ¬ 5 ∣ Nat.card H)
+    (hc : c7 ∈ H) (hs : s7 ∈ H) : ¬ Small G := by
+  have hG : G = Subgroup.closure {c7, s7} := by
+    apply le_antisymm
+    · intro g hg
+      have hcl : c7 ∈ Subgroup.closure ({c7, s7} : Set (Equiv.Perm (Fin 7))) :=
+        Subgroup.subset_closure (by simp)
+      have hsl : s7 ∈ Subgroup.closure ({c7, s7} : Set (Equiv.Perm (Fin 7))) :=
+        Subgroup.subset_closure (by simp)
+      let t := (c7 ^ (g 0).val)⁻¹ * g
+      have htG : t ∈ G := G.mul_mem (G.inv_mem (G.pow_mem (hHG hc) _)) hg
+      have ht0 : t 0 = 0 := by
+        change ((c7 ^ (g 0).val)⁻¹ * g) 0 = 0
+        rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_eq_iff_eq, c7_pow]
+      have hgt : g = c7 ^ (g 0).val * t := by simp [t]
+      rw [hgt]
+      refine Subgroup.mul_mem _ (Subgroup.pow_mem _ hcl _) ?_
+      obtain ⟨l, hl, hcode⟩ := exists_code_cons ht0
+      have h1 := List.all_eq_true.mp chk2 l hl
+      rw [← hcode, Bool.or_eq_true, List.any_eq_true, List.any_eq_true] at h1
+      rcases h1 with ⟨w, _, hw⟩ | ⟨w, _, hw⟩
+      · have h2 := code_evP [c7, s7] w
+        simp only [List.map_cons, List.map_nil] at h2
+        rw [← h2, beq_iff_eq] at hw
+        rw [← code_inj hw]
+        exact evP_mem _ _ (by simp [hcl, hsl]) w
+      · exfalso
+        have h2 := code_evP [c7, s7, t * (c7 * t⁻¹), t * (s7 * t⁻¹)] w
+        simp only [List.map_cons, List.map_nil, code_mul, code_inv] at h2
+        rw [← h2] at hw
+        refine no5 h5 (evP_mem H _ ?_ w) hw
+        have e1 := hn t htG c7 hc
+        have e2 := hn t htG s7 hs
+        rw [mul_assoc] at e1 e2
+        simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+        exact ⟨hc, hs, e1, e2⟩
+    · rw [Subgroup.closure_le]
+      rintro x (rfl | hx)
+      · exact hHG hc
+      · rw [Set.mem_singleton_iff] at hx; subst hx; exact hHG hs
+  have h3 : 3 ∣ Nat.card H := by
+    have : Fact (Nat.Prime 3) := ⟨by norm_num⟩
+    have ho : orderOf (c7 * s7) = 3 := orderOf_eq_prime (by decide) (by decide)
+    have hm : c7 * s7 ∈ H := H.mul_mem hc hs
+    rw [← ho, ← Subgroup.orderOf_mk _ hm]
+    exact orderOf_dvd_natCard _
+  have h168 : 168 ≤ Nat.card G :=
+    (Nat.le_of_dvd Nat.card_pos (by omega : 168 ∣ Nat.card H)).trans
+      (Nat.le_of_dvd Nat.card_pos (Subgroup.card_dvd_of_le hHG))
+  exact cliqueCert_contra G c7 s7 hG h168 _ _ _ _ rfl certL7
+
+theorem seven {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : N.Normal) (hS : Small G)
+    (φ : G →* Equiv.Perm (Fin 7)) (hφ : Function.Injective φ)
+    (h56 : 56 ∣ Nat.card N) (h5 : ¬ 5 ∣ Nat.card N) : False := by
+  have card : ∀ ψ : G →* Equiv.Perm (Fin 7), Function.Injective ψ →
+      Nat.card (N.map ψ) = Nat.card N := fun ψ hψ =>
+    (Nat.card_congr (N.equivMapOfInjective _ hψ).toEquiv).symm
+  -- the final step, for an embedding in good position
+  have fin : ∀ ψ : G →* Equiv.Perm (Fin 7), Function.Injective ψ →
+      c7 ∈ N.map ψ → s7 ∈ N.map ψ → False := by
+    intro ψ hψ hc hs
+    refine seven_core (G := ψ.range) (H := N.map ψ) (Subgroup.map_le_range _ _) ?_
+      (by rwa [card ψ hψ]) (by rwa [card ψ hψ]) hc hs (hS.of_surj ψ.rangeRestrict
+        ψ.rangeRestrict_surjective)
+    rintro _ ⟨g, rfl⟩ _ ⟨x, hx, rfl⟩
+    exact ⟨g * x * g⁻¹, hN.conj_mem x hx g, by simp⟩
+  have conjmem : ∀ (ψ : G →* Equiv.Perm (Fin 7)) (a x : Equiv.Perm (Fin 7)), x ∈ N.map ψ →
+      a * x * a⁻¹ ∈ N.map ((MulAut.conj a).toMonoidHom.comp ψ) := by
+    rintro ψ a _ ⟨x, hx, rfl⟩
+    exact ⟨x, hx, by simp⟩
+  have conjinj : ∀ (ψ : G →* Equiv.Perm (Fin 7)) (a : Equiv.Perm (Fin 7)), Function.Injective ψ →
+      Function.Injective ((MulAut.conj a).toMonoidHom.comp ψ) := by
+    intro ψ a hψ
+    exact (MulAut.conj a).injective.comp hψ
+  -- put the seven-cycle in position
+  have : Fact (Nat.Prime 7) := ⟨by norm_num⟩
+  obtain ⟨σ, hσ⟩ := exists_prime_orderOf_dvd_card' (G := N.map φ) 7
+    (by rw [card φ hφ]; exact (by norm_num : 7 ∣ 56).trans h56)
+  rw [← Subgroup.orderOf_coe] at hσ
+  have cyc : ∀ τ : Equiv.Perm (Fin 7), orderOf τ = 7 → τ.cycleType = {7} := by
+    intro τ hτ
+    have h1 : τ.IsCycle := Equiv.Perm.isCycle_of_prime_order'' (by simp; norm_num) (by simpa using hτ)
+    rw [h1.cycleType, ← h1.orderOf, hτ]
+  have hc7 : orderOf c7 = 7 := orderOf_eq_prime (by decide) (by decide)
+  obtain ⟨a, ha⟩ := isConj_iff.mp
+    (Equiv.Perm.isConj_iff_cycleType_eq.mpr ((cyc _ hσ).trans (cyc _ hc7).symm))
+  let ψ := (MulAut.conj a).toMonoidHom.comp φ
+  have hψ : Function.Injective ψ := conjinj φ a hφ
+  have hc : c7 ∈ N.map ψ := by rw [← ha]; exact conjmem φ a _ σ.2
+  rcases step1 (H := N.map ψ) (by rwa [card ψ hψ]) (by rwa [card ψ hψ]) hc with hs | hs
+  · exact fin ψ hψ hc hs
+  · refine fin _ (conjinj ψ m7⁻¹ hψ) ?_ ?_
+    · have := Subgroup.pow_mem _ (conjmem ψ m7⁻¹ _ hc) 3
+      have e : (m7⁻¹ * c7 * m7⁻¹⁻¹) ^ 3 = c7 := by decide
+      rwa [e] at this
+    · have := conjmem ψ m7⁻¹ _ hs
+      have e : m7⁻¹ * s7' * m7⁻¹⁻¹ = s7 := by decide
+      rwa [e] at this
+
+/-! ### Degree five -/
+
+theorem words_card {n : ℕ} (a b : Equiv.Perm (Fin n)) (W : List (List ℕ))
+    (h : (W.map (evL n [code a, code b])).Nodup) :
+    W.length ≤ Nat.card (Subgroup.closure ({a, b} : Set (Equiv.Perm (Fin n)))) := by
+  have h1 : ∀ i : Fin W.length, evP [a, b] (W.get i) ∈ Subgroup.closure ({a, b} : Set _) := by
+    intro i
+    refine evP_mem _ _ ?_ _
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    exact ⟨Subgroup.subset_closure (by simp), Subgroup.subset_closure (by simp)⟩
+  have h2 := Nat.card_le_card_of_injective
+    (fun i : Fin W.length => (⟨_, h1 i⟩ : Subgroup.closure ({a, b} : Set _))) (by
+      intro i j hij
+      have h3 := congrArg code (Subtype.mk.inj hij)
+      simp only [code_evP, List.map_cons, List.map_nil] at h3
+      have h4 := List.nodup_iff_injective_get.mp h
+      have h5 := @h4 (Fin.cast (by simp) i) (Fin.cast (by simp) j) (by simpa using h3)
+      exact Fin.ext (by simpa using congrArg Fin.val h5))
+  simpa using h2
+
+theorem closA5 : alternatingGroup (Fin 5) = Subgroup.closure {a5, b5} := by
+  symm
+  apply Subgroup.eq_of_le_of_card_ge
+  · rw [Subgroup.closure_le]
+    rintro x (rfl | hx)
+    · exact (by decide : Equiv.Perm.sign a5 = 1)
+    · rw [Set.mem_singleton_iff] at hx; subst hx
+      exact (by decide : Equiv.Perm.sign b5 = 1)
+  · have h1 := words_card a5 b5 A5W chkA5.1
+    rw [chkA5.2] at h1
+    have h2 := two_mul_nat_card_alternatingGroup (α := Fin 5)
+    rw [Nat.card_perm, Nat.card_fin] at h2
+    have h3 : Nat.factorial 5 = 120 := rfl
+    rw [h3] at h2
+    omega
+
+theorem closS5 : (⊤ : Subgroup (Equiv.Perm (Fin 5))) = Subgroup.closure {t5, b5} := by
+  symm
+  apply Subgroup.eq_of_le_of_card_ge le_top
+  have h1 := words_card t5 b5 S5W chkS5.1
+  rw [chkS5.2] at h1
+  rw [Subgroup.card_top, Nat.card_perm, Nat.card_fin]
+  exact h1
+
+theorem five {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : Res N) (hS : Small G)
+    (φ : G →* Equiv.Perm (Fin 5)) (hφ : Function.Injective φ) (h30 : 30 ∣ Nat.card N) : False := by
+  have hcard : Nat.card (N.map φ) = Nat.card N :=
+    (Nat.card_congr (N.equivMapOfInjective _ hφ).toEquiv).symm
+  have hle := hN.map_alt φ
+  have h60 : Nat.card (alternatingGroup (Fin 5)) = 60 := by
+    have h2 := two_mul_nat_card_alternatingGroup (α := Fin 5)
+    rw [Nat.card_perm, Nat.card_fin] at h2
+    have h3 : Nat.factorial 5 = 120 := rfl
+    rw [h3] at h2
+    omega
+  have hdvd := Subgroup.card_dvd_of_le hle
+  rw [h60, hcard] at hdvd
+  have hNA : N.map φ = alternatingGroup (Fin 5) := by
+    apply Subgroup.eq_of_le_of_card_ge hle
+    rw [h60, hcard]
+    by_contra hlt
+    have h1 : Nat.card N = 30 := by
+      obtain ⟨k, hk⟩ := h30
+      have := Nat.card_pos (α := N)
+      omega
+    let B := (N.map φ).subgroupOf (alternatingGroup (Fin 5))
+    have hB : Nat.card B = 30 := by
+      rw [← h1, ← hcard]; exact Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv
+    have hi : B.index = 2 := by
+      have := B.card_mul_index
+      rw [hB, h60] at this
+      omega
+    have hBn : B.Normal := Subgroup.normal_of_index_eq_two hi
+    have := alternatingGroup.isSimpleGroup (α := Fin 5) (by simp)
+    rcases hBn.eq_bot_or_eq_top with h | h
+    · rw [h, Subgroup.card_bot] at hB; omega
+    · rw [h, Subgroup.index_top] at hi; omega
+  have hS' : Small φ.range := hS.of_surj φ.rangeRestrict φ.rangeRestrict_surjective
+  have hAr : alternatingGroup (Fin 5) ≤ φ.range := hNA ▸ Subgroup.map_le_range _ _
+  have c120 : Nat.card (Equiv.Perm (Fin 5)) = 120 := by rw [Nat.card_perm, Nat.card_fin]; rfl
+  have d1 := Subgroup.card_dvd_of_le hAr
+  have d2 := Subgroup.card_subgroup_dvd_card φ.range
+  rw [h60] at d1
+  rw [c120] at d2
+  have hle120 := Nat.le_of_dvd (by norm_num) d2
+  have hpos := Nat.card_pos (α := φ.range)
+  rcases (by omega : Nat.card φ.range = 60 ∨ Nat.card φ.range = 120) with h | h
+  · have e : alternatingGroup (Fin 5) = φ.range :=
+      Subgroup.eq_of_le_of_card_ge hAr (by rw [h, h60])
+    exact cliqueCert_contra φ.range a5 b5 (e ▸ closA5) h.ge _ _ _ _ rfl certA5 hS'
+  · have e : φ.range = ⊤ := Subgroup.eq_top_of_card_eq _ (by rw [h, c120])
+    exact cliqueCert_contra φ.range t5 b5 (e.trans closS5) h.ge _ _ _ _ rfl certS5 hS'
+
+/-! ### Excluding index nine -/
+
+theorem no_nine {G : Type} [Group G] [Finite G] {N : Subgroup G} (hN : Res N)
+    (h360 : Nat.card N ∣ 360) (h5 : 5 ∣ Nat.card N) (Q : Subgroup N) (hQ : Q.index = 9) : False := by
+  have : Fact (Nat.Prime 5) := ⟨by norm_num⟩
+  have hcQ := Q.card_mul_index
+  rw [hQ] at hcQ
+  have hQ40 : Nat.card Q ∣ 40 := by
+    rw [← hcQ] at h360
+    exact Nat.dvd_of_mul_dvd_mul_right (by norm_num : 0 < 9) (by simpa using h360)
+  have hQ5 : 5 ∣ Nat.card Q := by omega
+  obtain ⟨R⟩ : Nonempty (Sylow 5 Q) := inferInstance
+  have hR5 : 5 ∣ Nat.card R := R.dvd_card_of_dvd_card hQ5
+  have hRi := (R : Subgroup Q).card_mul_index
+  have hR8 : (R : Subgroup Q).index ∣ 8 := by
+    have h1 : 5 * (R : Subgroup Q).index ∣ 5 * 8 :=
+      (Nat.mul_dvd_mul_right hR5 _).trans (by rw [hRi]; exact hQ40)
+    exact Nat.dvd_of_mul_dvd_mul_left (by norm_num) h1
+  have one : ∀ k : ℕ, k ≡ 1 [MOD 5] → k ∣ 8 ∨ k ∣ 9 → k = 1 := by
+    intro k hk h
+    have hk9 : k ≤ 9 := by
+      rcases h with h | h
+      · exact (Nat.le_of_dvd (by norm_num) h).trans (by norm_num)
+      · exact Nat.le_of_dvd (by norm_num) h
+    unfold Nat.ModEq at hk
+    interval_cases k <;> omega
+  have hs1 : Nat.card (Sylow 5 Q) = 1 := one _ (card_sylow_modEq_one 5 Q)
+    (Or.inl (R.card_dvd_index.trans hR8))
+  have hRn : (R : Subgroup Q).Normal := by
+    rw [R.card_eq_index_normalizer, Subgroup.index_eq_one] at hs1
+    exact Subgroup.normalizer_eq_top_iff.mp hs1
+  let P : Subgroup N := (R : Subgroup Q).map Q.subtype
+  have hP : Nat.card P = Nat.card R :=
+    (Nat.card_congr ((R : Subgroup Q).equivMapOfInjective _ Q.subtype_injective).toEquiv).symm
+  have hPv : Nat.card P = 5 ^ (Nat.card N).factorization 5 := by
+    rw [hP, R.card_eq_multiplicity, ← hcQ, Nat.factorization_mul Nat.card_pos.ne' (by norm_num)]
+    have : (9 : ℕ).factorization 5 = 0 := Nat.factorization_eq_zero_of_not_dvd (by norm_num)
+    simp [this]
+  let S : Sylow 5 N := Sylow.ofCard P hPv
+  have hQn : Q ≤ Subgroup.normalizer (P : Set N) := by
+    intro q hq
+    refine Subgroup.mem_normalizer_fintype ?_
+    rintro _ ⟨r, hr, rfl⟩
+    exact ⟨⟨q, hq⟩ * r * ⟨q, hq⟩⁻¹, hRn.conj_mem r hr _, by simp⟩
+  have hd : Nat.card (Sylow 5 N) ∣ 9 := by
+    rw [S.card_eq_index_normalizer, ← hQ]
+    exact Subgroup.index_dvd_of_le hQn
+  have hs2 := one _ (card_sylow_modEq_one 5 N) (Or.inr hd)
+  apply hN.no_normal_sylow h5 S
+  rw [S.card_eq_index_normalizer, Subgroup.index_eq_one] at hs2
+  exact Subgroup.normalizer_eq_top_iff.mp hs2
+
+/-! ### Conclusion -/
+
+theorem no_res {G : Type} [Group G] [Finite G] (hS : Small G) {N : Subgroup G} (hN : Res N) :
+    False := by
+  classical
+  have hex : ∀ p, ∃ M : Subgroup G, p.Prime → p ∣ Nat.card N → Good N p M := by
+    intro p
+    by_cases h : p.Prime ∧ p ∣ Nat.card N
+    · have : Fact p.Prime := ⟨h.1⟩
+      obtain ⟨M, hM⟩ := hN.exists_good h.2
+      exact ⟨M, fun _ _ => hM⟩
+    · exact ⟨⊥, fun h1 h2 => absurd ⟨h1, h2⟩ h⟩
+  choose M hM using hex
+  have hA : Nat.card N ≠ 1 := fun h => hN.ne_bot (Subgroup.card_eq_one.mp h)
+  have facts : ∀ p, p.Prime → p ∣ Nat.card N → (M p).index ≤ 15 ∧ (M p).index % p = 1 ∧
+      (M p).index ≠ 1 ∧ (M p).index ∣ Nat.card N ∧ 2 * Nat.card N ∣ (M p).index.factorial := by
+    intro p hp hd
+    have g := hM p hp hd
+    refine ⟨index_le hS g.coatom g.not_normal, ?_, ?_, ?_, ?_⟩
+    · have := g.mod
+      rw [Nat.ModEq, Nat.mod_eq_of_lt hp.one_lt] at this
+      exact this
+    · rw [Ne, Subgroup.index_eq_one]; exact g.coatom.1
+    · rw [← trans_index (M p) N g.prod]; exact Dvd.intro_left _ rfl
+    · obtain ⟨φ, hφ⟩ := g.exists_hom rfl
+      exact hN.card_dvd φ hφ
+  have p2 : Nat.Prime 2 := by norm_num
+  have p3 : Nat.Prime 3 := by norm_num
+  have p5 : Nat.Prime 5 := by norm_num
+  have p7 : Nat.Prime 7 := by norm_num
+  rcases arith (Nat.card N) hA (fun p => (M p).index) facts with
+    ⟨n5, d7, e7, d2, e⟩ | ⟨d5, e5, d3, e3, d2, e⟩
+  · have d8 : 8 ∣ Nat.card N := e7 ▸ (facts 7 p7 d7).2.2.2.1
+    have d56 : 56 ∣ Nat.card N := by omega
+    have : ∃ φ : G →* Equiv.Perm (Fin 7), Function.Injective φ := by
+      rcases e with e | ⟨d3, e⟩
+      · exact (hM 2 p2 d2).exists_hom e
+      · exact (hM 3 p3 d3).exists_hom e
+    obtain ⟨φ, hφ⟩ := this
+    exact seven hN.normal hS φ hφ d56 n5
+  · have d6 : 6 ∣ Nat.card N := e5 ▸ (facts 5 p5 d5).2.2.2.1
+    obtain ⟨φ6, hφ6⟩ := (hM 5 p5 d5).exists_hom e5
+    rcases e with e | e | e
+    · obtain ⟨φ, hφ⟩ := (hM 2 p2 d2).exists_hom e
+      exact five hN hS φ hφ (by omega)
+    · have h1 := hN.card_dvd φ6 hφ6
+      have h360 : Nat.card N ∣ 360 := by
+        have : 2 * Nat.card N ∣ 2 * 360 := h1
+        exact Nat.dvd_of_mul_dvd_mul_left (by norm_num) this
+      have h2 := trans_index (M 2) N (hM 2 p2 d2).prod
+      rw [e] at h2
+      refine no_nine hN h360 d5 ((M 2).subgroupOf N) ?_
+      have h3 := ((M 2).subgroupOf N).card_mul_index
+      rw [← h2] at h3
+      exact Nat.eq_of_mul_eq_mul_left Nat.card_pos h3
+    · have g2 := hM 2 p2 d2
+      have g3 := hM 3 p3 d3
+      have h1 := trans_index (M 2) (M 3) (prod_of_index hS g2.coatom g2.not_normal g3.coatom
+        g3.not_normal (by omega) (by omega))
+      have h2 := (M 3).card_mul_index
+      rw [e] at h1
+      rw [e3, ← h1] at h2
+      have h3 : Nat.card G ∣ 720 := by
+        have := Subgroup.card_dvd_of_injective φ6 hφ6
+        rwa [Nat.card_perm, Nat.card_fin] at this
+      have h4 : 25 ∣ Nat.card G := ⟨Nat.card ((M 2).subgroupOf (M 3)) * 6, by rw [← h2]; ring⟩
+      have := h4.trans h3
+      norm_num at this
+
+theorem solvable_of_small : ∀ (n : ℕ) (G : Type) [Group G] [Finite G], Nat.card G = n →
+    Small G → Group.IsSolvable G := by
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+    intro G _ _ hn hS
+    by_contra hns
+    have hq : ∀ (K : Subgroup G) [K.Normal], K ≠ ⊥ → Group.IsSolvable (G ⧸ K) := by
+      intro K hK hb
+      have := hK
+      refine ih (Nat.card (G ⧸ K)) ?_ (G ⧸ K) rfl
+        (hS.of_surj (QuotientGroup.mk' K) (QuotientGroup.mk'_surjective K))
+      rw [← hn, K.card_eq_card_quotient_mul_card_subgroup]
+      have h1 : 1 < Nat.card K := (Subgroup.one_lt_card_iff_ne_bot K).mpr hb
+      have h2 : 0 < Nat.card (G ⧸ K) := Nat.card_pos
+      nlinarith
+    -- the last term of the derived series
+    obtain ⟨k, hk⟩ := WellFoundedGT.monotone_chain_condition (α := (Subgroup G)ᵒᵈ)
+      ⟨fun i => OrderDual.toDual (Subgroup.derivedSeries G i), fun i j hij => Subgroup.derivedSeries_antitone G hij⟩
+    have hk' : ∀ m, k ≤ m → Subgroup.derivedSeries G k = Subgroup.derivedSeries G m := fun m hm => hk m hm
+    refine no_res hS (N := Subgroup.derivedSeries G k) ⟨inferInstance, ?_, ?_, ?_⟩
+    · rw [← Subgroup.derivedSeries_succ]; exact (hk' (k + 1) (by omega)).symm
+    · intro h; exact hns ((Group.isSolvable_def G).mpr ⟨k, h⟩)
+    · intro K hK hb
+      obtain ⟨m, hm⟩ := (Group.isSolvable_def _).mp (hq K hb)
+      have h1 : Subgroup.derivedSeries G m ≤ K := by
+        have h2 := Subgroup.map_derivedSeries_eq (f := QuotientGroup.mk' K) (QuotientGroup.mk'_surjective K) m
+        rw [hm, Subgroup.map_eq_bot_iff, QuotientGroup.ker_mk'] at h2
+        exact h2
+      calc Subgroup.derivedSeries G k = Subgroup.derivedSeries G (max k m) := hk' _ (le_max_left _ _)
+        _ ≤ Subgroup.derivedSeries G m := Subgroup.derivedSeries_antitone G (le_max_right _ _)
+        _ ≤ K := h1
+
+theorem solution : Statement := fun G _ _ h => solvable_of_small _ G rfl (small_of_cliqueNum h)
+
+end Swarm
