@@ -1,0 +1,327 @@
+
+/-! ### The lacking polynomial -/
+
+section graph
+open Classical
+variable {W : Type*} [Fintype W]
+
+/-- `O` is an orientation of the simple graph `G`: `O u v` means that the edge `uv` is directed from
+`u` to `v`, and every edge gets exactly one of its two directions. -/
+structure IsOrientation (G : SimpleGraph W) (O : W → W → Prop) : Prop where
+  adj : ∀ u v, O u v → G.Adj u v
+  one : ∀ u v, G.Adj u v → (O u v ↔ ¬ O v u)
+
+/-- The number `in_O(v)` of edges directed towards `v`. -/
+noncomputable def inDeg (O : W → W → Prop) (v : W) : ℕ := (univ.filter fun u => O u v).card
+
+/-- A stable configuration on `G` with sink `s`: every non-sink vertex `v` gets an integer
+`0 ≤ c(v) < d(v)`. -/
+abbrev StableConfig (G : SimpleGraph W) (s : W) : Type _ := (v : {v : W // v ≠ s}) → Fin (G.degree v)
+
+/-- A stable configuration `c` is stochastically recurrent if there is an orientation `O` with
+`in_O(v) ≥ d(v) - c(v)` for all non-sink vertices `v` (Theorem 2 of the paper, due to
+Chan, Marckert and Selig). -/
+def IsStochRec (G : SimpleGraph W) (s : W) (c : StableConfig G s) : Prop :=
+  ∃ O : W → W → Prop, IsOrientation G O ∧
+    ∀ v : {v : W // v ≠ s}, (G.degree v : ℤ) - ((c v : ℕ) : ℤ) ≤ (inDeg O v : ℤ)
+
+/-- The lacking number `ℓ(c) = ∑ (d(v) - c(v) - 1)`, over the non-sink vertices (each term is a
+nonnegative integer since `c(v) < d(v)`). -/
+def lackingNumber (G : SimpleGraph W) (s : W) (c : StableConfig G s) : ℕ :=
+  ∑ v : {v : W // v ≠ s}, (G.degree v - (c v : ℕ) - 1)
+
+/-- The lacking polynomial `L_G(x) = ∑ x^{ℓ(c)}`, over the stochastically recurrent `c`. -/
+noncomputable def lackingPoly (G : SimpleGraph W) (s : W) : ℕ[X] :=
+  ∑ c ∈ (univ : Finset (StableConfig G s)).filter (IsStochRec G s), X ^ lackingNumber G s c
+
+/-- Log-concavity of a sequence: `a_k a_{k+2} ≤ a_{k+1}^2`. -/
+def LogConcaveSeq (a : ℕ → ℕ) : Prop := ∀ k, a k * a (k+2) ≤ a (k+1) ^ 2
+
+/-- Unimodality of a sequence: weakly increasing up to some index, weakly decreasing after it. -/
+def UnimodalSeq (a : ℕ → ℕ) : Prop := ∃ p, MonotoneOn a (Set.Iic p) ∧ AntitoneOn a (Set.Ici p)
+
+/-- Conjecture 13 of "A note on the lacking polynomial of the complete bipartite graph"
+(arXiv:2411.02667): for `m, n ≥ 2` the sequence of coefficients of the lacking polynomial
+`L_{m,n}(x)` of the complete bipartite graph `K_{m,n}`, with the sink in the part of size `m`,
+is (i) log-concave and (ii) unimodal. -/
+def Statement : Prop :=
+  ∀ m n : ℕ, 2 ≤ m → 2 ≤ n → ∀ s : Fin m,
+    LogConcaveSeq (lackingPoly (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl s)).coeff ∧
+    UnimodalSeq (lackingPoly (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl s)).coeff
+
+lemma inDeg_le {G : SimpleGraph W} {O : W → W → Prop} (h : IsOrientation G O) (v : W) :
+    inDeg O v ≤ G.degree v := by
+  rw [← SimpleGraph.card_neighborFinset_eq_degree]
+  refine Finset.card_le_card fun u hu => ?_
+  rw [SimpleGraph.mem_neighborFinset]
+  exact (h.adj _ _ (mem_filter.1 hu).2).symm
+
+/-- reversing the edge `j → w` -/
+def flip (O : W → W → Prop) (j w : W) (u v : W) : Prop :=
+  (u = w ∧ v = j) ∨ (O u v ∧ ¬ (u = j ∧ v = w))
+
+lemma flip_or {G : SimpleGraph W} {O : W → W → Prop} (h : IsOrientation G O) {j w : W} (hjw : O j w) :
+    IsOrientation G (flip O j w) := by
+  have hadj := h.adj _ _ hjw
+  have hne : j ≠ w := hadj.ne
+  have hn : ¬ O w j := (h.one _ _ hadj).1 hjw
+  constructor
+  · rintro u v (⟨rfl, rfl⟩ | ⟨h1, _⟩)
+    · exact hadj.symm
+    · exact h.adj _ _ h1
+  · intro u v huv
+    have h1 := h.one u v huv
+    unfold flip
+    by_cases a : u = w ∧ v = j
+    · obtain ⟨rfl, rfl⟩ := a
+      simp [hne, hne.symm]
+    · by_cases b : u = j ∧ v = w
+      · obtain ⟨rfl, rfl⟩ := b
+        simp [hne]
+      · have a' : ¬ (v = j ∧ u = w) := fun h => a ⟨h.2, h.1⟩
+        have b' : ¬ (v = w ∧ u = j) := fun h => b ⟨h.2, h.1⟩
+        simp only [a, b, a', b', false_or, not_false_eq_true, and_true]
+        exact h1
+
+lemma flip_j {O : W → W → Prop} {j w : W} (hne : j ≠ w) (hn : ¬ O w j) :
+    inDeg (flip O j w) j = inDeg O j + 1 := by
+  unfold inDeg
+  rw [← Finset.card_insert_of_notMem (s := univ.filter fun u => O u j) (a := w) (by simp [hn])]
+  congr 1; ext u; simp [flip, hne]
+
+lemma flip_w {O : W → W → Prop} {j w : W} (hne : j ≠ w) (hjw : O j w) :
+    inDeg (flip O j w) w + 1 = inDeg O w := by
+  unfold inDeg
+  rw [← Finset.card_erase_add_one (s := univ.filter fun u => O u w) (a := j) (by simp [hjw])]
+  congr 2; ext u; simp [flip, hne.symm]; tauto
+
+lemma flip_o {O : W → W → Prop} {j w v : W} (h1 : v ≠ j) (h2 : v ≠ w) :
+    inDeg (flip O j w) v = inDeg O v := by
+  unfold inDeg
+  congr 1; ext u; simp [flip, h1, h2]
+
+lemma exchange_aux {G : SimpleGraph W} {s : W} {O' : W → W → Prop} (hO' : IsOrientation G O')
+    (l' : W → ℕ) (hl' : ∀ v, v ≠ s → l' v + 1 ≤ inDeg O' v) (t : W → ℕ) :
+    ∀ (N : ℕ) (O : W → W → Prop) (j : W), IsOrientation G O →
+      (univ.filter fun e : W × W => O e.1 e.2 ∧ ¬ O' e.1 e.2).card = N → j ≠ s →
+      (∀ v, v ≠ s → v ≠ j → t v + 1 ≤ inDeg O v) → t j ≤ inDeg O j →
+      (∃ O2, IsOrientation G O2 ∧ ∀ v, v ≠ s → t v + 1 ≤ inDeg O2 v) ∨
+      ∃ k, k ≠ s ∧ l' k < t k ∧ ∃ O2, IsOrientation G O2 ∧
+        ∀ v, v ≠ s → (t v - if v = k then 1 else 0) + 1 ≤ inDeg O2 v := by
+  intro N
+  induction N with
+  | zero =>
+    intro O j hO hN hj h1 h2
+    by_cases h3 : t j + 1 ≤ inDeg O j
+    · refine .inl ⟨O, hO, fun v hv => ?_⟩
+      by_cases hvj : v = j
+      · rw [hvj]; exact h3
+      · exact h1 v hv hvj
+    by_cases h4 : l' j < t j
+    · refine .inr ⟨j, hj, h4, O, hO, fun v hv => ?_⟩
+      by_cases hvj : v = j
+      · subst hvj; simp; omega
+      · simpa [hvj] using h1 v hv hvj
+    exfalso
+    have h5 := hl' j hj
+    have h6 : inDeg O' j ≤ inDeg O j := by
+      refine Finset.card_le_card fun w hw => ?_
+      have hw := (mem_filter.1 hw).2
+      by_contra hc
+      have hc : ¬ O w j := fun h => hc (mem_filter.2 ⟨mem_univ _, h⟩)
+      have hadj := hO'.adj _ _ hw
+      have h7 : O j w := (hO.one _ _ hadj.symm).2 hc
+      have h8 : ¬ O' j w := fun h => ((hO'.one _ _ hadj).1 hw) h
+      have : (j, w) ∈ univ.filter fun e : W × W => O e.1 e.2 ∧ ¬ O' e.1 e.2 := by simp [h7, h8]
+      rw [Finset.card_eq_zero.1 hN] at this
+      simp at this
+    omega
+  | succ N ih =>
+    intro O j hO hN hj h1 h2
+    by_cases h3 : t j + 1 ≤ inDeg O j
+    · refine .inl ⟨O, hO, fun v hv => ?_⟩
+      by_cases hvj : v = j
+      · rw [hvj]; exact h3
+      · exact h1 v hv hvj
+    by_cases h4 : l' j < t j
+    · refine .inr ⟨j, hj, h4, O, hO, fun v hv => ?_⟩
+      by_cases hvj : v = j
+      · subst hvj; simp; omega
+      · simpa [hvj] using h1 v hv hvj
+    have h5 := hl' j hj
+    have : ∃ w, O' w j ∧ ¬ O w j := by
+      by_contra hc; push Not at hc
+      have h6 : inDeg O' j ≤ inDeg O j :=
+        Finset.card_le_card fun w hw => mem_filter.2 ⟨mem_univ _, hc w (mem_filter.1 hw).2⟩
+      omega
+    obtain ⟨w, hw, hc⟩ := this
+    have hadj := hO'.adj _ _ hw
+    have hne : j ≠ w := hadj.ne.symm
+    have h7 : O j w := (hO.one _ _ hadj.symm).2 hc
+    have h8 : ¬ O' j w := fun h => ((hO'.one _ _ hadj).1 hw) h
+    have hO1 := flip_or hO h7
+    have e1 := flip_j hne hc
+    have e2 := flip_w hne h7
+    by_cases hws : w = s
+    · refine .inl ⟨_, hO1, fun v hv => ?_⟩
+      by_cases hvj : v = j
+      · subst hvj; omega
+      · rw [flip_o hvj (fun h => hv (h.trans hws))]; exact h1 v hv hvj
+    · refine ih (flip O j w) w hO1 ?_ hws ?_ ?_
+      · have : (univ.filter fun e : W × W => flip O j w e.1 e.2 ∧ ¬ O' e.1 e.2)
+            = (univ.filter fun e : W × W => O e.1 e.2 ∧ ¬ O' e.1 e.2).erase (j, w) := by
+          ext ⟨u, v⟩
+          simp only [mem_filter, mem_univ, true_and, Finset.mem_erase, Prod.mk.injEq, ne_eq, flip]
+          constructor
+          · rintro ⟨⟨rfl, rfl⟩ | ⟨a, b⟩, c⟩
+            · exact absurd hw c
+            · exact ⟨b, a, c⟩
+          · rintro ⟨b, a, c⟩; exact ⟨.inr ⟨a, b⟩, c⟩
+        rw [this, Finset.card_erase_of_mem (by simp [h7, h8]), hN]; rfl
+      · intro v hv hvw
+        by_cases hvj : v = j
+        · subst hvj; omega
+        · rw [flip_o hvj hvw]; exact h1 v hv hvj
+      · have := h1 w hws hne.symm; omega
+
+/-- lacking vectors of stochastically recurrent configurations -/
+noncomputable def lackSet (G : SimpleGraph W) (s : W) : Finset ({v : W // v ≠ s} → ℕ) :=
+  ((univ : Finset (StableConfig G s)).filter (IsStochRec G s)).image
+    fun c v => G.degree v - (c v : ℕ) - 1
+
+lemma mem_lackSet {G : SimpleGraph W} {s : W} {l : {v : W // v ≠ s} → ℕ} :
+    l ∈ lackSet G s ↔ ∃ O, IsOrientation G O ∧ ∀ v : {v : W // v ≠ s}, l v + 1 ≤ inDeg O v := by
+  unfold lackSet
+  rw [Finset.mem_image]
+  constructor
+  · rintro ⟨c, hc, rfl⟩
+    obtain ⟨O, hO, h⟩ := (mem_filter.1 hc).2
+    refine ⟨O, hO, fun v => ?_⟩
+    have h1 := h v; have h2 := (c v).2
+    simp only; omega
+  · rintro ⟨O, hO, h⟩
+    have hb : ∀ v : {v : W // v ≠ s}, l v + 1 ≤ G.degree v := fun v => (h v).trans (inDeg_le hO v)
+    refine ⟨fun v => ⟨G.degree v - l v - 1, by have := hb v; omega⟩, mem_filter.2 ⟨mem_univ _, O, hO, ?_⟩, ?_⟩
+    · intro v; have := h v; have := hb v; simp only; omega
+    · ext v; have := hb v; simp only; omega
+
+lemma coeff_lackingPoly (G : SimpleGraph W) (s : W) (k : ℕ) :
+    (lackingPoly G s).coeff k = ((lackSet G s).filter fun l => ∑ v, l v = k).card := by
+  have hinj : Function.Injective (fun (c : StableConfig G s) (v : {v : W // v ≠ s}) =>
+      G.degree v - (c v : ℕ) - 1) := by
+    intro c c' h
+    ext v
+    have := congrFun h v; have := (c v).2; have := (c' v).2
+    simp only at *; omega
+  rw [lackSet, Finset.filter_image, Finset.card_image_of_injective _ hinj, lackingPoly,
+    Polynomial.finsetSum_coeff, Finset.card_filter]
+  refine Finset.sum_congr rfl fun c _ => ?_
+  rw [coeff_X_pow]
+  simp only [lackingNumber, eq_comm]
+
+lemma lack_down {G : SimpleGraph W} {s : W} : ∀ l ∈ lackSet G s, ∀ l', l' ≤ l → l' ∈ lackSet G s := by
+  intro l hl l' h
+  rw [mem_lackSet] at hl ⊢
+  obtain ⟨O, hO, h1⟩ := hl
+  exact ⟨O, hO, fun v => (Nat.add_le_add_right (h v) 1).trans (h1 v)⟩
+
+lemma lack_exchange {G : SimpleGraph W} {s : W} : ∀ l ∈ lackSet G s, ∀ l' ∈ lackSet G s,
+    ∀ j, l j < l' j → l + Pi.single j 1 ∈ lackSet G s ∨
+      ∃ k, l' k < l k ∧ ∃ n ∈ lackSet G s, n + Pi.single k 1 = l + Pi.single j 1 := by
+  intro l hl l' hl' j hj
+  obtain ⟨O, hO, h⟩ := mem_lackSet.1 hl
+  obtain ⟨O', hO', h'⟩ := mem_lackSet.1 hl'
+  let ex : ({v : W // v ≠ s} → ℕ) → W → ℕ := fun f v => if hv : v ≠ s then f ⟨v, hv⟩ else 0
+  have exv : ∀ f (v : {v : W // v ≠ s}), ex f v = f v := fun f v => by simp [ex, v.2]
+  have := exchange_aux hO' (ex l') (fun v hv => by rw [exv l' ⟨v, hv⟩]; exact h' ⟨v, hv⟩)
+    (ex (l + Pi.single j 1)) _ O j hO rfl j.2 ?_ ?_
+  · rcases this with ⟨O2, h2, h3⟩ | ⟨k, hks, hk, O2, h2, h3⟩
+    · refine .inl (mem_lackSet.2 ⟨O2, h2, fun v => ?_⟩)
+      have := h3 v v.2; rwa [exv] at this
+    · right
+      rw [exv l' ⟨k, hks⟩, exv _ ⟨k, hks⟩] at hk
+      have hkj : (⟨k, hks⟩ : {v : W // v ≠ s}) ≠ j := by
+        intro e; rw [e] at hk; simp at hk; omega
+      refine ⟨⟨k, hks⟩, by simpa [hkj] using hk, l + Pi.single j 1 - Pi.single ⟨k, hks⟩ 1,
+        mem_lackSet.2 ⟨O2, h2, fun v => ?_⟩, sub_add_single (by omega)⟩
+      have h4 := h3 v v.2
+      rw [exv] at h4
+      by_cases hv : v = ⟨k, hks⟩
+      · subst hv; simpa using h4
+      · have : (v : W) ≠ k := fun e => hv (Subtype.ext e)
+        simpa [hv, this] using h4
+  · intro v hv hvj
+    rw [exv _ ⟨v, hv⟩]
+    have : (⟨v, hv⟩ : {v : W // v ≠ s}) ≠ j := fun e => hvj (by rw [← e])
+    simpa [this] using h ⟨v, hv⟩
+  · rw [exv]; simpa using h j
+
+/-- Log-concavity of the lacking polynomial of every graph with at least one non-sink vertex. -/
+theorem lacking_logConcave (G : SimpleGraph W) (s : W) [Nonempty {v : W // v ≠ s}] :
+    LogConcaveSeq (lackingPoly G s).coeff := by
+  intro k
+  simp only [coeff_lackingPoly]
+  convert lc_of_exchange (lackSet G s) lack_down lack_exchange k
+
+lemma lacking_noGap (G : SimpleGraph W) (s : W) (k : ℕ) (h : (lackingPoly G s).coeff k = 0) :
+    (lackingPoly G s).coeff (k+1) = 0 := by
+  rw [coeff_lackingPoly, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem] at h ⊢
+  intro l hl
+  rw [mem_filter] at hl
+  have : ∃ i, 0 < l i := by
+    by_contra hc; push Not at hc
+    have : ∑ i, l i = 0 := Finset.sum_eq_zero fun i _ => Nat.le_zero.1 (hc i)
+    omega
+  obtain ⟨i, hi⟩ := this
+  refine h (l - Pi.single i 1) (mem_filter.2 ⟨lack_down l hl.1 _ (by intro v; simp), ?_⟩)
+  have h1 := hl.2
+  rw [← sub_add_single hi] at h1
+  simp only [Pi.add_apply (l - Pi.single i 1), Finset.sum_add_distrib] at h1
+  have h2 : ∑ v, (Pi.single i 1 : {v : W // v ≠ s} → ℕ) v = 1 := by simp [Pi.single_apply]
+  omega
+
+lemma unimodal_of {a : ℕ → ℕ} (h : LogConcaveSeq a) (h0 : ∀ k, a k = 0 → a (k+1) = 0)
+    (hz : ∃ k, a k = 0) : UnimodalSeq a := by
+  have hex : ∃ p, a (p+1) ≤ a p := by obtain ⟨k, hk⟩ := hz; exact ⟨k, by rw [h0 k hk]; omega⟩
+  refine ⟨Nat.find hex, ?_, ?_⟩
+  · intro i _ j hj hij
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hij
+    clear hij
+    induction t with
+    | zero => exact le_rfl
+    | succ t ih =>
+      have hj' : i + (t + 1) ≤ Nat.find hex := hj
+      have h1 := ih (show i + t ≤ Nat.find hex by omega)
+      have h2 := Nat.find_min hex (show i + t < Nat.find hex by omega)
+      exact h1.trans (not_le.1 h2).le
+  · have step : ∀ t, a (Nat.find hex + t + 1) ≤ a (Nat.find hex + t) := by
+      intro t
+      induction t with
+      | zero => exact Nat.find_spec hex
+      | succ t ih =>
+        set i := Nat.find hex + t
+        change a (i + 2) ≤ a (i + 1)
+        rcases Nat.eq_zero_or_pos (a (i+1)) with h1 | h1
+        · have h9 : a (i + 2) = 0 := h0 _ h1
+          omega
+        · have h2 := h i
+          have h3 : a i * a (i+2) ≤ a i * a (i+1) := by nlinarith
+          exact le_of_mul_le_mul_left h3 (by omega)
+    intro i hi j _ hij
+    have hi' : Nat.find hex ≤ i := hi
+    obtain ⟨u, rfl⟩ := Nat.exists_eq_add_of_le hi'
+    obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le hij
+    clear hij
+    induction t with
+    | zero => exact le_rfl
+    | succ t ih => exact (step (u + t)).trans (by simpa [add_assoc] using ih)
+
+theorem solution : Statement := by
+  intro m n hm hn s
+  have : Nonempty {v : Fin m ⊕ Fin n // v ≠ Sum.inl s} :=
+    ⟨⟨Sum.inr ⟨0, by omega⟩, by simp⟩⟩
+  have h := lacking_logConcave (completeBipartiteGraph (Fin m) (Fin n)) (Sum.inl s)
+  exact ⟨h, unimodal_of h (lacking_noGap _ _)
+    ⟨_, Polynomial.coeff_eq_zero_of_natDegree_lt (Nat.lt_succ_self _)⟩⟩
+
+end graph

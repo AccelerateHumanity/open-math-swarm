@@ -1,0 +1,242 @@
+
+/-- polynomial families depending polynomially on a parameter -/
+def CP (q : ℝ → ℝ[X]) : Prop := ∃ R : ℝ[X][X], ∀ e, q e = R.map (evalRingHom e)
+
+lemma CP.mul {p q : ℝ → ℝ[X]} (hp : CP p) (hq : CP q) : CP (fun e => p e * q e) := by
+  obtain ⟨R, hR⟩ := hp; obtain ⟨T, hT⟩ := hq
+  exact ⟨R * T, fun e => by simp [hR, hT, Polynomial.map_mul]⟩
+lemma CP.sum {α : Type*} (s : Finset α) (f : α → ℝ → ℝ[X]) (h : ∀ i, CP (f i)) :
+    CP (fun e => ∑ i ∈ s, f i e) := by
+  choose R hR using h
+  exact ⟨∑ i ∈ s, R i, fun e => by simp [hR, Polynomial.map_sum]⟩
+lemma CP.prod {α : Type*} (s : Finset α) (f : α → ℝ → ℝ[X]) (h : ∀ i, CP (f i)) :
+    CP (fun e => ∏ i ∈ s, f i e) := by
+  choose R hR using h
+  exact ⟨∏ i ∈ s, R i, fun e => by simp [hR, Polynomial.map_prod]⟩
+lemma CP.Xpow (n : ℕ) : CP (fun _ => (X : ℝ[X])^n) := ⟨X^n, fun e => by simp⟩
+lemma CP.coe (a : ℕ) (c : ℝ) : CP (fun e => C (e^a / c)) :=
+  ⟨C (X^a * C (1/c)), fun e => by simp [div_eq_mul_inv]⟩
+
+lemma CP.cont {q : ℝ → ℝ[X]} (hq : CP q) (r : ℕ) : Continuous (fun e => L r (q e)) := by
+  obtain ⟨R, hR⟩ := hq
+  simp only [hR]
+  clear hR
+  induction R using Polynomial.induction_on' with
+  | add p q hp hq => simp only [Polynomial.map_add, map_add]; exact hp.add hq
+  | monomial n a =>
+    simp only [Polynomial.map_monomial, L_mon]
+    split_ifs
+    · simp only [coe_evalRingHom]; exact (Polynomial.continuous a).div_const _
+    · exact continuous_const
+
+lemma V_cont (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) :
+    Continuous (fun e : ℝ => V (fun _ => e) r S B) := by
+  unfold V
+  refine continuous_finset_sum _ fun m _ => ?_
+  refine CP.cont ?_ r
+  unfold mono
+  refine (CP.Xpow _).mul (CP.prod _ _ fun i => ?_)
+  unfold fac
+  split_ifs
+  · unfold P; exact CP.sum _ _ fun l => (CP.coe _ _).mul (CP.Xpow _)
+  · exact CP.coe _ _
+
+lemma P_at_zero (a : ℕ) : P 0 a = X^a := by
+  cases a with
+  | zero => simp [P_zero]
+  | succ a =>
+    induction a with
+    | zero => simp [P_succ, P_zero]
+    | succ a ih => rw [P_succ, ih]; simp; ring
+
+lemma V_at_zero (r : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)) (d : ℕ)
+    (hB : ∀ m ∈ B, ∑ i, m i = d) (hr : r + 1 ≤ S.card + d) :
+    V (fun _ => (0:ℝ)) r S B =
+      ((B.filter fun m => ∀ i, i ∉ S → m i = 0).card : ℝ) * (1 / ((S.card + d - 1 - r).factorial : ℝ)) := by
+  rw [V, ← nsmul_eq_mul, ← Finset.sum_const, Finset.sum_filter]
+  refine Finset.sum_congr rfl fun m hm => ?_
+  split_ifs with h
+  · have : mono (fun _ => (0:ℝ)) S m = monomial (S.card + d) 1 := by
+      rw [mono, ← hB m hm, ← X_pow_eq_monomial, pow_add, ← Finset.prod_pow_eq_pow_sum]
+      congr 1
+      refine Finset.prod_congr rfl fun i _ => ?_
+      unfold fac
+      split_ifs with hi
+      · exact P_at_zero _
+      · rw [h i hi]; simp
+    rw [this, L_mon, if_pos hr]
+  · push Not at h
+    obtain ⟨i, hi, hmi⟩ := h
+    have : mono (fun _ => (0:ℝ)) S m = 0 := by
+      rw [mono, Finset.prod_eq_zero (mem_univ i), mul_zero]
+      unfold fac; rw [if_neg hi, zero_pow hmi]; simp
+    rw [this, map_zero]
+
+lemma count_ineq (o : ι) (B : Finset (ι → ℕ)) (d : ℕ) (hd : 2 ≤ d) (hB : ∀ m ∈ B, ∑ i, m i = d)
+    (hex : EX B) (hc : 2 ≤ Fintype.card ι) :
+    (B.filter fun m => m o = 2).card * (B.filter fun m => m o = 0).card
+      ≤ (B.filter fun m => m o = 1).card ^ 2 := by
+  set S : Finset ι := univ.erase o with hS
+  have hSc : 1 ≤ S.card := by
+    rw [hS, Finset.card_erase_of_mem (mem_univ _), Finset.card_univ]; omega
+  have hcd : ∀ {B : Finset (ι → ℕ)} {d : ℕ}, (∀ m ∈ B, ∑ i, m i = d) →
+      ∀ m ∈ con B o, ∑ i, m i = d - 1 := by
+    intro B d hB m hm
+    have := hB _ (mem_con.1 hm)
+    simp [Finset.sum_add_distrib, Pi.single_apply] at this
+    omega
+  have h1 : ∀ e : ℝ, 0 < e → V (fun _ => e) 0 S (con (con B o) o) * V (fun _ => e) 2 S B
+      ≤ (V (fun _ => e) 1 S (con B o))^2 := by
+    intro e he
+    have := hyp_main (x := fun _ => e) (fun _ => he) _ d S B rfl hB hex (Pi.single o 1) 0 0 1
+    have e1 : Q (fun _ => e) 0 S B (Pi.single o 1) 0 (Pi.single o 1) 0 = V (fun _ => e) 0 S (con (con B o) o) := by
+      simp [Q, D, Pi.single_apply]
+    have e2 : Q (fun _ => e) 0 S B 0 1 0 1 = V (fun _ => e) 2 S B := by
+      simp [Q, D]
+    have e3 : Q (fun _ => e) 0 S B (Pi.single o 1) 0 0 1 = V (fun _ => e) 1 S (con B o) := by
+      simp [Q, D, Pi.single_apply]
+    rw [e1, e2, e3] at this
+    exact this (V_nonneg (fun _ => he.le) _ _ _)
+  have h2 : V (fun _ => (0:ℝ)) 0 S (con (con B o) o) * V (fun _ => (0:ℝ)) 2 S B
+      ≤ (V (fun _ => (0:ℝ)) 1 S (con B o))^2 := by
+    have c1 := ((V_cont 0 S (con (con B o) o)).mul (V_cont 2 S B)).tendsto 0
+    have c2 := ((V_cont 1 S (con B o)).pow 2).tendsto 0
+    exact le_of_tendsto_of_tendsto (c1.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0)))
+      (c2.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0)))
+      (eventually_nhdsWithin_of_forall fun e he => h1 e he)
+  rw [V_at_zero 0 S _ (d-1-1) (hcd (hcd hB)) (by omega), V_at_zero 2 S B d hB (by omega),
+    V_at_zero 1 S _ (d-1) (hcd hB) (by omega)] at h2
+  rw [show S.card + (d-1-1) - 1 - 0 = S.card + d - 3 by omega,
+    show S.card + d - 1 - 2 = S.card + d - 3 by omega,
+    show S.card + (d-1) - 1 - 1 = S.card + d - 3 by omega] at h2
+  have hSm : ∀ m : ι → ℕ, (∀ i, i ∉ S → m i = 0) ↔ m o = 0 := by
+    intro m; simp [hS]
+  simp only [hSm] at h2
+  have card_con : ∀ (B : Finset (ι → ℕ)) (k : ℕ), ((con B o).filter fun m => m o = k).card
+      = (B.filter fun m => m o = k + 1).card := by
+    intro B k
+    refine Finset.card_bij' (fun m _ => m + Pi.single o 1) (fun m _ => m - Pi.single o 1) ?_ ?_ ?_ ?_
+    · intro m hm
+      rw [mem_filter, mem_con] at hm
+      rw [mem_filter]; exact ⟨hm.1, by simp [hm.2]⟩
+    · intro m hm
+      rw [mem_filter] at hm
+      rw [mem_filter, mem_con, sub_add_single (by omega)]
+      exact ⟨hm.1, by simp [hm.2]⟩
+    · intro m _; simp
+    · intro m hm; rw [mem_filter] at hm; exact sub_add_single (by omega)
+  rw [card_con, card_con, card_con] at h2
+  have hf : (0:ℝ) < 1 / ((S.card + d - 3).factorial : ℝ) := by positivity
+  set F := 1 / ((S.card + d - 3).factorial : ℝ)
+  have h3 : (((B.filter fun m => m o = 2).card : ℝ) * (B.filter fun m => m o = 0).card) * F^2
+      ≤ ((B.filter fun m => m o = 1).card : ℝ) ^ 2 * F^2 := by
+    simp only [zero_add] at h2
+    norm_num at h2
+    linarith
+  have h4 := le_of_mul_le_mul_right h3 (by positivity)
+  exact_mod_cast h4
+
+section independent
+variable {κ : Type*} [Fintype κ] [DecidableEq κ]
+
+/-- homogenization -/
+def emb (d : ℕ) (l : κ → ℕ) : Option κ → ℕ
+  | none => d - ∑ i, l i
+  | some i => l i
+
+lemma sum_single_add (n l : κ → ℕ) (k j : κ) (h : n + Pi.single k 1 = l + Pi.single j 1) :
+    ∑ i, n i = ∑ i, l i := by
+  have := congrArg (fun f : κ → ℕ => ∑ i, f i) h
+  simpa [Finset.sum_add_distrib, Pi.single_apply] using this
+
+/-- Log-concavity of the number of vectors of given size in (the independent vectors of) a discrete
+polymatroid, given by down-closedness and an exchange property. -/
+theorem lc_of_exchange [Nonempty κ] (I : Finset (κ → ℕ))
+    (hdown : ∀ l ∈ I, ∀ l', l' ≤ l → l' ∈ I)
+    (hex : ∀ l ∈ I, ∀ l' ∈ I, ∀ j, l j < l' j → l + Pi.single j 1 ∈ I ∨
+      ∃ k, l' k < l k ∧ ∃ n ∈ I, n + Pi.single k 1 = l + Pi.single j 1) (k : ℕ) :
+    (I.filter fun l => ∑ i, l i = k).card * (I.filter fun l => ∑ i, l i = k+2).card
+      ≤ (I.filter fun l => ∑ i, l i = k+1).card ^ 2 := by
+  classical
+  set d := k + 2 with hd
+  set B : Finset (Option κ → ℕ) := (I.filter fun l => ∑ i, l i ≤ d).image (emb d) with hBdef
+  have memB : ∀ l ∈ I, ∑ i, l i ≤ d → emb d l ∈ B := fun l hl h =>
+    Finset.mem_image_of_mem _ (mem_filter.2 ⟨hl, h⟩)
+  have hinj : Function.Injective (emb d : (κ → ℕ) → _) := fun l l' h => by
+    ext i; exact congrFun h (some i)
+  have hB : ∀ m ∈ B, ∑ i, m i = d := by
+    intro m hm
+    obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hm
+    rw [mem_filter] at hl
+    rw [Fintype.sum_option]; simp only [emb]; omega
+  have hEX : EX B := by
+    intro m hm m' hm' j hj
+    obtain ⟨l, hl, rfl⟩ := Finset.mem_image.1 hm
+    obtain ⟨l', hl', rfl⟩ := Finset.mem_image.1 hm'
+    rw [mem_filter] at hl hl'
+    have bigger : ∑ i, l' i < ∑ i, l i → ∃ k, l' k < l k := by
+      intro h; by_contra hc; push Not at hc
+      exact absurd (Finset.sum_le_sum fun i _ => hc i) (not_le.2 h)
+    have fin2 : ∀ (k j : κ) (n : κ → ℕ), n ∈ I → n + Pi.single k 1 = l + Pi.single j 1 → 
+        ∃ n ∈ B, n + Pi.single (some k) 1 = emb d l + Pi.single (some j) 1 := by
+      intro k j n hn e
+      have hs := sum_single_add n l k j e
+      refine ⟨emb d n, memB n hn (by omega), ?_⟩
+      ext i
+      rcases i with _ | i
+      · simp [emb, hs]
+      · have := congrFun e i
+        simpa [emb, Pi.single_apply] using this
+    rcases j with _ | j
+    · simp only [emb] at hj
+      obtain ⟨k, hk⟩ := bigger (by omega)
+      refine ⟨some k, hk, emb d (l - Pi.single k 1), memB _ (hdown l hl.1 _ (by
+        intro i; simp)) ?_, ?_⟩
+      · refine le_trans (Finset.sum_le_sum fun i _ => ?_) hl.2
+        simp
+      · have hs : ∑ i, l i = ∑ i, (l - Pi.single k 1) i + 1 := by
+          conv_lhs => rw [← sub_add_single (m := l) (i := k) (by omega)]
+          simp [Finset.sum_add_distrib, Pi.single_apply]
+        ext i
+        rcases i with _ | i
+        · have := hl.2
+          simp only [Pi.add_apply, emb]
+          simp; simp at hs; omega
+        · have := congrFun (sub_add_single (m := l) (i := k) (by omega)) i
+          simpa [emb, Pi.single_apply] using this
+    · simp only [emb] at hj
+      rcases hex l hl.1 l' hl'.1 j hj with h | ⟨k, hk, n, hn, e⟩
+      · by_cases hlt : ∑ i, l i < ∑ i, l' i
+        · have hs : ∑ i, (l + Pi.single j 1) i = ∑ i, l i + 1 := by
+            simp [Finset.sum_add_distrib, Pi.single_apply]
+          refine ⟨none, by simp only [emb]; omega, emb d (l + Pi.single j 1), memB _ h (by omega), ?_⟩
+          ext i
+          rcases i with _ | i
+          · simp only [Pi.add_apply, emb]
+            simp only [Pi.add_apply] at hs
+            rw [hs]; simp; omega
+          · simp [emb, Pi.single_apply]
+        · have : ∃ k, l' k < l k := by
+            by_contra hc; push Not at hc
+            exact hlt (Finset.sum_lt_sum (fun i _ => hc i) ⟨j, mem_univ _, hj⟩)
+          obtain ⟨k, hk⟩ := this
+          refine ⟨some k, hk, fin2 k j (l + Pi.single j 1 - Pi.single k 1)
+            (hdown _ h _ (by intro i; simp)) ?_⟩
+          exact sub_add_single (by simp; omega)
+      · exact ⟨some k, hk, fin2 k j n hn e⟩
+  have main := count_ineq none B d (by omega) hB hEX (by
+    rw [Fintype.card_option]; have := Fintype.card_pos (α := κ); omega)
+  have hcard : ∀ t, t ≤ d → (B.filter fun m => m none = t).card
+      = (I.filter fun l => ∑ i, l i = d - t).card := by
+    intro t ht
+    rw [hBdef, Finset.filter_image, Finset.card_image_of_injective _ hinj, Finset.filter_filter]
+    congr 1
+    ext l
+    simp only [mem_filter, emb]
+    constructor
+    · rintro ⟨h1, h2, h3⟩; exact ⟨h1, by omega⟩
+    · rintro ⟨h1, h2⟩; exact ⟨h1, by omega, by omega⟩
+  rw [hcard 2 (by omega), hcard 0 (by omega), hcard 1 (by omega)] at main
+  exact main
+
+end independent

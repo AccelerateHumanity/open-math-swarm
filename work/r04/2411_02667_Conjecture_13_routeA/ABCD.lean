@@ -858,7 +858,7 @@ lemma M_rr (x : ι → ℝ) (S : Finset ι) (B : Finset (ι → ℕ)) (i j : ι)
     · rw [if_neg hj, if_neg (fun h => hj h.2), pc_inr' S j hj]
       simp only [g, if_pos hi]
       exact D_00 _ _ _ _
-  · rw [if_neg (fun h => hi h.1)]; simp only [g, if_neg hi]
+  · rw [if_neg (fun h : i ∈ S ∧ j ∈ S => hi h.1)]; simp only [g, if_neg hi]
 
 lemma M_sum (x : ι → ℝ) (S : Finset ι) (B : Finset (ι → ℕ)) (a : ι ⊕ ι) (c : ι ⊕ ι → ℝ) :
     ∑ b, M x S B a b * c b = g x S B a (pc S c) (qc S c) := by
@@ -917,7 +917,6 @@ lemma hyp_step {x : ι → ℝ} (hx : ∀ i, 0 < x i) {S : Finset ι} (hS : S.No
     intro i hi p q; simp only [g, if_neg hi]
   refine hyp_of_fun x S B (fun p q => Q x 0 S B x 1 p q) ?_ ?_
   · intro a b p q p' q'
-    simp only
     rw [Q_symm, Q_lin, Q_symm x 0 S B p q, Q_symm x 0 S B p' q']
   intro p q hpq
   have main := trickle (M x S B) (M_symm x S B) lam (fun a => g x S B a x 1) hl ?_ ?_ ?_ ?_ ?_
@@ -929,10 +928,10 @@ lemma hyp_step {x : ι → ℝ} (hx : ∀ i, 0 < x i) {S : Finset ι} (hS : S.No
     exact main
   · intro a; rw [M_sum, pc_cc, qc_cc S hS]
   · rintro (i | i)
-    · simp only; rw [hw1]; exact mul_nonneg (by linarith) (V_nonneg hx0 _ _ _)
+    · rw [hw1]; exact mul_nonneg (by linarith) (V_nonneg hx0 _ _ _)
     · by_cases hi : i ∈ S
-      · simp only; rw [hw2 i hi]; exact mul_nonneg (by linarith) (V_nonneg hx0 _ _ _)
-      · simp only; rw [hw3 i hi]
+      · rw [hw2 i hi]; exact mul_nonneg (by linarith) (V_nonneg hx0 _ _ _)
+      · rw [hw3 i hi]
   · rintro (i | i) (j | j) hij
     · rw [M_ll]; exact V_nonneg hx0 _ _ _
     · rw [M_lr]; split_ifs; exacts [V_nonneg hx0 _ _ _, le_rfl]
@@ -1203,7 +1202,7 @@ lemma hyp_base {x : ι → ℝ} (hx : ∀ i, 0 < x i) (s : ι)
       simp only [hK] at h1 h2 ⊢
       split_ifs at h1 h2 with a1 a2
       · rw [if_pos ⟨a1.1, a2.2⟩, htr i j k a1.2 (by linarith) (by linarith)]; ring
-      all_goals norm_num at h1 h2
+      all_goals first | (norm_num at h1; done) | (norm_num at h2; done)
 
 theorem hyp_main {x : ι → ℝ} (hx : ∀ i, 0 < x i) : ∀ (n d : ℕ) (S : Finset ι) (B : Finset (ι → ℕ)),
     d + S.card = n → (∀ m ∈ B, ∑ i, m i = d) → EX B → Hyp x S B := by

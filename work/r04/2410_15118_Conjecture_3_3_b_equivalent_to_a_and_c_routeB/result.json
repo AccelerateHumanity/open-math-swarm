@@ -1,0 +1,14 @@
+{
+ "statement": "arXiv:2410.15118v2, Conjecture 3.3(b) (equivalent to (a),(c)): for 1<p<2, r=2p/(2-p), every real or complex matrix B satisfies ||B: l_2->l_p|| >= ||B||_{S_r}, the operator norm being taken over the respective scalar field. Equivalently, for A psd, ||A: l_{p'}->l_p|| >= ||A||_{S_s}, s=p/(2-p).",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": false,
+ "summary": "Not fully settled. Proved: (1) the conjecture over COMPLEX scalars for all 1<p<2 and all matrices (routes A and C have it too, by a different proof); (2) over REAL scalars for ALL matrices when 1<p<=pi/(pi-1)=1.4669 (new against routes A and C, which stop at 4/3 for general real matrices); (3) for real matrices and all 1<p<2 the bound with constant k_p=sqrt2*(mean|cos|^p)^{1/p}, >=0.953 for p>=pi/(pi-1) and ->1 as p->2. OPEN: real scalars, pi/(pi-1)<p<2, constant 1. Proof of (1): normalise Tr A^s=1, rho=A^s, z=rho^{1/2}theta with theta iid uniform on the circle. Entropy lemma: for a unit vector b, c=|b_1|^2, Y=|sum b_k theta_k|^2, E Y log Y<=-log c (Jensen with EY^2<=2 if c<=1/2; exact angular averages if c>1/2). With Jensen for the spectral measure this gives E sum|z_i|^2log|z_i|^2<=Tr rho log rho, hence a unit zeta with <zeta,log rho zeta>-sum|zeta_i|^2log|zeta_i|^2>=0; the three lines theorem for rho^{t/2}|zeta|^{1-t}xi turns this derivative at t=0 into max z*Az>=1 over ||z||_{p'}=1 at t=1/s. Proof of (2): Gaussian sign rounding. For p<=4/3, z_i=A_ii^{(s-1)/2}sign(g_i), g~N(0,A), plus Schatten-Holder. For 4/3<=p<=pi/(pi-1), alpha=p'/2-1, C=A^{1/alpha}, z_i=C_ii^{1/2}sign(g_i), g~N(0,C); the arcsine series gives E zz^T=(2/pi)C+(1-2/pi)C∘T with T psd, entrywise >=0, unit diagonal; Tr C^alpha(C∘T)>=sum_i B_ii^2 for B=C^{(1+alpha)/2}, and a rowwise Holder interpolation closes exactly when alpha>=pi/2-1, i.e. p'>=pi. Numerics support the open case but prove nothing: no ratio below 1 was found. Prior-art search incomplete: Zenodo, Palomar and Semantic Scholar unreachable. Lean: statement only.",
+ "lean_status": "draft",
+ "lean_path": "/home/user/open-math-swarm/work/r04/2410_15118_Conjecture_3_3_b_equivalent_to_a_and_c_routeB/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r04/2410_15118_Conjecture_3_3_b_equivalent_to_a_and_c_routeB/writeup.md",
+ "next_step": "Real scalars, pi/(pi-1)<p<2: prove, for real psd C and u=sign(g), g~N(0,C), that E||Cu||_p^p-(p/2)E u^T C^p u >= (1-p/2)Tr C^p. This implies the real conjecture for that p and was not violated beyond rounding in 1000 random tests of sizes 3 to 10; it needs control of moments of linear forms in signs of correlated Gaussians beyond the second. The complex theorem is elementary enough to formalize separately (the proof in routes A and C is the simplest for Lean).",
+ "references": [
+  "S. J. Szarek, P. Wolff, Radii of Euclidean sections of l_p-balls, arXiv:2410.15118v2, Conjecture 3.3"
+ ]
+}
