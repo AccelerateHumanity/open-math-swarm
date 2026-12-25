@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2612.02906",
+   "label": "Conjecture 9.1",
+   "title": "The Saxl conjecture",
+   "url": "https://arxiv.org/abs/2612.02906",
+   "statement": "Let m >= 3, N_m = m(m+1)/2, rho_m = (m, m-1, ..., 1), and let S^{rho_m} be the irreducible complex S_{N_m}-module indexed by rho_m. Since rho_m is self-conjugate, its restriction to the alternating group splits as U^+ + U^- with U^+, U^- irreducible. Then each of the three modules (U^+)^{⊗2}, U^+ ⊗ U^-, and (U^-)^{⊗2} contains every nontrivial irreducible A_{N_m}-module.",
+   "known": "Computed for 3 <= m <= 10. The three products together contain all irreducibles, by the Saxl conjecture g(rho_m, rho_m, lambda) > 0 (proved by OpenAI, exposition in this paper). The position of the trivial module is known (split character formula of Pak-Panova-Vallejo).",
+   "why": "Scout's own reduction, not checked independently; a computer check for m = 3, 4, 5 found g <= |chi(D)| only for (N) and (1^N): let D = (2m-1, 2m-5, ...) be the principal hook partition of rho_m and lambda not self-conjugate. The split character formula gives multiplicities (g(rho_m,rho_m,lambda) + eps*chi^lambda(D))/2 in (U^±)^2 and (g(rho_m,rho_m,lambda) - eps*chi^lambda(D))/2 in U^+ ⊗ U^-, eps = ±1. So the conjecture for these lambda is the strict inequality g(rho_m,rho_m,lambda) > |chi^lambda(D)| for lambda other than (N), (1^N); the weak inequality is automatic. Self-conjugate lambda need a similar separate treatment. First attack: strengthen the induction of the paper (its explicit lower bound B_m(lambda), a sum of products of Kostka and Littlewood-Richardson numbers) and compare it with the Murnaghan-Nakayama recursion that strips the outer hook 2m-1 from chi^lambda(D). Test m = 11 by computer on lambda with small g.",
+   "status_check": "Paper dated December 2026. prior.py: trackers and local arXiv copy returned nothing; GitHub issue and repository searches gave no answer (rate limit), Zenodo, Palomar and citation lookups blocked. Two web searches (alternating group version, tensor square of A_n) found no proof or counterexample. The OpenAI papers cited there ('A cyclic polytabloid proof of Saxl's conjecture', 'Universal tensor squares for symmetric groups') were not opened and should be checked first.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2202.03066",
+   "label": "Conjecture 10.2 (first half is Conjecture C); listed as still open in arXiv 2612.02906",
+   "title": "Splitting Kronecker squares, 2-decomposition numbers, Catalan combinatorics, and the Saxl conjecture",
+   "url": "https://arxiv.org/abs/2202.03066",
+   "statement": "Let rho_k = (k, k-1, ..., 1), n = k(k+1)/2, and let [lambda] denote the irreducible complex character of S_n indexed by lambda. The symmetric part S^2([rho_k]) of the square [rho_k]^2 contains all irreducible characters [lambda] of S_n as constituents, except for the character [1^n] when k ≡ 2 mod 4. The alternating part A^2([rho_k]) of the square [rho_k]^2 contains almost all irreducible characters [lambda] of S_n as constituents, with the only missing characters being [n], [n-1,1] and [n-2,2], and furthermore [1^n] when k is not ≡ 2 mod 4, and in addition [2^3] when k = 3.",
+   "known": "The paper bases it on computational data; the scout did not find the checked range of k in the text. The unsplit statement (Saxl conjecture) is now proved by OpenAI, with an exposition in arXiv 2612.02906. That exposition says of this conjecture: 'This question is still open'.",
+   "why": "The new proof of the Saxl conjecture builds an explicit cyclic submodule of S^{rho} ⊗ S^{rho} from one tensor of polytabloids and inducts on m. First attack: replace the generating tensor v⊗w by v⊗w + w⊗v and v⊗w - w⊗v and follow which steps of the induction keep the sign; treat the few missing characters as base cases. Independently compute symmetric and alternating multiplicities <psi^2 chi^rho, chi^lambda> for k as large as possible to look for a further exception like [2^3].",
+   "status_check": "arXiv 2612.02906 (December 2026) calls it open. A web search for a proof of the symmetric/alternating refinement found nothing. prior.py on 2612.02906 with 'Kronecker staircase symmetric exterior square': trackers and local arXiv copy empty, GitHub gave no answer (rate limit), Zenodo and Palomar blocked. The two OpenAI papers were not opened; they could contain this refinement.",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "1304.0738",
+   "label": "Conjecture 3.1 (chopped square) and Conjecture 3.2 (caret); recalled in arXiv 2612.02906",
+   "title": "Kronecker products, characters, partitions, and the tensor square conjectures",
+   "url": "https://arxiv.org/abs/1304.0738",
+   "statement": "For a partition mu of n let Phi(mu) be the set of partitions lambda of n with Kronecker coefficient g(lambda, mu, mu) > 0, and let P_n be the set of all partitions of n. Chopped square: eta_k = (k^{k-1}, k-1), a partition of n = k^2 - 1. Conjecture 3.1: for all k >= 2, Phi(eta_k) = P_n. Caret: gamma_k = (3k-1, 3k-3, ..., k+3, k+1, k, k-1, k-1, k-2, k-2, ..., 2, 2, 1, 1), a partition of n = 3k^2. Conjecture 3.2: for all k >= 2, Phi(gamma_k) = P_n.",
+   "known": "Conjecture 3.1 was checked for k <= 5 by A. Soffer. Partial constituents are known (hooks and two-row shapes in the source paper; more by X. Li 2021). The authors themselves say that numerical evidence on their main lemma suggests that either Conjecture 3.2 is false for large k or the lemma is too weak.",
+   "why": "Finite tests beyond the published range are cheap: k = 6 needs one character row of S_35 (14883 classes) and its square expanded in Schur functions, k = 7 needs S_48 (147273 classes). A single zero refutes the conjecture. For a proof, combine the semigroup property of Kronecker coefficients with the polytabloid induction that settled the staircase case.",
+   "status_check": "arXiv 2612.02906 mentions both as proposed candidates and does not say that they are settled. Web searches for 'chopped square' and 'caret' with proved found no resolution. prior.py run on the related papers 2612.02906 and 2309.00764 ('chopped square Kronecker'): trackers and local arXiv copy empty, GitHub gave no answer (rate limit). The OpenAI preprint 'Universal tensor squares for symmetric groups' was not opened: check which shapes it uses.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2612.06842",
+   "label": "Question of Kleer, Patel and Stroh on the smallest switch size, reduced to 3 or 4 after Theorem 1.2",
+   "title": "Backbite reconfiguration of Hamiltonian paths under Ore's condition",
+   "url": "https://arxiv.org/abs/2612.06842",
+   "statement": "Let G be a graph on n vertices and H, H' Hamiltonian cycles of G (as edge sets). H' is obtained from H by a switch of size k if exactly k edges of H' are not edges of H. Question (Kleer, Patel, Stroh, in the form left open by this paper): for a constant c >= 0, is it true that in every graph G on n vertices with minimum degree at least n/2 + c, any two Hamiltonian cycles are joined by a sequence of Hamiltonian cycles of G in which consecutive ones differ by switches of size at most 3? The full question asks for strong irreducibility, that is, also for a bound on the number of switches in terms of |E(H') \\ E(H)|.",
+   "known": "Switches of size at most 10 suffice for minimum degree at least n/2 + 7 (Kleer, Patel, Stroh). Switches of size at most 4 suffice for every graph with Ore's condition, with at most 174m switches (this paper). Switches of size at most 2 do not suffice, even at minimum degree 2n/3 - 1. So the smallest size is 3 or 4 for every c >= 0.",
+   "why": "One local step is missing: replace a 4-switch by several 3-switches, or find a graph with an isolated class. The scout tested random edge-sparse graphs with minimum degree ceil(n/2) (n = 5 to 10, between 14735 and 100000 graphs for each n, not exhaustive): the graph of switches of size at most 3 was always connected, which speaks for 3. First attack: exhaustive check of edge-minimal graphs for n <= 11 with nauty, SAT search for a rigid Hamiltonian cycle at n = 12 to 16, then a proof that every 4-switch arising from two backbites factors through 3-switches using the many chords given by the degree condition.",
+   "status_check": "Paper dated December 2026 states 'the answer is 3 or 4'. A web search for the 3-switch question found only the original paper and arXiv 2604.17911, which treats perfect matchings according to the search extract. prior.py: trackers, repositories naming the paper and local arXiv copy empty; GitHub issue search gave no answer (rate limit). The cited manuscripts of Estereg and Cam were not opened.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2309.00764",
+   "label": "Conjecture 1.5",
+   "title": "On the Kronecker product of Schur functions of square shapes",
+   "url": "https://arxiv.org/abs/2309.00764",
+   "statement": "For m >= 7 let Q_m = (m^m) be the square partition of m^2, and let S = {(m^2-3, 2, 1), (m^2-4, 3, 1)} ∪ {(m^2-j, 1^j) : j in {1, 2, 4, 6}}. Then for every partition mu of m^2 the Kronecker coefficient g(Q_m, Q_m, mu) is 0 if and only if mu in S or mu' in S, where mu' is the conjugate partition. (Statement of arXiv version 1.)",
+   "known": "The coefficients vanish on S (proved in the paper). Positivity is proved for mu with at most three rows outside S, and for near-hooks (m^2-k-i, i, 1^k) with i >= 8 and m >= 20. By an extract, the journal version (Algebraic Combinatorics 7 (2024)) proves near-hooks for all i >= 2 with listed exceptions.",
+   "why": "Two concrete steps: a complete computer check for m = 7 (173525 partitions of 49; the character row of 7^7 comes from Murnaghan-Nakayama), which may already give a further zero; then an induction from m to m+1 with the semigroup property, cutting mu into a square part and rectangles, where the known positivity for rectangles does the work. The exceptions are explicit and few.",
+   "status_check": "arXiv 2612.02906 still cites it as a conjecture in December 2026. A web search with the title and 'solved' found no resolution; one extract suggests that the journal version restricts the conjecture or a theorem to Durfee size at most 3, so the published text must be read first (not opened). prior.py: trackers, GitHub issues and repositories that name 2309.00764, and local arXiv copy: nothing; the word searches on GitHub gave no answer (rate limit).",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2612.06685",
+   "label": "Conjecture 4 (Han, Li, Lu, Luo), open cases k = 4 and k = 5",
+   "title": "Every flow-admissible signed graph has a nowhere-zero 8-flow",
+   "url": "https://arxiv.org/abs/2612.06685",
+   "statement": "A signed graph is a graph whose edges carry a sign. Each edge consists of two half-edges; an orientation directs every half-edge so that a positive edge is directed consistently and a negative edge has both half-edges directed towards, or both away from, its ends. For an abelian group A, an A-flow assigns to every edge an element of A such that at every vertex the sum over incoming half-edges equals the sum over outgoing ones; it is nowhere-zero if no value is 0. A nowhere-zero integer k-flow is a Z-flow with 1 <= |phi(e)| <= k-1 for all edges e. A signed graph is flow-admissible if it has a nowhere-zero integer flow. Conjecture: let k >= 2 be an integer; every flow-admissible signed graph that admits a nowhere-zero Z_k-flow also admits a nowhere-zero integer (k+2)-flow. Open cases: k = 4 (Z_4-flow gives integer 6-flow) and k = 5 for graphs with bridges (Z_5-flow gives integer 7-flow).",
+   "known": "Proved for k = 2, for k = 3, for k = 5 when the graph is bridgeless, and for all k >= 6 (the case k = 6 is new in this paper).",
+   "why": "Only two cases are left, and the case k = 5 lacks only bridges. The new paper gives a method for small edge cuts (cut pieces, Tutte's factor theorem, prescribed values on cut edges) that the older proof did not have. First attack: apply it to the bridge tree of a graph with a nowhere-zero Z_5-flow, with an integer 7-flow on each bridgeless piece and prescribed even values on the bridges; find by computer which boundary values each small piece allows. A counterexample for k = 4 would also refute Bouchet's 6-flow conjecture, so only a proof is realistic there.",
+   "status_check": "The paper (December 2026) lists exactly these cases as remaining. Two web searches (Z_4-flow to 6-flow, Z_5-flow to 7-flow) found no later result. prior.py: one tracker reports Lean code for this paper, not for the conjecture; the GitHub search 'signed graph nowhere-zero integer flow modular' returned nothing, others gave no answer (rate limit).",
+   "tractability": 2.5,
+   "interest": 7,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2612.04870",
+   "label": "Problem 3.5",
+   "title": "A sharp lower bound for line graphs and counterexamples to two claw-free Randić conjectures",
+   "url": "https://arxiv.org/abs/2612.04870",
+   "statement": "For a graph G let R(G) be the sum of (d(u)d(v))^{-1/2} over the edges uv of G. (a) Determine inf R(G)/|V(G)| over all connected claw-free graphs G; it is at most sqrt(3) - 3/2. (b) Let L(F) be the line graph of F. Does R(L(F)) > |E(F)|/4 hold for every connected simple graph F with at least two edges?",
+   "known": "Zhang and Wu conjectured R(G) > |V(G)|/4 for connected claw-free G; the paper refutes it with line graphs of multigraphs, ratio tending to 13/56 and, with other parameters, to sqrt(3) - 3/2 = 0.2320.... The bound R(G) > n/4 holds when the maximum degree is at most 4, and R(L(T)) > |V(L(T))|/4 for trees T.",
+   "why": "The scout found a construction that answers (b) with no (evaluated in floating point only, not checked independently): take K_{D,N} with N much larger than D, and at each of the N vertices x on the large side attach m paths x-y-z of length two. For D = 1000, N = 1000000, m = 2730 the exact edge-class formula gives R(L(F))/|E(F)| = 0.24561 < 1/4, and the ratio tends to sqrt(3) - 3/2 when m is about 2.73 D and D, N/D grow. Remaining work: write the inequality rigorously (Lean can do it with rational bounds for the square roots), and settle (a) by a matching lower bound: sum over the at most two cliques that cover each neighbourhood and minimise by weights on the edge classes, or find a better nested construction by a linear or convex program over degree classes.",
+   "status_check": "Paper dated December 2026. A web search with the content found only this paper. prior.py: trackers and local arXiv copy empty; all GitHub searches gave no answer (rate limit), Zenodo and Palomar blocked. Repeat the GitHub search, because (b) falls quickly and others may have found it.",
+   "tractability": 8,
+   "interest": 5,
+   "lean_difficulty": 5
+  }
+ ],
+ "read": "All 40 abstracts of the batch. The statement extractor was run on all 40 papers and its output read; passages of about 15 of them were opened in the text, plus passages of four source papers (2202.03066, 1304.0738, 2309.00764, 2409.17540). No paper was read in full. Not available: GitHub search for most queries (rate limit), Zenodo, Palomar, Semantic Scholar; the OpenAI preprints on the Saxl conjecture were not opened."
+}
