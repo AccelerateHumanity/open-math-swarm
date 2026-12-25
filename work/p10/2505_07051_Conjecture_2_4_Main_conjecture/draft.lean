@@ -88,7 +88,7 @@ lemma sum_sum_sigma (K N : ℕ) (hN : N ≤ K) :
     rw [Nat.succ_div]
     split_ifs with h
     · have h2 : (N : ℝ) + 1 = k * (((N / k : ℕ) : ℝ) + 1) := by
-        have h3 : (N + 1) / k = N / k + 1 := by rw [Nat.succ_div, if_pos h]
+        have h3 : (N + 1) / k = N / k + 1 := by rw [Nat.succ_div, ite_eq_left h]
         have h4 := Nat.mul_div_cancel' h
         rw [h3] at h4
         exact_mod_cast h4.symm
@@ -329,7 +329,8 @@ lemma piece (m : ℕ) (hm : 1 ≤ m) :
     have ht0 : t ≠ 0 := (hpos.trans_le ht.1).ne'
     have := ((hasDerivAt_inv ht0).add ((Real.hasDerivAt_log ht0).const_mul (2 * (m : ℝ) + 1))).sub
       ((hasDerivAt_id t).const_mul ((m : ℝ) * (m + 1)))
-    simpa using this
+    rw [mul_one] at this
+    exact this
   · apply ContinuousOn.intervalIntegrable
     intro t ht
     rw [Set.uIcc_of_le hle] at ht
@@ -364,7 +365,7 @@ lemma int_G : ∫ t in (0 : ℝ)..1, G t = 2 - Real.log 2 - Real.log Real.pi := 
     push_cast at h2
     rw [partial_int]
     simp only [Function.comp]
-    linear_combination (-2) * h2
+    linear_combination 2 * h2
   have h2 : Tendsto (fun K : ℕ => ∫ t in (1 / ((K : ℝ) + 1))..1, G t) atTop
       (𝓝 (∫ t in (0 : ℝ)..1, G t)) := by
     have h0 : Tendsto (fun K : ℕ => ∫ t in (0 : ℝ)..(1 / ((K : ℝ) + 1)), G t) atTop (𝓝 0) := by
@@ -403,7 +404,8 @@ lemma riemann_eq (N : ℕ) (hN : 1 ≤ N) :
     rfl
   rw [← h, hr, Finset.sum_div]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← intervalIntegral.integral_congr_uIoc (hc i), intervalIntegral.integral_const, smul_eq_mul]
+  rw [← intervalIntegral.integral_congr_ae (Eventually.of_forall fun t ht => hc i ht),
+    intervalIntegral.integral_const, smul_eq_mul]
   push_cast
   field_simp
   ring

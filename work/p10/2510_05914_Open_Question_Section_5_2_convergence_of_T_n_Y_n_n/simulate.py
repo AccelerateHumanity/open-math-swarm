@@ -74,7 +74,7 @@ def big(a, b, g, ns, reps, seed):
 
 if __name__ == "__main__":
     rng = random.Random(1)
-    for p in [(.7, .6, .8), (.9, .2, .95), (.55, .5, .56), (.8, .8, 1.), (.95, .1, .95)]:
+    for p in [(.7, .6, .8), (.9, .2, .95), (.8, .7, .95), (.95, .4, 1.), (.55, .5, .56), (.8, .8, 1.), (.95, .1, .95)]:
         print(p, "violations of planarity / subadditivity:", small(*p, 150, rng))
         ex = exact(*p, 8); mc = big(*p, [8], 40000, 5)[8]
         err = max(abs(ex[k] - (mc == k).mean()) for k in range(10))

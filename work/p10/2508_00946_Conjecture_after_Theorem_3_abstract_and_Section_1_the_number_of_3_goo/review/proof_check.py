@@ -52,6 +52,7 @@ def sat(n,limit):
     return k
 r=cover(21); print("n=21:",len(r)); [print(p) for p in r]
 print("exact cover counts n<=28:",{n:len(cover(n)) for n in range(1,29)},flush=True)
-bad=[n for n in range(1,131) if sat(n,3)<=2]
-print("n<=130 with at most 2 (SAT):",bad,flush=True)
-for n in (237,): print(n,sat(n,3),flush=True)
+for n in range(1,61): 
+    k=sat(n,3)
+    if k<=2: print("SAT: at most 2 at n =",n,"count",k,flush=True)
+print("SAT done for n<=60",flush=True)

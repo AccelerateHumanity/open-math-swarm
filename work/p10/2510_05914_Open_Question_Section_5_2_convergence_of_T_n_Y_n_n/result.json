@@ -1,0 +1,18 @@
+{
+ "statement": "Let 0 < alpha, beta <= gamma <= 1 with alpha+beta > 1, let X be the forest fire field of arXiv:2510.05914 (formulas (2), (4), (6)), Y_n = X^n_0+...+X^n_n and T_n = Y_n/n. Open Question (Section 5.2): does T_n converge, at least in distribution? Statement proved: yes, there is a real random variable T with T_n -> T in distribution.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "Yes. For max(alpha,beta) <= gamma <= min(1,alpha+beta), which contains all parameters of the question, T_n -> c*1{Y_n>0 for all n} in L^2, hence in probability and in distribution, with c = rho*max(a-b,0). Proof: (0) since alpha+beta >= gamma the model is additive and is built from independent marks (left arrow, right arrow) with weights alpha+beta-gamma, gamma-beta, gamma-alpha, 1-gamma. (1) Planarity, by induction on the level: while alive, the burnt set is the full-line process between L_n and R_n, the edges of the processes started from the two half-lines. (2) R_{m+n} <= R_m + D with D independent of R_m and distributed as R_n; so e_n = E R_n and sqrt(E R_n^2) are subadditive, and doubling n gives lim E R_n^2/n^2 <= (lim e_n/n)^2, so R_n/n -> a in L^2; by reflection L_n/n -> b. (3) P(x burnt at level n from the full line) decreases to rho, and P(x,y both burnt) <= rho_M^2 for |x-y| >= M, so the full-line count over [bn,an], divided by n, tends to rho*max(a-b,0) in L^2. (4) On survival |Y_n - count| <= |R_n-an|+|L_n-bn|+4. The Lean file proves convergence in distribution as Statement, plus convergence in probability to this limit (theorem strong) and existence of the model. Not claimed: almost sure convergence for gamma<1 (for gamma=1 it follows from the random walk, c = alpha+beta-1), a formula for c, or when c>0; simulations suggest c=0 for some parameters with alpha+beta>1. The strategy is classical (Durrett's method for contact process and oriented percolation), so this is an application of known techniques to the paper's model. Prior-art search incomplete: Zenodo, the Palomar registry and Semantic Scholar are blocked here, and Durrett's papers were not opened.",
+ "references": [
+  "arXiv:2510.05914v3",
+  "arXiv:1411.4543v5 (Tzioufas, CLT for oriented percolation; its introduction surveys the earlier laws of large numbers)",
+  "R. Durrett, Oriented percolation in two dimensions, Ann. Probab. 12 (1984) 999-1040 (not opened)"
+ ],
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2510_05914_Open_Question_Section_9298f562",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2510_05914_Open_Question_Section_5_2_convergence_of_T_n_Y_n_n/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2510_05914_Open_Question_Section_5_2_convergence_of_T_n_Y_n_n/writeup.md",
+ "next_step": "Independent review of the Lean Statement against the paper; optionally almost sure convergence for gamma<1 via exponential estimates (block construction)."
+}

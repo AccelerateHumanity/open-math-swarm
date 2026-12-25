@@ -1,0 +1,17 @@
+{
+ "statement": "For every countably infinite set L, the set of configurations of the odd edgeless cube Q_L accessible from the solved configuration equals the set S of standard configurations (i.e. the inclusion L[f_solved] subset S in arXiv:2502.01650, Section 6, question (2), is not proper: there are no inaccessible standard configurations).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Answer to question (2): NO, the inclusion is not proper; every standard configuration is accessible (the scout's guess was the opposite). Idea: the paper's algorithm needs face twists in infinitely many stages; instead use phases with slice twists only. In stage a use commutator words between the a-slices and the b-slices, b>a in parallel: every other cluster sees letters of one kind only, which cancel freely, and slice b is used only in stages <= b, so each phase is convergent with each slice used finitely often. Slices alone move C(a,b) and C(b,a) in parallel (they commute with negating the infinite coordinate), so finitely many slice phases are conjugated by face twists; explicit commutators give single 3-cycles in each of C(a,b), C(b,a), hence all colourings with four cells of each colour. Center, cross and diagonal clusters are prepared first by a twist-finite sequence. Total length at most omega^2*N, N finite universal (bound not formalised). Both inclusions are proved in Lean, checker PASS.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2502_01650_Section_6_question_2_f635ef84",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p10/2502_01650_Section_6_question_2/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p10/2502_01650_Section_6_question_2/writeup.md",
+ "references": [
+  "arXiv:2502.01650",
+  "arXiv:1106.5736"
+ ],
+ "next_step": "Independent review of the Lean Statement against the paper. Prior-art gaps: GitHub issue search partly rate limited; Zenodo, Palomar, Semantic Scholar not reachable; McGill slides seen only as an extract."
+}

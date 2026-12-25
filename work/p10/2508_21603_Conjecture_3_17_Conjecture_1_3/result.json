@@ -1,0 +1,15 @@
+{
+ "statement": "arXiv:2508.21603v3, Conjecture 3.17 (= Conjecture 1.3): for k a field of characteristic 0 and M,s,c_L,c_M in k with M+(n^2-1)c_M/24 nonzero for every positive integer n, the BCCA-submodules V^ and W^ (even and odd parity parts) of the massive bms-module V~(M,s,c_L,c_M) are indecomposable.",
+ "verdict": "already_solved",
+ "confidence": 0.96,
+ "complete_argument": false,
+ "summary": "Already disproved in the public repository Open Math Agents (lefttosolve2/open-math-agents): proofs/arxiv-2508.21603.lean, theorem OMA.disproof, refuting statements/arxiv-2508.21603.lean. It was present at the pinned revision 2ab7933c (dossier dated 2026-12-16) and, with the same blobs, on the branch head d3969f08 of 2026-12-25. Over Q with M=1, s=c_L=c_M=0 the module V^ is an explicit direct sum of two nonzero BCCA-submodules: C, the span of O_{n1}...O_{nj} Ohat_1^{2b}|M,s>, and B, the intersection of V^ with the common kernel of the moment functionals. We read the whole statement file against the paper (algebra, massive module, V^, W^, hypothesis, indecomposability) and found it faithful; in the proof file we read the opening and closing parts and searched for sorry, axiom, admit and native_decide (none). We did not compile it or check the middle of the proof. An earlier version of that statement had formalised another result of the paper; the current one states Conjecture 3.17. Scope: the disproof refutes the conjecture as a statement about all admissible parameters, through V^ at one parameter choice; the parts we read do not treat W^ or other parameters. The contributor's name could not be determined (GitHub API refused or rate-limited). No proof of our own is claimed.",
+ "references": [
+  "https://arxiv.org/abs/2508.21603",
+  "https://github.com/lefttosolve2/open-math-agents/blob/2ab7933c56a7533e40ddb30a3667d4ec2b3d01ff/proofs/arxiv-2508.21603.lean",
+  "https://github.com/lefttosolve2/open-math-agents/blob/2ab7933c56a7533e40ddb30a3667d4ec2b3d01ff/statements/arxiv-2508.21603.lean",
+  "https://github.com/oneski/left-to-solve-dossiers/blob/main/dossiers/arxiv-2508.21603.md"
+ ],
+ "lean_status": "none",
+ "next_step": "None needed for the conjecture as stated. Possible extension: W^ and all admissible parameters. Also, cloud/prior.py missed this result; matching the arXiv number against file paths in open-math-agents would have found it."
+}

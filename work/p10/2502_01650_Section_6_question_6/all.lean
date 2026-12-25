@@ -2298,6 +2298,7 @@ theorem qt_neg {i : Fin 3} {Z : Coord L → Prop} {v : Cell L} (h : ¬ Z (v.1 i)
 
 theorem qt_pos {i : Fin 3} {Z : Coord L → Prop} {v : Cell L} (h : Z (v.1 i)) :
     qt i Z v = ⟨rotate i v.1, rotate_isInf i _ v.2⟩ := by
+  apply Subtype.ext
   simp [qt, h]
 
 theorem qt_same (i : Fin 3) (Z : Coord L → Prop) (v : Cell L) : (qt i Z v).1 i = v.1 i := by
@@ -2352,8 +2353,8 @@ theorem qt_comm (i : Fin 3) (Z Z' : Coord L → Prop) : Commute (qt i Z) (qt i Z
     · have e : ∀ u : Cell L, u.1 i = v.1 i → qt i Z u = qt i Z' u := fun u hu =>
         qt_congr (by rw [hu]; exact ⟨fun _ => h', fun _ => h⟩)
       rw [← e v rfl, e _ (qt_same _ _ _)]
-    · rw [qt_neg h', qt_neg (by rw [qt_same]; exact h')]
-  · rw [qt_neg h, qt_neg (by rw [qt_same]; exact h)]
+    · rw [qt_neg h', qt_neg (Z := Z') (v := qt i Z v) (by rw [qt_same]; exact h')]
+  · rw [qt_neg h, qt_neg (Z := Z) (v := qt i Z' v) (by rw [qt_same]; exact h)]
 
 theorem rotate_lay {i j : Fin 3} {v : Fin 3 → Coord L} {s : Bool} {l : L}
     (h : rotate i v j = .lay s l) : ∃ j' s', v j' = .lay s' l := by
@@ -2441,10 +2442,7 @@ theorem gacc_triple (B : Blk L) (m : ℕ) : gacc B.tw (3 * (m + 1)) =
       · exact ⟨2, rfl⟩
       · exact ⟨2, rfl⟩
   obtain ⟨r, hr⟩ := this
-  first
-  | rw [hr, pow_mul, q4, one_pow]
-  | (rw [show (spl k 2).val + 1 + ((spl k 1).val + 1 + ((spl k 0).val + 1)) + xp k = 4 * r by omega,
-      pow_mul, q4, one_pow])
+  rw [hr, pow_mul, q4, one_pow]
 
 theorem perm_fix (b : BasicTwist L) (v : Cell L) (h : v.1 b.axis ≠ b.layer) : b.perm⁻¹ v = v := by
   rw [Equiv.Perm.inv_eq_iff_eq, BasicTwist.perm, quarterTwist_eq, qt_pow_neg h]
@@ -2551,7 +2549,8 @@ theorem letterBlk_end (e : ℕ ≃ L) (n : ℕ) (H : ℕ → Prop) (l : WL) (v :
     simpa only [letterBlk, evl, sA, ← quarterTwist_eq, xp] using this
   | r =>
     have := null 0 (.inf true) (some 1)
-    simpa only [letterBlk, evl, sR, ← quarterTwist_eq, xp] using this
+    rw [show xp (some (1 : Fin 3)) = 2 from rfl] at this
+    simpa only [letterBlk, evl, sR, ← quarterTwist_eq] using this
   | c i s p =>
     obtain ⟨h1, h2⟩ := sweep_end e n 0 (.lay true (e n)) none i s
       (fun c => if H c then some p else none) v
@@ -2791,7 +2790,7 @@ theorem prod_emb (e : ℕ ≃ L) (n c : ℕ) (hc : n < c) (d : ℕ → Sec) (w :
     rw [List.nodup_cons] at hnd
     by_cases hh : h = d c
     · subst hh
-      rw [prod_fix, pure_emb e n c hc _ rfl]
+      rw [prod_fix, pure_emb e n c hc (fun c' => d c' = d c) rfl]
       intro g hg
       obtain ⟨h', h1, rfl⟩ := List.mem_map.1 hg
       exact fix h' (fun h2 => hnd.1 (h2 ▸ h1)) q
@@ -2833,7 +2832,8 @@ theorem build (e : ℕ ≃ L) (f₀ f₁ : Config L) (P₀ P₁ : ℕ → ℕ �
   let BB : ℕ → Blk L := fun i =>
     letterBlk e (i / Λ) (H (i / Λ) i) (PP[i % Λ]'(Nat.mod_lt _ hΛ)).1
   let σ : Ordinal.{0} → BasicTwist L := ofBlocks fun i => (BB i).tw
-  have hσ : ∀ i, btw σ i = (BB i).tw := fun i => funext fun t => ofBlocks_apply _ i t
+  have hσ : ∀ i, btw σ i = (BB i).tw := fun i => funext fun t => by
+    unfold btw; exact ofBlocks_apply (fun i => (BB i).tw) i t
   have start : blk σ f₀ 0 0 = f₀ := by unfold blk; simp [run_zero]
   -- one stage
   have stage : ∀ n, (∀ v, blk σ f₀ (n * Λ) 0 v ≠ none) → ∀ j, j ≤ Λ → ∀ v,
@@ -2851,7 +2851,9 @@ theorem build (e : ℕ ≃ L) (f₀ f₁ : Config L) (P₀ P₁ : ℕ → ℕ �
       have e1 : evP e n (d n) (PP.take (j + 1)) v = evP e n (d n) (PP.take j)
           (evl (sA e n) (sC e n (fun c => d n c = (PP[j]'hj').2)) (sR L) (PP[j]'hj').1 v) := by
         rw [List.take_succ_eq_append_getElem hj']
-        simp [evP]
+        unfold evP
+        rw [List.map_append, List.prod_append, Equiv.Perm.mul_apply]
+        simp
       have hB : BB (n * Λ + j) = letterBlk e n (fun c => d n c = (PP[j]'hj').2) (PP[j]'hj').1 := by
         simp only [BB, H, d1, d2]
       obtain ⟨T, hT⟩ := letterBlk_end e n (fun c => d n c = (PP[j]'hj').2) (PP[j]'hj').1 v
@@ -2895,8 +2897,10 @@ theorem build (e : ℕ ≃ L) (f₀ f₁ : Config L) (P₀ P₁ : ℕ → ℕ �
             h₁ a c hac]
           have := hw' (d a c) q
           simp only [d] at this
-          simp only [lt_irrefl, ite_false, Nat.lt_succ_self, ite_true, Option.some.injEq]
-          exact this
+          simp only [lt_irrefl, ite_false, Nat.lt_succ_self, ite_true]
+          first
+          | exact congrArg some this
+          | (rw [h₁ a c hac]; exact congrArg some this)
         · rw [prod_fix, ih.1 a c hac]
           · have : (a < n + 1) = (a < n) := propext (by omega)
             simp only [this]
@@ -2966,24 +2970,24 @@ theorem build (e : ℕ ≃ L) (f₀ f₁ : Config L) (P₀ P₁ : ℕ → ℕ �
     -- either the twist does not touch `u`, or it is a half-turn of the right face
     have key : (∃ (x : Fin 3) (s : Bool) (c : ℕ) (p : Fin 3), m ≤ c ∧
         (BB i).tw t = ⟨x, .lay s (e c), p⟩) ∨ (BB i).tw t = ⟨0, .inf true, 1⟩ := by
-      have sw : ∀ (x₀ : Fin 3) (X₀ : Coord L) (k₀ : Option (Fin 3)) (y : Fin 3) (s : Bool)
+      have sw : ∀ (x₀ : Fin 3) (X₀ : Coord L) (k₀ : Option (Fin 3)) (y : Fin 3) (z : Bool)
           (κ : ℕ → Option (Fin 3)),
           ((∃ s' c, m ≤ c ∧ X₀ = .lay s' (e c)) ∨ (x₀ = 0 ∧ X₀ = .inf true ∧ k₀ = some 1)) →
           (∃ (x : Fin 3) (s : Bool) (c : ℕ) (p : Fin 3), m ≤ c ∧
-            (sweep e (i / Λ) x₀ X₀ k₀ y s κ).tw t = ⟨x, .lay s (e c), p⟩) ∨
-            (sweep e (i / Λ) x₀ X₀ k₀ y s κ).tw t = ⟨0, .inf true, 1⟩ := by
-        intro x₀ X₀ k₀ y s κ h
+            (sweep e (i / Λ) x₀ X₀ k₀ y z κ).tw t = ⟨x, .lay s (e c), p⟩) ∨
+            (sweep e (i / Λ) x₀ X₀ k₀ y z κ).tw t = ⟨0, .inf true, 1⟩ := by
+        intro x₀ X₀ k₀ y z κ h
         by_cases ht : t / 3 = 0
         · rcases h with ⟨s', c, hc, rfl⟩ | ⟨rfl, rfl, rfl⟩
           · exact Or.inl ⟨x₀, s', c, _, hc, by simp only [Blk.tw, sweep, ht, ite_true]; rfl⟩
           · exact Or.inr (by simp [Blk.tw, sweep, ht, spl])
-        · exact Or.inl ⟨y, s, i / Λ + t / 3, _, by omega, by
+        · exact Or.inl ⟨y, z, i / Λ + t / 3, _, by omega, by
             simp only [Blk.tw, sweep, ht, ite_false]; rfl⟩
       simp only [BB]
       cases (PP[i % Λ]'(Nat.mod_lt _ hΛ)).1 with
-      | n x s p => exact sw _ _ _ _ _ _ (Or.inl ⟨s, _, hn, rfl⟩)
-      | c x s p => exact sw _ _ _ _ _ _ (Or.inl ⟨true, _, hn, rfl⟩)
-      | r => exact sw _ _ _ _ _ _ (Or.inr ⟨rfl, rfl, rfl⟩)
+      | n x s p => simp only [letterBlk]; exact sw _ _ _ _ _ _ (Or.inl ⟨s, _, hn, rfl⟩)
+      | c x s p => simp only [letterBlk]; exact sw _ _ _ _ _ _ (Or.inl ⟨true, _, hn, rfl⟩)
+      | r => simp only [letterBlk]; exact sw _ _ _ _ _ _ (Or.inr ⟨rfl, rfl, rfl⟩)
     rcases key with ⟨x, s, c, p, hc, h⟩ | h
     · have : ((BB i).tw t).perm.symm u = u := by
         rw [h]; exact perm_fix _ _ (hu c hc x s)
