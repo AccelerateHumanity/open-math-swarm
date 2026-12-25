@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: The Bruhat preclosure is not contained in the 2-closure in type E₈
+  description: For a set A of reflections of a Coxeter group, the 2-closure of A is the smallest set of reflections
+    containing A whose positive roots are closed under nonnegative combinations of two roots. The Bruhat preclosure
+    of A consists of the reflections that are products of elements of A along which the length increases at each
+    step. Conjecture 4.1 of M. Y. Lim's paper on inversion sets of joins in weak Bruhat order (arXiv:2609.25395)
+    says that the Bruhat preclosure is always contained in the 2-closure. We show that this fails already for the
+    finite Coxeter group of type E8. There is a set of 15 reflections whose roots are 2-closed, and a product of
+    all 15 in a suitable order, with increasing lengths, is the reflection in the highest root, which is not in
+    the set. The paper introduces the statement with the words "We initially conjectured". It uses Conjecture 4.1
+    to deduce another conjecture, that the Bruhat preclosure is a closure operator in types A, D and E; that conjecture
+    is not settled here.
+  authors:
+  - Harley Chu
+  responsible_maintainers:
+  - Harley Chu
+  license: Apache-2.0
+sources:
+- title: Counterexample in type E₈ to Conjecture 4.1 of arXiv:2609.25395
+  type: original-proof
+  relationship: other
+  note: First presented in this repository. We searched arXiv, GitHub, Zenodo, the Palomar registry and the web
+    in December 2026 and found no earlier solution; this does not show that none exists.
+- title: On inversion sets of joins in weak Bruhat order
+  authors:
+  - Ming Yean Lim
+  id: arXiv:2609.25395
+  type: paper
+  location: Conjecture 4.1
+  relationship: background
+  note: States the conjecture, introduced with the words "We initially conjectured".
+  author_endorsement: not-contacted
+- title: Bruhat Preclosure
+  authors:
+  - Aram Dermenjian
+  id: arXiv:2512.08711
+  type: paper
+  location: ''
+  relationship: background
+  note: Introduces the Bruhat preclosure; background only.
+  author_endorsement: not-contacted
+related_formalizations: []
+classification:
+  arxiv:
+  - math.CO
+  - math.GR
+  msc2020:
+  - 20F55
+  - 05E16
+  - 17B22
+status:
+  scope: 'One theorem: the Coxeter group of type E₈ is finite and the containment fails for it.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: BruhatPreclosure.fails_for_E8
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-6
+    - claude-opus-5-5
+    framework: Claude Code
+    tool_setup: AI agents with Lean 4, Mathlib and web search.
+    prompting_notes: Agents were given the published problem and asked to settle it, write a proof, formalize it,
+      and search for earlier solutions.
+  notes: The mathematics, the statement, the Lean proof and this text were produced by AI agents (Claude, Anthropic).
+    Harley Chu directed the project and is responsible for the repository.
+fidelity:
+  divergences: Roots are vectors of the geometric representation over the real numbers, as in the source. The formal
+    statement quantifies over homomorphisms that satisfy the defining formula of the geometric representation; there
+    is exactly one. The 2-closure is transported from roots to reflections by the usual bijection.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude (Anthropic) agents
+  notes: Separate AI agents compared the formal statement with the source and searched for earlier solutions. No
+    mathematician has reviewed the statement or the proof.
+alignment:
+  namespace: BruhatPreclosure
+  statements:
+  - source: Negation of Conjecture 4.1 of arXiv:2609.25395, for type E₈
+    lean: BruhatPreclosure.fails_for_E8
+    module: Solution
+    status: proved
+    note: The conjecture is about all Coxeter systems; the theorem refutes it for one finite Coxeter system.

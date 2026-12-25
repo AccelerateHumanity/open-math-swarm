@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Lassak's conjecture on the capability of centrally symmetric convex bodies in dimension 3 is false
+  description: 'For a convex body C and a centrally symmetric convex body M in Euclidean n-space, let d(C,M) be
+    the infimum of the ratios λ for which some affine image of C lies between M and the copy of M scaled by λ from
+    its center. The capability of M is the supremum of d(C,M) over all convex bodies C. Lassak conjectured in 1989
+    that the capability equals 3 for every centrally symmetric convex body in dimension 3; the conjecture is repeated
+    as Problem 15 of the survey arXiv:2611.21947. We show that it is false: some centrally symmetric convex body
+    in dimension 3 has capability greater than 3. The body is the convex hull of ±e1, ±e2, ±e3 and ±(2,2,2), and
+    the convex body compared with it is a tetrahedron. The proof reduces a ratio of at most 3 to a statement about
+    four points in the octahedron and finishes with a finite check of sign patterns. The exact capability of this
+    body is not determined.'
+  authors:
+  - Harley Chu
+  responsible_maintainers:
+  - Harley Chu
+  license: Apache-2.0
+sources:
+- title: Counterexample to Lassak's 1989 conjecture on capability in dimension 3
+  type: original-proof
+  relationship: other
+  note: First presented in this repository. We searched arXiv, GitHub, Zenodo, the Palomar registry and the web
+    in December 2026 and found no earlier solution; this does not show that none exists.
+- title: Banach-Mazur distance and related methods of comparing convex bodies
+  authors:
+  - Marek Lassak
+  - Stanislaw J. Szarek
+  id: arXiv:2611.21947
+  type: paper
+  location: Problem 15
+  relationship: background
+  note: Source used for the definitions and for the statement of the conjecture.
+  author_endorsement: not-contacted
+- title: Approximation of plane convex bodies by centrally symmetric bodies
+  authors:
+  - Marek Lassak
+  id: J. London Math. Soc. (2) 40 (1989), 369–377
+  type: paper
+  location: p. 375
+  relationship: background
+  note: Origin of the conjecture, cited through the 2026 survey. This paper itself was not read.
+  author_endorsement: not-contacted
+related_formalizations: []
+classification:
+  arxiv:
+  - math.MG
+  - math.FA
+  msc2020:
+  - 52A15
+  - 52A21
+  - 52A27
+status:
+  scope: 'One theorem: existence of a centrally symmetric convex body in dimension 3 with capability greater than
+    3.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: LassakCapability.exists_capability_gt_three
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-6
+    - claude-opus-5-5
+    framework: Claude Code
+    tool_setup: AI agents with Lean 4, Mathlib and web search.
+    prompting_notes: Agents were given the published problem and asked to settle it, write a proof, formalize it,
+      and search for earlier solutions.
+  notes: The mathematics, the statement, the Lean proof and this text were produced by AI agents (Claude, Anthropic).
+    Harley Chu directed the project and is responsible for the repository.
+fidelity:
+  divergences: The distance and the capability take values in the extended nonnegative reals, so the infimum of
+    an empty set is infinite. The center of M is any point z with 2z − x in M for all x in M; for a convex body
+    it is unique. The word "affine transformation" is read as an invertible affine map.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude (Anthropic) agents
+  notes: Separate AI agents compared the formal statement with the source and searched for earlier solutions. No
+    mathematician has reviewed the statement or the proof.
+alignment:
+  namespace: LassakCapability
+  statements:
+  - source: Negation of Problem 15 of arXiv:2611.21947
+    lean: LassakCapability.exists_capability_gt_three
+    module: Solution
+    status: proved
+    note: Stated as the existence of a body with capability greater than 3, which is stronger than the negation
+      of "equal to 3 for all bodies".

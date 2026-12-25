@@ -1,0 +1,43 @@
+name: Check
+on:
+  push:
+    branches: [palomar]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [caching-game, lassak-capability, restricted-projections, bruhat-preclosure-e8]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean
+        run: |
+          curl --retry 6 --retry-all-errors -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build
+        working-directory: ${{ matrix.dir }}
+        run: |
+          lake exe cache get
+          lake build Challenge Solution
+  palomar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {dir: caching-game, id: openmath0001}
+          - {dir: lassak-capability, id: openmath0002}
+          - {dir: restricted-projections, id: openmath0003}
+          - {dir: bruhat-preclosure-e8, id: openmath0004}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"${{ matrix.dir }}","comparator_config_path":"${{ matrix.dir }}/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

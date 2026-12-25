@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: The Multiple Caching Game is accurate when n ≥ d(k−1)+1
+  description: 'In the Multiple Caching Game a hider puts d treasures into n boxes, and a searcher repeatedly queries
+    at most k boxes. If a queried box holds a treasure, the hider reveals and removes one treasure from a queried
+    box of his choice; otherwise the searcher loses. She wins if she finds all d treasures. Jánosik, Miklós, Simon
+    and Zólomy conjectured (arXiv:2310.13777, Conjecture 1.5) that for integers with n ≥ d(k−1)+1 the value of the
+    game is k^d / C(n+d−1, d). We prove this: for all integers n ≥ 1 and d, k ≥ 0 with n ≥ d(k−1)+1, the maximin
+    and the minimax over mixed strategies both equal k^d / C(n+d−1, d). The upper bound is due to Pálvölgyi. The
+    cases d = 2 and d = 3, and the case of large n, were known. The searcher''s optimal strategy plays a uniformly
+    random forest that merges the boxes into d groups; a count of forests with prescribed degrees shows that it
+    wins against every placement with the same probability. The authors'' conjecture also includes a continuous
+    version of the game, which is not formalized.'
+  authors:
+  - Harley Chu
+  responsible_maintainers:
+  - Harley Chu
+  license: Apache-2.0
+sources:
+- title: Proof of Conjecture 1.5 of arXiv:2310.13777 for the discrete Multiple Caching Game
+  type: original-proof
+  relationship: other
+  note: First presented in this repository. We searched arXiv, GitHub, Zenodo, the Palomar registry and the web
+    in December 2026 and found no earlier solution; this does not show that none exists.
+- title: Discrete and Continuous Caching Games
+  authors:
+  - Áron Jánosik
+  - Csenge Miklós
+  - Dániel G. Simon
+  - Kristóf Zólomy
+  id: arXiv:2310.13777
+  type: paper
+  location: Conjecture 1.5
+  relationship: background
+  note: States the conjecture, proves it for d = 2 and d = 3, and relates the discrete to the continuous game. Published
+    as "Caching and Accumulation Games", Int. Game Theory Rev. 27(3), 2025.
+  author_endorsement: not-contacted
+- title: All or Nothing Caching Games with Bounded Queries
+  authors:
+  - Dömötör Pálvölgyi
+  id: arXiv:1702.00635
+  type: paper
+  location: ''
+  relationship: background
+  note: Source of the upper bound and of the case of large n.
+  author_endorsement: not-contacted
+- title: Limit theory of discrete mathematics problems
+  authors:
+  - Endre Csóka
+  id: arXiv:1505.06984
+  type: paper
+  location: ''
+  relationship: background
+  note: Origin of the game and of the formula for its value.
+  author_endorsement: not-contacted
+- title: Enumerative Combinatorics, Volume 2
+  authors:
+  - Richard P. Stanley
+  type: book
+  location: Theorem 5.3.4
+  relationship: background
+  note: Classical count of planted forests by degree sequence. The counting lemma of the proof is a form of it and
+    is proved from scratch in Lean.
+related_formalizations: []
+classification:
+  arxiv:
+  - math.CO
+  - math.OC
+  msc2020:
+  - 91A05
+  - 05A15
+  - 05C05
+status:
+  scope: 'One theorem: the value of the discrete game for integer n ≥ 1, d ≥ 0, k ≥ 0 with n ≥ d(k−1)+1.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: CachingGame.accurate_of_le
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-6
+    - claude-opus-5-5
+    framework: Claude Code
+    tool_setup: AI agents with Lean 4, Mathlib and web search.
+    prompting_notes: Agents were given the published problem and asked to settle it, write a proof, formalize it,
+      and search for earlier solutions.
+  notes: The mathematics, the statement, the Lean proof and this text were produced by AI agents (Claude, Anthropic).
+    Harley Chu directed the project and is responsible for the repository.
+fidelity:
+  divergences: Definition 1.3 of the paper calls (n,d,k) accurate if the values of the discrete game and of Alpern's
+    continuous game both equal the formula. Only the discrete value is formalized. For integer k the paper's Theorem
+    2.7 and Remark 2.6 give v_discrete ≤ v_continuous ≤ formula, so the continuous half follows from published results.
+    The degenerate cases d = 0 and k = 0 are included.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude (Anthropic) agents
+  notes: Separate AI agents compared the formal statement with the source and searched for earlier solutions. No
+    mathematician has reviewed the statement or the proof.
+alignment:
+  namespace: CachingGame
+  statements:
+  - source: arXiv:2310.13777, Conjecture 1.5, discrete game
+    lean: CachingGame.accurate_of_le
+    module: Solution
+    status: proved
+    note: The continuous game is not formalized.

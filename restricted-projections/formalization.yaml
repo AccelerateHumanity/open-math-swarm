@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: A restricted Besicovitch–Federer projection theorem for a circle of directions in R³
+  description: 'The Besicovitch–Federer theorem says that a purely 1-unrectifiable set of finite length projects
+    to a set of length zero on almost every line. We prove a restricted version in which the lines come from a one-parameter
+    family. Let γ(θ) = (cos 2πθ, sin 2πθ, 1)/√2, and let ρ_θ(x) = x · γ(θ) be the projection of R³ in direction
+    γ(θ). If E is a compact purely 1-unrectifiable subset of R³ with positive and finite one-dimensional Hausdorff
+    measure, then the projection ρ_θ(E) has length zero for almost every θ in [0,1). This answers Problem 5.6 of
+    Dąbrowski''s survey on Favard length and rectifiability (arXiv:2610.35502) in the affirmative. The proof uses
+    the Lorentz symmetry of the family of directions: near a good parameter it works in boosted coordinates, where
+    a covering argument bounds the measure in cones. Other curves of directions, and the version for projections
+    to planes (Problem 5.7), are not treated.'
+  authors:
+  - Harley Chu
+  responsible_maintainers:
+  - Harley Chu
+  license: Apache-2.0
+sources:
+- title: Affirmative answer to Problem 5.6 of arXiv:2610.35502
+  type: original-proof
+  relationship: other
+  note: First presented in this repository. We searched arXiv, GitHub, Zenodo, the Palomar registry and the web
+    in December 2026 and found no earlier solution; this does not show that none exists.
+- title: Survey on Favard length and rectifiability
+  authors:
+  - Damian Dąbrowski
+  id: arXiv:2610.35502
+  type: paper
+  location: Problem 5.6 and Definition 2.2
+  relationship: background
+  note: Poses the problem and gives the definition of pure unrectifiability used here.
+  author_endorsement: not-contacted
+- title: On restricted families of projections in R^3
+  authors:
+  - Katrin Fässler
+  - Tuomas Orponen
+  id: arXiv:1302.6550
+  type: paper
+  location: ''
+  relationship: background
+  note: Origin of the study of restricted families of projections; background only.
+  author_endorsement: not-contacted
+related_formalizations: []
+classification:
+  arxiv:
+  - math.CA
+  - math.MG
+  msc2020:
+  - 28A75
+  - 28A78
+status:
+  scope: One theorem, for the curve γ(θ) = (cos 2πθ, sin 2πθ, 1)/√2 and projections to lines.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: RestrictedProjections.ae_hausdorffMeasure_projection_eq_zero
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - claude-opus-5-6
+    - claude-opus-5-5
+    framework: Claude Code
+    tool_setup: AI agents with Lean 4, Mathlib and web search.
+    prompting_notes: Agents were given the published problem and asked to settle it, write a proof, formalize it,
+      and search for earlier solutions.
+  notes: The mathematics, the statement, the Lean proof and this text were produced by AI agents (Claude, Anthropic).
+    Harley Chu directed the project and is responsible for the repository.
+fidelity:
+  divergences: The survey defines pure 1-unrectifiability in the plane by rotated Lipschitz graphs; the formal definition
+    uses the same condition in R³. Requiring the condition for all rectifiable curves is formally a stronger hypothesis,
+    so the theorem covers that convention too. The hypothesis of positive measure is kept as in the source, although
+    the proof does not need it.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Claude (Anthropic) agents
+  notes: Separate AI agents compared the formal statement with the source and searched for earlier solutions. No
+    mathematician has reviewed the statement or the proof.
+alignment:
+  namespace: RestrictedProjections
+  statements:
+  - source: arXiv:2610.35502, Problem 5.6, answered yes
+    lean: RestrictedProjections.ae_hausdorffMeasure_projection_eq_zero
+    module: Solution
+    status: proved
+    note: ''
