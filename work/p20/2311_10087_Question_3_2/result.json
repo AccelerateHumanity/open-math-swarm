@@ -1,0 +1,17 @@
+{
+ "statement": "Beker, arXiv:2311.10087, Question 3.2: for every p in (0,1) there is c=c(p)>0 such that a p-random subset A={a_1<...<a_k} of [n] satisfies |S(A)| >= c n^2 with probability tending to 1, where S(A) is the set of consecutive sums a_u+...+a_v, 1<=u<=v<=k. (The brief is accurate.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Answer: yes. Use only intervals (u,v] with u in A1=A∩(n/8,n/4], v in A2=A∩(n/2,n]. Equal sums mean P(v')-P(v)=P(u')-P(u), so ordered coincidences number |F|+2X with X=sum_{v<v'} rho(P(v')-P(v)), rho(s)=#{u<u' in A1: P(u')-P(u)=s}; rho depends only on A1, independent of A2. By Cauchy-Schwarz it suffices that X<=6002n^2 whp. (i) Smoothing lemma: in a block of l consecutive integers use disjoint swap pairs {x,x+g}, g=1,G,G^2, G~sqrt(K), K<=c0*l; conditionally the block sum is const+B1+G*B2+G^2*B3 with independent Bin(K,1/2), so E g(sum)<=(343/w)*max window sum of g over length w=G^3~K^{3/2}, up to an exponentially small term. (ii) Scanning hits with this lemma, the expected number of future hits is O(1+n*Lambda^{-3/2}), Lambda=ceil(4s/n), so whp rho(s)<=C log n(1+n*Lambda^{-3/2}) for all s; pairs with v'-v<L=n^{0.9} then contribute O(n^{1.9}log n). (iii) Deterministically, windows of length w with n<=w<=t have rho-mass <=16w, since for each number d of elements the sums are spaced >=d and d lies in a range of ratio 4. So for long pairs the contribution y_m of right endpoint m has E[y_m|F_{m-L}]<=6000n, and 0<=y_m=O(n log n); the centred y_m are uncorrelated at distance >=L, so the variance of the sum is O(n^{3.9}log n)=o(n^4), giving whp with one fixed c, of order p^4*10^{-7}. Lemmas sanity-checked numerically. Lean draft compiles: statement, consecutive-sum lemma, Cauchy-Schwarz reduction and final deduction are proved; the probabilistic core is one sorry. Prior art: nothing found settling Question 3.2; Zenodo, Palomar and Semantic Scholar were not searchable, and GitHub hits on Problem 356 were only partly opened.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2311_10087_Question_3_2/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2311_10087_Question_3_2/writeup.md",
+ "next_step": "Formalize theorem `core` in draft.lean (writeup Sections 2-5): Lemma 1 (binomial cells), Lemma 2 (swap pairs + Chernoff), Lemma 3 (window bound), Lemma 4 (hit scanning), delayed-martingale variance. An independent human or agent check of the write-up is also advisable.",
+ "references": [
+  "A. Beker, On a problem of Erdős and Graham about consecutive sums in strictly increasing sequences, arXiv:2311.10087",
+  "J. Konieczny, On consecutive sums in permutations, J. Combinatorics 2021 (as cited by Beker; not opened)",
+  "google-deepmind/formal-conjectures PR 6174 (Erdős Problem 356; does not treat Question 3.2)"
+ ]
+}

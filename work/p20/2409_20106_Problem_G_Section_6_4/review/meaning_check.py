@@ -1,12 +1,11 @@
 # Independent check of the MEANING of the Lean definitions.
-# (1) Lean definition transcribed literally: all adjugate entries of 1-Burau(word) and their gcd in Z[t,1/t].
+# (1) Lean definition transcribed literally: all (p-1)-minors of 1-Burau(word), each normalised up to +-t^k.
 # (2) Alexander polynomial from a different source: the Wirtinger presentation read off the
 #     closed braid diagram (crossing/arc colouring matrix), one row and one column deleted.
 # Compares both up to +-t^k and tests the trapezoidal condition.
-from sympy import symbols, Matrix, Poly, eye, zeros, gcd_list, cancel, together, fraction, gcd
+from sympy import symbols, Matrix, Poly, eye, cancel, together, fraction
 from sympy.polys.matrices import DomainMatrix
 from sympy import ZZ, QQ
-import math
 t=symbols('t')
 def gen(p,i,pos):
     M=[[0]*p for _ in range(p)]
@@ -40,7 +39,7 @@ def lean(p,q):
     for r in range(p):
         for c in range(p):
             m=D.to_Matrix(); m.row_del(r); m.col_del(c)
-            out.add(tuple(norm(DomainMatrix.from_Matrix(m).charpoly()[-1].as_expr() if False else m.det(method='berkowitz').expand())))
+            out.add(tuple(norm(DomainMatrix([[ZZ[t].from_sympy(m[i,j]) for j in range(p-1)] for i in range(p-1)],(p-1,p-1),ZZ[t]).convert_to(QQ.frac_field(t)).det().as_expr())))
     return out
 def wirtinger(p,q):
     # arcs: current label per strand position; a crossing: over arc x keeps label, under arc y -> new z
@@ -69,7 +68,7 @@ def wirtinger(p,q):
     m=DomainMatrix([[ZZ[t].from_sympy((M[r][c]+0*t).expand() if hasattr(M[r][c],'expand') else __import__('sympy').Integer(M[r][c])) for c in range(N-1)] for r in range(N-1)],(N-1,N-1),ZZ[t])
     d=m.convert_to(QQ.frac_field(t)).det()
     return norm(d.as_expr() if hasattr(d,'as_expr') else d)
-for p,q in [(3,2),(3,4),(3,5),(4,3),(5,2),(5,3),(5,4),(6,5),(7,2),(7,3)]:
+for p,q in [(3,2),(3,4),(3,5),(4,3),(4,5),(5,2),(5,3),(5,4),(7,2),(7,3),(6,5)]:
     L=lean(p,q); W=wirtinger(p,q)
     one=len(L)==1; c=list(next(iter(L)))
     a=[x*(-1)**i for i,x in enumerate(c)]; n=(len(a)-1)//2

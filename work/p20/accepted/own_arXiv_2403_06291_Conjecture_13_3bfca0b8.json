@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2403_06291_Conjecture_13_3bfca0b8",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2403.06291, Conjecture 13"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2403_06291_Conjecture_13_3bfca0b8 (4.9s)\nwarning: Swarm/Cown_arXiv_2403_06291_Conjecture_13_3bfca0b8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2403_06291_Conjecture_13_3bfca0b8:irArts\nwarning: Swarm/Cown_arXiv_2403_06291_Conjecture_13_3bfca0b8.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (l s b : Nat),\\n  instLENat.le 1 l →\\n    instLENat.le (instHAdd.hAdd s 2) b →\\n      Iff (Eq (Swarm.tau s (instHAdd.hAdd s 2) b) l)\\n        (And\\n          (instLENat.le\\n            (instHMul.hMul ((instHAdd.hAdd (instHAdd.hAdd l s) 1).choose l)\\n              (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd l s) 1) (instHAdd.hAdd s 1)))\\n            b)\\n          (instLENat.le b\\n            (instHSub.hSub\\n              (instHMul.hMul ((instHAdd.hAdd (instHAdd.hAdd l s) 2).choose (instHAdd.hAdd l 1))\\n                (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd l s) 2) (instHAdd.hAdd s 1)))\\n              1)))\",\"Swarm.tau : Nat → Nat → Nat → Nat := fun s a b =>\\n  Nat.instInfSet.sInf\\n    {\\n      Mem := fun p =>\\n        Int.instLEInt.le\\n          (instHSub.hSub (Swarm.listChromaticNumber (Swarm.joinGraph p a b)).cast\\n            (Swarm.joinGraph p a b).chromaticNumber.toNat.cast)\\n          s.cast }\",\"Swarm.listChromaticNumber : {V : Type u_1} → SimpleGraph V → Nat := fun {V} G => Nat.instInfSet.sInf { Mem := fun m => Swarm.IsChoosable G m }\",\"Swarm.IsChoosable : {V : Type u_1} → SimpleGraph V → Nat → Prop := fun {V} G m =>\\n  ∀ (L : V → Finset Nat),\\n    (∀ (v : V), Eq (L v).card m) →\\n      Exists fun f => And (∀ (v : V), SetLike.instMembership.mem (L v) (f v)) (∀ (u v : V), G.Adj u v → Ne (f u) (f v))\",\"Swarm.joinGraph : (p a b : Nat) → SimpleGraph (Sum (Fin p) (Sum (Fin a) (Fin b))) := fun p a b =>\\n  Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (completeBipartiteGraph (Fin a) (Fin b))\",\"Swarm.join : {V : Type u_1} → {W : Type u_2} → SimpleGraph V → SimpleGraph W → SimpleGraph (Sum V W) := fun {V} {W} G H => SimpleGraph.instMax.max (G.sum H) (completeBipartiteGraph V W)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (l s b : Nat),\n  instLENat.le 1 l →\n    instLENat.le (instHAdd.hAdd s 2) b →\n      Iff (Eq (Swarm.tau s (instHAdd.hAdd s 2) b) l)\n        (And\n          (instLENat.le\n            (instHMul.hMul ((instHAdd.hAdd (instHAdd.hAdd l s) 1).choose l)\n              (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd l s) 1) (instHAdd.hAdd s 1)))\n            b)\n          (instLENat.le b\n            (instHSub.hSub\n              (instHMul.hMul ((instHAdd.hAdd (instHAdd.hAdd l s) 2).choose (instHAdd.hAdd l 1))\n                (instHPow.hPow (instHAdd.hAdd (instHAdd.hAdd l s) 2) (instHAdd.hAdd s 1)))\n              1)))",
+   "Swarm.tau : Nat → Nat → Nat → Nat := fun s a b =>\n  Nat.instInfSet.sInf\n    {\n      Mem := fun p =>\n        Int.instLEInt.le\n          (instHSub.hSub (Swarm.listChromaticNumber (Swarm.joinGraph p a b)).cast\n            (Swarm.joinGraph p a b).chromaticNumber.toNat.cast)\n          s.cast }",
+   "Swarm.listChromaticNumber : {V : Type u_1} → SimpleGraph V → Nat := fun {V} G => Nat.instInfSet.sInf { Mem := fun m => Swarm.IsChoosable G m }",
+   "Swarm.IsChoosable : {V : Type u_1} → SimpleGraph V → Nat → Prop := fun {V} G m =>\n  ∀ (L : V → Finset Nat),\n    (∀ (v : V), Eq (L v).card m) →\n      Exists fun f => And (∀ (v : V), SetLike.instMembership.mem (L v) (f v)) (∀ (u v : V), G.Adj u v → Ne (f u) (f v))",
+   "Swarm.joinGraph : (p a b : Nat) → SimpleGraph (Sum (Fin p) (Sum (Fin a) (Fin b))) := fun p a b =>\n  Swarm.join SimpleGraph.completeAtomicBooleanAlgebra.toBooleanAlgebra.top (completeBipartiteGraph (Fin a) (Fin b))",
+   "Swarm.join : {V : Type u_1} → {W : Type u_2} → SimpleGraph V → SimpleGraph W → SimpleGraph (Sum V W) := fun {V} {W} G H => SimpleGraph.instMax.max (G.sum H) (completeBipartiteGraph V W)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
