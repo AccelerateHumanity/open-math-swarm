@@ -1,0 +1,17 @@
+{
+ "statement": "Lin–Pierson, arXiv:2511.08665, Question 4.3.6: for each n = 8, 9, 10, 11 there exist an n-vertex simple graph G and a family of finite looped graphs {H_λ : λ ⊢ n} (of any size, as in the paper's Examples 4.3.2–4.3.5) such that the H-chromatic symmetric functions X_G^{H_λ} span Λ^n (over Q, in countably many variables).",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Answer: yes for n = 8, 9, 10, 11; formalised in Lean and accepted by the checker. The certificate differs from the brief's: G and H_λ were re-searched so that few homomorphisms need enumerating, with |V(H_λ)| = ℓ(λ). Proof: [m_λ]X_G^H = d_λ(G,H) times a positive stabiliser order depending only on λ and |V(H)|; d_λ = 0 when ℓ(λ) > |V(H)|, so the matrix is block triangular in ℓ; each block k reduces to inverting the integer matrix of surjective homomorphism counts of types of length k, done by an explicit integer A with A·D = δI, δ ≠ 0. Counts come from a backtracking program proved correct in Lean and evaluated by the kernel (no native_decide). The Statement uses the paper's labelling definition of X_G^H, extended to infinitely many variables, and Λ^n as the symmetric homogeneous degree-n power series; the theorem hcsf_truncate confirms that restricting to |V(H)| variables recovers the labelling polynomial. Caveat: the question's wording 'n-vertex graphs G and {H_λ}' could be read as requiring every H_λ to have n vertices; the paper's own examples use smaller H_λ (even one vertex), so the unrestricted reading is formalised. Under the strict reading the brief's hand argument gives no for n = 10, 11; that is not formalised.",
+ "references": [
+  "arXiv:2511.08665 (relevant text and PDF pages 32-33 read)",
+  "the-omega-institute/trureturing PR #45752 (strict reading; cited from the brief, not re-read)"
+ ],
+ "next_step": "Independent review of the Statement and of the choice of reading (H_λ of any size).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2511_08665_Question_4_3_6_50786b3a",
+ "lean_path": "work/p11/2511_08665_Question_4_3_6/solution.lean",
+ "writeup_path": "work/p11/2511_08665_Question_4_3_6/writeup.md"
+}

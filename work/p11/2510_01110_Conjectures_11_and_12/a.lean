@@ -237,7 +237,10 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     intro x
     have h := sum_single' x 1
     have : (G.neighborSet x).ncard + 1 ≤ n := by
-      rw [deg_sum, ← h, ← sum_add_distrib]
+      rw [deg_sum]
+      refine le_trans (le_of_eq (congrArg (_ + ·) h.symm)) ?_
+      beta_reduce
+      rw [← sum_add_distrib]
       calc _ ≤ ∑ _y : Fin n, 1 := by
             refine sum_le_sum fun y _ => ?_
             by_cases hy : y = x
@@ -249,7 +252,10 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     intro x hx hx'
     have h := sum_single' x 1
     have : (G.neighborSet x).ncard + 1 = n := by
-      rw [deg_sum, ← h, ← sum_add_distrib]
+      rw [deg_sum]
+      refine Eq.trans (congrArg (_ + ·) h.symm) ?_
+      beta_reduce
+      rw [← sum_add_distrib]
       calc _ = ∑ _y : Fin n, 1 := by
             refine sum_congr rfl fun y _ => ?_
             by_cases hy : y = x
@@ -267,7 +273,8 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     have h := sum_single' x 1
     have : (G.neighborSet x).ncard + 1 + (∑ x : Fin n, if j ≤ (x:ℕ) ∧ i ≤ (m x:ℕ) then 1 else 0) = n := by
       rw [deg_sum]
-      nth_rewrite 2 [← h]
+      refine Eq.trans (congrArg (fun z => _ + z + _) h.symm) ?_
+      beta_reduce
       rw [← sum_add_distrib, ← sum_add_distrib]
       calc _ = ∑ _y : Fin n, 1 := by
             refine sum_congr rfl fun y _ => ?_
@@ -296,7 +303,10 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     intro x hx hx'
     have hmx := (h6 (by omega)).2 x (by omega)
     have h := sum_single' x 1
-    rw [deg_sum, ← h, ← sum_add_distrib]
+    rw [deg_sum]
+    refine Eq.trans (congrArg (_ + ·) h.symm) ?_
+    beta_reduce
+    rw [← sum_add_distrib]
     conv_rhs => rw [← sum_lt j h4]
     refine sum_congr rfl fun y _ => ?_
     by_cases hy : y = x
@@ -341,7 +351,8 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     obtain ⟨q, q1, q2, q3⟩ := key
     have h := sum_single' q 1
     rw [deg_sum]
-    conv_rhs => rw [← sum_lt i' (by omega : i' ≤ n), ← h]
+    refine Eq.trans ?_ (congrArg₂ (· + ·) (sum_lt i' (by omega : i' ≤ n)) h)
+    beta_reduce
     rw [← sum_add_distrib]
     refine sum_congr rfl fun y _ => ?_
     by_cases hy : i' ≤ (y:ℕ)
@@ -376,7 +387,8 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     · have e1 := sum_lt (n := n) (i-1) (by omega)
       have h := sum_single' (m x) 1
       have e2 : (i - 1) + 1 = i := by omega
-      conv_rhs => rw [← e2, ← e1, ← h]
+      refine Eq.trans ?_ ((congrArg₂ (· + ·) e1 h).trans e2)
+      beta_reduce
       rw [← sum_add_distrib]
       refine sum_congr rfl fun y _ => ?_
       by_cases hy : (y:ℕ) < i
@@ -424,8 +436,18 @@ lemma separate {m : Fin n → Fin n} (hm : ∀ x, m (m x) = x) (hf : ∀ x, m x 
     have : 0 < (G.neighborSet x).ncard := (Set.ncard_pos (Set.toFinite _)).2 ⟨m x, hGm x⟩
     omega
   · rintro m' ⟨H, hH, hHm⟩
-    have b1 := balance G (h2.trans h3)
-    have b2 := balance H (h2.trans h3)
+    have b1 :
+        (∑ x : Fin n, if (x:ℕ) < i then (G.neighborSet x).ncard else 0)
+          + ∑ x : Fin n, ∑ y : Fin n, (if j ≤ (x:ℕ) ∧ i ≤ (y:ℕ) ∧ G.Adj x y then 1 else 0)
+        = (∑ x : Fin n, if j ≤ (x:ℕ) then (G.neighborSet x).ncard else 0)
+          + ∑ x : Fin n, ∑ y : Fin n, (if (x:ℕ) < i ∧ (y:ℕ) < j ∧ G.Adj x y then 1 else 0) := by
+      convert balance G (h2.trans h3)
+    have b2 :
+        (∑ x : Fin n, if (x:ℕ) < i then (H.neighborSet x).ncard else 0)
+          + ∑ x : Fin n, ∑ y : Fin n, (if j ≤ (x:ℕ) ∧ i ≤ (y:ℕ) ∧ H.Adj x y then 1 else 0)
+        = (∑ x : Fin n, if j ≤ (x:ℕ) then (H.neighborSet x).ncard else 0)
+          + ∑ x : Fin n, ∑ y : Fin n, (if (x:ℕ) < i ∧ (y:ℕ) < j ∧ H.Adj x y then 1 else 0) := by
+      convert balance H (h2.trans h3)
     simp only [hH] at b2
     have c1 : (∑ x : Fin n, ∑ y : Fin n, (if j ≤ (x:ℕ) ∧ i ≤ (y:ℕ) ∧ G.Adj x y then 1 else 0))
         = ∑ x : Fin n, if j ≤ (x:ℕ) ∧ i ≤ (m x:ℕ) then 1 else 0 := by

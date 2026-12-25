@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2511_04411_Section_7_open_issue_5bb14cc7",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2511.04411, Section 7, open issue 1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7 (6.8s)\nwarning: Swarm/Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7.lean:697:10: `Subgroup.inf_eq_bot_of_coprime` has been deprecated: Use `Subgroup.disjoint_of_coprime_natCard` instead\n\nNote: The updated constant has a different type:\n  ∀ {G : Type u_1} [inst : Group G] {H K : Subgroup G}, (Nat.card ↥H).Coprime (Nat.card ↥K) → Disjoint H K\ninstead of\n  ∀ {G : Type u_1} [inst : Group G] {H K : Subgroup G}, (Nat.card ↥H).Coprime (Nat.card ↥K) → H ⊓ K = ⊥\nwarning: Swarm/Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7.lean:691:5: Variable name `hLD` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hLD\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nwarning: Swarm/Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7.lean:691:19: Variable name `hMD` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hMD\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7:irArts\nwarning: Swarm/Cown_arXiv_2511_04411_Section_7_open_issue_5bb14cc7.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (G : Type) [inst : Group G] [Finite G], Not (Group.IsNilpotent G) → (Swarm.deletedDiffGraph G).Connected\",\"Swarm.diffGraph : (G : Type) →\\n  [inst : Group G] → SimpleGraph (Subtype fun H => And (Ne H Subgroup.instBot.bot) (Ne H Subgroup.instTop.top)) := fun G [Group G] =>\\n  {\\n    Adj := fun H K =>\\n      And (Ne H K)\\n        (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\\n          (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)),\\n    symm := ⋯, loopless := ⋯ }\",\"Swarm.diffGraph._proof_1 : ∀ (G : Type) [inst : Group G],\\n  Std.Symm fun H K =>\\n    And (Ne H K)\\n      (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\\n        (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)) := (no value)\",\"Swarm.diffGraph._proof_2 : ∀ (G : Type) [inst : Group G],\\n  Std.Irrefl fun H K =>\\n    And (Ne H K)\\n      (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\\n        (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)) := (no value)\",\"Swarm.deletedDiffGraph : (G : Type) → [inst : Group G] → SimpleGraph { Mem := fun v => Exists fun w => (Swarm.diffGraph G).Adj v w }.Elem := fun G [Group G] =>\\n  SimpleGraph.induce { Mem := fun v => Exists fun w => (Swarm.diffGraph G).Adj v w } (Swarm.diffGraph G)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (G : Type) [inst : Group G] [Finite G], Not (Group.IsNilpotent G) → (Swarm.deletedDiffGraph G).Connected",
+   "Swarm.diffGraph : (G : Type) →\n  [inst : Group G] → SimpleGraph (Subtype fun H => And (Ne H Subgroup.instBot.bot) (Ne H Subgroup.instTop.top)) := fun G [Group G] =>\n  {\n    Adj := fun H K =>\n      And (Ne H K)\n        (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\n          (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)),\n    symm := ⋯, loopless := ⋯ }",
+   "Swarm.diffGraph._proof_1 : ∀ (G : Type) [inst : Group G],\n  Std.Symm fun H K =>\n    And (Ne H K)\n      (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\n        (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)) := (no value)",
+   "Swarm.diffGraph._proof_2 : ∀ (G : Type) [inst : Group G],\n  Std.Irrefl fun H K =>\n    And (Ne H K)\n      (And (Eq (SemilatticeSup.toMax.max H.val K.val) Subgroup.instTop.top)\n        (Ne (instHMul.hMul (Subgroup.instSetLike.coe H.val) (Subgroup.instSetLike.coe K.val)) Set.univ)) := (no value)",
+   "Swarm.deletedDiffGraph : (G : Type) → [inst : Group G] → SimpleGraph { Mem := fun v => Exists fun w => (Swarm.diffGraph G).Adj v w }.Elem := fun G [Group G] =>\n  SimpleGraph.induce { Mem := fun v => Exists fun w => (Swarm.diffGraph G).Adj v w } (Swarm.diffGraph G)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

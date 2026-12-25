@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2511.04411, Section 7, open issue 1: for a finite group G let D(G) have the non-trivial proper subgroups of G as vertices, distinct H,K adjacent iff <H,K>=G and HK != G, and let D*(G) be D(G) without its isolated vertices. If G is non-nilpotent, then D*(G) is connected.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The statement is true; elementary proof, fully formalized. Call X good if X is not in core(T) and XT != G for some non-normal maximal T; a good X is adjacent to a conjugate of T. Any two non-normal maximal subgroups are joined by a path (via T1 cap T2, or a subgroup between core(T1) and T1, or Burnside transfer when T1/core(T1) has prime order). It remains to show that no component with an edge has only bad vertices. In a minimal counterexample HKW=G for every edge H~K of the component and every normal W != 1. Take |H|+|K| minimal, A,B the normal closures of H,K and D = A cap B. Badness gives <H,Y>=G iff AY=G. Frattini arguments show that the Sylow subgroups of H cap B are normal in H and H cap B is transitive on the Sylow p-subgroups of D, so H cap B and K cap A lie in F(D); hence D is nilpotent, and then an r-group for one prime r (two primes would give HK=G). For q != r, H contains a Sylow q-subgroup of A and all its conjugates, so a non-trivial normal subgroup of G, a contradiction. So A and B are r-groups and G=AB is nilpotent, a contradiction. GAP check: all 1944 non-nilpotent groups of order at most 240 except order 192 have connected D*, and SmallGroup(32,49) has 2 components. Not searched: Zenodo, Palomar registry, Semantic Scholar (blocked), one GitHub query (rate limited).",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2511_04411_Section_7_open_issue_5bb14cc7",
+ "lean_path": "/home/user/open-math-swarm/work/p11/2511_04411_Section_7_open_issue_1_Connectivity_of_D_G/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p11/2511_04411_Section_7_open_issue_1_Connectivity_of_D_G/writeup.md",
+ "references": [
+  "arXiv:2511.04411",
+  "arXiv:2606.22904 (connectivity of the comaximal subgroup graph, a different graph)"
+ ],
+ "next_step": "Independent review of the formal statement against the paper; publish."
+}

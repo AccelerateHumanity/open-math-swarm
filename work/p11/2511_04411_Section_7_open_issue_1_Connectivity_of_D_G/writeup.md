@@ -118,8 +118,14 @@ component. The members of 𝒩 are themselves non-isolated, so D*(G) is non-empt
 `dstar.g` (GAP with the SmallGroups library) counts the components of D*(G) on conjugacy classes of
 subgroups. This is enough: a component containing H ~ K is stabilised by N(H) and N(K), hence by G. It finds two
 components for SmallGroup(32,49), as the paper says. `red.g` runs it on all non-nilpotent groups of order at most
-216, orders 192 excluded, and found one component every time. "Bad" edges (both ends bad) do exist, first in
+240 (1944 groups; order 192 was skipped) and found one component every time. "Bad" edges (both ends bad) do exist, first in
 D24, so Steps 3 and 4 are needed. The proof does not depend on this computation.
+
+## Lean
+
+`solution.lean` formalizes the statement and this whole proof. The project's checker accepted it (id
+`own_arXiv_2511_04411_Section_7_open_issue_5bb14cc7`; axioms propext, Classical.choice, Quot.sound only).
+The formal statement also covers non-emptiness of D*(G).
 
 ## Prior art
 

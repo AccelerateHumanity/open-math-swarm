@@ -1,0 +1,43 @@
+/-- `M` is a perfect matching of the complete graph on `Fin n` (vertex `i : Fin n` is the paper's
+vertex `i + 1`): every vertex lies on exactly one edge of `M`. -/
+def IsPM {n : ℕ} (M : SimpleGraph (Fin n)) : Prop := (⊤ : M.Subgraph).IsPerfectMatching
+
+/-- The sequence `d` can realize `M`: some simple graph on the vertex set has degree `d i` at each
+vertex `i` and contains `M`. -/
+def Realizes {n : ℕ} (d : Fin n → ℕ) (M : SimpleGraph (Fin n)) : Prop :=
+  ∃ G : SimpleGraph (Fin n), (∀ i, (G.neighborSet i).ncard = d i) ∧ M ≤ G
+
+/-- `N ⪯ M`: every sequence `d₁ ≥ ⋯ ≥ dₙ ≥ 1` which realizes `M` also realizes `N`. -/
+def Preceq {n : ℕ} (N M : SimpleGraph (Fin n)) : Prop :=
+  ∀ d : Fin n → ℕ, Antitone d → (∀ i, 1 ≤ d i) → Realizes d M → Realizes d N
+
+/-- `N` is obtained from `M` by replacing the two edges `e, e'` of `M` by `f, f'`. -/
+def Replace {n : ℕ} (N M : SimpleGraph (Fin n)) (e e' f f' : Sym2 (Fin n)) : Prop :=
+  e ∈ M.edgeSet ∧ e' ∈ M.edgeSet ∧ N.edgeSet = (M.edgeSet \ {e, e'}) ∪ {f, f'}
+
+/-- `N` is a switch of `M`, of one of the three types: for some `w < x < y < z`,
+(1) `wx, yz` are replaced by `wy, xz`; (2) `wy, xz` by `wz, xy`; (3) `wx, yz` by `wz, xy`. -/
+def IsSwitch {n : ℕ} (N M : SimpleGraph (Fin n)) : Prop :=
+  ∃ w x y z : Fin n, w < x ∧ x < y ∧ y < z ∧
+    (Replace N M s(w, x) s(y, z) s(w, y) s(x, z) ∨
+     Replace N M s(w, y) s(x, z) s(w, z) s(x, y) ∨
+     Replace N M s(w, x) s(y, z) s(w, z) s(x, y))
+
+/-- Conjecture 11 of Briggs, McDonald and Shan, "Degree sequences realizing labelled perfect
+matchings" (arXiv:2510.01110): if `N ⪯ M` are perfect matchings of `K_n`, `n` even, then there is a
+sequence `N = M₁ ⪯ M₂ ⪯ ⋯ ⪯ M_k = M` of perfect matchings (indexed here from `0`)
+such that each `M_j` is a switch of `M_{j+1}`. -/
+def Conjecture11 : Prop :=
+  ∀ n : ℕ, Even n → ∀ N M : SimpleGraph (Fin n), IsPM N → IsPM M → Preceq N M →
+    ∃ (k : ℕ) (S : ℕ → SimpleGraph (Fin n)), S 0 = N ∧ S k = M ∧ (∀ j ≤ k, IsPM (S j)) ∧
+      ∀ j < k, Preceq (S j) (S (j + 1)) ∧ IsSwitch (S j) (S (j + 1))
+
+/-- Conjecture 12 of the same paper: the preorder `⪯` on the perfect matchings of `K_n`, `n` even,
+is antisymmetric. -/
+def Conjecture12 : Prop :=
+  ∀ n : ℕ, Even n → ∀ N M : SimpleGraph (Fin n), IsPM N → IsPM M →
+    Preceq N M → Preceq M N → N = M
+
+/-- Conjectures 11 and 12 of arXiv:2510.01110. -/
+def Statement : Prop := Conjecture11 ∧ Conjecture12
+

@@ -81,7 +81,7 @@ n=11 |P(n)|=56 rows=56 |V(H)| in [1,11] rank over Q = 56
   G = K_2 ⊔ K_{3,n−5}. The same answer was obtained independently in the repository named below.
 * n ≥ 10: the answer is NO.
   * If G has an isolated vertex, the p_1 argument above applies.
-  * Otherwise every vertex of G has a neighbour. Then the length-2 part π_2(X_G^H) is (N−2)! times a combination of the
+  * Otherwise every vertex of G has a neighbour (a looped vertex counts as its own neighbour). Then the length-2 part π_2(X_G^H) is (N−2)! times a combination of the
     contributions of 2-vertex induced subgraphs of H onto which G maps surjectively. There are only 4 such
     isomorphism types: an edge with 0, 1 or 2 loops, or two nonadjacent looped vertices.
   * So these projections span at most 4 dimensions, while there are ⌊n/2⌋ ≥ 5 partitions of length 2.
@@ -101,5 +101,39 @@ n=11 |P(n)|=56 rows=56 |V(H)| in [1,11] rank over Q = 56
 
 ## Remaining uncertainty
 * The interpretation question discussed above. We consider it settled by the paper's examples.
-* The Lean formalisation is only a draft: `draft.lean` contains the statement, and the proof is `sorry`. A kernel proof
-  needs efficient homomorphism counting (forest DP), not enumeration.
+* None for the paper's reading (P): it is proved in Lean (next section). The strict reading (S) and the prior-art
+  notes above are not part of the Lean file.
+
+## Lean proof (accepted by the checker)
+`solution.lean` proves `Swarm.Statement`, id `own_arXiv_2511_08665_Question_4_3_6_50786b3a`, with only the axioms
+`propext`, `Classical.choice`, `Quot.sound`. (`solution_v1.lean`, id ending `cfbb013d`, is an earlier accepted version
+with another certificate for n = 11 and without the sanity theorem `hcsf_truncate`.)
+
+**Statement.** For each n = 8, ..., 11 there are a simple graph G on n vertices and finite looped graphs H_λ (λ ⊢ n), of
+any size, such that the span of the X_G^{H_λ} equals Λ^n. Here Λ^n is the space of formal power series over ℚ in
+countably many variables that are homogeneous of degree n and invariant under permutations of the variables. X_G^H is
+defined as in the paper: the sum over bijective labellings φ and homomorphisms f of ∏ x_{φ(f(v))}, written in the
+monomial basis in |V(H)| variables and then extended. `hcsf_truncate` checks the definition: setting x_i = 0 for
+i ≥ |V(H)| gives back the labelling polynomial.
+
+**Certificate.** The Lean proof uses other graphs than the table above, chosen so that few homomorphisms have to be
+enumerated. H_λ has exactly ℓ(λ) vertices.
+
+| n | edges of G (other vertices isolated) |
+|---|---|
+| 8 | 0-1 1-2 0-3 2-3 0-4 5-6 |
+| 9 | 0-1 1-2 0-3 2-3 0-4 2-4 1-5 6-7 |
+| 10 | 0-1 0-2 1-3 2-3 0-4 3-4 1-5 4-5 2-6 7-8 |
+| 11 | 0-1 0-2 1-3 2-3 0-4 3-4 1-5 4-5 0-6 2-7 6-7 8-9 |
+
+The H_λ are in the definitions `Bn_k` of `solution.lean`: entry M encodes the adjacency matrix, with a ~ b iff bit
+16a + b of M is 1. The search program and its output are in `lean_certificate/`.
+
+**Proof.**
+1. [m_λ] X_G^H = d_λ(G,H) · s, where s > 0 is the order of the stabiliser of (λ, 0, ..., 0) in S_N (`coeff_labelPoly`).
+2. The m_λ span Λ^n (`Lam_le`), and d_λ(G,H) = 0 if ℓ(λ) > |V(H)|. By induction on k = ℓ(λ), it is enough that for each
+   k the matrix (d_λ(G,H_μ)) with ℓ(λ) = ℓ(μ) = k is invertible (`span_of_blocks`).
+3. Homomorphisms of type λ with ℓ(λ) = |V(H)| are surjective. A backtracking program `run`, proved correct in
+   `run_eq_ofDigits`, counts them by type.
+4. The kernel evaluates `run` for all 150 graphs and checks explicit integer matrices A with A·D = δ·I, δ ≠ 0
+   (`decide +kernel`, no `native_decide`).

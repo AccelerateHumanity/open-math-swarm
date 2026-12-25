@@ -1,6 +1,7 @@
 import Mathlib
 namespace Swarm
 
+set_option maxHeartbeats 2000000 in
 /-- The purely arithmetical core. `a = x₂₅`, `b = x₃₃`; all other edge types are listed. -/
 lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
     (h2 : 2 * n2 = 2 * p + q + r + a) (h3 : 3 * n3 = q + 2 * b + s + t)
@@ -35,9 +36,7 @@ lemma core (n2 n3 n4 n5 a b p q r s t u v w : ℤ)
       - 60 * ((p + q + r + a + b + s + t + u + v + w) * (4 * n2 + 9 * n3 + 16 * n4 + 25 * n5)) < 0 := by
       linarith
     rw [N, M] at H2
-    ring_nf at H2 ⊢
-    have := mul_nonneg hp hp
-    nlinarith [mul_nonneg hp hq, mul_nonneg hp hr, mul_nonneg hp hs, mul_nonneg hp ht,
+    linarith [mul_nonneg hp hp, mul_nonneg hq hq, mul_nonneg hp hq, mul_nonneg hp hr, mul_nonneg hp hs, mul_nonneg hp ht,
       mul_nonneg hp hu, mul_nonneg hp hv, mul_nonneg hp hw, mul_nonneg hq hr, mul_nonneg hq hs,
       mul_nonneg hq ht, mul_nonneg hq hu, mul_nonneg hq hv, mul_nonneg hq hw, mul_nonneg hr hs,
       mul_nonneg hr ht, mul_nonneg hr hu, mul_nonneg hr hv, mul_nonneg hr hw, mul_nonneg hs ht,

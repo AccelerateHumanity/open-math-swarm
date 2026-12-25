@@ -2,23 +2,19 @@ import Mathlib
 
 namespace Swarm
 
-open scoped commutatorElement
+open scoped commutatorElement Pointwise
 
 /-- The difference subgroup graph `D(G)` of a group `G` (arXiv:2511.04411, Definition 1.2):
 its vertices are the non-trivial proper subgroups of `G`, and two distinct vertices `H`, `K` are
 adjacent iff `⟨H, K⟩ = G` and the product set `HK` is not all of `G`. -/
 def differenceSubgroupGraph (G : Type*) [Group G] :
     SimpleGraph {H : Subgroup G // H ≠ ⊥ ∧ H ≠ ⊤} where
-  Adj H K := H ≠ K ∧ H.1 ⊔ K.1 = ⊤ ∧
-    {g : G | ∃ h ∈ H.1, ∃ k ∈ K.1, h * k = g} ≠ Set.univ
+  Adj H K := H ≠ K ∧ H.1 ⊔ K.1 = ⊤ ∧ (H.1 : Set G) * (K.1 : Set G) ≠ Set.univ
   symm := ⟨by
     rintro H K ⟨h1, h2, h3⟩
-    refine ⟨h1.symm, by rwa [sup_comm], fun h4 => h3 ?_⟩
-    ext g
-    simp only [Set.mem_univ, iff_true]
-    have : g⁻¹ ∈ {g : G | ∃ h ∈ K.1, ∃ k ∈ H.1, h * k = g} := by rw [h4]; trivial
-    obtain ⟨k, hk, h, hh, e⟩ := this
-    exact ⟨h⁻¹, H.1.inv_mem hh, k⁻¹, K.1.inv_mem hk, by rw [← mul_inv_rev, e, inv_inv]⟩⟩
+    refine ⟨h1.symm, by rwa [sup_comm], fun h => h3 ?_⟩
+    have := congrArg (·⁻¹) h
+    simpa [mul_inv_rev] using this⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
 /-- Das, Mandal, Sarkar, *The Difference Subgroup Graph of a Finite Group*, arXiv:2511.04411,
@@ -94,7 +90,7 @@ lemma mul_pow_odd {p : ℕ} (hp : Odd p) {u x f : G} (h : x * u = f * (u * x))
 /-- In a nilpotent group a subgroup `K` with `K ≤ W[K,G]` lies in `W`. -/
 lemma le_of_le_sup_commutator [Group.IsNilpotent G] {K W : Subgroup G} [W.Normal]
     (h : K ≤ W ⊔ ⁅K, (⊤ : Subgroup G)⁆) : K ≤ W := by
-  have key : ∀ n, K ≤ W ⊔ Subgroup.lowerCentralSeries G n := by
+  have key : ∀ n, K ≤ W ⊔ (⊤ : Subgroup G).lowerCentralSeries n := by
     intro n
     induction n with
     | zero => simp
@@ -103,13 +99,13 @@ lemma le_of_le_sup_commutator [Group.IsNilpotent G] {K W : Subgroup G} [W.Normal
       refine (Subgroup.commutator_mono ih le_rfl).trans ?_
       rw [Subgroup.commutator_le]
       intro a ha b _
-      rw [← SetLike.mem_coe, ← QuotientGroup.ker_mk' (W ⊔ Subgroup.lowerCentralSeries G (n+1)),
+      rw [← SetLike.mem_coe, ← QuotientGroup.ker_mk' (W ⊔ (⊤ : Subgroup G).lowerCentralSeries (n+1)),
         SetLike.mem_coe, MonoidHom.mem_ker, map_commutatorElement, commutatorElement_eq_one_iff_mul_comm]
-      have : W ⊔ Subgroup.lowerCentralSeries G n ≤ (Subgroup.center _).comap
-          (QuotientGroup.mk' (W ⊔ Subgroup.lowerCentralSeries G (n+1))) := by
+      have : W ⊔ (⊤ : Subgroup G).lowerCentralSeries n ≤ (Subgroup.center _).comap
+          (QuotientGroup.mk' (W ⊔ (⊤ : Subgroup G).lowerCentralSeries (n+1))) := by
         refine sup_le ?_ ?_
         · intro w hw
-          have : QuotientGroup.mk' (W ⊔ Subgroup.lowerCentralSeries G (n+1)) w = 1 := by
+          have : QuotientGroup.mk' (W ⊔ (⊤ : Subgroup G).lowerCentralSeries (n+1)) w = 1 := by
             rw [← MonoidHom.mem_ker, QuotientGroup.ker_mk']
             exact Subgroup.mem_sup_left hw
           rw [Subgroup.mem_comap, this]
@@ -123,7 +119,7 @@ lemma le_of_le_sup_commutator [Group.IsNilpotent G] {K W : Subgroup G} [W.Normal
             ← MonoidHom.mem_ker, QuotientGroup.ker_mk']
           exact Subgroup.mem_sup_right (Subgroup.commutator_mem_commutator hw (Subgroup.mem_top g))
       exact ((Subgroup.mem_center_iff.1 (this ha)) _).symm
-  obtain ⟨n, hn⟩ := Group.nilpotent_iff_lowerCentralSeries.1 (inferInstance : Group.IsNilpotent G)
+  obtain ⟨n, hn⟩ := Subgroup.nilpotent_iff_lowerCentralSeries.1 (inferInstance : Group.IsNilpotent G)
   simpa [hn] using key n
 
 /-- Passing to the quotient: `[A,G] ≤ R` iff the image of `A` is central. -/
@@ -185,13 +181,13 @@ lemma embed_agemo [Group.IsNilpotent G] {p : ℕ} (hp : Odd p) {N : Subgroup G} 
 
 lemma agemo_lt [Finite G] {p : ℕ} (hp : p.Prime) (hG : IsPGroup p G) {N : Subgroup G}
     (hN : N ≠ ⊥) : agemo p N < N := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : Nontrivial N := (Subgroup.nontrivial_iff_ne_bot N).2 hN
+  have : Fact p.Prime := ⟨hp⟩
+  have : Nontrivial N := (Subgroup.nontrivial_iff_ne_bot N).2 hN
   have hNp : IsPGroup p N := hG.to_subgroup N
-  haveI : Group.IsNilpotent N := hNp.isNilpotent
+  have : Group.IsNilpotent N := hNp.isNilpotent
   obtain ⟨M, hM, -⟩ := (eq_top_or_exists_le_coatom (⊥ : Subgroup N)).resolve_left bot_ne_top
-  have hMn : M.Normal := Group.normalizerCondition_of_isNilpotent.normal_of_coatom M hM
-  have hidx : M.index = p := (Subgroup.isCoatom_iff_index_eq_prime hNp).1 hM
+  have hMn : M.Normal := Subgroup.NormalizerCondition.normal_of_coatom M Group.normalizerCondition_of_isNilpotent hM
+  have hidx : M.index = p := hNp.isCoatom_iff_index_eq_prime.1 hM
   refine lt_of_le_of_ne (agemo_le p N) fun he => hM.1 ?_
   have h1 : agemo p N ≤ M.map N.subtype := by
     rw [agemo, Subgroup.closure_le]
@@ -265,8 +261,8 @@ lemma factor [Finite G] {p : ℕ} (hp : p.Prime) (hodd : Odd p) (hG : IsPGroup p
     (H K : Subgroup G) : ∀ (n : ℕ) (N : Subgroup G) [N.Normal], Nat.card N ≤ n →
       ⁅N, (⊤ : Subgroup G)⁆ ≤ agemo p N → N ≤ (H ⊓ N) ⊔ (K ⊓ N) ⊔ agemo p N →
       ∀ x ∈ N, ∃ h ∈ H, ∃ k ∈ K, h * k = x := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : Group.IsNilpotent G := hG.isNilpotent
+  have : Fact p.Prime := ⟨hp⟩
+  have : Group.IsNilpotent G := hG.isNilpotent
   intro n
   induction n with
   | zero => intro N _ h0; exact absurd h0 (by simpa using (Nat.card_pos (α := N)).ne')
@@ -276,9 +272,8 @@ lemma factor [Finite G] {p : ℕ} (hp : p.Prime) (hodd : Odd p) (hG : IsPGroup p
     · subst hN
       exact ⟨1, one_mem _, 1, one_mem _, by simpa using (Subgroup.mem_bot.1 hx).symm⟩
     · have hlt := agemo_lt hp hG hN
-      have hc : Nat.card (agemo p N) < Nat.card N := by
-        have := Set.ncard_lt_ncard (SetLike.coe_ssubset_coe.2 hlt) (Set.toFinite _)
-        simpa [Set.ncard, Set.encard, Nat.card] using this
+      have hc : Nat.card (agemo p N) < Nat.card N :=
+        Subgroup.card_lt_of_lt hlt
       have h' := embed_agemo hodd h
       obtain ⟨a, ha, m, hm, b, hb, rfl⟩ := decomp h hHK hx
       obtain ⟨c, hc, d, hd, rfl⟩ := ih (agemo p N) (by omega) h' (descend hodd h h' hHK) m hm
@@ -370,7 +365,7 @@ def Pair (z : G) (C H K : Subgroup G) : Prop :=
 
 /-- A complement of `⟨z⟩` in a commutative subgroup of exponent `p`. -/
 lemma complement [Finite G] {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 1) {z : G}
-    (hz1 : z ≠ 1) (hz : ∀ g, z * g = g * z) (C : Subgroup G)
+    (hz1 : z ≠ 1) (C : Subgroup G)
     (hC : ∀ a ∈ C, ∀ b ∈ C, a * b = b * a) :
     ∃ M ≤ C, C ≤ M ⊔ Subgroup.zpowers z ∧ z ∉ M := by
   obtain ⟨M, hM⟩ := Set.Finite.exists_maximal (s := {M : Subgroup G | M ≤ C ∧ z ∉ M})
@@ -401,15 +396,16 @@ lemma complement [Finite G] {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 
 
 lemma triple [Finite G] {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 1) {z : G}
     (hz1 : z ≠ 1) (hz : ∀ g, z * g = g * z) (hcomm : ∀ x y : G, ⁅x, y⁆ ∈ Subgroup.zpowers z) :
-    ∀ (n : ℕ) (C : Subgroup G), Nat.card C ≤ n → 
-      ∃ H K L : Subgroup G, (H ≤ C ∧ K ≤ C ∧ L ≤ C) ∧ Pair z C H K ∧ Pair z C H L ∧ Pair z C K L := by
+    ∀ (n : ℕ) (C : Subgroup G), Nat.card C ≤ n →
+      ∃ H K L : Subgroup G, (H ≤ C ∧ K ≤ C ∧ L ≤ C) ∧
+        Pair z C H K ∧ Pair z C H L ∧ Pair z C K L := by
   intro n
   induction n with
   | zero => intro C h0; exact absurd h0 (by simpa using (Nat.card_pos (α := C)).ne')
   | succ n ih =>
     intro C hn
     by_cases hC : ∀ a ∈ C, ∀ b ∈ C, a * b = b * a
-    · obtain ⟨M, hMC, h1, h2⟩ := complement hp hexp hz1 hz C hC
+    · obtain ⟨M, hMC, h1, h2⟩ := complement hp hexp hz1 C hC
       have hP : Pair z C M M := ⟨by simpa using h1, fun h hh k hk e => h2 (e ▸ mul_mem hh hk)⟩
       exact ⟨M, M, M, ⟨hMC, hMC, hMC⟩, hP, hP, hP⟩
     push Not at hC
@@ -423,9 +419,8 @@ lemma triple [Finite G] {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 1) {
       refine lt_of_le_of_ne inf_le_left fun e => hxy ?_
       have : x ∈ D := e ▸ hx
       exact (hD x this).2
-    have hcard : Nat.card D < Nat.card C := by
-      have := Set.ncard_lt_ncard (SetLike.coe_ssubset_coe.2 hlt) (Set.toFinite _)
-      simpa [Set.ncard, Set.encard, Nat.card] using this
+    have hcard : Nat.card D < Nat.card C :=
+        Subgroup.card_lt_of_lt hlt
     obtain ⟨H, K, L, ⟨hH, hK, hL⟩, P1, P2, P3⟩ := ih D (by omega)
     -- `C` is generated by `x, y, D`
     have gen : ∀ S : Subgroup G, x ∈ S → y ∈ S → D ≤ S → C ≤ S := by
@@ -469,6 +464,7 @@ lemma triple [Finite G] {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 1) {
         simp
       have hd : x ^ (-i) * c * y ^ (-j) ∈ D := by
         refine ⟨mul_mem (mul_mem (zpow_mem hx _) hc) (zpow_mem hy _), ?_⟩
+        change _ ∈ Subgroup.centralizer {x, y}
         rw [Subgroup.mem_centralizer_iff]
         intro t ht
         rcases ht with rfl | ht
@@ -535,7 +531,7 @@ lemma good_of_pair {p : ℕ} (hp : p.Prime) (hexp : ∀ x : G, x ^ p = 1) {z : G
     refine Subgroup.Normal.mk fun n hn g => ?_
     obtain ⟨i, rfl⟩ := Subgroup.mem_zpowers_iff.1 hn
     rw [← ((show Commute z g from hz g).zpow_left i).eq]
-    simpa using Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) i
+    simp
   have hzc : ∀ g ∈ Subgroup.zpowers z, ∀ t, Commute g t := by
     intro g hg t
     obtain ⟨i, rfl⟩ := Subgroup.mem_zpowers_iff.1 hg
@@ -580,7 +576,7 @@ without having product `G`. -/
 lemma triangle_of_not_powerful [Finite G] {p : ℕ} (hp : p.Prime) (hG : IsPGroup p G)
     (h : ¬ ⁅(⊤ : Subgroup G), (⊤ : Subgroup G)⁆ ≤ agemo p ⊤) :
     ∃ H K L : Subgroup G, Good H K ∧ Good H L ∧ Good K L := by
-  haveI : Fact p.Prime := ⟨hp⟩
+  have : Fact p.Prime := ⟨hp⟩
   obtain ⟨T, hT⟩ := Set.Finite.exists_maximal
     (s := {T : Subgroup G | T.Normal ∧ agemo p ⊤ ≤ T ∧ ¬ ⁅(⊤ : Subgroup G), (⊤ : Subgroup G)⁆ ≤ T})
     (Set.toFinite _) ⟨agemo p ⊤, inferInstance, le_rfl, h⟩
@@ -599,9 +595,9 @@ lemma triangle_of_not_powerful [Finite G] {p : ℕ} (hp : p.Prime) (hG : IsPGrou
     apply hxyT
     rw [← QuotientGroup.eq_one_iff]
     exact commutatorElement_eq_one_iff_mul_comm.2 e
-  haveI : Nontrivial (G ⧸ T) := ⟨⟨_, _, hxy⟩⟩
+  have : Nontrivial (G ⧸ T) := ⟨⟨_, _, hxy⟩⟩
   have hQ : IsPGroup p (G ⧸ T) := hG.to_quotient T
-  haveI := hQ.center_nontrivial
+  have := hQ.center_nontrivial
   obtain ⟨⟨z, hzc⟩, hz1⟩ := exists_ne (1 : Subgroup.center (G ⧸ T))
   have hz1 : z ≠ 1 := fun e => hz1 (Subtype.ext e)
   have hz : ∀ g, z * g = g * z := fun g => ((Subgroup.mem_center_iff.1 hzc) g).symm
@@ -609,7 +605,7 @@ lemma triangle_of_not_powerful [Finite G] {p : ℕ} (hp : p.Prime) (hG : IsPGrou
     refine Subgroup.Normal.mk fun n hn g => ?_
     obtain ⟨i, rfl⟩ := Subgroup.mem_zpowers_iff.1 hn
     rw [← ((show Commute z g from hz g).zpow_left i).eq]
-    simpa using Subgroup.zpow_mem _ (Subgroup.mem_zpowers z) i
+    simp
   have hcomm : ∀ a b : G ⧸ T, ⁅a, b⁆ ∈ Subgroup.zpowers z := by
     by_contra hcon
     push Not at hcon
@@ -662,18 +658,19 @@ lemma Good.adj {H K : Subgroup G} (h : Good H K) :
     have := h.1
     rw [← e, sup_idem] at this
     exact hv.2 this
-  · obtain ⟨-, g, hg⟩ := h
-    have : g ∈ {g : G | ∃ h ∈ H, ∃ k ∈ K, h * k = g} := by rw [e]; trivial
+  · obtain ⟨g, hg⟩ := h.2
+    have : g ∈ (H : Set G) * (K : Set G) := e ▸ Set.mem_univ g
     obtain ⟨a, ha, b, hb, e⟩ := this
     exact hg a ha b hb e
 
 end Main
 
 theorem solution : Statement := by
-  intro p hp hodd G _ _ hG ⟨H, K, -, hHK, hne⟩
+  rintro p hp hodd G _ _ hG ⟨H, K, -, hHK, hne⟩
   have hnp : ¬ ⁅(⊤ : Subgroup G), (⊤ : Subgroup G)⁆ ≤ agemo p ⊤ := fun h => hne (by
     ext x
-    simpa using product_of_powerful hp hodd hG h hHK x)
+    simpa [Set.mem_mul] using product_of_powerful hp hodd hG h hHK x)
+  classical
   obtain ⟨A, B, C, h1, h2, h3⟩ := triangle_of_not_powerful hp hG hnp
   obtain ⟨a, w, hw, hl⟩ := SimpleGraph.is3Clique_iff_exists_cycle_length_three.1
     ⟨_, SimpleGraph.is3Clique_triple_iff.2 ⟨h1.adj, h2.adj, h3.adj⟩⟩

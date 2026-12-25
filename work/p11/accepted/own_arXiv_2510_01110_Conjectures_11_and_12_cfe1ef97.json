@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.01110, Conjectures 11 and 12"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97 (36s)\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean:190:103: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean:199:103: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean:190:103: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean:199:103: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97:irArts\nwarning: Swarm/Cown_arXiv_2510_01110_Conjectures_11_and_12_cfe1ef97.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := And Swarm.Conjecture11 Swarm.Conjecture12\",\"Swarm.Conjecture11 : Prop := ∀ (n : Nat),\\n  Even n →\\n    ∀ (N M : SimpleGraph (Fin n)),\\n      Swarm.IsPM N →\\n        Swarm.IsPM M →\\n          Swarm.Preceq N M →\\n            Exists fun k =>\\n              Exists fun S =>\\n                And (Eq (S 0) N)\\n                  (And (Eq (S k) M)\\n                    (And (∀ (j : Nat), instLENat.le j k → Swarm.IsPM (S j))\\n                      (∀ (j : Nat),\\n                        instLTNat.lt j k →\\n                          And (Swarm.Preceq (S j) (S (instHAdd.hAdd j 1)))\\n                            (Swarm.IsSwitch (S j) (S (instHAdd.hAdd j 1))))))\",\"Swarm.IsPM : {n : Nat} → SimpleGraph (Fin n) → Prop := fun {n} M => SimpleGraph.Subgraph.instTop.top.IsPerfectMatching\",\"Swarm.Preceq : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop := fun {n} N M =>\\n  ∀ (d : Fin n → Nat), Antitone d → (∀ (i : Fin n), instLENat.le 1 (d i)) → Swarm.Realizes d M → Swarm.Realizes d N\",\"Swarm.Realizes : {n : Nat} → (Fin n → Nat) → SimpleGraph (Fin n) → Prop := fun {n} d M => Exists fun G => And (∀ (i : Fin n), Eq (G.neighborSet i).ncard (d i)) (SimpleGraph.instLE.le M G)\",\"Swarm.IsSwitch : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop := fun {n} N M =>\\n  Exists fun w =>\\n    Exists fun x =>\\n      Exists fun y =>\\n        Exists fun z =>\\n          And (instLTFin.lt w x)\\n            (And (instLTFin.lt x y)\\n              (And (instLTFin.lt y z)\\n                (Or (Swarm.Replace N M (Sym2.mk w x) (Sym2.mk y z) (Sym2.mk w y) (Sym2.mk x z))\\n                  (Or (Swarm.Replace N M (Sym2.mk w y) (Sym2.mk x z) (Sym2.mk w z) (Sym2.mk x y))\\n                    (Swarm.Replace N M (Sym2.mk w x) (Sym2.mk y z) (Sym2.mk w z) (Sym2.mk x y))))))\",\"Swarm.Replace : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Prop := fun {n} N M e e' f f' =>\\n  And (Set.instMembership.mem M.edgeSet e)\\n    (And (Set.instMembership.mem M.edgeSet e')\\n      (Eq N.edgeSet\\n        (Set.instMax.max (Set.instSDiff.sdiff M.edgeSet (Set.instInsert.insert e (Set.instSingletonSet.singleton e')))\\n          (Set.instInsert.insert f (Set.instSingletonSet.singleton f')))))\",\"Swarm.Conjecture12 : Prop := ∀ (n : Nat),\\n  Even n → ∀ (N M : SimpleGraph (Fin n)), Swarm.IsPM N → Swarm.IsPM M → Swarm.Preceq N M → Swarm.Preceq M N → Eq N M\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := And Swarm.Conjecture11 Swarm.Conjecture12",
+   "Swarm.Conjecture11 : Prop := ∀ (n : Nat),\n  Even n →\n    ∀ (N M : SimpleGraph (Fin n)),\n      Swarm.IsPM N →\n        Swarm.IsPM M →\n          Swarm.Preceq N M →\n            Exists fun k =>\n              Exists fun S =>\n                And (Eq (S 0) N)\n                  (And (Eq (S k) M)\n                    (And (∀ (j : Nat), instLENat.le j k → Swarm.IsPM (S j))\n                      (∀ (j : Nat),\n                        instLTNat.lt j k →\n                          And (Swarm.Preceq (S j) (S (instHAdd.hAdd j 1)))\n                            (Swarm.IsSwitch (S j) (S (instHAdd.hAdd j 1))))))",
+   "Swarm.IsPM : {n : Nat} → SimpleGraph (Fin n) → Prop := fun {n} M => SimpleGraph.Subgraph.instTop.top.IsPerfectMatching",
+   "Swarm.Preceq : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop := fun {n} N M =>\n  ∀ (d : Fin n → Nat), Antitone d → (∀ (i : Fin n), instLENat.le 1 (d i)) → Swarm.Realizes d M → Swarm.Realizes d N",
+   "Swarm.Realizes : {n : Nat} → (Fin n → Nat) → SimpleGraph (Fin n) → Prop := fun {n} d M => Exists fun G => And (∀ (i : Fin n), Eq (G.neighborSet i).ncard (d i)) (SimpleGraph.instLE.le M G)",
+   "Swarm.IsSwitch : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Prop := fun {n} N M =>\n  Exists fun w =>\n    Exists fun x =>\n      Exists fun y =>\n        Exists fun z =>\n          And (instLTFin.lt w x)\n            (And (instLTFin.lt x y)\n              (And (instLTFin.lt y z)\n                (Or (Swarm.Replace N M (Sym2.mk w x) (Sym2.mk y z) (Sym2.mk w y) (Sym2.mk x z))\n                  (Or (Swarm.Replace N M (Sym2.mk w y) (Sym2.mk x z) (Sym2.mk w z) (Sym2.mk x y))\n                    (Swarm.Replace N M (Sym2.mk w x) (Sym2.mk y z) (Sym2.mk w z) (Sym2.mk x y))))))",
+   "Swarm.Replace : {n : Nat} → SimpleGraph (Fin n) → SimpleGraph (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Sym2 (Fin n) → Prop := fun {n} N M e e' f f' =>\n  And (Set.instMembership.mem M.edgeSet e)\n    (And (Set.instMembership.mem M.edgeSet e')\n      (Eq N.edgeSet\n        (Set.instMax.max (Set.instSDiff.sdiff M.edgeSet (Set.instInsert.insert e (Set.instSingletonSet.singleton e')))\n          (Set.instInsert.insert f (Set.instSingletonSet.singleton f')))))",
+   "Swarm.Conjecture12 : Prop := ∀ (n : Nat),\n  Even n → ∀ (N M : SimpleGraph (Fin n)), Swarm.IsPM N → Swarm.IsPM M → Swarm.Preceq N M → Swarm.Preceq M N → Eq N M"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
