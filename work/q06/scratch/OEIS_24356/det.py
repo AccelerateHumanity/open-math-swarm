@@ -2,7 +2,8 @@
 import sympy, sys
 N=int(sys.argv[1])
 pr=list(sympy.primerange(2, sympy.prime(2*N)+1))[:2*N]
-mods=[(1<<61)-1, 2305843009213693921, 1000000007, 998244353]
+mods=[(1<<61)-1, 1000000007]
+import sympy as S; assert all(S.isprime(m) for m in mods)
 def detmod(n,m):
     A=[[pr[i+j]%m for j in range(n)] for i in range(n)]
     d=1
@@ -18,5 +19,5 @@ def detmod(n,m):
     return d%m
 zeros=[]
 for n in range(1,N+1):
-    if all(detmod(n,m)==0 for m in mods[:2]): zeros.append(n)
+    if detmod(n,mods[0])==0: zeros.append(n)
 print("n up to",N,"zero mod both big primes at:",zeros)

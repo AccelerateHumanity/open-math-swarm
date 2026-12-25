@@ -4,10 +4,10 @@ M=N*N+N*N+10
 sv=np.ones(M+1,dtype=bool); sv[:2]=False
 for i in range(2,int(M**.5)+1):
     if sv[i]: sv[i*i::i]=False
-pi=np.cumsum(sv,dtype=np.int64)
+pi=np.cumsum(sv,dtype=np.int32)
 ones=[];fails={1:[],3:[],4:[],5:[]}
 for n in range(2,N+1):
-    ks=np.arange(1,n,dtype=np.int64)
+    ks=np.arange(1,n,dtype=np.int32)
     p=pi[ks*n]; P=pi[n*n]; s=n*n
     a=int(sv[s-p].sum())
     if a==0: fails[1].append(n)
