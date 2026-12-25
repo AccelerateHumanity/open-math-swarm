@@ -3,18 +3,36 @@ open scoped RealInnerProductSpace
 open Filter Topology
 namespace Swarm
 
-/-- Euclidean three-space. -/
+/-- Euclidean three-space `ℝ³`. -/
 abbrev E := EuclideanSpace ℝ (Fin 3)
 
-/-- The Banach-Mazur distance of Definition 1. -/
+/-- A convex body: a compact convex set with nonempty interior. -/
+def IsConvexBody (K : Set E) : Prop := Convex ℝ K ∧ IsCompact K ∧ (interior K).Nonempty
+
+/-- `K` is centrally symmetric about some center `c`. -/
+def IsCentrallySymmetric (K : Set E) : Prop := ∃ c : E, ∀ x ∈ K, (2 : ℝ) • c - x ∈ K
+
+/-- The Banach-Mazur distance `d_BM(C, D)` (Definition 1 of the source): the infimum of the ratios
+`l > 0` such that `D ⊆ a(C) ⊆ h(D)` for an (invertible) affine transformation `a` and
+a homothety `h` of ratio `l` (with arbitrary center `z`). -/
 noncomputable def bmDist (C D : Set E) : ℝ :=
   sInf {l : ℝ | 0 < l ∧ ∃ (a : E ≃ᵃ[ℝ] E) (z : E),
     D ⊆ a '' C ∧ a '' C ⊆ AffineMap.homothety z l '' D}
 
-/-- cube -/
+/-- The cube `B_∞³`, the unit ball of the maximum norm. -/
 def cube : Set E := {x | ∀ i, |x i| ≤ 1}
-/-- octahedron -/
+
+/-- The octahedron `B_1³`, the unit ball of the `ℓ₁` norm. -/
 def octahedron : Set E := {x | ∑ i, |x i| ≤ 1}
+
+/-- Problem 50 of arXiv:2611.21947 (three-dimensional stability of the maximal distance to the
+Euclidean ball), in its strongest (linear) form: there is a constant `C` such that for every
+centrally symmetric convex body `K` in `ℝ³` and every `ε > 0`, if `d_BM(K, B) ≥ √3 - ε` then
+`min {d_BM(K, B_1³), d_BM(K, B_∞³)} - 1 ≤ C ε`. -/
+def Statement : Prop :=
+  ∃ C > 0, ∀ ε > 0, ∀ K : Set E, IsConvexBody K → IsCentrallySymmetric K →
+    √3 - ε ≤ bmDist K (Metric.closedBall 0 1) →
+      min (bmDist K octahedron) (bmDist K cube) - 1 ≤ C * ε
 
 /-- the sign attached to a boolean -/
 def sg (b : Bool) : ℝ := if b then 1 else -1

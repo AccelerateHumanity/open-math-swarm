@@ -1,0 +1,31 @@
+PROBE exit 1
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/Cdev.lean:64:6: warning: declaration uses `sorry`
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/Cdev.lean:72:6: warning: declaration uses `sorry`
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/Cdev.lean:183:13: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/Cdev.lean:312:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  interior (⇑(Homeomorph.addRight c) ⁻¹' ?s)
+in the target expression
+  x - c ∈ interior ((fun x => x + c) ⁻¹' K)
+
+ε : ℝ
+hε : 0 < ε
+K : Set E
+x✝¹ : IsConvexBody K
+x✝ : IsCentrallySymmetric K
+hK : √3 - ε ≤ dBM K ball3
+hKc : IsCompact K
+hKv : Convex ℝ K
+c : E
+hKs : ∀ x ∈ K, 2 • c - x ∈ K
+K0 : Set E := (fun x => x + c) ⁻¹' K
+hK0 : K0 = (fun x => x + c) ⁻¹' K
+c0 : IsCompact K0
+v0 : Convex ℝ K0
+s0 : ∀ x ∈ K0, -x ∈ K0
+x : E
+hx : x ∈ interior K
+⊢ x - c ∈ interior ((fun x => x + c) ⁻¹' K)
+

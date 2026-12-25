@@ -1,0 +1,38 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_30_prob_rhomb_88461245",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2611.21947, Problem 30 (prob:rhombi)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_30_prob_rhomb_88461245 (56s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_30_prob_rhomb_88461245.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_30_prob_rhomb_88461245:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_30_prob_rhomb_88461245.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat),\\n  instLENat.le 1 n →\\n    ∀ (C : ConvexBody (Swarm.E n)),\\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\\n        Real.instLE.le (Swarm.dClass (ConvexBody.instSetLike.coe C) Swarm.IsRectOrthoplex) n.cast\",\"Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)\",\"Swarm.dClass : {n : Nat} → Set (Swarm.E n) → (Set (Swarm.E n) → Prop) → Real := fun {n} C 𝒟 => Real.instInfSet.sInf (Swarm.classRatios C 𝒟)\",\"Swarm.classRatios : {n : Nat} → Set (Swarm.E n) → (Set (Swarm.E n) → Prop) → Set Real := fun {n} C 𝒟 =>\\n  {\\n    Mem := fun l =>\\n      And (Real.instLT.lt 0 l)\\n        (Exists fun D =>\\n          And (𝒟 D)\\n            (Exists fun t =>\\n              And (Set.instLE.le D C)\\n                (Set.instLE.le C (Set.image (fun x => instHAdd.hAdd (instHSMul.hSMul l x) t) D)))) }\",\"Swarm.IsRectOrthoplex : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} D =>\\n  Exists fun P =>\\n    And (Swarm.IsCenteredRectParallelotope P)\\n      (Exists fun p => Eq D (Set.image (fun y => instHAdd.hAdd p y) (Swarm.polar P)))\",\"Swarm.IsCenteredRectParallelotope : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} P =>\\n  Exists fun e =>\\n    Exists fun s =>\\n      And (∀ (i : Fin n), Real.instLT.lt 0 (s i))\\n        (Eq P\\n          {\\n            Mem := fun x =>\\n              ∀ (i : Fin n),\\n                Real.instLE.le\\n                  (abs ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe e i) x))\\n                  (s i) })\",\"Swarm.IsCenteredRectParallelotope._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.polar : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) := fun {n} P =>\\n  {\\n    Mem := fun y =>\\n      ∀ (x : Swarm.E n),\\n        Set.instMembership.mem P x → Real.instLE.le ((PiLp.innerProductSpace fun x => Real).inner Real x y) 1 }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat),\n  instLENat.le 1 n →\n    ∀ (C : ConvexBody (Swarm.E n)),\n      (interior (ConvexBody.instSetLike.coe C)).Nonempty →\n        Real.instLE.le (Swarm.dClass (ConvexBody.instSetLike.coe C) Swarm.IsRectOrthoplex) n.cast",
+   "Swarm.E : Nat → Type := fun n => EuclideanSpace Real (Fin n)",
+   "Swarm.dClass : {n : Nat} → Set (Swarm.E n) → (Set (Swarm.E n) → Prop) → Real := fun {n} C 𝒟 => Real.instInfSet.sInf (Swarm.classRatios C 𝒟)",
+   "Swarm.classRatios : {n : Nat} → Set (Swarm.E n) → (Set (Swarm.E n) → Prop) → Set Real := fun {n} C 𝒟 =>\n  {\n    Mem := fun l =>\n      And (Real.instLT.lt 0 l)\n        (Exists fun D =>\n          And (𝒟 D)\n            (Exists fun t =>\n              And (Set.instLE.le D C)\n                (Set.instLE.le C (Set.image (fun x => instHAdd.hAdd (instHSMul.hSMul l x) t) D)))) }",
+   "Swarm.IsRectOrthoplex : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} D =>\n  Exists fun P =>\n    And (Swarm.IsCenteredRectParallelotope P)\n      (Exists fun p => Eq D (Set.image (fun y => instHAdd.hAdd p y) (Swarm.polar P)))",
+   "Swarm.IsCenteredRectParallelotope : {n : Nat} → Set (Swarm.E n) → Prop := fun {n} P =>\n  Exists fun e =>\n    Exists fun s =>\n      And (∀ (i : Fin n), Real.instLT.lt 0 (s i))\n        (Eq P\n          {\n            Mem := fun x =>\n              ∀ (i : Fin n),\n                Real.instLE.le\n                  (abs ((PiLp.innerProductSpace fun x => Real).inner Real (OrthonormalBasis.instFunLike.coe e i) x))\n                  (s i) })",
+   "Swarm.IsCenteredRectParallelotope._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.polar : {n : Nat} → Set (Swarm.E n) → Set (Swarm.E n) := fun {n} P =>\n  {\n    Mem := fun y =>\n      ∀ (x : Swarm.E n),\n        Set.instMembership.mem P x → Real.instLE.le ((PiLp.innerProductSpace fun x => Real).inner Real x y) 1 }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

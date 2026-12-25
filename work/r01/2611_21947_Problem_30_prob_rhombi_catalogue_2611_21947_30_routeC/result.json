@@ -1,0 +1,17 @@
+{
+ "statement": "Problem 30 of arXiv:2611.21947: d^class_BM(C,R^n) <= n for every n >= 1 and every convex body C in E^n, R^n = rectangular orthoplexes (translates of polars of centred rectangular parallelotopes).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False for n=3: tetrahedra T_eps with vertices (0,0,0),(0,eps,0),(1,0,eps),(2,0,0); some eps in (0,1] has distance >= 3+eps. Compactness as eps->0 plus an exact case analysis. Checked in Lean.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2611_21947_Problem_30_prob_rhomb_88461245",
+ "lean_path": "/home/user/open-math-swarm/work/r01/2611_21947_Problem_30_prob_rhombi_catalogue_2611_21947_30_routeC/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r01/2611_21947_Problem_30_prob_rhombi_catalogue_2611_21947_30_routeC/writeup.md",
+ "references": [
+  "arXiv:2611.21947",
+  "M. Lassak, Proc. Amer. Math. Soc. 130 (2002) 3075-3084 (cited through the survey)"
+ ],
+ "next_step": "Optional: explicit eps, best constant for n=3, dimensions n>=4."
+}
