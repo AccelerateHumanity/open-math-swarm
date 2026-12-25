@@ -39,6 +39,11 @@ ap.add_argument("--mode", default="proof", choices=["proof", "disproof", "answer
 ap.add_argument("--answer-const")
 a = ap.parse_args()
 
+if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
+    # Mathlib is still being compiled from source here; a second lake build would fight with it.
+    sys.exit("LEAN NOT READY: Mathlib is still being compiled on this machine. Do not wait and do not run lake "
+             "yourself. Save the Lean file as a draft (lean_status draft, with lean_path); it is checked later.")
+
 slot = take_slot("lean", SLOTS, 3000)
 if slot is None:
     sys.exit("BUSY: no free Lean slot after 50 minutes; try again")
