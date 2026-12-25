@@ -9,3 +9,4 @@
   Local change to cloud/prior.py: skip GraphQL, 6.5 s between requests, up to 6 tries with longer waits when rate limited.
 - cloud/setup.sh does not create lab/fc-main, which the prompts mention; it was cloned by hand, with the pull requests
   named in the slice as branches pr/NUMBER.
+- Checker tests: all 9 cases as expected (with ~/.elan/bin on PATH).
