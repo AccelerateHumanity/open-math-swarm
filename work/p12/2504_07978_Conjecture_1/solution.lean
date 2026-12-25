@@ -68,7 +68,8 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
   | insert x s hx ih =>
     obtain ⟨e, A, B, he, hS, hA, hB⟩ := ih (fun y hy => hs y (Finset.mem_insert_of_mem hy))
     have hN := hs x (Finset.mem_insert_self x s)
-    set N : ℕ := x.1 ^ 2 + x.2 ^ 2 with hNdef
+    obtain ⟨N, hNdef⟩ : ∃ N : ℕ, N = x.1 ^ 2 + x.2 ^ 2 := ⟨_, rfl⟩
+    rw [← hNdef] at hN
     set u := (gpow x.1 x.2 k).1
     set v := (gpow x.1 x.2 k).2
     have hpz : Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
@@ -80,8 +81,9 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
       have := gpow_spec (x.1 : ℤ) (x.2 : ℤ) k
       simp only [u, v]
       push_cast at this ⊢
-      rw [this, ← mul_pow]
+      rw [this, ← mul_pow, hNdef]
       congr 1
+      push_cast
       ring_nf
       rw [I_sq]
       ring
@@ -90,7 +92,7 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
       intro h0
       apply hN
       have : N = 0 := by exact_mod_cast h0
-      rw [← hNdef, this]; exact dvd_zero p
+      rw [this]; exact dvd_zero p
     have hzne : ((x.2 : ℂ) * I + x.1) ^ k ≠ 0 := by
       intro h0; rw [h0, zero_mul] at hz; exact hNne hz.symm
     -- Fermat
@@ -101,14 +103,15 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
         simpa [Int.gcd_natCast_natCast] using this
       have h1 := Int.ModEq.pow_card_sub_one_eq_one hp hcop
       have h2 : (N : ℤ) ^ k * wt p k x = ((N : ℤ) ^ (p - 1)) ^ k := by
-        simp only [wt]
-        push_cast
-        rw [← pow_mul, ← pow_mul, ← pow_add]
+        have hw : wt p k x = (N : ℤ) ^ (k * (p - 2)) := by
+          simp [wt, hNdef]
+        rw [hw, ← pow_mul, ← pow_add]
         congr 1
-        have : 2 ≤ p := hp.two_le
-        rw [mul_comm (p - 1) k, ← Nat.mul_add_one, mul_comm]
-        congr 1
-        omega
+        obtain ⟨q, hq⟩ : ∃ q, p = q + 2 := ⟨p - 2, by have := hp.two_le; omega⟩
+        rw [hq]
+        simp only [Nat.add_sub_cancel]
+        rw [show q + 2 - 1 = q + 1 by omega]
+        ring
       rw [h2]
       have h3 := (h1.pow k)
       rw [one_pow] at h3
@@ -123,9 +126,10 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
       have : (1 : ℂ) / ((x.2 : ℂ) * I + x.1) ^ k = ((u : ℂ) + v * I) / (N : ℂ) ^ k := by
         rw [eq_div_iff hNne, ← hz]
         field_simp
-      rw [this, mul_add, ← hS]
-      field_simp
-      ring
+      rw [this]
+      have hdiv : (N : ℂ) ^ k * (((u : ℂ) + v * I) / (N : ℂ) ^ k) = u + v * I :=
+        mul_div_cancel₀ _ hNne
+      linear_combination (N : ℂ) ^ k * hS + (e : ℂ) * hdiv
     · have : (N : ℤ) ^ k * A + e * u - e * (N : ℤ) ^ k * Tre p k (insert x s)
           = (N : ℤ) ^ k * (A - e * Tre p k s) - e * u * ((N : ℤ) ^ k * wt p k x - 1) := by
         simp only [Tre, Finset.sum_insert hx, u]; ring
@@ -137,8 +141,74 @@ lemma key (p k : ℕ) (hp : p.Prime) (s : Finset (ℕ × ℕ))
       rw [this]
       exact dvd_sub (dvd_mul_of_dvd_right hB _) (dvd_mul_of_dvd_right hferm _)
 
-lemma compute : ¬ ((19 : ℤ) ∣ Tre 19 36 (idx 19) ∧ (19 : ℤ) ∣ Tim 19 36 (idx 19)) := by
+/-- `(n - m i)^k` reduced mod `p`, with natural-number coordinates (for `m ≤ p`). -/
+def gpowN (p n m : ℕ) : ℕ → ℕ × ℕ
+  | 0 => (1, 0)
+  | k + 1 => match gpowN p n m k with
+    | (a, b) => ((a * n + b * m) % p, (b * n + a * (p - m)) % p)
+
+/-- the weight `N^{k(p-2)}` reduced mod `p` -/
+def wN (p k : ℕ) (x : ℕ × ℕ) : ℕ := ((x.1 ^ 2 + x.2 ^ 2) % p) ^ (k * (p - 2)) % p
+
+/-- real part of the reduced sum, computed in `ℕ` -/
+def TreN (p k : ℕ) (s : Finset (ℕ × ℕ)) : ℕ := (∑ x ∈ s, (gpowN p x.1 x.2 k).1 * wN p k x) % p
+
+/-- imaginary part of the reduced sum, computed in `ℕ` -/
+def TimN (p k : ℕ) (s : Finset (ℕ × ℕ)) : ℕ := (∑ x ∈ s, (gpowN p x.1 x.2 k).2 * wN p k x) % p
+
+lemma gpowN_spec (p n m k : ℕ) (hm : m ≤ p) :
+    ((gpow n m k).1 : ZMod p) = ((gpowN p n m k).1 : ZMod p) ∧
+    ((gpow n m k).2 : ZMod p) = ((gpowN p n m k).2 : ZMod p) := by
+  induction k with
+  | zero => simp [gpow, gpowN]
+  | succ k ih =>
+    obtain ⟨ih1, ih2⟩ := ih
+    rcases h : gpowN p n m k with ⟨a, b⟩
+    rw [h] at ih1 ih2
+    simp only [gpow, gpowN, h]
+    push_cast
+    rw [ih1, ih2, ZMod.natCast_mod, ZMod.natCast_mod]
+    push_cast [Nat.cast_sub hm]
+    constructor
+    · ring
+    · simp only [ZMod.natCast_self]; ring
+
+lemma reduce_re (p k : ℕ) (s : Finset (ℕ × ℕ)) (hs : ∀ x ∈ s, x.2 ≤ p) :
+    ((Tre p k s : ℤ) : ZMod p) = ((∑ x ∈ s, (gpowN p x.1 x.2 k).1 * wN p k x : ℕ) : ZMod p) := by
+  simp only [Tre]
+  push_cast
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [(gpowN_spec p x.1 x.2 k (hs x hx)).1]
+  simp [wt, wN, ZMod.natCast_mod]
+
+lemma reduce_im (p k : ℕ) (s : Finset (ℕ × ℕ)) (hs : ∀ x ∈ s, x.2 ≤ p) :
+    ((Tim p k s : ℤ) : ZMod p) = ((∑ x ∈ s, (gpowN p x.1 x.2 k).2 * wN p k x : ℕ) : ZMod p) := by
+  simp only [Tim]
+  push_cast
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [(gpowN_spec p x.1 x.2 k (hs x hx)).2]
+  simp [wt, wN, ZMod.natCast_mod]
+
+lemma computeN : TreN 19 36 (idx 19) ≠ 0 ∨ TimN 19 36 (idx 19) ≠ 0 := by
   decide +kernel
+
+lemma compute : ¬ ((19 : ℤ) ∣ Tre 19 36 (idx 19) ∧ (19 : ℤ) ∣ Tim 19 36 (idx 19)) := by
+  rintro ⟨h1, h2⟩
+  have hs : ∀ x ∈ idx 19, x.2 ≤ 19 := by
+    intro x hx
+    simp only [idx, Finset.mem_filter, Finset.mem_product, Finset.mem_Icc] at hx
+    omega
+  have e1 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 19).mpr (by exact_mod_cast h1)
+  have e2 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ 19).mpr (by exact_mod_cast h2)
+  rw [reduce_re 19 36 _ hs] at e1
+  rw [reduce_im 19 36 _ hs] at e2
+  rcases computeN with h | h
+  · apply h
+    rw [TreN, ← ZMod.val_natCast, e1, ZMod.val_zero]
+  · apply h
+    rw [TimN, ← ZMod.val_natCast, e2, ZMod.val_zero]
 
 theorem solution : ¬ Statement := by
   intro h
@@ -155,8 +225,8 @@ theorem solution : ¬ Statement := by
   have hre := congrArg Complex.re hc
   have him := congrArg Complex.im hc
   simp at hre him
-  have hre' : d * A = e * 19 * a := by exact_mod_cast hre
-  have him' : d * B = e * 19 * b := by exact_mod_cast him
+  have hre' : d * A = e * 19 * a := Int.cast_injective (α := ℝ) (by push_cast; linarith)
+  have him' : d * B = e * 19 * b := Int.cast_injective (α := ℝ) (by push_cast; linarith)
   have hdA : ((19 : ℕ) : ℤ) ∣ A := by
     have : ((19 : ℕ) : ℤ) ∣ d * A := ⟨e * a, by rw [hre']; push_cast; ring⟩
     rcases hpz.dvd_or_dvd this with h | h

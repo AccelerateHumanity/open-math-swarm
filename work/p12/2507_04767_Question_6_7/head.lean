@@ -101,6 +101,6 @@ lemma cross_hasDeriv {f g : ℝ → ℂ} {f' g' : ℂ} {x : ℝ} (hf : HasDerivA
   have r3 := (Complex.reCLM.hasFDerivAt.comp_hasDerivAt x hg)
   have r4 := (Complex.imCLM.hasFDerivAt.comp_hasDerivAt x hg)
   have := (r1.mul r4).sub (r2.mul r3)
-  unfold cross
-  convert this using 1
-  ring
+  exact this.congr_deriv (by simp [cross]; ring)
+
+attribute [irreducible] e

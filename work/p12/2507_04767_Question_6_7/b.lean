@@ -68,13 +68,13 @@ lemma joint_inverse {F : ℝ × ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
     constructor
     · have : θ ⁻¹' Ioi a = {z | F (z.1, a) < z.2} := by
         ext z
-        simp only [mem_preimage, mem_Ioi, mem_setOf_eq]
+        simp only [mem_preimage, mem_Ioi, mem_ofPred_eq]
         conv_rhs => rw [← r1 z]
         exact (hsm z.1).lt_iff_lt.symm
       rw [this]; exact isOpen_lt c1 continuous_snd
     · have : θ ⁻¹' Iio a = {z | z.2 < F (z.1, a)} := by
         ext z
-        simp only [mem_preimage, mem_Iio, mem_setOf_eq]
+        simp only [mem_preimage, mem_Iio, mem_ofPred_eq]
         conv_rhs => rw [← r1 z]
         exact (hsm z.1).lt_iff_lt.symm
       rw [this]; exact isOpen_lt continuous_snd c1
@@ -113,8 +113,8 @@ lemma joint_inverse {F : ℝ × ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
         have h0 := (hL z).ne'
         refine Prod.ext (by simp) ?_
         have := hsplit z w
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.smul_apply,
-          ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+        simp only [ContinuousLinearMap.prod_apply, smul_apply,
+          sub_apply, ContinuousLinearMap.comp_apply,
           ContinuousLinearMap.inl_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
           smul_eq_mul]
         rw [this]; field_simp; ring)
@@ -122,8 +122,8 @@ lemma joint_inverse {F : ℝ × ℝ → ℝ} (hF : ContDiff ℝ ∞ F)
         intro w
         have h0 := (hL z).ne'
         refine Prod.ext (by simp) ?_
-        simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.smul_apply,
-          ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+        simp only [ContinuousLinearMap.prod_apply, smul_apply,
+          sub_apply, ContinuousLinearMap.comp_apply,
           ContinuousLinearMap.inl_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd',
           smul_eq_mul]
         rw [hsplit]; field_simp; ring)
@@ -239,7 +239,7 @@ lemma dB_le {S₀ S₁ p₀ p₁} (h₀ : Datum S₀ p₀) (h₁ : Datum S₁ p�
   set W : ℝ → ℂ := fun x => (p₁ x - p₀ x) - ((S₁ x - S₀ x : ℝ) : ℂ) * e x with hW
   have hWp : ∀ x, W (x + 2 * Real.pi) = W x := by
     intro x; simp only [hW, h₀.pp, h₁.pp, h₀.Sp, h₁.Sp, e_two_pi]; push_cast; ring
-  have key : ∀ s q, HasDerivAt (fun t => PP t (θ t q)) ((deriv χ s : ℂ) * W (θ s q)) s := by
+  have key : ∀ s q, HasDerivAt (fun t => PP t (θ t q)) (((deriv χ s : ℝ) : ℂ) * W (θ s q)) s := by
     intro s q
     have hω : HasDerivAt (fun t => θ t q) (deriv (fun t => θ t q) s) s :=
       ((hθs.comp (contDiff_prodMk_left q)).differentiable (by simp) s).hasDerivAt
@@ -261,7 +261,7 @@ lemma dB_le {S₀ S₁ p₀ p₁} (h₀ : Datum S₀ p₀) (h₁ : Datum S₁ p�
     push_cast
     linear_combination (e (θ s q)) * a5
   have hder : ∀ s q, HasDerivAt (fun t => Γ t q)
-      ((deriv χ s : ℂ) * (W (θ s q) - W (θ s 0))) s := by
+      (((deriv χ s : ℝ) : ℂ) * (W (θ s q) - W (θ s 0))) s := by
     intro s q
     refine (((key s q).sub (key s 0)).add_const c).congr_deriv ?_
     ring

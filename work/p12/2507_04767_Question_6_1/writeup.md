@@ -144,7 +144,7 @@ This proves the Theorem and, with Step 0, the Corollary.
 
 On 2026-12-25 v3 of the paper still lists the question as open. Web searches and the local lookup found no later
 answer; arXiv:2602.12896 (open problems in billiards and quantitative symplectic geometry) has no text match for this
-paper or its Hofer completion. Not searched: GitHub issues by topic (rate limit), Zenodo, the Palomar registry, Semantic Scholar.
+paper or its Hofer completion. A GitHub issue search for the topic gave nothing relevant, but most GitHub topic queries hit a rate limit. Not searched: Zenodo, the Palomar registry, Semantic Scholar.
 
 ## Lean
 

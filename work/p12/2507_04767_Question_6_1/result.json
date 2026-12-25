@@ -1,0 +1,18 @@
+{
+ "statement": "arXiv:2507.04767v3, Question 6.1: is the map AP -> completion of (BM, d_H) injective? AP = convex polygons of perimeter 1 with a marked boundary point, modulo SE(2). The map is the composition of AP -> completion of AB (Theorem 4.2, corner smoothing; corner markings defined as a limit of non-corner markings) with the extension of [gamma] -> psi_gamma. Correction to the brief: v3 defines BM as psi_D Ham(A,dA), not as the set of maps joined to billiard maps; the two descriptions agree by Theorem 3.1.",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "Answer: YES. Theorem proved: if smooth tables a_i, b_i converge uniformly (as arc-length curves) to marked polygons B1, B2 and d_H(psi_{a_i},psi_{b_i}) -> 0, then B1 = T B2 with T in SE(2). (0) Each class Psi([B]) is represented by tables converging uniformly to B, including when the marked point is a corner (diagonal argument), so the Theorem gives injectivity. (1) Monotonicity of the tangent angle gives locally uniform convergence of tangents on open edges; the only alternative, a full 2pi turn inside an edge, contradicts closedness of B. (2) Hence psi_{a_i} -> psi_B locally uniformly on the open dense set of (q,p) whose chord joins two open edges; the collapse Q_i -> q would force p_i -> +-1. (3) If psi_{B1}, psi_{B2} differ at a common good point, a small disc U has disjoint compact images, so psi_{b_i}^{-1} psi_{a_i} displaces U and d_H >= displacement energy of U > 0 (Remark 2.9), a contradiction. (4) From a common non-corner parameter q, equality for all but finitely many p gives B1' = B2' off finitely many points (after normalizing by SE(2)), hence B1 = B2. Quoted, not reproved: Theorems 3.1, 4.2, 4.5 of the paper and positivity of displacement energy. Lemma 2 was also checked numerically on one pentagon. Checked by its author only: no independent review and no Lean proof. Prior art: nothing found; GitHub topic search was hampered by rate limits, and Zenodo, Palomar, Semantic Scholar could not be opened.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2507_04767_Question_6_1/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2507_04767_Question_6_1/writeup.md",
+ "references": [
+  "arXiv:2507.04767v3 (read in full text)",
+  "Lalonde-McDuff, The geometry of symplectic energy, Ann. of Math. 141 (1995) (cited via the paper, not opened)",
+  "McDuff-Salamon, Introduction to Symplectic Topology, Section 12.3 (cited via the paper, not opened)",
+  "arXiv:2602.12896 (text searched only; no mention of this question found)"
+ ],
+ "next_step": "Independent review of the write-up. For Lean: draft.lean compiles with the proof as sorry; its Statement is the sequence form, which implies injectivity through Theorem 4.2 but does not define the paper's map or the completion. A full proof first needs positivity of displacement energy on the annulus, for which no Mathlib result was found."
+}

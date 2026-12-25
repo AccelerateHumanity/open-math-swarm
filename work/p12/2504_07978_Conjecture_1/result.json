@@ -1,0 +1,6 @@
+{"statement": "Kalinin arXiv:2504.07978 Conjecture 1: for every k>=1 and prime p>17, S_p^(k) = sum_{1<=n,m<=p-1, p not | n^2+m^2} 1/(mi+n)^k is ≡ 0 mod p^{m(k)} in Q(i) (i.e. p-integral after dividing by p^{m(k)}), m(k)=4,3,2,1 for k≡1,2,3,0 mod 4.",
+ "verdict": "claimed_disproof", "confidence": 0.98, "complete_argument": true,
+ "summary": "False. Proved in Lean: S_19^(36) is not ≡ 0 mod 19 (m(36)=1). On paper: for every prime p>17 it fails at k=p^2-1. Mod p, S ≡ sum conj(x)^k N(x)^{-k}, and each term is 1 when (p^2-1)|k, so S ≡ #terms ≡ 1 (p≡3 mod 4) or 3 (p≡1 mod 4). Numerically there are also mod p^4 failures, e.g. v_19(S^(33))=3.",
+ "lean_status": "accepted", "lean_id": "own_arXiv_2504_07978_Conjecture_1_9a59ab70", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p12/2504_07978_Conjecture_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p12/2504_07978_Conjecture_1/writeup.md"}

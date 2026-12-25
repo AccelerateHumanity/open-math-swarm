@@ -168,7 +168,7 @@ lemma table_of_angle {γ : ℝ → ℂ} {θ : ℝ → ℝ} (hγs : ContDiff ℝ 
     linarith
   set K : Set ℂ := {x | ∀ a, 0 ≤ g x a} with hK
   have hKclosed : IsClosed K := by
-    rw [hK, setOf_forall]
+    rw [hK, ofPred_forall]
     exact isClosed_iInter fun a => isClosed_le continuous_const
       (hgc.comp (by fun_prop : Continuous fun x : ℂ => (x, a)))
   have hKconv : Convex ℝ K := by
@@ -210,18 +210,17 @@ lemma table_of_angle {γ : ℝ → ℂ} {θ : ℝ → ℝ} (hγs : ContDiff ℝ 
       refine ⟨a, ?_⟩
       rw [ha]
       apply Complex.ext
-      · rw [e_re, e_re]; simpa using Real.cos_add_int_mul_two_pi _ n
-      · rw [e_im, e_im]; simpa using Real.sin_add_int_mul_two_pi _ n
+      · rw [e_re, e_re]; simp only [zsmul_eq_mul]; exact Real.cos_add_int_mul_two_pi _ n
+      · rw [e_im, e_im]; simp only [zsmul_eq_mul]; exact Real.sin_add_int_mul_two_pi _ n
     have h1 := hx a
     have hxe : x = (‖x‖ : ℂ) * e x.arg := by
       simp only [e]; exact (Complex.norm_mul_exp_arg_mul_I x).symm
     have h2 : cross (e (θ a)) x = -‖x‖ := by
       rw [ha]
-      conv_lhs => rw [hxe]
       have : cross (e (x.arg + Real.pi / 2)) ((‖x‖ : ℂ) * e x.arg)
           = ‖x‖ * cross (e (x.arg + Real.pi / 2)) (e x.arg) := by simp [cross]; ring
-      rw [this, cross_e_e]
-      simp [Real.sin_neg]
+      rw [congrArg (cross (e (x.arg + Real.pi / 2))) hxe, this, cross_e_e]
+      simp
     have h3 := abs_cross_le (e (θ a)) (γ a)
     rw [norm_e, one_mul] at h3
     have h4 := (abs_le.1 h3).1
