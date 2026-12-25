@@ -1,7 +1,7 @@
 name: lean-check
 
 # Checks candidate proofs pushed to check/** branches against the pinned Formal Conjectures
-# statements. See checker/README.md.
+# statements. The README explains what an accepted proof means.
 on:
   push:
     branches: ['check/**']
@@ -54,7 +54,7 @@ jobs:
 
       - name: Check candidates
         working-directory: fc
-        run: python3 ../swarm/checker/ci_check.py . ../swarm ../out
+        run: python3 ../swarm/checker/ci_check.py . ../swarm/candidates ../out
 
       - name: Upload results
         if: always()

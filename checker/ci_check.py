@@ -1,8 +1,15 @@
-"""Check every candidate in <swarm>/candidates against the Formal Conjectures workspace.
+"""Check every candidate proof in a directory against the Formal Conjectures workspace.
 
-Usage (run from the Formal Conjectures checkout): python3 ci_check.py <fc dir> <swarm dir> <out dir>
+Usage: python3 ci_check.py <fc dir> <candidates dir> <out dir>
 
-Each candidate is a pair candidates/<id>.lean + candidates/<id>.json, where the JSON gives
+A candidate is accepted only if
+  1. it uses none of the banned constructs below,
+  2. it compiles,
+  3. Checker.lean confirms that the kernel accepts `Swarm.solution` at exactly the upstream
+     statement, using only the three standard axioms,
+  4. `leanchecker` re-checks every declaration of the candidate module with the kernel.
+
+Each candidate is a pair <id>.lean + <id>.json, where the JSON gives
   target       fully qualified upstream theorem name, e.g. Erdos123.erdos_123
   problem      upstream file relative to FormalConjectures/, e.g. ErdosProblems/123.lean
   mode         proof | disproof | answer          (default proof)
@@ -15,7 +22,7 @@ import re
 import subprocess
 import sys
 
-FC, SW, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
+FC, CANDS, OUT = (pathlib.Path(a).resolve() for a in sys.argv[1:4])
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Constructs that could bypass the kernel or touch the environment; candidates must not use them.
@@ -59,12 +66,12 @@ def write(rec):
 
 
 cands = []
-for meta_path in sorted((SW / "candidates").glob("*.json")):
+for meta_path in sorted(CANDS.glob("*.json")):
     cid = meta_path.stem
     rec = {"id": cid}
     try:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        src = (SW / "candidates" / f"{cid}.lean").read_text(encoding="utf-8")
+        src = (CANDS / f"{cid}.lean").read_text(encoding="utf-8")
     except Exception as e:
         rec.update(ok=False, stage="input", error=repr(e)); write(rec); continue
     rec["meta"] = meta
@@ -97,6 +104,11 @@ def check(item):
     except Exception:
         res = {"ok": False, "error": "checker produced no result"}
     rec.update(checker=res, ok=bool(res.get("ok")), stage="checked" if res.get("ok") else "checker")
+    if rec["ok"]:
+        code, out = run(["lake", "env", "leanchecker", f"Swarm.C{cid}"], 2400)
+        rec["replay"] = "ok" if code == 0 else tail(out, 4000)
+        if code != 0:
+            rec.update(ok=False, stage="replay", error="independent kernel replay failed")
     write(rec)
     return rec
 

@@ -1,0 +1,65 @@
+name: checker-tests
+
+# Runs the proof checker on known-good and known-bad files, including forgeries it must reject.
+on:
+  push:
+    branches: [main]
+    paths: ['checker/**', '.github/workflows/checker-tests.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  FC_SHA: 5f2098d5aa4410777edbbc2d49b5b8671eec7835
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout this repository
+        uses: actions/checkout@v4
+        with:
+          path: swarm
+          persist-credentials: false
+
+      - name: Checkout Formal Conjectures (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_SHA }}
+          path: fc
+          persist-credentials: false
+
+      - name: Install elan
+        run: |
+          set -o pipefail
+          curl -sSfL https://github.com/leanprover/elan/releases/download/v1.4.2/elan-x86_64-unknown-linux-gnu.tar.gz | tar xz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore Lake workspace
+        uses: actions/cache/restore@v4
+        with:
+          path: fc/.lake
+          key: fc-lake-v1-${{ env.FC_SHA }}
+
+      - name: Add Swarm library and checker
+        run: python3 swarm/checker/setup_fc.py fc swarm
+
+      - name: Get Mathlib cache
+        working-directory: fc
+        run: lake exe cache get
+
+      - name: Run checker tests
+        working-directory: fc
+        run: python3 ../swarm/checker/run_tests.py . ../out
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: checker-test-results
+          path: out
+          retention-days: 30
