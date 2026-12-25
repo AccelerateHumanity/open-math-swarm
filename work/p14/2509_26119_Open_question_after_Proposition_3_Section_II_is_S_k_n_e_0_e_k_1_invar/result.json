@@ -1,0 +1,6 @@
+{"statement": "Is S_k(n;(e_0,...,e_{k-1})) = S_k(n;(e_{pi(0)},...,e_{pi(k-1)})) for all k, n, tuples e and permutations pi (arXiv:2509.26119, question after Prop. 3)?",
+ "verdict": "claimed_disproof", "confidence": 0.98, "complete_argument": true,
+ "summary": "No. S_3(4;(1,1,0)) >= 28 (explicit code) while S_3(4;(1,0,1)) <= 26: fibre by middle row m (budget 0); within a fibre, row 0 sees only positions where m=1 and row 2 only positions where m=0; weight-2 fibres hold <=1 word, the other 10 fibres <=2, total 26. Lean-verified. Also for k=3 and every n>=4 some (e,e,0) vs (e,0,e) differ (general fibre argument plus 5-word code for 2e+2+floor(e/2)<=n<=3e+1, explicit checks for n=5,6,8,11); invariance holds for n<=2.",
+ "lean_status": "accepted", "lean_id": "own_arXiv_2509_26119_Open_question_after_Pr_c698e14c", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p14/2509_26119_Open_question_after_Proposition_3_Section_II_is_S_k_n_e_0_e_k_1_invar/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2509_26119_Open_question_after_Proposition_3_Section_II_is_S_k_n_e_0_e_k_1_invar/writeup.md"}

@@ -1,0 +1,17 @@
+{
+ "statement": "For S={a,b} with 0<a<b and every heap h>=0: ozs(h) = o1_AvA(h) - o2_AvA(h), with outcomes as in Definition 2 and ozs as in Section 5 of arXiv:2510.24280v2 (Conjecture 15). The brief's statement is accurate.",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Already proved (true) by GitHub user AlyciaBHZ in Lean 4: commit 2c96c52 of 17 December 2026, merged 22 December 2026 as pull request 3 of lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences. I read its target (matches Conjecture 15) and proof; a text search finds no sorry or added axiom; I did not compile it. prior.py missed it; an extended web search found it only after I had finished and submitted my own proof. No priority is claimed. My independently obtained proof, accepted by our checker: write d=b-a, h=2kb+r or 2kb+b+r with 0<=r<b, K=kb. If b<2a, then o(2kb+r)=(K+e_k(r),K) and o(2kb+b+r)=(K+b,K+e_k(r)), with 0<=e_k(r)<=r, e_k(r)=a for r>=a, and e_k(r)<=e_k(r+d)+d for r<a. If 2a<=b, then o(2kb+r)=(K+p(r),K+q(r)) and o(2kb+b+r)=(K+b+q(r),K+p(r)), where (p,q)=o on [0,b) and p,q<=d. By induction, at every heap the option chosen by the antagonistic mover also maximises the difference of the two totals, so the zero-sum recursion gives o1-o2.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2510_24280_Conjecture_15_07106a9d",
+ "lean_path": "/home/user/open-math-swarm/work/p14/2510_24280_Conjecture_15/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p14/2510_24280_Conjecture_15/writeup.md",
+ "references": [
+  "arXiv:2510.24280v2, Conjecture 15, Definition 2",
+  "https://github.com/lean4human/L4H-20261211-061833-6285-TwoMoveZeroSumScoresEqualAntagonisticPayoffDifferences (pull request 3, commit 2c96c52, lean/proofs/proposition/Solution.lean)"
+ ],
+ "next_step": "Do not publish own_arXiv_2510_24280_Conjecture_15_07106a9d as a new result; if it is listed, list it as a second proof crediting the earlier one. Other lean4human L4H-20261211 repositories cover further items of this paper (Problems 2 and 4 among them, judging by titles); check them before working on those. Not searched: Zenodo, Palomar, Semantic Scholar (blocked), GitHub issues (rate limit)."
+}

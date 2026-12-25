@@ -81,7 +81,7 @@ theorem maz_iff (M : Set (ℝ × ℝ)) : IsMazurkiewicz M ↔
 theorem rot_complex (θ : ℝ) (p : ℝ × ℝ) : ((⟨(rot θ p).1, (rot θ p).2⟩ : ℂ)) =
     Complex.exp (θ * Complex.I) * ⟨p.1, p.2⟩ := by
   rw [Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-  apply Complex.ext <;> simp [rot] <;> ring
+  apply Complex.ext <;> simp [rot, -Complex.ofReal_cos, -Complex.ofReal_sin, add_comm]
 
 /-- A Mazurkiewicz set that is the union of two graphs: the two functions differ everywhere. -/
 theorem two_ne (M : Set (ℝ × ℝ)) (hM : IsMazurkiewicz M) (f g : ℝ → ℝ)

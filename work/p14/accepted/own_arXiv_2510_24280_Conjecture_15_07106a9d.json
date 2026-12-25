@@ -1,0 +1,48 @@
+{
+ "id": "own_arXiv_2510_24280_Conjecture_15_07106a9d",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2510.24280, Conjecture 15"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2510_24280_Conjecture_15_07106a9d (53s)\nwarning: Swarm/Cown_arXiv_2510_24280_Conjecture_15_07106a9d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2510_24280_Conjecture_15_07106a9d:irArts\nwarning: Swarm/Cown_arXiv_2510_24280_Conjecture_15_07106a9d.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "...\nty then\\n      (Swarm.moves S h).attach.sup' ⋯ fun s => instHSub.hSub s.val.cast (a (instHSub.hSub h s.val) ⋯)\\n    else 0\",\"Swarm.moves : Finset Nat → Nat → Finset Nat := fun S h => Finset.filter (fun s => And (instLTNat.lt 0 s) (instLENat.le s h)) S\",\"Swarm.zeroSum._proof_1 : ∀ (S : Finset Nat) (h : Nat), (Swarm.moves S h).Nonempty → (Swarm.moves S h).attach.Nonempty := (no value)\",\"Swarm.zeroSum._proof_2 : ∀ (S : Finset Nat) (h : Nat) (s : Subtype fun x => SetLike.instMembership.mem (Swarm.moves S h) x),\\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => x) (instHSub.hSub h s.val) h := (no value)\",\"Swarm.sub_lt_of_mem_moves : ∀ {S : Finset Nat} {h s : Nat}, SetLike.instMembership.mem (Swarm.moves S h) s → instLTNat.lt (instHSub.hSub h s) h := (no value)\",\"Swarm.sub_lt_of_mem_moves._proof_1_1 : ∀ {h s : Nat}, And (instLTNat.lt 0 s) (instLENat.le s h) → Not (instLTNat.lt (instHSub.hSub h s) h) → False := (no value)\",\"Swarm.outcome : Finset Nat → Prod Swarm.PlayerType Swarm.PlayerType → Nat → Prod Nat Nat := fun S X h => Swarm.outcome._unary S ⟨X, h⟩\",\"Swarm.PlayerType : Type := (no value)\",\"Swarm.outcome._unary : Finset Nat → (_ : Prod Swarm.PlayerType Swarm.PlayerType) ×' Nat → Prod Nat Nat := fun S =>\\n  WellFounded.Nat.fix (fun x => PSigma.casesOn x fun X h => h) fun _x a =>\\n    PSigma.casesOn (motive := fun _x =>\\n      ((y : (_ : Prod Swarm.PlayerType Swarm.PlayerType) ×' Nat) →\\n          InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) y _x → Prod Nat Nat) →\\n        Prod Nat Nat)\\n      _x\\n      (fun X h a =>\\n        if h_1 : (Swarm.moves S h).Nonempty then\\n          let best :=\\n            (Swarm.moves S h).attach.sup fun s => instHAdd.hAdd s.val (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).snd;\\n          let others :=\\n            {\\n              Mem := fun y =>\\n                Exists fun s =>\\n                  And (Eq (instHAdd.hAdd s.val (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).snd) best)\\n                    (Eq y (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).fst) };\\n          { fst := best,\\n            snd :=\\n              Swarm.outcome.match_1 (fun x => Nat) X.fst (fun _ => Nat.instSupSet.sSup others) fun _ =>\\n                Nat.instInfSet.sInf others }\\n        else { fst := 0, snd := 0 })\\n      a\",\"Swarm.outcome._unary._proof_1 : ∀ (S : Finset Nat) (X : Prod Swarm.PlayerType Swarm.PlayerType) (h : Nat)\\n  (s : Subtype fun x => SetLike.instMembership.mem (Swarm.moves S h) x),\\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) ⟨X.swap, instHSub.hSub h s.val⟩\\n    ⟨X, h⟩ := (no value)\",\"Swarm.outcome._unary._proof_2 : ∀ (S : Finset Nat) (X : Prod Swarm.PlayerType Swarm.PlayerType) (h : Nat)\\n  (s : Subtype fun s => SetLike.instMembership.mem (Swarm.moves S h) s),\\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) ⟨X.swap, instHSub.hSub h s.val⟩\\n    ⟨X, h⟩ := (no value)\",\"Swarm.outcome.match_1 : (motive : Swarm.PlayerType → Sort u_1) →\\n  (x : Swarm.PlayerType) →\\n    (Unit → motive Swarm.PlayerType.friendly) → (Unit → motive Swarm.PlayerType.antagonistic) → motive x := fun motive x h_1 h_2 => Swarm.PlayerType.casesOn x (h_1 Unit.unit) (h_2 Unit.unit)\",\"Swarm.PlayerType.friendly : Swarm.PlayerType := (no value)\",\"Swarm.PlayerType.antagonistic : Swarm.PlayerType := (no value)\",\"Swarm.PlayerType.casesOn : {motive : Swarm.PlayerType → Sort u} →\\n  (t : Swarm.PlayerType) → motive Swarm.PlayerType.friendly → motive Swarm.PlayerType.antagonistic → motive t := fun {motive} t friendly antagonistic => Swarm.PlayerType.rec friendly antagonistic t\",\"Swarm.PlayerType.rec : {motive : Swarm.PlayerType → Sort u} →\\n  motive Swarm.PlayerType.friendly → motive Swarm.PlayerType.antagonistic → (t : Swarm.PlayerType) → motive t := (no value)\",\"Swarm.AvA : Prod Swarm.PlayerType Swarm.PlayerType := { fst := Swarm.PlayerType.antagonistic, snd := Swarm.PlayerType.antagonistic }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (S : Finset Nat),\n  Eq S.card 2 →\n    (∀ (s : Nat), SetLike.instMembership.mem S s → instLTNat.lt 0 s) →\n      ∀ (h : Nat),\n        Eq (Swarm.zeroSum S h)\n          (instHSub.hSub (Swarm.outcome S Swarm.AvA h).fst.cast (Swarm.outcome S Swarm.AvA h).snd.cast)",
+   "Swarm.zeroSum : Finset Nat → Nat → Int := fun S =>\n  WellFounded.Nat.fix (fun x => x) fun h a =>\n    if hne : (Swarm.moves S h).Nonempty then\n      (Swarm.moves S h).attach.sup' ⋯ fun s => instHSub.hSub s.val.cast (a (instHSub.hSub h s.val) ⋯)\n    else 0",
+   "Swarm.moves : Finset Nat → Nat → Finset Nat := fun S h => Finset.filter (fun s => And (instLTNat.lt 0 s) (instLENat.le s h)) S",
+   "Swarm.zeroSum._proof_1 : ∀ (S : Finset Nat) (h : Nat), (Swarm.moves S h).Nonempty → (Swarm.moves S h).attach.Nonempty := (no value)",
+   "Swarm.zeroSum._proof_2 : ∀ (S : Finset Nat) (h : Nat) (s : Subtype fun x => SetLike.instMembership.mem (Swarm.moves S h) x),\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => x) (instHSub.hSub h s.val) h := (no value)",
+   "Swarm.sub_lt_of_mem_moves : ∀ {S : Finset Nat} {h s : Nat}, SetLike.instMembership.mem (Swarm.moves S h) s → instLTNat.lt (instHSub.hSub h s) h := (no value)",
+   "Swarm.sub_lt_of_mem_moves._proof_1_1 : ∀ {h s : Nat}, And (instLTNat.lt 0 s) (instLENat.le s h) → Not (instLTNat.lt (instHSub.hSub h s) h) → False := (no value)",
+   "Swarm.outcome : Finset Nat → Prod Swarm.PlayerType Swarm.PlayerType → Nat → Prod Nat Nat := fun S X h => Swarm.outcome._unary S ⟨X, h⟩",
+   "Swarm.PlayerType : Type := (no value)",
+   "Swarm.outcome._unary : Finset Nat → (_ : Prod Swarm.PlayerType Swarm.PlayerType) ×' Nat → Prod Nat Nat := fun S =>\n  WellFounded.Nat.fix (fun x => PSigma.casesOn x fun X h => h) fun _x a =>\n    PSigma.casesOn (motive := fun _x =>\n      ((y : (_ : Prod Swarm.PlayerType Swarm.PlayerType) ×' Nat) →\n          InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) y _x → Prod Nat Nat) →\n        Prod Nat Nat)\n      _x\n      (fun X h a =>\n        if h_1 : (Swarm.moves S h).Nonempty then\n          let best :=\n            (Swarm.moves S h).attach.sup fun s => instHAdd.hAdd s.val (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).snd;\n          let others :=\n            {\n              Mem := fun y =>\n                Exists fun s =>\n                  And (Eq (instHAdd.hAdd s.val (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).snd) best)\n                    (Eq y (a ⟨X.swap, instHSub.hSub h s.val⟩ ⋯).fst) };\n          { fst := best,\n            snd :=\n              Swarm.outcome.match_1 (fun x => Nat) X.fst (fun _ => Nat.instSupSet.sSup others) fun _ =>\n                Nat.instInfSet.sInf others }\n        else { fst := 0, snd := 0 })\n      a",
+   "Swarm.outcome._unary._proof_1 : ∀ (S : Finset Nat) (X : Prod Swarm.PlayerType Swarm.PlayerType) (h : Nat)\n  (s : Subtype fun x => SetLike.instMembership.mem (Swarm.moves S h) x),\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) ⟨X.swap, instHSub.hSub h s.val⟩\n    ⟨X, h⟩ := (no value)",
+   "Swarm.outcome._unary._proof_2 : ∀ (S : Finset Nat) (X : Prod Swarm.PlayerType Swarm.PlayerType) (h : Nat)\n  (s : Subtype fun s => SetLike.instMembership.mem (Swarm.moves S h) s),\n  InvImage (fun x1 x2 => instLTNat.lt x1 x2) (fun x => PSigma.casesOn x fun X h => h) ⟨X.swap, instHSub.hSub h s.val⟩\n    ⟨X, h⟩ := (no value)",
+   "Swarm.outcome.match_1 : (motive : Swarm.PlayerType → Sort u_1) →\n  (x : Swarm.PlayerType) →\n    (Unit → motive Swarm.PlayerType.friendly) → (Unit → motive Swarm.PlayerType.antagonistic) → motive x := fun motive x h_1 h_2 => Swarm.PlayerType.casesOn x (h_1 Unit.unit) (h_2 Unit.unit)",
+   "Swarm.PlayerType.friendly : Swarm.PlayerType := (no value)",
+   "Swarm.PlayerType.antagonistic : Swarm.PlayerType := (no value)",
+   "Swarm.PlayerType.casesOn : {motive : Swarm.PlayerType → Sort u} →\n  (t : Swarm.PlayerType) → motive Swarm.PlayerType.friendly → motive Swarm.PlayerType.antagonistic → motive t := fun {motive} t friendly antagonistic => Swarm.PlayerType.rec friendly antagonistic t",
+   "Swarm.PlayerType.rec : {motive : Swarm.PlayerType → Sort u} →\n  motive Swarm.PlayerType.friendly → motive Swarm.PlayerType.antagonistic → (t : Swarm.PlayerType) → motive t := (no value)",
+   "Swarm.AvA : Prod Swarm.PlayerType Swarm.PlayerType := { fst := Swarm.PlayerType.antagonistic, snd := Swarm.PlayerType.antagonistic }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2506.20556",
+   "label": "Conjecture stated without number, end of Section 1 (p. 3)",
+   "title": "On the Erdős-Ko-Rado problem of flags with type {1, n-3} of finite sets",
+   "url": "https://arxiv.org/abs/2506.20556",
+   "statement": "Let [n]={1,...,n}. For s>=2 let Gamma(n,1,n-s) be the graph whose vertices are the pairs (A,B) with A subset B subset [n], |A|=1, |B|=n-s, where (A1,B1) and (A2,B2) are adjacent iff B1 ∪ B2=[n], A1 ∩ B2=∅ and A2 ∩ B1=∅. Conjecture: for every s>=2, if n is large enough compared to s, the independence number of Gamma(n,1,n-s) equals C(n,s+1) + (1/s)*C(s^2,s+1). (Equivalently, with C=[n]\\B: vertices are pairs (a,C), |C|=s, a not in C; (a1,C1),(a2,C2) are adjacent iff C1∩C2=∅, a1 in C2, a2 in C1.)",
+   "known": "Paper: s=2 (Metsch, n>=5: C(n,3)+2) and s=3 (n>=9: C(n,4)+42), by shifting, a weight argument and induction on n with computer base cases n=9,10. Open for s>=4. Our own quick local search reached exactly the conjectured value for (n,s)=(5,2),(6,2),(7,2),(9,3),(10,3), never more.",
+   "why": "We noticed a natural source of the constant: take all (a,C) with a>max C, but on the first m points use the star {C contains 1}. This has size C(n,s+1)+s*C(m-1,s)-C(m,s+1), maximal at m=s^2 and m=s^2-1, with value exactly (1/s)*C(s^2,s+1) (maximum checked numerically for s=2..5). So the lower bound is easy and only the upper bound for large n is needed. First attack: shift, then use induction/stability for large n (alpha(n)-C(n,s+1) should become constant) and reduce to a finite core where a weighted EKR theorem decides. In parallel search s=4, n=14..18 (conjectured constant 1092) for a better core, which would refute it. This is a plan, not a proof.",
+   "status_check": "prior.py on the arXiv number and on content words, GitHub issue/PR searches (2506.20556, Heering flags, Metsch Kneser flags): no hit. One web search shows only Metsch 2105.06764, this paper, and later work of Heering on projective spaces. Zenodo, Palomar, Semantic Scholar and direct arXiv listings could not be opened; web results were seen as extracts only. ",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2505.02564",
+   "label": "Open question, Section 5, first item (also: is g(2,3,2) equal to 2 or 3?)",
+   "title": "Bounded diameter variations of Ryser's conjecture",
+   "url": "https://arxiv.org/abs/2505.02564",
+   "statement": "Let G be a finite simple graph with independence number 2 whose edges are coloured red and blue. Is it always true that V(G) is the union of the vertex sets of two monochromatic subgraphs H1, H2 of G (each connected with all edges of one colour, the two colours may differ or agree), each of diameter at most 3 (diameter measured inside H_i)? A weaker form, also open in the paper: diameters at most 3 and at most 4.",
+   "known": "Paper: true with diameters (4,4), false with (2,2) (7-vertex antihole); (3,3) holds if the complement is bipartite, for odd antiholes, and if some vertex v leaves two disjoint cliques each containing exactly one non-neighbour of v. English et al.: complete multipartite graphs with at least three parts. Our quick SAT refinement loop (own code, not independently checked) found that (3,3) always holds for 5, 6 and 7 vertices; n=8 and n=9 were not finished (about 9,000 and 15,000 candidate colourings, no counterexample).",
+   "why": "The complement is triangle-free, so the structure is strong, and either answer is within reach: a counterexample on 8 to 13 vertices is a finite object that Lean can check by decide, and the search space can be cut by listing maximal triangle-free complements up to isomorphism and running one SAT problem per graph. If none appears, extend the paper's (4,4) proof, which uses the classification of 2-coloured cliques of diameter exactly 3.",
+   "status_check": "prior.py: no hit. GitHub PR search for the number: nothing. Web: later papers 2506.11696 (2-reachable sets, extract only) and 2608.25081 (August 2026, complete bipartite graphs, diameter 3; introduction read) appear; neither claims the case of independence number 2. Zenodo, Palomar, Semantic Scholar and direct arXiv listings could not be opened; web results were seen as extracts only. ",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2507.15435",
+   "label": "Conjecture 1",
+   "title": "On Hamiltonian bypasses in digraphs and bipartite digraphs",
+   "url": "https://arxiv.org/abs/2507.15435",
+   "statement": "Digraphs are finite, without loops or parallel arcs, opposite arcs allowed; d(x)=d^+(x)+d^-(x). A digraph is 2-strong if it has at least 3 vertices and stays strongly connected after deleting any at most one vertex. Conjecture: let D be a 2-strong digraph of order p. If p-1 vertices of D have degree at least p, then D contains a Hamiltonian bypass, i.e. a Hamiltonian path x1 x2 ... xp such that x1 xp is also an arc of D.",
+   "known": "Paper: true if D is Hamiltonian or if the exceptional vertex z has d(z)>(p-1)/3 (earlier bound 0.4(p-1)). The non-Hamiltonian family H(n), n>=8, with d(z)=4 does have a bypass. Our quick random local search (own code, one minute per order p=5,6,7,8) found no counterexample; this is weak evidence.",
+   "why": "Only non-Hamiltonian D with one low-degree vertex z remain, a narrow class: D-z is strong with every degree at least p-2, so near-extremal results of Meyniel type give strong structure (D-z Hamiltonian or explicit). First attack: SAT search for p=8..12 with small d(z), which is where a counterexample would sit; then insert z into a Hamiltonian cycle or path of D-z.",
+   "status_check": "prior.py on number and words: no hit. GitHub issue/PR searches for 'Hamiltonian bypass', the number and the author: nothing relevant. Two web searches show only the author's own papers. Zenodo, Palomar, Semantic Scholar and direct arXiv listings could not be opened; web results were seen as extracts only. ",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2507.05827",
+   "label": "Conjecture 1 (Section 5)",
+   "title": "Judicious Partitions in Edge-Weighted Graphs with Bounded Maximum Weighted Degree",
+   "url": "https://arxiv.org/abs/2507.05827",
+   "statement": "Let k>=4 and let G be a graph of order n with nonnegative edge weights w; w(G) is the total weight, Delta_w(G) the maximum and d_w(G)=2w(G)/n the average weighted degree. Conjecture: V(G) has a partition X1,...,Xk such that both (i) the total weight of edges between different parts is at least ((k-1)/k) w(G) + ((k-1)/(2k)) (1-h) d_w(G), where h=(k-2)^2/(4(n-1)(k-1)) if k is even and h=(k-3)/(4(n-1)) if k is odd; and (ii) max_i w(G[Xi]) <= w(G)/k^2 + ((k-1)/(2k^2)) Delta_w(G). (The paper says 'every weighted graph' and a k-partition; empty parts are allowed here. The range k>=4 is our reading, the cases k=2,3 being theorems of the paper.)",
+   "known": "Paper: the analogous statement for k=2 and k=3; each of (i) and (ii) separately for every k. Our quick exact test (own code) found no counterexample among all graphs with 4 to 7 vertices for k=4,5 and about 190,000 random weighted graphs with 5 to 8 vertices for k=4,5,6.",
+   "why": "Both bounds are known separately and the authors note that they are never tight together for k>=4, so there is slack. First attack: average over a random balanced partition and correct the heaviest part by moving vertices, as for k=3, using the slack; or optimise the weights by linear programming on K_n for a counterexample. The case analysis for k=3 is long, so the general proof may take more than a day.",
+   "status_check": "prior.py: no hit; GitHub PR search for the number and issue/PR searches for the content: nothing relevant. One web search: only this paper and 2509.20994 (3-partitions), no proof for k>=4. Zenodo, Palomar, Semantic Scholar and direct arXiv listings could not be opened; web results were seen as extracts only. ",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "24 abstracts read; 20 papers fetched and their conjecture/problem passages searched, 11 of them read more closely (relevant sections, not whole papers). Dropped because already settled according to GitHub hits (seen as titles or summaries, not checked by us): 2505.10727 fixed-k liminal burning of hypercubes, 2505.10501 sign of the Steiner hyperdeterminant, 2507.13566 rank parity for two part sizes, 2506.04993 well-hued Conjecture 2, 2505.12035 Conjecture 7. The GitHub search was rate limited, so some queries of prior.py gave no answer; most were repeated by hand."
+}

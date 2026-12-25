@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2509_26119_Open_question_after_Pr_c698e14c",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2509.26119, Open question after Proposition 3 (Section II)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2509_26119_Open_question_after_Pr_c698e14c (25s)\nwarning: Swarm/Cown_arXiv_2509_26119_Open_question_after_Pr_c698e14c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2509_26119_Open_question_after_Pr_c698e14c:irArts\nwarning: Swarm/Cown_arXiv_2509_26119_Open_question_after_Pr_c698e14c.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (k n : Nat) (e : Fin k → Nat) (π : Equiv.Perm (Fin k)),\\n  Eq (Swarm.S k n e) (Swarm.S k n fun j => e (EquivLike.toFunLike.coe π j))\",\"Swarm.S : (k : Nat) → Nat → (Fin k → Nat) → Nat := fun k n e => Nat.instSupSet.sSup { Mem := fun m => Exists fun C => And (Swarm.IsCECC e C) (Eq C.card m) }\",\"Swarm.IsCECC : {k n : Nat} → (Fin k → Nat) → Finset (Fin n → Fin (instHAdd.hAdd k 1)) → Prop := fun {k n} e C =>\\n  ∀ (x : Fin n → Fin (instHAdd.hAdd k 1)),\\n    SetLike.instMembership.mem C x →\\n      ∀ (x' : Fin n → Fin (instHAdd.hAdd k 1)),\\n        SetLike.instMembership.mem C x' →\\n          ∀ (y : Fin k → Fin n → Bool), Swarm.Reachable e x y → Swarm.Reachable e x' y → Eq x x'\",\"Swarm.Reachable : {k n : Nat} → (Fin k → Nat) → (Fin n → Fin (instHAdd.hAdd k 1)) → (Fin k → Fin n → Bool) → Prop := fun {k n} e s y => ∀ (j : Fin k), instLENat.le (hammingDist (Swarm.row s j) (y j)) (e j)\",\"Swarm.row : {k n : Nat} → (Fin n → Fin (instHAdd.hAdd k 1)) → Fin k → Fin n → Bool := fun {k n} s j t => ((instHSub.hSub k j.val).decLe (s t).val).decide (instLENat.le (instHSub.hSub k j.val) (s t).val)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (k n : Nat) (e : Fin k → Nat) (π : Equiv.Perm (Fin k)),\n  Eq (Swarm.S k n e) (Swarm.S k n fun j => e (EquivLike.toFunLike.coe π j))",
+   "Swarm.S : (k : Nat) → Nat → (Fin k → Nat) → Nat := fun k n e => Nat.instSupSet.sSup { Mem := fun m => Exists fun C => And (Swarm.IsCECC e C) (Eq C.card m) }",
+   "Swarm.IsCECC : {k n : Nat} → (Fin k → Nat) → Finset (Fin n → Fin (instHAdd.hAdd k 1)) → Prop := fun {k n} e C =>\n  ∀ (x : Fin n → Fin (instHAdd.hAdd k 1)),\n    SetLike.instMembership.mem C x →\n      ∀ (x' : Fin n → Fin (instHAdd.hAdd k 1)),\n        SetLike.instMembership.mem C x' →\n          ∀ (y : Fin k → Fin n → Bool), Swarm.Reachable e x y → Swarm.Reachable e x' y → Eq x x'",
+   "Swarm.Reachable : {k n : Nat} → (Fin k → Nat) → (Fin n → Fin (instHAdd.hAdd k 1)) → (Fin k → Fin n → Bool) → Prop := fun {k n} e s y => ∀ (j : Fin k), instLENat.le (hammingDist (Swarm.row s j) (y j)) (e j)",
+   "Swarm.row : {k n : Nat} → (Fin n → Fin (instHAdd.hAdd k 1)) → Fin k → Fin n → Bool := fun {k n} s j t => ((instHSub.hSub k j.val).decLe (s t).val).decide (instLENat.le (instHSub.hSub k j.val) (s t).val)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}
