@@ -1,0 +1,49 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/342.lean",
+   "target": "Erdos342.erdos_342.parts.i",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.93,
+   "summary": "No proof or disproof found and no formalization flaw (the statement is about the real, unique Ulam sequence). Computation up to 10^7: 273407 of the 740368 Ulam numbers a have a+2 also Ulam, a stable proportion of about 37%, which suggests the answer is yes but proves nothing. The best growth bound found, u_n <= exp(C sqrt n) (Kravitz, Nov 2026), is far from controlling pairs. Sources not opened: erdosproblems.com, OEIS, Palomar, Zenodo (blocked); GitHub issue/PR search was rate-limited on every attempt, so issue 2120 was not read. ",
+   "lean_status": "none",
+   "references": [
+    "N. Kravitz, The Ulam sequence grows subexponentially, arXiv:2611.17584v1 (read)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/342.md",
+   "next_step": "Retry GitHub search and issue 2120 when the rate limit clears; otherwise leave."
+  },
+  {
+   "file": "ErdosProblems/342.lean",
+   "target": "Erdos342.erdos_342.parts.ii",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.93,
+   "summary": "No proof or disproof found and no formalization flaw. arXiv:2511.13066v3 lists eventual periodicity of the gaps of U(1,2) as open. Elementary remark: eventual periodicity would give positive density p/P, so parts ii and iii cannot both hold. Computation on 740368 terms: for every p <= 370184 there is m >= 370182 with d(m+p) != d(m), so no periodic tail of that size is visible. Sources not opened: erdosproblems.com, OEIS, Palomar, Zenodo (blocked); GitHub issue/PR search was rate-limited on every attempt, so issue 2120 was not read. ",
+   "lean_status": "none",
+   "references": [
+    "arXiv:2511.13066v3 (relevant passage read)",
+    "N. Kravitz, The Ulam sequence grows subexponentially, arXiv:2611.17584v1 (read)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/342.md",
+   "next_step": "Retry GitHub search and issue 2120 when the rate limit clears; otherwise leave."
+  },
+  {
+   "file": "ErdosProblems/342.lean",
+   "target": "Erdos342.erdos_342.parts.iii",
+   "verdict": "no_progress",
+   "tractability": 0,
+   "confidence": 0.93,
+   "summary": "Not settled by any source I could open. Agama's arXiv:2007.02697v12 claims density 0, but neither argument proves it. Theorem 5.1 uses Prop. 3.6, which claims C=(n-1)/delta(n) >> n/log2 n for every addition chain by citing the upper bound for the shortest chain only; the chain 1,2,...,n has C about 1, and the same reasoning would give density 0 to all positive integers. Theorem 6.8 is conditional on a hypothesis that forces the Ulam numbers to have density 1 (use the pairs (1,m-1)), which is impossible since |U cap [1,m)| <= m/2+1 for m in U. Kravitz (Nov 2026) says even the asymptotic growth rate is unknown. Computation: ratio 0.0740 at 10^6 and at 10^7, which suggests the statement is false but proves nothing. No formalization flaw. Sources not opened: erdosproblems.com, OEIS, Palomar, Zenodo (blocked); GitHub issue/PR search was rate-limited on every attempt, so issue 2120 was not read. ",
+   "lean_status": "none",
+   "references": [
+    "T. Agama, Ulam numbers have zero density, arXiv:2007.02697v12 (read; argument invalid)",
+    "N. Kravitz, The Ulam sequence grows subexponentially, arXiv:2611.17584v1 (read)",
+    "arXiv:2511.13066v3 (relevant passage read)"
+   ],
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/342.md",
+   "next_step": "Retry GitHub search and issue 2120 when the rate limit clears; otherwise leave."
+  }
+ ]
+}

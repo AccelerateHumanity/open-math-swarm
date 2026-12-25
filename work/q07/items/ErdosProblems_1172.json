@@ -1,0 +1,56 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1172.lean",
+   "target": "Erdos1172.erdos_1172.part1",
+   "verdict": "solved_in_literature",
+   "tractability": 10,
+   "confidence": 0.99,
+   "summary": "True, and a corollary of the Erdos-Rado theorem (1956), so the 'open' tag is wrong. We proved (2^k)^+ -> (k^+)^2_2 in Lean by the partition-tree argument and deduced the exact statement: GCH gives 2^aleph_1 = aleph_2 < |omega_3|, so there is a homogeneous set of size aleph_2, which contains a red set of type omega_2 or a blue set of type omega_1+2. The checker accepted it. A Lean proof of this part (conj1) was already public in open-math-agents, so nothing here is new. The statement is probably a mis-transcription: Baumgartner-Hajnal-Todorcevic p. 2 lists omega_3 -> (omega_2+2)^2_omega together with Parts 2 and 3, and the Tokengrinder repository reports that the 1999 source is cropped after 'omega_3 -> (omega_2'. That repository calls the countable-colour relation still open. Not opened: erdosproblems.com, Palomar registry, Zenodo, Komjath's 2025 survey, the 1999 booklet; open-math-agents issue 170165 was seen only as a search extract.",
+   "references": [
+    "Erdos, Rado, A partition calculus in set theory, Bull. AMS 62 (1956) 427-489 (not opened)",
+    "Baumgartner, Hajnal, Todorcevic, Extensions of the Erdos-Rado Theorem, arXiv:math/9311207, p. 2 (read)",
+    "github.com/lefttosolve2/open-math-agents, proofs/erdos-1172.lean on main (text read; not compiled)",
+    "Tokengrinder, github.com/tokengr1nder/Erdos1172, commit 7f82f613 (21 Nov 2026), Erdos1172/Solution.lean (statements, Solution.lean, README, PROOF.md read; not compiled)"
+   ],
+   "lean_status": "accepted",
+   "lean_mode": "proof",
+   "lean_id": "ErdosProblems_1172_bc0d77cf",
+   "lean_path": "/home/user/open-math-swarm/work/q07/lean/ErdosProblems_1172/part1.lean",
+   "next_step": "Report upstream: tag part1 as solved and add the intended relation omega_3 -> (omega_2+2)^2_omega under GCH.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/1172.md"
+  },
+  {
+   "file": "ErdosProblems/1172.lean",
+   "target": "Erdos1172.erdos_1172.part2",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.96,
+   "summary": "Already proved (true). Tokengrinder's public Lean repository has Erdos1172.erdos_1172.part2, universe polymorphic, with the same definitions of GCH and OrdinalRamsey, so it is this exact statement. A second Lean proof (conj2, universe 0) is in open-math-agents, proofs/erdos-1172.lean. We compiled neither. We read conj2 in full as mathematics and found no gap: an ideal of non-positive sets closed under aleph_1 unions, a point with joint red and blue positivity, and an omega_1-branching tree of height omega whose aleph_1^aleph_0 = aleph_1 branches give red omega_2+omega_1 or blue omega_2+omega. The write-up has an outline. The earlier report that this part is open is out of date. Not opened: erdosproblems.com, Palomar registry, Zenodo, Komjath's 2025 survey, the 1999 booklet; open-math-agents issue 170165 was seen only as a search extract.",
+   "references": [
+    "Tokengrinder, github.com/tokengr1nder/Erdos1172, commit 7f82f613 (21 Nov 2026), Erdos1172/Solution.lean (statements, Solution.lean, README, PROOF.md read; not compiled)",
+    "github.com/lefttosolve2/open-math-agents, proofs/erdos-1172.lean on main (text read; not compiled)",
+    "Baumgartner, Hajnal, Todorcevic, Extensions of the Erdos-Rado Theorem, arXiv:math/9311207, p. 2 (read)"
+   ],
+   "lean_status": "none",
+   "next_step": "Report upstream with credit to Tokengrinder; compile the public proof in an isolated environment if a second check is wanted.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/1172.md"
+  },
+  {
+   "file": "ErdosProblems/1172.lean",
+   "target": "Erdos1172.erdos_1172.part3",
+   "verdict": "solved_in_literature",
+   "tractability": 1,
+   "confidence": 0.95,
+   "summary": "Already proved (true). Tokengrinder's public Lean repository has Erdos1172.erdos_1172.part3, universe polymorphic, with the same definitions of GCH and OrdinalRamsey, so it is this exact statement. A second Lean proof (conj3, universe 0) is in open-math-agents, proofs/erdos-1172.lean. We compiled neither. We read conj3 in full, though more quickly than conj2, checked its final step in detail and found no gap. The earlier report that this part is open is out of date. Not opened: erdosproblems.com, Palomar registry, Zenodo, Komjath's 2025 survey, the 1999 booklet; open-math-agents issue 170165 was seen only as a search extract.",
+   "references": [
+    "Tokengrinder, github.com/tokengr1nder/Erdos1172, commit 7f82f613 (21 Nov 2026), Erdos1172/Solution.lean (statements, Solution.lean, README, PROOF.md read; not compiled)",
+    "github.com/lefttosolve2/open-math-agents, proofs/erdos-1172.lean on main (text read; not compiled)",
+    "Baumgartner, Hajnal, Todorcevic, Extensions of the Erdos-Rado Theorem, arXiv:math/9311207, p. 2 (read)"
+   ],
+   "lean_status": "none",
+   "next_step": "Report upstream with credit to Tokengrinder; compile the public proof in an isolated environment if a second check is wanted.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/1172.md"
+  }
+ ]
+}

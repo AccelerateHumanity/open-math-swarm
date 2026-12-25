@@ -1,0 +1,80 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/62.lean",
+   "target": "Erdos62.erdos_62",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.9,
+   "summary": "Not settled. A third-party repository dated 2026-12-23 (jrusakie) gives partial results and says the problem remains open; I did not check it. The published disproofs of the large_girth variant do not decide this statement: their host is (shift graph) x K_{aleph_1}, and two hosts of that product form always share finite k-chromatic subgraphs. Remark (corollary of a cited theorem, not progress on the target): the analogue with aleph_1 replaced by aleph_0 is false. Take the disjoint union of finite graphs of unbounded chromatic number whose C4-free subgraphs are all 3-colourable (Nguyen-Walczak, arXiv 2609.40192, Thm 1.3) and the disjoint union of finite graphs of girth >= 5 and unbounded chromatic number; every common subgraph is C4-free, hence 3-colourable. So a positive proof must use uncountability. I read that paper's reduction but not the proof of its key Theorem 2.1. No formalization flaw found. No resolution in the sources I could reach; the Palomar registry, Zenodo, erdosproblems.com and the GitHub issue search (rate limited) were not available, so prior art there is unchecked.",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/pull/11352",
+    "https://github.com/jrusakie/erdos62-partial-results",
+    "https://github.com/Presencis-com/erdos-62-large-girth-disproof",
+    "https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
+    "https://arxiv.org/abs/2609.40192",
+    "https://arxiv.org/abs/1902.08177"
+   ],
+   "next_step": "Look for a ZFC pair of aleph_1-chromatic graphs whose common finite subgraphs are 3-colourable, or check the partial results in jrusakie/erdos62-partial-results.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/62.md"
+  },
+  {
+   "file": "ErdosProblems/62.lean",
+   "target": "Erdos62.erdos_62.variants.aleph0",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "summary": "Not settled; it implies erdos_62 (proved in the file). Elementary remark: it is equivalent to asking that any two aleph_1-chromatic graphs share a k-chromatic subgraph for every finite k. Pass to finite pieces by de Bruijn-Erdos, and choose them disjoint, since deleting finitely many vertices keeps chromatic number aleph_1. No formalization flaw found. No resolution in the sources I could reach; the Palomar registry, Zenodo, erdosproblems.com and the GitHub issue search (rate limited) were not available, so prior art there is unchecked.",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/pull/11352",
+    "https://github.com/jrusakie/erdos62-partial-results",
+    "https://github.com/Presencis-com/erdos-62-large-girth-disproof",
+    "https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
+    "https://arxiv.org/abs/2609.40192",
+    "https://arxiv.org/abs/1902.08177"
+   ],
+   "next_step": "Look for a ZFC pair of aleph_1-chromatic graphs whose common finite subgraphs are 3-colourable, or check the partial results in jrusakie/erdos62-partial-results.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/62.md"
+  },
+  {
+   "file": "ErdosProblems/62.lean",
+   "target": "Erdos62.erdos_62.variants.finite_collection",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "summary": "Not settled; it implies erdos_62 (n=2, proved in the file). The cases n=0 and n=1 are trivially true (K_4; de Bruijn-Erdos). A lean4human repository registers this statement; its main branch has no solution file. No formalization flaw found. No resolution in the sources I could reach; the Palomar registry, Zenodo, erdosproblems.com and the GitHub issue search (rate limited) were not available, so prior art there is unchecked.",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/pull/11352",
+    "https://github.com/jrusakie/erdos62-partial-results",
+    "https://github.com/Presencis-com/erdos-62-large-girth-disproof",
+    "https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
+    "https://arxiv.org/abs/2609.40192",
+    "https://arxiv.org/abs/1902.08177"
+   ],
+   "next_step": "Look for a ZFC pair of aleph_1-chromatic graphs whose common finite subgraphs are 3-colourable, or check the partial results in jrusakie/erdos62-partial-results.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/62.md"
+  },
+  {
+   "file": "ErdosProblems/62.lean",
+   "target": "Erdos62.erdos_62.variants.finite_collection_aleph0",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.9,
+   "summary": "Not settled; it implies the other three targets. As for pairs, it is equivalent to having a common k-chromatic subgraph of the family for every finite k. No formalization flaw found. No resolution in the sources I could reach; the Palomar registry, Zenodo, erdosproblems.com and the GitHub issue search (rate limited) were not available, so prior art there is unchecked.",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/pull/11352",
+    "https://github.com/jrusakie/erdos62-partial-results",
+    "https://github.com/Presencis-com/erdos-62-large-girth-disproof",
+    "https://github.com/lean4human/L4H-20261216-021734-DBF6-FiniteFourChromaticSubgraphsOfLargeGirth",
+    "https://arxiv.org/abs/2609.40192",
+    "https://arxiv.org/abs/1902.08177"
+   ],
+   "next_step": "Look for a ZFC pair of aleph_1-chromatic graphs whose common finite subgraphs are 3-colourable, or check the partial results in jrusakie/erdos62-partial-results.",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/62.md"
+  }
+ ]
+}

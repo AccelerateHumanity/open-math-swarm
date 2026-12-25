@@ -1,0 +1,20 @@
+[
+  {
+    "file": "Wikipedia/IntegerFactorization.lean",
+    "target": "PolyTime.isPolyTime_primeFactorsList",
+    "verdict": "no_progress",
+    "tractability": 0,
+    "confidence": 0.97,
+    "summary": "The statement `IsPolyTime Nat.primeFactorsList` unfolds to: there is a Mathlib `FinTM2` machine with a `Polynomial \u2115` time bound that, on input n encoded in little-endian binary (so input length \u0398(log n)), outputs the encoded list of prime factors of n within time polynomial in the input length. That is exactly 'integer factorization is in FP on a deterministic classical machine'. I checked for formalization flaws and found none: the time bound is evaluated at the binary input length (no unary-encoding loophole that would make trial division polynomial), the `List \u2115` output encoding (self-delimiting blocks, length 2k+1 per element) stays polynomial in the input length, the edge cases primeFactorsList 0 = primeFactorsList 1 = [] are single inputs and change nothing, and the alphabet equivalences are to `Bool` exactly. The TM2 multi-stack model is polynomially equivalent to multitape Turing machines, so the captured class is standard FP. The sources I could reach (prior.py over formal-conjectures PRs; WebSearch) show no resolution: only mechanical refactor PRs touch the file, and the literature still treats the problem as open, with the best deterministic bounds sub-exponential (Strassen O(N^{1/4+\u03b5}), Harvey O(N^{1/5} log^{16/5} N)). No progress; a proof would break RSA and a disproof would imply P \u2260 NP.",
+    "lean_status": "none",
+    "next_step": "None. Faithful formalization of a headline open problem in complexity theory; the swarm should not spend further effort here.",
+    "references": [
+      "https://en.wikipedia.org/wiki/Integer_factorization",
+      "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_computer_science",
+      "Mathlib Computability/TuringMachine/Computable.lean (TM2ComputableInPolyTime)",
+      "FormalConjecturesForMathlib/Computability/Complexity.lean (IsPolyTime)",
+      "FormalConjecturesForMathlib/Computability/BitstringEncoding.lean"
+    ],
+    "writeup_path": "/home/user/open-math-swarm/work/q07/triage/no_progress/Wikipedia_IntegerFactorization.md"
+  }
+]
