@@ -37,4 +37,4 @@ def run(N):
                 if all(ok(k) for k in range(n)): rec()
                 al[i]=al[j]=-1
     rec(); return mn
-for N in range(1,5): print(N,"min cycles, labelled count",run(N),flush=True)
+for N in range(1,int(sys.argv[1])+1): print(N,"min cycles, labelled count",run(N),flush=True)
