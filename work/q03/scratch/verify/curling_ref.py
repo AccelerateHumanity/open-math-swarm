@@ -41,7 +41,7 @@ for t in range(60000):
     n=random.randint(1,40);b=random.choice([3,3,4,5,6]);mode=random.random()
     if mode<.5: s=[random.randint(2,b) for _ in range(n)]
     else:
-        w=[random.randint(-1,b) for _ in range(random.randint(1,8))]; s=(w*20)[:n]
+        w=[random.randint(-1,b) for _ in range(random.randint(1,8))]; s=(w*40)[:n]
         if random.random()<.5:s[random.randrange(n)]=random.randint(1,b)
     x=orbit(s);mx=max(mx,len(x)-n)
     # 0-index i = position i+1; tail indices >=n
