@@ -1,0 +1,16 @@
+{
+ "statement": "arXiv:2609.30257v1, Conjecture 7.2.5: Q_infty is isomorphic to Omega Sigma CP^infty as a group object in the weak homotopy category; in particular the two spaces are homotopy equivalent.",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Proof by extending over the James construction. For finite complexes K, [K,Q_infty] is a group natural in K. Key lemma (A x X^n, V_k = union of the first k faces where an X-coordinate is the basepoint): a class in [Sigma^j V_k,Y] is determined by its restrictions to the faces, and [Sigma^j(A x X^n),Y] -> [Sigma^j V_k,Y] is onto; simultaneous induction on k for all j,n using coordinate retractions, correction terms in the group and the Puppe sequence. Hence (id x q_m)^*: [A x J_mX,Y] -> [A x X^m,Y] is injective, and pr_1^*f...pr_m^*f descends to a unique class on J_mX, compatible in m, in X and with concatenation. Slither embeddings P^n -> Q_infty (snake 0^{n-1}, matroid U_{1,n+1}) are compatible up to homotopy, so they give a weakly multiplicative F: J CP^infty -> Q_infty. On homology F sends the free generators [P^n] to R_{0^{n-1}}=H_n, which freely generate NSym; so F is a homology isomorphism between simply connected spaces of CW type, a homotopy equivalence, and an isomorphism of group objects. James: J CP^infty = Omega Sigma CP^infty as H-spaces. The proof uses the paper's own results (Q_infty is a simply connected weak H-group, uniqueness of slither embeddings up to homotopy, H_* = NSym), whose Section 4 proofs were not re-derived. Checked by hand only, not refereed or formalized. Prior-art search was incomplete: Zenodo, Palomar and Semantic Scholar blocked, GitHub issue search partly rate-limited, and PR 209708 not opened by me (the brief says it concerns Prop. 2.4.1).",
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r03/2609_30257_Conjecture_7_2_5_cj_homotopic2james_catalogue_2609_30257_02_s_routeC/writeup.md",
+ "references": [
+  "arXiv:2609.30257v1",
+  "I. M. James, Reduced product spaces, Ann. of Math. 62 (1955) (cited from memory)",
+  "A. Hatcher, Algebraic Topology, 3.C and 4.J (cited from memory)",
+  "A. Baker, B. Richter, Quasisymmetric functions from a topological point of view, Math. Scand. 103 (2008) (as cited in the paper)"
+ ],
+ "next_step": "Independent line-by-line review of Lemma 1 and Lemma 3; repeat the GitHub search when the rate limit resets. Lean needs the James construction and toric Richardson varieties, absent from Mathlib."
+}

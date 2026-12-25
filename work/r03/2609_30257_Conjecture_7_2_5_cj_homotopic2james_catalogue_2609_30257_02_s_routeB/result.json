@@ -1,0 +1,17 @@
+{
+ "statement": "arXiv:2609.30257v1, Conjecture 7.2.5: Q_infty is isomorphic to Omega Sigma CP^infty as a group object in the weak homotopy category; in particular the two spaces are homotopy equivalent.",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "True, by a weak-homotopy version of James's extension theorem. For finite complexes K, [K,Y] (Y=Q_infty) is a group natural in K. (1) [A_1^...^A_k,Y] -> [A_1x...xA_k,Y] is injective (also after smashing with any finite W): in the Puppe sequence, restriction [Sigma(AxB)^W,Y] -> [Sigma(AvB)^W,Y] is onto via pr_A^*a.pr_B^*b. (2) So if a finite complex L is filtered with successive quotients smash products, each covered by a map from the corresponding product, a class in [L,Y] is determined by its pullbacks to those products. This applies to the fat wedge FW_m (faces X^S) and to J_mX x J_kX (maps X^i x X^j). (3) Hence f_m=pr_1^*f...pr_m^*f on X^m agrees on FW_m with the pullback of the class already built on J_{m-1}X; homotopy extension glues, and uniqueness gives compatibility in m, in X and with concatenation. (4) Slither embeddings P^n=X_s, s=0^{n-1} (matroid U_{1,n+1}), are compatible up to homotopy and give f: CP^infty -> Q_infty, hence a weakly multiplicative F: J CP^infty -> Q_infty. (5) F_* is a ring map hitting R_{0^{n-1}}=H_n, generators of NSym, so it is onto; ranks are 2^{d-1} on both sides, so it is an isomorphism, and Whitehead applies. (6) James: J CP^infty = Omega Sigma CP^infty as H-spaces. Depends on the paper's results (Q_infty a simply connected weak H-group, uniqueness of slither embeddings up to homotopy, H_*=NSym); the combinatorial Lemma 4.3.7 behind them was not re-derived. The topology was checked by hand only; not refereed, not formalized. The routeC folder holds an independently written proof on the same overall route with a differently proved gluing lemma. The extension theorem is classical in spirit (James); the new content is its application to Q_infty. Zenodo, Palomar and Semantic Scholar could not be searched.",
+ "references": [
+  "arXiv:2609.30257v1",
+  "I. M. James, Reduced product spaces, Ann. of Math. 62 (1955) (from memory)",
+  "A. Hatcher, Algebraic Topology, 3.C and 4.J (from memory)",
+  "J. Milnor, On spaces having the homotopy type of a CW-complex, Trans. AMS 90 (1959) (from memory)",
+  "A. Baker, B. Richter, Quasisymmetric functions from a topological point of view, Math. Scand. 103 (2008) (as cited in the paper)"
+ ],
+ "lean_status": "none",
+ "writeup_path": "/home/user/open-math-swarm/work/r03/2609_30257_Conjecture_7_2_5_cj_homotopic2james_catalogue_2609_30257_02_s_routeB/writeup.md",
+ "next_step": "Independent referee reading of Lemmas 1-4, then merge with the routeC write-up into one note. Lean would first need the James construction, Puppe sequences and toric Richardson varieties, absent from Mathlib."
+}
