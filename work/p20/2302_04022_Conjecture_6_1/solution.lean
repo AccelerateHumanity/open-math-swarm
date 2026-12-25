@@ -216,7 +216,7 @@ theorem coeff_y (g : Perm (Fin n)) : (youngSymmetrizer ζ).coeff g =
   classical
   unfold youngSymmetrizer
   rw [Finset.sum_mul, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
-  refine Finset.sum_congr (by first | rfl | (ext a; exact Finset.mem_filter.trans Finset.mem_filter.symm)) fun p _ => ?_
+  refine Finset.sum_congr (by ext a; simp only [mem_filter, mem_univ, true_and]; exact Iff.rfl) fun p _ => ?_
   rw [MonoidAlgebra.coeff_single_mul_apply, one_mul, MonoidAlgebra.coeff_sum,
     Finsupp.finsetSum_apply]
   simp only [MonoidAlgebra.coeff_single, Finsupp.single_apply]
@@ -342,6 +342,8 @@ end core
 
 /-! ### The four shapes -/
 
+set_option linter.unusedSimpArgs false
+
 section shapes
 variable {n : ℕ} {ζ : n.Partition}
 
@@ -356,7 +358,9 @@ theorem box_ex {i j : ℕ} (h : j < (rowLens ζ).getD i 0) : ∃ a, row ζ a = i
     rw [List.getD_eq_default _ _ (not_lt.1 hc)] at h
     omega
   rw [List.getD_eq_getElem _ _ hi] at h
-  refine ⟨(tableau ζ).symm ⟨⟨i, hi⟩, ⟨j, h⟩⟩, ?_, ?_⟩ <;> simp [row, col]
+  refine ⟨(tableau ζ).symm ⟨⟨i, hi⟩, ⟨j, h⟩⟩, ?_, ?_⟩
+  · unfold row; rw [Equiv.apply_symm_apply]
+  · unfold col; rw [Equiv.apply_symm_apply]
 
 theorem sort_replicate (m a : ℕ) :
     (Multiset.replicate m a).sort (· ≥ ·) = List.replicate m a := by
@@ -448,7 +452,7 @@ theorem shape_hook (hn : 7 ≤ n) : ∃ w x y : Fin n, w ≠ x ∧ w ≠ y ∧ x
       have hc : col (partHook n hn) a = 0 := by omega
       have hr2 : r < 2 := by
         by_contra hge
-        rw [List.getD_eq_default _ _ (by simpa using hge)] at h
+        rw [List.getD_eq_default _ _ (by simp; omega)] at h
         omega
       have h12 : r = 0 ∨ r = 1 := by omega
       rcases h12 with rfl | rfl
@@ -534,8 +538,7 @@ theorem six (g : Perm (Fin n)) {w x y : Fin n} (hwx : w ≠ x) (hwy : w ≠ y) (
   · left
     obtain ⟨h1 | h1 | h1, h2 | h2 | h2⟩ := h
     · exact absurd (h1.trans h2.symm) hg
-    · exact ⟨swap w x * swap x y, by simp [s5, s2, s6, s1, h1, h2] <;> skip, by
-        simp [s5, s2, s6, s1, h1, h2], by
+    · exact ⟨swap w y * swap x y, by simp [s5, s3, h1, h2], by simp [s6, s4, h1, h2], by
         simp [br, ind, h1, h2, sg_mul, sg_swap, *, hwx.symm, hwy.symm, hxy.symm], by simp⟩
     · exact ⟨swap w x, by simp [h1], by simp [s2, h2], by
         simp [br, ind, h1, h2, sg_swap, *, hwx.symm, hwy.symm, hxy.symm], by simp⟩
@@ -544,7 +547,7 @@ theorem six (g : Perm (Fin n)) {w x y : Fin n} (hwx : w ≠ x) (hwy : w ≠ y) (
     · exact absurd (h1.trans h2.symm) hg
     · exact ⟨1, by simp [h1], by simp [h2], by
         simp [br, ind, h1, h2, sg_one, *, hwx.symm, hwy.symm, hxy.symm], by simp⟩
-    · exact ⟨swap w y * swap x y, by simp [s5, s3, h1, h2], by simp [s6, s4, h1, h2], by
+    · exact ⟨swap w x * swap x y, by simp [s5, s2, h1, h2], by simp [s6, s1, h1, h2], by
         simp [br, ind, h1, h2, sg_mul, sg_swap, *, hwx.symm, hwy.symm, hxy.symm], by simp⟩
     · exact ⟨swap x y, by simp [h1], by simp [h2], by
         simp [br, ind, h1, h2, sg_swap, *, hwx.symm, hwy.symm, hxy.symm], by simp⟩
@@ -790,7 +793,7 @@ theorem two_main (hn : 7 ≤ n) : ∃ w u x v : Fin n,
       rw [ite_eq_right, ite_eq_right, ite_eq_right, ite_eq_right, ite_eq_right, ite_eq_right,
         ite_eq_right, ite_eq_right]
       · ring
-      all_goals (rintro ⟨h1, h2⟩; first | exact H1 (by simp [h1, h2]) | exact H2 (by simp [h1, h2]))
+      all_goals (rintro ⟨h1, h2⟩; first | (refine H1 ?_; simp [h1, h2]; done) | (refine H2 ?_; simp [h1, h2]; done))
   refine ⟨w, u, x, v, ⟨hwu, hwx, hwv, hux, huv, hxv⟩, ?_, ?_⟩
   · intro g
     rcases key g with ⟨p, q, hp, hq, e, _⟩ | ⟨h, _⟩
@@ -802,5 +805,390 @@ theorem two_main (hn : 7 ≤ n) : ∃ w u x v : Fin n,
     · rw [semi_y.zero h, h0, mul_zero]
 
 end coeffs
+
+/-! ### Counting cycles with two prescribed values -/
+
+section count
+variable {n : ℕ}
+
+/-- the number of `s ∈ C` with `s x = x'`, `s y = y'` -/
+noncomputable def N2 (C : Finset (Perm (Fin n))) (x x' y y' : Fin n) : ℂ :=
+  ∑ s ∈ C, ind s x x' y y'
+
+/-- the number of `s ∈ C` with `s x = x'` -/
+noncomputable def N1 (C : Finset (Perm (Fin n))) (x x' : Fin n) : ℂ :=
+  ∑ s ∈ C, if s x = x' then 1 else 0
+
+variable {C : Finset (Perm (Fin n))}
+
+theorem N2_symm (x x' y y' : Fin n) : N2 C x x' y y' = N2 C y y' x x' := by
+  unfold N2 ind
+  refine Finset.sum_congr rfl fun s _ => ?_
+  simp only [and_comm]
+
+theorem conj_iff (p s : Perm (Fin n)) (x x' : Fin n) :
+    (p * s * p⁻¹) (p x) = p x' ↔ s x = x' := by
+  simp [Perm.mul_apply]
+
+theorem N2_conj (hC : ConjInv C) (p : Perm (Fin n)) (x x' y y' : Fin n) :
+    N2 C (p x) (p x') (p y) (p y') = N2 C x x' y y' := by
+  unfold N2
+  rw [← sum_conj hC p]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  unfold ind
+  simp only [conj_iff]
+
+theorem N1_conj (hC : ConjInv C) (p : Perm (Fin n)) (x x' : Fin n) :
+    N1 C (p x) (p x') = N1 C x x' := by
+  unfold N1
+  rw [← sum_conj hC p]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  simp only [conj_iff]
+
+theorem sum_one (F : Fin n → ℂ) (p : Fin n) (c : ℂ) (h : ∀ b, b ≠ p → F b = c) :
+    ∑ b, F b = F p + ((n : ℂ) - 1) * c := by
+  have : ∀ b, F b = c + if b = p then F p - c else 0 := by
+    intro b
+    by_cases e : b = p
+    · simp [e]
+    · simp [e, h b e]
+  rw [Finset.sum_congr rfl fun b _ => this b, Finset.sum_add_distrib, Finset.sum_ite_eq']
+  simp; ring
+
+theorem sum_two (F : Fin n → ℂ) {p q : Fin n} (hpq : p ≠ q) (c : ℂ)
+    (h : ∀ b, b ≠ p → b ≠ q → F b = c) :
+    ∑ b, F b = F p + F q + ((n : ℂ) - 2) * c := by
+  have : ∀ b, F b = c + (if b = p then F p - c else 0) + if b = q then F q - c else 0 := by
+    intro b
+    by_cases e : b = p
+    · subst e; simp [hpq]
+    by_cases e' : b = q
+    · subst e'; simp [e]
+    · simp [e, e', h b e e']
+  rw [Finset.sum_congr rfl fun b _ => this b, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_ite_eq', Finset.sum_ite_eq']
+  simp; ring
+
+theorem sum_three (F : Fin n → ℂ) {p q r : Fin n} (hpq : p ≠ q) (hpr : p ≠ r) (hqr : q ≠ r)
+    (c : ℂ) (h : ∀ b, b ≠ p → b ≠ q → b ≠ r → F b = c) :
+    ∑ b, F b = F p + F q + F r + ((n : ℂ) - 3) * c := by
+  have : ∀ b, F b = c + (if b = p then F p - c else 0) + (if b = q then F q - c else 0) +
+      if b = r then F r - c else 0 := by
+    intro b
+    by_cases e : b = p
+    · subst e; simp [hpq, hpr]
+    by_cases e' : b = q
+    · subst e'; simp [e, hqr]
+    by_cases e'' : b = r
+    · subst e''; simp [e, e']
+    · simp [e, e', e'', h b e e' e'']
+  rw [Finset.sum_congr rfl fun b _ => this b, Finset.sum_add_distrib, Finset.sum_add_distrib,
+    Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.sum_ite_eq', Finset.sum_ite_eq']
+  simp; ring
+
+/-- summing over the last value -/
+theorem sum_N2 (x x' y : Fin n) : ∑ b, N2 C x x' y b = N1 C x x' := by
+  unfold N2 N1
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun s _ => ?_
+  unfold ind
+  by_cases h : s x = x' <;> simp [h]
+
+theorem sum_N1 (x : Fin n) : ∑ b, N1 C x b = C.card := by
+  unfold N1
+  rw [Finset.sum_comm]
+  simp
+
+variable (C) in
+/-- `C` is closed under conjugation, its elements have `f` fixed points and contain no 2-cycle -/
+structure Good (f : ℕ) : Prop where
+  conj : ConjInv C
+  fix : ∀ s ∈ C, (Finset.univ.filter fun a => s a = a).card = f
+  no2 : ∀ s ∈ C, ∀ x y, x ≠ y → s x = y → s y ≠ x
+
+variable {f : ℕ} (G : Good C f)
+include G
+
+theorem e1 (x : Fin n) : (n : ℂ) * N1 C x x = C.card * f := by
+  have h1 : ∑ a, N1 C a a = (n : ℂ) * N1 C x x := by
+    rw [Finset.sum_congr rfl fun a _ => (?_ : N1 C a a = N1 C x x)]
+    · simp
+    · have := N1_conj G.conj (swap x a) x x
+      rwa [swap_apply_left] at this
+  rw [← h1]
+  unfold N1
+  rw [Finset.sum_comm, Finset.sum_congr rfl fun s hs => (?_ : _ = (f : ℂ))]
+  · simp
+  · rw [Finset.sum_boole, G.fix s hs]
+
+theorem e2 {x y : Fin n} (hxy : x ≠ y) :
+    ((n : ℂ) - 1) * N2 C x x y y = N1 C x x * (f - 1) := by
+  have h1 : ∑ a, N2 C x x a a = N2 C x x x x + ((n : ℂ) - 1) * N2 C x x y y := by
+    apply sum_one
+    intro b hb
+    have := N2_conj G.conj (swap y b) x x y y
+    rwa [swap_apply_left, swap_apply_of_ne_of_ne hxy hb.symm] at this
+  have h2 : ∑ a, N2 C x x a a = N1 C x x * f := by
+    unfold N2 N1
+    rw [Finset.sum_comm, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun s hs => ?_
+    unfold ind
+    by_cases h : s x = x
+    · simp only [h, true_and, if_true, one_mul]
+      rw [Finset.sum_boole, G.fix s hs]
+    · simp [h]
+  have h3 : N2 C x x x x = N1 C x x := by unfold N2 N1 ind; simp
+  rw [h2, h3] at h1
+  linear_combination -h1
+
+theorem e3 {x y : Fin n} (hxy : x ≠ y) :
+    N1 C x x + ((n : ℂ) - 1) * N1 C x y = C.card := by
+  rw [← sum_N1 x]
+  symm; apply sum_one
+  intro b hb
+  have := N1_conj G.conj (swap y b) x y
+  rwa [swap_apply_left, swap_apply_of_ne_of_ne hxy hb.symm] at this
+
+theorem N2_ne {x x' y : Fin n} (hxy : x ≠ y) : N2 C x x' y x' = 0 := by
+  unfold N2 ind
+  refine Finset.sum_eq_zero fun s _ => ?_
+  rw [ite_eq_right]
+  rintro ⟨h1, h2⟩
+  exact hxy (s.injective (h1.trans h2.symm))
+
+theorem e5 {x y : Fin n} (hxy : x ≠ y) : N2 C x y y x = 0 := by
+  unfold N2 ind
+  refine Finset.sum_eq_zero fun s hs => ?_
+  rw [ite_eq_right]
+  rintro ⟨h1, h2⟩
+  exact G.no2 s hs x y hxy h1 h2
+
+theorem e4 {x y z : Fin n} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
+    N2 C x x y y + ((n : ℂ) - 2) * N2 C x x y z = N1 C x x := by
+  rw [← sum_N2 x x y, sum_two _ hxy (N2 C x x y z), N2_ne G hxy]
+  · ring
+  · intro b h1 h2
+    have := N2_conj G.conj (swap z b) x x y z
+    rwa [swap_apply_left, swap_apply_of_ne_of_ne hxz h1.symm,
+      swap_apply_of_ne_of_ne hyz h2.symm] at this
+
+theorem e6 {x y z : Fin n} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
+    ((n : ℂ) - 2) * N2 C x y y z = N1 C x y := by
+  rw [← sum_N2 x y y, sum_two _ hxy (N2 C x y y z), N2_ne G hxy, e5 G hxy]
+  · ring
+  · intro b h1 h2
+    have := N2_conj G.conj (swap z b) x y y z
+    rwa [swap_apply_left, swap_apply_of_ne_of_ne hxz h1.symm,
+      swap_apply_of_ne_of_ne hyz h2.symm] at this
+
+theorem e7 {x y z u : Fin n} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hxu : x ≠ u)
+    (hyu : y ≠ u) (hzu : z ≠ u) :
+    N2 C y y x z + N2 C y x x z + ((n : ℂ) - 3) * N2 C x z y u = N1 C x z := by
+  rw [← sum_N2 x z y, sum_three _ hxy hxz hyz (N2 C x z y u), N2_ne G hxy, N2_symm y y,
+    N2_symm y x]
+  · ring
+  · intro b h1 h2 h3
+    have := N2_conj G.conj (swap u b) x z y u
+    rwa [swap_apply_left, swap_apply_of_ne_of_ne hxu h1.symm,
+      swap_apply_of_ne_of_ne hyu h2.symm, swap_apply_of_ne_of_ne hzu h3.symm] at this
+
+end count
+
+/-! ### The case `n = 23`, `I = {19, 22, 23}` -/
+
+section final
+
+/-- the `k`-cycles in `S_23` -/
+noncomputable abbrev K (k : ℕ) : Finset (Perm (Fin 23)) := cycles 23 {k}
+
+theorem mem_K {k : ℕ} {s : Perm (Fin 23)} : s ∈ K k ↔ s.IsCycle ∧ s.support.card = k := by
+  simp [K, cycles]
+
+theorem card_K {k : ℕ} (h2 : 2 ≤ k) (hk : k ≤ 23) : (K k).card = (k - 1).factorial * Nat.choose 23 k := by
+  have h := Perm.card_of_cycleType_singleton (α := Fin 23) h2 (by simpa using hk)
+  rw [Fintype.card_fin] at h
+  rw [← h]
+  congr 1
+  ext s
+  rw [mem_K, mem_filter]
+  constructor
+  · rintro ⟨h1, h3⟩; exact ⟨mem_univ _, by rw [h1.cycleType, h3]⟩
+  · rintro ⟨-, h1⟩
+    have hc : s.IsCycle := by rw [← Perm.card_cycleType_eq_one, h1]; rfl
+    refine ⟨hc, ?_⟩
+    rw [hc.cycleType] at h1
+    exact Multiset.singleton_inj.1 h1
+
+theorem good_K {k : ℕ} (h3 : 3 ≤ k) : Good (K k) (23 - k) where
+  conj := cycles_conj _
+  fix s hs := by
+    have h := (mem_K.1 hs).2
+    have e : (Finset.univ.filter fun a => s a = a) = s.supportᶜ := by
+      ext a; simp
+    rw [e, Finset.card_compl, h, Fintype.card_fin]
+  no2 s hs x y hxy h1 h2 := by
+    obtain ⟨hc, hk⟩ := mem_K.1 hs
+    have hsq : (s ^ 2) x = x := by rw [pow_two, Perm.mul_apply, h1, h2]
+    have hx : s x ≠ x := by rw [h1]; exact hxy.symm
+    have h22 : s ^ 2 = 1 := (hc.pow_eq_one_iff).2 ⟨x, hx, hsq⟩
+    have := orderOf_dvd_of_pow_eq_one h22
+    rw [hc.orderOf, hk] at this
+    have := Nat.le_of_dvd (by norm_num) this
+    omega
+
+theorem sg_K {k : ℕ} {s : Perm (Fin 23)} (hs : s ∈ K k) : sg s = -(-1) ^ k := by
+  obtain ⟨hc, hk⟩ := mem_K.1 hs
+  unfold sg
+  rw [hc.sign, hk]
+  push_cast
+  ring
+
+theorem split_I (F : Perm (Fin 23) → ℂ) : ∑ s ∈ cycles 23 {19, 22, 23}, F s =
+    ∑ s ∈ K 19, F s + ∑ s ∈ K 22, F s + ∑ s ∈ K 23, F s := by
+  classical
+  have e : cycles 23 {19, 22, 23} = (K 19 ∪ K 22) ∪ K 23 := by
+    ext s; simp [K, cycles]; tauto
+  rw [e, Finset.sum_union, Finset.sum_union]
+  · rw [Finset.disjoint_left]; intro s h1 h2
+    have := (mem_K.1 h1).2; have := (mem_K.1 h2).2; omega
+  · rw [Finset.disjoint_left]; intro s h1 h2
+    have h2 := (mem_K.1 h2).2
+    rcases Finset.mem_union.1 h1 with h | h <;> have := (mem_K.1 h).2 <;> omega
+
+theorem sum_inv (F : Perm (Fin 23) → ℂ) (I : Finset ℕ) :
+    ∑ s ∈ cycles 23 I, F s⁻¹ = ∑ s ∈ cycles 23 I, F s := by
+  have h : ∀ s ∈ cycles 23 I, s⁻¹ ∈ cycles 23 I := by
+    intro s hs
+    simp only [cycles, mem_filter, mem_univ, true_and] at hs ⊢
+    exact ⟨hs.1.inv, by rw [Perm.support_inv]; exact hs.2⟩
+  exact Finset.sum_bij' (fun a _ => a⁻¹) (fun a _ => a⁻¹) h h (by simp) (by simp) (by simp)
+
+/-- all counts, solved -/
+theorem br_sum {C : Finset (Perm (Fin 23))} {f : ℕ} (G : Good C f) {w x y : Fin 23}
+    (hwx : w ≠ x) (hwy : w ≠ y) (hxy : x ≠ y) :
+    ∑ s ∈ C, br s w x y = C.card * ((f - 1) * (f - 2)) / (22 * 21) := by
+  have a1 := e1 G x
+  have a1' := e1 G y
+  have a2 := e2 G hxy
+  have a3 := e3 G hxy
+  have a3' := e3 G hxy.symm
+  have a3w := e3 G hwx.symm
+  have a4 := e4 G hxy hwx.symm hwy.symm
+  have a4' := e4 G hxy.symm hwy.symm hwx.symm
+  have a6 := e6 G hxy hwx.symm hwy.symm
+  have a6' := e6 G hxy.symm hwy.symm hwx.symm
+  have a5 := e5 G hxy
+  have s2 := N2_symm (C := C) x x y y
+  have : ∑ s ∈ C, br s w x y = N2 C x x y y - N2 C x y y x - N2 C y y x w - N2 C x x y w +
+      N2 C y x x w + N2 C x y y w := by
+    rw [N2_symm y y, N2_symm y x]
+    unfold br N2
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [this, a5]
+  push_cast at *
+  grind
+
+theorem bs_sum {C : Finset (Perm (Fin 23))} {f : ℕ} (G : Good C f) {w u x v : Fin 23}
+    (h : w ≠ u ∧ w ≠ x ∧ w ≠ v ∧ u ≠ x ∧ u ≠ v ∧ x ≠ v) :
+    ∑ s ∈ C, bs s w u x v = C.card * (f * (f - 3)) / (23 * 20) := by
+  obtain ⟨hwu, hwx, hwv, hux, huv, hxv⟩ := h
+  have : ∑ s ∈ C, bs s w u x v = N2 C u u v v + N2 C u v v u - N2 C v v u w - N2 C u v v w
+      - N2 C u u v x - N2 C v u u x + N2 C u w v x + N2 C u x v w := by
+    rw [N2_symm v v, N2_symm v u]
+    unfold bs N2
+    simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
+  rw [this, e5 G huv]
+  have a1 := e1 G u
+  have a1' := e1 G v
+  have a2 := e2 G huv
+  have a2' := N2_symm (C := C) u u v v
+  have a3 := e3 G huv
+  have a3' := e3 G huv.symm
+  have a3w := e3 G hwu.symm
+  have a3x := e3 G hux
+  have b1 := e4 G huv.symm hwv.symm hwu.symm
+  have b2 := e6 G huv hwu.symm hwv.symm
+  have b3 := e4 G huv hux hxv.symm
+  have b4 := e6 G huv.symm hxv.symm hux
+  have b5 := e7 G huv hwu.symm hwv.symm hux hxv.symm hwx
+  have b6 := e7 G huv hux hxv.symm hwu.symm hwv.symm hwx.symm
+  have b7 := e4 G huv.symm hxv.symm hux
+  have b8 := e6 G huv.symm hwv.symm hwu.symm
+  push_cast at *
+  grind
+
+theorem c19 : ((K 19).card : ℂ) = 56693019164221440000 := by
+  rw [card_K (by norm_num) (by norm_num)]
+  norm_num [Nat.factorial, Nat.choose]
+theorem c22 : ((K 22).card : ℂ) = 1175091669949317120000 := by
+  rw [card_K (by norm_num) (by norm_num)]
+  norm_num [Nat.factorial, Nat.choose]
+theorem c23 : ((K 23).card : ℂ) = 1124000727777607680000 := by
+  rw [card_K (by norm_num) (by norm_num)]
+  norm_num [Nat.factorial, Nat.choose]
+
+theorem val_ones : eigenvalue (partOnes 23) {19, 22, 23} = 5602076992512000000 := by
+  rw [eigenvalue_eq cover_ones]
+  have : ∑ s ∈ cycles 23 {19, 22, 23}, (youngSymmetrizer (partOnes 23)).coeff s⁻¹ =
+      5602076992512000000 := by
+    simp only [y_ones, sg_inv]
+    rw [split_I, Finset.sum_congr rfl fun s hs => sg_K hs, Finset.sum_congr rfl fun s hs => sg_K hs,
+      Finset.sum_congr rfl fun s hs => sg_K hs]
+    simp only [Finset.sum_const, nsmul_eq_mul, c19, c22, c23]
+    norm_num
+  rw [this]; norm_num
+
+theorem signed (F : Perm (Fin 23) → ℂ) : ∑ s ∈ cycles 23 {19, 22, 23}, sg s * F s =
+    ∑ s ∈ K 19, F s - ∑ s ∈ K 22, F s + ∑ s ∈ K 23, F s := by
+  have h : ∀ k, ∑ s ∈ K k, sg s * F s = -(-1) ^ k * ∑ s ∈ K k, F s := by
+    intro k
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun s hs => by rw [sg_K hs]
+  rw [split_I, h, h, h]
+  norm_num
+  ring
+
+theorem val_three : eigenvalue (partThree 23 (by norm_num)) {19, 22, 23} = 5602076992512000000 := by
+  obtain ⟨w, x, y, h1, h2, h3, hc, hy⟩ := three_main (n := 23) (by norm_num)
+  rw [eigenvalue_eq hc, sum_inv]
+  have : ∑ s ∈ cycles 23 {19, 22, 23}, (youngSymmetrizer (partThree 23 (by norm_num))).coeff s =
+      5602076992512000000 := by
+    simp only [hy]
+    rw [signed, br_sum (good_K (by norm_num)) h1 h2 h3, br_sum (good_K (by norm_num)) h1 h2 h3,
+      br_sum (good_K (by norm_num)) h1 h2 h3, c19, c22, c23]
+    norm_num
+  rw [this]; norm_num
+
+theorem val_hook : eigenvalue (partHook 23 (by norm_num)) {19, 22, 23} = 5602076992512000000 := by
+  obtain ⟨w, x, y, h1, h2, h3, hc, hy⟩ := hook_main (n := 23) (by norm_num)
+  rw [eigenvalue_eq hc]
+  have : ∑ s ∈ cycles 23 {19, 22, 23}, (youngSymmetrizer (partHook 23 (by norm_num))).coeff s⁻¹ =
+      5602076992512000000 := by
+    simp only [hy]
+    rw [split_I, br_sum (good_K (by norm_num)) h1 h2 h3, br_sum (good_K (by norm_num)) h1 h2 h3,
+      br_sum (good_K (by norm_num)) h1 h2 h3, c19, c22, c23]
+    norm_num
+  rw [this]; norm_num
+
+theorem val_two : eigenvalue (partTwoTwo 23 (by norm_num)) {19, 22, 23} = 5602076992512000000 := by
+  obtain ⟨w, u, x, v, h, hc, hy⟩ := two_main (n := 23) (by norm_num)
+  rw [eigenvalue_eq hc, sum_inv]
+  have : ∑ s ∈ cycles 23 {19, 22, 23}, (youngSymmetrizer (partTwoTwo 23 (by norm_num))).coeff s =
+      5602076992512000000 := by
+    simp only [hy]
+    rw [signed, bs_sum (good_K (by norm_num)) h, bs_sum (good_K (by norm_num)) h,
+      bs_sum (good_K (by norm_num)) h, c19, c22, c23]
+    norm_num
+  rw [this]; norm_num
+
+end final
+
+/-- Conjecture 6.1 is false: for `n = 23` and `I = {19, 22, 23}` all four eigenvalues are equal
+to `5602076992512000000`, so the strict inequality fails. -/
+theorem solution : ¬ Statement := by
+  intro h
+  have h1 := h 23 (by norm_num) (by decide) {19, 22, 23} (by decide) (by decide)
+  rw [val_three, val_ones, val_hook, val_two, max_self, max_self] at h1
+  exact lt_irrefl _ h1
 
 end Swarm

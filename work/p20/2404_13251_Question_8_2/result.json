@@ -1,0 +1,17 @@
+{
+ "statement": "Question 8.2 of arXiv:2404.13251, as an assertion: for every associative ring R with 1 and a in R, if a+P has (right) stable range one in R/P for every prime ideal P of R, then sr_R(a)=1.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The answer is no, already for the commutative ring R=C([0,1],R) with a=cos(pi x). (1) For any space X, any prime P of C(X) and any f, put g*=max(g,1/3), a unit. Then (f*-f)((1-f)*-(1-f))=0, so P contains one factor and f or 1-f is a unit mod P; thus R/P is local. (2) If ax+ty=1 in such a quotient, either a is a unit (b=0) or ty is a unit with inverse v, and b=yv(1-a) gives a+tb=1; so every element of R/P has stable range one. (3) With t=sin(pi x), a^2+t^2=1, but a+tb is 1 at 0 and -1 at 1, so it has a zero for every b and is never a unit; hence sr_R(a) is not 1. Lean checker: PASS. The ingredients are standard (C([0,1]) failing stable range one is known, via Vaserstein; the same IVT argument is in arXiv:2612.09557 Thm 2.1 for another question). Priority check incomplete: GitHub search mostly rate-limited; Zenodo, Palomar and Semantic Scholar blocked; arXiv:2612.21484 (unit-central rings) and Ghashghaei's paper on stable range one elements of C(X) not read. No earlier answer found in what could be searched.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2404_13251_Question_8_2_4c62abb7",
+ "lean_mode": "disproof",
+ "lean_path": "work/p20/2404_13251_Question_8_2/solution.lean",
+ "writeup_path": "work/p20/2404_13251_Question_8_2/writeup.md",
+ "references": [
+  "arXiv:2404.13251 (Khurana, Lam), Question 8.2 and Example 2.5E",
+  "arXiv:2612.09557 (Romaniv), Theorem 2.1"
+ ],
+ "next_step": "Before publishing, repeat the GitHub, Zenodo and citing-papers searches when available, and check Ghashghaei's paper ([Gh] in the source) for a prior remark."
+}

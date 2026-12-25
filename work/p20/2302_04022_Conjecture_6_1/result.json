@@ -1,0 +1,17 @@
+{
+ "statement": "Conjecture 6.1 (arXiv:2302.04022): if n>=7 is odd and {n-1,n} subset I subset {2,...,n}, then lambda^I_(3,1^{n-3}) < max{lambda^I_(1^n), lambda^I_(n-2,1^2), lambda^I_(2^2,1^{n-4})}, where lambda^I_z = sum over cycles s with length in I of chi_z(s)/chi_z(1).",
+ "verdict": "claimed_disproof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "False as stated, by equality. For n=23, I={19,22,23} all four eigenvalues equal 5602076992512000000. In general, with O=I minus {n-1,n}: if O has an even element the inequality holds; if O is all odd, lambda_(n-2,1^2)=lambda_(3,1^{n-3})=L, lambda_(1^n)-L=n(n-3)!(T-1) and lambda_(2^2,1^{n-4})-L=2(n-4)!(1-T), where T=sum_{k in O}(2n-k-3)/(n-k)!. So the conjecture fails exactly when O is all odd and T=1. O={n-j}, n=j!-j+3, j>=4 even, gives infinitely many failures; n=23 is the smallest, with unique I. The counterexample is proved in Lean with characters defined from Specht modules; the general theorem is proved on paper and checked by Murnaghan-Nakayama for all I with n=7,9,11,13.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2302_04022_Conjecture_6_1_dd5b73b4",
+ "lean_path": "/home/user/open-math-swarm/work/p20/2302_04022_Conjecture_6_1/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p20/2302_04022_Conjecture_6_1/writeup.md",
+ "references": [
+  "arXiv:2302.04022v1",
+  "J. Combin. Theory Ser. A 206 (2024) 105885 (not opened)"
+ ],
+ "next_step": "Check the published JCTA version and the first author's Melbourne thesis for a corrected statement (neither could be opened here), and re-run the GitHub issue search, which was mostly rate-limited."
+}

@@ -100,7 +100,7 @@ lemma exc_succ {n : ℕ} (e : Perm (Fin n)) (i : Fin n) :
 
 lemma sum_insert {n : ℕ} (e : Perm (Fin n)) :
     ∑ j : Fin n, (X : ℝ[X]) ^ exc (Perm.decomposeFin.symm (j.succ, e))
-      = n * X * X ^ exc e + X * (1 - X) * derivative (X ^ exc e) := by
+      = (n : ℝ[X]) * X * X ^ exc e + X * (1 - X) * derivative (X ^ exc e) := by
   rw [← Equiv.sum_comp e]
   have h : ∀ i : Fin n, (X : ℝ[X]) ^ exc (Perm.decomposeFin.symm ((e i).succ, e))
       = X ^ (exc e + 1) + (if i < e i then 1 else 0) * (X ^ exc e - X ^ (exc e + 1)) := by
@@ -121,7 +121,7 @@ lemma sum_insert {n : ℕ} (e : Perm (Fin n)) :
   · obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero h0.ne'
     rw [hm]; simp; ring
 
-lemma A_succ (n : ℕ) : A (n + 1) = (1 + n * X) * A n + X * (1 - X) * derivative (A n) := by
+lemma A_succ (n : ℕ) : A (n + 1) = (1 + (n : ℝ[X]) * X) * A n + X * (1 - X) * derivative (A n) := by
   unfold A
   rw [← Equiv.sum_comp Perm.decomposeFin.symm, Fintype.sum_prod_type_right, derivative_sum,
     Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
@@ -129,13 +129,13 @@ lemma A_succ (n : ℕ) : A (n + 1) = (1 + n * X) * A n + X * (1 - X) * derivativ
   rw [Fin.sum_univ_succ, exc_zero, sum_insert]
   ring
 
-lemma D_succ (n : ℕ) : D (n + 1) = (1 - n * X) * D n - X * (1 - X) * derivative (D n) := by
+lemma D_succ (n : ℕ) : D (n + 1) = (1 - (n : ℝ[X]) * X) * D n - X * (1 - X) * derivative (D n) := by
   unfold D
   rw [← Equiv.sum_comp Perm.decomposeFin.symm, Fintype.sum_prod_type_right, derivative_sum,
     Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [Fin.sum_univ_succ, exc_zero]
-  simp only [Perm.decomposeFin.symm_sign, Fin.succ_ne_zero, if_true, if_false]
+  simp only [Perm.decomposeFin.symm_sign, Fin.succ_ne_zero, ite_true, ite_false]
   have : ∀ j : Fin n, ((((-1 : ℤˣ) * Perm.sign e : ℤˣ) : ℤ) : ℝ[X]) *
       X ^ exc (Perm.decomposeFin.symm (j.succ, e))
       = -((Perm.sign e : ℤ) : ℝ[X]) * X ^ exc (Perm.decomposeFin.symm (j.succ, e)) := by
@@ -390,16 +390,16 @@ lemma realRooted_of_good (m : ℕ) (hm : 3 ≤ m) (h : Good (m + 1)) (ε : ℝ) 
     · by_cases h1 : 2 * (i + 1 + 1) ≤ m + 2
       · have h2 : 2 * (i + 1) ≤ m + 2 := by omega
         have := hxm (i + 1) (by omega) (by omega)
-        simp only [z, h1, h2, if_true]
-        rw [if_neg (by omega), if_neg (by omega)]; exact this
+        simp only [z, h1, h2, ite_true]
+        rw [ite_eq_right (by omega), ite_eq_right (by omega)]; exact this
       · by_cases h2 : 2 * (i + 1) ≤ m + 2
-        · simp only [z, h1, h2, if_true, if_false]
-          rw [if_neg (by omega), if_neg (by omega)]
+        · simp only [z, h1, h2, ite_true, ite_false]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega)]
           have p := hx (i + 1) (by omega) (by omega)
           have q := hx (m + 1 - (i + 1)) (by omega) (by omega)
           exact p.2.1.trans ((one_lt_inv₀ q.1).2 q.2.1)
-        · simp only [z, h1, h2, if_false]
-          rw [if_neg (by omega), if_neg (by omega)]
+        · simp only [z, h1, h2, ite_false]
+          rw [ite_eq_right (by omega), ite_eq_right (by omega)]
           have q := hx (m + 1 - (i + 1)) (by omega) (by omega)
           have := hxm (m + 1 - (i + 1)) (by omega) (by omega)
           have e : m + 1 - (i + 1) + 1 = m + 1 - i := by omega

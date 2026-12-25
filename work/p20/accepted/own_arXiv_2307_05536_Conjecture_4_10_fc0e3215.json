@@ -1,0 +1,33 @@
+{
+ "id": "own_arXiv_2307_05536_Conjecture_4_10_fc0e3215",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2307.05536, Conjecture 4.10"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_05536_Conjecture_4_10_fc0e3215 (5.3s)\nwarning: Swarm/Cown_arXiv_2307_05536_Conjecture_4_10_fc0e3215.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_05536_Conjecture_4_10_fc0e3215:irArts\nwarning: Swarm/Cown_arXiv_2307_05536_Conjecture_4_10_fc0e3215.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace Complex H] [CompleteSpace H]\\n  [TopologicalSpace.SeparableSpace H],\\n  Not (FiniteDimensional Complex H) → ∀ (M : Set H), Bornology.IsBounded M → Ne M.einfsep 0 → Swarm.IsEllOneBounded M\",\"Swarm.IsEllOneBounded : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → Set H → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] M =>\\n  Exists fun e =>\\n    And (Swarm.IsRieszBasis e)\\n      (ENNReal.instPartialOrder.lt\\n        (iSup fun x =>\\n          iSup fun h =>\\n            tsum fun n =>\\n              SeminormedAddGroup.toESeminormedAddMonoid.eNorm\\n                (WithCStarModule.instCStarModuleComplex.inner Complex x (e n)))\\n        ENNReal.instTop.top)\",\"Swarm.IsRieszBasis : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\\n  Exists fun b => Exists fun T => ∀ (n : Nat), Eq (e n) (EquivLike.toFunLike.coe T (HilbertBasis.instFunLike.coe b n))\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace Complex H] [CompleteSpace H]\n  [TopologicalSpace.SeparableSpace H],\n  Not (FiniteDimensional Complex H) → ∀ (M : Set H), Bornology.IsBounded M → Ne M.einfsep 0 → Swarm.IsEllOneBounded M",
+   "Swarm.IsEllOneBounded : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → Set H → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] M =>\n  Exists fun e =>\n    And (Swarm.IsRieszBasis e)\n      (ENNReal.instPartialOrder.lt\n        (iSup fun x =>\n          iSup fun h =>\n            tsum fun n =>\n              SeminormedAddGroup.toESeminormedAddMonoid.eNorm\n                (WithCStarModule.instCStarModuleComplex.inner Complex x (e n)))\n        ENNReal.instTop.top)",
+   "Swarm.IsRieszBasis : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\n  Exists fun b => Exists fun T => ∀ (n : Nat), Eq (e n) (EquivLike.toFunLike.coe T (HilbertBasis.instFunLike.coe b n))"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

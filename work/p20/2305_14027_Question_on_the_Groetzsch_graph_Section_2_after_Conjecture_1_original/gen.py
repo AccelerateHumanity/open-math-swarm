@@ -201,6 +201,7 @@ theorem exists_generic_near (r : V → ℚ) {P : (V → ℝ) → Prop}
 def p0 : V → ℚ
 '''+p0+'''
 
+set_option maxHeartbeats 4000000 in
 /-- The explicit second realization in `ℝ^17`, valid for every `p` satisfying seven strict
 inequalities; the vertices `w, u_2, u_4, v_3` stay on the line and the others leave it. -/
 '''
@@ -208,9 +209,9 @@ tail='\n\ntheorem solution : ¬ Statement := by\n  intro hS\n'
 allh=hyps+[("hne",None)]
 tail+="  have hP : ∀ᶠ p in nhds (fun x => (p0 x : ℝ)), ¬ UniversallyRigid p := by\n"
 for n,t in hyps:
-    tail+=f"    have {n} : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < {t} := by\n      refine ContinuousAt.eventually (f := fun p : V → ℝ => {t}) (by fun_prop) (lt_mem_nhds ?_)\n      norm_num [p0]\n"
+    tail+=f"    have {n} : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < {t} := by\n      have hc : Continuous fun p : V → ℝ => {t} := by fun_prop\n      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)\n      norm_num [p0]\n"
 t=f"(0 - {L('v3')})^2 + {hL['u0']} - ({L('u0')} - {L('v3')})^2"
-tail+=f"    have hne : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), {t} < 0 := by\n      refine ContinuousAt.eventually (f := fun p : V → ℝ => {t}) (by fun_prop) (gt_mem_nhds ?_)\n      norm_num [p0]\n"
+tail+=f"    have hne : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), {t} < 0 := by\n      have hc : Continuous fun p : V → ℝ => {t} := by fun_prop\n      refine hc.continuousAt.tendsto.eventually (gt_mem_nhds ?_)\n      norm_num [p0]\n"
 hs=" ".join(n for n,_ in hyps)
 tail+=f"    filter_upwards [{', '.join(n for n,_ in hyps)}, hne] with p {hs} hne\n    exact second_realization p {hs} (fun h => by linarith)\n"
 tail+="  obtain ⟨p, hg, hp⟩ := exists_generic_near p0 hP\n  exact hp (hS p hg)\n\nend Swarm\n"

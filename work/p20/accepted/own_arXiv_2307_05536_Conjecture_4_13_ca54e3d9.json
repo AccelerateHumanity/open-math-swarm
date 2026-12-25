@@ -1,0 +1,35 @@
+{
+ "id": "own_arXiv_2307_05536_Conjecture_4_13_ca54e3d9",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2307.05536, Conjecture 4.13"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2307_05536_Conjecture_4_13_ca54e3d9 (11s)\nwarning: Swarm/Cown_arXiv_2307_05536_Conjecture_4_13_ca54e3d9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2307_05536_Conjecture_4_13_ca54e3d9:irArts\nwarning: Swarm/Cown_arXiv_2307_05536_Conjecture_4_13_ca54e3d9.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace Complex H] [CompleteSpace H]\\n  [TopologicalSpace.SeparableSpace H],\\n  Not (FiniteDimensional Complex H) →\\n    And\\n      (Exists fun M =>\\n        Exists fun N =>\\n          And (Swarm.IsL1Bounded M) (And (Swarm.IsL1Bounded N) (Not (Swarm.IsL1Bounded (Set.instMax.max M N)))))\\n      (And\\n        (Exists fun M =>\\n          Exists fun N =>\\n            And (Swarm.IsL1Bounded M) (And (Swarm.IsL1Bounded N) (Not (Swarm.IsL1Bounded (instHAdd.hAdd M N)))))\\n        (And\\n          (Exists fun E =>\\n            Exists fun R =>\\n              And (Swarm.IsRieszBasis E)\\n                (And (Swarm.IsRieszBasis R)\\n                  (∀ (G : Nat → H),\\n                    Swarm.IsRieszBasis G →\\n                      Not (Set.instLE.le (Set.instMax.max (Swarm.HE E) (Swarm.HE R)) (Swarm.HE G)))))\\n          (Exists fun E =>\\n            Exists fun R =>\\n              And (Swarm.IsRieszBasis E)\\n                (And (Swarm.IsRieszBasis R)\\n                  (∀ (G : Nat → H),\\n                    Swarm.IsRieszBasis G →\\n                      Not (Set.instLE.le (instHAdd.hAdd (Swarm.HE E) (Swarm.HE R)) (Swarm.HE G)))))))\",\"Swarm.IsL1Bounded : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → Set H → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] M =>\\n  Exists fun e =>\\n    And (Swarm.IsRieszBasis e)\\n      (ENNReal.instPartialOrder.lt (iSup fun x => iSup fun h => Swarm.l1Norm e x) ENNReal.instTop.top)\",\"Swarm.IsRieszBasis : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\\n  Exists fun b => Exists fun T => ∀ (n : Nat), Eq (e n) (EquivLike.toFunLike.coe T (HilbertBasis.instFunLike.coe b n))\",\"Swarm.l1Norm : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → H → ENNReal := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e x =>\\n  tsum fun n =>\\n    SeminormedAddGroup.toESeminormedAddMonoid.eNorm (WithCStarModule.instCStarModuleComplex.inner Complex x (e n))\",\"Swarm.HE : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Set H := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\\n  { Mem := fun x => ENNReal.instPartialOrder.lt (Swarm.l1Norm e x) ENNReal.instTop.top }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (H : Type) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace Complex H] [CompleteSpace H]\n  [TopologicalSpace.SeparableSpace H],\n  Not (FiniteDimensional Complex H) →\n    And\n      (Exists fun M =>\n        Exists fun N =>\n          And (Swarm.IsL1Bounded M) (And (Swarm.IsL1Bounded N) (Not (Swarm.IsL1Bounded (Set.instMax.max M N)))))\n      (And\n        (Exists fun M =>\n          Exists fun N =>\n            And (Swarm.IsL1Bounded M) (And (Swarm.IsL1Bounded N) (Not (Swarm.IsL1Bounded (instHAdd.hAdd M N)))))\n        (And\n          (Exists fun E =>\n            Exists fun R =>\n              And (Swarm.IsRieszBasis E)\n                (And (Swarm.IsRieszBasis R)\n                  (∀ (G : Nat → H),\n                    Swarm.IsRieszBasis G →\n                      Not (Set.instLE.le (Set.instMax.max (Swarm.HE E) (Swarm.HE R)) (Swarm.HE G)))))\n          (Exists fun E =>\n            Exists fun R =>\n              And (Swarm.IsRieszBasis E)\n                (And (Swarm.IsRieszBasis R)\n                  (∀ (G : Nat → H),\n                    Swarm.IsRieszBasis G →\n                      Not (Set.instLE.le (instHAdd.hAdd (Swarm.HE E) (Swarm.HE R)) (Swarm.HE G)))))))",
+   "Swarm.IsL1Bounded : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → Set H → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] M =>\n  Exists fun e =>\n    And (Swarm.IsRieszBasis e)\n      (ENNReal.instPartialOrder.lt (iSup fun x => iSup fun h => Swarm.l1Norm e x) ENNReal.instTop.top)",
+   "Swarm.IsRieszBasis : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Prop := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\n  Exists fun b => Exists fun T => ∀ (n : Nat), Eq (e n) (EquivLike.toFunLike.coe T (HilbertBasis.instFunLike.coe b n))",
+   "Swarm.l1Norm : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → H → ENNReal := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e x =>\n  tsum fun n =>\n    SeminormedAddGroup.toESeminormedAddMonoid.eNorm (WithCStarModule.instCStarModuleComplex.inner Complex x (e n))",
+   "Swarm.HE : {H : Type u_1} → [inst : NormedAddCommGroup H] → [InnerProductSpace Complex H] → (Nat → H) → Set H := fun {H} [NormedAddCommGroup H] [InnerProductSpace Complex H] e =>\n  { Mem := fun x => ENNReal.instPartialOrder.lt (Swarm.l1Norm e x) ENNReal.instTop.top }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

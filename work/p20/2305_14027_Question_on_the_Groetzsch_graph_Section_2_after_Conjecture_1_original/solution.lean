@@ -133,6 +133,7 @@ def p0 : V → ℚ
   | .v 3 => 3
   | .v 4 => 0
 
+set_option maxHeartbeats 4000000 in
 /-- The explicit second realization in `ℝ^17`, valid for every `p` satisfying seven strict
 inequalities; the vertices `w, u_2, u_4, v_3` stay on the line and the others leave it. -/
 theorem second_realization (p : V → ℝ)
@@ -282,28 +283,36 @@ theorem solution : ¬ Statement := by
   intro hS
   have hP : ∀ᶠ p in nhds (fun x => (p0 x : ℝ)), ¬ UniversallyRigid p := by
     have ru0 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (1/10)^2 - (1/10)^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (1/10)^2 - (1/10)^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (1/10)^2 - (1/10)^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have ru1 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) - (1/10)^2 - (1/10)^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) - (1/10)^2 - (1/10)^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) - (1/10)^2 - (1/10)^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have ru3 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.u 3) - p .w)^2 - ((4) - p .w)^2) - (2)^2 - (1/10)^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.u 3) - p .w)^2 - ((4) - p .w)^2) - (2)^2 - (1/10)^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.u 3) - p .w)^2 - ((4) - p .w)^2) - (2)^2 - (1/10)^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have rv0 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (1/10)^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.u 1) - p (.v 0))^2 + ((-1) - (3))^2)/2)/(1/10))^2 - (((((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.v 4) - p (.v 0))^2 + ((1) - (3))^2)/2)/(1/10))^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (1/10)^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.u 1) - p (.v 0))^2 + ((-1) - (3))^2)/2)/(1/10))^2 - (((((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.v 4) - p (.v 0))^2 + ((1) - (3))^2)/2)/(1/10))^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (1/10)^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.u 1) - p (.v 0))^2 + ((-1) - (3))^2)/2)/(1/10))^2 - (((((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) + ((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) - (p (.v 4) - p (.v 0))^2 + ((1) - (3))^2)/2)/(1/10))^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have rv1 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (1/10)^2 - (((((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.v 0) - p (.v 1))^2 + ((3) - (-1))^2)/2)/(1/10))^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.u 0) - p (.v 1))^2 + ((0) - (-1))^2)/2)/(1/10))^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (1/10)^2 - (((((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.v 0) - p (.v 1))^2 + ((3) - (-1))^2)/2)/(1/10))^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.u 0) - p (.v 1))^2 + ((0) - (-1))^2)/2)/(1/10))^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (1/10)^2 - (((((p (.v 0) - p (.u 4))^2 - ((3) - p (.u 4))^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.v 0) - p (.v 1))^2 + ((3) - (-1))^2)/2)/(1/10))^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) - (p (.u 0) - p (.v 1))^2 + ((0) - (-1))^2)/2)/(1/10))^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have rv2 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (((((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.v 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 3) - p (.v 2))^2 + ((4) - (-3))^2)/2)/(2))^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (((((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.v 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 3) - p (.v 2))^2 + ((4) - (-3))^2)/2)/(2))^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (((((p (.v 1) - p (.u 2))^2 - ((-1) - p (.u 2))^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.v 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 1) - p .w)^2 - ((-1) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 1) - p (.v 2))^2 + ((-1) - (-3))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 2) - p (.v 3))^2 - ((-3) - p (.v 3))^2) - (p (.u 3) - p (.v 2))^2 + ((4) - (-3))^2)/2)/(2))^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have rv4 : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), 0 < ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (1/10)^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 0) - p (.v 4))^2 + ((0) - (1))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 3) - p (.v 4))^2 + ((4) - (1))^2)/2)/(1/10))^2 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (1/10)^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 0) - p (.v 4))^2 + ((0) - (1))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 3) - p (.v 4))^2 + ((4) - (1))^2)/2)/(1/10))^2) (by fun_prop) (lt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (1/10)^2 - (((((p (.u 0) - p .w)^2 - ((0) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 0) - p (.v 4))^2 + ((0) - (1))^2)/2)/(1/10))^2 - (((((p (.u 3) - p .w)^2 - ((4) - p .w)^2) + ((p (.v 4) - p (.v 3))^2 - ((1) - p (.v 3))^2) - (p (.u 3) - p (.v 4))^2 + ((4) - (1))^2)/2)/(1/10))^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (lt_mem_nhds ?_)
       norm_num [p0]
     have hne : ∀ᶠ p : V → ℝ in nhds (fun x => (p0 x : ℝ)), (0 - p (.v 3))^2 + ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (p (.u 0) - p (.v 3))^2 < 0 := by
-      refine ContinuousAt.eventually (f := fun p : V → ℝ => (0 - p (.v 3))^2 + ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (p (.u 0) - p (.v 3))^2) (by fun_prop) (gt_mem_nhds ?_)
+      have hc : Continuous fun p : V → ℝ => (0 - p (.v 3))^2 + ((p (.u 0) - p .w)^2 - ((0) - p .w)^2) - (p (.u 0) - p (.v 3))^2 := by fun_prop
+      refine hc.continuousAt.tendsto.eventually (gt_mem_nhds ?_)
       norm_num [p0]
     filter_upwards [ru0, ru1, ru3, rv0, rv1, rv2, rv4, hne] with p ru0 ru1 ru3 rv0 rv1 rv2 rv4 hne
     exact second_realization p ru0 ru1 ru3 rv0 rv1 rv2 rv4 (fun h => by linarith)
