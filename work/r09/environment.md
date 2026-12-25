@@ -5,3 +5,4 @@
 - Blocked hosts seen so far: cache.mathlib.org (the copy in this repository's release was used instead), data.palomar-registry.org, zenodo.org (HTTP 403 from the proxy)
 - Workflow tool: available; cloud/papers.js started with agents = 10
 - Push to cloud/r09: works
+- Checker test: all 9 cases as expected (1 min 46 s)
