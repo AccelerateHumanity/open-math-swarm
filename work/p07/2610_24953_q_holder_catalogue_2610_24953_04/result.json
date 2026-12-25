@@ -1,0 +1,18 @@
+{
+ "statement": "For alpha in (0,1]: if f:R->R is periodic of class C^alpha and R(f) u R(-f) is finite (R(f) = range of r_f, r_f(x)=inf{r>=0: A_r f(x)=sup_{s>=0}A_s f(x)}), then f(x)=a+b sin(cx+d). (Joint-range question; the R(f)-only version was already refuted by Theorem 1.6(2) of arXiv:2610.24953. The question text is from the catalogue, not from the printed v1; the same question with 2 replaced by a larger integer is explicit after Theorem 2 of arXiv:1410.0588.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The answer is no for every alpha in (0,1]. Counterexample: phi=1/10, eps=1/100, P=2pi+2phi, s=sin(phi-eps)/eps; f is odd, P-periodic, f(z)=-s z on |z|<=eps and f(z)=sin(z-phi) on [eps,P-eps]. It is Lipschitz and has a corner at eps, so it is not a+b sin(cx+d). Oddness gives r_{-f}(x)=r_f(-x), so R(-f)=R(f). If no endpoint x-r, x+r lies in a linear arc, then A_r f(x)=c_j(x) sin(r-j phi)/r with j in {0,1,2}, so an extremal radius solves r-arctan r=j phi+k pi, which has finitely many solutions in (0,P). Radii with an endpoint in an arc are never maximal, and are minimal only if r=0 is minimal too: this follows from strict convexity or concavity of r->int_{x-r}^{x+r} f there (s>1), from f>=sin(z-phi) on [-eps,P-eps], and from direct bounds near x=0 and x=P/2. Finiteness of the joint range and failure for every alpha in (0,1] are proved in Lean (checker PASS). The write-up also proves, without Lean, that the joint range has exactly 4 elements (0, 0.7317, 4.5982, 4.7029) and that a C^infinity variant works. Not settled: whether exactly three joint radii can occur. Prior-art searches found no earlier solution, but Zenodo, Semantic Scholar and the Palomar registry could not be reached.",
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2610_24953_q_holder_joint_range_36ad15aa",
+ "lean_path": "/home/user/open-math-swarm/work/p07/2610_24953_q_holder_catalogue_2610_24953_04/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p07/2610_24953_q_holder_catalogue_2610_24953_04/writeup.md",
+ "next_step": "Decide whether |R(f) u R(-f)|=3 is possible; repeat the citation, Zenodo and Palomar searches from a machine that can reach them.",
+ "references": [
+  "C. Garzon, J. Madrid, arXiv:2610.24953v1",
+  "S. Steinerberger, arXiv:1410.0588v3, Studia Math. 229 (2015)",
+  "github.com/1337isnot1337/solved-conjectures issue 1092 and PR 1093 (different statement: one-sided delay equation)"
+ ]
+}
