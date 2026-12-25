@@ -1,0 +1,109 @@
+{
+ "candidates": [
+  {
+   "source_id": "2611.26650",
+   "label": "Euclidean conjecture of Abdollahi and Zakeri (stated below Conjecture 1)",
+   "title": "The Manhattan cospectrality of the cocktail party graph",
+   "url": "https://arxiv.org/abs/2611.26650",
+   "statement": "For graphs G, H of the same order N with adjacency eigenvalues l_1(G)>=...>=l_N(G) and l_1(H)>=...>=l_N(H), put s2(G,H)=sum_i (l_i(G)-l_i(H))^2. Let CP_n be the cocktail party graph K_{2,...,2} with n parts (2n vertices). Conjecture (Abdollahi-Zakeri, Ars Math. Contemp. 22 (2022) P1.06): the minimum of s2(CP_n,H) over all graphs H on 2n vertices not isomorphic to CP_n is attained exactly at H = CP_n - e, the graph obtained by deleting one edge. (The present paper gives no range of n. Our exhaustive computation shows it is false for n=2 and n=3, so the statement to prove is: for every n>=4.)",
+   "known": "The Manhattan (l1) twin was proved in this paper for all n>=2 (computer-assisted); the paper says of the Euclidean one: 'We do not consider it here.' Our own quick numerics: n=2 and n=3 exhaustive: the minimum is H_n (0.1436 and 0.6874) and not CP_n-e (1.0557 and 0.8963). For n=4..8 a random local search found nothing below CP_n-e (0.8859 at n=4, runner-up H_4 with 0.9713; 0.9330 at n=8, runner-up 1.2978). At n=200 CP_n-e gives 1.049 and H_n 1.520.",
+   "why": "The gap to the runner-up is about 0.47 for large n, whereas the l1 conjecture that was proved had gaps of order 1/n^2; so the same method should be easier. Attack: s2<1.06 forces mu_2<1.03, |mu_i+2| small etc., so the complement G has J-A(G) close to a +-1 spectrum; components of G are K_2 plus one bounded part (P_4 for CP_n-e); eigenvalue interlacing gives a finite hereditary class of admissible induced subgraphs, enumerate by computer, then finish an infinite family by perturbation of the largest eigenvalue. n=4 is a check of the 12346 graphs on 8 vertices.",
+   "status_check": "prior.py by arXiv number: nothing. WebSearch for the Euclidean cospectrality of CP_n: only the 2022 paper, this paper and arXiv 2610.18636, which disproves the sister conjectures for K_{n,n,n} only. The original 2022 paper was not opened, so its exact range of n must be checked. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 6,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2611.32276",
+   "label": "Problem 1",
+   "title": "Weak oddness to resistance ratios in snarks",
+   "url": "https://arxiv.org/abs/2611.32276",
+   "statement": "For a bridgeless cubic graph G that is not 3-edge-colourable, the resistance r(G) is the minimum number of edges whose removal makes G 3-edge-colourable, and the weak oddness w'(G) is the minimum number of components with an odd number of vertices in a spanning subgraph all of whose degrees are even (an even factor; isolated vertices are allowed and count as odd components). It is proved that w'(G) < 2 r(G). Problem 1: is this bound asymptotically sharp, i.e. are there bridgeless cubic graphs with w'(G)/r(G) arbitrarily close to 2?",
+   "known": "Fiol, Mazzuoccolo and Steffen conjectured w'<=2r; the paper proves w'<2r. r=3 forces w'=4 (ratio 4/3). Oddness/resistance is unbounded (Allie). Lukotka and Mazak have examples with r=12, w'=14, oddness 16.",
+   "why": "Either answer completes the story of a conjecture from the standard survey. Attack: build gadgets with 2-, 3- and 4-poles (Petersen fragments) for which one uncoloured edge serves two odd components; compute for each pole the table of boundary behaviours for resistance and weak oddness, then search compositions by max-plus/transfer matrices for ratio above 4/3. Conversely, extend the meta-Kempe chain argument to a constant below 2.",
+   "status_check": "prior.py: two pull requests of tomato414941/truth-mines cite the paper, by their titles on nowhere-zero 5-flows, not on this problem (titles only seen). WebSearch: nothing beyond the paper. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.26539",
+   "label": "Conjecture 1.2 (and the stronger Conjecture 1.7)",
+   "title": "Large k-cross-free families",
+   "url": "https://arxiv.org/abs/2611.26539",
+   "statement": "Two subsets A,B of a finite set X are crossing if A\\cap B, A\\setminus B, B\\setminus A and X\\setminus(A\\cup B) are all nonempty. A family of subsets is k-cross-free if it has no k pairwise crossing members; f_k(n) is the largest size of a k-cross-free family on n points. Conjecture 1.2: there is an absolute constant C>0 with f_k(n) <= C k n log k for all k>=2, n>=1. Conjecture 1.7 (implies 1.2): call a family locally r-wide if for every x in X at most r members containing x are pairwise incomparable under inclusion; then every locally (k-1)-wide family of subsets of an n-element set has at most C k n log k members.",
+   "known": "Lower bound (1/3+o(1)) k n log k, which refutes the O(kn) conjecture of Karzanov and Lomonosov; upper bounds O(kn log n) (Lomonosov) and 2[2(k-1)]^{k-2} n (Knill; Tomon gave another linear bound for fixed k). Proved for families invariant under all cyclic shifts.",
+   "why": "The conjecture was made right after the O(kn) one fell, with a first construction (cyclic intervals with one point deleted). The most realistic line is a counterexample to 1.7: recursive or product constructions, intervals with several deleted points, tree-like ground sets, looking for k n (log k)^2 or k^{1+c} n; small optimal families for k=3,4,5 by SAT/ILP can suggest the shape. A proof of 1.2 would be a major result and is unlikely in a day.",
+   "status_check": "prior.py for the number and 'k-cross-free family': nothing relevant. WebSearch: only the bounds quoted here (arXiv 1704.02175, 2603.05443). Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 2,
+   "interest": 8,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.28340",
+   "label": "Conjecture 2 (Allred and Mudrock)",
+   "title": "Enumerative Chromatic Choosability of Complete Multipartite Graphs with Small Partite Sets",
+   "url": "https://arxiv.org/abs/2611.28340",
+   "statement": "For a graph G and m in N let P(G,m) be the number of proper m-colourings and P_l(G,m) the minimum, over all assignments L of lists of size m to the vertices, of the number of proper L-colourings. G is enumeratively chromatic-choosable if P_l(G,m)=P(G,m) for every m. Conjecture: for any graph G there is a p in N such that the join K_p v G is enumeratively chromatic-choosable.",
+   "known": "The non-enumerative version is Ohba's theorem. Known for few graphs; this paper proves the weak form (equality at m = chromatic number) for K_p v K_{2*5}, p>=15, and K_p v K_{2,2,3}, p>=3.",
+   "why": "Two regimes: for m large compared with the number of edges of K_p v G equality is known, so the work is m close to p+chi(G). Attack: induct on p by colouring a dominating vertex and counting (as in Theorem 3 of the paper), with a stability statement: few colours in total force identical lists, many colours give a multiplicative gain that beats a constant after enough joins. First case: weak form for all G. Failure for some G at an m above the chromatic number would refute it.",
+   "status_check": "WebSearch: open in arXiv 2505.05662 and here. prior.py: Open Math Agents PR 334332 (open, 2026-12-22) and PR 347252 (merged, 2026-12-24, 'complete-bipair-multipartite-enumerative-choosability') concern, by title, the different question whether K_{2*m} itself is enumeratively chromatic-choosable; they could not be opened (clone refused with HTTP 429), so read them first. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2611.30684",
+   "label": "Conjecture 5.11",
+   "title": "Positivity and multivariate extensions of two-parameter Askey-Wilson moments",
+   "url": "https://arxiv.org/abs/2611.30684",
+   "statement": "Let p_0=1, p_{-1}=0, p_{m+1}(x)=x p_m(x)-l_m p_{m-1}(x) with l_m=(1+Aq^{m-1})(1+Cq^{m-1})(1-ACq^{m-2})[m]_q/((1-ACq^{2m-3})(1-ACq^{2m-1})), [m]_q=1+q+...+q^{m-1}. For a partition s=(s_1>=...>=s_n>=0) let p_s(x_1,...,x_n)=det(p_{s_i+n-i}(x_j))/det(x_j^{n-i}). Write a rational function of A,C,q as P/Q with coprime polynomials and Q(0,0,0)=1; P is its minimal numerator. Conjecture: the minimal numerator of the coefficient of the Schur polynomial 1 in the Schur expansion of p_s(x_1,...,x_n) has nonnegative integer coefficients up to an overall sign. (That coefficient is det([x^{n-j}] p_{s_i+n-i}(x)), 1<=i,j<=n.)",
+   "known": "Checked by the author for n<=6 and s_1<=6. The analogous statement for moments is proved (Theorem 5.1), but fails for general mixed moments: for shapes (7,4),(3,0) a coefficient -13 occurs. A one-column case of a related Koornwinder conjecture of Rains is proved in arXiv 2609.24091 (seen as a search extract).",
+   "why": "The failure for mixed moments first shows at part 7, just beyond the range s_1<=6 checked here, so a larger search (n=2,3 with s_1 up to 20, by modular interpolation) may give a counterexample. If it survives, look for a non-intersecting path model for the dual recurrence, or use duality with the moments.",
+   "status_check": "prior.py: nothing for the number and nothing on GitHub for 'Askey-Wilson moments positivity'. WebSearch: no resolution found. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.28938",
+   "label": "Question 4.7 (and 4.8)",
+   "title": "Independent and end-faithful spanning trees in infinite graphs",
+   "url": "https://arxiv.org/abs/2611.28938",
+   "statement": "Spanning trees of a graph G rooted at the same vertex r are independent if for every vertex v other than r the paths from r to v in the trees are distinct and pairwise internally vertex-disjoint. Question 4.7: does every infinite 3-connected graph have three independent spanning trees rooted at any prescribed vertex? Question 4.8: does every locally finite 3-connected graph have three independent spanning trees rooted at any prescribed vertex, each of which contains exactly one ray from the root in each end of G?",
+   "known": "Finite graphs: true for k<=4 (Zehavi-Itai conjecture). Infinite: true for k=2, for 3-connected graphs with a universal vertex or a finite vertex cover, and end-faithful for locally finite 3-connected chordal graphs. Local finiteness is necessary for the end-faithful version.",
+   "why": "Compactness alone fails because root paths may become infinite. Attack: exhaust a countable graph by finite 3-connected pieces and extend a non-separating ear decomposition (Cheriyan-Maheshwari) or canonical ordering step by step so that parents never change; pass to uncountable graphs by elementary chains. A counterexample search would use one vertex of infinite degree and thin ends.",
+   "status_check": "prior.py by number: no repository; the issue search failed. WebSearch: only the paper itself. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2611.29448",
+   "label": "Rofa's conjecture (stated in the introduction)",
+   "title": "On the 0-Rotatability of Regular Spider Trees of Leg Length 4",
+   "url": "https://arxiv.org/abs/2611.29448",
+   "statement": "Let T(k,l) be the tree made of a root and k disjoint paths of l edges each starting at the root. A tree T with q edges is 0-rotatable if for every vertex v there is a bijection f: V(T) -> {0,...,q} with f(v)=0 such that the values |f(x)-f(y)| over the edges xy are exactly 1,...,q. Conjecture: T(k,l) is 0-rotatable for all k>=1 and l>=1.",
+   "known": "l<=3 (Rofa) and l=4 (this paper), all k.",
+   "why": "The complement f -> q-f and leg reversal already place 0 at the root and at a leaf; the rest is one construction per distance d. Attack: solve small k by SAT for l=5,...,10, look for labelings where legs are modified in a bounded block and the others keep Rofa's zigzag pattern, and prove a general lemma by induction on k (add one or two legs) or on l. Settling l=5 and 6 is realistic; all l is the real target.",
+   "status_check": "prior.py: an Open Math Agents review issue (144394) on Rofa's paper 2312.16235 confirms, by its title, a counterexample that is a diameter-4 caterpillar, apparently to a broader claim in that paper; T(k,l) is a caterpillar of diameter 4 only for k=2, l=2, a path, so it does not appear to touch this statement (issue not opened). WebSearch: no resolution. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2611.28063",
+   "label": "Question 7.1",
+   "title": "The Rotation Strategy Wins Penney's game for Permutations",
+   "url": "https://arxiv.org/abs/2611.28063",
+   "statement": "Let k>=3, let A=a_1...a_k be a permutation of {1,...,k} and B=a_k a_1...a_{k-1}. For n>=k let a_n (resp. b_n) be the number of permutations w of {1,...,n} whose last k entries have the relative order of A (resp. of B) and in which no earlier window of k consecutive entries has the relative order of A or of B. Question: is b_n > a_n for every k>=3, every A in S_k and every n>k?",
+   "known": "b_k=a_k=1, b_{k+1}-a_{k+1} is in {1,2,3}; checked for all 3<=k<n<=11. The summed statement (B wins with probability above 1/2) is the Elizalde-Lin conjecture, proved in this paper.",
+   "why": "A yes gives a second proof of the main theorem. Larger n for k=3,4,5 are quickly computed by a transfer method on the relative rank of the last entries, so a sign change could be found; asymptotically a_n and b_n grow like c*rho^n n!, so for each k large n reduces to comparing two constants. For large k use the cluster expansion of the paper, truncated at each n.",
+   "status_check": "prior.py: no repository, no hit for 'Penney's game permutations'; the issue search by number failed. WebSearch: only the paper and Elizalde-Lin. Not searched: Zenodo, Palomar, Semantic Scholar (blocked); several GitHub keyword queries of prior.py failed on rate limits and should be rerun.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "40 abstracts read; the extracted conjecture/question statements of all 40 papers read; relevant passages (not whole papers) of about 18 opened in the text. Dropped as settled: 2611.28952 Conjecture 5.3 (trureturing repository states a Lean proof), 2611.27685 Conjecture 4.4 (two GitHub repositories claim counterexamples; our own search also found some). Not returned: whether K_{2*m} is enumeratively chromatic-choosable (2611.28340), because a pull request merged on 2026-12-24 seems to be about it and could not be opened. Not opened: Open Math Agents repository (HTTP 429), Zenodo, Palomar, Semantic Scholar, the 2022 Abdollahi-Zakeri paper."
+}

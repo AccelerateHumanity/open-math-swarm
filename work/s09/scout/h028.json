@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.25080",
+   "label": "Question 1 (Approach C, tangent bundle); also Question 4.2 of arXiv:2609.16439",
+   "title": "On an open question about the equivalence of monotone maximality and surjectivity condition in CAT(0) spaces: Negative and partially positive answers",
+   "url": "https://arxiv.org/abs/2610.25080",
+   "statement": "Definitions. X is a complete CAT(0) (Hadamard) space. T_xX is the tangent cone at x: nonnegative multiples of directions of geodesics from x (completed), with product <s*xi, t*eta> = s*t*cos(angle_x(xi,eta)), angle = Alexandrov angle in [0,pi]; log_x y = d(x,y) times the direction of [x,y]. A (multivalued) vector field A assigns to x a subset Ax of T_xX. It is monotone if <u, log_x y> + <v, log_y x> <= 0 for all x,y, u in Ax, v in Ay; maximally monotone if its graph is not properly contained in the graph of another monotone field. Surjectivity condition: for every lambda>0 and x in X there is z in X with (1/lambda) log_z x in Az. Question 1: Suppose that X is a complete CAT(0) space and A is monotone (Approach C: a monotone vector field A: X => TX). Is the surjectivity condition of A equivalent to its monotone maximality? The version in arXiv:2609.16439, Question 4.2: Let A be a maximally monotone vector field on a Hadamard space H such that dom A = H. Does A then satisfy the surjectivity condition? Further, can the assumption dom A = H be omitted? Expected answer to the version without a domain assumption: NO.",
+   "known": "Surjectivity implies maximality. True in Hilbert spaces (Minty). The paper refutes the question for the two dual-space approaches A and B, and proves it in approach C for the tripod (three rays glued at a point, any domain) and for proper Hilbert-Hadamard spaces with convex half-spaces when dom A = X. It says approach C remains open in general.",
+   "why": "A numerical counterexample was found while scouting. By monotonicity it is enough to give finitely many pairwise monotone pairs (p_i,v_i) and a point x with max_i [<v_i,log_{p_i} z> + <log_z x, log_z p_i>] > 0 for every z in X: then every maximal extension of the finite graph has empty resolvent at x (lambda=1). X = Euclidean cone of total angle 4*pi (CAT(0), proper, 2-dimensional), polar coordinates (r,theta), v_i in the frame (radial, tangential) at p_i. x=(0.6271406865657903, 2.405326725247987); p1=(1.7081093953782724, 6.089886431388284), v1=(-0.8543952689086651, 0.7955432605142846); p2=(1.067818987876847, 3.6454144153741326), v2=(-0.23364157631741844, -2.0658492065671825); p3=(1.4730596737657826, 0.18608112440141025), v3=(0.8729727209615004, 0.3795421337438001). The three pairwise sums are -0.0965, -0.0591, -1.6245 (all <= 0). The minimum over z of the maximum is about 0.096 (local search), 0.097 on a 4000 x 6000 polar grid with r <= 12, and 0.467 at the apex. This is floating point, not a certificate. Next: round to rational data, prove positivity by hand or by interval arithmetic on sectors, bound large r by coercivity. A second example exists for angle 6*pi (value 0.041). Random search with angle 3*pi (3 and 4 points) and in the hyperbolic plane found none. The second, harder half, dom A = X, is not settled by this: try to extend the finite example to a full-domain field.",
+   "status_check": "prior.py: no tracker names the paper; repository and issue searches were rate-limited. Three web searches (monotone vector fields, CAT(0), surjectivity, Minty, Pischke, Chaipunya) found only the source and arXiv:2609.16439, which states the question; no answer seen. arXiv:2106.11085 (maximal monotone operators in Hadamard spaces) was searched by keyword only: it works with the linear dual X-diamond (approach B), not with the tangent bundle. Not reachable from this machine: Zenodo, the Palomar registry, Semantic Scholar. GitHub issue search was rate-limited (no answer) for part of the queries, so repeat it.",
+   "tractability": 9,
+   "interest": 7,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2610.17846",
+   "label": "Open Problem 3.10",
+   "title": "Order Boundedness of Order Continuous Orthogonally Additive Operators",
+   "url": "https://arxiv.org/abs/2610.17846",
+   "statement": "Let X and Y be Archimedean Riesz spaces (vector lattices). T: X -> Y is orthogonally additive if T(x+y)=T(x)+T(y) whenever |x| ^ |y| = 0. A net x_a order converges to x if there is a net z_b decreasing to 0 (infimum 0) such that for every b, |x_a - x| <= z_b for all sufficiently large a; T is order continuous if it preserves order convergence of nets. Is every order continuous orthogonally additive operator T: X -> Y between arbitrary Riesz spaces necessarily order bounded (i.e. does it map each order interval into an order interval)?",
+   "known": "Proved in the paper when X has a cofinal family of projection bands (every nonzero band contains a nonzero projection band), in particular for Dedekind complete or atomic X. Known for linear T on all Riesz spaces (Abramovich-Sirotkin). Not covered: X = C[0,1].",
+   "why": "Expected answer YES; an uncertified proof sketch was found while scouting. Fix e>0 and let A = {u in [0,2e] : T([-u,u]) is order bounded}. (1) A is closed under joins: for |x| <= u v v, y=u-v, x is the order limit of sums x1+x2+x3 of disjoint pieces lying in the bands of y+, y- and {y}^d with |x1|+|x2|+|x3| <= |x| (such sums are order dense below |x|); then |x1|<=u, |x2|<=v, |x3|<=u, so T of the sums lies in a fixed order interval, and so does the limit T(x). (2) sup A = 2e: if 0<v<=2e-u for all u in A, either v dominates an atom (the one-dimensional case of the paper), or take an ultrafilter F of bands below v; F has intersection 0, so the net of z in [0,2e] with (2e-z) disjoint from some B in F decreases to 0, and Lemma 3.5 of the paper puts one such z in A, a contradiction. (3) Lemma 3.5 applied to 2e-u, u in A, gives u0 with 2e-u0 in A; the join of u0 and 2e-u0 is >= e, so T([-e,e]) is order bounded. Check each step, then formalise.",
+   "status_check": "prior.py: nothing in the trackers, no repository names the paper; the issue search was rate-limited twice. Web search with paraphrases found only the source paper. Not reachable from this machine: Zenodo, the Palomar registry, Semantic Scholar. GitHub issue search was rate-limited (no answer) for part of the queries, so repeat it.",
+   "tractability": 9,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.16439",
+   "label": "Question 4.2, last part (Hadamard manifolds); discussed in 2610.25080",
+   "title": "Strong laws, random monotone vector fields and gradient flows on metric spaces of nonpositive curvature",
+   "url": "https://arxiv.org/abs/2609.16439",
+   "statement": "Definitions. X is a complete CAT(0) (Hadamard) space. T_xX is the tangent cone at x: nonnegative multiples of directions of geodesics from x (completed), with product <s*xi, t*eta> = s*t*cos(angle_x(xi,eta)), angle = Alexandrov angle in [0,pi]; log_x y = d(x,y) times the direction of [x,y]. A (multivalued) vector field A assigns to x a subset Ax of T_xX. It is monotone if <u, log_x y> + <v, log_y x> <= 0 for all x,y, u in Ax, v in Ay; maximally monotone if its graph is not properly contained in the graph of another monotone field. Surjectivity condition: for every lambda>0 and x in X there is z in X with (1/lambda) log_z x in Az. Question 4.2: Let A be a maximally monotone vector field on a Hadamard space such that dom A = H. Does A then satisfy the surjectivity condition? Further, can the assumption dom A = H be omitted? This latter problem in particular seems to be open already for Hadamard manifolds. Precise target: let M be a Hadamard manifold (first case: the hyperbolic plane) and A a maximally monotone vector field on M, with no assumption on dom A. Is there for every x in M and lambda>0 a z in M with (1/lambda) log_z x in Az?",
+   "known": "For Hadamard manifolds the source treats the full-domain case dom A = M as known and calls the case without a domain assumption open. 2610.25080 proves the full-domain case for proper Hilbert-Hadamard spaces with convex half-spaces.",
+   "why": "By compactness (in a proper space the inequality is coercive in z) the question for M is equivalent to one about finite monotone sets: given pairwise monotone (p_i,v_i) and x, is there z with <v_i,log_{p_i} z> + <log_z x, log_z p_i> <= 0 for all i? Attack: a Debrunner-Flor / Kirszbraun type extension argument in the hyperbolic plane, or a counterexample by optimisation. A first random search in the hyperbolic plane tested 12802 monotone sets of 3 or 4 points and found no counterexample, so a proof looks more likely there; variable curvature and larger sets are unexplored.",
+   "status_check": "Three web searches found the question but no answer; prior.py for this number: nothing in the trackers, GitHub searches rate-limited. The paper was opened only at Question 4.2. Not reachable from this machine: Zenodo, the Palomar registry, Semantic Scholar. GitHub issue search was rate-limited (no answer) for part of the queries, so repeat it.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2610.14337",
+   "label": "Conjecture 1.3",
+   "title": "Variance Bounds for Minimum Perfect Matching Problem by Random Walk on Multinomial Distribution",
+   "url": "https://arxiv.org/abs/2610.14337",
+   "statement": "Let d >= 2, n even, X_1,...,X_n independent uniform points of [0,1]^d, and let H_n be the minimum over all partitions of {1,...,n} into pairs of the sum of the Euclidean distances |X_i - X_j| over the pairs {i,j}. Conjecture: Var(H_n) <= C n^{1-2/d} for some universal constant C independent of n and d.",
+   "known": "The paper proves Var(H_n) <= C d n^{1-2/d} with C universal (Theorem 1.2), from a general bound C n l^2 for partitions into cells of mean-square diameter l. The authors note that n = 2 is consistent with the conjecture.",
+   "why": "Only the range where both d and n^{1/d} are large is in question. The Poincare inequality for the uniform law on the cube [0,1]^{dn} gives Var(H_n) <= n/pi^2 with no d, since each point contributes a gradient of length at most 1; this settles n <= K^d for every fixed K. For larger n, follow the paper's proof with cells of side s ~ n^{-1/d}: the conditional variance inside cells is <= n s^2/pi^2 by the same Poincare inequality, and local moves between adjacent cells cost O(s) if the moved point is translated instead of resampled. The remaining loss is in the pair moves between distant cells, whose cost is of order sqrt(d) s; they need a better coupling or other dynamics.",
+   "status_check": "prior.py: no tracker entry; one GitHub hit is an issue on another paper's conjecture. The web search found only the source. Not reachable from this machine: Zenodo, the Palomar registry, Semantic Scholar. GitHub issue search was rate-limited (no answer) for part of the queries, so repeat it.",
+   "tractability": 5,
+   "interest": 5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "All 40 abstracts; the statements extract of all 40 papers. Text of six papers opened in part: 2610.17393, 2610.25080, 2610.17846, 2610.14337, 2610.16875, 2610.11895; also Question 4.2 of 2609.16439. Dropped: Conjecture 4.10 of 2610.17393 (radial convexity versus matrix monotonicity), reported refuted for n >= 3 by arXiv:2611.25596 and a tracker entry (seen as search extract); Conjecture 5.7 of 2610.16875 (Alexander-Orbach on hierarchical lattices), no realistic attack found."
+}

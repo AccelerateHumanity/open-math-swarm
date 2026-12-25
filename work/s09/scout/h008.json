@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2610.20306",
+   "label": "Conjecture 1.2 (Elhamdadi-Nunez-Singh, Conj. 6.2)",
+   "title": "The zero divisor and augmentation conjectures for medial quandle rings",
+   "statement": "A quandle is a set Q with a binary operation * such that x*x=x, every right multiplication R_y: x -> x*y is a bijection, and (x*y)*z=(x*z)*(y*z). The integral quandle ring Z[Q] is the free abelian group on Q with the bilinear extension of * (generally nonassociative, without unit); the augmentation eps: Z[Q] -> Z sends sum a_x x to sum a_x. Conjecture: for every quandle Q, every nonzero idempotent u (u*u=u) of Z[Q] has eps(u)=1. (Since eps is a ring homomorphism, this says that no nonzero idempotent has augmentation 0.)",
+   "known": "Direct computation for all quandles of order at most 5 (cited in the paper). Proved in the paper for medial quandles and for every quandle some iterated retract of which is medial, by Fourier analysis on Alexander quandles and reduction modulo primes. False over rings in which |Q| is invertible, for finite latin Q.",
+   "why": "The computer check stops at order 5, while the first genuinely nonmedial quandles (conjugacy classes of A5 and S5, sizes 10-24) are untested as far as the paper says. Attack: solve u*u=u, eps(u)=0 over the integers. If R_u is the integral operator sum a_y R_y, then R_u u=u with R_u in the augmentation ideal I of Z[Inn Q], so u lies in every power of I applied to Z[Q]. This suggests induction when Inn Q is nilpotent-like, and suggests looking for counterexamples where Inn Q has a perfect subgroup (I^2=I). It is easy to see that in a counterexample every orbit part has augmentation 0. Search by p-adic lifting plus lattice reduction, or orbit-invariant ansatz under a subgroup of Inn Q. A finite counterexample is a very short Lean proof.",
+   "status_check": "Web searches (two phrasings) and prior.py: the 2026 papers 2601.07057, 2609.03799 (extracts) and 2610.20306 (read) treat it as open; no proof or counterexample found. GitHub shows an open, unresolved issue in the-omega-institute/trureturing (no. 16112, 'Resolve ENS Conjecture 6.2 on integral quandle-ring augmentation'); its text could not be opened, and no file name in that repository's current tree suggests a solution. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 3,
+   "url": "https://arxiv.org/abs/2610.20306"
+  },
+  {
+   "source_id": "2611.11865",
+   "label": "Conjecture 1.4 (Havas' conjecture)",
+   "title": "Schur multiplier exponents of finite p-groups: bounds and critical-class phenomena",
+   "statement": "For each prime p>3 let G_p be the largest quotient of <a,b,c,d | [b,a]=[d,c]> of exponent p and nilpotency class at most 2p-1. Then the Schur multiplier M(G_p) is isomorphic to C_{p^2} x (C_p)^{a_p} for some nonnegative integer a_p. Equivalent by Theorem 1.3 of the paper: M(G_p) has exponent greater than p, so that G_p is a counterexample of exponent p to Schur's exponent conjecture for every p>3.",
+   "known": "p=5: Vaughan-Lee (2020, arXiv 2008.06848) computed a group of order 5^4122, class 9, whose multiplier has exponent 25. The paper proves that exp M(G) divides exp G for class at most 2p-2, and for class at most 2p-1 with at most 3 generators; for exponent p, class at most 2p-1 and 4 generators, M(G)=C_{p^2}^b x C_p^a with b at most 1. p=7 is open because standard p-quotient programs cannot hold a group of that size.",
+   "why": "The paper reduces the question to one element: in the cover, is [b,a]^p nontrivial in weight 2p? By its Section 7, [x,y]^p is a combination of commutators of multiweight (p,p). Hence only multigraded pieces of weight 2p matter, not the whole group. First attack: a graded Lie-ring model with the exponent-p identities, restricted to the needed multiweights, computed for p=7 modulo p by linear algebra; then look for a uniform linear functional on the weight-2p components that detects the element for all p. Settling p=7 alone would already be new; all p needs a uniform formula.",
+   "status_check": "Vaughan-Lee's paper read for the statement of the conjecture; web search for a proof or for the case p=7 found only this paper (November 2026) stating it as open; prior.py found nothing. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 8,
+   "url": "https://arxiv.org/abs/2611.11865"
+  },
+  {
+   "source_id": "2610.04491",
+   "label": "Question 4.1 (with Question 3.6; Shapiro's question)",
+   "title": "A non-plain virtually free group with a strictly 2-geodetic Cayley graph",
+   "statement": "Let G=<r,t | r^4=t^2=(r^2 t)^3=1>, the amalgam C_4 *_{C_2} D_3 (D_3 of order 6). Is there a finite inverse-closed generating set X of G such that in the Cayley graph Cay(G,X) any two vertices are joined by exactly one geodesic? (Is G geodetic?)",
+   "known": "For S={r,r^-1,r^2,t} the Cayley graph has exactly one element with two geodesics, all others have one. No finite X containing S works (Prop. 4.3). In a geodetic Cayley graph every involution has odd length. G is not plain (not a free product of finite and infinite cyclic groups), and all its Cayley graphs are 2-connected.",
+   "why": "Either answer settles a published conjecture: yes refutes Shapiro's 1997 conjecture that geodetic groups are plain; no refutes the first half of Conjecture C of Elder-Piggott-Townsend (every hyperbolic k-geodetic group is geodetic). In December 2026 non-inverse-closed length-reducing systems for closely related groups, D_3 *_{C_2} D_3 and (C_4 *_{C_2} S_3)*Z, were found by search; the inverse-closed geodetic case is the natural next step. Attack: SAT or backtracking search over symmetric subsets X of a ball of the amalgam, pruned by local uniqueness of short geodesics, for this group and its relatives (also D_3 *_{C_2} D_3, or free products with Z, which answer Question 3.6 or Shapiro's question). A hit is certified by a finite automaton or an inverse-closed convergent length-reducing system. For no: extend the forcing argument of Prop. 4.3 from S to arbitrary X using a longest element of X.",
+   "status_check": "Web search and prior.py: no answer found to Question 4.1. Question 4.4 of the same paper and the neighbouring Madlener-Otto conjecture look settled or nearly so: BoundlessResearch/OpenProblems CS-F-LOG-0015 (page and beginning of Lean file read) records a refutation by P. Graham, 23 December 2026, DOI 10.5281/zenodo.25580433 (not opened), and says that the inverse-closed version remains open. That is an active front, so recheck before starting. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 3,
+   "interest": 8,
+   "lean_difficulty": 6,
+   "url": "https://arxiv.org/abs/2610.04491"
+  },
+  {
+   "source_id": "2611.13582",
+   "label": "Sun's Conjecture 4.1 = Kourovka 20.100, cases n>=8 (Section 9)",
+   "title": "On Distinct Powers in Finite Groups",
+   "statement": "Let n be a positive integer and G a group with no element of order 2,3,...,n+1. Then every n-element subset A of G can be written as A={a_1,...,a_n} so that a_1, a_2^2, ..., a_n^n are pairwise distinct. Open for finite groups from n=8 on.",
+   "known": "n<=3 for all groups; all n for torsion-free abelian groups (Sun); finite groups for n=4,5,6 (this paper) and n=7 (a merged Lean pull request, see status_check); all n for finite groups when no four elements of A generate the same cyclic subgroup (this paper). Sun checked cyclic groups of order at most 30 for n=8,9.",
+   "why": "Collisions happen only between elements generating the same cyclic subgroup, so this is an assignment problem i*b in Z/m with all prime factors of m larger than n+1. My small computation: the convenient stronger statement for multisets in F_p^* is FALSE for all n (p=7, multiset {1,1,2,2}; p=17, n=14, seven 1s and seven 2s; p=23, n=18,19,20), so proofs must use distinctness; it had no failure for p=11, n=7,8,9 and p=13, n=7..11. Attack: search for a counterexample by lifting these bad multisets to distinct elements of Z/p^k or Z/pq for n=14 (p=17) or n=18 (p=23), far beyond Sun's range; for a proof, M. Hall's theorem on sequences in abelian groups appears to give the case G=Z/p, p=n+2, and results of Snevily type for the cyclic group F_p^* of even order are the model for other p. Theorem for classes of size 4 is a smaller target.",
+   "status_check": "Web search: no proof for all n. prior.py found lean4human/L4H-20261209-093639-F15C-MaDistinctPowersSeven, merged pull request 'prove Sun's distinct-powers conjecture for seven-element subsets of finite groups' (9 December 2026; README read, proof not checked), hence n=7 is excluded here. Nothing found for n>=8. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 5,
+   "url": "https://arxiv.org/abs/2611.13582"
+  },
+  {
+   "source_id": "2611.11750",
+   "label": "Question 5.1 (corrected Becker conjecture)",
+   "title": "Becker's Conjecture on Compositions of Higher Degree Diagonal Forms",
+   "statement": "Let F be a formally real field (-1 is not a sum of squares) and d>=4 even. Suppose (x_1^d+...+x_r^d)(y_1^d+...+y_s^d)=z_1^d+...+z_n^d with nonzero rational functions z_i in F(x_1,...,x_r,y_1,...,y_s), where the x_i and y_j are independent variables. Must n>=rs?",
+   "known": "True if all z_i are polynomials (Theorem 4.1). Becker's original conjecture for all fields is false: it fails for every odd d over every field of characteristic 0, and for every d over some number field. Gude's thesis (1988), as reported there, gives cases over Q, including d=4, rs<=15.",
+   "why": "The original conjecture stood since the 1980s and fell to a short finite-difference identity; the real even case was isolated only in November 2026. Attack for a counterexample: over F=R, Becker's finiteness of higher Pythagoras numbers bounds the number of d-th powers needed in R(X,Y) by a function of r+s and d; any bound that is subquadratic for some family (Pfister-type multiplicative identities, r=s=2^k) refutes it. For a proof: the z_i lie in the real holomorphy ring after normalising, so real places and specialisation to boundary points may reduce to the polynomial case. First test: whether (1+x^4)(1+y^4) is a sum of three fourth powers in R(x,y).",
+   "status_check": "Paper read; web search returned only this paper and arXiv 2210.03401 (extract: special cases); prior.py: nothing found. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 3,
+   "interest": 7,
+   "lean_difficulty": 5,
+   "url": "https://arxiv.org/abs/2611.11750"
+  },
+  {
+   "source_id": "2611.06903",
+   "label": "Cossey's conjecture for p=2 (statement (1.1))",
+   "title": "Lifts of Brauer characters and vertex pairs for odd primes",
+   "statement": "Let G be a finite solvable group and phi an irreducible 2-Brauer character of G with vertex Q (the Green vertex of the simple module affording phi; Q' is the commutator subgroup of Q). Then the number of ordinary irreducible characters chi of G whose restriction to the elements of odd order equals phi is at most |Q:Q'|.",
+   "known": "Now proved for all odd p and p-solvable groups by this paper; earlier for |G| odd (Cossey 2007) and for Q abelian or normal, p odd (Cossey-Lewis-Navarro). For p=2 only a weaker form 'one vertex pair at a time' (arXiv 2301.12408) and sufficient conditions on the lifts.",
+   "why": "With the odd case closed, p=2 is the whole remaining conjecture. The proof fails there because a lift can have nonlinear, nonconjugate vertex pairs, which is exactly where a counterexample would live. The papers I opened report no computer search. Attack: in GAP run through solvable groups of even order (SmallGroups up to about 2000, then semidirect products of 2-groups of small abelianisation with odd-order modules), compare the number of lifts of each phi with |Q:Q'|, starting with extraspecial and semidihedral Q. The new inducing bound of the paper holds for all p, so a counting argument over nonlinear vertex pairs could also give a proof.",
+   "status_check": "The paper (November 2026) says that the conjecture is still open in characteristic two; web search confirms from extracts of 2301.12408 and 2503.06429 with no later solution; prior.py found nothing under 'Cossey conjecture'. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 2.5,
+   "interest": 7,
+   "lean_difficulty": 9,
+   "url": "https://arxiv.org/abs/2611.06903"
+  },
+  {
+   "source_id": "2610.25571",
+   "label": "Question 29 (with Question 30; towards the conjecture rho(n)=3n)",
+   "title": "On Huppert's rho-sigma conjecture for primes in the orders of elements",
+   "statement": "For a finite group G let rho(G) be the number of primes dividing |G| and sigma(G) the largest number of distinct primes dividing the order of an element of G. For a positive integer n let rho(n) be the maximum of rho(G) over finite solvable groups G with sigma(G)=n. Is rho(n)<=9n/2 for every n?",
+   "known": "rho(1..4)=2,5,8,12. rho(n)<=4n-1+pi(2n) for all n, and rho(n)<=9n/2 except possibly for 17<=n<=43 and n=45,55,57, where the known bound is floor(9n/2)+1 or +2. rho(n)>=3n for n>=4; conjectured equality.",
+   "why": "Only 30 values of n are left and the defect is 1 or 2. Remark 28 names what suffices: rho(G)<=4n-3 for sigma-reduced G with all primes >2n, only in the case lambda_0+lambda_1<=1. Attack: add constraints to the authors' layer optimisation (rank bounds for the second layer; an extension of Lemma 17 to n_0=n-1), using independent-set information of the prime graph, whose complement is triangle-free and 3-colourable for solvable groups; then rerun the dynamic program.",
+   "status_check": "Paper read in the relevant parts; web search for later bounds found nothing after it; prior.py: nothing found. The GitHub part of cloud/prior.py was partly refused by the API rate limit; Zenodo, the Palomar registry and citation lists could not be opened.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 9,
+   "url": "https://arxiv.org/abs/2610.25571"
+  }
+ ],
+ "read": "All 40 abstracts; --statements output and a keyword search of the full text for all 40 papers. Seven papers opened in the text for exact statements and definitions, five more only at their introductions or open-question sections, and four related older papers searched for particular passages. Not reachable: Zenodo, Palomar registry, Semantic Scholar; GitHub search was often rate-limited."
+}
