@@ -1,0 +1,8 @@
+{"statement":"Problem 6 of arXiv:2403.14434: for n >= 2 and real n x n matrices A, is (I) <=> (III), or even (I) <=> (II) <=> (III)? (I) A is transcendental over Z; (II) A is not weakly algebraic (Definition 5(i)); (III) A = B + C with B, C weakly algebraically independent (Definition 5(ii)).",
+"verdict":"claimed_disproof","confidence":0.96,"complete_argument":true,
+"summary":"No to both forms, for every n >= 2. For t transcendental, A = tI and also the non-scalar A = diag(t,0,...,0) satisfy (I). Q(X,Y) = XYX^2 - X^2YX satisfies Q(A,B) = 0 for all B but is not an identity (X = diag(1,2,..,2), Y all ones), so (II) fails. If A = B + C, then Q(U+V,U) vanishes at (B,C) but not identically, so (III) fails. Lean checks this for every n >= 2. The write-up also proves, not in Lean, that (I) holds iff some eigenvalue is transcendental, and (II) <=> (III) <=> the eigenvalues are algebraically independent over Q (Capelli polynomial, trace identity, reduction to l = 1). The argument for the negative answer is elementary. The journal version could not be opened, and the prior-art search was partly blocked.",
+"lean_status":"accepted","lean_id":"own_arXiv_2403_14434_Problem_6_d1ea3c36","lean_mode":"disproof",
+"lean_path":"/home/user/open-math-swarm/work/p17/2403_14434_Problem_6/solution.lean",
+"writeup_path":"/home/user/open-math-swarm/work/p17/2403_14434_Problem_6/writeup.md",
+"references":["J. Schleischitz, arXiv:2403.14434v1; J. Aust. Math. Soc. 119 (2025), 106-127, doi:10.1017/S1446788725000011 (journal text not read)"],
+"next_step":"Compare Definition 5 and Problem 6 with the journal version; rerun the rate-limited GitHub search; optionally formalize Theorem 2."}

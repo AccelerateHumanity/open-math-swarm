@@ -482,7 +482,7 @@ lemma cube (x : T) (hx : detK x = 1) :
     fin_cases i <;> fin_cases j <;>
       simp [toM, trK, smK, detK, Matrix.mul_apply, Fin.sum_univ_three] <;>
       rw [← sub_eq_zero] <;> ring_nf <;>
-      simp only [h2, mul_zero, zero_mul, neg_zero, add_zero, sub_zero]
+      simp only [h2, mul_zero, neg_zero, sub_zero]
   rw [key, hx, one_smul]
 
 /-- Multiplying `α A² + β A + γ` by `A`, on coefficients. -/
@@ -558,9 +558,9 @@ lemma pow_center (x : {x : T // detK x = 1}) : toS x ^ ex x.1 ∈ Subgroup.cente
   rw [Subgroup.mem_center_iff]
   intro B
   apply Subtype.ext
-  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_pow]
-  change B.1 * toM x.1 ^ ex x.1 = toM x.1 ^ ex x.1 * B.1
-  rw [hr]
+  have hp : (toS x ^ ex x.1).1 = r • 1 := (Matrix.SpecialLinearGroup.coe_pow (toS x) _).trans hr
+  change B.1 * (toS x ^ ex x.1).1 = (toS x ^ ex x.1).1 * B.1
+  rw [hp]
   simp
 
 lemma order_le (x : {x : T // detK x = 1}) : orderOf ((toS x : S) : P) ≤ ex x.1 := by
@@ -598,8 +598,10 @@ noncomputable instance : Fintype P := Fintype.ofFinite P
 
 lemma card_fiber (Q : Set P) :
     Nat.card {x : {x : T // detK x = 1} // ((toS x : S) : P) ∈ Q} = 3 * Nat.card Q := by
-  rw [← card_center, ← Nat.card_prod,
-    ← Nat.card_congr (QuotientGroup.preimageMkEquivSubgroupProdSet (Subgroup.center S) Q)]
+  have h1 := Nat.card_congr
+    (QuotientGroup.preimageMkEquivSubgroupProdSet (Subgroup.center S) Q)
+  rw [Nat.card_prod, card_center] at h1
+  rw [← h1]
   exact Nat.card_congr ((Equiv.ofBijective toS toS_bij).subtypeEquiv (fun _ => Iff.rfl))
 
 lemma nat_card_filter {α : Type} [Fintype α] (q : α → Prop) [DecidablePred q] :
@@ -615,19 +617,16 @@ lemma le_card_P (s : Finset ℕ) (k : ℕ) (hs : ∀ n ∈ s, n ≤ k) :
     ext g; simp
   rw [h1, ← card_fiber]
   have h2 : ∑ n ∈ s, cnt n = (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x ∈ s).card := by
-    rw [Finset.card_eq_sum_card_fiberwise (f := ex) (t := s)]
-    · apply Finset.sum_congr rfl
-      intro n hn
-      rw [cnt_def]
-      congr 1
-      ext x
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      constructor
-      · rintro ⟨a, rfl⟩; exact ⟨⟨a, hn⟩, rfl⟩
-      · rintro ⟨⟨a, _⟩, b⟩; exact ⟨a, b⟩
-    · intro x hx
-      simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hx
-      exact hx.2
+    have hm : ∀ x ∈ (Finset.univ.filter fun x : T => detK x = 1 ∧ ex x ∈ s), ex x ∈ s := by
+      intro x hx
+      exact (Finset.mem_filter.1 hx).2.2
+    refine Eq.trans ?_ (Finset.card_eq_sum_card_fiberwise hm).symm
+    refine Finset.sum_congr rfl (fun n hn => (cnt_def n).trans (congrArg Finset.card ?_))
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · rintro ⟨a, rfl⟩; exact ⟨⟨a, hn⟩, rfl⟩
+    · rintro ⟨⟨a, _⟩, b⟩; exact ⟨a, b⟩
   rw [h2, ← nat_card_filter]
   apply Nat.card_le_card_of_injective
     (f := fun x : {x : T // detK x = 1 ∧ ex x ∈ s} =>

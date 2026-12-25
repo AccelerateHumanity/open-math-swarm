@@ -1,0 +1,41 @@
+{
+ "id": "own_arXiv_2403_01001_Section_5_remark_on_L_a58defb1",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2403.01001, Section 5, remark on Lemma 3.3"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2403_01001_Section_5_remark_on_L_a58defb1 (3.9s)\nwarning: Swarm/Cown_arXiv_2403_01001_Section_5_remark_on_L_a58defb1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2403_01001_Section_5_remark_on_L_a58defb1:irArts\nwarning: Swarm/Cown_arXiv_2403_01001_Section_5_remark_on_L_a58defb1.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (α : Type) (H : Hypergraph α),\\n  H.vertexSet.Finite →\\n    Not (Swarm.IsConnected H) →\\n      instLENat.le { Mem := fun v => And (Set.instMembership.mem H.vertexSet v) (H.IsIsolated v) }.ncard 1 →\\n        instLENat.le (instHAdd.hAdd (Swarm.burningNumber H) (Swarm.components H).ncard)\\n          (instHAdd.hAdd (finsum fun C => finsum fun h => Swarm.burningNumber (Swarm.sub H C)) 1)\",\"Swarm.IsConnected : {α : Type} → Hypergraph α → Prop := fun {α} H =>\\n  ∀ (x : α), Set.instMembership.mem H.vertexSet x → ∀ (y : α), Set.instMembership.mem H.vertexSet y → Swarm.Joined H x y\",\"Swarm.Joined : {α : Type} → Hypergraph α → α → α → Prop := fun {α} H => Relation.ReflTransGen H.Adj\",\"Swarm.burningNumber : {α : Type} → Hypergraph α → Nat := fun {α} H => Nat.instInfSet.sInf { Mem := fun k => Exists fun s => Swarm.IsBurningSequence H k s }\",\"Swarm.IsBurningSequence : {α : Type} → Hypergraph α → Nat → (Nat → α) → Prop := fun {α} H k s =>\\n  And\\n    (∀ (r : Nat), instLTNat.lt r k → Set.instMembership.mem (Set.instSDiff.sdiff H.vertexSet (Swarm.fire H s r)) (s r))\\n    (Set.instLE.le H.vertexSet (Swarm.fire H s k))\",\"Swarm.fire : {α : Type} → Hypergraph α → (Nat → α) → Nat → Set α := fun {α} H s x => Nat.brecOn x (Swarm.fire._f H s)\",\"Swarm.fire._f : {α : Type} → Hypergraph α → (Nat → α) → (x : Nat) → Nat.below x → Set α := fun {α} H s x f =>\\n  Swarm.fire.match_1 (fun x => Nat.below x → Set α) x (fun _ x => Set.instEmptyCollection.emptyCollection)\\n    (fun r x =>\\n      Set.instMax.max\\n        (Set.instMax.max x.1\\n          {\\n            Mem := fun v =>\\n              Exists fun e =>\\n                And (Set.instMembership.mem H.edgeSet e)\\n                  (And e.Nontrivial\\n                    (And (Set.instMembership.mem e v)\\n                      (Set.instLE.le (Set.instSDiff.sdiff e (Set.instSingletonSet.singleton v)) x.1))) })\\n        (Set.instSingletonSet.singleton (s r)))\\n    f\",\"Swarm.fire.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((r : Nat) → motive r.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n\",\"Swarm.components : {α : Type} → Hypergraph α → Set (Set α) := fun {α} H =>\\n  {\\n    Mem := fun C =>\\n      Exists fun x =>\\n        And (Set.instMembership.mem H.vertexSet x)\\n          (Eq C { Mem := fun y => And (Set.instMembership.mem H.vertexSet y) (Swarm.Joined H x y) }) }\",\"Swarm.sub : {α : Type} → Hypergraph α → Set α → Hypergraph α := fun {α} H C =>\\n  { vertexSet := Set.instMin.min H.vertexSet C,\\n    edgeSet := { Mem := fun e => And (Set.instMembership.mem H.edgeSet e) (Set.instLE.le e C) },\\n    subset_vertexSet_of_mem_edgeSet' := ⋯ }\",\"Swarm.sub._proof_1 : ∀ {α : Type} (H : Hypergraph α) (C x : Set α),\\n  Set.instMembership.mem { Mem := fun e => And (Set.instMembership.mem H.edgeSet e) (Set.instLE.le e C) } x →\\n    Set.instLE.le x (Set.instMin.min H.vertexSet C) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (α : Type) (H : Hypergraph α),\n  H.vertexSet.Finite →\n    Not (Swarm.IsConnected H) →\n      instLENat.le { Mem := fun v => And (Set.instMembership.mem H.vertexSet v) (H.IsIsolated v) }.ncard 1 →\n        instLENat.le (instHAdd.hAdd (Swarm.burningNumber H) (Swarm.components H).ncard)\n          (instHAdd.hAdd (finsum fun C => finsum fun h => Swarm.burningNumber (Swarm.sub H C)) 1)",
+   "Swarm.IsConnected : {α : Type} → Hypergraph α → Prop := fun {α} H =>\n  ∀ (x : α), Set.instMembership.mem H.vertexSet x → ∀ (y : α), Set.instMembership.mem H.vertexSet y → Swarm.Joined H x y",
+   "Swarm.Joined : {α : Type} → Hypergraph α → α → α → Prop := fun {α} H => Relation.ReflTransGen H.Adj",
+   "Swarm.burningNumber : {α : Type} → Hypergraph α → Nat := fun {α} H => Nat.instInfSet.sInf { Mem := fun k => Exists fun s => Swarm.IsBurningSequence H k s }",
+   "Swarm.IsBurningSequence : {α : Type} → Hypergraph α → Nat → (Nat → α) → Prop := fun {α} H k s =>\n  And\n    (∀ (r : Nat), instLTNat.lt r k → Set.instMembership.mem (Set.instSDiff.sdiff H.vertexSet (Swarm.fire H s r)) (s r))\n    (Set.instLE.le H.vertexSet (Swarm.fire H s k))",
+   "Swarm.fire : {α : Type} → Hypergraph α → (Nat → α) → Nat → Set α := fun {α} H s x => Nat.brecOn x (Swarm.fire._f H s)",
+   "Swarm.fire._f : {α : Type} → Hypergraph α → (Nat → α) → (x : Nat) → Nat.below x → Set α := fun {α} H s x f =>\n  Swarm.fire.match_1 (fun x => Nat.below x → Set α) x (fun _ x => Set.instEmptyCollection.emptyCollection)\n    (fun r x =>\n      Set.instMax.max\n        (Set.instMax.max x.1\n          {\n            Mem := fun v =>\n              Exists fun e =>\n                And (Set.instMembership.mem H.edgeSet e)\n                  (And e.Nontrivial\n                    (And (Set.instMembership.mem e v)\n                      (Set.instLE.le (Set.instSDiff.sdiff e (Set.instSingletonSet.singleton v)) x.1))) })\n        (Set.instSingletonSet.singleton (s r)))\n    f",
+   "Swarm.fire.match_1 : (motive : Nat → Sort u_1) → (x : Nat) → (Unit → motive 0) → ((r : Nat) → motive r.succ) → motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n",
+   "Swarm.components : {α : Type} → Hypergraph α → Set (Set α) := fun {α} H =>\n  {\n    Mem := fun C =>\n      Exists fun x =>\n        And (Set.instMembership.mem H.vertexSet x)\n          (Eq C { Mem := fun y => And (Set.instMembership.mem H.vertexSet y) (Swarm.Joined H x y) }) }",
+   "Swarm.sub : {α : Type} → Hypergraph α → Set α → Hypergraph α := fun {α} H C =>\n  { vertexSet := Set.instMin.min H.vertexSet C,\n    edgeSet := { Mem := fun e => And (Set.instMembership.mem H.edgeSet e) (Set.instLE.le e C) },\n    subset_vertexSet_of_mem_edgeSet' := ⋯ }",
+   "Swarm.sub._proof_1 : ∀ {α : Type} (H : Hypergraph α) (C x : Set α),\n  Set.instMembership.mem { Mem := fun e => And (Set.instMembership.mem H.edgeSet e) (Set.instLE.le e C) } x →\n    Set.instLE.le x (Set.instMin.min H.vertexSet C) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

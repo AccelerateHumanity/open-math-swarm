@@ -1,0 +1,14 @@
+{
+ "statement": "arXiv:2403.01001v2, Section 5: does there exist a (finite) hypergraph H with weak induced subhypergraph G (vertex set U nonempty, edges the nonempty traces e∩U) such that G contains no singleton edges, b(G) > b(H) and b_L(G) > b_L(H)? Can these differences be arbitrarily large? (Only non-singleton edges propagate fire.)",
+ "verdict": "already_solved",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Answer: no, and already settled. (1) Explicit answer, 2026-12-05: public repository FlareZ123/sniper, Agent29 note, Section 4 'Weak-induced restriction': b_L(G)<=b_L(H)+|D| and b(G)<=b(H)+|D|, where D is the set of v in U with e∩U={v} for some non-singleton edge e of H. If G has no singleton edge then D is empty, so both numbers are monotone; the note names the Section 5 question and says the simultaneous increase is impossible. I read the proof and found it correct: replay the H-process on U; every edge that burns a vertex v of U in H has a non-singleton trace whose other vertices burned earlier; in the round-based game, sources outside U or already burned are replaced by any unburned vertex of U, stopping early if G is burned. (2) The lazy half, which alone gives the answer no, already follows from the December 2024 preprint of Bonato, Jones, Marbach, Mishura and Zhang, arXiv:2412.04389, Theorems 24 and 26. With b' the lazy number when singleton edges burn spontaneously, Theorem 24 (b' is monotone under weak vertex deletion) and Theorem 26 (b'=b_L without singleton edges) give b_L(G)=b'(G)<=b'(H)<=b_L(H). That paper does not mention the question; this deduction is mine. No new mathematics, computation or Lean file was produced here.",
+ "lean_status": "none",
+ "references": [
+  "https://github.com/FlareZ123/sniper/blob/45f5eec7cb99ce77184f13448005e822bca3db9c/problems/hypergraph-burning-density-and-sources/im-results/density-and-optimal-source-counterexamples-agent29.md",
+  "arXiv:2412.04389v1, Theorems 24 and 26 (journal: TCS 1056 (2025) 115529, not opened)",
+  "arXiv:2403.01001v2, Lemmas 4.3-4.5 and Section 5"
+ ],
+ "next_step": "None needed. Not opened: Jones's theses, the journal versions, Zenodo, Semantic Scholar, Palomar registry; one GitHub search phrase was rate-limited."
+}

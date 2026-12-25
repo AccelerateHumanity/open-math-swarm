@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2403_14434_Problem_6_d1ea3c36",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2403.14434, Problem 6"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2403_14434_Problem_6_d1ea3c36 (6.4s)\nwarning: Swarm/Cown_arXiv_2403_14434_Problem_6_d1ea3c36.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2403_14434_Problem_6_d1ea3c36:irArts\nwarning: Swarm/Cown_arXiv_2403_14434_Problem_6_d1ea3c36.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 2 n → ∀ (A : Swarm.Mat n), Iff (Swarm.ClaimI A) (Swarm.ClaimIII A)\",\"Swarm.Mat : Nat → Type := fun n => Matrix (Fin n) (Fin n) Real\",\"Swarm.ClaimI : {n : Nat} → Swarm.Mat n → Prop := fun {n} A => Transcendental Int A\",\"Swarm.ClaimIII : {n : Nat} → Swarm.Mat n → Prop := fun {n} A => Exists fun B => Exists fun C => And (Eq A (instHAdd.hAdd B C)) (Swarm.WeaklyAlgIndep B C)\",\"Swarm.WeaklyAlgIndep : {n : Nat} → Swarm.Mat n → Swarm.Mat n → Prop := fun {n} B C =>\\n  ∀ (P : FreeAlgebra Int (Fin 2)),\\n    Eq (Swarm.evalNC P (Matrix.vecCons B (Matrix.vecCons C Matrix.vecEmpty))) 0 →\\n      ∀ (C₀ C₁ : Swarm.Mat n), Eq (Swarm.evalNC P (Matrix.vecCons C₀ (Matrix.vecCons C₁ Matrix.vecEmpty))) 0\",\"Swarm.evalNC : {n k : Nat} → FreeAlgebra Int (Fin k) → (Fin k → Swarm.Mat n) → Swarm.Mat n := fun {n k} P v => AlgHom.funLike.coe (EquivLike.toFunLike.coe (FreeAlgebra.lift Int) v) P\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat), instLENat.le 2 n → ∀ (A : Swarm.Mat n), Iff (Swarm.ClaimI A) (Swarm.ClaimIII A)",
+   "Swarm.Mat : Nat → Type := fun n => Matrix (Fin n) (Fin n) Real",
+   "Swarm.ClaimI : {n : Nat} → Swarm.Mat n → Prop := fun {n} A => Transcendental Int A",
+   "Swarm.ClaimIII : {n : Nat} → Swarm.Mat n → Prop := fun {n} A => Exists fun B => Exists fun C => And (Eq A (instHAdd.hAdd B C)) (Swarm.WeaklyAlgIndep B C)",
+   "Swarm.WeaklyAlgIndep : {n : Nat} → Swarm.Mat n → Swarm.Mat n → Prop := fun {n} B C =>\n  ∀ (P : FreeAlgebra Int (Fin 2)),\n    Eq (Swarm.evalNC P (Matrix.vecCons B (Matrix.vecCons C Matrix.vecEmpty))) 0 →\n      ∀ (C₀ C₁ : Swarm.Mat n), Eq (Swarm.evalNC P (Matrix.vecCons C₀ (Matrix.vecCons C₁ Matrix.vecEmpty))) 0",
+   "Swarm.evalNC : {n k : Nat} → FreeAlgebra Int (Fin k) → (Fin k → Swarm.Mat n) → Swarm.Mat n := fun {n k} P v => AlgHom.funLike.coe (EquivLike.toFunLike.coe (FreeAlgebra.lift Int) v) P"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

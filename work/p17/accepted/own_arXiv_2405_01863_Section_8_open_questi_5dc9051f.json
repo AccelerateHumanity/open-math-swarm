@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2405_01863_Section_8_open_questi_5dc9051f",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2405.01863, Section 8, open question (7)"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f (22s)\nwarning: Swarm/Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: Swarm/Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f.lean:1563:30: Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\ninfo: Swarm/Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f.lean:1567:30: Try this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f:irArts\nwarning: Swarm/Cown_arXiv_2405_01863_Section_8_open_questi_5dc9051f.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (n : Nat) (R : SimpleGraph (Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1))),\\n  (∀ (v : Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1)),\\n      And (Eq (R.neighborSet v).ncard n) (Eq ((SimpleGraph.instCompl.compl R).neighborSet v).ncard n)) →\\n    ∀ (x y : Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1)),\\n      Ne x y → Exists fun p => And p.IsHamiltonian (Swarm.IsAlternating R p.support)\",\"Swarm.IsAlternating : {V : Type} → SimpleGraph V → List V → Prop := fun {V} R l =>\\n  ∀ (i : Nat) (h : instLTNat.lt (instHAdd.hAdd i 2) l.length),\\n    Iff\\n      (R.Adj (List.instGetElemNatLtLength.getElem l i ⋯) (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 1) ⋯))\\n      (Not\\n        (R.Adj (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 1) ⋯)\\n          (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 2) h)))\",\"Swarm.IsAlternating._proof_3 : ∀ {V : Type} (l : List V) (i : Nat), instLTNat.lt (instHAdd.hAdd i 2) l.length → instLTNat.lt i l.length := (no value)\",\"Swarm.IsAlternating._proof_1 : ∀ {V : Type} (l : List V) (i : Nat), instLTNat.lt (instHAdd.hAdd i 2) l.length → Not (instLTNat.lt i l.length) → False := (no value)\",\"Swarm.IsAlternating._proof_4 : ∀ {V : Type} (l : List V) (i : Nat),\\n  instLTNat.lt (instHAdd.hAdd i 2) l.length → instLTNat.lt (instHAdd.hAdd i 1) l.length := (no value)\",\"Swarm.IsAlternating._proof_2 : ∀ {V : Type} (l : List V) (i : Nat),\\n  instLTNat.lt (instHAdd.hAdd i 2) l.length → Not (instLTNat.lt (instHAdd.hAdd i 1) l.length) → False := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (n : Nat) (R : SimpleGraph (Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1))),\n  (∀ (v : Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1)),\n      And (Eq (R.neighborSet v).ncard n) (Eq ((SimpleGraph.instCompl.compl R).neighborSet v).ncard n)) →\n    ∀ (x y : Fin (instHAdd.hAdd (instHMul.hMul 2 n) 1)),\n      Ne x y → Exists fun p => And p.IsHamiltonian (Swarm.IsAlternating R p.support)",
+   "Swarm.IsAlternating : {V : Type} → SimpleGraph V → List V → Prop := fun {V} R l =>\n  ∀ (i : Nat) (h : instLTNat.lt (instHAdd.hAdd i 2) l.length),\n    Iff\n      (R.Adj (List.instGetElemNatLtLength.getElem l i ⋯) (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 1) ⋯))\n      (Not\n        (R.Adj (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 1) ⋯)\n          (List.instGetElemNatLtLength.getElem l (instHAdd.hAdd i 2) h)))",
+   "Swarm.IsAlternating._proof_3 : ∀ {V : Type} (l : List V) (i : Nat), instLTNat.lt (instHAdd.hAdd i 2) l.length → instLTNat.lt i l.length := (no value)",
+   "Swarm.IsAlternating._proof_1 : ∀ {V : Type} (l : List V) (i : Nat), instLTNat.lt (instHAdd.hAdd i 2) l.length → Not (instLTNat.lt i l.length) → False := (no value)",
+   "Swarm.IsAlternating._proof_4 : ∀ {V : Type} (l : List V) (i : Nat),\n  instLTNat.lt (instHAdd.hAdd i 2) l.length → instLTNat.lt (instHAdd.hAdd i 1) l.length := (no value)",
+   "Swarm.IsAlternating._proof_2 : ∀ {V : Type} (l : List V) (i : Nat),\n  instLTNat.lt (instHAdd.hAdd i 2) l.length → Not (instLTNat.lt (instHAdd.hAdd i 1) l.length) → False := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

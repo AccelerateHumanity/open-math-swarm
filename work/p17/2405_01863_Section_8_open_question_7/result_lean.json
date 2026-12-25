@@ -1,0 +1,19 @@
+{
+ "statement": "For every n and every 2-colouring of the edges of K_{2n+1} in which every vertex is incident with exactly n edges of each colour, and any two distinct vertices x, y, there is a Hamilton path with ends x and y whose consecutive edges have different colours (the colour of the first edge is not prescribed). In Lean: R is a SimpleGraph on Fin (2n+1), red = edges of R, blue = edges of the complement.",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Fully proved in Lean; the checker printed PASS with axioms propext, Classical.choice, Quot.sound only. (1) Tutte's theorem gives a red perfect matching of V-y and a blue one of V-x, hence a cover by an alternating x-y path p_0..p_{2r} and alternating cycles; take one with fewest cycles. (2) Of two cycles that cannot be merged one dominates the other, and the classes of the dominating cycle are then monochromatic cliques. (3) A cycle that cannot be absorbed into the path is, for a path starting red, of type H+ (x red to one class), H- (y blue to one class), I+ (p_1 blue to it) or I- (p_{2r-1} red to it). (4) Types H+/I+ and H-/I- do not occur together, so by mirror symmetry all cycles are H+ or I+. (5) The end was simplified while formalising: in type H+ every vertex of the class B has a blue neighbour in B (degree count); p_2, p_4, ..., p_{2r} form a red clique; inserting a blue piece into the edge p_{2r-1}y forces y to be red to a whole cycle of length 2m; the red degree of y is then at least (r-1)+2m+(sum of the other m_j) > n since m >= 2, a contradiction. No gap was found in the original argument; the write-up now contains the shorter ending as Section 4a.",
+ "lean_status": "accepted",
+ "lean_path": "/home/user/open-math-swarm/work/p17/2405_01863_Section_8_open_question_7/solution.lean",
+ "lean_id": "own_arXiv_2405_01863_Section_8_open_questi_5dc9051f",
+ "lean_mode": "proof",
+ "writeup_path": "/home/user/open-math-swarm/work/p17/2405_01863_Section_8_open_question_7/writeup.md",
+ "next_step": "Settle novelty: read Bang-Jensen and Manoussakis (JCTB 1995), Manoussakis (DAM 1995) and the Bang-Jensen/Gutin survey, which could not be opened by the earlier author and were not looked up again here.",
+ "references": [
+  "arXiv:2405.01863, Section 8, open question (7) (read in the arXiv text)",
+  "Mathlib: SimpleGraph.tutte",
+  "Bang-Jensen, Manoussakis, Weakly Hamiltonian-connected vertices in bipartite tournaments, JCTB 63 (1995) (not opened)",
+  "Manoussakis, Alternating paths in edge-colored complete graphs, Discrete Appl. Math. (1995) (not opened)"
+ ]
+}

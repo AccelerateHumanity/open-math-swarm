@@ -7,7 +7,8 @@ contains an alternating Hamilton path between any two vertices?" (Alternating: c
 differ in colour. The colour of the first edge is not prescribed.)
 
 **Verdict.** Yes. Theorem: *for every such colouring and any two distinct vertices x, y there is an
-alternating Hamilton path with ends x and y.* A complete proof follows; it is not yet checked in Lean.
+alternating Hamilton path with ends x and y.* A complete proof follows; it is checked in Lean 4
+(`solution.lean`, checker id `own_arXiv_2405_01863_Section_8_open_questi_5dc9051f`).
 
 **Status of the literature.** See the end: some older papers on related questions could not be opened.
 
@@ -258,6 +259,22 @@ well. So the red degree of y is at least 2m > m+1 = n, a contradiction.
 
 Hence k = 0, and the cover is an alternating Hamilton path with ends x and y. **QED**
 
+## 4a. A shorter end of the proof (this is the version in `solution.lean`)
+
+Steps (2)-(4) above can be replaced by one count; Lemma 7(2) is then not needed. Lemma 5 is replaced by its vertexwise form:
+
+**(1')** *If C is of type H+, every b in B has a blue neighbour in B.* Otherwise b is red to B - b. For each other cycle C_j, b is red to at least m_j
+vertices of C_j: this is clear if C_j dominates C, and if C dominates C_j then B is a clique by Lemma 3, a red one because b is red to B - b, so B is red to C_j.
+So b has red degree at least (m-1) + 1 + (r+1) + (q-m) = n+1, impossible. In particular B is not a red clique, and if C dominates D then A is
+red and B is blue to D (this is all that is used of Lemma 5 in Lemma 6).
+
+**(2')** By Lemma 7(1) E is a red clique. Let C be any cycle, |C| = 2m. *Then y is red to all of C.* For type I+ this is known. For type H+, y is red to B; for
+a in A let b be the vertex of B with beta(b) = a, and take b' in B with bb' blue by (1'). The blue piece of (P2) has the ends a = beta(b) and beta(b') in A. Both are blue to
+p_{2r-1}, so inserting the piece in the blue edge p_{2r-1} y is impossible only if ya is red.
+
+**(3')** y is red to p_2, ..., p_{2r-2}, to all 2m vertices of C and to at least m_j vertices of every other C_j. So n >= (r-1) + 2m + (q-m) = n - 1 + m, i.e.
+m <= 1, a contradiction. QED
+
 ## 5. Computer checks (independent of the proof)
 
 - `sat_check.py`: SAT encodings which contain *only the surgeries used above*.
@@ -271,7 +288,8 @@ Hence k = 0, and the cover is an alternating Hamilton path with ends x and y. **
 
 ## 6. What remains uncertain; references
 
-- The proof was checked by its author line by line and by the computations above, but not yet by a proof assistant. `draft.lean` contains only the formal statement.
+- The theorem is formalised in Lean 4 with Mathlib (`solution.lean`): statement, Lemma 1 (from Mathlib's Tutte theorem), Lemmas 2, 3, 4, 6, 7(1) and Section 4a.
+  It uses only the standard axioms. What remains uncertain is novelty.
 - Novelty. Our tracker lookup and web searches found no answer. Several searches (Zenodo, Palomar, citations, part of GitHub) were blocked or rate-limited. The following papers
   treat closely related questions and **could not be opened**; a known characterisation there might imply the result, though only extracts or titles were seen:
   - J. Bang-Jensen, Y. Manoussakis, *Weakly Hamiltonian-connected vertices in bipartite tournaments*, J. Combin. Theory Ser. B 63 (1995) (cited from memory);
