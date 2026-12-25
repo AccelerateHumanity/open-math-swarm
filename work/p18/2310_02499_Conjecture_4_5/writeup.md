@@ -55,5 +55,11 @@ Which covered sets satisfy f_n = O(t_{n+1}). It fails for {132, 231, 321} (shown
 ## Prior art
 No earlier settlement of Conjecture 4.5 was found, by the project's lookup (tracker copies, GitHub issues, pull requests and repositories naming the arXiv number) or by web search (extracts only). Several GitHub searches by wording were refused by rate limits. Pull request 248808 of lefttosolve2/open-math-agents concerns Conjecture 4.6 of the same paper. Zenodo, the Palomar registry, Semantic Scholar and lists of citing papers could not be opened.
 
+## Correction (December 25, 2026): partly known before
+
+The conjecture as printed was refuted in a ProbXiv record of 17 August 2026 (GPT-5.5): https://probxiv.com/problems/stanley-wilf-limits-for-patterns-in-rooted-labeled-forests-6 . We found no earlier counterexample for sets without redundant patterns, which our second example covers.
+
+Only the remaining part is without an earlier source that we could find.
+
 ## References
 - M. Ren, *Stanley-Wilf Limits for Patterns in Rooted Labeled Forests*, arXiv:2310.02499.

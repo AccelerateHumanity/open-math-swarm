@@ -40,5 +40,11 @@ The constant c is not optimized. The argument gives no algorithm for convergent 
 ## Prior art
 No earlier settlement of Conjecture 4.2 was found by GitHub search, by the project's tracker copies, or by web search (extracts only). Some GitHub queries were refused by rate limits. arXiv:2007.12690v2 and 2005.08889v2 were searched by keyword only. Zenodo, the Palomar registry and Semantic Scholar could not be opened. The one related item found, pull request 248808 in lefttosolve2/open-math-agents, has a commit titled as a refutation of the tail-reduction conjecture, which is Conjecture 4.6 of the same paper, a different statement; its proposal file was read, not its proof.
 
+## Correction (December 25, 2026): not first
+
+ProbXiv record of 17 August 2026, a machine-written proof (GPT-5.5) that nobody has reviewed: https://probxiv.com/problems/stanley-wilf-limits-for-patterns-in-rooted-labeled-forests-3
+
+Our work was found independently and is checked in Lean, but it is not the first.
+
 ## References
 - M. Ren, arXiv:2310.02499; M. Ren, arXiv:2007.12690; S. Garg and A. Peng, arXiv:2005.08889.
