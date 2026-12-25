@@ -1,0 +1,57 @@
+{
+  "read": "Read all 21 statements in batch c064. Opened 9 papers: 2605.30781, 2606.00420, 2609.21922, 2606.19796, 2605.28195, 2604.27868, 2604.22341, 2605.12880 and 2605.10608 (the PDF pages of 2604.27868 that define P_d, K_d and L_d were read as images). Dropped 2606.00420 Conj 1.3: the Selfridge-Straus pairwise-sum example (Thue-Morse split of 0..15, exponentiated) gives length 8, j=2, pre_2(lambda)=pre_2(mu). arXiv 2609.21922 already notes that Conj 1.3 'fails immediately' when sizes are unconstrained. Could not reach: zenodo, palomar, semanticscholar, and lefttosolve2/open-math-agents PR 55220 (repo access denied). gh search was partly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2604.27868",
+      "label": "Conjecture 5.28 (Product of triangles) [catalogue 2604.27868-02]",
+      "title": "Irreducible Ferrers diagrams in the Etzion-Silberstein conjecture",
+      "url": "https://arxiv.org/abs/2604.27868",
+      "statement": "For all d >= 3, the polytope P_d is combinatorially equivalent to the Cartesian product of d-2 triangles. Here, with k=d-2, P_d is the set of (x_1..x_k, y_1..y_k, z) in R^{2k+1} with x_j - x_{j+1} >= 0 and y_j - y_{j+1} >= 0 (j in [k-1]); x_j, y_j >= 0; j(z+d-1-j) + sum_{i=0}^{j-2} x_{d-2-i} - sum_{i=1}^{j} y_i >= 0 (j in [k]); and sum_i y_i - sum_i x_i = z(d-1) (Definition 5.11).",
+      "known": "Verified by computer for d <= 7. The paper proves P_d is integral with 3^k vertices (Thm 5.20). It gives linear isomorphisms P_d ~ P'_d ~ K_d ~ L_d, where L_d = {(x,y,z) in R^{3k}_{>=0} : x + y + A_k z = 2*1}, A_k is the tridiagonal (2,-1) matrix (eqs. (9)-(11)). Prop 5.25: the vertices of L_d are exactly the 3^k points in which, for each i, exactly two of x_i, y_i, z_i are 0, and the third is positive.",
+      "why": "Settled, I believe, by a short argument from the paper's own Prop 5.25. L_d is cut out of the orthant R^{3k}_{>=0} by affine equalities. So every face of L_d is L_d intersected with {u_S = 0} for some set S of coordinates, and it is the convex hull of the vertices whose support misses S. The face lattice is therefore determined by the vertex-support family. By Prop 5.25 this family is {one chosen coordinate from {x_i,y_i,z_i} for each i}. That is exactly the vertex-support family of Delta_2^k = {u >= 0 : x_i+y_i+z_i = 1}. So the face lattices are isomorphic. L_d has dimension 2k (interior point x=y=1-eps, z=eps*b_k). Linear isomorphisms preserve face lattices, so P_d is combinatorially Delta_2^{d-2}. The f-vector is the coefficients of (3+3x+x^2)^{d-2}. Only the write-up remains; a Lean proof would need face-lattice machinery that Mathlib does not have.",
+      "status_check": "prior.py: no trackers, and the only GitHub hit is eczoo PR 490 (an unrelated Ferrers code entry). WebSearch on 'Etzion-Silberstein irreducible Ferrers polytope product of triangles' found only the paper itself, the 2608.08478 counterexample to the ES conjecture and 2607.08239. I grepped both later papers: neither mentions the polytope or triangles. No resolution found.",
+      "tractability": 9.5,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2605.10608",
+      "label": "Conjecture 6.4 (= Conjecture 1.1, conj:congruence) [catalogue 2605.10608-09, also -01]",
+      "title": "Hidden Structure of Jack Littlewood-Richardson Coefficients",
+      "url": "https://arxiv.org/abs/2605.10608",
+      "statement": "Let g_{mu nu;lambda}(alpha) = <J_mu J_nu, J_lambda>_alpha, where J_lambda is the integral-form Jack function and <p_rho,p_sigma>_alpha = delta z_rho alpha^{l(rho)}. For a box b of a partition sigma with arm a and leg l, put h^U_sigma(b) = l + alpha(a+1) and h^L_sigma(b) = l+1+alpha a. Paper: 'For two triples of partitions (mu1,nu1,lambda1), (mu2,nu2,lambda2) that differ by a single box move (a pivot) in one of the pairs in the triples, say at b1 in sigma1, b2 in sigma2, so that h^U_{sigma1}(b1) = h^L_{sigma2}(b2), then g_{mu1 nu1;lambda1}(alpha) = g_{mu2 nu2;lambda2}(alpha) mod h^U_{sigma1}(b1).' Intended reading (Def. 6.1: 'pivot at b in sigma1 cap sigma2'): b1=b2=b, and sigma2 is sigma1 with the bottom box of b's column moved to the end of b's row.",
+      "known": "The paper gives examples only (21,21,2211 -> 321 and 321,221,43211 -> pivots). No proof and no systematic check is reported.",
+      "why": "Tests (sympy, exact Jack functions via Gram-Schmidt): with b1=b2, every lambda-pivot and mu-pivot for |lambda| <= 7 satisfies the congruence (2625 cases at n=7; this includes cases where one coefficient is 0). Much stronger: for every such pivot with |sigma| <= 7, J_{sigma1}(alpha0) = J_{sigma2}(alpha0) holds identically as symmetric functions, where alpha0 = -l/(a+1). Since the p-coefficients of J are polynomials in alpha, J_{sigma1} = J_{sigma2} mod (h^U_{sigma1}(b)) coefficientwise. This immediately gives the congruence for all mu, nu and pivots in any slot, and likely also for shifted Jacks (Conj 6.6) if the same holds for J^#. Supporting facts: at alpha0 the two shapes have the same full Sekiguchi spectrum {alpha lambda_r - r}, and c_{sigma2} = prod h^L vanishes there (the m_{sigma2} coefficient dies). First attack: prove J_{sigma2}|_{alpha0} = J_{sigma1}|_{alpha0} from the Knop-Sahi formula or a Pieri/Rodrigues induction. Warning, a literal-reading counterexample: if b1 != b2 is allowed, the congruence fails. Example: lambda1=311 -> lambda2=41 with b1=(1,0), b2=(0,2) and common hook 1+alpha. For mu=21, nu=2, g at alpha=-1 is -8 versus 0. So the statement must be stated with b1=b2.",
+      "status_check": "Catalogue lists lefttosolve2/open-math-agents PR 55220 (merged, 'arxiv-2605.10608') and batch PR 291796. I could not open them (repo access denied), so they may contain a formal statement or a claim. WebSearch on Jack polynomials coinciding at negative rational alpha found only FJMM/Bernevig-Haldane clustering and Sergeev-Veselov special-parameter work, not this identity. No resolution found.",
+      "tractability": 4.5,
+      "interest": 5,
+      "lean_difficulty": 9
+    },
+    {
+      "source_id": "2605.30781",
+      "label": "Conjecture 3.7 [catalogue 2605.30781-01]",
+      "title": "The NF-operator and the NF-Numbers of Simplicial Complexes",
+      "url": "https://arxiv.org/abs/2605.30781",
+      "statement": "For a simplicial complex Delta on V, delta_NF(Delta) is the complex on V whose faces are the subsets containing no facet of Delta. NF(Delta) is the least t >= 1 with delta_NF^t(Delta) isomorphic to Delta. For n,m >= 2 the dumbbell B_{n,m} is K_n on A={x_1..x_n}, plus K_m on B={y_1..y_m}, plus the bridge x_1y_1. Conjecture 3.7: NF(B_{n,m}) = n+m+2 for (n,m) != (2,2) (the paper lists NF(B_{2,2}) = 2, but under its own up-to-isomorphism convention P_4 gives 1).",
+      "known": "The paper proves delta(B_{n,m}) = K_{n,m} minus x_1y_1, that delta^2 has facets {A, B, {x_1,y_1}}, and that there is no return for k <= 2 or while dim >= 2. Checked for 2 <= n,m <= 5.",
+      "why": "Tests: brute force over all subsets confirms the first isomorphic return at n+m+2 for every n+m <= 13. The orbit stays invariant under Sym(A-x1) x Sym(B-y1). So delta acts on order ideals of the quotient poset Q = C2 x C2 x C_n x C_m (counts (x1?, y1?, |S cap A'|, |S cap B'|)), via delta(I) = Q minus up(max I), which is conjugate to rowmotion. In Q, the labelled return is exactly at n+m+2 for all 3 <= n <= m <= 13 (this is the upper bound). Attack: compute the iterates in Q symbolically, guess the piecewise-linear description of the t-th iterate, and verify by induction on t (each step is checking an order ideal in a 4-dimensional box). The lower bound uses the f-vector or dimension of the iterates.",
+      "status_check": "prior.py: only the-omega-institute/trureturing issue 29013 (open, 2026-11-10), a 'preregistration' to prove it, with no solution. WebSearch for NF-number dumbbell found only the paper and Hibi-Mahmood 2005.01247. Still open.",
+      "tractability": 4,
+      "interest": 3,
+      "lean_difficulty": 7
+    },
+    {
+      "source_id": "2605.28195",
+      "label": "Conjecture 9 / Conjecture 10 [catalogue 2605.28195-02, -03]",
+      "title": "Counterexamples to Stanley's conjecture on dimer coverings",
+      "url": "https://arxiv.org/abs/2605.28195",
+      "statement": "Let c_n(j) = cos(j pi/n) + sqrt(1+cos^2(j pi/n)). Conjecture 9: if there exist distinct subsets S,T of {1,...,floor(k/2)} with prod_{j in S} c_{k+1}(j) = prod_{j in T} c_{k+1}(j), then 7 | k+1 or 30 | k+1. Moreover, a disjoint primitive identity must be one of c_7(1)=c_7(2)c_7(3), c_30(7)=c_30(10)c_30(13), c_30(1)=c_30(10)c_30(11), c_30(1)c_30(13)=c_30(7)c_30(11) (up to the rescaling j -> hj). Conjecture 10: Stanley's denominator Q_k(x) has repeated roots iff k = 14h-1 or k = 30h-1.",
+      "known": "The 'if' part of Conj 10 is proved. Numerics for k <= 50. Linked to Robinson's question whether the primitive Pell parts L_n are squares only for n = 7 and 30 (no others in the first 10000 terms).",
+      "why": "Test: LLL (python-flint, 250-digit logs) on the full Z-lattice of multiplicative relations among c_n(1..floor((n-1)/2)), for all n <= 160. The only relations are the rescaled 7- and 30-identities: rank 1 when 7|n, rank 2 when 30|n, none otherwise. No counterexample through k = 159. A proof needs non-vanishing of 'Pell' character sums sum_a chi(a) log c_n(a) over the Galois group, comparable to Robinson's problem. Low tractability unless a new relation appears at larger n. A cheap next step is to push the character-sum check to n ~ 5000.",
+      "status_check": "prior.py: leibniz-daemon PR 306 (formalises the k=13 disproof only) and morluto/jacobian issue 845 (unrelated evaluation). WebSearch found no follow-up proving Conj 9 or 10. Still open.",
+      "tractability": 1,
+      "interest": 6,
+      "lean_difficulty": 9
+    }
+  ]
+}
