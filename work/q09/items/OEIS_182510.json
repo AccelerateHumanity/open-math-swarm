@@ -1,0 +1,19 @@
+{
+ "problems": [
+  {
+   "file": "OEIS/182510.lean",
+   "target": "OeisA182510.conjecture1",
+   "verdict": "partial",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "summary": "conjecture1 remains open; it is neither proved nor refuted. The formal statement matches the OEIS comment and I found no formalization flaw. (1) Computation: a 64-bit C iteration with no overflow (max |a(n)| about 5.3e17) finds that for n <= 10^11 the zeros are exactly n = 0, 6, 11, 23, 36, 42, 48, 54, which is 8 zeros. (2) Small structural theorem, proved by hand and not checked in Lean: for every k >= 1, a(n) mod 2^k is purely periodic with least period exactly 3*2^k. Writing a(n+3*2^k) = a(n) + 2^k v(n) mod 2^(k+1), one gets v(n) = v(n-1)+v(n-2)+1 mod 2, so v is 3-periodic and never identically 0. Consequence: 2^k divides a(n0+3*2^k*j) for every zero n0 and all j >= 0, so no congruence modulo a power of 2 alone can show that there are finitely many zeros. Heuristically |a(n)| grows roughly like n^1.5, which supports the conjecture but is not a proof. Sources: the search-tool summary of the OEIS page (not opened directly) shows the conjecture with no resolution. One GitHub lookup for 'A182510' returned nothing; the other GitHub searches were rate-limited, so the text of issue 6568 was not read. Zenodo and Palomar could not be reached. The sources I could reach show no earlier resolution.",
+   "references": [
+    "https://oeis.org/A182510 (search extract only)",
+    "https://github.com/google-deepmind/formal-conjectures/issues/6568 (concerns conjecture2; not opened, rate-limited)"
+   ],
+   "next_step": "A proof would need a lower bound on |a(n)| or exact control of the quotients (a(3*2^k)-a(0))/2^k, which look random for k <= 33. The period theorem could be formalized in Lean, but it does not settle the conjecture.",
+   "writeup_path": "/home/user/open-math-swarm/work/q09/triage/OEIS/182510.md"
+  }
+ ]
+}
