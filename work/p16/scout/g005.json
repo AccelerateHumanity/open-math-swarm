@@ -1,0 +1,57 @@
+{
+ "read": "Read all 24 abstracts in batch g005. Opened 14 batch papers (2303.06474, 2301.06347, 2307.05169, 2304.13299, 2306.01994, 2308.04513, 2309.14127, 2309.16978, 2303.05626, 2303.15362, 2305.03878, 2303.10486, 2310.12728, 2305.12869) and 4 follow-ups (2605.24933, 2601.15403, 2608.28083, 1704.00152). Dropped: 2307.05169 (its conjectures appear settled by arXiv 2503.03421, seen only as an extract); 2303.15362, 2303.05626, 2305.12869, 2309.16978, 2303.10486 and 2310.12728 (tracker PRs claim results on them, could not be opened); the rest are heavy theory or vague. Could not open: GitHub PR bodies (HTTP 429 and rate limits), Zenodo, Palomar, Semantic Scholar, Springer.",
+ "candidates": [
+  {
+   "source_id": "2304.13299",
+   "label": "Conjecture 1.3 (2)",
+   "title": "Invariants of Binomial Edge Ideals via Linear Programs (A. LaClair)",
+   "url": "https://arxiv.org/abs/2304.13299",
+   "statement": "For a finite simple graph G=(V,E) let PP_{G,Q} be the optimal value of the linear program: maximize sum_{e in E} x_e over real x_e >= 0 subject to (i) for every U subset of V with |U| >= 2, the sum of x_e over the edges e with both ends in U is at most |U|-1, and (ii) for every vertex v, the sum of x_e over the edges e containing v is at most 2. Conjecture 1.3 (2): for every graph G, PP_{G,Q} lies in Z[1/2], i.e. it is a dyadic rational. (Part (1) of the same conjecture says that PP_{G,Q} equals the log canonical threshold lct(J_G) of the binomial edge ideal.)",
+   "known": "Proved in the paper for block graphs (Thm 4.14, Cor 4.18) and for graphs of Konig type (Prop 5.2), where PP_{G,Q} is an integer or a half-integer. SCOUT RESULT, needs independent checking: part (2) is FALSE. The connected 9-vertex graph with 11 edges and graph6 code H?`DBRQ has edges 04,06,08,15,17,18,26,27,38,47,68 and PP_{G,Q}=23/3. Primal witness, listed in that edge order: x = 1,2/3,1/3,1,2/3,1/3,1,1,1,1/3,1/3 (sum 23/3), checked exactly with fractions against all 2^9 constraints. Dual certificate of value 23/3, checked exactly: weight 1/3 on U={0,4}, {2,6}, {3,8}, {0,2,4,6,7}; weight 2/3 on U={1,5}; degree-constraint weights 1/3 at vertices 0,1,6 and 2/3 at vertices 7,8. Every connected graph on at most 8 vertices gives a dyadic value (exhaustive with nauty-geng plus scipy/HiGHS). Several other 9-vertex graphs, and a random 10-vertex graph with value 29/3, also give non-dyadic values. The exhaustive run over all 9-vertex graphs was stopped early.",
+   "why": "It is effectively settled already: what remains is formal verification. In Lean, define the LP feasible set on Fin 9. Upper bound: weak duality for this instance, which is a linarith combination of the 10 constraints in the dual support. Attainment: the explicit rational x, whose 511 subset constraints can be checked by decide or native_decide. Hence the supremum is 23/3, which is not of the form k/2^j. Before claiming the disproof, check the published version (J. Algebraic Combin. 2025) to see whether the conjecture was restated. Part (1), lct = PP, is not touched, but for this graph it would force lct(J_G)=23/3, which a specialist could test with the Blanco-Encinas procedure.",
+   "status_check": "prior.py: the 'Left to Solve' tracker lists PR lefttosolve2/open-math-agents#205792 ('proof, outcome misstated') for this paper. Issue #238837 says that attempt defined lct as the LP itself, so it does not concern a non-dyadic value. I could not open the PR body: the clone was refused with HTTP 429, and GitHub search was rate-limited. Web searches (LaClair conjecture, dyadic, counterexample, log canonical threshold of binomial edge ideals) found no counterexample. Later work found and read: Williams arXiv 2605.24933 and LaClair-McCullough arXiv 2601.15403, neither of which addresses Conj 1.3. The published version (Springer 10.1007/s10801-025-01439-x) could not be opened.",
+   "tractability": 9,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2304.13299",
+   "label": "Question 6.5",
+   "title": "Invariants of Binomial Edge Ideals via Linear Programs (A. LaClair)",
+   "url": "https://arxiv.org/abs/2304.13299",
+   "statement": "Let G be a finite simple connected graph on n vertices. Let LP_{G,Q}=PP_{G,Q} be the value of the LP: maximize sum x_e over x_e >= 0 subject to sum_{e in E(G[U])} x_e <= |U|-1 for all U subset of V with |U|>=2, and sum_{e ni v} x_e <= 2 for all v. Call G unmixed if c(S)=|S|+1 for every cut set S, where c(S) is the number of connected components of G-S. A cut set is any S subset of V such that S is empty or c(S minus {s}) < c(S) for every s in S; this is the combinatorial form of unmixedness of the binomial edge ideal J_G. Question: if G is unmixed, connected and LP_{G,Q}=n-1, must G be traceable, i.e. have a Hamiltonian path?",
+   "known": "The converse holds: traceable implies LP=n-1 (Prop 6.1). Herzog-Hibi-Moradi: unmixed plus Konig type (integer value n-1) implies traceable. Example 6.3 is a non-traceable graph with LP=n-1, but it is not unmixed. SCOUT COMPUTATION: over all connected graphs on at most 9 vertices (nauty), the unmixed non-traceable ones number 1, 4, 31, 199 for n=6,7,8,9, and every one has LP_{G,Q}=n-3/2 exactly (floating-point LP). So the answer is yes for n<=9, with the visible pattern LP = n-3/2.",
+   "why": "The data suggest a sharper statement: unmixed and non-traceable implies LP <= n-3/2, which a uniform dual certificate might prove. Williams (arXiv 2605.24933, Thm 1.1: Konig type iff path cover number = max(1, scattering number)) gives structure. For unmixed G, c(S)=|S|+1 on cut sets bounds the scattering number, and non-traceability then gives path cover number >= 2. Try to build a dual solution of value n-3/2 from a cut set witnessing the scattering number. A counterexample search at n=10 (about 11.7M connected graphs) is heavy in Python but feasible in C.",
+   "status_check": "Web search found no answer. Williams 2605.24933 settles the related Question 10.5 of LaClair-McCullough (weakly closed implies Konig type), not this LP question. prior.py: tracker PR #205792 on this paper could not be opened (HTTP 429, rate limits), so I cannot exclude that it addresses this question.",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2304.13299",
+   "label": "Question 5.11",
+   "title": "Invariants of Binomial Edge Ideals via Linear Programs (A. LaClair)",
+   "url": "https://arxiv.org/abs/2304.13299",
+   "statement": "Is every unmixed bipartite graph of Konig type? For a connected graph G on n vertices, J_G unmixed means c(S)=|S|+1 for every cut set S. Here c(S) is the number of components of G-S, and S is a cut set if S is empty or c(S minus {s}) < c(S) for each s in S. Konig type for connected unmixed G means that the maximum number of edges of a spanning linear forest equals n-1. Equivalently (Herzog-Hibi-Moradi), G is traceable. Self-contained form: is every connected bipartite graph satisfying c(S)=|S|+1 for all cut sets S traceable?",
+   "known": "Cohen-Macaulay bipartite graphs are traceable (Bolognini-Macchia-Strazzanti 2018, Thm 6.1), hence of Konig type. BMS18 show that unmixed bipartite graphs have exactly two leaves, and they build infinite unmixed non-CM families (M_{k,k}, M_{k-1,k}), which are traceable. Williams (arXiv 2605.24933, Cor 1.3): for unmixed J_G, Konig type iff G is weakly closed (cocomparability). Also, every bipartite graph with fewer than 10 vertices is of Konig type. SCOUT COMPUTATION: every connected bipartite graph with at most 12 vertices and exactly two leaves (nauty-geng -cb) that is unmixed is traceable, so there is no counterexample with n<=12.",
+   "why": "Elementary and decidable. A proof might go by induction using BMS18's structure: two leaves whose neighbours have full degree into the other side (Lemma 2.6), and the fact that cut sets of unmixed graphs are closed under certain unions. Alternatively, show that unmixed bipartite graphs are bipartite permutation graphs (cocomparability) and apply Williams. For a counterexample search, n=13 to 14 is feasible in C (about 2M and 25M connected bipartite graphs).",
+   "status_check": "Web search ('unmixed bipartite Konig type traceable binomial edge ideal') found only the related results above, with no answer. Williams 2605.24933 discusses bipartite non-Konig examples but they are not unmixed, and I found no statement on Q5.11 there. GitHub search through prior.py was rate-limited for these words.",
+   "tractability": 3,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2303.06474",
+   "label": "Conjecture 5.5",
+   "title": "Universally free numerical semigroups (Garcia-Marco, Garcia-Sanchez, Ojeda, Tatakis)",
+   "url": "https://arxiv.org/abs/2303.06474",
+   "statement": "Let A={a_1,...,a_n} be a set of positive integers with gcd 1 that minimally generates the numerical semigroup S=<A>. S is free for the arrangement (a_1,...,a_n) if lcm(a_i, gcd(a_{i+1},...,a_n)) lies in <a_{i+1},...,a_n> for every i=1,...,n-1. S is universally free if it is free for every ordering of A. For a non-empty set B of positive integers, <B> is called universally free when <B/gcd(B)> is, and a singleton counts as universally free. Conjecture 5.5: S is universally free if and only if there is a partition A = B disjoint-union C into two non-empty parts with lcm(gcd(B), gcd(C)) = lcm(A) such that <B> and <C> are both universally free.",
+   "known": "Characterised completely for n=3 (Section 4). The authors checked Conjecture 5.5 with GAP for all 4-generated semigroups with generators between 10 and 500. SCOUT COMPUTATION: I enumerated universally free sets recursively, using the fact that removing any a_i leaves d_i times a universally free set with d_i>1, gcd(a_i,d_i)=1 and a_i in that set. All 12722 three-generated sets with max <= 400 and all 477 four-generated sets with max <= 400 satisfy the conjecture. The run for 5 generators was not finished.",
+   "why": "Purely arithmetic, and the recursive structure (A minus a_i = d_i * universally free set) points to an induction on n. The 'if' direction is close to the standard fact that a gluing of free semigroups is free, but the lcm(A) condition and 'every ordering' need care. For 'only if', one would show that some d_i-block structure splits A, using Lemma 3.19 (a_i = f_i * prod_{j != i} d_j). A counterexample search for n=5,6 with this recursive generator in C is cheap.",
+   "status_check": "prior.py: no tracker, GitHub or repository hit for arXiv 2303.06474 (some GitHub word searches were rate-limited). Web search: the paper appeared in J. Pure Appl. Algebra 228 (2024), doi 10.1016/j.jpaa.2023.107551, and I found no later paper resolving its conjectures. The journal version could not be opened.",
+   "tractability": 4,
+   "interest": 3,
+   "lean_difficulty": 4
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{"statement":"For r>=1 and n>=0 (n=0 with the last binomial read as 1), |Av^r_n(123,121)| = |Av^r_n(132,212)| = sum_{i=0}^n 1/(n-i+1) * C(n,i) * C(n+(r-1)i-1, n-i).",
+"verdict":"already_solved","confidence":0.97,"complete_argument":true,
+"summary":"Settled before it was posed: Kuba-Panholzer, Discrete Math. 312 (2012) 3179-3194. By reversal and complement the two classes are the r-Stirling (212-avoiding) permutations avoiding 123 and 132. Bruner arXiv:1306.4781 Table 1 prints exactly formula (24) for (212,123), all m, citing Theorem 9 of their preprint; their single-pattern Wilf class {231,132,123,321}, valid for all r, gives the 132 case (seen only in search extracts of the preprint); Callan-Ma-Mansour arXiv:1607.06006 quotes the r=2 case for both patterns. The original paper could not be opened. The writeup has an independent complete proof via a common generating tree l -> l+r,1,...,l.",
+"lean_status":"none",
+"references":["M. Kuba, A. Panholzer, Enumeration formulae for pattern restricted Stirling permutations, Discrete Math. 312 (2012) 3179-3194","M.-L. Bruner, arXiv:1306.4781, Table 1","D. Callan, S.-M. Ma, T. Mansour, arXiv:1607.06006, Section 1","arXiv:2312.16052v4, Conjecture 1"],
+"writeup_path":"work/p16/2312_16052_Conjecture_1_Section_on_Table_5_equation_24_version_4/writeup.md"}

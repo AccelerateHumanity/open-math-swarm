@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2412.19593",
+   "label": "Conjecture 4.1",
+   "title": "A counterexample to a Brenti-Carnevale conjecture",
+   "url": "https://arxiv.org/abs/2412.19593",
+   "statement": "Conjecture 4.1 (quoted, notation restored): For any W != W(F_4), for any k >= 3, for any h >= 1, the polynomial B_{k,h}(q) is unimodal. For W = W(F_4), the polynomial B_{k,h}(q) is unimodal when k >= 4 and for any h >= 1. Definitions: W is a finite Weyl group with root system Phi, positive roots Phi+, simple roots alpha_1..alpha_n; ht(sum a_i alpha_i) = sum a_i; Phi(w) = Phi+ cap w(Phi-); L_{k,h}(w) = #{alpha in Phi(w) : ht(alpha) = h mod k}; B_{k,h}(q) = sum over w in W of q^{L_{k,h}(w)}. Unimodal: coefficients weakly increase, then weakly decrease.",
+   "known": "The paper reports checks for A_n with n <= 12, B_n and D_n with n <= 10 'for all adequate choices of k,h'. The paper's own k=2 table for B_n (e.g. B_4: 1 11 25 52 70 66 ...) agrees with our computation, so the conventions match.",
+   "why": "It appears FALSE as stated, with tiny counterexamples found during scouting. W(G_2), k=3, h=2: coefficients 5,2,5 (12 elements; checked by hand from the two chains of inversion sets, by a C++ program and by a separate Python program). Also, by both programs: B_3, k=3, h=1: 1,16,14,16,1; C_3, k=4, h=1: 1,16,14,16,1; D_4, k=3, h=2: 23,52,42,52,23; F_4, k=4, h=1: 1,31,132,281,262,281,132,31,1; F_4, k=5, h=4: 95,340,282,340,95. C++ only: further failures in B_4, B_5, C_4, D_6 (k=5,h=3), D_7 (k=6,h=4), E_6 (k=5,h=4), E_7 (k=6,h=5 and k=11,h=6). None in type A up to 16 letters. This contradicts the paper's statement that B_n, D_n up to 10 were checked, so first compare with the authors' code (perhaps they only used some h) and any later version. Then prove the counterexample in Lean (G_2 as a dihedral group, or B_3 as signed permutations) and, for more interest, classify the exceptions or state a corrected conjecture. Type A (Brenti-Carnevale Conjecture 6.3) is untouched by this.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch with the title, the authors, 'height modulo k', 'unimodal', 'Weyl groups' found only the paper itself, seen as version 1; no refutation or correction found.",
+   "tractability": 9.5,
+   "interest": 3.5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2412.19593",
+   "label": "Remark 2.1 (stated belief: infinitely many failures)",
+   "title": "A counterexample to a Brenti-Carnevale conjecture",
+   "url": "https://arxiv.org/abs/2412.19593",
+   "statement": "For a permutation w of {1,...,m} let L(w) = #{(i,j): i<j, w(i)>w(j), j-i odd}, and let P_m(q) = sum over w in S_m of q^{L(w)} (the paper's B_n(q) is P_{n+1}). The authors write: 'We actually believe that there are infinitely many integers n such that B_n(q) is not unimodal.' Question: are there infinitely many m for which P_m is not unimodal? (Expected answer: no; P_m is unimodal for every m >= 13.)",
+   "known": "The paper: B_n verified up to n = 17 (m <= 18), only failures n = 3 and n = 11 (m = 4, 12); it guesses that the next failure is n = 19 and calls that case out of reach.",
+   "why": "A subset dynamic program settles the guessed case: P_20 (that is B_19) is unimodal, as is P_19; we recomputed m <= 16 too. The parity oscillation dies out: P_m(-1)/m! is 0.0216 in absolute value at m=11,12, 0.0054 at 15,16, 0.0014 at 19,20, 0.00034 at 23,24, while the curvature at the centre only decays like a power of m. Attack: split positions into consecutive triples; exchanging the entries at positions i and i+2 changes L by exactly 1 if the middle entry lies between them and by 0 otherwise, whatever the rest is. So L contains about m/3 independent switches conditionally, which gives |P_m(e^{it})|/m! <= (2/3+|cos(t/2)|/3)^{floor(m/3)}. The same works for tilted weights q^L, so a tilted local limit theorem with a second-order term should give unimodality for all large m; the extreme tails need a separate argument. The same method should reach the type A conjecture for fixed k >= 3 (Conjecture 1.2) for large n. An explicit threshold may be too large to close the gap by computation.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch for odd length, unimodal, asymptotic, S_n, Brenti, Carnevale found the 2017 paper, Brenti's 2024 survey (extracts only) and this paper; no result for large n.",
+   "tractability": 4.5,
+   "interest": 5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2412.05750",
+   "label": "Theorem 5.3, the three values left open (case of Conjecture 1.3)",
+   "title": "A Coprime Buratti-Horak-Rosa Conjecture and Grid-Based Linear Realizations",
+   "url": "https://arxiv.org/abs/2412.05750",
+   "statement": "Coprime BHR Conjecture (1.3): if L is a multiset of size v-1 with support in {1,...,floor(v/2)} and gcd(v,x)=1 for all x in L, then L is realizable, that is, the complete graph on Z_v has a Hamiltonian path whose multiset of edge lengths min(|x-y|, v-|x-y|) is L. Theorem 5.3 proves it for the support {1,6,18} except possibly for v = 47, 49, 59. Question: does it hold for the support {1,6,18} for v = 47, 49 and 59, i.e. is every multiset {1^a,6^b,18^c} with a,b,c >= 1 and a+b+c = v-1 realizable?",
+   "known": "All other v are done in the paper. For v = 59 it leaves only (a,b,c) = (13,6,39),(14,5,39),(14,6,38),(15,4,39),(15,5,38),(15,6,37),(16,3,39),(16,4,38),(16,5,37),(16,6,36).",
+   "why": "Finite and small: a heuristic or SAT search for each remaining triple should find a Hamiltonian path; each path is a short certificate. The same pipeline (Theorem 3.6 plus search) could then finish many other supports of size 3, which would make a better result than this single one. Not tried by us. A full Lean proof for all v would also need the paper's constructions; the three orders alone only need path certificates.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch (extracts only) found later constructions by the same circle (arXiv 2502.00164) and no mention of {1,6,18}; read 2502.00164 and newer papers first.",
+   "tractability": 8.5,
+   "interest": 2,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2412.15457",
+   "label": "Open problem 2 (closing section), first question",
+   "title": "Rainbow Arborescence Conjecture",
+   "url": "https://arxiv.org/abs/2412.15457",
+   "statement": "If A_1,...,A_{n-1} are spanning arborescences on n vertices, does their union always contain a properly out-colored spanning arborescence? Here a spanning arborescence is a rooted spanning tree with all arcs directed away from the root, the arcs of A_i have color i (parallel arcs of different colors are kept), roots may differ, and properly out-colored means that any two arcs leaving the same vertex have distinct colors. (A stronger question asks that all arcs at a vertex, incoming and outgoing, have distinct colors.)",
+   "known": "It would follow from the Rainbow Arborescence Conjecture, which the paper proves in special cases and which a later paper proves when the underlying graph is a cycle. If all roots coincide a greedy argument already gives a rainbow arborescence.",
+   "why": "Much weaker than the rainbow conjecture, since a color may be reused at different vertices, and apparently untried. A small random descent of ours (n = 3,4,5) always found solutions, with minimum counts seen 2, 6, 42. Attack: exhaust n <= 5 or 6 modulo symmetry with SAT, then an exchange or augmenting argument, growing from a root shared by many A_i and using that each vertex set containing the root of A_i has an arc of color i leaving it.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch found arXiv 2511.18263 (extract) which repeats the relaxation as a question, and 2511.04953 on cycles; no proof or counterexample.",
+   "tractability": 4,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2412.09161",
+   "label": "Question 8.2",
+   "title": "Minimal pentagulations of n-gons",
+   "url": "https://arxiv.org/abs/2412.09161",
+   "statement": "Find Pg(13). Here Pg(n) is the least number of pentagonal faces in a 3-connected plane simple graph all of whose faces are pentagons except one, which is an n-gon. By the paper Pg(13) is 27 or 29.",
+   "known": "Pg(n) = n+10 for n = 4,6,8, Pg(5) = 11, Pg(n) = n+12 for n = 3,7,9,10,11,12; Pg(n) >= n+14 for n >= 13; Pg(n) <= 2n+k+l for n = 5k+3l, 0 <= l <= 4. Computed with plantri on dual triangulations.",
+   "why": "One finite question: is there a 3-connected plane graph with 27 pentagons and one 13-gon? By Euler it has 48 vertices, 74 edges and total degree excess over cubic only 4, so growing patches of pentagons inwards from the 13-gon with this small budget, or a SAT encoding with planarity, should be feasible. A graph settles 27 at once; the value 29 would need an exhaustive search and could only be formalized with heavy certificates.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch for minimal pentagulations, 13-gon, 27 or 29 found only this paper.",
+   "tractability": 5.5,
+   "interest": 2.5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2411.19587",
+   "label": "Conjecture 4.1",
+   "title": "Bounds in radial Moore graphs of diameter 3",
+   "url": "https://arxiv.org/abs/2411.19587",
+   "statement": "The radial Moore graph G_d has maximal status for all d >= 3. Definitions: a radial Moore graph of degree d and diameter 3 is a d-regular graph on d^2+1 vertices with diameter 3 and radius 2; its status is the sum of d(u,v) over all ordered pairs. G_d has vertices 0, 1..d and (i,j) with i != j in {1..d}; edges 0~i, i~(i,j), (i,j)~(i,k) for j != k, and (i,j)~(j,i).",
+   "known": "The paper draws G_3 and G_4 (status 168 and 572) as the graphs of greatest status for d = 3, 4, and proves a slightly larger general upper bound. Its closed formula has a slip: the vertex statuses 2d^2-d (vertex 0) and 3d^2-4d+2 (all others) give status(G_d) = 3d^4-4d^3+4d^2-d, not 3d^4-4d^3+3d^2-d.",
+   "why": "Equivalent to a counting inequality: the numbers of vertices at distance 2 satisfy sum over v != 0 of |N_2(v)| >= 2(d-1)d^2. Our annealing (edge switches keeping one central vertex, about a minute per run) reached 168, 572 and 1470 for d = 3, 4, 5, exactly the status of G_d and never more; for d = 6, 7 it did not get back to G_d, so it says little there. Try a longer structured search for d = 6..9 (cliques joined through shared hub vertices look close to competitive for large d), otherwise a double count of paths of length 2.",
+   "status_check": "GitHub repositories naming the arXiv number: none; local tracker copy: nothing. GitHub issue/PR search was rate-limited for this paper and Zenodo, Palomar and Semantic Scholar are blocked here, so repeat prior.py before starting. WebSearch found only this paper and a 2026 paper on mixed radial Moore graphs (extract; about minimum status).",
+   "tractability": 3.5,
+   "interest": 3,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts (whole batch); 20 papers of the batch opened and searched for conjectures and questions, about 10 read in the relevant sections, plus 2 follow-up papers. Dropped after finding a settlement: 2406.04045 Conj. 1.6 and 4.1 (repository of November 2026 claims both; only its title was seen), 2412.10214 Conj. 7.7 (public tracker lists 'proof, outcome known'; not opened), 2402.16259 Conj. 5.1 and 7.1 (theorem in arXiv 2610.32798, abstract and introduction read), 2401.16210 (refutation claimed in arXiv 2608.27416, extract only), 2412.01602 (upper bound and h*-formula settled according to an extract on arXiv 2503.13393). Not reachable: Zenodo, Palomar, Semantic Scholar; GitHub issue/PR search was rate-limited for the listed papers and must be repeated."
+}

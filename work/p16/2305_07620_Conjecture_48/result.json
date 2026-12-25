@@ -1,0 +1,8 @@
+{"statement":"Conjecture 48 (arXiv:2305.07620): any f != 1 in Phi^uni (products of cyclotomic polynomials Phi_n, n>=2, with nonnegative and unimodal coefficients) has a cyclotomic factor Phi_p(q) for some prime p.",
+"verdict":"claimed_disproof","confidence":0.99,"complete_argument":true,
+"summary":"False. f = Phi_4^8 Phi_9^7 Phi_30^2 (degree 74) is palindromic with positive coefficients increasing up to the middle, hence unimodal, and by unique factorisation has no factor Phi_p with p prime. Smaller examples of degree 60, e.g. Phi_4^3 Phi_8^2 Phi_9^3 Phi_25 Phi_30, were found by a non-exhaustive search; the minimal degree is not determined. The log-concave analogue is also false: f^4 (degree 296) is log-concave (Lean file compiled, not separately submitted).",
+"lean_status":"accepted","lean_mode":"disproof","lean_id":"own_arXiv_2305_07620_Conjecture_48_7ecfb53a",
+"lean_path":"work/p16/2305_07620_Conjecture_48/solution.lean",
+"writeup_path":"work/p16/2305_07620_Conjecture_48/writeup.md",
+"next_step":"Determine the minimal degree (at most 60) by an exhaustive search; rerun the rate-limited GitHub prior-art searches before publishing.",
+"references":["S. C. Billey, J. P. Swanson, Cyclotomic generating functions, arXiv:2305.07620v3"]}
