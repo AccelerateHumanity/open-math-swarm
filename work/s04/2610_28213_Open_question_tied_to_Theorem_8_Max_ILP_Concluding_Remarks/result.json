@@ -1,0 +1,12 @@
+{"statement": "Max-ILP (multiset of integer linear inequalities over variable set V, unary d and k; is there x: V -> {0..d} violating at most k inequalities?) — is it FPT parameterized by |V|? (arXiv:2610.28213, Thm 8 / Concluding Remarks)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.9,
+ "complete_argument": true,
+ "summary": "Max-ILP is W[1]-hard parameterized by |V| (so not FPT unless FPT=W[1]; no f(|V|)N^{o(|V|)} algorithm under ETH). Reduction from Multicolored Clique (k colours, classes of size n): variables x_0..x_{k-1}, d=n-1; for each edge (i,u)-(j,v), i<j, add n x_i + x_j <= nu+v and n x_i + x_j >= nu+v; add 0>=1; budget m+1-C(k,2). For each edge-pair exactly one inequality is violated unless (x_i,x_j)=(u,v), when none is; so #violated = 1+m-#(adjacent chosen pairs), which is <= budget iff x is a multicolored clique. Via the paper's Thm 8 (<= direction), EF1-Var is W[1]-hard w.r.t. item types. Reduction correctness is Lean-checked; FPT/W[1] notions themselves are not formalized.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_28213_Open_question_tied_to_42ab9ff7",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/s04/2610_28213_Open_question_tied_to_Theorem_8_Max_ILP_Concluding_Remarks/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/s04/2610_28213_Open_question_tied_to_Theorem_8_Max_ILP_Concluding_Remarks/writeup.md",
+ "references": ["arXiv:2610.28213", "Fellows-Hermelin-Rosamond-Vialette 2009 (Multicolored Clique W[1]-hard)", "Cygan et al., Parameterized Algorithms, Ch. 13-14", "Giannopoulos-Knauer-Rote IWPEC 2009, arXiv:0906.3469 (abstract only)"],
+ "next_step": "Human check of the paper's Theorem 8 (<=) reduction to confirm the EF1-Var consequence; search for whether this reduction is folklore."}
