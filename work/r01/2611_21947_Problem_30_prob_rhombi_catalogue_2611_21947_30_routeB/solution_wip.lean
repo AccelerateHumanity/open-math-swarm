@@ -491,11 +491,11 @@ lemma cfg_zero {l : ℝ} {β : Fin 3 → Fin 3 → ℝ} {c : Fin 4 → Fin 3 →
       (∀ f : Fin 3 → ℝ, f 0 + f 1 + f 2 = f i + f j + f k) → β k 0 = 0 → β k 1 = 0 → False := by
     intro i j k hij hjk hik hs h0 h1
     have hc : ∀ m, |c m i| + |c m j| + |c m k| ≤ 1 := by
-      intro m; have := hs (fun x => |c m x|); have := h.hc m; simp only at *; linarith
+      intro m; have := hs (fun x => |c m x|); have := h.hc m; linarith
     have hV : ∀ m q, l * ((c m i - c 0 i) * β i q + (c m j - c 0 j) * β j q
         + (c m k - c 0 k) * β k q) = V m q := by
       intro m q; rw [← h.hV m q]
-      have := hs (fun x => (c m x - c 0 x) * β x q); simp only at this; rw [this]
+      have := hs (fun x => (c m x - c 0 x) * β x q); rw [this]
     have wx := hV 1 0
     have wy := hV 1 1
     have wz := hV 1 2

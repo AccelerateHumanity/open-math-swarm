@@ -993,7 +993,8 @@ theorem solution : Statement := by
     (fun x => by simpa only [hST] using hT (S.symm x))
     (fun T' r h => hopt (T'.comp T) r fun x => by
       have := h (S x)
-      simpa only [LinearEquiv.symm_apply_apply] using this)
+      simp only [LinearEquiv.symm_apply_apply] at this
+      exact this)
   have hs3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
   have hs0 : 0 ≤ √3 := Real.sqrt_nonneg _
   have hs2 : √3 ≤ 2 := by nlinarith
@@ -1019,7 +1020,8 @@ theorem solution : Statement := by
     have := cube_case c hg hK hcomp L hη
       (fun x i => by
         have := hz i (S x)
-        simpa only [hL, LinearEquiv.symm_apply_apply] using this)
+        simp only [LinearEquiv.symm_apply_apply] at this
+        rw [hL]; exact this)
       (fun t => by
         obtain ⟨q, hq, hq2⟩ := hz2 t
         exact ⟨S.symm q, hq, by simpa only [hL, hST] using hq2⟩)

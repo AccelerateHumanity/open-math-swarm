@@ -28,8 +28,8 @@ for t in range(4000):
         if not any(key(u,w) for w,_ in crit): crit.append((u,t))
 print("critical classes",len(crit),"last found at start",max(t for _,t in crit))
 print("smallest |det DG|",min(abs(np.linalg.det(np.array(JG(np.linalg.lstsq(np.array(ub),u,rcond=None)[0].T.ravel())))) for u,_ in crit))
-NF=400
-feat=jnp.array(rng.normal(size=(NF,n)));feat=feat/jnp.linalg.norm(feat,axis=1)[:,None]; deg=jnp.array(rng.choice([3,5,7,9,11,13,15,17],size=NF)); wt=0.75**deg
+NF=900
+feat=jnp.array(rng.normal(size=(NF,n)));feat=feat/jnp.linalg.norm(feat,axis=1)[:,None]; deg=jnp.array(rng.choice([3,5,7,9,11,13,15,17,19,21],size=NF)); wt=0.85**deg
 def phi(u):
     r=jnp.sqrt(u@u); return r*wt*(feat@u/r)**deg
 dphi=jax.jit(jax.jacfwd(phi))
@@ -48,7 +48,7 @@ Bm=np.zeros((12*len(crit),8*len(crit)))
 for s_,(u,_) in enumerate(crit):
     for k in range(8): Bm[12*s_:12*s_+12,8*s_+k]=gvec(u,bas[k])
 Q=np.einsum('kij,lji->kl',bas,bas)          # sum a_ij a_ji
-W=np.linalg.pinv(A,rcond=1e-10)@Bm           # coefficients c as function of a
+W=np.linalg.pinv(A,rcond=1e-14)@Bm           # coefficients c as function of a
 W=jnp.array(W);Q=jnp.array(Q);m_=len(crit)
 def cost(p):
     q=jnp.einsum('sk,kl,sl->s',p.reshape(m_,8),Q,p.reshape(m_,8)); q=jnp.where(q>1e-9,q,1e-9)

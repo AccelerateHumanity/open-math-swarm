@@ -85,6 +85,24 @@ lemma exists_opt {g : E → ℝ} (hg : Nrm g) : ∃ (T : E →L[ℝ] E) (d : ℝ
     exact hT (show (T', r) ∈ P from ⟨h, this, hr⟩)
   · exact hT3.trans (not_le.1 hr).le
 
+lemma ader_aux {g : E → ℝ} {d : ℝ} (h : ∀ x, g x ≤ ‖x‖ ∧ ‖x‖ ≤ d * g x) (A : E →L[ℝ] E)
+    {t : ℝ} (t0 : 0 < t) {y z : E} (n1 : ‖y‖ = 1) (n2 : ‖z‖ = 1)
+    (hh : d * ‖z + t • A z‖ * g y ≤ ‖y + t • A y‖ * g z) :
+    2 * ⟪z, A z⟫ + t * ‖A z‖ ^ 2 ≤ 2 * ⟪y, A y⟫ + t * ‖A y‖ ^ 2 := by
+  have v1 := (h y).2
+  have v2 := (h z).1
+  rw [n1] at v1
+  rw [n2] at v2
+  have le : ‖z + t • A z‖ ≤ ‖y + t • A y‖ := by
+    have e1 := mul_le_mul_of_nonneg_left v1 (norm_nonneg (z + t • A z))
+    have e2 := mul_le_mul_of_nonneg_left v2 (norm_nonneg (y + t • A y))
+    linarith
+  have sq := pow_le_pow_left₀ (norm_nonneg _) le 2
+  rw [norm_add_sq_real, norm_add_sq_real, n1, n2, norm_smul, norm_smul, inner_smul_right,
+    inner_smul_right, Real.norm_of_nonneg t0.le] at sq
+  refine le_of_mul_le_mul_left ?_ t0
+  linarith
+
 set_option maxHeartbeats 2000000 in
 /-- Ader's condition. -/
 lemma ader {g : E → ℝ} (hg : Nrm g) {d : ℝ} (hd : 0 < d) (h : ∀ x, g x ≤ ‖x‖ ∧ ‖x‖ ≤ d * g x)
@@ -171,29 +189,8 @@ lemma ader {g : E → ℝ} (hg : Nrm g) {d : ℝ} (hd : 0 < d) (h : ∀ x, g x �
   have fin : ∀ n, 2 * ⟪(p (φ n)).2, A (p (φ n)).2⟫ + (1 / (((φ n : ℕ) : ℝ) + 1)) * ‖A (p (φ n)).2‖ ^ 2
       ≤ 2 * ⟪(p (φ n)).1, A (p (φ n)).1⟫ + (1 / (((φ n : ℕ) : ℝ) + 1)) * ‖A (p (φ n)).1‖ ^ 2 := by
     intro n
-    have hh := hpt (φ n)
-    have t0 : 0 < 1 / (((φ n : ℕ) : ℝ) + 1) := by positivity
-    generalize 1 / (((φ n : ℕ) : ℝ) + 1) = t at *
-    have n1 : ‖(p (φ n)).1‖ = 1 := mem_sphere_zero_iff_norm.1 (hp (φ n)).1
-    have n2 : ‖(p (φ n)).2‖ = 1 := mem_sphere_zero_iff_norm.1 (hp (φ n)).2
-    generalize (p (φ n)).1 = y at *
-    generalize (p (φ n)).2 = z at *
-    have v1 := (h y).2
-    have v2 := (h z).1
-    rw [n1] at v1
-    rw [n2] at v2
-    have le : ‖z + t • A z‖ ≤ ‖y + t • A y‖ := by
-      calc ‖z + t • A z‖ = ‖z + t • A z‖ * 1 := by ring
-        _ ≤ ‖z + t • A z‖ * (d * g y) := mul_le_mul_of_nonneg_left v1 (norm_nonneg _)
-        _ = d * ‖z + t • A z‖ * g y := by ring
-        _ ≤ ‖y + t • A y‖ * g z := hh
-        _ ≤ ‖y + t • A y‖ * 1 := mul_le_mul_of_nonneg_left v2 (norm_nonneg _)
-        _ = _ := by ring
-    have sq := pow_le_pow_left₀ (norm_nonneg _) le 2
-    rw [norm_add_sq_real, norm_add_sq_real, n1, n2, norm_smul, norm_smul, inner_smul_right,
-      inner_smul_right, Real.norm_of_nonneg t0.le] at sq
-    refine le_of_mul_le_mul_left ?_ t0
-    nlinarith
+    exact ader_aux h A (by positivity) (mem_sphere_zero_iff_norm.1 (hp (φ n)).1)
+      (mem_sphere_zero_iff_norm.1 (hp (φ n)).2) (hpt (φ n))
   have cc : ∀ f : ℝ × (E × E) → E, Continuous f → Continuous fun w : ℝ × (E × E) =>
       2 * ⟪f w, A (f w)⟫ + w.1 * ‖A (f w)‖ ^ 2 := fun f hf =>
     (continuous_const.mul (hf.inner (A.continuous.comp hf))).add

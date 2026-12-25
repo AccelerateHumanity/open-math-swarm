@@ -1,0 +1,39 @@
+{
+ "id": "own_arXiv_2611_21947_Problem_50_cf00ae0b",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2611.21947, Problem 50"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2611_21947_Problem_50_cf00ae0b (124s)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_50_cf00ae0b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_50_cf00ae0b.lean:387:24: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead\n\nNote: The updated constant has a different type:\n  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)\ninstead of\n  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_50_cf00ae0b.lean:388:5: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead\n\nNote: The updated constant has a different type:\n  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]\n    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],\n    CompactSpace (Convexity.StdSimplex R M)\ninstead of\n  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]\n    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],\n    IsCompact (stdSimplex 𝕜 ι)\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_50_cf00ae0b.lean:390:8: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead\n\nNote: The updated constant has a different type:\n  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)\ninstead of\n  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2611_21947_Problem_50_cf00ae0b:irArts\nwarning: Swarm/Cown_arXiv_2611_21947_Problem_50_cf00ae0b.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := Exists fun C =>\\n  And (GT.gt C 0)\\n    (∀ (ε : Real),\\n      GT.gt ε 0 →\\n        ∀ (K : Set Swarm.E),\\n          Swarm.IsConvexBody K →\\n            Swarm.IsCentrallySymmetric K →\\n              Real.instLE.le (instHSub.hSub (Real.sqrt 3) ε) (Swarm.bmDist K (Metric.closedBall 0 1)) →\\n                Real.instLE.le\\n                  (instHSub.hSub (Real.instMin.min (Swarm.bmDist K Swarm.octahedron) (Swarm.bmDist K Swarm.cube)) 1)\\n                  (instHMul.hMul C ε))\",\"Swarm.E : Type := EuclideanSpace Real (Fin 3)\",\"Swarm.IsConvexBody : Set Swarm.E → Prop := fun K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)\",\"Swarm.IsCentrallySymmetric : Set Swarm.E → Prop := fun K =>\\n  Exists fun c =>\\n    ∀ (x : Swarm.E), Set.instMembership.mem K x → Set.instMembership.mem K (instHSub.hSub (instHSMul.hSMul 2 c) x)\",\"Swarm.IsCentrallySymmetric._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)\",\"Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)\",\"Swarm.bmDist : Set Swarm.E → Set Swarm.E → Real := fun C D =>\\n  Real.instInfSet.sInf\\n    {\\n      Mem := fun l =>\\n        And (Real.instLT.lt 0 l)\\n          (Exists fun a =>\\n            Exists fun z =>\\n              And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\\n                (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\\n                  (Set.image ((AffineMap.instFunLike Real Swarm.E Swarm.E).coe (AffineMap.homothety z l)) D))) }\",\"Swarm.octahedron : Set Swarm.E := { Mem := fun x => Real.instLE.le (Finset.univ.sum fun i => abs (x.ofLp i)) 1 }\",\"Swarm.cube : Set Swarm.E := { Mem := fun x => ∀ (i : Fin 3), Real.instLE.le (abs (x.ofLp i)) 1 }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := Exists fun C =>\n  And (GT.gt C 0)\n    (∀ (ε : Real),\n      GT.gt ε 0 →\n        ∀ (K : Set Swarm.E),\n          Swarm.IsConvexBody K →\n            Swarm.IsCentrallySymmetric K →\n              Real.instLE.le (instHSub.hSub (Real.sqrt 3) ε) (Swarm.bmDist K (Metric.closedBall 0 1)) →\n                Real.instLE.le\n                  (instHSub.hSub (Real.instMin.min (Swarm.bmDist K Swarm.octahedron) (Swarm.bmDist K Swarm.cube)) 1)\n                  (instHMul.hMul C ε))",
+   "Swarm.E : Type := EuclideanSpace Real (Fin 3)",
+   "Swarm.IsConvexBody : Set Swarm.E → Prop := fun K => And (Convex Real K) (And (IsCompact K) (interior K).Nonempty)",
+   "Swarm.IsCentrallySymmetric : Set Swarm.E → Prop := fun K =>\n  Exists fun c =>\n    ∀ (x : Swarm.E), Set.instMembership.mem K x → Set.instMembership.mem K (instHSub.hSub (instHSMul.hSMul 2 c) x)",
+   "Swarm.IsCentrallySymmetric._proof_1 : (instHAdd.hAdd 1 1).AtLeastTwo := (no value)",
+   "Swarm.Statement._proof_1 : (instHAdd.hAdd 2 1).AtLeastTwo := (no value)",
+   "Swarm.bmDist : Set Swarm.E → Set Swarm.E → Real := fun C D =>\n  Real.instInfSet.sInf\n    {\n      Mem := fun l =>\n        And (Real.instLT.lt 0 l)\n          (Exists fun a =>\n            Exists fun z =>\n              And (Set.instLE.le D (Set.image (EquivLike.toFunLike.coe a) C))\n                (Set.instLE.le (Set.image (EquivLike.toFunLike.coe a) C)\n                  (Set.image ((AffineMap.instFunLike Real Swarm.E Swarm.E).coe (AffineMap.homothety z l)) D))) }",
+   "Swarm.octahedron : Set Swarm.E := { Mem := fun x => Real.instLE.le (Finset.univ.sum fun i => abs (x.ofLp i)) 1 }",
+   "Swarm.cube : Set Swarm.E := { Mem := fun x => ∀ (i : Fin 3), Real.instLE.le (abs (x.ofLp i)) 1 }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

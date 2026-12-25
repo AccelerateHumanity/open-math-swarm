@@ -1,0 +1,30 @@
+PROBE exit 1
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:42:6: warning: declaration uses `sorry`
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:212:37: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:138:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (2000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:365:7: warning: `stdSimplex` has been deprecated: Use `Convexity.StdSimplex` instead
+
+Note: The updated constant has a different type:
+  (R : Type u) → [LE R] → [AddCommMonoid R] → [One R] → Type v → Type (max u v)
+instead of
+  (𝕜 : Type u_2) → (ι : Type u_1) → [Semiring 𝕜] → [PartialOrder 𝕜] → [Fintype ι] → Set (ι → 𝕜)
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:400:10: warning: `isCompact_stdSimplex` has been deprecated: Use `Convexity.StdSimplex.compactSpace` instead
+
+Note: The updated constant has a different type:
+  ∀ (R : Type u_1) (M : Type u_2) [inst : Ring R] [inst_1 : TopologicalSpace R] [IsTopologicalRing R]
+    [inst_3 : PartialOrder R] [inst_4 : IsStrictOrderedRing R] [CompactIccSpace R] [OrderClosedTopology R] [Finite M],
+    CompactSpace (Convexity.StdSimplex R M)
+instead of
+  ∀ (𝕜 : Type u_1) (ι : Type u_2) [inst : Fintype ι] [inst_1 : TopologicalSpace 𝕜] [inst_2 : Semiring 𝕜]
+    [inst_3 : PartialOrder 𝕜] [OrderClosedTopology 𝕜] [ContinuousAdd 𝕜] [CompactIccSpace 𝕜] [IsOrderedAddMonoid 𝕜],
+    IsCompact (stdSimplex 𝕜 ι)
+/home/user/open-math-swarm/work/r01/2611_21947_Problem_50_second_form_catalogue_2611_21947_50_routeB/B.lean:478:6: error: (kernel) unknown constant 'Swarm.ader'
+

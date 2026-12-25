@@ -20,7 +20,7 @@ def rho(Y):
 def feas(Y):
     if np.abs(Y).max()>1+1e-9: return False
     if vol:
-        for k in range(2,N+1):
+        for k in range(2,(vol if vol>1 else N)+1):
             for I in itertools.combinations(range(N),k):
                 for J in itertools.combinations(range(N),k):
                     if abs(np.linalg.det(Y[np.ix_(I,J)]))>1+1e-9: return False

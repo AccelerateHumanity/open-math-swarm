@@ -101,7 +101,7 @@ lemma comb_equiv (y : Fin 3 → E) (hy : ∀ t : Fin 3 → ℝ, ∑ i, t i • y
 
 lemma nrm_convex {g : E → ℝ} (hg : Nrm g) (r : ℝ) : Convex ℝ {x | g x ≤ r} := by
   intro x hx y hy a b ha hb hab
-  simp only [Set.mem_setOf_eq] at *
+  simp only [Set.mem_ofPred_eq] at *
   calc g (a • x + b • y) ≤ a * g x + b * g y := by
         have := hg.add (a • x) (b • y)
         rwa [hg.smul, hg.smul, abs_of_nonneg ha, abs_of_nonneg hb] at this
@@ -230,7 +230,8 @@ theorem solution : Statement := by
   have i0 : (0 : E) ∈ interior K0 := by
     obtain ⟨x, hx⟩ := hKi
     have hx1 : x - c ∈ interior K0 := by
-      rw [hK0, ← (Homeomorph.addRight c).preimage_interior]
+      change x - c ∈ interior ((Homeomorph.addRight c) ⁻¹' K)
+      rw [← (Homeomorph.addRight c).preimage_interior]
       simpa using hx
     have hx2 : -(x - c) ∈ K0 := s0 _ (interior_subset hx1)
     have := v0.combo_interior_self_mem_interior hx1 hx2 (a := 1/2) (b := 1/2) (by norm_num) (by norm_num) (by norm_num)
