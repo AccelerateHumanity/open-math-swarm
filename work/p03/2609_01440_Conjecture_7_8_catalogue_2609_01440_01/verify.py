@@ -138,10 +138,9 @@ def rhs(w):
 def main(R,RW):
     # Example 7.10
     x,y=X,Y
-    o=[((2,1),(1,1),(0,3),(5,4),(4,4))]
-    ex=sorted((x[1]*x[1]*y[1]*y[2]*y[3]%p,x[1]*y[1]*y[2]*y[3]%p,x[2]*y[2]*y[3]%p,0, x[1]*y[1]*y[2]*y[3]%p,x[1]*x[2]*y[2]*y[3]%p,x[1]*y[2]*y[3]%p,0,x[2]*y[2]*y[3]%p,x[1]*y[2]*y[3]%p,x[1]*x[3]*y[3]%p,x[1]*y[3]%p,0,0,x[1]*y[3]%p,x[1]*x[4]%p))
+    ex=sorted((x[1]*x[1]*y[1]*y[2]*y[3]%p,x[1]*y[1]*y[2]*y[3]%p,x[1]*x[1]*y[2]*y[3]%p,0, x[1]*y[1]*y[2]*y[3]%p,x[1]*x[2]*y[2]*y[3]%p,x[1]*y[2]*y[3]%p,0,x[1]*x[1]*y[2]*y[3]%p,x[1]*y[2]*y[3]%p,x[1]*x[3]*y[3]%p,x[1]*y[3]%p,0,0,x[1]*y[3]%p,x[1]*x[4]%p))
     G=gram('212')
-    print('Example 7.10: diagonal/off-diagonal entries (see note):',sorted(sum(G,[]))==ex)
+    print('Example 7.10: multiset of matrix entries as printed:',sorted(sum(G,[]))==ex)
     d=pow(x[1],4,p)*y[2]**2*y[3]**3*(x[1]*x[2]-y[1])*(x[3]*x[4]*y[1]-x[1]*x[4]*y[2]-y[1]*y[3])%p
     print('Example 7.10 determinant (printed closed form):',det(G)==d)
     for N in range(1,R+1):

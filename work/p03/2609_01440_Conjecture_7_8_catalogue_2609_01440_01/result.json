@@ -1,0 +1,17 @@
+{
+ "statement": "Hivert-Scott, arXiv:2609.01440v1, Conjecture 7.8: for a Fibonacci set S of rank N, the Gram determinant det G^S_N of the cellular form phi_S (E_{(H|H)}.K = phi_S(H,K) H) on the cell module V^S of the Okada algebra O_N(X,Y) equals the product over all saturated chains v_0=empty < ... < v_N=Fib(S) of the Young-Fibonacci lattice of prod_i gamma(v_{i-1}<v_i), with gamma(v<w)=s_v(X|Y)/s_u(X|Y), u the maximal common suffix. (Identity of rational functions in X,Y; valid at any parameters in a field where the denominators s_u are nonzero.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "The conjecture is true. Over Q(X,Y), restriction to O_{N-1} splits V^w orthogonally into copies of V^v, v covered by w, with a unitriangular change of basis from half diagrams, so det G^w = prod_v c(v,w)^{dim V^v} det G^v, where c(v,w) is the norm ratio (Schur). To find c: c(a,1a)=1 is immediate. For w=2a let iota: V^a -> V^{2a} add the arc (N-1,N) with label N-1, so E_{N-1}V^{2a}=iota(V^a) and |iota|^2=x_{N-1}. Then theta=E_{N-2} iota satisfies |theta|^2=x_{N-2}y_{N-2}, by E_{N-1}E_{N-2}E_{N-1}=y_{N-2}E_{N-1}. E_{N-2}V^{2a} is multiplicity free over O_{N-3}, and comparing leading diagrams gives theta o psi_{a'->a} = psi_{2a'->2a} o iota', hence c(2a',2a)=y_{N-2}c(a',a). Expanding iota over the covers u of a with coefficients alpha_u and t(a,u)=alpha_u^2 c(a,u)c(u,2a), one gets sum_u t(a,u)=x_{N-1} and t(a,2a')=y_{N-2}/t(a',a), so t(a,u)=s_u/s_a by induction and Okada's Pieri rule; as alpha_{1a}=1, c(1a,2a)=s_{1a}/s_a. These are the recursions of gamma, so c=gamma. The proof cites from the paper cellularity (Thm 6.3), the coefficient formula (Thm 6.13), the restriction combinatorics and Okada's generic semisimplicity (Thm 7.4). Checked on the paper's own half diagrams at one random parameter point modulo 2^61-1: determinant and the stronger statement 'diagonal blocks of the block LDL^T are gamma(v<w)G^v' for all words of rank <= 8 (dimension <= 105); phi against its definition by reduced words for rank <= 7; Example 7.10. Not formalized: the Lean draft has the full statement, compiled, with the theorem left as sorry. No prior proof was found; Zenodo, the Palomar registry and Semantic Scholar citations could not be searched, and Okada's 1994 paper was not opened (used as quoted by Hivert-Scott).",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p03/2609_01440_Conjecture_7_8_catalogue_2609_01440_01/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p03/2609_01440_Conjecture_7_8_catalogue_2609_01440_01/writeup.md",
+ "next_step": "Lean: (1) build the representation of O_N on half diagrams from the local generator formula and check the three relations; (2) prove that the LexMin words give the basis E_D and that the cell form exists, is unique and is invariant; (3) formalize the norm recursion of Steps 1-6. Also have a mathematician referee Steps 4-5, and search Zenodo, Palomar and Semantic Scholar before claiming novelty.",
+ "references": [
+  "F. Hivert, J. Scott, Diagrammatic Okada monoid and cellularity of the Okada algebra, arXiv:2609.01440",
+  "S. Okada, Algebras associated to the Young-Fibonacci lattice, Trans. AMS 346 (1994) (cited through Hivert-Scott)",
+  "J. Graham, G. Lehrer, Cellular algebras, Invent. Math. 123 (1996) (cited, not opened)"
+ ]
+}

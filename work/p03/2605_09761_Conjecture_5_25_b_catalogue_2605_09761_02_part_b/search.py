@@ -16,11 +16,11 @@ def m(t,i,j):
         return 3 if j==i+1 else 2
     if j==i+1: return 4 if (k=='B' and j==n) else 3
     return 2
-def ident(t): return tuple(range(1,t[1]+1+(t[0]=='A')))
+def ident(t): return tuple(range(t[1]+(t[0]=="A"),0,-1))
 def act(t,w,i): # right Demazure product by s_i
     k,n=t; w=list(w)
     if k=='A' or i<n:
-        if w[i-1]<w[i]: w[i-1],w[i]=w[i],w[i-1]
+        if w[i-1]>w[i]: w[i-1],w[i]=w[i],w[i-1]
     elif k=='B':
         if w[-1]>0: w[-1]=-w[-1]
     else:

@@ -119,19 +119,34 @@ lemma apply_single_enorm_le (l : E d →L[ℝ] ℂ) (i : Fin d) :
   refine ENNReal.ofReal_le_ofReal ?_
   simpa using l.le_opNorm (EuclideanSpace.single i 1)
 
-set_option maxHeartbeats 1000000 in
+lemma locInt_comp {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
+    [NormedSpace ℝ W] (T : V →L[ℝ] W) {f : E d → V} (hf : LocallyIntegrable f) :
+    LocallyIntegrable (fun x => T (f x)) := by
+  rw [locallyIntegrable_iff] at hf ⊢
+  intro K hK
+  exact T.integrable_comp (hf K hK)
+
+lemma piece_locInt {f : E d → ℂ} (hf : LocallyIntegrable f) (i : Fin d) :
+    LocallyIntegrable (fun x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (f x)) := by
+  have hT : (fun x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (f x)) =
+      fun x => (ContinuousLinearMap.smulRightL ℝ (E d) ℂ
+        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)) (f x) := by ext x v; simp
+  rw [hT]
+  exact locInt_comp _ hf
+
+lemma sum_locInt {V : Type*} [NormedAddCommGroup V] {f : Fin d → E d → V}
+    (h : ∀ i, LocallyIntegrable (f i)) : LocallyIntegrable (fun x => ∑ i, f i x) :=
+  locallyIntegrable_finsetSum _ fun i _ => h i
+
+lemma opG_locInt {g : Fin d → E d → ℂ} (h : ∀ i, LocallyIntegrable (g i)) :
+    LocallyIntegrable (opG g) :=
+  sum_locInt (f := fun i x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x))
+    fun i => piece_locInt (h i) i
+
 lemma IsWeakGrad.wg {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad ψ g) :
     WG volume ψ (opG g) := by
   refine ⟨h.1, ?_, fun φ hφ hc v => ?_⟩
-  · have h1 : ∀ i, LocallyIntegrable (fun x =>
-        ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x)) := fun i => by
-      have := (h.2 i).1
-      rw [locallyIntegrable_iff] at this ⊢
-      intro K hK
-      let T : ℂ →L[ℝ] (E d →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ (E d) ℂ
-        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)
-      exact T.integrable_comp (this K hK)
-    exact locallyIntegrable_finsetSum _ fun i _ => h1 i
+  · exact opG_locInt fun i => (h.2 i).1
   · have hv : ∀ x, ((fderiv ℝ φ x v : ℝ) : ℂ) * ψ x =
         ∑ i, ((v i : ℝ) : ℂ) * (((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x) := by
       intro x

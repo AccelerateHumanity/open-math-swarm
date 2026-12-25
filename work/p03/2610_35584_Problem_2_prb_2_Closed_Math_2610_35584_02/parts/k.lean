@@ -116,7 +116,7 @@ lemma suff_conv_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (
   have hsum : ∀ {f : ℕ → Fin d → ℝ≥0∞}, (∀ j, Tendsto (fun n => f n j) atTop (𝓝 0)) →
       Tendsto (fun n => (d : ℝ≥0∞) ^ (q - 1) * ∑ j, f n j) atTop (𝓝 0) := by
     intro f hf
-    have h3 := ENNReal.Tendsto.const_mul (tendsto_finset_sum Finset.univ fun j _ => hf j)
+    have h3 := ENNReal.Tendsto.const_mul (tendsto_finsetSum Finset.univ fun j _ => hf j)
       (Or.inr hcd)
     simpa using h3
   have c0 : Tendsto (fun n => ∫⁻ x, ‖ψn n x - ψ x‖ₑ ^ q) atTop (𝓝 0) := by
@@ -128,7 +128,7 @@ lemma suff_conv_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (
     refine (lp_opG_le hp1 (hdm n)).trans (le_of_eq ?_)
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← hq, lp_rpow hp hpt ((hgn n j).sub (hg j))]; rfl
+    rw [lp_rpow hp hpt ((hgn n j).sub (hg j))]; rfl
   have r0 := hW.wg.rem volume hψ hGm
   have rn := fun n => (hWn n).wg.rem volume (hψn n) (hGnm n)
   have c3 := core_lp volume hp1 hψn hGnm hψ hGm r0 hGp c0 c1

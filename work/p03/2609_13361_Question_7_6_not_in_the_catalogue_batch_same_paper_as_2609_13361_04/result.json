@@ -1,0 +1,19 @@
+{
+ "statement": "Question 7.6 of arXiv:2609.13361, read as an assertion: if M is a connected matroid on a finite set E with circuit system C={C_1,...,C_g}, g=|E|-rk(M), then the unique union operator P([g]) -> P(E), S -> C_S (elements lying in exactly one C_i, i in S), is injective.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "The answer is no, and the paper's own Example 6.8 is a counterexample. Take M=U_{1,6} (connected, corank 5) with C1=12, C2=13, C3=14, C4=25, C5=26, seen as the edges of a tree on 6 vertices. C_S is the set of degree-1 vertices of the forest S, so it has at least 2 elements and is dependent for S nonempty: a circuit system. Vertices 1 and 2 have degree 3 with all edges and degree 2 without edge 12, so C_{12345}=C_{2345}={3,4,5,6}. The same idea gives counterexamples in U_{1,g+1} for every corank g>=5. This does not contradict Conjecture 7.4, since {3,4,5,6} is not a circuit. The write-up also proves by hand (not in Lean, and using Theorem 4.3 and Proposition 2.19 of the paper) that the operator is injective for corank at most 4, so 5 is the smallest corank; an enumeration for g<=4 agrees. This example is smaller than the 7-element one in the brief. Novelty: no earlier answer found, but Zenodo, Palomar, Semantic Scholar and omr/results could not be opened, and GitHub issue keyword search was rate limited (code search worked; the issue search by arXiv number found nothing).",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2609_13361_Question_7_6_28f00c7f",
+ "lean_mode": "disproof",
+ "lean_path": "work/p03/2609_13361_Question_7_6_not_in_the_catalogue_batch_same_paper_as_2609_13361_04/solution.lean",
+ "writeup_path": "work/p03/2609_13361_Question_7_6_not_in_the_catalogue_batch_same_paper_as_2609_13361_04/writeup.md",
+ "references": [
+  "arXiv:2609.13361 (Question 7.6, Example 6.8, Theorem 4.3, Proposition 2.19)",
+  "arXiv:2509.11460 (cycle systems; cited through 2609.13361, not read)",
+  "https://github.com/kolinhuang0427/open-math-results (claims Conjectures 7.4 and 7.5; does not mention 7.6)",
+  "https://github.com/cmu-l3/reuF2F (states Conjecture 7.5 only)"
+ ],
+ "next_step": "Before publication, repeat the GitHub issue keyword search and check Zenodo, Palomar and omr/results by hand. Optionally formalize the corank <= 4 proposition."
+}

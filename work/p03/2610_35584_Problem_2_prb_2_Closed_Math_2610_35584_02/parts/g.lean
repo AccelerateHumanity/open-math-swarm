@@ -20,7 +20,7 @@ lemma modN_add_le {p : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) (
   unfold modN
   refine le_trans (le_of_eq ?_) (lp_add_le μ hp (f := fun x => f (x + h) - f x)
     (g := fun x => g (x + h) - g x) (by fun_prop))
-  congr 1; ext x; congr 2; abel
+  congr 1; ext x; rw [add_sub_add_comm]
 
 lemma modN_le {p : ℝ} (hp : 1 ≤ p) {f : X → V} (hf : Measurable f) (h : X) :
     modN μ p f h ≤ 2 ^ p * 2 * ∫⁻ x, ‖f x‖ₑ ^ p ∂μ := by
@@ -169,20 +169,21 @@ lemma fine_scales [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
       (ENNReal.mul_ne_top hc2t (ENNReal.add_ne_top.2 ⟨by simp, hGp⟩)) h3
   have hLrec : ∀ K, L (K + q) ≤ C * (c2 * energy μ p b (rr K) G') + 2⁻¹ * L K := by
     intro K
-    have h3 : Tendsto (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G'))) atTop
-        (𝓝 (C * (c2 * (0 + energy μ p b (rr K) G')))) :=
-      ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul (h2.add_const _) (Or.inr hc2t))
+    have h3 : Tendsto (fun n => C * (c2 * d2 n)) atTop (𝓝 0) := by
+      have := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul h2 (Or.inr hc2t))
         (Or.inr hC)
-    rw [zero_add] at h3
-    calc L (K + q) ≤ limsup (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G')) +
-          2⁻¹ * TT μ p a (ψ n) (G n) K) atTop := by
+      simpa using this
+    calc L (K + q) ≤ limsup ((fun n => C * (c2 * d2 n)) +
+          (fun n => C * (c2 * energy μ p b (rr K) G') + 2⁻¹ * TT μ p a (ψ n) (G n) K)) atTop := by
           refine limsup_le_limsup (Eventually.of_forall fun n => ?_)
           refine ((hT (ψ n) (G n) (hψ n) (hG n) (hR n)).1 K).trans ?_
+          rw [Pi.add_apply, ← add_assoc, ← mul_add, ← mul_add]
           gcongr
           exact hEn n K
-      _ ≤ _ := by
-          refine (ENNReal.limsup_add_le _ _).trans ?_
-          rw [h3.limsup_eq, ENNReal.limsup_const_mul_of_ne_top (by simp)]
+      _ = _ := by
+          rw [ENNReal.limsup_add_of_left_tendsto_zero h3,
+            limsup_const_add _ _ _ (by isBoundedDefault) (by isBoundedDefault),
+            ENNReal.limsup_const_mul_of_ne_top (by simp)]
   have hLt := tendsto_atTop_iInf hLanti
   have hV0 : ⨅ K, L K = 0 := by
     have hVt : ⨅ K, L K ≠ ∞ := ((iInf_le L 0).trans_lt hL0.lt_top).ne
@@ -216,8 +217,8 @@ lemma fine_scales [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
   filter_upwards [hTK, (ENNReal.tendsto_nhds_zero.1 h1) 1 one_pos,
     (ENNReal.tendsto_nhds_zero.1 h2) η hη] with n hn1 hn2 hn3
   refine ((hnear (ψ n) (G n) (hψ n) (hG n) (hR n) K κ hκK).trans ?_).trans hηε
-  rw [mul_assoc]
-  gcongr
+  rw [mul_assoc C']
+  refine mul_le_mul' le_rfl ?_
   calc _ ≤ c2 * (η + η) + η + η := by
         refine add_le_add (add_le_add ?_ hn1.le) ?_
         · exact (hEn n κ).trans (by gcongr)

@@ -13,3 +13,7 @@
   much of it shared file mappings) ran beside another; at least 10 GB stayed available.
 - The container restarted once, 24 minutes in. The workflow resumed from its journal and finished work was kept;
   the agents that were running at that moment were continued.
+- Changes to this session's copy: `cloud/leancheck.py --probe` now runs Lean with a memory limit of 10.5 GB (`-M 10500`, which includes about 6.6 GB of mapped Mathlib files; a first try with 5000 broke every probe for about a minute). One
+  probe had grown past 11 GB and left the machine under 3 GB; it was stopped by hand. Full checks are unchanged.
+- Flaw in `cloud/papers.js`: the second attempt on a conjecture is told to return `duplicate` when a results file
+  exists, and the first attempt always leaves one. Affected second attempts are rerun from a corrected copy.

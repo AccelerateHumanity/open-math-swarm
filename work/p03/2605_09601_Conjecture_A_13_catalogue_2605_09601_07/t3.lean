@@ -530,23 +530,82 @@ lemma E0_symm (up : Fin (M + 1) → Bool) {p q : Fin (M + 1)} (h : E0 up p q) : 
   obtain ⟨h1, i, h2, h3, h4, h5⟩ := h
   exact ⟨h1.symm, i, h2, h4, h3, fun z hz => (h5 z hz).symm⟩
 
-set_option maxHeartbeats 4000000 in
+/-- arithmetic form of `OnPath` -/
+def OnP (M i j J : ℕ) : Prop := j = 0 ∨ j = M ∨ (J = j ∧ j ≤ i) ∨ (J ≠ j ∧ i < j)
+
+lemma clock_or (up : Fin (M + 1) → Bool) (j : Fin (M + 1)) :
+    (clock up j = j.val ∧ j.val ≤ M) ∨ (0 < j.val ∧ j.val < M ∧ clock up j + j.val = 2 * M) := by
+  rcases clock_cases up j with h | h
+  · exact Or.inl h.2
+  · exact Or.inr ⟨h.2.1, h.2.2.1, by omega⟩
+
+lemma up_iff (up : Fin (M + 1) → Bool) (j : Fin (M + 1)) (h0 : 0 < j.val) (h1 : j.val < M) :
+    up j = true ↔ clock up j = j.val := by
+  rcases clock_cases up j with h | h
+  · have : up j = true := by
+      rcases h.1 with h | h | h
+      · omega
+      · omega
+      · exact h
+    exact iff_of_true this h.2.1
+  · refine iff_of_false (by rw [h.1]; simp) (by omega)
+
+lemma onP_iff (up : Fin (M + 1) → Bool) (i : ℕ) (j : Fin (M + 1)) :
+    OnPath up i j ↔ OnP M i j.val (clock up j) := by
+  unfold OnPath OnP
+  have := j.isLt
+  by_cases h0 : j.val = 0
+  · simp [h0]
+  by_cases h1 : j.val = M
+  · simp [h1]
+  have := up_iff up j (by omega) (by omega)
+  have h2 : up j = false ↔ clock up j ≠ j.val := by
+    rw [Ne, ← this]; simp
+  rw [this, h2]
+
+set_option maxHeartbeats 1000000 in
+lemma nc_arith {M i j p q r s P Q R S : ℕ} (hpq : p < q) (hrs : r < s)
+    (cp : (P = p ∧ p ≤ M) ∨ (0 < p ∧ p < M ∧ P + p = 2 * M))
+    (cq : (Q = q ∧ q ≤ M) ∨ (0 < q ∧ q < M ∧ Q + q = 2 * M))
+    (cr : (R = r ∧ r ≤ M) ∨ (0 < r ∧ r < M ∧ R + r = 2 * M))
+    (cs : (S = s ∧ s ≤ M) ∨ (0 < s ∧ s < M ∧ S + s = 2 * M))
+    (e1 : p = r → P = R) (e2 : p = s → P = S) (e3 : q = r → Q = R) (e4 : q = s → Q = S)
+    (h3 : OnP M i p P) (h4 : OnP M i q Q) (h3' : OnP M j r R) (h4' : OnP M j s S)
+    (a1 : OnP M i r R → ¬ (p < r ∧ r < q)) (a2 : OnP M i s S → ¬ (p < s ∧ s < q))
+    (a3 : OnP M j p P → ¬ (r < p ∧ p < s)) (a4 : OnP M j q Q → ¬ (r < q ∧ q < s)) :
+    ¬ ((P < R ∧ R < Q ∧ Q < S) ∨ (P < S ∧ S < Q ∧ Q < R) ∨ (Q < R ∧ R < P ∧ P < S) ∨
+      (Q < S ∧ S < P ∧ P < R) ∨ (R < P ∧ P < S ∧ S < Q) ∨ (R < Q ∧ Q < S ∧ S < P) ∨
+      (S < P ∧ P < R ∧ R < Q) ∨ (S < Q ∧ Q < R ∧ R < P)) := by
+  -- in terms of labels, two crossing chords are of one of four kinds
+  intro h
+  have key : (p < r ∧ r < q ∧ q < s ∧ (R = r ∧ Q = q ∨ R ≠ r ∧ Q ≠ q)) ∨
+      (r < p ∧ p < s ∧ s < q ∧ (P = p ∧ S = s ∨ P ≠ p ∧ S ≠ s)) ∨
+      (p < r ∧ s < q ∧ (R = r ∧ S ≠ s ∨ R ≠ r ∧ S = s)) ∨
+      (r < p ∧ q < s ∧ (P = p ∧ Q ≠ q ∨ P ≠ p ∧ Q = q)) := by
+    clear h3 h4 h3' h4' a1 a2 a3 a4
+    rcases cp with cp | cp <;> rcases cq with cq | cq <;> rcases cr with cr | cr <;>
+      rcases cs with cs | cs <;> rcases h with h | h | h | h | h | h | h | h <;> omega
+  clear h e1 e2 e3 e4
+  unfold OnP at *
+  rcases key with ⟨k1, k2, k3, k | k⟩ | ⟨k1, k2, k3, k | k⟩ | ⟨k1, k2, k | k⟩ | ⟨k1, k2, k | k⟩
+  · clear cp cs a2 a3; omega
+  · clear cp cs a2 a3; omega
+  · clear cr cq a1 a4; omega
+  · clear cr cq a1 a4; omega
+  · clear cp cq a3 a4; omega
+  · clear cp cq a3 a4; omega
+  · clear cr cs a1 a2; omega
+  · clear cr cs a1 a2; omega
+
 lemma E0_nc_aux (up : Fin (M + 1) → Bool) {p q r s : Fin (M + 1)} (hpq : p.val < q.val)
     (hrs : r.val < s.val) (h : E0 up p q) (h' : E0 up r s) : ¬ Cross (clock up) p q r s := by
   obtain ⟨-, i, h2, h3, h4, h5⟩ := h
   obtain ⟨-, j, h2', h3', h4', h5'⟩ := h'
-  have a1 := (h5 r); have a2 := (h5 s)
-  have a3 := (h5' p); have a4 := (h5' q)
-  clear h5 h5'
-  intro hc
-  have hc := cross_lin hc
-  have := p.isLt; have := q.isLt; have := r.isLt; have := s.isLt
-  have cp := clock_cases up p; have cq := clock_cases up q
-  have cr := clock_cases up r; have cs := clock_cases up s
-  unfold OnPath at *
-  cases hp : up p <;> cases hq : up q <;> cases hr : up r <;> cases hs : up s <;>
-    simp only [hp, hq, hr, hs, or_true, or_false, true_and, false_and, false_or,
-      Bool.false_eq_true, reduceCtorEq] at * <;> omega
+  simp only [onP_iff] at *
+  exact fun hc => nc_arith hpq hrs (clock_or up p) (clock_or up q) (clock_or up r) (clock_or up s)
+    (fun e => by rw [Fin.ext e]) (fun e => by rw [Fin.ext e]) (fun e => by rw [Fin.ext e])
+    (fun e => by rw [Fin.ext e]) h3 h4 h3' h4' (fun h => (h5 r h).1) (fun h => (h5 s h).1) (fun h => (h5' p h).1)
+    (fun h => (h5' q h).1) (cross_lin hc)
 
 lemma E0_nc (up : Fin (M + 1) → Bool) {p q r s : Fin (M + 1)}
     (h : E0 up p q) (h' : E0 up r s) : ¬ Cross (clock up) p q r s := by
@@ -560,141 +619,124 @@ lemma E0_nc (up : Fin (M + 1) → Bool) {p q r s : Fin (M + 1)}
   · exact fun hc => E0_nc_aux up h1 h2 (E0_symm up h) (E0_symm up h')
       (cross_symm (cross_swap (cross_symm (cross_swap hc))))
 
-/-- last upper vertex (or `0`) with a property -/
+/-- last upper vertex (or `0`) before `n` -/
 lemma last_up (up : Fin (M + 1) → Bool) (n : ℕ) (hn : 0 < n) : ∃ U : Fin (M + 1),
-    (U.val = 0 ∨ up U = true) ∧ U.val < n ∧
-    ∀ z : Fin (M + 1), (z.val = 0 ∨ up z = true) → z.val < n → z.val ≤ U.val := by
+    clock up U = U.val ∧ U.val < n ∧
+    ∀ z : Fin (M + 1), clock up z = z.val → z.val < n → z.val ≤ U.val := by
   classical
   obtain ⟨U, h1, h2⟩ := Finset.exists_max_image
-    (Finset.univ.filter fun z : Fin (M + 1) => (z.val = 0 ∨ up z = true) ∧ z.val < n)
-    (fun z => z.val) ⟨0, by simp [hn]⟩
+    (Finset.univ.filter fun z : Fin (M + 1) => clock up z = z.val ∧ z.val < n)
+    (fun z => z.val) ⟨0, by simp [hn, clock]⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
   exact ⟨U, h1.1, h1.2, fun z h3 h4 => h2 z ⟨h3, h4⟩⟩
 
+/-- first lower vertex (or `M`) after `n` -/
 lemma first_low (up : Fin (M + 1) → Bool) (n : ℕ) (hn : n < M) : ∃ L : Fin (M + 1),
-    (L.val = M ∨ up L = false) ∧ n < L.val ∧
-    ∀ z : Fin (M + 1), (z.val = M ∨ up z = false) → n < z.val → L.val ≤ z.val := by
+    (L.val = M ∨ clock up L ≠ L.val) ∧ n < L.val ∧
+    ∀ z : Fin (M + 1), (z.val = M ∨ clock up z ≠ z.val) → n < z.val → L.val ≤ z.val := by
   classical
   obtain ⟨U, h1, h2⟩ := Finset.exists_min_image
-    (Finset.univ.filter fun z : Fin (M + 1) => (z.val = M ∨ up z = false) ∧ n < z.val)
+    (Finset.univ.filter fun z : Fin (M + 1) => (z.val = M ∨ clock up z ≠ z.val) ∧ n < z.val)
     (fun z => z.val) ⟨Fin.last M, by simp [hn]⟩
   simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
   exact ⟨U, h1.1, h1.2, fun z h3 h4 => h2 z ⟨h3, h4⟩⟩
 
-set_option maxHeartbeats 4000000 in
+lemma E0_mk (up : Fin (M + 1) → Bool) {p q : Fin (M + 1)} (i : ℕ) (hpq : p.val < q.val) (hi : i < M)
+    (hp : OnP M i p.val (clock up p)) (hq : OnP M i q.val (clock up q))
+    (hz : ∀ z : Fin (M + 1), OnP M i z.val (clock up z) → ¬ (p.val < z.val ∧ z.val < q.val)) :
+    E0 up p q :=
+  ⟨fun e => by rw [e] at hpq; omega, i, hi, (onP_iff up i p).2 hp, (onP_iff up i q).2 hq,
+    fun z h => ⟨hz z ((onP_iff up i z).1 h), by omega⟩⟩
+
+lemma fin_clock (up : Fin (M + 1) → Bool) {a b : Fin (M + 1)} (h : a.val = b.val) :
+    clock up a = clock up b := by rw [Fin.ext h]
+
+/-- crossing chords, by labels -/
+lemma cross_same (up : Fin (M + 1) → Bool) {a b c d : Fin (M + 1)} (h1 : a.val < b.val)
+    (h2 : b.val < c.val) (h3 : c.val < d.val)
+    (h : (clock up b = b.val ∧ clock up c = c.val) ∨ (clock up b ≠ b.val ∧ clock up c ≠ c.val)) :
+    Cross (clock up) a c b d := by
+  have ca := clock_or up a; have cb := clock_or up b
+  have cc := clock_or up c; have cd := clock_or up d
+  apply cross_of
+  rcases h with h | h <;> rcases ca with ca | ca <;> rcases cd with cd | cd <;> omega
+
+lemma cross_opp (up : Fin (M + 1) → Bool) {a b c d : Fin (M + 1)} (h1 : a.val < b.val)
+    (h2 : b.val < c.val) (h3 : c.val < d.val)
+    (h : (clock up b = b.val ∧ clock up c ≠ c.val) ∨ (clock up b ≠ b.val ∧ clock up c = c.val)) :
+    Cross (clock up) a d b c := by
+  have ca := clock_or up a; have cb := clock_or up b
+  have cc := clock_or up c; have cd := clock_or up d
+  apply cross_of
+  rcases h with h | h <;> rcases ca with ca | ca <;> rcases cd with cd | cd <;> omega
+
 lemma E0_max_aux (up : Fin (M + 1) → Bool) {p q : Fin (M + 1)} (hpq : p.val < q.val)
     (H : ∀ r s, E0 up r s → ¬ Cross (clock up) p q r s) : E0 up p q := by
   have hpM := p.isLt; have hqM := q.isLt
-  have hne : p ≠ q := fun e => by rw [e] at hpq; omega
-  by_cases hq : up q = true ∧ q.val < M
+  have cp := clock_or up p; have cq := clock_or up q
+  by_cases hq : clock up q = q.val ∧ q.val < M
   · obtain ⟨U, u1, u2, u3⟩ := last_up up q.val (by omega)
     obtain ⟨L, l1, l2, l3⟩ := first_low up q.val hq.2
     have hUL : E0 up U L := by
-      refine ⟨fun e => by rw [e] at u2; omega, q.val - 1, by omega, ?_, ?_, fun z hz => ?_⟩
-      · rcases u1 with u1 | u1
-        · exact Or.inl u1
-        · exact Or.inr (Or.inr (Or.inl ⟨u1, by omega⟩))
-      · rcases l1 with l1 | l1
-        · exact Or.inr (Or.inl l1)
-        · exact Or.inr (Or.inr (Or.inr ⟨l1, by omega⟩))
-      · have a1 := u3 z; have a2 := l3 z
-        have a3 : z.val = q.val → up z = true := fun e => by rw [Fin.ext e]; exact hq.1
-        rcases hz with hz | hz | ⟨hz, hz'⟩ | ⟨hz, hz'⟩ <;> simp only [hz, true_or, or_true, true_implies] at * <;> try omega
-        · have : z.val ≠ q.val := fun e => by simp at a3; exact a3 e
-          omega
+      refine E0_mk up (q.val - 1) (by omega) (by omega) (by unfold OnP; omega)
+        (by unfold OnP; omega) fun z hz => ?_
+      have a1 := u3 z; have a2 := l3 z
+      have a3 : z.val = q.val → clock up z = clock up q := fin_clock up
+      unfold OnP at hz; omega
     have hUp : U = p := by
       by_contra hc
       have hc : U.val ≠ p.val := fun e => hc (Fin.ext e)
       have a1 := u3 p
-      have cp := clock_cases up p; have cq := clock_cases up q
-      have cr := clock_cases up U; have cs := clock_cases up L
-      have hq1 := hq.1
-      refine H U L hUL (cross_of ?_)
-      clear H hUL u3 l3
-      cases hp : up p <;> cases hl : up L <;> cases hu : up U <;>
-        simp only [hq1, hp, hl, hu, or_true, or_false, true_and, false_and, true_implies,
-          Bool.false_eq_true, reduceCtorEq] at a1 cp cq cr cs u1 l1 <;> omega
+      rcases lt_or_gt_of_ne hc with hc | hc
+      · exact H U L hUL (cross_symm (cross_opp up hc hpq l2 (by omega)))
+      · exact H U L hUL (cross_same up hc u2 l2 (by omega))
     subst hUp
-    refine ⟨hne, q.val, hq.2, ?_, Or.inr (Or.inr (Or.inl ⟨hq.1, le_refl _⟩)), fun z hz => ?_⟩
-    · rcases u1 with u1 | u1
-      · exact Or.inl u1
-      · exact Or.inr (Or.inr (Or.inl ⟨u1, by omega⟩))
-    · have a1 := u3 z
-      rcases hz with hz | hz | ⟨hz, hz'⟩ | ⟨hz, hz'⟩ <;> simp only [hz, true_or, or_true, true_implies] at * <;> omega
-  · have hq' : q.val = M ∨ up q = false := by
-      by_cases h : q.val = M
-      · exact Or.inl h
-      · right; by_contra h'; exact hq ⟨by simpa using h', by omega⟩
-    have onq : ∀ i, i < q.val → OnPath up i q := fun i hi => by
-      rcases hq' with h | h
-      · exact Or.inr (Or.inl h)
-      · exact Or.inr (Or.inr (Or.inr ⟨h, hi⟩))
-    by_cases hz : ∃ z : Fin (M + 1), up z = false ∧ p.val < z.val ∧ z.val < q.val
+    refine E0_mk up q.val hpq hq.2 (by unfold OnP; omega) (by unfold OnP; omega) fun z hz => ?_
+    have a1 := u3 z
+    unfold OnP at hz; omega
+  · by_cases hz : ∃ z : Fin (M + 1), clock up z ≠ z.val ∧ p.val < z.val ∧ z.val < q.val
     · classical
       obtain ⟨z, h1, h2⟩ := Finset.exists_max_image
-        (Finset.univ.filter fun z : Fin (M + 1) => up z = false ∧ p.val < z.val ∧ z.val < q.val)
+        (Finset.univ.filter fun z : Fin (M + 1) => clock up z ≠ z.val ∧ p.val < z.val ∧ z.val < q.val)
         (fun z => z.val) (by obtain ⟨z, hz⟩ := hz; exact ⟨z, by simpa using hz⟩)
       simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h1 h2
       obtain ⟨U, u1, u2, u3⟩ := last_up up z.val (by omega)
       have hUz : E0 up U z := by
-        refine ⟨fun e => by rw [e] at u2; omega, z.val - 1, by omega, ?_,
-          Or.inr (Or.inr (Or.inr ⟨h1.1, by omega⟩)), fun w hw => ?_⟩
-        · rcases u1 with u1 | u1
-          · exact Or.inl u1
-          · exact Or.inr (Or.inr (Or.inl ⟨u1, by omega⟩))
-        · have a1 := u3 w
-          rcases hw with hw | hw | ⟨hw, hw'⟩ | ⟨hw, hw'⟩ <;> simp only [hw, true_or, or_true, true_implies] at * <;> omega
+        refine E0_mk up (z.val - 1) u2 (by omega) (by unfold OnP; omega)
+          (by unfold OnP; omega) fun w hw => ?_
+        have a1 := u3 w
+        unfold OnP at hw; omega
       have hUp : U = p := by
         by_contra hc
         have hc : U.val ≠ p.val := fun e => hc (Fin.ext e)
         have a1 := u3 p
-        have cp := clock_cases up p; have cq := clock_cases up q
-        have cr := clock_cases up U; have cs := clock_cases up z
-        obtain ⟨h11, h12, h13⟩ := h1
-        refine H U z hUz (cross_of ?_)
-        clear H hUz u3 h2 onq hz hq
-        cases hp : up p <;> cases hl : up q <;> cases hu : up U <;>
-          simp only [h11, hp, hl, hu, or_true, or_false, true_and, false_and, true_implies,
-            Bool.false_eq_true, reduceCtorEq] at a1 cp cq cr cs u1 hq' <;> omega
+        rcases lt_or_gt_of_ne hc with hc | hc
+        · exact H U z hUz (cross_symm (cross_same up hc h1.2.1 h1.2.2 (by omega)))
+        · exact H U z hUz (cross_opp up hc u2 h1.2.2 (by omega))
       subst hUp
-      refine ⟨hne, z.val, by omega, ?_, onq _ h1.2.2, fun w hw => ?_⟩
-      · rcases u1 with u1 | u1
-        · exact Or.inl u1
-        · exact Or.inr (Or.inr (Or.inl ⟨u1, by omega⟩))
-      · have a1 := u3 w
-        have a2 := h2 w
-        have a3 : w.val = z.val → up w = false := fun e => by rw [Fin.ext e]; exact h1.1
-        rcases hw with hw | hw | ⟨hw, hw'⟩ | ⟨hw, hw'⟩
-        · omega
-        · omega
-        · have : w.val ≠ z.val := fun e => by rw [a3 e] at hw; cases hw
-          have := a1 (Or.inr hw)
-          omega
-        · by_contra hc
-          have := a2 ⟨hw, by omega, by omega⟩
-          omega
+      refine E0_mk up z.val hpq (by omega) (by unfold OnP; omega) (by unfold OnP; omega) fun w hw => ?_
+      have a1 := u3 w
+      have a2 := h2 w
+      have a3 : w.val = z.val → clock up w = clock up z := fin_clock up
+      rintro ⟨g1, g2⟩
+      by_cases hw2 : clock up w = w.val
+      · unfold OnP at hw; omega
+      · have := a2 ⟨hw2, g1, g2⟩
+        unfold OnP at hw; omega
     · push Not at hz
-      by_cases hp : p.val = 0 ∨ up p = true
-      · refine ⟨hne, p.val, by omega, ?_, onq _ hpq, fun w hw => ?_⟩
-        · rcases hp with h | h
-          · exact Or.inl h
-          · exact Or.inr (Or.inr (Or.inl ⟨h, le_refl _⟩))
-        · have a1 := hz w
-          rcases hw with hw | hw | ⟨hw, hw'⟩ | ⟨hw, hw'⟩
-          · omega
-          · omega
-          · omega
-          · have := a1 hw; omega
-      · push Not at hp
-        have hp2 : up p = false := by simpa using hp.2
-        refine ⟨hne, p.val - 1, by omega, Or.inr (Or.inr (Or.inr ⟨hp2, by omega⟩)),
-          onq _ (by omega), fun w hw => ?_⟩
+      by_cases hp : clock up p = p.val
+      · refine E0_mk up p.val hpq (by omega) (by unfold OnP; omega) (by unfold OnP; omega) fun w hw => ?_
         have a1 := hz w
-        rcases hw with hw | hw | ⟨hw, hw'⟩ | ⟨hw, hw'⟩
-        · omega
-        · omega
-        · omega
-        · have := a1 hw; omega
+        rintro ⟨g1, g2⟩
+        by_cases hw2 : clock up w = w.val
+        · unfold OnP at hw; omega
+        · have := a1 hw2 g1; omega
+      · refine E0_mk up (p.val - 1) hpq (by omega) (by unfold OnP; omega) (by unfold OnP; omega) fun w hw => ?_
+        have a1 := hz w
+        rintro ⟨g1, g2⟩
+        by_cases hw2 : clock up w = w.val
+        · unfold OnP at hw; omega
+        · have := a1 hw2 g1; omega
 
 lemma E0_tri (up : Fin (M + 1) → Bool) : IsTri (clock up) (E0 up) := by
   refine ⟨fun p q h => E0_symm up h, fun p h => h.1 rfl, fun p q r s h h' => E0_nc up h h', ?_⟩
@@ -737,71 +779,29 @@ lemma E0_rev (up : Fin (M + 1) → Bool)
   have := h2 _ _ h
   rwa [Fin.rev_rev, Fin.rev_rev] at this
 
-set_option maxHeartbeats 4000000 in
 lemma smaller_wit (up : Fin (M + 1) → Bool) {p q r s : Fin (M + 1)}
     (hQ : Quad (clock up) p q r s) (h : IsSmaller up p q r s) : Wit (clock up) (E0 up) p q r s := by
   obtain ⟨a, b, ha, hb, hab, hmin, hif⟩ := h
   have hne := quad_ne hQ
   have hab : a.val < b.val := hab
-  have hbM : b.val < M := by
-    -- there are two more vertices
-    have : ∃ c, (c = p ∨ c = q ∨ c = r ∨ c = s) ∧ c ≠ a ∧ c ≠ b := by
-      by_contra hc; push Not at hc
-      have h1 := hc p (by tauto); have h2 := hc q (by tauto); have h3 := hc r (by tauto)
-      grind
-    obtain ⟨c, h1, h2, h3⟩ := this
-    have := (hmin c h1).resolve_left h2 |>.resolve_left h3
-    have := c.isLt
-    have : b.val < c.val := by assumption
-    omega
+  have mp := hmin p (Or.inl rfl); have mq := hmin q (Or.inr (Or.inl rfl))
+  have mr := hmin r (Or.inr (Or.inr (Or.inl rfl))); have ms := hmin s (Or.inr (Or.inr (Or.inr rfl)))
+  have ip := p.isLt; have iq := q.isLt; have ir := r.isLt; have is := s.isLt
+  simp only [Fin.lt_def, Fin.ext_iff, ne_eq] at mp mq mr ms ha hb hne hif
+  clear hmin
+  have hbM : b.val < M := by omega
   obtain ⟨U, u1, u2, u3⟩ := last_up up (b.val + 1) (by omega)
   obtain ⟨L, l1, l2, l3⟩ := first_low up b.val hbM
   have hUL : E0 up U L := by
-    refine ⟨fun e => by rw [e] at u2; omega, b.val, hbM, ?_, ?_, fun z hz => ?_⟩
-    · rcases u1 with u1 | u1
-      · exact Or.inl u1
-      · exact Or.inr (Or.inr (Or.inl ⟨u1, by omega⟩))
-    · rcases l1 with l1 | l1
-      · exact Or.inr (Or.inl l1)
-      · exact Or.inr (Or.inr (Or.inr ⟨l1, by omega⟩))
-    · have a1 := u3 z; have a2 := l3 z
-      rcases hz with hz | hz | ⟨hz, hz'⟩ | ⟨hz, hz'⟩
-      · omega
-      · have := a2 (Or.inl hz); omega
-      · have := a1 (Or.inr hz); omega
-      · have := a2 (Or.inr hz); omega
+    refine E0_mk up b.val (by omega) hbM (by unfold OnP; omega) (by unfold OnP; omega) fun z hz => ?_
+    have a1 := u3 z; have a2 := l3 z
+    unfold OnP at hz; omega
   suffices hs : (Ico' (clock up) p q U ∧ Ico' (clock up) r s L) ∨
       (Ico' (clock up) p q L ∧ Ico' (clock up) r s U) by
     rcases hs with hs | hs
     · exact ⟨U, L, hUL, hs⟩
     · exact ⟨L, U, E0_symm up hUL, hs⟩
-  have cU := clock_cases up U; have cL := clock_cases up L
-  have cp := clock_cases up p; have cq := clock_cases up q
-  have cr := clock_cases up r; have cs := clock_cases up s
-  have ub : up b = true → U = b := fun h => by
-    have := u3 b (Or.inr h) (by omega); exact Fin.ext (by omega)
-  have mp := hmin p (by tauto); have mq := hmin q (by tauto)
-  have mr := hmin r (by tauto); have ms := hmin s (by tauto)
-  have lp := l3 p; have lq := l3 q; have lr := l3 r; have ls := l3 s
-  have ua := u3 a
-  clear hmin u3 l3 hUL
-  cases hub : up b
-  · rw [hub] at hif
-    simp only [Bool.false_eq_true, if_false] at hif
-    rcases hif with rfl | rfl
-    · left
-      sorry
-    · right
-      sorry
-  · have := ub hub
-    subst this
-    rw [hub] at hif
-    simp only [if_true] at hif
-    rcases hif with rfl | rfl
-    · left
-      sorry
-    · right
-      sorry
+  sorry
 
 end labels
 end Swarm

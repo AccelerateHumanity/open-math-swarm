@@ -1353,7 +1353,7 @@ lemma modN_add_le {p : ℝ} (hp : 1 ≤ p) {f g : X → V} (hf : Measurable f) (
   unfold modN
   refine le_trans (le_of_eq ?_) (lp_add_le μ hp (f := fun x => f (x + h) - f x)
     (g := fun x => g (x + h) - g x) (by fun_prop))
-  congr 1; ext x; congr 2; abel
+  congr 1; ext x; rw [add_sub_add_comm]
 
 lemma modN_le {p : ℝ} (hp : 1 ≤ p) {f : X → V} (hf : Measurable f) (h : X) :
     modN μ p f h ≤ 2 ^ p * 2 * ∫⁻ x, ‖f x‖ₑ ^ p ∂μ := by
@@ -1502,20 +1502,21 @@ lemma fine_scales [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
       (ENNReal.mul_ne_top hc2t (ENNReal.add_ne_top.2 ⟨by simp, hGp⟩)) h3
   have hLrec : ∀ K, L (K + q) ≤ C * (c2 * energy μ p b (rr K) G') + 2⁻¹ * L K := by
     intro K
-    have h3 : Tendsto (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G'))) atTop
-        (𝓝 (C * (c2 * (0 + energy μ p b (rr K) G')))) :=
-      ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul (h2.add_const _) (Or.inr hc2t))
+    have h3 : Tendsto (fun n => C * (c2 * d2 n)) atTop (𝓝 0) := by
+      have := ENNReal.Tendsto.const_mul (ENNReal.Tendsto.const_mul h2 (Or.inr hc2t))
         (Or.inr hC)
-    rw [zero_add] at h3
-    calc L (K + q) ≤ limsup (fun n => C * (c2 * (d2 n + energy μ p b (rr K) G')) +
-          2⁻¹ * TT μ p a (ψ n) (G n) K) atTop := by
+      simpa using this
+    calc L (K + q) ≤ limsup ((fun n => C * (c2 * d2 n)) +
+          (fun n => C * (c2 * energy μ p b (rr K) G') + 2⁻¹ * TT μ p a (ψ n) (G n) K)) atTop := by
           refine limsup_le_limsup (Eventually.of_forall fun n => ?_)
           refine ((hT (ψ n) (G n) (hψ n) (hG n) (hR n)).1 K).trans ?_
+          rw [Pi.add_apply, ← add_assoc, ← mul_add, ← mul_add]
           gcongr
           exact hEn n K
-      _ ≤ _ := by
-          refine (ENNReal.limsup_add_le _ _).trans ?_
-          rw [h3.limsup_eq, ENNReal.limsup_const_mul_of_ne_top (by simp)]
+      _ = _ := by
+          rw [ENNReal.limsup_add_of_left_tendsto_zero h3,
+            limsup_const_add _ _ _ (by isBoundedDefault) (by isBoundedDefault),
+            ENNReal.limsup_const_mul_of_ne_top (by simp)]
   have hLt := tendsto_atTop_iInf hLanti
   have hV0 : ⨅ K, L K = 0 := by
     have hVt : ⨅ K, L K ≠ ∞ := ((iInf_le L 0).trans_lt hL0.lt_top).ne
@@ -1549,8 +1550,8 @@ lemma fine_scales [Nontrivial X] {p a : ℝ} (hp : 1 ≤ p) (ha0 : 0 < a) (ha : 
   filter_upwards [hTK, (ENNReal.tendsto_nhds_zero.1 h1) 1 one_pos,
     (ENNReal.tendsto_nhds_zero.1 h2) η hη] with n hn1 hn2 hn3
   refine ((hnear (ψ n) (G n) (hψ n) (hG n) (hR n) K κ hκK).trans ?_).trans hηε
-  rw [mul_assoc]
-  gcongr
+  rw [mul_assoc C']
+  refine mul_le_mul' le_rfl ?_
   calc _ ≤ c2 * (η + η) + η + η := by
         refine add_le_add (add_le_add ?_ hn1.le) ?_
         · exact (hEn n κ).trans (by gcongr)
@@ -2215,19 +2216,34 @@ lemma apply_single_enorm_le (l : E d →L[ℝ] ℂ) (i : Fin d) :
   refine ENNReal.ofReal_le_ofReal ?_
   simpa using l.le_opNorm (EuclideanSpace.single i 1)
 
-set_option maxHeartbeats 1000000 in
+lemma locInt_comp {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W]
+    [NormedSpace ℝ W] (T : V →L[ℝ] W) {f : E d → V} (hf : LocallyIntegrable f) :
+    LocallyIntegrable (fun x => T (f x)) := by
+  rw [locallyIntegrable_iff] at hf ⊢
+  intro K hK
+  exact T.integrable_comp (hf K hK)
+
+lemma piece_locInt {f : E d → ℂ} (hf : LocallyIntegrable f) (i : Fin d) :
+    LocallyIntegrable (fun x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (f x)) := by
+  have hT : (fun x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (f x)) =
+      fun x => (ContinuousLinearMap.smulRightL ℝ (E d) ℂ
+        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)) (f x) := by ext x v; simp
+  rw [hT]
+  exact locInt_comp _ hf
+
+lemma sum_locInt {V : Type*} [NormedAddCommGroup V] {f : Fin d → E d → V}
+    (h : ∀ i, LocallyIntegrable (f i)) : LocallyIntegrable (fun x => ∑ i, f i x) :=
+  locallyIntegrable_finsetSum _ fun i _ => h i
+
+lemma opG_locInt {g : Fin d → E d → ℂ} (h : ∀ i, LocallyIntegrable (g i)) :
+    LocallyIntegrable (opG g) :=
+  sum_locInt (f := fun i x => ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x))
+    fun i => piece_locInt (h i) i
+
 lemma IsWeakGrad.wg {ψ : E d → ℂ} {g : Fin d → E d → ℂ} (h : IsWeakGrad ψ g) :
     WG volume ψ (opG g) := by
   refine ⟨h.1, ?_, fun φ hφ hc v => ?_⟩
-  · have h1 : ∀ i, LocallyIntegrable (fun x =>
-        ((EuclideanSpace.proj i : E d →L[ℝ] ℝ)).smulRight (g i x)) := fun i => by
-      have := (h.2 i).1
-      rw [locallyIntegrable_iff] at this ⊢
-      intro K hK
-      let T : ℂ →L[ℝ] (E d →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ (E d) ℂ
-        (EuclideanSpace.proj i : E d →L[ℝ] ℝ)
-      exact T.integrable_comp (this K hK)
-    exact locallyIntegrable_finsetSum _ fun i _ => h1 i
+  · exact opG_locInt fun i => (h.2 i).1
   · have hv : ∀ x, ((fderiv ℝ φ x v : ℝ) : ℂ) * ψ x =
         ∑ i, ((v i : ℝ) : ℂ) * (((fderiv ℝ φ x (EuclideanSpace.single i 1) : ℝ) : ℂ) * ψ x) := by
       intro x
@@ -2446,7 +2462,7 @@ lemma suff_conv_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (
   have hsum : ∀ {f : ℕ → Fin d → ℝ≥0∞}, (∀ j, Tendsto (fun n => f n j) atTop (𝓝 0)) →
       Tendsto (fun n => (d : ℝ≥0∞) ^ (q - 1) * ∑ j, f n j) atTop (𝓝 0) := by
     intro f hf
-    have h3 := ENNReal.Tendsto.const_mul (tendsto_finset_sum Finset.univ fun j _ => hf j)
+    have h3 := ENNReal.Tendsto.const_mul (tendsto_finsetSum Finset.univ fun j _ => hf j)
       (Or.inr hcd)
     simpa using h3
   have c0 : Tendsto (fun n => ∫⁻ x, ‖ψn n x - ψ x‖ₑ ^ q) atTop (𝓝 0) := by
@@ -2458,7 +2474,7 @@ lemma suff_conv_meas (hd : 1 ≤ d) {σ : ℝ} {p : ℝ≥0∞} (hp : 1 ≤ p) (
     refine (lp_opG_le hp1 (hdm n)).trans (le_of_eq ?_)
     congr 1
     refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← hq, lp_rpow hp hpt ((hgn n j).sub (hg j))]; rfl
+    rw [lp_rpow hp hpt ((hgn n j).sub (hg j))]; rfl
   have r0 := hW.wg.rem volume hψ hGm
   have rn := fun n => (hWn n).wg.rem volume (hψn n) (hGnm n)
   have c3 := core_lp volume hp1 hψn hGnm hψ hGm r0 hGp c0 c1
