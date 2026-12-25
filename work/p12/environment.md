@@ -7,3 +7,5 @@
   data.palomar-registry.org. Papers are read from arXiv's bulk copy on Google Cloud Storage.
 - The Workflow tool is available. `cloud/papers.js` runs at most 8 agents at once.
 - Pushing to the branch `cloud/p12` works.
+- Checker tests: all nine cases as expected (five minutes while eight agents were working). `lake` must be on the
+  PATH first: `export PATH=$HOME/.elan/bin:$PATH`.

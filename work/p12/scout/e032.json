@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2512.15461",
+   "label": "Question 4.1",
+   "title": "Matchings avoiding ordered patterns",
+   "url": "https://arxiv.org/abs/2512.15461",
+   "statement": "An ordered graph has vertex set [n]={1..n} with its natural order. ex_<(n,F) is the maximum number of edges of a graph on [n] containing no member of F as an order-preserving copy. For disjoint edges xy, uv with x<y, u<v: separated if [x,y] and [u,v] are disjoint, nested if one interval contains the other, crossing otherwise. Nest-M_k, Cross-M_k, Sep-M_k are the k-edge matchings (2k vertices) all of whose pairs are nested, crossing, separated respectively. Not-Sep-M_k is the family of k-matchings with no separated pair. Question: Is it the case that ex_<(n,{Nest-M_k, Cross-M_k}) = ex_<(n, Not-Sep-M_k)? (n>=2k)",
+   "known": "The paper has '>=' (trivial) and an exact formula for the right side (Theorem 2.1, about (3/2)(k-1)n). For k=2 the two families coincide. My own exact solver runs (CP-SAT, optimal) for k=3, n=6..12: left side 14,18,22,26,30,34,38; right side 12,15,19,21,24,28,30. For k=4, n=8..11: 26,32,37,43 against 24,28,33,39.",
+   "why": "The answer appears to be NO already at k=3, n=6: K_6 minus the edge {2,5} (14 edges) has no nested and no crossing 3-matching, while the right side is 12. Family for odd k=2m+1: all edges meeting the first m or last m vertices, plus all edges of length at most 2m; checked by program for k=3,5 and four values of n each, its size equals ex_<(n,Nest-M_k)=2(k-1)n-(k-1)(2k-1), so the gap is linear in n. First step: prove this for all odd k (upper bound is the known nested one, so the exact value follows), then treat even k, where k=4 gives values below 6n-21.",
+   "status_check": "Trackers list one hit for the paper, the Formal Conjectures file on monochromatic non-nested matchings (another statement). Two web searches with different phrasings found no answer. The later paper arXiv:2609.14484 refutes Conjecture 2.6 of the same paper for k>=5; a text search of it for these forbidden families found no treatment of the question. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. My computation is a finding of this scouting run, not independently checked.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2512.15461",
+   "label": "Question 4.2",
+   "title": "Matchings avoiding ordered patterns",
+   "url": "https://arxiv.org/abs/2512.15461",
+   "statement": "An ordered graph has vertex set [n]={1..n} with its natural order. ex_<(n,F) is the maximum number of edges of a graph on [n] containing no member of F as an order-preserving copy. For disjoint edges xy, uv with x<y, u<v: separated if [x,y] and [u,v] are disjoint, nested if one interval contains the other, crossing otherwise. Nest-M_k, Cross-M_k, Sep-M_k are the k-edge matchings (2k vertices) all of whose pairs are nested, crossing, separated respectively. Question: Do we have ex_<(n,{Nest-M_k, Cross-M_k, Sep-M_k}) = (k-1)n for k>=3? (n>=2k)",
+   "known": "The paper proves (k-1)n <= ex <= (k-1)n+O(k^3). My own exact solver runs: k=3, n=6..11 gives 13,16,19,21,23,25 against (k-1)n = 12,14,16,18,20,22; k=4, n=8..11 gives 25,30,35,40 against 24,27,30,33.",
+   "why": "The answer appears to be NO as stated: on 6 vertices K_6 minus {2,5},{3,4} has 13>12 edges; the nested 3-matching 16,25,34 uses both, the crossing one 14,25,36 uses 25, the separated one 12,34,56 uses 34. For n=2k and k>=4, deleting one edge from each of the three forbidden perfect matchings leaves at least C(2k,2)-3 > (k-1)2k edges. The remaining worthwhile part is all n>=2k: for k=3 the excess looks constant (3 for n=8..11). Try to read a general construction off the solver's optima and find the exact value; the paper's operation of adding a last vertex joined to the first k-1 fails here (it creates a nested matching).",
+   "status_check": "Trackers list one hit for the paper, the Formal Conjectures file on monochromatic non-nested matchings (another statement). Two web searches with different phrasings found no answer. The later paper arXiv:2609.14484 refutes Conjecture 2.6 of the same paper for k>=5; a text search of it for these forbidden families found no treatment of the question. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. My computation is a finding of this scouting run, not independently checked.",
+   "tractability": 9,
+   "interest": 3,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2511.19833",
+   "label": "Conjecture 6.1",
+   "title": "Average-Rare Order Ideals in Functional Preorders",
+   "url": "https://arxiv.org/abs/2511.19833",
+   "statement": "Let V be a finite set and C an intersection-closed family of subsets of V that contains V and the empty set. Suppose that C admits a rooted-set representation in which every element of V is the root of at most one rooted set: there are a set R of elements of V and, for each r in R, a set A_r contained in V\\{r}, such that C = {F subset of V : for all r in R, A_r subset of F implies r in F}. Then C is average-rare: 2 * sum_{F in C} |F| <= |C| * |V|. (The empty set being in C means that all A_r are nonempty.)",
+   "known": "Proved in the paper (and in Lean 4) when all A_r are singletons. The existence of a rare element, i.e. Frankl's conjecture for this class, is also stated as open there. My own check: true for all such systems with |V|<=5 (exhaustive); a 25-second annealing run for each |V|=6..10 found nothing above 0.",
+   "why": "Very short statement with an existing Lean base for the singleton case. Attacks: induction on |V| by contracting or deleting an element that is root of nothing, or along a cycle of the root-to-stem digraph; or a double count over all v of closed sets without v against closed sets with v. Equality is frequent (unconstrained and cyclic systems), so near-equality structures are the place to look for a counterexample at |V|=8..12 with a faster search.",
+   "status_check": "Trackers: only a note that Lean code for the paper exists. GitHub search 'average-rare rooted': nothing. Web search found the two papers of the authors and arXiv:2608.25147 on Frankl's conjecture (seen only as a title), no solution. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. ",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 2
+  },
+  {
+   "source_id": "2510.27076",
+   "label": "Conjecture 3.10",
+   "title": "Pattern Forcing (0,1)-Matrices",
+   "url": "https://arxiv.org/abs/2510.27076",
+   "statement": "An n x n (0,1)-matrix A is strongly I_k-forcing if for every entry A[i,j]=1 there are rows r_1<...<r_k and columns c_1<...<c_k such that the k x k submatrix of A on these rows and columns is exactly the identity matrix I_k (zeros off the diagonal) and (i,j)=(r_s,c_s) for some s. M(n,I_k) is the maximum number of 1-entries of such a matrix. Conjecture: if n>=k>=3, then M(n,I_k) = n^2-(2k-3)n-(2k-k^2).",
+   "known": "Lower bound by I_{k-2} direct sum (J-H); equality proved for k=2,3; general upper bound only n^2-(k-1)n. My own exact solver runs confirm it for (k,n)=(4,4..7),(5,6),(5,7); for (4,8) 100 seconds gave the conjectured 32 as best found, bound not closed.",
+   "why": "The gap between k-1 and 2k-3 zeros per row leaves room for other constructions when k>=4 and n is moderate. Attack: SAT or local search for k=4, n=8..14 and k=5, n=8..14 with symmetric or banded patterns; if none, extend the paper's double-counting proof for k=3 (take a column with few zeros and charge extra zeros).",
+   "status_check": "Trackers: nothing. Web search found arXiv:2608.17294, which cites the conjecture as a conjecture and, as far as a text search shows, treats only the minimum forcing function for I_k. No solution found. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. ",
+   "tractability": 4,
+   "interest": 4,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2510.18494",
+   "label": "Question 8",
+   "title": "Fair and Tolerant (FAT) Graph Colorings",
+   "url": "https://arxiv.org/abs/2510.18494",
+   "statement": "Let G be a connected simple graph with at least 2 vertices. A partition of V(G) into k nonempty classes V_1,...,V_k is a FAT k-coloring if there is alpha in [0,1] such that every vertex v has exactly alpha*deg(v) neighbours in each class not containing v, and hence (1-(k-1)alpha)*deg(v) in its own class (for k=1, alpha=0). Colorings that differ by permuting classes are the same. A FAT coloring is irreducible if no other FAT coloring of G properly refines it. Question: Given a positive integer b, does there exist a graph that admits exactly b irreducible FAT colorings?",
+   "known": "The paper gives examples with b=1 (complete graphs) and b=2 (cycles C_N with 6|N). My own enumeration of all connected graphs with at most 7 vertices realises every b from 1 to 7 (b=3: C_4; b=5: a graph on 6 vertices).",
+   "why": "Almost surely yes. Need one infinite family with controllable count. Attack: enumerate small graphs to find families whose count grows by one per step, or glue gadgets that admit only two choices of coloring; graphs with minimum degree 1 or 2 have at most 2 or 3 classes, which keeps the count tractable.",
+   "status_check": "Trackers: nothing. Two follow-up papers opened by text search: arXiv:2511.14871 (settles Question 1 of the list) and arXiv:2604.21665 (settles Question 7); neither mentions irreducible colorings. Web search found no answer. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. ",
+   "tractability": 7,
+   "interest": 2,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2510.18494",
+   "label": "Question 10",
+   "title": "Fair and Tolerant (FAT) Graph Colorings",
+   "url": "https://arxiv.org/abs/2510.18494",
+   "statement": "FAT k-colorings of a connected simple graph G with at least 2 vertices: a partition of V(G) into k nonempty classes such that for some alpha in [0,1] every vertex v has exactly alpha*deg(v) neighbours in each class not containing v, and (1-(k-1)alpha)*deg(v) in its own. The FAT chromatic number is the largest k for which a FAT k-coloring exists. Question: Given any k>=1 and alpha<=1/(k-1), can we find a graph with FAT coloring number k, admitting a FAT k-coloring with parameter alpha? (Alpha must be rational, and positive for k>=2 because G is connected; for k=1 the convention is alpha=0.)",
+   "known": "The paper has examples only for special alpha such as 1/(k-1). Question 9, the same without the condition on the FAT chromatic number, follows for rational alpha=p/q by taking k equal classes, p-regular between two classes and (q-(k-1)p)-regular inside.",
+   "why": "Only the upper bound (no FAT coloring with more classes) needs work. For a d-regular graph on N vertices all classes of a FAT l-coloring have size N/l and alpha*d is an integer, so l divides N and alpha*d is an eigenvalue condition: 1-l*alpha must be an eigenvalue of the normalised adjacency matrix. Choose N=k*prime and break the remaining structure, or attach a gadget. A counting argument for random regular pieces should also work; a small explicit gadget would be better for Lean.",
+   "status_check": "Same checks as for Question 8: the follow-ups 2511.14871 and 2604.21665 do not list this question in a text search; not read in full. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. ",
+   "tractability": 6,
+   "interest": 2,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2510.25524",
+   "label": "Conjecture 4.1",
+   "title": "Substring compatibility of permutation statistics",
+   "url": "https://arxiv.org/abs/2510.25524",
+   "statement": "A permutation is a finite sequence of distinct positive integers. A statistic st is a function on permutations whose value depends only on the relative order of the letters. st is shuffle-compatible if for disjoint permutations p, q the multiset {st(t) : t a shuffle of p and q} depends only on st(p), st(q), |p| and |q|. st is substring-compatible if for permutations of given length st(p) determines st(p_i...p_j) for all i<=j. st is bicompatible if both hold. Two statistics are equivalent if they induce the same partition on permutations of each length. Conjecture: up to equivalence, the only bicompatible permutation statistics are the descent set Des, the peak set Pk (i with p_{i-1}<p_i>p_{i+1}), the valley set Val (i with p_{i-1}>p_i<p_{i+1}), and the trivial statistic.",
+   "known": "Proved in the paper: any other one is trivial on all permutations of length at most 6 (partly with a SAT solver); if st is trivial up to length n-1 and n is not a prime power, it is trivial on length n.",
+   "why": "What is left is ruling out a statistic whose first nontrivial length n is a prime power >=7. Attack: work with the quotient of the Malvenuto-Reutenauer algebra SSym; triviality below n and shuffle counts mod p give linear conditions on class sizes at length n, then use substring compatibility at length n+1 to force a contradiction. Read the proof of Theorem 4.11 first.",
+   "status_check": "Trackers: nothing. GitHub search 'shuffle-compatible substring-compatible' and repositories naming the paper: nothing. One web search: no solution found. GitHub part of prior.py was mostly rate-limited (no answer), Zenodo/Palomar/Semantic Scholar are blocked here, so rerun prior.py before starting. ",
+   "tractability": 3,
+   "interest": 5,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts in the batch; text of 20 papers of the batch fetched and scanned by keyword for conjectures and questions, about 10 of them read in the relevant sections; 6 later papers fetched for status checks. Dropped as settled: 2510.22385 (per its v2), 2512.15461 Conj 2.6 (refuted for k>=5 in 2609.14484), 2512.01409 Conj 1.20 (2605.02191, search extract only), 2512.10676 (2612.03588, search extract only), 2511.15920 (2610.36993), 2511.16335 and 2511.01719 and 2512.08168 (tracker hits; the linked pull requests could not be opened, two have outcome 'pending'). Not reachable: Zenodo, Palomar, Semantic Scholar; GitHub search mostly rate-limited. The two top questions seem answered in the negative by my small computations."
+}

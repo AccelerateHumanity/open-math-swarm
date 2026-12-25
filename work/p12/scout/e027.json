@@ -1,0 +1,83 @@
+{
+ "candidates": [
+  {
+   "source_id": "2503.09484",
+   "label": "Problem 4.9",
+   "title": "A quantitative way to e-positivity of trees",
+   "url": "https://arxiv.org/abs/2503.09484",
+   "statement": "Is it true that [e_(3,2^((n-3)/2))] X_T < 0 for any CPET tree T with Delta(T)=4 and having an odd number n of vertices? Here X_T is Stanley's chromatic symmetric function and [e_lambda] is the coefficient in the elementary basis. Definitions: a connected partition of type lambda=(l1,...,lk) of a graph is a partition of its vertices into sets inducing connected subgraphs with sizes l1,...,lk. A CPET tree on n vertices is one having a connected partition of every type lambda, for all integer partitions lambda of n. Delta = maximum degree; a spider is a tree with exactly one vertex of degree at least 3. By Theorem 4.1 of the paper the coefficient equals, with k=(n-3)/2, the sum over i=0..k and partitions mu of k-i of (-1)^(k-l(mu)) 2^(l(mu)) (3+2i) b_(3+2i,2mu), where b_nu is the number of connected partitions of type nu; so the question can be stated without symmetric functions.",
+   "known": "Paper: checked for all trees with n<=21 vertices. Scout run (exhaustive C++ enumeration of trees by centroid, n=20..27; not yet reviewed): non-spider or spider CPET trees with Delta=4 exist only for n=23 (4 trees) and n=25 (12 trees) in that range; none at 20,21,22,24,26,27. The paper's own search went to n=21 and our run reproduces its four non-spider trees (two at n=17, two at n=19).",
+   "why": "The scout run already gives a counterexample, so the answer appears to be NO; it needs review and a Lean check. Tree on 23 vertices: path p1...p20, one extra leaf at p11, two extra leaves at p12. Two separately written programs (tree DP in C++; memoised splitting in Python) find connected partitions of all 1255 types, and the coefficient of e_(3,2^10) is +5 by the formula and also by a full expansion of X_T into the e-basis. Three of the 25-vertex trees also give positive values (9, 15, 1). X_T still has other negative coefficients (15 of them), so the main conjecture (no tree with Delta>=4 is e-positive) is not contradicted. Lean: certificates for 1255 partitions by a decidable check, plus a DP for the signed count.",
+   "status_check": "WebSearch: title, 'CPET', connected partitions of every type, degree-4 trees and e-positivity 2026: only the source paper and Tom's arXiv:2409.12934 (extracts), no answer found. prior.py: trackers and repository search returned nothing for this paper; GitHub issue search was rate-limited, Zenodo, Palomar and Semantic Scholar are blocked here, so these are NOT searched.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2503.09484",
+   "label": "Problem 4.7",
+   "title": "A quantitative way to e-positivity of trees",
+   "url": "https://arxiv.org/abs/2503.09484",
+   "statement": "Is it true that for any non-spider CPET tree with Delta=4 the number of its vertices is a prime number? Definitions: a connected partition of type lambda=(l1,...,lk) of a graph is a partition of its vertices into sets inducing connected subgraphs with sizes l1,...,lk. A CPET tree on n vertices is one having a connected partition of every type lambda, for all integer partitions lambda of n. Delta = maximum degree; a spider is a tree with exactly one vertex of degree at least 3.",
+   "known": "Paper: true for n<=21 (non-spider examples only at n=17 and n=19); false for spiders, S(12,10,1,1) has 25 vertices. Scout run (exhaustive C++ enumeration of trees by centroid, n=20..27; not yet reviewed): non-spider or spider CPET trees with Delta=4 exist only for n=23 (4 trees) and n=25 (12 trees) in that range; none at 20,21,22,24,26,27. The paper's own search went to n=21 and our run reproduces its four non-spider trees (two at n=17, two at n=19).",
+   "why": "The scout run already gives a counterexample, so the answer appears to be NO; it needs review and a Lean check. Tree on 25=5^2 vertices: path p1...p22, two extra leaves at p13, one extra leaf at p14 (degrees 4 and 3, so not a spider). Two separately written programs confirm connected partitions of all 1958 types; ten non-spider examples exist at n=25. Lean: list of 1958 certificates, or a verified checker with decide/native code avoided by splitting. No smaller composite order works according to the enumeration.",
+   "status_check": "WebSearch: title, 'CPET', connected partitions of every type, degree-4 trees and e-positivity 2026: only the source paper and Tom's arXiv:2409.12934 (extracts), no answer found. prior.py: trackers and repository search returned nothing for this paper; GitHub issue search was rate-limited, Zenodo, Palomar and Semantic Scholar are blocked here, so these are NOT searched.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2503.09484",
+   "label": "Problem 4.8 (with Problem 4.6)",
+   "title": "A quantitative way to e-positivity of trees",
+   "url": "https://arxiv.org/abs/2503.09484",
+   "statement": "Problem 4.8: Is it true that any CPET tree with Delta=4 has an odd number of vertices? Problem 4.6: Let T be a CPET tree with Delta(T)=4. Is it true that there exists a vertex v in T with degree 4 adjacent to at least two leaves? Moreover, is it true that there is exactly one vertex in T with degree 4? Definitions: a connected partition of type lambda=(l1,...,lk) of a graph is a partition of its vertices into sets inducing connected subgraphs with sizes l1,...,lk. A CPET tree on n vertices is one having a connected partition of every type lambda, for all integer partitions lambda of n. Delta = maximum degree; a spider is a tree with exactly one vertex of degree at least 3.",
+   "known": "Paper: n<=21. Tom (arXiv:2409.12934): a CPET tree has Delta<=4, and no degree-4 vertex whose removal leaves four components of size at least 2. Scout run (exhaustive C++ enumeration of trees by centroid, n=20..27; not yet reviewed): non-spider or spider CPET trees with Delta=4 exist only for n=23 (4 trees) and n=25 (12 trees) in that range; none at 20,21,22,24,26,27. The paper's own search went to n=21 and our run reproduces its four non-spider trees (two at n=17, two at n=19). Both problems hold in all of these. A yes to the first part of 4.6 implies 4.8: two leaves at one vertex exclude type (2^(n/2)).",
+   "why": "For even n the type (2^(n/2)) forces a perfect matching, so each degree-4 vertex has exactly one leaf neighbour and three branches of even sizes a+b+c=n-2. Tom's method (choose a part size d and division with remainder on branch sizes) then looks applicable with three large branches; try to find, for each (a,b,c), one bad type of the form (d^q,r) or with two part sizes. Computer first: list the (a,b,c) which survive all such types for n up to several hundred. Risk: Tom's number-theoretic case analysis for degree 5 is already delicate, and a counterexample beyond n=27 is not excluded.",
+   "status_check": "WebSearch: title, 'CPET', connected partitions of every type, degree-4 trees and e-positivity 2026: only the source paper and Tom's arXiv:2409.12934 (extracts), no answer found. prior.py: trackers and repository search returned nothing for this paper; GitHub issue search was rate-limited, Zenodo, Palomar and Semantic Scholar are blocked here, so these are NOT searched.",
+   "tractability": 4,
+   "interest": 6,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2502.07933",
+   "label": "Conjecture 4",
+   "title": "Weak and strong local irregularity of digraphs",
+   "url": "https://arxiv.org/abs/2502.07933",
+   "statement": "Every digraph D satisfies lir(D) <= 2. That is: for every finite digraph D without loops or parallel arcs (opposite arcs uv, vu allowed), the arcs can be coloured with two colours so that for each colour c and each arc uv of colour c, (d_c^+(u), d_c^-(u)) != (d_c^+(v), d_c^-(v)), where d_c^+ and d_c^- are out- and indegree in the subdigraph of arcs of colour c.",
+   "known": "Paper: skeleton of chromatic number <=3 (also subcubic, outerplanar, cacti), tournaments, symmetric digraphs; lir <= 3 when the skeleton has chromatic number <=6; lir <= 5 in general. Scout probe: true for all labelled digraphs on at most 5 vertices, for 300000 random ones on 6 and 100000 on 7 vertices; a short hill climb on 5 and 7 vertices (up to 14 or 15 arcs) that minimises the number of good colourings found no counterexample.",
+   "why": "Much freedom: two numbers per colour must coincide for a conflict. First attack: order the vertices, colour forward arcs red and backward arcs blue, then repair conflicts greedily; the paper says that acyclic digraphs alone would already give the bound 4. A partial goal (all acyclic digraphs, or bound 4) is more realistic than the full statement. Counterexamples look unlikely.",
+   "status_check": "WebSearch on strong/weak locally irregular digraphs, authors' names, 2025-2026 follow-ups: only the source paper; opened the authors' later arXiv:2603.13178 (about total colourings; a search of its text for this conjecture or the 2025 paper found nothing). prior.py: trackers and GitHub issues naming the paper: nothing; other GitHub searches rate-limited, Zenodo, Palomar, Semantic Scholar blocked. The supplementary material on Zenodo and Grzelec's 2025 dissertation could not be opened.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2502.07933",
+   "label": "Conjecture 22",
+   "title": "Weak and strong local irregularity of digraphs",
+   "url": "https://arxiv.org/abs/2502.07933",
+   "statement": "Every digraph D satisfies slir(D) <= 2. That is: the arcs of every finite digraph without loops or parallel arcs (opposite arcs allowed) can be coloured with two colours so that for each colour c and each arc uv of colour c, d_c^+(u)-d_c^-(u) != d_c^+(v)-d_c^-(v), degrees being taken in the subdigraph of arcs of colour c.",
+   "known": "Paper: symmetric digraphs, digraphs with bipartite or tripartite skeleton, Eulerian digraphs, orientations of unicyclic graphs. No constant upper bound is known in general (Problem 1 of the paper). Scout probe: true for all labelled digraphs on at most 5 vertices, for 300000 random ones on 6 and 100000 on 7 vertices; a short hill climb on 5 and 7 vertices (up to 14 or 15 arcs) that minimises the number of good colourings found no counterexample.",
+   "why": "Stronger than Conjecture 4 and with less evidence, so a counterexample is more likely here; the hill climb shows sparse digraphs on 5 to 7 vertices with very few good colourings (4 arcs: 2 up to exchange of colours, 8 arcs: 8), which could serve as forcing gadgets. Attack: SAT search over orientations of cacti and sparse graphs, the class the authors leave open, for gadgets that force the colour or the balance at a terminal, then glue.",
+   "status_check": "WebSearch on strong/weak locally irregular digraphs, authors' names, 2025-2026 follow-ups: only the source paper; opened the authors' later arXiv:2603.13178 (about total colourings; a search of its text for this conjecture or the 2025 paper found nothing). prior.py: trackers and GitHub issues naming the paper: nothing; other GitHub searches rate-limited, Zenodo, Palomar, Semantic Scholar blocked. The supplementary material on Zenodo and Grzelec's 2025 dissertation could not be opened.",
+   "tractability": 2,
+   "interest": 5,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2503.01665",
+   "label": "Conjecture 12",
+   "title": "On the k-volume rigidity of a simplicial complex in R^d",
+   "url": "https://arxiv.org/abs/2503.01665",
+   "statement": "Let 2 <= k <= n-2, and let X be a k-dimensional simplicial complex on n vertices, X_1 its edges, X_k its k-faces. Then for generic d in R^(X_1), rank C(X,d) = nu(H_(X_1,X_k)). Here H_(X_1,X_k) is the bipartite graph joining each edge e in X_1 to each k-face containing it, nu is the maximum size of a matching, and C(X,d) is, up to nonzero scaling of its rows, the matrix with rows indexed by X_k and columns by X_1 whose (T,e) entry is the partial derivative with respect to d_e of the squared k-volume of a simplex with vertex set T and squared edge lengths d (the Cayley-Menger polynomial in the d_f, f an edge of T), and 0 if e is not in T.",
+   "known": "Special case d=n-1 of the paper's Conjecture 9 (rank of the generic (k,d)-volume rigidity matroid equals the maximum of nu(H_(E,X_k)) over edge sets E independent in the d-rigidity matroid). The inequality <= is clear. The authors prove equality for complete complexes. Scout probe modulo the prime 2^31-1 with random points: Conjecture 9 held on tens of thousands or more of random bases for each of (n,d,k) = (5,3,2), (6,3,2), (7,3,2), (8,3,2), (6,4,3), (7,4,3), (7,4,2), (6,5,2), (6,5,3), (6,5,4), (7,5,4), (7,6,3); no counterexample.",
+   "why": "Purely polynomial statement: if every set of k-faces satisfies Hall's condition into edges, the Jacobian of the Cayley-Menger polynomials has full rank. Attack for k=2 (Heron's formula, entries linear in d): choose a degenerate limit such as d_e = t^(w_e) with weights that make the matching term the unique leading one, or induct by removing a vertex. The danger is cancellation between several perfect matchings for all weights.",
+   "status_check": "WebSearch with title, authors, matching number, Hall condition, 2026: only the source paper (published in Forum Math. Sigma 13 (2025) e195) and earlier work; the paper of Cruickshank, Jackson and Tanigawa on volume rigidity was seen only as a title and in the source's remarks. The prior.py lookup timed out without output, so trackers and GitHub are NOT searched for this item.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts (whole batch). Searched the text of 17 batch papers for conjectures and questions and read the relevant passages; none read in full. Also opened parts of 5 later papers: 2608.23542, 2508.14186, 2605.26916, 2510.23903 (fetched only), 2603.13178. Dropped as settled: 2503.00558 Conj. 16 (disproved) and Conj. 18 (proved) by 2608.23542; 2502.00135 Conj. 3 proved by 2508.14186; 2503.04247 Conj. 3.1 and 3.2 proved by Athanasiadis (as cited in 2605.26916); 2501.13850 Conj. 1.5 apparently disproved (title of 2606.24776, extract only). Not opened: Zenodo, Palomar, Semantic Scholar (blocked); GitHub search mostly rate-limited."
+}

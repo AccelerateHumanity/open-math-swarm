@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2507.02102",
+   "label": "last Question of Section 7 (end of paper)",
+   "title": "Turbulent Closed Relations",
+   "url": "https://arxiv.org/abs/2507.02102",
+   "statement": "Original: 'If F ⊂ X × X is a closed relation on a compact metric space X and ent(F) > 0, is (X_F^+, σ_F^+) either turbulent, reverse turbulent, or semi-turbulent?' Definitions. X_F^+ = {(x_1,x_2,...) ∈ X^N : (x_i,x_{i+1}) ∈ F for all i}; σ_F^+ is the shift on X_F^+; ent(F) is the topological entropy of σ_F^+. A system (Z,f), f continuous, is turbulent if there are nonempty closed K, L ⊂ Z such that K ∩ L has at most one point and K ∪ L ⊂ f(K) ∩ f(L). It is semi-turbulent if there are a continuum Y, disjoint closed A, B ⊂ Z (nonempty is implicit) and continuous φ: Z → Y, g: Y → Y with g∘φ = φ∘f, φ(A) ∩ φ(B) = ∅ and φ(A) ∪ φ(B) ⊂ φ(f(A)) ∩ φ(f(B)). 'Reverse turbulent' is not defined for maps in the paper; by analogy with its reverse CR-turbulence, read it as f(K) ∪ f(L) ⊂ K ∩ L with the same K, L.",
+   "known": "The paper gives closed relations on [0,1] with positive entropy that are neither CR-turbulent nor reverse CR-turbulent, and proves equivalence of CR-turbulence and positive entropy for finite relations. Nothing is stated about this question.",
+   "why": "The answer appears to be NO, by a short argument that I sketched but nobody has refereed. Let F be the graph of a minimal homeomorphism h of an infinite compact metric space with positive entropy (for example a Grillenberger or Furstenberg minimal subshift). Then (X_F^+, σ) is conjugate to (X,h). If K is nonempty, closed and K ⊂ h(K), compactness gives a point whose whole forward orbit stays in K, so minimality forces K = X. Turbulence would give K = L = X, so K ∩ L is not a single point. For semi-turbulence apply the same argument to g on φ(X), which is again minimal: φ(A) ⊂ g(φ(A)) gives φ(A) = φ(X) = φ(B), contradicting disjointness. Reverse turbulence makes K forward invariant, so again K = L = X. First step: write this out, and settle the reading of 'reverse turbulent' and of empty A, B. The existence of a minimal positive-entropy system is classical but is the main cost in Lean.",
+   "status_check": "prior.py with the arXiv number and three phrasings: no tracker hit, no related recent paper in the local copy; most of its GitHub queries failed on the rate limit. Two WebSearch queries (title and authors; content with minimal homeomorphism and positive entropy) showed only the paper itself and other work on closed relations, no answer. GitHub search was only partly available (shared rate limit); Zenodo, the Palomar registry and citation indexes could not be opened.",
+   "tractability": 9,
+   "interest": 3.5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2507.04767",
+   "label": "Question 6.7",
+   "title": "Billiards and Hofer's Geometry",
+   "url": "https://arxiv.org/abs/2507.04767",
+   "statement": "Let C be a continuous simple closed plane counterclockwise arc-length parametrized curve of length 1 bounding a convex set in R^2. Does there exist a sequence of billiard tables α_i which is Cauchy in d_B-distance and which C^0-converges to C? Definitions. A billiard table is a smooth counterclockwise arc-length parametrization γ: R/Z → R^2 of the boundary, of length 1 and everywhere positive curvature, of a convex body; B is the set of these. d_B(α,β) is the infimum of ∫_0^1 max_q |∂γ_s/∂s (q)| ds over smooth homotopies γ_s from α to β with γ_s ∈ B for every s ∈ [0,1].",
+   "known": "Theorem 4.2 of the paper: true when C is a polygon, by smoothing corners. The authors expect an extension to more general piecewise smooth convex curves but call the right generality unclear.",
+   "why": "The answer appears to be YES for every convex curve; I have a sketch, not a checked proof. Describe a curve by its length measure μ on the circle of tangent angles (total mass 1, ∫ e^{iθ} dμ = 0). Smooth: μ_ε = (1-ε)(μ * rotation-invariant smooth kernel of width ε) + ε dθ/2π. This has positive smooth density, so it gives a billiard table; the closing condition is preserved. Join two such tables by the linear path of measures (Minkowski interpolation). With S the distribution function and p(θ) the boundary point with tangent angle θ, one gets ∂_sγ = Δp - γ'·ΔS at the matching point, which integrates by parts to a quantity bounded by a constant times ∫|ΔS| dθ, i.e. the Wasserstein-1 distance of the two measures. Hence d_B ≤ const·W1, and for ε = 2^{-k} the distances are summable. Remaining care: the base point q = 0 and the fact that S is only defined up to the marked point. Consequence with the paper's Theorem 3.1: every convex curve gets a billiard map in the Hofer completion.",
+   "status_check": "Read in version v3, where the question still stands. prior.py: no tracker hit and no related recent paper; its GitHub queries gave no answer (rate limit). Two WebSearch queries found no follow-up. The 2026 list 'Open problems in billiards and quantitative symplectic geometry' (arXiv 2602.12896), searched by keyword for Hofer, does not show it. GitHub search was only partly available (shared rate limit); Zenodo, the Palomar registry and citation indexes could not be opened.",
+   "tractability": 8.5,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2507.04767",
+   "label": "Question 6.1",
+   "title": "Billiards and Hofer's Geometry",
+   "url": "https://arxiv.org/abs/2507.04767",
+   "statement": "Is the map AP → \\overline{BM} injective? Definitions. AP is the set of convex polygons with perimeter 1 and a marked boundary point, up to orientation-preserving isometries of the plane. For a smooth billiard table γ (smooth convex, positive curvature, length 1, arc-length parametrization on S^1 = R/Z) the billiard ball map ψ_γ of the annulus A = S^1 × (-1,1) sends (q,p) to (Q,P), where p = <u,γ'(q)>, P = <u,γ'(Q)> and u is the unit vector from γ(q) to γ(Q). BM is the set of maps joined to such billiard maps by Hamiltonian paths that extend continuously by the identity on the boundary of A, with the Hofer metric d_H, and \\overline{BM} is its completion. A polygon is sent to the class of the d_H-Cauchy sequence ψ_{α_i}, where α_i are the corner smoothings of the paper's Theorem 4.2, which converge to the polygon in C^0 as arc-length curves.",
+   "known": "Lemma 3.4: the corresponding map is injective on smooth tables. Theorem 4.6: AP embeds injectively in the completion of the space of tables for the geometric metric. d_H ≤ 4 d_B (Theorem 3.1). Injectivity into the Hofer completion is left open.",
+   "why": "The answer appears to be YES using tools already in the paper; sketch, not a checked proof. Suppose polygons P and P' have the same image, so d_H(ψ_{α_i}, ψ_{β_i}) → 0. Off the chords that touch corners, ψ_{α_i} and ψ_{β_i} converge locally uniformly to the discontinuous billiard maps ψ_P and ψ_{P'}. If these differ at one good point, there is a small open U with compact closure whose images under them have disjoint closures, so for large i the map ψ_{β_i}^{-1}ψ_{α_i} displaces U and d_H is at least the displacement energy e(U) > 0 (Remarks 2.9 and 2.11), a contradiction. So ψ_P = ψ_{P'} on an open dense set, and the argument of Lemma 3.4 recovers the tangent directions and hence the marked polygon up to SE(2). Check first: the uniform convergence near good chords, and the case where the marked point is a corner.",
+   "status_check": "Same searches as for Question 6.7 of this paper: still listed as open in v3, no tracker hit, no follow-up found by WebSearch. GitHub search was only partly available (shared rate limit); Zenodo, the Palomar registry and citation indexes could not be opened.",
+   "tractability": 8,
+   "interest": 4.5,
+   "lean_difficulty": 9
+  },
+  {
+   "source_id": "2508.18414",
+   "label": "Open Problem (after the proof of Theorem 1); sharpness of the bound 1/3",
+   "title": "How doth the random triangle",
+   "url": "https://arxiv.org/abs/2508.18414",
+   "statement": "Original: 'Find the minimal probability p* of an obtuse triangle.' Precisely: over all Borel probability measures μ on R^2 for which three independent points are almost surely not collinear, let p* be the infimum of the probability that three independent μ-random points form a triangle with an angle greater than 90 degrees. The paper proves 1/3 ≤ p* ≤ 4/9 and says that the sharpness of 1/3 is open. Natural target (my formulation, not a conjecture stated by the authors): p* = 4/9.",
+   "known": "Lower bound 1/3 by averaging over 4-point subsets; upper bound 4/9 by a three-cluster construction iterated at three scales. Conway, Croft, Erdős and Guy (J. London Math. Soc. 1979) studied extremal angle proportions, including the least number of non-acute angles; I saw only extracts, so their constants must be compared first. In my quick random search, non-optimal by nature, the fewest non-acute triangles found for 4, 5, 6, 7, 8 points were 1, 3, 6, 12, 22.",
+   "why": "Two levels. (a) The bound 1/3 is not sharp: acute triangles form a 3-uniform hypergraph without K_4^(3), because four points always span a non-acute triangle, so their density is at most the Turan density of K_4^(3), which flag algebras bound by 0.5617 (Razborov). That gives p* ≥ 0.438 at once; the paper does not use this link. (b) Exact value: 4/9 = 1 - 5/9 is precisely the Turan conjecture value, so what is needed is a use of the plane. First attack: enumerate the acute-triangle hypergraphs realizable on 5 and 6 points, add the forbidden ones to a flag algebra computation, and round. Note that 'exactly one acute triangle among four points' does occur (point near the orthocentre), so Razborov's exact theorem does not apply directly. The risk is that (b) keeps the many extremal configurations of the Turan problem and stays hard.",
+   "status_check": "Still described as open in arXiv 2412.15179v5 (Section 5) and mentioned as a possible further use of flag algebras in 2611.29223 (Section 7.4), which does not solve it. The repository mxym/math (November 2026) treats only rotation-invariant laws in high dimension and says the unrestricted extremum is not determined. prior.py gave that one hit; its other GitHub queries failed on the rate limit. Four WebSearch queries found no solution and no source stating the Turan link. The 1979 paper was not opened. GitHub search was only partly available (shared rate limit); Zenodo, the Palomar registry and citation indexes could not be opened.",
+   "tractability": 4,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2507.02102",
+   "label": "Question in Section 5 (repeated at the end of Section 6)",
+   "title": "Turbulent Closed Relations",
+   "url": "https://arxiv.org/abs/2507.02102",
+   "statement": "If F ⊂ [0,1]^2 is a closed relation that is the union of the graphs of two continuous functions defined on [0,1], does ent(F) > 0 imply that F is CR-turbulent or reverse CR-turbulent? Definitions. ent(F) is the topological entropy of the shift on {(x_1,x_2,...) : (x_i,x_{i+1}) ∈ F for all i}. For n ≥ 2 let P_n be the compact set of (x_1,...,x_n) with (x_i,x_{i+1}) ∈ F for 1 ≤ i < n. F is CR-turbulent if for some n there are disjoint nonempty closed K, L ⊂ P_n with π_1(K) ∪ π_1(L) ⊂ π_n(K) ∩ π_n(L), and reverse CR-turbulent if for some n there are disjoint nonempty closed K, L ⊂ P_n with π_n(K) ∪ π_n(L) ⊂ π_1(K) ∩ π_1(L). (The paper indexes the path space inconsistently by one; this is the version its proofs use.)",
+   "known": "True when the two functions coincide (Misiurewicz: an interval map with positive entropy has a separated turbulent iterate). True for the pairs of increasing functions of the paper's Theorem 6.3, one above and one below the diagonal. False if one of the two functions has a disconnected domain (the paper's Example 5.3). True for finite relations.",
+   "why": "It is a horseshoe theorem for a system of two interval maps. First attack: repeat Misiurewicz's proof with a partition into intervals and a finite choice of branch f or g at each step, looking for an interval and two different words that both stretch it over itself; positive entropy of the shift should supply many. The points where f = g need care, since different words may give the same path. In parallel, look for a counterexample in which a minimal Cantor system of positive entropy is split between f and g, each of entropy zero; I expect the gap argument for interval maps to defeat this.",
+   "status_check": "Same searches as for the other question of this paper: nothing found that answers it. GitHub search was only partly available (shared rate limit); Zenodo, the Palomar registry and citation indexes could not be opened.",
+   "tractability": 4,
+   "interest": 4.5,
+   "lean_difficulty": 8
+  }
+ ],
+ "read": "24 abstracts read (the whole batch). 13 papers fetched and searched for conjectures and questions; of these I read the relevant sections of 2508.18414, 2507.02102, 2507.04767 and 2508.16893, and only the extracted question passages of the others. For status checks I also fetched 2412.15179, 2611.29223, 2602.12896, 2604.12517, 2504.04412 and 2101.10304 and read keyword passages. Dropped: the fan question in 2507.02102 (settled negatively by 2604.12517); 2508.04639 Conjecture 8 (too vague); Question 1.14 of 2508.16893, 2509.01709 and 2507.11370 (heavy functional analysis or transcendental dynamics). Not reachable: Zenodo, the Palomar registry, citation indexes; GitHub search was rate limited, so the GitHub part of the novelty check is incomplete and should be rerun. The yes/no answers in 'why' are my own unrefereed sketches."
+}
