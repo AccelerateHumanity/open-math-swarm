@@ -1,0 +1,36 @@
+{
+ "id": "own_arXiv_2610_12036_Conjecture_4_1_9e08a709",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own",
+  "source": "arXiv:2610.12036, Conjecture 4.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709 (45s)\nwarning: Swarm/Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: Swarm/Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709.lean:981:35: This simp argument is unused:\n  hab\n\nHint: Omit it from the simp argument list.\n  [apply] simp [hab.symm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nwarning: Swarm/Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709.lean:2123:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nwarning: Swarm/Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709.lean:2123:63: Unused tactic linter: `<;>` can be replaced with `;`.\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709:irArts\nwarning: Swarm/Cown_arXiv_2610_12036_Conjecture_4_1_9e08a709.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Swarm.Statement\",\"log_errors\":false,\"mode\":\"own\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (d : Nat),\\n  instLENat.le 2 d →\\n    {\\n        Mem := fun n =>\\n          And (instLTNat.lt 0 n)\\n            (Exists fun M =>\\n              And (Swarm.IsAbstractRigidityMatroid d M)\\n                (And (Swarm.IsSymmetricMatroid M)\\n                  (Not\\n                    (Exists fun N =>\\n                      Exists fun F =>\\n                        And (Swarm.IsRigidityFamily d N F) (And (instLENat.le N n) (Eq (F n) M)))))) }.Infinite\",\"Swarm.IsAbstractRigidityMatroid : {V : Type u_1} → [Fintype V] → Nat → Matroid (Sym2 V) → Prop := (no value)\",\"Swarm.IsSymmetricMatroid : {V : Type u_1} → Matroid (Sym2 V) → Prop := fun {V} M => ∀ (G G' : SimpleGraph V), Nonempty (G.Iso G') → Iff (M.Indep G.edgeSet) (M.Indep G'.edgeSet)\",\"Swarm.IsRigidityFamily : Nat → Nat → ((n : Nat) → Matroid (Sym2 (Fin n))) → Prop := fun d N M =>\\n  And (∀ (n : Nat), instLENat.le N n → And (Swarm.IsAbstractRigidityMatroid d (M n)) (Swarm.IsSymmetricMatroid (M n)))\\n    (∀ (n : Nat),\\n      instLENat.le N n →\\n        ∀ (S : Finset (Fin (instHAdd.hAdd n 1))),\\n          Eq S.card n → Swarm.MatroidIsomorphic ((M (instHAdd.hAdd n 1)).restrict (Swarm.cliqueEdges S)) (M n))\",\"Swarm.MatroidIsomorphic : {α : Type u_1} → {β : Type u_2} → Matroid α → Matroid β → Prop := fun {α} {β} M N =>\\n  Exists fun φ =>\\n    ∀ (I : Set M.E.Elem),\\n      Iff (M.Indep (Set.image Subtype.val I))\\n        (N.Indep (Set.image Subtype.val (Set.image (EquivLike.toFunLike.coe φ) I)))\",\"Swarm.cliqueEdges : {V : Type u_1} → Finset V → Set (Sym2 V) := fun {V} S =>\\n  { Mem := fun e => And (Not e.IsDiag) (∀ (v : V), SetLike.instMembership.mem e v → SetLike.instMembership.mem S v) }\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (d : Nat),\n  instLENat.le 2 d →\n    {\n        Mem := fun n =>\n          And (instLTNat.lt 0 n)\n            (Exists fun M =>\n              And (Swarm.IsAbstractRigidityMatroid d M)\n                (And (Swarm.IsSymmetricMatroid M)\n                  (Not\n                    (Exists fun N =>\n                      Exists fun F =>\n                        And (Swarm.IsRigidityFamily d N F) (And (instLENat.le N n) (Eq (F n) M)))))) }.Infinite",
+   "Swarm.IsAbstractRigidityMatroid : {V : Type u_1} → [Fintype V] → Nat → Matroid (Sym2 V) → Prop := (no value)",
+   "Swarm.IsSymmetricMatroid : {V : Type u_1} → Matroid (Sym2 V) → Prop := fun {V} M => ∀ (G G' : SimpleGraph V), Nonempty (G.Iso G') → Iff (M.Indep G.edgeSet) (M.Indep G'.edgeSet)",
+   "Swarm.IsRigidityFamily : Nat → Nat → ((n : Nat) → Matroid (Sym2 (Fin n))) → Prop := fun d N M =>\n  And (∀ (n : Nat), instLENat.le N n → And (Swarm.IsAbstractRigidityMatroid d (M n)) (Swarm.IsSymmetricMatroid (M n)))\n    (∀ (n : Nat),\n      instLENat.le N n →\n        ∀ (S : Finset (Fin (instHAdd.hAdd n 1))),\n          Eq S.card n → Swarm.MatroidIsomorphic ((M (instHAdd.hAdd n 1)).restrict (Swarm.cliqueEdges S)) (M n))",
+   "Swarm.MatroidIsomorphic : {α : Type u_1} → {β : Type u_2} → Matroid α → Matroid β → Prop := fun {α} {β} M N =>\n  Exists fun φ =>\n    ∀ (I : Set M.E.Elem),\n      Iff (M.Indep (Set.image Subtype.val I))\n        (N.Indep (Set.image Subtype.val (Set.image (EquivLike.toFunLike.coe φ) I)))",
+   "Swarm.cliqueEdges : {V : Type u_1} → Finset V → Set (Sym2 V) := fun {V} S =>\n  { Mem := fun e => And (Not e.IsDiag) (∀ (v : V), SetLike.instMembership.mem e v → SetLike.instMembership.mem S v) }"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own",
+  "log_errors": false,
+  "checked_type": "Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

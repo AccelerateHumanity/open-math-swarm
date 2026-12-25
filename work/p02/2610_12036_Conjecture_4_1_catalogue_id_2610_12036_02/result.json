@@ -1,0 +1,14 @@
+{
+ "statement": "For each d >= 2, there are infinitely many positive integers n for which there exists a symmetric abstract d-dimensional rigidity matroid on K_n that is not contained in any abstract d-rigidity matroid family (Dewar-Vermant, arXiv:2610.12036, Conjecture 4.1).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "Proved for every d >= 2 and n = d+2s, s >= 4. Obstruction (Lemma 1): in a symmetric abstract d-rigidity matroid with a circuit D, an unused vertex v', and non-adjacent v, w in D with deg w <= d+1, the graph obtained by deleting w and adding v' as a twin of v is dependent (0-extension plus uniqueness of the circuit in I+e). So if M on K_n has a circuit E whose twin graph T (w made a twin of v) is independent in M, M does not even extend by one vertex. Construction: E is the (d-2)-fold cone over the graph G_s = path 0..2s-1 plus hubs A (joined to the even vertices and 2s-1) and B (joined to the odd vertices and 0), and M is the generic d-rigidity matroid with all copies of E made circuits (the construction of Dewar and Vermant). Laman counts and coning of stresses give independence of all E-f+g and of T; degrees show that they are not copies of E. Tyomkyn's uniqueness theorem is not needed.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_12036_Conjecture_4_1_9e08a709",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2610_12036_Conjecture_4_1_catalogue_id_2610_12036_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2610_12036_Conjecture_4_1_catalogue_id_2610_12036_02/writeup.md",
+ "references": ["arXiv:2610.12036", "arXiv:2602.11892"],
+ "next_step": "Independent review of the Lean statement against the paper. Optional: the other parity of n and the smallest n."
+}

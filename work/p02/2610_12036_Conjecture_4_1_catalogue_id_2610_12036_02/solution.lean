@@ -2023,8 +2023,8 @@ def zadj (s : ℕ) : Fin (2 * s) ⊕ Bool → Fin (2 * s) ⊕ Bool → Prop
   | Sum.inr true, Sum.inl i => i.val % 2 = 1 ∨ i.val = 0
   | Sum.inr _, Sum.inr _ => False
 
-lemma zadj_symm : Symmetric (zadj s) := by
-  rintro (i | (_ | _)) (j | (_ | _)) h <;> simp_all [zadj]
+lemma zadj_symm {x y : Fin (2 * s) ⊕ Bool} (h : zadj s x y) : zadj s y x := by
+  rcases x with i | (_ | _) <;> rcases y with j | (_ | _) <;> simp_all [zadj]
   tauto
 
 lemma zadj_irrefl (x : Fin (2 * s) ⊕ Bool) : ¬ zadj s x x := by
@@ -2047,9 +2047,10 @@ lemma mem_zig {x y : Fin (2 * s) ⊕ Bool} : s(x, y) ∈ zig s ↔ zadj s x y :=
     · rw [← h1, ← h2]; exact h
     · rw [← h1, ← h2]; exact zadj_symm h
 
-lemma zig_sub : (zig s : Set _) ⊆ cliqueEdges Finset.univ := by
+lemma zig_sub : (zig s : Set (Sym2 (Fin (2 * s) ⊕ Bool))) ⊆ cliqueEdges Finset.univ := by
   intro e he
-  exact mem_cliqueFin.1 (Finset.mem_filter.1 he).1
+  simp only [zig, Finset.coe_filter, Set.mem_ofPred_eq] at he
+  exact mem_cliqueFin.1 he.1
 
 open Classical in
 /-- neighbours of a hub on the path -/
@@ -2101,9 +2102,8 @@ lemma hubNb_card (hs : 1 ≤ s) (b : Bool) : (hubNb s b).card = s + 1 := by
       intro k; omega
 
 lemma nb_hub (hs : 1 ≤ s) (b : Bool) : (nb (zig s) (Sum.inr b)).card = s + 1 := by
-  rw [← hubNb_card hs b, ← Finset.card_map Function.Embedding.inl]
-  congr 1
-  ext x
+  rw [← hubNb_card hs b, ← Finset.card_map (Function.Embedding.inl (β := Bool)) (s := hubNb s b)]
+  refine congrArg Finset.card (Finset.ext fun x => ?_)
   rw [mem_nb, mem_zig, Finset.mem_map]
   constructor
   · intro h
@@ -2309,7 +2309,8 @@ lemma zig_strong (hs : 1 ≤ s) : Strong (zig s) := by
     refine add_le_add Finset.card_image_le (Finset.card_biUnion_le.trans ?_)
     exact Finset.sum_le_sum fun b _ => Finset.card_image_le
   have hW : W = ∅ ∨ (∃ b, W = {b}) ∨ W = Finset.univ := by
-    revert W; intro W _ _ _; revert W; decide
+    have : ∀ W : Finset Bool, W = ∅ ∨ (∃ b, W = {b}) ∨ W = Finset.univ := by decide
+    exact this W
   rcases hW with h | ⟨b, h⟩ | h
   · rw [h] at hle hYc
     simp at hle hYc
@@ -2333,5 +2334,721 @@ lemma zig_strong (hs : 1 ≤ s) : Strong (zig s) := by
     omega
 
 end Zigzag
+
+/-! ### Matroid isomorphisms are induced by vertex maps -/
+
+section Whitney
+
+set_option linter.unusedSectionVars false
+
+variable {V W : Type} [DecidableEq V] [Fintype V] [DecidableEq W] [Fintype W]
+
+lemma count_super {S A : Finset V} (hA : A ⊆ S) {k : ℕ} (hk : A.card ≤ k) :
+    ((S.powersetCard k).filter fun T => A ⊆ T).card =
+      (S.card - A.card).choose (k - A.card) := by
+  rw [← Finset.card_sdiff_of_subset hA, ← Finset.card_powersetCard]
+  refine Finset.card_bij' (fun T _ => T \ A) (fun T _ => T ∪ A) ?_ ?_ ?_ ?_
+  · intro T hT
+    rw [Finset.mem_filter, Finset.mem_powersetCard] at hT
+    rw [Finset.mem_powersetCard, Finset.card_sdiff_of_subset hT.2, hT.1.2]
+    exact ⟨Finset.sdiff_subset_sdiff hT.1.1 le_rfl, rfl⟩
+  · intro T hT
+    rw [Finset.mem_powersetCard] at hT
+    have hd : Disjoint T A := (Finset.sdiff_disjoint).mono_left hT.1
+    rw [Finset.mem_filter, Finset.mem_powersetCard, Finset.card_union_of_disjoint hd, hT.2]
+    exact ⟨⟨Finset.union_subset (hT.1.trans Finset.sdiff_subset) hA, by omega⟩,
+      Finset.subset_union_right⟩
+  · intro T hT
+    rw [Finset.mem_filter] at hT
+    exact Finset.sdiff_union_of_subset hT.2
+  · intro T hT
+    rw [Finset.mem_powersetCard] at hT
+    have hd : Disjoint T A := (Finset.sdiff_disjoint).mono_left hT.1
+    exact Finset.union_sdiff_cancel_right hd
+
+/-- edges which share an endpoint -/
+def Meet (e e' : Sym2 V) : Prop := ∃ v, v ∈ e ∧ v ∈ e'
+
+/-- A map between edge sets which preserves "sharing an endpoint" is induced by a vertex map. -/
+lemma whitney (hn : 5 ≤ Fintype.card V) {S : Finset W} (hS : S.card = Fintype.card V)
+    {f : Sym2 V → Sym2 W} (hf : ∀ e ∈ cliqueEdges (Finset.univ : Finset V), f e ∈ cliqueEdges S)
+    (hinj : Set.InjOn f (cliqueEdges (Finset.univ : Finset V)))
+    (hmeet : ∀ e ∈ cliqueEdges (Finset.univ : Finset V),
+      ∀ e' ∈ cliqueEdges (Finset.univ : Finset V), e ≠ e' → Meet e e' → Meet (f e) (f e')) :
+    ∃ j : V → W, Function.Injective j ∧ (∀ v, j v ∈ S) ∧
+      ∀ e ∈ cliqueEdges (Finset.univ : Finset V), f e = Sym2.map j e := by
+  have edge : ∀ {a b : V}, a ≠ b → s(a, b) ∈ cliqueEdges (Finset.univ : Finset V) :=
+    fun h => mem_clique.2 ⟨h, by simp, by simp⟩
+  have inj' : ∀ {v a b : V}, v ≠ a → v ≠ b → a ≠ b → f s(v, a) ≠ f s(v, b) := by
+    intro v a b h1 h2 h3 h
+    exact h3 (Sym2.congr_right.1 (hinj (edge h1) (edge h2) h))
+  have meet' : ∀ {v a b : V}, v ≠ a → v ≠ b → a ≠ b → Meet (f s(v, a)) (f s(v, b)) := by
+    intro v a b h1 h2 h3
+    exact hmeet _ (edge h1) _ (edge h2) (fun h => h3 (Sym2.congr_right.1 h)) ⟨v, by simp, by simp⟩
+  -- the image of a star is a star
+  have star_star : ∀ v : V, ∃ c, ∀ w, v ≠ w → c ∈ f s(v, w) := by
+    intro v
+    have h4 : 4 ≤ (Finset.univ.erase v).card := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ v), Finset.card_univ]; omega
+    have pick : ∀ A : Finset V, A.card ≤ 3 → ∃ w, v ≠ w ∧ w ∉ A := by
+      intro A hA
+      obtain ⟨w, hw, hwA⟩ := Finset.exists_mem_notMem_of_card_lt_card
+        (lt_of_le_of_lt hA (by omega : 3 < (Finset.univ.erase v).card))
+      exact ⟨w, (Finset.ne_of_mem_erase hw).symm, hwA⟩
+    obtain ⟨w1, h1, -⟩ := pick ∅ (by simp)
+    obtain ⟨w2, h2, h21⟩ := pick {w1} (by simp)
+    simp only [Finset.mem_singleton] at h21
+    obtain ⟨a, ha1, ha2⟩ := meet' h1 h2 (Ne.symm h21)
+    refine ⟨a, fun w hw => ?_⟩
+    by_contra haw
+    have hw1 : w ≠ w1 := by rintro rfl; exact haw ha1
+    have hw2 : w ≠ w2 := by rintro rfl; exact haw ha2
+    obtain ⟨b, hb⟩ := ha1
+    obtain ⟨c, hc⟩ := ha2
+    have hbc : b ≠ c := by
+      rintro rfl; exact inj' h1 h2 (Ne.symm h21) (hb.trans hc.symm)
+    have hbw : b ∈ f s(v, w) := by
+      obtain ⟨x, hx1, hx2⟩ := meet' h1 hw hw1.symm
+      rw [hb, Sym2.mem_iff] at hx1
+      rcases hx1 with rfl | rfl
+      · exact absurd hx2 haw
+      · exact hx2
+    have hcw : c ∈ f s(v, w) := by
+      obtain ⟨x, hx1, hx2⟩ := meet' h2 hw hw2.symm
+      rw [hc, Sym2.mem_iff] at hx1
+      rcases hx1 with rfl | rfl
+      · exact absurd hx2 haw
+      · exact hx2
+    have hw' := (Sym2.mem_and_mem_iff hbc).1 ⟨hbw, hcw⟩
+    obtain ⟨u, hu, huA⟩ := pick {w1, w2, w} Finset.card_le_three
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at huA
+    obtain ⟨x, hx1, hx2⟩ := meet' h1 hu (Ne.symm huA.1)
+    obtain ⟨y, hy1, hy2⟩ := meet' h2 hu (Ne.symm huA.2.1)
+    obtain ⟨z, hz1, hz2⟩ := meet' hw hu (Ne.symm huA.2.2)
+    rw [hb, Sym2.mem_iff] at hx1
+    rw [hc, Sym2.mem_iff] at hy1
+    rw [hw', Sym2.mem_iff] at hz1
+    have n1 := inj' h1 hu (Ne.symm huA.1)
+    have n2 := inj' h2 hu (Ne.symm huA.2.1)
+    have n3 := inj' hw hu (Ne.symm huA.2.2)
+    have hab : a ≠ b := by
+      have := (hf _ (edge h1)).1; rw [hb] at this; simpa using this
+    have hac : a ≠ c := by
+      have := (hf _ (edge h2)).1; rw [hc] at this; simpa using this
+    have k1 : ¬ (a ∈ f s(v, u) ∧ b ∈ f s(v, u)) := fun h =>
+      n1 (hb.trans ((Sym2.mem_and_mem_iff hab).1 h).symm)
+    have k2 : ¬ (a ∈ f s(v, u) ∧ c ∈ f s(v, u)) := fun h =>
+      n2 (hc.trans ((Sym2.mem_and_mem_iff hac).1 h).symm)
+    have k3 : ¬ (b ∈ f s(v, u) ∧ c ∈ f s(v, u)) := fun h =>
+      n3 (hw'.trans ((Sym2.mem_and_mem_iff hbc).1 h).symm)
+    rcases hx1 with rfl | rfl <;> rcases hy1 with rfl | rfl <;> rcases hz1 with rfl | rfl <;> tauto
+  choose j hj using star_star
+  have hj2 : ∀ {v w}, v ≠ w → j w ∈ f s(v, w) := by
+    intro v w h; rw [Sym2.eq_swap]; exact hj w v h.symm
+  have hjinj : Function.Injective j := by
+    intro v w hvw
+    by_contra hne
+    -- all the edges would contain the same vertex
+    have h1 : ∀ u, j u = j v := by
+      intro u
+      by_contra hu
+      have huv : u ≠ v := by rintro rfl; exact hu rfl
+      have huw : u ≠ w := by rintro rfl; exact hu hvw.symm
+      have e1 := (Sym2.mem_and_mem_iff hu).1 ⟨hj u v huv, hj2 huv⟩
+      have e2 := (Sym2.mem_and_mem_iff hu).1 ⟨hj u w huw, hvw ▸ hj2 huw⟩
+      exact inj' huv huw hne (e1.trans e2.symm)
+    have h2 : (cliqueFin (Finset.univ : Finset V)).card ≤ (star (j v) (S.erase (j v))).card := by
+      refine Finset.card_le_card_of_injOn f ?_ ?_
+      · intro e he
+        have he := mem_cliqueFin.1 he
+        have h3 := hf e he
+        have h4 : j v ∈ f e := by
+          induction e with | _ a b =>
+          rw [← h1 a]; exact hj a b (mem_clique.1 he).1
+        obtain ⟨y, hy⟩ := h4
+        rw [hy] at h3 ⊢
+        have h5 := mem_clique.1 h3
+        exact mk_mem_star.2 (Finset.mem_erase.2 ⟨h5.1.symm, h5.2.2⟩)
+      · intro e he e' he' h
+        exact hinj (mem_cliqueFin.1 he) (mem_cliqueFin.1 he') h
+    rw [card_star, card_cliqueFin, Finset.card_univ] at h2
+    have h3 := Finset.card_le_card (Finset.erase_subset (j v) S)
+    rw [hS] at h3
+    have h4 : 2 * (Fintype.card V).choose 2 = Fintype.card V * (Fintype.card V - 1) := by
+      rw [Nat.choose_two_right]
+      exact Nat.mul_div_cancel' (Nat.even_mul_pred_self _).two_dvd
+    have h5 : Fintype.card V * 4 ≤ Fintype.card V * (Fintype.card V - 1) :=
+      Nat.mul_le_mul_left _ (by omega)
+    omega
+  have hform : ∀ {a b}, a ≠ b → f s(a, b) = s(j a, j b) := fun {a b} hab =>
+    (Sym2.mem_and_mem_iff (fun h => hab (hjinj h))).1 ⟨hj a b hab, hj2 hab⟩
+  refine ⟨j, hjinj, fun v => ?_, ?_⟩
+  · obtain ⟨w, hw⟩ := Fintype.exists_ne_of_one_lt_card (by omega) v
+    have := hf _ (edge hw.symm)
+    rw [hform hw.symm] at this
+    exact (mem_clique.1 this).2.1
+  · intro e he
+    induction e with | _ a b =>
+    rw [hform (mem_clique.1 he).1]; rfl
+
+/-- An isomorphism of an abstract `d`-rigidity matroid on `K_n` with the restriction of another
+one to a copy of `K_n` is induced by a bijection of the vertices. -/
+lemma iso_induced {d : ℕ} (hd : 2 ≤ d) {M : Matroid (Sym2 V)} {M' : Matroid (Sym2 W)}
+    (hM : IsAbstractRigidityMatroid d M) (hM' : IsAbstractRigidityMatroid d M')
+    (hn : d + 3 ≤ Fintype.card V) {S : Finset W} (hS : S.card = Fintype.card V)
+    (hiso : MatroidIsomorphic (M'.restrict (cliqueEdges S)) M) :
+    ∃ j : V → W, Function.Injective j ∧ (∀ v, j v ∈ S) ∧
+      ∀ F ⊆ cliqueEdges (Finset.univ : Finset V),
+        (M'.Indep (Sym2.map j '' F) ↔ M.Indep F) := by
+  classical
+  have hW : Fintype.card V ≤ Fintype.card W := hS ▸ Finset.card_le_univ S
+  have hME : M.E = cliqueEdges Finset.univ := by rw [hM.ground_eq, edgeSet_top_eq]
+  obtain ⟨φ, hφ⟩ := hiso
+  have hne : Nonempty W := Fintype.card_pos_iff.1 (by omega)
+  let w0 : W := hne.some
+  -- the inverse isomorphism as a function on all pairs
+  let f : Sym2 V → Sym2 W := fun e => if h : e ∈ M.E then (φ.symm ⟨e, h⟩ : Sym2 W) else s(w0, w0)
+  have hfe : ∀ (e) (h : e ∈ M.E), f e = (φ.symm ⟨e, h⟩ : Sym2 W) := fun e h => by simp [f, h]
+  have f1 : ∀ e ∈ cliqueEdges (Finset.univ : Finset V), f e ∈ cliqueEdges S := by
+    intro e he
+    rw [← hME] at he
+    rw [hfe e he]; exact (φ.symm ⟨e, he⟩).2
+  have f2 : Set.InjOn f (cliqueEdges (Finset.univ : Finset V)) := by
+    intro e he e' he' h
+    rw [← hME] at he he'
+    rw [hfe e he, hfe e' he'] at h
+    simpa using φ.symm.injective (Subtype.ext h)
+  have f4 : ∀ I ⊆ cliqueEdges (Finset.univ : Finset V), (M'.Indep (f '' I) ↔ M.Indep I) := by
+    intro I hI
+    rw [← hME] at hI
+    have h1 := hφ (φ.symm '' ((↑) ⁻¹' I))
+    rw [← Set.image_comp φ φ.symm, Equiv.self_comp_symm, Set.image_id,
+      Subtype.image_preimage_coe, Set.inter_eq_right.2 hI] at h1
+    have h2 : ((↑) '' (φ.symm '' ((↑) ⁻¹' I : Set M.E)) : Set (Sym2 W)) = f '' I := by
+      ext x
+      constructor
+      · rintro ⟨_, ⟨e, he, rfl⟩, rfl⟩
+        exact ⟨e, he, hfe e e.2⟩
+      · rintro ⟨e, he, rfl⟩
+        exact ⟨_, ⟨⟨e, hI he⟩, he, rfl⟩, (hfe e (hI he)).symm⟩
+    rw [h2, Matroid.restrict_indep_iff] at h1
+    rw [← h1]
+    refine ⟨fun h => ⟨h, ?_⟩, fun h => h.1⟩
+    rintro _ ⟨e, he, rfl⟩
+    exact f1 e (hME ▸ hI he)
+  -- copies of `K_{d+2}` go to copies of `K_{d+2}`
+  have f5 : ∀ T : Finset V, T.card = d + 2 → ∃ T' : Finset W, T' ⊆ S ∧ T'.card = d + 2 ∧
+      f '' cliqueEdges T = cliqueEdges T' := by
+    intro T hT
+    have hTu : cliqueEdges T ⊆ cliqueEdges (Finset.univ : Finset V) :=
+      clique_mono (Finset.subset_univ T)
+    have hC := hM.isCircuit_clique T hT
+    have hC' : M'.IsCircuit (((cliqueFin T).image f : Finset (Sym2 W)) : Set (Sym2 W)) := by
+      rw [Finset.coe_image, coe_cliqueFin, Matroid.isCircuit_iff_dep_forall_sdiff_singleton_indep]
+      refine ⟨⟨fun h => hC.not_indep ((f4 _ hTu).1 h), ?_⟩, ?_⟩
+      · rintro _ ⟨e, he, rfl⟩
+        exact hM'.clique_subset S (f1 e (hTu he))
+      · rintro _ ⟨e, he, rfl⟩
+        have : f '' cliqueEdges T \ {f e} = f '' (cliqueEdges T \ {e}) := by
+          ext x
+          constructor
+          · rintro ⟨⟨e', he', rfl⟩, hx⟩
+            exact ⟨e', ⟨he', fun h => hx (by rw [Set.mem_singleton_iff.1 h]; rfl)⟩, rfl⟩
+          · rintro ⟨e', ⟨he', hx⟩, rfl⟩
+            exact ⟨⟨e', he', rfl⟩, fun h => hx (f2 (hTu he') (hTu he) h)⟩
+        rw [this, f4 _ (Set.sdiff_subset.trans hTu)]
+        exact hC.sdiff_singleton_indep he
+    have hcard : ((cliqueFin T).image f).card = (d + 2).choose 2 := by
+      rw [Finset.card_image_of_injOn, card_cliqueFin, hT]
+      rw [coe_cliqueFin]; exact f2.mono hTu
+    obtain ⟨T', hT', hTT'⟩ := hM'.small_circuit (by omega) hC' hcard
+    rw [Finset.coe_image, coe_cliqueFin] at hTT'
+    refine ⟨T', ?_, hT', hTT'⟩
+    intro x hx
+    obtain ⟨y, hy, hyx⟩ := Finset.exists_mem_ne (by omega : 1 < T'.card) x
+    have : s(x, y) ∈ f '' cliqueEdges T := by
+      rw [hTT']; exact mem_clique.2 ⟨hyx.symm, hx, hy⟩
+    obtain ⟨e, he, hexy⟩ := this
+    have := f1 e (hTu he)
+    rw [hexy] at this
+    exact (mem_clique.1 this).2.1
+  choose! g g1 g2 g3 using f5
+  have f6 : ∀ e ∈ cliqueEdges (Finset.univ : Finset V),
+      ∀ e' ∈ cliqueEdges (Finset.univ : Finset V), e ≠ e' → Meet e e' → Meet (f e) (f e') := by
+    intro e he e' he' hne' hmeet
+    by_contra hnot
+    obtain ⟨v, ⟨a, rfl⟩, ⟨b, rfl⟩⟩ := hmeet
+    have hva := (mem_clique.1 he).1
+    have hvb := (mem_clique.1 he').1
+    have hab : a ≠ b := by rintro rfl; exact hne' rfl
+    have hfa := f1 _ he
+    have hfb := f1 _ he'
+    obtain ⟨x, y, hxy⟩ : ∃ x y, f s(v, a) = s(x, y) := by
+      induction f s(v, a) with | _ x y => exact ⟨x, y, rfl⟩
+    obtain ⟨z, u, hzu⟩ : ∃ x y, f s(v, b) = s(x, y) := by
+      induction f s(v, b) with | _ x y => exact ⟨x, y, rfl⟩
+    rw [hxy, hzu] at hnot
+    rw [hxy] at hfa
+    rw [hzu] at hfb
+    obtain ⟨n1, n2, n3⟩ := mem_clique.1 hfa
+    obtain ⟨n4, n5, n6⟩ := mem_clique.1 hfb
+    have hxz : x ≠ z := by rintro rfl; exact hnot ⟨x, by simp, by simp⟩
+    have hxu : x ≠ u := by rintro rfl; exact hnot ⟨x, by simp, by simp⟩
+    have hyz : y ≠ z := by rintro rfl; exact hnot ⟨y, by simp, by simp⟩
+    have hyu : y ≠ u := by rintro rfl; exact hnot ⟨y, by simp, by simp⟩
+    have c1 : ({v, a, b} : Finset V).card = 3 :=
+      Finset.card_eq_three.2 ⟨v, a, b, hva, hvb, hab, rfl⟩
+    have c2 : ({x, y, z, u} : Finset W).card = 4 := by
+      rw [Finset.card_insert_of_notMem (by simp [n1, hxz, hxu]),
+        Finset.card_insert_of_notMem (by simp [hyz, hyu]), Finset.card_pair n4]
+    have hle : (((Finset.univ : Finset V).powersetCard (d + 2)).filter
+        fun T => ({v, a, b} : Finset V) ⊆ T).card ≤
+        ((S.powersetCard (d + 2)).filter fun T => ({x, y, z, u} : Finset W) ⊆ T).card := by
+      refine Finset.card_le_card_of_injOn g ?_ ?_
+      · intro T hT
+        obtain ⟨hT1, hT2⟩ := Finset.mem_filter.1 hT
+        have hT1 := (Finset.mem_powersetCard.1 hT1).2
+        refine Finset.mem_filter.2 ⟨Finset.mem_powersetCard.2 ⟨g1 T hT1, g2 T hT1⟩, ?_⟩
+        have hv : v ∈ T := hT2 (by simp)
+        have ha : a ∈ T := hT2 (by simp)
+        have hb : b ∈ T := hT2 (by simp)
+        have m1 : s(x, y) ∈ cliqueEdges (g T) := by
+          rw [← g3 T hT1, ← hxy]; exact ⟨_, mem_clique.2 ⟨hva, hv, ha⟩, rfl⟩
+        have m2 : s(z, u) ∈ cliqueEdges (g T) := by
+          rw [← g3 T hT1, ← hzu]; exact ⟨_, mem_clique.2 ⟨hvb, hv, hb⟩, rfl⟩
+        have m1 := (mem_clique.1 m1).2
+        have m2 := (mem_clique.1 m2).2
+        intro q hq
+        simp only [Finset.mem_insert, Finset.mem_singleton] at hq
+        rcases hq with rfl | rfl | rfl | rfl
+        · exact m1.1
+        · exact m1.2
+        · exact m2.1
+        · exact m2.2
+      · intro T hT T1 hT1 h
+        have hT := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hT).1).2
+        have hT1 := (Finset.mem_powersetCard.1 (Finset.mem_filter.1 hT1).1).2
+        have h1 : f '' cliqueEdges T = f '' cliqueEdges T1 := by rw [g3 T hT, g3 T1 hT1, h]
+        have h2 : cliqueEdges T = cliqueEdges T1 :=
+          (f2.image_eq_image_iff (clique_mono (Finset.subset_univ _))
+            (clique_mono (Finset.subset_univ _))).1 h1
+        apply Finset.eq_of_subset_of_card_le _ (by omega)
+        intro q hq
+        obtain ⟨r, hr, hrq⟩ := Finset.exists_mem_ne (by omega : 1 < T.card) q
+        have : s(q, r) ∈ cliqueEdges T1 := h2 ▸ mem_clique.2 ⟨hrq.symm, hq, hr⟩
+        exact (mem_clique.1 this).2.1
+    rw [count_super (Finset.subset_univ _) (by omega), count_super (by
+      intro q hq
+      simp only [Finset.mem_insert, Finset.mem_singleton] at hq
+      rcases hq with rfl | rfl | rfl | rfl <;> assumption) (by omega), c1, c2, hS,
+      Finset.card_univ] at hle
+    obtain ⟨n, hnn⟩ : ∃ n, Fintype.card V = n + 4 := ⟨Fintype.card V - 4, by omega⟩
+    obtain ⟨d', hd'⟩ : ∃ d', d = d' + 2 := ⟨d - 2, by omega⟩
+    rw [hnn, hd'] at hle
+    have e1 : n + 4 - 3 = n + 1 := by omega
+    have e2 : d' + 2 + 2 - 3 = d' + 1 := by omega
+    have e3 : n + 4 - 4 = n := by omega
+    have e4 : d' + 2 + 2 - 4 = d' := by omega
+    rw [e1, e2, e3, e4, Nat.choose_succ_succ] at hle
+    have := Nat.choose_pos (show d' + 1 ≤ n by omega)
+    simp only [Nat.succ_eq_add_one] at hle
+    omega
+  obtain ⟨j, j1, j2, j3⟩ := whitney (by omega) hS f1 f2 f6
+  refine ⟨j, j1, j2, fun F hF => ?_⟩
+  rw [← f4 F hF, Set.image_congr fun e he => (j3 e (hF he))]
+
+end Whitney
+
+/-! ### The conclusion -/
+
+section Final
+
+set_option linter.unusedSectionVars false
+
+variable {V W : Type} [DecidableEq V] [Fintype V] [DecidableEq W] [Fintype W]
+  {κ : Type} [DecidableEq κ] [Fintype κ]
+
+/-- If a symmetric abstract `d`-rigidity matroid `M'` on a larger vertex set contains (via `k`) the
+circuit `E`, then the graph obtained from `E` by making `w` a twin of `v` is dependent in `M'`. -/
+lemma twin_dependent' {d : ℕ} {M' : Matroid (Sym2 W)} (hM' : IsAbstractRigidityMatroid d M')
+    (hsym : IsSymmetricMatroid M') (hn : d + 1 ≤ Fintype.card W) {k : V → W}
+    (hk : Function.Injective k) {v' : W} (hv' : ∀ x, k x ≠ v') {E : Finset (Sym2 V)}
+    (hE : (E : Set (Sym2 V)) ⊆ cliqueEdges Finset.univ)
+    (hC : M'.IsCircuit (Sym2.map k '' (E : Set (Sym2 V)))) {v w : V} (hvw : v ≠ w)
+    (hadj : s(v, w) ∉ E) (hv : (nb E v).Nonempty) (hw : (nb E w).Nonempty)
+    (hwd : (nb E w).card ≤ d + 1) :
+    ¬ M'.Indep (Sym2.map k '' (twin E v w : Set (Sym2 V))) := by
+  classical
+  intro hI
+  let D : Finset (Sym2 W) := E.image (Sym2.map k)
+  have hDc : (D : Set (Sym2 W)) = Sym2.map k '' (E : Set (Sym2 V)) := Finset.coe_image
+  have hkinj := Sym2.map.injective hk
+  have hmemD : ∀ x y, s(k x, k y) ∈ D ↔ s(x, y) ∈ E := by
+    intro x y
+    rw [← Finset.mem_coe, hDc, ← Sym2.map_mk, hkinj.mem_set_image, Finset.mem_coe]
+  have hnb : ∀ x, nb D (k x) = (nb E x).image k := by
+    intro x
+    refine Finset.ext fun y => ?_
+    rw [mem_nb, Finset.mem_image (s := nb E x)]
+    constructor
+    · intro h
+      obtain ⟨e, he, hey⟩ := Finset.mem_image.1 h
+      have hx : k x ∈ Sym2.map k e := by rw [hey]; simp
+      rw [Sym2.mem_map] at hx
+      obtain ⟨x', ⟨z, rfl⟩, hxx⟩ := hx
+      obtain rfl := hk hxx
+      refine ⟨z, mem_nb.2 he, ?_⟩
+      rw [Sym2.map_mk] at hey
+      exact Sym2.congr_right.1 hey
+    · rintro ⟨z, hz, rfl⟩
+      exact (hmemD x z).2 (mem_nb.1 hz)
+  have hv'D : ∀ e ∈ D, v' ∉ e := by
+    intro e he hmem
+    obtain ⟨e0, -, rfl⟩ := Finset.mem_image.1 he
+    rw [Sym2.mem_map] at hmem
+    obtain ⟨x, -, hx⟩ := hmem
+    exact hv' x hx
+  have key := twin_dependent hM' hsym hn (D := D) (by rw [hDc]; exact hC) (v := k v) (v' := v')
+    (w := k w) hv'D (fun h => hvw (hk h)) (fun h => hadj ((hmemD v w).1 h))
+    (by rw [hnb]; exact hv.image k) (by rw [hnb]; exact hw.image k)
+    (by rw [hnb, Finset.card_image_of_injective _ hk]; exact hwd)
+  apply key
+  -- move `w` to `v'`
+  have hTsub : (twin E v w : Set (Sym2 V)) ⊆ cliqueEdges Finset.univ := by
+    intro e he
+    rcases Finset.mem_union.1 (Finset.mem_coe.1 he) with h | h
+    · exact hE (Finset.mem_filter.1 h).1
+    · obtain ⟨y, hy, rfl⟩ := mem_star.1 h
+      refine mem_clique.2 ⟨?_, by simp, by simp⟩
+      rintro rfl; exact hadj (mem_nb.1 hy)
+  have hTsub' : Sym2.map k '' (twin E v w : Set (Sym2 V)) ⊆ cliqueEdges Finset.univ := by
+    rintro _ ⟨e, he, rfl⟩
+    have := hTsub he
+    induction e with | _ a b =>
+    exact mem_clique.2 ⟨fun h => (mem_clique.1 this).1 (hk h), by simp, by simp⟩
+  have h2 := (hsym.map_iff (Equiv.swap (k w) v') hTsub').2 hI
+  refine h2.subset ?_
+  rintro e (⟨he, hwe⟩ | he)
+  · obtain ⟨e0, he0, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 he)
+    have hwe0 : w ∉ e0 := fun h => hwe (Sym2.mem_map.2 ⟨w, h, rfl⟩)
+    refine ⟨Sym2.map k e0, ⟨e0, Finset.mem_coe.2 (Finset.mem_union_left _
+      (Finset.mem_filter.2 ⟨he0, hwe0⟩)), rfl⟩, ?_⟩
+    induction e0 with | _ a b =>
+    simp only [Sym2.mem_iff, not_or] at hwe0
+    simp only [Sym2.map_mk]
+    rw [Equiv.swap_apply_of_ne_of_ne (fun h => hwe0.1 (hk h).symm) (hv' a),
+      Equiv.swap_apply_of_ne_of_ne (fun h => hwe0.2 (hk h).symm) (hv' b)]
+  · obtain ⟨y, hy, rfl⟩ := mem_star.1 he
+    rw [hnb, Finset.mem_image] at hy
+    obtain ⟨z, hz, rfl⟩ := hy
+    refine ⟨s(k w, k z), ⟨s(w, z), Finset.mem_coe.2 (Finset.mem_union_right _
+      (mk_mem_star.2 hz)), rfl⟩, ?_⟩
+    have hzw : z ≠ w := by rintro rfl; exact hadj (mem_nb.1 hz)
+    rw [Sym2.map_mk, Equiv.swap_apply_left,
+      Equiv.swap_apply_of_ne_of_ne (fun h => hzw (hk h)) (hv' z)]
+
+/-- transport of acceptability along a bijection -/
+lemma Acceptable.transport {d : ℕ} {E : Finset (Sym2 V)} (h : Acceptable κ d E) (ε : V ≃ W) :
+    Acceptable κ d (E.image (Sym2.map ε)) := by
+  have hinj := Sym2.map.injective ε.injective
+  have hcl : ∀ {A B : Type} [DecidableEq A] [Fintype A] [DecidableEq B] [Fintype B] (η : A ≃ B)
+      {e : Sym2 A}, e ∈ cliqueEdges (Finset.univ : Finset A) →
+      Sym2.map η e ∈ cliqueEdges (Finset.univ : Finset B) := by
+    intro A B _ _ _ _ η e he
+    induction e with | _ a b =>
+    exact mem_clique.2 ⟨fun h => (mem_clique.1 he).1 (η.injective h), by simp, by simp⟩
+  have hback : ∀ e : Sym2 W, Sym2.map ε (Sym2.map ε.symm e) = e := fun e => by
+    rw [Sym2.map_map]; simp
+  have hcard : (E.image (Sym2.map ε)).card = E.card := Finset.card_image_of_injective _ hinj
+  have hcV : Fintype.card W = Fintype.card V := (Fintype.card_congr ε).symm
+  have key : ∀ f g, insert (Sym2.map ε g) (((E.image (Sym2.map ε) : Finset (Sym2 W)) :
+      Set (Sym2 W)) \ {Sym2.map ε f}) =
+      Sym2.map ε '' (insert g ((E : Set (Sym2 V)) \ {f})) := by
+    intro f g
+    rw [Finset.coe_image, Set.image_insert_eq, Set.image_sdiff hinj, Set.image_singleton]
+  refine ⟨?_, by rw [hcard, hcV]; exact h.card, by rw [hcard]; exact h.big, ?_, ?_, ?_⟩
+  · intro e he
+    obtain ⟨e0, he0, rfl⟩ := Finset.mem_image.1 (Finset.mem_coe.1 he)
+    exact hcl ε (h.sub he0)
+  · obtain ⟨g, hg, hgE⟩ := h.ne
+    refine ⟨Sym2.map ε g, hcl ε hg, fun hh => ?_⟩
+    obtain ⟨e0, he0, h0⟩ := Finset.mem_image.1 hh
+    exact hgE (hinj h0 ▸ he0)
+  · intro f hf g hg hgE
+    obtain ⟨f0, hf0, rfl⟩ := Finset.mem_image.1 hf
+    rw [← hback g] at hgE ⊢
+    rw [key]
+    exact (h.exch f0 hf0 _ (hcl ε.symm hg)
+      (fun hh => hgE (Finset.mem_image_of_mem _ hh))).map ε
+  · intro f hf g hg hgE σ hσ
+    obtain ⟨f0, hf0, rfl⟩ := Finset.mem_image.1 hf
+    rw [← hback g] at hgE hσ
+    rw [key] at hσ
+    apply h.iso f0 hf0 _ (hcl ε.symm hg) (fun hh => hgE (Finset.mem_image_of_mem _ hh))
+      ((ε.trans σ).trans ε.symm)
+    apply hinj.image_injective
+    rw [hσ, Finset.coe_image, Set.image_image, Set.image_image]
+    refine Set.image_congr fun e _ => ?_
+    simp only [Sym2.map_map]
+    congr 1
+    ext x; simp
+
+/-- The matroid built from `E` is in no family. -/
+lemma not_in_family {d : ℕ} (hd : 2 ≤ d) {E : Finset (Sym2 V)} (h : Acceptable κ d E)
+    (hκ : Fintype.card κ = d + 1) (hn : d + 3 ≤ Fintype.card V)
+    {v w : V} (hvw : v ≠ w)
+    (hadj : s(v, w) ∉ E) (hv : (nb E v).Nonempty) (hw : (nb E w).Nonempty)
+    (hwd : (nb E w).card ≤ d + 1) (hT : GI κ (twin E v w : Set (Sym2 V)))
+    (hTc : ¬ ∃ σ : Equiv.Perm V, (twin E v w : Set (Sym2 V)) =
+      Sym2.map σ '' (E : Set (Sym2 V))) :
+    ∃ M : Matroid (Sym2 (Fin (Fintype.card V))),
+      IsAbstractRigidityMatroid d M ∧ IsSymmetricMatroid M ∧
+      ¬ ∃ (N : ℕ) (F : ∀ m : ℕ, Matroid (Sym2 (Fin m))),
+        IsRigidityFamily d N F ∧ N ≤ Fintype.card V ∧ F (Fintype.card V) = M := by
+  classical
+  let ε : V ≃ Fin (Fintype.card V) := Fintype.equivFin V
+  have hd' : d ≤ Fintype.card (Fin (Fintype.card V)) := by rw [Fintype.card_fin]; omega
+  have hA := modMatroid_abstract (h.transport ε) hκ hd' (by omega)
+  refine ⟨modMatroid (h.transport ε) hκ hd', hA, modMatroid_symm _ _ _, ?_⟩
+  rintro ⟨N, F, ⟨hF1, hF2⟩, hN, hFM⟩
+  obtain ⟨hM', hsym⟩ := hF1 (Fintype.card V + 1) (by omega)
+  let S : Finset (Fin (Fintype.card V + 1)) := Finset.univ.erase (Fin.last _)
+  have hS : S.card = Fintype.card V := by
+    rw [Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_fin]; rfl
+  have hiso := hF2 (Fintype.card V) hN S hS
+  rw [hFM] at hiso
+  obtain ⟨j, j1, j2, j3⟩ := iso_induced hd hA hM' (by rw [Fintype.card_fin]; exact hn)
+    (by rw [Fintype.card_fin]; exact hS) hiso
+  have hEsub := (h.transport ε).sub
+  have hcomp : ∀ X : Set (Sym2 V), Sym2.map j '' (Sym2.map ε '' X) = Sym2.map (j ∘ ε) '' X := by
+    intro X
+    rw [Set.image_image]
+    refine Set.image_congr fun e _ => ?_
+    rw [Sym2.map_map]
+  have hcirc := modMatroid_circuit (h.transport ε) hκ hd'
+  have hC : (F (Fintype.card V + 1)).IsCircuit (Sym2.map (j ∘ ε) '' (E : Set (Sym2 V))) := by
+    rw [← hcomp, ← Finset.coe_image]
+    rw [Matroid.isCircuit_iff_dep_forall_sdiff_singleton_indep]
+    refine ⟨⟨fun hh => hcirc.not_indep ((j3 _ hEsub).1 hh), ?_⟩, ?_⟩
+    · rintro _ ⟨e, he, rfl⟩
+      have := hEsub he
+      induction e with | _ a b =>
+      exact hM'.clique_subset Finset.univ
+        (mem_clique.2 ⟨fun hh => (mem_clique.1 this).1 (j1 hh), by simp, by simp⟩)
+    · rintro _ ⟨e, he, rfl⟩
+      rw [← Set.image_singleton, ← Set.image_sdiff (Sym2.map.injective j1),
+        j3 _ (Set.sdiff_subset.trans hEsub)]
+      exact hcirc.sdiff_singleton_indep he
+  refine twin_dependent' hM' hsym (by rw [Fintype.card_fin]; omega) (j1.comp ε.injective)
+    (v' := Fin.last _) (fun x => Finset.ne_of_mem_erase (j2 (ε x))) h.sub hC hvw hadj hv hw hwd ?_
+  have hTsub : Sym2.map ε '' (twin E v w : Set (Sym2 V)) ⊆ cliqueEdges Finset.univ := by
+    rintro _ ⟨e, he, rfl⟩
+    have h1 : e ∈ cliqueEdges (Finset.univ : Finset V) := by
+      rcases Finset.mem_union.1 (Finset.mem_coe.1 he) with h' | h'
+      · exact h.sub (Finset.mem_filter.1 h').1
+      · obtain ⟨y, hy, rfl⟩ := mem_star.1 h'
+        refine mem_clique.2 ⟨?_, by simp, by simp⟩
+        rintro rfl; exact hadj (mem_nb.1 hy)
+    induction e with | _ a b =>
+    exact mem_clique.2 ⟨fun hh => (mem_clique.1 h1).1 (ε.injective hh), by simp, by simp⟩
+  rw [← hcomp, j3 _ hTsub, modMatroid_indep]
+  refine ⟨hTsub, hT.map ε, ?_⟩
+  rintro ⟨σ, hσ⟩
+  apply hTc
+  refine ⟨(ε.trans σ).trans ε.symm, ?_⟩
+  apply (Sym2.map.injective ε.injective).image_injective
+  rw [hσ, Finset.coe_image, Set.image_image, Set.image_image]
+  refine Set.image_congr fun e _ => ?_
+  simp only [Sym2.map_map]
+  congr 1
+  ext x; simp
+
+/-! the cone over the zigzag graph -/
+
+variable {C U : Type} [DecidableEq C] [Fintype C] [DecidableEq U] [Fintype U]
+
+lemma nb_cone_inr {H : Finset (Sym2 U)} (hH : (H : Set (Sym2 U)) ⊆ cliqueEdges Finset.univ)
+    (u : U) : (nb (cone C H) (Sum.inr u)).card = Fintype.card C + (nb H u).card := by
+  have : nb (cone C H) (Sum.inr u) = (Finset.univ : Finset C).disjSum (nb H u) := by
+    ext x
+    rw [mem_nb]
+    rcases x with i | w
+    · rw [Sym2.eq_swap, mem_cone_inl]; simp
+    · rw [mem_cone_inr hH]; simp [mem_nb]
+  rw [this, Finset.card_disjSum, Finset.card_univ]
+
+lemma nb_cone_inl {H : Finset (Sym2 U)} (i : C) :
+    (nb (cone C H) (Sum.inl i)).card = Fintype.card C + Fintype.card U - 1 := by
+  have : nb (cone C H) (Sum.inl i) = Finset.univ.erase (Sum.inl i) := by
+    ext x
+    rw [mem_nb, mem_cone_inl]
+    simp [eq_comm]
+  rw [this, Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, Fintype.card_sum]
+
+end Final
+
+/-- **Conjecture 4.1 of Dewar and Vermant is true.** For `d = m + 2` and every `s ≥ 4` there is a
+matroid as required on `n = m + 2s + 2` vertices. -/
+theorem main (m s : ℕ) (hs : 4 ≤ s) :
+    ∃ M : Matroid (Sym2 (Fin (m + (2 * s + 2)))),
+      IsAbstractRigidityMatroid (m + 2) M ∧ IsSymmetricMatroid M ∧
+      ¬ ∃ (N : ℕ) (F : ∀ k : ℕ, Matroid (Sym2 (Fin k))),
+        IsRigidityFamily (m + 2) N F ∧ N ≤ m + (2 * s + 2) ∧ F (m + (2 * s + 2)) = M := by
+  classical
+  let U := Fin (2 * s) ⊕ Bool
+  let G : Finset (Sym2 U) := zig s
+  have hG : (G : Set (Sym2 U)) ⊆ cliqueEdges Finset.univ := zig_sub
+  have hstrong : Strong G := zig_strong (by omega)
+  have hGc : G.card + 3 = 2 * Fintype.card U := zig_card (by omega)
+  have hU : Fintype.card U = 2 * s + 2 := by simp [U]
+  have hV : Fintype.card (Fin m ⊕ U) = m + (2 * s + 2) := by
+    rw [Fintype.card_sum, hU, Fintype.card_fin]
+  have hκ3 : Fintype.card (Fin 3) = 3 := by simp
+  have hκ : Fintype.card (Fin m ⊕ Fin 3) = m + 2 + 1 := by simp
+  have sparse_GI : ∀ H : Finset (Sym2 U), (H : Set (Sym2 U)) ⊆ cliqueEdges Finset.univ →
+      Sparse H → GI (Fin 3) (H : Set (Sym2 U)) := fun H hH hH' =>
+    laman hκ3 _ Finset.univ rfl H (fun e he => mem_cliqueFin.2 (hH he)) hH'
+  let E : Finset (Sym2 (Fin m ⊕ U)) := cone (Fin m) G
+  have hEsub : (E : Set (Sym2 (Fin m ⊕ U))) ⊆ cliqueEdges Finset.univ := fun e he =>
+    mem_cliqueFin.1 (Finset.mem_filter.1 (Finset.mem_coe.1 he)).1
+  -- degrees
+  have degG : ∀ u : U, (nb G u).card = 3 ∨ (nb G u).card = s + 1 := by
+    rintro (i | b)
+    · exact Or.inl (nb_path (by omega) i)
+    · exact Or.inr (nb_hub (by omega) b)
+  have degE : ∀ x, (nb E x).card = m + 3 ∨ (nb E x).card = m + (s + 1) ∨
+      (nb E x).card = m + (2 * s + 1) := by
+    rintro (i | u)
+    · right; right
+      rw [nb_cone_inl, hU, Fintype.card_fin]; omega
+    · rw [nb_cone_inr hG, Fintype.card_fin]
+      rcases degG u with h | h <;> rw [h] <;> simp
+  have hgap : Gap E := by
+    intro x y
+    rcases degE x with h | h | h <;> rcases degE y with h' | h' | h' <;> rw [h, h'] <;> omega
+  -- number of edges
+  have hEc : E.card + (m + 2 + 1).choose 2 = (m + 2) * Fintype.card (Fin m ⊕ U) := by
+    have h1 := handshake E hEsub
+    have h2 := handshake G hG
+    rw [Fintype.sum_sum_type] at h1
+    simp only [E, nb_cone_inl, nb_cone_inr hG, Finset.sum_add_distrib, h2, Finset.sum_const,
+      Finset.card_univ, hU, Fintype.card_fin, smul_eq_mul] at h1
+    rw [hU] at hGc
+    have h3 := choose_aux (m + 2)
+    have h4 : 2 * (m + 2 + 1).choose 2 = (m + 3) * (m + 2) := by
+      rw [Nat.choose_two_right]
+      exact Nat.mul_div_cancel' (Nat.even_mul_pred_self (m + 3)).two_dvd
+    rw [hV]
+    have h5 : m + (2 * s + 2) - 1 = m + 2 * s + 1 := by omega
+    rw [h5] at h1
+    change _ = 2 * E.card at h1
+    nlinarith
+  have hne : ∃ g ∈ cliqueEdges (Finset.univ : Finset (Fin m ⊕ U)), g ∉ E := by
+    refine ⟨s(Sum.inr (Sum.inr false), Sum.inr (Sum.inr true)),
+      mem_clique.2 ⟨fun h => Bool.noConfusion (Sum.inr_injective (Sum.inr_injective h)), by simp,
+        by simp⟩, ?_⟩
+    rw [mem_cone_inr hG, mem_zig]; simp [zadj]
+  have hacc : Acceptable (Fin m ⊕ Fin 3) (m + 2) E := by
+    refine ⟨hEsub, hEc, ?_, hne, ?_, ?_⟩
+    · have h3 := choose_aux (m + 3)
+      rw [hV] at hEc
+      have h4 : (m + 3) * (m + 3) ≤ (m + 2) * (m + (2 * s + 2)) := by nlinarith
+      have h5 : m + 2 + 2 = m + 3 + 1 := rfl
+      have h6 : m + 2 + 1 = m + 3 := rfl
+      rw [h6] at hEc
+      rw [h5]
+      omega
+    · intro f hf g hg hgE
+      -- `g` is a non-edge of the base graph
+      obtain ⟨u, w, rfl⟩ : ∃ u w : U, g = s(Sum.inr u, Sum.inr w) := by
+        induction g with | _ x y =>
+        rcases x with i | u
+        · exact absurd (mem_cone_inl.2 (mem_clique.1 hg).1) hgE
+        rcases y with i | w
+        · rw [Sym2.eq_swap] at hgE
+          exact absurd (mem_cone_inl.2 (mem_clique.1 hg).1.symm) hgE
+        · exact ⟨u, w, rfl⟩
+      have hgG : s(u, w) ∉ G := fun h => hgE ((mem_cone_inr hG).2 h)
+      have huw : u ≠ w := fun h => (mem_clique.1 hg).1 (by rw [h])
+      let H : Finset (Sym2 U) := insert s(u, w) G
+      have hH : (H : Set (Sym2 U)) ⊆ cliqueEdges Finset.univ := by
+        rw [Finset.coe_insert]
+        exact Set.insert_subset (mem_clique.2 ⟨huw, by simp, by simp⟩) hG
+      have h1 := GI_cone_del (C := Fin m) (κ := Fin 3) hH
+        (fun e he => sparse_GI _ ((Finset.coe_subset.2 (Finset.erase_subset _ _)).trans hH)
+          (exch_sparse hstrong hGc hgG he))
+        (fun x => by
+          have h2 : 0 < (nb G x).card := by rcases degG x with h | h <;> omega
+          obtain ⟨y, hy⟩ := Finset.card_pos.1 h2
+          exact ⟨y, mem_nb.2 (Finset.mem_insert_of_mem (mem_nb.1 hy))⟩)
+        ⟨_, Finset.mem_insert_self _ _⟩ (e := f) (cone_mono (Finset.subset_insert _ _) hf)
+      refine h1.mono (Set.insert_subset ⟨?_, ?_⟩ ?_)
+      · exact Finset.mem_coe.2 ((mem_cone_inr hH).2 (Finset.mem_insert_self _ _))
+      · rintro h; exact hgE (Set.mem_singleton_iff.1 h ▸ hf)
+      · exact Set.sdiff_subset_sdiff_left
+          (Finset.coe_subset.2 (cone_mono (Finset.subset_insert _ _)))
+    · intro f hf g hg hgE σ hσ
+      apply hgap.not_copy hf (hEsub hf).1 hgE
+      exact ⟨σ, by rw [Finset.coe_insert, Finset.coe_erase]; exact hσ⟩
+  -- the twins
+  let v0 : U := Sum.inl ⟨1, by omega⟩
+  let w0 : U := Sum.inl ⟨4, by omega⟩
+  let z0 : U := Sum.inl ⟨0, by omega⟩
+  have hvw0 : s(v0, w0) ∉ G := by rw [mem_zig]; simp [zadj, v0, w0]
+  have hvz0 : s(v0, z0) ∈ G := by rw [mem_zig]; simp [zadj, v0, z0]
+  have hzw0 : s(z0, w0) ∉ G := by rw [mem_zig]; simp [zadj, z0, w0]
+  have hne0 : v0 ≠ w0 := fun h => by
+    have := congrArg Fin.val (Sum.inl_injective h); simp at this
+  have hnez : z0 ≠ w0 := fun h => by
+    have := congrArg Fin.val (Sum.inl_injective h); simp at this
+  have hloop : s(v0, v0) ∉ G := fun h => (mem_clique.1 (hG h)).1 rfl
+  have hTs : Sparse (twin G v0 w0) :=
+    twin_sparse hstrong hGc hne0 hvw0 hloop (nb_path (by omega) _).le
+  have hTsub : (twin G v0 w0 : Set (Sym2 U)) ⊆ cliqueEdges Finset.univ := by
+    intro e he
+    rcases Finset.mem_union.1 (Finset.mem_coe.1 he) with h | h
+    · exact hG (Finset.mem_filter.1 h).1
+    · obtain ⟨y, hy, rfl⟩ := mem_star.1 h
+      refine mem_clique.2 ⟨?_, by simp, by simp⟩
+      rintro rfl; exact hvw0 (mem_nb.1 hy)
+  have hTcone : twin E (Sum.inr v0) (Sum.inr w0) ⊆ cone (Fin m) (twin G v0 w0) := by
+    have aux : ∀ x : U, s((Sum.inr w0 : Fin m ⊕ U), Sum.inr x) ∉ del E (Sum.inr w0) :=
+      fun x h => (Finset.mem_filter.1 h).2 (by simp)
+    intro e he
+    rcases Finset.mem_union.1 he with h | h
+    · obtain ⟨h1, h2⟩ := Finset.mem_filter.1 h
+      refine Finset.mem_filter.2 ⟨mem_cliqueFin.2 (hEsub h1), ?_⟩
+      rintro u w rfl
+      refine Finset.mem_union_left _ (Finset.mem_filter.2 ⟨(mem_cone_inr hG).1 h1, ?_⟩)
+      simpa using h2
+    · obtain ⟨y, hy, rfl⟩ := mem_star.1 h
+      rw [mem_nb] at hy
+      rcases y with i | u
+      · rw [Sym2.eq_swap]; exact mem_cone_inl.2 (by simp)
+      · rw [mem_cone_inr hTsub]
+        exact Finset.mem_union_right _ (mk_mem_star.2 (mem_nb.2 ((mem_cone_inr hG).1 hy)))
+  have nbc : ∀ i, (nb E (Sum.inr (Sum.inl i : U))).card = m + 3 := by
+    intro i
+    rw [nb_cone_inr hG, Fintype.card_fin]
+    exact congrArg _ (nb_path (by omega) i)
+  have := not_in_family (by omega : 2 ≤ m + 2) hacc hκ (by rw [hV]; omega)
+    (v := Sum.inr v0) (w := Sum.inr w0) (fun h => hne0 (Sum.inr_injective h))
+    (fun h => hvw0 ((mem_cone_inr hG).1 h))
+    (Finset.card_pos.1 (by rw [nbc]; omega)) (Finset.card_pos.1 (by rw [nbc]; omega))
+    (nbc _).le ((GI_cone (sparse_GI _ hTsub hTs)).mono (Finset.coe_subset.2 hTcone))
+    (hgap.twin_not_copy (z := Sum.inr z0) ((mem_cone_inr hG).2 hvz0)
+      (fun h => hzw0 ((mem_cone_inr hG).1 h)) (fun h => hnez (Sum.inr_injective h)))
+  rw [hV] at this
+  exact this
+
+theorem solution : Statement := by
+  intro d hd
+  obtain ⟨m, rfl⟩ : ∃ m, d = m + 2 := ⟨d - 2, by omega⟩
+  refine Set.infinite_of_injective_forall_mem (f := fun s : ℕ => m + (2 * (s + 4) + 2)) ?_ ?_
+  · intro a b h
+    simp only at h
+    omega
+  · intro s
+    exact ⟨by omega, main m (s + 4) (by omega)⟩
 
 end Swarm

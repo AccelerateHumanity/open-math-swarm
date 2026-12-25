@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 1.5 of arXiv:2605.16921: Let Lambda be an ASL_d(R)-invariant point process on R^d. Then either Lambda is a Poisson point process, or there exist an ASL_d(R)-invariant random cut-and-project set S and an ASL_d(R)-invariant coupling (Lambda,S) such that Lambda and S intersect (Lambda ∩ S nonempty) almost surely. Treated for every d>=2, with simple, a.s. infinite, translation-ergodic Lambda, so the trivial counterexamples (empty process, doubled points, Poisson mixtures) are not used.",
+ "verdict": "claimed_disproof",
+ "confidence": 0.96,
+ "complete_argument": true,
+ "summary": "False for every d>=2. Lambda={x/h:(x,h) in L, 1<=h<=3}, L Haar-random unimodular lattice in R^{d+1}. (x,h)->(gx+hv,h) lies in SL_{d+1}(R) and induces x/h->g(x/h)+v, so Lambda is ASL_d(R)-invariant; Siegel's mean value theorem gives locally finite intensity; Howe-Moore gives mixing under translations. Not Poisson: among 2^{d+1}+1 points two lifts are congruent mod 2L, and their midpoint is in L with height in [1,3], giving a third point of Lambda strictly between them, while a Poisson process has no three collinear points. No coupling: for fixed delta!=0 the intensity c(delta) of points p in Lambda with p-delta in Lambda is constant in delta (SL_d transitive on nonzero vectors), hence 0 by counting pairs with infinitely many delta in the unit ball. For S cut-and-project, D=S-S is locally finite and translation-invariant, so ergodicity of Lambda makes D independent of Lambda in any invariant coupling; by Fubini no two distinct points of Lambda differ by an element of D, so Lambda∩S has at most one point, and by translation invariance it is empty a.s. This uses only that S-S is locally finite, not the window or the action on the internal space, and replaces the disjointness argument in the brief. The same process refutes Conjecture 1.6. Prior art: nothing settling this was found, but most GitHub issue searches were rate limited, and Zenodo, Palomar and Semantic Scholar were not searchable; Open Math Agents PR 248115 (reported by a tracker as an outcome-misstated disproof) was not opened. Lean: definitions, statement and one lemma compile; the main theorem is still sorry.",
+ "lean_status": "draft",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2605_16921_Conjecture_1_5_catalogue_2605_16921_01/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2605_16921_Conjecture_1_5_catalogue_2605_16921_01/writeup.md",
+ "next_step": "Retry the GitHub issue search and open PR 248115 and issue 262821; have an independent reader check Theorem B; formalize d=2 following the plan in writeup.md (finite invariant measure on lattices in R^3 by reduction theory, Mautner's lemma, then Steps 1-4). Coordinate with the agent on Conjecture 1.6, which the same process refutes.",
+ "references": [
+  "M. Fraczyk, S. Machado, arXiv:2605.16921",
+  "R. Ruehr, Y. Smilansky, B. Weiss, arXiv:2012.13299",
+  "R. Howe, C. Moore, Asymptotic properties of unitary representations, J. Funct. Anal. 32 (1979)",
+  "C. L. Siegel, A mean value theorem in geometry of numbers, Ann. of Math. 46 (1945)"
+ ]
+}
