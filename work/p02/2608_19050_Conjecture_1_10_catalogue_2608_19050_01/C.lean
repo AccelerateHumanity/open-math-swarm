@@ -394,7 +394,8 @@ lemma obj_num {u : ℝ} (hu : 0 < u) (h : sinh (2*u) - 2*u = 1) :
     rw [sinh_eq, exp_neg, show 2*x = x + x by ring, exp_add]; ring
   have l1 : (0.86451:ℝ) < u := by
     refine (hF.lt_iff_lt (show (0.86451:ℝ) ∈ Ici 0 by norm_num [mem_Ici]) hu.le).1 ?_
-    simp only [h, sq]
+    show sinh (2*0.86451) - 2*0.86451 < sinh (2*u) - 2*u
+    rw [h, sq]
     have h1 := up 0.86451 (by norm_num) (by norm_num)
     have h1' : exp (0.86451:ℝ) ≤ 2.37385 := h1.trans (by norm_num [Finset.sum_range_succ, Nat.factorial])
     have h2 : exp (0.86451:ℝ)^2 ≤ 2.37385^2 := pow_le_pow_left₀ (exp_pos _).le h1' 2
@@ -402,7 +403,8 @@ lemma obj_num {u : ℝ} (hu : 0 < u) (h : sinh (2*u) - 2*u = 1) :
     norm_num at h2 h3 ⊢; linarith
   have l2 : u < (0.86462:ℝ) := by
     refine (hF.lt_iff_lt hu.le (show (0.86462:ℝ) ∈ Ici 0 by norm_num [mem_Ici])).1 ?_
-    simp only [h, sq]
+    show sinh (2*u) - 2*u < sinh (2*0.86462) - 2*0.86462
+    rw [h, sq]
     have h1 := dn 0.86462 (by norm_num)
     have h1' : (2.374100:ℝ) ≤ exp (0.86462:ℝ) := le_trans (by norm_num [Finset.sum_range_succ, Nat.factorial]) h1
     have h2 : (2.374100:ℝ)^2 ≤ exp (0.86462:ℝ)^2 := pow_le_pow_left₀ (by norm_num) h1' 2

@@ -6,7 +6,10 @@ noncomputable def bval : List ℕ → ℝ
   | [] => 0
   | a :: t => G (bval (t.filter (· < a))) (bval (t.filter (a < ·)))
 termination_by l => l.length
-decreasing_by all_goals exact Nat.lt_succ_of_le (List.length_filter_le _ _)
+decreasing_by
+  all_goals
+    simp only [List.length_unattach, List.length_cons]
+    exact Nat.lt_succ_of_le ((List.length_filter_le _ _).trans (by simp))
 
 lemma bval_nil : bval [] = 0 := by rw [bval]
 lemma bval_cons (a : ℕ) (t : List ℕ) :
@@ -274,7 +277,7 @@ lemma V_step (h : Word k a) {j : ℕ} (hj : j < k) : ∃ v0 ∈ bd k a j, ∃ w0
   · have e1 : V k a (j+1) ξ' = bval (gapw k a (j+1) A) / (ξ w0 - z) +
         (bval (gapw k a (j+1) v0) / (z - ξ v0) +
           ∑ v ∈ (sel a j).erase v0, bval (gapw k a j v) / (ξ (nx k a j v) - ξ v)) := by
-      rw [V, sel_succ, Finset.sum_insert hAsel, ← hA, n2, uA, ub _ hws.2,
+      rw [V, sel_succ, Finset.sum_insert hAsel, n2, uA, ub _ hws.2,
         ← Finset.add_sum_erase _ _ hv0, n1, uA, ub _ hv0b]
       congr 2
       refine Finset.sum_congr rfl fun v hv => ?_
@@ -289,15 +292,17 @@ lemma V_step (h : Word k a) {j : ℕ} (hj : j < k) : ∃ v0 ∈ bd k a j, ∃ w0
 lemma V_meas (j : ℕ) : Measurable (V k a j) := by
   unfold V
   refine Finset.measurable_sum _ fun v _ => ?_
-  exact measurable_const.div ((measurable_pi_apply _).sub (measurable_pi_apply _))
+  show Measurable fun ξ : ℕ → ℝ => bval (gapw k a j v) / (ξ (nx k a j v) - ξ v)
+  fun_prop
 
 lemma Valid_meas (j : ℕ) : MeasurableSet {ξ : ℕ → ℝ | Valid k a j ξ} := by
+  have e : ∀ v : ℕ, Measurable (fun ξ : ℕ → ℝ => ξ v) := fun v => measurable_pi_apply v
   unfold Valid
-  refine (measurableSet_eq_fun (measurable_pi_apply _) measurable_const).inter
-    ((measurableSet_eq_fun (measurable_pi_apply _) measurable_const).inter ?_)
-  simp only [setOf_forall]
+  simp only [setOf_and, setOf_forall]
+  refine (measurableSet_eq_fun (e 0) measurable_const).inter
+    ((measurableSet_eq_fun (e (k+1)) measurable_const).inter ?_)
   refine Finset.measurableSet_biInter _ fun v _ => Finset.measurableSet_biInter _ fun w _ =>
-    MeasurableSet.iInter fun _ => measurableSet_lt (measurable_pi_apply _) (measurable_pi_apply _)
+    MeasurableSet.iInter fun _ => measurableSet_lt (e v) (e w)
 
 end Potential
 
