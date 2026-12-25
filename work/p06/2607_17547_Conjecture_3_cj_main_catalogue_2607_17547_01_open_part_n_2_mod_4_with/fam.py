@@ -24,7 +24,7 @@ def delta(n0,m,a,b):
     if a<h:
         t,per,w=H[a]
         if w<=b<w+len(t): return t[b-w]
-        return per[b%2]
+        return per[(b-w)%2]
     if a>=n0 and b%2==1: return (2,0,-2,0)[(a-n0)%4]
     return 0
 def check(n0,m):

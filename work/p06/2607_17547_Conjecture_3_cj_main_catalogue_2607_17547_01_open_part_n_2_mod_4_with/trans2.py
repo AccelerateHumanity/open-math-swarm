@@ -40,7 +40,7 @@ def solve(n0,m0,t,p1,arr,miss,T=20,avoid=(),seed=0):
         if d>=mx[r]-(r==mr): x[r,c,s]=m.NewBoolVar('')
     for k in range(3):
         for i in range(N): m.AddExactlyOne(v for q,v in x.items() if q[k]==i)
-    s=cp_model.CpSolver();s.parameters.max_time_in_seconds=T;s.parameters.num_workers=4;s.parameters.random_seed=seed
+    s=cp_model.CpSolver();s.parameters.max_time_in_seconds=T;s.parameters.num_workers=1;s.parameters.random_seed=seed
     r=s.Solve(m)
     if r in(2,4): return sorted((q[0],q[1]) for q,v in x.items() if s.Value(v))
     return s.StatusName(r)

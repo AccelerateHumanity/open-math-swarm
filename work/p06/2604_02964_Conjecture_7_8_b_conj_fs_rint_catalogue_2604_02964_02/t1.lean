@@ -110,8 +110,6 @@ lemma bool_inv {n w} (h : IsBoolean n w) : IsBoolean n w⁻¹ := by
   refine ⟨l.reverse, List.nodup_reverse.2 h1, fun i hi => h2 i (by simpa using hi), ?_⟩
   rw [List.prod_inv_reverse, List.map_map, List.map_reverse]
   congr 2
-  apply List.map_congr_left
-  intro i _; simp [simple_inv]
 
 /-! ### Building Boolean permutations -/
 
@@ -254,7 +252,7 @@ lemma fst_fst (I) (i) : fst I (fst I i) = fst I i := fst_of le_rfl (fst_le _ _)
 lemma fst_succ {I} {i} (h : i ∉ I) : fst I (i + 1) = i + 1 := by simp [fst, h]
 
 lemma not_mem_of_fst {I} {i} (h : fst I (i + 1) = i + 1) : i ∉ I := by
-  intro hi; rw [fst, if_pos hi] at h; have := fst_le I i; omega
+  intro hi; rw [fst, ite_eq_left hi] at h; have := fst_le I i; omega
 
 lemma fst_congr {I J : Finset ℕ} {i} (h : ∀ j < i, j ∈ I ↔ j ∈ J) : fst I i = fst J i := by
   induction i with
@@ -279,7 +277,7 @@ lemma exists_end (I : Finset ℕ) (i : ℕ) : ∃ e, i ≤ e ∧ e ∉ I ∧ fst
       by_contra h; exact hcon i le_rfl h rfl
     | succ d ih =>
       have h1 : fst I (i + (d + 1)) = fst I i := by
-        rw [← add_assoc, fst, if_pos ih.1, ih.2]
+        rw [← add_assoc, fst, ite_eq_left ih.1, ih.2]
       refine ⟨?_, h1⟩
       by_contra h; exact hcon _ (by omega) h h1
   have h1 := Finset.le_sup (f := id) (key (I.sup id + 1)).1
@@ -311,7 +309,7 @@ lemma rev_eq {I g} (h : Rev I g) {e t} (he : e ∉ I) (h1 : fst I e ≤ t) (h2 :
       intro h5
       have h6 := h.2 _ (mem_of_fst (I := I) (e := e) (t := fst I e + j) (by omega) (by omega))
       have := ih (by omega)
-      rw [← add_assoc] at *
+      rw [show fst I e + (j + 1) = fst I e + j + 1 by omega]
       omega
   have dn : ∀ j, fst I e + j ≤ e → fst I e + j ≤ g (e - j) := by
     intro j
@@ -342,8 +340,8 @@ lemma parabolic_fst {I g} (h : g ∈ parabolic I) (i) : fst I (g i) = fst I i :=
     intro a ha i
     rw [simple_apply]
     split_ifs with h1 h2
-    · subst h1; rw [fst, if_pos ha]
-    · subst h2; rw [fst, if_pos ha]
+    · subst h1; rw [fst, ite_eq_left ha]
+    · subst h2; rw [fst, ite_eq_left ha]
     · rfl
   induction h using Subgroup.closure_induction generalizing i with
   | mem x hx => obtain ⟨a, ha, rfl⟩ := hx; exact hs a ha i
@@ -417,5 +415,1425 @@ noncomputable def w0 (I : Finset ℕ) : Perm ℕ := (exists_longest I).choose
 lemma w0_longest (I) : IsLongest I (w0 I) := (exists_longest I).choose_spec
 
 lemma w0_rev (I) : Rev I (w0 I) := longest_rev (w0_longest I)
+
+/-! ### The finite automaton -/
+
+/-- The nine states of the automaton. -/
+inductive Lab | s0 | s1 | vm | vp | d2 | d1 | d0 | e2 | e0
+  deriving DecidableEq
+
+/-- Meaning of the states: `k` is the last position, `z` its value, `a` the first position of the
+last block, `ca` its value, `cq` the value at the first position of the block before,
+`cy` the value at position `k - 1`. -/
+def Corr : Lab → (k z a ca cq cy : ℕ) → Prop
+  | .s0, k, z, a, _, _, _ => z = k ∧ a = k
+  | .s1, k, z, a, _, _, _ => z = k ∧ a < k
+  | .vm, k, z, a, ca, _, cy => a < k ∧ z < cy ∧ z < ca
+  | .vp, k, z, a, ca, _, cy => a < k ∧ z < cy ∧ ca < z
+  | .d2, k, z, a, _, cq, _ => a = k ∧ z < k ∧ cq = k
+  | .d1, k, z, a, _, cq, _ => a = k ∧ z < cq ∧ cq < k
+  | .d0, k, z, a, _, cq, _ => a = k ∧ z < k ∧ cq ≤ z
+  | .e2, k, z, a, ca, cq, cy => a < k ∧ cy < z ∧ ca < z ∧ z < k ∧ cq = k
+  | .e0, k, z, a, ca, cq, cy => a < k ∧ cy < z ∧ ca < z ∧ z < k ∧ cq ≤ z
+
+/-- The state of a pair `(c, I)`. -/
+def St (l : Lab) (k : ℕ) (c : Perm ℕ) (I : Finset ℕ) : Prop :=
+  Corr l k (c k) (fst I k) (c (fst I k)) (c (prv I k)) (c (k - 1))
+
+/-- Transitions: new state, whether the new position joins the last block, the extension of the
+permutation, and the change of the number of records. -/
+def next : Lab → List (Lab × Bool × G × ℤ)
+  | .s0 => [(.s0, false, .I, 1), (.d2, false, .R, 0), (.s1, true, .I, 0), (.vm, true, .R, -1)]
+  | .s1 => [(.s0, false, .I, 1), (.d0, false, .R, 1), (.s1, true, .I, 0), (.vp, true, .R, 0)]
+  | .vm => [(.d1, false, .R, 1), (.vm, true, .R, 0)]
+  | .vp => [(.d0, false, .R, 1), (.vp, true, .R, 0)]
+  | .d2 => [(.d2, false, .R, 0), (.s1, true, .I, 0), (.e2, true, .L, 0), (.vm, true, .R, -1)]
+  | .d1 => [(.d2, false, .R, 0), (.s1, true, .I, 0), (.e0, true, .L, 0), (.vm, true, .R, -1)]
+  | .d0 => [(.s0, false, .I, 1), (.d0, false, .L, 1), (.d2, false, .R, 0), (.s1, true, .I, 0),
+      (.e0, true, .L, 0), (.vm, true, .R, -1)]
+  | .e2 => [(.d0, false, .R, 1), (.s1, true, .I, 0), (.e2, true, .L, 0), (.vp, true, .R, 0)]
+  | .e0 => [(.s0, false, .I, 1), (.d0, false, .L, 1), (.d0, false, .R, 1), (.s1, true, .I, 0),
+      (.e0, true, .L, 0), (.vp, true, .R, 0)]
+
+/-- A labelled pair `(c, I)` together with its number of records. -/
+structure Conf where
+  /-- state -/
+  l : Lab
+  /-- permutation -/
+  c : Perm ℕ
+  /-- set of joined positions -/
+  I : Finset ℕ
+  /-- number of records -/
+  r : ℤ
+
+/-- New set of joined positions. -/
+def jn (j : Bool) (k : ℕ) (I : Finset ℕ) : Finset ℕ := if j then insert k I else I
+
+/-- The extensions of a configuration. -/
+def step (k : ℕ) (x : Conf) : List Conf :=
+  (next x.l).map fun t => ⟨t.1, app t.2.2.1 k x.c, jn t.2.1 k x.I, x.r + t.2.2.2⟩
+
+/-- All configurations with last position `k`. -/
+def confs : ℕ → List Conf
+  | 0 => [⟨.s0, 1, ∅, 1⟩]
+  | k + 1 => (confs k).flatMap (step k)
+
+/-- The conditions on `(c, I)` that are not affected by later extensions. -/
+structure GI (k : ℕ) (c : Perm ℕ) (I : Finset ℕ) : Prop where
+  bool : IsBoolean (k + 1) c
+  sub : ∀ i ∈ I, i < k
+  edge : ∀ i ∈ I, i + 1 < k → c i < c (i + 1)
+  con : ∀ e < k, e ∉ I → c (prv I e) ≤ c e
+
+lemma app_val {k c} (h : c ∈ Sn (k + 1)) (g : G) {i} (hi : i ≤ k + 1) : app g k c i =
+    match g with
+    | .I => if i = k + 1 then k + 1 else c i
+    | .R => if i = k then k + 1 else if i = k + 1 then c k else c i
+    | .L => if i = k + 1 then k else if c i = k then k + 1 else c i := by
+  have h1 := h (k + 1) le_rfl
+  cases g with
+  | I => simp only [app]; split_ifs with h2
+         · rw [h2, h1]
+         · rfl
+  | R => simp only [app, Perm.mul_apply, simple_apply]
+         split_ifs <;> simp_all
+  | L => simp only [app, Perm.mul_apply, simple_apply]
+         split_ifs with h2 h3 h4 h5 h6 <;> try simp_all
+         have := Sn_lt h (show i < k + 1 by omega)
+         omega
+
+lemma jn_iff {j k I} {i : ℕ} (h : i < k) : i ∈ jn j k I ↔ i ∈ I := by
+  unfold jn; split_ifs
+  · simp; omega
+  · rfl
+
+lemma fst_jn {j k I} {i : ℕ} (h : i ≤ k) : fst (jn j k I) i = fst I i :=
+  fst_congr fun _ hj => jn_iff (by omega)
+
+lemma prv_jn {j k I} {i : ℕ} (h : i ≤ k) : prv (jn j k I) i = prv I i :=
+  prv_congr fun _ hj => jn_iff (by omega)
+
+lemma mem_jn {j k I} (hI : ∀ i ∈ I, i < k) : k ∈ jn j k I ↔ j = true := by
+  unfold jn; split_ifs with h
+  · simp [h]
+  · simp only [h]; simp; intro h; have := hI k h; omega
+
+lemma fst_jn_succ {j k I} (hI : ∀ i ∈ I, i < k) :
+    fst (jn j k I) (k + 1) = if j then fst I k else k + 1 := by
+  rw [fst, fst_jn le_rfl]; simp only [mem_jn hI]
+
+lemma prv_jn_succ {j k I} (hI : ∀ i ∈ I, i < k) :
+    prv (jn j k I) (k + 1) = if j then prv I k else fst I k := by
+  rw [prv, fst_jn_succ hI]
+  have := fst_le I k
+  split_ifs
+  · rw [fst_jn (by omega), prv]
+  · rw [fst_jn (by omega)]; simp
+
+/-- Numerical facts about a pair. -/
+lemma facts {k c I} (h : c ∈ Sn (k + 1)) :
+    c k ≤ k ∧ c (fst I k) ≤ k ∧ c (prv I k) ≤ k ∧ c (k - 1) ≤ k ∧ fst I k ≤ k ∧ prv I k ≤ fst I k ∧
+    (fst I k = k ↔ c (fst I k) = c k) ∧ (prv I k = k ↔ c (prv I k) = c k) ∧
+    (prv I k = fst I k ↔ c (prv I k) = c (fst I k)) ∧ (k - 1 = k ↔ c (k - 1) = c k) := by
+  have h1 := fst_le I k
+  have h2 := prv_le I k
+  have h3 := fun i (hi : i < k + 1) => Sn_lt h hi
+  refine ⟨?_, ?_, ?_, ?_, h1, h2, c.injective.eq_iff.symm, c.injective.eq_iff.symm,
+    c.injective.eq_iff.symm, c.injective.eq_iff.symm⟩ <;>
+  exact Nat.lt_succ_iff.1 (h3 _ (by omega))
+
+lemma st_next {l k c I} (hc : c ∈ Sn (k + 1)) (hI : ∀ i ∈ I, i < k) (hs : St l k c I) :
+    ∀ t ∈ next l, St t.1 (k + 1) (app t.2.2.1 k c) (jn t.2.1 k I) := by
+  obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10⟩ := facts (I := I) hc
+  unfold St at hs
+  have e1 : ∀ g, _ := fun g => app_val hc g (i := k + 1) (by omega)
+  have e2 : ∀ g, _ := fun g => app_val hc g (i := k) (by omega)
+  have e3 : ∀ g, _ := fun g => app_val hc g (i := fst I k) (by omega)
+  have e4 : ∀ g, _ := fun g => app_val hc g (i := prv I k) (by omega)
+  cases l <;> simp only [next, List.forall_mem_cons, Corr] at hs ⊢ <;> and_intros <;>
+  first
+  | (intro x hx; simp at hx; done)
+  | (simp only [St, Corr, fst_jn_succ hI, prv_jn_succ hI, Nat.add_sub_cancel, ite_true, e1, e2, e3,
+      e4, Bool.false_eq_true, ite_false]
+     first | done | omega | (split_ifs <;> omega))
+
+lemma gi_next {l k c I} (h : GI k c I) (hs : St l k c I) :
+    ∀ t ∈ next l, GI (k + 1) (app t.2.2.1 k c) (jn t.2.1 k I) := by
+  have hc := bool_mem h.bool
+  obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10⟩ := facts (I := I) hc
+  unfold St at hs
+  have key : ∀ t ∈ next l, (t.2.2.1 ≠ G.R → fst I k < k → c (k - 1) < c k) ∧
+      (t.2.2.1 ≠ G.R → t.2.1 = false → c (prv I k) ≤ c k) := by
+    cases l <;> simp only [next, List.forall_mem_cons, Corr] at hs ⊢ <;> and_intros <;>
+    first
+    | (intro x hx; simp at hx; done)
+    | (simp; done)
+    | (simp; omega)
+  intro t ht
+  obtain ⟨k1, k2⟩ := key t ht
+  obtain ⟨l', j, g, d⟩ := t
+  simp only at k1 k2 ⊢
+  refine ⟨bool_app g h.bool, ?_, ?_, ?_⟩
+  · intro i hi
+    unfold jn at hi
+    split_ifs at hi
+    · rcases Finset.mem_insert.1 hi with rfl | hi
+      · omega
+      · have := h.sub i hi; omega
+    · have := h.sub i hi; omega
+  · intro i hi hik
+    have hi' := (jn_iff (show i < k by omega)).1 hi
+    have hv := app_val hc g (i := i) (by omega)
+    have hv' := app_val hc g (i := i + 1) (by omega)
+    have b1 := Sn_lt hc (show i < k + 1 by omega)
+    have b2 := Sn_lt hc (show i + 1 < k + 1 by omega)
+    rw [hv, hv']
+    rcases Nat.lt_or_ge (i + 1) k with hlt | hge
+    · have := h.edge i hi' hlt
+      cases g <;> simp only <;> split_ifs <;> omega
+    · obtain rfl : k = i + 1 := by omega
+      have hf : fst I (i + 1) < i + 1 := by
+        rw [fst, ite_eq_left hi']; have := fst_le I i; omega
+      simp only [Nat.add_sub_cancel] at k1
+      cases g
+      · have := k1 (by simp) hf
+        simp only; split_ifs <;> omega
+      · have := k1 (by simp) hf
+        simp only; split_ifs <;> omega
+      · simp only; split_ifs <;> omega
+  · intro e he heI
+    rw [prv_jn (by omega)]
+    have p1 := prv_le I e
+    have p2 := fst_le I e
+    have hv := app_val hc g (i := e) (by omega)
+    have hv' := app_val hc g (i := prv I e) (by omega)
+    have b1 := Sn_lt hc (show e < k + 1 by omega)
+    have b2 := Sn_lt hc (show prv I e < k + 1 by omega)
+    rw [hv, hv']
+    rcases Nat.lt_or_ge e k with hlt | hge
+    · have := h.con e hlt (fun h => heI ((jn_iff hlt).2 h))
+      cases g <;> simp only <;> split_ifs <;> omega
+    · have hek : e = k := by omega
+      subst hek
+      have hj : j = false := by
+        rw [mem_jn h.sub] at heI; simpa using heI
+      cases g
+      · have := k2 (by simp) hj
+        simp only; split_ifs <;> omega
+      · have := k2 (by simp) hj
+        simp only; split_ifs <;> omega
+      · simp only; split_ifs <;> omega
+
+/-- The records of `w`, seen on `(c, I)`. -/
+def Rs (k : ℕ) (c : Perm ℕ) (I : Finset ℕ) : Set ℕ :=
+  {u | u ≤ k ∧ fst I u = u ∧ ∀ u', u < u' → c u < c u'}
+
+lemma Rs_finite (k c I) : (Rs k c I).Finite := (Set.finite_Iic k).subset fun _ h => h.1
+
+lemma Rs_next {k c I} (hc : c ∈ Sn (k + 1)) (hI : ∀ i ∈ I, i < k) (j : Bool) (g : G)
+    (hg : g = .L → c k ≠ k) :
+    ((Rs (k + 1) (app g k c) (jn j k I)).ncard : ℤ) = (Rs k c I).ncard + (if j then 0 else 1)
+      - (if g = .R ∧ fst I k = k then 1 else 0) := by
+  have hc' : app g k c ∈ Sn (k + 2) := by
+    intro i hi
+    cases g
+    · exact hc i (by omega)
+    · simp only [app, Perm.mul_apply]
+      rw [hc i (by omega), simple_apply]; split_ifs <;> omega
+    · simp only [app, Perm.mul_apply]
+      rw [simple_apply]
+      split_ifs
+      · omega
+      · omega
+      · exact hc i (by omega)
+  have hlow : ∀ u < k, u ∈ Rs (k + 1) (app g k c) (jn j k I) ↔ u ∈ Rs k c I := by
+    intro u hu
+    simp only [Rs, Set.mem_ofPred_eq, fst_jn (j := j) (I := I) hu.le]
+    refine and_congr (by omega) (and_congr Iff.rfl ?_)
+    have bu := Sn_lt hc (show u < k + 1 by omega)
+    have bk := Sn_lt hc (show k < k + 1 by omega)
+    have vu := app_val hc g (i := u) (by omega)
+    have nuk : c u ≠ c k := fun h => by have := c.injective h; omega
+    constructor
+    · intro h u' hu'
+      rcases Nat.lt_or_ge k u' with h1 | h1
+      · rw [hc u' (by omega)]; omega
+      · have h2 := h u' hu'
+        have h3 := h (k + 1) (by omega)
+        have b' := Sn_lt hc (show u' < k + 1 by omega)
+        have ne : c u ≠ c u' := fun h => by have := c.injective h; omega
+        rw [vu, app_val hc g (by omega)] at h2 h3
+        cases g <;> simp only at h2 h3 <;> split_ifs at h2 h3 <;> first | omega | (subst_vars; omega)
+    · intro h u' hu'
+      rcases Nat.lt_or_ge (k + 1) u' with h1 | h1
+      · rw [hc' u' (by omega)]
+        have := Sn_lt hc' (show u < k + 2 by omega)
+        omega
+      · have hk := h k hu
+        rw [vu, app_val hc g (by omega)]
+        rcases Nat.lt_or_ge k u' with h4 | h4
+        · cases g <;> simp only <;> split_ifs <;> omega
+        · have h2 := h u' hu'
+          have b' := Sn_lt hc (show u' < k + 1 by omega)
+          cases g <;> simp only <;> split_ifs <;> omega
+  have htop : k + 1 ∈ Rs (k + 1) (app g k c) (jn j k I) ↔ j = false := by
+    simp only [Rs, Set.mem_ofPred_eq, fst_jn_succ hI]
+    have := fst_le I k
+    constructor
+    · rintro ⟨-, h, -⟩
+      by_contra hj; simp only [Bool.not_eq_false] at hj; simp [hj] at h; omega
+    · intro hj
+      refine ⟨le_rfl, by simp [hj], fun u' hu' => ?_⟩
+      rw [hc' u' (by omega)]
+      have := Sn_lt hc' (show k + 1 < k + 2 by omega)
+      omega
+  have hk1 : k ∈ Rs k c I ↔ fst I k = k := by
+    simp only [Rs, Set.mem_ofPred_eq]
+    refine ⟨fun h => h.2.1, fun h => ⟨le_rfl, h, fun u' hu' => ?_⟩⟩
+    rw [hc u' (by omega)]
+    have := Sn_lt hc (show k < k + 1 by omega)
+    omega
+  have hk2 : k ∈ Rs (k + 1) (app g k c) (jn j k I) ↔ fst I k = k ∧ g ≠ .R := by
+    simp only [Rs, Set.mem_ofPred_eq, fst_jn (j := j) (I := I) le_rfl]
+    have bk := Sn_lt hc (show k < k + 1 by omega)
+    constructor
+    · rintro ⟨-, h, h'⟩
+      refine ⟨h, ?_⟩
+      rintro rfl
+      have := h' (k + 1) (by omega)
+      rw [app_val hc _ (by omega), app_val hc _ (by omega)] at this
+      simp at this; omega
+    · rintro ⟨h, h'⟩
+      refine ⟨by omega, h, fun u' hu' => ?_⟩
+      rcases Nat.lt_or_ge (k + 1) u' with h1 | h1
+      · rw [hc' u' (by omega)]
+        have := Sn_lt hc' (show k < k + 2 by omega)
+        omega
+      · have : u' = k + 1 := by omega
+        subst this
+        rw [app_val hc _ (by omega), app_val hc _ (by omega)]
+        cases g
+        · simp; omega
+        · have := hg rfl
+          simp [this]; omega
+        · exact absurd rfl h'
+  have hB : (Rs k c I \ {k}).Finite := (Rs_finite k c I).subset Set.sdiff_subset
+  have hcard1 : (Rs k c I).ncard = (Rs k c I \ {k}).ncard + if fst I k = k then 1 else 0 := by
+    split_ifs with h
+    · exact (Set.ncard_sdiff_singleton_add_one (hk1.2 h) (Rs_finite k c I)).symm
+    · rw [Set.sdiff_singleton_eq_self (fun h' => h (hk1.1 h'))]; rfl
+  have hset : Rs (k + 1) (app g k c) (jn j k I) =
+      ((Rs k c I \ {k}) ∪ (if fst I k = k ∧ g ≠ .R then {k} else ∅)) ∪
+        (if j = false then {k + 1} else ∅) := by
+    ext u
+    have hu1 : u ∈ (if fst I k = k ∧ g ≠ .R then ({k} : Set ℕ) else ∅) ↔
+        u = k ∧ (fst I k = k ∧ g ≠ .R) := by split_ifs with h <;> simp [h]
+    have hu2 : u ∈ (if j = false then ({k + 1} : Set ℕ) else ∅) ↔ u = k + 1 ∧ j = false := by
+      split_ifs with h <;> simp [h]
+    rw [Set.mem_union, Set.mem_union, hu1, hu2, Set.mem_sdiff, Set.mem_singleton_iff]
+    rcases lt_trichotomy u k with h | h | h
+    · rw [hlow u h]
+      constructor
+      · intro h'; exact Or.inl (Or.inl ⟨h', by omega⟩)
+      · rintro ((h' | h') | h')
+        · exact h'.1
+        · omega
+        · omega
+    · subst h; rw [hk2]
+      constructor
+      · intro h'; exact Or.inl (Or.inr ⟨rfl, h'⟩)
+      · rintro ((h' | h') | h')
+        · exact absurd rfl h'.2
+        · exact h'.2
+        · omega
+    · constructor
+      · intro h'
+        have := h'.1
+        have h2 : u = k + 1 := by omega
+        subst h2; exact Or.inr ⟨rfl, htop.1 h'⟩
+      · rintro ((h' | h') | h')
+        · have := h'.1.1; omega
+        · omega
+        · rw [h'.1]; exact htop.2 h'.2
+  have f1 : (if fst I k = k ∧ g ≠ .R then ({k} : Set ℕ) else ∅).Finite := by split_ifs <;> simp
+  have f2 : (if j = false then ({k + 1} : Set ℕ) else ∅).Finite := by split_ifs <;> simp
+  rw [hset, Set.ncard_union_eq _ (hB.union f1) f2, Set.ncard_union_eq _ hB f1, hcard1]
+  · by_cases h1 : fst I k = k <;> by_cases h2 : g = .R <;> cases j <;> simp [h1, h2]
+  · split_ifs <;> simp
+  · rw [Set.disjoint_left]
+    intro u hu hu'
+    have h1 : u = k + 1 := by split_ifs at hu' <;> simp_all
+    have h2 : u ≤ k := by
+      rcases hu with h | h
+      · exact h.1.1
+      · split_ifs at h <;> simp_all
+    omega
+
+lemma sound {k} : ∀ x ∈ confs k, GI k x.c x.I ∧ St x.l k x.c x.I ∧
+    x.r = (Rs k x.c x.I).ncard := by
+  induction k with
+  | zero =>
+    intro x hx
+    simp only [confs, List.mem_singleton] at hx
+    subst hx
+    refine ⟨⟨⟨[], by simp, by simp, by simp⟩, by simp, by simp, by simp⟩, by simp [St, Corr, fst], ?_⟩
+    have : Rs 0 1 ∅ = {0} := by
+      ext u; simp only [Rs, Set.mem_ofPred_eq, Set.mem_singleton_iff]
+      constructor
+      · intro h; omega
+      · rintro rfl; simp [fst]
+    simp [this]
+  | succ k ih =>
+    intro x hx
+    simp only [confs, List.mem_flatMap, step, List.mem_map] at hx
+    obtain ⟨y, hy, t, ht, rfl⟩ := hx
+    obtain ⟨h1, h2, h3⟩ := ih y hy
+    have hc := bool_mem h1.bool
+    refine ⟨gi_next h1 h2 t ht, st_next hc h1.sub h2 t ht, ?_⟩
+    have hd : (t.2.2.1 = .L → y.c k ≠ k) ∧
+        t.2.2.2 = (if t.2.1 then 0 else 1) - (if t.2.2.1 = .R ∧ fst y.I k = k then 1 else 0) := by
+      unfold St at h2
+      revert t
+      cases hl : y.l <;> rw [hl] at h2 <;>
+        simp only [next, List.forall_mem_cons, Corr] at h2 ⊢ <;> and_intros <;>
+      first
+      | (intro x hx; simp at hx; done)
+      | (simp; done)
+      | (simp; omega)
+    simp only
+    rw [Rs_next hc h1.sub _ _ hd.1, h3, hd.2]; ring
+lemma next_L {l k c I} (hs : St l k c I) : ∀ t ∈ next l, t.2.2.1 = .L → c k ≠ k := by
+  unfold St at hs
+  cases l <;> simp only [next, List.forall_mem_cons, Corr] at hs ⊢ <;> and_intros <;>
+  first
+  | (intro x hx; simp at hx; done)
+  | (simp; done)
+  | (simp; omega)
+
+lemma complete {k} : ∀ c I, GI k c I → ∃ x ∈ confs k, x.c = c ∧ x.I = I := by
+  induction k with
+  | zero =>
+    intro c I h
+    refine ⟨_, List.mem_singleton.2 rfl, ?_, ?_⟩
+    · obtain ⟨l, -, h2, rfl⟩ := h.bool
+      cases l with
+      | nil => rfl
+      | cons a l => have := h2 a (by simp); omega
+    · ext i; simp only [Finset.notMem_empty, false_iff]
+      intro hi; have := h.sub i hi; omega
+  | succ k ih =>
+    intro c' I h
+    obtain ⟨c, g, hb, hg, hL⟩ : ∃ c g, IsBoolean (k + 1) c ∧ c' = app g k c ∧
+        (g = .L → c k ≠ k) := by
+      obtain ⟨c, g, hb, hg⟩ := bool_cases h.bool
+      by_cases hh : g = .L ∧ c k = k
+      · refine ⟨c, .R, hb, ?_, by simp⟩
+        rw [hg, hh.1]
+        have hc := bool_mem hb
+        ext i
+        simp only [app, Perm.mul_apply, simple_apply]
+        have h1 := hc (k + 1) le_rfl
+        have h2 := hh.2
+        have i1 : c i = k ↔ i = k := ⟨fun h => c.injective (h.trans h2.symm), fun h => h ▸ h2⟩
+        have i2 : c i = k + 1 ↔ i = k + 1 :=
+          ⟨fun h => c.injective (h.trans h1.symm), fun h => h ▸ h1⟩
+        simp only [i1, i2]
+        split_ifs <;> first | rfl | omega | (subst_vars; omega)
+      · exact ⟨c, g, hb, hg, fun h1 h2 => hh ⟨h1, h2⟩⟩
+    subst hg
+    have hc := bool_mem hb
+    obtain ⟨j, I0, hsub, rfl⟩ : ∃ j I0, (∀ i ∈ I0, i < k) ∧ I = jn j k I0 := by
+      refine ⟨decide (k ∈ I), I.erase k, fun i hi => ?_, ?_⟩
+      · have h1 := Finset.mem_erase.1 hi
+        have := h.sub i h1.2; omega
+      · unfold jn
+        by_cases hk : k ∈ I <;> simp [hk]
+    have hlow : ∀ i < k, i ∈ jn j k I0 ↔ i ∈ I0 := fun i hi => jn_iff hi
+    have hGI : GI k c I0 := by
+      refine ⟨hb, hsub, ?_, ?_⟩
+      · intro i hi hik
+        have h1 := h.edge i ((hlow i (by omega)).2 hi) (by omega)
+        have b1 := Sn_lt hc (show i < k + 1 by omega)
+        have b2 := Sn_lt hc (show i + 1 < k + 1 by omega)
+        rw [app_val hc g (by omega), app_val hc g (by omega)] at h1
+        have : c i ≠ c (i + 1) := fun h => by have := c.injective h; omega
+        cases g <;> simp only at h1 <;> split_ifs at h1 <;> omega
+      · intro e he heI
+        have h1 := h.con e (by omega) (fun h => heI ((hlow e he).1 h))
+        rw [prv_jn he.le] at h1
+        have p1 := prv_le I0 e
+        have p2 := fst_le I0 e
+        have b1 := Sn_lt hc (show e < k + 1 by omega)
+        have b2 := Sn_lt hc (show prv I0 e < k + 1 by omega)
+        rw [app_val hc g (by omega), app_val hc g (by omega)] at h1
+        cases g <;> simp only at h1 <;> split_ifs at h1 <;> omega
+    obtain ⟨x, hx, rfl, rfl⟩ := ih _ _ hGI
+    have hs := (sound x hx).2.1
+    obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10⟩ := facts (I := x.I) hc
+    have k1 : g ≠ .R → fst x.I k < k → x.c (k - 1) < x.c k := by
+      intro hR hf
+      obtain ⟨i, rfl⟩ : ∃ i, k = i + 1 := ⟨k - 1, by omega⟩
+      have hi : i ∈ x.I := by
+        by_contra hi; rw [fst_succ hi] at hf; omega
+      have h1 := h.edge i ((hlow i (by omega)).2 hi) (by omega)
+      rw [app_val hc g (by omega), app_val hc g (by omega)] at h1
+      simp only [Nat.add_sub_cancel] at *
+      cases g
+      · simp only at h1; split_ifs at h1 <;> omega
+      · simp only at h1; split_ifs at h1 <;> omega
+      · exact absurd rfl hR
+    have k2 : g ≠ .R → j = false → x.c (prv x.I k) ≤ x.c k := by
+      intro hR hjf
+      have h1 := h.con k (by omega) (by rw [mem_jn hsub, hjf]; simp)
+      rw [prv_jn le_rfl, app_val hc g (by omega), app_val hc g (by omega)] at h1
+      cases g
+      · simp only at h1; split_ifs at h1 <;> omega
+      · simp only at h1; split_ifs at h1 <;> omega
+      · exact absurd rfl hR
+    have : ∃ l' d, (l', j, g, d) ∈ next x.l := by
+      unfold St at hs
+      cases hl : x.l <;> rw [hl] at hs <;> simp only [Corr] at hs <;> cases g <;> cases j <;>
+        simp only [ne_eq, reduceCtorEq, not_false_eq_true, forall_const, not_true_eq_false,
+          false_imp_iff, Bool.true_eq_false] at k1 k2 hL <;>
+        first
+        | (exfalso; omega)
+        | (simp [next]; done)
+    obtain ⟨l', d, ht⟩ := this
+    refine ⟨⟨l', app g k x.c, jn j k x.I, x.r + d⟩, ?_, rfl, rfl⟩
+    simp only [confs, List.mem_flatMap, step, List.mem_map]
+    exact ⟨x, hx, _, ht, rfl⟩
+
+lemma step_inj {k : ℕ} {c1 c2 : Perm ℕ} {I1 I2 : Finset ℕ} {j1 j2 : Bool} {g1 g2 : G}
+    (h1 : c1 ∈ Sn (k + 1)) (h2 : c2 ∈ Sn (k + 1)) (n1 : g1 = .L → c1 k ≠ k)
+    (n2 : g2 = .L → c2 k ≠ k) (s1 : ∀ i ∈ I1, i < k) (s2 : ∀ i ∈ I2, i < k)
+    (hc : app g1 k c1 = app g2 k c2) (hI : jn j1 k I1 = jn j2 k I2) :
+    g1 = g2 ∧ c1 = c2 ∧ j1 = j2 ∧ I1 = I2 := by
+  have hj : j1 = j2 := by
+    have a := mem_jn (j := j1) s1
+    have b := mem_jn (j := j2) s2
+    rw [hI, b] at a
+    exact (Bool.eq_iff_iff.2 a).symm
+  have hII : I1 = I2 := by
+    ext i
+    rcases Nat.lt_or_ge i k with h | h
+    · rw [← jn_iff (j := j1) (I := I1) h, hI, jn_iff h]
+    · constructor
+      · intro hi; have := s1 i hi; omega
+      · intro hi; have := s2 i hi; omega
+  have e1 := DFunLike.congr_fun hc k
+  have e2 := DFunLike.congr_fun hc (k + 1)
+  rw [app_val h1 _ (by omega), app_val h2 _ (by omega)] at e1 e2
+  have b1 := Sn_lt h1 (show k < k + 1 by omega)
+  have b2 := Sn_lt h2 (show k < k + 1 by omega)
+  have hg : g1 = g2 := by
+    cases g1 <;> cases g2 <;> simp at e1 e2 n1 n2 ⊢ <;>
+      first | omega | (split_ifs at e1 <;> omega)
+  subst hg
+  refine ⟨rfl, ?_, hj, hII⟩
+  cases g1
+  · exact hc
+  · exact mul_left_cancel hc
+  · exact mul_right_cancel hc
+
+lemma confs_nodup (k) : (confs k).Pairwise fun x y => ¬ (x.c = y.c ∧ x.I = y.I) := by
+  induction k with
+  | zero => simp [confs]
+  | succ k ih =>
+    rw [confs, List.pairwise_flatMap]
+    constructor
+    · intro x hx
+      obtain ⟨h1, h2, -⟩ := sound x hx
+      rw [step, List.pairwise_map]
+      have hp : (next x.l).Pairwise fun a b => ¬ (a.2.1 = b.2.1 ∧ a.2.2.1 = b.2.2.1) := by
+        cases x.l <;> simp [next]
+      refine List.Pairwise.imp_of_mem ?_ hp
+      rintro a b ha hb hab ⟨h3, h4⟩
+      have := step_inj (bool_mem h1.bool) (bool_mem h1.bool) (next_L h2 a ha) (next_L h2 b hb)
+        h1.sub h1.sub h3 h4
+      exact hab ⟨this.2.2.1, this.1⟩
+    · refine List.Pairwise.imp_of_mem ?_ ih
+      rintro x y hx hy hxy a ha b hb ⟨h3, h4⟩
+      obtain ⟨h1, h2, -⟩ := sound x hx
+      obtain ⟨h1', h2', -⟩ := sound y hy
+      simp only [step, List.mem_map] at ha hb
+      obtain ⟨t, ht, rfl⟩ := ha
+      obtain ⟨t', ht', rfl⟩ := hb
+      have := step_inj (bool_mem h1.bool) (bool_mem h1'.bool) (next_L h2 t ht) (next_L h2' t' ht')
+        h1.sub h1'.sub h3 h4
+      exact hxy ⟨this.2.1, this.2.2.2⟩
+
+/-! ### Counting -/
+
+/-- Number of configurations with state `t`. -/
+def cn (L : List Conf) (t : Lab) : ℤ := (L.map fun x => if x.l = t then 1 else 0).sum
+
+/-- Total number of records of the configurations with state `t`. -/
+def rn (L : List Conf) (t : Lab) : ℤ := (L.map fun x => if x.l = t then x.r else 0).sum
+
+lemma cn_cons (x L t) : cn (x :: L) t = (if x.l = t then 1 else 0) + cn L t := by simp [cn]
+lemma rn_cons (x L t) : rn (x :: L) t = (if x.l = t then x.r else 0) + rn L t := by simp [rn]
+lemma cn_append (L M t) : cn (L ++ M) t = cn L t + cn M t := by simp [cn]
+lemma rn_append (L M t) : rn (L ++ M) t = rn L t + rn M t := by simp [rn]
+
+lemma cn_nonneg (L t) : 0 ≤ cn L t := by
+  induction L with
+  | nil => simp [cn]
+  | cons x L ih => rw [cn_cons]; split_ifs <;> omega
+
+lemma cn_step (k : ℕ) (L : List Conf) : let M := L.flatMap (step k)
+    cn M .s0 = cn L .s0 + cn L .s1 + cn L .d0 + cn L .e0 ∧
+    cn M .s1 = cn L .s0 + cn L .s1 + cn L .d2 + cn L .d1 + cn L .d0 + cn L .e2 + cn L .e0 ∧
+    cn M .vm = cn L .s0 + cn L .vm + cn L .d2 + cn L .d1 + cn L .d0 ∧
+    cn M .vp = cn L .s1 + cn L .vp + cn L .e2 + cn L .e0 ∧
+    cn M .d2 = cn L .s0 + cn L .d2 + cn L .d1 + cn L .d0 ∧
+    cn M .d1 = cn L .vm ∧
+    cn M .d0 = cn L .s1 + cn L .vp + cn L .d0 + cn L .e2 + 2 * cn L .e0 ∧
+    cn M .e2 = cn L .d2 + cn L .e2 ∧
+    cn M .e0 = cn L .d1 + cn L .d0 + cn L .e0 := by
+  induction L with
+  | nil => simp [cn]
+  | cons x L ih =>
+    obtain ⟨l, c, I, r⟩ := x
+    simp only [List.flatMap_cons, cn_append, cn_cons] at ih ⊢
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := ih
+    rw [h1, h2, h3, h4, h5, h6, h7, h8, h9]
+    cases l <;> simp [step, next, cn] <;> and_intros <;> ring
+
+lemma rn_step (k : ℕ) (L : List Conf) : let M := L.flatMap (step k)
+    rn M .s0 = rn L .s0 + rn L .s1 + rn L .d0 + rn L .e0
+      + (cn L .s0 + cn L .s1 + cn L .d0 + cn L .e0) ∧
+    rn M .s1 = rn L .s0 + rn L .s1 + rn L .d2 + rn L .d1 + rn L .d0 + rn L .e2 + rn L .e0 ∧
+    rn M .vm = rn L .s0 + rn L .vm + rn L .d2 + rn L .d1 + rn L .d0
+      - (cn L .s0 + cn L .d2 + cn L .d1 + cn L .d0) ∧
+    rn M .vp = rn L .s1 + rn L .vp + rn L .e2 + rn L .e0 ∧
+    rn M .d2 = rn L .s0 + rn L .d2 + rn L .d1 + rn L .d0 ∧
+    rn M .d1 = rn L .vm + cn L .vm ∧
+    rn M .d0 = rn L .s1 + rn L .vp + rn L .d0 + rn L .e2 + 2 * rn L .e0
+      + (cn L .s1 + cn L .vp + cn L .d0 + cn L .e2 + 2 * cn L .e0) ∧
+    rn M .e2 = rn L .d2 + rn L .e2 ∧
+    rn M .e0 = rn L .d1 + rn L .d0 + rn L .e0 := by
+  induction L with
+  | nil => simp [rn, cn]
+  | cons x L ih =>
+    obtain ⟨l, c, I, r⟩ := x
+    simp only [List.flatMap_cons, rn_append, rn_cons, cn_cons] at ih ⊢
+    obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := ih
+    rw [h1, h2, h3, h4, h5, h6, h7, h8, h9]
+    cases l <;> simp [step, next, rn] <;> and_intros <;> ring
+
+/-- The number of configurations in state `t` after `k` steps. -/
+def N (k : ℕ) (t : Lab) : ℤ := cn (confs k) t
+/-- The total number of records in state `t` after `k` steps. -/
+def R (k : ℕ) (t : Lab) : ℤ := rn (confs k) t
+
+/-- The potential inequality in state `t`. -/
+def Pot (k : ℕ) (κ : ℤ) (t : Lab) : Prop := 20000 * R k t ≤ (7499 * k + 400000 + κ) * N k t
+
+lemma N1 (k : ℕ) :
+    N (k + 1) .s0 = 1 * N k .s0 + 1 * N k .s1 + 1 * N k .d0 + 1 * N k .e0 ∧
+    N (k + 1) .s1 = 1 * N k .s0 + 1 * N k .s1 + 1 * N k .d2 + 1 * N k .d1 + 1 * N k .d0 + 1 * N k .e2 + 1 * N k .e0 ∧
+    N (k + 1) .vm = 1 * N k .s0 + 1 * N k .vm + 1 * N k .d2 + 1 * N k .d1 + 1 * N k .d0 ∧
+    N (k + 1) .vp = 1 * N k .s1 + 1 * N k .vp + 1 * N k .e2 + 1 * N k .e0 ∧
+    N (k + 1) .d2 = 1 * N k .s0 + 1 * N k .d2 + 1 * N k .d1 + 1 * N k .d0 ∧
+    N (k + 1) .d1 = 1 * N k .vm ∧
+    N (k + 1) .d0 = 1 * N k .s1 + 1 * N k .vp + 1 * N k .d0 + 1 * N k .e2 + 2 * N k .e0 ∧
+    N (k + 1) .e2 = 1 * N k .d2 + 1 * N k .e2 ∧
+    N (k + 1) .e0 = 1 * N k .d1 + 1 * N k .d0 + 1 * N k .e0 := by
+  have h := cn_step k (confs k)
+  simp only [N, confs]
+  simp only at h
+  omega
+
+lemma N2 (k : ℕ) :
+    N (k + 2) .s0 = 2 * N k .s0 + 3 * N k .s1 + 1 * N k .vp + 1 * N k .d2 + 2 * N k .d1 + 4 * N k .d0 + 2 * N k .e2 + 5 * N k .e0 ∧
+    N (k + 2) .s1 = 3 * N k .s0 + 3 * N k .s1 + 1 * N k .vm + 1 * N k .vp + 3 * N k .d2 + 3 * N k .d1 + 5 * N k .d0 + 3 * N k .e2 + 5 * N k .e0 ∧
+    N (k + 2) .vm = 3 * N k .s0 + 2 * N k .s1 + 2 * N k .vm + 1 * N k .vp + 2 * N k .d2 + 2 * N k .d1 + 4 * N k .d0 + 1 * N k .e2 + 3 * N k .e0 ∧
+    N (k + 2) .vp = 1 * N k .s0 + 2 * N k .s1 + 1 * N k .vp + 2 * N k .d2 + 2 * N k .d1 + 2 * N k .d0 + 3 * N k .e2 + 3 * N k .e0 ∧
+    N (k + 2) .d2 = 2 * N k .s0 + 2 * N k .s1 + 1 * N k .vm + 1 * N k .vp + 1 * N k .d2 + 1 * N k .d1 + 3 * N k .d0 + 1 * N k .e2 + 3 * N k .e0 ∧
+    N (k + 2) .d1 = 1 * N k .s0 + 1 * N k .vm + 1 * N k .d2 + 1 * N k .d1 + 1 * N k .d0 ∧
+    N (k + 2) .d0 = 1 * N k .s0 + 3 * N k .s1 + 2 * N k .vp + 2 * N k .d2 + 3 * N k .d1 + 4 * N k .d0 + 4 * N k .e2 + 6 * N k .e0 ∧
+    N (k + 2) .e2 = 1 * N k .s0 + 2 * N k .d2 + 1 * N k .d1 + 1 * N k .d0 + 1 * N k .e2 ∧
+    N (k + 2) .e0 = 1 * N k .s1 + 1 * N k .vm + 1 * N k .vp + 1 * N k .d1 + 2 * N k .d0 + 1 * N k .e2 + 3 * N k .e0 := by
+  have h := N1 k
+  have h' := N1 (k + 1)
+  simp only [show k + 1 + 1 = k + 2 by omega] at h'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9] at h'
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h'
+  rw [b1, b2, b3, b4, b5, b6, b7, b8, b9]
+  and_intros <;> ring
+
+lemma N4 (k : ℕ) :
+    N (k + 4) .s0 = 24 * N k .s0 + 36 * N k .s1 + 11 * N k .vm + 20 * N k .vp + 28 * N k .d2 + 37 * N k .d1 + 58 * N k .d0 + 40 * N k .e2 + 70 * N k .e0 ∧
+    N (k + 4) .s1 = 36 * N k .s0 + 48 * N k .s1 + 16 * N k .vm + 26 * N k .vp + 38 * N k .d2 + 48 * N k .d1 + 78 * N k .d0 + 50 * N k .e2 + 90 * N k .e0 ∧
+    N (k + 4) .vm = 30 * N k .s0 + 40 * N k .s1 + 13 * N k .vm + 21 * N k .vp + 29 * N k .d2 + 38 * N k .d1 + 63 * N k .d0 + 39 * N k .e2 + 73 * N k .e0 ∧
+    N (k + 4) .vp = 20 * N k .s0 + 24 * N k .s1 + 9 * N k .vm + 13 * N k .vp + 23 * N k .d2 + 26 * N k .d1 + 41 * N k .d0 + 27 * N k .e2 + 45 * N k .e0 ∧
+    N (k + 4) .d2 = 21 * N k .s0 + 30 * N k .s1 + 9 * N k .vm + 16 * N k .vp + 22 * N k .d2 + 29 * N k .d1 + 47 * N k .d0 + 31 * N k .e2 + 56 * N k .e0 ∧
+    N (k + 4) .d1 = 9 * N k .s0 + 10 * N k .s1 + 4 * N k .vm + 5 * N k .vp + 7 * N k .d2 + 9 * N k .d1 + 16 * N k .d0 + 8 * N k .e2 + 17 * N k .e0 ∧
+    N (k + 4) .d0 = 28 * N k .s0 + 38 * N k .s1 + 14 * N k .vm + 22 * N k .vp + 35 * N k .d2 + 42 * N k .d1 + 64 * N k .d0 + 45 * N k .e2 + 74 * N k .e0 ∧
+    N (k + 4) .e2 = 9 * N k .s0 + 10 * N k .s1 + 3 * N k .vm + 5 * N k .vp + 8 * N k .d2 + 9 * N k .d1 + 16 * N k .d0 + 9 * N k .e2 + 17 * N k .e0 ∧
+    N (k + 4) .e0 = 11 * N k .s0 + 16 * N k .s1 + 7 * N k .vm + 10 * N k .vp + 14 * N k .d2 + 18 * N k .d1 + 27 * N k .d0 + 19 * N k .e2 + 32 * N k .e0 := by
+  have h := N2 k
+  have h' := N2 (k + 2)
+  simp only [show k + 2 + 2 = k + 4 by omega] at h'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9] at h'
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h'
+  rw [b1, b2, b3, b4, b5, b6, b7, b8, b9]
+  and_intros <;> ring
+
+lemma N8 (k : ℕ) :
+    N (k + 8) .s0 = 6277 * N k .s0 + 8446 * N k .s1 + 2985 * N k .vm + 4716 * N k .vp + 7024 * N k .d2 + 8755 * N k .d1 + 13863 * N k .d0 + 9193 * N k .e2 + 16032 * N k .e0 ∧
+    N (k + 8) .s1 = 8446 * N k .s0 + 11388 * N k .s1 + 4012 * N k .vm + 6356 * N k .vp + 9456 * N k .d2 + 11800 * N k .d1 + 18682 * N k .d0 + 12398 * N k .e2 + 21624 * N k .e0 ∧
+    N (k + 8) .vm = 6839 * N k .s0 + 9226 * N k .s1 + 3251 * N k .vm + 5151 * N k .vp + 7663 * N k .d2 + 9564 * N k .d1 + 15138 * N k .d0 + 10050 * N k .e2 + 17525 * N k .e0 ∧
+    N (k + 8) .vp = 4477 * N k .s0 + 6042 * N k .s1 + 2119 * N k .vm + 3367 * N k .vp + 5001 * N k .d2 + 6248 * N k .d1 + 9900 * N k .d0 + 6566 * N k .e2 + 11465 * N k .e0 ∧
+    N (k + 8) .d2 = 5108 * N k .s0 + 6882 * N k .s1 + 2429 * N k .vm + 3843 * N k .vp + 5721 * N k .d2 + 7135 * N k .d1 + 11295 * N k .d0 + 7495 * N k .e2 + 13069 * N k .e0 ∧
+    N (k + 8) .d1 = 1731 * N k .s0 + 2344 * N k .s1 + 822 * N k .vm + 1308 * N k .vp + 1942 * N k .d2 + 2429 * N k .d1 + 3843 * N k .d0 + 2555 * N k .e2 + 4456 * N k .e0 ∧
+    N (k + 8) .d0 = 7024 * N k .s0 + 9456 * N k .s1 + 3328 * N k .vm + 5271 * N k .vp + 7840 * N k .d2 + 9782 * N k .d1 + 15503 * N k .d0 + 10272 * N k .e2 + 17935 * N k .e0 ∧
+    N (k + 8) .e2 = 1731 * N k .s0 + 2344 * N k .s1 + 821 * N k .vm + 1308 * N k .vp + 1943 * N k .d2 + 2429 * N k .d1 + 3843 * N k .d0 + 2556 * N k .e2 + 4456 * N k .e0 ∧
+    N (k + 8) .e0 = 2985 * N k .s0 + 4012 * N k .s1 + 1415 * N k .vm + 2236 * N k .vp + 3328 * N k .d2 + 4150 * N k .d1 + 6579 * N k .d0 + 4355 * N k .e2 + 7606 * N k .e0 := by
+  have h := N4 k
+  have h' := N4 (k + 4)
+  simp only [show k + 4 + 4 = k + 8 by omega] at h'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9] at h'
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h'
+  rw [b1, b2, b3, b4, b5, b6, b7, b8, b9]
+  and_intros <;> ring
+
+lemma N10 (k : ℕ) :
+    N (k + 10) .s0 = 97422 * N k .s0 + 131240 * N k .s1 + 46227 * N k .vm + 73206 * N k .vp + 108908 * N k .d2 + 135887 * N k .d1 + 215246 * N k .d0 + 142726 * N k .e2 + 249064 * N k .e0 ∧
+    N (k + 10) .s1 = 131240 * N k .s0 + 176820 * N k .s1 + 62292 * N k .vm + 98646 * N k .vp + 146762 * N k .d2 + 183116 * N k .d1 + 290026 * N k .d0 + 192342 * N k .e2 + 335606 * N k .e0 ∧
+    N (k + 10) .vm = 106338 * N k .s0 + 143264 * N k .s1 + 50480 * N k .vm + 79931 * N k .vp + 118924 * N k .d2 + 148376 * N k .d1 + 234997 * N k .d0 + 155850 * N k .e2 + 271923 * N k .e0 ∧
+    N (k + 10) .vp = 69520 * N k .s0 + 93696 * N k .s1 + 32994 * N k .vm + 52271 * N k .vp + 77756 * N k .d2 + 97032 * N k .d1 + 153675 * N k .d0 + 101932 * N k .e2 + 177851 * N k .e0 ∧
+    N (k + 10) .d2 = 79359 * N k .s0 + 106910 * N k .s1 + 37665 * N k .vm + 59642 * N k .vp + 88734 * N k .d2 + 110711 * N k .d1 + 175355 * N k .d0 + 116285 * N k .e2 + 202906 * N k .e0 ∧
+    N (k + 10) .d1 = 26979 * N k .s0 + 36354 * N k .s1 + 12815 * N k .vm + 20289 * N k .vp + 30190 * N k .d2 + 37665 * N k .d1 + 59642 * N k .d0 + 39565 * N k .e2 + 69017 * N k .e0 ∧
+    N (k + 10) .d0 = 108908 * N k .s0 + 146762 * N k .s1 + 51669 * N k .vm + 81860 * N k .vp + 121762 * N k .d2 + 151952 * N k .d1 + 240686 * N k .d0 + 159616 * N k .e2 + 278540 * N k .e0 ∧
+    N (k + 10) .e2 = 26979 * N k .s0 + 36354 * N k .s1 + 12814 * N k .vm + 20289 * N k .vp + 30191 * N k .d2 + 37665 * N k .d1 + 59642 * N k .d0 + 39566 * N k .e2 + 69017 * N k .e0 ∧
+    N (k + 10) .e0 = 46227 * N k .s0 + 62292 * N k .s1 + 21926 * N k .vm + 34740 * N k .vp + 51669 * N k .d2 + 64484 * N k .d1 + 102149 * N k .d0 + 67734 * N k .e2 + 118214 * N k .e0 := by
+  have h := N8 k
+  have h' := N2 (k + 8)
+  simp only [show k + 8 + 2 = k + 10 by omega] at h'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9] at h'
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h'
+  rw [b1, b2, b3, b4, b5, b6, b7, b8, b9]
+  and_intros <;> ring
+
+lemma N11 (k : ℕ) :
+    N (k + 11) .s0 = 383797 * N k .s0 + 517114 * N k .s1 + 182114 * N k .vm + 288452 * N k .vp + 429101 * N k .d2 + 535439 * N k .d1 + 848107 * N k .d0 + 562418 * N k .e2 + 981424 * N k .e0 ∧
+    N (k + 11) .s1 = 517114 * N k .s0 + 696732 * N k .s1 + 245408 * N k .vm + 388672 * N k .vp + 578216 * N k .d2 + 721480 * N k .d1 + 1142746 * N k .d0 + 757834 * N k .e2 + 1322364 * N k .e0 ∧
+    N (k + 11) .vm = 419006 * N k .s0 + 564530 * N k .s1 + 198856 * N k .vm + 314928 * N k .vp + 468518 * N k .d2 + 584591 * N k .d1 + 925926 * N k .d0 + 614042 * N k .e2 + 1071450 * N k .e0 ∧
+    N (k + 11) .vp = 273966 * N k .s0 + 369162 * N k .s1 + 130026 * N k .vm + 205946 * N k .vp + 306378 * N k .d2 + 382297 * N k .d1 + 605492 * N k .d0 + 401574 * N k .e2 + 700688 * N k .e0 ∧
+    N (k + 11) .d2 = 312668 * N k .s0 + 421266 * N k .s1 + 148376 * N k .vm + 234997 * N k .vp + 349594 * N k .d2 + 436215 * N k .d1 + 690929 * N k .d0 + 458192 * N k .e2 + 799527 * N k .e0 ∧
+    N (k + 11) .d1 = 106338 * N k .s0 + 143264 * N k .s1 + 50480 * N k .vm + 79931 * N k .vp + 118924 * N k .d2 + 148376 * N k .d1 + 234997 * N k .d0 + 155850 * N k .e2 + 271923 * N k .e0 ∧
+    N (k + 11) .d0 = 429101 * N k .s0 + 578216 * N k .s1 + 203621 * N k .vm + 322546 * N k .vp + 479809 * N k .d2 + 598733 * N k .d1 + 948327 * N k .d0 + 628924 * N k .e2 + 1097442 * N k .e0 ∧
+    N (k + 11) .e2 = 106338 * N k .s0 + 143264 * N k .s1 + 50479 * N k .vm + 79931 * N k .vp + 118925 * N k .d2 + 148376 * N k .d1 + 234997 * N k .d0 + 155851 * N k .e2 + 271923 * N k .e0 ∧
+    N (k + 11) .e0 = 182114 * N k .s0 + 245408 * N k .s1 + 86410 * N k .vm + 136889 * N k .vp + 203621 * N k .d2 + 254101 * N k .d1 + 402477 * N k .d0 + 266915 * N k .e2 + 465771 * N k .e0 := by
+  have h := N10 k
+  have h' := N1 (k + 10)
+  simp only [show k + 10 + 1 = k + 11 by omega] at h'
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9] at h'
+  obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h'
+  rw [b1, b2, b3, b4, b5, b6, b7, b8, b9]
+  and_intros <;> ring
+
+/-- After eleven steps the vector of counts is so close to the dominant eigenvector that the
+potential grows. -/
+lemma flux (k : ℕ) :
+    0 ≤ (-12501) * N (k + 11) .s0 + (9688) * N (k + 11) .s1 + (-4458) * N (k + 11) .d0 + (9349) * N (k + 11) .e0 ∧
+    0 ≤ (-14690) * N (k + 11) .s0 + (7499) * N (k + 11) .s1 + (2233) * N (k + 11) .d2 + (12281) * N (k + 11) .d1 + (-6647) * N (k + 11) .d0 + (12281) * N (k + 11) .e2 + (7160) * N (k + 11) .e0 ∧
+    0 ≤ (-11974) * N (k + 11) .s0 + (7499) * N (k + 11) .vm + (4949) * N (k + 11) .d2 + (14997) * N (k + 11) .d1 + (-3931) * N (k + 11) .d0 ∧
+    0 ≤ (-3104) * N (k + 11) .s1 + (7499) * N (k + 11) .vp + (1678) * N (k + 11) .e2 + (-3443) * N (k + 11) .e0 ∧
+    0 ≤ (-9424) * N (k + 11) .s0 + (7499) * N (k + 11) .d2 + (17547) * N (k + 11) .d1 + (-1381) * N (k + 11) .d0 ∧
+    0 ≤ (1) * N (k + 11) .vm ∧
+    0 ≤ (1645) * N (k + 11) .s1 + (12248) * N (k + 11) .vp + (-12501) * N (k + 11) .d0 + (6427) * N (k + 11) .e2 + (2612) * N (k + 11) .e0 ∧
+    0 ≤ (-2549) * N (k + 11) .d2 + (7499) * N (k + 11) .e2 ∧
+    0 ≤ (12620) * N (k + 11) .d1 + (-6308) * N (k + 11) .d0 + (7499) * N (k + 11) .e0 := by
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := N11 k
+  rw [a1, a2, a3, a4, a5, a6, a7, a8, a9]
+  have p := fun t => cn_nonneg (confs k) t
+  change ∀ t, 0 ≤ N k t at p
+  have p1 := p .s0; have p2 := p .s1; have p3 := p .vm; have p4 := p .vp; have p5 := p .d2
+  have p6 := p .d1; have p7 := p .d0; have p8 := p .e2; have p9 := p .e0
+  and_intros <;> linarith
+
+lemma R1 (k : ℕ) :
+    R (k + 1) .s0 = R k .s0 + R k .s1 + R k .d0 + R k .e0
+      + (N k .s0 + N k .s1 + N k .d0 + N k .e0) ∧
+    R (k + 1) .s1 = R k .s0 + R k .s1 + R k .d2 + R k .d1 + R k .d0 + R k .e2 + R k .e0 ∧
+    R (k + 1) .vm = R k .s0 + R k .vm + R k .d2 + R k .d1 + R k .d0
+      - (N k .s0 + N k .d2 + N k .d1 + N k .d0) ∧
+    R (k + 1) .vp = R k .s1 + R k .vp + R k .e2 + R k .e0 ∧
+    R (k + 1) .d2 = R k .s0 + R k .d2 + R k .d1 + R k .d0 ∧
+    R (k + 1) .d1 = R k .vm + N k .vm ∧
+    R (k + 1) .d0 = R k .s1 + R k .vp + R k .d0 + R k .e2 + 2 * R k .e0
+      + (N k .s1 + N k .vp + N k .d0 + N k .e2 + 2 * N k .e0) ∧
+    R (k + 1) .e2 = R k .d2 + R k .e2 ∧
+    R (k + 1) .e0 = R k .d1 + R k .d0 + R k .e0 := rn_step k (confs k)
+
+lemma v0 : N 0 .s0 = 1 ∧
+    N 0 .s1 = 0 ∧
+    N 0 .vm = 0 ∧
+    N 0 .vp = 0 ∧
+    N 0 .d2 = 0 ∧
+    N 0 .d1 = 0 ∧
+    N 0 .d0 = 0 ∧
+    N 0 .e2 = 0 ∧
+    N 0 .e0 = 0 ∧
+    R 0 .s0 = 1 ∧
+    R 0 .s1 = 0 ∧
+    R 0 .vm = 0 ∧
+    R 0 .vp = 0 ∧
+    R 0 .d2 = 0 ∧
+    R 0 .d1 = 0 ∧
+    R 0 .d0 = 0 ∧
+    R 0 .e2 = 0 ∧
+    R 0 .e0 = 0 := by
+  simp [N, R, confs, cn, rn]
+
+attribute [irreducible] N R
+
+lemma v1 : N 1 .s0 = 1 ∧
+    N 1 .s1 = 1 ∧
+    N 1 .vm = 1 ∧
+    N 1 .vp = 0 ∧
+    N 1 .d2 = 1 ∧
+    N 1 .d1 = 0 ∧
+    N 1 .d0 = 0 ∧
+    N 1 .e2 = 0 ∧
+    N 1 .e0 = 0 ∧
+    R 1 .s0 = 2 ∧
+    R 1 .s1 = 1 ∧
+    R 1 .vm = 0 ∧
+    R 1 .vp = 0 ∧
+    R 1 .d2 = 1 ∧
+    R 1 .d1 = 0 ∧
+    R 1 .d0 = 0 ∧
+    R 1 .e2 = 0 ∧
+    R 1 .e0 = 0 := by
+  have h1 := N1 0
+  have h2 := R1 0
+  have h3 := v0
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v2 : N 2 .s0 = 2 ∧
+    N 2 .s1 = 3 ∧
+    N 2 .vm = 3 ∧
+    N 2 .vp = 1 ∧
+    N 2 .d2 = 2 ∧
+    N 2 .d1 = 1 ∧
+    N 2 .d0 = 1 ∧
+    N 2 .e2 = 1 ∧
+    N 2 .e0 = 0 ∧
+    R 2 .s0 = 5 ∧
+    R 2 .s1 = 4 ∧
+    R 2 .vm = 1 ∧
+    R 2 .vp = 1 ∧
+    R 2 .d2 = 3 ∧
+    R 2 .d1 = 1 ∧
+    R 2 .d0 = 2 ∧
+    R 2 .e2 = 1 ∧
+    R 2 .e0 = 0 := by
+  have h1 := N1 1
+  have h2 := R1 1
+  have h3 := v1
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v3 : N 3 .s0 = 6 ∧
+    N 3 .s1 = 10 ∧
+    N 3 .vm = 9 ∧
+    N 3 .vp = 5 ∧
+    N 3 .d2 = 6 ∧
+    N 3 .d1 = 3 ∧
+    N 3 .d0 = 6 ∧
+    N 3 .e2 = 3 ∧
+    N 3 .e0 = 2 ∧
+    R 3 .s0 = 17 ∧
+    R 3 .s1 = 16 ∧
+    R 3 .vm = 6 ∧
+    R 3 .vp = 6 ∧
+    R 3 .d2 = 11 ∧
+    R 3 .d1 = 4 ∧
+    R 3 .d0 = 14 ∧
+    R 3 .e2 = 4 ∧
+    R 3 .e0 = 3 := by
+  have h1 := N1 2
+  have h2 := R1 2
+  have h3 := v2
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v4 : N 4 .s0 = 24 ∧
+    N 4 .s1 = 36 ∧
+    N 4 .vm = 30 ∧
+    N 4 .vp = 20 ∧
+    N 4 .d2 = 21 ∧
+    N 4 .d1 = 9 ∧
+    N 4 .d0 = 28 ∧
+    N 4 .e2 = 9 ∧
+    N 4 .e0 = 11 ∧
+    R 4 .s0 = 74 ∧
+    R 4 .s1 = 69 ∧
+    R 4 .vm = 31 ∧
+    R 4 .vp = 29 ∧
+    R 4 .d2 = 46 ∧
+    R 4 .d1 = 15 ∧
+    R 4 .d0 = 74 ∧
+    R 4 .e2 = 15 ∧
+    R 4 .e0 = 21 := by
+  have h1 := N1 3
+  have h2 := R1 3
+  have h3 := v3
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v5 : N 5 .s0 = 99 ∧
+    N 5 .s1 = 138 ∧
+    N 5 .vm = 112 ∧
+    N 5 .vp = 76 ∧
+    N 5 .d2 = 82 ∧
+    N 5 .d1 = 30 ∧
+    N 5 .d0 = 115 ∧
+    N 5 .e2 = 30 ∧
+    N 5 .e0 = 48 ∧
+    R 5 .s0 = 337 ∧
+    R 5 .s1 = 314 ∧
+    R 5 .vm = 158 ∧
+    R 5 .vp = 134 ∧
+    R 5 .d2 = 209 ∧
+    R 5 .d1 = 61 ∧
+    R 5 .d0 = 344 ∧
+    R 5 .e2 = 61 ∧
+    R 5 .e0 = 110 := by
+  have h1 := N1 4
+  have h2 := R1 4
+  have h3 := v4
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v6 : N 6 .s0 = 400 ∧
+    N 6 .s1 = 542 ∧
+    N 6 .vm = 438 ∧
+    N 6 .vp = 292 ∧
+    N 6 .d2 = 326 ∧
+    N 6 .d1 = 112 ∧
+    N 6 .d0 = 455 ∧
+    N 6 .e2 = 112 ∧
+    N 6 .e0 = 193 ∧
+    R 6 .s0 = 1505 ∧
+    R 6 .s1 = 1436 ∧
+    R 6 .vm = 783 ∧
+    R 6 .vp = 619 ∧
+    R 6 .d2 = 951 ∧
+    R 6 .d1 = 270 ∧
+    R 6 .d0 = 1528 ∧
+    R 6 .e2 = 270 ∧
+    R 6 .e0 = 515 := by
+  have h1 := N1 5
+  have h2 := R1 5
+  have h3 := v5
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v7 : N 7 .s0 = 1590 ∧
+    N 7 .s1 = 2140 ∧
+    N 7 .vm = 1731 ∧
+    N 7 .vp = 1139 ∧
+    N 7 .d2 = 1293 ∧
+    N 7 .d1 = 438 ∧
+    N 7 .d0 = 1787 ∧
+    N 7 .e2 = 438 ∧
+    N 7 .e0 = 760 ∧
+    R 7 .s0 = 6574 ∧
+    R 7 .s1 = 6475 ∧
+    R 7 .vm = 3744 ∧
+    R 7 .vp = 2840 ∧
+    R 7 .d2 = 4254 ∧
+    R 7 .d1 = 1221 ∧
+    R 7 .d0 = 6670 ∧
+    R 7 .e2 = 1221 ∧
+    R 7 .e0 = 2313 := by
+  have h1 := N1 6
+  have h2 := R1 6
+  have h3 := v6
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v8 : N 8 .s0 = 6277 ∧
+    N 8 .s1 = 8446 ∧
+    N 8 .vm = 6839 ∧
+    N 8 .vp = 4477 ∧
+    N 8 .d2 = 5108 ∧
+    N 8 .d1 = 1731 ∧
+    N 8 .d0 = 7024 ∧
+    N 8 .e2 = 1731 ∧
+    N 8 .e0 = 2985 ∧
+    R 8 .s0 = 28309 ∧
+    R 8 .s1 = 28728 ∧
+    R 8 .vm = 17355 ∧
+    R 8 .vp = 12849 ∧
+    R 8 .d2 = 18719 ∧
+    R 8 .d1 = 5475 ∧
+    R 8 .d0 = 28856 ∧
+    R 8 .e2 = 5475 ∧
+    R 8 .e0 = 10204 := by
+  have h1 := N1 7
+  have h2 := R1 7
+  have h3 := v7
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v9 : N 9 .s0 = 24732 ∧
+    N 9 .s1 = 33302 ∧
+    N 9 .vm = 26979 ∧
+    N 9 .vp = 17639 ∧
+    N 9 .d2 = 20140 ∧
+    N 9 .d1 = 6839 ∧
+    N 9 .d0 = 27648 ∧
+    N 9 .e2 = 6839 ∧
+    N 9 .e0 = 11740 ∧
+    R 9 .s0 = 120829 ∧
+    R 9 .s1 = 125766 ∧
+    R 9 .vm = 78574 ∧
+    R 9 .vp = 57256 ∧
+    R 9 .d2 = 81359 ∧
+    R 9 .d1 = 24194 ∧
+    R 9 .d0 = 123964 ∧
+    R 9 .e2 = 24194 ∧
+    R 9 .e0 = 44535 := by
+  have h1 := N1 8
+  have h2 := R1 8
+  have h3 := v8
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v10 : N 10 .s0 = 97422 ∧
+    N 10 .s1 = 131240 ∧
+    N 10 .vm = 106338 ∧
+    N 10 .vp = 69520 ∧
+    N 10 .d2 = 79359 ∧
+    N 10 .d1 = 26979 ∧
+    N 10 .d0 = 108908 ∧
+    N 10 .e2 = 26979 ∧
+    N 10 .e0 = 46227 ∧
+    R 10 .s0 = 512516 ∧
+    R 10 .s1 = 544841 ∧
+    R 10 .vm = 349561 ∧
+    R 10 .vp = 251751 ∧
+    R 10 .d2 = 350346 ∧
+    R 10 .d1 = 105553 ∧
+    R 10 .d0 = 529158 ∧
+    R 10 .e2 = 105553 ∧
+    R 10 .e0 = 192693 := by
+  have h1 := N1 9
+  have h2 := R1 9
+  have h3 := v9
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma v11 : N 11 .s0 = 383797 ∧
+    N 11 .s1 = 517114 ∧
+    N 11 .vm = 419006 ∧
+    N 11 .vp = 273966 ∧
+    N 11 .d2 = 312668 ∧
+    N 11 .d1 = 106338 ∧
+    N 11 .d0 = 429101 ∧
+    N 11 .e2 = 106338 ∧
+    N 11 .e0 = 182114 ∧
+    R 11 .s0 = 2163005 ∧
+    R 11 .s1 = 2340660 ∧
+    R 11 .vm = 1534466 ∧
+    R 11 .vp = 1094838 ∧
+    R 11 .d2 = 1497573 ∧
+    R 11 .d1 = 455899 ∧
+    R 11 .d0 = 2245790 ∧
+    R 11 .e2 = 455899 ∧
+    R 11 .e0 = 827404 := by
+  have h1 := N1 10
+  have h2 := R1 10
+  have h3 := v10
+  simp only [Nat.reduceAdd] at h1 h2
+  omega
+
+lemma pot (k : ℕ) : Pot (k + 11) (0) .s0 ∧
+    Pot (k + 11) (-22189) .s1 ∧
+    Pot (k + 11) (-39473) .vm ∧
+    Pot (k + 11) (-32792) .vp ∧
+    Pot (k + 11) (-16923) .d2 ∧
+    Pot (k + 11) (-26971) .d1 ∧
+    Pot (k + 11) (-8043) .d0 ∧
+    Pot (k + 11) (-26971) .e2 ∧
+    Pot (k + 11) (-21850) .e0 := by
+  induction k with
+  | zero =>
+    have h := v11
+    obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17⟩ := h
+    simp only [Pot, zero_add, h0, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17]
+    norm_num
+  | succ k ih =>
+    have h1 := N1 (k + 11)
+    have h2 := R1 (k + 11)
+    have h3 := flux k
+    simp only [Pot] at ih ⊢
+    rw [show k + 1 + 11 = k + 11 + 1 by omega]
+    obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9⟩ := h1
+    obtain ⟨b1, b2, b3, b4, b5, b6, b7, b8, b9⟩ := h2
+    obtain ⟨c1, c2, c3, c4, c5, c6, c7, c8, c9⟩ := h3
+    obtain ⟨i1, i2, i3, i4, i5, i6, i7, i8, i9⟩ := ih
+    rw [a1, a2, a3, a4, a5, a6, a7, a8, a9, b1, b2, b3, b4, b5, b6, b7, b8, b9]
+    push_cast at i1 i2 i3 i4 i5 i6 i7 i8 i9 ⊢
+    and_intros <;> linarith
+
+/-! ### From the automaton to `Lev_n` -/
+
+/-- The conditions describing the pairs `(c, I)` coming from `Lev_{k+1}`. -/
+structure FI (k : ℕ) (c : Perm ℕ) (I : Finset ℕ) : Prop where
+  bool : IsBoolean (k + 1) c
+  sub : ∀ i ∈ I, i < k
+  edge : ∀ i ∈ I, c i < c (i + 1)
+  con : ∀ e ≤ k, e ∉ I → c (prv I e) ≤ c e
+
+/-- The accepting states. -/
+def acc : Lab → Bool
+  | .s0 | .s1 | .d0 | .e0 => true
+  | _ => false
+
+lemma acc_iff {k} {x : Conf} (hx : x ∈ confs k) : acc x.l = true ↔ FI k x.c x.I := by
+  obtain ⟨h1, h2, -⟩ := sound x hx
+  have hc := bool_mem h1.bool
+  obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10⟩ := facts (I := x.I) hc
+  have key : acc x.l = true ↔ (fst x.I k < k → x.c (k - 1) < x.c k) ∧ x.c (prv x.I k) ≤ x.c k := by
+    unfold St at h2
+    cases hl : x.l <;> rw [hl] at h2 <;> simp only [Corr, acc] at h2 ⊢ <;> simp <;> omega
+  rw [key]
+  constructor
+  · rintro ⟨k1, k2⟩
+    refine ⟨h1.bool, h1.sub, fun i hi => ?_, fun e he heI => ?_⟩
+    · have := h1.sub i hi
+      rcases Nat.lt_or_ge (i + 1) k with h | h
+      · exact h1.edge i hi h
+      · obtain rfl : k = i + 1 := by omega
+        apply k1
+        rw [fst, ite_eq_left hi]; have := fst_le x.I i; omega
+    · rcases Nat.lt_or_ge e k with h | h
+      · exact h1.con e h heI
+      · obtain rfl : e = k := by omega
+        exact k2
+  · intro h
+    refine ⟨fun hf => ?_, h.con k le_rfl fun hk => by have := h.sub k hk; omega⟩
+    obtain ⟨i, rfl⟩ : ∃ i, k = i + 1 := ⟨k - 1, by omega⟩
+    apply h.edge
+    by_contra hi; rw [fst_succ hi] at hf; omega
+
+lemma mono_block {c : Perm ℕ} {I} (h : ∀ i ∈ I, c i < c (i + 1)) {e t} (h1 : fst I e ≤ t)
+    (h2 : t ≤ e) : c (fst I e) ≤ c t := by
+  induction t, h1 using Nat.le_induction with
+  | base => exact le_rfl
+  | succ t ht ih =>
+    have := ih (by omega)
+    have := h t (mem_of_fst ht (by omega))
+    omega
+
+/-- The permutation attached to a configuration. -/
+noncomputable def phi (c : Perm ℕ) (I : Finset ℕ) : Perm ℕ := (c * w0 I)⁻¹
+
+lemma phi_desc {k c I} (h : FI k c I) : invDesc (k + 1) (phi c I) = I := by
+  ext i
+  simp only [invDesc, phi, inv_inv, Finset.mem_filter, Finset.mem_range, Nat.add_sub_cancel,
+    Perm.mul_apply]
+  have hrev := w0_rev I
+  constructor
+  · rintro ⟨hik, hlt⟩
+    by_contra hi
+    obtain ⟨e, h1, h2, h3⟩ := exists_end I (i + 1)
+    have hf := fst_succ hi
+    have r1 := rev_eq hrev hi (fst_le I i) le_rfl
+    have r2 := rev_eq hrev h2 (t := i + 1) (by omega) h1
+    have hek : e ≤ k := by
+      by_contra hek
+      have := lt_fst (I := I) (fun hk => by have := h.sub k hk; omega) (show k < e by omega)
+      omega
+    have hcon := h.con e hek h2
+    have hp : prv I e = fst I i := by rw [prv, h3, hf, Nat.add_sub_cancel]
+    rw [show w0 I i = fst I i by omega, show w0 I (i + 1) = e by omega] at hlt
+    rw [hp] at hcon
+    omega
+  · intro hi
+    refine ⟨h.sub i hi, ?_⟩
+    obtain ⟨e, h1, h2, h3⟩ := exists_end I i
+    have hie : i ≠ e := by rintro rfl; exact h2 hi
+    have := fst_le I i
+    have r1 := rev_eq hrev h2 (t := i) (by omega) h1
+    have r2 := rev_eq hrev h2 (t := i + 1) (by omega) (by omega)
+    have ht : w0 I (i + 1) ∈ I := mem_of_fst (I := I) (e := e) (by omega) (by omega)
+    have := h.edge _ ht
+    rwa [show w0 I (i + 1) + 1 = w0 I i by omega] at this
+
+lemma w0_Sn {k I} (h : ∀ i ∈ I, i < k) : w0 I ∈ Sn (k + 1) :=
+  parabolic_Sn (fun i hi => by have := h i hi; omega) (w0_longest I).1
+
+lemma phi_mem {k c I} (h : FI k c I) : phi c I ∈ Lev (k + 1) := by
+  refine ⟨Sn_inv (Sn_mul (bool_mem h.bool) (w0_Sn h.sub)), w0 I, ?_, ?_⟩
+  · rw [phi_desc h]; exact w0_longest I
+  · have : w0 I * phi c I = c⁻¹ := by simp [phi]
+    rw [this]; exact bool_inv h.bool
+
+lemma phi_surj {k w} (h : w ∈ Lev (k + 1)) : ∃ c I, FI k c I ∧ phi c I = w := by
+  obtain ⟨hw, g, hg, hb⟩ := h
+  set I := invDesc (k + 1) w with hI
+  obtain rfl : g = w0 I := rev_unique (longest_rev hg) (w0_rev I)
+  have hrev := w0_rev I
+  have hsub : ∀ i ∈ I, i < k := fun i hi => by
+    have := (Finset.mem_filter.1 hi).1; simpa using this
+  have hiff : ∀ i < k, (i ∈ I ↔ w⁻¹ (i + 1) < w⁻¹ i) := fun i hi => by
+    rw [hI, invDesc, Finset.mem_filter]; simp [hi]
+  have hc : ∀ i, (w0 I * w)⁻¹ (w0 I i) = w⁻¹ i := fun i => by simp
+  have hedge : ∀ t ∈ I, (w0 I * w)⁻¹ t < (w0 I * w)⁻¹ (t + 1) := by
+    intro t ht
+    obtain ⟨e, h1, h2, h3⟩ := exists_end I t
+    have hte : t ≠ e := by rintro rfl; exact h2 ht
+    have := fst_le I t
+    have r1 := rev_eq hrev h2 (t := fst I e + e - t - 1) (by omega) (by omega)
+    have r2 := rev_eq hrev h2 (t := fst I e + e - t - 1 + 1) (by omega) (by omega)
+    have hi : fst I e + e - t - 1 ∈ I := mem_of_fst (I := I) (e := e) (by omega) (by omega)
+    have h4 := (hiff _ (hsub _ hi)).1 hi
+    rw [← hc, ← hc] at h4
+    rwa [show w0 I (fst I e + e - t - 1 + 1) = t by omega,
+      show w0 I (fst I e + e - t - 1) = t + 1 by omega] at h4
+  refine ⟨(w0 I * w)⁻¹, I, ⟨bool_inv hb, hsub, hedge, ?_⟩, ?_⟩
+  · intro e he heI
+    rcases Nat.eq_zero_or_pos (fst I e) with h0 | h0
+    · have h1 := mono_block hedge (I := I) (e := e) (t := e) (fst_le I e) le_rfl
+      have : prv I e = fst I e := by rw [prv, h0]; rfl
+      rwa [this]
+    · obtain ⟨i, hi⟩ : ∃ i, fst I e = i + 1 := ⟨fst I e - 1, by omega⟩
+      have h1 := fst_fst I e
+      rw [hi] at h1
+      have hiI := not_mem_of_fst h1
+      have := fst_le I e
+      have r1 := rev_eq hrev hiI (fst_le I i) le_rfl
+      have r2 := rev_eq hrev heI (t := i + 1) (by omega) (by omega)
+      have h4 := fun h => hiI ((hiff i (by omega)).2 h)
+      rw [← hc, ← hc, show w0 I i = fst I i by omega, show w0 I (i + 1) = e by omega] at h4
+      have hp : prv I e = fst I i := by rw [prv, hi, Nat.add_sub_cancel]
+      rw [hp]; omega
+  · simp [phi]
+
+lemma phi_inj {k c I c' I'} (h : FI k c I) (h' : FI k c' I') (he : phi c I = phi c' I') :
+    c = c' ∧ I = I' := by
+  have hI : I = I' := by rw [← phi_desc h, he, phi_desc h']
+  subst hI
+  refine ⟨?_, rfl⟩
+  simpa [phi] using he
+
+lemma fst_mono_lt {I : Finset ℕ} {a b} (h : a < fst I b) (hb : fst I b ≤ b) : fst I a < fst I b := by
+  have := fst_le I a; omega
+
+lemma lam_bound {k c I} (h : FI k c I) : k + 1 ≤ Lam 0 (phi c I) + (Rs k c I).ncard := by
+  set w := phi c I with hw
+  have hrev := w0_rev I
+  have hwS : w ∈ Sn (k + 1) := (phi_mem h).1
+  have hx : ∀ v, w (c (w0 I v)) = v := fun v => by simp [hw, phi]
+  have hx' : ∀ j, c (w0 I (w j)) = j := fun j => by
+    apply w.injective; rw [hx]
+  set A := {j : ℕ | 0 ≤ j ∧ ∃ j' < j, w j < w j'} with hA
+  set B := {j : ℕ | j ≤ k ∧ ∀ j' < j, w j' < w j} with hB
+  have hAk : A ⊆ Set.Iic k := by
+    rintro j ⟨-, j', h1, h2⟩
+    by_contra hj
+    simp only [Set.mem_Iic, not_le] at hj
+    rw [hwS j (by omega)] at h2
+    by_cases h3 : j' < k + 1
+    · have := Sn_lt hwS h3; omega
+    · rw [hwS j' (by omega)] at h2; omega
+  have hAf : A.Finite := (Set.finite_Iic k).subset hAk
+  have hBf : B.Finite := (Set.finite_Iic k).subset fun _ h => h.1
+  have hcov : Set.Iic k ⊆ A ∪ B := by
+    intro j hj
+    by_cases hj' : ∃ j' < j, w j < w j'
+    · exact Or.inl ⟨Nat.zero_le _, hj'⟩
+    · refine Or.inr ⟨hj, fun j' h1 => ?_⟩
+      have : w j' ≠ w j := fun h => by have := w.injective h; omega
+      by_contra h2
+      exact hj' ⟨j', h1, by omega⟩
+  have hcard : (Set.Iic k).ncard = k + 1 := by
+    rw [← Finset.coe_Iic, Set.ncard_coe_finset, Nat.card_Iic]
+  have h1 := Set.ncard_le_ncard hcov (hAf.union hBf)
+  have h2 := Set.ncard_union_le A B
+  have hend : ∀ j ∈ B, w j ∉ I := by
+    intro j hj hm
+    have h4 := hrev.2 _ hm
+    obtain ⟨e, h5, h6, h7⟩ := exists_end I (w j)
+    have hne : w j ≠ e := by rintro h; rw [h] at hm; exact h6 hm
+    have := fst_le I (w j)
+    have r1 := rev_eq hrev h6 (t := w j) (by omega) h5
+    have r2 := rev_eq hrev h6 (t := w j + 1) (by omega) (by omega)
+    have h8 := h.edge _ (mem_of_fst (I := I) (e := e) (t := w0 I (w j + 1)) (by omega) (by omega))
+    rw [show w0 I (w j + 1) + 1 = w0 I (w j) by omega, hx'] at h8
+    have h9 := hj.2 _ h8
+    rw [hx] at h9; omega
+  have h3 : B.ncard ≤ (Rs k c I).ncard := by
+    refine Set.ncard_le_ncard_of_injOn (fun j => fst I (w j)) ?_ ?_ (Rs_finite k c I)
+    · intro j hj
+      have hv := hend j hj
+      have hvk := Sn_lt hwS (show j < k + 1 by have := hj.1; omega)
+      have hf := fst_le I (w j)
+      have r1 := rev_eq hrev hv hf le_rfl
+      refine ⟨by omega, fst_fst _ _, fun u' hu' => ?_⟩
+      have hcf : c (fst I (w j)) = j := by
+        rw [show fst I (w j) = w0 I (w j) by omega, hx']
+      have hne : c (fst I (w j)) ≠ c u' := fun h => by have := c.injective h; omega
+      obtain ⟨v', rfl⟩ : ∃ v', w0 I v' = u' := ⟨(w0 I)⁻¹ u', by simp⟩
+      rcases Nat.lt_or_ge (w j) v' with hvv | hvv
+      · by_contra hcon
+        have := hj.2 (c (w0 I v')) (by omega)
+        rw [hx] at this; omega
+      · have hfv := hrev.1 v'
+        by_cases hsame : fst I (w j) ≤ v'
+        · have h5 := fst_of hsame hvv
+          have h6 : w0 I v' ≤ w j := by
+            by_contra h7
+            have := lt_fst hv (show w j < w0 I v' by omega)
+            omega
+          have := mono_block h.edge (I := I) hu'.le h6
+          omega
+        · exfalso
+          have hpos : fst I (w j) - 1 ∉ I := by
+            apply not_mem_of_fst
+            rw [show fst I (w j) - 1 + 1 = fst I (w j) by omega, fst_fst]
+          have := lt_fst hpos (show fst I (w j) - 1 < w0 I v' by omega)
+          have := fst_le I v'
+          omega
+    · intro j hj j' hj' he
+      simp only at he
+      apply w.injective
+      have a := hend j hj
+      have b := hend j' hj'
+      have := fst_le I (w j)
+      have := fst_le I (w j')
+      rcases lt_trichotomy (w j) (w j') with h | h | h
+      · have := lt_fst a h; omega
+      · exact h
+      · have := lt_fst b h; omega
+  have : Lam 0 w = A.ncard := rfl
+  omega
+
+/-! ### Conclusion -/
+
+lemma list_sum_acc (L : List Conf) (a : ℤ) :
+    ((L.filter fun x => acc x.l).map fun x => a - x.r).sum =
+      a * (cn L .s0 + cn L .s1 + cn L .d0 + cn L .e0) -
+        (rn L .s0 + rn L .s1 + rn L .d0 + rn L .e0) ∧
+    ((L.filter fun x => acc x.l).length : ℤ) = cn L .s0 + cn L .s1 + cn L .d0 + cn L .e0 := by
+  induction L with
+  | nil => simp [cn, rn]
+  | cons x L ih =>
+    obtain ⟨l, c, I, r⟩ := x
+    simp only [cn_cons, rn_cons, List.filter_cons]
+    obtain ⟨h1, h2⟩ := ih
+    cases l <;> simp [acc, h1, h2] <;> first | done | (constructor <;> ring) | ring
+
+lemma s0_pos (k : ℕ) : 1 ≤ N k .s0 := by
+  induction k with
+  | zero => have := v0; omega
+  | succ k ih =>
+    have h1 := (N1 k).1
+    have p : ∀ t, 0 ≤ N k t := fun t => by unfold N; exact cn_nonneg _ _
+    have := p .s1; have := p .d0; have := p .e0
+    omega
+
+/-- `Lev_{k+1}` is nonempty, and the total number of non-records over it is large. -/
+lemma lev_count (k : ℕ) (hk : 11 ≤ k) : ∃ S : Finset (Perm ℕ), (S : Set (Perm ℕ)) = Lev (k + 1) ∧
+    0 < S.card ∧ ((12501 : ℤ) * k - 380000) * S.card ≤ 20000 * ∑ w ∈ S, (Lam 0 w : ℤ) := by
+  classical
+  set L := (confs k).filter fun x => acc x.l with hL
+  have hmem : ∀ x ∈ L, x ∈ confs k ∧ FI k x.c x.I := by
+    intro x hx
+    have := List.mem_filter.1 hx
+    exact ⟨this.1, (acc_iff this.1).1 this.2⟩
+  have hnd : (L.map fun x => phi x.c x.I).Nodup := by
+    rw [List.Nodup, List.pairwise_map]
+    refine List.Pairwise.imp_of_mem ?_ ((confs_nodup k).filter _)
+    intro x y hx hy hxy he
+    exact hxy (phi_inj (hmem x hx).2 (hmem y hy).2 he)
+  obtain ⟨hs, hlen⟩ := list_sum_acc (confs k) (k + 1)
+  rw [← hL] at hs hlen
+  have hcard : ((L.map fun x => phi x.c x.I).toFinset.card : ℤ) =
+      cn (confs k) .s0 + cn (confs k) .s1 + cn (confs k) .d0 + cn (confs k) .e0 := by
+    rw [List.toFinset_card_of_nodup hnd, List.length_map, hlen]
+  have hN : ∀ t, cn (confs k) t = N k t := fun t => by unfold N; rfl
+  have hR : ∀ t, rn (confs k) t = R k t := fun t => by unfold R; rfl
+  have p : ∀ t, 0 ≤ N k t := fun t => by rw [← hN]; exact cn_nonneg _ _
+  refine ⟨(L.map fun x => phi x.c x.I).toFinset, ?_, ?_, ?_⟩
+  · ext w
+    simp only [List.coe_toFinset, Set.mem_ofPred_eq, List.mem_map]
+    constructor
+    · rintro ⟨x, hx, rfl⟩; exact phi_mem (hmem x hx).2
+    · intro hw
+      obtain ⟨c, I, hF, rfl⟩ := phi_surj hw
+      have hG : GI k c I := ⟨hF.bool, hF.sub, fun i hi _ => hF.edge i hi,
+        fun e he h => hF.con e he.le h⟩
+      obtain ⟨x, hx, rfl, rfl⟩ := complete c I hG
+      exact ⟨x, List.mem_filter.2 ⟨hx, (acc_iff hx).2 hF⟩, rfl⟩
+  · have := s0_pos k
+    have := p .s1; have := p .d0; have := p .e0
+    simp only [hN] at hcard
+    omega
+  · have hsum : ((k : ℤ) + 1) * (cn (confs k) .s0 + cn (confs k) .s1 + cn (confs k) .d0
+        + cn (confs k) .e0) - (rn (confs k) .s0 + rn (confs k) .s1 + rn (confs k) .d0
+        + rn (confs k) .e0) ≤ ∑ w ∈ (L.map fun x => phi x.c x.I).toFinset, (Lam 0 w : ℤ) := by
+      rw [List.sum_toFinset _ hnd, List.map_map, ← hs]
+      apply List.sum_le_sum
+      intro x hx
+      have h1 := lam_bound (hmem x hx).2
+      have h2 := (sound x (hmem x hx).1).2.2
+      simp only [Function.comp]
+      omega
+    rw [hcard]
+    obtain ⟨m, rfl⟩ : ∃ m, k = m + 11 := ⟨k - 11, by omega⟩
+    obtain ⟨i1, i2, i3, i4, i5, i6, i7, i8, i9⟩ := pot m
+    simp only [hN, hR, Pot] at *
+    have := p .s0; have := p .s1; have := p .d0; have := p .e0
+    push_cast at *
+    linarith
+
+lemma FS_ge (u v : Perm ℕ) : Lam 0 u + Lam 0 v ≤ FS u v := by
+  have := Finset.le_sup (f := fun i => Lam i u + Lam i v + i)
+    (Finset.mem_range.2 (show 0 < 1 + max (FS1 u) (FS1 v) by omega))
+  simpa [FS] using this
+
+/-- The mean of the forward stability grows at least like `1.2501 n`. -/
+lemma mean_ge (k : ℕ) (hk : 11 ≤ k) : (1.2501 : ℝ) * k - 38 ≤ meanFS (k + 1) := by
+  obtain ⟨S, hS, hpos, hle⟩ := lev_count k hk
+  have hc : (0 : ℝ) < S.card := by exact_mod_cast hpos
+  have hle' : ((12501 : ℝ) * k - 380000) * S.card ≤ 20000 * ∑ w ∈ S, (Lam 0 w : ℝ) := by
+    exact_mod_cast hle
+  rw [meanFS, ← hS, ← Finset.coe_product, finsum_mem_coe_finset, Set.ncard_coe_finset,
+    le_div_iff₀ (by positivity), Finset.sum_product]
+  have h1 : ∑ u ∈ S, ∑ v ∈ S, ((Lam 0 u : ℝ) + Lam 0 v) ≤ ∑ u ∈ S, ∑ v ∈ S, (FS u v : ℝ) := by
+    refine Finset.sum_le_sum fun u _ => Finset.sum_le_sum fun v _ => ?_
+    exact_mod_cast FS_ge u v
+  refine le_trans ?_ h1
+  simp only [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, ← Finset.mul_sum]
+  nlinarith [mul_le_mul_of_nonneg_right hle' hc.le]
+
+/-- Conjecture 7.8 (b) is false. -/
+theorem solution : ¬ Statement := by
+  intro h
+  obtain ⟨C, hC⟩ := h.bound
+  obtain ⟨n0, hn0⟩ := eventually_atTop.1 hC
+  obtain ⟨m, hm⟩ := exists_nat_gt (10000 * (C + 40))
+  have h1 := hn0 (max n0 (max m 11) + 1) (by omega)
+  have h2 := mean_ge (max n0 (max m 11)) (by omega)
+  have h3 : (m : ℝ) ≤ ((max n0 (max m 11) : ℕ) : ℝ) := by
+    exact_mod_cast (le_max_left m 11).trans (le_max_right _ _)
+  simp only [norm_one, mul_one, Real.norm_eq_abs] at h1
+  have h4 := (le_abs_self _).trans h1
+  rw [Nat.cast_add_one] at h4
+  linarith
 
 end Swarm

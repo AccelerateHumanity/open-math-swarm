@@ -1,0 +1,16 @@
+{
+ "statement": "For every n >= 1, NV(Koz(n;0,d)) is weakly increasing in d >= 0, where Koz(n) = conv{(C(n,0),...,C(n,j),0,...,0) : 1<=j<=n}, Koz(n;0,d) = Koz(n) + shift_d Koz(n), and NV = D! vol with D = dim (Conjecture 21 of arXiv:2611.26110).",
+ "verdict": "claimed_proof",
+ "confidence": 0.98,
+ "complete_argument": true,
+ "summary": "By Corollary 16 of the paper, for 0<=d<=n-1, NV = NV(Koz(n)) * T(d), T(d) = sum_{j=1}^{n-d} a_j(d), a_j(d) = C(n-1+d,d+j-1) prod_{k=j+1}^{j+d} C(n,k). For d<=n-2 and j<=n-d-1, a_j(d+1)/a_j(d) = (n+d)/(d+j) * C(n,d+j+1) >= 1, and >= 2 for j=1. The one term T(d+1) lacks satisfies a_1(d)/a_{n-d}(d) = C(n,d)C(n,d+1)/n >= 1. Hence T(d+1) >= T(d); for d>=n-1 the value is constant (Prop. 20). The accepted Lean file proves the conjecture for the actual polytopes (convex hulls, Minkowski sum, intrinsic dimension, Euclidean Hausdorff measure), and reproves the volume formula from scratch by a water-filling staircase tiling, so it does not rely on the paper's Corollary 16 or Proposition 20. Prior art: nothing found, but GitHub issue search was rate-limited on every try, Zenodo, Palomar and Semantic Scholar were unreachable, and the paper's own Lean repository could not be opened.",
+ "lean_status": "accepted",
+ "lean_mode": "proof",
+ "lean_id": "own_arXiv_2611_26110_Conjecture_21_a26e4bf2",
+ "lean_path": "/home/user/open-math-swarm/work/p06/2611_26110_Conjecture_21_catalogue_2611_26110_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p06/2611_26110_Conjecture_21_catalogue_2611_26110_01/writeup.md",
+ "references": [
+  "J. Snellman, Hilbert functions over the exterior algebra and f-vectors in higher rank III: Lattice points of the Kozlov polytope, arXiv:2611.26110 (Theorem 15, Corollary 16, Proposition 20, Conjecture 21)"
+ ],
+ "next_step": "Rerun the GitHub issue search once the rate limit resets, and check the paper's public Lean repository for an earlier proof before announcing novelty."
+}

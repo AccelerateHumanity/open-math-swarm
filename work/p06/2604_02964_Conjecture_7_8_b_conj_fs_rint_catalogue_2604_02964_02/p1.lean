@@ -110,8 +110,6 @@ lemma bool_inv {n w} (h : IsBoolean n w) : IsBoolean n w⁻¹ := by
   refine ⟨l.reverse, List.nodup_reverse.2 h1, fun i hi => h2 i (by simpa using hi), ?_⟩
   rw [List.prod_inv_reverse, List.map_map, List.map_reverse]
   congr 2
-  apply List.map_congr_left
-  intro i _; simp [simple_inv]
 
 /-! ### Building Boolean permutations -/
 
@@ -254,7 +252,7 @@ lemma fst_fst (I) (i) : fst I (fst I i) = fst I i := fst_of le_rfl (fst_le _ _)
 lemma fst_succ {I} {i} (h : i ∉ I) : fst I (i + 1) = i + 1 := by simp [fst, h]
 
 lemma not_mem_of_fst {I} {i} (h : fst I (i + 1) = i + 1) : i ∉ I := by
-  intro hi; rw [fst, if_pos hi] at h; have := fst_le I i; omega
+  intro hi; rw [fst, ite_eq_left hi] at h; have := fst_le I i; omega
 
 lemma fst_congr {I J : Finset ℕ} {i} (h : ∀ j < i, j ∈ I ↔ j ∈ J) : fst I i = fst J i := by
   induction i with
@@ -279,7 +277,7 @@ lemma exists_end (I : Finset ℕ) (i : ℕ) : ∃ e, i ≤ e ∧ e ∉ I ∧ fst
       by_contra h; exact hcon i le_rfl h rfl
     | succ d ih =>
       have h1 : fst I (i + (d + 1)) = fst I i := by
-        rw [← add_assoc, fst, if_pos ih.1, ih.2]
+        rw [← add_assoc, fst, ite_eq_left ih.1, ih.2]
       refine ⟨?_, h1⟩
       by_contra h; exact hcon _ (by omega) h h1
   have h1 := Finset.le_sup (f := id) (key (I.sup id + 1)).1
@@ -311,7 +309,7 @@ lemma rev_eq {I g} (h : Rev I g) {e t} (he : e ∉ I) (h1 : fst I e ≤ t) (h2 :
       intro h5
       have h6 := h.2 _ (mem_of_fst (I := I) (e := e) (t := fst I e + j) (by omega) (by omega))
       have := ih (by omega)
-      rw [← add_assoc] at *
+      rw [show fst I e + (j + 1) = fst I e + j + 1 by omega]
       omega
   have dn : ∀ j, fst I e + j ≤ e → fst I e + j ≤ g (e - j) := by
     intro j
@@ -342,8 +340,8 @@ lemma parabolic_fst {I g} (h : g ∈ parabolic I) (i) : fst I (g i) = fst I i :=
     intro a ha i
     rw [simple_apply]
     split_ifs with h1 h2
-    · subst h1; rw [fst, if_pos ha]
-    · subst h2; rw [fst, if_pos ha]
+    · subst h1; rw [fst, ite_eq_left ha]
+    · subst h2; rw [fst, ite_eq_left ha]
     · rfl
   induction h using Subgroup.closure_induction generalizing i with
   | mem x hx => obtain ⟨a, ha, rfl⟩ := hx; exact hs a ha i
