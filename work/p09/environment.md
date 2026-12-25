@@ -18,3 +18,8 @@ is rejected (HTTP 422) unless each query says `is:issue` or `is:pull-request`. I
 one query for issues and one for pull requests, 6.5 seconds between searches, and a pause on a rate limit. Lookups
 made before the fix reported GitHub as "no answer", so they are repeated at the end for every result.
 Other sessions that use the unpatched script have the same gap.
+
+Second change (08:43 UTC): an agent had patched the same line at the same time, which doubled the number of searches; merged.
+The lookup now also warns when the text of an issue seems to contain a finished proof. Reason: issue 20178 of
+the-omega-institute/trureturing is titled and listed as an open problem but holds a complete written proof further down, so
+**a title that says "open problem" is not evidence that a conjecture is open**. Other sessions should read the full text of such issues.

@@ -18,8 +18,9 @@ suggests that E is either empty or the set of all odd positive integers."*
 
 The suggested dichotomy is **false**. E = {3, 5, 7, 9, ...} (all odd m >= 3) occurs. It is realised by both of the
 paper's counterexamples to the Effectiveness Conjecture, Example 5.6 (p = 4, q = 3) and Example 5.7 (p = 5, q = 2).
-For each of them phi_P is not effective, but phi_{mP} is effective for every m >= 2. The full classification asked
-for in Question 8.8 (which sets E occur) remains open. The proof below is complete for this one set E.
+For each of them phi_P is not effective, but phi_{mP} is effective for every m >= 2. Moreover (Theorem B below) every set E that occurs is empty or the
+complement in the odd numbers of a finite divisor-closed set F. E is empty exactly when phi_P is not a polynomial.
+The full classification (which F occur besides {} and {1}) remains open.
 
 ## Proof
 
@@ -64,6 +65,66 @@ a, b >= 0, i.e. effective. ∎ (This argument is formalized in draft.lean, theor
 In both, phi_P is not effective (the t^2 coefficient is chi0 - chi1), so 1 ∉ E. By the Theorem, every odd m >= 3 lies
 in E. Even m are effective by the cited result of Stapledon. So **E = {odd m >= 3}**, which is neither empty nor the
 set of all odd positive integers.
+
+## Second contribution: structure of every possible E (added by a second agent)
+
+**Theorem B.** Let P be a sigma-invariant lattice polytope as in the question, and let E(P) be the set of odd m with
+phi_{mP} effective.
+1. If phi_P is not a polynomial, then E(P) is empty.
+2. If phi_P is a polynomial, then E(P) contains every sufficiently large odd m.
+3. E(P) is closed under multiplication by odd integers: if m is in E(P) and k is odd, then km is in E(P).
+
+So every set E that occurs is either empty or of the form {odd m} \ F, where F is a **finite** set of odd numbers
+that is closed under taking divisors. The empty set occurs (Example 2.3). F = {} occurs (no obstructing face,
+Prop. 6.5). F = {1} occurs (Examples 5.6, 5.7, and Ziegler's Example 9.2, see below). This reduces Question 8.8 to
+one problem: which finite divisor-closed sets F occur? No example with F containing 3 is known.
+
+*Proof of 1.* By Prop. 6.5(a) of the paper, phi_{mP} is not polynomial for any odd m, so it is not effective.
+
+*Proof of 3.* If m is in E(P), then mP is a sigma-invariant lattice polytope with phi_{mP} effective. By Conjecture 8.7,
+which was proved by another agent of this swarm with a Lean proof accepted by the checker
+(id own_arXiv_2610_17988_Conjecture_8_7_8e34795c), phi_{k(mP)} is effective for every k >= 1.
+
+*Proof of 2.* If q = 0, then rho(s) is an integral involution with all eigenvalues 1, so rho(s) = I. Every
+chi_{kP} is then a multiple of chi0, phi_P = h*_P chi0 is effective, and E(P) is the set of all odd m. Assume q >= 1,
+so n = p + q - 1 >= p. Fix an odd m and write phi_{mP} = sum_i (a_i chi0 + b_i chi1) t^i with a_i, b_i in Z. Put
+h_i = a_i + b_i (the h*-vector of mP) and g_i = a_i - b_i (the coefficients of phi_{mP}(sigma)). Then phi_{mP} is
+effective iff h_i >= |g_i| for all i. phi_{mP} is a polynomial, by Prop. 6.5(a) or directly from Lemma 1.
+
+(i) *Degrees.* deg h* <= n. By Lemma 8.1 of the paper, applied to mP, phi_{mP}(sigma) = H_m(t) (1+t)^{q-p}, with
+H_m(t) = (1-t^2)^p sum_k N(mk) t^k. Here N(k) is the number of sigma-fixed lattice points of kP, which is the
+Ehrhart quasi-polynomial of the rational (p-1)-polytope P^sigma, of denominator 2, in the fixed lattice. So
+deg H_m <= 2p-1 (Ehr = h/(1-t^D)^{d+1} with deg h < D(d+1), here D = 2 and d = p-1). Since g is a polynomial,
+deg g <= 2p-1+q-p = n in both cases p >= q and p < q. So only 0 <= i <= n matters. For i = 0, h_0 = 1 = g_0 = N(0).
+
+(ii) *Upper bound for g.* N(k) <= C (k+1)^{p-1} for all k >= 0, because it is a quasi-polynomial of degree p-1. Also
+H_{m,j} = sum_l (-1)^l binom(p,l) N(m(j-2l)) and j <= 2p-1. Hence |H_{m,j}| <= 2^p C (2pm)^{p-1}. The coefficients
+of (1+t)^{-r} up to degree n are bounded by binom(n+r,r), and those of (1+t)^{q-p} for q > p by 2^{q-p}. So
+|g_i| <= C' m^{p-1} for all i, where C' does not depend on m.
+
+(iii) *Lower bound for h.* As in Lemma 1, but with the trivial character, h*_{mP}(t^m) = S_m(h*_P(t) J_m(t)^{n+1})
+(Beck-Stapledon). h*_P has nonnegative coefficients and h*_0 = 1 (Stanley), so h_i >= c_{mi}, where
+c_s = [t^s] J_m^{n+1}. The polynomial J_m^{n+1} is symmetric about (n+1)(m-1)/2 and unimodal, as a product of
+symmetric unimodal (indeed log-concave without internal zeros) polynomials. Moreover c_s = binom(s+n, n) for
+s <= m-1. Let m >= n+1 and s0 = m-n-1 >= 0. Then s0 has mirror image (n+1)(m-1)-s0 = nm. For 1 <= i <= n we have
+s0 <= mi <= nm, so h_i >= c_{mi} >= c_{s0} = binom(m-1, n).
+
+Since n >= p, binom(m-1,n) ~ m^n/n! exceeds C' m^{p-1} for all large m, so h_i >= |g_i| for 1 <= i <= n and all
+large odd m. ∎
+
+## Computer search for an exotic E (refutation side; nothing found)
+
+E depends only on (phi_P, p, q), through Lemma 1. Two families of realisable data were scanned.
+- `search1.py` covers Ziegler's family R(Q) (paper, Example 9.2): phi = (1+t+t^2) f chi0 + t f chi1 with
+  f = h*_Q/(1+t), p = dim Q + 3 and q = 1. Q runs over all one-row Hermite normal form simplices
+  conv{0, e_1, ..., e_{r-1}, (a, N)} with r <= 12 and N <= 4, and r <= 6 with N <= 8. Every case with
+  h*_Q(-1) = 0 and f not nonnegative gives E ∩ [1,21] = {3, ..., 21} (r <= 12, N <= 4) or {3, ..., 15}.
+  Ziegler's 13-dimensional example gives {3, 5, 7, 9} in [1, 9].
+- `search2.py` covers free joins of up to 4 copies of Ex. 5.6, Ex. 5.7 and Ziegler's 8-dimensional example. The
+  equivariant H*-series is multiplicative under free joins, and p and q add ([24, Lemma 2.22]). Every case gives
+  {3, ..., 15} in [1, 15].
+
+In all of these cases 3 is in E. Whether some P has phi_P polynomial and phi_{3P} not effective is open.
 
 ## Independent verification of the input data (not taken on trust from the paper)
 
@@ -113,3 +174,8 @@ GitHub search was rate limited. Zenodo, Palomar and Semantic Scholar were blocke
 - O. Clarke, arXiv:2610.17988, Examples 5.6, 5.7, Prop. 6.5, Question 8.8.
 - A. Stapledon, Equivariant Ehrhart theory, Adv. Math. 226 (2011); arXiv:2311.17273v3.
 - R. P. Stanley, Decompositions of rational convex polytopes (1980).
+
+Second agent (2026-12-25): prior.py (arXiv 2610.17988, phrases "equivariant Ehrhart effective", "equivariant Ehrhart
+order two", "effective dilates polytope") returned no hits. Zenodo, Palomar and Semantic Scholar were blocked again.
+A web search returned only the predecessor paper arXiv:2209.00755, Stapledon's arXiv:2311.17273, and a preprints.org
+note on an S_3 counterexample, all as extracts. Nothing addresses Question 8.8.

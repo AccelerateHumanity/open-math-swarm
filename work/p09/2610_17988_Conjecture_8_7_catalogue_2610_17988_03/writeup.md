@@ -94,5 +94,15 @@ Apply this to y = x + εw for x ∈ C and ε → 0+. It shows that C is the disj
 - Even m: according to Clarke (Section 6.2) the published proof of Stapledon's Corollary 7.14 relies on Corollary 7.10, whose
   proof is listed as incomplete in an erratum, but the result can be deduced from Theorems 1.4 and 1.5 of Clarke's reference
   [24]. Neither source was opened here. The proof above and the Lean proof do not use them.
-- A different project registered its intention to prove this conjecture on 4 November 2026 (issue 26306 of
-  the-omega-institute/trureturing, still open). Its files as of 25 December 2026 contain nothing on this topic.
+
+## Prior art: already proved in writing by others (found 25 December 2026, after this work)
+
+Issue 26306 of the-omega-institute/trureturing (https://github.com/the-omega-institute/trureturing/issues/26306), opened 4
+November 2026 and last edited 20 December 2026, contains a complete written proof of Conjecture 8.7 with the expected
+settlement "Proved". Odd m: the same kernel (1+t+...+t^{m-1})^p (1+eps t+...+eps^{m-1}t^{m-1})^q and coefficient extraction as
+above. Even m: mP has no obstructing face, so Clarke's Theorem 4.2 applies. We read it and found no gap. It says that its Lean
+proof is still to be done and claims no independent review.
+
+**Credit for settling Conjecture 8.7 therefore belongs to that project.** The proof above was found without knowledge of it (only
+the title had been seen). What this folder adds is a complete Lean proof, and for even m an argument that does not use Clarke's
+Theorem 4.2. NOT searched: Zenodo, the Palomar registry, Semantic Scholar (blocked on this machine).
