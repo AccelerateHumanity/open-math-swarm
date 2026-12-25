@@ -1,6 +1,6 @@
 // Direct search for Calbet's Conjecture 3.2 with |A_i|=a,|B_i|=b inside [n], C_i=A_i cap B_i in edge set of a graph G on [n].
 // Outer annealing on G, inner tabu search for the largest pairwise-compatible family.
-// usage: search2 n a b inner_iters seed seconds
+// usage: search2 n a b inner_iters seed seconds [edges as letter pairs: fixed graph, restarts]
 #include <bits/stdc++.h>
 using namespace std; typedef long long ll; typedef uint16_t u16;
 ll C(int n,int k){if(k<0||n<0||k>n)return 0;ll r=1;for(int i=1;i<=k;i++)r=r*(n-k+i)/i;return r;}
@@ -22,7 +22,7 @@ int main(int c,char**v){n=atoi(v[1]);a=atoi(v[2]);b=atoi(v[3]);ll it=atoll(v[4])
  auto t0=chrono::steady_clock::now();auto el=[&]{return chrono::duration<double>(chrono::steady_clock::now()-t0).count();};
  map<int,int>hist;map<set<int>,int>memo;int gb=0;
  {set<int>G;for(int e=0;e<m;e++)if(E[e].first%2==0&&E[e].second==E[e].first+1)G.insert(e);int r=inner(G,it*5);printf("perfect matching: %d (target %lld)\n",r,tg);fflush(stdout);}
- while(el()<tl){set<int>G;int k=1+R()%(n);while((int)G.size()<k)G.insert(R()%m);int cur=inner(G,it);double Te=2;
+ while(el()<tl){set<int>G;if(c>7){for(int i=7;i<c;i++){int x=v[i][0]-'a',y=v[i][1]-'a';for(int e=0;e<m;e++)if(E[e]==make_pair(x,y))G.insert(e);}int r=inner(G,it);hist[r]++;if(r>gb){gb=r;printf("given graph best %d target %lld\n",r,tg);fflush(stdout);if(r>tg){puts("EXCESS");for(int x:bs)printf("%d %d\n",S[x],T[x]);return 0;}}continue;}int k=1+R()%(n);while((int)G.size()<k)G.insert(R()%m);int cur=inner(G,it);double Te=2;
   for(int step=0;step<60&&el()<tl;step++){set<int>H=G;int mv=R()%3;if(mv==0||H.size()<2)H.insert(R()%m);else{auto i=H.begin();advance(i,R()%H.size());H.erase(i);if(mv==1)H.insert(R()%m);}
    if(H.size()>12)continue;int r;if(memo.count(H))r=memo[H];else{r=inner(H,it);memo[H]=r;}hist[r]++;
    if(r>gb||r>tg){gb=max(gb,r);printf("best %d target %lld |G|=%zu:",r,tg,H.size());for(int e:H)printf(" %d-%d",E[e].first,E[e].second);puts("");if(r>tg){puts("EXCESS");for(int x:bs)printf("%d %d\n",S[x],T[x]);return 0;}fflush(stdout);}

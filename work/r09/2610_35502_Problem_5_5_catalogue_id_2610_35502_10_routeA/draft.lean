@@ -19,7 +19,7 @@ def corners (K : ℕ → ℕ) : ℕ → Set (ℝ × ℝ)
 
 /-- The iterated grid `G_n(K)`: the union of the closed squares of side `side K n` whose lower left
 corners are the points of `corners K n`. -/
-def grid (K : ℕ → ℕ) (n : ℕ) : Set (ℝ × ℝ) :=
+noncomputable def grid (K : ℕ → ℕ) (n : ℕ) : Set (ℝ × ℝ) :=
   ⋃ p ∈ corners K n, Set.Icc p.1 (p.1 + side K n) ×ˢ Set.Icc p.2 (p.2 + side K n)
 
 /-- Favard length: the average over the directions `θ ∈ [0, π]` of the length of the orthogonal

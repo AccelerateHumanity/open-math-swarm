@@ -1,0 +1,16 @@
+{
+ "statement": "There is a function f(n)->0 with Fav(G_n(K)) <= f(n) for every sequence K of integers k_j>=2 and every n (Problem 5.5 of arXiv:2610.35502, read as a yes/no question).",
+ "verdict": "claimed_proof",
+ "confidence": 0.93,
+ "complete_argument": true,
+ "summary": "Positive answer, no rate; paper proof not yet reviewed by anyone else or formalized. The route was a counterexample search, but a proof was found first. (1) Window bound: in each direction |pi G_n(K)| <= |pi G_b(any block of consecutive k_j)|. (2) Blocks with k_j<=q: Koenig's lemma plus the Besicovitch projection theorem give a bound tending to 0, so a counterexample needs arbitrarily many levels with k_j>=kappa, kappa arbitrarily large. (3) For slope t let f_a be the density of the projected uniform measure on G_a and I_a=int f_a/(1+f_a), which lies in [0,1]. Across a level with ratio k, on windows of length about r/sqrt(k) mass is preserved up to O(1/(t sqrt k)), so by Jensen I rises by at most that; if the projection has length >= e, I drops by a fixed gamma(e) for all t outside a set of small measure, uniformly in k. (4) The drop comes from a Fourier coefficient at frequency m<=k/26 bounded below: telescoping geometric sums, Newton's identities (matching of interval endpoints), pigeonhole over permutations, summing over a cycle, and two consecutive continued fraction denominators of t. Numerical checks agree with the window bound, the main error term and the k-independence of the key lemma. No explicit f(n) is obtained. Besicovitch and two-projection theorems are cited.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_5_catalogue_id_2610_35502_10_routeA/draft.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/r09/2610_35502_Problem_5_5_catalogue_id_2610_35502_10_routeA/writeup.md",
+ "next_step": "Independent line-by-line review of Lemma 4 and estimate (1) in writeup.md. For Lean: draft.lean has only the compiled statement with sorry; route B's monotone-potential approach (unfinished p1.lean) looks shorter to formalize than this proof, which needs Besicovitch's theorem for bounded k_j.",
+ "references": [
+  "arXiv:2610.35502 (D. Dabrowski), Problem 5.5; relevant pages read",
+  "K. Falconer, The Geometry of Fractal Sets, Theorem 6.10 (cited via the survey, not opened)"
+ ]
+}

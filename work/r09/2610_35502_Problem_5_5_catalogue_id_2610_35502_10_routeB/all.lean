@@ -1,0 +1,619 @@
+import Mathlib
+
+namespace Swarm
+
+open MeasureTheory Filter Topology
+open scoped ENNReal
+
+/-- positive part -/
+noncomputable def pp (x : ℝ) : ℝ := max x 0
+
+/-- `c * s` times the density of the projection of the unit square. -/
+noncomputable def P (c s x : ℝ) : ℝ := pp x - pp (x - c) - pp (x - s) + pp (x - c - s)
+
+/-- integer digits set -/
+def S (K : ℕ → ℕ) : ℕ → Finset ℕ
+  | 0 => {0}
+  | n + 1 => (S K n ×ˢ Finset.range (K n)).image (fun p => K n ^ 2 * p.1 + K n * p.2)
+
+/-- projected (unnormalised) density at integer scale -/
+noncomputable def G (c s : ℝ) (F : Finset ℕ) (y : ℝ) : ℝ :=
+  ∑ p ∈ F ×ˢ F, P c s (y - (c * p.1 + s * p.2))
+
+noncomputable def Ef (c s : ℝ) (F : Finset ℕ) (y : ℝ) : ℝ := 1 / (1 + G c s F y / (c * s))
+
+lemma pp_lip (x y : ℝ) : |pp x - pp y| ≤ |x - y| := by
+  unfold pp; exact abs_max_sub_max_le_abs x y 0
+
+lemma pp_cont : Continuous pp := by unfold pp; fun_prop
+
+lemma P_cont (c s : ℝ) : Continuous (P c s) := by
+  unfold P; have := pp_cont; fun_prop
+
+lemma G_cont (c s : ℝ) (F : Finset ℕ) : Continuous (G c s F) := by
+  unfold G; have := P_cont c s; fun_prop
+
+lemma P_lip (c s x y : ℝ) : |P c s x - P c s y| ≤ 4 * |x - y| := by
+  have h1 := pp_lip x y
+  have h2 := pp_lip (x - c) (y - c)
+  have h3 := pp_lip (x - s) (y - s)
+  have h4 := pp_lip (x - c - s) (y - c - s)
+  rw [show x - c - (y - c) = x - y by ring] at h2
+  rw [show x - s - (y - s) = x - y by ring] at h3
+  rw [show x - c - s - (y - c - s) = x - y by ring] at h4
+  unfold P
+  rw [abs_le] at *
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+
+lemma P_bdd (c s x : ℝ) (hc : |c| ≤ 1) : |P c s x| ≤ 2 := by
+  have h1 := pp_lip x (x - c)
+  have h2 := pp_lip (x - s) (x - c - s)
+  rw [show x - (x - c) = c by ring] at h1
+  rw [show x - s - (x - c - s) = c by ring] at h2
+  unfold P
+  rw [abs_le] at h1 h2 ⊢
+  constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
+
+lemma P_zero (c s x : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (hx : 2 ≤ |x|) : P c s x = 0 := by
+  rw [abs_le] at hc hs
+  unfold P pp
+  rcases le_abs.1 hx with h | h
+  · rw [max_eq_left, max_eq_left, max_eq_left, max_eq_left] <;> linarith
+  · rw [max_eq_right, max_eq_right, max_eq_right, max_eq_right] <;> linarith
+
+lemma P_div_nonneg (c s x : ℝ) : 0 ≤ P c s x / (c * s) := by
+  have key : 0 ≤ P c s x * (c * s) := by
+    rcases le_total 0 c with hc | hc <;> rcases le_total 0 s with hs | hs
+    · refine mul_nonneg ?_ (mul_nonneg hc hs)
+      unfold P pp
+      rcases max_cases x 0 with h1 | h1 <;> rcases max_cases (x - c) 0 with h2 | h2 <;>
+      rcases max_cases (x - s) 0 with h3 | h3 <;> rcases max_cases (x - c - s) 0 with h4 | h4 <;>
+      linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+    · refine mul_nonneg_of_nonpos_of_nonpos ?_ (mul_nonpos_of_nonneg_of_nonpos hc hs)
+      unfold P pp
+      rcases max_cases x 0 with h1 | h1 <;> rcases max_cases (x - c) 0 with h2 | h2 <;>
+      rcases max_cases (x - s) 0 with h3 | h3 <;> rcases max_cases (x - c - s) 0 with h4 | h4 <;>
+      linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+    · refine mul_nonneg_of_nonpos_of_nonpos ?_ (mul_nonpos_of_nonpos_of_nonneg hc hs)
+      unfold P pp
+      rcases max_cases x 0 with h1 | h1 <;> rcases max_cases (x - c) 0 with h2 | h2 <;>
+      rcases max_cases (x - s) 0 with h3 | h3 <;> rcases max_cases (x - c - s) 0 with h4 | h4 <;>
+      linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+    · refine mul_nonneg ?_ (mul_nonneg_of_nonpos_of_nonpos hc hs)
+      unfold P pp
+      rcases max_cases x 0 with h1 | h1 <;> rcases max_cases (x - c) 0 with h2 | h2 <;>
+      rcases max_cases (x - s) 0 with h3 | h3 <;> rcases max_cases (x - c - s) 0 with h4 | h4 <;>
+      linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2]
+  rcases eq_or_ne (c * s) 0 with h | h
+  · simp [h]
+  · rw [show P c s x / (c * s) = P c s x * (c * s) / (c * s) ^ 2 by field_simp]
+    positivity
+
+lemma G_div_nonneg (c s : ℝ) (F : Finset ℕ) (y : ℝ) : 0 ≤ G c s F y / (c * s) := by
+  unfold G; rw [Finset.sum_div]; exact Finset.sum_nonneg fun p _ => P_div_nonneg _ _ _
+
+lemma tel (f : ℝ → ℝ) (c : ℝ) (k : ℕ) (y : ℝ) :
+    ∑ a ∈ Finset.range k, ∑ i ∈ Finset.range k,
+      (f (y - c * (k * a + i)) - f (y - c * (k * a + i) - c)) = f y - f (y - k ^ 2 * c) := by
+  have h1 : ∀ a ∈ Finset.range k, ∑ i ∈ Finset.range k,
+      (f (y - c * (k * a + i)) - f (y - c * (k * a + i) - c))
+      = f (y - c * (k * (a : ℕ))) - f (y - c * (k * ((a + 1 : ℕ) : ℝ))) := by
+    intro a _
+    have := Finset.sum_range_sub' (fun i : ℕ => f (y - c * (k * a + i))) k
+    simp only [Nat.cast_zero, add_zero] at this
+    rw [show y - c * (k * ((a + 1 : ℕ) : ℝ)) = y - c * (k * a + k) by push_cast; ring, ← this]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    congr 2; push_cast; ring
+  rw [Finset.sum_congr rfl h1]
+  have := Finset.sum_range_sub' (fun a : ℕ => f (y - c * (k * (a : ℝ)))) k
+  rw [this]
+  congr 2
+  · simp
+  · ring
+
+lemma pp_scale (k : ℝ) (hk : 0 ≤ k) (x : ℝ) : pp (k * x) = k * pp x := by
+  unfold pp; rw [mul_max_of_nonneg _ _ hk, mul_zero]
+
+lemma P_split (c s : ℝ) (k : ℕ) (hk : 0 < k) (y : ℝ) :
+    ∑ b ∈ Finset.range k, ∑ j ∈ Finset.range k, ∑ a ∈ Finset.range k, ∑ i ∈ Finset.range k,
+      P c s (y - c * (k * a + i) - s * (k * b + j)) = k ^ 2 * P c s (y / k ^ 2) := by
+  have h : ∀ b j : ℕ, ∑ a ∈ Finset.range k, ∑ i ∈ Finset.range k,
+      P c s (y - c * (k * a + i) - s * (k * b + j)) =
+      (fun z => pp z - pp (z - k ^ 2 * c)) (y - s * (k * b + j)) -
+      (fun z => pp z - pp (z - k ^ 2 * c)) (y - s * (k * b + j) - s) := by
+    intro b j
+    have t := tel (fun z => pp z - pp (z - s)) c k (y - s * (k * b + j))
+    have e : (fun z => pp z - pp (z - k ^ 2 * c)) (y - s * (k * b + j)) -
+      (fun z => pp z - pp (z - k ^ 2 * c)) (y - s * (k * b + j) - s) =
+      (fun z => pp z - pp (z - s)) (y - s * (k * b + j)) -
+      (fun z => pp z - pp (z - s)) (y - s * (k * b + j) - k ^ 2 * c) := by
+      simp only
+      rw [show y - s * (k * b + j) - s - k ^ 2 * c = y - s * (k * b + j) - k ^ 2 * c - s by ring]
+      ring
+    rw [e, ← t]
+    refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun i _ => ?_
+    simp only [P]
+    rw [show y - s * (k * b + j) - c * (k * a + i) = y - c * (k * a + i) - s * (k * b + j) by ring]
+    ring
+  simp_rw [h]
+  rw [tel (fun z => pp z - pp (z - k ^ 2 * c)) s k y]
+  have hk' : (k : ℝ) ≠ 0 := by positivity
+  have hk2 : (0 : ℝ) ≤ (k : ℝ) ^ 2 := by positivity
+  simp only [P]
+  rw [mul_add, mul_sub, mul_sub, ← pp_scale _ hk2, ← pp_scale _ hk2, ← pp_scale _ hk2,
+    ← pp_scale _ hk2]
+  rw [show (k : ℝ) ^ 2 * (y / k ^ 2) = y by field_simp,
+    show (k : ℝ) ^ 2 * (y / k ^ 2 - c) = y - k ^ 2 * c by field_simp,
+    show (k : ℝ) ^ 2 * (y / k ^ 2 - s) = y - k ^ 2 * s by field_simp,
+    show (k : ℝ) ^ 2 * (y / k ^ 2 - c - s) = y - k ^ 2 * s - k ^ 2 * c by field_simp; ring]
+  ring
+
+lemma S_inj (k : ℕ) (hk : 0 < k) (F : Finset ℕ) :
+    Set.InjOn (fun p : ℕ × ℕ => k ^ 2 * p.1 + k * p.2) (F ×ˢ Finset.range k : Finset (ℕ × ℕ)) := by
+  rintro ⟨A, a⟩ h1 ⟨B, b⟩ h2 h
+  simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe, Finset.mem_range] at h1 h2 h
+  have h' : k * A + a = k * B + b := by
+    apply Nat.eq_of_mul_eq_mul_left hk; nlinarith
+  have e1 : A = B := by
+    have := congrArg (· / k) h'
+    simpa [Nat.mul_add_div hk, Nat.div_eq_of_lt h1.2, Nat.div_eq_of_lt h2.2] using this
+  subst e1
+  simp at h'; simp [h']
+
+/-- the averaging identity -/
+lemma G_split (K : ℕ → ℕ) (hK : ∀ j, 2 ≤ K j) (n : ℕ) (c s y : ℝ) :
+    ∑ q ∈ Finset.range (K n) ×ˢ Finset.range (K n),
+      G c s (S K (n + 1)) (y - (c * q.1 + s * q.2)) = K n ^ 2 * G c s (S K n) (y / K n ^ 2) := by
+  have hk : 0 < K n := by linarith [hK n]
+  set k := K n with hkd
+  have h1 : ∀ z, G c s (S K (n + 1)) z = ∑ A ∈ S K n, ∑ a ∈ Finset.range k, ∑ B ∈ S K n,
+      ∑ b ∈ Finset.range k, P c s (z - (c * (k ^ 2 * A + k * a) + s * (k ^ 2 * B + k * b))) := by
+    intro z
+    unfold G
+    rw [Finset.sum_product]
+    simp only [S]
+    rw [Finset.sum_image (S_inj k hk _), Finset.sum_product]
+    refine Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun a _ => ?_
+    rw [Finset.sum_image (S_inj k hk _), Finset.sum_product]
+    refine Finset.sum_congr rfl fun B _ => Finset.sum_congr rfl fun b _ => ?_
+    push_cast; rfl
+  simp_rw [h1]
+  unfold G
+  rw [Finset.mul_sum, Finset.sum_product (s := S K n)]
+  rw [Finset.sum_comm]
+  refine Finset.sum_congr rfl fun A _ => ?_
+  have h2 : ∀ B ∈ S K n, (k : ℝ) ^ 2 * P c s (y / k ^ 2 - (c * A + s * B)) =
+     ∑ b ∈ Finset.range k, ∑ j ∈ Finset.range k, ∑ a ∈ Finset.range k, ∑ i ∈ Finset.range k,
+      P c s ((y - k ^ 2 * (c * A + s * B)) - c * (k * a + i) - s * (k * b + j)) := by
+    intro B _
+    rw [P_split c s k hk]
+    congr 2
+    have : (k : ℝ) ≠ 0 := by positivity
+    field_simp
+  rw [Finset.sum_congr rfl h2]
+  rw [Finset.sum_product]
+  -- LHS : ∑ i, ∑ j, ∑ a, ∑ B, ∑ b ; RHS : ∑ B ∑ b ∑ j ∑ a ∑ i
+  have e : ∀ (f : ℕ → ℕ → ℕ → ℕ → ℕ → ℝ) (R U : Finset ℕ),
+      ∑ i ∈ R, ∑ j ∈ R, ∑ a ∈ R, ∑ B ∈ U, ∑ b ∈ R, f i j a B b =
+      ∑ B ∈ U, ∑ b ∈ R, ∑ j ∈ R, ∑ a ∈ R, ∑ i ∈ R, f i j a B b := by
+    intro f R U
+    simp_rw [← Finset.sum_product']
+    refine Finset.sum_bij' (fun x _ => (x.2.2.2.1, x.2.2.2.2, x.2.1, x.2.2.1, x.1))
+      (fun x _ => (x.2.2.2.2, x.2.2.1, x.2.2.2.1, x.1, x.2.1)) ?_ ?_ ?_ ?_ ?_ <;>
+      simp +contextual
+  rw [e]
+  refine Finset.sum_congr rfl fun B _ => Finset.sum_congr rfl fun b _ =>
+    Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun a _ =>
+    Finset.sum_congr rfl fun i _ => ?_
+  congr 1; push_cast; ring
+
+lemma Ef_pos (c s : ℝ) (F : Finset ℕ) (y : ℝ) : 0 < Ef c s F y := by
+  have := G_div_nonneg c s F y; unfold Ef; positivity
+
+lemma Ef_le (c s : ℝ) (F : Finset ℕ) (y : ℝ) : Ef c s F y ≤ 1 := by
+  have := G_div_nonneg c s F y
+  unfold Ef; rw [div_le_one (by positivity)]; linarith
+
+lemma Ef_cont (c s : ℝ) (F : Finset ℕ) : Continuous (Ef c s F) := by
+  unfold Ef
+  refine Continuous.div continuous_const ?_ fun y => ?_
+  · exact continuous_const.add ((G_cont c s F).div_const _)
+  · have := G_div_nonneg c s F y; show 1 + G c s F y / (c * s) ≠ 0; positivity
+
+lemma Ef_supp (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) :
+    ∃ T : ℝ, ∀ y, T < |y| → Ef c s F y = 1 := by
+  refine ⟨2 + ∑ p ∈ F ×ˢ F, |c * p.1 + s * p.2|, fun y hy => ?_⟩
+  have : G c s F y = 0 := by
+    unfold G
+    refine Finset.sum_eq_zero fun p hp => P_zero c s _ hc hs ?_
+    have h1 := Finset.single_le_sum (f := fun p : ℕ × ℕ => |c * p.1 + s * p.2|)
+      (fun _ _ => abs_nonneg _) hp
+    have h2 := abs_sub_abs_le_abs_sub y (c * p.1 + s * p.2)
+    linarith [h1]
+  simp [Ef, this]
+
+lemma cpt_int (f : ℝ → ℝ) (hf : Continuous f) (T : ℝ) (h : ∀ y, T < |y| → f y = 0) :
+    Integrable f := by
+  refine hf.integrable_of_hasCompactSupport ?_
+  refine HasCompactSupport.intro (isCompact_Icc (a := -T) (b := T)) fun y hy => h y ?_
+  by_contra hh
+  exact hy (Set.mem_Icc.2 (abs_le.1 (not_lt.1 hh)))
+
+lemma Ef_int (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) :
+    Integrable (fun y => 1 - Ef c s F y ^ 2) := by
+  obtain ⟨T, hT⟩ := Ef_supp c s hc hs F
+  have := Ef_cont c s F
+  exact cpt_int _ (by fun_prop) T fun y hy => by simp [hT y hy]
+
+lemma D_int (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) (F : Finset ℕ) (v : ℝ) :
+    Integrable (fun y => (Ef c s F y - Ef c s F (y + v)) ^ 2) := by
+  obtain ⟨T, hT⟩ := Ef_supp c s hc hs F
+  have := Ef_cont c s F
+  refine cpt_int _ (by fun_prop) (T + |v|) fun y hy => ?_
+  have h2 := abs_sub_abs_le_abs_sub y (-v)
+  rw [abs_neg, sub_neg_eq_add] at h2
+  rw [hT y (by linarith [abs_nonneg v]), hT (y + v) (by linarith)]; simp
+
+lemma conv (ι : Type*) (I : Finset ι) (u : ι → ℝ) (hu : ∀ i, 0 ≤ u i) (w : ℝ) (hw : 0 ≤ w)
+    (h : ∑ i ∈ I, u i = I.card * w) : I.card * (1 / (1 + w)) ≤ ∑ i ∈ I, 1 / (1 + u i) := by
+  have h1 : ∀ i ∈ I, 1 / (1 + w) - (u i - w) / (1 + w) ^ 2 ≤ 1 / (1 + u i) := by
+    intro i _
+    have := hu i
+    rw [← sub_nonneg, show 1 / (1 + u i) - (1 / (1 + w) - (u i - w) / (1 + w) ^ 2)
+      = (u i - w) ^ 2 / ((1 + u i) * (1 + w) ^ 2) by field_simp; ring]
+    positivity
+  have h2 := Finset.sum_le_sum h1
+  rw [Finset.sum_sub_distrib, ← Finset.sum_div (f := fun i => u i - w), Finset.sum_sub_distrib, h] at h2
+  simpa using h2
+
+lemma var_low (k : ℕ) (e : ℕ → ℝ) (m : ℝ) :
+    ∑ a ∈ Finset.range (k - 1), (e (a + 1) - e a) ^ 2 ≤ 4 * ∑ a ∈ Finset.range k, (e a - m) ^ 2 := by
+  rcases k with _ | k
+  · simp
+  simp only [Nat.add_sub_cancel]
+  have h1 : ∑ a ∈ Finset.range k, (e (a + 1) - e a) ^ 2 ≤
+      ∑ a ∈ Finset.range k, (2 * (e (a + 1) - m) ^ 2 + 2 * (e a - m) ^ 2) :=
+    Finset.sum_le_sum fun a _ => by nlinarith [sq_nonneg (e (a + 1) - m + (e a - m))]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum] at h1
+  have h2 := Finset.sum_range_succ (fun a => (e a - m) ^ 2) k
+  have h3 := Finset.sum_range_succ' (fun a => (e a - m) ^ 2) k
+  nlinarith [sq_nonneg (e k - m), sq_nonneg (e 0 - m)]
+
+lemma point (K : ℕ → ℕ) (hK : ∀ j, 2 ≤ K j) (n : ℕ) (c s y : ℝ) :
+    ∑ b ∈ Finset.range (K n), ∑ a ∈ Finset.range (K n - 1),
+      (Ef c s (S K (n + 1)) (y - (c * (a + 1 : ℕ) + s * b))
+        - Ef c s (S K (n + 1)) (y - (c * a + s * b))) ^ 2 ≤
+    4 * (∑ q ∈ Finset.range (K n) ×ˢ Finset.range (K n),
+      Ef c s (S K (n + 1)) (y - (c * q.1 + s * q.2)) ^ 2
+      - K n ^ 2 * Ef c s (S K n) (y / K n ^ 2) ^ 2) := by
+  have hk : (0 : ℝ) < K n := by exact_mod_cast (by linarith [hK n] : 0 < K n)
+  set I := Finset.range (K n) ×ˢ Finset.range (K n) with hI
+  have hc : (I.card : ℝ) = (K n : ℝ) ^ 2 := by simp [hI, sq]
+  set e : ℕ × ℕ → ℝ := fun q => Ef c s (S K (n + 1)) (y - (c * q.1 + s * q.2)) with he
+  have h1 : (K n : ℝ) ^ 2 * Ef c s (S K n) (y / K n ^ 2) ≤ ∑ q ∈ I, e q := by
+    have := conv _ I (fun q => G c s (S K (n + 1)) (y - (c * q.1 + s * q.2)) / (c * s))
+      (fun q => G_div_nonneg _ _ _ _) (G c s (S K n) (y / K n ^ 2) / (c * s)) (G_div_nonneg _ _ _ _)
+      (by rw [← Finset.sum_div, G_split K hK, hc, mul_div_assoc])
+    rw [hc] at this
+    exact this
+  set m := (∑ q ∈ I, e q) / (K n : ℝ) ^ 2 with hm
+  have hm' : ∑ q ∈ I, e q = (K n : ℝ) ^ 2 * m := by rw [hm]; field_simp
+  have h0 := Ef_pos c s (S K n) (y / K n ^ 2)
+  have h2 : Ef c s (S K n) (y / K n ^ 2) ≤ m := by
+    rw [hm']at h1; exact le_of_mul_le_mul_left h1 (by positivity)
+  have h3 : ∑ q ∈ I, (e q - m) ^ 2 = ∑ q ∈ I, e q ^ 2 - (K n : ℝ) ^ 2 * m ^ 2 := by
+    have : ∀ q ∈ I, (e q - m) ^ 2 = e q ^ 2 - 2 * m * e q + m ^ 2 := fun q _ => by ring
+    rw [Finset.sum_congr rfl this, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
+      hm', Finset.sum_const, nsmul_eq_mul, hc]; ring
+  have h4 : ∑ q ∈ I, (e q - m) ^ 2 = ∑ b ∈ Finset.range (K n), ∑ a ∈ Finset.range (K n),
+      (e (a, b) - m) ^ 2 := by
+    rw [hI, Finset.sum_product, Finset.sum_comm]
+  have h5 : ∑ b ∈ Finset.range (K n), ∑ a ∈ Finset.range (K n - 1),
+      (e (a + 1, b) - e (a, b)) ^ 2 ≤ 4 * ∑ q ∈ I, (e q - m) ^ 2 := by
+    rw [h4, Finset.mul_sum]
+    exact Finset.sum_le_sum fun b _ => var_low (K n) (fun a => e (a, b)) m
+  have h6 : Ef c s (S K n) (y / K n ^ 2) ^ 2 ≤ m ^ 2 := by gcongr
+  refine h5.trans ?_
+  rw [h3]
+  have : (K n : ℝ) ^ 2 * Ef c s (S K n) (y / K n ^ 2) ^ 2 ≤ (K n : ℝ) ^ 2 * m ^ 2 := by gcongr
+  linarith
+
+/-- one step of the energy decrement -/
+lemma energy (K : ℕ → ℕ) (hK : ∀ j, 2 ≤ K j) (n : ℕ) (c s : ℝ) (hc : |c| ≤ 1) (hs : |s| ≤ 1) :
+    ∫ y, (Ef c s (S K (n + 1)) y - Ef c s (S K (n + 1)) (y + c)) ^ 2 ≤
+    8 * (K n ^ 2 * (∫ y, (1 - Ef c s (S K n) y ^ 2)) - ∫ y, (1 - Ef c s (S K (n + 1)) y ^ 2)) := by
+  have hk2 : (2 : ℝ) ≤ K n := by exact_mod_cast hK n
+  have hk1 : 1 ≤ K n := by linarith [hK n]
+  set k := K n with hkd
+  set E := Ef c s (S K (n + 1)) with hE
+  set D := ∫ y, (E y - E (y + c)) ^ 2 with hD
+  have hD0 : 0 ≤ D := integral_nonneg fun y => sq_nonneg _
+  have iE : ∀ v, Integrable (fun y => 1 - E (y - v) ^ 2) := fun v =>
+    (Ef_int c s hc hs (S K (n + 1))).comp_sub_right v
+  have iD : ∀ v, Integrable (fun y => (E (y - v) - E (y - v + c)) ^ 2) := fun v =>
+    (D_int c s hc hs (S K (n + 1)) c).comp_sub_right v
+  have i0 : Integrable (fun y => 1 - Ef c s (S K n) (y / k ^ 2) ^ 2) :=
+    (Ef_int c s hc hs (S K n)).comp_div (by positivity)
+  have key : ∫ y, ∑ b ∈ Finset.range k, ∑ a ∈ Finset.range (k - 1),
+      (E (y - (c * (a + 1 : ℕ) + s * b)) - E (y - (c * (a + 1 : ℕ) + s * b) + c)) ^ 2 ≤
+      ∫ y, 4 * ((k : ℝ) ^ 2 * (1 - Ef c s (S K n) (y / k ^ 2) ^ 2)
+        - ∑ q ∈ Finset.range k ×ˢ Finset.range k, (1 - E (y - (c * q.1 + s * q.2)) ^ 2)) := by
+    refine integral_mono (integrable_finsetSum _ fun b _ => integrable_finsetSum _ fun a _ =>
+      iD _) (((i0.const_mul _).sub (integrable_finsetSum _ fun q _ => iE _)).const_mul _) ?_
+    intro y
+    have := point K hK n c s y
+    simp only
+    rw [Finset.sum_sub_distrib]
+    have e2 : ∀ (a b : ℕ), y - (c * (a + 1 : ℕ) + s * b) + c = y - (c * a + s * b) := by
+      intro a b; push_cast; ring
+    simp_rw [e2]
+    refine this.trans (le_of_eq ?_)
+    simp; ring
+  rw [integral_finsetSum _ fun b _ => integrable_finsetSum _ fun a _ => iD _] at key
+  have e1 : ∀ b ∈ Finset.range k, ∫ y, ∑ a ∈ Finset.range (k - 1),
+      (E (y - (c * (a + 1 : ℕ) + s * b)) - E (y - (c * (a + 1 : ℕ) + s * b) + c)) ^ 2
+      = (k - 1 : ℕ) * D := by
+    intro b _
+    rw [integral_finsetSum _ fun a _ => iD _]
+    rw [Finset.sum_congr rfl fun a _ =>
+      integral_sub_right_eq_self (fun y => (E y - E (y + c)) ^ 2) (c * (a + 1 : ℕ) + s * b)]
+    simp [hD]
+  rw [Finset.sum_congr rfl e1, integral_const_mul, integral_sub (i0.const_mul _)
+    (integrable_finsetSum _ fun q _ => iE _), integral_finsetSum _ fun q _ => iE _,
+    integral_const_mul] at key
+  have e3 : ∀ q ∈ Finset.range k ×ˢ Finset.range k,
+      ∫ y, (1 - E (y - (c * (q.1 : ℕ) + s * (q.2 : ℕ))) ^ 2) = ∫ y, (1 - E y ^ 2) := fun q _ =>
+    integral_sub_right_eq_self (fun y => 1 - E y ^ 2) (c * (q.1 : ℕ) + s * (q.2 : ℕ))
+  rw [Finset.sum_congr rfl e3] at key
+  rw [Measure.integral_comp_div (fun y => 1 - Ef c s (S K n) y ^ 2) ((k : ℝ) ^ 2)] at key
+  simp only [Finset.sum_const, Finset.card_range, Finset.card_product, nsmul_eq_mul,
+    smul_eq_mul] at key
+  rw [abs_of_nonneg (by positivity), Nat.cast_sub hk1] at key
+  push_cast at key
+  set X := ∫ y, (1 - Ef c s (S K n) y ^ 2)
+  set Y := ∫ y, (1 - E y ^ 2)
+  have h7 : (k : ℝ) * (k / 2 * D) ≤ k * ((k - 1) * D) := by gcongr; linarith
+  have h8 : (k : ℝ) ^ 2 * D ≤ (k : ℝ) ^ 2 * (8 * (k ^ 2 * X - Y)) := by nlinarith
+  have h9 : (0 : ℝ) < (k : ℝ) ^ 2 := by positivity
+  have h10 : D ≤ 8 * (k ^ 2 * X - Y) := le_of_mul_le_mul_left h8 h9
+  exact h10
+
+/-- one block of digits around the scale `ν ^ 2` -/
+structure Blk (F T0 L : Finset ℕ) (k l ν : ℕ) : Prop where
+  hk : 2 ≤ k
+  hl : 0 < l
+  h1 : ∀ A ∈ F, A % (k * l ^ 2) ∈ L
+  h2 : ∀ A ∈ F, A / (k ^ 2 * l ^ 2) ∈ T0
+  h3 : L.card ≤ l
+  h4 : ∀ a ∈ L, a < l ^ 2
+  h5 : l ≤ ν
+  h6 : ν ≤ k * l
+
+/-- genericity of a direction -/
+def Gen (k l ν : ℕ) (η c s : ℝ) : Prop :=
+  ∀ a b α β : ℤ, |a| < k → |b| < k → |α| ≤ 2 * ν ^ 2 → |β| ≤ 2 * ν ^ 2 →
+    ¬ (k * l ^ 2 * a + α = 0 ∧ k * l ^ 2 * b + β = 0) →
+    η < |((k * l ^ 2 * a + α : ℤ) : ℝ) * c + ((k * l ^ 2 * b + β : ℤ) : ℝ) * s|
+
+lemma dig {F T0 L : Finset ℕ} {k l ν : ℕ} (h : Blk F T0 L k l ν) {A B : ℕ} (hA : A ∈ F) (hB : B ∈ F)
+    (hAB : A / (k ^ 2 * l ^ 2) = B / (k ^ 2 * l ^ 2)) :
+    ∃ a α : ℤ, |a| < k ∧ |α| ≤ ν ^ 2 ∧ (A : ℤ) - B = k * l ^ 2 * a + α := by
+  have hk := h.hk
+  have hl := h.hl
+  have hl2 : 0 < l ^ 2 := by positivity
+  have hw : 0 < k * l ^ 2 := by positivity
+  have e : k ^ 2 * l ^ 2 = (k * l ^ 2) * k := by ring
+  rw [e, ← Nat.div_div_eq_div_mul A, ← Nat.div_div_eq_div_mul B] at hAB
+  have a1 := Nat.div_add_mod A (k * l ^ 2)
+  have b1 := Nat.div_add_mod B (k * l ^ 2)
+  have a2 := h.h4 _ (h.h1 A hA)
+  have b2 := h.h4 _ (h.h1 B hB)
+  have a3 := Nat.div_add_mod (A / (k * l ^ 2)) k
+  have b3 := Nat.div_add_mod (B / (k * l ^ 2)) k
+  have a4 := Nat.mod_lt (A / (k * l ^ 2)) (by omega : 0 < k)
+  have b4 := Nat.mod_lt (B / (k * l ^ 2)) (by omega : 0 < k)
+  rw [hAB] at a3
+  have hν : l ^ 2 ≤ ν ^ 2 := Nat.pow_le_pow_left h.h5 2
+  refine ⟨(A / (k * l ^ 2) : ℕ) - (B / (k * l ^ 2) : ℕ), (A % (k * l ^ 2) : ℕ) - (B % (k * l ^ 2) : ℕ), ?_, ?_, ?_⟩
+  · rw [abs_lt]; constructor <;> omega
+  · rw [abs_le]
+    have : ((l ^ 2 : ℕ) : ℤ) ≤ ((ν ^ 2 : ℕ) : ℤ) := by exact_mod_cast hν
+    push_cast at this
+    have a5 : (0 : ℤ) ≤ ((A % (k * l ^ 2) : ℕ) : ℤ) := Int.natCast_nonneg _
+    have b5 : (0 : ℤ) ≤ ((B % (k * l ^ 2) : ℕ) : ℤ) := Int.natCast_nonneg _
+    zify at a2 b2
+    push_cast at a5 b5
+    constructor <;> push_cast <;> omega
+  · zify at a1 b1
+    push_cast
+    linear_combination -a1 + b1
+
+/-- the value of a point -/
+noncomputable def vl (c s : ℝ) (p : ℕ × ℕ) : ℝ := c * p.1 + s * p.2
+
+/-- the ancestor of a point -/
+def cls (k l : ℕ) (p : ℕ × ℕ) : ℕ × ℕ := (p.1 / (k ^ 2 * l ^ 2), p.2 / (k ^ 2 * l ^ 2))
+
+lemma same {F T0 L : Finset ℕ} {k l ν : ℕ} (h : Blk F T0 L k l ν) {η c s : ℝ} (hg : Gen k l ν η c s)
+    {p q : ℕ × ℕ} (hp : p ∈ F ×ˢ F) (hq : q ∈ F ×ˢ F) (hpq : cls k l p = cls k l q)
+    (m n : ℤ) (hm : |m| ≤ ν ^ 2) (hn : |n| ≤ ν ^ 2)
+    (hv : |vl c s p - vl c s q - (m * c + n * s)| ≤ η) :
+    (p.1 : ℤ) - q.1 = m ∧ (p.2 : ℤ) - q.2 = n := by
+  simp only [cls, Prod.mk.injEq] at hpq
+  rw [Finset.mem_product] at hp hq
+  obtain ⟨a, α, ha, hα, e1⟩ := dig h hp.1 hq.1 hpq.1
+  obtain ⟨b, β, hb, hβ, e2⟩ := dig h hp.2 hq.2 hpq.2
+  by_contra hh
+  have := hg a b (α - m) (β - n) ha hb ((abs_sub _ _).trans (by linarith))
+    ((abs_sub _ _).trans (by linarith)) (by
+      rintro ⟨h1, h2⟩; exact hh ⟨by linarith, by linarith⟩)
+  refine absurd hv (not_le.2 (lt_of_lt_of_eq this ?_))
+  congr 1
+  have e1' : ((k * l ^ 2 * a + (α - m) : ℤ) : ℝ) = (p.1 : ℝ) - q.1 - m := by
+    rw [show (k * l ^ 2 * a + (α - m) : ℤ) = (p.1 : ℤ) - q.1 - m by rw [e1]; ring]; push_cast; ring
+  have e2' : ((k * l ^ 2 * b + (β - n) : ℤ) : ℝ) = (p.2 : ℝ) - q.2 - n := by
+    rw [show (k * l ^ 2 * b + (β - n) : ℤ) = (p.2 : ℤ) - q.2 - n by rw [e2]; ring]; push_cast; ring
+  rw [e1', e2']; unfold vl; ring
+
+/-- sparseness of the digit sets -/
+lemma sparse {F T0 L : Finset ℕ} {k l ν : ℕ} (h : Blk F T0 L k l ν) (U : Finset ℕ) (hU : U ⊆ F)
+    (hd : ∀ A ∈ U, ∀ B ∈ U, A ≤ B + ν ^ 2) : U.card ≤ 3 * ν := by
+  have hk := h.hk
+  have hl := h.hl
+  rcases U.eq_empty_or_nonempty with rfl | hne
+  · simp
+  have hw : 0 < k * l ^ 2 := by positivity
+  set w := k * l ^ 2 with hwd
+  set m := U.min' hne / w with hm
+  have hmem := U.min'_mem hne
+  have hsub : U.image (fun A => (A / w, A % w)) ⊆ Finset.Icc m (m + 2 * ν ^ 2 / w) ×ˢ L := by
+    intro x hx
+    obtain ⟨A, hA, rfl⟩ := Finset.mem_image.1 hx
+    refine Finset.mem_product.2 ⟨Finset.mem_Icc.2 ⟨Nat.div_le_div_right (U.min'_le A hA), ?_⟩,
+      h.h1 A (hU hA)⟩
+    have a1 := Nat.div_add_mod A w
+    have b1 := Nat.div_add_mod (U.min' hne) w
+    have b2 := h.h4 _ (h.h1 _ (hU hmem))
+    rw [← hwd] at b2
+    have hν : l ^ 2 ≤ ν ^ 2 := Nat.pow_le_pow_left h.h5 2
+    have hh := hd A hA _ hmem
+    have : A / w - m ≤ 2 * ν ^ 2 / w := by
+      rw [Nat.le_div_iff_mul_le hw, Nat.sub_mul]
+      rw [Nat.mul_comm (A / w), Nat.mul_comm m]
+      omega
+    simp only
+    omega
+  have hinj : (U.image (fun A => (A / w, A % w))).card = U.card := by
+    refine Finset.card_image_of_injective _ fun A B hAB => ?_
+    simp only [Prod.mk.injEq] at hAB
+    rw [← Nat.div_add_mod A w, ← Nat.div_add_mod B w, hAB.1, hAB.2]
+  have h1 := Finset.card_le_card hsub
+  rw [hinj, Finset.card_product, Nat.card_Icc] at h1
+  have h2 : (2 * ν ^ 2 / w) * l ≤ 2 * ν := by
+    have h3 := Nat.div_mul_le_self (2 * ν ^ 2) w
+    have h6 := h.h6
+    set t := 2 * ν ^ 2 / w
+    have hν : 0 < ν := lt_of_lt_of_le hl h.h5
+    have : ν * (t * l) ≤ ν * (2 * ν) := by
+      calc ν * (t * l) ≤ (k * l) * (t * l) := by gcongr
+        _ = t * w := by rw [hwd]; ring
+        _ ≤ _ := h3
+        _ = _ := by ring
+    exact Nat.le_of_mul_le_mul_left this hν
+  have h5 := h.h5
+  calc U.card ≤ _ := h1
+    _ ≤ (2 * ν ^ 2 / w + 1) * l := by
+      have hh : ∀ t, m + t + 1 - m ≤ t + 1 := fun t => by omega
+      exact Nat.mul_le_mul (hh _) h.h3
+    _ ≤ 3 * ν := by rw [add_mul]; omega
+
+/-- monotone chains: the number of elements is at most the sum of the number of coordinates -/
+lemma chain_card (n n' : ℕ → ℕ) (hn : Monotone n) (hn' : Monotone n') (D : Finset ℕ)
+    (hD : ∀ i ∈ D, n i + n' i = i) : D.card ≤ (D.image n).card + (D.image n').card := by
+  induction D using Finset.induction_on_max with
+  | h0 => simp
+  | step a s hs ih =>
+    have ih := ih fun i hi => hD i (Finset.mem_insert_of_mem hi)
+    have ha : a ∉ s := fun h => lt_irrefl _ (hs a h)
+    rw [Finset.card_insert_of_notMem ha, Finset.image_insert, Finset.image_insert]
+    have m1 := Finset.card_le_card (Finset.subset_insert (n a) (s.image n))
+    have m2 := Finset.card_le_card (Finset.subset_insert (n' a) (s.image n'))
+    by_cases h1 : n a ∈ s.image n
+    · by_cases h2 : n' a ∈ s.image n'
+      · exfalso
+        obtain ⟨i, hi, e1⟩ := Finset.mem_image.1 h1
+        obtain ⟨j, hj, e2⟩ := Finset.mem_image.1 h2
+        have q1 := hD a (Finset.mem_insert_self _ _)
+        have q2 := hD i (Finset.mem_insert_of_mem hi)
+        have q3 := hD j (Finset.mem_insert_of_mem hj)
+        have q4 := hs i hi
+        have q5 := hs j hj
+        rcases le_total i j with hij | hij
+        · have := hn hij; have := hn q5.le; omega
+        · have := hn' hij; have := hn' q4.le; omega
+      · rw [Finset.card_insert_of_notMem h2]; omega
+    · rw [Finset.card_insert_of_notMem h1]; omega
+
+/-- tent function -/
+noncomputable def tent (δ x : ℝ) : ℝ := pp (x + δ) - 2 * pp x + pp (x - δ)
+
+lemma tent_nonneg (δ x : ℝ) (hδ : 0 ≤ δ) : 0 ≤ tent δ x := by
+  unfold tent pp
+  rcases max_cases (x + δ) 0 with h1 | h1 <;> rcases max_cases x 0 with h2 | h2 <;>
+  rcases max_cases (x - δ) 0 with h3 | h3 <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2]
+
+lemma tent_zero (δ : ℝ) (hδ : 0 ≤ δ) : tent δ 0 = δ := by
+  simp [tent, pp, hδ]
+
+lemma tent_far (δ x : ℝ) (hδ : 0 ≤ δ) (hx : 0 < tent δ x) : |x| ≤ δ := by
+  by_contra h
+  rw [not_le] at h
+  revert hx
+  unfold tent pp
+  rcases lt_abs.1 h with h | h
+  · rw [max_eq_left, max_eq_left, max_eq_left] <;> linarith
+  · rw [max_eq_right, max_eq_right, max_eq_right] <;> linarith
+
+/-- second difference -/
+noncomputable def T2 (c s δ : ℝ) (F : Finset ℕ) (y : ℝ) : ℝ :=
+  G c s F (y + δ) - 2 * G c s F y + G c s F (y - δ)
+
+lemma T2_eq (c s δ : ℝ) (F : Finset ℕ) (y : ℝ) : T2 c s δ F y = ∑ p ∈ F ×ˢ F,
+    (tent δ (y - vl c s p) - tent δ (y - vl c s p - c) - tent δ (y - vl c s p - s)
+      + tent δ (y - vl c s p - c - s)) := by
+  unfold T2 G
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  unfold P tent vl
+  have : ∀ a b : ℝ, a = b → pp a = pp b := fun _ _ h => by rw [h]
+  ring_nf
+
+lemma T2_pos {c s δ : ℝ} (hδ : 0 ≤ δ) {F : Finset ℕ} {y : ℝ} (h : 0 < T2 c s δ F y) :
+    ∃ p ∈ F ×ˢ F, ∃ e : Bool, |y - vl c s p - (if e then c + s else 0)| ≤ δ := by
+  by_contra hh
+  push Not at hh
+  refine absurd h (not_lt.2 ?_)
+  rw [T2_eq]
+  refine Finset.sum_nonpos fun p hp => ?_
+  have h1 : tent δ (y - vl c s p) ≤ 0 := by
+    by_contra h2
+    have := tent_far δ _ hδ (not_le.1 h2)
+    have h3 := hh p hp false
+    simp at h3; linarith
+  have h2 : tent δ (y - vl c s p - c - s) ≤ 0 := by
+    by_contra h2
+    have := tent_far δ _ hδ (not_le.1 h2)
+    have h3 := hh p hp true
+    simp only [if_true] at h3
+    rw [show y - vl c s p - (c + s) = y - vl c s p - c - s by ring] at h3; linarith
+  linarith [tent_nonneg δ (y - vl c s p - c) hδ, tent_nonneg δ (y - vl c s p - s) hδ]
+
+lemma T2_low {c s δ : ℝ} (hδ : 0 ≤ δ) {F : Finset ℕ} {p : ℕ × ℕ} (hp : p ∈ F ×ˢ F)
+    (h : T2 c s δ F (vl c s p) < δ) :
+    ∃ q ∈ F ×ˢ F, ∃ e : Bool, |vl c s p - vl c s q - (if e then c else s)| ≤ δ := by
+  by_contra hh
+  push Not at hh
+  refine absurd h (not_lt.2 ?_)
+  rw [T2_eq]
+  have h0 : ∀ q ∈ F ×ˢ F, tent δ (vl c s p - vl c s q) ≤ (tent δ (vl c s p - vl c s q)
+      - tent δ (vl c s p - vl c s q - c) - tent δ (vl c s p - vl c s q - s)
+      + tent δ (vl c s p - vl c s q - c - s)) := by
+    intro q hq
+    have h1 : tent δ (vl c s p - vl c s q - c) ≤ 0 := by
+      by_contra h2
+      have := tent_far δ _ hδ (not_le.1 h2)
+      have h3 := hh q hq true
+      simp at h3; linarith
+    have h2 : tent δ (vl c s p - vl c s q - s) ≤ 0 := by
+      by_contra h2
+      have := tent_far δ _ hδ (not_le.1 h2)
+      have h3 := hh q hq false
+      simp at h3; linarith
+    linarith [tent_nonneg δ (vl c s p - vl c s q - c - s) hδ]
+  refine le_trans ?_ (Finset.sum_le_sum h0)
+  have := Finset.single_le_sum (f := fun q => tent δ (vl c s p - vl c s q))
+    (fun q _ => tent_nonneg δ _ hδ) hp
+  simp only [sub_self] at this
+  rwa [tent_zero δ hδ] at this
+
+end Swarm
