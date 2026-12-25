@@ -1,0 +1,16 @@
+{
+ "verdict": "claimed_disproof",
+ "confidence": 0.75,
+ "complete_argument": true,
+ "lean_status": "accepted",
+ "lean_mode": "disproof",
+ "lean_id": "own_arXiv_2609_09366_Conjecture_2_12_03959773",
+ "lean_path": "work/p09/2609_09366_Conjecture_2_12_membership_conjecture_for_functions_of_good_variation/solution.lean",
+ "writeup_path": "work/p09/2609_09366_Conjecture_2_12_membership_conjecture_for_functions_of_good_variation/writeup.md",
+ "summary": "Counterexample g=1 on (0,1), g(1)=2: positive, bounded, Riemann integrable, nonconstant. Recurrence A(n)=(A(n-1)+n^{-beta})/2 gives n^beta A(n)->1 for every real beta, so tau(g)=+infinity and g is not FGV. Lean-checked. Second, Lean-checked counterexample that is not a.e. constant: h=1+x on (0,1), h(1)=1/4, where |A(n)|>=4^n/2 for beta>=1. Not settled: profiles continuous at x=1.",
+ "additional_lean": {
+  "lean_path": "solution_not_ae_constant.lean",
+  "lean_id": "own_arXiv_2609_09366_Conjecture_2_12_nonco_c425f990",
+  "lean_mode": "disproof"
+ }
+}

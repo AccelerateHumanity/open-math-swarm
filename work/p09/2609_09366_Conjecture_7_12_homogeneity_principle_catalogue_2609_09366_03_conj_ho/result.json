@@ -1,0 +1,8 @@
+{"statement": "arXiv:2609.09366 Conjecture 7.12: if G is a RAF (real triangular kernel, G(n,n)!=0) with constant transform G*=c!=0 on Re z<0, and the homogeneous partial sums (a_1=1, sum_k a_k G(n,k)=0 for n>=2) satisfy A_0(n) ~ C_0 n^{-gamma} with gamma>0, C_0!=0, then alpha(G)=tau(G)=gamma.",
+ "verdict": "claimed_disproof", "confidence": 0.95, "complete_argument": true,
+ "summary": "Counterexample G(n,k)=1 except G(2,1)=0, G(n,1)=1-n^-3 and G(n,2)=1-n^-2 for n>=3. For every forcing r and n>=3, A(n)=r(n)+r(1)n^-3+r(2)n^-2. So A_0(n)=n^-3 (gamma=3, C_0=1), while A(n)=n^-beta+n^-3+2^-beta n^-2 for r=n^-beta: transparent for beta<2, not transparent for beta>2, O(n^-2) for beta>=2, so G is a RAF with alpha=2. G*=1 because the main Riemann sum s n^-s sum k^{s-1} tends to 1 (telescoping plus a mean-value estimate) and the column corrections are O(1/n). Formalized and accepted.",
+ "lean_status": "accepted", "lean_mode": "disproof", "lean_id": "own_arXiv_2609_09366_Conjecture_7_12_b30b4c8e",
+ "lean_path": "/home/user/open-math-swarm/work/p09/2609_09366_Conjecture_7_12_homogeneity_principle_catalogue_2609_09366_03_conj_ho/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p09/2609_09366_Conjecture_7_12_homogeneity_principle_catalogue_2609_09366_03_conj_ho/writeup.md",
+ "references": ["arXiv:2609.09366v2, Def. 6.1, Def. 6.2, Conj. 7.12, Thm. K.1, Prop. K.2"],
+ "next_step": "Report to the author; a corrected principle needs control of all columns (cf. Theorem 6.6)."}

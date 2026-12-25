@@ -1,7 +1,29 @@
 # search for 4-uniform linear crown-free hypergraphs with > 4n/3 edges, max degree 7, invariant under Z_m acting on t copies of Z_m (+ f fixed points)
 import itertools,sys,time
 from pysat.solvers import Cadical153
-from pysat.pb import PBEnc
+from pysat.card import CardEnc,EncType
+from math import gcd
+class PBEnc:  # small integer weights by repeating literals
+    @staticmethod
+    def atmost(lits,ws,k,top_id):
+        return CardEnc.atmost([l for l,w in zip(lits,ws) for _ in range(w)],bound=k,top_id=top_id,encoding=EncType.seqcounter)
+    @staticmethod
+    def atleast(lits,ws,k,top_id):  # at least k = at most (n-k) false; use a forward counter with top outputs
+        g=0
+        for w in ws: g=gcd(g,w)
+        L=[l for l,w in zip(lits,ws) for _ in range(w//g)];k=-(-k//g)
+        class R: pass
+        R=R();R.clauses=[];t=top_id;prev=None
+        # s[j] true => at least j+1 true among first i
+        for l in L:
+            cur=[t+j+1 for j in range(k)];t+=k
+            for j in range(k):
+                a=[-cur[j]]+([prev[j]] if prev else [])
+                R.clauses.append(a+[l])
+                if j: R.clauses.append(a+([prev[j-1]] if prev else []))
+            prev=cur
+        R.clauses.append([prev[k-1]]);R.nv=t
+        return R
 from pysat.formula import IDPool
 def run(r,m,t,f,tl):
     n=m*t+f
