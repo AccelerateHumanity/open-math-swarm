@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2302.14241",
+   "label": "Question 3.6",
+   "title": "Collaboration of Random Walks on Graphs",
+   "url": "https://arxiv.org/abs/2302.14241",
+   "statement": "Let P be the transition matrix of a reversible, irreducible, aperiodic Markov chain on a finite set V with stationary distribution pi (equivalently, a random walk on a finite connected edge-weighted graph; loops allowed). Let X_1,...,X_k be independent copies, each started from pi, and R_i(t)={X_i(s): 0<=s<=t}; R(t) is the range of one such chain. Let t_1,...,t_k in N and t=t_1+...+t_k. Question 3.6: is it true that for any y>0, P_{pi^k}(|R_1(t_1) u ... u R_k(t_k)| >= y) >= P_pi(|R(t)| >= y)?",
+   "known": "The paper proves the inequality for expectations (Theorem 1.1) for continuous time, 1/2-lazy chains, and discrete chains with t even. Nothing is stated on stochastic dominance beyond asking the question.",
+   "why": "Appears to be answered NO by tiny examples found while scouting (exact rational arithmetic, confirmed by a second program enumerating paths). 4-cycle with unit edge weights plus a loop of weight 100 at one vertex, k=3, t_1=t_2=t_3=1, y=4: single walk 13/1377 > three walks 13/2187. 5-cycle with a loop of weight 50 at one vertex, k=2, t_1=t_2=2, y=5: 11/1248 > 1/180. Loop-free vertices can be kept by using a pendant heavy vertex instead. Reason: with most mass on a sticky vertex, one walk must start in the light part once, several walks must do so several times. To do: recheck by hand, look for an example with simple unweighted graphs and for lazy or continuous time, and formalise as a finite computation. Lazy and continuous-time versions should fail by the same mechanism, but this was not checked.",
+   "status_check": "Read the question in the paper's text. Two web searches (title with conjecture/counterexample; authors with stochastic dominance) found only the preprint and no answer. The local tracker copy and local arXiv copy in prior.py returned nothing. GitHub issue search was rate-limited, and Zenodo, the Palomar registry and Semantic Scholar were blocked, so those were NOT searched; rerun prior.py before claiming novelty.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2305.02372",
+   "label": "Conjecture 1.5",
+   "title": "Quantization for a set of discrete distributions on the set of natural numbers",
+   "url": "https://arxiv.org/abs/2305.02372",
+   "statement": "Let k>=2 and let (p_1,...,p_{k-1}) be a permutation of {1/2,1/2^2,...,1/2^{k-1}}. Let P = sum_{j=1}^{k-1} p_j delta_j + sum_{j>=k} 2^{-j} delta_j, a probability measure on the positive integers. For a finite set A of reals let V(P;A) = integral of min_{a in A}(x-a)^2 dP(x). An optimal set of n-means is a set with at most n elements minimising V(P;.) among such sets (it has exactly n elements). Conjecture: if n>=k+2 and {a_1<a_2<...<a_n} is an optimal set of n-means for P, then a_1=1, a_2=2, ..., a_{n-3}=n-3.",
+   "known": "Verified in the paper only for (1/4,1/2) and (1/8,1/4,1/2). Theorem 1.3 describes a_{n-2},a_{n-1},a_n and gives V_n=2^{3-n}/3 assuming the conclusion. The paper shows it fails if the p_j are not a permutation of these powers.",
+   "why": "A short proof seems to work (sketch made while scouting, needs checking). Upper bound: {1,...,n-2, Av[n-1,n], Av[n+1,oo)} has error 2^{3-n}/3. If the cell of some j<=n-3 contains another integer, then (cells are intervals) it contains two consecutive integers i,i+1<=n-2, whose weights are distinct powers of 1/2, both at least 2^{-(n-2)}; their joint error ab/(a+b) is at least 2^{3-n}/3. The infinitely many other points add strictly positive error, contradiction. So 1,...,n-3 each have their own cell and optimality gives a_i=i. An exact dynamic programme agreed for all permutations with k=2..6 and n=k+2,k+3 (306 cases; cells starting beyond n+3 not tried).",
+   "status_check": "Read the statement in the paper, which says the general proof is not known. Two web searches (content; authors with 'conjecture proved') found no later proof. The local tracker copy and local arXiv copy in prior.py returned nothing. GitHub issue search was rate-limited, and Zenodo, the Palomar registry and Semantic Scholar were blocked, so those were NOT searched; rerun prior.py before claiming novelty.",
+   "tractability": 9.8,
+   "interest": 2.5,
+   "lean_difficulty": 3.5
+  },
+  {
+   "source_id": "2302.14241",
+   "label": "Conjecture 3.1",
+   "title": "Collaboration of Random Walks on Graphs",
+   "url": "https://arxiv.org/abs/2302.14241",
+   "statement": "Let P be the transition matrix of a reversible, irreducible, aperiodic discrete-time Markov chain on a finite set V with stationary distribution pi. Let X_1,...,X_k (k>=2) be independent copies started from pi, R_i(t)={X_i(s): 0<=s<=t}, and R the range of a single copy started from pi. Conjecture: for all t_1,...,t_k in N, also when t_1+...+t_k is odd, E|R_1(t_1) u ... u R_k(t_k)| >= E|R(t_1+...+t_k)|.",
+   "known": "Proved in the paper when t_1+...+t_k is even, for 1/2-lazy chains and in continuous time, through the vertexwise inequality P_pi(tau_y>t)P_pi(tau_y>s) <= P_pi(tau_y>t+s) and a spectral representation.",
+   "why": "Elementary: for k=2 it says sum_y [P_pi(tau_y>t+s)-P_pi(tau_y>t)P_pi(tau_y>s)]>=0. Scouting fact: the vertexwise inequality FAILS for odd totals, so the paper's proof cannot simply be extended. Exact example: symmetric edge weights 0-1: 221718, 0-2: 199, 1-3: 276699, loop at 3: 2768, with t=1, s=2, y=1, difference -8.9e-8. The sum over y stayed positive there (about 0.124). Short random searches (3 to 6 states, total at most 9) found no violation of the sum; tiny negative values for totals up to 31 looked like rounding noise and were not confirmed. Attack: larger structured search (star plus regular part, blow-ups, several time scales) for a counterexample; or prove t=1,s=2 by bounding the bad vertex by the gain at the others.",
+   "status_check": "Read the conjecture in the paper. Two web searches found only the preprint, no proof or counterexample. The local tracker copy and local arXiv copy in prior.py returned nothing. GitHub issue search was rate-limited, and Zenodo, the Palomar registry and Semantic Scholar were blocked, so those were NOT searched; rerun prior.py before claiming novelty.",
+   "tractability": 4.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2301.06183",
+   "label": "Closing Conjecture (unnumbered, end of the paper)",
+   "title": "On abstract results of operator representation of frames in Hilbert spaces",
+   "url": "https://arxiv.org/abs/2301.06183",
+   "statement": "Let H be a Hilbert space and E(H) the set of bounded operators T on H such that {T^k phi}_{k>=0} is a frame for H for some phi in H (there are 0<A<=B with A|f|^2 <= sum_k |<f,T^k phi>|^2 <= B|f|^2 for all f). Conjecture: for T in E(H), H can be decomposed into a direct sum of Hilbert spaces H = (+)_{n in N} H_n, where (i) T H_n is contained in H_n, and (ii) for any n there is phi_n in H_n such that {T^k phi_n}_{k>=0} is a frame for H_n.",
+   "known": "Nothing is proved about it in the paper.",
+   "why": "Badly posed, so of low value. If zero summands are allowed it is trivial (H_1=H, the others 0). If at least two summands must be nonzero it is false: the unilateral shift on l^2(N) is in E(H) (orbit of e_0 is an orthonormal basis), but by Beurling's theorem any two nonzero closed invariant subspaces theta_1 H^2 and theta_2 H^2 share theta_1 theta_2. A Lean proof should look for a more elementary example, for instance a finite-dimensional nilpotent Jordan block, whose nonzero invariant subspaces all contain the kernel.",
+   "status_check": "Read the conjecture in the paper. One web search found no answer to it. The local tracker copy and local arXiv copy in prior.py returned nothing. GitHub issue search was rate-limited, and Zenodo, the Palomar registry and Semantic Scholar were blocked, so those were NOT searched; rerun prior.py before claiming novelty.",
+   "tractability": 9,
+   "interest": 1,
+   "lean_difficulty": 3
+  }
+ ],
+ "read": "Read all 24 abstracts. Fetched the text of 17 papers and searched them for conjectures, questions and open problems; read the relevant passages closely in 3 (2302.14241, 2305.02372, 2301.06183), none cover to cover. Most of the batch is Banach-space theory, operator theory or probability whose questions need heavy theory or are vague. No PDF pages were viewed, only extracted text. GitHub issue search was rate-limited; Zenodo, Palomar and Semantic Scholar were blocked."
+}

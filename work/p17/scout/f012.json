@@ -1,0 +1,70 @@
+{
+ "candidates": [
+  {
+   "source_id": "2411.11766",
+   "label": "Conjecture 4.25",
+   "title": "How Far Does Los's Theorem Extend To Kripke-Joyal Semantics? Sufficient Conditions, Counterexamples, and a Conjecture",
+   "url": "https://arxiv.org/abs/2411.11766",
+   "statement": "Conjecture 4.25: 'Los's property for full FOL holds in locally presentable topos C if, and only if C admits a conservative family of logical points commuting with filtered colimits.' Definitions. A locally presentable topos C has Los's property (Def. 4.22) if for every signature, every family (M_i)_{i in I} of inhabited structures in C, every ultrafilter F on I, every first-order formula-in-context x.phi and every global element alpha: 1 -> (prod_I M_i)_x, the filtered product prod_F M (the colimit over J in F of prod_{j in J} M_j) satisfies phi at the image of alpha, in Kripke-Joyal semantics, iff {i in I : M_i satisfies phi at the i-th component of alpha} is in F. A logical point is a geometric morphism p: C -> Set (in the paper's convention) whose inverse image p^* also preserves the subobject classifier and exponentials. A family of points is conservative if the p^* jointly reflect isomorphisms.",
+   "known": "The paper proves Los's theorem when C is two-valued and 1 is projective, and verifies the property for Set x Set and G-Set. It says the 'if' direction is 'a direct consequence' of the transfer of satisfaction along logical points, and calls the 'only if' direction open.",
+   "why": "The 'if' direction appears to be false (my own hand argument, not independently checked). Take C = Set^N. The N coordinate projections are logical points, jointly conservative, and preserve all limits and colimits. Let I = N, F a nonprincipal ultrafilter, M_i the structure with one-element sort in every coordinate and a unary predicate P that holds in coordinate j iff j != i. Satisfaction in Set^N is coordinatewise, so no M_i satisfies P and the index set is empty, not in F; but in each coordinate j the set {i : i != j} is in F, so the ultraproduct satisfies P in all coordinates. Next step: look at the 'only if' direction or at a corrected statement (for example with finite families), since the refutation of 'if' alone may be regarded as a slip.",
+   "status_check": "Read the relevant parts of v2 (the newest version in the bulk copy). Two web searches (title, authors, Los property, logical points, Set^N) found only the paper itself and related work on ultraproducts in toposes; no proof or refutation seen. Our lookup (prior.py) reported nothing in the trackers or the local arXiv copy; GitHub issue, pull request and repository searches for the arXiv number also gave nothing, but the GitHub searches by content were refused (rate limit), and Zenodo, the Palomar registry and Semantic Scholar are blocked here, so these must be searched again.",
+   "tractability": 9.5,
+   "interest": 3,
+   "lean_difficulty": 3
+  },
+  {
+   "source_id": "2402.16296",
+   "label": "Conjecture stated in the abstract and introduction (also in the introduction of arXiv:2310.18673)",
+   "title": "Length of fully faithful framed bicategories",
+   "url": "https://arxiv.org/abs/2402.16296",
+   "statement": "'It is conjectured that framed bicategories are of length 1.' Definitions. A framed bicategory is a (pseudo) double category C whose frame functor (L,R): C_1 -> C_0 x C_0 is a bifibration. A globular square is one whose two vertical sides are identities; U_f is the horizontal identity square of a vertical arrow f. The globularly generated piece gamma C is the sub-double category generated under vertical and horizontal composition by all globular squares and all U_f. C has length 1 if every square of gamma C is a vertical composite of globular squares and squares U_f; equivalently, if such vertical composites are closed under horizontal composition.",
+   "known": "Said to be known for Mod, Rel, Prof and Bord; proved in the paper for framed bicategories all of whose unit squares are cartesian (fully faithful) or all opcartesian (absolutely dense), through pi_2-(op)indexings.",
+   "why": "There seems to be a small counterexample (my own hand argument, not independently checked). Restrict Mod over a field k to the rings k, c = k[x]/x^2, c' = k[y]/y^2, b = M_2(k), with all bimodules, and with only these vertical arrows: identities, k->c, k->c', k->b, h: c->b with x -> E12 and h': c'->b with y -> E21. Restricting objects and vertical arrows keeps companions and conjoints, so this is framed. Squares from U_k to U_b with both sides f: k->b are elements of b, and horizontal composition is the product in b. Vertical composites of globular and unit squares follow one chain k->c->b, k->c'->b or k->b, and give only elements s+tE12 or s+tE21. E12 and E21 both occur, but their horizontal composite E12*E21 = E11 does not, so the length is greater than 1. Check first the paper's conventions, then that nothing else enters through bimodules that are not units (unit squares force the boundary bimodule to be a unit).",
+   "status_check": "Read the introduction and Sections 2.3-2.4 of v3, and searched the text of 2310.18673. Two web searches (length of framed bicategories, globularly generated, counterexample, disproved, author) found only the special cases above. Our lookup (prior.py) reported nothing in the trackers or the local arXiv copy; the GitHub searches were refused or incomplete (rate limit), and Zenodo, the Palomar registry and Semantic Scholar are blocked here, so these must be searched again.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2411.18181",
+   "label": "Section 5, open problem 2",
+   "title": "On a lattice of relational spaces (reducts) for the order of integers",
+   "url": "https://arxiv.org/abs/2411.18181",
+   "statement": "'What, besides the spaces described in this paper, lies between the 1-neighborhood and the order <?' Definitions. A definability space (reduct) of (Z,<) is a set of relations on Z, first-order definable without parameters in (Z,<), that is closed under first-order definability; spaces are ordered by inclusion. The 1-neighborhood is the space generated by |x-y| = 1. The spaces described in the paper that contain it are those generated by: |x-y| = 1; the 1-codirection A(x,y,z,t): x-y = z-t and |x-y| = 1; the successor y = x+1; separation S; cycle C; betweenness B; and < itself. Precise form: is every space that contains |x-y| = 1 one of these seven?",
+   "known": "The paper determines all spaces between the 1-codirection and <. It translates the problem (Svenonius) into closed supergroups of Aut(Q x Z, <), where Q x Z is the lexicographic product; the automorphism group of the neighborhood relation consists of the permutations that map each vertical {q} x Z to a vertical, preserving or reversing it.",
+   "why": "The paper's own Lemma 4 method seems to settle it: the answer should be that there is nothing else. If a closed group G between Aut(<) and Aut(neighborhood) is not inside Aut(1-codirection), some g in G preserves one vertical and flips another. Place the blocks of a tuple far apart on these two verticals, cutting after any k blocks; g then reverses and flips one part, keeps the other, and perhaps exchanges the parts. These moves generate all signed permutations of the blocks (easy by hand; I also checked n = 2 to 5 by computer in all four cases), so by the boundary lemma (Lemma 3) every relation preserved by G is preserved by the whole automorphism group of the neighborhood. Lean: the relational form over Z needs compactness or a direct argument with boundaries.",
+   "status_check": "Read the whole paper (one version only). Three web searches (reducts of (Z,<), definability lattice, codirection, authors 2025-2026) found no later classification; a PDF of the authors at publications.hse.ru (820524815) appeared in the results and I did not open it. Our lookup (prior.py) reported nothing in the trackers or the local arXiv copy; GitHub issue, pull request and repository searches for the arXiv number also gave nothing, but the GitHub searches by content were refused (rate limit), and Zenodo, the Palomar registry and Semantic Scholar are blocked here, so these must be searched again.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2411.18181",
+   "label": "Section 5, open problems 1 and 3",
+   "title": "On a lattice of relational spaces (reducts) for the order of integers",
+   "url": "https://arxiv.org/abs/2411.18181",
+   "statement": "Problem 1: 'What does a lattice of spaces greater than some n-co-direction (and, of course, smaller then <) space look like?' Problem 3: 'the question of the elements of our lattice that are not comparable to the 1-neighborhood is more complicated. We do not know of any such element.' Here a space is a set of relations on Z definable without parameters in (Z,<) and closed under first-order definability; the n-codirection is x-y = z-t and |x-y| = n; the 1-neighborhood is |x-y| = 1. Literally, problem 3 has a trivial answer: the space of y = x+2 is not comparable (x -> -x preserves |x-y| = 1 but not y = x+2; adding 2 to the even numbers only does the converse). The meaningful form, which is my reading and not the authors' wording: is every reduct of (Z,<) either definable in (Z,x+1) or does it define |x-y| = 1?",
+   "known": "The spaces definable in (Z,x+1) are completely classified by the same authors (Izvestiya Math. 85:6, 2021) into three series: x+n, distance n, n-codirection. The spaces above the 1-codirection are determined in this paper. The authors say they cannot obtain a complete description for (Z,<).",
+   "why": "With problem 2 this would give the complete lattice of reducts of (Z,<). Attack: a closed supergroup G of Aut(Q x Z,<) that does not preserve the neighborhood relation contains an element that moves some pair at distance 1 to another distance. Combine this with shifts, block placement and closedness to show that the residue classes mod some n can be moved independently, hence that G contains Aut(Q x Z, x+n). The case where neighbours stay at finite distance, and the uniform choice of n, still have to be worked out.",
+   "status_check": "Same searches as for problem 2: no later classification found. Our lookup (prior.py) reported nothing in the trackers or the local arXiv copy; GitHub issue, pull request and repository searches for the arXiv number also gave nothing, but the GitHub searches by content were refused (rate limit), and Zenodo, the Palomar registry and Semantic Scholar are blocked here, so these must be searched again.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2408.00262",
+   "label": "Open question VII.4 (first part)",
+   "title": "Semantical Analysis of Intuitionistic Modal Logics between CK and IK",
+   "url": "https://arxiv.org/abs/2408.00262",
+   "statement": "'Does the diamond-free fragment of CK + N + I coincide with that of CK + N + I + C?' Definitions. CK is intuitionistic propositional logic with modus ponens, necessitation, box(p->q)->(box p->box q) and box(p->q)->(dia p->dia q). N is (dia false)->false; C is dia(p or q)->(dia p or dia q); I is (dia p->box q)->box(p->q). CK + N + I + C is the logic IK. (In the source the axioms are written N_dia, C_dia, I_diabox.) The second part asks whether these fragments are finitely axiomatisable.",
+   "known": "The diamond-free fragments of all CK + Ax with Ax a subset of {N,C,I} equal that of CK, except in the two cases above, which both prove (not not box false)->box false. The paper gives sound and complete birelational semantics for all these logics, formalised in Rocq.",
+   "why": "Both logics have simple Kripke-type semantics, so a computer can enumerate diamond-free formulas and small frames for CK + N + I that are not frames for IK, looking for a formula of IK that fails; if none appears, try to transform a CK + N + I frame into an IK frame with the same diamond-free theory, as the paper does for the other cases. Disjunction must be essential in a separating formula if the reported finite axiomatisation of the disjunction-free part carries over. Specialists have looked at it, so this is the hardest entry.",
+   "status_check": "Still listed as open in arXiv:2608.29708 (August 2026), Problem 6.29, where I read the passage; Problem 5.23 there lists the non-finite axiomatisability for IK as folklore without proof. Two web searches found no solution. Our lookup (prior.py) reported nothing in the trackers or the local arXiv copy; the GitHub searches were refused or incomplete (rate limit), and Zenodo, the Palomar registry and Semantic Scholar are blocked here, so these must be searched again.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 16 abstracts of the batch; 11 papers opened and searched for conjectures and open questions (2411.18181 read in full, the others only in the relevant sections); 4 further papers fetched for status checks and searched by keyword. Dropped as settled: the bosonic-dimension conjectures of 2410.05598 (web extracts report Coulembier, arXiv:2507.14803, including the counterexample by fermionic line objects; not opened; a tracker also lists a proof for that paper)."
+}
