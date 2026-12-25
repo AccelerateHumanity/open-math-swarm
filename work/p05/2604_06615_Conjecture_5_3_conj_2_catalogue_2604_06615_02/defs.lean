@@ -116,7 +116,7 @@ def IsEFamily (N : ℕ) {n : ℕ} (lam mu : Fin n → ℕ)
 
 /-- The normalization `N(∑ c_α x^α) = ∑ c_α x^α / α!`. -/
 noncomputable def normalization {N : ℕ} (f : MvPolynomial (Fin N) ℝ) : MvPolynomial (Fin N) ℝ :=
-  ∑ α ∈ f.support, monomial α (coeff α f / ∏ i, ((α i).factorial : ℝ))
+  ∑ α ∈ f.support, monomial α (f.coeff α / ∏ i, ((α i).factorial : ℝ))
 
 /-- M-convex subsets of `ℕ^N`. -/
 def MConvex {N : ℕ} (J : Set (Fin N →₀ ℕ)) : Prop :=
@@ -136,13 +136,13 @@ noncomputable def hessian {N : ℕ} (q : MvPolynomial (Fin N) ℝ) : Matrix (Fin
 theorem hessian_isHermitian {N : ℕ} (q : MvPolynomial (Fin N) ℝ) : (hessian q).IsHermitian := by
   ext i j
   simp only [hessian, Matrix.conjTranspose_apply, Matrix.of_apply, star_trivial]
-  rw [pderiv_pderiv_comm]
+  rw [pderiv_comm]
 
 /-- Lorentzian polynomials (Brändén-Huh), as defined in Section 5 of the paper: homogeneous of
 some degree `d`, nonnegative coefficients, M-convex support, and every quadratic form
 `∂_{i_1} ⋯ ∂_{i_{d-2}} f` has at most one positive eigenvalue. -/
 def IsLorentzian {N : ℕ} (f : MvPolynomial (Fin N) ℝ) : Prop :=
-  ∃ d : ℕ, f.IsHomogeneous d ∧ (∀ α, 0 ≤ coeff α f) ∧ MConvex {α | coeff α f ≠ 0} ∧
+  ∃ d : ℕ, f.IsHomogeneous d ∧ (∀ α, 0 ≤ f.coeff α) ∧ MConvex {α | f.coeff α ≠ 0} ∧
     ∀ s : List (Fin N), s.length = d - 2 →
       (Finset.univ.filter
         (fun i => 0 < (hessian_isHermitian (iterDeriv s f)).eigenvalues i)).card ≤ 1

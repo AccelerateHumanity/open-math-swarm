@@ -1029,6 +1029,7 @@ theorem int_zero (z : ℤ) (h : |(z : ℝ)| < 1) : z = 0 := by
   have : |z| < 1 := by exact_mod_cast h
   exact Int.abs_lt_one_iff.1 this
 
+set_option maxHeartbeats 1000000 in
 theorem blaZ (n a b c d e f : ℤ) (hn : 10 ^ 6 ≤ n) (ha : 0 < a) (hab : a < b) (hbc : b < c)
     (hcn : c < n) (hd : 0 < d) (hde : d < e) (hef : e < f) (hfn : f < n) (A : Fin 7 → ℤ)
     (hA0 : A 0 = (n - a) * d) (hA1 : A 1 = a * f) (hA2 : A 2 = c * (n - f))
@@ -1291,7 +1292,7 @@ theorem til_of_mondrian {n : ℕ} (hn : 0 < n) {R : Fin 7 → Rect} (h : IsMondr
         linarith [hm.2.2]
       exact absurd ⟨not_lt.1 c1, not_le.1 c2, not_lt.1 c3, not_le.1 c4⟩ hi
     have hall := eventually_all.2 hev
-    obtain ⟨δ, h1, h2, h3⟩ := (hall.and ((Ioo_mem_nhdsGT (sub_pos.2 a1)).and
+    obtain ⟨δ, h1, h2, h3⟩ := (hall.and (Filter.Eventually.and (Ioo_mem_nhdsGT (sub_pos.2 a1))
       (Ioo_mem_nhdsGT (sub_pos.2 b1)) : ∀ᶠ δ : ℝ in nhdsWithin 0 (Ioi 0),
         δ ∈ Ioo 0 ((n : ℝ) - a) ∧ δ ∈ Ioo 0 ((n : ℝ) - b))).exists
     have : (a + δ, b + δ) ∈ ⋃ i, (R i).region := by
@@ -1310,12 +1311,15 @@ theorem til_of_mondrian {n : ℕ} (hn : 0 < n) {R : Fin 7 → Rect} (h : IsMondr
       have hh : ∀ᶠ δ : ℝ in nhdsWithin 0 (Ioi 0), δ ∈ Ioo 0 ((R i).x + (R i).w - a) ∧
         δ ∈ Ioo 0 ((R i).y + (R i).h - b) ∧ δ ∈ Ioo 0 ((R j).x + (R j).w - a) ∧
         δ ∈ Ioo 0 ((R j).y + (R j).h - b) :=
-        (Ioo_mem_nhdsGT (sub_pos.2 i2)).and ((Ioo_mem_nhdsGT (sub_pos.2 i4)).and
-          ((Ioo_mem_nhdsGT (sub_pos.2 j2)).and (Ioo_mem_nhdsGT (sub_pos.2 j4))))
+        Filter.Eventually.and (Ioo_mem_nhdsGT (sub_pos.2 i2))
+          (Filter.Eventually.and (Ioo_mem_nhdsGT (sub_pos.2 i4))
+            (Filter.Eventually.and (Ioo_mem_nhdsGT (sub_pos.2 j2)) (Ioo_mem_nhdsGT (sub_pos.2 j4))))
       exact hh.exists
-    refine Set.disjoint_left.1 hd (a := (a + δ, b + δ)) ?_ ?_
-    · exact ⟨⟨by linarith [h1.1], by linarith [h1.2]⟩, ⟨by linarith [h1.1], by linarith [h2.2]⟩⟩
-    · exact ⟨⟨by linarith [h1.1], by linarith [h3.2]⟩, ⟨by linarith [h1.1], by linarith [h4.2]⟩⟩
+    have m1 : (a + δ, b + δ) ∈ Ioo (R i).x ((R i).x + (R i).w) ×ˢ Ioo (R i).y ((R i).y + (R i).h) :=
+      ⟨⟨by linarith [h1.1], by linarith [h1.2]⟩, ⟨by linarith [h1.1], by linarith [h2.2]⟩⟩
+    have m2 : (a + δ, b + δ) ∈ Ioo (R j).x ((R j).x + (R j).w) ×ˢ Ioo (R j).y ((R j).y + (R j).h) :=
+      ⟨⟨by linarith [h1.1], by linarith [h3.2]⟩, ⟨by linarith [h1.1], by linarith [h4.2]⟩⟩
+    exact Set.disjoint_left.1 hd m1 m2
 
 /-- the areas add up to at least the area of the square -/
 theorem area_sum {n : ℕ} {R : Fin 7 → Rect} (h : IsMondrian n R) :

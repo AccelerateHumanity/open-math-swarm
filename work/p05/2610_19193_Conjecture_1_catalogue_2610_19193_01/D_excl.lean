@@ -308,6 +308,7 @@ theorem int_zero (z : ℤ) (h : |(z : ℝ)| < 1) : z = 0 := by
   have : |z| < 1 := by exact_mod_cast h
   exact Int.abs_lt_one_iff.1 this
 
+set_option maxHeartbeats 1000000 in
 theorem blaZ (n a b c d e f : ℤ) (hn : 10 ^ 6 ≤ n) (ha : 0 < a) (hab : a < b) (hbc : b < c)
     (hcn : c < n) (hd : 0 < d) (hde : d < e) (hef : e < f) (hfn : f < n) (A : Fin 7 → ℤ)
     (hA0 : A 0 = (n - a) * d) (hA1 : A 1 = a * f) (hA2 : A 2 = c * (n - f))
