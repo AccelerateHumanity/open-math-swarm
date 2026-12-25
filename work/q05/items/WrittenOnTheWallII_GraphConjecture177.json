@@ -1,0 +1,24 @@
+{
+ "problems": [
+  {
+   "file": "WrittenOnTheWallII/GraphConjecture177.lean",
+   "target": "WrittenOnTheWallII.GraphConjecture177.conjecture177",
+   "verdict": "solved_in_literature",
+   "tractability": 10,
+   "confidence": 0.98,
+   "summary": "The formal statement is true. Others claimed it first: formal-conjectures PR 11064 (commit ce6b9278, 21 Dec 2026) contains a Lean proof of about 1080 lines and now cites PALOMAR-2026-12-24-000154; PR 10717 (17 Dec 2026) also marks it solved. We read parts of these by git, did not build them, and could not open the Palomar entry, the WOWII register or the PR discussions. Our own, separately found and shorter proof is accepted by our Lean checker. Idea: A maximum independent set, C = V\\A; choose R in C with |R| = sigma-1, G-R connected, and the number k of components of G[C\\R] maximum. If R is dominated by C\\R, then C\\R plus at most k-1 vertices of A is a connected dominating set. Otherwise some w in R has no neighbour in C\\R, an end-block argument using the maximality of k gives a in A whose neighbours in C\\R lie in distinct components, and starting from a gives a connected dominating set of size at most |C\\R|+k. In both cases Ls >= n-|D| and b >= alpha + (independent set in C) give 2alpha+sigma. No priority claimed.",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/pull/11064",
+    "https://github.com/google-deepmind/formal-conjectures/pull/10717",
+    "Palomar registry PALOMAR-2026-12-24-000154 (cited in PR 11064; not opened)",
+    "E. DeLaVina, B. Waller, Spanning Trees with Many Leaves and Average Distance, Electron. J. Combin. 15 (2008) R33 (seen only as a search extract)"
+   ],
+   "lean_status": "accepted",
+   "lean_mode": "proof",
+   "lean_id": "WrittenOnTheWallII_GraphConjecture177_11b091c7",
+   "lean_path": "/home/user/open-math-swarm/work/q05/lean/WrittenOnTheWallII_GraphConjecture177/full.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q05/triage/WrittenOnTheWallII/GraphConjecture177.md",
+   "next_step": "Credit PR 11064, PR 10717 and the register's candidate proof when publishing. Update the map of claimed statements. Optionally offer the shorter Lean proof."
+  }
+ ]
+}
