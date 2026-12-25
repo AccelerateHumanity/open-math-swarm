@@ -1,0 +1,44 @@
+{
+ "candidates": [
+  {
+   "source_id": "2408.15361",
+   "label": "Question 1, version (1) 'Every tiling has structure' (Section 2.6.1)",
+   "title": "Orthogonal Fourier Analysis on Domains",
+   "url": "https://arxiv.org/abs/2408.15361",
+   "statement": "Let A be a finite set of integers and let T be a tiling of Z by translates of A and of its reflection -A (every integer lies in exactly one of the copies used). Is it true that T has Property S: there is a (finite) translational tile A' of Z, which tiles Z by a set of translates B', such that every translate A'+b', b' in B', is tiled (with translations and reflections) by A in the tiling T, i.e. is a union of copies belonging to T? Companion questions in the same place: (2) if A can tile Z using translations and reflections, is there such a tiling T using A which has Property S? And: does non-periodicity of a tiling imply that there is a translational tile A' of Z that can be tiled in two or more different ways by copies (translations and reflections) of A? (The word 'finite' is our reading; with A'=Z the question is empty.)",
+   "known": "The survey only gives the example A={0,1,5}, whose two tilings of {0,...,8} produce non-periodic tilings. No partial result is stated. Translational tilings of Z by a finite set are periodic (classical).",
+   "why": "We think (1) is false, with a short proof (sketch, not yet refereed or formalised). A={0,1,5}, reflection {0,4,5}. The block I9=[0,9) is tiled by A+0, (refl)+2, A+3; the block I12=[0,12) by A+0, A+2, (refl)+4, (refl)+6 (both checked by computer). Let T be I9-blocks on the left, one I12-block, then I9-blocks on the right, so the right half is the left pattern shifted by 3 mod 9. Suppose A'+B'=Z groups T. B' has a period N. Choose b in B' far left such that A'+b contains a reflected copy; b+9Nk lies in the right half for large k, so the same finite set X=A'+b is a union of copies of the 9-periodic pattern and also of that pattern shifted by 3. With S_r={i: 9i+r in X}, the first gives S_2=S_6=S_7, nonempty, the second S_6=S_7=S_2-1, impossible for a finite nonempty set. Version (2) looks true by pigeonhole: take a periodic tiling and let A' be the union of the copies in one period. The remaining companion question can be attacked through the finite transfer graph of boundary states. First step: write the proof out and check the reading of 'tile' with the paper.",
+   "status_check": "prior.py with the arXiv number and two phrasings: no hit. Web searches on tilings of Z by translations and reflections, Property S, the example {0,1,5}: nothing on this question. Not among the proofs of the local clone of Open Math Agents. GitHub search was partly rate-limited and Zenodo, Palomar, Semantic Scholar and citation lists could not be opened.",
+   "tractability": 9,
+   "interest": 4,
+   "lean_difficulty": 4
+  },
+  {
+   "source_id": "2402.07779",
+   "label": "Question 1.16 (and Question 1.15)",
+   "title": "Finding product sets in some classes of amenable groups",
+   "url": "https://arxiv.org/abs/2402.07779",
+   "statement": "A countable group G is square absolutely continuous if it has left Folner sequences (Phi_N), (Psi_N) such that for every eps>0 there is delta>0 such that for all u: G -> [0,1], limsup_N (1/|Phi_N|) sum_{g in Phi_N} u(g) < delta implies limsup_N (1/|Psi_N|) sum_{g in Psi_N} u(g^2) < eps. A set A in G has positive upper Banach density if limsup_N |A cap F_N|/|F_N| > 0 for some two-sided Folner sequence (F_N). For B={b_1,b_2,...} infinite, B(.)B := {b_i b_j : i != j}. Question 1.16: Let G be a square absolutely continuous group and A a subset of positive upper Banach density. Is it true that there exists some infinite set B in G such that B(.)B is contained in t^{-1} A r^{-1} for some t, r in G? Question 1.15 asks the same with the weaker conclusion that B(.)B is contained in t^{-1}A union A r^{-1}.",
+   "known": "The paper proves {b_i b_j : i<j} in t^{-1}A for all such G and gives examples in the Heisenberg group where {b_i b_j : i>j} in t^{-1}A or in A t^{-1} fails for a set of left density 1. For abelian G the answer is yes. Question 1.16 is a special case of a question of Kra, Moreira, Richter and Robertson, whose general form is false (Ackelsberg, abelian groups with 2G of infinite index, which are outside this class).",
+   "why": "For the weaker left density a counterexample looks easy: if every nontrivial conjugacy class is infinite, take A = union of F_n g_n with g_n b g_n^{-1} outside F_n F_n^{-1}-type sets for the first n nontrivial b (possible by B. H. Neumann's lemma on covering by cosets); then b_i b_j and b_j b_i cannot both lie in tAr for three different b_i. The question, however, uses two-sided Folner sequences, where this construction does not work directly. First attack: locally finite groups of odd order with infinite conjugacy classes (squaring is a bijection there) and a Straus-type or random deletion from a two-sided Folner sequence; in the other direction, try to prove it for the Heisenberg group with the G x G action.",
+   "status_check": "prior.py: no hit. Read the abstracts and the passages on this topic in arXiv 2404.17383, 2504.08649, 2608.02873 and 2611.09333 (November 2026): none answers the question for non-abelian groups; 2611.09333 lists related non-abelian product questions as open. Web searches found no solution. GitHub search was partly rate-limited and Zenodo, Palomar, Semantic Scholar and citation lists could not be opened.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2410.01275",
+   "label": "Conjecture 4.8",
+   "title": "Topological Erdos similarity conjecture and strong measure zero sets",
+   "url": "https://arxiv.org/abs/2410.01275",
+   "statement": "Let P be a perfect subset of R (nonempty, closed, without isolated points). Then there exists a set M in R with Lebesgue measure zero such that P + lambda M = R for all lambda != 0.",
+   "known": "Erdos, Kunen and Mauldin: true for lambda=1. True if P has positive Newhouse thickness or positive Hausdorff dimension, and by Shmerkin and Yavicoli (2503.21079) if the packing logarithmic dimension is >2 or the Hausdorff logarithmic dimension is >1. For every Cantor set a null M exists such that the complement of P+lambda M is null for all lambda (same paper). 2607.01291: a null set works for almost every lambda. Proposition 4.9 of the source reduces the conjecture to lambda in a short interval (1-delta,1]. It would imply that no uncountable Borel set is measure universal.",
+   "why": "The statement is short and the tools are elementary, but several experts have worked on it in 2025 and 2026, so a one-day solution is unlikely. A binary tree of points of P with rapidly decreasing distances gives, for one lambda, a set of density about 2/k (critical branching survival after k levels); making it work for an interval of lambda of relative length about 1/k and taking the union over the pieces gives a density bound of constant order, so the simple argument misses by a constant factor. First attempts: gain that factor from correlations between neighbouring pieces, from other branching numbers, or adapt the finite-tree random construction of October 2026 for geometric sequences (exposition in 2611.02454).",
+   "status_check": "prior.py: no solution. The tracker entry for the survey 2412.11062 was opened: it disproves Question 5.5 there (sequence 2^n in the large), not this conjecture. 2607.01291 (July 2026) says the uncountable variant is open; 2609.04456, 2604.01493 and 2611.02454 treat other cases. Several web searches found no solution. GitHub search was partly rate-limited and Zenodo, Palomar, Semantic Scholar and citation lists could not be opened.",
+   "tractability": 2,
+   "interest": 8,
+   "lean_difficulty": 7
+  }
+ ],
+ "read": "24 abstracts; 15 papers of the batch searched for their conjectures and questions (relevant passages read, not whole papers), plus passages of about 15 later papers for the status checks. Dropped as settled: 2401.12397 (Kozma-Nitzan Conjectures 1-4 and 6 and Questions 5, 7, 8, 9: 2610.10502, 2610.30063, 2612.12949), 2412.15179 (Conjecture 5.1 and Problem 5.3: 2611.29223), 2403.10926 (every density with 0 in its support is feasible: a Lean proof in Open Math Agents, proofs/arxiv-2403.10926.lean, crediting arXiv 2608.28330; prior.py did not show this hit). Zenodo, Palomar and Semantic Scholar could not be opened; GitHub search was partly rate-limited."
+}

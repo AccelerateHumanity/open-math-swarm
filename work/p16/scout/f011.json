@@ -1,0 +1,57 @@
+{
+  "read": "24 abstracts read (whole batch f011). 17 papers opened via the arXiv bulk copy: 2408.01794, 2409.16310, 2411.13493, 2412.01666, 2406.05702, 2406.10622, 2406.19273, 2410.23869, 2401.01135, 2401.04941, 2401.16911, 2401.01799, 2411.17920, 2409.12710, 2408.15925, 2402.17597, plus 2406.08916 (Ball-Lavrauw-Popatia, to check whether an additive Griesmer bound already settles candidate 4). prior.py ran for 2401.04941, 2406.19273 and 2401.01135. Its GitHub queries were mostly rate-limited (secondary rate limit), and Zenodo, Palomar and Semantic Scholar were blocked, so the citing-paper search was not done. Web searches return only extracts; no arXiv, OEIS or MathOverflow page was opened directly. Small checks were run in /root/lab/tmp/f011: candidate 4 for q=2, b=2,3 (n<=21) and b=4 (n<=18), no violation found; candidate 3, numerical counterexamples found for p = 0.5, 0.95, 1.05, 1.5, 2, 3, -1.",
+  "candidates": [
+    {
+      "source_id": "2406.19273",
+      "label": "Conjecture 3 (Section 5.3)",
+      "title": "Insights into the Structured Coordination Game with Neutral Options through Simulation",
+      "url": "https://arxiv.org/abs/2406.19273",
+      "statement": "Let G=(V,E) be a finite (connected) simple graph and C a finite set of strategies. A strategy profile is a map u: V -> C. For v in V and c in C let w(v,c|u) = |{x in N(v) : u_x = c}| (N(v) = neighbours of v). Synchronous myopic best response: u_v(t+1) in argmax_{c in C} w(v,c|u(t)). Conjecture 3 (authors' words): 'There is no graph G such that there exists n > 2 strategy profiles {u(1),...,u(n)} such that |argmax_{c in C} w(v,c|u(t))| = 1 for all t = 1,...,n' and u_v(t+1) = argmax_c w(v,c|u(t)) for all v and t (indices mod n, so u(1) follows u(n)). Precise form: there are no n >= 3 pairwise distinct profiles u(1),...,u(n) forming such a deterministic cycle, i.e. every deterministic cycle of synchronous plurality best-response dynamics has length 1 or 2.",
+      "known": "The authors list all equilibria for graphs with at most 7 vertices and ran simulations on Erdos-Renyi graphs. They never saw a true 3-cycle or 4-cycle. No proof is given, only the remark that strict inequalities are the obstacle.",
+      "why": "This looks like a special case of a classical theorem the authors did not cite: Goles-Olivos (1980) and Poljak-Sura (1983, multi-opinion societies with symmetric influences) show that synchronous majority or plurality dynamics with symmetric weights have period at most 2. A direct proof is short. Put A(u,w) = #{ordered adjacent pairs (v,x) : w_v = u_x}; it is symmetric because G is undirected. Since u(t+1)_v is the unique maximiser for every v, A(u(t),u(t+1)) >= A(u(t),u(t-1)) = A(u(t-1),u(t)), with equality only if u(t+1) = u(t-1). Around a cycle the sequence A(u(t),u(t+1)) is non-decreasing and periodic, so it is constant. Hence u(t+1) = u(t-1) for all t and the period divides 2. In Lean this needs only Finset sums over a SimpleGraph. The conjecture as written is unproved, but it is settled by a known argument, so its research value is low.",
+      "status_check": "prior.py: no tracker hits; the GitHub part was rate-limited. WebSearch on 'coordination game neutral options cycles', 'McAlister Fefferman ... Goles Olivos' and the planar follow-up 'Structured Coordination Games on Planar Graphs: a Dual Approach' (arXiv 2607.22865, seen only as extracts) found no statement that Conjecture 3 is proved. The journal version (Dynamic Games and Applications, 2025) was not read. It follows from Poljak-Sura / Goles-Olivos, which the paper does not cite.",
+      "tractability": 9,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2401.01135",
+      "label": "Conjecture 54",
+      "title": "Two families of linear codes with desirable properties from some functions over finite fields",
+      "url": "https://arxiv.org/abs/2401.01135",
+      "statement": "Let p be an odd prime, e >= 2, q = p^e, Tr = Tr_{q/p}, zeta_p = exp(2 pi i/p), p* = (-1)^{(p-1)/2} p, and let eta_0 be the quadratic character of F_p. A function f: F_q -> F_p is weakly regular bent if for all beta in F_q, sum_{x in F_q} zeta_p^{f(x) - Tr(beta x)} = eps * sqrt(p*)^e * zeta_p^{f*(beta)} for a fixed sign eps in {+1,-1} and some function f*: F_q -> F_p. Let RF be the set of weakly regular bent f with f(0)=0 and f(a x) = a^h f(x) for all a in F_p^*, x in F_q, for some even h with gcd(h-1,p-1)=1. For f in RF define the p-ary code C_f = { (a f(x) + Tr(b x) + c)_{x in F_q} : a in F_p, b in F_q, c in F_p }, which is a [q, e+2] code (Theorem 40). Conjecture 54: if (e, eps*eta_0(-1)) != (2, -1), then the supports of the minimum-weight codewords of C_f form a 1-design (every coordinate lies in the same number lambda >= 1 of them), and likewise the supports of the minimum-weight (weight 3) codewords of the dual code C_f^perp form a 1-design. (By Lemma 4 of the paper, the dual statement gives that C_f has locality 2.)",
+      "known": "Proved by Assmus-Mattson (2-designs) for e=2 with eps*eta_0(-1) = -1 (Corollary 41). Checked with Magma for (p,e) = (3,3), (3,5), (5,2), (5,3), (7,2), and for one non-quadratic f with (3,4) (Examples 48-53). The full weight distribution of C_f is known (Tables 5 and 6).",
+      "why": "There is a likely proof route. A minimum-weight codeword is a f(x)+Tr(bx)+c with a != 0, where c is fixed by f*(-b/a) (see the proof of Theorem 42). Whether it vanishes at x0 then becomes a condition on beta = -b/a of the form f*(beta) - Tr(x0 beta) = (value fixed by f(x0)). The number of such beta comes from the Walsh transform of f*, which is again weakly regular bent, and f** (x) = f(-x) makes this count independent of x0. That gives the 1-design for C_f. The same argument for every weight class shows that the weight distribution of C_f punctured at x0 does not depend on x0. MacWilliams then shows that the number of weight-3 dual codewords through x0 is constant, which is the dual 1-design. First step: verify numerically for p=3, e=3,4,5 and some non-quadratic RF functions, then write the character-sum proof. Lean would need Walsh transforms and MacWilliams over F_p, so formalising is heavy.",
+      "status_check": "prior.py: no tracker or GitHub hits (partly rate-limited). WebSearch on 'augmented codes weakly regular bent locality 2 conjecture 1-design' found only the source paper (v2) and unrelated binary bent-design papers, so it appears open. Papers citing the source could not be searched (Semantic Scholar blocked).",
+      "tractability": 6,
+      "interest": 4,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2406.05702",
+      "label": "Problem 3 (Open)",
+      "title": "The dual of Philo's shortest line segment problem",
+      "url": "https://arxiv.org/abs/2406.05702",
+      "statement": "Let p != 1 be a real number. Let CDE be a triangle and let K be the point of segment DE with |DK|/|KE| = (|DC|/|CE|)^p (a cevian CK). Drop the perpendiculars KL and KM to the lines CD and CE. Take A on line CD and B on line CE with vector AC = vector DL and vector BC = vector EM. For any point C1 != C such that the rays C1A and C1B meet the line DE at D1 and E1, does (|C1D1|^p + |C1E1|^p)^{1/p} > (|CD|^p + |CE|^p)^{1/p} hold, for all triangles CDE and all such C1? (For p = 0 read the products |C1D1|*|C1E1| > |CD|*|CE|.) The author expects the answer to be no for every p != 1.",
+      "known": "For p = 1 (CK the angle bisector) the inequality is a theorem of the paper. The author says (without full detail) that it fails for p = 2 (symedian) and p = 0 (median), and suggests that p < 1 behaves similarly. The general case p != 1 is left open.",
+      "why": "A quick numerical scan (D=(0,0), E=(1,0), random C and C1) found counterexamples for p = -1, 0.5, 0.95, 1.05, 1.5, 2 and 3. Near p = 1 they come from nearly flat triangles with C1 near A or B; for p = 1.01 the random scan found none. A complete negative answer needs, for every p != 1, an explicit family (for example an asymptotic expansion as the height of C tends to 0 with C1 near A or B) with a rigorous sign. The interval case near p = 1 is the real work; other p can be certified with exact rational arithmetic. The setting is elementary planar geometry, so it is easy to state in Lean.",
+      "status_check": "WebSearch on the title, the author and 'p-norm cevian counterexample' found only the paper itself (v7, still listing it as open) and an unrelated generalisation of Philo's line (Kenderov-Mushkarov-Nikolov, arXiv 2506.07252). prior.py was not run for this paper because GitHub was rate-limited.",
+      "tractability": 6,
+      "interest": 2,
+      "lean_difficulty": 6
+    },
+    {
+      "source_id": "2401.04941",
+      "label": "Conjecture 1 (= Conjecture 1 of Shi-Zhu-Helleseth, arXiv 2109.13764)",
+      "title": "Griesmer Bound and Constructions of Linear Codes in b-Symbol Metric",
+      "url": "https://arxiv.org/abs/2401.04941",
+      "statement": "Let q be a prime power and b >= 1. For c = (c_0,...,c_{n-1}) in F_q^n, the b-symbol weight wt_b(c) is the number of indices i in {0,...,n-1} with (c_i, c_{i+1}, ..., c_{i+b-1}) != 0, indices mod n. The minimum b-symbol distance d_b of a linear code C is the minimum of wt_b(c) over nonzero c in C. Conjecture (Shi, Zhu, Helleseth): let k = t*b for a positive integer t. If C is a cyclic code of length n and dimension k over F_q with minimum b-symbol distance d_b, then n >= sum_{i=0}^{t-1} ceil(d_b / q^{b i}).",
+      "known": "For b = 1 this is the classical Griesmer bound. Luo, Ezerman, Guneri, Ling and Ozbudak (this paper) prove a different bound for all linear codes, ((q^b-1)/(q-1)) n >= sum_{i<k} ceil(q^{b-1} d_b / q^i), and remark that it differs from the conjecture; they do not settle it. Shi-Zhu-Helleseth have a cyclic code meeting the bound with equality. Ball-Lavrauw-Popatia (arXiv 2406.08916) prove only a weaker Griesmer-type bound (ceiling outside the sum) for general additive codes, so the b-read code viewed as an additive code over F_{q^b} does not settle it directly. Our check: no violation for binary cyclic codes with b=2,3 and n <= 21, or with b=4 and n <= 18.",
+      "why": "This is a finite search target. Enumerate cyclic codes through the divisors of x^n - 1 over F_2, F_3, F_4 for n up to about 40 with dimension divisible by b, and compute d_b. A counterexample would settle it. For a proof, try the residual-code argument applied to the b-read code pi_b(C), which is F_q-linear of size (q^b)^t over F_q^b. The cyclic shift gives extra structure that general additive codes lack. Since no small counterexample exists, a proof is more likely, but no obvious argument is known, hence the low tractability.",
+      "status_check": "prior.py: no hits (GitHub rate-limited, citations not searchable). WebSearch on 'Shi Zhu Helleseth conjecture Griesmer bound cyclic codes b-symbol proved' found only the two source papers and no proof. Later citing work could not be checked.",
+      "tractability": 3,
+      "interest": 5,
+      "lean_difficulty": 5
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "read": "25 abstracts read; 11 papers opened (2407.20048, 2408.04143, 2409.15480, 2410.07237, 2410.09215, 2408.08178, 2408.03836, 2410.17668, 2409.12316, 2410.20262, and 2509.26138 as a status check). Dropped as already settled: A248982 closed form and disjointness from 2410.07237 (claimed in arXiv 2509.26138, GPT-5-assisted); Benfield-Lippard Conjectures 4.33 and 5.3(v)/(vi) (kolinhuang0427/open-math-results; trureturing #9448); Question 4.34 is being worked on (trureturing #23317). Could not open: oeis.org, arxiv.org html, zenodo, Palomar registry, Semantic Scholar. GitHub issue search was partly rate-limited.",
+  "candidates": [
+    {
+      "source_id": "2407.20048",
+      "label": "Conjecture 5.2",
+      "title": "Connecting Zeros in Pisano Periods to Prime Factors of K-Fibonacci Numbers",
+      "url": "https://arxiv.org/abs/2407.20048",
+      "statement": "Fix an integer a and let U_0=0, U_1=1, U_n = a U_{n-1} - U_{n-2} (the (a,-1)-Fibonacci sequence). For m>1 the sequence mod m is purely periodic; let omega(m) be the number of n in one period [0, pi(m)) with U_n = 0 mod m (the 'order'; it always lies in {1,2}). Conjecture 5.2 (Table 8): for all m,n>1, omega(lcm(m,n)) = 1 if omega(m)=omega(n)=1, and omega(lcm(m,n)) = 2 otherwise, i.e. omega(lcm(m,n)) = max(omega(m),omega(n)).",
+      "known": "The paper proves the analogous table for K-Fibonacci sequences (b=+1) with odd K (Thm 4.27). For even K that table fails (Thm 4.30, e.g. omega_2(8)=1, omega_2(10)=2, omega_2(40)=1). Conjecture 5.2 for b=-1 is stated with no proof and no stated restriction on a. Our check: it FAILS for every even a we tried (a=4,6,8,10), e.g. a=4: omega(2)=1, omega(3)=2, omega(6)=1. For odd a (3,5,7,9,11) we found no failures for m,n<200.",
+      "why": "Settle it in both directions. Disproof for even a: a finite check (a=4, m=2, n=3), decidable by computation. Proof for odd a: let r be the class of x in R=(Z/m)[x]/(x^2-ax+1). Then r^n = U_n r - U_{n-1}, so pi(m)=ord(r), alpha(m) = least n with r^n scalar, and omega=1 iff alpha=pi. Lemma: for odd a, omega(m)=1 implies alpha(m) odd. Proof: if alpha=2k and s=r^k, then s^2=1 and s is fixed by the conjugation r -> a-r, which forces U_k(2r-a)=0, so 2U_k=aU_k=0 and U_k=0 mod m, contradicting minimality of alpha. Then pi(lcm)=lcm(pi_m,pi_n) and alpha(lcm)=lcm(alpha_m,alpha_n), and comparing 2-adic valuations gives the table. The lemma holds numerically for 11 odd values of a and m<1500.",
+      "status_check": "prior.py on 2407.20048: the only tracker hit was kolinhuang0427/open-math-results. I cloned it: it settles Conj 4.33 (proof) and Conj 5.3 clause (vi) (refutation), and its notes cite trureturing #9448 (clause (v)) and #23317 (Question 4.34). None of these touch Conj 5.2 or Table 8. Web searches on Benfield Lippard (a,-1) multiplication table / lcm order found nothing. GitHub issue search was rate-limited. The journal version (Fib. Quart. 63(2), 2025) was not read.",
+      "tractability": 9,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2408.03836",
+      "label": "Remark 2.11 (conjecture)",
+      "title": "On the Non p-Rationality and Iwasawa Invariants of Certain Real Quadratic Fields",
+      "url": "https://arxiv.org/abs/2408.03836",
+      "statement": "Define integers G_n, F_n by (1+sqrt 2)^n = G_n + F_n sqrt 2, so G_0=1, G_1=1, G_{n+2}=2G_{n+1}+G_n (1,1,3,7,17,41,99,239,...). Conjecture (Qi-Stokes): the equation G_n = p^r has no solution with p an odd prime and r >= 2.",
+      "known": "The authors say they cannot prove it. They show that for a fixed odd p there is at most one solution (Lemma 5.3), and that finiteness follows from Petho / Shorey-Stewart. We checked numerically: no G_n with n<=300 is a perfect power >1.",
+      "why": "This likely follows from known Diophantine results that the authors may have overlooked, and in fact G_n should never be a perfect power >1. Since G_n^2 - 2F_n^2 = (-1)^n, G_n = x^q (q prime) gives 2F^2 = x^{2q} - (-1)^n. For n even, (x^q-1)(x^q+1)=2F^2 with gcd 2 gives x^q = (2b)^2 +- 1. Lebesgue (x^q = z^2+1 has no solution) and Ko Chao / Catalan for exponent 2 (only 3^2-1=2^3, but x is odd) rule this out. For n odd, x^{2q}+1 = 2y^2: q=2 is the classical x^4+1=2y^2, and q>=3 needs the known theorem that x^n+y^n=2z^2 has only trivial primitive solutions (attributed variously to Darmon-Merel, Ribet, Bennett-Skinner; check the exact citation). A strong team can write this up in a day. Lean is hard only because of the modular-method citation; the even-n half and q=2 are elementary.",
+      "status_check": "prior.py on 2408.03836: open-math-agents PR #94712 (merged) and a batch PR. I cloned open-math-agents: the statement file statements/arxiv-2408.03836.lean formalizes Conjecture 4.6 (class numbers), not this one. Web search 'perfect powers companion Pell sequence' found Bennett's result on x^2-2y^{2n}=+-1 (that one has the power in the Pell part, not here) and the Cohn/Petho Pell-number results. No source states this conjecture as settled. The exact source for the x^n+y^n=2z^2 theorem was not confirmed: search extracts only, the papers were not opened.",
+      "tractability": 6,
+      "interest": 3,
+      "lean_difficulty": 9
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+ "statement": "Conjecture 3 of arXiv:2406.19273v1, Section 5.3, in precise form: for a finite (connected) simple graph G=(V,E) and a strategy set C, there are no n>=3 pairwise distinct profiles u(1),...,u(n): V->C such that for every v and t (indices mod n) w(v,c|u(t)) = |{x in N(v): u_x(t)=c}| has a unique maximiser c, and u_v(t+1) is that maximiser. The paper does not say 'distinct'; without it a repeated equilibrium or 2-cycle would be a trivial counterexample, so distinctness is the intended reading.",
+ "verdict": "already_solved",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Settled before it was posed: it is a special case of a theorem of S. Poljak and M. Sura (Combinatorica 3 (1983) 119-121), which the scout already pointed to. Per its abstract: symmetric influence function w(u,v), opinions from a finite set, at each step everyone accepts the w-weighted majority opinion of the other members; the eventual period is one or two. Take w = adjacency matrix. In a deterministic cycle every maximiser is unique, so tie-breaking conventions are irrelevant. LIMIT: only the abstract was seen (in search extracts), not the paper's full text; the direct proof below removes dependence on it. Goles-Olivos (1980/81) is cited in the literature as an independent proof, at least for the binary case. DIRECT PROOF (standard argument, not claimed as new): for profiles p,q put A(p,q) = #{ordered adjacent pairs (v,x): q_v = p_x} = sum_v w(v,q_v|p). A(p,q)=A(q,p) by swapping v and x, since adjacency is symmetric. As u(t+1)_v is the unique maximiser of w(v,.|u(t)) for every v, A(u(t),u(t+1)) >= A(u(t),u(t-1)) = A(u(t-1),u(t)), with equality iff u(t+1)=u(t-1). Around a cycle the numbers A(u(t),u(t+1)) are non-decreasing and periodic, hence constant, so u(t+1)=u(t-1) for all t. For n>=3, t-1 and t+1 are different indices mod n, contradicting distinctness. Connectedness is not needed. NUMERICAL CHECK (check.py): all labelled graphs without isolated vertices on 2 to 5 vertices, 3 strategies: only cycle lengths 1 (2700) and 2 (2889) occur. No write-up or Lean formalisation was made, following the instruction to stop once settled. SEARCH LIMITS: most GitHub queries were rate-limited; Zenodo, Palomar and the citation lookup were blocked; the journal version of the source was not read. No paper explicitly resolving Conjecture 3 by name was found.",
+ "references": [
+  "Source: arXiv:2406.19273v1, Conjecture 3 (Section 5.3; text read)",
+  "S. Poljak, M. Sura, On periodical behaviour in societies with symmetric influences, Combinatorica 3 (1983) 119-121, doi:10.1007/BF02579347 (abstract seen only as search extract)",
+  "E. Goles, J. Olivos, Comportement periodique des fonctions a seuil binaires et applications, Discrete Applied Math. 3 (1981) 93-105 (not read; cited via arXiv:1606.05496)",
+  "J. Haslegrave, C. Cannings, Majority dynamics with one nonconformist, arXiv:1606.05496 (relevant passage read; attributes the period 1 or 2 theorem to both)",
+  "arXiv:2301.02889 (relevant passages read; cites Goles-Martinez for limit cycles of length at most 2 in synchronous coordination games)"
+ ],
+ "lean_status": "none",
+ "next_step": "Optional: read the full text of Poljak-Sura to confirm the exact theorem and tie rule; formalise the short direct proof in Lean if a checked record is wanted, credited as a known result."
+}
