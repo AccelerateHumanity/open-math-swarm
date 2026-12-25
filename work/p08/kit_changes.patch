@@ -1,0 +1,130 @@
+diff --git a/cloud/leancheck.py b/cloud/leancheck.py
+index 6ad4a71..0cd51ee 100644
+--- a/cloud/leancheck.py
++++ b/cloud/leancheck.py
+@@ -16,9 +16,12 @@ import os
+ import pathlib
+ import re
+ import shutil
++import signal
+ import subprocess
+ import sys
+ import tempfile
++import threading
++import time
+ 
+ HERE = pathlib.Path(__file__).resolve().parent
+ REPO = HERE.parent
+@@ -47,6 +50,37 @@ if not (FC / ".lake/build/lib/lean/FormalConjecturesUtil.olean").exists():
+     sys.exit("LEAN NOT READY: Mathlib is still being compiled on this machine. Do not wait and do not run lake "
+              "yourself. Save the Lean file as a draft (lean_status draft, with lean_path); it is checked later.")
+ 
++# Two Lean processes share 16 GB here: one with a huge `decide` must fail by itself, not take the machine down.
++CAP_GB = 6.5
++CAPPED = []
++
++
++def watch_memory():
++    """Stop any Lean process below this one whose private memory passes the cap."""
++    while True:
++        time.sleep(1)
++        info = {}
++        for d in pathlib.Path("/proc").iterdir():
++            if d.name.isdigit():
++                try:
++                    f = dict(l.split(":", 1) for l in (d / "status").read_text().splitlines())
++                    info[int(d.name)] = (int(f["PPid"]), int(f.get("RssAnon", "0").split()[0]) / 2**20)
++                except (OSError, KeyError, ValueError):
++                    pass
++        for pid, (_, gb) in info.items():
++            q = pid
++            while q in info and q != os.getpid():
++                q = info[q][0]
++            if q == os.getpid() and pid != q and gb > CAP_GB:
++                CAPPED.append(pid)
++                print(f"MEMORY: Lean passed {CAP_GB} GB and was stopped. Split a large decide into lemmas.", flush=True)
++                try:
++                    os.kill(pid, signal.SIGKILL)
++                except OSError:
++                    pass
++
++
++threading.Thread(target=watch_memory, daemon=True).start()
+ slot = take_slot("lean", SLOTS, 3000)
+ if slot is None:
+     sys.exit("BUSY: no free Lean slot after 50 minutes; try again")
+diff --git a/cloud/prior.py b/cloud/prior.py
+index c7dfc63..7a5546e 100644
+--- a/cloud/prior.py
++++ b/cloud/prior.py
+@@ -16,7 +16,7 @@ except ImportError:
+     import fcntl
+     lock = lambda f: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); unlock = lambda f: fcntl.flock(f, fcntl.LOCK_UN)
+ ROOT = pathlib.Path(__file__).resolve().parent.parent; CACHE = pathlib.Path.home() / "lab" / "prior_cache"; CACHE.mkdir(parents=True, exist_ok=True)
+-GAP = {"github": 0.5 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
++GAP = {"github": 0, "ghrest": 3 if shutil.which("gh") else 6.5, "zenodo": 1.5, "palomar": 1.0, "s2": 3.2}
+ STOP = set("the a an of for in on and or to with is are be that this all any every from by at as its it conjecture problem question open".split())
+ 
+ 
+@@ -38,7 +38,9 @@ def slot(svc):
+ def ask(svc, key, fn):
+     p = CACHE / (svc + "_" + hashlib.sha1(key.encode()).hexdigest()[:16] + ".json")
+     if p.exists() and time.time() - p.stat().st_mtime < 43200: return json.loads(p.read_text(encoding="utf-8"))
+-    err = None
++    err = None; pause = CACHE / "github.pause"
++    if svc == "github" and pause.exists() and time.time() < float(pause.read_text() or 0):
++        return {"error": "GitHub search quota used up: NOT SEARCHED, run this again in a few minutes"}
+     for i in range(3):
+         slot(svc)
+         try:
+@@ -46,6 +48,10 @@ def ask(svc, key, fn):
+         except Exception as e:
+             err = e
+             if "Tunnel connection failed: 403" in str(e): return {"error": "host blocked on this machine: NOT SEARCHED"}
++            if "rate limit" in str(e).lower():
++                # The quota is shared by all sessions of the account: pause every GitHub search here, do not hammer.
++                (CACHE / "github.pause").write_text(str(time.time() + 60))
++                return {"error": "GitHub search quota used up: NOT SEARCHED, run this again in a few minutes"}
+             time.sleep(4 * (i + 1))
+     return {"error": repr(err)[:200]}
+ 
+@@ -69,9 +75,8 @@ def gql(kind, q, n):
+ 
+ 
+ def gh(kind, q, n=15):
+-    if shutil.which("gh"):
+-        try: return gql(kind, q, n)
+-        except Exception: pass  # not signed in on this machine: use the public search below
++    # GraphQL is refused on this machine: REST search, 30 requests a minute for all agents together.
++    slot("ghrest")
+     if not shutil.which("gh"): return web(f"https://api.github.com/search/{kind}?" + urllib.parse.urlencode({"q": q, "per_page": n}))["items"]
+     r = subprocess.run(["gh", "api", "-X", "GET", f"search/{kind}", "-f", f"q={q}", "-f", f"per_page={n}"], capture_output=True, timeout=60)
+     if r.returncode: raise RuntimeError(r.stderr.decode("utf-8", "replace")[:200])
+@@ -132,6 +137,16 @@ def trackers(kind, key):
+     return []
+ 
+ 
++OMA = pathlib.Path.home() / "lab" / "repos" / "lts_pr"
++
++
++def oma(num):
++    """Files of the public repository lefttosolve2/open-math-agents (main branch, git copy of 25 December 2026) for one paper."""
++    f = OMA / "all.txt"
++    if not f.exists(): return {"error": "no copy on this machine: NOT SEARCHED"}
++    return [{"file": l} for l in f.read_text(encoding="utf-8").splitlines() if num in l][:30]
++
++
+ def show(name, rows):
+     if isinstance(rows, dict): print(f"## {name}: no answer ({rows['error']})"); return
+     print(f"## {name}: {len(rows) or 'nothing'}")
+@@ -145,6 +160,10 @@ if __name__ == "__main__":
+     if a.name: n = a.name.replace("«", "").replace("»", ""); show(f"Trackers of solved problems: {n}", trackers("fc", n)); show(f"GitHub issues and pull requests that name {n}", issues(f'"{n}"'))
+     if num:
+         show(f"Trackers that mention arXiv:{num} (the paper, not always this statement)", trackers("arxiv", num))
++        show(f"Open Math Agents, merged files for arXiv:{num}", oma(num))
++        print(f"  (proofs/arxiv-NUMBER.lean = the listed statement is settled in Lean; .R1.H1 = only a piece of a reduction. Read them with "
++              f"the Read tool under {OMA}/statements/ , /proofs/ and /reductions/ . Compare with your statement: it may be "
++              f"another one of the paper. Try also the numbers of earlier papers that posed the conjecture. Open pull requests are not included.)")
+         show(f"GitHub issues and pull requests that name {num}", issues(f'"{num}"')); show(f"GitHub repositories that name {num}", repos(num))
+         show(f"Zenodo records that name {num}", zen(f'"{num}"')); show(f"Papers citing arXiv:{num}", cites(num))
+     for w in words:

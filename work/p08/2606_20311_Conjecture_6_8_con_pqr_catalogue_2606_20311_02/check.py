@@ -10,4 +10,4 @@ for args in [(2,3,7,2,2,1,1),(3,2,7,2,1,2,1)]:
     print(args, 'A min coeff', min(A.all_coeffs()), 'A(1)=',A.eval(1), 'deg',A.degree(),
           '| B min coeff', min(B.all_coeffs()), 'B(1)=',B.eval(1),'deg',B.degree())
     print(' A coeffs', A.all_coeffs()[::-1]); print(' B coeffs', B.all_coeffs()[::-1])
-    full=Poly(expand((x*(1-x**42)/(1-x))**2),x); print(' A*B == (x(1-x^42)/(1-x))^2:', A*B==full)
+    full=Poly(x**2*sum(x**i for i in range(42))**2,x); print(' A*B == (x(1-x^42)/(1-x))^2:', A*B==full)

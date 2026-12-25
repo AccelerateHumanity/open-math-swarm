@@ -1,0 +1,8 @@
+{"statement": "arXiv:2606.20311 Conjecture 6.8: for distinct primes p,q,r and every (a,b,c,d) in {0,1,2}^4 not excluded by Corollary 6.3 and not in Table 2, one of A_{abcd}=x phi_p^2 phi_q^2 phi_pq^a phi_pr^b phi_qr^c phi_pqr^d and B_{2-a,2-b,2-c,2-d}=x phi_r^2 phi_pq^{2-a} phi_pr^{2-b} phi_qr^{2-c} phi_pqr^{2-d} has a negative coefficient. (Literally 34 vectors remain, since Table 2 prints 2112 twice.)",
+ "verdict": "claimed_disproof", "confidence": 0.97, "complete_argument": true,
+ "summary": "Counterexample (a,b,c,d)=(2,2,1,1), (p,q,r)=(2,3,7): A = x(1+x^2+x^4)(1+x^7)(1+x^7+x^14)(1+x^21) and B = x phi_7^2 phi_21 phi_42 both have nonnegative coefficients, A(1)=36, B(1)=49, A*B=(x(1-x^42)/(1-x))^2. The equivalent 2121 at (3,2,7) gives the same polynomials, so the counterexample survives any one-row repair of the duplicated Table 2 row. Lean-checked.",
+ "lean_status": "accepted", "lean_id": "own_arXiv_2606_20311_Conjecture_6_8_d0e8087f", "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p08/2606_20311_Conjecture_6_8_con_pqr_catalogue_2606_20311_02/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p08/2606_20311_Conjecture_6_8_con_pqr_catalogue_2606_20311_02/writeup.md",
+ "next_step": "Prove that 2211 (and 2121 after swapping p and q) gives a nonnegative pair exactly when p=2 and r = 1 mod q, and show that every other remaining vector has a negative coefficient (corrected classification).",
+ "references": ["arXiv:2606.20311 (Fiore, Nasr, Stone)", "arXiv:2408.10331 (Chao, Gabel, Larson, Nasr)"]}

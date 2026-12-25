@@ -1,5 +1,16 @@
-{"statement": "For distinct primes p,q, Q_01(x) = x Phi_q(x)^2 Phi_{p^2 q}(x) has all coefficients nonnegative iff p = 2 and q = 1 mod 4 (arXiv:2606.20311, Conjecture 5.7).",
- "verdict": "claimed_proof", "confidence": 0.97, "complete_argument": true,
- "lean_status": "accepted", "lean_id": "own_arXiv_2606_20311_Conjecture_5_7_8cc62184", "lean_mode": "proof",
- "lean_path": "work/p08/2606_20311_Conjecture_5_7_con_q01_catalogue_2606_20311_01/solution.lean",
- "writeup_path": "work/p08/2606_20311_Conjecture_5_7_con_q01_catalogue_2606_20311_01/writeup.md"}
+{
+ "statement": "For distinct primes p, q let Q_01(x) = x * Phi_q(x)^2 * Phi_{p^2 q}(x), where Phi_d is the d-th cyclotomic polynomial. Conjecture 5.7 of arXiv:2606.20311: Q_01 has nonnegative coefficients if and only if p = 2 and q = 1 mod 4. The brief states this correctly.",
+ "verdict": "claimed_proof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "The conjecture is true, and the full statement is proved in Lean, both directions and the p = 2 case included (checker PASS).\n\nSetup. Let A = Q_01/x. From Phi_q(x)(x-1) = x^q - 1 and Phi_{p^2 q}(x) = Phi_{pq}(x^p) one gets A(1-x)^2(1-x^{p^2})(1-x^{pq}) = (1-x^q)^2(1-x^p)(1-x^{p^2 q}). Let H(n) = p*floor(n/p^2) + min(n mod p^2 + 1, p). Then sum H(n)x^n * (1-x)^2(1-x^{p^2}) = 1 - x^p, because H(n) - H(n-p^2) = min(n+1, p). Cancelling in Z[[x]] gives A(1-x^{pq}) = (1-x^q)^2(1-x^{p^2 q}) * sum H(n)x^n. So for k < pq, [x^k]A = H(k) - 2H(k-q) + H(k-2q).\n\nOdd p = 2m+1. Each case has an explicit negative coefficient.\n(B) 2q < p: k = p gives -1.\n(A) 2q > p and q + m < p^2: k = q + m gives p - 2(m+1) = -1.\n(C) q + m >= p^2. Then 2q + p^2 <= pq; for p = 3 this uses that q is prime, so q >= 11. Write q = p^2 a + t with 0 < t < p^2.\n  - t < p: k = q + p^2 a + p - 1 gives -t.\n  - t >= p and t + p - 1 < p^2: k = q + p^2(a+1) + p - 1 gives -p.\n  - t + p - 1 >= p^2: the same k gives t - p^2.\nIn all subcases 2q <= k < 2q + p^2 <= pq, so the formula applies.\n\np = 2. Here A = (1-x^q)^2(1+x^{2q}) * sum H(n)x^n, with H(n) = 2*floor(n/4) + min(n mod 4 + 1, 2). Every coefficient is then a Presburger expression. It is nonnegative when q = 1 mod 4 (checked by omega), and it equals -1 at k = 2q-2 when q = 3 mod 4. This reproves the paper's Theorem 5.8 independently.\n\nNumerics: all prime pairs with p < 48, q < 80 agree with the conjecture.\n\nPrior art: no solution was found. The prior.py trackers and Open Math Agents had nothing, and web searches found nothing. GitHub search was rate-limited and is incomplete: one code search returned 4 hits for the arXiv number that I could not open. Zenodo, Palomar and Semantic Scholar were blocked.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2606_20311_Conjecture_5_7_8cc62184",
+ "lean_mode": "proof",
+ "lean_path": "/home/user/open-math-swarm/work/p08/2606_20311_Conjecture_5_7_con_q01_catalogue_2606_20311_01/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p08/2606_20311_Conjecture_5_7_con_q01_catalogue_2606_20311_01/writeup.md",
+ "references": [
+  "E. Fiore, G. D. Nasr, C. Stone, Dice Relabeling Using Square-Sided Dice, arXiv:2606.20311, Conjecture 5.7 and Theorem 5.8"
+ ],
+ "next_step": "Finish the GitHub prior-art search, which was rate-limited: run prior.py again and open the 4 code-search hits for 2606.20311."
+}
