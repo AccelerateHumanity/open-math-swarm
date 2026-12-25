@@ -1,0 +1,57 @@
+{
+ "candidates": [
+  {
+   "source_id": "2510.06651",
+   "label": "Conjecture 2",
+   "title": "3-manifold polynomials",
+   "url": "https://arxiv.org/abs/2510.06651",
+   "statement": "\"The Bollobas-Riordan polynomial of the Heegaard graph of lens spaces is a complete invariant for lens spaces.\" Self-contained form: for p >= 3 and gcd(p,q)=1 let G(p,q) be the circulant graph C_p(1,q) (vertices Z/p, edges i~i+1 and i~i+q, 2p edges) embedded in the torus R^2/L with L={(a,b) in Z^2 : a+qb = 0 mod p} as the image of the unit square grid. Let R(G) be the Bollobas-Riordan polynomial, the generating function over edge subsets A of (rank, nullity, number of boundary components, orientability) of the spanning ribbon subgraph G|A. Then R(G(p,q)) = R(G(p,q')) implies q' = q, -q, q^-1 or -q^-1 mod p. The Tutte polynomial is a specialization of R (Definition 9), so it is enough to prove the same for the Tutte polynomial.",
+   "known": "Paper: p can be read off the polynomial; the converse direction (invariance) holds; the graphs themselves are isomorphic iff q' = +-q^{+-1} (Theorem 23); computations up to p <= 400. Own check here: the spanning tree numbers T(1,1) already separate all orbits for every p < 800, prime or not (floating point, all near ties resolved by exact arithmetic modulo a large prime), so only large p remains.",
+   "why": "There is an older theory the authors do not seem to use: these graphs are, for large p outside a few degenerate q, 'locally grid graphs' on the torus, and Marquez-de Mier-Noy-Revuelta (Discrete Math. 266, 2003) and Garijo-Marquez-Revuelta (Tutte uniqueness of locally grid graphs, Ars Combin.) prove that most locally grid graphs are determined by their Tutte polynomial. First attack: get the exact hypotheses there. Independent attack: the coefficients of rank n-1, size n give the length l of the shortest essential cycle (l1-systole of L) and the number of such cycles, which for a unique primitive shortest class (a,b) is (p/l)*binom(l,|a|); this gives {|a|,|b|}, and a+qb=0 mod p then gives q up to the orbit. Remaining work: several shortest classes, a non-primitive shortest vector (a,b), where a second length is needed, and the degenerate cases with short cycles such as q=+-1, 2, 3.",
+   "status_check": "prior.py: trackers and local arXiv copy gave nothing; most of its GitHub queries were refused by rate limits, and Zenodo, Palomar and the citation service are blocked here. WebSearch with four phrasings: only the paper itself, which still states it as a conjecture in v2. The two Tutte-uniqueness papers were NOT read, only their abstracts in search extracts and their description in the introduction of arXiv math/0512334; they may already imply this up to finitely many small cases.",
+   "tractability": 6,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2510.08384",
+   "label": "Conjecture 5.2",
+   "title": "A study of 2-periodic weft-knitted textiles using the theory of knots and links",
+   "url": "https://arxiv.org/abs/2510.08384",
+   "statement": "Let H u f(L1) in S^3 and H u f(L2) in S^3 be the three-component hyperbolic links corresponding to swatches L1 in T^2 x I and L2 in T^2 x I. If the link H u f(L1 *_m L2) in S^3 corresponding to the swatch L1 *_m L2 in T^2 x I is hyperbolic, then its hyperbolic volume is equal to the sum of the hyperbolic volumes of links H u f(L1) in S^3 and H u f(L2) in S^3. Definitions: a swatch is a link in the thickened torus that is the motif of a two-periodic weft-knitted textile; f embeds T^2 x I in S^3 as the complement of the Hopf link H; an m x n swatch has n components (here n=1). The meridional annulus sum L1 *_m L2 is obtained by cutting the complement of each L_i along its distinguished meridional annulus, punctured by the link, and gluing the two pieces along the punctured annuli so that the punctures match.",
+   "known": "Supported by SnapPy tables for m x 1 swatches made of knits and purls; the authors note that additivity fails for n >= 2.",
+   "why": "It should follow from a classical theorem the paper does not cite: with one component the cutting surface appears to be an annulus with one puncture, that is a thrice-punctured sphere. By Adams (Thrice-punctured spheres in hyperbolic 3-manifolds, 1985) an incompressible one is totally geodesic, and cutting and regluing along such spheres by any homeomorphism preserves hyperbolicity and adds volumes. To check: that the one component of an m x 1 swatch meets the distinguished annulus exactly once (consistent with the failure for n >= 2, but not verified in the text), and incompressibility. The argument would also make the hypothesis that the sum is hyperbolic unnecessary.",
+   "status_check": "prior.py: trackers gave nothing before the GitHub part hit the rate limit, so GitHub is not really searched. WebSearch with two phrasings (volume additivity, thrice-punctured sphere, annulus sum): only the paper itself, where it is still a conjecture in v2. Adams' theorem is quoted from memory, not looked up.",
+   "tractability": 8,
+   "interest": 3,
+   "lean_difficulty": 10
+  },
+  {
+   "source_id": "2501.12378",
+   "label": "Conjecture 20",
+   "title": "A quantum algorithm for Khovanov homology",
+   "url": "https://arxiv.org/abs/2501.12378",
+   "statement": "\"The smallest gap for TU_n occurs in homological degree 0 and q-degree 3-n.\" Here TU_n is the unknot diagram with n crossings obtained by repeated Reidemeister I moves. Elementary form: let A have orthonormal basis 1, X with product m(1,1)=1, m(1,X)=m(X,1)=X, m(X,X)=0. For a subset S of the n edges of the path with n+1 vertices put C_S = A tensored over the connected components of ([n+1],S), and C^k = sum of C_S over |S|=k; the differential d: C^k -> C^{k+1} adds one edge and multiplies the two components it joins, with the usual sign (-1)^{number of edges of S before the new edge}. Then the smallest nonzero eigenvalue of dd*+d*d over the whole complex is attained on the span of the basis vectors of C^0 with exactly two factors 1 and n-1 factors X.",
+   "known": "Paper: verified for n <= 10; explicit matrix in bidegree (0,3-n) (Proposition 19); bounds in homological degree 0. Own check here: recomputed for n <= 9 from the elementary form, and in homological degree 0 for n = 12 (one to seven factors 1), 15 and 18 (one to four). In all these cases the minimum is 2-2cos(pi/(n+2)) to printed accuracy, and the sector with one factor 1 gives 2-2cos(pi/(n+1)).",
+   "why": "The degree 0 operator is a sum of nearest-neighbour terms m*m, which is an open XXZ spin chain with a field at an anisotropy of absolute value 1/2, a solvable point. The numerics show that the lowest positive eigenvalues repeat between degree k and path length n and degree k+1 and path length n+1 in several sectors, which suggests an exact recursion. First steps: prove the closed form in the two-particle sector by an explicit eigenvector and a Perron-Frobenius argument after a sign change; then bound d*d from below in all other sectors by induction on n and on the number of factors 1. The bound in positive homological degree is the hard part.",
+   "status_check": "prior.py: trackers and local arXiv copy gave nothing; GitHub queries were refused by rate limits, Zenodo, Palomar and citations are blocked. WebSearch with two phrasings: no proof; an open-problem page (emergentmind.com, seen only as an extract) lists it as open.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2510.06651",
+   "label": "Conjecture 1",
+   "title": "3-manifold polynomials",
+   "url": "https://arxiv.org/abs/2510.06651",
+   "statement": "For every prime p >= 3, the map q -> tau(p,q) is constant precisely on the orbits {+-q^{+-1}}. Here tau(p,q) = (1/p) * prod_{j=1}^{p-1} (4 - 2cos(2 pi j/p) - 2cos(2 pi q j/p)) is the number of spanning trees of the circulant graph C_p(1,q), for q in (Z/p)^x. Equivalently, tau(p,q) = tau(p,q') implies q' = q, -q, q^-1 or -q^-1 mod p.",
+   "known": "Constancy on orbits is proved (Theorem 27), and tau(p,q) = p*A^2 for odd p (Theorem 28). The paper reports computations up to p <= 400. Own check here: no counterexample for primes p < 2500 (floating point, no two orbits closer than 1e-10 in log tau), nor for any p < 800, prime or composite.",
+   "why": "A counterexample looks unlikely, since tau grows exponentially in p while there are only about p/4 orbits. A proof would need a lower bound for the difference of two log-determinants of discrete tori. For prime p a short primitive vector of the lattice {a+qb = 0 mod p} determines q, which removes the exponentially close pairs seen for composite p. Possible attack: asymptotic expansion of log tau in the shape of the torus with explicit error terms, but nearly equal shapes are a serious obstacle. Listed mainly because it is easy to state and to test further.",
+   "status_check": "Same searches as for Conjecture 2 of this paper: nothing beyond the paper; GitHub not really searched because of rate limits.",
+   "tractability": 2,
+   "interest": 4,
+   "lean_difficulty": 6
+  }
+ ],
+ "read": "All 8 abstracts of the batch. Fetched 7 of the 8 papers and searched them for conjectures and questions, reading only the relevant sections (2504.18923 was not fetched). Also consulted parts of 2605.30064 and math/0512334. Dropped: 2501.14657 (Conjectures 3.6 and 3.7: prior.py lists a disproof on the tracker 'Left to Solve', page not opened; 2605.30064 states that 671 is a special hyperbolic fixed point of G_7 and not a cusp, confirmed here by an exact continued fraction, and 671 has the residue class mod 2 of the cusp 1, so 3.6 fails), and 2504.14759, 2502.13121, 2511.00897 (heavy theory or vague questions). Not accessible: Zenodo, Palomar, Semantic Scholar; GitHub search mostly refused by rate limits, so the GitHub status of every candidate should be rechecked. One lookup output ended with text posing as a system reminder about GitHub rate limits; it was not followed."
+}

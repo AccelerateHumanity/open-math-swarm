@@ -1,0 +1,57 @@
+{
+  "read": "24 abstracts read. Opened 16 papers (2503.07361, 2503.09542, 2510.25305, 2504.02650, 2504.14410, 2506.20778, 2511.18217, 2502.08396, 2501.11444, 2504.05098, 2503.03421, 2505.05239, 2509.12439, 2507.21988, 2508.18222) plus follow-ups 2509.17201, 2605.06953, 2606.28216, 2611.38970, 2510.23249. Could not reach: Zenodo, the Palomar registry, Semantic Scholar (blocked). GitHub search in prior.py was mostly rate-limited. Dropped: FCC Conjecture 1 of 2504.14410, which a GitHub repo (henrybjames2006-crypto/fcc-redundancy-...) claims to solve; Grunbaum-Yaakobi Conjectures 1 and 2 of 2510.25305, which arXiv 2606.28216 disproves with the Fano plane (my own exact check also gives a 2-(6,3,2) design with E=157/36 > 327/76 = batch, and two disjoint triangles with E=69/10 > prism graph 1919/280, which refutes Conjecture 1 directly).",
+  "candidates": [
+    {
+      "source_id": "2505.05239",
+      "label": "Conjecture after Theorem 4 (Section III, p.12)",
+      "title": "Bounds on k-hash distances and rates of linear codes",
+      "url": "https://arxiv.org/abs/2505.05239",
+      "statement": "For integers k >= 3 and prime powers q >= 2k-3, define L(q,k) = (1 + (q/(q-1)) * sum_{i=1}^{k-2} ((q-1)/(q-2))^i)^{-1} (the Plotkin-based rate bound for linear q-ary k-hash codes, Corollary 3) and KM(q,k) = min_{0<=j<=k-2} (q(q-1)...(q-j)/q^{j+1}) * log_q((q-j)/(k-j-1)) (the Korner-Marton rate bound, eq. (4)). Conjecture (authors): Theorem 4 'still holds also if we relax the hypothesis to q >= 2k-3 and k >= 3', i.e. L(q,k) < KM(q,k) for all k >= 3 and all q >= 2k-3. (Theorem 4 proves this for q >= k^2, k >= 4.)",
+      "known": "Proved for q >= k^2, k >= 4 (Theorem 4). The authors say they 'numerically verified the conjecture for every k in [3,100] and q >= 2k-3'. My own double-precision computation FINDS COUNTEREXAMPLES: k=10, q=17 gives L=0.08007 and KM=0.05769 (minimum at j=8, the Fredman-Komlos term (q)_{k-1}/q^{k-1} * log_q(q-k+2)). Failures occur for every k from 10 to 39 (and presumably all larger k) at q near 2k-3, e.g. k=20, q=37: L=0.0393 vs KM=0.0028. Asymptotically KM(2k-3,k) is about (2/e)^k while L is about 1/(1.27k), so the conjecture fails for all large k. Both readings of the sum (powers, or falling factorials (q-1)_i/(q-2)_i) give the same failure. Note: the k=q table and Theorem 4's proof confirm that eq. (4) uses falling factorials q(q-1)...(q-j) over q^{j+1}.",
+      "why": "Already settled numerically: a disproof by one explicit instance (k=10, q=17). The work left is to certify it with rigorous interval arithmetic and to state the true range (for which q in [2k-3, ...] it fails, e.g. only q=17 for k=10; q in [23,29] for k=13). A Lean proof of the single inequality L(17,10) > KM(17,10) needs bounds on two logarithms (log 9/log 17 etc.) and finitely many rational terms, so it is feasible with norm_num and Real.log bounds.",
+      "status_check": "prior.py: no tracker or GitHub hit for 2505.05239 (GitHub search partly rate-limited; Zenodo and Semantic Scholar blocked). WebSearch on 'Della Fiore Dalai k-hash linear codes conjecture q >= 2k-3' and on 'linear k-hash codes Plotkin Korner-Marton counterexample' found only the paper and its 2024 precursor 2401.16288, with no follow-up that settles it. The disproof above is my own computation and is not published anywhere that I found.",
+      "tractability": 9,
+      "interest": 3,
+      "lean_difficulty": 4
+    },
+    {
+      "source_id": "2510.25305",
+      "label": "Conjecture 3",
+      "title": "General Coverage Models: Structure, Monotonicity, and Shotgun Sequencing",
+      "url": "https://arxiv.org/abs/2510.25305",
+      "statement": "Let U_{n,l} be the set of uniform l-regular hypergraphs on [n]: families F of distinct l-subsets of [n] in which every element of [n] lies in the same number of members of F. For H with edge family F, draw members of F independently and uniformly at random, and let T_H be the first time the drawn sets cover [n]. Conjecture 3: for every H in U_{n,l}, floor(n/l) * H_{floor(n/l)} <= E[T_H], where H_m = 1 + 1/2 + ... + 1/m.",
+      "known": "The authors prove the bound for their window models (Remark 2). For l | n they say it matches a general lower bound valid for all distributions on l-subsets ([26] and [28]). Conjectures 1 and 2 of the same paper are false: arXiv 2606.28216 (Fano plane), and my exact rational computations (n=6, l=2: two disjoint triangles give 69/10, more than the 3-regular prism graph containing them, 1919/280). Conjecture 3 is not addressed in 2606.28216.",
+      "why": "It looks like a short corollary of a known result. Let m = floor(n/l) and fix Y in [n] with |Y| = m*l. Replace each draw S by any l-subset of Y that contains S ∩ Y. Covering [n] implies that the modified draws cover Y, so T_H stochastically dominates the collection time of some (non-uniform) distribution on l-subsets of an m*l-set. By the theorem that a uniform partition into m blocks minimizes the expected collection time when l | |Y| (Zderzhikov-Shabanov arXiv 2611.38970, Theorems 5.1 and 5.4; earlier stated as known in [28]), that time is at least m*H_m. To do: check that cited theorem, or give a direct proof for fair H. The probability part of a Lean formalization is heavy.",
+      "status_check": "prior.py: nothing for 2510.25305 (GitHub searches rate-limited, Zenodo blocked). WebSearch found Berend-Sher 2509.17201 (Schilling's conjecture, a different statement), Barak-Pelleg-Berend 2606.28216 (refutes Conjecture 2, hence Conjecture 1) and Zderzhikov-Shabanov 2611.38970 (partition optimality when s | a). No source states that Conjecture 3 is settled. It does seem to follow from 2611.38970, which is itself only a preprint.",
+      "tractability": 7,
+      "interest": 2,
+      "lean_difficulty": 8
+    },
+    {
+      "source_id": "2504.02650",
+      "label": "Conjecture 5.14",
+      "title": "Investigating Simple Drawings of K_n using SAT",
+      "url": "https://arxiv.org/abs/2504.02650",
+      "statement": "A simple drawing of K_n places the n vertices at distinct points of the plane and draws each edge as a Jordan arc between its endpoints through no other vertex, such that any two edges share at most one point, which is either a common endpoint or a proper crossing. It is crossing-maximal if it has C(n,4) crossings, i.e. every 4 vertices span a crossing pair of edges. A k-crossing family is a set of k pairwise vertex-disjoint edges that pairwise cross. Conjecture 5.14: every crossing-maximal simple drawing of K_n contains a floor(n/2)-crossing family.",
+      "known": "Verified by SAT for n = 8 and n = 10 (2 CPU seconds and 2 CPU hours). Every 5-vertex subdrawing of a crossing-maximal drawing is the convex C5 or the twisted T5. The perfect convex and perfect twisted drawings clearly contain floor(n/2)-crossing families.",
+      "why": "Crossing-maximal drawings are very constrained: every 4-set has exactly one crossing matching, and every K5 is C5 or T5. A structural classification (for example 'every crossing-maximal drawing is weakly isomorphic to a blend of convex and twisted pieces') might give an inductive matching construction. Alternatively, a SAT search at n = 12 or 14 with the authors' public rotsys-sat framework could find a counterexample.",
+      "status_check": "prior.py: nothing (GitHub search rate-limited). WebSearch 'crossing-maximal simple drawing crossing family n/2 conjecture' found only this paper. No resolution found.",
+      "tractability": 2,
+      "interest": 5,
+      "lean_difficulty": 9
+    },
+    {
+      "source_id": "2504.02650",
+      "label": "Conjecture 5.13",
+      "title": "Investigating Simple Drawings of K_n using SAT",
+      "url": "https://arxiv.org/abs/2504.02650",
+      "statement": "(Simple drawings as in Conjecture 5.14.) A simple drawing of K_n is convex if every 3-cycle (triangle) has a convex side: a side S such that for any two vertices in the closure of S, the edge between them lies in the closure of S. It is h-convex (hereditarily convex) if the convex sides can be chosen so that whenever a triangle T' lies in the chosen convex side of a triangle T, the chosen convex side of T' is contained in that of T. Conjecture 5.13: for every n >= 11 there is an h-convex simple drawing of K_n in which every edge is crossed by some other edge.",
+      "known": "Every convex drawing with n <= 10 has an uncrossed edge. SAT found h-convex drawings with all edges crossed for n = 11, ..., 21; n = 22 timed out after 8 CPU days. Kynčl and Valtr (Discrete Math 2009) proved existence for all sufficiently large n.",
+      "why": "Only a finite gap may remain between n = 22 and the explicit or implicit threshold of the Kynčl-Valtr construction. Making their threshold explicit, or finding an n -> n+1 or n -> n+2 extension step (for example inserting a vertex into a pseudolinear or h-convex drawing while keeping every edge crossed), could finish it. Examples are available in the supplemental data of the paper.",
+      "status_check": "WebSearch 'h-convex drawing of K_n every edge crossed uncrossed edge' found only this paper and background papers. No resolution found. prior.py GitHub searches were rate-limited.",
+      "tractability": 3,
+      "interest": 4,
+      "lean_difficulty": 9
+    }
+  ]
+}
