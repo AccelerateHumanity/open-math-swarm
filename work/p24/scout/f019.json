@@ -1,0 +1,96 @@
+{
+ "candidates": [
+  {
+   "source_id": "2401.01238",
+   "label": "Section 6, Conjecture 2 (also arXiv 2410.10337, Section 6, item 3)",
+   "title": "On the Girth of Graph Lifts",
+   "url": "https://arxiv.org/abs/2401.01238",
+   "statement": "Original wording: 'The minimal possible rho for a graph in D(H23) is rho(H23).' Self-contained: Let G be a finite connected graph (multi-edges and loops allowed) in which exactly half of the vertices have degree 2 and the other half have degree 3. Let rho(G) be the spectral radius of its non-backtracking matrix B (rows and columns indexed by directed edges, B_{f,e}=1 iff f starts where e ends and f is not the reverse of e); equivalently rho(G) is the growth rate of balls in the universal covering tree of G. Then rho(G) >= rho(K_4 minus an edge) = rho_0 = 1.52137..., the real root of x^3 = x + 2.",
+   "known": "Paper: rho(G) > 2^(3/5) = 1.5157... for every such G (entropy bound of Alon-Hoory-Linial with the equality case of Eisner-Hoory), with no gap above 2^(3/5). H23 is the two-vertex graph with a degree-2 vertex joined by two edges to a degree-3 vertex carrying a half-loop; K_4 minus an edge is a 2-lift of it. My own heuristic search (annealing, not exhaustive) over cubic multigraphs with n = 2,4,6,8,10 degree-3 vertices with n subdivision vertices placed on the edges always ended at 1.5213797, only when each degree-3 vertex has exactly one unsubdivided edge and two edges subdivided once; the next value found decreased from 1.53396 (n=2) to 1.52237 (n=10).",
+   "why": "Suppress degree-2 vertices: G is a cubic multigraph with n vertices and integer edge lengths of total 5n/2. One must show that the matrix M(z), entries z^{length}, has spectral radius >= 1 at z = 1/rho_0. By the variational (Gibbs) principle it is enough to give a Markov chain on directed edges with entropy >= log(rho_0) times mean length. Uniform non-backtracking walk gives only 2^(3/5); choose transition probabilities depending on whether the next edge has length 1, 2 or >=3 and average over the n vertices, or find a local dual certificate by LP over vertex types. The extremal local type (1,2,2) appears unique. Since competitors come close only by containing large (1,2,2) regions, a local weighted inequality with total length as the Lagrange constraint looks right. Lean: a finite matrix inequality with an explicit positive test vector or product inequality.",
+   "status_check": "Read the statement in 2401.01238 (v3) and again as an open question in 2410.10337 (v4). Lookup by arXiv number and phrases: no tracker or GitHub hit on the statement. Three web searches (growth rate, universal cover, half degree 2 half degree 3, proof): only these two papers; no solution found (extracts only). Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 6.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2402.03052",
+   "label": "Conjecture 2.12",
+   "title": "Cluster parking functions",
+   "url": "https://arxiv.org/abs/2402.03052",
+   "statement": "Let W be a finite real reflection group of rank n, c a standard Coxeter element, NC the set of noncrossing partitions (elements pi of W with l_T(pi)+l_T(pi^{-1}c)=l_T(c), l_T = reflection length), W_pi the parabolic subgroup of elements fixing Fix(pi) pointwise, and PF = { w W_pi : w in W, pi in NC }. Conjecture: PF has the Helly property, i.e. if k >= 3 and w_1 W_{pi_1}, ..., w_k W_{pi_k} in PF are such that w_i W_{pi_i} and w_j W_{pi_j} have nonempty intersection for all i<j, then the intersection of all k cosets is nonempty. (The paper prints the range as 1<=i<j<=n; k is meant.)",
+   "known": "Remark 2.13 of the paper: it is enough to treat cosets with pi of corank 1. The paper has no proof for any infinite family that I could find. My own checks: by exact computation with Gilmore's three-point criterion it holds for B2, B3, D4, B4 and F4. For type A I have a short sketch: corank-1 cosets are {sigma : sigma(A)=C} with A a cyclic interval of [n]; after complementing, the A_i are intervals of a line, any triple intersection of them equals a pairwise one, and counting forces |C_i meet C_j meet C_k| = |A_i meet A_j meet A_k|, so all atoms have matching sizes and a common permutation exists. The sketch still has to be written out and refereed.",
+   "why": "Type A looks done by the interval argument; type B should follow from centrally symmetric permutations of [2n]; type D needs its own version with the central block; H3, H4, E6, E7, E8 are finite checks through Gilmore's criterion (x=1 by transitivity, then reduce y and z by stabilisers), E8 being the bottleneck. A counterexample in D_n for larger n is the other way it could end. Settling all types gives, by Proposition 3.5 of the paper, that the cluster parking function complexes are flag. A type A theorem alone is an easy Lean target.",
+   "status_check": "Lookup by arXiv number and phrases: nothing. The sequel arXiv 2607.04999 was searched for 'Helly': no occurrence. Web search on Helly, noncrossing, parabolic cosets: only the source paper (extracts). Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 6,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2407.09476",
+   "label": "Question 3",
+   "title": "Intrinsically knotted graphs and connected domination",
+   "url": "https://arxiv.org/abs/2407.09476",
+   "statement": "A simple graph G is 3-non-compliant if G and its complement are both connected and neither has a connected dominating set of at most 3 vertices (equivalently, neither G nor its complement has a minor H with maximum degree >= |G|-3). QR13 is the Paley graph on 13 vertices. Question: Is there an example of a 3-non-compliant graph which does not have QR13 as a minor?",
+   "known": "QR13 is the unique 3-non-compliant graph of order 13; there are exactly two of order 14, and the fourteen found by the authors at order 15 all contain QR13 as a subgraph; QR17 contains QR13 as a minor but not as a subgraph. Adding twins of vertices preserves 3-non-compliance. Complete list at order 15 is open (their Question 2).",
+   "why": "A single example settles it. In an order-n example the minor QR13 (39 edges, 6-regular) needs n-13 contractions or deletions; contracting an edge loses 1 + (number of common neighbours) >= 3 edges, so graphs of order 15 to 18 with about 6 to 7n/2 edges leave little room. Generate 3-non-compliant graphs of order 15 to 20 by SAT with prescribed symmetry (circulants, Cayley graphs, two-orbit graphs) or by annealing on uncovered connected triples, then minimise edges and test for the QR13 minor by SAT. If none turns up, the order-15 list gives a partial answer only. Not started here.",
+   "status_check": "Lookup by arXiv number and phrases: nothing. Web search on non-compliant graphs, Paley 13 and connected domination: only the source paper (extracts). Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 5.5,
+   "interest": 3,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2407.09476",
+   "label": "Question 5 (Section 4; the label is reused later in the paper)",
+   "title": "Intrinsically knotted graphs and connected domination",
+   "url": "https://arxiv.org/abs/2407.09476",
+   "statement": "Call K_n bi-K_6-free if there is a simple graph G on n vertices such that neither G nor its complement has a K_6 minor. Question: What is the smallest integer n with 12 < n <= 15 such that K_n is not bi-K_6-free? (That is: decide whether graphs of order 13 and of order 14 exist with G and its complement both K_6-minor-free.)",
+   "known": "K_12 is bi-K_6-free (Figure 10 of the paper). K_15 is not, by Mader: a graph on n >= 6 vertices with at least 4n-9 edges has a K_6 minor. The companion Question 6 asks the same for K_7 with 13 < n <= 18. A related paper (arXiv 1910.11891, title seen in search only) shows that graphs of order 12 with minimum degree 6 have K_6 minors.",
+   "why": "Edge counts are very tight. For n=14 there are 91 edges and each side has at most 4*14-10=46, so the pair is (45,46): one graph is extremal for Mader's bound. For n=13 there are 78 edges and each side has between 36 and 42. Degrees are also restricted by the order-12 minimum degree result. Try annealing first for an example of order 13; otherwise extend all bi-K_6-free pairs vertex by vertex from smaller orders (the property is hereditary), with the edge bounds as pruning, or use SAT with lazily added minor clauses. The number of pairs at orders 10 to 12 is unknown and is the main risk.",
+   "status_check": "Lookup by arXiv number and phrases ('bi-K6-free', 'K6 minor graph and its complement'): nothing. Two web searches found the Mader bound and no answer for orders 13 and 14 (extracts). Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 5,
+   "interest": 4,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2412.02932",
+   "label": "Conjecture 5.2",
+   "title": "Schubert polynomials and patterns in permutations",
+   "url": "https://arxiv.org/abs/2412.02932",
+   "statement": "For w in S_n let theta_w be the number of monomials with nonzero coefficient in the Schubert polynomial of w (equivalently the number of lattice points of its Newton polytope) and beta_n = max{theta_w : w in S_n}. A layered permutation is a concatenation of decreasing blocks of consecutive intervals of values in increasing order, e.g. 21543768. Conjecture: for n >= 1, the permutations in S_n attaining the maximum value beta_n are layered permutations.",
+   "known": "Paper: verified for n <= 9; I reproduced n <= 9 (maxima 1,1,2,5,14,65,347,2151,17319). My run for n=10 was stopped unfinished after about 8 minutes on 3 threads. The analogous Merzon-Smirnov conjecture for the principal specialization is false: arXiv 2512.04053 reports a non-layered example in S_17. 2512.04053 gives layered permutations with support about n!/4^n.",
+   "why": "The analogue for the sum of coefficients fails at n=17, so a counterexample is plausible here. The supports are Minkowski sums of Schubert matroid bases, column by column, and local search over permutations for n = 10 to 14 starting from the best layered ones is cheap to set up; the count itself grows fast (n=14 needs a transfer or polymatroid counting method instead of listing). A counterexample needs a non-layered w beating every layered one, which is a finite check.",
+   "status_check": "The repository kolinhuang0427/open-math-results holds a counterexample to Conjecture 5.7 of the same paper (u=134562897, d_u=-1; I recomputed it independently), so that one is settled. In that target folder I found only a mention of Conjecture 5.2 as verified to n=9. Read parts of 2512.04053: it answers Problem 5.5 and leaves 5.2 alone. Two web searches: no solution found (extracts). Two of the GitHub phrase queries were refused by the rate limit. Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 3.5,
+   "interest": 5,
+   "lean_difficulty": 6
+  },
+  {
+   "source_id": "2403.08446",
+   "label": "Conjecture 1.2 (Arithmetic conjecture)",
+   "title": "Arithmetic on q-deformed rational numbers",
+   "url": "https://arxiv.org/abs/2403.08446",
+   "statement": "For a rational r/s > 1 in lowest terms write r/s = c_1 - 1/(c_2 - 1/(... - 1/c_k)) with integers c_i >= 2, let [c]_q = 1+q+...+q^{c-1}, and let (R(q), S(q))^T be the first column of the product over i=1..k of the matrices ([c_i]_q, -q^{c_i-1}; 1, 0). S_{r/s}(q) := S(q) depends only on r mod s, which defines it for every r coprime to s. Conjecture: let p be an odd prime. For positive integers a, b coprime to p, S_{a/p}(q) = S_{b/p}(q) if and only if ab = -1 (mod p) or a = b (mod p).",
+   "known": "The 'if' part is proved in the paper for every modulus; 'only if' is open and false for composite moduli (s=24, a=5, b=11). My own check: comparing values at one random-looking q modulo 2^61-1 shows no collision beyond the predicted ones for all odd primes p <= 6000, which proves the statement in that range if the program is right.",
+   "why": "Finite and statable with few definitions. The polynomial S counts closure sets of a zigzag poset, so the question is whether the rank polynomial of a fence with a prime number of ideals determines the fence up to the known symmetry. Compare the composite collisions to see which factorisation of s causes them, in the style of Billera-Thomas-van Willigenburg on ribbon Schur equalities, where coincidences come from compositions of factors. If each collision forces a factorisation of the number of ideals, the prime case follows. A larger search (p up to 10^5) is cheap but unlikely to find a counterexample.",
+   "status_check": "Lookup by arXiv number and phrases: no tracker hit; one GitHub hit on a different q-deformation; the queries for repositories and issues naming the paper were refused by the rate limit. One web search: still described as open, no proof found (extracts). Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 3,
+   "interest": 6,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2410.09257",
+   "label": "Conjecture 2 (equivalent to Conjecture 5, the Bi-SP Conjecture)",
+   "title": "Two-person Positive Shortest Path Games Have Nash Equilibria in Pure Stationary Strategies",
+   "url": "https://arxiv.org/abs/2410.09257",
+   "statement": "Let G be a finite directed graph whose vertices are partitioned into V_1, V_2 and terminals V_T (the vertices with no outgoing arc), s an initial vertex, and r_1, r_2 positive costs on the arcs. A strategy of player i chooses one outgoing arc at every vertex of V_i. A pair of strategies determines a walk from s; if it reaches a terminal, player i pays the sum of r_i along it, otherwise both pay +infinity. A pair is a Nash equilibrium (NE) if no player can lower their own cost by changing only their own strategy; it is terminal if the walk reaches a terminal. Conjecture: every finite positive two-person shortest path game has a terminal NE provided it has at least one terminal play (a directed path from s to V_T).",
+   "known": "Paper: a NE always exists, and a terminal one exists if at least one player cannot cut s from the terminals. Conjecture proved for symmetric digraphs. False with some zero costs, for infinite graphs, and the NE theorem is false for three players. Open only when each player can separate s from the terminals.",
+   "why": "Purely combinatorial and easy to state in Lean. For a fixed small bipartite digraph the absence of a terminal NE is a disjunction of linear inequalities in the costs, so SMT or SAT with orderings of path costs can decide it exactly; run this over digraphs with 5 to 8 nonterminal vertices in which both players can cut. In parallel try to extend the polynomial-time argument for Theorem 1. The authors have worked on it for years, so the chance is low; earlier searches by them are mentioned only as failed attempts.",
+   "status_check": "Lookup by arXiv number and phrases: one hit, a Lean pull request on limit-average games (title only, a different cost model). Read parts of arXiv 2111.07177, where the conjecture was stated earlier. One web search: no solution; 2204.10241 calls it open in an extract. The issue search by arXiv number was refused by the rate limit. Not reachable from this machine: Zenodo, Palomar registry, Semantic Scholar citations.",
+   "tractability": 2.5,
+   "interest": 5,
+   "lean_difficulty": 4
+  }
+ ],
+ "read": "24 abstracts read; text of 18 of the 24 batch papers fetched and searched for conjectures and questions, with the relevant passages read in about 8 of them, not whole papers; 6 further related papers searched or read in part. Dropped as settled: 2412.02932 Conjecture 5.7 (counterexample in kolinhuang0427/open-math-results) and 2407.06008 Conjecture 1.7 (proved according to a search extract of arXiv 2611.13050)."
+}
