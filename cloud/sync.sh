@@ -13,7 +13,9 @@ TXT
 push() {
   git add -A "work/$NAME"
   git diff --cached --quiet || git commit -q -m "Working notes for $NAME (unreviewed)"
-  git push -q origin "HEAD:refs/heads/cloud/$NAME" 2>&1 | tail -2
+  # Some cloud environments only allow branches that start with claude/.
+  git push -q origin "HEAD:refs/heads/cloud/$NAME" 2>/dev/null \
+    || git push -q origin "HEAD:refs/heads/claude/$NAME" 2>&1 | tail -2
 }
 if [ "${2:-}" = once ]; then push; exit; fi
 while true; do push; sleep 480; done

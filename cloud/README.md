@@ -1,7 +1,8 @@
 # Running a slice of the swarm on a cloud machine
 
-One session works through one slice of the open-problem queue. A slice is a file in `cloud/run/`:
-`q01` to `q12` are the general queue, `p01` to `p05` the problems that carry a prize.
+One session works through one slice of the open-problem queue. A slice is a file in `cloud/run/`, such as
+`q01`. It lists problem files with the statements nobody claims to have settled so far, what other people
+claim about the same file, and what an earlier, shorter look found.
 
 To start one, open a cloud session on this repository and say, with the slice you want:
 
@@ -20,7 +21,8 @@ To start one, open a cloud session on this repository and say, with the slice yo
 3. **Test the checker**: `python3 checker/run_tests.py $HOME/lab/fc $HOME/lab/test-out` must report every
    case as expected. If not, fix the cause first.
 4. **Save as you go**: run `bash cloud/sync.sh NAME` in the background. Every eight minutes it commits
-   `work/NAME/` and pushes it to the branch `cloud/NAME`. Never push to `main`, never open a pull request.
+   `work/NAME/` and pushes it to the branch `cloud/NAME` (or `claude/NAME`, where only such branches are
+   allowed). Never push to `main`, never open a pull request.
 5. **Run the slice** with the Workflow tool: `scriptPath` = the absolute path of `cloud/run/NAME.js`,
    `args` = `{"root": "<absolute path of this repository>", "lab": "<absolute path of $HOME/lab>"}`. The
    script names the models (Opus 5.6 first, Opus 5.5 where 5.6 cannot finish a task); use no others.

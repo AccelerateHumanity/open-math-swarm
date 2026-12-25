@@ -17,7 +17,8 @@ const OUT = ROOT + '/work/' + SLICE
 const FC = LAB + '/fc/FormalConjectures/'
 // Opus 5.6 first; Opus 5.5 only where 5.6 cannot finish the task.
 const BEST = 'claude-opus-5-6', SECOND = 'claude-opus-5-5'
-// A unit is one problem file: { file, about, deep }. deep = work from three angles whatever the first agent thinks.
+// A unit is one problem file: { file, open, claims, earlier, about, deep }. open = statements nobody claims yet;
+// claims = issues and pull requests in which others claim something; deep = three angles whatever the first agent thinks.
 const SHARDS = (A.files || []).map((x) => ({ ...x, id: x.file.replace(/[^A-Za-z0-9]+/g, '_').replace(/_lean$/, ''), first: x.second ? SECOND : BEST }))
 const ITEMS = A.items || []
 const CLAIMS = ['claimed_proof', 'claimed_disproof', 'misformalized', 'solved_in_literature']
@@ -137,7 +138,10 @@ const STANDARD = `THE STANDARD: results are published openly, read by mathematic
 const triagePrompt = (s) => `You are one of many research mathematicians in "open-math-swarm", a large parallel AI effort on open problems from Google DeepMind's Formal Conjectures database (Lean 4 + Mathlib statements of open problems: Erdős problems, OEIS conjectures, the Kourovka notebook, Ben Green's open problems, arXiv papers, Wikipedia lists, graph conjectures, and more).
 
 YOUR PROBLEM FILE: ${FC}${s.file} (read it in full with the Read tool). ${s.about || ''}
-Its open statements are the theorems tagged \`@[category research open ...]\`.
+Its open statements are the theorems tagged \`@[category research open ...]\`.${s.open ? `
+Your targets are the statements that, as far as our map of the Formal Conjectures issues and pull requests shows, nobody claims to have settled: ${s.open.join(', ')}.` : ''}${s.claims ? `
+Other people claim something about this file (issues and pull requests of google-deepmind/formal-conjectures; open them first): ${s.claims.join(' | ')}. If one of them already settles a statement, report that statement as solved_in_literature with the link and the author, do no further work on it, and go on to the others.` : ''}${s.earlier ? `
+An earlier agent took a shorter look and reported (unchecked): ${s.earlier} Take it further; do not just repeat it.` : ''}
 
 Earlier agents may already have worked on it and been interrupted. Glob for its name under ${ROOT}/work and read anything you find. Build on it, but check it first: none of it has been reviewed.
 
@@ -145,7 +149,7 @@ ${STANDARD}
 
 For EACH open statement in each file:
 1. Pin down the FORMAL statement exactly: it is the target, not the informal problem. ${RULES}
-2. PRIOR ART FIRST. Before doing any mathematics, find out whether the statement has already been settled. Look at: the docstring and links in the Lean file itself (they sometimes point to a solution although the tag still says open); the problem's own page (OEIS entry, erdosproblems.com page with its comments, later versions of the source paper); the current version of the file, open pull requests and issues in google-deepmind/formal-conjectures; the GitHub repository of the project the problem comes from; registries and collections of machine-checked proofs; then a web and arXiv search by the problem's name, number and key terms together with solved, proof, counterexample or disproved. In 2026 many open problems were settled within weeks, often only in a GitHub issue or pull request, so look there too. If it is settled, report solved_in_literature with the exact reference and who did it, and spend your effort on the statements that are still open. Re-proving a known result in Lean is worth little next to progress on an open one: do it only if the Lean proof is short. Use WebSearch (load it once with ToolSearch query "select:WebSearch") and WebFetch, and confirm that a published resolution really settles THIS formal statement.
+2. PRIOR ART FIRST. Before doing any mathematics, find out whether the statement has already been settled. Look at: the docstring and links in the Lean file itself (they sometimes point to a solution although the tag still says open); the problem's own page (OEIS entry, erdosproblems.com page with its comments, later versions of the source paper); the current version of the file, open pull requests and issues in google-deepmind/formal-conjectures; the GitHub repository of the project the problem comes from; the Palomar registry of machine-checked proofs (fetch https://data.palomar-registry.org/api/v1/results?q=KEY+WORDS, a JSON search over titles, abstracts and theorem names); then a web and arXiv search by the problem's name, number and key terms together with solved, proof, counterexample or disproved. In 2026 many open problems were settled within weeks, often only in a GitHub issue or pull request, so look there too. If it is settled, report solved_in_literature with the exact reference and who did it, and spend your effort on the statements that are still open. Re-proving a known result in Lean is worth little next to progress on an open one: do it only if the Lean proof is short. Use WebSearch (load it once with ToolSearch query "select:WebSearch") and WebFetch, and confirm that a published resolution really settles THIS formal statement.
 3. Look for a formalization flaw: is the formal statement trivially true, trivially false, or not what the source intends (a missing hypothesis, an edge case such as n = 0 or the empty set, a vacuous hypothesis, a wrong quantifier order, an off-by-one, a junk value)? A precise demonstration of such a flaw is a valuable finding (verdict "misformalized").
 4. Rate tractability 0 to 10: the chance that a strong team could fully resolve the formal statement within a day. Narrow variants, special cases, finite or decidable questions and statements a computer search could refute score high; famous hard problems score 0 or 1.
 5. WORK ON IT in real depth wherever tractability is 4 or more or you see a promising approach: derive a complete rigorous proof, or find an explicit counterexample. For conjectures about sequences or finite objects, always run a search for counterexamples first. ${COMPUTE(s.id)}
@@ -255,10 +259,8 @@ const referees = async (c, lenses, first) => {
 
 // first: the model that got through the earlier step for this problem, so a stopped one is not retried in vain.
 async function resolve(p, first) {
-  if (p.verdict === 'solved_in_literature' && p.lean_status !== 'accepted') {
-    const v = await referees(p, ['literature'], first)
-    return { ...p, verification: v, survived: !!(v.literature && !v.literature.refuted) }
-  }
+  // Somebody else settled it: keep the reference, spend no more agents on it.
+  if (p.verdict === 'solved_in_literature' && p.lean_status !== 'accepted') return p
   let cur = p
   const promising = !isClaim(p) && (p._deep || (p.tractability || 0) >= 5)
   if (p.lean_status !== 'accepted' && (isClaim(p) || promising)) {
