@@ -1,0 +1,170 @@
+[
+{
+"id": "2507.16622",
+"date": "2025-07-22",
+"subject": "math.CO",
+"title": "Solution to some conjectures on mobile position problems",
+"abstract": "The general position problem for graphs asks for the largest number of vertices in a subset $S \\subseteq V(G)$ of a graph $G$ such that for any $u,v \\in S$ and any shortest $u,v$-path $P$ we have $S \\cap V(P) = \\{ u,v\\} $, whereas the mutual visibility problem requires only that for any $u,v \\in S$ there exists a shortest $u,v$-path with $S \\cap V(P) = \\{ u,v\\} $. In the mobile versions of these problems, robots must move through the network in general position/mutual visibility such that every vertex is visited by a robot. This paper solves some open problems from the literature. We quantify the effect of adding the restriction that every robot can visit every vertex (the so-called \\emph{completely mobile} variants), prove a bound on both mobile numbers in terms of the clique number, and find the mobile mutual visibility number of line graphs of complete graphs, strong grids and Cartesian grids."
+},
+{
+"id": "2507.17246",
+"date": "2025-07-23",
+"subject": "math.CO",
+"title": "Resolving Open Problems on the Euler Sombor Index",
+"abstract": "Recently, the Euler Sombor index $(EUS)$ was introduced as a novel degree-based topological index. For a graph $G$, the Euler Sombor index is defined as $$EUS(G) = \\sum_{v_i v_j \\in E(G)} \\sqrt{d_i^2 + d_j^2 + d_i d_j},$$ where $d_i$ and $d_j$ denote the degrees of the vertices $v_i$ and $v_j$, respectively. Very recently, Khanra and Das \\textbf{\\bf [Euler Sombor index of trees, unicyclic and chemical graphs, \\emph{MATCH Commun. Math. Comput. Chem.} \\textbf{94} (2025) 525--548]} proposed several open problems concerning the Euler Sombor index. This paper completely resolves two of the most challenging problems posed therein. First, we determine the minimum value of the $EUS$ index among all unicyclic graphs of a fixed order and prescribed girth, and we characterize the extremal graphs that attain this minimum. Building on this result, we further establish the minimum $EUS$ index within the broader class of connected graphs of the same order and girth, and identify the corresponding extremal structures. In addition, we classify all connected graphs that attain the maximum Euler Sombor index $(EUS)$ when both the order and the number of leaves are fixed."
+},
+{
+"id": "2507.18852",
+"date": "2025-07-25",
+"subject": "math.CO",
+"title": "A Proof of Rubey's Lattice Conjecture",
+"abstract": "In 2011, Rubey generalized chute and ladder moves on the set of reduced pipe dreams for a permutation $w$ and conjectured that the induced poset on reduced pipe dreams is a lattice. In this paper, we prove this conjecture. Our key tool is a new type of move operation $\\mathcal{M}_{ij}$, defined as a composite of certain generalized ladder moves and then simplified in terms of swaps on a partition shape. We show that joins and meets exist in Rubey's poset by proving simple recursive formulas in terms of $\\mathcal{M}_{ij}$ operations, so we refer to the poset as the Rubey lattice henceforth. In addition, we give an explicit criterion to determine if two elements of the Rubey lattice are comparable using an injective map from reduced pipe dreams to tableaux on the diagram of a permutation. The pipe dream tableaux construction also gives an exact formula for the maximum length of any chain in the Rubey lattice and bounds on the number of reduced pipe dreams for $w$, or equivalently the sum of the coefficients in the corresponding Schubert polynomial. Several open problems for further development of the Rubey lattice related to Markov processes, Schubert polynomials, and Grothendieck polynomials are given."
+},
+{
+"id": "2507.18959",
+"date": "2025-07-25",
+"subject": "math.CO",
+"title": "Higher-order Stirling cycle and subset triangles: Total positivity, continued fractions and real-rootedness",
+"abstract": "Given a lower-triangular matrix of real numbers, one can ask the following four total-positivity questions: total positivity of the triangle itself; total positivity of its row-reversal; Toeplitz-total positivity of its row sequences (equivalent to negative-real-rootedness of the row-generating polynomials); and coefficientwise Hankel-total positivity of the sequence of row-generating polynomials. In this paper, we introduce two infinite families of lower-triangular matrices generalising the Stirling cycle and subset triangles, parametrised by an integer $r \\ge 1$; we call these the $r$th-order Stirling cycle and subset numbers. We then ask the foregoing four questions for each of these triangles, leading us to several conjectures. We then prove some of these conjectures for the case $r=2$."
+},
+{
+"id": "2507.21487",
+"date": "2025-07-29",
+"subject": "math.CO",
+"title": "Slavic Techniques for Hat Guessing Algorithms",
+"abstract": "2023 undergraduate thesis on a deterministic \"hat game.\" For a digraph $D$, each player stands on a vertex $v$, is assigned a hat from $h(v)$ possible colors, and makes $g(v)$ guesses of her hat's color based on her out-neighbors' hats. If there exists a collective strategy that guarantees a correct guess for any hat assignment, the game is winnable. Which games $(D,g,h)$ are winnable? Two much-studied parameters: $μ(D)$ is the maximum integer $k$ such that $(D,1,k)$ is winnable, and $\\hatμ(D)$ is the supremum of $h/g$ for integer $h, g$ such that $(D,g,h)$ is winnable. Chapter 0 is a casual, riddle-based introduction. Chapter 1 taxonomizes the games, surveys all previous work, and summarizes the piece. Chapter 2 proves lemmata and easy cases. Chapter 3 uses \"hats as hints\" and \"admissible paths\" for games on cycles. Chapter 4 generalizes several \"constructors\" and applies them to tree games. Chapter 5 uses \"combinatorial prisms\" for a new angle on the well-studied $K_{n,m}$ games. In chapter 6, we apply \"dependency digraphs\" to the continuous limit of this game. Chapter 7 collects open problems and minor results. We show: $(C_{k\\geq 4},1,h)$ is winnable if and only if: $h=3$ and $k$ is divisible by $3$ or equal to $4$, $h\\leq 4$ and the $h(v)$ sequence $(3,2,3)$ or $(2,3,3)$ appears in the cycle, or the $h(v)$ sequence $(2,...,2)$ appears with no intervening value $>4$. $(T, 1, h)$ is winnable for tree $T$ iff $T$ has a subtree $T'$ with $h(v)\\leq 2^{deg_{T'}(v)}$ for all $v\\in V(T')$. For a digraph $D$, $\\hatμ(D)\\leq e(Δ^-+1)$. For a graph $G$, $\\hatμ(G)\\leq (Δ-1)^{1-Δ} Δ^Δ<eΔ$. $(\\overrightarrow{C}_k, g, h)$ is unwinnable if $g(v_i)/h(v_i) + g(v_{i+1})/h(v_{i+1}) < 1$ for some $i$. And much else. Important open questions: what other graph parameters or properties bou"
+},
+{
+"id": "2507.21916",
+"date": "2025-07-29",
+"subject": "math.CO",
+"title": "Some coefficients of rank 2 cluster scattering diagrams",
+"abstract": "The purpose of this paper is to translate the expression of rank 2 cluster scattering diagrams via dilogarithm elements into via formal power series. As a corollary, we prove some conjectures introduced by Thomas Elgin, Nathan Reading, and Salvatore Stella."
+},
+{
+"id": "2507.22625",
+"date": "2025-07-30",
+"subject": "math.CO",
+"title": "Domino tilings beyond 2D",
+"abstract": "There is a rich history of domino tilings in two dimensions. Through a variety of techniques we can answer questions such as: how many tilings are there of a given region or what does the space of all tilings look like? These questions and their answers become significantly more difficult in dimension three and above. Despite this curse of dimensionality, there have been exciting recent advances in the theory. Here we briefly review foundational results of two-dimensional domino tilings and highlight where challenges arise when generalizing to higher dimensions. We then survey results in higher dimensional domino tilings, focusing on the question of connectivity of the space of tilings, and the open problems that still remain."
+},
+{
+"id": "2507.22719",
+"date": "2025-07-30",
+"subject": "math.CO",
+"title": "Catalan number sequences and generalized action graphs",
+"abstract": "Action graphs emerged from work of Bergner and Hackney on category actions in the context of Reedy categories. Alvarez, Bergner, and Lopez showed that action graphs could be inductively generated without reference to category actions and have a close relationship with the sequence of Catalan numbers. These graphs were further generalized in work of Cressman, Lin, Nguyen, and Wiljanen, who showed that the Fuss-Catalan numbers have a similar relation to another set of inductively defined directed graphs. In our paper, we consider several other sequences related to the Catalan numbers, namely Catalan's triangle, $(a,b)$-Catalan numbers, internal triangles, and super Catalan numbers. We show action graphs cannot be generalized to Catalan's triangle, $(a,b)$-Catalan numbers, nor internal triangles. We also conjecture a method for constructing action graphs for the Super Catalan numbers."
+},
+{
+"id": "2507.23517",
+"date": "2025-07-31",
+"subject": "math.CO",
+"title": "Oriented diameter of graphs with diameter $4$ and given edge girth",
+"abstract": "Let $f(d)$ be the smallest value for which every bridgeless graph $G$ with diameter $d$ admits a strong orientation $\\overrightarrow{G}$ such that the diameter of $\\overrightarrow{G}$ is at most $f(d)$. Chvátal and Thomassen (JCT-B, 1978) obtained general bounds for $f(d)$ and proved that $f(2)=6$. Kwok et al. (JCT-B, 2010) proved that $9\\leq f(3)\\leq 11$. Wang and Chen (JCT-B, 2022) determined $f(3)=9$. Babu et al. (DAM, 2021) showed $f(4)\\leq 21$. In this paper, we introduce a new approach to studying $f(d)$ via the edge girth of a bridgeless graph $G$, denoted by $g^*(G)=\\max\\{l_G(e)\\mid e\\in E(G)\\}$, where $l_G(e)$ is the length of the shortest cycle containing $e$ in $G$. Then we define $F(d,g^*)=\\max\\{\\overrightarrow{diam}(G)\\mid G\\text{ is bridgeless},d(G)=d,g^*(G)=g^*\\}$, and show $f(d)=\\max\\{F(d,g^*)\\mid 2\\leq g^*\\leq 2d+1\\}$. As the main result of this paper, we establish $F(4,2)=4$, $F(4,9)=12$, $F(4,3)\\le 12$, and $F(4,g^*)\\le 13$ for $g^*\\in\\{6,7,8\\}$, and we propose two open problems for further research."
+},
+{
+"id": "2507.23624",
+"date": "2025-07-31",
+"subject": "math.CO",
+"title": "Erdős meets Nash-Williams",
+"abstract": "In 1847, Kirkman proved that there exists a Steiner triple system on $n$ vertices (equivalently a triangle decomposition of the edges of $K_n$) whenever $n$ satisfies the necessary divisibility conditions (namely $n\\equiv 1,3 \\mod 6$). In 1970, Nash-Williams conjectured that every graph $G$ on $n$ vertices with minimum degree at least $3n/4$ (for $n$ large enough and satisfying the necessary divisibility conditions) has a triangle decomposition. In 1973, Erdős conjectured that for each integer $g$, there exists a Steiner triple system on $n$ vertices with girth at least $g$ (provided that $n\\equiv 1,3 \\mod 6$ is large enough compared to the fixed $g$). In 2021, Glock, Kühn, and Osthus conjectured the common generalization of these two conjectures, dubbing it the ``Erdős meets Nash-Williams' Conjecture''. In this paper, we reduce the combined conjecture to the fractional relaxation of the Nash-Williams' Conjecture. Combined with the best known fractional bound of Delcourt and Postle, this proves the combined conjecture above when $G$ has minimum degree at least $0.82733n$. We note that our result generalizes the seminal work of Barber, Kühn, Lo, and Osthus on Nash-Williams' Conjecture and the resolution of Erdős' Conjecture by Kwan, Sah, Sawhney, and Simkin. Both previous proofs of those results used the method of iterative absorption. Our proof instead proceeds via the newly developed method of refined absorption (and hence provides new independent proofs of both results)."
+},
+{
+"id": "2508.04396",
+"date": "2025-08-06",
+"subject": "math.CO",
+"title": "Unimodality and Cluster Algebras from Surfaces",
+"abstract": "We prove that the rank polynomial of the lattice of order ideals of a loop fence poset is unimodal. This poset arises as the poset of join-irreducibles in the lattice of good matchings of loop graphs associated with notched arcs. Equivalently, such polynomials can be obtained by evaluating all coefficient variables in an F-polynomial at a single variable q. We also conclude that the rank polynomial of any tagged arc, whether plain or notched, is not only unimodal but also satisfies a symmetry condition known as almost interlacing. Furthermore, when the lamination consists of a single curve, the cluster expansion-evaluated by setting all cluster variables to 1 and all coefficient variables to q-is also unimodal. We conjecture that polynomials in this case are log-concave."
+},
+{
+"id": "2508.06711",
+"date": "2025-08-08",
+"subject": "math.CO",
+"title": "The wild number of an edge-colored graph",
+"abstract": "We introduce the wild number of an edge-colored graph as a measure of how close an edge-colored graph is to having a spanning tree in every color. This combinatorial concept originates in the algebraic theory of generalized graph splines. After showing that determining the wild number of a graph is an NP-complete problem, we provide bounds on the wild number and find the exact wild number for trees, cycles, and families of graphs with restrictions on the edge-colorings. This article serves as an invitation to the topic of wild numbers and includes several open problems, many of which are suitable for undergraduate research projects."
+},
+{
+"id": "2508.10754",
+"date": "2025-08-14",
+"subject": "math.CO",
+"title": "The domatic number game played on graphs",
+"abstract": "The domatic number of a graph is the maximum number of pairwise disjoint dominating sets admitted by the graph. We introduce a game based around this graph invariant. The domatic number game is played on a graph $G$ by two players, Alice and Bob, who take turns selecting a vertex and placing it into one of $k$ sets. Alice is trying to make each of these sets into a dominating set of $G$ while Bob's goal is to prevent this from being accomplished. The maximum $k$ for which Alice can achieve her goal when both players are playing optimal strategies, is called the game domatic number of $G$. There are two versions of the game and two resulting invariants depending on whether Alice or Bob is the first to play. We prove several upper bounds on these game domatic numbers of arbitrary graphs and find the exact values for several classes of graphs including trees, complete bipartite graphs, cycles and some narrow grid graphs. We pose several open problems concerning the effect of standard graph operations on the game domatic number as well as a vexing question related to the monotonicity of the number of sets available to Alice."
+},
+{
+"id": "2508.11543",
+"date": "2025-08-15",
+"subject": "math.CO",
+"title": "Combinatorial Methods in Bootstrap Percolation Problems",
+"abstract": "An elegant bootstrap percolation result on the hyperrectangle graph was proved by Balogh, Bollobás, Morris, and Riordan using a linear algebric method in 2012. This paper studies the same problem by purely combinatorial means. The base case is solved for all dimensions, and we pose open problems for the remaining cases."
+},
+{
+"id": "2508.14332",
+"date": "2025-08-20",
+"subject": "math.CO",
+"title": "Asymptotic structure. IV. A counterexample to the weak coarse Menger conjecture",
+"abstract": "Coarse graph theory concerns finding 'coarse' analogues of graph theory theorems, replacing disjointness with being far apart. One of the most interesting open questions is to find a coarse analogue of Menger's theorem, which characterizes when there are $k$ vertex-disjoint paths between two given sets $S,T$ of vertices of a graph. We showed in an earlier paper that the most natural such analogue is false, but a weaker statement remained as a popular open question. Here we show that the weaker statement is also false. More exactly, suppose that $S,T$ are sets of vertices of a graph $G$, and there do not exist $k$ paths between $S,T$, pairwise at distance at least $c$. To make an analogue of Menger's theorem, one would like to prove that there must be a small set $X\\subseteq V(G)$ such that every $S-T$ path of $G$ passes close to a member of $X$: but how small and how close? In view of Menger's theorem, one would hope for $|X|<k$ and 'close' some function of $k,c$ (and indeed, this was conjectured by Georgakopoulos and Papasoglu, and independently, by Albrechtsen, Huynh, Jacobs, Knappe and Wollan); but we showed that this is false, even if $c=3$ and $k=3$. Here we upgrade the counterexample: we show that, even if $c=k=3$, no pair of constants (for 'small' and 'close') work. For all $\\ell, m$, there is a graph $G$ and $S,T\\subseteq V(G)$, such that there do not exist three $S-T$ paths pairwise with distance at least three, and yet there is no $X$ with $|X|\\le m$ such that every $S-T$ path passes within distance at most $\\ell$ of $X$."
+},
+{
+"id": "2508.14366",
+"date": "2025-08-20",
+"subject": "math.CO",
+"title": "More on Nosal's spectral theorem: Books and $4$-cycles",
+"abstract": "Spectral graph theory studies how the eigenvalues of a graph relate to the structural properties of a graph. In this paper, we solve three open problems in spectral extremal graph theory which generalize the classical Turán-type supersaturation results. (a) We prove that every $m$-edge graph $G$ with the spectral radius $λ(G) > \\sqrt{m}$ contains at least $\\frac{1}{144} \\sqrt{m}$ triangles sharing a common edge. This result confirms a conjecture of Nikiforov, and Li and Peng. Moreover, the bound is optimal up to a constant factor. (b) Next, for $m$-edge graph $G$ with $λ(G) > \\sqrt{(1-\\frac{1}{r})2m}$, we show that it must contain $Ω_r (\\sqrt{m})$ copies of $K_{r+1}$ sharing $r$ common vertices. This confirms a conjecture of Li, Liu and Feng and unifies a series of spectral extremal results on books and cliques. Moreover, we also show that such a graph $G$ contains $Ω_r (m^{\\frac{r-1}{2}})$ copies of $K_{r+1}$. This extends a result of Ning and Zhai for counting triangles. (c) We prove that every $m$-edge graph $G$ with $λ(G) > \\sqrt{m}$ contains at least $(\\frac{1}{8}-o(1)) m^2$ copies of 4-cycles, and we provide two constructions showing that the constant $\\frac{1}{8}$ is the best possible. This result settles a problem raised by Ning and Zhai, and it gives the first asymptotics for counting degenerate bipartite graphs. The key to our proof are two structural results we obtain for graphs with large spectral radii on their maximum degree and on existence of large structured subgraphs, which we believe to be of independent interest."
+},
+{
+"id": "2508.17569",
+"date": "2025-08-25",
+"subject": "math.CO",
+"title": "A Size Condition for Small Diameter Orientable Graphs",
+"abstract": "In 2002, Koh and Tay conjectured that every bridgeless graph of order $n\\geq 5$ and size at least ${n\\choose 2}-n+5$ has an orientation of diameter two. Later, Cochran, Czabarka, Dankelmann and Székely proved this conjecture and asked what is the minimum number of edges required in a bridgeless graph of order $n$ to guarantee the existence of an orientation of diameter at most $d$? We conjecture that the answer is ${n-d \\choose 2}+n+2$. We prove this conjecture for the case $d=n-2$ and prove the lower bound of this conjecture for the case $5\\leq d\\leq n-2$."
+},
+{
+"id": "2508.17854",
+"date": "2025-08-25",
+"subject": "math.CO",
+"title": "Structural Characterisations of (n-1,n)-Trees",
+"abstract": "We study higher-dimensional analogues of graph-theoretic trees within the class of pure n-simplicial complexes. Focusing on the case m = n-1 in Dewdney's (m, n)-tree framework, we introduce refined notions of path and circuit sequences that overcome the structural limitations of existing definitions. Using these refinements, we establish higher-dimensional analogues of the classical characterisations of trees in graphs, including equivalences based on connectivity, acyclicity, path uniqueness, and enumerative constraints. We further disprove two conjectures posed by Dewdney by constructing explicit counterexamples, and we formulate corrected versions that hold under additional necessary conditions in the case m = n-1. These results provide a structural characterisation of (n-1, n)-trees, parallel to the classical theory of graph-theoretic trees."
+},
+{
+"id": "2508.18957",
+"date": "2025-08-26",
+"subject": "math.CO",
+"title": "Vertex-partitions of 2-edge-colored graphs",
+"abstract": "A {\\bf $\\mathbf{k}$-majority coloring} of a digraph $D=(V,A)$ is a coloring of $V$ with $k$ colors so that each vertex $v\\in V$ has at least as many out-neighbours of color different from its own color as it has out-neighbours with the same color as itself. Majority colorings have received much attention in the last years and many interesting open problems remain. Inspired by this and the fact that digraphs can be modelled via 2-edge-colored graphs we study several problems concerning vertex partitions of 2-edge-colored graphs. In particular we study vertex partitions with the property that for each $c=1,2$ every vertex $v$ has least as many edges of colour $c$ to vertices outside the set it belongs to as it has to vertices inside its own set. We call such a vertex partition with $k$ sets a {\\bf $\\mathbf{k}$-majority partition. Among other things we show that every 2-edge-coloured graph has a 4-majority partition and that it is NP-complete to decide whether a 2-edge-coloured graph has a 3-majority partition. We also apply probabilistic tools to show that every $2$-edge-colored graph $G$ of minimum color-degree $δ$ and maximum degree $Δ\\le \\frac{e^{δ/18}}{9δ}-2$ has a balanced majority $3$-partition."
+},
+{
+"id": "2508.19619",
+"date": "2025-08-27",
+"subject": "math.CO",
+"title": "Word Chain Generators for Prefix Normal Words",
+"abstract": "In 2011, Fici and Lipták introduced prefix normal words. A binary word is prefix normal if it has no factor (substring) that contains more occurrences of the letter 1 than the prefix of the same length. Among the open problems regarding this topic are the enumeration of prefix normal words and efficient testing methods. We show a range of characteristics of prefix normal words. These include properties of factors that are responsible for a word not being prefix normal. With word chains and generators, we introduce new ways of relating words of the same length to each other."
+},
+{
+"id": "2508.19723",
+"date": "2025-08-27",
+"subject": "math.CO",
+"title": "Two results on set families: sturdiness and intersection",
+"abstract": "This paper resolves two open problems in extremal set theory. For a family $\\mathcal{F} \\subseteq 2^{[n]}$ and $i, j\\in [n]$, we denote $\\mathcal{F} (i,\\bar{j})=\\{F\\backslash\\{i\\}: F\\in \\mathcal{F}, F\\cap\\{i,j\\}=\\{i\\}\\}$. The sturdiness $β(\\mathcal{F})$ is defined as the minimum $|\\mathcal{F} (i,\\bar{j})|$ over all $i\\neq j$. A family $\\mathcal{F}$ is called an IU-family if it satisfies the intersection constraint: $F\\cap F'\\neq \\emptyset $ for all $F,F'\\in \\mathcal{F}$, as well as the union constraint: $F\\cup F' \\neq [n]$ for all $F,F'\\in \\mathcal{F}$. The well-known IU-Theorem states that every IU-family $\\mathcal{F}\\subseteq 2^{[n]}$ has size at most $ 2^{n-2}$. In this paper, we prove that if $\\mathcal{F}\\subseteq 2^{[n]}$ is an IU-family, then $β(\\mathcal{F})\\le 2^{n-4}$. This confirms a recent conjecture proposed by Frankl and Wang. As the second result, we establish a tight upper bound on the sum of sizes of cross $t$-intersecting separated families. Our result not only extends a previous theorem of Frankl, Liu, Wang and Yang on separated families, but also provides explicit counterexamples to an open problem proposed by them, thereby settling their problem in the negative."
+},
+{
+"id": "2508.20565",
+"date": "2025-08-28",
+"subject": "math.CO",
+"title": "Normal 6-edge-colorings of cubic graphs with oddness 2",
+"abstract": "A {\\em normal edge-coloring} of a cubic graph is a proper edge-coloring in which every edge is adjacent to edges colored with four distinct colors or to edges colored with two distinct colors. It was conjectured that $5$ colors suffice for a normal edge-coloring of any bridgeless cubic graph and this statement is equivalent to the Petersen Coloring Conjecture, which was recently disproved. In this paper, we prove that every bridgeless cubic graph with oddness at most~$2$ admits a normal edge-coloring with at most $6$ colors. This extends the result of Mazzuoccolo and Mkrtchyan ({\\em Normal 6-edge-colorings of some bridgeless cubic graphs, Discrete Appl. Math. 277 (2020), 252--262}) for cycle permutation graphs. Our bound is tight, since there exist graphs with oddness $2$ that do not admit a normal edge-coloring with $5$ colors."
+},
+{
+"id": "2508.20935",
+"date": "2025-08-28",
+"subject": "math.CO",
+"title": "Falling stars: a fall-decorated rational shuffle theorem",
+"abstract": "In this paper, we formulate a rational analog of the fall Delta theorem and the Delta square conjecture. We find a new dinv statistic on fall-decorated paths on a $(m+k) \\times (n+k)$ rectangle that simultaneously extends the previously known dinv statistics on decorated square objects and non-decorated rectangular objects. We prove a symmetric function formula for the $q,t$-generating function of fall-decorated rectangular Dyck paths as a skewing operator applied to $e_{m,n+km}$ and, conditionally on the rectangular paths conjecture, an analog formula for fall-decorated rectangular paths."
+},
+{
+"id": "2509.02841",
+"date": "2025-09-02",
+"subject": "math.CO",
+"title": "Toward Lower Bounds for Chromatic Symmetric Functions in the Elementary Basis",
+"abstract": "Tatsuyuki Hikita recently proved the Stanley--Stembridge conjecture using probabilistic methods, showing that the chromatic symmetric functions of unit interval graphs are $e$-positive. Finding a combinatorial interpretation for these $e$-coefficients remains a major open problem. One approach is to look for combinatorial interpretations which are subsets of Gasharov's $P$-tableaux. Towards this goal, we introduce sets of strong and powerful $P$-tableaux, and use them to find combinatorial interpretations for various $e$-coefficients of the chromatic symmetric function $X_{inc(P)}(\\mathbf{x}, q)$. We conjecture that the set of strong $P$-tableaux gives a lower bound for the $e$-coefficients of $X_{inc(P)}(\\mathbf{x}, q)$. Additionally, we show that strong $P$-tableaux and the Shareshian--Wachs inversion statistic appear naturally in the proof of Hikita's result."
+}
+]

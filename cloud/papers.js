@@ -11,7 +11,7 @@ export const meta = {
 }
 
 // args: { root: this repository, lab: the folder of cloud/setup.sh, name: 'p01', catalog: ['cloud/batches/c000.json', ...],
-//         targets: [candidate, ...], agents: how many run at once }
+//         batches: ['cloud/batches/e000.json', ...] (papers whose abstract mentions a conjecture), targets: [candidate, ...], agents: how many run at once }
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const ROOT = A.root || '/home/user/open-math-swarm'
 const LAB = A.lab || '/root/lab'
@@ -21,6 +21,7 @@ const LIMIT = A.agents || 8
 // Opus 5.6 first; Opus 5.5 only where 5.6 cannot finish the task.
 const BEST = 'claude-opus-5-6', SECOND = 'claude-opus-5-5'
 
+const BATCHES = (A.batches || []).map((p) => ({ id: p.split('/').pop().replace('.json', ''), path: ROOT + '/' + p }))
 const CATALOG = (A.catalog || []).map((p) => ({ id: p.split('/').pop().replace('.json', ''), path: ROOT + '/' + p, catalog: true }))
 const TARGETS = A.targets || []
 const MIN = A.min || 4
@@ -125,6 +126,18 @@ const CHECKER = `LEAN CHECKER. A proof accepted by our checker is the strongest 
   It prints PASS with an id (that is lean_id), or FAIL with the reason. If a call reaches the Bash time limit, run it again in the background and read its output later. If it says LEAN NOT READY, save a draft and finish.
 - Not allowed: sorry, admit, new axioms, native_decide, unsafe, metaprogramming (elab, macro, syntax, run_cmd, #eval), \`import Lean\`. Submitted files become public: no local paths or personal details in them.
 - Find exact lemma names with the Grep tool under ${LAB}/fc/.lake/packages/mathlib/Mathlib (the checker's version).`
+
+const scoutPrompt = (b) => `You are a research mathematician scouting for "open-math-swarm", a parallel AI effort that settles open conjectures and checks the proofs in Lean 4. Your job: find precise conjectures and questions, stated in recent papers, that are still open and that a strong team with computers can settle within a day. Little-noticed conjectures are ideal: nobody has seriously tried them yet.
+
+YOUR BATCH (${b.id}): read ${b.path} with the Read tool (in parts if it is long). It lists papers whose abstract mentions a conjecture or an open question: arXiv number, date, subject, title, abstract.
+
+1. Go through all abstracts. Pick the papers that seem to state their own precise conjecture or question about elementary objects (graphs, permutations, words, integers, finite groups, posets, matrices, polynomials, set systems, simple topological or order-theoretic notions, games, automata, inequalities). Papers that prove part of a conjecture and leave the rest open, or that checked it by computer for small cases only, are good.
+2. Open the most promising 10 to 20 papers (python3 ${ROOT}/cloud/paper.py NUMBER NUMBER ... --grep conjecture, several at once) and find the exact statements, usually in the introduction or the last section.
+3. Prefer statements with several of these features: checked only for small cases, so a longer search may find a counterexample; proved in special cases by a method that seems to extend; "for all sufficiently large n"; likely to follow from a theorem the authors may have overlooked; statable with few definitions beyond Lean's Mathlib. Avoid famous problems, vague questions, questions that only ask for better constants, statements that need heavy theory missing from Mathlib, and conjectures that need huge computations.
+4. For each candidate check that it is still open; drop it if somebody has settled it, also if only an AI system or a preprint claims it. ${SEARCH}
+5. Return the best ones, at most 8, best first; none is better than bad ones. Copy each statement exactly and make it self-contained. Be honest about tractability: 5 means an even chance. Also save the same JSON with the Write tool to ${OUT}/scout/${b.id}.json.
+
+${HOUSE}`
 
 const pickPrompt = (b) => `You are a research mathematician in "open-math-swarm", a parallel AI effort that settles open conjectures and checks the proofs in Lean 4.
 
@@ -260,9 +273,9 @@ const settle = async (c) => {
   return { cand: c, result: r, referee: ref }
 }
 
-log('Catalogue batches: ' + CATALOG.length + ', conjectures given: ' + TARGETS.length)
+log('Paper batches: ' + BATCHES.length + ', catalogue batches: ' + CATALOG.length + ', conjectures given: ' + TARGETS.length)
 const scouted = async (b) => {
-  const s = await run(60, pickPrompt(b), { label: 'scout:' + b.id, phase: 'Scout', schema: SCOUT_SCHEMA }, null, null)
+  const s = await run(b.catalog ? 60 : 50, b.catalog ? pickPrompt(b) : scoutPrompt(b), { label: 'scout:' + b.id, phase: 'Scout', schema: SCOUT_SCHEMA }, null, null)
   if (!s) { log(b.id + ': scout not completed'); return [{ batch: b.id, failed: true }] }
   const cs = (s.value.candidates || []).filter((c) => (c.tractability || 0) >= MIN)
   log(b.id + ': ' + (s.value.candidates || []).length + ' conjectures, ' + cs.length + ' to attack')
@@ -271,6 +284,7 @@ const scouted = async (b) => {
 const out = (await Promise.all([
   ...TARGETS.map((c) => settle(c).then((x) => [x])),
   ...CATALOG.map(scouted),
+  ...BATCHES.map(scouted),
 ])).flat().filter(Boolean)
 const acc = out.filter((x) => x.result && x.result.lean_status === 'accepted')
 log('Done: ' + out.length + ' entries, ' + acc.length + ' accepted in Lean')

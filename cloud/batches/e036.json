@@ -1,0 +1,170 @@
+[
+{
+"id": "2507.20062",
+"date": "2025-07-26",
+"subject": "math.CO",
+"title": "Type R $λ$-Permutation Approach to Velleman's Open Problem",
+"abstract": "Previously, mathematicians Steven Krantz and Jeffery McNeal studied a type of positive numbers permutation called $λ$-permutation. This type of permutation, when applied to the index of terms of a series, is defined to be both convergence-preserving and \"fixing\" at least one divergent series, that is, rearranging the terms of any convergent series will result in a convergent series, while rearranging the terms of some divergent series will result in a convergent series. In general, if a divergent series can be fixed to converge in some way (it does not need to be by $λ$-permutation), it is called a \"conditionally divergent series\". In 2006, another mathematician Daniel Velleman raised an open problem related to $λ$-permutation: for a conditionally divergent series $\\sum_{n=0}^{\\infty}a_n,n\\in \\mathbb{N},a_n\\in \\mathbb{R}$, let $S=\\{L \\in \\mathbb{R} \\colon L = \\sum_{n=0}^{\\infty}{a_{σ\\left(n\\right)}}$ $\\text{for some } λ\\text{-permutation } σ\\}$, can $S$ ever be something between $\\emptyset$ and $\\mathbb{R}$? This paper is devoted to partially answering this open problem by considering a subset of $λ$-permutation constraint by how we can permute, named type R $λ$-permutation. Then we answer the analogous question about a subset of S with respect to type R $λ$-permutation, named $Z_{R}=\\{L \\in \\mathbb{R} \\colon L = \\sum_{n=0}^{\\infty}{a_{σ\\left(n\\right)}}$ $\\text{for some type R } λ\\text{-permutation } σ\\}$. We show that $Z_R$ is either $\\emptyset$, a singleton or $\\mathbb{R}$. We also provide sufficient conditions on the conditionally divergent series $\\sum_{n=0}^{\\infty}a_n$ for $Z_R$ to be a singleton or $\\mathbb{R}$, by introducing a \"substantial property\" on the series."
+},
+{
+"id": "2507.22807",
+"date": "2025-07-30",
+"subject": "math.CO",
+"title": "Hamilton cycles in pseudorandom graphs: resilience and approximate decompositions",
+"abstract": "Dirac's classical theorem asserts that, for $n\\ge 3$, any $n$-vertex graph with minimum degree at least $\\frac{n}{2}$ is Hamiltonian. Furthermore, if we additionally assume that such graphs are regular and sufficiently large, then, by the breakthrough work of Csaba, Kühn, Lo, Osthus, and Treglown, they admit a decomposition into Hamilton cycles and at most one perfect matching, solving the well-known Nash-Williams conjecture. In the pseudorandom setting, it has long been conjectured that similar results hold in much sparser graphs. We prove two overarching theorems for graphs that exclude excessively dense subgraphs, which yield asymptotically optimal resilience and Hamilton-decomposition results in sparse pseudorandom graphs. First, our results imply that for every fixed $γ>0$, there exists a constant $C>0$ such that if $G$ is a spanning subgraph of an $(n,d,λ)$-graph satisfying $δ(G)\\ge\\bigl(\\tfrac12+γ\\bigr)d$ and $ d/λ\\ge C,$ then $G$ must contain a Hamilton cycle. Second, we show that for every $\\varepsilon>0$, there is $C>0$ so that any $(n,d,λ)$-graph $G$ with $d/λ\\ge C$ contains at least $\\bigl(1-\\varepsilon\\bigr)\\tfrac d2$ edge-disjoint Hamilton cycles, and, finally, we prove that the entire edge set of $G$ can be covered by no more than $\\bigl(1+\\varepsilon\\bigr)\\tfrac d2$ such cycles. All bounds are asymptotically optimal and significantly improve earlier results on Hamiltonian resilience, packing, and covering in sparse pseudorandom graphs."
+},
+{
+"id": "2508.04209",
+"date": "2025-08-06",
+"subject": "math.CO",
+"title": "Sums of Laplacian eigenvalues and sums of degrees",
+"abstract": "Let $X$ be a simplicial complex. For $1\\le i\\le\\dim(X)$, let $X(i)$ be the set of $i$-dimensional faces of $X$, and let $f_i(X)=|X(i)|$. For $0\\le i\\le \\dim(X)-1$, let $L_i^+(X)$ be the $i$-th upper Laplacian operator of $X$. For $σ\\in X$ and $1\\le r\\le \\dim(X)$, we denote by $\\text{deg}_X^{(r)}(σ)$ the number of $r$-dimensional faces of $X$ containing $σ$. For a symmetric matrix $M\\in \\mathbb{R}^{n\\times n}$ and $1\\le i\\le n$, let $λ_i(M)$ be the $i$-th largest eigenvalue of $M$. We prove that for every complex $X$, $1\\le r\\le\\dim(X)$, and $1\\le k\\le f_{r-1}(X)/(r+1)$, \\[ \\sum_{i=1}^k λ_i(L_{r-1}^+(X)) \\le \\max \\left\\{ \\sum_{σ\\in A} \\text{deg}_X^{(r)}(σ) :\\, A\\subset X(r-1),\\, |A|=(r+1)k \\right\\}. \\] This bound is sharp, and it extends a classical result of Anderson and Morley, corresponding to the special case $k=1,\\, r=1$. As a consequence, we show that for all $1\\le r\\le \\dim(X)$ and $1\\le k\\le f_{r-1}(X)$, \\[ \\sum_{i=1}^{k} λ_i(L_{r-1}^+(X)) \\le f_r(X) + \\binom{(r+1)k}{2}. \\] In the case $r=1$, we obtain the following improved bound: for every $k\\ge 1$ and every graph $G=(V,E)$ with $|V|\\ge k$, \\[ \\sum_{i=1}^k λ_i(L(G)) \\leq |E|+k^2, \\] where $L(G)=L_0^{+}(G)$ is the Laplacian matrix of $G$. This improves upon previously known bounds for all $k\\ge 3$, and may be seen as a further step towards Brouwer's conjecture, which states that $\\sum_{i=1}^k λ_i(L(G)) \\leq |E|+\\binom{k+1}{2}.$ As an additional application, we show that if $X$ is an $(r+1)$-partite $r$-dimensional simplicial complex on vertex set $V$, and $1\\le k\\le f_{r-1}(X)$, then \\[ \\sum_{i=1}^{k} λ_i(L_{r-1}^+(X)) \\le \\sum_{i=1}^k \\left|\\{v\\in V:\\, \\text{deg}^{(r)}_X(v)\\ge i\\}\\right|. \\] This resolves a special case of a conjecture of Duval and Reiner, which states that the above inequality holds for all si"
+},
+{
+"id": "2508.06843",
+"date": "2025-08-09",
+"subject": "math.CO",
+"title": "Unbounded degree spanning hypertrees in Dirac hypergraphs",
+"abstract": "In 2001, Komlós, Sárközy, and Szemerédi proved that every sufficiently large $n$-vertex graph with minimum degree at least $\\left(1/2+γ\\right)n$ contains all spanning trees with maximum degree at most $cn/\\log n$. We extend this result to hypergraphs by considering loose hypertrees, which are linear hypergraphs obtained by successively adding edges that share exactly one vertex with a previous edge. For all $k > \\ell \\geq 2$, we determine asymptotically optimal $\\ell$-degree conditions that ensure the existence of all rooted spanning loose hypertrees, without any degree condition, in terms of the $(\\ell-1)$-degree threshold for the existence of a perfect matching in $(k-1)$-graphs. As a corollary, we also asymptotically determine the $\\ell$-degree threshold for the existence of bounded degree spanning loose hypertrees in $k$-graphs for $k/2 < \\ell < k$, confirming a conjecture of Pehova and Petrova in this range. In our proof, we avoid the use of Szemerédi's regularity lemma."
+},
+{
+"id": "2508.08703",
+"date": "2025-08-12",
+"subject": "math.CO",
+"title": "Critical edge sets in vertex-critical graphs",
+"abstract": "Criticality is a fundamental notion in graph theory that has been studied continually since its introduction in the early 50s by Dirac. A graph is called $k$-vertex-critical ($k$-edge-critical) if it is $k$-chromatic but removing any vertex (edge) lowers the chromatic number to $k-1$. A set of edges in a graph is called critical if its removal reduces the chromatic number of the graph. In 1970, Dirac conjectured a rather strong distinction between the notions of vertex- and edge-criticality, namely that for every $k\\ge 4$ there exists a $k$-vertex-critical graph that does not have any critical edges. This conjecture was proved for $k\\ge 5$ by Jensen in 2002 and remains open only for $k=4$. A much stronger version of Dirac's conjecture was proposed by Erdős in 1985: Let $k\\ge 4$ be fixed, and let $f_k(n)$ denote the largest integer such that there exists a $k$-vertex-critical graph of order $n$ in which no set of at most $f_k(n)$ edges is critical. Is it true that $f_k(n)\\rightarrow \\infty$ for $n\\rightarrow \\infty$? Strengthening previous partial results, we solve this problem affirmatively for all $k>4$, proving that $$f_k(n)=Ω(n^{1/3}).$$ This leaves only the case $k=4$ open. We also show that a stronger lower bound of order $\\sqrt{n}$ holds along an infinite sequence of numbers $n$. Finally, we provide a first non-trivial upper bound on the functions $f_k$ by proving that $$f_k(n)=O\\left(\\frac{n}{(\\log n)^{Ω(1)}}\\right)$$ for every $k\\ge 4$. Our proof of the lower bound on $f_k(n)$ involves an intricate analysis of the structure of proper colorings of a modification of an earlier construction due to Jensen, combined with a gluing operation that creates new vertex-critical graphs without small critical edge sets from given such graphs. The upper bound is obtained usin"
+},
+{
+"id": "2508.09841",
+"date": "2025-08-13",
+"subject": "math.CO",
+"title": "The Brown-Erdős-Sós conjecture in dense triple systems",
+"abstract": "The famous Brown-Erdős-Sós conjecture from 1973 states, in an equivalent form, that for any fixed $δ>0$ and integer $k\\geq 3$ every sufficiently large linear $3$-uniform hypergraph of size $δn^2$ contains some $k$ edges spanning at most $k+3$ vertices. We prove it to hold for $δ>4/5$, establishing the first bound of this kind."
+},
+{
+"id": "2508.12034",
+"date": "2025-08-16",
+"subject": "math.CO",
+"title": "Spectral Turán-type problem in non-$r$-partite graphs: Forbidden generalized book graph $B_{r,k}$",
+"abstract": "Given a graph $H$, a graph is said to be $H$-free if it does not contain $H$ as a subgraph. A graph is color-critical when it has an edge whose removal leads to a reduction in its chromatic number. For a graph $H$ with a chromatic number of \\(r + 1\\), we use \\(\\text{spex}_{r + 1}(n, H)\\) to represent the maximum spectral radius among non-$r$-partite $H$-free graphs of order $n$. The set of all non-$r$-partite $H$-free graphs of order $n$ that have a spectral radius of \\(\\text{spex}_{r + 1}(n, H)\\) is denoted as \\(\\text{SPEX}_{r + 1}(n, H)\\). For \\(r\\geq2\\) and \\(k\\geq1\\), we define \\(B_{r,k}\\) as the graph constructed by connecting each vertex of \\(K_r\\) to every vertex of an independent set with size $k$. We refer to \\(B_{r,k}\\) as a book graph (in the case of \\(r = 2\\)) or a generalized book graph (when \\(r\\geq3\\)). It should be noted that \\(B_{r,k}\\) is a color-critical graph with a chromatic number of \\(r + 1\\). Lin, Ning, and Wu (2021) identified the unique extremal graph within \\(\\text{SPEX}_3(n, B_{2,1})\\); Li and Peng (2023) determined the unique extremal graph in \\(\\text{SPEX}_{r + 1}(n, B_{r,1})\\) for all \\(r\\geq2\\). Quite recently, Liu and Miao (2025) specified the unique extremal graph in \\(\\text{SPEX}_3(n, B_{2,k})\\) for all \\(k\\geq2\\). Inspired by these remarkable results, this paper, relying on spectral stability theory, local structure characterization, along with the theory of characteristic equations and Rayleigh quotient equations, aims to determine the unique extremal graph in \\(\\text{SPEX}_{r + 1}(n, B_{r,k})\\) for \\(r\\geq3\\), \\(k\\geq1\\), and sufficiently large $n$. This work partially addresses an open problem put forward in [38]."
+},
+{
+"id": "2508.12578",
+"date": "2025-08-18",
+"subject": "math.CO",
+"title": "Turán number of books in non-bipartite graphs",
+"abstract": "Let $\\mathrm{ex}(n, H)$ be the Turán number of $H$ for a given graph $H$. A graph is color-critical if it contains an edge whose removal reduces its chromatic number. Simonovits' chromatic critical edge theorem states that if $H$ is color-critical with $χ(H)=k+1$, then there exists an $n_0(H)$ such that ex$(n, H)=e(T_{n,k})$ and the Turán graph $T_{n,k}$ is the only extremal graph provided $n\\geq n_0(H).$ A book graph $B_{r+1}$ is a set of $r+1$ triangles with a common edge, where $r\\geq0$ is an integer. Note that $B_{r+1}$ is a color-critical graph with $χ(B_{r+1})=3$. Simonovits' theorem implies that $T_{n,2}$ is the only extremal graph for $B_{r+1}$-free graphs of sufficiently large order $n$. Furthermore, Edwards and independently Khadžiivanov and Nikiforov completely confirmed Erdős' booksize conjecture and obtained that ex$(n, B_{r+1})=e(T_{n,2})$ for $n\\geq n_0(B_{r+1})=6r$. Recently, Zhai and Lin [J. Graph Theory 102 (2023) 502-520] investigated the problem of booksize from a spectral perspective. Note that the extremal graph $T_{n,2}$ is bipartite. Motivated by the above elegant results, we in this paper focus on the Turán problem of non-bipartite $B_{r+1}$-free graphs of order $n$. For $r = 0,$ Erdős proved a nice result: If $G$ is a non-bipartite triangle-free graph on $n$ vertices, then $e(G)\\leq\\big\\lfloor\\frac{(n-1)^{2}}{4}\\big\\rfloor+1$. For general $r\\geq1,$ we determine the exact value of Turán number of $B_{r+1}$ in non-bipartite graphs and characterize all extremal graphs provided $n$ is sufficiently large. An interesting phenomenon is that the Turán numbers and extremal graphs are completely different for $r=0$ and general $r\\geq1.$"
+},
+{
+"id": "2508.12855",
+"date": "2025-08-18",
+"subject": "math.CO",
+"title": "Non-bipartite graphs without theta subgraphs",
+"abstract": "Fix a color-critical graph $H$ with $χ(H)=r+1\\geq 3$. Simonovits' chromatic critical edge theorem and Nikiforov's spectral chromatic critical edge theorem imply that $T_{n,r}$ is the extremal graph with the maximum size and the maximum spectral radius over all $H$-free graphs of order $n$, respectively. Since $T_{n,r}$ is $r$-partite, it is interesting to study the Turán number and the spectral Turán number of a color-critical graph $H$ in non-$r$-partite graphs. Denote by ${\\rm EX}_{r+1}(n,H)$ (resp. ${\\rm SPEX}_{r+1}(n,H)$) the family of $n$-vertex $H$-free non-$r$-partite graphs with the maximum size (resp. spectral radius). Brouwer showed that any graph in $\\mathrm{EX}_{r+1}(n,K_{r+1})$ is of size $e(T_{n,r})-\\lfloor\\frac{n}{r}\\rfloor+1$ for $n\\geq 2r+1$. Lin, Ning and Wu [Combin. Probab. Comput. 30 (2) (2021) 258--270], and Li and Peng [SIAM J. Discrete Math. 37 (2023) 2462--2485] characterized the unique graph in $\\mathrm{SPEX}_{r+1}(n,K_{r+1})$ for $r\\geq 2$. Particularly, the unique graph is of size $e(T_{n,r})-\\lfloor\\frac{n}{r}\\rfloor+1$. Thus $\\mathrm{SPEX}_{r+1}(n,K_{r+1})\\subseteq \\mathrm{EX}_{r+1}(n,K_{r+1})$. It is natural to conjecture that ${\\rm SPEX}_{r+1}(n,H)\\subseteq {\\rm EX}_{r+1}(n,H)$ for arbitrary color-critical graph $H$ with $χ(H)=r+1\\geq 3$. Fix $q,r\\geq 2$ with even $q$, a theta graph $θ(1,q,r)$ is obtained from internally disjoint paths of lengths $1,q,r$, respectively by sharing a common pair of endpoints. In this paper, we prove that $\\mathrm{SPEX}_{3}(n,θ(1,q,r))\\subseteq \\mathrm{EX}_{3}(n,θ(1,q,r))$ for sufficiently large $n$. Furthermore, we determine all the graphs in $\\mathrm{SPEX}_{3}(n,θ(1,q,r))$ and $\\mathrm{EX}_{3}(n,θ(1,q,r))$, respectively."
+},
+{
+"id": "2509.03851",
+"date": "2025-09-04",
+"subject": "math.CO",
+"title": "The generalized Turán number for K_3 in graphs without suspensions of a path on five vertices",
+"abstract": "Given graphs $H$ and $F$, the generalized Turán number $\\ex(n, H, F)$ is defined as the maximum number of copies of $H$ in an $n$-vertex graph that contains no copy of $F$. The suspension $\\widehat{F}$ of a graph $F$ is obtained by adding a new vertex that is adjacent to every vertex of $F$. Mubayi and Mukherjee (2023, DM) conjectured that $\\ex(n, K_3, \\widehat{P_k})=\\left\\lfloor \\frac{k-2}{2}\\right\\rfloor \\cdot \\frac{n^2}{8}+o(n^2)$, where $P_k$ is a path on $k\\ge 4$ vertices. Using the triangle removal lemma, they verified this conjecture for $k=4,5,6$. Later, Mukherjee (2024, DM) established the exact value $\\ex(n, K_3, \\widehat{P_4})=\\left\\lfloor n^2/8\\right\\rfloor$. In this paper, using the stability method, we determine the exact value of $\\ex(n, K_3, \\widehat{P_5})$ by showing that for sufficiently large $n$, $\\ex(n,K_3, \\widehat{P_5})=\\left\\lfloor n^2/8\\right\\rfloor.$"
+},
+{
+"id": "2509.07144",
+"date": "2025-09-08",
+"subject": "math.CO",
+"title": "Connectivity of contraction-critical graphs",
+"abstract": "Contraction-critical graphs came from the study of minimal counterexamples to Hadwiger's conjecture. A graph is $k$-contraction-critical if it is $k$-chromatic, but any proper minor is $(k-1)$-colorable. It is a long-standing result of Mader that $k$-contraction-critical graphs are $7$-connected for $k\\ge7$. In this paper, we provide the improvement of Mader's result for small values of $k$. We show that $k$-contraction-critical graphs are $8$-connected for $k\\ge17$, $9$-connected for $k\\ge29$, and $10$-connected for $k\\ge41$. As a corollary of one of our intermediate results, we also prove that every $30$-connected graph is $4$-linked."
+},
+{
+"id": "2509.08762",
+"date": "2025-09-10",
+"subject": "math.CO",
+"title": "Asymptotic structure. V. The coarse Menger conjecture in bounded path-width",
+"abstract": "Menger's theorem tells us that if $S,T$ are sets of vertices in a graph $G$, then (for $k\\ge0$) either there are $k+1$ vertex-disjoint paths between $S$ and $T$, or there is a set of $k$ vertices separating $S$ and $T$. But what if we want the paths to be far apart, say at distance at least $c$? One might hope that we can find either $k+1$ paths pairwise far apart, or $k$ sets of bounded radius that separate $S$ and $T$, where the bound on the radius is some $\\ell$ that depends only on $k,c$ (the ``coarse Menger conjecture''). The last three authors showed in an earlier paper that this is false for all $k\\ge 2$ and $c\\ge3$, by constructing a sequence of finite graphs giving counterexamples for larger and larger values of $\\ell$ with $k=2$ and $c=3$. These counterexamples contained subdivisions of uniform binary trees with arbitrarily large depth as subgraphs, and so had unbounded path-width. Here we show that, if $H$ is a graph that can be drawn in the plane such that each region shares a vertex with the infinite region, then the coarse Menger conjecture is true for all graphs not containing $H$ as a minor. Consequently, the conjecture is true for all graphs with bounded path-width (by taking $H$ to be a sufficiently large tree), and it is true for series-parallel graphs (by taking $H=K_4$). The first is somewhat surprising, since the conjecture is false for bounded tree-width."
+},
+{
+"id": "2509.19248",
+"date": "2025-09-23",
+"subject": "math.CO",
+"title": "Infinitely many groups exhibiting intermediate growth in maximal sum-free sets",
+"abstract": "Given an Abelian groups $G$, denote $μ(G)$ the size of its largest sum-free subset and $f_{\\max}(G)$ the number of maximal sum-free sets in $G$. Confirming a prediction by Liu and Sharifzadeh, we prove that all even-order $G\\ne \\mathbb{Z}_2^k$ have exponentially fewer maximal sum-free sets than $\\mathbb{Z}_2^k$, i.e. $f_{\\max}(G) \\leq 2^{(1/2-c)μ(G)}$, where $c > 10^{-64}$. We construct an infinite family of Abelian groups $G$ with intermediate growth in the number of maximal sum-free sets, i.e., with $ 2^{(\\frac{1}{2}+c)μ(G)}\\leq f_{\\max}(G) \\leq 3^{(\\frac{1}{3}-c)μ(G)} $, where $c=10^{-4}$. This disproves a conjecture of Liu and Sharifzadeh and also answers a question of Hassler and Treglown in the negative. Furthermore, we determine for every even-order group $G$, the number of maximal distinct sum-free sets (where a distinct sum is $a+b= c$ with distinct $a,b,c$): it is $ 2^{(1/2+o(1))μ(G)}$ with the only exception being $G=\\mathbb{Z}_2^k \\oplus \\mathbb{Z}_3$, when this function is $3^{(1/3+o(1))μ(G)}$, refuting a conjecture of Hassler and Treglown. Our proofs rely on a container theorem due to Green and Ruzsa. Another key ingredient is a sharp upper bound we establish on the number of maximal independent sets in graphs with given matching number, which interpolates between the classical results of Moon and Moser, and Hujter and Tuza. A special case of our bound implies that every $n$-vertex graph with a perfect matching has at most $2^{n/2}$ maximal independent sets, resolving another conjecture of Hassler and Treglown."
+},
+{
+"id": "2509.22026",
+"date": "2025-09-26",
+"subject": "math.CO",
+"title": "On the Chromatic Number of Stable Kneser Hypergraphs: Verifying the Conjecture for New Families",
+"abstract": "One of the key unsolved conjectures in hypergraph coloring is about the chromatic number of $s$-stable $r$-uniform Kneser hypergraphs $\\mathrm{KG}^r(n,k)_{s\\text{-stab}}$. The problem remains largely open, particularly in the case where $s > r\\geq 3$. To the best of our knowledge, only a handful of small cases have been settled, by computer, for $r \\in \\{3,4\\}$, $s \\in \\{4,5\\}$, $k \\in \\{2,3\\}$, and $n \\leq 14$. In this study, we verify the conjecture for the family $(r,s)=(2^{m+1},3\\cdot 2^m)$, $m\\geq 1$, under a congruence condition on $n$, which is not needed when $k=2$. In particular, we verify the conjecture (i) for $r=4$, $s=6$, when $3\\mid n$ or $k=2$, and (ii) for $r=4$, $k=2$, $s=5$, when $3\\nmid n$. As far as we are aware, this provides the first rigorous theoretical verification of the conjecture for infinitely many admissible parameter choices within the specified family, in the case $s>r\\geq 3$. Our proof uses vector-stable Kneser hypergraphs. We also determine the chromatic numbers of several families of vector-stable Kneser graphs, giving a partial answer to a previously posed question."
+},
+{
+"id": "2509.26180",
+"date": "2025-09-30",
+"subject": "math.CO",
+"title": "Packing subgraphs in regular graphs",
+"abstract": "An \\emph{$H$-packing} in a graph $G$ is a collection of pairwise vertex-disjoint copies of $H$ in $G$. We prove that for every $c > 0$ and every bipartite graph $H$, any $\\lfloor cn \\rfloor$-regular graph $G$ admits an $H$-packing that covers all but a constant number of vertices. This resolves a problem posed by Kühn and Osthus in 2005. Moreover, our result is essentially tight: the conclusion fails if $G$ is not both regular and sufficiently dense, it is in general not possible to guarantee covering all vertices of $G$ by an $H$-packing, and if $H$ is non-bipartite then $G$ need not contain any copies of $H$. We also prove that for all $c > 0$, integers $t \\geq 2$, and sufficiently large $n$, all the vertices of every $\\lfloor cn \\rfloor$-regular graph can be covered by vertex-disjoint subdivisions of $K_t$. This resolves another problem of Kühn and Osthus from 2005, which goes back to a conjecture of Verstraëte from 2002. Our proofs combine novel methods for balancing expanders and super-regular subgraphs with a number of powerful techniques including properties of robust expanders, regularity lemma, and blow-up lemma."
+},
+{
+"id": "2510.03580",
+"date": "2025-10-04",
+"subject": "math.CO",
+"title": "Pinnacles for Complex Reflection Groups",
+"abstract": "We study, characterize, and enumerate the admissible pinnacle sets of nonexceptional complex reflection groups $G(m,p,n)$, which include all generalized symmetric groups $\\mathbb{Z}_m \\wr S_n$ as special cases. This generalizes the work of Davis--Nelson--Petersen--Tenner for symmetric groups $S_n$ and González--Harris--Rojas Kirby--Smit Vega Garcia--Tenner for signed symmetric groups $\\mathbb{Z}_2 \\wr S_n$. As a consequence, we prove a conjecture of González--Harris--Rojas Kirby--Smit Vega Garcia--Tenner for pinnacles of signed permutations."
+},
+{
+"id": "2510.07225",
+"date": "2025-10-08",
+"subject": "math.CO",
+"title": "Fractional Clique Decompositions of Dense Hypergraphs",
+"abstract": "In 2014, Keevash famously proved the existence of $(n,q,r)$-Steiner systems as part of settling the Existence Conjecture of Combinatorial Designs (dating from the mid-1800s). In 2020, Glock, Kühn, and Osthus conjectured a minimum degree generalization: specifically that minimum $(r-1)$-degree at least $(1-\\frac{C}{q^{r-1}})n$ suffices to guarantee that every sufficiently large $K_q^r$-divisible $r$-uniform hypergraph on $n$ vertices admits a $K_q^r$-decomposition (where $C$ is a constant that is allowed to depend on $r$ but not $q$). The best-known progress on this conjecture is from the second proof of the Existence Conjecture by Glock, Kühn, Lo, and Osthus in 2016 who showed that $(1-\\frac{C}{q^{2r}})n$ suffices. The fractional relaxation of the conjecture is crucial to improving the bound; for that, only the slightly better bound of $(1-\\frac{C}{q^{2r-1}})n$ was known due to Barber, Kühn, Lo, Montgomery, and Osthus from 2017. Our main result is to prove that $(1-\\frac{C}{q^{r-1+o(1)}})n$ suffices for the fractional relaxation. Combined with the work of R{ö}dl, Schacht, Siggers, and Tokushige from 2007, this also shows that such hypergraphs admit approximate $K_q^r$-decompositions."
+},
+{
+"id": "2510.08192",
+"date": "2025-10-09",
+"subject": "math.CO",
+"title": "Nowhere-zero flows on signed supereulerian graphs",
+"abstract": "In 1983, Bouchet conjectured that every flow-admissible signed graph admits a nowhere-zero 6-flow. We verify this conjecture for the class of flow-admissible signed graphs possessing a spanning even Eulerian subgraph, which includes as a special case all signed graphs with a balanced Hamiltonian circuit. Furthermore, we show that this result is sharp by citing a known infinite family of signed graphs with a balanced Hamiltonian circuit that do not admit a nowhere-zero 5-flow. Our proof relies on a construction that transforms signed graphs whose underlying graph admits a nowhere-zero 4-flow into a signed 3-edge-colorable cubic graph. This transformation has the crucial property of establishing a sign-preserving bijection between the bichromatic cycles of the resulting signed cubic graph and certain Eulerian subgraphs of the original signed graph. As an application of our main result, we also show that Bouchet's conjecture holds for all signed abelian Cayley graphs."
+},
+{
+"id": "2510.18529",
+"date": "2025-10-21",
+"subject": "math.CO",
+"title": "Circular sorting, strong complete mappings and wreath product constructions",
+"abstract": "We continue the study of Adin, Alon and Roichman [arXiv:2502.14398, 2025] on the number of steps required to sort $n$ labelled points on a circle by transpositions. Imagine that the vertices of a cycle of length $n$ are labelled by the elements $1,\\dots,n$. We are allowed to change this labelling by swapping the labels of any two vertices on the cycle. How many swaps are needed to obtain a labelling that has the elements $1,\\dots,n$ in clockwise order? We provide evidence for their conjecture that at most $n-3$ transpositions are needed to sort a circular permutation when $n$ is not prime. We prove this conjecture when $2\\mid n$ or $3\\mid n$ and when restricting to permutations given by a polynomial over $\\mathbb{Z}_n$. We also provide various algebraic constructions of circular permutations that take many transpositions to sort, most notably providing one that matches our upper bound when $n=3p$ for $p$ an odd prime, and disproving their second conjecture by providing non-affine circular permutations that require $n-2$ transpositions (for $n$ prime). We also improve the lower bounds for some sequences of composite numbers. Finally, we improve the bounds for small $n$ computationally. In particular, we prove a tight upper bound for $n=25$ via an exhaustive computer search using a new connection between this problem and strong complete mappings."
+},
+{
+"id": "2510.23903",
+"date": "2025-10-27",
+"subject": "math.CO",
+"title": "Lattice point enumeration of polytopes associated to integer compositions",
+"abstract": "An $n$-dimensional lattice polytope ${\\mathcal Q}_σ$ can be associated to any composition $σ$ of a positive integer $n$, as a special case of constructions due to Pitman--Stanley and Chapoton. The entries of the $h$-vector of $σ$, introduced by Chapoton, enumerate the lattice points in ${\\mathcal Q}_σ$ by the number of their nonzero coordinates. Chapoton conjectured that this vector is equal to the $h$-vector of a flag simplicial polytope. This paper proves this conjecture. Moreover, it shows that the gamma-vector associated to the $h$-vector of $σ$ is nonnegative by means of an explicit combinatorial interpretation and confirms certain other conjectures of Chapoton on the lattice point enumeration of composition polytopes. A combinatorial interpretation of their $h^\\ast$-polynomials is deduced."
+},
+{
+"id": "2510.25689",
+"date": "2025-10-29",
+"subject": "math.CO",
+"title": "Degree Sum Conditions for Graph Rigidity",
+"abstract": "We study sufficient conditions for the generic rigidity of a graph $G$ expressed in terms of (i) its minimum degree $δ(G)$, or (ii) the parameter $η(G)=\\min_{uv\\notin E}(°(u)+°(v))$. For each case, we seek the smallest integers $f(n,d)$ (resp.\\ $g(n,d)$) such that every $n$-vertex graph $G$ with $δ(G)\\geq f(n,d)$ (resp.\\ $η(G)\\geq g(n,d)$) is rigid in $\\mathbb{R}^d$. Krivelevich, Lew, and Michaeli conjectured that there is a constant $K>0$ such that $f(n,d)\\leq \\frac{n}{2}+Kd$ for all pairs $n,d$. We give an affirmative answer to this conjecture by proving that $K=1$ suffices. For $n\\geq 29d$, we obtain the exact result $f(n,d)=\\lceil\\frac{n+d-2}{2} \\rceil$. Next, we prove that $g(n,d)\\leq n+3d$ for all pairs $n,d$, and establish $g(n,d)=n+d-2$ when $n\\geq d(d+2)$. For $d=2,3,$ we determine the exact values of $f(n,d)$ and $g(n,d)$ for all $n$, confirming another conjecture of Krivelevich, Lew, and Michaeli in these low-dimensional special cases. As an application, we prove that the Erdős-Rényi random graph $G(n,1/2)$ is a.a.s.\\ rigid in $\\mathbb{R}^d$ for $d=d(n)\\sim \\frac{7}{32} n$. This result provides the first linear lower bound for $d(n)$, and it answers a question of Peled and Peleg."
+},
+{
+"id": "2511.08256",
+"date": "2025-11-11",
+"subject": "math.CO",
+"title": "Sufficient average degree conditions for the existence of large highly connected subgraphs",
+"abstract": "Mader proved that every sufficiently large graph with average degree at least $(2+\\sqrt{2})k-1$ has a $(k+1)$-connected subgraph. He also conjectured that already an average degree of at least $3k-1$ is sufficient. The best known sufficient factor was improved by multiple authors but never reached $3$. In the present paper, it is further improved to $3.109$. In addition, the obtained $(k+1)$-connected subgraph is guaranteed to have more than $1.2k$ vertices. Moreover, similar conditions on the average degree are proven to be sufficient for the existence of even greater $(k+1)$-connected subgraphs. In particular, for $σ\\geq \\sqrt{\\frac{2}{3}}$, every graph with average degree at least $\\big(2+σ+\\frac{1}{3σ}\\big)k-1$ has a $(k+1)$-connected subgraph on more than $(1+σ)k$ vertices, where the factor $2+σ+\\frac{1}{3σ}$ is asymptotically sharp for $σ\\geq 1$."
+},
+{
+"id": "2511.08665",
+"date": "2025-11-11",
+"subject": "math.CO",
+"title": "Distinguishability and linear independence for $H$-chromatic symmetric functions",
+"abstract": "We study the $H$-chromatic symmetric functions $X_G^H$ (introduced in (arXiv:2011.06063) as a generalization of the chromatic symmetric function (CSF) $X_G$), which track homomorphisms from the graph $G$ to the graph $H$. We focus first on the case of self-chromatic symmetric functions (self-CSFs) $X_G^G$, making some progress toward a conjecture from (arXiv:2011.06063) that the self-CSF, like the normal CSF, is always different for different trees. In particular, we show that the self-CSF distinguishes trees from non-trees with just one exception, we check using Sage that it distinguishes all trees on up to 12 vertices, and we show that it determines the number of legs of a spider and the degree sequence of a caterpillar given its spine length. We also show that the self-CSF detects the number of connected components of a forest, again with just one exception. Then we prove some results about the power sum expansions for $H$-CSFs when $H$ is a complete bipartite graph, in particular proving that the conjecture from (arXiv:2011.06063) about $p$-monotonicity of $ω(X_G^H)$ for $H$ a star holds as long as $H$ is sufficiently large compared to $G$. We also show that the self-CSFs of complete multipartite graphs form a basis for the ring $Λ$ of symmetric functions, and we give some construction of bases for the vector space $Λ^n$ of degree $n$ symmetric functions using $H$-CSFs $X_G^H$ where $H$ is a fixed graph that is not a complete graph, answering a question from (arXiv:2011.06063) about whether such bases exist. However, we show that there generally do not exist such bases with $G$ fixed, even with loops, answering another question from (arXiv:2011.06063). We also define the $H$-chromatic polynomial as an analogue of the chromatic polynomial, and ask when it is the same"
+},
+{
+"id": "2511.09391",
+"date": "2025-11-12",
+"subject": "math.CO",
+"title": "On Wegner's 8-Coloring Theorem for Planar Graphs of Maximum Degree Three",
+"abstract": "We provide a simplified proof of the following special case of Wegner's conjecture: every planar graph of maximum degree at most three admits a distance-2 coloring with at most eight colors. Our main contribution is significant simplification of the most technically challenging part of Wegner's proof: the case involving the removal of a 5-cycle."
+}
+]

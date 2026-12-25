@@ -1,0 +1,170 @@
+[
+{
+"id": "2503.07361",
+"date": "2025-03-10",
+"subject": "cs.CG",
+"title": "Geometric realizations of dichotomous ordinal graphs",
+"abstract": "A dichotomous ordinal graph consists of an undirected graph with a partition of the edges into short and long edges. A geometric realization of a dichotomous ordinal graph $G$ in a metric space $X$ is a drawing of $G$ in $X$ in which every long edge is strictly longer than every short edge. We call a graph $G$ pandichotomous in $X$ if $G$ admits a geometric realization in $X$ for every partition of its edge set into short and long edges. We exhibit a very close relationship between the degeneracy of a graph $G$ and its pandichotomic Euclidean or spherical dimension, that is, the smallest dimension $k$ such that $G$ is pandichotomous in $\\mathbb{R}^k$ or the sphere $\\mathbb{S}^k$, respectively. First, every $d$-degenerate graph is pandichotomous in $\\mathbb{R}^{d}$ and $\\mathbb{S}^{d-1}$ and these bounds are tight for the sphere and for $\\mathbb{R}^2$ and almost tight for $\\mathbb{R}^d$, for $d\\ge 3$. Second, every $n$-vertex graph that is pandichotomous in $\\mathbb{R}^k$ has at most $μkn$ edges, for some absolute constant $μ<7.23$. This shows that the pandichotomic Euclidean dimension of any graph is linearly tied to its degeneracy and in the special cases $k\\in \\{1,2\\}$ resolves open problems posed by Alam, Kobourov, Pupyrev, and Toeniskoetter. Further, we characterize which complete bipartite graphs are pandichotomous in $\\mathbb{R}^2$: These are exactly the $K_{m,n}$ with $m\\le 3$ or $m=4$ and $n\\le 6$. For general bipartite graphs, we can guarantee realizations in $\\mathbb{R}^2$ if the short or the long subgraph is constrained: namely if the short subgraph is outerplanar or a subgraph of a rectangular grid, or if the long subgraph forms a caterpillar."
+},
+{
+"id": "2503.09542",
+"date": "2025-03-12",
+"subject": "math.MG",
+"title": "A note on Erdős matrices and Marcus\\unicode{x2013}Ree inequality",
+"abstract": "In 1959, Marcus and Ree proved that any bistochastic matrix $A$ satisfies $Δ_n(A):= \\max_{σ\\in S_n}\\sum_{i=1}^{n}A(i, σ(i))-\\sum_{i, j=1}^n A(i, j)^2 \\geq 0$. Erdős asked to characterize the bistochastic matrices satisfying $Δ_n(A)=0$. This problem remains largely open, and very recently, a complete list of such matrices was obtained in dimension $n=3$ by Bouthat, Mashreghi, and Morneau-Guérin. Soon after, Tripathi proved that there were only finitely many such matrices in any dimension $n$. In this paper, we continue the investigation initiated in these two works. We characterize all $4\\times 4$ bistochastic matrices satisfying $Δ_4(A)=0$. Furthermore, we show that for $n\\geq 3$, $Δ_n(A)=α$ has uncountably many solutions when $α\\in (0, (n-1)/4)$. This answers a question raised in [Tripathi, R., $\\textit{Some observations on Erdős matrices}$, Linear Algebra and Its Applications 708 (2025)]. We also extend the Marcus\\unicode{x2013}Ree inequality to infinite bistochastic arrays and bistochastic kernels. Our investigation into $4\\times 4$ Erdős matrices also leads to several intriguing questions of independent interest. We propose several questions and conjectures and present numerical evidence for them."
+},
+{
+"id": "2502.02149",
+"date": "2025-02-04",
+"subject": "math.MG",
+"title": "On a generalization of Godbersen's conjecture",
+"abstract": "The long-standing Godbersen's conjecture asserts that the Rogers-Shephard inequality for the volume of the difference body is refined by an inequality for the mixed volume of a convex body and its reflection about the origin. The conjecture is known in several special cases, notably for anti-blocking convex bodies. In this note, we propose a generalization of Godbersen's conjecture that refines Schneider's generalization of the Rogers-Shephard inequality to higher-order difference bodies and prove our conjecture for anti-blocking convex bodies. Moreover, we relate the conjectured inequality to the higher-rank mixed volume defined by the author and Wannerer which leads to an equivalent formulation in terms of the Alesker product of smooth, translation invariant valuations."
+},
+{
+"id": "2506.20778",
+"date": "2025-06-25",
+"subject": "math.MG",
+"title": "Asymmetric SICs over finite fields",
+"abstract": "Zauner's conjecture concerns the existence of $d^2$ equiangular lines in $\\mathbb{C}^d$; such a system of lines is known as a SIC. In this paper, we construct infinitely many new SICs over finite fields. While all previously known SICs exhibit Weyl--Heisenberg symmetry, some of our new SICs exhibit trivial automorphism groups. We conjecture that such \\textit{totally asymmetric} SICs exist in infinitely many dimensions in the finite field setting."
+},
+{
+"id": "2502.14624",
+"date": "2025-02-20",
+"subject": "cs.GT",
+"title": "Online Envy Minimization and Multicolor Discrepancy: Equivalences and Separations",
+"abstract": "We consider the fundamental problem of allocating $T$ indivisible items that arrive over time to $n$ agents with additive preferences, with the goal of minimizing envy. This problem is tightly connected to online multicolor discrepancy: vectors $v_1, \\dots, v_T \\in \\mathbb{R}^d$ with $\\| v_i \\|_2 \\leq 1$ arrive over time and must be, immediately and irrevocably, assigned to one of $n$ colors to minimize $\\max_{i,j \\in [n]} \\| \\sum_{v \\in S_i} v - \\sum_{v \\in S_j} v \\|_{\\infty}$ at each step, where $S_\\ell$ is the set of vectors that are assigned color $\\ell$. The special case of $n = 2$ is called online vector balancing. Any bound for multicolor discrepancy implies the same bound for envy minimization. Against an adaptive adversary, both problems have the same optimal bound, $Θ(\\sqrt{T})$, but whether this holds for weaker adversaries is unknown. Against an oblivious adversary, Alweiss et al. give a $O(\\log T)$ bound, with high probability, for multicolor discrepancy. Kulkarni et al. improve this to $O(\\sqrt{\\log T})$ for vector balancing and give a matching lower bound. Whether a $O(\\sqrt{\\log T})$ bound holds for multicolor discrepancy remains open. These results imply the best-known upper bounds for envy minimization (for an oblivious adversary) for $n$ and two agents, respectively; whether better bounds exist is open. In this paper, we resolve all aforementioned open problems. We prove that online envy minimization and multicolor discrepancy are equivalent against an oblivious adversary: we give a $O(\\sqrt{\\log T})$ upper bound for multicolor discrepancy, and a $Ω(\\sqrt{\\log T})$ lower bound for envy minimization. For a weaker, i.i.d. adversary, we prove a separation: For online vector balancing, we give a $Ω\\left(\\sqrt{\\frac{\\log T}{\\log \\log T}}\\right)$ lower boun"
+},
+{
+"id": "2504.14410",
+"date": "2025-04-19",
+"subject": "cs.IT",
+"title": "On the Redundancy of Function-Correcting Codes over Finite Fields",
+"abstract": "Function-correcting codes (FCCs) protect specific function evaluations of a message against errors. This condition imposes a less stringent distance requirement than classical error-correcting codes (ECCs), allowing for reduced redundancy. FCCs were introduced by Lenz et al. (2021), who also established a lower bound on the optimal redundancy for FCCs over the binary field. Here, we derive an upper bound within a logarithmic factor of this lower bound. We show that the same lower bound holds for any finite field. Moreover, we show that this bound is tight for sufficiently large fields by demonstrating that it also serves as an upper bound. Furthermore, we construct an encoding scheme that achieves this optimal redundancy. Finally, motivated by these two extreme regimes, we conjecture that our bound serves as a valid upper bound across all finite fields."
+},
+{
+"id": "2509.12439",
+"date": "2025-09-15",
+"subject": "cs.IT",
+"title": "Exploring the entropic region",
+"abstract": "The paper explores three known methods, their variants and limitations, that can be used to obtain new entropy inequalities. The Copy Lemma was distilled from the original Zhang-Yeung construction which produced the first non-Shannon inequality. Its iterated version, effects of symmetrizations, and connections with polyhedral vertex enumeration are discussed. Another method, derived from the principle of maximum entropy, has the Copy Lemma as a special case. Nevertheless, none of the two presented variants is known to generate more inequalities than the iterated Copy Lemma. Finally, the Ahlswede-Körner method is shown to employ a hidden application of the Copy Lemma - the underlying lemma alone cannot generate new inequalities -, which makes this method strictly weaker than the Copy Lemma. The paper is written in a tutorial style and concludes with a list of open questions and research problems."
+},
+{
+"id": "2510.25305",
+"date": "2025-10-29",
+"subject": "cs.IT",
+"title": "General Coverage Models: Structure, Monotonicity, and Shotgun Sequencing",
+"abstract": "We study coverage processes in which each draw reveals a subset of $[n]$, and the goal is to determine the expected number of draws until all items are seen at least once. A classical example is the Coupon Collector's Problem, where each draw reveals exactly one item. Motivated by shotgun DNA sequencing, we introduce a model where each draw is a contiguous window of fixed length, in both cyclic and non-cyclic variants. We develop a unifying combinatorial tool that shifts the task of finding coverage time from probability, to a counting problem over families of subsets of $[n]$ that together contain all items, enabling exact calculation. Using this result, we obtain exact expressions for the window models. We then leverage past results on a continuous analogue of the cyclic window model to analyze the asymptotic behavior of both models. We further study what we call uniform $\\ell$-regular models, where every draw has size $\\ell$ and every item appears in the same number of admissible draws. We compare these to the batch sampling model, in which all $\\ell$-subsets are drawn uniformly at random and present upper and lower bounds, which were also obtained independently by Berend and Sher. We conjecture, and prove for special cases, that this model maximizes the coverage time among all uniform $\\ell$-regular models. Finally, we prove a universal upper bound on the entire class of uniform $\\ell$-regular models, which illuminates the fact that many sampling models share the same leading asymptotic order, while potentially differing significantly in lower-order terms."
+},
+{
+"id": "2504.02650",
+"date": "2025-04-03",
+"subject": "cs.CG",
+"title": "Investigating Simple Drawings of $K_n$ using SAT",
+"abstract": "We present a SAT framework which allows to investigate properties of simple drawings of the complete graph $K_n$ using the power of AI. In contrast to classic imperative programming, where a program is operated step by step, our framework models mathematical questions as Boolean formulas which are then solved using modern SAT solvers. Our framework for simple drawings is based on a characterization via rotation systems and finite forbidden substructures. We showcase its universality by addressing various open problems, reproving previous computational results and deriving several new computational results. In particular, we test and progress on several unavoidable configurations such as variants of Rafla's conjecture on plane Hamiltonian cycles, Harborth's conjecture on empty triangles, and crossing families for general simple drawings as well as for various subclasses. Moreover, based our computational results we propose some new challenging conjectures."
+},
+{
+"id": "2508.18222",
+"date": "2025-08-25",
+"subject": "cs.CG",
+"title": "Symbolic Constraints in Polyhedral Enclosure and Tetrahedral Decomposition in Genus-0 Polyhedra",
+"abstract": "I present an exploratory, coordinate-free framework for organizing two related problems in polyhedral combinatorics: screening polygonal face multisets for genus-zero enclosure and examining tetrahedral decompositions that preserve the original boundary vertex set. The boundary is summarized using a face-degree excess measure that records how far the surface departs from full triangulation, while standard Euler and incidence relations provide exact constraints and parity-dependent bounds on the external structure. For tetrahedral decompositions, standard incidence relations for a triangulated 3-ball are separated from the additional patterns generated by a restricted boundary-driven decomposition procedure. Within the manually constructed examples, bipyramidal configurations provide an extremal reference class, and departures from bipyramidal structure are associated with changes in attainable tetrahedral states. The examples also suggest a contraction of the realized internal state space as boundary face-degree excess increases, motivating the notions of S-flexibility and incidence-gated transitions. These patterns are presented as empirical structural observations and conjectural directions rather than general classification theorems. The resulting framework provides a symbolic pre-screening workflow that can reject some impossible polygonal face multisets before explicit graph construction or geometric realization, and is implemented in the open-source R package polyenclose."
+},
+{
+"id": "2501.19132",
+"date": "2025-01-31",
+"subject": "math.MG",
+"title": "Geometric characterizations of ${\\sf PI}$ spaces: an overview of some modern techniques",
+"abstract": "We survey recent results on the study of metric measure spaces satisfying a Poincaré inequality. We overview recent characterizations in terms of objects of dimension 1, such as pencil of curves, modulus estimates and obstacle-avoidance principles. Then, we turn our attention to characterizations in terms of objects of codimension 1, such as relative isoperimetric inequalities and separating sets, the last one obtained in collaboration with N. Cavallucci in [arXiv:2401.02762]. We propose a strategy to provide examples using our characterization in the toy-model of the Euclidean case. We also discuss a more geometric relation between separating sets and obstacle-avoidance principles, obtained in [IMRN, Vol. 2025, Issue 1, Jan. 2025, rnae276]. Finally, we recall some open questions in the field."
+},
+{
+"id": "2501.02948",
+"date": "2025-01-06",
+"subject": "math.MG",
+"title": "Alberti representations and rectifiability of metric spaces",
+"abstract": "We give a sufficient condition for a Borel subset $E\\subset X$ of a complete metric space with $\\mathrm{H}^n(E)<\\infty$ to be $n$-rectifiable. This condition involves a decomposition of $E$ into rectifiable curves known as an \\emph{Alberti representation}. Precisely, we show that if $\\mathrm{H}^n|_E$ has $n$ independent Alberti representations, then $E$ is $n$-rectifiable. This is a sharp strengthening of prior results of Bate and Li. It has been known for some time that such a result answers many open questions concerning rectifiability in metric spaces, which we discuss."
+},
+{
+"id": "2501.11444",
+"date": "2025-01-20",
+"subject": "math.MG",
+"title": "On the concept of center for geometric objects and related problems",
+"abstract": "In this work, we review the concept of center of a geometric object as an equivariant map, unifying and generalizing different approaches followed by authors such as C. Kimberling or A. Edmonds. We provide examples to illustrate that this general approach encompasses many interesting spaces of geometric objects arising from different settings. Additionally, we discuss two results that characterize centers for some particular spaces of geometric objects, and we pose five open questions related to the generalization of these characterizations to other spaces. Finally, we conclude this article by briefly discussing other central objects and their relation to this concept of center."
+},
+{
+"id": "2501.16940",
+"date": "2025-01-28",
+"subject": "math.MG",
+"title": "On extreme constant width bodies in $\\mathbb{R}^3$",
+"abstract": "We consider the family of constant width bodies in $\\mathbb{R}^3$ which is convex under Minkowski addition. Extreme shapes cannot be expressed as a nontrivial convex combination of other constant width bodies. We show that each Meissner polyhedra is extreme. We also explain that each constant width body obtained by rotating a symmetric Reuleaux polygon about its axis of symmetry is extreme. In addition, we conjecture a general characterization of all extreme constant width shapes."
+},
+{
+"id": "2502.08396",
+"date": "2025-02-12",
+"subject": "math.MG",
+"title": "Periodic double tilings of the plane",
+"abstract": "We study tilings of the plane composed of two repeating tiles of different assigned areas relative to an arbitrary periodic lattice. We classify isoperimetric configurations (i.e., configurations with minimal length of the interfaces) both in the case of a fixed lattice or for an arbitrary periodic lattice. We find three different configurations depending on the ratio between the assigned areas of the two tiles and compute the isoperimetric profile. The three different configurations are composed of tiles with a different number of circular edges, moreover, different configurations exhibit a different optimal lattice. Finally, we raise some open problems related to our investigation."
+},
+{
+"id": "2511.18217",
+"date": "2025-11-22",
+"subject": "math.MG",
+"title": "Open problems on Steiner trees and maximal distance minimizers",
+"abstract": "In this work, I collect and discuss a series of open questions in one-dimensional geometric optimization in Euclidean spaces. The focus is on two classes of problems: maximal distance minimizers and Steiner trees. Maximal distance minimizers concern finding a connected set of minimal length whose closed $r$-neighborhood covers a given compact set, whereas Steiner trees aim to find a minimal-length set connecting a prescribed set of points. For both problems, I briefly summarize known results and highlight the remaining open questions. While some questions can be approached with elementary methods, others remain highly challenging."
+},
+{
+"id": "2512.02379",
+"date": "2025-12-02",
+"subject": "math.MG",
+"title": "From Circles to Convex Bodies: Approximating Curved Shapes by Polytopes",
+"abstract": "Polytopes are the basic finite data structures for convex sets: they appear as feasible regions in linear optimization, as geometric summaries in algorithms, and as random objects in stochastic geometry. A natural geometric question is therefore: how well can a smooth, curved convex body be approximated by a polytope with only $N$ faces? A striking phenomenon is that in $\\mathbb{R}^d$, many seemingly different approximation errors--such as volume, surface area, and others) often decay like $N^{-2/(d-1)}$ when the body has smooth, positively curved boundary. This survey article offers a guided tour of that ``universal exponent'', starting from the classical approximation of a circle by an $N$-gon and building intuition via spherical caps and curvature. We then survey a few representative theorems--including results showing that random polytopes can be almost as good as best possible ones--and explain why the Euclidean ball is a natural benchmark for the ``hardest\" case. We also highlight a recently introduced projection-based distance that compares bodies through the average distance of their shadows. Finally, we list accessible open problems about sharp constants, dimension dependence, and gaps between known upper and lower bounds."
+},
+{
+"id": "2505.05239",
+"date": "2025-05-08",
+"subject": "cs.IT",
+"title": "Bounds on $k$-hash distances and rates of linear codes",
+"abstract": "In this paper, we bound the rate of linear codes in $\\mathbb{F}_q^n$ with the property that any $k\\leq q$ codewords are all simultaneously distinct in at least $d_k$ coordinates. For the case of particular interest $q=k=3$ we recover, with a simpler proof, state of the art results in the case $d_3=1$ and new bounds for $d_3>1$. We finally discuss some related open problems on the list-decoding zero-error capacity of discrete memoryless channels."
+},
+{
+"id": "2506.21307",
+"date": "2025-06-26",
+"subject": "cs.CG",
+"title": "Guarding Offices with Maximum Dispersion",
+"abstract": "We investigate the Dispersive Art Gallery Problem with vertex guards and rectangular visibility ($r$-visibility) for a class of orthogonal polygons that reflect the properties of real-world floor plans: these office-like polygons consist of rectangular rooms and corridors. In the dispersive variant of the Art Gallery Problem, the objective is not to minimize the number of guards but to maximize the minimum geodesic $L_1$-distance between any two guards, called the dispersion distance. Our main contributions are as follows. We prove that determining whether a vertex guard set can achieve a dispersion distance of $4$ in office-like polygons is NP-complete, where vertices of the polygon are restricted to integer coordinates. Additionally, we present a simple worst-case optimal algorithm that guarantees a dispersion distance of $3$ in polynomial time. Our complexity result extends to polyominoes, resolving an open question posed by Rieck and Scheffer (CGTA 2024). When vertex coordinates are allowed to be rational, we establish analogous results, proving that achieving a dispersion distance of $2+\\varepsilon$ is NP-hard for any $\\varepsilon > 0$, while the classic Art Gallery Problem remains solvable in polynomial time for this class of polygons. Furthermore, we give a straightforward polynomial-time algorithm that computes worst-case optimal solutions with a dispersion distance of $2$. On the other hand, for the more restricted class of hole-free independent office-like polygons, we propose a dynamic programming approach that computes optimal solutions. Moreover, we demonstrate that the problem is practically tractable for arbitrary orthogonal polygons. To this end, we compare solvers based on SAT, CP, and MIP formulations. Notably, SAT solvers efficiently compute optimal s"
+},
+{
+"id": "2503.00788",
+"date": "2025-03-02",
+"subject": "cs.GT",
+"title": "Taming Infinity one Chunk at a Time: Concisely Represented Strategies in One-Counter MDPs",
+"abstract": "Markov decision processes (MDPs) are a canonical model to reason about decision making within a stochastic environment. We study a fundamental class of infinite MDPs: one-counter MDPs (OC-MDPs). They extend finite MDPs via an associated counter taking natural values, thus inducing an infinite MDP over the set of configurations (current state and counter value). We consider two characteristic objectives: reaching a target state (state-reachability), and reaching a target state with counter value zero (selective termination). The synthesis problem for the latter is not known to be decidable and connected to major open problems in number theory. Furthermore, even seemingly simple strategies (e.g., memoryless ones) in OC-MDPs might be impossible to build in practice (due to the underlying infinite configuration space): we need finite, and preferably small, representations. To overcome these obstacles, we introduce two natural classes of concisely represented strategies based on a (possibly infinite) partition of counter values in intervals. For both classes, and both objectives, we study the verification problem (does a given strategy ensure a high enough probability for the objective?), and two synthesis problems (does there exist such a strategy?): one where the interval partition is fixed as input, and one where it is only parameterized. We develop a generic approach based on a compression of the induced infinite MDP that yields decidability in all cases, with all complexities within PSPACE."
+},
+{
+"id": "2507.21988",
+"date": "2025-07-29",
+"subject": "cs.IT",
+"title": "Properties of Algorithmic Information Distance",
+"abstract": "The domain-independent universal Normalized Information Distance based on Kolmogorov complexity has been (in approximate form) successfully applied to a variety of difficult clustering problems. In this paper we investigate theoretical properties of the un-normalized algorithmic information distance $d_K$. The main question we are asking in this work is what properties this curious distance has, besides being a metric. We show that many (in)finite-dimensional spaces can(not) be isometrically scale-embedded into the space of finite strings with metric $d_K$. We also show that $d_K$ is not an Euclidean distance, but any finite set of points in Euclidean space can be scale-embedded into $(\\{0,1\\}^*,d_K)$. A major contribution is the development of the necessary framework and tools for finding more (interesting) properties of $d_K$ in future, and to state several open problems."
+},
+{
+"id": "2504.05098",
+"date": "2025-04-07",
+"subject": "cs.CG",
+"title": "Shelling and Sinking Graphs on the Sphere",
+"abstract": "We describe a promising approach to efficiently morph spherical graphs, extending earlier approaches of Awartani and Henderson [Trans. AMS 1987] and Kobourov and Landis [JGAA 2006]. Specifically, we describe two methods to morph shortest-path triangulations of the sphere by moving their vertices along longitudes into the southern hemisphere; we call a triangulation sinkable if such a morph exists. Our first method generalizes a longitudinal shelling construction of Awartani and Henderson; a triangulation is sinkable if a specific orientation of its dual graph is acyclic. We describe a simple polynomial-time algorithm to find a longitudinally shellable rotation of a given spherical triangulation, if one exists; we also construct a spherical triangulation that has no longitudinally shellable rotation. Our second method is based on a linear-programming characterization of sinkability. By identifying its optimal basis, we show that this linear program can be solved in $O(n^{ω/2})$ time, where $ω$ is the matrix-multiplication exponent, assuming the underlying linear system is non-singular. In addition to these main results, we describe a reduction from morphing shortest-path embeddings of 3-connected planar graphs on the sphere to morphing triangulations, and we describe an efficient algorithm that constructs morphs where each intermediate edge has at most one bend. Finally, we pose several conjectures and describe experimental results that support them."
+},
+{
+"id": "2508.02352",
+"date": "2025-08-04",
+"subject": "cs.CG",
+"title": "Categorizing Merge Tree Edit Distances by Stability using Minimal Vertex Perturbation",
+"abstract": "This paper introduces a novel stability measure for edit distances between merge trees of piecewise linear scalar fields. We apply the new measure to various metrics introduced recently in the field of scalar field comparison in scientific visualization. While previous stability measures are unable to capture the fine-grained hierarchy of the considered distances, we obtain a classification of stability that fits the efficiency of current implementations and quality of practical results. Our results induce several open questions regarding the lacking theoretical analysis of such practical distances."
+},
+{
+"id": "2503.03421",
+"date": "2025-03-05",
+"subject": "cs.IT",
+"title": "Linear Codes Derived from the Structure of Unit Graphs Over $\\mathbb{Z}_n$",
+"abstract": "In this paper, we study the unit graph $ G(\\mathbb{Z}_n) $, where $ n $ is of the form $n = p_1^{n_1} p_2^{n_2} \\dots p_r^{n_r}$, with $ p_1, p_2, \\dots, p_r $ being distinct prime numbers and $ n_1, n_2, \\dots, n_r $ being positive integers. We establish the connectivity of $ G(\\mathbb{Z}_n) $, show that its diameter is at most three, and analyze its edge connectivity. Furthermore, we construct $ q $-ary linear codes from the incidence matrix of $ G(\\mathbb{Z}_n) $, explicitly determining their parameters and duals. A primary contribution of this work is the resolution of two conjectures from \\cite{Jain2023} concerning the structural and coding-theoretic properties of $ G(\\mathbb{Z}_n) $. These results extend the study of algebraic graph structures and highlight the interplay between number theory, graph theory, and coding theory."
+}
+]

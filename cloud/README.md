@@ -44,6 +44,7 @@ sessions `p01`, `p02`, ... The steps are the same, with these differences:
   The checker says LEAN NOT READY until setup has finished (about five minutes with the prebuilt files).
 - `scriptPath` = the absolute path of `cloud/papers.js`, `args` = `{"root": "...", "lab": "...", "name": "p01", "catalog": [the
   session's list from cloud/run/papers.json]}`.
+- Sessions `p10` and later read papers instead of ready statements: pass their list as `"batches"` instead of `"catalog"`.
 - The default network setting does not reach arxiv.org. `cloud/paper.py` reads papers from arXiv's public bulk copy on
   Google Cloud Storage, which the default setting allows.
 - Results are in `work/NAME/<conjecture>/` (`result.json`, `writeup.md`, `solution.lean`), chosen problems in

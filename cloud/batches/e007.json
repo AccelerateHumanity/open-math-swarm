@@ -1,0 +1,72 @@
+[
+{
+"id": "2506.03894",
+"date": "2025-06-04",
+"subject": "cs.DS",
+"title": "Testing (Conditional) Mutual Information",
+"abstract": "We investigate the sample complexity of mutual information and conditional mutual information testing. For conditional mutual information testing, given access to independent samples of a triple of random variables $(A, B, C)$ with unknown distribution, we want to distinguish between two cases: (i) $A$ and $C$ are conditionally independent, i.e., $I(A\\!:\\!C|B) = 0$, and (ii) $A$ and $C$ are conditionally dependent, i.e., $I(A\\!:\\!C|B) \\geq \\varepsilon$ for some threshold $\\varepsilon$. We establish an upper bound on the number of samples required to distinguish between the two cases with high confidence, as a function of $\\varepsilon$ and the three alphabet sizes. We conjecture that our bound is tight and show that this is indeed the case in several parameter regimes. For the special case of mutual information testing (when $B$ is trivial), we establish the necessary and sufficient number of samples required up to polylogarithmic terms. Our technical contributions include a novel method to efficiently simulate weakly correlated samples from the conditionally independent distribution $P_{A|B} P_{C|B} P_B$ given access to samples from an unknown distribution $P_{ABC}$, and a new estimator for equivalence testing that can handle such correlated samples, which might be of independent interest."
+},
+{
+"id": "2507.12357",
+"date": "2025-07-16",
+"subject": "cs.DS",
+"title": "Online Block Packing and Multidimensional EIP-1559",
+"abstract": "We consider the online algorithmic challenge that is faced by blockchains that have multidimensional block constraints and serve quasi-patient bidders. We first provide online approximation algorithms for the important special cases of small transactions or a small number of dimensions; this solves open problems left by [Babaioff and Nisan, EC 2025]. Second, we study multidimensional variants of Ethereum's EIP-1559 protocol. We show that if the block builders manage to approximately optimize each block's welfare myopically, then an approximation to the global offline optimal welfare is obtained. On the other hand, we show that, unlike in the single-dimensional case, EIP-1559 by itself does not guarantee any good approximation."
+},
+{
+"id": "2501.10633",
+"date": "2025-01-18",
+"subject": "cs.DS",
+"title": "Answering Related Questions",
+"abstract": "We introduce the meta-problem Sidestep$(Π, \\mathsf{dist}, d)$ for a problem $Π$, a metric $\\mathsf{dist}$ over its inputs, and a map $d: \\mathbb N \\to \\mathbb R_+ \\cup \\{\\infty\\}$. A solution to Sidestep$(Π, \\mathsf{dist}, d)$ on an input $I$ of $Π$ is a pair $(J, Π(J))$ such that $\\mathsf{dist}(I,J) \\leqslant d(|I|)$ and $Π(J)$ is a correct answer to $Π$ on input $J$. This formalizes the notion of answering a related question (or sidestepping the question), for which we give some motivations, and compare it to the neighboring concepts of smoothed analysis, certified algorithms, planted problems, edition problems, and approximation algorithms. Informally, we call hardness radius the ``largest'' $d$ such that Sidestep$(Π, \\mathsf{dist}, d)$ is NP-hard. This framework calls for establishing the hardness radius of problems $Π$ of interest for the relevant distances $\\mathsf{dist}$. We exemplify it with graph problems and two distances $\\mathsf{dist}_Δ$ and $\\mathsf{dist}_e$ (the edge edit distance) such that $\\mathsf{dist}_Δ(G,H)$ (resp. $\\mathsf{dist}_e(G,H)$) is the maximum degree (resp. number of edges) of the symmetric difference of $G$ and $H$ if these graphs are on the same vertex set, and $+\\infty$ otherwise. We show that the decision problems Independent Set, Clique, Vertex Cover, Coloring, Clique Cover have hardness radius $n^{\\frac{1}{2}-o(1)}$ for $\\mathsf{dist}_Δ$, and $n^{\\frac{4}{3}-o(1)}$ for $\\mathsf{dist}_e$, that Hamiltonian Cycle has hardness radius 0 for $\\mathsf{dist}_Δ$, and somewhere between $n^{\\frac{1}{2}-o(1)}$ and $n/3$ for $\\mathsf{dist}_e$, and that Dominating Set has hardness radius $n^{1-o(1)}$ for $\\mathsf{dist}_e$. We leave several open questions."
+},
+{
+"id": "2501.11541",
+"date": "2025-01-20",
+"subject": "cs.DS",
+"title": "An algorithmic Vizing's theorem: toward efficient edge-coloring sampling with an optimal number of colors",
+"abstract": "The problem of sampling edge-colorings of graphs with maximum degree $Δ$ has received considerable attention and efficient algorithms are available when the number of colors is large enough with respect to $Δ$. Vizing's theorem guarantees the existence of a $(Δ+1)$-edge-coloring, raising the natural question of how to efficiently sample such edge-colorings. In this paper, we take an initial step toward addressing this question. Building on the approach of Dotan, Linial, and Peled, we analyze a randomized algorithm for generating random proper $(Δ+1)$-edge-colorings, which in particular provides an algorithmic interpretation of Vizing's theorem. The idea is to start from an arbitrary non-proper edge-coloring with the desired number of colors and at each step, recolor one edge uniformly at random provided it does not increase the number of conflicting edges (a potential function will count the number of pairs of adjacent edges of the same color). We show that the algorithm almost surely produces a proper $(Δ+1)$-edge-coloring and propose several conjectures regarding its efficiency and the uniformity of the sampled colorings."
+},
+{
+"id": "2503.00263",
+"date": "2025-03-01",
+"subject": "cs.DS",
+"title": "On the time complexity of finding a well-spread perfect matching in bridgeless cubic graphs",
+"abstract": "We present an algorithm for finding a perfect matching in a $3$-edge-connected cubic graph that intersects every $3$-edge cut in exactly one edge. Specifically, we propose an algorithm with a time complexity of $O(n \\log^4 n)$, which significantly improves upon the previously known $O(n^3)$-time algorithms for the same problem. The technique we use for the improvement is efficient use of cactus model of 3-edge cuts. As an application, we use our algorithm to compute embeddings of $3$-edge-connected cubic graphs with limited number of singular edges (i.e., edges that are twice in the boundary of one face) in $O(n \\log^4 n)$ time; this application contributes to the study of the well-known Cycle Double Cover conjecture."
+},
+{
+"id": "2504.18302",
+"date": "2025-04-25",
+"subject": "cs.DS",
+"title": "Treewidth Parameterized by Feedback Vertex Number",
+"abstract": "We provide the first algorithm for computing an optimal tree decomposition for a given graph $G$ that runs in single exponential time in the feedback vertex number of $G$, that is, in time $2^{O(\\text{fvn}(G))}\\cdot n^{O(1)}$, where $\\text{fvn}(G)$ is the feedback vertex number of $G$ and $n$ is the number of vertices of $G$. On a classification level, this improves the previously known results by Chapelle et al. [Discrete Applied Mathematics '17] and Fomin et al. [Algorithmica '18], who independently showed that an optimal tree decomposition can be computed in single exponential time in the vertex cover number of $G$. One of the biggest open problems in the area of parameterized complexity is whether we can compute an optimal tree decomposition in single exponential time in the treewidth of the input graph. The currently best known algorithm by Korhonen and Lokshtanov [STOC '23] runs in $2^{O(\\text{tw}(G)^2)}\\cdot n^4$ time, where $\\text{tw}(G)$ is the treewidth of $G$. Our algorithm improves upon this result on graphs $G$ where $\\text{fvn}(G)\\in o(\\text{tw}(G)^2)$. On a different note, since $\\text{fvn}(G)$ is an upper bound on $\\text{tw}(G)$, our algorithm can also be seen either as an important step towards a positive resolution of the above-mentioned open problem, or, if its answer is negative, then a mark of the tractability border of single exponential time algorithms for the computation of treewidth."
+},
+{
+"id": "2508.13480",
+"date": "2025-08-19",
+"subject": "cs.DS",
+"title": "Generating the Spanning Trees of Series-Parallel Graphs up to Graph Automorphism",
+"abstract": "In this paper, we investigate the problem of generating the spanning trees of a graph $G$ up to the automorphisms or \"symmetries\" of $G$. After introducing and surveying this problem for general input graphs, we present algorithms that fully solve the case of series-parallel graphs, under two standard definitions. We first show how to generate the nonequivalent spanning trees of a oriented series-parallel graph $G$ in output-linear time, where both terminals of $G$ have been individually distinguished (i.e. applying an automorphism that exchanges the terminals produces a different series-parallel graph). Subsequently, we show how to adapt these oriented algorithms to the case of semioriented series-parallel graphs, where we still have a set of two distinguished terminals but neither has been designated as a source or sink. Finally, we discuss the case of unoriented series-parallel graphs, where no terminals have been distinguished and present a few observations and open questions relating to them. The algorithms we present generate the nonequivalent spanning trees of $G$ but never explicitly compute the automorphism group of $G$, revealing how the recursive structure of $G$'s automorphism group mirrors that of its spanning trees."
+},
+{
+"id": "2508.16878",
+"date": "2025-08-23",
+"subject": "cs.DS",
+"title": "Polynomial Property Testing",
+"abstract": "Property testers are fast, randomized \"election polling\"-type algorithms that determine if an input (e.g., graph or hypergraph) has a certain property or is $\\varepsilon$-far from the property. In the dense graph model of property testing, it is known that many properties can be tested with query complexity that depends only on the error parameter $\\varepsilon$ (and not on the size of the input), but the current bounds on the query complexity grow extremely quickly as a function of $1/\\varepsilon$. Which properties can be tested efficiently, i.e., with $\\mathrm{poly}(1/\\varepsilon)$ queries? This survey presents the state of knowledge on this general question, as well as some key open problems."
+},
+{
+"id": "2508.20785",
+"date": "2025-08-28",
+"subject": "cs.DS",
+"title": "Sharp Online Hardness for Large Balanced Independent Sets",
+"abstract": "We study the algorithmic problem of finding large $γ$-balanced independent sets in dense random bipartite graphs; an independent set is $γ$-balanced if a $γ$ proportion of its vertices lie on one side of the bipartition. In the sparse regime, Perkins and Wang established tight bounds within the low-degree polynomial (LDP) framework, showing a factor-$1/(1-γ)$ statistical-computational gap via the Overlap Gap Property (OGP) framework tailored for stable algorithms. However, these techniques do not appear to extend to the dense setting. For the related large independent set problem in dense random graph, the best known algorithm is an online greedy procedure that is inherently unstable, and LDP algorithms are conjectured to fail even in the \"easy\" regime where greedy succeeds. We show that the largest $γ$-balanced independent set in dense random bipartite graphs has size $α:=\\frac{\\log_b n}{γ(1-γ)}$ whp, where $n$ is the size of each bipartition, $p$ is the edge probability, and $b=1/(1-p)$. We design an online algorithm that achieves $(1-ε)(1-γ)α$ whp for any $ε>0$. We complement this with a sharp lower bound, showing that no online algorithm can achieve $(1+ε)(1-γ)α$ with nonnegligible probability. Our results suggest that the same factor-$1/(1-γ)$ gap is also present in the dense setting, supporting its conjectured universality. While the classical greedy procedure on $G(n,p)$ is straightforward, our algorithm is more intricate: it proceeds in two stages, incorporating a stopping time and suitable truncation to ensure that $γ$-balancedness-a global constraint-is met despite operating with limited information. Our lower bound utilizes the OGP framework; we build on a recent refinement of this framework for online models and extend it to the bipartite setting."
+},
+{
+"id": "2511.10851",
+"date": "2025-11-13",
+"subject": "cs.DS",
+"title": "A number-theoretic conjecture implying faster algorithms for polynomial factorization and integer factorization",
+"abstract": "The fastest known algorithm for factoring a degree $n$ univariate polynomial over a finite field $\\mathbb{F}_q$ runs in time $O(n^{3/2 + o(1)}\\text{polylog } q)$, and there is a reason to believe that the $3/2$ exponent represents a ''barrier'' inherent in algorithms that employ a so-called baby-steps-giant-steps strategy. In this paper, we propose a new strategy with the potential to overcome the $3/2$ barrier. In doing so we are led to a number-theoretic conjecture, one form of which is that there are sets $S, T$ of cardinality $n^β$, consisting of positive integers of magnitude at most $\\exp(n^α)$, such that every integer $i \\in [n]$ divides $s-t$ for some $s \\in S, t \\in T$. Achieving $α+ β\\le 1 + o(1)$ is trivial; we show that achieving $α, β< 1/2$ (together with an assumption that $S, T$ are structured) implies an improvement to the exponent 3/2 for univariate polynomial factorization. Achieving $α= β= 1/3$ is best-possible and would imply an exponent 4/3 algorithm for univariate polynomial factorization. Interestingly, a second consequence would be a reduction of the current-best exponent for deterministic (exponential) algorithms for factoring integers, from $1/5$ to $1/6$."
+}
+]
