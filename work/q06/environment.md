@@ -19,3 +19,8 @@
 - New local index: all 8,451 Formal Conjectures pull request heads fetched with git (commits only, 50 MB, under a
   minute), their commit messages in one text file; `prior.py --name` searches it by problem number, without any API.
 - `swarm.js`: two sentences about both of these in the paragraph on this machine's limits.
+
+## After ten minutes
+
+- Eight agents really run at once: the Workflow tool's cap for this machine. Memory (about 1 GB in use) and the CPUs
+  (load about 4 on 4 CPUs) are not the limit in this slice.

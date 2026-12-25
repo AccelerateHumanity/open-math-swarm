@@ -1,5 +1,14 @@
 import FormalConjectures.ErdosProblems.«1039»
 
+/-!
+# Erdős Problem 1039, with constant `log 2`
+
+Some zero `z i` satisfies `ball (z i) (log 2 / n) ⊆ {|p| < 1}`.  The result is not new: the
+argument follows the public proofs of Price, Sothanaphan and Bloom as written up by Geng and Qiu
+(arXiv:2609.06461, Section 2); Kitamura gave an earlier Lean formalization.  The kernel inequality
+is proved here by induction on the number of points instead of by Blaschke products.
+-/
+
 namespace Swarm
 
 open Finset ComplexConjugate
@@ -12,7 +21,7 @@ lemma scalar_step {d s α τ q r : ℝ} (hd : 0 ≤ d) (hs : 0 ≤ s) (hα : 0 �
     have h0 : 0 ≤ s ^ 2 * α ^ 2 * (1 - r) := by
       have : 0 ≤ 1 - r := by linarith
       positivity
-    apply le_of_sq_le_sq _ (by linarith) |> fun h => h
+    refine abs_le_of_sq_le_sq' ?_ (by linarith) |>.2
     have h2 : s ^ 2 * α ^ 2 * τ ^ 2 ≤ s ^ 2 * α ^ 2 * (q * (1 - r)) :=
       mul_le_mul_of_nonneg_left h (by positivity)
     nlinarith [sq_nonneg (s ^ 2 * α ^ 2 * (1 - r) - q)]
@@ -79,16 +88,20 @@ lemma kernel {ι : Type*} [DecidableEq ι] (v : ι → ℂ) (hv : ∀ i, ‖v i�
       rw [e2, hS, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_sub_distrib]
       apply Finset.sum_congr rfl
       intro i _
-      have h2 := one_sub_ne (hv i) (hv a)
-      simp only [hb, hk, hdc]
-      field_simp
-      ring
+      have h2 : (1 - v i * conj (v a)) * k i = 1 := by
+        simp only [hk]
+        exact mul_one_div_cancel (one_sub_ne (hv i) (hv a))
+      simp only [hb, hdc]
+      linear_combination (-(x i)) * h2
     rw [hQ]
     refine ⟨by positivity, ?_⟩
     rw [hsum, Finset.prod_insert has]
     have hr : ∏ i ∈ s, ‖v i‖ ^ 2 ≤ 1 :=
-      Finset.prod_le_one (fun i _ => by positivity)
-        (fun i _ => pow_le_one₀ (norm_nonneg _) (hv i).le)
+      by
+        apply Finset.prod_induction (fun i => ‖v i‖ ^ 2) (fun y => 0 ≤ y ∧ y ≤ 1)
+          (fun p q hp hq => ⟨mul_nonneg hp.1 hq.1, mul_le_one₀ hp.2 hq.1 hq.2⟩)
+          ⟨zero_le_one, le_refl 1⟩
+          (fun i _ => ⟨by positivity, pow_le_one₀ (norm_nonneg _) (hv i).le⟩) |>.2
     refine le_trans ?_ (scalar_step hd0 (norm_nonneg S) (norm_nonneg (v a))
       (norm_nonneg (∑ i ∈ s, x i * b i)) hq hr hd hT)
     apply pow_le_pow_left₀ (norm_nonneg _)
@@ -176,8 +189,11 @@ lemma torus {n : ℕ} (hn : 1 ≤ n) (u : Fin n → ℂ) (hu : ∀ i, ‖u i‖ 
         have hz : 1 - (t : ℂ) * (u i * conj (u j)) ≠ 0 := norm_pos_iff.mp (hne t h0.le h1 i j)
         have : (t : ℂ) * -((u i * conj (u j)) / (1 - (t : ℂ) * (u i * conj (u j)))) =
           1 - 1 / (1 - (t : ℂ) * (u i * conj (u j))) := by
-          field_simp
-          ring
+          have hh : ∀ c D : ℂ, D ≠ 0 → D = 1 - t * c → (t : ℂ) * -(c / D) = 1 - 1 / D := by
+            intro c D h h'
+            field_simp
+            rw [h']; ring
+          exact hh _ _ hz rfl
         have := congrArg Complex.re this
         rw [Complex.re_ofReal_mul] at this
         simpa using this
@@ -198,12 +214,14 @@ lemma torus {n : ℕ} (hn : 1 ≤ n) (u : Fin n → ℂ) (hu : ∀ i, ‖u i‖ 
           ∑ i, ∑ j, (1 / (1 - (t : ℂ) * (u i * conj (u j)))).re := by
         rw [div_le_iff₀ hp]; exact hK
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have := mul_pos h0 hcon
       rw [e4] at this
       linarith
   have h := hanti ⟨le_refl 0, one_pos⟩ ⟨ha0, ha⟩ ha0
-  have hL0 : L 0 = 0 := by simp [hL, (by omega : n ≠ 0)]
+  have hL0 : L 0 = 0 := by
+    have h0 : (0 : ℝ) ^ n = 0 := zero_pow (by omega)
+    simp [hL, h0]
   rw [hL0] at h
   have hp1 : 0 < ∏ i, ∏ j, ‖1 - (a : ℂ) * (u i * conj (u j))‖ :=
     Finset.prod_pos fun i _ => Finset.prod_pos fun j _ => hne a ha0 ha i j
@@ -256,9 +274,6 @@ lemma polydisk {n : ℕ} (hn : 1 ≤ n) (a : ℝ) (ha0 : 0 ≤ a) (ha : a < 1) (
     intro u hu1 hu2
     set g : ℂ → ℂ := fun z => ∏ j ∈ univ.erase k, (1 - (a : ℂ) * (z * conj (u j))) with hg
     have hgd : Differentiable ℂ g := by
-      intro z
-      apply DifferentiableAt.fun_finset_prod
-      intro j _
       fun_prop
     obtain ⟨z, hz, hmax⟩ := Complex.exists_mem_frontier_isMaxOn_norm
       (Metric.isBounded_closedBall (x := (0 : ℂ)) (r := 1))
@@ -349,10 +364,10 @@ lemma sep {n : ℕ} (hn : 1 ≤ n) (B A : ℝ) (hB : 0 < B) (hA : 1 < A) (y : Fi
     (by simp)
   calc _ ≤ ∏ i, ∏ j ∈ univ.erase i, (B ^ 2 * A) *
         ‖1 - ((A⁻¹ : ℝ) : ℂ) * (y i / B * conj (y j / B))‖ ^ 2 := by
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro i _; exact Finset.prod_nonneg fun j _ => by positivity
         intro i _
-        apply Finset.prod_le_prod
+        apply Finset.prod_le_prod₀
         · intro j _; positivity
         intro j _
         have h1 := mul_le_mul_of_nonneg_left (sep_term _ _ (hu i) (hu j) A hA) (sq_nonneg B)
@@ -362,8 +377,8 @@ lemma sep {n : ℕ} (hn : 1 ≤ n) (B A : ℝ) (hB : 0 < B) (hA : 1 < A) (y : Fi
         linarith
     _ = (B ^ 2 * A) ^ (n * (n - 1)) * (∏ i, ∏ j ∈ univ.erase i,
         ‖1 - ((A⁻¹ : ℝ) : ℂ) * (y i / B * conj (y j / B))‖) ^ 2 := by
+        rw [← prod_const_erase]
         simp_rw [Finset.prod_mul_distrib, Finset.prod_pow]
-        rw [prod_const_erase]
     _ ≤ _ := by
         apply mul_le_mul_of_nonneg_left _ (by positivity)
         exact pow_le_pow_left₀ (Finset.prod_nonneg fun i _ => Finset.prod_nonneg fun j _ =>
@@ -423,7 +438,7 @@ lemma matched {n : ℕ} (hn : 1 ≤ n) (z w : Fin n → ℂ) (hz : ∀ i, ‖z i
       rw [this, e1, mul_pow]
       simp_rw [Finset.prod_pow]
     have h5 : ∏ i, ‖w i - z i‖ ^ 2 ≤ (t ^ 2) ^ n := by
-      calc _ ≤ ∏ _i : Fin n, t ^ 2 := Finset.prod_le_prod (fun i _ => by positivity)
+      calc _ ≤ ∏ _i : Fin n, t ^ 2 := Finset.prod_le_prod₀ (fun i _ => by positivity)
             (fun i _ => pow_le_pow_left₀ (norm_nonneg _) (hw i) 2)
         _ = _ := by simp
     have h6 : ∏ i, ∏ j ∈ univ.erase i, (‖w i - z j‖ * ‖w j - z i‖) ^ 2 ≤
@@ -435,10 +450,10 @@ lemma matched {n : ℕ} (hn : 1 ≤ n) (z w : Fin n → ℂ) (hz : ∀ i, ‖z i
         (by positivity))
       rw [← Finset.prod_mul_distrib]
       simp_rw [← Finset.prod_mul_distrib]
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro i _; exact Finset.prod_nonneg fun j _ => by positivity
       intro i _
-      apply Finset.prod_le_prod
+      apply Finset.prod_le_prod₀
       · intro j _; positivity
       intro j _
       exact pair_term _ _ _ _ t ht (hw i) (hw j)
@@ -461,7 +476,7 @@ lemma matched {n : ℕ} (hn : 1 ≤ n) (z w : Fin n → ℂ) (hz : ∀ i, ‖z i
 lemma exists_ball {n : ℕ} (hn : 1 ≤ n) (z : Fin n → ℂ) (hz : ∀ i, ‖z i‖ ≤ 1) :
     ∃ i, Metric.ball (z i) (Real.log 2 / n) ⊆ {w : ℂ | ‖∏ j, (w - z j)‖ < 1} := by
   by_contra hcon
-  push_neg at hcon
+  push Not at hcon
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hT : 0 < Real.log 2 / n := div_pos (Real.log_pos one_lt_two) hn0
   have : ∀ i, ∃ w : ℂ, ‖w - z i‖ < Real.log 2 / n ∧ 1 ≤ ‖∏ j, (w - z j)‖ := by
@@ -470,14 +485,14 @@ lemma exists_ball {n : ℕ} (hn : 1 ≤ n) (z : Fin n → ℂ) (hz : ∀ i, ‖z
     exact ⟨w, by simpa [dist_eq_norm] using hw1, by simpa using hw2⟩
   choose w hw1 hw2 using this
   obtain ⟨t, ht0, htT, htw⟩ : ∃ t, 0 < t ∧ t < Real.log 2 / n ∧ ∀ i, ‖w i - z i‖ ≤ t := by
-    haveI : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
+    have : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
     obtain ⟨i0, hi0⟩ := Finite.exists_max (fun i => ‖w i - z i‖)
     exact ⟨max ‖w i0 - z i0‖ (Real.log 2 / n / 2), lt_max_of_lt_right (by positivity),
       max_lt (hw1 i0) (by linarith), fun i => (hi0 i).trans (le_max_left _ _)⟩
   have h1 := matched hn z w hz t ht0 htw
   have h2 : 1 ≤ ∏ i, ∏ j, ‖w i - z j‖ := by
     calc (1 : ℝ) = ∏ _i : Fin n, (1 : ℝ) := by simp
-      _ ≤ _ := Finset.prod_le_prod (fun _ _ => zero_le_one) (fun i _ => by
+      _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => zero_le_one) (fun i _ => by
         have := hw2 i; rwa [norm_prod] at this)
   have h3 : (1 + t) ^ n < 2 := by
     calc (1 + t) ^ n ≤ (Real.exp t) ^ n :=
@@ -498,16 +513,16 @@ lemma bdd {n : ℕ} (z : Fin n → ℂ) (hn : 1 ≤ n) (hz : ∀ i, ‖z i‖ �
   refine ⟨3, ?_⟩
   rintro r ⟨c, hc⟩
   by_contra hr
-  push_neg at hr
+  push Not at hr
   have hsub : ∀ w ∈ Metric.ball c r, ‖w‖ < 2 := by
     intro w hw
     by_contra h
-    push_neg at h
+    push Not at h
     have h1 := hc hw
-    simp only [Set.mem_setOf_eq, norm_prod] at h1
+    simp only [Set.mem_ofPred_eq, norm_prod] at h1
     have : (1 : ℝ) ≤ ∏ i, ‖w - z i‖ := by
       calc (1 : ℝ) = ∏ _i : Fin n, (1 : ℝ) := by simp
-        _ ≤ _ := Finset.prod_le_prod (fun _ _ => zero_le_one) (fun i _ => by
+        _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => zero_le_one) (fun i _ => by
           have := norm_sub_norm_le w (z i); linarith [hz i])
     linarith
   have h1 := hsub (c + 2.5) (by simp [dist_eq_norm]; norm_num; linarith)

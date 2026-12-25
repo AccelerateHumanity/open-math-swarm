@@ -1,0 +1,23 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1039.lean",
+   "target": "Erdos1039.erdos_1039",
+   "verdict": "solved_in_literature",
+   "tractability": 10,
+   "confidence": 0.99,
+   "summary": "The formal statement is true, with c = log 2, and was already known: Geng and Qiu (arXiv:2609.06461, Corollary 2.4, read in full text) show that some zero z_j has B(z_j, 2^(1/n)-1) inside {|p|<1}, crediting the 1/n bound to forum posts of Price, Sothanaphan and Bloom and an earlier Lean formalization by Kitamura (these were not opened). Our checker accepted a complete Lean proof of the exact target with c = log 2, so the result is machine-checked here; it is a formalization of a known result, not a new one. It follows Section 2 of the paper, except that the kernel inequality |sum x_i|^2 <= (1 - prod|v_i|^2) * sum_{i,j} x_i conj(x_j)/(1 - v_i conj(v_j)) is proved by a short induction on the number of points instead of Blaschke products in H^2. Not searched: GitHub issues and pull requests (rate limit), Zenodo, Palomar, erdosproblems.com. The paper's stronger claim n*R_n -> pi/2 was not checked.",
+   "references": [
+    "Y. Geng, D. Qiu, arXiv:2609.06461, Corollary 2.4",
+    "https://www.erdosproblems.com/forum/thread/1039 (Price, Sothanaphan, Bloom; cited via arXiv:2609.06461, not opened)",
+    "https://github.com/KitaKen1/erdos1039-lean (Kitamura; cited via arXiv:2609.06461, not opened)"
+   ],
+   "next_step": "Update the Formal Conjectures tag to solved, citing arXiv:2609.06461 and a Lean proof.",
+   "lean_status": "accepted",
+   "lean_mode": "proof",
+   "lean_id": "ErdosProblems_1039_894c56c0",
+   "lean_path": "/home/user/open-math-swarm/work/q06/lean/ErdosProblems_1039/Main.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q06/triage/ErdosProblems/1039.md"
+  }
+ ]
+}
