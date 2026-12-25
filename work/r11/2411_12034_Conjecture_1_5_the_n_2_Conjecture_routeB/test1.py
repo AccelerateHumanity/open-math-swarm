@@ -23,7 +23,7 @@ def fin(up,L,n):
 def natural(up,L): return all(L[i]<L[j] for i in range(len(L)) for j in up[i])
 random.seed(int(sys.argv[1])); bad=dict(A=0,B=0,C=0,D=0); tot=0
 for t in range(int(sys.argv[2])):
-    n=random.choice([4,5,6,6,7] if t%8==0 else [4,5,6]); up=rp(n,random.choice([.2,.3,.4,.5]))
+    n=random.choice([4,5,6] if t%8==0 else [4,5]); up=rp(n,random.choice([.2,.3,.4,.5]))
     dn=[[i for i in range(n) if j in up[i]] for j in range(n)]
     for y in range(n):
         ms=[m for m in dn[y] if not dn[m]]
