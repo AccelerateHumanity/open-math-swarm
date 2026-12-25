@@ -1324,7 +1324,8 @@ lemma multipliers {L1 L2 L3 L4 K1 K2 K3 : ℝ} (h12 : L2 ≤ L1) (h23 : L3 ≤ L
     simp [zu, zv, zw, Real.zero_rpow hr0]
   · have mem : ∀ x : ℝ, |x| ≤ t → x / t ∈ Set.Icc (-1:ℝ) 1 := by
       intro x hx
-      rw [← abs_le, abs_div, abs_of_pos tpos, div_le_one tpos]; exact hx
+      refine abs_le.mp ?_
+      rw [abs_div, abs_of_pos tpos, div_le_one tpos]; exact hx
     have one : ∀ x : ℝ, t = |x| → |x / t| = 1 := by
       intro x hx
       rw [abs_div, abs_of_pos tpos, ← hx, div_self tpos.ne']
@@ -1380,7 +1381,7 @@ variable exponent `p(·) : (0,1) → [1,2]` is Hornich-Hlawka, then `p(·)` is c
 everywhere. -/
 def Statement : Prop :=
   ∀ p : ℝ → ℝ, Measurable p → (∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ Set.Icc (1:ℝ) 2) →
-    IsHornichHlawka p → ∃ c : ℝ, ∀ᵐ t ∂(volume.restrict (Set.Ioo (0:ℝ) 1)), p t = c
+    IsHornichHlawka p → ∃ c : ℝ, ∀ᵐ t ∂unitMeasure, p t = c
 
 section
 variable {p : ℝ → ℝ}
@@ -1539,8 +1540,8 @@ lemma modular_add_le (hpm : Measurable p) (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t
   rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity),
     ← ENNReal.ofReal_add (by positivity) (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have hc := (convexOn_rpow (hp t ht).1).2 (x := |f t / k|) (abs_nonneg _) (y := |g t / l|)
-    (abs_nonneg _) (show 0 ≤ k / (k + l) by positivity) (show 0 ≤ l / (k + l) by positivity)
+  have hc := (convexOn_rpow (hp t ht).1).2 (x := |f t / k|) (Set.mem_Ici.mpr (abs_nonneg _))
+    (y := |g t / l|) (Set.mem_Ici.mpr (abs_nonneg _)) (show 0 ≤ k / (k + l) by positivity) (show 0 ≤ l / (k + l) by positivity)
     (by field_simp)
   simp only [smul_eq_mul] at hc
   refine le_trans (Real.rpow_le_rpow (abs_nonneg _) ?_ (by linarith [(hp t ht).1])) hc
@@ -1580,6 +1581,19 @@ lemma norm_add (hpm : Measurable p) (hp : ∀ t ∈ Set.Ioo (0:ℝ) 1, p t ∈ S
       _ = 1 := by
           rw [mul_one, mul_one, ← ENNReal.ofReal_add (by positivity) (by positivity), ← add_div,
             div_self (add_pos hk hl).ne', ENNReal.ofReal_one]
+
+lemma lint3 {F G H : ℝ → ℝ≥0∞} (hF : AEMeasurable F unitMeasure) (hG : AEMeasurable G unitMeasure) :
+    ∫⁻ t, F t ∂unitMeasure + ∫⁻ t, G t ∂unitMeasure + ∫⁻ t, H t ∂unitMeasure =
+      ∫⁻ t, (F t + G t + H t) ∂unitMeasure := by
+  have h : AEMeasurable (fun t => F t + G t) unitMeasure := hF.add hG
+  rw [lintegral_add_left' h, lintegral_add_left' hF]
+
+lemma lint4 {F G H I : ℝ → ℝ≥0∞} (hF : AEMeasurable F unitMeasure)
+    (hG : AEMeasurable G unitMeasure) (hH : AEMeasurable H unitMeasure) :
+    ∫⁻ t, F t ∂unitMeasure + ∫⁻ t, G t ∂unitMeasure + ∫⁻ t, H t ∂unitMeasure
+      + ∫⁻ t, I t ∂unitMeasure = ∫⁻ t, (F t + G t + H t + I t) ∂unitMeasure := by
+  have h : AEMeasurable (fun t => F t + G t + H t) unitMeasure := (hF.add hG).add hH
+  rw [lintegral_add_left' h, lint3 hF hG]
 
 /-- The sorted case. -/
 lemma sorted_case (hpm : Measurable p)
@@ -1669,14 +1683,9 @@ lemma sorted_case (hpm : Measurable p)
       ENNReal.ofReal a4 * modular p (fun t => w t / L4) := by
     unfold modular
     simp only [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-    rw [← lintegral_add_left' ((aemeas_term hpm hvw.1 _).const_mul _),
-      ← lintegral_add_left' (((aemeas_term hpm hvw.1 _).const_mul _).add
-        ((aemeas_term hpm huw.1 _).const_mul _)),
-      ← lintegral_add_left' ((aemeas_term hpm hs.1 _).const_mul _),
-      ← lintegral_add_left' (((aemeas_term hpm hs.1 _).const_mul _).add
-        ((aemeas_term hpm hu.1 _).const_mul _)),
-      ← lintegral_add_left' ((((aemeas_term hpm hs.1 _).const_mul _).add
-        ((aemeas_term hpm hu.1 _).const_mul _)).add ((aemeas_term hpm hv.1 _).const_mul _))]
+    rw [lint3 ((aemeas_term hpm hvw.1 _).const_mul _) ((aemeas_term hpm huw.1 _).const_mul _),
+      lint4 ((aemeas_term hpm hs.1 _).const_mul _) ((aemeas_term hpm hu.1 _).const_mul _)
+        ((aemeas_term hpm hv.1 _).const_mul _)]
     refine lintegral_mono_ae (ae_unit fun t ht => ?_)
     have h := hpt (p t) (hp' t ht).1 (hp' t ht).2 (u t / S) (v t / S) (w t / S)
     have e1 : ∀ x y K : ℝ, (x / S + y / S) / K = (x + y) / (S * K) := by
@@ -1684,7 +1693,6 @@ lemma sorted_case (hpm : Measurable p)
     have e2 : ∀ x L : ℝ, x / S / (L / S) = x / L := by
       intro x L; rw [div_div_div_cancel_right₀ hS0.ne']
     rw [e1, e1, e1, ← add_div, ← add_div, e2, e2, e2, e2] at h
-    simp only [Pi.add_apply]
     rw [← ENNReal.ofReal_mul pb1, ← ENNReal.ofReal_mul pb2, ← ENNReal.ofReal_mul pb3,
       ← ENNReal.ofReal_mul pa1, ← ENNReal.ofReal_mul pa2, ← ENNReal.ofReal_mul pa3,
       ← ENNReal.ofReal_mul pa4, ← ENNReal.ofReal_add (by positivity) (by positivity),
