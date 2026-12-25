@@ -1,0 +1,21 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/831.lean",
+   "target": "Erdos831.erdos_831",
+   "verdict": "no_progress",
+   "tractability": 0.5,
+   "confidence": 0.95,
+   "summary": "No resolution. The statement asks for the exact order of magnitude (Theta) of h(n), the minimum number of distinct circumradii over n-point plane sets with no 3 collinear and no 4 concyclic. No formalization flaw found: admissible sets exist for all n, so sInf is a true minimum; Sphere radii are automatically nonnegative because the sphere contains points; IsTheta needs a genuine order of magnitude. Prior art found: the README of github.com/srfahd/erdos-831 (commit db807b7, 21 Dec 2026) says the order remains open, claims h(n) >= n^{242/229-o(1)} (self-described as awaiting external review) and h(n) <= (c+o(1)) n^2 exp(4 sqrt(bL))/L^{3/4}, L=log n, b=log(3 sqrt3/2), and credits an earlier bound with the same leading exponent to a comment by SamKorsky on the erdosproblems.com forum. I read only that README, not the proofs. I rederived only weaker, elementary bounds; nothing here is claimed as new. Lower: each pair of points lies on at most 2 circles of a given radius R, each containing exactly one more point, so at most n(n-1)/3 triples have radius R and h(n) >= (n-2)/2. Upper (sketch, consistent with the claimed bound): points of [k]^d on a common sphere contain no 3 collinear; a generic linear projection to the plane keeps general position, and there are at most (2k)^{2d} translation classes of triples, so h(n) <= n^2 exp(O(sqrt(log n))). Limitation of such constructions: in general position each point has at most 3 others at a given distance, so a given triangle has at most 6n congruent copies and there are always at least about n^2/36 congruence classes of triples; congruence alone cannot give o(n^2). The claimed exponents 242/229 and 2 are far apart, and I have no approach that closes the gap.",
+   "lean_status": "none",
+   "references": [
+    "https://github.com/srfahd/erdos-831 (README read; proofs not read)",
+    "https://www.erdosproblems.com/831 and its forum thread (not reachable; seen only through search extracts and the README above)",
+    "https://zenodo.org/records/24738671 (search extract only: projective images of regular polygons give cubically many circumradii)",
+    "https://github.com/Ivaj1/erdos-831-nine-points (search extract only: claims h(9) <= 16)",
+    "https://github.com/grandchallenge/MATH-PROGRAMME/issues/2102 (title only; not opened)"
+   ],
+   "next_step": "Independently check the claimed lower bound n^{242/229-o(1)}. A solution needs both a much stronger lower exponent and removal of the exp(O(sqrt(log n))) loss, or a construction using non-congruent triangles of equal circumradius. Zenodo and the Palomar registry were blocked, and most GitHub issue searches were rate-limited, so recent work there may have been missed."
+  }
+ ]
+}
