@@ -1,0 +1,10 @@
+import FormalConjectures.Wikipedia.DedekindNumber
+#check @finFunctionFinEquiv_symm_apply_val
+#check @Nat.testBit_to_div_mod
+#check @Nat.le_of_testBit
+#check @Nat.lt_log2_self
+#check @Finset.prod_boole
+#check @Finset.sum_boole
+#check @Nat.testBit_eq_false_of_lt
+#check @Fintype.card_subtype
+#check @Fin.sum_univ_eq_sum_range

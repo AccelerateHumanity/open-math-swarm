@@ -1,0 +1,22 @@
+{
+ "problems": [
+  {
+   "file": "ErdosProblems/1117.lean",
+   "target": "Erdos1117.erdos_1117.part.b",
+   "verdict": "solved_in_literature",
+   "tractability": 8,
+   "confidence": 0.97,
+   "summary": "erdos_1117.part.b (existence of an entire non-monomial f with nu(r) -> infinity) is FALSE, by Yunpeng Li, arXiv:2610.15067, Corollary 2: if f = z^m g with g(0) != 0 and k is the first positive exponent in the Taylor expansion of g, then for every R > 0 there is r > R with nu_f(r) <= 2k. Open pull request formal-conjectures#8187 (maugomez77) already records this answer and links Li's Lean 4 development. Our check: I read v2 of the paper in full and found no gap in Sections 2-9, which prove Corollary 2. I also compiled a short conditional Lean lemma (bridge.lean, standard axioms only): the exact statement of Li's Lean theorem, taken as a hypothesis, implies the negation of the target, so the f = 0, sSup and ncard conventions cause no mismatch. This is not a Lean proof of the negation, and nothing was submitted to the checker. I did not compile Li's Lean project (outside code is not to be built here); its clean build is the author's own report. Not opened: issue 1967 and the discussion of PR 8187 (GitHub rate limit; the PR diff was read from git), erdosproblems.com, Zenodo, Palomar registry (blocked).",
+   "lean_status": "draft",
+   "lean_mode": "disproof",
+   "lean_path": "/home/user/open-math-swarm/work/q07/lean/ErdosProblems_1117/bridge.lean",
+   "writeup_path": "/home/user/open-math-swarm/work/q07/triage/ErdosProblems/1117.md",
+   "references": [
+    "Yunpeng Li, Maximum-modulus points on concentric circles, arXiv:2610.15067v2 (2026), Corollary 2",
+    "https://github.com/google-deepmind/formal-conjectures/pull/8187 (maugomez77)",
+    "https://github.com/liyunpeng1991/liyunpeng1991.github.io/blob/c063e5f83dfa71c97871eabc8b70cf8a8c1e0bc9/proofs/maximum-modulus/lean/MaximumModulus/AllRadii.lean"
+   ],
+   "next_step": "Retag part.b as solved with the statement negated (or support PR 8187). An independent build of Li's Lean project would confirm the formal proof."
+  }
+ ]
+}
