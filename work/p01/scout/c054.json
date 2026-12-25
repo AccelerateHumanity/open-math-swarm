@@ -1,0 +1,69 @@
+{
+ "candidates": [
+  {
+   "source_id": "2609.05058",
+   "label": "Conjecture 1.7 (catalogue 2609.05058-04)",
+   "title": "Rigidity of complements of bounded-degree graphs",
+   "url": "https://arxiv.org/abs/2609.05058",
+   "statement": "For an n-vertex graph G let rig(G) be the largest integer 0<=d<=n-1 such that G is generically d-rigid (the rigidity matrix at a generic p:V->R^d has rank dn-binom(d+1,2) for n>=d+1; every graph is 0-rigid). Write \\overline F for the complement and Delta(F) for the maximum degree. Conjecture 1.7. Let D=D(n)=o(n). Then, uniformly over all n-vertex graphs F with Delta(F)<=D, rig(\\overline F)=(1-o(1))n.",
+   "known": "Paper: rig >= n/2+n/(Delta+1)-O(sqrt n+Delta^2) for Delta=o(sqrt n); Delta<=2 without C3/C4 components is Maxwell-sharp. Jordan-Liu-Villanyi (2510.25689) gives only about n/2-Delta. Posed as a first step towards the Krivelevich-Lew-Michaeli conjecture.",
+   "why": "I have a short complete-looking proof (needs independent checking). (1) Gale duality: with r=n-1-d, \\overline F is generically d-rigid iff the symmetric products x_u.x_v (uv in E(F)) of n generic vectors in K^r are linearly independent in Sym^2(K^r); tested numerically, 3237 (graph,d) pairs with n<=11, 0 mismatches. (2) Dependence means a nonzero symmetric C supported on E(F), zero diagonal, with X C X^T=0 (X = generic r x n). For fixed C of rank p the X form a variety (r-tuples of mutually orthogonal vectors, spanning a totally isotropic space of dimension k mod the radical) of codimension min over k<=min(r,p/2) of (r-k)(p-k)+k(k+1)/2. (3) The C of rank p supported on F have dimension <= min(p*Delta,|E(F)|), because a symmetric matrix of rank p has a nonsingular principal p x p minor and is determined by those p rows. (4) As C matters only up to scaling, dim C <= codim for all p implies independence. For p<=2r-1 the codimension is about rp/2-p^2/8+p/4 >= rp/4, for larger p it is r(r+1)/2. RESULT: if Delta(F)<=r/4 and |E(F)|<=r(r+1)/2, then \\overline F is generically (n-1-r)-rigid. With r=max(4D, ceil(sqrt(nD))) this gives rig >= n-1-O(max(D,sqrt(nD))) = (1-o(1))n. First step: write it out carefully (work over C or an algebraically closed field; script codim.py tabulates the inequality, dual.py the duality). For Lean replace dimension theory by counting over F_q, q prime ->infinity (random X, union bound over C by rank), then lift a nonzero minor to characteristic 0.",
+   "status_check": "GitHub issue/PR search was mostly rate-limited (403) during this scan, so the hits listed in the batch file could only partly be opened: RERUN cloud/prior.py before investing. GitHub search for 'rigidity complements bounded degree graphs' answered: nothing; no repository names the paper; trackers: nothing. The batch lists only an unrelated trureturing issue (31538). WebSearch (two phrasings) found only the source, 2412.14364, 2510.25689, 2602.23713 (extracts), none settling it. Zenodo, Palomar, Semantic Scholar could not be opened.",
+   "tractability": 9.5,
+   "interest": 7,
+   "lean_difficulty": 7
+  },
+  {
+   "source_id": "2609.28507",
+   "label": "Conjecture 5.1 (= Conjecture 6.2 of arXiv:2605.26916; catalogue 2609.28507-01)",
+   "title": "A proof of the Athanasiadis-Chapoton ordinal-sum conjecture",
+   "url": "https://arxiv.org/abs/2609.28507",
+   "statement": "Let tau be a preorder on a finite nonempty set E (reflexive, transitive relation), tau^op the opposite preorder. An order ideal I satisfies: j in I and i<=_tau j imply i in I. R^v_tau = conv({-e_i : i in E} u {1_I : I nonempty order ideal of tau}) in R^E, a reflexive polytope, and h*_tau(t) is its h*-polynomial: sum_{m>=0} |mR^v_tau n Z^E| t^m = h*_tau(t)/(1-t)^{|E|+1}. Conjecture 5.1. For every finite preorder tau, h*_tau(t)=h*_{tau^op}(t).",
+   "known": "Reduces to preorders indecomposable under ordinal sum (product formula, proved in the paper); true when the quotient poset is a chain. Its Problem 5.2 (a piecewise unimodular homeomorphism) is a different, stronger question.",
+   "why": "I have a short complete-looking proof. Gauge of x in Z^E: max(y)+sum(y-x), y_i=max(0,max_{j>=i} x_j) (formula is in the paper). Group x by the level sets of y, i.e. by chains of ideals: with u=1/(1-t), c=t/(1-t) the series sum_x t^{gauge(x)} equals u^{|E|} e_0^T (1-c(f-I))^{-1} 1 in the incidence algebra of the ideal lattice J(tau), where f(I,J)=prod over maximal classes M of J\\I of (1-t^{|M|}). Expanding the product, f=zeta*a with a(K,J)=t^{|J\\K|} mu(K,J) (nonzero only when J\\K is a union of pairwise incomparable classes). For tau^op one gets f'=a*zeta read from the top element. Row 0 of zeta and its last column are all ones, so e_0^T(A-c zeta a)^{-1}1 = e_0^T (A-c zeta a)^{-1} zeta e_1 = e_0^T zeta (A-c a zeta)^{-1} e_1 = 1^T(A-c a zeta)^{-1}e_1 with A=1+c. This is exactly the claim. Numerical check: all 389 preorders on <=4 labelled points agree up to dilation 3 to 5 (scratch/c054/preorder.py). The chain-of-ideals series itself was checked on 600 random preorders with up to 7 points: duality holds mod t^9 in all, and it matches brute lattice counts for <=4 points (scratch/c054/incid.py). First step: write the proof; in Lean state it as equality of lattice point counts of all dilations.",
+   "status_check": "GitHub issue/PR search was mostly rate-limited (403) during this scan, so the hits listed in the batch file could only partly be opened: RERUN cloud/prior.py before investing. Read in text: 2605.26916 (Conj. 6.2 stated open), 2609.28507 (open). 2608.16037 and 2611.35499 prove duality/gamma-positivity for the h-polynomial of preorders (Conj. 5.x, a DIFFERENT polynomial, of Q_tau); 2612.13314 treats R_tau, not its polar: a text search for 'polar' finds nothing there. trureturing (clone read): proves Conj. 4.2 and Question 4.6 of 2605.26916 in Lean, nothing on 6.2. WebSearch: no proof found. Batch c045 of this project contains the source paper 2605.26916, so avoid double work.",
+   "tractability": 9.5,
+   "interest": 5,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.19372",
+   "label": "Conjecture 7.1 (catalogue 2609.19372-02)",
+   "title": "The phylogenetic rank of a graph",
+   "url": "https://arxiv.org/abs/2609.19372",
+   "statement": "For a finite connected simple graph G with shortest-path metric d_G let r(G) be the least k such that (V(G),d_G) embeds isometrically into a product of k metric trees with the supremum metric; equivalently d_G is the pointwise maximum of k tree (pseudo)metrics on V(G). Let rho(G)=r(G)/|V(G)|. Conjecture 7.1. lim_{n->infinity} max_{|V(G)|=n} rho(G)=1.",
+   "known": "Paper: r(G)<=n-1 (Prop. 2.7), so rho<1; computations for small graphs, where the maximum is rarely attained.",
+   "why": "I have a short complete-looking proof. Let G have diameter 2 and complement H. If d_G=max delta_i, every edge uv of H needs an i with delta_i(u,v)=2. Since delta_i<=d_G<=2, 2 is then the diameter of this tree metric, all pairs at distance 2 have the same midpoint c, and they are exactly the pairs of points at distance 1 from c in different branches: they form a complete multipartite subgraph of H. So r(G) >= the least number of complete multipartite subgraphs of H covering E(H). If H has girth >=5 these are stars, hence r(G)>=n-alpha(H); Erdos' graphs of girth >=5 with alpha(H)<=eps*n finish it. For all large n take disjoint copies of one fixed such H_0 plus fewer than |H_0| isolated vertices: alpha/covering numbers add up and the complement has diameter 2 as there are >=3 components. Explicit variant for Lean: H_0 = polarity graph of PG(2,q), C4-free, covers are stars and triangles; if fewer than (1-eps)N stars are used, the remaining eps*N vertices span ~eps^2 q^3/2 edges, too many for at most N triangles. First step: write it up; formalise with tree metrics via the four-point condition.",
+   "status_check": "GitHub issue/PR search was mostly rate-limited (403) during this scan, so the hits listed in the batch file could only partly be opened: RERUN cloud/prior.py before investing. One GitHub search ('phylogenetic rank') answered, 15 hits, none by title on this conjecture. trureturing issue 13327 (open preregistration of exactly this conjecture, 2026-10-05) could NOT be opened; a grep of their main branch finds neither the arXiv number nor 'phylogenetic rank/density', so no result is deposited there. open-math-agents file names: nothing. WebSearch, two phrasings: no proof found.",
+   "tractability": 9.5,
+   "interest": 4,
+   "lean_difficulty": 5
+  },
+  {
+   "source_id": "2609.05058",
+   "label": "Conjecture 1.3 (catalogue 2609.05058-03)",
+   "title": "Rigidity of complements of bounded-degree graphs",
+   "url": "https://arxiv.org/abs/2609.05058",
+   "statement": "For an n-vertex graph G let rig(G) be the largest 0<=d<=n-1 such that G is generically d-rigid, and M(G) the largest 0<=d<=n-1 with dn-binom(d+1,2)<=|E(G)|; always rig(G)<=M(G), and G is Maxwell-sharp if equality holds. Conjecture 1.3 (regular dense case of Krivelevich-Lew-Michaeli). Every k-regular n-vertex graph with k>=(3n-6)/4 is Maxwell-sharp.",
+   "known": "k=n-1 trivial; k=n-2 (Lew's conjecture) and k=n-3 when the complement has no C3 or C4 component (Theorem 1.4).",
+   "why": "The dimension count of Conjecture 1.7 above is sharp for the edge count: Delta(F)<=r/4 and |E(F)|<=r(r+1)/2 imply that the complement of F is generically (n-1-r)-rigid. So it should give the whole conjecture for complement degree D=n-1-k up to about n/16 (one needs r>=4D where r is about sqrt(nD)), in particular the case k=n-3 left open by the authors: the count covers r>=6 (n>=16) and I checked all 2-regular complements with 3<=n<=26 by exact rank mod p (all Maxwell-sharp). Open rest: n/16<D<=(n+2)/4. No counterexample among 17 balanced complete multipartite graphs, 122 regular unions with n<=16, 4000 random graphs with n<=14 (general Conjecture 1.2), and random regular F with D up to n/4, n<=64. Attack: sharpen dim{C : supp C in F, rank C=p}<=min(pD,|F|): the bound pD needs an almost independent row set, but then rank C is about 2p, so a stability version should reach D near n/4. A publishable partial result is almost certain, the full range is uncertain.",
+   "status_check": "Same searches as for Conjecture 1.7: nothing found that settles it. GitHub issue/PR search was mostly rate-limited (403) during this scan, so the hits listed in the batch file could only partly be opened: RERUN cloud/prior.py before investing. ",
+   "tractability": 4.5,
+   "interest": 7,
+   "lean_difficulty": 8
+  },
+  {
+   "source_id": "2609.06717",
+   "label": "Conjecture 5.26 of v2, first half (catalogue 2609.06717-04, part (a))",
+   "title": "Residual structure and growing inversion-monotonicity regions for 1324-avoiding permutations",
+   "url": "https://arxiv.org/abs/2609.06717",
+   "statement": "Let tau be a (sum-)indecomposable 1324-avoiding permutation of length m with inv(tau)=m-1+gamma, so that gamma is the cyclomatic number of its inversion graph (vertices = entries, edges = inversions; connected because tau is indecomposable). Then three entries of tau meet all but at most gamma of its inversions.",
+   "known": "gamma=0 is proved; v2 proves the second half (gamma+2 entries meet all inversions, Theorem 5.29) and says that the first half remains open, verified for length <=12 with gamma<=6.",
+   "why": "Clean strengthening found here: for every indecomposable 1324-avoider of length 4..11 (about 4.4 million permutations, 0 exceptions) the inversion graph has a CONNECTED DOMINATING SET of at most 3 vertices. That implies the claim at once: each of the other m-3 vertices sends an edge to the triple and the triple has >=2 inner edges, so at least m-1 inversions are met and at most gamma remain. (Part (a) itself was also checked directly for m<=11.) Attack: prove the lemma from the structure of 1324-avoiders, trying triples among first/last entry, the entries 1 and m, and extremal right-to-left minima and left-to-right maxima; induction on deleting a leaf. Scripts tri.cpp and hubs.cpp.",
+   "status_check": "Read v2. open-math-agents holds statement/reductions for the paper's main monotonicity conjecture (arxiv-2609.06717 and R1.* files), the files I opened do not concern this local statement. trureturing: not named. WebSearch: only the source, 2408.15075 and 2611.17237 (Permutation patterns and higher connectivity in inversion graphs; text searched: no such statement seen). GitHub issue/PR search was mostly rate-limited (403) during this scan, so the hits listed in the batch file could only partly be opened: RERUN cloud/prior.py before investing. ",
+   "tractability": 6,
+   "interest": 3.5,
+   "lean_difficulty": 5
+  }
+ ]
+}

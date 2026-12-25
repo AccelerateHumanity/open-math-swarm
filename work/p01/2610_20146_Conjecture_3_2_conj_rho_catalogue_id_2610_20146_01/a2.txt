@@ -1,0 +1,194 @@
+
+/-! ## Reflections and linear forms -/
+
+section Reflections
+variable {n : ℕ} (W : Subgroup (Gl n)) [Finite W] (α : W → Fin n → ℂ)
+
+lemma mem_refl {s : W} : s ∈ refl W ↔ IsReflection s.1 := by simp [refl]
+
+lemma mv_add (g : Gl n) (u v : Fin n → ℂ) : mv g (u + v) = mv g u + mv g v :=
+  Matrix.mulVec_add _ _ _
+lemma mv_sub (g : Gl n) (u v : Fin n → ℂ) : mv g (u - v) = mv g u - mv g v :=
+  Matrix.mulVec_sub _ _ _
+lemma mv_smul (g : Gl n) (a : ℂ) (v : Fin n → ℂ) : mv g (a • v) = a • mv g v :=
+  Matrix.mulVec_smul _ _ _
+lemma mv_inv_mv (g : Gl n) (v : Fin n → ℂ) : mv g⁻¹ (mv g v) = v := by
+  rw [← mv_mul, inv_mul_cancel, mv_one]
+lemma mv_mv_inv (g : Gl n) (v : Fin n → ℂ) : mv g (mv g⁻¹ v) = v := by
+  rw [← mv_mul, mul_inv_cancel, mv_one]
+lemma mv_inv_eq_iff (g : Gl n) (v : Fin n → ℂ) : mv g⁻¹ v = v ↔ mv g v = v :=
+  ⟨fun h => by rw [← h, mv_mv_inv, h], fun h => by rw [← h, mv_inv_mv, h]⟩
+
+lemma mv_conj_eq_iff (w s : Gl n) (v : Fin n → ℂ) :
+    mv (w * s * w⁻¹) v = v ↔ mv s (mv w⁻¹ v) = mv w⁻¹ v := by
+  rw [mv_mul, mv_mul]
+  constructor
+  · intro h
+    have := congrArg (mv w⁻¹) h
+    rwa [mv_inv_mv] at this
+  · intro h; rw [h, mv_mv_inv]
+
+lemma gl_ext {g h : Gl n} (H : ∀ v, mv g v = mv h v) : g = h := by
+  apply Units.ext
+  apply Matrix.toLin'.injective
+  refine LinearMap.ext fun v => ?_
+  simpa [mv] using H v
+
+lemma refl_conj {s : W} (w : W) (hs : s ∈ refl W) : w * s * w⁻¹ ∈ refl W := by
+  rw [mem_refl] at hs ⊢
+  obtain ⟨h1, h2⟩ := hs
+  refine ⟨fun h => h1 ?_, ?_⟩
+  · have : w * s * w⁻¹ = 1 := Subtype.ext h
+    have : s = 1 := by simpa using this
+    rw [this]; rfl
+  · have hU : IsUnit w.1.1 := w.1.isUnit
+    have e : Matrix.toLin' (w * s * w⁻¹ : W).1.1 - LinearMap.id =
+        Matrix.toLin' w.1.1 ∘ₗ (Matrix.toLin' s.1.1 - LinearMap.id) ∘ₗ Matrix.toLin' (w.1⁻¹).1 := by
+      refine LinearMap.ext fun v => ?_
+      show mv (w.1 * s.1 * w.1⁻¹) v - v = mv w.1 (mv s.1 (mv w.1⁻¹ v) - mv w.1⁻¹ v)
+      rw [mv_sub, mv_mv_inv, mv_mul, mv_mul]
+    have hbij : ∀ g : Gl n, Function.Bijective (Matrix.toLin' g.1) := fun g =>
+      Function.bijective_iff_has_inverse.2 ⟨Matrix.toLin' (g⁻¹).1, fun v => mv_inv_mv g v,
+        fun v => mv_mv_inv g v⟩
+    rw [e, ← LinearMap.comp_assoc, LinearMap.range_comp_of_range_eq_top _
+      (LinearMap.range_eq_top.2 (hbij w.1⁻¹).2), LinearMap.range_comp]
+    rw [← h2]
+    exact LinearEquiv.finrank_map_eq (LinearEquiv.ofBijective _ (hbij w.1)) _
+
+lemma refl_inv {s : W} (hs : s ∈ refl W) : s⁻¹ ∈ refl W := by
+  rw [mem_refl] at hs ⊢
+  obtain ⟨h1, h2⟩ := hs
+  refine ⟨fun h => h1 (by simpa using h), ?_⟩
+  have e : Matrix.toLin' (s⁻¹ : W).1.1 - LinearMap.id =
+      -((Matrix.toLin' s.1.1 - LinearMap.id) ∘ₗ Matrix.toLin' (s.1⁻¹).1) := by
+    refine LinearMap.ext fun v => ?_
+    show mv s.1⁻¹ v - v = -(mv s.1 (mv s.1⁻¹ v) - mv s.1⁻¹ v)
+    rw [mv_mv_inv]; abel
+  have hs' : Function.Surjective (Matrix.toLin' (s.1⁻¹).1) := fun v => ⟨mv s.1 v, mv_inv_mv s.1 v⟩
+  rw [e, LinearMap.range_neg, LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.2 hs'), h2]
+
+/-- Two linear forms with the same kernel are proportional. -/
+lemma ker_cross {a b : (Fin n → ℂ) →ₗ[ℂ] ℂ} (h : ∀ v, a v = 0 → b v = 0) (u v : Fin n → ℂ) :
+    a u * b v = a v * b u := by
+  have h1 : a (a u • v - a v • u) = 0 := by simp [mul_comm]
+  have h2 := h _ h1
+  simp only [map_sub, map_smul, smul_eq_mul] at h2
+  exact sub_eq_zero.1 h2
+
+variable {W α}
+
+/-- Evaluation of a root. -/
+def dotL (a : Fin n → ℂ) : (Fin n → ℂ) →ₗ[ℂ] ℂ where
+  toFun v := v ⬝ᵥ a
+  map_add' u v := add_dotProduct _ _ _
+  map_smul' r v := smul_dotProduct _ _ _
+
+/-- `mv` as a linear map -/
+def mvL (g : Gl n) : (Fin n → ℂ) →ₗ[ℂ] (Fin n → ℂ) := Matrix.toLin' g.1
+lemma mvL_app (g : Gl n) (v : Fin n → ℂ) : mvL g v = mv g v := rfl
+lemma dotL_app (a v : Fin n → ℂ) : dotL a v = v ⬝ᵥ a := rfl
+
+lemma root_swap (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u v : Fin n → ℂ) :
+    (u ⬝ᵥ α s) • (v - mv s.1 v) = (v ⬝ᵥ α s) • (u - mv s.1 u) := by
+  have h1 : ((u ⬝ᵥ α s) • v - (v ⬝ᵥ α s) • u) ⬝ᵥ α s = 0 := by
+    rw [sub_dotProduct, smul_dotProduct, smul_dotProduct, smul_eq_mul, smul_eq_mul]; ring
+  have h2 := (hα s hs _).1 h1
+  rw [mv_sub, mv_smul, mv_smul] at h2
+  rw [smul_sub, smul_sub]
+  have h3 := sub_eq_zero.2 h2
+  rw [← sub_eq_zero, ← neg_eq_zero, ← h3]
+  abel
+
+lemma root_swap_inv (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u v : Fin n → ℂ) :
+    (u ⬝ᵥ α s) • (mv s.1⁻¹ v - v) = (v ⬝ᵥ α s) • (mv s.1⁻¹ u - u) := by
+  have := congrArg (mv s.1⁻¹) (root_swap hα hs u v)
+  simpa only [mv_smul, mv_sub, mv_inv_mv] using this
+
+lemma root_ne (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) : ∃ v, v ⬝ᵥ α s ≠ 0 := by
+  by_contra h
+  push Not at h
+  refine ((mem_refl W).1 hs).1 (gl_ext fun v => ?_)
+  rw [mv_one]; exact (hα s hs v).1 (h v)
+
+lemma eval_lin (a v : Fin n → ℂ) :
+    MvPolynomial.eval v (∑ i, MvPolynomial.C (a i) * MvPolynomial.X i) = v ⬝ᵥ a := by
+  simp [dotProduct, mul_comm]
+
+lemma act_algebraMap (g : Gl n) (p : Poly n) :
+    act g (algebraMap _ (RatFun n) p) = algebraMap _ _ (polyAct g p) :=
+  IsFractionRing.algEquivOfAlgEquiv_algebraMap _ _
+
+lemma act_const (g : Gl n) (a : ℂ) : act g (algebraMap ℂ (RatFun n) a) = algebraMap ℂ _ a :=
+  AlgEquiv.commutes _ _
+
+lemma algebraMap_C (a : ℂ) :
+    algebraMap ℂ (RatFun n) a = algebraMap (Poly n) (RatFun n) (MvPolynomial.C a) :=
+  IsScalarTower.algebraMap_apply ℂ (Poly n) (RatFun n) a
+
+lemma polyMap_inj : Function.Injective (algebraMap (Poly n) (RatFun n)) :=
+  IsFractionRing.injective _ _
+
+lemma lin_ne (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) : lin (α s) ≠ 0 := by
+  obtain ⟨v, hv⟩ := root_ne hα hs
+  intro h
+  rw [lin, ← map_zero (algebraMap (Poly n) (RatFun n))] at h
+  have := congrArg (MvPolynomial.eval v) (polyMap_inj h)
+  rw [eval_lin, map_zero] at this
+  exact hv this
+
+/-- The coefficient of `s` in the Dunkl operator `D_v`. -/
+def bc (α : W → Fin n → ℂ) (s : W) (v : Fin n → ℂ) : RatFun n :=
+  algebraMap ℂ _ (s.1.1.det * (v ⬝ᵥ α s)) / lin (α s)
+
+/-- Cross-multiplied comparison of linear forms. -/
+lemma lin_cross {a b : Fin n → ℂ} {x y : ℂ} (h : ∀ v : Fin n → ℂ, x * (v ⬝ᵥ a) = y * (v ⬝ᵥ b)) :
+    algebraMap ℂ (RatFun n) x * lin a = algebraMap ℂ _ y * lin b := by
+  rw [lin, lin, algebraMap_C, algebraMap_C, ← map_mul, ← map_mul]
+  refine congrArg (algebraMap (Poly n) (RatFun n)) (MvPolynomial.funext fun v => ?_)
+  rw [map_mul, map_mul, eval_lin, eval_lin, MvPolynomial.eval_C, MvPolynomial.eval_C, h]
+
+lemma act_lin_cross {g : Gl n} {a b : Fin n → ℂ} {x y : ℂ}
+    (h : ∀ v : Fin n → ℂ, x * (mv g⁻¹ v ⬝ᵥ a) = y * (v ⬝ᵥ b)) :
+    algebraMap ℂ (RatFun n) x * act g (lin a) = algebraMap ℂ _ y * lin b := by
+  rw [lin, lin, act_algebraMap, algebraMap_C, algebraMap_C, ← map_mul, ← map_mul]
+  refine congrArg (algebraMap (Poly n) (RatFun n)) (MvPolynomial.funext fun v => ?_)
+  rw [map_mul, map_mul, eval_polyAct, eval_lin, eval_lin, MvPolynomial.eval_C, MvPolynomial.eval_C, h]
+
+lemma act_bc (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (w : W) (u : Fin n → ℂ) :
+    act w.1 (bc α s u) = bc α (w * s * w⁻¹) (mv w.1 u) := by
+  have ht := refl_conj W w hs
+  have hdet : (w * s * w⁻¹ : W).1.1.det = s.1.1.det := by
+    show (w.1 * s.1 * w.1⁻¹).1.det = _
+    have h1 : (w.1 * s.1 * w.1⁻¹).1.det = Matrix.GeneralLinearGroup.det (w.1 * s.1 * w.1⁻¹) := rfl
+    have h2 : s.1.1.det = Matrix.GeneralLinearGroup.det s.1 := rfl
+    rw [h1, h2, map_mul, map_mul, map_inv, mul_right_comm, mul_inv_cancel, one_mul]
+  rw [bc, bc, map_div₀, act_const, hdet, map_mul, map_mul, mul_div_assoc, mul_div_assoc]
+  congr 1
+  have h1 : act w.1 (lin (α s)) ≠ 0 := (map_ne_zero_iff _ (act w.1).injective).2 (lin_ne hα hs)
+  rw [div_eq_div_iff h1 (lin_ne hα ht)]
+  symm
+  refine act_lin_cross fun v => ?_
+  have hk : ∀ z, (dotL (α s)) z = 0 → (dotL (α (w * s * w⁻¹)) ∘ₗ mvL w.1) z = 0 := by
+    intro z hz
+    refine (hα _ ht _).2 ?_
+    show mv (w.1 * s.1 * w.1⁻¹) (mv w.1 z) = mv w.1 z
+    rw [mv_conj_eq_iff, mv_inv_mv]
+    exact (hα _ hs _).1 hz
+  have := ker_cross hk u (mv w.1⁻¹ v)
+  simp only [LinearMap.comp_apply, dotL_app, mvL_app, mv_mv_inv] at this
+  rw [mul_comm]
+  rw [this.symm]
+
+lemma bc_mul_diff (hα : IsRootChoice W α) {s : W} (hs : s ∈ refl W) (u x : Fin n → ℂ) :
+    bc α s u * (act s.1 (lin x) - lin x) =
+      algebraMap ℂ _ (s.1.1.det * ((mv s.1⁻¹ u - u) ⬝ᵥ x)) := by
+  rw [bc, div_mul_eq_mul_div, div_eq_iff (lin_ne hα hs), lin, lin, act_algebraMap, algebraMap_C,
+    algebraMap_C, ← map_sub, ← map_mul, ← map_mul]
+  refine congrArg (algebraMap (Poly n) (RatFun n)) (MvPolynomial.funext fun v => ?_)
+  rw [map_mul, map_sub, eval_polyAct, eval_lin, eval_lin, map_mul, MvPolynomial.eval_C,
+    MvPolynomial.eval_C, eval_lin, ← sub_dotProduct]
+  have := congrArg (· ⬝ᵥ x) (root_swap_inv hα hs u v)
+  simp only [smul_dotProduct, smul_eq_mul] at this
+  linear_combination s.1.1.det * this
+
+end Reflections
