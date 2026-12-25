@@ -191,17 +191,19 @@ theorem solution : ¬ (type_of% @Arxiv.«2402.04572».zhan_conjecture) := by
   intro H
   obtain ⟨p, hp, hl, hs⟩ := exists_path 36 (by omega)
   have h := H G 2 le_rfl two_conn (by simp) p hp (fun Q hQ => by
-    have := ok_sound 63 ⟨⟨0, by omega⟩⟩ 1 0 ok_start (by decide) ⟨⟨36, by omega⟩⟩ rfl Q hQ (by
+    have := ok_sound 63 ⟨⟨0, by omega⟩⟩ 1 0 ok_start (show Nat.testBit 1 0 = true by decide) ⟨⟨36, by omega⟩⟩ rfl Q hQ (by
       intro u _ hu
       have h0 : (u.down : ℕ) ≠ 0 := fun hc =>
         hu (ULift.down_injective (Fin.val_injective hc))
-      rw [Nat.testBit_one]
-      simpa using h0)
+      have h5 : Nat.testBit (2 ^ 0) (u.down : ℕ) = false := by
+        rw [Nat.testBit_two_pow]
+        exact decide_eq_false (fun hc => h0 hc.symm)
+      exact h5)
     omega)
   have he : {v | v ∈ p.support ∧ v ≠ ⟨⟨0, by omega⟩⟩ ∧ v ≠ ⟨⟨36, by omega⟩⟩ ∧
       ∀ w, G.Adj v w → w ∈ p.support} = (∅ : Set W) := by
     ext v
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
     rintro ⟨h1, h2, h3, h4⟩
     obtain ⟨w, hw, hw2⟩ := unbound v.down ((hs v).1 h1)
       (fun hc => h2 (ULift.down_injective (Fin.val_injective hc)))
