@@ -99,7 +99,7 @@ lemma closure_step (d : ℕ) {M : Matroid (Sym2 V)}
     by_cases hax : a = x
     · subst hax; exact aux b hb hab.symm hfe
     by_cases hbx : b = x
-    · subst hbx; rw [Sym2.eq_swap] at hfe ⊢; exact aux a ha hab hfe
+    · subst hbx; rw [Sym2.eq_swap]; exact aux a ha hab (fun h => hfe (Sym2.eq_swap.trans h))
     apply h1; apply hJ
     rw [mem_clique]
     have hh : ∀ z ∈ insert x (insert u T), z ≠ x → z ∈ X := by

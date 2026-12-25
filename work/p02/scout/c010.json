@@ -1,0 +1,80 @@
+[
+ {
+  "source_id": "2605.16921",
+  "label": "Conjecture 1.6 (catalogue 2605.16921-02)",
+  "title": "ASL_n(Z) invariant random subsets of Z^n",
+  "url": "https://arxiv.org/abs/2605.16921",
+  "statement": "Let Lambda be an ASL_d(R)-invariant point process with distribution mu. Suppose that (M(R^d), mu) is weakly mixing as an action of R^d. Then Lambda is a Poisson point process. [Here M(R^d) is the space of locally finite sums of Dirac masses on R^d with the vague topology, ASL_d(R)=SL_d(R) semidirect R^d acts by x -> gx+v, an ASL_d(R)-invariant point process is a random element of M(R^d) whose law mu is ASL_d(R)-invariant, and R^d acts by translations. The range of d is not stated; the discrete theorem of the paper has d>=3.]",
+  "known": "The paper proves the discrete analogue for ASL_d(Z), d>=3 (Corollary 1.3) and calls 1.6 the more approachable analogue; it says it knows no examples apart from Poisson, cut-and-project and combinations of them.",
+  "why": "Looks FALSE for every d>=2 (also d=1), with a short explicit counterexample found here. Embed ASL_d(R) in SL_{d+1}(R) as the matrices (g v; 0 1). Let L be a Haar-random unimodular lattice in R^{d+1} (probability space SL_{d+1}(R)/SL_{d+1}(Z)), and put Lambda = { x/h : (x,h) in L, 1<=h<=3 }, a set in R^d. It is locally finite (a bounded region of R^{d+1} lies over each compact set), and equivariant because (x,h)->(gx+hv,h) sends x/h to g(x/h)+v. Translations act through a closed noncompact subgroup of SL_{d+1}(R), so by Howe-Moore the action is mixing, hence weakly mixing, and so is its factor Lambda. It is not Poisson: if u,w in L have heights in [1,3/2], then u+w also gives a point, on the segment between the two others; this gives collinear triples with positive probability (d>=2), and Poisson has none a.s. Simulation for d=2 (4000 Hecke points mod 1000003, square of side 0.9): mean 6.09, variance 5.20, P(empty)=0.037 against 0.0023 for Poisson; 3557 of the 3782 samples with at least 3 points contained a collinear triple. First step: write out the proof (measurability, positive probability of the configuration, Howe-Moore) and check it.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. Web searches for the content, title and authors found no solution or counterexample. Open Math Agents file proofs/arxiv-2605.16921.lean (read) only refutes a formal version of Conjecture 1.5 with the empty process in dimension 1; it does not touch this statement or a nontrivial process.",
+  "tractability": 9,
+  "interest": 7,
+  "lean_difficulty": 8
+ },
+ {
+  "source_id": "2605.16921",
+  "label": "Conjecture 1.5 (catalogue 2605.16921-01)",
+  "title": "ASL_n(Z) invariant random subsets of Z^n",
+  "url": "https://arxiv.org/abs/2605.16921",
+  "statement": "Let Lambda be an ASL_d(R)-invariant point process. Then, either Lambda is a Poisson point process, or there exists an ASL_d(R)-invariant random cut-and-project set S and an ASL_d(R)-invariant coupling (Lambda, S), such that Lambda and S intersect almost surely. [Cut-and-project set: m>=d, R^m = R^d + R^{m-d}, W in R^{m-d} a compact window of positive Lebesgue measure, S = projection to R^d of (L intersected with R^d x W) for a translate L of a lattice in R^m. ASL_d(R) acts on R^m, preserves the decomposition and acts on R^d in the standard way; L is random with ASL_d(R)-invariant law. The coupling is invariant under the diagonal action.]",
+  "known": "The paper proves a discrete version (Theorem 1.2, d>=3). Its random cut-and-project sets come from the classification of Ruehr-Smilansky-Weiss.",
+  "why": "The same process Lambda = { x/h : (x,h) in L, 1<=h<=3 }, L Haar-random in SL_{d+1}(R)/SL_{d+1}(Z), should refute it. Lambda is translation-mixing and not Poisson. Translations move a random cut-and-project set S inside the torus of translates of one lattice, so almost every ergodic component of the R^d-action on S has discrete spectrum. A weakly mixing action is disjoint from such systems, so every invariant coupling is the product coupling. For independent Lambda and S with S countable and the intensity of Lambda a multiple of Lebesgue measure, the intersection is empty a.s. Points to check: (a) the exact meaning of the allowed ASL_d(R)-action on R^m (translations must act on grids by translations; compare Ruehr-Smilansky-Weiss); (b) trivial mixtures and the empty process, which are not needed here; (c) disjointness applied after ergodic decomposition of S. Do it together with Conjecture 1.6.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. Known claim: Open Math Agents PR 248115 (merged) disproves a Lean version using the deterministic empty configuration for d=1; the tracker marks it 'outcome misstated', and issue 262821 says the same. That does not settle the intended statement. No other solution found by web search.",
+  "tractability": 8,
+  "interest": 7.5,
+  "lean_difficulty": 9
+ },
+ {
+  "source_id": "2606.30287",
+  "label": "Conjecture 3 (catalogue 2606.30287-03, q:MMS_variant)",
+  "title": "On the Probability a Weighted Bernoulli Sum Exceeds Its Mean",
+  "url": "https://arxiv.org/abs/2606.30287",
+  "statement": "For any constants eps, C > 0, and every sufficiently large integers n, k satisfying n >= (3+eps)k, the following holds. Let x_1,...,x_n be real numbers with sum 0, at most C of them nonnegative, and all negative ones equal to each other. Then there are at least binom(n-1,k-1) k-element subsets of {x_1,...,x_n} whose sum is nonnegative.",
+  "known": "Pokrovskiy: true for n>=10^46 k. arXiv 2612.12625, Theorem 1.2: the full statement with no restriction on the x_i holds for n>=(4-delta)k and k large. The paper shows that this conjecture implies P[X>=p]>=p for p<1/3 (its Conjecture 1).",
+  "why": "Seems to follow from a recent proof of Conjecture 1. Let the common negative value be -a, let m<=C be the number of nonnegative entries y_j, p=k/n and w_j=(y_j+a)/(na). Then sum w_j=1, and a k-set meeting the nonnegative entries in T has sum >=0 exactly when w(T)>=p. So the claim is: the hypergeometric probability of the up-set F={T: w(T)>=p} is at least p. For n>=(4-delta)k use 2612.12625. For p in [1/4-delta',1/3-eps] argue by compactness: hypergeometric and product probabilities differ by O(1/n), and there are finitely many F. If the claim fails along a sequence, then at a limit (p0,w) one gets mu_{p0}(F)=p0 (mu_p = product measure). The strict-event inequality mu_{p0}(w>p0)>=p0 then forces F={w(T)>p0}, an open condition, so mu_p(F)>=p for p on both sides of p0 and d/dp mu_p(F)=1 at p0. But p mu_p'(F) >= mu_p(F) log_p mu_p(F), with equality only for subcubes, so F is a dictator, and for a dictator the count is at least binom(n-1,k-1) directly. Input to verify first: theorem strict_strip (P[X>EX]>=p for 1/4<=p<1/3) in Open Math Agents proofs/arxiv-2606.30287.lean.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. Conjecture 1 (p<=1/3) is claimed proved in Lean at Open Math Agents (proofs/arxiv-2606.30287.lean, read in part; tracker: 'outcome pending'), so Conjecture 1 itself is dropped. arXiv 2612.12625 states only n>=(4-delta)k. No proof of this variant for n between (3+eps)k and (4-delta)k was found.",
+  "tractability": 8,
+  "interest": 4.5,
+  "lean_difficulty": 6
+ },
+ {
+  "source_id": "2608.19050",
+  "label": "Conjecture 1.10 (catalogue 2608.19050-01)",
+  "title": "Online Permutation Embedding: Optimal Stopping and Scaling Laws",
+  "url": "https://arxiv.org/abs/2608.19050",
+  "statement": "(1) The limit c_alt exists and admits the explicit variational formula c_alt = min_{x in (0,1)} (1+x)(1-log x)/(8(1-x)) ~ .4883. (2) The alternating increasing sequence is the asymptotic minimizer of beta: c_- = c_alt. (3) For every k in N, the alternating increasing sequence is a minimizer of beta: Alt_k in argmin_{pi in Pi_k} beta(pi). [Pi_k: permutations of [k]. beta(pi): least expected time of an online algorithm that sees i.i.d. Uniform[0,1] variables one by one and irrevocably selects a subsequence order-isomorphic to pi. Alt_{2m}=(2,1,4,3,...,2m,2m-1), Alt_{2m+1}=(2,1,...,2m,2m-1,2m+1), Alt_1=(1). c_alt = lim beta(Alt_n)/n^2, c_- = lim min_{pi in Pi_k} beta(pi)/k^2.]",
+  "known": "The paper proves the Bellman recursion beta^-_k = min_{1<=i<=k} G(beta^-_{i-1}, beta^-_{k-i}), beta^-_0=0, where G(p,q) is the g with integral_0^1 (g - p/x - q/(1-x))_+ dx = 1. It also proves c_- exists, c_->=1/4, and validates interval bounds from the recursion up to k=5000. The conjecture rests on non-rigorous numerics.",
+  "why": "Everything reduces to one scalar recursion: beta(Alt_k)=G(1,beta(Alt_{k-2})), and part (3) says that i=2 always attains the minimum. Tested here in floating point for all k<=3000: no violation; beta^-_3000/3000^2=0.48887 and the formula gives 0.4883197. The gap to the best other i is small only for small k (0.012 at k=6, 0.028 at k=7, 0.036 at k=10) and then grows about linearly (9.0 at k=3000). Part (1): put x=u/m in the recursion; the limit equation is an explicit integral, and monotonicity of G gives sub- and supersolutions c k^2 + lower order. Parts (2),(3): G(p,q) >= (sqrt p + sqrt q)^2 plus a positive term of order k^{2/3} for balanced splits, while sqrt(beta_k) = sqrt(c) k + a log k + O(1) with a>0 seen numerically, so a balanced split loses about 2 sqrt(c) a k log k. Prove two-sided bounds on beta(Alt_k), treat small i as a one-parameter family of constants c_i>c_alt, middle i by the bound above, and finite k by interval arithmetic. Part (1) alone is a safe partial result.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. The query for 'online permutation embedding' on GitHub answered with nothing; the batch lists a preregistration (trureturing issue 26597, open, 2026-11-04) for part (1) only. The issue text could not be opened, and no file for it is in that repository's current tree. Web searches found only the paper.",
+  "tractability": 7,
+  "interest": 5.5,
+  "lean_difficulty": 7
+ },
+ {
+  "source_id": "2604.11922",
+  "label": "Conjecture 5.2 (catalogue 2604.11922-03, conj:pstam_holds; with it Conjecture 5.1)",
+  "title": "Spectral Structure in Finite Free Information Inequalities and p-Stam Phase Transitions",
+  "url": "https://arxiv.org/abs/2604.11922",
+  "statement": "For all n >= 3 and p in (1,2], the p-Stam inequality (7) holds for all monic real-rooted pairs (f,g) of degree n. [(7): Phi_{n,p}(f [+]_n g)^{-1/(p-1)} >= Phi_{n,p}(f)^{-1/(p-1)} + Phi_{n,p}(g)^{-1/(p-1)}, where Phi_{n,p}(f)=sum_i |sum_{j != i} 1/(a_i-a_j)|^p for f with roots a_1,...,a_n, and [+]_n is the finite free additive convolution: if f=sum_k (-1)^k a_k x^{n-k}, g=sum_k (-1)^k b_k x^{n-k}, then f [+]_n g = sum_k (-1)^k x^{n-k} sum_{i+j=k} (n-i)!(n-j)!/(n!(n-k)!) a_i b_j.]",
+  "known": "p=2 is the finite free Stam inequality of Garza-Vargas, Srivastava and Stier (arXiv 2602.15822). The paper proves failure at the Hermite pair for all p>2, so 5.2 implies the phase transition 5.1. For p<2 it has only optimisation runs, with positive minima close to the numerical error.",
+  "why": "Promising interpolation proof. With c the roots of f [+]_n g, let A=dc/da and B=dc/db. These are doubly stochastic, the scores satisfy V(c)=A V(a)=B V(b), and |A^T u|_2^2+|B^T u|_2^2<=|u|_2^2 for mean-zero u. By duality (q=p/(p-1)>=2) the p-Stam inequality follows from E_q(A^T u)+E_q(B^T u)<=E_q(u), where E_q(u)=min_c |u-c1|_q^q. This is the known inequality at q=2 and the trivial oscillation bound at q=infinity, so it is a Riesz-Thorin type statement on l^q modulo constants; the constants are the only obstacle (try |x|^q as an integral of squared distances to intervals, with adapted clip levels). Tests here: on random pairs with n=3..6 and q=2.2,3,5,12, with random and partly optimised u, E_q always held (smallest relative margin 0.0014), and the l2 contraction held to rounding error. A 60-digit multi-scale search over (f,g), n=3..6, p=1.05,1.3,1.6,1.9, found no violation; the deficit tends to 0 only when one input is negligible. Double-precision runs gave small negative values at n=5 that this search did not reproduce.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. The spectrum conjecture 4.1 of the paper is settled (arXiv 2609.10367, Appendix A, as reported in Open Math Agents issue 182830). A text search of 2609.10367 shows it treats p=2 and mentions the p-Stam conjectures only as earlier work. GitHub answered 'finite free Stam' with p=2 formalisations only; the 'p-Stam' query was refused by the rate limit. Web searches found no proof or counterexample for 1<p<2.",
+  "tractability": 5,
+  "interest": 5.5,
+  "lean_difficulty": 8
+ },
+ {
+  "source_id": "2610.14337",
+  "label": "Conjecture 1.3 (catalogue 2610.14337-01)",
+  "title": "Variance Bounds for Minimum Perfect Matching Problem by Random Walk on Multinomial Distribution",
+  "url": "https://arxiv.org/abs/2610.14337",
+  "statement": "In the setting of Theorem 1.2, Var(H_n) <= C n^{1-2/d} for some universal constant C independent of n and d. [Theorem 1.2: n even, X_1,...,X_n i.i.d. uniform in [0,1]^d with Euclidean distance, d>=2, H_n = minimum total length of a perfect matching of the n points.]",
+  "known": "The paper proves Var(H_n) <= C d n^{1-2/d}, so only d -> infinity matters.",
+  "why": "Two of three ingredients are easy. (a) H_n has a gradient of squared norm n almost everywhere and the cube [0,1]^{dn} has Poincare constant 1/pi^2, so Var(H_n)<=n/pi^2 for all n,d; this settles d>=c log n. (b) For d<c log n use cubes of side s=M n^{-1/d}: Poincare inside each cell bounds E Var(H_n | cell counts) by n s^2/pi^2 with no factor d, and the paper's local moves between face-adjacent cells along a snake path cost at most s with the translation coupling. The factor d is lost only in the paper's pair moves (two points jump to a far cell), bounded there by the cell diameter ~ sqrt(d) s. Needed: the expected cost change of moving a pair from cell a to cell b is O(s) in mean square. Heuristically true, since nearest-neighbour distances in high dimension fluctuate by a factor 1+O(1/d), but not proved here. Not tested numerically. The case d>=c log n is a sure partial result.",
+  "status_check": "GitHub search (cloud/prior.py) was rate limited for part of the queries; Zenodo, Palomar and Semantic Scholar are blocked here and were NOT searched. GitHub issue 23274 (trureturing), which names the paper, has a title about another conjecture (Aldous-Cruz-Feng); physics-commons issue 3803 is titled as a result on the complete graph. Neither could be opened. Web search found only the paper itself, no later version or solution.",
+  "tractability": 4,
+  "interest": 5,
+  "lean_difficulty": 8.5
+ }
+]

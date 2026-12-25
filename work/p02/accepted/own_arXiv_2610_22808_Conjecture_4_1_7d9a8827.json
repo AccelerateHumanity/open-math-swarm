@@ -1,0 +1,37 @@
+{
+ "id": "own_arXiv_2610_22808_Conjecture_4_1_7d9a8827",
+ "meta": {
+  "target": "Swarm.Statement",
+  "mode": "own-disproof",
+  "source": "arXiv:2610.22808, Conjecture 4.1"
+ },
+ "build_log": "⚠ [18250/18251] Built Swarm.Cown_arXiv_2610_22808_Conjecture_4_1_7d9a8827 (36s)\nwarning: Swarm/Cown_arXiv_2610_22808_Conjecture_4_1_7d9a8827.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [18251/18251] Ran Swarm.Cown_arXiv_2610_22808_Conjecture_4_1_7d9a8827:irArts\nwarning: Swarm/Cown_arXiv_2610_22808_Conjecture_4_1_7d9a8827.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (18251 jobs).\n",
+ "checker_log": "SwarmChecker/Checker.lean:72:28: warning: `Lean.levelZero` has been deprecated: Use `Lean.Level.zero` instead\n\nNote: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.levelZero` to `Level.zero x`).\n\nHint: Replace the deprecated name:\n  l̵e̵v̵e̵l̵Z̵e̵r̵o̵L̲e̲v̲e̲l̲.̲z̲e̲r̲o̲\n{\"answer\":\"\",\"axioms\":[\"propext\",\"Classical.choice\",\"Quot.sound\"],\"checked_type\":\"Not Swarm.Statement\",\"log_errors\":false,\"mode\":\"own-disproof\",\"nonstandard_axioms\":[],\"ok\":true,\"statement\":[\"Swarm.Statement : Prop := ∀ (m : Nat),\\n  instLENat.le 2 m →\\n    ∀ (k : Nat),\\n      Exists fun n =>\\n        And (instLENat.le 3 n)\\n          (And (instLENat.le k (instHSub.hSub (instHMul.hMul m n) 2))\\n            (Exists fun G =>\\n              And G.Connected\\n                (And (∀ (v : Fin n), Ne (G.neighborSet v).ncard 1)\\n                  (Eq (Swarm.chiLa (Swarm.copies m G)) (instHSub.hSub (instHMul.hMul m n) k)))))\",\"Swarm.chiLa : {V : Type u_1} → [Fintype V] → SimpleGraph V → Nat := fun {V} [Fintype V] H =>\\n  Nat.instInfSet.sInf\\n    { Mem := fun c => Exists fun f => And (Swarm.IsLocalAntimagic f) (Eq (Set.range (Swarm.vertexSum f)).ncard c) }\",\"Swarm.IsLocalAntimagic : {V : Type u_1} → [Fintype V] → {H : SimpleGraph V} → Equiv H.edgeSet.Elem (Fin (Nat.card H.edgeSet.Elem)) → Prop := fun {V} [Fintype V] {H} f => ∀ (u v : V), H.Adj u v → Ne (Swarm.vertexSum f u) (Swarm.vertexSum f v)\",\"Swarm.vertexSum : {V : Type u_1} → [Fintype V] → {H : SimpleGraph V} → Equiv H.edgeSet.Elem (Fin (Nat.card H.edgeSet.Elem)) → V → Nat := fun {V} [Fintype V] {H} f v =>\\n  Finset.univ.sum fun e =>\\n    ite (SetLike.instMembership.mem e.val v) (instHAdd.hAdd (EquivLike.toFunLike.coe f e).val 1) 0\",\"Swarm.copies : {V : Type u_1} → (m : Nat) → SimpleGraph V → SimpleGraph (Prod (Fin m) V) := fun {V} m G => { Adj := fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd), symm := ⋯, loopless := ⋯ }\",\"Swarm.copies._proof_1 : ∀ {V : Type u_1} (m : Nat) (G : SimpleGraph V), Std.Symm fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd) := (no value)\",\"Swarm.copies._proof_2 : ∀ {V : Type u_1} (m : Nat) (G : SimpleGraph V), Std.Irrefl fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd) := (no value)\"],\"target\":\"Swarm.Statement\",\"target_type\":\"Prop\"}\n",
+ "checker": {
+  "target_type": "Prop",
+  "target": "Swarm.Statement",
+  "statement": [
+   "Swarm.Statement : Prop := ∀ (m : Nat),\n  instLENat.le 2 m →\n    ∀ (k : Nat),\n      Exists fun n =>\n        And (instLENat.le 3 n)\n          (And (instLENat.le k (instHSub.hSub (instHMul.hMul m n) 2))\n            (Exists fun G =>\n              And G.Connected\n                (And (∀ (v : Fin n), Ne (G.neighborSet v).ncard 1)\n                  (Eq (Swarm.chiLa (Swarm.copies m G)) (instHSub.hSub (instHMul.hMul m n) k)))))",
+   "Swarm.chiLa : {V : Type u_1} → [Fintype V] → SimpleGraph V → Nat := fun {V} [Fintype V] H =>\n  Nat.instInfSet.sInf\n    { Mem := fun c => Exists fun f => And (Swarm.IsLocalAntimagic f) (Eq (Set.range (Swarm.vertexSum f)).ncard c) }",
+   "Swarm.IsLocalAntimagic : {V : Type u_1} → [Fintype V] → {H : SimpleGraph V} → Equiv H.edgeSet.Elem (Fin (Nat.card H.edgeSet.Elem)) → Prop := fun {V} [Fintype V] {H} f => ∀ (u v : V), H.Adj u v → Ne (Swarm.vertexSum f u) (Swarm.vertexSum f v)",
+   "Swarm.vertexSum : {V : Type u_1} → [Fintype V] → {H : SimpleGraph V} → Equiv H.edgeSet.Elem (Fin (Nat.card H.edgeSet.Elem)) → V → Nat := fun {V} [Fintype V] {H} f v =>\n  Finset.univ.sum fun e =>\n    ite (SetLike.instMembership.mem e.val v) (instHAdd.hAdd (EquivLike.toFunLike.coe f e).val 1) 0",
+   "Swarm.copies : {V : Type u_1} → (m : Nat) → SimpleGraph V → SimpleGraph (Prod (Fin m) V) := fun {V} m G => { Adj := fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd), symm := ⋯, loopless := ⋯ }",
+   "Swarm.copies._proof_1 : ∀ {V : Type u_1} (m : Nat) (G : SimpleGraph V), Std.Symm fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd) := (no value)",
+   "Swarm.copies._proof_2 : ∀ {V : Type u_1} (m : Nat) (G : SimpleGraph V), Std.Irrefl fun p q => And (Eq p.fst q.fst) (G.Adj p.snd q.snd) := (no value)"
+  ],
+  "ok": true,
+  "nonstandard_axioms": [],
+  "mode": "own-disproof",
+  "log_errors": false,
+  "checked_type": "Not Swarm.Statement",
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "answer": ""
+ },
+ "ok": true,
+ "stage": "checked",
+ "replay": "ok"
+}

@@ -6,4 +6,6 @@
 - Hosts refused by the network rules: data.palomar-registry.org, zenodo.org, api.semanticscholar.org,
   reservoir.lean-lang.org. The kit's README also lists arxiv.org as out of reach (papers come from the bulk copy).
 - Workflow tool: available. Agents at once: 8, the limit set in `cloud/papers.js` for 4 CPUs.
+- After 45 minutes: 8 agents ran at once whenever enough tasks were ready. Load 2 to 7 on 4 CPUs and at most 5 GB of
+  memory in use, so the machine is not the limit; the script's limit of 8 and slow scouts at the start are.
 - Pushing to the branch `cloud/p02` works.

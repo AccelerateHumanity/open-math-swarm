@@ -1,0 +1,18 @@
+{
+ "statement": "Conjecture 4.1 of arXiv:2610.22808 (existence assertion, weakest reading): for each m >= 2 and each k >= 0 there are n >= 3 with k <= mn-2 and a connected graph G of order n without pendant vertices such that chi_la(mG) = mn-k. (The reading with n prescribed is stronger and is refuted as well.)",
+ "verdict": "claimed_disproof",
+ "confidence": 0.97,
+ "complete_argument": true,
+ "summary": "False. Theorem: if s >= 1, m >= 20s and all degrees of G are >= 2 (order n >= 3), then chi_la(mG) <= mn-s; so for fixed k and every m >= 20(k+1) no G has chi_la(mG) = mn-k, and in particular k=0 fails for all m >= 20. Proof: prescribe labels at one vertex v in s disjoint pairs of copies so that the two copies of v have equal sums, and label all other edges by a random bijection. In those 2s special copies an edge ties with probability at most 1/((m-2s)q+1), since one free edge has exactly one end in the pair. In the other copies two adjacent degree-2 vertices never tie; otherwise three free edges give a tie equation a+b-c=const, and a counting lemma (at most (3t^2+1)/4 pairs (a,b) from a t-set S with a+b-const in S) bounds the probability by (3t^2+1)/(4t(t-1)(t-2)), t=(m-2s-1)q+3. The expected number of ties is below 0.96 < 1, so a local antimagic labelling with at most mn-s sums exists. Lean proves m=100, k=0 for the weakest reading and deduces failure of the reading with n prescribed; the general theorem (all m >= 20s) is proved by hand only. With n prescribed, n=3 is already a trivial failure (only K_3). Not covered: k=0 with 2 <= m < 20, and the requested characterization. GitHub (rate-limited), Zenodo, Palomar and Semantic Scholar could not be searched for prior art.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2610_22808_Conjecture_4_1_7d9a8827",
+ "lean_mode": "disproof",
+ "lean_path": "/home/user/open-math-swarm/work/p02/2610_22808_Conjecture_4_1_catalogue_id_2610_22808_05/solution.lean",
+ "writeup_path": "/home/user/open-math-swarm/work/p02/2610_22808_Conjecture_4_1_catalogue_id_2610_22808_05/writeup.md",
+ "references": [
+  "G.C. Lau, W.C. Shiu, arXiv:2610.22808v2, Conjecture 4.1",
+  "J. Haslegrave, Proof of a local antimagic conjecture, DMTCS 20(1) (2018) #18, arXiv:1705.09957 (search extract only; not used in the proof)",
+  "M. Baca, A. Semanicova-Fenovcikova, T.-M. Wang, Local antimagic chromatic number for copies of graphs, Mathematics 9 (2021) 1230 (search extract only)"
+ ],
+ "next_step": "Repeat the GitHub prior-art search when the rate limit clears; optionally treat 2 <= m < 20 for k=0 and formalize the general bound chi_la(mG) <= mn-s."
+}

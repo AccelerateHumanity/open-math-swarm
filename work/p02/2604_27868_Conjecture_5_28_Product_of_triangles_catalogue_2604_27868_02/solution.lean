@@ -376,12 +376,12 @@ variable {k : ℕ}
 
 lemma at1_succ (x : Fin k → ℝ) (i : Fin k) : at1 x (i + 1) = x i := by
   have := i.2
-  rw [at1, dif_pos ⟨by omega, by omega⟩]; rfl
+  rw [at1, dite_eq_left ⟨by omega, by omega⟩]; rfl
 
 lemma at1_zero (x : Fin k → ℝ) : at1 x 0 = 0 := by simp [at1]
 
 lemma at1_big (x : Fin k → ℝ) {j : ℕ} (h : k < j) : at1 x j = 0 := by
-  rw [at1, dif_neg (by omega)]
+  rw [at1, dite_eq_right (by omega)]
 
 lemma at1_add (x y : Fin k → ℝ) (j : ℕ) : at1 (x + y) j = at1 x j + at1 y j := by
   unfold at1; split_ifs <;> simp
@@ -415,7 +415,7 @@ lemma max_principle {c w : Fin k → ℝ} (hc : ∀ i, 0 ≤ c i ∧ c i ≤ 1)
     have h1 : (i : ℝ) + 1 ≤ k := by exact_mod_cast i.2
     have h2 : (0 : ℝ) ≤ i := by positivity
     simp only [H]; push_cast; nlinarith
-  haveI : Nonempty (Fin k) := ⟨i⟩
+  have : Nonempty (Fin k) := ⟨i⟩
   obtain ⟨m, hm⟩ := Finite.exists_max (fun i : Fin k => w i / H (i + 1))
   set t := w m / H (m + 1) with ht
   have hle : ∀ i : Fin k, w i ≤ t * H (i + 1) := fun i =>
@@ -534,7 +534,7 @@ lemma at1_restrict (f : ℕ → ℝ) (h0 : f 0 = 0) (h1 : f (k + 1) = 0) {j : �
   · rw [at1_zero, h0]
   rcases Nat.lt_or_ge k j with h2 | h2
   · rw [at1_big _ h2, show j = k + 1 by omega, h1]
-  · rw [at1, dif_pos ⟨h, h2⟩]
+  · rw [at1, dite_eq_left ⟨h, h2⟩]
     simp only
     rw [show j - 1 + 1 = j by omega]
 
@@ -545,14 +545,14 @@ lemma BP_bP (i : Fin k) : BP k (bP k) i = 2 := by
       (by push_cast; ring) hj]
     congr 1
     funext i
-    simp [bP]; ring
+    simp [bP]
   rw [BP_apply, nb, h _ (by omega), h _ (by omega)]
   simp [bP]; ring
 
 lemma sum_reflect (x : Fin k → ℝ) :
     ∑ t ∈ Finset.range k, at1 x (k - t) = ∑ t ∈ Finset.Icc 1 k, at1 x t := by
   refine Finset.sum_bij' (fun t _ => k - t) (fun t _ => k - t) ?_ ?_ ?_ ?_ ?_ <;>
-    intro t ht <;> simp only [Finset.mem_range, Finset.mem_Icc] at * <;> first | omega | rfl
+    intro t ht <;> simp only [Finset.mem_range, Finset.mem_Icc] at * <;> omega
 
 lemma BP_aP {p : V k} (hp : CP k p = 0) : BP k (aP k p) = 0 := by
   funext i
@@ -772,7 +772,7 @@ lemma ferrers_eq {d : ℕ} (hd : 3 ≤ d) :
       have := congrFun h ()
       rw [h0] at this
       simp only [Pi.zero_apply] at this
-      push_cast; linarith
+      rw [sub_eq_zero.1 this]; push_cast; ring
     · intro h
       funext u
       show CP (k + 2 - 2) (x, y, z) () = 0
@@ -943,12 +943,12 @@ lemma solP {p : V k} (hp : p ∈ Poly (aP k) (bP k) (CP k) 0) (r : Fin k → ℝ
   have hw2 : ∀ i, s (i, 2) = 0 → w i = 0 := by
     intro i h
     have := hw i
-    simp only [c, h, if_true, zero_mul, add_zero] at this
+    simp only [c, h, ite_true, zero_mul, add_zero] at this
     linarith
   have hw3 : ∀ i, s (i, 2) ≠ 0 → r i - (2 * w i - nb w i) = 0 := by
     intro i h
     have := hw i
-    simp only [c, h, if_false, one_mul] at this
+    simp only [c, h, ite_false, one_mul] at this
     linarith
   refine ⟨ξ, ?_, ?_⟩
   · rintro ⟨i, j⟩ hi
@@ -1012,6 +1012,6 @@ theorem solution : Statement := by
     ext ξ
     exact forall_congr' fun i => by rw [h i]
   rw [h3] at h1
-  omega
+  exact Nat.add_left_cancel (h1.trans h2.symm)
 
 end Swarm

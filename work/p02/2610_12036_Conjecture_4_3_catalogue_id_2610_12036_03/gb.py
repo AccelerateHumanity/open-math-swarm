@@ -83,10 +83,11 @@ if __name__=='__main__':
                 p=q
         pol.append(p)
     pol.sort(key=lambda p:(p.total_degree(),len(p)))
+    if len(sys.argv)>5: pol=pol[:int(sys.argv[5])]
     print('polys',len(pol),'smallest',[(p.total_degree(),len(p)) for p in pol[:8]],flush=True)
     if pol[0].total_degree()==0: print('IMMEDIATE CONTRADICTION');sys.exit()
     J=','.join(str(p) for p in pol)
     S=f'LIB "elim.lib";ring r={ch},({",".join(names)}),dp;option(redSB);ideal I={J};ideal G=slimgb(I);print("dim "+string(dim(G))+" size "+string(size(G)));'
-    for s in br: S+=f'if(size(G)>1 or G[1]!=1){{G=sat(G,ideal({s}))[1];}}'
+    for s in br: S+=f'if(size(G)>1 or G[1]!=1){{G=slimgb(sat(G,ideal({s})));}}'
     S+='print("after saturation dim "+string(dim(G))+" size "+string(size(G)));if(size(G)<20){G;}quit;'
     print(subprocess.run(['Singular','-q'],input=S,capture_output=True,text=True).stdout)

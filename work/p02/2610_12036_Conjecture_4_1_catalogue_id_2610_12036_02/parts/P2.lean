@@ -13,12 +13,12 @@ lemma IsSymmetricMatroid.map_iff {M : Matroid (Sym2 V)} (hM : IsSymmetricMatroid
   have h1 : (SimpleGraph.fromEdgeSet F).edgeSet = F := by
     rw [SimpleGraph.edgeSet_fromEdgeSet]
     ext e
-    simp only [Set.mem_diff]
+    simp only [Set.mem_sdiff]
     exact ⟨fun h => h.1, fun h => ⟨h, fun h' => hF' e h (by simpa using h')⟩⟩
   have h2 : (SimpleGraph.fromEdgeSet (Sym2.map σ '' F)).edgeSet = Sym2.map σ '' F := by
     rw [SimpleGraph.edgeSet_fromEdgeSet]
     ext e
-    simp only [Set.mem_diff]
+    simp only [Set.mem_sdiff]
     refine ⟨fun h => h.1, fun h => ⟨h, fun h' => ?_⟩⟩
     obtain ⟨g, hg, rfl⟩ := h
     apply hF' g hg
@@ -47,11 +47,11 @@ lemma handshake (F : Finset (Sym2 V)) (hF : (F : Set (Sym2 V)) ⊆ cliqueEdges F
   classical
   have h := SimpleGraph.sum_degrees_eq_twice_card_edges
     (SimpleGraph.fromEdgeSet (F : Set (Sym2 V)))
-  have h1 : (SimpleGraph.fromEdgeSet (F : Set (Sym2 V))).edgeFinset = F := by
+  replace h := h.trans (c := 2 * F.card) (by
+    congr 2
     ext e
-    simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.edgeSet_fromEdgeSet, Set.mem_diff]
-    exact ⟨fun h => h.1, fun h => ⟨h, fun h' => (hF h).1 (by simpa using h')⟩⟩
-  rw [h1] at h
+    simp only [SimpleGraph.mem_edgeFinset, SimpleGraph.edgeSet_fromEdgeSet, Set.mem_sdiff]
+    exact ⟨fun h => h.1, fun h => ⟨h, fun h' => (hF h).1 (by simpa using h')⟩⟩)
   rw [← h]
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [← SimpleGraph.card_neighborFinset_eq_degree]
@@ -215,8 +215,8 @@ lemma twin_dependent {d : ℕ} {M : Matroid (Sym2 V)}
   rw [Sym2.mem_map] at this
   obtain ⟨a, ha, hav⟩ := this
   have : a = v' := by
-    rw [← Equiv.symm_apply_eq] at hav
-    rw [← hav]; simp [σ]
+    apply σ.injective
+    rw [hav]; simp [σ]
   exact this ▸ ha
 
 end Symm

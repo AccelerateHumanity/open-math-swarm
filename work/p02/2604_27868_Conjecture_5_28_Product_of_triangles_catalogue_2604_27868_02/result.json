@@ -1,0 +1,18 @@
+{
+ "statement": "For all d >= 3, the polytope P_d of Definition 5.11 (arXiv:2604.27868) is combinatorially equivalent (Definition 5.18: vertex bijection inducing an inclusion- and dimension-preserving bijection of faces) to the Cartesian product of d-2 triangles.",
+ "verdict": "claimed_proof",
+ "confidence": 0.99,
+ "complete_argument": true,
+ "summary": "True for all d >= 3. Let k=d-2. The slacks u_i=x_{k+1-i}-x_{k+2-i}, v_i=y_i-y_{i+1}, and w_i (the third family), with w_0=w_{k+1}=0, satisfy u_i+v_i+2w_i-w_{i-1}-w_{i+1}=2, and identify P_d with the nonnegative solutions of this system. With N_i=w_{i-1}+w_{i+1}, the map q_i=(u_i,v_i,2w_i)/(2+N_i) sends P_d into the product of k triangles and preserves zero patterns. Conversely, given q, the system 2w_i=q_{i3}(2+w_{i-1}+w_{i+1}) has a unique solution, which is nonnegative (maximum principle against i(k+1-i)), and gives a point of P_d with the same zeros. Nonempty faces of a polyhedron correspond to the zero patterns of its points, so the face lattices are isomorphic. The face with support S has dimension |S|-k on both sides, so dimensions and vertices match. A shorter proof also follows from the paper's own Prop. 5.25 on vertex supports. Lean proof accepted. Novelty: no earlier resolution found, but some GitHub keyword searches were rate-limited, and Zenodo, Semantic Scholar and the Palomar registry were unreachable.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2604_27868_Conjecture_5_28_bcfee533",
+ "lean_mode": "proof",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "references": [
+  "arXiv:2604.27868 (Definitions 5.11 and 5.18, Prop. 5.25, Conjecture 5.28)",
+  "arXiv:2608.08478 (searched by keyword only: does not mention the polytope)",
+  "arXiv:2607.08239 (searched by keyword only: does not mention the polytope)"
+ ],
+ "next_step": "Compare the Lean Statement with Definitions 5.11 and 5.18 word by word, and repeat the GitHub keyword search when the rate limit clears."
+}
