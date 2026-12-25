@@ -1,0 +1,25 @@
+{
+ "problems": [
+  {
+   "file": "Arxiv/2610.32192/HexagonalIdentifyingCodes.lean",
+   "target": "Arxiv.«2610.32192».hex_grid_identifying_code_density",
+   "verdict": "no_progress",
+   "tractability": 1,
+   "confidence": 0.95,
+   "lean_status": "none",
+   "writeup_path": "/home/user/open-math-swarm/work/q01/triage/Arxiv/2610.32192/HexagonalIdentifyingCodes.md",
+   "summary": "The exact value is still open in every source we could reach, and we found no formalization flaw. Known bounds: upper 53/126 (Salo-Torma), lower 23/55 (Stolee). Two better lower bounds were claimed in 2026: 1427623/3410330 (Tsujimura) and 1385170529343169/3304113120000000 = 0.419226 (TimurAutomation repository). We checked neither, and neither settles the value. The README of a public repository by A. Voskresenskii says the 53/126 upper bound is proved in Lean; we did not build it. Our own heuristic local search over all period lattices of index n (2n vertex classes), for every n from 7 to 144 where a density in [23/55, 53/126) is possible, found no code sparser than 53/126. It used one start of 2-3 s per lattice and recovers the known 11/26 and 53/126 codes. This is not a nonexistence proof: the exact solver left 6 of 7 lattices undecided already at n=25. Not opened: arXiv papers (search extracts only), Zenodo, Palomar registry, Semantic Scholar.",
+   "references": [
+    "https://github.com/google-deepmind/formal-conjectures/issues/9840",
+    "arXiv:2610.32192 (search extract only)",
+    "arXiv:2303.00557 (search extract only)",
+    "arXiv:1409.5922 (search extract only)",
+    "https://github.com/patators-commits/hexagonal-grid-identifying-code-53-126",
+    "https://github.com/TimurAutomation/mathematical-proofs/blob/main/research-notes/m07-hex.md",
+    "https://github.com/lefttosolve2/open-math-agents/pull/354219",
+    "https://doi.org/10.5281/zenodo.24136377 (not opened)"
+   ],
+   "next_step": "Prove a matching lower bound 53/126 with a larger discharging/LP certificate, or search larger or non-lattice-periodic codes for a density below 53/126."
+  }
+ ]
+}
