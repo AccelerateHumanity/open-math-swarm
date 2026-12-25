@@ -13,7 +13,7 @@ int main(int c,char**v){int D=atoi(v[1]);double secs=atof(v[2]);s=atoll(v[3])*0x
   auto isT=[&](int i){return i>=0&&i<M&&T[i];};
   for(int b=-N;b<=2*N;b++)for(int a=0;a<N;a++)if(A[a]&&!isT(a+b))miss[b+off]++;
   double w1=0.6*U(),w2=w1*w1;vector<double>g(N+5,0);for(int i=0;i<=N;i++)g[i]=i<=D?1:pow(w1,i-D);
-  auto val=[&](double&soft){int n=0;double q=0;for(int x:miss){n+=x<=D;q+=g[x];}soft=m+min((double)m,q)-t; return m+min(m,n)-t;};
+  auto val=[&](double&soft){int n=0;double q=0;for(int x:miss){n+=x<=D;q+=g[x];}soft=m+min((double)m,q)-t; if(n==0){soft-=10+t;return -99;} return m+min(m,n)-t;};
   double cur;int best=val(cur);long IT=60000L+rn()%400000;double T0=0.8+U(),T1=0.12;vector<char>bA,bT;
   for(long it=0;it<IT;it++){double tp=T0*pow(T1/T0,(double)it/IT);
    auto fA=[&](int a){int d=A[a]?-1:1;A[a]^=1;m+=d;for(int b=-N;b<=2*N;b++)if(!isT(a+b))miss[b+off]+=d;};

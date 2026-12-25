@@ -257,8 +257,10 @@ lemma core (A : Set Plane) (hA : IsCompact A) (D : ℝ)
         by_cases hj : j = i
         · subst hj; simpa using he
         · simpa [hj] using hv j
-      have h1 : G (Function.update v i e) ≤ G v := hmax' _ hPm
-      exact absurd (G_update v i e (hnear i)) (not_lt.2 h1)
+      have h1 := hmax' (m, Function.update v i e) hPm
+      have h2 := G_update v i e (hnear i)
+      dsimp only at h1
+      linarith
 
 /-- Every point of `conv A` is within `d(A)` of `A`. -/
 lemma near (A : Set Plane) (hA : IsCompact A) (hne : A.Nonempty) (y : Plane)

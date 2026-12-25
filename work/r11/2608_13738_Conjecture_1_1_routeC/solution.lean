@@ -30,7 +30,7 @@ theorem d_eq_iSup (S : Set Plane) (hS : IsCompact S) (hne : S.Nonempty) :
     intro x
     rw [d, Metric.hausdorffDist_comm]
     exact Metric.infDist_le_hausdorffDist_of_mem x.2 hfin
-  haveI : Nonempty (convexHull ℝ S) := hne.convexHull.to_subtype
+  have : Nonempty (convexHull ℝ S) := hne.convexHull.to_subtype
   apply le_antisymm
   · have hb : BddAbove (Set.range fun x : convexHull ℝ S => Metric.infDist (x : Plane) S) := by
       refine ⟨d S, ?_⟩
@@ -97,8 +97,8 @@ lemma ratio (w s : Fin 3 → ℝ) (hw : ∀ i, 0 ≤ w i) (hs : ∃ i, s i < 0) 
       linarith
     · have := mul_nonneg hc (not_lt.1 hj)
       linarith [hw j]
-  · field_simp
-    ring
+  · have hne : s i ≠ 0 := hi'.ne
+    rw [div_neg, neg_mul, div_mul_cancel₀ _ hne, add_neg_cancel]
 
 /-- Exchange: if `x` is a convex combination of three points of the plane and `e` is any point,
 then one of the three points can be replaced by `e`. -/
@@ -117,7 +117,7 @@ lemma exchange (w : Fin 3 → ℝ) (t : Fin 3 → Plane) (x e : Plane) (hw : ∀
     have key : ∀ s : Fin 3 → ℝ, ∑ i, s i ≤ 0 → s k ≠ 0 → ∃ i, s i < 0 := by
       intro s h hk
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       have h0 : ∑ i, s i = 0 := le_antisymm h (Finset.sum_nonneg fun i _ => hcon i)
       exact hk ((Finset.sum_eq_zero_iff_of_nonneg fun i _ => hcon i).1 h0 k (Finset.mem_univ k))
     rcases le_total (∑ i, s₀ i) 0 with h | h
@@ -156,6 +156,18 @@ lemma exchange (w : Fin 3 → ℝ) (t : Fin 3 → Plane) (x e : Plane) (hw : ∀
 noncomputable def F (x : Plane) (t : Fin 3 → Plane) : ℝ :=
   inner ℝ (t 0 - x) (t 1 - x) + inner ℝ (t 1 - x) (t 2 - x) + inner ℝ (t 0 - x) (t 2 - x)
 
+/-- The change of the sum of pairwise inner products when `a` is replaced by `e`. -/
+lemma change (x a b c e : Plane) : inner ℝ (b + c - (2 : ℝ) • x) (e - a) =
+    (inner ℝ (e - x) (b - x) + inner ℝ (b - x) (c - x) + inner ℝ (e - x) (c - x)) -
+    (inner ℝ (a - x) (b - x) + inner ℝ (b - x) (c - x) + inner ℝ (a - x) (c - x)) := by
+  have h1 : b + c - (2 : ℝ) • x = (b - x) + (c - x) := by module
+  have h2 : e - a = (e - x) - (a - x) := by abel
+  rw [h1, h2, inner_add_left, inner_sub_right (b - x) (e - x) (a - x),
+    inner_sub_right (c - x) (e - x) (a - x),
+    real_inner_comm (e - x) (b - x), real_inner_comm (a - x) (b - x),
+    real_inner_comm (e - x) (c - x), real_inner_comm (a - x) (c - x)]
+  ring
+
 /-- If `⟪S, e - u⟫ ≤ 0` and `|S + u - e| ≤ r`, then `|S| ≤ r`. -/
 lemma norm_step (S u e : Plane) (r : ℝ) (h : inner ℝ S (e - u) ≤ 0) (hr : ‖S - (e - u)‖ ≤ r) :
     ‖S‖ ≤ r := by
@@ -164,12 +176,13 @@ lemma norm_step (S u e : Plane) (r : ℝ) (h : inner ℝ S (e - u) ≤ 0) (hr : 
   have h2 := sq_nonneg ‖e - u‖
   exact le_of_sq_le_sq (by linarith) (norm_nonneg _)
 
-/-- Main lemma: if every point of `conv A` is within `r` of `A`, then `2x` is within `r` of
-`A + A`, for every `x ∈ conv A`. -/
-lemma main {A : Set Plane} (hA : IsCompact A) {r : ℝ}
-    (hr : ∀ y ∈ convexHull ℝ A, ∃ e ∈ A, ‖y - e‖ ≤ r) {x : Plane} (hx : x ∈ convexHull ℝ A) :
-    ∃ p ∈ A, ∃ q ∈ A, ‖p + q - (2 : ℝ) • x‖ ≤ r := by
-  classical
+/-- Among the triples of points of `A` having `x` in their convex hull there is one that maximizes
+`F x`. -/
+lemma exists_max {A : Set Plane} (hA : IsCompact A) {x : Plane} (hx : x ∈ convexHull ℝ A) :
+    ∃ (w : Fin 3 → ℝ) (t : Fin 3 → Plane), (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1 ∧ (∀ i, t i ∈ A) ∧
+      ∑ i, w i • t i = x ∧
+      ∀ (v : Fin 3 → ℝ) (s : Fin 3 → Plane), (∀ i, 0 ≤ v i) → ∑ i, v i = 1 → (∀ i, s i ∈ A) →
+        ∑ i, v i • s i = x → F x s ≤ F x t := by
   let T : Set ((Fin 3 → ℝ) × (Fin 3 → Plane)) :=
     (stdSimplex ℝ (Fin 3) ×ˢ Set.pi Set.univ fun _ => A) ∩ {q | ∑ i, q.1 i • q.2 i = x}
   have hT : IsCompact T := by
@@ -181,8 +194,19 @@ lemma main {A : Set Plane} (hA : IsCompact A) {r : ℝ}
   have hcont : Continuous fun q : (Fin 3 → ℝ) × (Fin 3 → Plane) => F x q.2 := by
     unfold F; fun_prop
   obtain ⟨⟨w, t⟩, ⟨⟨⟨hw, hw1⟩, ht⟩, hwx⟩, hmax⟩ := hT.exists_isMaxOn hTne hcont.continuousOn
-  simp only at hw hw1 hwx
-  have ht' : ∀ i, t i ∈ A := fun i => ht i (Set.mem_univ i)
+  refine ⟨w, t, hw, hw1, fun i => ht i (Set.mem_univ i), hwx, ?_⟩
+  intro v s h1 h2 h3 h4
+  have hm : (v, s) ∈ T := ⟨⟨⟨h1, h2⟩, fun i _ => h3 i⟩, h4⟩
+  have h := isMaxOn_iff.1 hmax (v, s) hm
+  exact h
+
+/-- Main lemma: if every point of `conv A` is within `r` of `A`, then `2x` is within `r` of
+`A + A`, for every `x ∈ conv A`. -/
+lemma main {A : Set Plane} (hA : IsCompact A) {r : ℝ}
+    (hr : ∀ y ∈ convexHull ℝ A, ∃ e ∈ A, ‖y - e‖ ≤ r) {x : Plane} (hx : x ∈ convexHull ℝ A) :
+    ∃ p ∈ A, ∃ q ∈ A, ‖p + q - (2 : ℝ) • x‖ ≤ r := by
+  classical
+  obtain ⟨w, t, hw, hw1, ht', hwx, hmax⟩ := exists_max hA hx
   have htc : ∀ i, t i ∈ convexHull ℝ A := fun i => subset_convexHull ℝ A (ht' i)
   have hcomb : ∀ v : Fin 3 → ℝ, (∀ i, 0 ≤ v i) → ∑ i, v i = 1 →
       ∑ i, v i • t i ∈ convexHull ℝ A := fun v h1 h2 =>
@@ -206,7 +230,7 @@ lemma main {A : Set Plane} (hA : IsCompact A) {r : ℝ}
     convert hle using 2
     abel
   · -- all weights are at most 1/2
-    push_neg at hbig
+    push Not at hbig
     have hmem : t 0 + t 1 + t 2 - (2 : ℝ) • x ∈ convexHull ℝ A := by
       have h := hcomb (fun j => 1 - 2 * w j) (fun j => by linarith [hbig j]) (by
         rw [Finset.sum_sub_distrib, ← Finset.mul_sum, hw1]; simp; norm_num)
@@ -217,44 +241,40 @@ lemma main {A : Set Plane} (hA : IsCompact A) {r : ℝ}
     obtain ⟨e, he, hle⟩ := hr _ hmem
     obtain ⟨i, v, hv, hv1, hvx⟩ := exchange w t x e hw hw1 hwx
     have hF : F x (Function.update t i e) ≤ F x t := by
-      have hm : (v, Function.update t i e) ∈ T := by
-        refine ⟨⟨⟨hv, hv1⟩, ?_⟩, hvx⟩
-        intro j _
-        by_cases hj : j = i
-        · subst hj; simpa using he
-        · simpa [Function.update_of_ne hj] using ht' j
-      exact hmax hm
-    fin_cases i
+      refine hmax v _ hv hv1 ?_ hvx
+      intro j
+      by_cases hj : j = i
+      · subst hj; rw [Function.update_self]; exact he
+      · rw [Function.update_of_ne hj]; exact ht' j
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 := by omega
+    rcases hi with rfl | rfl | rfl
     · refine ⟨t 1, ht' 1, t 2, ht' 2, norm_step _ (t 0) e r ?_ ?_⟩
-      · have h1 : inner ℝ (t 1 + t 2 - (2 : ℝ) • x) (e - t 0) =
-            F x (Function.update t 0 e) - F x t := by
-          simp [F, Function.update, inner_add_left, inner_sub_left, inner_sub_right,
-            inner_smul_left, real_inner_comm]
-          ring_nf
-          try simp only [real_inner_comm]
-          try ring
-        rw [h1]; exact sub_nonpos.2 hF
-      · convert hle using 2; abel
+      · rw [change x (t 0) (t 1) (t 2) e]
+        simp only [F, Function.update_self,
+          Function.update_of_ne (by decide : (1 : Fin 3) ≠ 0), Function.update_of_ne (by decide : (2 : Fin 3) ≠ 0)] at hF
+        linarith
+      · have h1 : t 1 + t 2 - (2 : ℝ) • x - (e - t 0) = t 0 + t 1 + t 2 - (2 : ℝ) • x - e := by
+          abel
+        rw [h1]; exact hle
     · refine ⟨t 0, ht' 0, t 2, ht' 2, norm_step _ (t 1) e r ?_ ?_⟩
-      · have h1 : inner ℝ (t 0 + t 2 - (2 : ℝ) • x) (e - t 1) =
-            F x (Function.update t 1 e) - F x t := by
-          simp [F, Function.update, inner_add_left, inner_sub_left, inner_sub_right,
-            inner_smul_left, real_inner_comm]
-          ring_nf
-          try simp only [real_inner_comm]
-          try ring
-        rw [h1]; exact sub_nonpos.2 hF
-      · convert hle using 2; abel
+      · rw [change x (t 1) (t 0) (t 2) e]
+        simp only [F, Function.update_self,
+          Function.update_of_ne (by decide : (0 : Fin 3) ≠ 1), Function.update_of_ne (by decide : (2 : Fin 3) ≠ 1)] at hF
+        rw [real_inner_comm (e - x) (t 0 - x), real_inner_comm (t 1 - x) (t 0 - x)] at hF
+        linarith
+      · have h1 : t 0 + t 2 - (2 : ℝ) • x - (e - t 1) = t 0 + t 1 + t 2 - (2 : ℝ) • x - e := by
+          abel
+        rw [h1]; exact hle
     · refine ⟨t 0, ht' 0, t 1, ht' 1, norm_step _ (t 2) e r ?_ ?_⟩
-      · have h1 : inner ℝ (t 0 + t 1 - (2 : ℝ) • x) (e - t 2) =
-            F x (Function.update t 2 e) - F x t := by
-          simp [F, Function.update, inner_add_left, inner_sub_left, inner_sub_right,
-            inner_smul_left, real_inner_comm]
-          ring_nf
-          try simp only [real_inner_comm]
-          try ring
-        rw [h1]; exact sub_nonpos.2 hF
-      · convert hle using 2; abel
+      · rw [change x (t 2) (t 0) (t 1) e]
+        simp only [F, Function.update_self,
+          Function.update_of_ne (by decide : (0 : Fin 3) ≠ 2), Function.update_of_ne (by decide : (1 : Fin 3) ≠ 2)] at hF
+        rw [real_inner_comm (e - x) (t 0 - x), real_inner_comm (t 2 - x) (t 0 - x),
+          real_inner_comm (e - x) (t 1 - x), real_inner_comm (t 2 - x) (t 1 - x)] at hF
+        linarith
+      · have h1 : t 0 + t 1 - (2 : ℝ) • x - (e - t 2) = t 0 + t 1 + t 2 - (2 : ℝ) • x - e := by
+          abel
+        rw [h1]; exact hle
 
 /-- Conjecture 1.1 of arXiv:2608.13738 is true. -/
 theorem solution : Statement := by
