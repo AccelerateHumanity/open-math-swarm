@@ -1,0 +1,16 @@
+{
+ "statement": "Problem 8(i) of arXiv:2611.21947 for all n >= 3: there are convex bodies K_n, L_n in R^n with d_BM(K_n,L_n) > n, where d_BM(C,D)=inf{lambda: D subset a(C) subset h_lambda(D)}, a affine, h_lambda a homothety of positive ratio lambda. Proved on paper with L_n = the n-simplex T. (The brief's square antiprism claim for n=3 is a different, unproved numerical claim and is not needed.)",
+ "verdict": "claimed_proof",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "Positive answer for every n>=3, with an existence proof (no explicit excess). (1) d(C,T)=min over simplices S in C with vertices v_i and barycentric gradients u_i of sum h_C(-u_i), and sum<u_i,v_i>=n. (2) For smooth symmetric M the value n is attained exactly at critical simplices v_i=grad h_M(u_i). By parametric transversality and a separation argument via the implicit function theorem, some M near the ball has finitely many critical simplices, all nondegenerate, and classes different modulo sign and numbering share no normal line. (3) Let (Kw)_i=-sum_j<u_i,w_j>u_j (symmetric, derivative of the normals) and H_i=Hess h_M(u_i). For n>=3 choose delta with <u_i,delta_i>=0 and <K delta,delta>=-8 (signed 4-cycle matrix), y=K delta, and an odd f with f(u_i)=0, grad f(u_i)=delta_i-H_i y_i at all critical simplices. (4) If C_eps with support function h_M+eps f had d<=n for eps->0, the simplices would lie O(eps) from a critical one; testing <u'_i+2 eps y_i,v'_i> <= h_eps(u'_i+2 eps y_i) makes all H terms cancel and leaves 0>=8 eps+o(eps), a contradiction. Numerical check for n=3 with three random bodies (8, 10, 8 critical classes): the minimum of d-3 found over random starts matches the predicted second-order value (ratios 0.998 to 1.000) for small eps; the excess is tiny (1e-11 to 1e-6) and disappears for large eps. The routeC folder has a proof with the same construction and second-order step, written by another agent; mine was worked out before I read it and uses a different separation argument. I also went through routeC's dimension count and found no gap. Not independently refereed. Lean: only the linear algebra is proved, the analytic core is a sorry. Part (ii) not touched. Prior art: nothing found; Zenodo, Palomar and Semantic Scholar blocked, web results seen as extracts only.",
+ "lean_status": "draft",
+ "lean_mode": "proof",
+ "lean_path": "draft.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Independent line-by-line check of writeup.md, above all Lemma 4 and Step A of Section 5. For Lean: merge with routeC's draft (reduction to inscribed simplices) and prove the core: Sard for a finite-parameter family (Mathlib's addHaar_image_eq_zero_of_det_fderiv_eq_zero on n^2-subsets of the parameters is one option), separation of critical simplices, and the limit argument of Section 5.",
+ "references": [
+  "arXiv:2611.21947, Definition 1, Problem 8, Section 4",
+  "Parametric transversality theorem and Sard's theorem (standard, cited from memory; Guillemin-Pollack, Differential Topology, Ch. 2)"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "statement": "Problem 12 of arXiv:2611.21947, first part (improve Novotny's bound d_BM(C,T) <= 13/3 for convex bodies C in R^3 and the tetrahedron T, or show it is optimal). Proved: d_BM(C,T) <= 21/5 for every convex body C in R^3.",
+ "verdict": "partial",
+ "confidence": 0.95,
+ "complete_argument": true,
+ "summary": "13/3 is not optimal: d_BM(C,T) <= 21/5 for every convex body C in R^3. More generally d_BM(C,T) <= n(2n+1)/(n+2) for n >= 2, which is new only for n = 3 (it gives 5/2 for n=2, exactly n+2 for n=4, and is worse than n+2 for n>=5). Proof: take a maximal-volume simplex p_0..p_n in C with barycentric coordinates L_j, |L_j| <= 1 on C, m_j = max_C(-L_j) attained at y_j, S = sum m_j. Known: d <= 1+S. New: with r = 1/(n-S/2) the points u_k = sum_j r(1-m_j/2)p_j - r p_k equal (r/2)y_k plus a nonnegative combination of the p_j with total weight 1, so they lie in C; they span a copy of -T of ratio r, and L_j <= 1 puts C in a homothetic copy of it of ratio n/r = n^2 - nS/2. The smaller of the two bounds is largest at S = 2(n^2-1)/(n+2), giving n(2n+1)/(n+2). Still open: the optimal constant for n = 3 and an explicit improvement of n+2 for n >= 4. For n = 4 a pentagon-pattern example shows this argument gives only 6 for a badly chosen maximal simplex, even with all volume constraints. Priority caveats: the Novotny, Lassak and Guo papers were not opened; Zenodo, Palomar and Semantic Scholar were unreachable; part of the GitHub lookup hit the API rate limit.",
+ "lean_status": "accepted",
+ "lean_id": "own_arXiv_2611_21947_Problem_12_n_3_0128bab7",
+ "lean_mode": "proof",
+ "lean_path": "solution.lean",
+ "writeup_path": "writeup.md",
+ "next_step": "Open Novotny's 1994 paper to confirm that 13/3 is his final constant. For n = 3, use the condition that no simplex spanned by the p's and y's exceeds T in volume: a heuristic search found at most about 3.89, so a computer-assisted bound near 4 looks possible. For n >= 4, choose among the maximal simplices.",
+ "references": [
+  "M. Lassak, S. J. Szarek, arXiv:2611.21947, Section 4 and Problem 12 (read in part)",
+  "P. Novotny, Approximation of convex bodies by simplices, Geom. Dedicata 50 (1994) (not opened)",
+  "M. Lassak, Approximation of convex bodies by inscribed simplices of maximum volume, 2011 (not opened)"
+ ]
+}

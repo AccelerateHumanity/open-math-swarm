@@ -169,6 +169,7 @@ These are local searches in floating point and prove nothing. For eps = 2e-3 the
 
 * No independent human check. The points to read most carefully are Lemma 4 and Step A.
 * Prior art: `cloud/prior.py` found no solution on GitHub or in the local list of recent papers; four web searches found none (extracts only). Zenodo, the Palomar registry and Semantic Scholar are blocked on this machine and were not searched.
+* `cloud/prior.py` returned one pull request naming the paper (Open Math Agents 329898). I fetched its branch: it only adds a proposal on a linear stability problem, unrelated to Problem 8. A second GitHub search was refused (rate limit).
 * `draft.lean`: proved are (2), Lemma 2(a),(b), the realisation of a matrix by delta, and the formula for <K delta,delta>. Lemma 1 (proved in the routeC draft in one direction), Lemmas 3, 4 and Section 5 are not formalised.
 
 ## References

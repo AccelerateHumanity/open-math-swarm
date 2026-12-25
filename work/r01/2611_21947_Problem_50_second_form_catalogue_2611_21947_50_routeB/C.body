@@ -214,7 +214,7 @@ lemma octa_case {g : E → ℝ} (hg : Nrm g) {η : ℝ} (hη : η < 1) (y : Fin 
       abs_of_pos h1η, ← Finset.mul_sum]
     exact this.trans hx
 
-/-- `K` in optimal position, with everything we need. -/
+/-- Problem 50 has a positive answer, with a linear rate. -/
 theorem solution : Statement := by
   refine ⟨50000, fun ε hε K ⟨hKc, hKv, hKi⟩ ⟨c, hKs⟩ hK => ?_⟩
   -- translate the centre to the origin

@@ -29,7 +29,7 @@ def octahedron : Set E := {x | ∑ i, |x i| ≤ 1}
 /-- The cube `B_∞^3`. -/
 def cube : Set E := {x | ∀ i, |x i| ≤ 1}
 
-/-- Problem 50 of S. Szarek et al., "Banach-Mazur distance and related methods of comparing convex
+/-- Problem 50 of M. Lassak and S. J. Szarek, "Banach-Mazur distance and related methods of comparing convex
 bodies", arXiv:2611.21947, answered with the linear rate: there is an absolute constant `C` such that for every
 centrally symmetric convex body `K` in `ℝ³` and every `ε > 0`, if `d_BM(K, B) ≥ √3 - ε` then
 `min {d_BM(K, B_1^3), d_BM(K, B_∞^3)} - 1` is at most `C ε` in absolute value, i.e. is `O(ε)`. -/
@@ -984,7 +984,7 @@ lemma octa_case {g : E → ℝ} (hg : Nrm g) {η : ℝ} (hη : η < 1) (y : Fin 
       abs_of_pos h1η, ← Finset.mul_sum]
     exact this.trans hx
 
-/-- `K` in optimal position, with everything we need. -/
+/-- Problem 50 has a positive answer, with a linear rate. -/
 theorem solution : Statement := by
   refine ⟨50000, fun ε hε K ⟨hKc, hKv, hKi⟩ ⟨c, hKs⟩ hK => ?_⟩
   -- translate the centre to the origin

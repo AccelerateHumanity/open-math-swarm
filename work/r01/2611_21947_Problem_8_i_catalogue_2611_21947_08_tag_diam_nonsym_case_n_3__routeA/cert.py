@@ -6,6 +6,7 @@ from scipy.optimize import linprog
 import scipy.sparse as sp
 from dt import hull
 TUP=np.array(list(itertools.product(range(4),repeat=4)))
+D0=0.
 def lp(P,F):  # P: 4x4x3 , F: facets n.x<=o
     V=np.stack([P[i][TUP[:,i]] for i in range(4)],1); V=np.concatenate([V,np.ones((256,4,1))],2) #256x4x4
     dt=np.linalg.det(V)
@@ -19,7 +20,7 @@ def lp(P,F):  # P: 4x4x3 , F: facets n.x<=o
     for i in range(4):
         for c in range(3):
             A[np.arange(256),(i*4+TUP[:,i])*3+c]+=C[:,i,c]
-    A[:,48]=dt
+    A[:,48]=dt-D0
     nf=len(F);A2=np.zeros((16*nf,49));b2=np.tile(F[:,3],16)
     for q in range(16):A2[q*nf:(q+1)*nf,q*3:q*3+3]=F[:,:3]
     c=np.zeros(49);c[48]=-1
