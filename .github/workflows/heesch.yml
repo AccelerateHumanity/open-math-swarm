@@ -1,0 +1,67 @@
+name: heesch-search
+# A long-shot search for a polydrafter tile with Heesch number 7 or more (the record for any tile is 6).
+# Search code: HALO (Digital Defiance, MIT licence), cloned at a pinned commit. Checker: Craig S. Kaplan's heesch-sat.
+on:
+  push:
+    branches: [heesch-search]
+  workflow_dispatch:
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20]
+    steps:
+      - name: Install
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libcryptominisat5-dev libboost-dev python3-numpy
+      - name: Build
+        run: |
+          git clone -q https://github.com/Digital-Defiance/HALO.git halo-src
+          git -C halo-src checkout -q 4f7e76fe1ba4b6dc8a5c2545843e0216fb55bf1c
+          mkdir -p halo-src/build/Linux
+          git clone -q https://github.com/isohedral/heesch-sat.git halo-src/build/Linux/heesch-sat
+          git -C halo-src/build/Linux/heesch-sat checkout -q d12a527c04310fed51d522318126781e2f7ed56d
+          cp halo-src/third_party/heesch-sat/Makefile.linux halo-src/build/Linux/heesch-sat/src/Makefile.halo
+          make -C halo-src/build/Linux/heesch-sat/src -f Makefile.halo -j4 sat
+          c++ -O2 -std=c++17 -o halo-src/build/Linux/periodic_dlx halo-src/halo/periodic_dlx.cpp
+      - name: Search
+        working-directory: halo-src
+        run: |
+          S=${{ matrix.shard }}
+          if [ $S -le 10 ]; then MIN=23; MAX=32; PREF=26; else MIN=28; MAX=45; PREF=32; fi
+          python3 halo/search.py --seeds results/seeds_drafter.jsonl --seed-min-hc 3 \
+            --log ../log.jsonl --seed $((1000+S)) \
+            --min-cells $MIN --max-cells $MAX --prefer-min-cells $PREF \
+            --sweep-min-hc 3 --sweep-frac 0.5 --random-frac 0.3 \
+            --sweep2-min-hc 4 --sweep2-max-defect 1.0 \
+            --maxlevel 8 --escalate-maxlevel 10 --mem-mb 3000 \
+            --retry-mem-mb 6000 --retry-jobs 1 \
+            --memory-budget-mb 13000 --memory-reserve-mb 1500 \
+            --jobs 4 --hours 5.4 2>&1 | grep -v "evals," | tail -40
+      - name: Hits
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          hits=[]
+          for l in open('log.jsonl'):
+              try: r=json.loads(l)
+              except Exception: continue
+              if (r.get('hc') or 0)>=4: hits.append(r)
+          with open('hits.jsonl','w') as f:
+              for r in hits: f.write(json.dumps(r)+'\n')
+          best=max([r.get('hc') or 0 for r in hits] or [0])
+          print('evaluations', sum(1 for _ in open('log.jsonl')), 'hc>=4:', len(hits), 'best', best)
+          with open(__import__('os').environ['GITHUB_STEP_SUMMARY'],'a') as s: s.write(f'best hc {best}, hc>=4 count {len(hits)}\n')
+          PY
+          gzip -k log.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            hits.jsonl
+            log.jsonl.gz
+          retention-days: 14
